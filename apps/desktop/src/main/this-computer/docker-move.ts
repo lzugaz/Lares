@@ -7,7 +7,6 @@ import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { RunDocker } from "./docker-cli.js";
 import { dockerSpawnEnv, resolveDockerBinary } from "./docker-cli.js";
 import { STACK_COMPOSE_FILE, STACK_ENV_FILE, STACK_PROJECT_NAME } from "./local-stack.js";
-import type { DockerImportTarget } from "./native-stack.js";
 import { NATIVE_PORTS_FILE } from "./native-stack.js";
 
 export const STACK_CHOICE_FILE = ".desktop-stack-choice";
@@ -180,6 +179,18 @@ export async function dockerRunning(deps: Omit<DockerMoveDeps, "sleep">): Promis
     timeoutMs: 20_000,
   });
   return info.code === 0;
+}
+
+export interface DockerImportTarget {
+  /** The runtime CLI, which runs Postgres's own tools inside the database VM. */
+  cli: string;
+  container: string;
+  env: Record<string, string>;
+  user: string;
+  database: string;
+  dataDir: string;
+  signal: AbortSignal;
+  onLine: (line: string) => void;
 }
 
 /**

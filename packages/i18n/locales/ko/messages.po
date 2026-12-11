@@ -3409,6 +3409,10 @@ msgstr "CI 결과"
 msgid "City"
 msgstr "도시"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "도시 또는 지역"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "등록"
@@ -5840,6 +5844,10 @@ msgstr "{app} 앱을 열지 못했습니다. 코드를 직접 보내세요."
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "새로고침하지 못했습니다. 마지막으로 불러온 메시지를 표시합니다."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "위치를 저장할 수 없습니다"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "카드로 결제되지 않았습니다"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "변경 사항이 저장되지 않았습니다. 연결을 확인하세요."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "내 도시 또는 지역"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

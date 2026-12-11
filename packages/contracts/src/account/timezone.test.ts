@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CreateRoutineInput, RoutineSchema } from "../routines/routine.js";
 import { appContract } from "../rpc/app-contract.js";
-import { TimeZoneSchema } from "./preferences.js";
+import { OwnerLocationSchema, TimeZoneSchema } from "./preferences.js";
 
 describe("TimeZoneSchema", () => {
   it.each(["UTC", "Pacific/Auckland", "Asia/Kolkata", "Etc/GMT+5"])(
@@ -39,5 +39,13 @@ describe("routine timezone writes", () => {
     }
     expect(update.parse({ routineId: "routine-1", name: "Renamed" }).timezone).toBeUndefined();
     expect(RoutineSchema.shape.timezone.parse("Mars/Olympus_Mons")).toBe("Mars/Olympus_Mons");
+  });
+});
+
+describe("OwnerLocationSchema", () => {
+  it("trims, turns blank into a cleared location and caps the length", () => {
+    expect(OwnerLocationSchema.parse("  Austin, TX ")).toBe("Austin, TX");
+    expect(OwnerLocationSchema.parse("   ")).toBeNull();
+    expect(OwnerLocationSchema.safeParse("x".repeat(121)).success).toBe(false);
   });
 });

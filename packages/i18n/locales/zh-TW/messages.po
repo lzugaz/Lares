@@ -3410,6 +3410,10 @@ msgstr "CI 結果"
 msgid "City"
 msgstr "城市"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "城市或地區"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "認領"
@@ -5841,6 +5845,10 @@ msgstr "無法開啟 {app}。請手動傳送配對碼。"
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "無法重新整理。正在顯示上次載入的訊息。"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "無法儲存你的位置"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16688,6 +16696,10 @@ msgstr "你的卡片未被扣款"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "你的變更尚未儲存。請檢查網路連線。"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "你所在的城市或地區"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

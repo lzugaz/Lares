@@ -24,6 +24,37 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
+  searxng:
+    image: ${SEARXNG_IMAGE:-searxng/searxng:2026.12.11-810901eb5@sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e}
+    restart: unless-stopped
+    user: 977:977
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: ${SEARXNG_MEMORY_LIMIT:-512m}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - export SEARXNG_SECRET="$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"; exec /usr/local/searxng/entrypoint.sh
+    networks:
+      - search
+    configs:
+      - source: searxng_settings
+        target: /etc/searxng/settings.yml
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/healthz
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5}
     restart: unless-stopped
@@ -535,7 +566,7 @@ services:
       CURSOR_API_KEY: ${CURSOR_API_KEY:-}
       WEB_PROVIDER:
       WEB_SEARCH_API_KEY:
-      WEB_SEARCH_URL:
+      WEB_SEARCH_URL: ${WEB_SEARCH_URL:-http://searxng:8080/search}
       KEENABLE_API_KEY:
       PARALLEL_API_KEY:
       COMPOSIO_API_KEY:
@@ -681,6 +712,7 @@ services:
       - app
       - data
       - speech
+      - search
     depends_on:
       postgres:
         condition: service_healthy
@@ -1064,7 +1096,7 @@ services:
       CURSOR_API_KEY: ${CURSOR_API_KEY:-}
       WEB_PROVIDER:
       WEB_SEARCH_API_KEY:
-      WEB_SEARCH_URL:
+      WEB_SEARCH_URL: ${WEB_SEARCH_URL:-http://searxng:8080/search}
       KEENABLE_API_KEY:
       PARALLEL_API_KEY:
       COMPOSIO_API_KEY:
@@ -1145,6 +1177,7 @@ services:
       - app
       - data
       - speech
+      - search
     depends_on:
       postgres:
         condition: service_healthy
@@ -1341,6 +1374,44 @@ services:
       - secrets-worker:/services/worker
       - secrets-web:/services/web
       - secrets-supervisor:/services/supervisor
+configs:
+  searxng_settings:
+    content: |
+      # Bundled web search for bots: SearXNG (AGPL-3.0, no account or key) asked from the api and worker
+      # only, over a network no other service joins. docker-compose.yml mounts this file; the images
+      # compose file carries a copy that infra/updater/src/compose-images.test.ts keeps identical.
+      # The secret key comes from SEARXNG_SECRET, which the service generates at each start.
+      use_default_settings:
+        engines:
+          keep_only:
+            - google
+            - bing
+            - duckduckgo
+            - brave
+            - wikipedia
+            - openstreetmap
+
+      search:
+        # The API (WEB_SEARCH_URL) asks for json.
+        formats:
+          - html
+          - json
+
+      server:
+        # Internal only, so there is no public traffic to rate limit.
+        limiter: false
+        public_instance: false
+
+      outgoing:
+        request_timeout: 5.0
+        max_request_timeout: 10.0
+
+      engines:
+        # Answers "near me" questions: place names and addresses.
+        - name: openstreetmap
+          categories:
+            - general
+            - map
 volumes:
   ingress:
   tailscale-ingress-state:
@@ -1362,3 +1433,4 @@ networks:
     internal: true
   speech:
     internal: true
+  search:

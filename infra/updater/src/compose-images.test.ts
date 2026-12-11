@@ -26,6 +26,7 @@ const composeFile = path.resolve(repoRoot, "infra/compose/docker-compose.images.
 const publishWorkflowFile = path.resolve(repoRoot, ".github/workflows/publish-server-image.yml");
 const compose = parse(withoutLegacyNames(readFileSync(composeFile, "utf8")), { merge: true }) as {
   services: Record<string, ComposeService>;
+  configs: Record<string, { content?: string }>;
 };
 const macReleaseWorkflow = readFileSync(
   path.resolve(repoRoot, ".github/workflows/release-lares-mac.yml"),
@@ -68,6 +69,7 @@ describe("the images compose file", () => {
       "laya",
       "migrate",
       "postgres",
+      "searxng",
       "supervisor",
       "tailscale",
       "tailscale-ingress",
@@ -191,6 +193,24 @@ describe("the images compose file", () => {
     expect(kokoro?.ports).toBeUndefined();
     expect(compose.services.api?.environment?.LARES_LOCAL_SPEECH_URL).toContain(
       "http://kokoro:8880/v1",
+    );
+  });
+
+  it("runs SearXNG on a pinned image that only the api and worker share a network with", () => {
+    const searxng = compose.services.searxng;
+    expect(searxng?.image).toMatch(/searxng\/searxng:[\d.]+-[0-9a-f]+@sha256:[0-9a-f]{64}/);
+    expect(searxng?.ports).toBeUndefined();
+    expect(searxng?.networks).toEqual(["search"]);
+    const sharing = Object.entries(compose.services)
+      .filter(([, service]) => service.networks?.includes("search"))
+      .map(([name]) => name);
+    expect(sharing.sort()).toEqual(["api", "searxng", "worker"]);
+    expect(compose.services.api?.environment?.WEB_SEARCH_URL).toContain(
+      "http://searxng:8080/search",
+    );
+    // The file is carried inline so the images file works with no checkout.
+    expect(compose.configs.searxng_settings?.content).toBe(
+      readFileSync(path.join(repoRoot, "infra/searxng/settings.yml"), "utf8"),
     );
   });
 

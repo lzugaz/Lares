@@ -3409,6 +3409,10 @@ msgstr "CI sonucu"
 msgid "City"
 msgstr "Şehir"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "Şehir veya bölge"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "Al"
@@ -5840,6 +5844,10 @@ msgstr "{app} açılamadı. Kodu elle gönderin."
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "Yenilenemedi. Son yüklenen mesajlar gösteriliyor."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "Konumun kaydedilemedi"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "Kartından ücret alınmadı"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Değişikliklerin kaydedilmedi. Bağlantını kontrol et."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "Şehrin veya bölgen"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

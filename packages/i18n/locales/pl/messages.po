@@ -3409,6 +3409,10 @@ msgstr "wynik CI"
 msgid "City"
 msgstr "Miejscowość"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "Miasto lub okolica"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "Zarezerwuj"
@@ -5840,6 +5844,10 @@ msgstr "Nie udało się otworzyć {app}. Wyślij kod ręcznie."
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "Nie udało się odświeżyć. Wyświetlane są ostatnio wczytane wiadomości."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "Nie udało się zapisać Twojej lokalizacji"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "Twoja karta nie została obciążona"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Twoje zmiany nie zostały zapisane. Sprawdź połączenie."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "Twoje miasto lub okolica"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

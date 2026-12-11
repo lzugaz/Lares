@@ -61,6 +61,8 @@ export const MeSchema = z.object({
    * Absent from servers that predate it.
    */
   timezone: z.string().nullable().optional(),
+  /** The user's city or area in their words, or null when unset. Absent from older servers. */
+  location: z.string().nullable().optional(),
   /**
    * The app language last reported for the user, or null until an app reports it.
    * Absent from servers that predate it.

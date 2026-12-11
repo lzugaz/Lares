@@ -14,6 +14,7 @@ import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import { detectedDecisionEnv, layaVm, managesDecisionEngine } from "./decision-engine.js";
 import type { RunDocker } from "./docker-cli.js";
+import type { DockerImportTarget } from "./docker-move.js";
 import type { StackAliasDeps } from "./local-stack.js";
 import {
   allocateLoopbackPort,
@@ -50,6 +51,7 @@ import {
   resolveContainerRuntime,
 } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
+import { managesSearch, SEARXNG_VM } from "./native-search.js";
 import { KOKORO_VM } from "./native-speech.js";
 import type { ServiceSpec, SpawnProcess } from "./native-stack-processes.js";
 import { defaultSleep, Service, spawnProcess } from "./native-stack-processes.js";
@@ -88,22 +90,11 @@ const STOP_GRACE_MS = 10_000;
 interface NativePorts {
   postgres?: number;
   kokoro?: number;
+  searxng?: number;
   laya?: number;
   api?: number;
   /** Which runtime holds the database's volume: our own copy, or one the person runs. */
   database?: "ours" | "theirs";
-}
-
-export interface DockerImportTarget {
-  /** The runtime CLI, which runs Postgres's own tools inside the database VM. */
-  cli: string;
-  container: string;
-  env: Record<string, string>;
-  user: string;
-  database: string;
-  dataDir: string;
-  signal: AbortSignal;
-  onLine: (line: string) => void;
 }
 
 export interface NativeStackDeps extends StackAliasDeps {
@@ -483,6 +474,11 @@ export class NativeStackController extends StackLifecycle {
     const memory = (this.deps.totalMemory ?? totalmem)();
     const managesDecision = managesDecisionEngine(stackEnv, detectedDecision, memory);
     const taken = [databasePort, ports.api, ports.kokoro ?? 0];
+    const managesWeb = managesSearch(stackEnv);
+    if (managesWeb) {
+      ports.searxng = await choosePort(ports.searxng, portFree, allocate, taken);
+      taken.push(ports.searxng);
+    }
     if (managesDecision) ports.laya = await choosePort(ports.laya, portFree, allocate, taken);
     await writePrivateFile(this.dir(NATIVE_PORTS_FILE), JSON.stringify(ports));
     const webPort = Number(new URL(this.currentWebUrl).port);
@@ -500,6 +496,7 @@ export class NativeStackController extends StackLifecycle {
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { LARES_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
+      ...(managesWeb ? { WEB_SEARCH_URL: `http://127.0.0.1:${ports.searxng}/search` } : {}),
       ...detectedDecision,
       ...(managesDecision ? { LARES_DECISION_URL: `http://127.0.0.1:${ports.laya}` } : {}),
     });
@@ -580,6 +577,8 @@ export class NativeStackController extends StackLifecycle {
         this.pullComputerImage(runtime.cli, computerImage);
         if (managesSpeech && ports.kokoro !== undefined)
           this.startVm(KOKORO_VM, runtime.cli, ports.kokoro);
+        if (managesWeb && ports.searxng !== undefined)
+          this.startVm(SEARXNG_VM, runtime.cli, ports.searxng);
         if (managesDecision && ports.laya !== undefined)
           this.startVm(layaVm(this.deps.imageTag), runtime.cli, ports.laya);
         return;
@@ -905,7 +904,7 @@ export class NativeStackController extends StackLifecycle {
   }
 
   private async rotateLogs() {
-    for (const name of ["postgres", "kokoro", "laya", "api", "worker", "web"]) {
+    for (const name of ["postgres", "kokoro", "searxng", "laya", "api", "worker", "web"]) {
       await rename(this.dir("logs", `${name}.log`), this.dir("logs", `${name}.previous.log`)).catch(
         () => undefined,
       );

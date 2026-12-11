@@ -3409,6 +3409,10 @@ msgstr "نتيجة CI"
 msgid "City"
 msgstr "المدينة"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "المدينة أو المنطقة"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "مطالبة"
@@ -5840,6 +5844,10 @@ msgstr "تعذّر فتح {app}. أرسل الرمز يدويًا."
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "تعذّر التحديث. يتم عرض آخر الرسائل التي تم تحميلها."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "تعذّر حفظ موقعك"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "لم يُخصم أي مبلغ من بطاقتك"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "لم تُحفظ تغييراتك. تحقق من اتصالك."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "مدينتك أو منطقتك"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

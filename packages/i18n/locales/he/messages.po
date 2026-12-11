@@ -3409,6 +3409,10 @@ msgstr "תוצאת CI"
 msgid "City"
 msgstr "עיר"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "עיר או אזור"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "תפוס"
@@ -5840,6 +5844,10 @@ msgstr "לא ניתן לפתוח את {app}. יש לשלוח את הקוד יד�
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "הרענון נכשל. מוצגות ההודעות האחרונות שנטענו."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "לא ניתן לשמור את המיקום שלך"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "הכרטיס שלך לא חויב"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "השינויים לא נשמרו. בדקו את החיבור."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "העיר או האזור שלך"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

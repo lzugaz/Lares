@@ -5,9 +5,12 @@ messaging, cloud coding agents and payments.
 
 ## Web search and page reading
 
-Builtin `web_search` and `web_fetch` use DuckDuckGo HTML search and local Readability
-extraction by default. To opt into another provider, configure the API and worker and
-restart both.
+Builtin `web_search` and `web_fetch` use local Readability extraction. Search uses the
+bundled SearXNG service (Docker and the Mac app) with DuckDuckGo HTML search behind it, or
+DuckDuckGo alone where there is no SearXNG. The bundled service asks Google, Bing, DuckDuckGo,
+Brave, Wikipedia and OpenStreetMap, needs no key, and is reachable only by the API and worker; its
+settings are `infra/searxng/settings.yml`. To opt into another provider, configure the API and
+worker and restart both.
 
 | `WEB_PROVIDER` | Search configuration                                                                                                                                                                 | Page reading      |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
@@ -28,7 +31,9 @@ one of Brave, Exa, or Octen because those providers use the same key setting.
 
 Each attempted search service receives the query. Each attempted remote page reader receives
 the URL. A successful empty result ends the search, as do cancellation and permanent errors.
-Bots keep their disabled-tool settings. Remove `WEB_PROVIDER` to restore the default.
+Bots keep their disabled-tool settings. Remove `WEB_PROVIDER` to restore the default. Setting
+`WEB_PROVIDER` (or, on the Mac, `WEB_PROVIDER` or `WEB_SEARCH_URL` in `.env`) turns the bundled
+SearXNG choice off.
 
 To try cited research and other tools exposed by [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart),
 add it in [Integrations](./integrations.md#add-your-own-tools) and choose which bots can

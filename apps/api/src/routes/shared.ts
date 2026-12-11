@@ -44,6 +44,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         email: true,
         name: true,
         timezone: true,
+        location: true,
         locale: true,
         botAvatarSet: true,
         ...chatPreferencesSelect,
@@ -107,6 +108,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     botAvatarSet: resolveBotAvatarSet(user.botAvatarSet),
     chatPreferences: AccountChatPreferencesSchema.parse(user),
     timezone: user.timezone ?? null,
+    location: user.location ?? null,
     locale: user.locale ?? null,
     billingEnabled: Boolean(deps.billing),
     // Only billing deployments ask; self-hosted installs never see the survey.

@@ -187,6 +187,20 @@ export function GeneralSettingsPanels({
     failed: t`Could not save`,
   });
   const chatSaveDisabled = chatSave.pending || loadingAccount;
+  const locationId = useId();
+  const [locationDraft, setLocationDraft] = useState<string | null>(null);
+  const locationSave = useSave({
+    save: async (location: string, client) => {
+      const saved = await client.preferences.update({ location });
+      queryClient.setQueryData(
+        meRead.queryKey,
+        (current) => current && { ...current, location: saved.location },
+      );
+      setLocationDraft(null);
+    },
+    stale: [meRead.queryKey],
+    failed: t`Couldn't save your location`,
+  });
 
   function changeChatPreference(key: keyof typeof deviceChatPreferences, value: boolean) {
     if (me?.chatPreferences) chatSave.run({ [key]: value });
@@ -379,6 +393,31 @@ export function GeneralSettingsPanels({
               ) : null}
             </SettingsRow>
           </div>
+        ) : null}
+        {me && me.location !== undefined ? (
+          <SettingsRow
+            label={<label htmlFor={locationId}>{t`Your city or area`}</label>}
+            control={
+              <Input
+                id={locationId}
+                data-testid="location-input"
+                className="w-56 max-w-full"
+                maxLength={120}
+                placeholder={t`City or area`}
+                value={locationDraft ?? me.location ?? ""}
+                disabled={locationSave.pending}
+                onChange={(event) => setLocationDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") event.currentTarget.blur();
+                }}
+                onBlur={() => {
+                  if (locationDraft !== null && locationDraft.trim() !== (me.location ?? ""))
+                    locationSave.run(locationDraft);
+                  else setLocationDraft(null);
+                }}
+              />
+            }
+          />
         ) : null}
       </SettingsGroup>
 

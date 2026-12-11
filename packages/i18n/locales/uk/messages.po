@@ -3404,6 +3404,10 @@ msgstr "Результат CI"
 msgid "City"
 msgstr "Місто"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "Місто або район"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "Заявити"
@@ -5835,6 +5839,10 @@ msgstr "Не вдалося відкрити {app}. Надішліть код в
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "Не вдалося оновити. Показано останні завантажені повідомлення."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "Не вдалося зберегти ваше місцезнаходження"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16682,6 +16690,10 @@ msgstr "З вашої картки нічого не списали"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Ваші зміни не збережено. Перевірте з'єднання."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "Ваше місто або район"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

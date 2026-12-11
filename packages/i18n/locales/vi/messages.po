@@ -3409,6 +3409,10 @@ msgstr "kết quả CI"
 msgid "City"
 msgstr "Thành phố"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "City or area"
+msgstr "Thành phố hoặc khu vực"
+
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Claim"
 msgstr "Nhận"
@@ -5840,6 +5844,10 @@ msgstr "Không thể mở {app}. Hãy gửi mã theo cách thủ công."
 #: apps/mobile/components/thread/thread-error-notice.tsx
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "Không làm mới được. Đang hiển thị các tin nhắn tải gần nhất."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Couldn't save your location"
+msgstr "Không thể lưu vị trí của bạn"
 
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Couldn't send email"
@@ -16687,6 +16695,10 @@ msgstr "Thẻ của bạn chưa bị trừ tiền"
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Thay đổi của bạn chưa được lưu. Hãy kiểm tra kết nối."
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Your city or area"
+msgstr "Thành phố hoặc khu vực của bạn"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

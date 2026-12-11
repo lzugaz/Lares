@@ -9,6 +9,10 @@ export interface HelperVm {
   image: string;
   containerPort: number;
   memory: string;
+  /** Replaces the image's entrypoint, with `command` as its arguments. */
+  entrypoint?: string;
+  command?: string[];
+  env?: Record<string, string>;
   /** Said once before an image is fetched; null when the VM is skipped without a word. */
   download: string | null;
   /** Prefixes the reason the VM could not start; null keeps that reason out of the output. */
@@ -69,7 +73,10 @@ export async function prepareVm(
       `127.0.0.1:${port}:${vm.containerPort}`,
       "--memory",
       vm.memory,
+      ...Object.entries(vm.env ?? {}).flatMap(([key, value]) => ["--env", `${key}=${value}`]),
+      ...(vm.entrypoint ? ["--entrypoint", vm.entrypoint] : []),
       vm.image,
+      ...(vm.command ?? []),
     ]);
   }
 }

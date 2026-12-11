@@ -1,0 +1,35 @@
+# Bundled web search for bots: SearXNG (AGPL-3.0, no account or key) asked from the api and worker
+# only, over a network no other service joins. docker-compose.yml mounts this file; the images
+# compose file carries a copy that infra/updater/src/compose-images.test.ts keeps identical.
+# The secret key comes from SEARXNG_SECRET, which the service generates at each start.
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+      - bing
+      - duckduckgo
+      - brave
+      - wikipedia
+      - openstreetmap
+
+search:
+  # The API (WEB_SEARCH_URL) asks for json.
+  formats:
+    - html
+    - json
+
+server:
+  # Internal only, so there is no public traffic to rate limit.
+  limiter: false
+  public_instance: false
+
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 10.0
+
+engines:
+  # Answers "near me" questions: place names and addresses.
+  - name: openstreetmap
+    categories:
+      - general
+      - map

@@ -281,6 +281,7 @@ export function accountRoutes(ctx: RouterContext) {
         const updatingLabs = input.labToggle !== undefined;
         const baseData = {
           ...(input.locale === undefined ? {} : { locale: input.locale }),
+          ...(input.location === undefined ? {} : { location: input.location }),
           ...(botAvatarSet === undefined ? {} : { botAvatarSet }),
           ...input.chatPreferences,
         };

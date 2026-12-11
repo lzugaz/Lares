@@ -16,6 +16,7 @@ import {
   AccountChatPreferencesPatchSchema,
   AppLocaleSchema,
   AvatarStyleSchema,
+  OwnerLocationSchema,
   TimeZoneSchema,
 } from "./preferences.js";
 import { SecurityEventListInputSchema, SecurityEventSchema } from "./security-events.js";
@@ -91,6 +92,8 @@ export const accountRpc = {
               { message: "Nothing to update" },
             ).optional(),
             timezone: TimeZoneSchema.nullable().optional(),
+            /** The city or area bots use for "nearby"; blank clears it. */
+            location: OwnerLocationSchema.optional(),
             /** The language the app runs in, so emails can be written in it. */
             locale: AppLocaleSchema.optional(),
             /** Toggles one Labs feature without disturbing other stored lab keys. */
@@ -102,6 +105,7 @@ export const accountRpc = {
               input.botAvatarSet !== undefined ||
               input.chatPreferences !== undefined ||
               input.timezone !== undefined ||
+              input.location !== undefined ||
               input.locale !== undefined ||
               input.labToggle !== undefined,
             { message: "Nothing to update" },

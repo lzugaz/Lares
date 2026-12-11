@@ -45,6 +45,17 @@ export function unknownTimeZoneInstruction(
   return "If the user asks for something at a clock time and neither they nor your memory give their time zone, use UTC and say so instead of asking first.";
 }
 
+/**
+ * What the owner's saved city or area is for. Without one, the bot asks instead of giving up on
+ * a "nearby" question; the area is sent only to the model, and into searches the bot chooses to make.
+ */
+export function ownerLocationInstruction(location: string | null | undefined): string | undefined {
+  if (location === undefined) return undefined;
+  return location
+    ? `The user's city or area: ${location}. Use it for "nearby" and other local questions (and in web searches for them) unless they name another place.`
+    : 'The user has not said where they are. If a question depends on it, such as "nearby" or "near me", ask for their city or area before answering.';
+}
+
 const HOUR_MS = 3_600_000;
 
 function previousMessageNote(now: Date, sentAt: Date, timeZone?: string | null) {

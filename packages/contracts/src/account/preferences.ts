@@ -47,6 +47,13 @@ export const TimeZoneSchema = z
   .max(64)
   .refine(isValidTimeZone, { message: "Unknown timezone" });
 
+/** Where the owner is, in their words ("Austin, TX"), so a bot can answer "near me". */
+export const OwnerLocationSchema = z
+  .string()
+  .trim()
+  .max(120)
+  .transform((value) => value || null);
+
 /** An app language code, such as "es", "pt-BR" or "zh-TW". */
 export const AppLocaleSchema = z.enum([
   "en",

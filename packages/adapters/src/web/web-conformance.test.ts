@@ -10,7 +10,7 @@ import {
 import { ParallelWebProvider } from "../providers/web/parallel/parallel-web.js";
 import { parallelMcpFixture } from "../providers/web/parallel/parallel-web.test-support.js";
 
-import { createWebProvider } from "./web-provider-factory.js";
+import { createWebProvider, resolveWebProviderKind } from "./web-provider-factory.js";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -85,6 +85,41 @@ describe("web provider conformance", () => {
     ]);
     expect(peer.calls.map((call) => call.name)).toEqual(["web_search"]);
     expect(calls).toEqual(["parallel", "brave", "keyless"]);
+  });
+
+  it("defaults to SearXNG with DuckDuckGo behind it only when a search URL is set", () => {
+    expect(resolveWebProviderKind({})).toBe("keyless-http");
+    expect(resolveWebProviderKind({ WEB_SEARCH_URL: "  " })).toBe("keyless-http");
+    expect(resolveWebProviderKind({ WEB_SEARCH_URL: "http://searxng:8080/search" })).toBe(
+      "searxng,keyless-http",
+    );
+    expect(
+      resolveWebProviderKind({ WEB_PROVIDER: "brave", WEB_SEARCH_URL: "http://searxng/search" }),
+    ).toBe("brave");
+  });
+
+  it("searches DuckDuckGo when the bundled SearXNG is down or finds nothing", async () => {
+    vi.stubEnv("WEB_SEARCH_URL", "http://searxng.test/search");
+    for (const searxng of [
+      () => Promise.reject(new TypeError("fetch failed")),
+      () => Response.json({ results: [] }),
+      () => new Response("{}", { status: 403 }),
+    ]) {
+      const provider = createWebProvider(undefined, {
+        resolveHostname: publicResolver,
+        fetch: async (input, init) => {
+          const url = new URL(new Request(input, init).url);
+          if (url.hostname === "searxng.test") return searxng();
+          return new Response(
+            '<div class="result"><a class="result__a" href="https://example.test/chai">Chai</a></div>',
+          );
+        },
+      });
+      expect(provider.describe().id).toBe("searxng");
+      expect(await provider.search({ query: "chai nearby" }, ctx)).toEqual([
+        { url: "https://example.test/chai", title: "Chai", snippet: "" },
+      ]);
+    }
   });
 
   it("rejects search providers that would share the same credential", () => {

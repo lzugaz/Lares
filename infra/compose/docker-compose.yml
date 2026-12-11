@@ -356,7 +356,8 @@ x-app-environment: &app-environment # Runtime
   # Tools and integrations
   WEB_PROVIDER:
   WEB_SEARCH_API_KEY:
-  WEB_SEARCH_URL:
+  # The bundled searxng service; remove WEB_PROVIDER to use it, with DuckDuckGo behind it.
+  WEB_SEARCH_URL: ${WEB_SEARCH_URL:-http://searxng:8080/search}
   KEENABLE_API_KEY:
   PARALLEL_API_KEY:
   COMPOSIO_API_KEY:
@@ -455,6 +456,34 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
+
+  # Bot web search: SearXNG (AGPL-3.0) asking Google, Bing, DuckDuckGo, Brave, Wikipedia and
+  # OpenStreetMap on the bots' behalf. No account or key, no published port: only the api and
+  # worker reach it, and they fall back to DuckDuckGo directly if it is down. A random secret key
+  # is made at each start; the settings are infra/searxng/settings.yml.
+  searxng:
+    image: ${SEARXNG_IMAGE:-searxng/searxng:2026.12.11-810901eb5@sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e}
+    restart: unless-stopped
+    user: "977:977"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: ${SEARXNG_MEMORY_LIMIT:-512m}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - export SEARXNG_SECRET="$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"; exec /usr/local/searxng/entrypoint.sh
+    configs:
+      - source: searxng_settings
+        target: /etc/searxng/settings.yml
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:18}
@@ -815,6 +844,10 @@ services:
       - tailscale-state:/var/lib/tailscale
     depends_on:
       - web
+
+configs:
+  searxng_settings:
+    file: ../searxng/settings.yml
 
 volumes:
   ingress:

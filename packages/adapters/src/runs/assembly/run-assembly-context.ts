@@ -33,7 +33,11 @@ import { offlineUserComputerCalls } from "../tools/run-tools-user-computer.js";
 import { withLatestStepScreenshot, withRecentTurnImages } from "../turn/run-turn-images.js";
 import { missingTurnImagesInstruction } from "../turn/run-turn-images.prompt.js";
 import { checkpointAnswerHistory } from "./checkpoint-answer-history.js";
-import { formatCurrentTimeInstruction, unknownTimeZoneInstruction } from "./current-time.prompt.js";
+import {
+  formatCurrentTimeInstruction,
+  ownerLocationInstruction,
+  unknownTimeZoneInstruction,
+} from "./current-time.prompt.js";
 import { loadReplyContext } from "./reply-context.js";
 import type {
   PreparedRunComputer,
@@ -400,13 +404,14 @@ export async function buildTurnPrompt(
       );
   const replyContext = (await loadReplyContext(deps.prisma, thread.id, run.sourceMessageId))?.note;
   let userTimeZone: string | null | undefined;
+  let userLocation: string | null | undefined;
   try {
-    userTimeZone = (
-      await deps.prisma.user.findUnique({
-        where: { id: run.userId },
-        select: { timezone: true },
-      })
-    )?.timezone;
+    const owner = await deps.prisma.user.findUnique({
+      where: { id: run.userId },
+      select: { timezone: true, location: true },
+    });
+    userTimeZone = owner?.timezone;
+    userLocation = owner?.location;
   } catch {
     // Timezone is optional context; a lookup failure must not prevent a run.
   }
@@ -450,6 +455,7 @@ export async function buildTurnPrompt(
           !parts.records.computerOff,
         )
       : undefined;
+  const ownerInTheChat = ownerStartedRun && run.trigger !== "routine" && run.trigger !== "helper";
   const prompt = [
     replyContext,
     parts.meetingContext,
@@ -467,9 +473,8 @@ export async function buildTurnPrompt(
         userTimeZone,
         previousMessageAt(historyMessages, currentTurnMessage?.id),
       ),
-      ownerStartedRun && run.trigger !== "routine" && run.trigger !== "helper"
-        ? unknownTimeZoneInstruction(userTimeZone)
-        : undefined,
+      ownerInTheChat ? unknownTimeZoneInstruction(userTimeZone) : undefined,
+      ownerInTheChat ? ownerLocationInstruction(userLocation) : undefined,
     ]
       .filter(Boolean)
       .join(" ")}\n</current_time>`,

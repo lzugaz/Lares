@@ -17,11 +17,13 @@ type WebProviderSelection = {
 };
 
 /**
- * Pi 0.84 exposes no provider-neutral native-search API, so the default is keyless HTTP and core
- * runs with no hosted search vendor.
+ * Pi 0.84 exposes no provider-neutral native-search API, so core runs with no hosted search
+ * vendor: keyless HTTP, or the SearXNG instance a bundled stack points WEB_SEARCH_URL at, with
+ * keyless HTTP behind it.
  */
 export function resolveWebProviderKind(source: NodeJS.ProcessEnv = process.env): string {
   const raw = source.WEB_PROVIDER?.trim().toLowerCase();
+  if (!raw && source.WEB_SEARCH_URL?.trim()) return "searxng,keyless-http";
   if (!raw || raw === "keyless" || raw === "keyless-http") return "keyless-http";
   if (raw === "fake") return "fake";
   return raw;

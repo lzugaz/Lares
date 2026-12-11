@@ -14,6 +14,7 @@ import type { RunDocker } from "./docker-cli.js";
 import { STACK_ENV_TEMPLATE, STACK_WEB_URL_FILE } from "./local-stack.js";
 import { DownloadError } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
+import { SEARXNG_CONTAINER, SEARXNG_IMAGE, SEARXNG_SETTINGS } from "./native-search.js";
 import { KOKORO_CONTAINER, KOKORO_IMAGE } from "./native-speech.js";
 import type { NativeStackDeps } from "./native-stack.js";
 import {
@@ -25,7 +26,9 @@ import {
 import type { SpawnProcess } from "./native-stack-processes.js";
 import { restartDelay } from "./native-stack-processes.js";
 
-const TEMPLATE = `POSTGRES_USER=rakazo
+// Keeps the web search VM, which takes a port of its own, out of the tests that count ports.
+const TEMPLATE = `WEB_PROVIDER=keyless
+POSTGRES_USER=rakazo
 POSTGRES_PASSWORD=
 POSTGRES_DB=rakazo
 POSTGRES_APP_PASSWORD=
@@ -86,7 +89,11 @@ afterEach(async () => {
 const CLI = "/usr/local/bin/container";
 /** The voice server starts in the background after the stack is ready. */
 const isSpeechRun = (args: string[]) =>
-  args.includes(KOKORO_IMAGE) || args.includes(KOKORO_CONTAINER) || isDecisionRun(args);
+  args.includes(KOKORO_IMAGE) ||
+  args.includes(KOKORO_CONTAINER) ||
+  args.includes(SEARXNG_IMAGE) ||
+  args.includes(SEARXNG_CONTAINER) ||
+  isDecisionRun(args);
 const isDecisionRun = (args: string[]) =>
   args.includes(LAYA_CONTAINER) || args.some((arg) => arg.includes("/lares/laya:"));
 const GIB = 1024 ** 3;
@@ -454,6 +461,46 @@ describe("NativeStackController", () => {
     await controller.stop();
   });
 
+  it("runs SearXNG in a 512 MB VM on loopback and points the API at it", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await writeFile(path.join(stackDir, ".env"), TEMPLATE.replace("WEB_PROVIDER=keyless\n", ""));
+    const { deps, runs, byName } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() => expect(byName(SEARXNG_CONTAINER)).toHaveLength(1));
+    expect(byName("apps/api/dist/index.js")[0]?.env.WEB_SEARCH_URL).toBe(
+      "http://127.0.0.1:40003/search",
+    );
+    const create = runs.find(
+      (call) => call.args[0] === "create" && call.args.includes(SEARXNG_IMAGE),
+    );
+    expect(create?.args).toContain("127.0.0.1:40003:8080");
+    expect(create?.args[create.args.indexOf("--memory") + 1]).toBe("512m");
+    expect(create?.args).toContain(`LARES_SEARXNG_SETTINGS=${SEARXNG_SETTINGS}`);
+    await controller.stop();
+  });
+
+  it("keeps SearXNG settings identical to the Compose file's", async () => {
+    const file = await readFile(
+      path.join(import.meta.dirname, "../../../../../infra/searxng/settings.yml"),
+      "utf8",
+    );
+    expect(SEARXNG_SETTINGS).toBe(file);
+  });
+
+  it("leaves web search to the provider `.env` names", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await writeFile(path.join(stackDir, ".env"), "WEB_SEARCH_URL=http://127.0.0.1:9100/search\n");
+    const { deps, runs, byName } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    expect(byName("apps/api/dist/index.js")[0]?.env.WEB_SEARCH_URL).toBe(
+      "http://127.0.0.1:9100/search",
+    );
+    expect(runs.some((call) => call.args.includes(SEARXNG_IMAGE))).toBe(false);
+    await controller.stop();
+  });
+
   it("runs the decision engine in its own VM on a Mac with memory to spare", async () => {
     const { deps, runs, byName } = harness({
       totalMemory: () => 16 * GIB,
@@ -516,7 +563,7 @@ describe("NativeStackController", () => {
     await mkdir(stackDir, { recursive: true });
     await writeFile(
       path.join(stackDir, ".env"),
-      "LARES_LOCAL_SPEECH_URL=http://127.0.0.1:9000/v1\n",
+      "WEB_PROVIDER=keyless\nLARES_LOCAL_SPEECH_URL=http://127.0.0.1:9000/v1\n",
     );
     const { deps, runs, byName } = harness();
     const controller = new NativeStackController(deps);

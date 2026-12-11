@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { formatCurrentTimeInstruction, unknownTimeZoneInstruction } from "./current-time.prompt.js";
+import {
+  formatCurrentTimeInstruction,
+  ownerLocationInstruction,
+  unknownTimeZoneInstruction,
+} from "./current-time.prompt.js";
 
 describe("formatCurrentTimeInstruction", () => {
   it("anchors the present moment in UTC with the weekday and no sub-second noise", () => {
@@ -84,5 +88,15 @@ describe("unknownTimeZoneInstruction", () => {
     expect(unknownTimeZoneInstruction("Not/AZone")).toContain("UTC");
     expect(unknownTimeZoneInstruction("Europe/Berlin")).toBeUndefined();
     expect(unknownTimeZoneInstruction(undefined)).toBeUndefined();
+  });
+});
+
+describe("ownerLocationInstruction", () => {
+  it("names the saved area, and asks for one when the owner has none", () => {
+    expect(ownerLocationInstruction("Austin, TX")).toContain(
+      "The user's city or area: Austin, TX.",
+    );
+    expect(ownerLocationInstruction(null)).toContain("ask for their city or area");
+    expect(ownerLocationInstruction(undefined)).toBeUndefined();
   });
 });

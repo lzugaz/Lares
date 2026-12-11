@@ -76,6 +76,9 @@ model User {
   notificationSounds           Boolean                       @default(false)
   /// IANA timezone such as "Pacific/Auckland". Null until set; bots then get UTC only.
   timezone                    String?
+  /// The city or area the owner gave, such as "Austin, TX". Null until set; sent only to the
+  /// model, in the owner's own turns, so "nearby" questions have an answer.
+  location                    String?
   /// The app language last chosen, such as "es" or "pt-BR". Null until an app reports it;
   /// emails then follow the language of the browser that asked for them.
   locale                      String?

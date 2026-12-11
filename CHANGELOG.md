@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Bots can text or call you when they need you.** Connect your own Twilio account and verify your phone number in **Settings → Voice**, then choose **Call or text me when a bot needs me**. Approvals and questions reach your phone, and bots get a `contact_owner` tool that can only reach your verified number, at most six times an hour.
 
+- **Bots can search the web reliably and know roughly where you are.** Docker and the Mac app now run a private SearXNG search service (DuckDuckGo stays as the backup), and **Settings → General** has an optional **Your city or area** so bots can answer "nearby" questions or ask where you are.
+
 ### Security
 
 - **Desktop:** The app no longer opens a hosted service. On **This computer** there is no sign-in: the app signs its one owner in with a key derived from a secret in its own data folder, only from this computer, and the server closes sign-ups and turns off passkeys and plans there. A setup saved for the hosted Lares service is ignored and setup opens instead. A server reached with **Connect to a server instead** keeps its normal sign-in.

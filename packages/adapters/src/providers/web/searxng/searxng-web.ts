@@ -1,3 +1,4 @@
+import { WebProviderBusyError } from "@lares/adapter-kit";
 import { z } from "zod";
 import type { JsonWebSearch } from "../../../web/json-web-search.js";
 import { searchResultSource } from "../../../web/json-web-search.js";
@@ -20,7 +21,19 @@ export const searxngSearch: JsonWebSearch = async (query, _maxResults, request) 
   }
   endpoint.searchParams.set("q", query);
   endpoint.searchParams.set("format", "json");
-  const result = responseSchema.safeParse(await request(endpoint));
+  // The bundled instance can be down, still starting, or have every upstream engine blocked.
+  // None of that is the caller's fault, so the next configured provider gets the query.
+  let body: unknown;
+  try {
+    body = await request(endpoint);
+  } catch (error) {
+    if (error instanceof WebProviderBusyError) throw error;
+    throw new WebProviderBusyError("SearXNG is unavailable.", { cause: error });
+  }
+  const result = responseSchema.safeParse(body);
   if (!result.success) throw new Error("Invalid SearXNG search response");
+  if (!result.data.results.length) {
+    throw new WebProviderBusyError("SearXNG returned no results.", { retryAfterMs: 5_000 });
+  }
   return result.data.results.map((hit) => ({ ...hit, snippet: hit.content }));
 };
