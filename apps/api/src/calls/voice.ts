@@ -6,6 +6,7 @@ import {
   isModelConnectionVoiceSecret,
   isSpeechModelId,
   isVoiceProviderId,
+  KOKORO_VOICE_PROVIDER_ID,
   MAX_SPEAK_CHARS,
   MAX_TRANSCRIBE_BYTES,
   modelConnectionVoiceSecret,
@@ -50,6 +51,7 @@ import type { Context, Hono } from "hono";
 import type { isTrustedOrigin } from "../auth/trusted-origins.js";
 import { readBoundedBody } from "../http/http-body.js";
 import { crossSiteCookieRequest } from "../http/rpc-route.js";
+import { builtinVoice } from "../voice/builtin-voice.js";
 import { hasCredentialVoiceConsent } from "../voice/credential-consent.js";
 import type { DeploymentVoice } from "../voice/deployment-config.js";
 import { hasDeploymentVoiceConsent } from "../voice/deployment-consent.js";
@@ -273,7 +275,9 @@ export async function effectiveVoiceStatus(deps: VoiceDeps, actor: Actor, scope?
   const cred = await findDefaultVoiceCredential(deps.prisma, actor, scope);
   if (cred) return toVoiceStatus(cred);
   const included = await includedVoice(deps, actor, scope);
-  if (!included || (!included.synthesize && !included.transcribe)) return toVoiceStatus(null);
+  if (!included || (!included.synthesize && !included.transcribe)) {
+    return toVoiceStatus(builtinVoice()?.cred ?? null);
+  }
   const status = toVoiceStatus({
     provider: included.deployment.provider,
     voiceId: included.deployment.voiceId,
@@ -355,11 +359,12 @@ export async function loadVoiceCredential(
     ? await findVoiceCredential(deps.prisma, actor, provider, scope)
     : await findDefaultVoiceCredential(deps.prisma, actor, scope);
   if (!cred) {
-    // Named connections never fall back to operator funding.
-    if (provider) return null;
+    // Kokoro runs here and costs nothing, so naming it needs no connection either.
+    if (provider)
+      return provider === KOKORO_VOICE_PROVIDER_ID ? (builtinVoice(operation) ?? null) : null;
     const included = await includedVoice(deps, actor, scope);
     const deployment = included?.[operation] ? included.deployment : undefined;
-    if (!deployment) return null;
+    if (!deployment) return builtinVoice(operation) ?? null;
     const apiKey = voiceCredentialPlaintext({
       provider: deployment.provider,
       ...deployment.connection,

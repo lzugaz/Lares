@@ -11,6 +11,8 @@ import { isVoiceProviderFailure } from "../voice/http-errors.js";
 import type { VoiceDeps } from "./voice.js";
 import {
   disconnectVoiceCredential,
+  effectiveVoiceStatus,
+  loadDefaultVoiceCredential,
   MAX_SPEAK_REQUEST_BYTES,
   MAX_TRANSCRIBE_REQUEST_BYTES,
   mountVoiceHttpRoutes,
@@ -1212,5 +1214,46 @@ describe("resolveVoiceTarget", () => {
       }),
     ).rejects.toBeInstanceOf(db.IsolationError);
     expect(findFirst).not.toHaveBeenCalled();
+  });
+});
+
+describe("the built-in Kokoro voice", () => {
+  const deps = { prisma: {}, secrets: {} } as unknown as VoiceDeps;
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("is the voice when nothing is connected and the install runs a Kokoro server", async () => {
+    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
+      ready: true,
+      provider: "kokoro",
+      voiceId: "af_heart",
+    });
+    const loaded = await loadDefaultVoiceCredential(deps, actor);
+    expect(loaded?.cred).toMatchObject({ provider: "kokoro", voiceId: "af_heart" });
+    // Kokoro only speaks, so recognition still has no default.
+    await expect(
+      loadDefaultVoiceCredential(deps, actor, undefined, undefined, "transcribe"),
+    ).resolves.toBeNull();
+  });
+
+  it("is off without a server, and never replaces a connection the member made", async () => {
+    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "");
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
+      ready: false,
+      provider: null,
+    });
+    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue({
+      provider: "elevenlabs",
+      voiceId: "v1",
+    } as never);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
+      provider: "elevenlabs",
+    });
   });
 });

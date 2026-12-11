@@ -59,6 +59,7 @@ describe("the images compose file", () => {
       "api",
       "computer",
       "data-init",
+      "kokoro",
       "migrate",
       "postgres",
       "supervisor",
@@ -173,6 +174,16 @@ describe("the images compose file", () => {
     }
     // Migrations only reach the database, never the internet.
     expect(compose.services.migrate?.networks).toEqual(["data"]);
+  });
+
+  it("runs Kokoro on a pinned image, on a network with no route out and no published port", () => {
+    const kokoro = compose.services.kokoro;
+    expect(kokoro?.image).toMatch(/kokoro-fastapi-cpu:v[\d.]+@sha256:[0-9a-f]{64}/);
+    expect(kokoro?.networks).toEqual(["speech"]);
+    expect(kokoro?.ports).toBeUndefined();
+    expect(compose.services.api?.environment?.RAKAZO_LOCAL_SPEECH_URL).toContain(
+      "http://kokoro:8880/v1",
+    );
   });
 
   it("never builds from a checkout", () => {

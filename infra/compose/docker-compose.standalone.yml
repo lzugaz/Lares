@@ -3,6 +3,27 @@
 # Starts with no .env: the first start generates the secrets (docs/self-host.md#from-a-docker-panel).
 name: rakazo
 services:
+  kokoro:
+    image: ${KOKORO_IMAGE:-ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: ${KOKORO_MEMORY_LIMIT:-2g}
+    networks:
+      - speech
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8880/health', timeout=4)
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5}
     restart: unless-stopped
@@ -305,6 +326,7 @@ services:
       RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
       RAKAZO_LOCAL_MODELS_API_KEY:
       RAKAZO_LOOPBACK_HOST: host.docker.internal
+      RAKAZO_LOCAL_SPEECH_URL: ${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
       RAKAZO_LOCAL_VISION_MODELS:
       RAKAZO_LOCAL_REASONING_MODELS:
       RAKAZO_LOCAL_CONTEXT_WINDOW:
@@ -622,6 +644,7 @@ services:
     networks:
       - app
       - data
+      - speech
     depends_on:
       postgres:
         condition: service_healthy
@@ -796,6 +819,7 @@ services:
       RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
       RAKAZO_LOCAL_MODELS_API_KEY:
       RAKAZO_LOOPBACK_HOST: host.docker.internal
+      RAKAZO_LOCAL_SPEECH_URL: ${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
       RAKAZO_LOCAL_VISION_MODELS:
       RAKAZO_LOCAL_REASONING_MODELS:
       RAKAZO_LOCAL_CONTEXT_WINDOW:
@@ -1056,6 +1080,7 @@ services:
     networks:
       - app
       - data
+      - speech
     depends_on:
       postgres:
         condition: service_healthy
@@ -1252,4 +1277,6 @@ volumes:
 networks:
   app:
   data:
+    internal: true
+  speech:
     internal: true

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CartesiaVoiceProvider } from "../providers/voice/cartesia/cartesia-voice.js";
 import { ElevenLabsVoiceProvider } from "../providers/voice/elevenlabs/elevenlabs-voice.js";
 import { FishAudioVoiceProvider } from "../providers/voice/fish-audio/fish-audio-voice.js";
+import { KokoroVoiceProvider } from "../providers/voice/kokoro/kokoro-voice.js";
 import type { SayRunner } from "../providers/voice/macos/macos-voice.js";
 import { MacOsVoiceProvider } from "../providers/voice/macos/macos-voice.js";
 import { OpenAIVoiceProvider } from "../providers/voice/openai/openai-voice.js";
@@ -212,6 +213,21 @@ const fixtures: Record<VoiceProviderId, VoiceConformanceFixture> = {
       "POST https://openrouter.ai/api/v1/audio/transcriptions": {
         answer: transcript,
         form: ["model", "file"],
+      },
+    },
+  },
+  kokoro: {
+    provider: (fetch) => new KokoroVoiceProvider({ baseUrl: SPEECH_SERVER, fetch }),
+    apiKey: "kokoro",
+    routes: {
+      [`GET ${SPEECH_SERVER}/models`]: () => Response.json({ data: [] }),
+      [`GET ${SPEECH_SERVER}/audio/voices`]: {
+        answer: () => Response.json({ voices: ["af_heart"] }),
+        query: ["model"],
+      },
+      [`POST ${SPEECH_SERVER}/audio/speech`]: {
+        answer: audio,
+        json: ["model", "voice", "input"],
       },
     },
   },

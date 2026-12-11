@@ -48,6 +48,8 @@ import {
   RuntimeTooOldError,
   resolveContainerRuntime,
 } from "./mac-runtime.js";
+import { choosePort, postgresAnswers } from "./native-ports.js";
+import { KOKORO_CONTAINER, KOKORO_CONTAINER_PORT, prepareSpeechVm } from "./native-speech.js";
 import type { ServiceSpec, SpawnProcess } from "./native-stack-processes.js";
 import { defaultSleep, Service, spawnProcess } from "./native-stack-processes.js";
 import type { ModelEngine } from "./ollama-engine.js";
@@ -75,36 +77,14 @@ const HEALTH_POLL_INTERVAL_MS = 1_000;
 const POSTGRES_READY_TIMEOUT_MS = 120_000;
 /** The VM logs ready before its published port reliably carries connections, so the host asks too. */
 const DATABASE_ANSWER_ATTEMPTS = 30;
-const DATABASE_ANSWER_TIMEOUT_MS = 1_000;
-/** Postgres's SSLRequest: a length of 8 and the code 80877103, answered with one byte, S or N. */
-const SSL_REQUEST = Buffer.from([0, 0, 0, 8, 4, 210, 22, 47]);
 const MIGRATE_TIMEOUT_MS = 10 * 60_000;
 const CLI_TIMEOUT_MS = 60_000;
 const IMAGE_PULL_TIMEOUT_MS = 60 * 60_000;
 const STOP_GRACE_MS = 10_000;
 
-/** Resolves once Postgres itself answers on the loopback port; a forwarder that only accepts is not enough. */
-export function postgresAnswers(port: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const socket = connect({ host: "127.0.0.1", port, signal });
-    const fail = (error: Error) => {
-      socket.destroy();
-      reject(error);
-    };
-    socket.setTimeout(DATABASE_ANSWER_TIMEOUT_MS, () => fail(new Error("Postgres did not answer")));
-    socket.once("connect", () => socket.write(SSL_REQUEST));
-    socket.once("data", (reply) => {
-      socket.destroy();
-      if (reply[0] === 0x4e || reply[0] === 0x53) resolve();
-      else reject(new Error("Postgres sent an unexpected reply"));
-    });
-    socket.once("error", fail);
-    socket.once("close", () => reject(new Error("Postgres closed the connection")));
-  });
-}
-
 interface NativePorts {
   postgres?: number;
+  kokoro?: number;
   api?: number;
   /** Which runtime holds the database's volume: our own copy, or one the person runs. */
   database?: "ours" | "theirs";
@@ -182,29 +162,6 @@ const WEB_ENV = [
   "LOG_FORMAT",
 ];
 
-/**
- * A saved port is kept while it is free, so the web origin (and its sign-in) survives relaunches.
- * `taken` holds ports already chosen for this start that nothing has bound yet.
- */
-export async function choosePort(
-  saved: number | undefined,
-  portFree: (port: number) => Promise<boolean>,
-  allocate: () => Promise<number>,
-  taken: number[] = [],
-): Promise<number> {
-  if (
-    saved !== undefined &&
-    saved >= 1024 &&
-    saved <= 65535 &&
-    !taken.includes(saved) &&
-    (await portFree(saved))
-  )
-    return saved;
-  let port = await allocate();
-  while (taken.includes(port)) port = await allocate();
-  return port;
-}
-
 class StartFailure extends Error {
   constructor(
     readonly userMessage: string,
@@ -220,6 +177,8 @@ const servicesFailed = () => t("Lares services did not start. Check the output b
 
 export class NativeStackController extends StackLifecycle {
   private background: AbortController | null = null;
+  /** The voice server's image fetch and start, which run after the stack is ready. */
+  private speech: AbortController | null = null;
   private services: Service[] = [];
   private reclaimed = false;
   private quitStop: Promise<void> | "done" | null = null;
@@ -510,6 +469,10 @@ export class NativeStackController extends StackLifecycle {
     if (migrated.code !== 0) throw new StartFailure(servicesFailed());
 
     ports.api = await choosePort(ports.api, portFree, allocate, [databasePort]);
+    // Unless `.env` points voice at a server of its own, the stack runs Kokoro for it.
+    const managesSpeech = !stackEnv.get("RAKAZO_LOCAL_SPEECH_URL");
+    if (managesSpeech)
+      ports.kokoro = await choosePort(ports.kokoro, portFree, allocate, [databasePort, ports.api]);
     await writePrivateFile(this.dir(NATIVE_PORTS_FILE), JSON.stringify(ports));
     const webPort = Number(new URL(this.currentWebUrl).port);
     const chosenWeb = await choosePort(webPort, portFree, allocate, [databasePort, ports.api]);
@@ -525,6 +488,7 @@ export class NativeStackController extends StackLifecycle {
       RAKAZO_DESKTOP_STACK_TOKEN: stackToken,
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
+      ...(managesSpeech ? { RAKAZO_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
     });
     const entry = (name: keyof ServerManifest["entrypoints"]) =>
       path.join(server.dir, server.manifest.entrypoints[name]);
@@ -601,6 +565,8 @@ export class NativeStackController extends StackLifecycle {
         }
         this.startPrefetch();
         this.pullComputerImage(runtime.cli, computerImage);
+        if (managesSpeech && ports.kokoro !== undefined)
+          this.startSpeech(runtime.cli, ports.kokoro);
         return;
       }
       if (Date.now() >= deadline) break;
@@ -696,11 +662,17 @@ export class NativeStackController extends StackLifecycle {
     return port;
   }
 
-  private async inspectDatabase(
+  private inspectDatabase(cli: string, signal: AbortSignal) {
+    return this.inspectPublished(cli, DATABASE_CONTAINER, 5432, signal);
+  }
+
+  private async inspectPublished(
     cli: string,
+    container: string,
+    containerPort: number,
     signal: AbortSignal,
   ): Promise<{ running: boolean; port: number | undefined } | null> {
-    const result = await this.deps.run(cli, ["inspect", DATABASE_CONTAINER], {
+    const result = await this.deps.run(cli, ["inspect", container], {
       cwd: this.deps.stackDir,
       env: this.baseEnv(),
       timeoutMs: CLI_TIMEOUT_MS,
@@ -717,9 +689,44 @@ export class NativeStackController extends StackLifecycle {
     if (!record) return null;
     return {
       running: record.status?.state === "running",
-      port: record.configuration?.publishedPorts?.find((entry) => entry.containerPort === 5432)
-        ?.hostPort,
+      port: record.configuration?.publishedPorts?.find(
+        (entry) => entry.containerPort === containerPort,
+      )?.hostPort,
     };
+  }
+
+  /** Starts the voice server once the stack is ready, so a first launch never waits on its image. */
+  private startSpeech(cli: string, port: number) {
+    const controller = new AbortController();
+    this.speech = controller;
+    const { signal } = controller;
+    const options = { cwd: this.deps.stackDir, env: this.baseEnv(), signal };
+    const output = (line: string) => this.push({ type: "output", line });
+    prepareSpeechVm({
+      port,
+      signal,
+      output,
+      probe: (args, timeoutMs, onLine) =>
+        this.deps.run(cli, args, { ...options, timeoutMs, onLine }),
+      inspect: () => this.inspectPublished(cli, KOKORO_CONTAINER, KOKORO_CONTAINER_PORT, signal),
+      command: (args) => this.runtimeCommand(cli, args, signal),
+    })
+      .then(() =>
+        this.service({
+          name: "kokoro",
+          command: cli,
+          args: ["start", "--attach", KOKORO_CONTAINER],
+          cwd: this.deps.stackDir,
+          env: this.baseEnv(),
+          stopSignal: "SIGINT",
+        }).start(),
+      )
+      .catch((error: unknown) => {
+        if (!signal.aborted)
+          output(
+            `The Kokoro voice could not be started: ${error instanceof Error ? error.message : String(error)}`,
+          );
+      });
   }
 
   /** Fetches only the image's Apple silicon variant; one already present is not fetched again. */
@@ -838,6 +845,8 @@ export class NativeStackController extends StackLifecycle {
   private async stopServices() {
     this.background?.abort();
     this.background = null;
+    this.speech?.abort();
+    this.speech = null;
     const services = this.services;
     this.services = [];
     const database = services.filter((service) => service.spec.name === "postgres");
@@ -898,7 +907,7 @@ export class NativeStackController extends StackLifecycle {
   }
 
   private async rotateLogs() {
-    for (const name of ["postgres", "api", "worker", "web"]) {
+    for (const name of ["postgres", "kokoro", "api", "worker", "web"]) {
       await rename(this.dir("logs", `${name}.log`), this.dir("logs", `${name}.previous.log`)).catch(
         () => undefined,
       );

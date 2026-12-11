@@ -12,6 +12,8 @@ export const VoiceCatalogEntrySchema = z.object({
   /** The connection accepts vocabulary hints for transcription. */
   transcriptionVocabulary: z.boolean().optional(),
   keyless: z.boolean().optional(),
+  /** Runs on this server and speaks until another voice is connected. */
+  builtin: z.boolean().optional(),
   /** The person supplies the speech server address. */
   serverEndpoint: z.boolean().optional(),
   /** The connection takes an optional speech model id that overrides the provider default. */

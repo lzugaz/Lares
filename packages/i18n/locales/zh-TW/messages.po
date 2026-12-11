@@ -3852,6 +3852,7 @@ msgstr "連線 {app}"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Connect {name}"
 msgstr "連結 {name}"
 

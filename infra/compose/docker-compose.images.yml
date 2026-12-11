@@ -143,6 +143,8 @@ x-app-environment: &app-environment # Runtime
   RAKAZO_LOCAL_MODELS_API_KEY:
   # Where a localhost model or speech URL goes: the computer running Docker.
   RAKAZO_LOOPBACK_HOST: host.docker.internal
+  # Kokoro, the voice every member has until they connect another (the kokoro service below).
+  RAKAZO_LOCAL_SPEECH_URL: ${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
   RAKAZO_LOCAL_VISION_MODELS:
   RAKAZO_LOCAL_REASONING_MODELS:
   RAKAZO_LOCAL_CONTEXT_WINDOW:
@@ -405,6 +407,31 @@ x-app-environment: &app-environment # Runtime
   RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
 
 services:
+  # Bot voice: Kokoro-82M (Apache 2.0) on the CPU, through the open source Kokoro-FastAPI server.
+  # No account or key, no published port: only the api and worker reach it. The model is part of the
+  # image, so nothing else is fetched while it runs. Another voice provider replaces it per member.
+  kokoro:
+    image: ${KOKORO_IMAGE:-ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: ${KOKORO_MEMORY_LIMIT:-2g}
+    networks:
+      - speech
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8880/health', timeout=4)
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
   postgres:
     # Optional Hub override; unset keeps the digest-pinned official image.
     image: ${POSTGRES_IMAGE:-postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5}
@@ -639,6 +666,7 @@ services:
     networks:
       - app
       - data
+      - speech
     depends_on:
       postgres:
         condition: service_healthy
@@ -694,6 +722,7 @@ services:
     networks:
       - app
       - data
+      - speech
     depends_on:
       postgres:
         condition: service_healthy
@@ -852,4 +881,7 @@ networks:
   control:
   app:
   data:
+    internal: true
+  # Kokoro and the services that call it; no route out.
+  speech:
     internal: true

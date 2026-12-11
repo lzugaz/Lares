@@ -28,7 +28,8 @@ export function aiRecipient(input: {
   use: AiDataUse;
   baseUrl?: string;
 }): Omit<AiRecipient, "allowed"> | null {
-  if (input.provider === "scripted") return null;
+  // Kokoro runs on this server, so nothing leaves it.
+  if (input.provider === "scripted" || input.provider === "kokoro") return null;
   const endpoint = input.baseUrl ?? (input.provider === "local" ? localBaseUrl() : undefined);
   const origin = endpoint ? new URL(endpoint).origin : undefined;
   const name = recipientName(input.provider, input.use);

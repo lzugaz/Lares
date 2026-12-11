@@ -56,6 +56,7 @@ import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { isComposingKey } from "../shell/shell-shortcuts";
 import { VoiceModelConnectionActions } from "./voice-model-connection-actions";
+import { voiceProviderOptions } from "./voice-provider-options";
 
 function blurOnEnter(event: React.KeyboardEvent<HTMLInputElement>) {
   if (event.key !== "Enter" || isComposingKey(event.nativeEvent)) return;
@@ -601,12 +602,10 @@ export function VoiceSettingsOverlay({
                     className="w-56 max-w-full"
                     value={provider}
                     disabled={busy || signingIn}
-                    options={catalog.map((entry) => ({
-                      value: entry.id,
-                      label: credentials.some((cred) => cred.provider === entry.id)
-                        ? `${entry.name} (${t`Connected`})`
-                        : entry.name,
-                    }))}
+                    options={voiceProviderOptions(catalog, credentials, {
+                      connected: (name) => `${name} (${t`Connected`})`,
+                      connect: (name) => t`Connect ${name}`,
+                    })}
                     onValueChange={(next) => void chooseProvider(next)}
                   />
                   {selected && managesConnection && credential ? (

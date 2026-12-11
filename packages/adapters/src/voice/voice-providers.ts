@@ -1,6 +1,7 @@
 import { cartesiaVoice } from "../providers/voice/cartesia/cartesia-voice.js";
 import { elevenlabsVoice } from "../providers/voice/elevenlabs/elevenlabs-voice.js";
 import { fishAudioVoice } from "../providers/voice/fish-audio/fish-audio-voice.js";
+import { kokoroVoice } from "../providers/voice/kokoro/kokoro-voice.js";
 import { macOsVoice } from "../providers/voice/macos/macos-voice.js";
 import { openaiVoice } from "../providers/voice/openai/openai-voice.js";
 import { openAiCompatibleVoice } from "../providers/voice/openai-compatible/openai-compatible-voice.js";
@@ -14,6 +15,7 @@ import type { VoiceProviderDefinition } from "./voice-provider-descriptor.js";
  * fixtures all read from here. Settings lists them in this order.
  */
 export const voiceProviders = {
+  kokoro: kokoroVoice,
   macos: macOsVoice,
   elevenlabs: elevenlabsVoice,
   openai: openaiVoice,

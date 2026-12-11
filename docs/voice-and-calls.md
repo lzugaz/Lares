@@ -4,8 +4,14 @@ Talk to your bots instead of typing, have them read replies aloud, or call them.
 
 ## Set up a voice provider
 
-Your server may supply a default voice connection. To use your own, open **Settings → Voice**,
-pick a **Provider** and add its **API key**:
+Lares speaks with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) by default: an open
+(Apache 2.0), 82-million-parameter voice that runs on your own computer, with no account or key.
+The Docker stack and the Mac app each run a Kokoro server for you, reachable only from this
+computer. Kokoro speaks only; to talk to a bot by voice it still needs a transcription provider.
+Nothing else is used unless you connect it.
+
+To use another voice, open **Settings → Voice**, pick a **Connect …** provider and add its
+**API key**. To go back, disconnect it, or choose **Kokoro**:
 
 - **ElevenLabs**, **OpenAI**, **Fish Audio** and **xAI** can speak and transcribe. If xAI is
   connected in **Models**, with a SuperGrok or X Premium sign-in or a key, leave the **API key**
@@ -19,6 +25,8 @@ pick a **Provider** and add its **API key**:
 - **Self-hosted** uses your own OpenAI-compatible speech server, such as Kokoro or Whisper. Enter its
   **Server URL**. If another server transcribes, enter it as **Transcription server URL**, with its own
   **Transcription API key** if it needs one.
+- **Kokoro** is the built-in voice. **Turn on** lets you choose among its voices, such as Heart
+  (the default), Bella or Michael.
 - **macOS** uses the voices installed on the Mac running your server, with no key. It appears only
   when the server runs on a Mac.
 

@@ -12,14 +12,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunDocker } from "./docker-cli.js";
 import { STACK_ENV_TEMPLATE, STACK_WEB_URL_FILE } from "./local-stack.js";
 import { DownloadError } from "./mac-runtime.js";
+import { choosePort, postgresAnswers } from "./native-ports.js";
+import { KOKORO_CONTAINER, KOKORO_IMAGE } from "./native-speech.js";
 import type { NativeStackDeps } from "./native-stack.js";
 import {
-  choosePort,
   DATABASE_CONTAINER,
   NATIVE_PORTS_FILE,
   NativeStackController,
   POSTGRES_IMAGE,
-  postgresAnswers,
 } from "./native-stack.js";
 import type { SpawnProcess } from "./native-stack-processes.js";
 import { restartDelay } from "./native-stack-processes.js";
@@ -83,6 +83,9 @@ afterEach(async () => {
 });
 
 const CLI = "/usr/local/bin/container";
+/** The voice server starts in the background after the stack is ready. */
+const isSpeechRun = (args: string[]) =>
+  args.includes(KOKORO_IMAGE) || args.includes(KOKORO_CONTAINER);
 
 /** What the computer runtime holds between launches: the database VM and its image. */
 function fakeRuntime() {
@@ -90,6 +93,8 @@ function fakeRuntime() {
     image: false,
     database: null as { running: boolean; port: number; fresh: boolean } | null,
     listening: false,
+    /** The host port the voice VM is published on, once created. */
+    speech: null as number | null,
   };
 }
 
@@ -155,6 +160,26 @@ function harness(
         ]),
       );
     }
+    if (command === `inspect ${KOKORO_CONTAINER}`) {
+      return runtime.speech
+        ? ok(
+            JSON.stringify([
+              {
+                configuration: {
+                  publishedPorts: [{ containerPort: 8880, hostPort: runtime.speech }],
+                },
+                status: { state: "stopped" },
+              },
+            ]),
+          )
+        : { code: 1, stdout: "", stderr: `Error: container not found: ${KOKORO_CONTAINER}` };
+    }
+    if (args[0] === "create" && args.includes(KOKORO_CONTAINER)) {
+      const publish = args[args.indexOf("--publish") + 1] ?? "";
+      runtime.speech = Number(publish.split(":")[1]);
+      return ok();
+    }
+    if (command === `image inspect ${KOKORO_IMAGE}`) return { code: 1, stdout: "", stderr: "no" };
     if (command === `image inspect ${POSTGRES_IMAGE}`)
       return runtime.image ? ok() : { code: 1, stdout: "", stderr: "not found" };
     if (args[0] === "image" && args[1] === "pull" && args.at(-1) === POSTGRES_IMAGE)
@@ -206,7 +231,9 @@ function harness(
   const byName = (entry: string) =>
     children.filter((child) => child.args.some((arg) => arg.endsWith(entry)));
   const commands = () =>
-    runs.filter((call) => call.binary === CLI).map((call) => call.args.slice(0, 2).join(" "));
+    runs
+      .filter((call) => call.binary === CLI && !isSpeechRun(call.args))
+      .map((call) => call.args.slice(0, 2).join(" "));
   return { deps, children, runs, byName, commands, runtime };
 }
 
@@ -384,7 +411,7 @@ describe("NativeStackController", () => {
       API_PROXY_TARGET: "http://127.0.0.1:40001",
     });
     expect(web?.env.BETTER_AUTH_SECRET).toBeUndefined();
-    expect(runs.at(-1)?.args).toEqual([
+    expect(runs.filter((call) => !isSpeechRun(call.args)).at(-1)?.args).toEqual([
       "image",
       "pull",
       "--progress",
@@ -401,6 +428,37 @@ describe("NativeStackController", () => {
     expect(byName(DATABASE_CONTAINER)[0]?.signals).toEqual(["SIGINT"]);
   });
 
+  it("runs the Kokoro voice on loopback after ready, and points the API at it", async () => {
+    const { deps, runs, byName, runtime } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() => expect(byName(KOKORO_CONTAINER)).toHaveLength(1));
+    expect(byName("apps/api/dist/index.js")[0]?.env.RAKAZO_LOCAL_SPEECH_URL).toBe(
+      "http://127.0.0.1:40002/v1",
+    );
+    expect(runtime.speech).toBe(40002);
+    const create = runs.find((call) => call.args[0] === "create" && isSpeechRun(call.args));
+    expect(create?.args).toContain("127.0.0.1:40002:8880");
+    expect(create?.args.at(-1)).toBe(KOKORO_IMAGE);
+    await controller.stop();
+  });
+
+  it("leaves voice to the server in `.env` when it names one", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await writeFile(
+      path.join(stackDir, ".env"),
+      "RAKAZO_LOCAL_SPEECH_URL=http://127.0.0.1:9000/v1\n",
+    );
+    const { deps, runs, byName } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    expect(byName("apps/api/dist/index.js")[0]?.env.RAKAZO_LOCAL_SPEECH_URL).toBe(
+      "http://127.0.0.1:9000/v1",
+    );
+    expect(runs.some((call) => isSpeechRun(call.args))).toBe(false);
+    await controller.stop();
+  });
+
   it("keeps its database and ports across restarts while they stay free", async () => {
     const first = harness();
     const controller = new NativeStackController(first.deps);
@@ -408,7 +466,7 @@ describe("NativeStackController", () => {
     await controller.stop();
     expect(first.runtime.database?.running).toBe(false);
     const ports = JSON.parse(await readFile(path.join(stackDir, NATIVE_PORTS_FILE), "utf8"));
-    expect(ports).toEqual({ postgres: 40000, api: 40001, database: "theirs" });
+    expect(ports).toEqual({ postgres: 40000, api: 40001, kokoro: 40002, database: "theirs" });
 
     const second = harness({ portFree: async (port) => port !== 5173 }, first.runtime);
     const again = new NativeStackController(second.deps);
@@ -417,7 +475,7 @@ describe("NativeStackController", () => {
       ports,
     );
     // The web port was taken, so the web URL moved, past the database and API ports, and was saved.
-    expect(again.webUrl()).toBe("http://127.0.0.1:40002");
+    expect(again.webUrl()).toBe("http://127.0.0.1:40003");
     expect(await readFile(path.join(stackDir, STACK_WEB_URL_FILE), "utf8")).toBe(again.webUrl());
     expect(second.commands()).not.toContain("create --name");
     expect(
@@ -693,7 +751,7 @@ describe("NativeStackController", () => {
     const controller = new NativeStackController(deps);
     await controller.start();
     expect(byName("apps/api/dist/index.js")[0]?.env.API_PORT).toBe("40001");
-    expect(controller.webUrl()).toBe("http://127.0.0.1:40002");
+    expect(controller.webUrl()).toBe("http://127.0.0.1:40003");
     expect(await readFile(path.join(stackDir, STACK_WEB_URL_FILE), "utf8")).toBe(
       controller.webUrl(),
     );
@@ -726,9 +784,11 @@ describe("NativeStackController", () => {
   });
 
   it("keeps the stop item while every service waits to restart", async () => {
-    const { deps, children } = harness();
+    const { deps, children, byName } = harness();
     const controller = new NativeStackController(deps);
     await controller.start();
+    // The voice server starts in the background once the stack is ready.
+    await vi.waitFor(() => expect(byName(KOKORO_CONTAINER)).toHaveLength(1));
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     for (const child of children) child.exit();
     await vi.advanceTimersByTimeAsync(0);
