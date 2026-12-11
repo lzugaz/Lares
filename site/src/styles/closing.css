@@ -81,13 +81,14 @@
   text-underline-offset: 3px;
 }
 .cmd {
+  margin: clamp(2rem, 5vh, 3rem) auto 0;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
   background: rgba(247, 244, 238, 0.8);
   border: 1px solid var(--line);
   border-radius: 3px;
-  max-width: 100%;
+  max-width: min(100%, 64rem);
 }
 .cmd code {
   font: 400 clamp(0.72rem, 1.1vw, 0.85rem) var(--mono);

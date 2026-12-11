@@ -26,6 +26,16 @@ Lares is open source (Apache 2.0).
 
 ## Quick start
 
+**On a Mac with Apple silicon**, paste this in Terminal. It installs Lares in Applications and opens
+it. The app is not notarized, and a file fetched this way avoids the "can't be opened" block that a
+browser download gets.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lzugaz/Lares/main/scripts/install-mac.sh | bash
+```
+
+Or use Docker:
+
 You need [Ollama](https://ollama.com/download) and Docker (Docker Desktop, OrbStack or Docker Engine).
 
 **1. Start Ollama** and leave it running.

@@ -5,6 +5,11 @@ silicon Macs with macOS 26 or newer, release builds that name a server bundle ru
 without Docker; every other platform, and any build without a server bundle, keeps the Docker path
 unchanged.
 
+Install the app from Terminal with `curl -fsSL https://raw.githubusercontent.com/lzugaz/Lares/main/scripts/install-mac.sh | bash`
+(`scripts/install-mac.sh`). It downloads the latest disk image, checks it against the release's
+`latest-mac.yml`, copies Lares to Applications and opens it. The app is not notarized, and a file
+fetched with curl carries no quarantine flag, so macOS does not block it as a browser download would.
+
 ## Summary
 
 - The server side does not need Docker. The API, worker and web run as plain Node processes bound
