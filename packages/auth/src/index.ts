@@ -335,6 +335,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
         extraOrigins: env.extraOrigins,
       }),
       APP_SCHEME_ORIGIN,
+      LEGACY_APP_SCHEME_ORIGIN,
       EXACT_SCHEME_ORIGIN,
       ...socialTrustedOrigins(env.social, request),
     ],
@@ -1214,13 +1215,17 @@ export function buildTrustedOrigins({
   requestOrigins = false,
 }: TrustedOriginsInput): string[] {
   const listed = requestOrigins
-    ? origins.filter((origin) => origin && origin !== APP_SCHEME_ORIGIN)
+    ? origins.filter(
+        (origin) => origin && origin !== APP_SCHEME_ORIGIN && origin !== LEGACY_APP_SCHEME_ORIGIN,
+      )
     : origins;
   const variants = listed.flatMap(requestOrigins ? requestOriginVariants : loopbackTwinOrigins);
   return [...new Set([...listed, ...extraOrigins, ...variants])];
 }
 
 const APP_SCHEME_ORIGIN = "lares://";
+// compat-shim(after v0.23.0): builds made before the rename send the old app scheme.
+const LEGACY_APP_SCHEME_ORIGIN = "rakazo://";
 const EXACT_SCHEME_ORIGIN = `${new URL(EXACT_SIGN_IN_CALLBACK_URL).protocol}//`;
 
 function requestOriginVariants(origin: string): string[] {

@@ -61,7 +61,8 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-lares-space-id"),
+    // compat-shim(after v0.23.0): a client loaded before the rename sends the old name.
+    spaceId = request.headers.get("x-lares-space-id") ?? request.headers.get("x-rakazo-space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);

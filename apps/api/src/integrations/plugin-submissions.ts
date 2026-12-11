@@ -112,6 +112,8 @@ function parseSubmissionEndpoint(source: string): string {
  * An approved MCP server has no repository, so it installs as a plugin made from its listing,
  * under a source of its own that pins the listing's content like a commit pins a repository's.
  */
+// compat-shim(after v0.23.0): plugins installed from an approved listing before the rename are
+// recorded under this source, so it must keep matching them.
 const LISTED_SERVER_SOURCE = "https://rakazo.com/mcp/";
 
 function listedServerPlugin(

@@ -5,10 +5,10 @@ import {
   validateComposerMentionBindings,
 } from "@lares/core";
 
-export const COMPOSER_DRAFT_STORAGE_PREFIX = "rakazo.composerDraft.";
-const COMPOSER_BINDINGS_STORAGE_PREFIX = "rakazo.composerBindings.";
-const COMPOSER_NONCE_STORAGE_PREFIX = "rakazo.composerNonce.";
-const LEGACY_COMPOSER_SEND_STORAGE_PREFIX = "rakazo.composerSend.";
+export const COMPOSER_DRAFT_STORAGE_PREFIX = "lares.composerDraft.";
+const COMPOSER_BINDINGS_STORAGE_PREFIX = "lares.composerBindings.";
+const COMPOSER_NONCE_STORAGE_PREFIX = "lares.composerNonce.";
+const LEGACY_COMPOSER_SEND_STORAGE_PREFIX = "lares.composerSend.";
 
 // Older releases saved full send payloads. Remove them on upgrade, including chats
 // that are never opened again; only retry nonces are stored by this release.

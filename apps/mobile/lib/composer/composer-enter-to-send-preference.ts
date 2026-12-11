@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { createDeviceBooleanPreference } from "./device-boolean-preference";
 
-const preference = createDeviceBooleanPreference("rakazo.composerEnterToSend", true);
+const preference = createDeviceBooleanPreference("lares.composerEnterToSend", true);
 
 export const { load: loadComposerEnterToSendPreference, set: setComposerEnterToSendPreference } =
   preference;

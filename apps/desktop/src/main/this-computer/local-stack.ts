@@ -3,6 +3,7 @@ import { copyFile, lstat, mkdir, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@lares/contracts";
+import { renameLegacyEnvKeys } from "@lares/core/node/legacy-env";
 import { bestEffort } from "@lares/logging";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
@@ -190,7 +191,10 @@ export async function ensureStackEnv(
   const destination = path.join(dir, STACK_ENV_FILE);
   const info = await lstat(destination).catch(() => undefined);
   if (info && !info.isSymbolicLink()) {
-    const current = await readFile(destination, "utf8");
+    const stored = await readFile(destination, "utf8");
+    // compat-shim(after v0.23.0): a stack created before the rename names its settings RAKAZO_*.
+    const current = renameLegacyEnvKeys(stored);
+    if (current !== stored) await writePrivateFile(destination, current);
     const missing = missingStackSecrets(current, randomHex);
     if (missing) {
       const separator = current === "" || current.endsWith("\n") ? "" : "\n";

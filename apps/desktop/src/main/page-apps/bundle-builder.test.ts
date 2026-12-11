@@ -7,7 +7,7 @@ describe("pageAppInfo", () => {
       {
         CFBundleExecutable: "Lares",
         CFBundleName: "Lares",
-        CFBundleIdentifier: "dev.lares.desktop",
+        CFBundleIdentifier: "dev.rakazo.desktop",
         CFBundleIconName: "Icon",
         CFBundleIconFile: "icon.icns",
         CFBundleURLTypes: [{ CFBundleURLSchemes: ["lares"] }],
@@ -35,10 +35,10 @@ describe("helperInfo", () => {
       helperInfo(
         {
           CFBundleExecutable: "Lares Helper (GPU)",
-          CFBundleIdentifier: "dev.lares.desktop.helper.GPU",
+          CFBundleIdentifier: "dev.rakazo.desktop.helper.GPU",
         },
         "Deal Tracker Helper (GPU)",
-        "dev.lares.desktop",
+        "dev.rakazo.desktop",
         "dev.lares.page-app.app1",
       ),
     ).toEqual({

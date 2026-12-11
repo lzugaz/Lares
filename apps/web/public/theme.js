@@ -1,5 +1,18 @@
 // Runs before first paint, as a file because the app's CSP blocks inline scripts.
 (() => {
+  // compat-shim(after v0.23.0): move settings stored under the former name to the current one.
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try {
+      for (const name of Object.keys(storage)) {
+        const match = /^rakazo([.:])(.*)$/s.exec(name);
+        if (!match) continue;
+        const current = `lares${match[1]}${match[2]}`;
+        if (storage.getItem(current) === null)
+          storage.setItem(current, storage.getItem(name) ?? "");
+        storage.removeItem(name);
+      }
+    } catch {}
+  }
   const key = "lares.uiAppearance";
   let preference = "system";
   try {

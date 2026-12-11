@@ -447,8 +447,8 @@ describe("reviewing submissions", () => {
   });
 
   it.each([
-    ["approved", "https://rakazo.com/integrations/acme-tickets/"],
-    ["pending", "https://rakazo.com/integrations/"],
+    ["approved", "https://github.com/lzugaz/Lares/tree/main/examples/plugins/acme-tickets/"],
+    ["pending", "https://github.com/lzugaz/Lares/tree/main/examples/plugins/"],
   ])(
     "links to the right integration destination when the linked claim is %s",
     async (status, url) => {
@@ -721,7 +721,7 @@ describe("integration page claims", () => {
     const opened = await open(confirmLink(confirm!));
     expect(opened.status).toBe(303);
     expect(opened.headers.get("location")).toBe(
-      "https://rakazo.com/integrations/acme-tickets/claim/?confirmed",
+      "https://github.com/lzugaz/Lares/tree/main/examples/plugins/acme-tickets/claim/?confirmed",
     );
     expect(rows[0]).toMatchObject({ status: "pending", confirmToken: null });
     await vi.waitFor(() => expect(email.sent).toHaveLength(2));
@@ -744,7 +744,7 @@ describe("integration page claims", () => {
     rows[0]!.confirmExpiresAt = new Date(Date.now() - 1);
     const opened = await open(confirmLink(email.sent[0]!));
     expect(opened.headers.get("location")).toBe(
-      "https://rakazo.com/integrations/acme-tickets/claim/?expired",
+      "https://github.com/lzugaz/Lares/tree/main/examples/plugins/acme-tickets/claim/?expired",
     );
     expect(rows[0]!.status).toBe("unconfirmed");
   });

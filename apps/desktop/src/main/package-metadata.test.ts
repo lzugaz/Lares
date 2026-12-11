@@ -31,7 +31,7 @@ describe("desktop package metadata", () => {
   it("registers the lares:// protocol scheme for packaged installers", () => {
     expect(packageJson.build?.protocols).toContainEqual({
       name: "Lares",
-      schemes: ["lares"],
+      schemes: ["lares", "rakazo"],
     });
   });
 

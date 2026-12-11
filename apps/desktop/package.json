@@ -38,12 +38,13 @@
     "yaml": "2.9.1"
   },
   "build": {
-    "appId": "dev.lares.desktop",
+    "appId": "dev.rakazo.desktop",
     "protocols": [
       {
         "name": "Lares",
         "schemes": [
-          "lares"
+          "lares",
+          "rakazo"
         ]
       }
     ],

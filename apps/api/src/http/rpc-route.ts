@@ -4,7 +4,7 @@ import { getRouter, isProcedure, onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import type { Hono } from "hono";
 import type { requestSessions } from "../auth/request-session.js";
-import { isTrustedOrigin } from "../auth/trusted-origins.js";
+import { isAppSchemeOrigin, isTrustedOrigin } from "../auth/trusted-origins.js";
 import type { AppEnv } from "../env.js";
 import type { createRouter } from "../router.js";
 import {
@@ -59,7 +59,7 @@ export function mountRpcRoute(
         sessionId: session?.sessionId,
         browserSessionCookie: c.req.header("authorization") ? undefined : c.req.header("cookie"),
         nativeSessionId:
-          c.req.header("origin") === "lares://" &&
+          isAppSchemeOrigin(c.req.header("origin")) &&
           c.req.header("authorization")?.startsWith("Bearer ")
             ? session?.sessionId
             : undefined,

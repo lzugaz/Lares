@@ -177,6 +177,9 @@ export async function deliverTaskCallback(
           "content-type": "application/json",
           [TASK_CALLBACK_SIGNATURE_HEADER]: signature,
           [TASK_CALLBACK_DELIVERY_HEADER]: delivery,
+          // compat-shim(after v0.23.0): receivers set up before the rename verify these names.
+          "x-rakazo-signature": signature,
+          "x-rakazo-delivery": delivery,
         },
         body,
       },

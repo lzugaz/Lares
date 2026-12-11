@@ -22,9 +22,16 @@ export function mobileAuthOrigins(nodeEnv: string | undefined) {
   ];
 }
 
+// compat-shim(after v0.23.0): builds made before the rename send the old app scheme.
+const LEGACY_APP_SCHEME_ORIGIN = "rakazo://";
+
+export function isAppSchemeOrigin(origin: string | undefined) {
+  return origin === "lares://" || origin === LEGACY_APP_SCHEME_ORIGIN;
+}
+
 export function isTrustedOrigin(origin: string, env: OriginEnv) {
   if (!origin) return true;
-  if (origin.startsWith("lares://")) return true;
+  if (origin.startsWith("lares://") || origin.startsWith(LEGACY_APP_SCHEME_ORIGIN)) return true;
   return new Set(trustedRequestOrigins(env)).has(origin);
 }
 

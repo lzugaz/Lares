@@ -19,7 +19,7 @@ describe("collaboration transcript markers", () => {
     expect(html).toContain('class="flex min-w-0 max-w-full justify-center"');
     expect(html).toContain('class="inline-flex max-w-full');
     expect(html).toContain("truncate font-medium");
-    expect(html).toContain("lares-lares-avatar");
+    expect(html).toContain("lares-logo-avatar");
     expect(html).toContain("Message from Research");
     expect(html).not.toContain("{peer}");
     expect(html).not.toContain("peer-replies-toggle");

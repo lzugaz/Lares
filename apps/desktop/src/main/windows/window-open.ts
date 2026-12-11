@@ -20,13 +20,13 @@ export function isMcpOAuthServerId(value: unknown): value is string {
   return typeof value === "string" && /^[a-zA-Z0-9_-]{1,64}$/.test(value);
 }
 
-/** One persistent cookie jar per connected instance and server. */
+/** One persistent cookie jar per connected instance and server (name kept from the former project name so stored sign-ins survive). */
 export function mcpOAuthPartition(appUrl: string, serverId: string) {
   const digest = createHash("sha256")
     .update(JSON.stringify([new URL(appUrl).origin, serverId]))
     .digest("hex")
     .slice(0, 24);
-  return `persist:lares-mcp-${digest}`;
+  return `persist:rakazo-mcp-${digest}`;
 }
 
 export function shouldOpenInAppPopup(

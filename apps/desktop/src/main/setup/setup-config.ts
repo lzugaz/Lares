@@ -75,6 +75,7 @@ export function maySendDesktopStackToken(serverUrl: string): boolean {
  * build for that service is refused like any unusable one, so setup runs instead.
  */
 function isHostedLares(hostname: string): boolean {
+  // compat-shim(after v0.23.0): the hosted upstream service an earlier build could have saved.
   return hostname === "rakazo.com" || hostname.endsWith(".rakazo.com");
 }
 
@@ -220,13 +221,16 @@ export function servesBundledRenderer(targetUrl: string, managedLocalStack: bool
   }
 }
 
-/** Each Lares origin gets its own persistent cookie and storage partition. */
+/**
+ * Each Lares origin gets its own persistent cookie and storage partition. The name is kept from the
+ * former project name: a new one would sign every existing install out.
+ */
 export function sessionPartitionForServerUrl(targetUrl: string): string | null {
   try {
     const url = new URL(targetUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     const digest = createHash("sha256").update(url.origin).digest("hex").slice(0, 24);
-    return `persist:lares-${digest}`;
+    return `persist:rakazo-${digest}`;
   } catch {
     return null;
   }

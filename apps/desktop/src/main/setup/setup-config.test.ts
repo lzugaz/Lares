@@ -193,7 +193,7 @@ describe("saved setup", () => {
     for (const serverUrl of [
       "https://app.rakazo.com",
       "https://rakazo.com/",
-      "https://APP.Lares.com:443",
+      "https://APP.Rakazo.com:443",
     ]) {
       expect(parseSetupInput({ mode: "existing", serverUrl })).toBeNull();
       expect(parseStoredSetup(JSON.stringify({ mode: "existing", serverUrl }))).toBeNull();
@@ -313,7 +313,7 @@ describe("remote-content isolation", () => {
     const first = sessionPartitionForServerUrl("https://one.example.com/path");
     expect(first).toBe(sessionPartitionForServerUrl("https://one.example.com/other"));
     expect(first).not.toBe(sessionPartitionForServerUrl("https://one.example.com:8443"));
-    expect(first).toMatch(/^persist:lares-[a-f0-9]{24}$/);
+    expect(first).toMatch(/^persist:rakazo-[a-f0-9]{24}$/);
     expect(first).not.toContain("one.example.com");
     expect(sessionPartitionForServerUrl("data:text/html,fixture")).toBeNull();
   });

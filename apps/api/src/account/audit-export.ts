@@ -23,9 +23,13 @@ export function mountAuditExportRoute(
     // A page on another site can start this download with the browser's cookies, which would
     // record an export, so it is refused before the session is read. Requiring `x-lares-space-id`
     // also blocks plain-HTTP LAN navigations where browsers omit Fetch Metadata headers.
+    // compat-shim(after v0.23.0): the old space header name still counts.
     if (
       crossSiteCookieGet(c.req.raw, deps.env) ||
-      (cookieAuthenticated(c.req.raw) && !c.req.raw.headers.get("x-lares-space-id")?.trim())
+      (cookieAuthenticated(c.req.raw) &&
+        !(
+          c.req.raw.headers.get("x-lares-space-id") ?? c.req.raw.headers.get("x-rakazo-space-id")
+        )?.trim())
     ) {
       return c.text("Forbidden", 403, headers);
     }
