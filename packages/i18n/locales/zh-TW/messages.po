@@ -6198,6 +6198,10 @@ msgstr "日常工作"
 msgid "days"
 msgstr "天"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "決策引擎"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8660,6 +8664,10 @@ msgstr "上次使用"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "稍後"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya,在這台電腦上"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

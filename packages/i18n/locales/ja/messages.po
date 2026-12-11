@@ -6197,6 +6197,10 @@ msgstr "日々の業務"
 msgid "days"
 msgstr "日"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "判断エンジン"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8659,6 +8663,10 @@ msgstr "前回使用"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "後で"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya(このコンピューター上)"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

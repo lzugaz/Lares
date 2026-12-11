@@ -6192,6 +6192,10 @@ msgstr "Повсякденна робота"
 msgid "days"
 msgstr "днів"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "Рушій рішень"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8654,6 +8658,10 @@ msgstr "Останнє використання"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "Пізніше"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya, на цьому комп'ютері"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

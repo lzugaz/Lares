@@ -6197,6 +6197,10 @@ msgstr "Công việc hằng ngày"
 msgid "days"
 msgstr "ngày"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "Công cụ quyết định"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8659,6 +8663,10 @@ msgstr "Dùng lần cuối"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "Để sau"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya, trên máy tính này"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

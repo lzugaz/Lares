@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { ORPCError } from "@orpc/server";
-import { loopbackOnHost } from "@rakazo/adapters";
+import { decisionEngineReachable, loopbackOnHost } from "@rakazo/adapters";
 import type { LocalModelInstallEvent, LocalModelStatus } from "@rakazo/contracts";
 import {
   contextVariantName,
@@ -57,13 +57,15 @@ export async function localModelStatus(
       ollama: { reachable: false, baseUrl },
       hardware: null,
       installedModels: [],
+      decisionEngine: { reachable: await decisionEngineReachable() },
       kvCacheType: "f16",
     };
   }
   const ollama = ollamaClient(url);
-  const [version, hardware] = await Promise.all([
+  const [version, hardware, decisionReachable] = await Promise.all([
     ollama.version(),
     seesHostHardware() ? detectHardware() : null,
+    decisionEngineReachable(),
   ]);
   return {
     allowed: true,
@@ -71,6 +73,7 @@ export async function localModelStatus(
     ollama: { reachable: version !== undefined, ...(version ? { version } : {}), baseUrl },
     hardware,
     ...(version ? await installedStatus(ollama) : { installedModels: [] }),
+    decisionEngine: { reachable: decisionReachable },
     kvCacheType: kvCacheType(),
   };
 }

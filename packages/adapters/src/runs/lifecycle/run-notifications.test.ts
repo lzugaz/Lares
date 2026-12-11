@@ -1,4 +1,5 @@
-import type { NotificationMessage } from "@rakazo/adapter-kit";
+import type { FastDecisionProvider, NotificationMessage } from "@rakazo/adapter-kit";
+import { DecisionProviderError } from "@rakazo/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { notifyMemberMessage, notifyRun } from "./run-notifications.js";
@@ -116,6 +117,54 @@ describe("notifyRun chat alerts", () => {
     delete (value as { notifications?: unknown }).notifications;
     await notifyRun(value, run, message);
     expect(publish).toHaveBeenCalledOnce();
+  });
+});
+
+describe("notifyRun with a decision engine", () => {
+  const engine = (answer: { value: string; route: "auto" | "review"; abstain?: boolean }) =>
+    ({
+      decide: async () => ({
+        answers: {
+          attention: {
+            probability: 0.9,
+            abstain: false,
+            predictionSet: [answer.value],
+            ...answer,
+          },
+        },
+      }),
+    }) satisfies FastDecisionProvider;
+
+  it("keeps routine finished work in the app when the engine is sure nothing more is needed", async () => {
+    const { value, publish, send } = deps();
+    value.fastDecisions = engine({ value: "none", route: "auto" });
+    await notifyRun(value, run, message);
+    expect(publish).toHaveBeenCalledOnce();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["it asks for a text", { value: "text", route: "auto" as const }],
+    ["it is unsure", { value: "none", route: "review" as const }],
+    ["it abstains", { value: "none", route: "auto" as const, abstain: true }],
+  ])("still pushes when %s", async (_name, answer) => {
+    const { value, send } = deps();
+    value.fastDecisions = engine(answer);
+    await notifyRun(value, run, message);
+    expect(send).toHaveBeenCalledOnce();
+  });
+
+  it("still pushes when the engine is down, and never asks it about a failure", async () => {
+    const down = deps();
+    down.value.fastDecisions = {
+      decide: async () => Promise.reject(new DecisionProviderError("unavailable")),
+    };
+    await notifyRun(down.value, run, message);
+    expect(down.send).toHaveBeenCalledOnce();
+    const failed = deps();
+    failed.value.fastDecisions = engine({ value: "none", route: "auto" });
+    await notifyRun(failed.value, run, { ...message, kind: "failure" });
+    expect(failed.send).toHaveBeenCalledOnce();
   });
 });
 

@@ -19,6 +19,8 @@ import {
   runAsSystem,
 } from "@rakazo/db";
 import { bestEffort, getLogger } from "@rakazo/logging";
+import { fastDecisions } from "../../attention/fast-decisions.js";
+import { ownerAttention } from "../../attention/owner-attention.js";
 import { memorySuggestionNotice } from "../../memory/memory-suggestions.prompt.js";
 import { notificationIdentity } from "../../notifications/notification-identity.js";
 import { alertOwnerNeeded } from "../../owner-contact/owner-contact.js";
@@ -141,7 +143,34 @@ export async function notifyRun(
     externalConversationId: notice.externalConversationId,
     bot: notice.bot,
     retryOnFailure: options.retryOnFailure,
+    inAppOnly: message.kind === "completion" && (await completionNeedsNoPush(deps, run, message)),
   });
+}
+
+/**
+ * Routine finished work shows in the open app without a push when the local decision engine is
+ * sure nothing more is needed. Questions, takeovers and failures always push, and so does any
+ * doubt: no engine, an abstain or a review route all keep today's push.
+ */
+async function completionNeedsNoPush(
+  deps: Pick<ExecutorDeps, "fastDecisions">,
+  run: { spaceId: string; userId: string; botId: string },
+  message: NotificationMessage,
+): Promise<boolean> {
+  const provider = deps.fastDecisions ?? (await fastDecisions());
+  const level = await ownerAttention(
+    provider,
+    { event: "finished", botName: message.title, summary: message.body },
+    {
+      operationId: "owner-attention",
+      traceId: message.botId,
+      spaceId: run.spaceId,
+      userId: run.userId,
+      botId: message.botId,
+      signal: new AbortController().signal,
+    },
+  );
+  return level === "none" || level === "in-app";
 }
 
 /**
@@ -281,6 +310,8 @@ async function deliverChatNotice(
     externalConversationId?: string | null;
     bot?: { id: string; name: string; color: string; avatarSet: string };
     retryOnFailure?: boolean;
+    /** Open apps still alert; devices are not pushed. */
+    inAppOnly?: boolean;
   },
 ) {
   const { spaceId, message, groupId, bot } = input;
@@ -306,7 +337,7 @@ async function deliverChatNotice(
     );
   }
   const notifications = deps.notifications;
-  if (!notifications || !recipients.length) return;
+  if (!notifications || !recipients.length || input.inAppOnly) return;
   const sender = bot && (await notificationIdentity(bot));
   const deliver = async (userId: string) => {
     // The icon shows what the inbox shows: unread chats across the user's Spaces. Without a

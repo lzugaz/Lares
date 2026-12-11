@@ -6197,6 +6197,10 @@ msgstr "रोज़मर्रा का काम"
 msgid "days"
 msgstr "दिन"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "निर्णय इंजन"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8659,6 +8663,10 @@ msgstr "पिछली बार इस्तेमाल किया"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "बाद में"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya, इस कंप्यूटर पर"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

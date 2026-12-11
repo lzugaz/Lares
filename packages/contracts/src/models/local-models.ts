@@ -51,6 +51,8 @@ export const LocalModelStatusSchema = z.object({
   installedModels: z.array(z.string()),
   /** The same models with sizes; absent from servers older than this field. */
   installedDetails: z.array(InstalledLocalModelSchema).optional(),
+  /** The local decision engine; absent from servers older than this field. */
+  decisionEngine: z.object({ reachable: z.boolean() }).optional(),
   /** How the engine stores the context cache, when the server knows; otherwise Ollama's f16. */
   kvCacheType: z.enum(["f16", "q8_0"]),
 });

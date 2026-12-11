@@ -6197,6 +6197,10 @@ msgstr "일상 업무"
 msgid "days"
 msgstr "일"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "결정 엔진"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8659,6 +8663,10 @@ msgstr "최근 사용"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "나중에"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya, 이 컴퓨터에서"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

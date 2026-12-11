@@ -6191,6 +6191,10 @@ msgstr "Lavoro quotidiano"
 msgid "days"
 msgstr "giorni"
 
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Decision engine"
+msgstr "Motore decisionale"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
@@ -8653,6 +8657,10 @@ msgstr "Ultimo utilizzo"
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Later"
 msgstr "Più tardi"
+
+#: apps/web/src/pages/model-settings/decision-engine-status.tsx
+msgid "Laya, on this computer"
+msgstr "Laya, su questo computer"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"

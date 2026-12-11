@@ -7,6 +7,7 @@ import type {
   BrowserProvider,
   ConnectorProvider,
   CredentialProxyProvider,
+  FastDecisionProvider,
   JobPublisher,
   ManagedConnectorProvider,
   MediaGenerationProvider,
@@ -70,6 +71,8 @@ export interface ExecutorDeps {
   deploymentModelConfigured?: boolean;
   dataDir?: string;
   notifications?: NotificationProvider;
+  /** Overrides the deployment's decision engine, for tests. */
+  fastDecisions?: FastDecisionProvider;
   jobs: JobPublisher;
   /** Publishes board-change signals and wakes ticket owners; absent disables both. */
   onTicketChange?: TicketChangeNotifier;

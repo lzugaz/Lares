@@ -129,6 +129,8 @@ x-app-environment: &app-environment # Runtime
   MODEL_STREAM_IDLE_TIMEOUT_MS:
   RAKAZO_LOCAL_MODELS:
   RAKAZO_LOCAL_MODELS_URL:
+  RAKAZO_DECISION_URL:
+  RAKAZO_DECISION_API_KEY:
   RAKAZO_LOCAL_MODELS_API_KEY:
   # Where a localhost model or speech URL goes: the computer running Docker.
   RAKAZO_LOOPBACK_HOST: host.docker.internal
@@ -726,6 +728,21 @@ services:
       api:
         condition: service_healthy
 
+  # Opt-in (COMPOSE_PROFILES=decision, with RAKAZO_DECISION_URL=http://laya:8000 in .env): a small
+  # local model that answers yes/no-style questions in one fast pass, such as whether a finished
+  # run is worth a push (docs/decision-engine.md). Nothing is downloaded until the first request.
+  laya:
+    build:
+      context: ../laya
+    profiles: [decision]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - laya-cache:/home/laya/.cache/huggingface
+    ports:
+      - "127.0.0.1:${RAKAZO_DECISION_PORT:-8123}:8000"
+
   # Opt-in (COMPOSE_PROFILES=tailscale): a tailnet node that serves the web app over HTTPS to
   # tailnet devices only, at https://<TAILSCALE_HOSTNAME>.<tailnet>.ts.net (docs/self-host-clients.md).
   tailscale:
@@ -754,6 +771,7 @@ volumes:
   ingress:
   tailscale-ingress-state:
   tailscale-state:
+  laya-cache:
   postgres:
   pgdata:
   webassets:

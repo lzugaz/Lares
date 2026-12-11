@@ -38,6 +38,7 @@ import type { ModelCredential } from "../../lib/models/model-auth";
 import { useSpaceQueries } from "../../lib/query/query";
 import { CompatibleModelFields } from "./compatible-model-fields";
 import { CompatibleKeyInput, ConnectionControls } from "./connection-controls";
+import { DecisionEngineStatus } from "./decision-engine-status";
 import type { LocalConnection } from "./local-model-setup";
 import { LOCAL_PROVIDER_ID, LocalModelSetup, useLocalModelStatus } from "./local-model-setup";
 import type { ModelRoleConnectIntent } from "./ModelRoleSettings";
@@ -501,6 +502,7 @@ export function ModelSettingsOverlay({
               connectionIds={credentials.map((credential) => credential.id)}
             />
           )}
+          {firstConnection ? null : <DecisionEngineStatus />}
           {scope === "space" || firstConnection ? null : (
             <ProvidersSection
               credentials={credentials}

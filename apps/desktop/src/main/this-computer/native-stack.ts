@@ -12,6 +12,7 @@ import type {
 import { bestEffort } from "@rakazo/logging";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
+import { detectedDecisionEnv } from "./decision-engine.js";
 import type { RunDocker } from "./docker-cli.js";
 import type { StackAliasDeps } from "./local-stack.js";
 import {
@@ -489,6 +490,7 @@ export class NativeStackController extends StackLifecycle {
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { RAKAZO_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
+      ...(await detectedDecisionEnv(this.deps.fetch, stackEnv)),
     });
     const entry = (name: keyof ServerManifest["entrypoints"]) =>
       path.join(server.dir, server.manifest.entrypoints[name]);
