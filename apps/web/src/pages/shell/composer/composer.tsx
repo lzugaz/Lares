@@ -480,7 +480,8 @@ const ComposerBody = memo(function Composer({
   }
 
   async function send(imageHandling?: "file") {
-    if (!canSend || sending || disabled) return;
+    // A reply that is still running must be stopped before the next message goes.
+    if (!canSend || sending || disabled || running) return;
     setLargePaste(null);
     const revision = editRevision.current;
     // Recovery rebuilds the draft from text alone, so only a plain-text send —
