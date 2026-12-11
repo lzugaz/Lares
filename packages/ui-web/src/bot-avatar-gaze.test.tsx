@@ -65,15 +65,15 @@ const turned = (svg: SVGSVGElement) => part(svg, "eyes") !== "" || part(svg, "he
 const everySet = (
   <>
     <BotAvatar color="#14B8A6" identity="bot-a" />
-    <BotAvatar color="#8B5CF6::shape_2" identity="bot-b" />
-    <BotAvatar color="#F97316" identity="bot-c" avatarSet="rakazo" activity="idle" />
+    <BotAvatar color="#8B5CF6::lares_temple" identity="bot-b" />
+    <BotAvatar color="#F97316::lares_aureus" identity="bot-c" />
   </>
 );
 
 const eachSet = [
   <BotAvatar key="a" color="#14B8A6" identity="bot-a" />,
-  <BotAvatar key="b" color="#8B5CF6::shape_2" identity="bot-b" />,
-  <BotAvatar key="c" color="#F97316" identity="bot-c" avatarSet="rakazo" activity="idle" />,
+  <BotAvatar key="b" color="#8B5CF6::lares_temple" identity="bot-b" />,
+  <BotAvatar key="c" color="#F97316::lares_aureus" identity="bot-c" />,
 ];
 
 it.each(eachSet.map((node, index) => [index, node] as const))(
@@ -138,7 +138,7 @@ it("keeps an avatar too small to read as a face still", () => {
   const avatars = render(
     <>
       <BotAvatar color="#14B8A6" identity="bot-a" size={18} />
-      <BotAvatar color="#F97316" identity="bot-c" avatarSet="rakazo" activity="idle" size={18} />
+      <BotAvatar color="#F97316::lares_aureus" identity="bot-c" size={18} />
     </>,
   );
   movePointer(120, 18);
@@ -152,7 +152,7 @@ it("leaves a turned avatar alone when another mounts, and poses the new one at o
   const avatars = render(
     <>
       <BotAvatar color="#14B8A6" identity="bot-a" />
-      <BotAvatar color="#8B5CF6::shape_2" identity="bot-b" />
+      <BotAvatar color="#8B5CF6::lares_temple" identity="bot-b" />
     </>,
   );
   expect(avatars[0]).toBe(first);
@@ -186,27 +186,6 @@ it("eases the first turn of an avatar that registered while no pointer was held"
   movePointer(120, 18);
   expect(late.style.transform).not.toBe("");
   expect(late.style.transitionProperty).toBe("");
-});
-
-it("poses a new logo layer under a resting pointer, and only the newest layer", () => {
-  // Another idle avatar keeps the page's pointer listener, and so the pointer's place, alive.
-  const logo = (activity: "reading" | "idle") => (
-    <>
-      <BotAvatar color="#14B8A6" identity="bot-a" />
-      <BotAvatar color="#F97316" identity="bot-c" avatarSet="rakazo" activity={activity} />
-    </>
-  );
-  const [, svg] = render(logo("reading"));
-  movePointer(120, 18);
-  const posed = () =>
-    [...svg!.querySelectorAll<SVGElement>("[data-avatar-gaze]")].map((p) => p.style.transform);
-  expect(posed().some(Boolean)).toBe(false);
-  render(logo("idle"));
-  flush();
-  expect(posed()).toHaveLength(2);
-  expect(posed().every(Boolean)).toBe(true);
-  const layer = svg!.querySelector("[data-avatar-gaze]")!.closest("[data-logo-layer]")!;
-  expect(layer.getAttribute("data-activity")).toBe("idle");
 });
 
 it("turns an avatar that scrolls under a resting pointer", () => {

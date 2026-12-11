@@ -355,8 +355,8 @@ function Study() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <BotAvatar color={portrait} avatarSet="rakazo" size={38} />
-          <BotAvatar color="#8B5CF6::shape_3" avatarSet="rakazo" size={38} />
+          <BotAvatar color={portrait} size={38} />
+          <BotAvatar color="#8B5CF6::lares_column" size={38} />
           <span className="text-caption text-muted-foreground">
             Custom avatars
             <br />
@@ -552,11 +552,10 @@ function SeededFleet() {
                 key={bot.id}
                 className="flex h-11 items-center gap-3 rounded-lg bg-card px-3"
               >
-                <BotAvatar
-                  color={bot.color}
+                <LogoAvatar
+                  avatarValue={bot.color}
                   identity={bot.id}
-                  avatarSet="rakazo"
-                  status="running"
+                  activity="working"
                   size={32}
                 />
                 <span className="text-label">{bot.id}</span>
@@ -567,10 +566,9 @@ function SeededFleet() {
                 key={bot.id}
                 className="rounded-2xl border border-border bg-card p-3 text-center"
               >
-                <BotAvatar
-                  color={bot.color}
+                <LogoAvatar
+                  avatarValue={bot.color}
                   identity={bot.id}
-                  avatarSet="rakazo"
                   activity={activity}
                   size={88}
                   className="mx-auto"
@@ -580,10 +578,9 @@ function SeededFleet() {
                 <div className="mt-3 flex items-end justify-center gap-2">
                   {[24, 32, 38].map((size) => (
                     <div key={size}>
-                      <BotAvatar
-                        color={bot.color}
+                      <LogoAvatar
+                        avatarValue={bot.color}
                         identity={bot.id}
-                        avatarSet="rakazo"
                         activity={activity}
                         size={size}
                       />

@@ -1,88 +1,52 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_COLORS } from "@rakazo/contracts";
-import {
-  botLookState,
-  botLookWithColor,
-  botLookWithShape,
-  SHIPPED_BOT_AVATAR_SHAPE_KEYS,
-} from "@rakazo/core";
+import { BOT_COLORS, LARES_AVATAR_STYLES } from "@rakazo/contracts";
+import { botLookState, botLookWithColor, botLookWithStyle } from "@rakazo/core";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useMobileTokens } from "../../lib/native/native";
 import { BotAvatar } from "./bot-avatar";
 
-/**
- * The shape grid and color row for a bot's look, as on web. With `organicIdentities`, the grid
- * offers the organic body each identity draws (for a bot that has no id yet); without them,
- * "Default" restores the bot's own organic body.
- */
+/** The Lares character grid and color row for a bot's look, as on web. */
 export function BotLookPicker({
   value,
   identity,
-  organicIdentities,
-  avatarSet,
   disabled = false,
   onChange,
 }: {
   value: string;
   identity?: string;
-  organicIdentities?: readonly string[];
-  avatarSet: BotAvatarSet;
   /** While the look is being saved, so what is shown stays what is saved. */
   disabled?: boolean;
-  onChange: (value: string, identity?: string) => void;
+  onChange: (value: string) => void;
 }) {
   const { t } = useLingui();
   const tokens = useMobileTokens();
-  const { photo, shapeIndex: shape, color, defaultLook } = botLookState(value);
-  const labeled = !organicIdentities;
+  const { photo, style, color } = botLookState(value, identity);
 
   return (
     <View style={{ gap: 20 }}>
-      {avatarSet === "organic" ? (
-        <View>
-          {labeled ? <Label>{t`Shape`}</Label> : null}
-          <View accessibilityRole="radiogroup" style={grid}>
-            {organicIdentities ? (
-              organicIdentities.map((organic, index) => (
-                <Choice
-                  disabled={disabled}
-                  key={organic}
-                  label={t`Shape ${ph({ number: index + 1 })}`}
-                  selected={defaultLook && identity === organic}
-                  onPress={() => onChange(color, organic)}
-                >
-                  <BotAvatar color={color} identity={organic} size={40} />
-                </Choice>
-              ))
-            ) : (
-              <Choice
-                disabled={disabled}
-                label={t`Default`}
-                selected={defaultLook}
-                onPress={() => onChange(color)}
-              >
-                <BotAvatar color={color} identity={identity} size={40} />
-              </Choice>
-            )}
-            {SHIPPED_BOT_AVATAR_SHAPE_KEYS.map((key, index) => (
+      <View>
+        <Label>{t`Shape`}</Label>
+        <View accessibilityRole="radiogroup" style={grid}>
+          {LARES_AVATAR_STYLES.map((key, index) => {
+            const next = botLookWithStyle(color, key);
+            return (
               <Choice
                 disabled={disabled}
                 key={key}
-                label={t`Shape ${ph({ number: index + 1 + (organicIdentities?.length ?? 0) })}`}
-                selected={shape === index}
-                onPress={() => onChange(botLookWithShape(color, index))}
+                label={t`Shape ${ph({ number: index + 1 })}`}
+                selected={!photo && style === key}
+                onPress={() => onChange(next)}
               >
-                <BotAvatar color={botLookWithShape(color, index)} identity={identity} size={40} />
+                <BotAvatar color={next} identity={identity} size={40} />
               </Choice>
-            ))}
-          </View>
+            );
+          })}
         </View>
-      ) : null}
+      </View>
       <View>
-        {labeled ? <Label>{t`Color`}</Label> : null}
+        <Label>{t`Color`}</Label>
         <View accessibilityRole="radiogroup" style={grid}>
           {BOT_COLORS.map((option, index) => {
             const selected = !photo && color.toLowerCase() === option.toLowerCase();
@@ -93,7 +57,7 @@ export function BotLookPicker({
                 accessibilityLabel={t`Color ${ph({ number: index + 1 })}`}
                 accessibilityState={{ checked: selected, disabled }}
                 disabled={disabled}
-                onPress={() => onChange(botLookWithColor(value, option))}
+                onPress={() => onChange(botLookWithColor(value, option, identity))}
                 style={{
                   width: 40,
                   height: 40,

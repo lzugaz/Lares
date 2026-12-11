@@ -1,6 +1,5 @@
 import { Trans } from "@lingui/react/macro";
 import type { Bot, BotAvatarSet, BotSection, Group, Space } from "@rakazo/contracts";
-import { DEFAULT_NEW_BOT_AVATAR_SET } from "@rakazo/contracts";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { ComponentProps, RefObject } from "react";
 import { useDeferredValue, useState } from "react";
@@ -238,7 +237,6 @@ export function ShellDialogs({
 
       {createBotOpen ? (
         <CreateBotDialog
-          avatarSet={me?.botAvatarSet ?? DEFAULT_NEW_BOT_AVATAR_SET}
           spaces={spaces}
           currentSpaceId={shellSpaceId ?? me?.spaceId ?? null}
           onCancel={() => setCreateBotOpen(false)}

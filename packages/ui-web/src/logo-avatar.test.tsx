@@ -12,9 +12,6 @@ describe("logo-derived avatar prototype", () => {
       expect(renderToString(<LogoAvatar identity={identity} />)).toContain(
         `data-color="${expected}"`,
       );
-      expect(
-        renderToString(<BotAvatar color="" identity={identity} avatarSet="rakazo" />),
-      ).toContain(`data-color="${expected}"`);
     }
   });
   it("renders the eye-free brand body with vector eyes and an accessible name", () => {
@@ -54,8 +51,8 @@ describe("logo-derived avatar prototype", () => {
   });
 
   it("leaves a manually selected shape intact", () => {
-    const html = renderToString(<BotAvatar color="#8B5CF6::shape_3" avatarSet="rakazo" />);
-    expect(html).toContain("rakazo-shape-avatar");
+    const html = renderToString(<BotAvatar color="#8B5CF6::lares_column" avatarSet="rakazo" />);
+    expect(html).toContain("rakazo-lares-avatar");
     expect(html).not.toContain("bot-avatar-body.png");
   });
 

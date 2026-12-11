@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { BotAvatarSet } from "@rakazo/contracts";
-import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@rakazo/core";
+import type { AvatarEyes, AvatarMotionMode } from "@rakazo/core";
 import {
   AVATAR_LID_CLOSE,
   AVATAR_MOTION_UNITS,
@@ -8,27 +8,19 @@ import {
   avatarClip,
   avatarClock,
   avatarFrame,
-  avatarIdentitySeed,
   avatarLifeState,
   avatarPokeFrame,
   avatarRestingBlink,
   avatarSchedulePose,
   avatarThinkingDot,
   avatarWorkingDot,
-  botAvatarActivity,
-  botEyeInk,
   isRunWorking,
-  ORGANIC_AVATAR_EYES,
-  ORGANIC_AVATAR_VIEWBOX,
-  organicAvatarEyeTilt,
-  organicAvatarPath,
-  SHIPPED_BOT_AVATAR_EYES,
-  SHIPPED_BOT_AVATAR_VIEWBOX,
-  usesLogoAvatar,
+  laresAvatarArt,
 } from "@rakazo/core";
-import { memo, useSyncExternalStore } from "react";
+import { memo, useEffect } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {
+  cancelAnimation,
   useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
@@ -37,10 +29,8 @@ import Svg, { G, Path, Rect } from "react-native-svg";
 import type { AvatarLife } from "../../lib/bots/avatar-life";
 import { useAvatarOnScreen, useLife, usePoke, useSettling } from "../../lib/bots/avatar-life";
 import { mobileBotAvatarPresentation } from "../../lib/bots/bot-avatar";
-import { mobileLogoAvatarActivity } from "../../lib/bots/logo-avatar-activity";
 import { useMobileTokens } from "../../lib/native/native";
 import { NativeSymbol } from "../native/native-symbol";
-import { LogoAvatar } from "./logo-avatar";
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
@@ -122,60 +112,12 @@ export interface BotAvatarProps {
   size?: number;
   status?: string;
   identity?: string;
+  /** Only to read a bot saved under the removed logo set; the character comes from `color`. */
   avatarSet?: BotAvatarSet;
-  activity?: LogoAvatarActivity;
   muted?: boolean;
   motion?: AvatarMotionMode;
   composing?: boolean;
   pokeable?: boolean;
-}
-
-/** Missing set metadata deliberately preserves every existing avatar. */
-export const BotAvatar = memo(function BotAvatar(props: BotAvatarProps) {
-  if (usesLogoAvatar(props)) {
-    return <RakazoBotAvatar {...props} />;
-  }
-  return <LegacyBotAvatar {...props} />;
-});
-
-function RakazoBotAvatar({
-  color,
-  identity,
-  size = 54,
-  status,
-  activity,
-  composing = false,
-  muted = false,
-  motion = "static",
-  pokeable = false,
-}: BotAvatarProps) {
-  const liveActivity = useSyncExternalStore(
-    mobileLogoAvatarActivity.subscribe,
-    () => mobileLogoAvatarActivity.getActivity(identity ?? "", status),
-    (): LogoAvatarActivity => "idle",
-  );
-  const resolved = botAvatarActivity(
-    { color, avatarSet: "rakazo" },
-    activity ??
-      (composing && (liveActivity === "working" || liveActivity === "idle")
-        ? "writing"
-        : liveActivity),
-  );
-  const working = isRunWorking(status) && resolved !== "writing" && motion !== "running";
-  return (
-    <View style={{ width: size, height: size }}>
-      <LogoAvatar
-        color={color}
-        identity={identity}
-        size={size}
-        activity={resolved}
-        motion={motion}
-        pokeable={pokeable}
-      />
-      {working ? <WorkingDot size={size} muted={muted} /> : null}
-      {muted ? <MutedBadge size={size} /> : null}
-    </View>
-  );
 }
 
 function WorkingDot({ size, muted }: { size: number; muted: boolean }) {
@@ -244,43 +186,24 @@ function MutedBadge({ size }: { size: number }) {
   );
 }
 
-function LegacyBotAvatar({
+export const BotAvatar = memo(function BotAvatar({
   color,
   size = 54,
   status,
   identity,
+  avatarSet,
   muted = false,
   motion = "static",
   composing = false,
   pokeable = false,
-}: {
-  color: string;
-  size?: number;
-  status?: string;
-  identity?: string;
-  muted?: boolean;
-  /**
-   * How the avatar may move: still (the default), lazy (inbox rows, pinned chats and the chat
-   * header: still at rest, moving while the bot is busy), live (the call card: also blinks at rest) or
-   * running (the activity mark in a chat).
-   */
-  motion?: AvatarMotionMode;
-  /**
-   * The bot is writing its reply: a moving avatar turns into the typing dots, and no avatar
-   * shows the working dot.
-   */
-  composing?: boolean;
-  /** A tap plays a little reaction (the activity mark). */
-  pokeable?: boolean;
-}) {
+}: BotAvatarProps) {
   const tokens = useMobileTokens();
   const state = avatarLifeState(status, composing);
   // The working dot marks a bot at work, not one writing its reply; a running avatar is
   // itself that sign, so it carries none.
   const isWorking = isRunWorking(status) && !composing && motion !== "running";
-  const parsed = mobileBotAvatarPresentation(color);
-  const fillColor = parsed.kind === "shape" || parsed.kind === "color" ? parsed.color : color;
-  const eyeColor = botEyeInk(fillColor, tokens);
+  const parsed = mobileBotAvatarPresentation(color, identity, avatarSet);
+  const fillColor = parsed.kind === "lares" ? parsed.color : tokens.foreground;
   const onScreen = useAvatarOnScreen();
   const reducedMotion = useReducedMotion();
   const settling = useSettling(state);
@@ -295,9 +218,16 @@ function LegacyBotAvatar({
   });
   const life = useLife(state, clock, size, motion, identity || color);
   const poke = usePoke(life, pokeable && clock === "running");
+  const { pokeProgress } = life;
+  // A tap in flight settles the moment the avatar stops moving.
+  useEffect(() => {
+    if (clock === "running") return;
+    cancelAnimation(pokeProgress);
+    pokeProgress.value = 1;
+  }, [clock, pokeProgress]);
   const bodyStyle = useBodyStyle(life, size);
   const picture =
-    parsed.kind === "image" && parsed.imageUrl ? (
+    parsed.kind === "image" ? (
       <View
         style={{
           width: size,
@@ -310,20 +240,10 @@ function LegacyBotAvatar({
       >
         <Image source={{ uri: parsed.imageUrl }} style={{ width: size, height: size }} />
       </View>
-    ) : parsed.kind === "shape" ? (
-      <ShippedShapeAvatar
-        color={parsed.color}
-        eyeColor={eyeColor}
-        shapePath={parsed.shapePath}
-        size={size}
-        life={life}
-        bodyStyle={bodyStyle}
-      />
     ) : (
-      <OrganicAvatar
-        color={fillColor}
-        eyeColor={eyeColor}
-        identity={identity}
+      <LaresAvatar
+        color={parsed.color}
+        style={parsed.style}
         size={size}
         life={life}
         bodyStyle={bodyStyle}
@@ -347,7 +267,7 @@ function LegacyBotAvatar({
   ) : (
     avatar
   );
-}
+});
 
 /** The three typing dots a writing bot's avatar turns into; the middle one is its body. */
 function ThinkingDots({ color, size, life }: { color: string; size: number; life: AvatarLife }) {
@@ -405,69 +325,61 @@ function useBarEyes(eyes: AvatarEyes, viewBox: string, life: AvatarLife) {
   return [useAnimatedProps(eyeProps(eyes.leftCx)), useAnimatedProps(eyeProps(eyes.rightCx))];
 }
 
-function ShippedShapeAvatar({
+function LaresAvatar({
   color,
-  eyeColor,
-  shapePath,
+  style,
   size,
   life,
   bodyStyle,
 }: {
   color: string;
-  eyeColor: string;
-  shapePath: string;
+  style: Parameters<typeof laresAvatarArt>[0];
   size: number;
   life: AvatarLife;
   bodyStyle: BodyStyle;
 }) {
-  const eyes = SHIPPED_BOT_AVATAR_EYES;
-  const [leftEye, rightEye] = useBarEyes(eyes, SHIPPED_BOT_AVATAR_VIEWBOX, life);
+  const art = laresAvatarArt(style, color);
+  const [left, right] = art.eyes as [(typeof art.eyes)[number], (typeof art.eyes)[number]];
+  const eyes: AvatarEyes = {
+    width: left.width,
+    height: left.height,
+    leftCx: left.x + left.width / 2,
+    rightCx: right.x + right.width / 2,
+    cy: left.y + left.height / 2,
+  };
+  const [leftEye, rightEye] = useBarEyes(eyes, art.viewBox, life);
+  const layers = (list: typeof art.under) =>
+    list.map((layer, index) => (
+      <Path
+        key={index}
+        d={layer.d}
+        fill={layer.fill}
+        stroke={layer.stroke}
+        strokeWidth={layer.strokeWidth}
+        strokeLinejoin="round"
+        strokeLinecap={layer.linecap}
+        strokeDasharray={layer.dash}
+        opacity={layer.opacity}
+      />
+    ));
   return (
     <Animated.View style={[{ width: size, height: size }, bodyStyle]}>
-      <Svg width={size} height={size} viewBox={SHIPPED_BOT_AVATAR_VIEWBOX}>
-        <Path d={shapePath} fill={color} />
-        <G fill={eyeColor}>
-          <AnimatedRect animatedProps={leftEye} width={eyes.width} rx={eyes.width / 2} />
-          <AnimatedRect animatedProps={rightEye} width={eyes.width} rx={eyes.width / 2} />
-        </G>
-      </Svg>
-    </Animated.View>
-  );
-}
-
-function OrganicAvatar({
-  color,
-  eyeColor,
-  identity,
-  size,
-  life,
-  bodyStyle,
-}: {
-  color: string;
-  eyeColor: string;
-  identity?: string;
-  size: number;
-  life: AvatarLife;
-  bodyStyle: BodyStyle;
-}) {
-  const seed = avatarIdentitySeed(identity || color || "#8B5CF6");
-  const eyes = ORGANIC_AVATAR_EYES;
-  const [leftEye, rightEye] = useBarEyes(eyes, ORGANIC_AVATAR_VIEWBOX, life);
-  return (
-    <Animated.View style={[{ width: size, height: size }, bodyStyle]}>
-      <Svg width={size} height={size} viewBox={ORGANIC_AVATAR_VIEWBOX}>
-        <Path d={organicAvatarPath(seed)} fill={color} />
-        <G transform={`rotate(${organicAvatarEyeTilt(seed)})`}>
+      <Svg width={size} height={size} viewBox={art.viewBox}>
+        {layers(art.under)}
+        <G rotation={art.eyeTilt} originX={art.eyeOrigin.x} originY={art.eyeOrigin.y}>
           {[leftEye, rightEye].map((props, index) => (
             <AnimatedRect
               key={index}
               animatedProps={props}
               width={eyes.width}
               rx={eyes.width / 2}
-              fill={eyeColor}
+              fill={art.eyeFill}
+              stroke={art.eyeStroke}
+              strokeWidth={art.eyeStrokeWidth}
             />
           ))}
         </G>
+        {layers(art.over)}
       </Svg>
     </Animated.View>
   );

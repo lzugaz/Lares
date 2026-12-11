@@ -1,11 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
 import type { SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import {
-  botAvatarActivity,
-  chatSnoozed,
-  groupBotsForSidebar,
-  logoAvatarNeedsAttention,
-} from "@rakazo/core";
+import { chatSnoozed, groupBotsForSidebar, logoAvatarNeedsAttention } from "@rakazo/core";
 import { rpc, selectedSpaceId } from "../api/api";
 import { adoptDeletedSpaceFallback, selectSpace } from "../api/api-server";
 import type { MobileBot, MobileGroup, MobileSpace } from "../api/mobile-types";
@@ -51,8 +46,7 @@ export type InboxItem = InboxSpaceItem | { type: "pinned"; chats: PinnedChat[] }
 /** A bot waiting on you: a question or an approval only you can answer. */
 export function botNeedsAttention(bot: MobileBot | SpaceBot): boolean {
   const activity = mobileLogoAvatarActivity.getActivity(bot.id, bot.status);
-  // Every row asks, so read the avatar only for a bot that is waiting.
-  return logoAvatarNeedsAttention(activity) && botAvatarActivity(bot, activity) === activity;
+  return logoAvatarNeedsAttention(activity);
 }
 
 /** What a chat adds to the off-screen unread pills: unread, and a bot waiting on you. */

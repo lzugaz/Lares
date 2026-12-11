@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { BotAvatarSet } from "@rakazo/contracts";
+import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
 import { DEFAULT_BOT_AVATAR_COLOR } from "@rakazo/ui-web";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
@@ -11,26 +11,18 @@ import { AvatarStudioPopover } from "./avatar-studio-popover";
 
 let container: HTMLDivElement;
 let root: Root;
-const changed = vi.fn<(value: string, avatarSet?: BotAvatarSet) => void>();
+const changed = vi.fn<(value: string) => void>();
 
-function Harness({
-  value: initial,
-  avatarSet: initialSet,
-}: {
-  value: string;
-  avatarSet?: BotAvatarSet;
-}) {
+function Harness({ value: initial, avatarSet }: { value: string; avatarSet?: "rakazo" }) {
   const [value, setValue] = useState(initial);
-  const [avatarSet, setAvatarSet] = useState(initialSet);
   return (
     <AvatarStudioPopover
       value={value}
       identity="sample-bot"
       avatarSet={avatarSet}
-      onChange={(next, nextSet) => {
-        changed(next, nextSet);
+      onChange={(next) => {
+        changed(next);
         setValue(next);
-        if (nextSet !== undefined) setAvatarSet(nextSet);
       }}
     />
   );
@@ -63,49 +55,45 @@ function button(name: string) {
 async function click(name: string) {
   await act(async () => button(name).click());
 }
-async function render(value: string, avatarSet?: BotAvatarSet, key = "initial") {
-  await act(async () => root.render(<Harness key={key} value={value} avatarSet={avatarSet} />));
+async function render(value: string, avatarSet?: "rakazo") {
+  await act(async () => root.render(<Harness value={value} avatarSet={avatarSet} />));
 }
 
-describe("selectable bot icon sets", () => {
-  it("keeps a legacy appearance on open, saves a Lares switch, and restores the saved set on reload", async () => {
+describe("Lares bot styles", () => {
+  it("offers only Lares characters and no icon set", async () => {
     await render("#10B981");
     await click("Customize bot avatar");
-    expect(button("Original").getAttribute("aria-selected")).toBe("true");
-    expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
+    expect(document.querySelector('[role="tablist"] [aria-selected]')).not.toBeNull();
+    expect(() => button("Original")).toThrow();
+    expect(document.querySelectorAll("[data-lares-style][aria-pressed]")).toHaveLength(
+      LARES_AVATAR_STYLES.length,
+    );
     expect(changed).not.toHaveBeenCalled();
-    await click("Lares");
-    expect(changed).toHaveBeenLastCalledWith("#10B981", "rakazo");
-    expect(document.querySelector(".rakazo-logo-avatar")).not.toBeNull();
-    await render("#10B981", "rakazo", "reload");
-    await click("Customize bot avatar");
-    expect(button("Lares").getAttribute("aria-selected")).toBe("true");
-    await click("Original");
-    expect(changed).toHaveBeenLastCalledWith("#10B981", "organic");
-    expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
-    expect(button("wedge")).toBeDefined();
   });
 
-  it("leaves a photo intact until the user explicitly selects another set", async () => {
+  it("saves a picked character and keeps it while the color changes", async () => {
+    await render("#8B5CF6");
+    await click("Customize bot avatar");
+    await click("Shape 7");
+    expect(changed).toHaveBeenLastCalledWith("#A97EFE::lares_aureus");
+    await click("Color #00C972");
+    expect(changed).toHaveBeenLastCalledWith("#00C972::lares_aureus");
+  });
+
+  it("shows an earlier studio shape as the character that replaced it", async () => {
+    await render("#8B5CF6::shape_2");
+    await click("Customize bot avatar");
+    expect(button("Shape 5").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("replaces a photo with a character the user picks, and Reset restores a plain color", async () => {
     const photo = "data:image/png;base64,abc";
     await render(photo);
-    expect(document.querySelector(`img[src="${photo}"]`)).not.toBeNull();
     await click("Customize bot avatar");
     expect(changed).not.toHaveBeenCalled();
-    expect(document.querySelector(`img[src="${photo}"]`)).not.toBeNull();
-    await click("Lares");
-    expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR, "rakazo");
-    expect(document.querySelector(`img[src="${photo}"]`)).toBeNull();
-  });
-
-  it("keeps explicit original shapes and their chosen set while changing colour", async () => {
-    await render("#8B5CF6::shape_2", "organic");
-    await click("Customize bot avatar");
-    expect(changed).not.toHaveBeenCalled();
-    await click("Color #00C972");
-    expect(changed).toHaveBeenLastCalledWith("#00C972::shape_2", undefined);
-    expect(button("Original").getAttribute("aria-selected")).toBe("true");
-    await click("Lares");
-    expect(changed).toHaveBeenLastCalledWith("#00C972", "rakazo");
+    await click("Shape 3");
+    expect(changed).toHaveBeenLastCalledWith(`${DEFAULT_BOT_AVATAR_COLOR}::lares_column`);
+    await click("Reset");
+    expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR);
   });
 });

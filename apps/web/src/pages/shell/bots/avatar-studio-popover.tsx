@@ -1,17 +1,12 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import type { BotAvatarSet } from "@rakazo/contracts";
-import { resolveBotAvatarSet } from "@rakazo/contracts";
-import {
-  botLookState,
-  botLookWithColor,
-  botLookWithShape,
-  SHIPPED_BOT_AVATAR_SHAPE_KEYS,
-} from "@rakazo/core";
+import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
+import { botLookState, botLookWithColor, botLookWithStyle } from "@rakazo/core";
 import {
   BOT_COLORS,
   BotAvatar,
-  BotShapePreview,
+  BotStylePreview,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -29,105 +24,42 @@ import { Check, Pencil, Sparkles, Upload, X } from "lucide-react";
 import type { ClipboardEvent, DragEvent } from "react";
 import { useRef, useState } from "react";
 
-/**
- * The shape grid and color row for a bot's look. With `organicIdentities`, the grid also offers
- * the organic body each identity draws (for a bot that has no id yet); without them, the first
- * cell restores the bot's own organic body.
- */
+/** The Lares character grid and color row for a bot's look. */
 export function BotLookPicker({
   value,
   identity,
-  organicIdentities,
-  avatarSet = "organic",
-  onAvatarSetChange,
   onChange,
 }: {
   value: string;
   identity?: string;
-  organicIdentities?: readonly string[];
-  avatarSet?: BotAvatarSet;
-  onAvatarSetChange?: (set: BotAvatarSet, value: string) => void;
-  onChange: (value: string, identity?: string) => void;
+  onChange: (value: string) => void;
 }) {
-  const {
-    photo,
-    shapeIndex,
-    color: currentColor,
-    defaultLook: isDefaultLook,
-  } = botLookState(value);
+  const { photo, style, color: currentColor } = botLookState(value, identity);
 
   return (
     <div className="space-y-4">
-      {/* Only one bot's own editor overrides the account's set; a new bot takes the default. */}
-      {onAvatarSetChange ? (
-        <Tabs
-          value={avatarSet}
-          onValueChange={(next) =>
-            onAvatarSetChange(resolveBotAvatarSet(next), defaultBotAvatarValue(value))
-          }
-        >
-          <TabsList className="w-full" aria-label={t`Icon set`}>
-            <TabsTrigger value="organic" className="flex-1">
-              <Trans>Original</Trans>
-            </TabsTrigger>
-            <TabsTrigger value="rakazo" className="flex-1">
-              <Trans>Lares</Trans>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      ) : null}
-      {avatarSet === "organic" ? (
-        <div>
-          {organicIdentities ? null : (
-            <div className="mb-2 text-caption font-medium tracking-wider text-muted-foreground uppercase">
-              <Trans>Shape</Trans>
-            </div>
-          )}
-          <div
-            className={`grid place-items-center gap-2 ${organicIdentities ? "grid-cols-4 sm:grid-cols-8 sm:gap-1" : "grid-cols-3"}`}
-          >
-            {organicIdentities ? (
-              organicIdentities.map((organicIdentity, index) => (
-                <BotShapePreview
-                  key={organicIdentity}
-                  identity={organicIdentity}
-                  label={t`Shape ${index + 1}`}
-                  color={currentColor}
-                  selected={isDefaultLook && identity === organicIdentity}
-                  onClick={() => onChange(currentColor, organicIdentity)}
-                />
-              ))
-            ) : (
-              <BotShapePreview
-                identity={identity}
-                label={t`Own shape`}
-                color={currentColor}
-                selected={isDefaultLook}
-                onClick={() => {
-                  const next = defaultBotAvatarValue(value);
-                  if (next !== value) onChange(next);
-                }}
-              />
-            )}
-            {SHIPPED_BOT_AVATAR_SHAPE_KEYS.map((key, index) => (
-              <BotShapePreview
-                key={key}
-                shapeIndex={index}
-                color={currentColor}
-                selected={shapeIndex === index}
-                onClick={() => onChange(botLookWithShape(currentColor, index))}
-              />
-            ))}
-          </div>
+      <div>
+        <div className="mb-2 text-caption font-medium tracking-wider text-muted-foreground uppercase">
+          <Trans>Shape</Trans>
         </div>
-      ) : null}
+        <div className="grid grid-cols-4 place-items-center gap-2">
+          {LARES_AVATAR_STYLES.map((key, index) => (
+            <BotStylePreview
+              key={key}
+              style={key}
+              label={t`Shape ${index + 1}`}
+              color={currentColor}
+              selected={!photo && style === key}
+              onClick={() => onChange(botLookWithStyle(currentColor, key))}
+            />
+          ))}
+        </div>
+      </div>
 
       <div>
-        {organicIdentities ? null : (
-          <div className="mb-2 text-caption font-medium tracking-wider text-muted-foreground uppercase">
-            <Trans>Color</Trans>
-          </div>
-        )}
+        <div className="mb-2 text-caption font-medium tracking-wider text-muted-foreground uppercase">
+          <Trans>Color</Trans>
+        </div>
         <div className="grid grid-cols-6 place-items-center gap-2">
           {BOT_COLORS.map((color) => {
             const selected = currentColor.toLowerCase() === color.toLowerCase() && !photo;
@@ -135,7 +67,7 @@ export function BotLookPicker({
               <button
                 key={color}
                 type="button"
-                onClick={() => onChange(botLookWithColor(value, color))}
+                onClick={() => onChange(botLookWithColor(value, color, identity))}
                 aria-label={t`Color ${color}`}
                 aria-pressed={selected}
                 className={`size-6 rounded-full border transition-transform hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring ${
@@ -325,9 +257,7 @@ export function AvatarStudioPopover({
               <BotLookPicker
                 value={value}
                 identity={identity}
-                avatarSet={avatarSet}
                 onChange={(next) => onChange(next)}
-                onAvatarSetChange={(set, next) => onChange(next, set)}
               />
             </TabsContent>
             <TabsContent value="upload">

@@ -2646,8 +2646,7 @@ msgstr "Bot 화면"
 msgid "Bot screen preview"
 msgstr "봇 화면 미리보기"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
 msgstr "봇 스타일"
 
@@ -5858,11 +5857,6 @@ msgstr "컴퓨터를 시작하지 못했습니다"
 msgid "Couldn’t submit the draft"
 msgstr "초안을 제출하지 못했습니다"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "봇 스타일을 업데이트하지 못했습니다"
-
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Couldn't update conversation"
 msgstr "대화를 업데이트하지 못했습니다"
@@ -6221,7 +6215,6 @@ msgstr "거절됨"
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/bot-settings.tsx
-#: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -8078,11 +8071,6 @@ msgstr "https://example.com/openapi.json"
 msgid "I’m done"
 msgstr "조작 끝내기"
 
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "아이콘 세트"
-
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
 msgstr "문제가 생기면"
@@ -8607,11 +8595,7 @@ msgid "Language"
 msgstr "언어"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Lares"
 msgstr "Lares"
 
@@ -10932,10 +10916,6 @@ msgstr "조직 옵션"
 msgid "Organization settings"
 msgstr "조직 설정"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
 msgstr "원본"
@@ -10990,10 +10970,6 @@ msgstr "출력"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Own computer"
 msgstr "전용 컴퓨터"
-
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Own shape"
-msgstr "원래 모양"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/page-share.tsx

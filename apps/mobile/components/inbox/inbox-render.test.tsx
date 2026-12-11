@@ -510,8 +510,13 @@ it("says working only while the bot works, and shows nothing beside the time", (
       />
     )),
   );
-  // A "Needs you" computer card or an ask card is the state; the row must not claim work.
-  expect(rowLabels()).toEqual(["Helper, Working…, Hi", "Helper, Hi", "Helper, Hi", "Helper, Hi"]);
+  // A bot waiting on you reads as needing attention, never as working.
+  expect(rowLabels()).toEqual([
+    "Helper, Working…, Hi",
+    "Helper, Needs attention, Hi",
+    "Helper, Needs attention, Hi",
+    "Helper, Hi",
+  ]);
   // The avatar's motion and corner dot are the only working sign; the time stands alone.
   expect(Array.from(container.querySelectorAll("button"), (row) => row.textContent)).toEqual([
     "HelperHi",

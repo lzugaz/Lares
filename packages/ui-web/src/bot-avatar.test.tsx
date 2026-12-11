@@ -4,38 +4,28 @@ import { describe, expect, it } from "vitest";
 import {
   BOT_COLORS,
   BotAvatar,
-  BotShapePreview,
+  BotStylePreview,
   DEFAULT_BOT_AVATAR_COLOR,
   defaultBotAvatarValue,
-  parseBotAvatar,
   resolvePersonaColorDef,
 } from "./bot-avatar.js";
 
 describe("BotAvatar", () => {
-  it("moves a working studio shape like an organic body, without a ring", () => {
+  it("moves a working character without a ring", () => {
     const html = renderToString(
-      <BotAvatar color="#8B5CF6::shape_0" identity="maya" status="running" />,
+      <BotAvatar color="#8B5CF6::lares_column" identity="maya" status="running" />,
     );
-    expect(html).toContain("rakazo-shape-avatar");
+    expect(html).toContain('data-lares-style="column"');
     expect(html).toContain('data-working="true"');
     expect(html).toContain("rakazo-mascot-avatar-body-working");
     expect(html).not.toContain("rakazo-bot-avatar-ring");
-    expect(html).not.toContain("<animate");
-  });
-
-  it("scales a shape's motion and glow to match an organic body on screen", () => {
-    const unit = (html: string) => html.match(/--rakazo-mascot-unit:([\d.]+)px/)?.[1];
-    const shape = renderToString(<BotAvatar color="#8B5CF6::shape_0" status="running" />);
-    const organic = renderToString(<BotAvatar color="#8B5CF6" status="running" />);
-    expect(Number(unit(shape))).toBeCloseTo(259 / 120);
-    expect(unit(organic)).toBe("1");
   });
 
   // Button sizes any SVG without a size class, which beats width/height attributes but not inline styles.
-  it("sizes the shape with an inline style so icon sizing in a button cannot shrink it", () => {
-    const html = renderToString(<BotAvatar color="#8B5CF6::shape_0" size={26} />);
-    const shape = html.match(/<svg[^>]*rakazo-shape-avatar[^>]*>/)?.[0];
-    expect(shape).toMatch(/style="[^"]*width:26px;height:26px/);
+  it("sizes the character with an inline style so icon sizing in a button cannot shrink it", () => {
+    const html = renderToString(<BotAvatar color="#8B5CF6::lares_blob" size={26} />);
+    const svg = html.match(/<svg[^>]*rakazo-lares-avatar[^>]*>/)?.[0];
+    expect(svg).toMatch(/style="[^"]*width:26px;height:26px/);
   });
 
   it.each([...WORKING_RUN_STATUSES])("marks run status %s as working", (status) => {
@@ -49,23 +39,19 @@ describe("BotAvatar", () => {
     expect(html).toContain('data-working="false"');
   });
 
-  it("renders distinct shapes for distinct bot identities", () => {
-    const maya = renderToString(<BotAvatar color={DEFAULT_BOT_AVATAR_COLOR} identity="maya" />);
-    const github = renderToString(<BotAvatar color={DEFAULT_BOT_AVATAR_COLOR} identity="github" />);
-    expect(maya).not.toEqual(github);
+  it("draws a plain-color bot as the character its id picks", () => {
+    const first = renderToString(<BotAvatar color={DEFAULT_BOT_AVATAR_COLOR} identity="maya" />);
+    expect(first).toBe(
+      renderToString(<BotAvatar color={DEFAULT_BOT_AVATAR_COLOR} identity="maya" />),
+    );
+    expect(first).toContain("data-lares-style=");
   });
 
-  it("parses shape indexes from encoded color values", () => {
-    const parsed = parseBotAvatar(`${DEFAULT_BOT_AVATAR_COLOR}::shape_3`);
-    expect(parsed.color).toBe(DEFAULT_BOT_AVATAR_COLOR);
-    expect(parsed.shapeIndex).toBe(3);
-    expect(parsed.isImage).toBe(false);
-  });
-
-  it("normalizes malformed shape suffixes to shape 0", () => {
-    expect(parseBotAvatar(`${DEFAULT_BOT_AVATAR_COLOR}::shape_-1`).shapeIndex).toBe(0);
-    expect(parseBotAvatar(`${DEFAULT_BOT_AVATAR_COLOR}::shape_3junk`).shapeIndex).toBe(0);
-    expect(parseBotAvatar(`${DEFAULT_BOT_AVATAR_COLOR}::shape_`).shapeIndex).toBe(0);
+  it("maps an earlier studio shape and the removed logo set onto Lares characters", () => {
+    const shaped = renderToString(<BotAvatar color="#8B5CF6::shape_3" identity="maya" />);
+    expect(shaped).toContain('data-lares-style="column"');
+    const logo = renderToString(<BotAvatar color="#8B5CF6" avatarSet="rakazo" identity="maya" />);
+    expect(logo).toContain('data-lares-style="centurion"');
   });
 
   it("resolves explicit colors and shapes", () => {
@@ -122,9 +108,6 @@ describe("BotAvatar", () => {
   });
 
   it("does not treat arbitrary http(s) color values as remote images", () => {
-    const parsed = parseBotAvatar("https://evil.example/track.png");
-    expect(parsed.isImage).toBe(false);
-    expect(parsed.imageUrl).toBeUndefined();
     const html = renderToString(
       <BotAvatar color="https://evil.example/track.png" identity="maya" size={32} />,
     );
@@ -132,87 +115,32 @@ describe("BotAvatar", () => {
     expect(html).not.toContain("evil.example");
   });
 
-  it("restores a plain color that renders the organic body instead of a pinned shape", () => {
-    expect(defaultBotAvatarValue(`${DEFAULT_BOT_AVATAR_COLOR}::shape_3`)).toBe(
+  it("restores a plain color when the look is reset", () => {
+    expect(defaultBotAvatarValue(`${DEFAULT_BOT_AVATAR_COLOR}::lares_aureus`)).toBe(
       DEFAULT_BOT_AVATAR_COLOR,
     );
     expect(defaultBotAvatarValue("#EAB308::shape_1")).toBe("#EAB308");
-    expect(defaultBotAvatarValue("#abc::shape_2")).toBe("#abc");
-    expect(defaultBotAvatarValue("#fff")).toBe("#fff");
     expect(defaultBotAvatarValue("data:image/png;base64,abc")).toBe(DEFAULT_BOT_AVATAR_COLOR);
-    expect(defaultBotAvatarValue("#zzzzzz::shape_1")).toBe(DEFAULT_BOT_AVATAR_COLOR);
     expect(defaultBotAvatarValue("")).toBe(DEFAULT_BOT_AVATAR_COLOR);
-
-    const restored = renderToString(
-      <BotAvatar
-        color={defaultBotAvatarValue(`${DEFAULT_BOT_AVATAR_COLOR}::shape_4`)}
-        identity="maya"
-      />,
-    );
-    const shaped = renderToString(
-      <BotAvatar color={`${DEFAULT_BOT_AVATAR_COLOR}::shape_4`} identity="maya" />,
-    );
-    expect(restored).toContain("rakazo-organic-avatar");
-    expect(restored).not.toContain("rakazo-shape-avatar");
-    expect(shaped).toContain("rakazo-shape-avatar");
-    expect(shaped).not.toContain("rakazo-organic-avatar");
   });
 
-  it("exposes shape picker name and pressed state", () => {
+  it("exposes the style picker name and pressed state", () => {
     const html = renderToString(
-      <BotShapePreview shapeIndex={0} color="#8B5CF6" selected onClick={() => undefined} />,
+      <BotStylePreview
+        style="temple"
+        label="Shape 8"
+        color="#8B5CF6"
+        selected
+        onClick={() => undefined}
+      />,
     );
-    expect(html).toContain('aria-label="hex"');
+    expect(html).toContain('aria-label="Shape 8"');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain("focus-visible:ring-2");
   });
 
-  it("previews an organic body when no studio shape is given", () => {
-    const html = renderToString(
-      <BotShapePreview identity="maya" label="Shape 1" color="#8B5CF6" selected={false} />,
-    );
-    expect(html).toContain('aria-label="Shape 1"');
-    expect(html).toContain("rakazo-organic-avatar");
-  });
-
-  it("morphs the organic body only while working", () => {
-    const morphing = (status: string) =>
-      [
-        ...renderToString(<BotAvatar color="#8B5CF6" status={status} />).matchAll(
-          /rakazo-mascot-avatar-body-(idle|working)"[^>]*>(<animate)?/g,
-        ),
-      ]
-        .filter((match) => match[2])
-        .map((match) => match[1]);
-    expect(morphing("idle")).toEqual([]);
-    expect(morphing("running")).toEqual(["working"]);
-  });
-
-  it("draws every plain-colour bot with the organic body", () => {
-    const html = renderToString(<BotAvatar color={DEFAULT_BOT_AVATAR_COLOR} identity="maya" />);
-    expect(html).toContain("rakazo-organic-avatar");
-    expect(html).not.toContain("rakazo-bot-avatar-visor");
-  });
-
-  it("keeps uploaded images", () => {
-    const html = renderToString(<BotAvatar color="data:image/png;base64,abc" identity="maya" />);
-    expect(html).toContain("<img");
-    expect(html).not.toContain("rakazo-organic-avatar");
-  });
-
-  it("keeps an encoded studio shape", () => {
-    const html = renderToString(
-      <BotAvatar color={`${DEFAULT_BOT_AVATAR_COLOR}::shape_3`} identity="maya" />,
-    );
-    expect(html).toContain("rakazo-shape-avatar");
-    expect(html).not.toContain("rakazo-organic-avatar");
-  });
-
-  it("fills the organic body with the resolved palette hex when the custom color is invalid", () => {
-    const fallback = resolvePersonaColorDef("maya", "#zzzzzz");
-    const html = renderToString(<BotAvatar color="#zzzzzz" identity="maya" />);
-    expect(html).toContain("rakazo-organic-avatar");
-    expect(html).toContain(`fill="${fallback.hex}"`);
-    expect(html).not.toContain("#zzzzzz");
+  it("draws the glossy eyes of a character", () => {
+    const html = renderToString(<BotAvatar color="#A8233D::lares_centurion" />);
+    expect(html).toContain('fill="#FFFFFF"');
   });
 });

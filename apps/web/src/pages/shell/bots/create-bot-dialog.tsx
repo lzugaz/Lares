@@ -1,13 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet, Space } from "@rakazo/contracts";
+import type { Space } from "@rakazo/contracts";
 import { BOT_NAME_MAX_LENGTH } from "@rakazo/contracts";
-import {
-  chooseSpaceId,
-  newBotLook,
-  newBotLookInput,
-  newBotPreviewIdentity,
-  ORGANIC_PREVIEW_IDENTITIES,
-} from "@rakazo/core";
+import { chooseSpaceId, newBotLook, newBotLookInput } from "@rakazo/core";
 import {
   BotAvatar,
   Button,
@@ -31,24 +25,19 @@ import { BotLookPicker } from "./avatar-studio-popover";
 export interface CreateBotDialogInput {
   name: string;
   color: string;
-  /** Reserve the logo preview's persistent seed through creation and retries. */
+  /** Reserve the preview's id through creation and retries. */
   id?: string;
-  /** The organic family the preview drew; omitted when a studio shape is picked. */
-  avatarFamily?: number;
   /** The chosen space, when it is not the current one. */
   spaceId?: string;
 }
 
 /** Mounted only while open; the parent unmounts it from `onCancel` or after `onCreate`. */
 export function CreateBotDialog({
-  avatarSet,
   spaces,
   currentSpaceId,
   onCancel,
   onCreate,
 }: {
-  /** The account's set: the server gives it to the new bot, so the preview draws it too. */
-  avatarSet: BotAvatarSet;
   spaces: readonly Space[];
   currentSpaceId: string | null;
   onCancel: () => void;
@@ -64,7 +53,6 @@ export function CreateBotDialog({
     setSpaceId((current) => chooseSpaceId(current, spaces, currentSpaceId));
   }, [spaces, currentSpaceId]);
   const [look, setLook] = useState(newBotLook);
-  const identity = newBotPreviewIdentity(avatarSet, look);
   // Creating the bot closes this dialog, so a success keeps it held.
   const save = useSave({ save: onCreate, closesScreen: true });
   const submitting = save.pending;
@@ -76,7 +64,7 @@ export function CreateBotDialog({
     if (!trimmed || submitting || botsLocked) return;
     save.run({
       name: trimmed,
-      ...newBotLookInput(avatarSet, look),
+      ...newBotLookInput(look),
       ...(spaceId && spaceId !== currentSpaceId ? { spaceId } : {}),
     });
   }
@@ -108,7 +96,7 @@ export function CreateBotDialog({
             </DialogTitle>
           </DialogHeader>
           <div className="flex justify-center py-2">
-            <BotAvatar color={look.color} identity={identity} size={96} avatarSet={avatarSet} />
+            <BotAvatar color={look.color} identity={look.id} size={96} />
           </div>
           {spaces.length > 1 ? (
             <Field>
@@ -144,12 +132,8 @@ export function CreateBotDialog({
           ) : null}
           <BotLookPicker
             value={look.color}
-            identity={identity}
-            organicIdentities={ORGANIC_PREVIEW_IDENTITIES}
-            avatarSet={avatarSet}
-            onChange={(color, picked) => {
-              setLook((current) => ({ ...current, color, identity: picked ?? current.identity }));
-            }}
+            identity={look.id}
+            onChange={(color) => setLook((current) => ({ ...current, color }))}
           />
           <DialogFooter>
             <Button type="button" variant="outline" disabled={submitting} onClick={onCancel}>

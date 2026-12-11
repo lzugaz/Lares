@@ -1,27 +1,19 @@
-import { BotAvatarSetSchema, isBotAvatarValue, resolveBotAvatarSet } from "@rakazo/contracts";
+import {
+  BotAvatarSetSchema,
+  isBotAvatarValue,
+  LARES_AVATAR_STYLES,
+  parseBotAvatarValue,
+  resolveBotAvatarSet,
+} from "@rakazo/contracts";
 import {
   avatarEyeRects,
-  avatarIdentitySeed,
   BOT_COLOR_LIST,
-  botEyeTone,
-  botLookWithShape,
-  LOGO_AVATAR_BODY_Y,
-  LOGO_AVATAR_EYES,
-  LOGO_AVATAR_VIEWBOX,
-  LOGO_BODY_PATH,
-  logoAvatarEyeInk,
-  ORGANIC_AVATAR_EYES,
-  ORGANIC_AVATAR_VIEWBOX,
-  organicAvatarEyeTilt,
-  organicAvatarPath,
-  parseBotAvatarValue,
+  botLookStyle,
+  botLookWithStyle,
+  LARES_AVATAR_STYLE_NAMES,
+  laresAvatarArt,
+  laresAvatarSilhouette,
   resolvePersonaColorDef,
-  SHIPPED_BOT_AVATAR_EYES,
-  SHIPPED_BOT_AVATAR_SHAPE_KEYS,
-  SHIPPED_BOT_AVATAR_SHAPE_NAMES,
-  SHIPPED_BOT_AVATAR_VIEWBOX,
-  seededLogoAvatarColor,
-  shippedBotAvatarShapePath,
 } from "@rakazo/core/avatar-art";
 import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
 import type { Result, Sources } from "../../app.contract.d.ts";
@@ -31,51 +23,24 @@ import { avatarRequest } from "./avatar-request.prompt.ts";
 
 type BotAvatar = Result<"newBotLook">["avatar"];
 
-/** The same still avatar in a bot's profile, chats and groups. */
+/**
+ * The same still avatar in a bot's profile, chats and groups. Exact draws one body path with two
+ * eyes, so a character shows as its silhouette in its main color; accessories are not drawn here.
+ */
 export function botAvatar(id: string, value: string, avatarSet?: string): BotAvatar {
   const parsed = parseBotAvatarValue(value);
-  if (avatarSet === "rakazo" && parsed.kind !== "shape" && parsed.kind !== "image") {
-    const color = resolvePersonaColorDef(
-      id,
-      parsed.kind === "color" ? parsed.color : seededLogoAvatarColor(id),
-    ).hex;
-    return {
-      path: LOGO_BODY_PATH,
-      frame: LOGO_AVATAR_VIEWBOX,
-      eyes: avatarEyeRects(LOGO_AVATAR_EYES),
-      color,
-      eye: logoAvatarEyeInk(color),
-      photo: "",
-      photoUrl: "",
-      tilt: 0,
-      offset: LOGO_AVATAR_BODY_Y,
-    };
-  }
   const color = resolvePersonaColorDef(
     id,
-    parsed.kind === "color" || parsed.kind === "shape" ? parsed.color : undefined,
+    parsed.kind === "color" || parsed.kind === "lares" ? parsed.color : undefined,
   ).hex;
-  const eye = botEyeTone(color);
-  if (parsed.kind === "shape") {
-    return {
-      path: shippedBotAvatarShapePath(parsed.shapeIndex),
-      frame: SHIPPED_BOT_AVATAR_VIEWBOX,
-      eyes: avatarEyeRects(SHIPPED_BOT_AVATAR_EYES),
-      color,
-      eye,
-      photo: "",
-      photoUrl: "",
-      tilt: 0,
-      offset: 0,
-    };
-  }
-  const seed = avatarIdentitySeed(id);
+  const style = botLookStyle(value, id, avatarSet);
+  const art = laresAvatarArt(style, color);
   return {
-    path: organicAvatarPath(seed),
-    frame: ORGANIC_AVATAR_VIEWBOX,
-    eyes: avatarEyeRects(ORGANIC_AVATAR_EYES),
-    color,
-    eye,
+    path: laresAvatarSilhouette(style),
+    frame: art.viewBox,
+    eyes: art.eyes.map(({ x, y, width, height, rx }) => ({ x, y, width, height, rx })),
+    color: art.under.find((layer) => layer.fill !== "none")?.fill ?? color,
+    eye: "light",
     photo:
       parsed.kind === "image" &&
       !parsed.imageUrl.startsWith("/") &&
@@ -83,7 +48,7 @@ export function botAvatar(id: string, value: string, avatarSet?: string): BotAva
         ? parsed.imageUrl
         : "",
     photoUrl: parsed.kind === "image" && parsed.imageUrl.startsWith("/") ? parsed.imageUrl : "",
-    tilt: organicAvatarEyeTilt(seed),
+    tilt: art.eyeTilt,
     offset: 0,
   };
 }
@@ -101,7 +66,8 @@ export const NO_AVATAR: BotAvatar = {
 };
 
 function avatarValue(color: string, shape: number): string {
-  return shape < 0 ? color : botLookWithShape(color, shape);
+  const style = LARES_AVATAR_STYLES[shape];
+  return style ? botLookWithStyle(color, style) : color;
 }
 
 export const avatarSources: Pick<
@@ -122,7 +88,7 @@ export const avatarSources: Pick<
     return {
       color: selected.color,
       avatarSet: resolveBotAvatarSet(avatarSet),
-      shape: parsed.kind === "shape" ? parsed.shapeIndex : -1,
+      shape: parsed.kind === "lares" ? LARES_AVATAR_STYLES.indexOf(parsed.style) : -1,
       hasPhoto: parsed.kind === "image",
       colors,
     };
@@ -131,9 +97,9 @@ export const avatarSources: Pick<
     avatar: botAvatar(id, avatarValue(color, shape), avatarSet),
     shapes: [
       { index: -1, title: "Automatic shape", avatar: botAvatar(id, color, avatarSet) },
-      ...SHIPPED_BOT_AVATAR_SHAPE_KEYS.map((key, index) => ({
+      ...LARES_AVATAR_STYLES.map((key, index) => ({
         index,
-        title: SHIPPED_BOT_AVATAR_SHAPE_NAMES[key],
+        title: LARES_AVATAR_STYLE_NAMES[key],
         avatar: botAvatar(id, avatarValue(color, index)),
       })),
     ],

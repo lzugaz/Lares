@@ -114,7 +114,7 @@ vi.mock("../native/native", () => ({
   }),
 }));
 
-const SHAPE = "#2A92FE::shape_2";
+const SHAPE = "#2A92FE::lares_blob";
 
 describe("avatar motion on mobile", () => {
   let root: Root;
@@ -367,7 +367,7 @@ describe("activity mark", () => {
   const render = (node: ReactNode) => act(() => root.render(node));
   const bots = [
     { id: "bot-a", color: SHAPE, status: "running" },
-    { id: "bot-b", color: "#FF781C", status: "running" },
+    { id: "bot-b", color: "#FF781C::lares_blob", status: "running" },
   ];
   const grewIn = () => motion.springs.some(([, config]) => config === MARK_SPRING);
 

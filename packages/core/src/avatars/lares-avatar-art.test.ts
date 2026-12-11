@@ -1,0 +1,50 @@
+import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
+import { describe, expect, it } from "vitest";
+import {
+  LARES_AVATAR_STYLE_NAMES,
+  laresAvatarArt,
+  laresAvatarMarkup,
+  laresAvatarSilhouette,
+  laresStyleForIdentity,
+  laresStyleTakesColor,
+} from "./lares-avatar-art.js";
+
+describe("Lares avatar art", () => {
+  it.each(LARES_AVATAR_STYLES)("draws %s as plain paths with two white pill eyes", (style) => {
+    const art = laresAvatarArt(style, "#A8233D");
+    expect(art.under.length).toBeGreaterThan(0);
+    expect(art.eyes).toHaveLength(2);
+    expect(art.eyes.every((eye) => eye.rx === eye.width / 2)).toBe(true);
+    expect(art.eyeFill).toBe("#FFFFFF");
+    expect(laresAvatarArt(style, "#FFFFFF").eyeFill).toBe(
+      laresStyleTakesColor(style) ? "#2B2B33" : "#FFFFFF",
+    );
+    for (const layer of [...art.under, ...art.over]) {
+      expect(layer.d).toMatch(/^M[-0-9.,A-Za-z\s]+$/);
+      expect(layer.fill + layer.stroke).not.toMatch(/undefined|NaN/);
+    }
+    const markup = laresAvatarMarkup(style, "#A8233D");
+    expect(markup).not.toMatch(/<script|javascript:|undefined|NaN/);
+    expect(laresAvatarSilhouette(style).length).toBeGreaterThan(0);
+    expect(LARES_AVATAR_STYLE_NAMES[style]).toBeTruthy();
+  });
+
+  it("tints a blob with the bot's color and an outline of a deeper shade, and leaves objects alone", () => {
+    expect(laresStyleTakesColor("blob")).toBe(true);
+    const blob = laresAvatarArt("blob", "#FF781C").under[0]!;
+    expect(blob.fill).toBe("#FF781C");
+    expect(blob.stroke).not.toBe(blob.fill);
+    expect(laresStyleTakesColor("column")).toBe(false);
+    const fills = (color: string) =>
+      laresAvatarArt("column", color).under.map((layer) => layer.fill);
+    expect(fills("#FF781C")).toEqual(fills("#2A92FE"));
+  });
+
+  it("gives an identity the same character every time, spread across the set", () => {
+    expect(laresStyleForIdentity("maya")).toBe(laresStyleForIdentity("maya"));
+    const seen = new Set(
+      Array.from({ length: 200 }, (_, index) => laresStyleForIdentity(`bot-${index}`)),
+    );
+    expect(seen.size).toBe(LARES_AVATAR_STYLES.length);
+  });
+});

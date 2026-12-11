@@ -3,7 +3,6 @@ import type {
   AccountChatPreferencesPatch,
   AccountSecurity,
   Bot,
-  BotAvatarSet,
   SignInProvider,
 } from "@rakazo/contracts";
 import {
@@ -79,8 +78,6 @@ export type SettingsGeneralProps = {
   timezone?: string | null;
   onTimezoneChange?: (timezone: string, client: RpcClient) => Promise<void>;
   /** The icon set new and unpinned bots wear; absent from servers that predate it. */
-  botAvatarSet?: BotAvatarSet;
-  onBotAvatarSetChange?: (set: BotAvatarSet) => Promise<void>;
   onAccountImported?: () => Promise<void>;
   onImportAgent?: () => void;
   /** Opens a bot's chat, such as the one that makes a set of avatars. */
@@ -93,8 +90,6 @@ export function GeneralSettingsPanels({
   onNameSaved,
   timezone = null,
   onTimezoneChange,
-  botAvatarSet,
-  onBotAvatarSetChange,
   onAccountImported,
   onImportAgent,
   onOpenBot,
@@ -147,7 +142,6 @@ export function GeneralSettingsPanels({
   const localeRequestRef = useRef(0);
   const sidebarDensity = botsSidebarDensityPreference.use();
   const sidebarDensityLabelId = useId();
-  const botStyleLabelId = useId();
   const showToolActivity = toolActivityPreference.use();
   const enterToSend = composerEnterToSendPreference.use();
   const loadRemoteImages = remoteImagesPreference.use();
@@ -312,39 +306,7 @@ export function GeneralSettingsPanels({
 
       <SettingsGroup title={<Trans>Preferences</Trans>}>
         <SettingsRow label={<Trans>Appearance</Trans>} control={<AppearancePicker />} />
-        {onBotAvatarSetChange ? (
-          <SettingsRow
-            label={
-              <span id={botStyleLabelId}>
-                <Trans>Bot style</Trans>
-              </span>
-            }
-            control={
-              <ToggleGroup
-                aria-labelledby={botStyleLabelId}
-                data-testid="bot-style-select"
-                value={botAvatarSet ? [botAvatarSet] : []}
-                onValueChange={([next]) => {
-                  if (!next || next === botAvatarSet || next === "custom") return;
-                  onBotAvatarSetChange(next as BotAvatarSet).catch(() =>
-                    toast.error(t`Couldn't update bot style`),
-                  );
-                }}
-                spacing={1}
-                variant="segmented"
-                className="grid min-w-0 auto-cols-fr grid-flow-col"
-              >
-                <ToggleGroupItem value="organic">
-                  <Trans>Original</Trans>
-                </ToggleGroupItem>
-                <ToggleGroupItem value="rakazo">
-                  <Trans>Lares</Trans>
-                </ToggleGroupItem>
-                {onOpenBot ? <CustomAvatarsOption onOpenBot={onOpenBot} /> : null}
-              </ToggleGroup>
-            }
-          />
-        ) : null}
+        {onOpenBot ? <CustomAvatarsOption onOpenBot={onOpenBot} /> : null}
         <SettingsRow
           label={
             <span id={sidebarDensityLabelId}>

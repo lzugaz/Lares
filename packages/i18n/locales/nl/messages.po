@@ -2646,8 +2646,7 @@ msgstr "Bot-scherm"
 msgid "Bot screen preview"
 msgstr "Voorbeeld van bot-scherm"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
 msgstr "Botstijl"
 
@@ -5858,11 +5857,6 @@ msgstr "De computer kon niet worden gestart"
 msgid "Couldn’t submit the draft"
 msgstr "Het concept insturen mislukt"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "Botstijl bijwerken mislukt"
-
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Couldn't update conversation"
 msgstr "Kan gesprek niet bijwerken"
@@ -6221,7 +6215,6 @@ msgstr "Geweigerd"
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/bot-settings.tsx
-#: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -8078,11 +8071,6 @@ msgstr "https://example.com/openapi.json"
 msgid "I’m done"
 msgstr "Ik ben klaar"
 
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "Iconenset"
-
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
 msgstr "Als er iets misgaat"
@@ -8607,11 +8595,7 @@ msgid "Language"
 msgstr "Taal"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Lares"
 msgstr "Lares"
 
@@ -10932,10 +10916,6 @@ msgstr "Organisatie-opties"
 msgid "Organization settings"
 msgstr "Organisatie-instellingen"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
 msgstr "Origineel"
@@ -10990,10 +10970,6 @@ msgstr "Uitvoer"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Own computer"
 msgstr "Eigen computer"
-
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Own shape"
-msgstr "Eigen vorm"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/page-share.tsx

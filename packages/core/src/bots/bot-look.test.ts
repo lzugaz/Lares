@@ -1,63 +1,66 @@
 import { describe, expect, it } from "vitest";
-import { ORGANIC_AVATAR_HEART_FAMILY, organicAvatarFamily } from "../avatars/avatar-shape.js";
 import { DEFAULT_BOT_AVATAR_COLOR } from "../avatars/bot-avatar-colors.js";
+import { laresStyleForIdentity } from "../avatars/lares-avatar-art.js";
 import {
   botLookState,
+  botLookStyle,
   botLookWithColor,
-  botLookWithShape,
+  botLookWithStyle,
   newBotLook,
   newBotLookInput,
-  newBotPreviewIdentity,
 } from "./bot-look.js";
 
 describe("newBotLook", () => {
-  it("reserves a valid id that never draws the heart body", () => {
+  it("reserves a valid id and starts with a Lares character", () => {
     for (let index = 0; index < 50; index++) {
       const look = newBotLook();
       expect(look.id).toMatch(/^c[a-z0-9]{24}$/);
-      expect(organicAvatarFamily(look.id)).not.toBe(ORGANIC_AVATAR_HEART_FAMILY);
+      expect(look.color).toMatch(/^#[0-9A-F]{6}::lares_[a-z]+$/i);
     }
   });
 
-  it("keeps the preview's look through creation", () => {
-    const look = { id: "c".padEnd(25, "a"), color: "#2A92FE", identity: "look-3-0" };
-    expect(newBotPreviewIdentity("rakazo", look)).toBe(look.id);
-    expect(newBotLookInput("rakazo", look)).toEqual({ color: look.color, id: look.id });
-    expect(newBotPreviewIdentity("organic", look)).toBe(look.identity);
-    expect(newBotLookInput("organic", look)).toEqual({
-      color: look.color,
-      avatarFamily: organicAvatarFamily(look.identity),
-    });
-    const shaped = { ...look, color: "#2A92FE::shape_2" };
-    expect(newBotLookInput("organic", shaped)).toEqual({ color: shaped.color });
-    expect(newBotLookInput("rakazo", shaped)).toEqual({ color: look.color, id: look.id });
+  it("sends the preview's id and look through creation", () => {
+    const look = { id: "c".padEnd(25, "a"), color: "#2A92FE::lares_temple" };
+    expect(newBotLookInput(look)).toEqual(look);
   });
 });
 
 describe("botLookState", () => {
-  it("keeps the shape when the color changes and the color when the shape changes", () => {
-    expect(botLookWithColor("#00C972::shape_3", "#FF781C")).toBe("#FF781C::shape_3");
-    expect(botLookWithColor("#00C972", "#FF781C")).toBe("#FF781C");
-    expect(botLookState(botLookWithShape("#FF781C", 5))).toEqual({
+  it("keeps the character when the color changes and the color when the character changes", () => {
+    expect(botLookWithColor("#00C972::lares_column", "#FF781C")).toBe("#FF781C::lares_column");
+    expect(botLookState(botLookWithStyle("#FF781C", "aureus"))).toEqual({
       photo: false,
-      shapeIndex: 5,
+      style: "aureus",
       color: "#FF781C",
-      defaultLook: false,
     });
+  });
+
+  it("reads an earlier studio shape as the character that replaced it", () => {
+    // compat-shim(after v0.23.0)
+    expect(botLookStyle("#00C972::shape_3")).toBe("column");
+    expect(botLookWithColor("#00C972::shape_3", "#FF781C")).toBe("#FF781C::lares_column");
+  });
+
+  it("takes a character from the id when none is saved, and the centurion for the removed logo set", () => {
+    expect(botLookStyle("#00C972", "maya")).toBe(laresStyleForIdentity("maya"));
+    // compat-shim(after v0.23.0)
+    expect(botLookStyle("#00C972", "maya", "rakazo")).toBe("centurion");
+    expect(botLookStyle("#00C972::lares_blob", "maya", "rakazo")).toBe("blob");
   });
 
   it("selects a color saved as its earlier value", () => {
     expect(botLookState("#8B5CF6").color).toBe("#A97EFE");
   });
 
-  it("replaces a photo with a plain color", () => {
+  it("replaces a photo with a character", () => {
     const photo = "data:image/webp;base64,AAAA";
-    expect(botLookState(photo)).toEqual({
+    expect(botLookState(photo, "maya")).toEqual({
       photo: true,
-      shapeIndex: null,
+      style: laresStyleForIdentity("maya"),
       color: DEFAULT_BOT_AVATAR_COLOR,
-      defaultLook: false,
     });
-    expect(botLookWithColor(photo, "#2A92FE")).toBe("#2A92FE");
+    expect(botLookWithColor(photo, "#2A92FE", "maya")).toBe(
+      `#2A92FE::lares_${laresStyleForIdentity("maya")}`,
+    );
   });
 });

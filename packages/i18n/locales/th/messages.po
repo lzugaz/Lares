@@ -2640,8 +2640,7 @@ msgstr "หน้าจอของบอท"
 msgid "Bot screen preview"
 msgstr "ตัวอย่างหน้าจอของบอท"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
 msgstr "สไตล์ของบอท"
 
@@ -5852,11 +5851,6 @@ msgstr "เปิดคอมพิวเตอร์ไม่สำเร็จ
 msgid "Couldn’t submit the draft"
 msgstr "ส่งฉบับร่างไม่สำเร็จ"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "อัปเดตสไตล์ของบอทไม่สำเร็จ"
-
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Couldn't update conversation"
 msgstr "อัปเดตการสนทนาไม่ได้"
@@ -6215,7 +6209,6 @@ msgstr "ปฏิเสธแล้ว"
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/bot-settings.tsx
-#: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -8072,11 +8065,6 @@ msgstr "https://example.com/openapi.json"
 msgid "I’m done"
 msgstr "เสร็จแล้ว"
 
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "ชุดไอคอน"
-
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
 msgstr "หากเกิดปัญหา"
@@ -8601,11 +8589,7 @@ msgid "Language"
 msgstr "ภาษา"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Lares"
 msgstr "Lares"
 
@@ -10926,10 +10910,6 @@ msgstr "ตัวเลือกองค์กร"
 msgid "Organization settings"
 msgstr "การตั้งค่าองค์กร"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
 msgstr "ต้นฉบับ"
@@ -10984,10 +10964,6 @@ msgstr "ผลลัพธ์"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Own computer"
 msgstr "คอมพิวเตอร์ของตัวเอง"
-
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Own shape"
-msgstr "รูปทรงของตัวเอง"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/page-share.tsx

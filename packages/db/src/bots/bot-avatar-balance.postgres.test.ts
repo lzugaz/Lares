@@ -1,11 +1,5 @@
-import { BOT_COLORS } from "@rakazo/contracts";
-import {
-  newClientId,
-  ORGANIC_AVATAR_HEART_FAMILY,
-  organicAvatarFamily,
-  organicAvatarLook,
-  seededLogoAvatarColor,
-} from "@rakazo/core";
+import { LARES_AVATAR_STYLES, parseBotAvatarValue } from "@rakazo/contracts";
+import { botLookStyle, newClientId } from "@rakazo/core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
@@ -60,7 +54,7 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
     await close?.();
   });
 
-  it("gives each new bot a shape and colour the user's other bots use least", async () => {
+  it("gives each new bot a character the user's other bots wear least", async () => {
     const repos = createRepos(prisma);
     const system = asSystem(prisma);
     const before = await system.bot.findMany({
@@ -70,33 +64,18 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
 
     const created = await runAsTenant(owner, async () => {
       const bots = [];
-      for (let index = 0; index < 9; index++) {
-        bots.push(
-          await repos.createBot(actor(), { ...botInput(`Helper ${index}`), avatarSet: "organic" }),
-        );
+      for (let index = 0; index < LARES_AVATAR_STYLES.length; index++) {
+        bots.push(await repos.createBot(actor(), botInput(`Helper ${index}`)));
       }
-      // A bot made by a bot goes through the same choice.
-      bots.push(
-        await repos.createBot(actor(), {
-          ...botInput("Child"),
-          avatarSet: "organic",
-          parentBotId: bots[0]!.id,
-        }),
-      );
       return bots;
     });
 
     const all = [...before, ...created];
-    const lookOf = (id: string) => organicAvatarLook(organicAvatarFamily(id));
-    // Eight automatic looks: the heart is excluded and the two round families share a look.
-    const firstEight = all.slice(0, 8);
-    expect(new Set(firstEight.map((bot) => lookOf(bot.id))).size).toBe(firstEight.length);
-    expect(
-      created.every((bot) => organicAvatarFamily(bot.id) !== ORGANIC_AVATAR_HEART_FAMILY),
-    ).toBe(true);
-    // The starter bot counts too: no colour repeats until the palette is used up.
-    const firstColors = all.slice(0, BOT_COLORS.length).map((bot) => bot.color);
-    expect(new Set(firstColors).size).toBe(firstColors.length);
+    const styleOf = (bot: { id: string; color: string }) => botLookStyle(bot.color, bot.id);
+    // Characters spread out: none is worn twice before every one has been worn once.
+    const firstRound = all.slice(0, LARES_AVATAR_STYLES.length);
+    expect(new Set(firstRound.map(styleOf)).size).toBe(firstRound.length);
+    expect(created.every((bot) => parseBotAvatarValue(bot.color).kind === "lares")).toBe(true);
     expect(created.every((bot) => /^c[a-z0-9]{24}$/.test(bot.id))).toBe(true);
 
     // Existing bots keep their id and colour.
@@ -107,14 +86,18 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
     expect(after).toEqual(expect.arrayContaining(before));
   });
 
-  it("defaults new creation to Original and reloads explicit sets without altering photos or shapes", async () => {
+  it("gives a new bot a Lares look and reloads explicit sets without altering photos or shapes", async () => {
     const repos = createRepos(prisma);
     const created = await runAsTenant(owner, () =>
       repos.createBot(actor(), botInput("Original default")),
     );
     expect(created.avatarSet).toBe("organic");
-    expect(BOT_COLORS).toContain(created.color);
-    for (const color of ["#8B5CF6", "#8B5CF6::shape_3", "data:image/png;base64,aGVsbG8="]) {
+    expect(parseBotAvatarValue(created.color).kind).toBe("lares");
+    for (const color of [
+      "#8B5CF6::lares_temple",
+      "#8B5CF6::shape_3",
+      "data:image/png;base64,aGVsbG8=",
+    ]) {
       const original = await runAsTenant(owner, () =>
         repos.createBot(actor(), { ...botInput("Original look"), avatarSet: "organic", color }),
       );
@@ -139,7 +122,10 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
       const [first, retry] = await runAsTenant(owner, () =>
         Promise.all([repos.createBot(actor(), input), repos.createBot(actor(), input)]),
       );
-      expect(first).toMatchObject({ id, color: explicit ?? seededLogoAvatarColor(id) });
+      expect(first).toMatchObject({
+        id,
+        color: expect.stringMatching(new RegExp(`^${explicit ?? "#[0-9A-F]{6}"}::lares_`, "i")),
+      });
       expect(retry).toMatchObject({ id: first.id, color: first.color, threadId: first.threadId });
       expect(await runAsTenant(owner, () => repos.getBot(actor(), id))).toMatchObject({
         id,
@@ -197,7 +183,7 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
       expect(await runAsTenant(owner, () => repos.getBot(actor(), id))).toMatchObject({
         id: original.id,
         name: "Keep me",
-        color: "#123456",
+        color: original.color,
       });
     } finally {
       const system = asSystem(prisma, "test fixture cleanup");
@@ -216,37 +202,30 @@ describePostgres("new bot avatars (PostgreSQL)", () => {
     const created = await runAsTenant(owner, () =>
       Promise.all(
         Array.from({ length: 8 }, (_, index) =>
-          repos.createBot(actor(), { ...botInput(`Concurrent ${index}`), avatarSet: "organic" }),
+          repos.createBot(actor(), botInput(`Concurrent ${index}`)),
         ),
       ),
     );
-    expect(new Set(created.map((bot) => organicAvatarLook(organicAvatarFamily(bot.id)))).size).toBe(
-      8,
-    );
-    expect(
-      created.every((bot) => organicAvatarFamily(bot.id) !== ORGANIC_AVATAR_HEART_FAMILY),
-    ).toBe(true);
+    // Eight bots created at once, none seeing another's choice, still wear eight characters.
+    expect(new Set(created.map((bot) => botLookStyle(bot.color, bot.id))).size).toBe(8);
   });
 
   it("keeps a colour the caller chose and skips archived bots", async () => {
     const repos = createRepos(prisma);
     const system = asSystem(prisma);
-    const live = await system.bot.findMany({
+    // Archive every bot but one; the next bot then avoids only that one's character.
+    const [kept, ...rest] = await system.bot.findMany({
       where: { spaceId: owner.spaceId, userId: owner.userId, archivedAt: null },
-      select: { id: true },
+      select: { id: true, color: true },
     });
-    // Archive every bot but one; the next bot then avoids only that one's family.
-    const [kept, ...rest] = live;
     await system.bot.updateMany({
       where: { id: { in: rest.map((bot) => bot.id) } },
       data: { archivedAt: new Date() },
     });
     const next = await runAsTenant(owner, () =>
-      repos.createBot(actor(), { ...botInput("Picked"), avatarSet: "organic", color: "#123456" }),
+      repos.createBot(actor(), { ...botInput("Picked"), color: "#123456" }),
     );
-    expect(next.color).toBe("#123456");
-    expect(organicAvatarLook(organicAvatarFamily(next.id))).not.toBe(
-      organicAvatarLook(organicAvatarFamily(kept!.id)),
-    );
+    expect(next.color).toMatch(/^#123456::lares_/);
+    expect(botLookStyle(next.color, next.id)).not.toBe(botLookStyle(kept!.color, kept!.id));
   });
 });

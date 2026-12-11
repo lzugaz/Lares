@@ -5,8 +5,9 @@ import type { Bot } from "@rakazo/contracts";
 import { chatThreadKey, composerDraftKey } from "@rakazo/core";
 import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
 import { toast } from "@rakazo/ui-web";
-import { ToggleGroupItem } from "@rakazo/ui-web/components/ui/toggle-group";
+import { Button } from "@rakazo/ui-web/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
+import { SettingsRow } from "../../../components/settings/SettingsRows";
 import { replaceComposerDraft } from "../../../lib/composer/composer-draft";
 import { useSave, useSpaceQueries } from "../../../lib/query/query";
 import { selectedSpaceId } from "../../../lib/query/rpc";
@@ -42,8 +43,18 @@ function CustomAvatarsItem({ onOpenBot }: { onOpenBot: (bot: Bot) => void }) {
   });
   if (!available) return null;
   return (
-    <ToggleGroupItem value="custom" disabled={request.pending} onClick={() => request.run()}>
-      <Trans>Custom</Trans>
-    </ToggleGroupItem>
+    <SettingsRow
+      label={<Trans>Bot style</Trans>}
+      control={
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={request.pending}
+          onClick={() => request.run()}
+        >
+          <Trans>Custom</Trans>
+        </Button>
+      }
+    />
   );
 }

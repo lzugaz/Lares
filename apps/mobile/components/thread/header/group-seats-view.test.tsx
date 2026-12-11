@@ -139,10 +139,10 @@ describe("GroupSeats", () => {
         />,
       ),
     );
-    const eyes = Array.from(container.querySelectorAll("svg-g[data-fill]"), (group) =>
-      group.getAttribute("data-fill"),
-    );
+    const eyes = Array.from(container.querySelectorAll("svg-rect[data-fill]"), (rect) =>
+      rect.getAttribute("data-fill"),
+    ).filter((fill) => fill?.startsWith("#"));
     // Both bodies are pale, so their eyes stay dark on a light page, as on the bot's own avatar.
-    expect(eyes).toEqual(["#141414", "#141414"]);
+    expect(eyes).toEqual(["#2B2B33", "#2B2B33", "#2B2B33", "#2B2B33"]);
   });
 });

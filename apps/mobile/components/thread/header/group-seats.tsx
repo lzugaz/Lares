@@ -1,14 +1,4 @@
-import {
-  avatarEyeRects,
-  avatarIdentitySeed,
-  botEyeInk,
-  ORGANIC_AVATAR_EYES,
-  ORGANIC_AVATAR_VIEWBOX,
-  organicAvatarEyeTilt,
-  organicAvatarPath,
-  SHIPPED_BOT_AVATAR_EYES,
-  SHIPPED_BOT_AVATAR_VIEWBOX,
-} from "@rakazo/core";
+import { laresAvatarArt, laresAvatarSilhouette } from "@rakazo/core";
 import type { ReactNode } from "react";
 import { memo, useId } from "react";
 import type { ColorValue } from "react-native";
@@ -157,9 +147,9 @@ function seatArt(
   key: string,
   page: { background: string; foreground: string },
 ): SeatArt {
-  const parsed = mobileBotAvatarPresentation(member.color);
+  const parsed = mobileBotAvatarPresentation(member.color, member.botId ?? member.name);
   const r = size / 2;
-  if (parsed.kind === "image" && parsed.imageUrl) {
+  if (parsed.kind === "image") {
     // Drawn in points, so the photo keeps its full resolution.
     return {
       box: [0, 0, size],
@@ -182,40 +172,36 @@ function seatArt(
       ),
     };
   }
-  if (parsed.kind === "shape") {
-    const [x, y, units] = SHIPPED_BOT_AVATAR_VIEWBOX.split(" ").map(Number) as [
-      number,
-      number,
-      number,
-    ];
-    return {
-      box: [x, y, units],
-      outline: (paint) => <Path d={parsed.shapePath} {...paint} />,
-      face: (
-        <>
-          <Path d={parsed.shapePath} fill={parsed.color} />
-          <G fill={botEyeInk(parsed.color, page)}>
-            {avatarEyeRects(SHIPPED_BOT_AVATAR_EYES).map((rect) => (
-              <Rect key={rect.x} {...rect} />
-            ))}
-          </G>
-        </>
-      ),
-    };
-  }
-  const color = parsed.kind === "color" ? parsed.color : member.color;
-  const seed = avatarIdentitySeed(member.botId ?? member.name ?? color);
-  const outline = organicAvatarPath(seed);
-  const [x, y, units] = ORGANIC_AVATAR_VIEWBOX.split(" ").map(Number) as [number, number, number];
+  const art = laresAvatarArt(parsed.style, parsed.color);
+  const [x, y, units] = art.viewBox.split(" ").map(Number) as [number, number, number];
+  const silhouette = laresAvatarSilhouette(parsed.style);
   return {
     box: [x, y, units],
-    outline: (paint) => <Path d={outline} {...paint} />,
+    outline: (paint) => <Path d={silhouette} {...paint} />,
     face: (
       <>
-        <Path d={outline} fill={color} />
-        <G transform={`rotate(${organicAvatarEyeTilt(seed)})`} fill={botEyeInk(color, page)}>
-          {avatarEyeRects(ORGANIC_AVATAR_EYES).map((rect) => (
-            <Rect key={rect.x} {...rect} />
+        {art.under.map((layer, index) => (
+          <Path
+            key={`u${index}`}
+            d={layer.d}
+            fill={layer.fill}
+            stroke={layer.stroke}
+            strokeWidth={layer.strokeWidth}
+            strokeLinejoin="round"
+            strokeLinecap={layer.linecap}
+            strokeDasharray={layer.dash}
+            opacity={layer.opacity}
+          />
+        ))}
+        <G rotation={art.eyeTilt} originX={art.eyeOrigin.x} originY={art.eyeOrigin.y}>
+          {art.eyes.map((eye) => (
+            <Rect
+              key={eye.x}
+              {...eye}
+              fill={art.eyeFill}
+              stroke={art.eyeStroke}
+              strokeWidth={art.eyeStrokeWidth}
+            />
           ))}
         </G>
       </>

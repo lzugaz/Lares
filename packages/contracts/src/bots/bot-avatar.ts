@@ -85,12 +85,45 @@ export const BOT_COLOR_LIST: readonly BotColorDef[] = [
 ];
 
 /** The color Lares itself wears: the first bot, sign-in and any bot without a color. */
-export const LARES_BOT_COLOR = BOT_COLOR_LIST.find((color) => color.id === "wine")!.hex;
+const LARES_BOT_COLOR = BOT_COLOR_LIST.find((color) => color.id === "wine")!.hex;
 
 export const BOT_COLORS: readonly string[] = BOT_COLOR_LIST.map((color) => color.hex);
 
-/** Matches the eight shipped mascot shapes in `@rakazo/core`. */
-export const BOT_AVATAR_SHAPE_COUNT = 8;
+/** The Lares characters a bot can wear, in the order the pickers list them. */
+export const LARES_AVATAR_STYLES = [
+  "centurion",
+  "laurel",
+  "column",
+  "hooded",
+  "scutum",
+  "blob",
+  "aureus",
+  "temple",
+  "legionary",
+  "amphora",
+  "aquila",
+  "bean",
+] as const;
+export type LaresAvatarStyle = (typeof LARES_AVATAR_STYLES)[number];
+
+function isLaresAvatarStyle(value: string): value is LaresAvatarStyle {
+  return (LARES_AVATAR_STYLES as readonly string[]).includes(value);
+}
+
+/**
+ * compat-shim(after v0.23.0): bots saved with an earlier studio shape (`::shape_N`) keep reading
+ * as the Lares character that replaced that shape. Index order is the earlier shape list.
+ */
+const LEGACY_SHAPE_STYLES: readonly LaresAvatarStyle[] = [
+  "temple",
+  "aquila",
+  "scutum",
+  "column",
+  "aureus",
+  "blob",
+  "amphora",
+  "laurel",
+];
 
 /**
  * 256x256 webp data URLs from Avatar Studio stay well under this. Cap writes so
@@ -99,7 +132,9 @@ export const BOT_AVATAR_SHAPE_COUNT = 8;
 export const BOT_AVATAR_VALUE_MAX_LENGTH = 200_000;
 
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
-const SHAPE_SUFFIX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})::shape_\d+$/;
+const STYLE_SUFFIX = new RegExp(
+  `^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})::(?:lares_(?:${LARES_AVATAR_STYLES.join("|")})|shape_\\d+)$`,
+);
 const DATA_IMAGE = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 export const BOT_AVATAR_FILE_PATH = "/api/v1/bot-avatars";
@@ -114,32 +149,36 @@ export function isBotAvatarFileUrl(value: string): boolean {
   return AVATAR_FILE_URL.test(value);
 }
 
-export type ParsedBotAvatar =
+type ParsedBotAvatar =
   | { kind: "image"; imageUrl: string }
-  | { kind: "shape"; color: string; shapeIndex: number }
+  | { kind: "lares"; color: string; style: LaresAvatarStyle }
   | { kind: "color"; color: string }
   | { kind: "other"; raw: string };
 
-export function parseBotAvatarValue(raw: string): ParsedBotAvatar {
+export function parseBotAvatarValue(value: string | undefined): ParsedBotAvatar {
+  const raw = value ?? "";
   if (raw.startsWith("data:image/") || isBotAvatarFileUrl(raw)) {
     return { kind: "image", imageUrl: raw };
   }
+  if (raw.includes("::lares_")) {
+    const [color, style = ""] = raw.split("::lares_");
+    if (isLaresAvatarStyle(style)) return { kind: "lares", color: color || LARES_BOT_COLOR, style };
+  }
   if (raw.includes("::shape_")) {
-    const parts = raw.split("::shape_");
-    const color = parts[0] || LARES_BOT_COLOR;
-    const rawShape = parts[1] ?? "0";
-    const parsedShape = /^\d+$/.test(rawShape) ? Number(rawShape) : 0;
-    const shapeIndex = Number.isSafeInteger(parsedShape) ? parsedShape % BOT_AVATAR_SHAPE_COUNT : 0;
-    return { kind: "shape", color, shapeIndex };
+    const [color, rawShape = "0"] = raw.split("::shape_");
+    const shape = /^\d+$/.test(rawShape) ? Number(rawShape) : 0;
+    const style =
+      LEGACY_SHAPE_STYLES[Number.isSafeInteger(shape) ? shape % LEGACY_SHAPE_STYLES.length : 0]!;
+    return { kind: "lares", color: color || LARES_BOT_COLOR, style };
   }
   if (HEX_COLOR.test(raw)) return { kind: "color", color: raw };
   return { kind: "other", raw };
 }
 
-/** True for values we persist on `bots.color` (hex, encoded shape, or data image). */
+/** True for values we persist on `bots.color` (hex, a hex with a Lares style, or data image). */
 export function isBotAvatarValue(raw: string): boolean {
   if (!raw || raw.length > BOT_AVATAR_VALUE_MAX_LENGTH) return false;
-  return HEX_COLOR.test(raw) || SHAPE_SUFFIX.test(raw) || DATA_IMAGE.test(raw);
+  return HEX_COLOR.test(raw) || STYLE_SUFFIX.test(raw) || DATA_IMAGE.test(raw);
 }
 
 export const BotAvatarValueSchema = z

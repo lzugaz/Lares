@@ -28,9 +28,10 @@ import {
   AccountExportManifestSchema,
   AccountExportRecordSchema,
   attachmentSizeLabel,
+  parseBotAvatarValue,
   resolveBotAvatarSet,
 } from "@rakazo/contracts";
-import { organicAvatarFamily, STOPPED_HELPER_RESULT } from "@rakazo/core";
+import { botLookStyle, botLookWithStyle, STOPPED_HELPER_RESULT } from "@rakazo/core";
 import {
   createRepos,
   createSpaceForMember,
@@ -1009,10 +1010,9 @@ class AccountImporter implements ArchiveSink {
       instructions: record.instructions,
       notifyOnFinish: record.notifyOnFinish,
       fleetManagement: record.fleetManagement,
-      color: record.color,
+      // An earlier export drew its character from the bot's id; keep the look the bot had.
+      color: importedBotColor(record),
       avatarSet: resolveBotAvatarSet(record.avatarSet),
-      // Bot ids pick the avatar shape; keep the look the bot had.
-      avatarFamily: organicAvatarFamily(record.id),
       ...carriedBotModelPin(record),
       disabledBuiltinTools: record.disabledBuiltinTools,
       seed: async (tx, botId) => {
@@ -1324,4 +1324,11 @@ export function mountAccountImportRoute(
       return c.json({ error: "The import failed." }, 500);
     }
   });
+}
+
+function importedBotColor(record: { id: string; color: string; avatarSet?: string | null }) {
+  const parsed = parseBotAvatarValue(record.color);
+  return parsed.kind === "color"
+    ? botLookWithStyle(parsed.color, botLookStyle(record.color, record.id, record.avatarSet))
+    : record.color;
 }

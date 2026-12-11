@@ -84,15 +84,6 @@ export default function General() {
   const meRead = accountRpcQuery("me");
   const { data: me, isLoading: loadingAccount } = useScreenQuery(meRead);
   useLiveStream(useIsFocused());
-  const botStyle = useSave({
-    target: ACCOUNT_SETTINGS,
-    save: async (botAvatarSet: NonNullable<MobileMe["botAvatarSet"]>, send) => {
-      // The answer is the account as saved, so the picker keeps it if the read after it fails.
-      queryClient.setQueryData(meRead.queryKey, await send("preferences/update", { botAvatarSet }));
-    },
-    stale: [meRead.queryKey],
-    onFailed: () => Alert.alert(t`Couldn't update bot style`),
-  });
   const chatSave = useSave({
     target: ACCOUNT_SETTINGS,
     save: async (chatPreferences: AccountChatPreferencesPatch, send) => {
@@ -232,10 +223,6 @@ export default function General() {
       />
     );
 
-  function updateBotStyle(botAvatarSet: MobileMe["botAvatarSet"] | "") {
-    if (me && botAvatarSet) botStyle.run(botAvatarSet);
-  }
-
   return (
     <SafeAreaView edges={["bottom"]} style={styles.screen}>
       <ScrollView
@@ -256,22 +243,6 @@ export default function General() {
             value={appearance}
           />
         </View>
-
-        {me ? (
-          <View accessibilityLabel={t`Bot style`} style={styles.section}>
-            <SettingsLabel>{t`Bot style`}</SettingsLabel>
-            <NativeSegmentedControl
-              accessibilityLabel={t`Bot style`}
-              disabled={botStyle.pending}
-              onChange={updateBotStyle}
-              options={[
-                { value: "organic", label: t`Original` },
-                { value: "rakazo", label: t`Lares` },
-              ]}
-              value={(botStyle.pending ? botStyle.input : me.botAvatarSet) ?? ""}
-            />
-          </View>
-        ) : null}
 
         <SettingsGroup>
           <SettingsRow

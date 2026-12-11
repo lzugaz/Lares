@@ -35,17 +35,6 @@ export const LOGO_HELMET = {
   gold: "#E2B33F",
 } as const;
 
-/** The mascot without lighting or motion, for portraits rendered to a string. */
-export function logoAvatarStaticMarkup(bodyColor: string): string {
-  const paint = logoAvatarPaint(bodyColor);
-  const { crest, crestStrokes, band, brow, visor, smile, gold } = LOGO_HELMET;
-  const { leftCx, rightCx, cy, width, height } = LOGO_AVATAR_EYES;
-  const eyes = [leftCx, rightCx]
-    .map((cx) => `<ellipse cx="${cx}" cy="${cy}" rx="${width / 2}" ry="${height / 2}"/>`)
-    .join("");
-  return `<path d="${crest}" fill="${paint.crest}"/><path d="${crestStrokes}" fill="none" stroke="${paint.crestLight}" stroke-width="1.6" stroke-linecap="round"/><path d="${LOGO_BODY_PATH}" fill="${paint.base}"/><path d="${brow}" fill="none" stroke="${gold}" stroke-width="3.2" stroke-linecap="round"/><path d="${band}" fill="${gold}"/><path d="${visor}" fill="${paint.visor}"/><g fill="${paint.eye}">${eyes}</g><path d="${smile}" fill="none" stroke="${paint.eye}" stroke-width="1.7" stroke-linecap="round"/>`;
-}
-
 function mixHex(hex: string, toward: string, amount: number): string {
   const channels = (value: string) => {
     const full = value.length === 4 ? `#${[...value.slice(1)].map((c) => c + c).join("")}` : value;

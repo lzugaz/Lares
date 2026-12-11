@@ -15,10 +15,16 @@ import {
 describe("bot avatar values", () => {
   it("parses hex, encoded shapes, and data images", () => {
     expect(parseBotAvatarValue("#8B5CF6")).toEqual({ kind: "color", color: "#8B5CF6" });
-    expect(parseBotAvatarValue("#8B5CF6::shape_3")).toEqual({
-      kind: "shape",
+    expect(parseBotAvatarValue("#8B5CF6::lares_aureus")).toEqual({
+      kind: "lares",
       color: "#8B5CF6",
-      shapeIndex: 3,
+      style: "aureus",
+    });
+    // compat-shim(after v0.23.0): an earlier studio shape reads as the character that replaced it.
+    expect(parseBotAvatarValue("#8B5CF6::shape_3")).toEqual({
+      kind: "lares",
+      color: "#8B5CF6",
+      style: "column",
     });
     expect(parseBotAvatarValue("data:image/png;base64,abc")).toEqual({
       kind: "image",
@@ -43,6 +49,8 @@ describe("bot avatar values", () => {
   it("accepts persisted writes and rejects oversized or remote values", () => {
     expect(isBotAvatarValue("#3EC5A8")).toBe(true);
     expect(isBotAvatarValue("#8B5CF6::shape_0")).toBe(true);
+    expect(isBotAvatarValue("#8B5CF6::lares_temple")).toBe(true);
+    expect(isBotAvatarValue("#8B5CF6::lares_gorilla")).toBe(false);
     expect(isBotAvatarValue("data:image/webp;base64,aGVsbG8=")).toBe(true);
     expect(isBotAvatarValue("#8B5CF6::shape_3junk")).toBe(false);
     expect(

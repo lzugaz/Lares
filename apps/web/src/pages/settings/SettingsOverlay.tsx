@@ -70,8 +70,6 @@ export function SettingsOverlay({
   onNameSaved,
   timezone,
   onTimezoneChange,
-  botAvatarSet,
-  onBotAvatarSetChange,
   onAccountImported,
   onImportAgent,
   onOpenBot,
@@ -103,8 +101,6 @@ export function SettingsOverlay({
   onNameSaved?: () => Promise<void>;
   timezone: string | null;
   onTimezoneChange: (timezone: string, client: RpcClient) => Promise<void>;
-  botAvatarSet?: BotAvatarSet;
-  onBotAvatarSetChange?: (set: BotAvatarSet) => Promise<void>;
   onAccountImported?: () => Promise<void>;
   onImportAgent?: () => void;
   onOpenBot?: (bot: Bot) => void;
@@ -425,8 +421,6 @@ export function SettingsOverlay({
                       onNameSaved={onNameSaved}
                       timezone={timezone}
                       onTimezoneChange={onTimezoneChange}
-                      botAvatarSet={botAvatarSet}
-                      onBotAvatarSetChange={onBotAvatarSetChange}
                       onAccountImported={onAccountImported}
                       onImportAgent={onImportAgent}
                       onOpenBot={onOpenBot}

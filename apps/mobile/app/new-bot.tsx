@@ -1,14 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, memberLimits, resolveBotAvatarSet } from "@rakazo/contracts";
-import {
-  botLookState,
-  chooseSpaceId,
-  newBotLook,
-  newBotLookInput,
-  newBotPreviewIdentity,
-  ORGANIC_PREVIEW_IDENTITIES,
-} from "@rakazo/core";
+import { BOT_NAME_MAX_LENGTH, memberLimits } from "@rakazo/contracts";
+import { chooseSpaceId, newBotLook, newBotLookInput } from "@rakazo/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";
@@ -24,7 +16,7 @@ import { askForModelBeforeFirstBot, createInboxBot } from "../lib/inbox/create-i
 import { openChatFromInbox } from "../lib/inbox/inbox-changes";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { native, useMobileTokens } from "../lib/native/native";
-import { accountRpcQuery, rpcQuery, useSave } from "../lib/query/query";
+import { rpcQuery, useSave } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
 
 type NewBotInput = Parameters<typeof createInboxBot>[0]["input"];
@@ -37,12 +29,7 @@ export default function NewBot() {
   const { t } = useLingui();
   const tokens = useMobileTokens();
   const router = useRouter();
-  const params = useLocalSearchParams<{ spaceId?: string; avatarSet?: BotAvatarSet }>();
-  // The account's set: the server gives it to the new bot, so the preview draws it too. Home's
-  // copy can predate a change in Account settings, so the current one replaces it.
-  const meRead = useScreenQuery(accountRpcQuery("me"));
-  const currentSet = meRead.data ? resolveBotAvatarSet(meRead.data.botAvatarSet) : undefined;
-  const avatarSet = currentSet ?? resolveBotAvatarSet(params.avatarSet);
+  const params = useLocalSearchParams<{ spaceId?: string }>();
   const spacesRead = useScreenQuery(rpcQuery("spaces/list"));
   const spaces = spacesRead.data?.spaces ?? NO_SPACES;
   const spacesReady = spacesRead.data !== undefined || spacesRead.isError;
@@ -64,7 +51,6 @@ export default function NewBot() {
   // Create waits for the check made as the screen opened, so the model prompt shows once.
   const modelCheck = useRef<Promise<boolean>>(Promise.resolve(false));
   const trimmed = name.trim();
-  const identity = newBotPreviewIdentity(avatarSet, look);
   // The Space the bot is created in, kept from the Create tap so a later switch leaves it shown.
   const tappedIn = useRef<string | undefined>(undefined);
   const createdIn = tappedIn.current ?? spaceId ?? selectedSpaceId() ?? undefined;
@@ -111,12 +97,6 @@ export default function NewBot() {
     if (error) AccessibilityInfo.announceForAccessibility(error);
   }, [failure, error]);
 
-  // The logo has no studio shapes; drop one picked while the Original set was shown.
-  useEffect(() => {
-    if (currentSet === "rakazo")
-      setLook((current) => ({ ...current, color: botLookState(current.color).color }));
-  }, [currentSet]);
-
   useEffect(
     () => () => {
       gone.current = true;
@@ -152,7 +132,7 @@ export default function NewBot() {
     if (!trimmed || !spacesReady || botsLocked) return;
     started.current = true;
     tappedIn.current = createdIn;
-    creation.run({ name: trimmed, ...newBotLookInput(avatarSet, look) });
+    creation.run({ name: trimmed, ...newBotLookInput(look) });
   }
 
   return (
@@ -172,7 +152,7 @@ export default function NewBot() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={{ alignItems: "center", marginTop: 8, marginBottom: 24 }}>
-          <BotAvatar color={look.color} identity={identity} avatarSet={avatarSet} size={96} />
+          <BotAvatar color={look.color} identity={look.id} size={96} />
         </View>
         {spaces.length > 1 ? (
           <View style={{ marginBottom: 20 }}>
@@ -212,13 +192,9 @@ export default function NewBot() {
         <View style={{ marginTop: 24 }}>
           <BotLookPicker
             value={look.color}
-            identity={identity}
-            organicIdentities={ORGANIC_PREVIEW_IDENTITIES}
-            avatarSet={avatarSet}
+            identity={look.id}
             disabled={pending}
-            onChange={(color, picked) => {
-              setLook((current) => ({ ...current, color, identity: picked ?? current.identity }));
-            }}
+            onChange={(color) => setLook((current) => ({ ...current, color }))}
           />
         </View>
         {error ? (

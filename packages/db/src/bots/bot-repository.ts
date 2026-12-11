@@ -587,7 +587,6 @@ export function createRepos(
         avatarSet?: BotAvatarSet;
         /** Copy a pin as is (duplicates); otherwise a set other than the default pins the bot. */
         avatarSetPinned?: boolean;
-        avatarFamily?: number;
         parentBotId?: string | null;
         computerMode?: ComputerMode;
         spawnKey?: string;
@@ -666,16 +665,13 @@ export function createRepos(
             ? resolveBotAvatarSet(owner.botAvatarSet)
             : DEFAULT_NEW_BOT_AVATAR_SET;
           const avatarSet = input.avatarSet ?? defaultSet;
-          // Only Original balances existing looks; seeded logo colours need no roster read.
           const avatar = chooseBotAvatar(
-            avatarSet === "organic"
-              ? await tx.bot.findMany({
-                  where: { spaceId: actor.spaceId, archivedAt: null },
-                  select: { id: true, color: true },
-                })
-              : [],
+            await tx.bot.findMany({
+              where: { spaceId: actor.spaceId, archivedAt: null },
+              select: { id: true, color: true },
+            }),
             input.color,
-            { family: input.avatarFamily, avatarSet, id: input.id },
+            { id: input.id },
           );
           const computer = await ensureComputerRecord(
             tx,

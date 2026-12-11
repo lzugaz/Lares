@@ -1,12 +1,10 @@
 export { AppMarkStack } from "./app-mark-stack.js";
 export {
   BOT_COLORS,
-  BOT_MASCOT_SHAPES,
   BotAvatar,
-  BotShapePreview,
+  BotStylePreview,
   DEFAULT_BOT_AVATAR_COLOR,
   defaultBotAvatarValue,
-  parseBotAvatar,
   resolvePersonaColorDef,
   Wordmark,
 } from "./bot-avatar.js";

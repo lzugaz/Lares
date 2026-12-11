@@ -146,7 +146,6 @@
   "apps/web/src/pages/shell/computers/use-computer.tsx": 2,
   "apps/web/src/pages/shell/create-delete-dialogs.tsx": 1,
   "apps/web/src/pages/shell/host-computer-prompt.tsx": 2,
-  "apps/web/src/pages/shell/shell-overlays.tsx": 1,
   "apps/web/src/pages/shell/side-panel.tsx": 4,
   "apps/web/src/pages/shell/sidebar/space-sidebar.ts": 1,
   "apps/web/src/pages/shell/sidebar/use-chat-snooze.ts": 1,
