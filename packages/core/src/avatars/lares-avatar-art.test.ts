@@ -17,7 +17,9 @@ describe("Lares avatar art", () => {
     expect(art.eyes.every((eye) => eye.rx === eye.width / 2)).toBe(true);
     expect(art.eyeFill).toBe("#FFFFFF");
     expect(laresAvatarArt(style, "#FFFFFF").eyeFill).toBe(
-      laresStyleTakesColor(style) && !["hooded", "temple"].includes(style) ? "#2B2B33" : "#FFFFFF",
+      laresStyleTakesColor(style) && !["hooded", "temple", "aureus"].includes(style)
+        ? "#2B2B33"
+        : "#FFFFFF",
     );
     for (const layer of [...art.under, ...art.over]) {
       expect(layer.d).toMatch(/^M[-0-9.,A-Za-z\s]+$/);
@@ -29,15 +31,16 @@ describe("Lares avatar art", () => {
     expect(LARES_AVATAR_STYLE_NAMES[style]).toBeTruthy();
   });
 
-  it("tints a blob with the bot's color and an outline of a deeper shade, and leaves objects alone", () => {
-    expect(laresStyleTakesColor("blob")).toBe(true);
+  it("tints every character with the bot's color, with an outline of a deeper shade", () => {
     const blob = laresAvatarArt("blob", "#FF781C").under[0]!;
     expect(blob.fill).toBe("#FF781C");
     expect(blob.stroke).not.toBe(blob.fill);
-    expect(laresStyleTakesColor("aureus")).toBe(false);
-    const fills = (color: string) =>
-      laresAvatarArt("aureus", color).under.map((layer) => layer.fill);
-    expect(fills("#FF781C")).toEqual(fills("#2A92FE"));
+    for (const style of LARES_AVATAR_STYLES) {
+      expect(laresStyleTakesColor(style)).toBe(true);
+      const fills = (color: string) =>
+        laresAvatarArt(style, color).under.map((layer) => layer.fill);
+      expect(fills("#FF781C")).not.toEqual(fills("#2A92FE"));
+    }
   });
 
   it("gives an identity the same character every time, spread across the set", () => {
