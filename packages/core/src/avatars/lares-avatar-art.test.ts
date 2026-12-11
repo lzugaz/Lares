@@ -17,7 +17,7 @@ describe("Lares avatar art", () => {
     expect(art.eyes.every((eye) => eye.rx === eye.width / 2)).toBe(true);
     expect(art.eyeFill).toBe("#FFFFFF");
     expect(laresAvatarArt(style, "#FFFFFF").eyeFill).toBe(
-      laresStyleTakesColor(style) ? "#2B2B33" : "#FFFFFF",
+      laresStyleTakesColor(style) && style !== "hooded" ? "#2B2B33" : "#FFFFFF",
     );
     for (const layer of [...art.under, ...art.over]) {
       expect(layer.d).toMatch(/^M[-0-9.,A-Za-z\s]+$/);
