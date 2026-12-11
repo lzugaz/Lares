@@ -1,11 +1,12 @@
 # Lares for Windows
 
-The Windows release is an x64 installer that runs "This computer" on Docker. It is signed with Azure Trusted Signing once you set that up (below) and unsigned until then.
+The Windows release is an x64 installer that runs "This computer" on Docker. It is signed once you set up SignPath (free) or Azure Trusted Signing (paid), and unsigned until then.
 
 ## What works
 
 - `.github/workflows/release-lares-windows.yml` builds `Lares-Setup-<version>.exe` and `latest.yml` on `windows-latest` for every `v*` tag and attaches them to the release that `release-lares-mac` creates. It waits for that release, so push one tag and both workflows run.
-- The installer is NSIS, so electron-updater updates it in place. The checked-in `win.verifyUpdateCodeSignature: true` stays on for signed builds, where updates must carry the same publisher name. The workflow turns it off only for unsigned builds.
+- The installer is NSIS (one-click, per user), so electron-updater updates it in place. The checked-in `win.verifyUpdateCodeSignature: true` stays on for signed builds, where updates must carry the same publisher name (`SignPath Foundation` for SignPath). The workflow turns it off only for unsigned builds.
+- After the release is attached, the `winget` job opens a pull request that adds the version to the Windows Package Manager (`winget install Lzugaz.Lares`). It needs the setup below.
 - Docker detection already handles Windows (`docker-cli.ts`: `docker.exe` on `PATH` or under Program Files, Docker Desktop launch).
 
 ## What the person needs
@@ -14,9 +15,49 @@ The Windows release is an x64 installer that runs "This computer" on Docker. It 
 - Local models: the app does not download or run Ollama on Windows (that is Mac only, `ollama-engine.ts` pins `ollama-darwin.tgz`). Install [Ollama for Windows](https://ollama.com/download/windows) yourself; the stack reaches it on `127.0.0.1:11434`. Ollama for Windows uses NVIDIA GPUs through CUDA and AMD GPUs through ROCm. The model picker (`packages/hardware`) reads NVIDIA through `nvidia-smi` and other adapters through Windows video controller queries.
 - An unsigned installer makes SmartScreen show "Windows protected your PC": click More info, then Run anyway. Signing (below) is what removes this.
 
-## Sign the installer (Azure Trusted Signing)
+## Sign the installer
 
-Microsoft's Trusted Signing (now also called Artifact Signing) costs about $9.99 a month on the Basic plan. The release workflow signs the installer and the app with it once the settings in step 7 exist. With none of them set, it builds unsigned as before. Prices and screens change, so follow Microsoft's current pages where they differ from this.
+Signing is optional and the workflow picks the first route that is fully configured: SignPath, then Azure, then unsigned. Prices and screens change, so follow the current pages where they differ from this.
+
+### Free: SignPath Foundation
+
+SignPath gives free code signing to open source projects. Its certificate is issued to "SignPath Foundation", so the publisher shown is not your own name. The project must publish a code signing policy, which is in the README.
+
+1. Apply with the answers in [signpath-application.md](./signpath-application.md). Approval is manual and can take a while.
+2. In SignPath, create a project for Lares, an artifact configuration and a signing policy (for example `release-signing`), and a CI user with an API token that may submit to that policy. Link the project to this GitHub repository as a trusted build system.
+3. Suggested artifact configuration. GitHub delivers the artifact as a zip, and the installer is the only file in it:
+
+   ```xml
+   <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+     <zip-file>
+       <pe-file path="Lares-Setup-*.exe">
+         <authenticode-sign/>
+       </pe-file>
+     </zip-file>
+   </artifact-configuration>
+   ```
+
+   This signs the installer only. The app executable and the uninstaller inside it stay unsigned, because the installer is signed after it is built. Signing those too means signing `win-unpacked` first and packaging with `--prepackaged`, which the workflow does not do yet.
+4. In the GitHub repository, open Settings, Secrets and variables, Actions, and add:
+   - Secret: `SIGNPATH_API_TOKEN`.
+   - Variables: `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`, and optionally `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG` (leave it unset to use the project's default configuration).
+5. Push a `v*` tag. The workflow builds an unsigned installer bound to the publisher `SignPath Foundation`, uploads it as the `lares-windows-unsigned` artifact, waits for SignPath to sign it, checks the signature, rewrites `latest.yml` with the signed file's sha512 and size, and drops the old blockmap (so updates download the full installer). If the signing policy requires manual approval, approve the request in SignPath; the job waits up to an hour.
+
+### Free: winget
+
+winget does not sign anything, but the installer is hash-checked and SmartScreen trusts packages installed through it, so it is a good free route to users. The manifest templates are in `packaging/winget/`. Docker Desktop is mentioned in the description and not declared as a winget dependency, because a dependency would make winget install Docker Desktop (a large, admin-level install that needs WSL setup) for everyone, including people who only connect to their own server.
+
+One-time setup:
+
+1. Fork [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) under the `lzugaz` account.
+2. Create a classic personal access token with the `public_repo` and `workflow` scopes and save it as the repository secret `WINGET_TOKEN`. Fine-grained tokens do not work with the action.
+3. Submit the first version by hand, because the action only updates a package that already exists. After the first tag, download the `winget-manifests` artifact from the workflow run (the version and sha256 are already filled in) and open a pull request that adds its three files under `manifests/l/Lzugaz/Lares/<version>/` in your fork. On a Windows machine, `wingetcreate new <installer url>` followed by `wingetcreate submit` does the same. Wait for it to merge.
+
+After that, every tag opens the pull request by itself. Until the package exists, or while `WINGET_TOKEN` is empty, the `winget` job only prints a notice.
+
+### Paid: Azure Trusted Signing
+
+Microsoft's Trusted Signing (now also called Artifact Signing) costs about $9.99 a month on the Basic plan. The release workflow signs the installer and the app with it once the settings in step 7 exist and SignPath is not configured.
 
 1. Create an Azure account at azure.microsoft.com and add a subscription with a payment method.
 2. In the Azure portal, search for "Trusted Signing" (or "Artifact Signing") and create an account. Pick a resource group, a region and the Basic plan. Note the account name and the region, because the endpoint depends on the region.
@@ -30,9 +71,7 @@ Microsoft's Trusted Signing (now also called Artifact Signing) costs about $9.99
    - `WINDOWS_PUBLISHER_NAME` must match the certificate's subject common name (CN) exactly. For an individual this is the legal name from the validation; the certificate profile in Azure shows the exact subject. If it is wrong, installed apps refuse updates.
 8. Push a `v*` tag, or run the workflow by hand from a branch. The build log says "Signing with Azure Trusted Signing." when all seven settings are found, and warns that the installer is unsigned when any is missing.
 
-What to expect: signing replaces "Unknown publisher" with your name. A brand-new certificate has no reputation yet, so SmartScreen may still show a warning for a short time until enough people have installed it. There is no guaranteed date for that. Signing is what removes the warning in the end.
-
-Alternatives: an OV or EV certificate from another authority also works but costs more and needs a hardware token or a cloud signing service.
+What to expect from any signing route: it replaces "Unknown publisher" with the signer's name. A new certificate has no reputation yet, so SmartScreen may still show a warning for a short time until enough people have installed it.
 
 ## Left to do
 

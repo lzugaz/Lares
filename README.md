@@ -121,6 +121,24 @@ Pushing a tag such as `v0.1.0` runs `.github/workflows/publish-server-image.yml`
 `ghcr.io/lzugaz/lares/app`, `computer` and `updater` images that the installer uses. Make those
 packages public in GitHub's package settings so installs can pull them without signing in.
 
+## Code signing policy
+
+Free code signing for the Windows installer is provided by [SignPath.io](https://signpath.io), and
+the certificate by the [SignPath Foundation](https://signpath.org). Until signing is set up,
+installers are unsigned. Only releases built from this repository by the
+[release workflow](./.github/workflows/release-lares-windows.yml) on GitHub Actions are submitted
+for signing.
+
+- Committers and reviewers: [lzugaz](https://github.com/lzugaz)
+- Approvers: [lzugaz](https://github.com/lzugaz)
+
+**Privacy.** Lares does not send your data to anyone unless you set up an integration. On its own
+the app contacts GitHub to check for new releases (turn it off with `LARES_DISABLE_AUTO_UPDATE=1`),
+pulls its Docker images from `ghcr.io` when it sets up your computer, and downloads a model from
+the Ollama registry only when you choose one. Error reporting is off unless the server owner sets
+`SENTRY_DSN`. Cloud models, messaging apps and other integrations talk to their own services only
+after you connect them with your own keys.
+
 ## Credits and license
 
 Lares is a modified version of [Rakazo](https://github.com/elie222/rakazo) by Elie Steinbock and

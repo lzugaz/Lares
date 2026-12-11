@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+PackageIdentifier: Lzugaz.Lares
+PackageVersion: 0.0.0
+PackageLocale: en-US
+Publisher: lzugaz
+PublisherUrl: https://github.com/lzugaz
+PackageName: Lares
+PackageUrl: https://github.com/lzugaz/Lares
+License: Apache-2.0
+LicenseUrl: https://github.com/lzugaz/Lares/blob/main/LICENSE
+Copyright: Copyright the Lares contributors
+ShortDescription: AI teammates that run on your own computer.
+Description: |-
+  Lares gives you AI bots that each do a job for you, with their own memory, routines and computer.
+  They run on your hardware with local models, or on a server you connect to.
+  On Windows the app runs its stack in Docker, so install Docker Desktop first (winget install Docker.DockerDesktop).
+Moniker: lares
+Tags:
+  - ai
+  - assistant
+  - local-first
+  - ollama
+ReleaseNotesUrl: https://github.com/lzugaz/Lares/releases/tag/v0.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0

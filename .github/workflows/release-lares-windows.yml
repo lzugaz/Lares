@@ -5,10 +5,13 @@ name: release-lares-windows
 # matching apps/desktop/package.json). Run by hand from a branch, it builds and checks everything
 # and keeps the files as a workflow artifact without touching a release.
 #
-# When the Azure Trusted Signing secrets and variables are set (docs/windows.md), electron-builder
-# signs the installer and the app, and updates must carry the same publisher name. Without them
-# the build is unsigned and Windows SmartScreen warns the first time it runs. Windows runs the
-# Docker stack only; there is no native server bundle for it.
+# Signing is optional (docs/windows.md). When the SignPath secret and variables are set, the build is
+# unsigned, SignPath signs the installer, and latest.yml is rewritten for the signed file. Otherwise,
+# when the Azure Trusted Signing secrets and variables are set, electron-builder signs the installer
+# and the app. SignPath is free for open source, so it wins when both are set. With neither, the build
+# is unsigned and Windows SmartScreen warns the first time it runs. After the release is attached, a
+# winget pull request is opened when WINGET_TOKEN is set. Windows runs the Docker stack only; there is
+# no native server bundle for it.
 on:
   push:
     tags: ["v*"]
@@ -26,6 +29,10 @@ jobs:
     name: Build the Windows installer
     runs-on: windows-latest
     timeout-minutes: 60
+    permissions:
+      contents: read
+      # The SignPath action reads this run's artifact.
+      actions: read
     outputs:
       tag: ${{ steps.version.outputs.tag }}
       version: ${{ steps.version.outputs.version }}
@@ -65,9 +72,34 @@ jobs:
       - name: Point the packaged update feed at this repository
         shell: bash
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
+      - name: Choose how to sign
+        id: signing
+        shell: bash
+        env:
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          SIGNPATH_PROJECT_SLUG: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          SIGNPATH_SIGNING_POLICY_SLUG: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+        run: |
+          set -euo pipefail
+          mode=none
+          if [[ -n "$SIGNPATH_API_TOKEN" && -n "$SIGNPATH_ORGANIZATION_ID" \
+            && -n "$SIGNPATH_PROJECT_SLUG" && -n "$SIGNPATH_SIGNING_POLICY_SLUG" ]]; then
+            mode=signpath
+            # SignPath signs after packaging, so updates must be bound to its certificate's publisher.
+            node -e '
+              const fs = require("node:fs");
+              const file = "apps/desktop/package.json";
+              const config = JSON.parse(fs.readFileSync(file, "utf8"));
+              config.build.publish[0].publisherName = ["SignPath Foundation"];
+              fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+            '
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - name: Package the x64 installer, signed when Trusted Signing is configured
         shell: bash
         env:
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
@@ -79,7 +111,9 @@ jobs:
         run: |
           set -euo pipefail
           args=(--win --x64 --publish never)
-          if [[ -n "$AZURE_TENANT_ID" && -n "$AZURE_CLIENT_ID" && -n "$AZURE_CLIENT_SECRET" \
+          if [[ "$SIGNING_MODE" == "signpath" ]]; then
+            echo "Building unsigned for SignPath to sign."
+          elif [[ -n "$AZURE_TENANT_ID" && -n "$AZURE_CLIENT_ID" && -n "$AZURE_CLIENT_SECRET" \
             && -n "$TRUSTED_SIGNING_ENDPOINT" && -n "$TRUSTED_SIGNING_ACCOUNT" \
             && -n "$TRUSTED_SIGNING_PROFILE" && -n "$WINDOWS_PUBLISHER_NAME" ]]; then
             echo "Signing with Azure Trusted Signing."
@@ -96,6 +130,46 @@ jobs:
             args+=(-c.win.verifyUpdateCodeSignature=false)
           fi
           pnpm --filter @lares/desktop exec electron-builder "${args[@]}"
+      - name: Check the update feed names SignPath's publisher
+        if: steps.signing.outputs.mode == 'signpath'
+        shell: bash
+        run: grep -Fq "SignPath Foundation" apps/desktop/out/win-unpacked/resources/app-update.yml
+      - name: Keep the unsigned installer for SignPath
+        id: unsigned
+        if: steps.signing.outputs.mode == 'signpath'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-windows-unsigned
+          path: apps/desktop/out/Lares-Setup-*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Sign the installer with SignPath
+        if: steps.signing.outputs.mode == 'signpath'
+        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+      - name: Use the signed installer and rewrite the update feed
+        if: steps.signing.outputs.mode == 'signpath'
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = "Lares-Setup-$env:RELEASE_VERSION.exe"
+          $signature = Get-AuthenticodeSignature "signed/$name"
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'SignPath Foundation') {
+            throw "The signed installer does not carry a valid SignPath Foundation signature ($($signature.Status))."
+          }
+          Copy-Item "signed/$name" "apps/desktop/out/$name" -Force
+          node apps/desktop/scripts/refresh-update-feed.mjs apps/desktop/out
       - name: Check the installer and the update feed
         shell: bash
         env:
@@ -162,3 +236,69 @@ jobs:
           done
           echo "::error::Release $RELEASE_TAG was never created. Run release-lares-mac for this tag, then re-run this workflow."
           exit 1
+
+  winget:
+    name: Open the winget pull request
+    if: github.ref_type == 'tag'
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-windows
+          path: release-files
+      - name: Fill the winget manifests, ready for a manual first submission
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: node packaging/winget/render.mjs "$RELEASE_VERSION" "release-files/Lares-Setup-$RELEASE_VERSION.exe" winget-manifests
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: winget-manifests
+          path: winget-manifests
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check winget is set up and the package exists
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          run=false
+          if [[ -z "$WINGET_TOKEN" ]]; then
+            echo "::notice::WINGET_TOKEN is not set, so no winget pull request is opened. See docs/windows.md."
+          elif ! gh api repos/microsoft/winget-pkgs/contents/manifests/l/Lzugaz/Lares --silent 2>/dev/null; then
+            echo "::notice::Lzugaz.Lares is not in winget-pkgs yet. Submit the winget-manifests artifact by hand once (docs/windows.md); later versions are automatic."
+          else
+            run=true
+            # The action reads public release assets, so wait until the Mac workflow publishes the draft.
+            for _ in $(seq 1 110); do
+              if [[ "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == "false" ]]; then
+                break
+              fi
+              sleep 60
+            done
+            if [[ "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != "false" ]]; then
+              echo "::error::Release $RELEASE_TAG is still a draft, so winget cannot download it."
+              exit 1
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - name: Open the pull request at microsoft/winget-pkgs
+        if: steps.check.outputs.run == 'true'
+        uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
+        with:
+          identifier: Lzugaz.Lares
+          release-tag: ${{ needs.build.outputs.tag }}
+          installers-regex: 'Lares-Setup-.*\.exe$'
+          max-versions-to-keep: 5
+          token: ${{ secrets.WINGET_TOKEN }}

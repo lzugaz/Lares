@@ -1,0 +1,7 @@
+# Template for the winget package. packaging/winget/render.mjs fills in the version and hash.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.12.0.schema.json
+PackageIdentifier: Lzugaz.Lares
+PackageVersion: 0.0.0
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.12.0

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+PackageIdentifier: Lzugaz.Lares
+PackageVersion: 0.0.0
+InstallerLocale: en-US
+# electron-builder's NSIS installer is one-click and per-user by default (no perMachine in apps/desktop/package.json).
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/lzugaz/Lares/releases/download/v0.0.0/Lares-Setup-0.0.0.exe
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: installer
+ManifestVersion: 1.12.0
