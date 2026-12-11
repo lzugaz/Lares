@@ -595,6 +595,10 @@ msgstr "{name} (نوع غير مدعوم)"
 msgid "{name} {part}"
 msgstr "{name} {part}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} account SID"
+msgstr "معرّف حساب {name} (SID)"
+
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked"
 msgstr "سأل {name}"
@@ -602,6 +606,10 @@ msgstr "سأل {name}"
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked: {text}"
 msgstr "سأل {name}: {text}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} auth token"
+msgstr "رمز مصادقة {name}"
 
 #: apps/mobile/components/cards/AppConnectCard.tsx
 msgid "{name} connection"
@@ -624,6 +632,10 @@ msgstr "{name} يستخدمه"
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
 msgstr "{name} يعمل"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} number to send from"
+msgstr "رقم {name} للإرسال منه"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -2786,6 +2798,7 @@ msgid "Calendar sign-in is temporarily unavailable."
 msgstr "تسجيل الدخول إلى التقويم غير متاح مؤقتًا."
 
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-header.tsx
 msgid "Call"
 msgstr "اتصال"
@@ -2813,6 +2826,10 @@ msgstr "فشلت المكالمة"
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call greeting"
 msgstr "تحية المكالمة"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Call or text me when a bot needs me"
+msgstr "اتصل بي أو راسلني عندما يحتاجني بوت"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call sounds"
@@ -2958,6 +2975,7 @@ msgstr "لا يمكن قراءة الصور"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -5802,6 +5820,10 @@ msgstr "تعذّر تحميل الطلبات المقدّمة"
 msgid "Couldn't load this page. Try again."
 msgstr "تعذّر تحميل هذه الصفحة. حاول مرة أخرى."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't load your phone"
+msgstr "تعذّر تحميل هاتفك"
+
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Couldn't load your wallet"
 msgstr "تعذّر تحميل محفظتك"
@@ -5855,6 +5877,10 @@ msgstr "تعذّر تحديث Labs"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Couldn't update messaging settings"
 msgstr "تعذّر تحديث إعدادات المراسلة"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't update your phone"
+msgstr "تعذّر تحديث هاتفك"
 
 #: apps/mobile/lib/i18n/device-timezone.ts
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -6596,6 +6622,7 @@ msgstr "تم التجاهل"
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -7091,6 +7118,10 @@ msgstr "أدخل كل موقع بعنوان HTTPS يمكن حفظ بيانات �
 msgid "Enter the code sent to {email}"
 msgstr "أدخل الرمز المرسل إلى {email}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Enter the code texted to {number}"
+msgstr "أدخل الرمز المرسل إلى {number}"
+
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Enter this code at {host}"
 msgstr "أدخل هذا الرمز على {host}"
@@ -7510,6 +7541,10 @@ msgstr "جارٍ إنهاء اتصال MCP…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "التركيز على الرسالة"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
+msgstr "للموافقات والأسئلة، يُرسل إلى {number}. يمكن للبوتات الوصول إلى هذا الرقم فقط."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10509,6 +10544,7 @@ msgid "OAuth connection failed"
 msgstr "فشل اتصال OAuth"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
 msgstr "متوقف"
@@ -14529,6 +14565,14 @@ msgstr "الشروط"
 msgid "Test connection"
 msgstr "اختبار الاتصال"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text"
+msgstr "رسالة نصية"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text me a code"
+msgstr "أرسل لي رمزًا"
+
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
 msgstr "شكرًا لانضمامك المبكر. تشغيل Lares في السحابة له تكلفة حقيقية، لذا أصبح مدفوعًا الآن. ويظل مجانيًا إذا <0>استضفته بنفسك</0>."
@@ -16055,6 +16099,7 @@ msgstr "الخزنة ممتلئة"
 
 #: apps/mobile/components/models/cli-connection-section.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Verify"
 msgstr "تحقّق"
 
@@ -16654,6 +16699,10 @@ msgstr "تظل مساحاتك الأخرى خاصة"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "الذكاء الاصطناعي الخاص بك"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Your phone number"
+msgstr "رقم هاتفك"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

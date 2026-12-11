@@ -595,6 +595,10 @@ msgstr "{name} (niet-ondersteund type)"
 msgid "{name} {part}"
 msgstr "{name} {part}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} account SID"
+msgstr "{name}-account-SID"
+
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked"
 msgstr "{name} vraagt"
@@ -602,6 +606,10 @@ msgstr "{name} vraagt"
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked: {text}"
 msgstr "{name} vraagt: {text}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} auth token"
+msgstr "{name}-authenticatietoken"
 
 #: apps/mobile/components/cards/AppConnectCard.tsx
 msgid "{name} connection"
@@ -624,6 +632,10 @@ msgstr "{name} gebruikt het"
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
 msgstr "{name} is aan het werk"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} number to send from"
+msgstr "{name}-nummer om vanaf te sturen"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -2786,6 +2798,7 @@ msgid "Calendar sign-in is temporarily unavailable."
 msgstr "Inloggen bij de agenda is tijdelijk niet beschikbaar."
 
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-header.tsx
 msgid "Call"
 msgstr "Bellen"
@@ -2813,6 +2826,10 @@ msgstr "Gesprek mislukt"
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call greeting"
 msgstr "Begroeting bij gesprek"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Call or text me when a bot needs me"
+msgstr "Bel of sms me als een bot me nodig heeft"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call sounds"
@@ -2958,6 +2975,7 @@ msgstr "Kan afbeeldingen niet lezen"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -5802,6 +5820,10 @@ msgstr "Inzendingen laden mislukt"
 msgid "Couldn't load this page. Try again."
 msgstr "Deze pagina kon niet worden geladen. Probeer het opnieuw."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't load your phone"
+msgstr "Je telefoon kon niet worden geladen"
+
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Couldn't load your wallet"
 msgstr "Je wallet laden mislukt"
@@ -5855,6 +5877,10 @@ msgstr "Labs bijwerken mislukt"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Couldn't update messaging settings"
 msgstr "Berichtinstellingen bijwerken mislukt"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't update your phone"
+msgstr "Je telefoon kon niet worden bijgewerkt"
 
 #: apps/mobile/lib/i18n/device-timezone.ts
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -6596,6 +6622,7 @@ msgstr "Verworpen"
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -7091,6 +7118,10 @@ msgstr "Voer elke site in als een HTTPS-adres waarvoor een login kan worden opge
 msgid "Enter the code sent to {email}"
 msgstr "Voer de code in die naar {email} is gestuurd"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Enter the code texted to {number}"
+msgstr "Voer de code in die naar {number} is gestuurd"
+
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Enter this code at {host}"
 msgstr "Voer deze code in op {host}"
@@ -7510,6 +7541,10 @@ msgstr "MCP-verbinding afronden…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "Naar bericht"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
+msgstr "Voor goedkeuringen en vragen, verstuurd naar {number}. Bots kunnen alleen dit nummer bereiken."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10509,6 +10544,7 @@ msgid "OAuth connection failed"
 msgstr "OAuth-verbinding mislukt"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
 msgstr "Uit"
@@ -14529,6 +14565,14 @@ msgstr "Voorwaarden"
 msgid "Test connection"
 msgstr "Verbinding testen"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text"
+msgstr "Sms"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text me a code"
+msgstr "Stuur me een code"
+
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
 msgstr "Bedankt dat je er vroeg bij was. Lares in de cloud draaien kost echt geld, dus het is nu betaald. Het blijft gratis als je het <0>zelf host</0>."
@@ -16055,6 +16099,7 @@ msgstr "Kluis vol"
 
 #: apps/mobile/components/models/cli-connection-section.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Verify"
 msgstr "Verifiëren"
 
@@ -16654,6 +16699,10 @@ msgstr "Je andere spaces blijven privé"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Je eigen AI"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Your phone number"
+msgstr "Je telefoonnummer"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

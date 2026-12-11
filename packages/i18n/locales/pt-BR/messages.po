@@ -595,6 +595,10 @@ msgstr "{name} (tipo não suportado)"
 msgid "{name} {part}"
 msgstr "{name} {part}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} account SID"
+msgstr "SID da conta {name}"
+
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked"
 msgstr "{name} pergunta"
@@ -602,6 +606,10 @@ msgstr "{name} pergunta"
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked: {text}"
 msgstr "{name} pergunta: {text}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} auth token"
+msgstr "Token de autenticação {name}"
 
 #: apps/mobile/components/cards/AppConnectCard.tsx
 msgid "{name} connection"
@@ -624,6 +632,10 @@ msgstr "{name} está usando"
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
 msgstr "{name} está trabalhando"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} number to send from"
+msgstr "Número {name} para enviar"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -2786,6 +2798,7 @@ msgid "Calendar sign-in is temporarily unavailable."
 msgstr "O login na agenda está temporariamente indisponível."
 
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-header.tsx
 msgid "Call"
 msgstr "Ligar"
@@ -2813,6 +2826,10 @@ msgstr "A ligação falhou"
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call greeting"
 msgstr "Saudação da chamada"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Call or text me when a bot needs me"
+msgstr "Ligar ou enviar mensagem quando um bot precisar de mim"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call sounds"
@@ -2958,6 +2975,7 @@ msgstr "Não pode ler imagens"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -5802,6 +5820,10 @@ msgstr "Não foi possível carregar os envios"
 msgid "Couldn't load this page. Try again."
 msgstr "Não foi possível carregar esta página. Tente novamente."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't load your phone"
+msgstr "Não foi possível carregar seu telefone"
+
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Couldn't load your wallet"
 msgstr "Não foi possível carregar sua carteira"
@@ -5855,6 +5877,10 @@ msgstr "Não foi possível atualizar o Labs"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Couldn't update messaging settings"
 msgstr "Não foi possível atualizar as configurações de mensagens"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't update your phone"
+msgstr "Não foi possível atualizar seu telefone"
 
 #: apps/mobile/lib/i18n/device-timezone.ts
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -6596,6 +6622,7 @@ msgstr "Descartado"
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -7091,6 +7118,10 @@ msgstr "Digite cada site como um endereço HTTPS para o qual um login possa ser 
 msgid "Enter the code sent to {email}"
 msgstr "Digite o código enviado para {email}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Enter the code texted to {number}"
+msgstr "Digite o código enviado para {number}"
+
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Enter this code at {host}"
 msgstr "Digite este código em {host}"
@@ -7510,6 +7541,10 @@ msgstr "Finalizando conexão MCP…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "Ir para a mensagem"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
+msgstr "Para aprovações e perguntas, enviado para {number}. Os bots só conseguem contatar este número."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10509,6 +10544,7 @@ msgid "OAuth connection failed"
 msgstr "Falha na conexão OAuth"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
 msgstr "Desativado"
@@ -14529,6 +14565,14 @@ msgstr "Termos"
 msgid "Test connection"
 msgstr "Testar conexão"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text"
+msgstr "SMS"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text me a code"
+msgstr "Enviar um código"
+
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
 msgstr "Obrigado por ser um dos primeiros usuários. Executar o Lares na nuvem tem custos reais, por isso agora é pago. Continua grátis se você <0>hospedar por conta própria</0>."
@@ -16055,6 +16099,7 @@ msgstr "Cofre cheio"
 
 #: apps/mobile/components/models/cli-connection-section.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Verify"
 msgstr "Verificar"
 
@@ -16654,6 +16699,10 @@ msgstr "Seus outros espaços continuam privados"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Sua própria IA"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Your phone number"
+msgstr "Seu número de telefone"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

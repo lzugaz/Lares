@@ -78,3 +78,20 @@ export interface TelephonyProvider {
   ): PhoneCallObservation | "ignored" | "invalid";
   media: PhoneMediaCodec;
 }
+
+/** The owner's own phone-network account, with the number it sends from already bound. */
+export interface OwnerContactProvider {
+  describe(): AdapterDescriptor<{ text: boolean; call: boolean }>;
+  /** Sends one text message to an E.164 number. */
+  sendText(to: string, body: string, signal: AbortSignal): Promise<void>;
+  /** Rings an E.164 number and speaks the message aloud once, then hangs up. */
+  placeCall(to: string, message: string, signal: AbortSignal): Promise<void>;
+}
+
+/** What the owner enters to connect a phone provider. */
+export interface OwnerContactCredentials {
+  accountSid: string;
+  authToken: string;
+  /** The number texts and calls come from, as E.164. */
+  fromNumber: string;
+}

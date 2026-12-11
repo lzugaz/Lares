@@ -199,6 +199,16 @@ export { dispatcherFetch } from "./network/undici-fetch.js";
 export * from "./notifications/expo-push.js";
 export * from "./notifications/push-token-store.js";
 export * from "./notifications/realtime.js";
+export {
+  alertOwnerNeeded,
+  connectOwnerContact,
+  contactOwner,
+  disconnectOwnerContact,
+  ownerContactEnabled,
+  ownerContactStatus,
+  setOwnerContactNotify,
+  verifyOwnerContact,
+} from "./owner-contact/owner-contact.js";
 export * from "./pages/page-app-icon.js";
 export * from "./pages/page-revision.js";
 export * from "./payments/paid-services-factory.js";

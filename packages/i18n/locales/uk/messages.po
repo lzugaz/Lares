@@ -590,6 +590,10 @@ msgstr "{name} (непідтримуваний тип)"
 msgid "{name} {part}"
 msgstr "{name} {part}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} account SID"
+msgstr "SID облікового запису {name}"
+
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked"
 msgstr "{name} запитав"
@@ -597,6 +601,10 @@ msgstr "{name} запитав"
 #: packages/i18n/src/activity-preview.ts
 msgid "{name} asked: {text}"
 msgstr "{name} запитав: {text}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} auth token"
+msgstr "Токен автентифікації {name}"
 
 #: apps/mobile/components/cards/AppConnectCard.tsx
 msgid "{name} connection"
@@ -619,6 +627,10 @@ msgstr "{name} використовує його"
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
 msgstr "{name} працює"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "{name} number to send from"
+msgstr "Номер {name}, з якого надсилати"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -2781,6 +2793,7 @@ msgid "Calendar sign-in is temporarily unavailable."
 msgstr "Вхід у календар тимчасово недоступний."
 
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-header.tsx
 msgid "Call"
 msgstr "Виклик"
@@ -2808,6 +2821,10 @@ msgstr "Не вдалося здійснити виклик"
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call greeting"
 msgstr "Привітання у виклику"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Call or text me when a bot needs me"
+msgstr "Зателефонувати або написати мені, коли я потрібен боту"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Call sounds"
@@ -2953,6 +2970,7 @@ msgstr "Не читає зображення"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -5797,6 +5815,10 @@ msgstr "Не вдалося завантажити подання"
 msgid "Couldn't load this page. Try again."
 msgstr "Не вдалося завантажити цю сторінку. Спробуйте ще раз."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't load your phone"
+msgstr "Не вдалося завантажити телефон"
+
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Couldn't load your wallet"
 msgstr "Не вдалося завантажити ваш гаманець"
@@ -5850,6 +5872,10 @@ msgstr "Не вдалося оновити Labs"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Couldn't update messaging settings"
 msgstr "Не вдалося оновити налаштування обміну повідомленнями"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Couldn't update your phone"
+msgstr "Не вдалося оновити телефон"
 
 #: apps/mobile/lib/i18n/device-timezone.ts
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -6591,6 +6617,7 @@ msgstr "Відхилено"
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -7086,6 +7113,10 @@ msgstr "Вводьте кожен сайт як адресу HTTPS, для як�
 msgid "Enter the code sent to {email}"
 msgstr "Введіть код, надісланий на {email}"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Enter the code texted to {number}"
+msgstr "Введіть код, надісланий на {number}"
+
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Enter this code at {host}"
 msgstr "Введіть цей код на {host}"
@@ -7505,6 +7536,10 @@ msgstr "Завершуємо з'єднання MCP…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "Сфокусувати повідомлення"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
+msgstr "Для підтверджень і запитань, надсилається на {number}. Боти можуть зв'язатися лише з цим номером."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10504,6 +10539,7 @@ msgid "OAuth connection failed"
 msgstr "Не вдалося під'єднати OAuth"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
 msgstr "Вимкнено"
@@ -14524,6 +14560,14 @@ msgstr "Умови"
 msgid "Test connection"
 msgstr "Перевірити з'єднання"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text"
+msgstr "SMS"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text me a code"
+msgstr "Надіслати мені код"
+
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
 msgstr "Дякуємо, що були з нами від початку. Робота Lares у хмарі потребує реальних витрат, тому тепер вона платна. Якщо ви <0>розгорнете його у себе</0>, він і далі безкоштовний."
@@ -16050,6 +16094,7 @@ msgstr "Сховище заповнене"
 
 #: apps/mobile/components/models/cli-connection-section.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Verify"
 msgstr "Перевірити"
 
@@ -16649,6 +16694,10 @@ msgstr "Ваші інші простори залишаються приватн
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Ваш власний AI"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Your phone number"
+msgstr "Ваш номер телефону"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

@@ -48,6 +48,7 @@ import { MemorySettingsOverlay } from "./MemorySettingsOverlay";
 import { MessagingSettingsPanel } from "./MessagingSettingsPanel";
 import type { OrganizationPage } from "./OrganizationSettingsPanel";
 import { OrganizationOptionsMenu, OrganizationSettingsPanel } from "./OrganizationSettingsPanel";
+import { OwnerPhoneSettings } from "./OwnerPhoneSettings";
 import { PaymentWalletSettingsPanel } from "./PaymentWalletSettingsPanel";
 import { SpaceSettingsPanel } from "./SpaceSettingsPanel";
 import { SpacesSettingsPanel } from "./SpacesSettingsPanel";
@@ -515,12 +516,15 @@ export function SettingsOverlay({
                     <MemorySettingsOverlay onBusyChange={setMemoryBusy} />
                   ) : null}
                   {section === "voice" ? (
-                    <VoiceSettingsOverlay
-                      embedded
-                      scope="account"
-                      onClose={requestClose}
-                      onBusyChange={setVoiceBusy}
-                    />
+                    <div className="space-y-4">
+                      <VoiceSettingsOverlay
+                        embedded
+                        scope="account"
+                        onClose={requestClose}
+                        onBusyChange={setVoiceBusy}
+                      />
+                      <OwnerPhoneSettings />
+                    </div>
                   ) : null}
                 </div>
               </div>

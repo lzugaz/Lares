@@ -109,6 +109,7 @@ export const BUILTIN_TOOL_NAMES = [
   "routine_items",
   "end_call",
   "call_user",
+  "contact_owner",
   "place_call",
   "read_phone_call",
   "skill_read",

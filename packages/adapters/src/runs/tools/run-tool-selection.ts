@@ -136,6 +136,7 @@ export const SUBAGENT_HIDDEN_TOOLS: ReadonlySet<string> = new Set([
   "spawn_bot",
   "message_user",
   "call_user",
+  "contact_owner",
   "end_call",
   "request_takeover",
   "update_bot",
@@ -178,6 +179,8 @@ export function selectBuiltinToolsForRun(options: {
   placeCallsEnabled?: boolean;
   /** read_phone_call: the owner's own chat, including the wake after a call ends. */
   readPhoneCallsEnabled?: boolean;
+  /** The owner verified a phone number and chose to be texted or called by bots. */
+  ownerContactEnabled?: boolean;
   historyRetrievalEnabled?: boolean;
   /** See historyMyChatsAllowed; otherwise search_history offers only this chat. */
   historyMyChats?: boolean;
@@ -330,6 +333,7 @@ export function selectBuiltinToolsForRun(options: {
         tool.name !== "call_user") &&
       (options.placeCallsEnabled || tool.name !== "place_call") &&
       (options.readPhoneCallsEnabled || tool.name !== "read_phone_call") &&
+      (options.ownerContactEnabled || tool.name !== "contact_owner") &&
       (options.historyRetrievalEnabled ||
         !["search_history", "read_history"].includes(tool.name)) &&
       (!options.ownPromptOnly || OWN_PROMPT_ONLY_TOOLS.has(tool.name)) &&

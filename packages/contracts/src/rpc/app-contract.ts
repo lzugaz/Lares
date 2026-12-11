@@ -14,6 +14,7 @@ import { integrationsRpc } from "../integrations/integrations-rpc.js";
 import { meetingCalendarRpc } from "../meetings/calendar.js";
 import { meetingsRpc } from "../meetings/meetings.js";
 import { modelsRpc } from "../models/models-rpc.js";
+import { ownerContactRpc } from "../phone-calls/owner-contact.js";
 import { phoneCallsRpc } from "../phone-calls/phone-calls.js";
 import { routinesRpc } from "../routines/routines-rpc.js";
 import { runsRpc } from "../runs/runs-rpc.js";
@@ -34,6 +35,7 @@ export const appContract = {
   ...meetingsRpc,
   ...meetingCalendarRpc,
   ...phoneCallsRpc,
+  ...ownerContactRpc,
   ...routinesRpc,
   ...artifactsRpc,
   ...skillsRpc,

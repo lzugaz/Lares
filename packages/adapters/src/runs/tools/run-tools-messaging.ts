@@ -21,6 +21,7 @@ import {
   resolveBotWorkspacePath,
 } from "../../computers/screens/computer-support.js";
 import { messageBot, unresolvedBotError } from "../../messaging/bot-messages.js";
+import { contactOwner } from "../../owner-contact/owner-contact.js";
 import { startBackgroundHelper } from "../../tasks/background-helpers.js";
 import type { RunContext } from "../assembly/run-context.js";
 import {
@@ -267,6 +268,19 @@ export const messagingTools: ToolHandlers = {
       await requestUserCall(deps, run, {
         reason: String(args.reason ?? ""),
         opening: String(args.opening ?? ""),
+      }),
+    );
+  },
+  async contact_owner(ctx, call) {
+    const { deps, run, bot } = ctx;
+    // The destination is always the run owner's saved number; the model never supplies one.
+    if (run.userId !== bot.userId)
+      return call.finish({ error: "Only the bot's owner can be contacted." });
+    return call.finish(
+      await contactOwner(deps, run.userId, {
+        channel: call.args.channel === "call" ? "call" : "text",
+        message: redactSecrets(String(call.args.message ?? ""), ctx.secrets),
+        from: bot.name,
       }),
     );
   },

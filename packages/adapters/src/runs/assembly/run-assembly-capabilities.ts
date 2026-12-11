@@ -51,6 +51,7 @@ import {
   pinnedModelCredentialError,
 } from "../../models/model-selection.js";
 import { modelAcceptsImageInput } from "../../models/model-vision.js";
+import { ownerContactEnabled } from "../../owner-contact/owner-contact.js";
 import { paymentWalletConnected } from "../../payments/payment-wallets.js";
 import { phoneCallToolAccess } from "../../phone-calls/phone-call-tool-access.js";
 import { backOffRoutineAfterAccountError } from "../../routines/routine-backoff.js";
@@ -808,6 +809,11 @@ export async function selectRunTools(
       calendarEnabled,
       collectionsEnabled,
       ...(await phoneCallToolAccess(deps, run, parts)),
+      // Only the bot's owner, in their own run: the number is theirs.
+      ownerContactEnabled:
+        run.userId === bot.userId &&
+        !nonOwnerChatRun &&
+        (await ownerContactEnabled(deps.prisma, run.userId)),
       historyRetrievalEnabled: contextStrategy !== "current" && !unknownChannelSourceId,
       historyMyChats: myChatsAllowed,
       ownPromptOnly: ownerComputerRoutine,

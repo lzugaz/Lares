@@ -36,6 +36,7 @@ model AiDataDecline {
 }
 
 model User {
+  ownerContact UserOwnerContact?
   oauthClients OauthClient[]
   oauthRefreshTokens OauthRefreshToken[]
   oauthAccessTokens OauthAccessToken[]
@@ -1859,6 +1860,30 @@ model Payment {
 
   @@index([userId, createdAt])
   @@map("payments")
+}
+
+/// How a user's bots reach their phone: their own phone-network account and verified number.
+model UserOwnerContact {
+  id               String    @id @default(cuid())
+  userId           String    @unique
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider         String
+  /// The `secrets` row holding the provider's account credentials.
+  secretId         String
+  phoneNumber      String
+  verifiedAt       DateTime?
+  /// SHA-256 of the pending code; never the code itself.
+  codeHash         String?
+  codeExpiresAt    DateTime?
+  wrongCodes     Int       @default(0)
+  /// "text" or "call" when the user wants a bot that needs them to reach them; null is off.
+  notifyChannel    String?
+  windowStartedAt  DateTime?
+  sentInWindow     Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("user_owner_contacts")
 }
 
 model PaymentWallet {

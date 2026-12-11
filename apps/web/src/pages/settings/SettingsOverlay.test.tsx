@@ -49,6 +49,7 @@ vi.mock("../../lib/query/rpc", () => ({
 }));
 vi.mock("./BillingSettingsPanel", () => ({ BillingSettingsPanel: () => null }));
 vi.mock("./PaymentWalletSettingsPanel", () => ({ PaymentWalletSettingsPanel: () => null }));
+vi.mock("./OwnerPhoneSettings", () => ({ OwnerPhoneSettings: () => null }));
 vi.mock("./MemorySettingsOverlay", async () => {
   const { useSpaceRpc } = await import("../../lib/query/space-rpc");
   return {

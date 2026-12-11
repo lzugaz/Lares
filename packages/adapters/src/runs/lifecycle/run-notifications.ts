@@ -21,6 +21,7 @@ import {
 import { bestEffort, getLogger } from "@rakazo/logging";
 import { memorySuggestionNotice } from "../../memory/memory-suggestions.prompt.js";
 import { notificationIdentity } from "../../notifications/notification-identity.js";
+import { alertOwnerNeeded } from "../../owner-contact/owner-contact.js";
 import { messageBlocksText } from "../assembly/run-replies.prompt.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 
@@ -106,6 +107,20 @@ export async function notifyRun(
     getLogger().error("notification preference lookup", error);
     return null;
   });
+  // A question or approval the owner chose to hear about by text or call, whether or not this
+  // chat's own alerts are on. Never the action's details: a text is not a private channel.
+  if (
+    notice &&
+    message.kind === "help" &&
+    !notice.groupId &&
+    !notice.externalConversationId &&
+    (!notice.privateTo || notice.privateTo === run.userId)
+  ) {
+    void bestEffort(
+      "owner phone alert",
+      alertOwnerNeeded(deps, run.userId, `${message.title}. Open Lares to answer.`),
+    );
+  }
   if (!notice?.enabled) return;
   // A reply is news to everyone in the Space. Only the person whose run it is can answer its
   // questions, take its screen, or fix what made it fail, and a reply to another bot is theirs.

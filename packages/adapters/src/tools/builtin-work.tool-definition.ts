@@ -497,6 +497,22 @@ export const workTools: ConnectorTool[] = [
     },
   },
   {
+    name: "contact_owner",
+    description:
+      "Text or phone the owner's own phone number when you need them and the chat may not be open: an approval you cannot proceed without, a question only they can answer, or a finished job they asked to hear about. It can only reach the owner, never anyone else. Keep the message to one short plain sentence with no secrets; a call reads it aloud, a text is shown as is. Texts cost money and are limited per hour, so use it sparingly and prefer text over call unless it is urgent.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        channel: { type: "string", enum: ["text", "call"] },
+        message: {
+          type: "string",
+          description: "What the owner needs to know or do. Max 280 chars.",
+        },
+      },
+      required: ["channel", "message"],
+    },
+  },
+  {
     name: "place_call",
     description:
       "Phone a business or service for the user, such as customer support or their bank, to get something done. An AI voice agent makes the call: it navigates menus, waits on hold and talks to the person who answers, then you are woken with the outcome. Give it only the facts it may say; it asks the user in this chat for anything else. The user approves every call. Only US and Canadian numbers. Never call a person who did not expect it, and never use it to call the user.",

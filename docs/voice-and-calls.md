@@ -58,6 +58,31 @@ Bots can call you too: ask "call me at 5 to go over the day", or a bot may call 
 the same reminder several times. You'll see that the bot is calling you; answer or **Decline**. A
 missed call shows **Call back** in the chat.
 
+## Get a text or call when a bot needs you
+
+A bot can reach your own phone when it needs you and the chat may not be open: an approval, a
+question, or a finished job. This uses your own Twilio account, so it works on a local install and
+needs nothing from a hosted service.
+
+1. In **Settings → Voice**, under the phone section, enter your Twilio **account SID**, **auth
+   token** and a Twilio number to send from, then your own phone number, with country codes
+   (`+15551234567`). The auth token is stored encrypted and never shown again.
+2. Choose **Text me a code**, then enter the six digits sent to your phone. Nothing can be sent
+   to a number until it is verified.
+3. Set **Call or text me when a bot needs me** to **Text** or **Call**.
+
+With that on, you are texted or called when a bot asks for your approval or an answer, and bots
+get a `contact_owner` tool for other times. The text only says that a bot needs you, never what it
+wants to do. Bots can reach only your verified number, never one they choose, and each of you can
+be contacted at most six times an hour (Twilio charges per message and minute). Turn the setting
+**Off** or **Disconnect** to stop.
+
+Calls that ring the app itself (a bot's **Call** card, with a native call screen) are separate:
+they need `PHONE_CALLS_ENABLED=true`, a voice provider, and the mobile app. Pushes to the app go
+through Expo's push service, so a self-built app needs its own push credentials (see
+[Mobile push notifications](./self-host-clients.md)). Texting and calling your phone number does
+not depend on the app.
+
 ## Have a bot phone a business
 
 When phone calls are enabled on your server, a bot can phone US and Canadian businesses on your

@@ -95,7 +95,7 @@ const AREAS: Array<[area: string, matches: (name: string) => boolean]> = [
   ["cloud agents", (name) => name.startsWith("cloud_agent_")],
   ["purchases", (name) => name.includes("purchase") || name === "paid_request"],
   ["email", (name) => name.includes("email")],
-  ["phone calls", (name) => name === "place_call" || name === "read_phone_call"],
+  ["phone calls", (name) => ["place_call", "read_phone_call", "contact_owner"].includes(name)],
 ];
 
 export function isDeferredTool(name: string): boolean {
