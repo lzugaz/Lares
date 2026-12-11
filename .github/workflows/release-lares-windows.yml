@@ -58,9 +58,9 @@ jobs:
           DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
       - name: Build the web app and the Electron app
         shell: bash
-        run: pnpm --filter @rakazo/web build && pnpm --filter @rakazo/desktop build
+        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build
         env:
-          RAKAZO_ALLOW_DEV_SECRETS: "1"
+          LARES_ALLOW_DEV_SECRETS: "1"
       - name: Point the packaged update feed at this repository
         shell: bash
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
@@ -71,7 +71,7 @@ jobs:
         # The checked-in config only accepts signed updates; without a certificate there is no
         # publisher to check, so this build turns that check off.
         run: >-
-          pnpm --filter @rakazo/desktop exec electron-builder --win --x64 --publish never
+          pnpm --filter @lares/desktop exec electron-builder --win --x64 --publish never
           -c.win.verifyUpdateCodeSignature=false
       - name: Check the installer and the update feed
         shell: bash
