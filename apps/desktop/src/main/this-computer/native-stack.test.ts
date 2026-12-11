@@ -383,7 +383,7 @@ describe("NativeStackController", () => {
     // Migrations wait for the real server, not the one that initializes a new volume.
     expect(migrate?.listening).toBe(true);
     expect(migrate?.env.DATABASE_MIGRATION_URL).toBe(
-      `postgres://rakazo:${"cd".repeat(16)}@127.0.0.1:40000/lares`,
+      `postgres://rakazo:${"cd".repeat(16)}@127.0.0.1:40000/rakazo`,
     );
     expect(migrate?.env.DATABASE_URL).toMatch(/^postgres:\/\/rakazo_app:/);
     expect(migrate?.env.LARES_ENV_FILE).toBe("none");
@@ -708,9 +708,9 @@ describe("NativeStackController", () => {
     const controller = new NativeStackController(deps);
     expect((await controller.start()).phase).toBe("ready");
     expect(runs.find((call) => call.args[0] === "create")?.args).toContain("POSTGRES_USER=rakazo");
-    expect(targets).toEqual(["lares"]);
+    expect(targets).toEqual(["rakazo"]);
     const migrate = runs.find((call) => call.args[0]?.endsWith("migrate-database.js"));
-    expect(migrate?.env.DATABASE_MIGRATION_URL).toMatch(/^postgres:\/\/lares:/);
+    expect(migrate?.env.DATABASE_MIGRATION_URL).toMatch(/^postgres:\/\/rakazo:/);
     for (const name of ["apps/api/dist/index.js", "apps/worker/dist/index.js"]) {
       expect(byName(name)[0]?.env.DATABASE_MIGRATION_URL).toBeUndefined();
     }
@@ -920,8 +920,8 @@ describe("NativeStackController", () => {
     });
     expect((await controller.start()).phase).toBe("ready");
     expect(order).toEqual([
-      "psql DROP DATABASE IF EXISTS lares WITH (FORCE);\nCREATE DATABASE lares;",
-      `import ${CLI} ${DATABASE_CONTAINER} lares lares`,
+      "psql DROP DATABASE IF EXISTS rakazo WITH (FORCE);\nCREATE DATABASE rakazo;",
+      `import ${CLI} ${DATABASE_CONTAINER} rakazo rakazo`,
       "migrate",
     ]);
     expect(runs.find((call) => call.args.includes("psql"))?.args).not.toContain("-h");
