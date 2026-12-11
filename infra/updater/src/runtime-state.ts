@@ -205,7 +205,12 @@ export async function pruneUpdateImages(
   const options = { cwd: config.deployDir, timeoutMs: READ_TIMEOUT_MS };
   const inventory = await run(
     "docker",
-    ["ps", "-a", "--format", '{{.Label "com.docker.compose.project"}}\t{{.Label "lares.managed"}}'],
+    [
+      "ps",
+      "-a",
+      "--format",
+      '{{.Label "com.docker.compose.project"}}\t{{.Label "rakazo.managed"}}',
+    ],
     options,
   );
   if (!inventory.ok) throw new Error("Could not inspect project ownership before image cleanup.");

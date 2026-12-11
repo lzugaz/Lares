@@ -30,7 +30,7 @@ const headers = {
 const forkFailure = "bash: line 12: fork: Resource temporarily unavailable\n";
 const managed = {
   Config: {
-    Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+    Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
   },
   State: { Running: true },
 };

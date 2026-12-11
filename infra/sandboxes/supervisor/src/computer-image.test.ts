@@ -158,7 +158,7 @@ describe("computer image", () => {
   );
 
   it.each([
-    "lares-computer-brave:latest",
+    "rakazo-computer-brave:latest",
     "myorg/lares-computer:edge",
     "computer:local",
     `lares/computer@sha256:${"0".repeat(64)}`,

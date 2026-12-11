@@ -344,11 +344,11 @@ describe("sandbox supervisor input containment", () => {
 
   it("accepts the legacy workspace label without weakening container identity", () => {
     expect(
-      hasComputerIdentity({ "lares.botId": "bot", "lares.workspaceId": "space" }, "bot", "space"),
+      hasComputerIdentity({ "rakazo.botId": "bot", "rakazo.workspaceId": "space" }, "bot", "space"),
     ).toBe(true);
     expect(
       hasComputerIdentity(
-        { "lares.botId": "bot", "lares.workspaceId": "other-space" },
+        { "rakazo.botId": "bot", "rakazo.workspaceId": "other-space" },
         "bot",
         "space",
       ),
@@ -356,9 +356,9 @@ describe("sandbox supervisor input containment", () => {
     expect(
       hasComputerIdentity(
         {
-          "lares.botId": "bot",
-          "lares.spaceId": "space",
-          "lares.workspaceId": "other-space",
+          "rakazo.botId": "bot",
+          "rakazo.spaceId": "space",
+          "rakazo.workspaceId": "other-space",
         },
         "bot",
         "space",
@@ -381,8 +381,8 @@ describe("sandbox supervisor input containment", () => {
     ];
     const aimed = [{ kind: "scroll" as const, direction: "down" as const, x: 600, y: 420 }];
     const sideways = [{ kind: "scroll" as const, direction: "left" as const }];
-    const current = { [AIMED_SCROLL_CONTROL_LABEL]: "1", "lares.botId": "bot" };
-    const older = { "lares.botId": "bot" };
+    const current = { [AIMED_SCROLL_CONTROL_LABEL]: "1", "rakazo.botId": "bot" };
+    const older = { "rakazo.botId": "bot" };
     expect(controlHandlesActions(older, plain)).toBe(true);
     expect(controlHandlesActions(older, aimed)).toBe(false);
     expect(controlHandlesActions(older, sideways)).toBe(false);
@@ -1314,7 +1314,7 @@ describe("computer name recovery", () => {
       Config: { Labels: labels, Image: image },
     } as Docker.ContainerInspectInfo;
   }
-  const owned = { "lares.botId": "bot", "lares.spaceId": "space", "lares.managed": "true" };
+  const owned = { "rakazo.botId": "bot", "rakazo.spaceId": "space", "rakazo.managed": "true" };
   function recovery(info: Docker.ContainerInspectInfo) {
     const remove = vi.fn().mockResolvedValue(undefined);
     const cleared = vi.fn();
@@ -1340,10 +1340,10 @@ describe("computer name recovery", () => {
   });
 
   it.each([
-    { ...owned, "lares.botId": "other" },
-    { ...owned, "lares.spaceId": "other" },
+    { ...owned, "rakazo.botId": "other" },
+    { ...owned, "rakazo.spaceId": "other" },
     {} as Record<string, string>,
-    { "lares.botId": "bot", "lares.spaceId": "space" },
+    { "rakazo.botId": "bot", "rakazo.spaceId": "space" },
   ])("preserves a non-owned name holder and the original error: %j", async (labels) => {
     const { reclaim, remove, cleared } = recovery(holder(labels, "unmanaged"));
     const create = vi.fn().mockRejectedValue(conflict);
@@ -1356,7 +1356,7 @@ describe("computer name recovery", () => {
   it("accepts the existing legacy identity and image management rule", () => {
     expect(
       isManagedComputer(
-        holder({ "lares.botId": "bot", "lares.workspaceId": "space" }),
+        holder({ "rakazo.botId": "bot", "rakazo.workspaceId": "space" }),
         "bot",
         "space",
         "computer",

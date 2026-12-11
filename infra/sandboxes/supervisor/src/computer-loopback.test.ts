@@ -105,7 +105,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn().mockResolvedValue({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "other", "lares.spaceId": "other" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "other", "rakazo.spaceId": "other" },
         },
       }),
       stop: vi.fn(),
@@ -133,7 +133,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: running },
       })),
@@ -173,7 +173,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: true },
       })),
@@ -201,7 +201,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: true },
       })),
@@ -229,7 +229,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: true },
       })),
@@ -263,7 +263,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: running },
       })),
@@ -294,7 +294,7 @@ describe("computer loopback provision lifecycle", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: true },
       })),
@@ -340,7 +340,7 @@ describe("computer loopback provision lifecycle", () => {
       Image: "test-image-id",
       Config: {
         User: hostComputerUser(),
-        Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+        Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
       },
       HostConfig: {
         NetworkMode: computerNetworkNameFor("bot"),
@@ -536,7 +536,7 @@ describe("provisioning network rollback", () => {
       inspect: vi.fn().mockResolvedValue({
         Image: "old-image",
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { PortBindings: {} },
         State: { Running: true },
@@ -658,7 +658,7 @@ describe("restricted egress rekeying", () => {
       Image: "test-image-id",
       Config: {
         User: hostComputerUser(),
-        Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+        Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
       },
       HostConfig: { NetworkMode: botNet, PortBindings: {} },
       State: { Running: false },
@@ -832,7 +832,7 @@ describe("restricted egress rekeying", () => {
     const kill = vi.fn().mockResolvedValue(undefined);
     Object.assign(existing, { stop, kill });
     const peer = {
-      inspect: vi.fn().mockResolvedValue({ Config: { Labels: { "lares.botId": "other" } } }),
+      inspect: vi.fn().mockResolvedValue({ Config: { Labels: { "rakazo.botId": "other" } } }),
       stop: vi.fn().mockResolvedValue(undefined),
       kill: vi.fn().mockResolvedValue(undefined),
     };
@@ -880,7 +880,7 @@ describe("restricted egress rekeying", () => {
     const kill = vi.fn().mockResolvedValue(undefined);
     Object.assign(existing, { stop, kill });
     const peer = {
-      inspect: vi.fn().mockResolvedValue({ Config: { Labels: { "lares.botId": "other" } } }),
+      inspect: vi.fn().mockResolvedValue({ Config: { Labels: { "rakazo.botId": "other" } } }),
       stop: vi.fn().mockResolvedValue(undefined),
       kill: vi.fn().mockResolvedValue(undefined),
     };
@@ -950,12 +950,12 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l.startsWith("lares.botId="))) {
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) {
           return [];
         }
         return [
-          { Id: "c1", Labels: { "lares.managed": "true", "lares.spaceId": "space-1" } },
-          { Id: "c2", Labels: { "lares.managed": "true", "lares.spaceId": "space-1" } },
+          { Id: "c1", Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" } },
+          { Id: "c2", Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" } },
         ];
       },
     );
@@ -975,10 +975,10 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l.startsWith("lares.botId="))) {
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) {
           return [];
         }
-        return [{ Id: "c1", Labels: { "lares.managed": "true", "lares.spaceId": "space-1" } }];
+        return [{ Id: "c1", Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" } }];
       },
     );
 
@@ -1001,9 +1001,9 @@ describe("space computer limit enforcement", () => {
         Config: {
           User: hostComputerUser(process.getuid?.(), process.getgid?.()),
           Labels: {
-            "lares.managed": "true",
-            "lares.botId": "bot-existing",
-            "lares.spaceId": "space-1",
+            "rakazo.managed": "true",
+            "rakazo.botId": "bot-existing",
+            "rakazo.spaceId": "space-1",
           },
         },
         State: { Running: true },
@@ -1021,20 +1021,20 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l === "lares.botId=bot-existing")) {
+        if (labels.some((l: string) => l === "rakazo.botId=bot-existing")) {
           return [
             {
               Id: existing.id,
               Labels: {
-                "lares.managed": "true",
-                "lares.botId": "bot-existing",
-                "lares.spaceId": "space-1",
+                "rakazo.managed": "true",
+                "rakazo.botId": "bot-existing",
+                "rakazo.spaceId": "space-1",
               },
             },
           ];
         }
         return [
-          { Id: existing.id, Labels: { "lares.managed": "true", "lares.spaceId": "space-1" } },
+          { Id: existing.id, Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" } },
         ];
       },
     );
@@ -1062,9 +1062,9 @@ describe("space computer limit enforcement", () => {
         Config: {
           User: hostComputerUser(process.getuid?.(), process.getgid?.()),
           Labels: {
-            "lares.managed": "true",
-            "lares.botId": "bot-detached",
-            "lares.spaceId": "space-1",
+            "rakazo.managed": "true",
+            "rakazo.botId": "bot-detached",
+            "rakazo.spaceId": "space-1",
           },
         },
         State: { Running: true },
@@ -1083,14 +1083,14 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l === "lares.botId=bot-detached")) {
+        if (labels.some((l: string) => l === "rakazo.botId=bot-detached")) {
           return [
             {
               Id: existing.id,
               Labels: {
-                "lares.managed": "true",
-                "lares.botId": "bot-detached",
-                "lares.spaceId": "space-1",
+                "rakazo.managed": "true",
+                "rakazo.botId": "bot-detached",
+                "rakazo.spaceId": "space-1",
               },
             },
           ];
@@ -1116,15 +1116,15 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l.startsWith("lares.botId="))) {
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) {
           return [];
         }
-        // Legacy managed computer: COMPUTER_IMAGE + workspaceId, no lares.managed.
+        // Legacy managed computer: COMPUTER_IMAGE + workspaceId, no rakazo.managed.
         return [
           {
             Id: "legacy",
             Image: COMPUTER_IMAGE,
-            Labels: { "lares.workspaceId": "space-1", "lares.botId": "legacy-bot" },
+            Labels: { "rakazo.workspaceId": "space-1", "rakazo.botId": "legacy-bot" },
           },
         ];
       },
@@ -1146,12 +1146,12 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l.startsWith("lares.botId="))) {
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) {
           return [];
         }
         return Array.from({ length: created }, (_, index) => ({
           Id: `c${index}`,
-          Labels: { "lares.managed": "true", "lares.spaceId": "space-1" },
+          Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" },
         }));
       },
     );
@@ -1189,9 +1189,9 @@ describe("space computer limit enforcement", () => {
         Config: {
           User: hostComputerUser(process.getuid?.(), process.getgid?.()),
           Labels: {
-            "lares.managed": "true",
-            "lares.botId": "bot-existing",
-            "lares.spaceId": "space-1",
+            "rakazo.managed": "true",
+            "rakazo.botId": "bot-existing",
+            "rakazo.spaceId": "space-1",
           },
         },
         State: { Running: true },
@@ -1214,26 +1214,26 @@ describe("space computer limit enforcement", () => {
     mocks.docker.listContainers.mockImplementation(
       async (opts?: { filters?: { label?: string[] } }) => {
         const labels = opts?.filters?.label ?? [];
-        if (labels.some((l: string) => l === "lares.botId=bot-existing")) {
+        if (labels.some((l: string) => l === "rakazo.botId=bot-existing")) {
           return present.has(existing.id)
             ? [
                 {
                   Id: existing.id,
                   Labels: {
-                    "lares.managed": "true",
-                    "lares.botId": "bot-existing",
-                    "lares.spaceId": "space-1",
+                    "rakazo.managed": "true",
+                    "rakazo.botId": "bot-existing",
+                    "rakazo.spaceId": "space-1",
                   },
                 },
               ]
             : [];
         }
-        if (labels.some((l: string) => l.startsWith("lares.botId="))) {
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) {
           return [];
         }
         return [...present].map((Id) => ({
           Id,
-          Labels: { "lares.managed": "true", "lares.spaceId": "space-1" },
+          Labels: { "rakazo.managed": "true", "rakazo.spaceId": "space-1" },
         }));
       },
     );
@@ -1273,7 +1273,7 @@ describe("screen release status", () => {
     return {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: true },
@@ -1347,7 +1347,7 @@ describe("screen release status", () => {
     const container = {
       inspect: vi.fn().mockResolvedValue({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "other", "lares.spaceId": "other" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "other", "rakazo.spaceId": "other" },
         },
       }),
       exec: vi.fn(),
@@ -1640,7 +1640,7 @@ describe("computer deletion", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": botId, "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": botId, "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: true },
@@ -1732,7 +1732,7 @@ describe("screen registry across run boundaries", () => {
     const container = {
       inspect: vi.fn(async () => ({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: running, StartedAt: boot },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
@@ -1806,7 +1806,7 @@ describe("screen registry across run boundaries", () => {
       const container = {
         inspect: vi.fn(async () => ({
           Config: {
-            Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+            Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
           },
           HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
           State: { Running: true, StartedAt: `boot-${boot}` },
@@ -1885,7 +1885,7 @@ describe("screen registry across run boundaries", () => {
       Image: "old-image",
       Config: {
         User: hostComputerUser(),
-        Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+        Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
       },
       HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
       State: { Running: true, StartedAt: "boot-1" },
@@ -1976,9 +1976,9 @@ describe("screen registry across run boundaries", () => {
           return {
             Config: {
               Labels: {
-                "lares.managed": "true",
-                "lares.botId": "bot",
-                "lares.spaceId": "space",
+                "rakazo.managed": "true",
+                "rakazo.botId": "bot",
+                "rakazo.spaceId": "space",
               },
             },
             HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
@@ -2061,7 +2061,7 @@ describe("screen registry across run boundaries", () => {
     const container = {
       inspect: vi.fn().mockResolvedValue({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: true },
@@ -2110,7 +2110,7 @@ describe("screen registry across run boundaries", () => {
     const container = {
       inspect: vi.fn().mockResolvedValue({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: true },
@@ -2207,7 +2207,7 @@ describe("screen registry across run boundaries", () => {
     const container = {
       inspect: vi.fn().mockResolvedValue({
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: true },
@@ -2294,7 +2294,7 @@ describe("computer network reclaim", () => {
       inspect: vi.fn(async () => ({
         Id: "computer-full-id",
         Config: {
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         State: { Running: running },
         // Docker keeps a stopped container's endpoint on its network.
@@ -2566,10 +2566,10 @@ describe("computer network reclaim", () => {
         [computerNetworkNameFor("renamed")]: botNetwork(),
       };
       mocks.docker.listNetworks.mockResolvedValue([
-        { Name: computerNetworkNameFor("orphan"), Labels: { "lares.botId": "orphan" } },
-        { Name: computerNetworkNameFor("stopped"), Labels: { "lares.botId": "stopped" } },
+        { Name: computerNetworkNameFor("orphan"), Labels: { "rakazo.botId": "orphan" } },
+        { Name: computerNetworkNameFor("stopped"), Labels: { "rakazo.botId": "stopped" } },
         // The bot label must name the network, since it picks the lock.
-        { Name: computerNetworkNameFor("renamed"), Labels: { "lares.botId": "other" } },
+        { Name: computerNetworkNameFor("renamed"), Labels: { "rakazo.botId": "other" } },
       ]);
       mocks.docker.getNetwork.mockImplementation((name: string) => networks[name]);
       mocks.docker.listContainers.mockImplementation(
@@ -2605,7 +2605,7 @@ describe("computer network reclaim", () => {
       const network = botNetwork();
       mocks.docker.getNetwork.mockReturnValue(network);
       mocks.docker.listNetworks.mockResolvedValue([
-        { Name: botNet, Labels: { "lares.botId": "bot" } },
+        { Name: botNet, Labels: { "rakazo.botId": "bot" } },
       ]);
       mocks.docker.listContainers.mockImplementation(
         async ({ filters }: { filters: { network?: string[] } }) =>
@@ -2634,7 +2634,7 @@ describe("computer network reclaim", () => {
         Image: "image",
         Config: {
           User: hostComputerUser(),
-          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
         },
         HostConfig: { NetworkMode: botNet, PortBindings: {} },
         State: { Running: false },
@@ -2697,7 +2697,7 @@ describe("computer network reclaim", () => {
             Name: botNet,
             Labels: {
               "rakazo.computerOwner": computerNetworkOwnerFor(process.env.DATA_DIR!, undefined),
-              "lares.botId": "bot",
+              "rakazo.botId": "bot",
             },
             ...(egress === "restricted"
               ? { Options: { "com.docker.network.bridge.name": computerBridgeNameFor("bot") } }
@@ -2765,7 +2765,7 @@ describe("computer network reclaim", () => {
           Image: "image",
           Config: {
             User: hostComputerUser(),
-            Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
+            Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
           },
           HostConfig: { NetworkMode: botNet, PortBindings: {} },
           State: { Running: false },
@@ -2797,7 +2797,7 @@ describe("computer network reclaim", () => {
           Name: botNet,
           Labels: {
             "rakazo.computerOwner": computerNetworkOwnerFor(process.env.DATA_DIR!, undefined),
-            "lares.botId": "bot",
+            "rakazo.botId": "bot",
           },
         },
       ]);
@@ -2831,9 +2831,9 @@ describe("computer network reclaim", () => {
             Config: {
               User: hostComputerUser(),
               Labels: {
-                "lares.managed": "true",
-                "lares.botId": "bot",
-                "lares.spaceId": "space",
+                "rakazo.managed": "true",
+                "rakazo.botId": "bot",
+                "rakazo.spaceId": "space",
               },
             },
             HostConfig: { NetworkMode: botNet, PortBindings: {} },
@@ -2900,7 +2900,7 @@ describe("computer network reclaim", () => {
     });
 
     it.each([
-      ["a leftover endpoint", new Error("endpoint with name lares-bot-bot already exists")],
+      ["a leftover endpoint", new Error("endpoint with name rakazo-bot-bot already exists")],
       ["a missing container", Object.assign(new Error("no such container"), { statusCode: 404 })],
     ])(
       "replaces it, never starting it unattached, when Docker refuses to attach it: %s",

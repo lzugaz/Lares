@@ -10,7 +10,7 @@ export async function findBotContainer(botId: string, spaceId: string) {
     filters: {
       // Space IDs were preserved when workspaces became Spaces. Search by the
       // stable bot label, then validate either generation of the Space label.
-      label: [`lares.botId=${botId}`],
+      label: [`rakazo.botId=${botId}`],
     },
   });
   for (const item of listed) {
@@ -23,8 +23,8 @@ export async function findBotContainer(botId: string, spaceId: string) {
 
 /** Count managed computers for a space, including legacy workspaceId / unlabeled-managed. */
 export async function countSpaceContainers(spaceId: string): Promise<number> {
-  // Do not filter by lares.managed=true: legacy computers are still managed via
-  // COMPUTER_IMAGE + lares.workspaceId (same rule as isLaresContainer).
+  // Do not filter by rakazo.managed=true: legacy computers are still managed via
+  // COMPUTER_IMAGE + rakazo.workspaceId (same rule as isLaresContainer).
   const listed = await docker.listContainers({ all: true });
   let count = 0;
   for (const item of listed) {
@@ -39,18 +39,19 @@ async function isManagedSpaceContainer(
 ): Promise<boolean> {
   const labels = item.Labels;
   if (labels) {
-    const listedSpaceId = labels["lares.spaceId"] ?? labels["lares.workspaceId"];
+    const listedSpaceId = labels["rakazo.spaceId"] ?? labels["rakazo.workspaceId"];
     // Labeled for another space (or no space identity) cannot count toward this cap.
     if (listedSpaceId !== spaceId) return false;
-    if (labels["lares.managed"] === "true" || item.Image === COMPUTER_IMAGE) return true;
+    if (labels["rakazo.managed"] === "true" || item.Image === COMPUTER_IMAGE) return true;
     // Space matches but Image may be an ID after the tag moved — confirm via inspect.
   }
   // Missing list Labels: inspect with the same managed rule as isLaresContainer.
   try {
     const info = await docker.getContainer(item.Id).inspect();
     const infoLabels = info.Config?.Labels ?? {};
-    const managed = infoLabels["lares.managed"] === "true" || info.Config?.Image === COMPUTER_IMAGE;
-    const infoSpaceId = infoLabels["lares.spaceId"] ?? infoLabels["lares.workspaceId"];
+    const managed =
+      infoLabels["rakazo.managed"] === "true" || info.Config?.Image === COMPUTER_IMAGE;
+    const infoSpaceId = infoLabels["rakazo.spaceId"] ?? infoLabels["rakazo.workspaceId"];
     return managed && infoSpaceId === spaceId;
   } catch {
     // Container might have been removed concurrently

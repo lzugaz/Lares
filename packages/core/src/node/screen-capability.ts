@@ -283,6 +283,6 @@ function isAllowedTargetName(hostname: string) {
   return (
     hostname === "localhost" ||
     (ipVersion(hostname) !== 0 && isPrivateNetworkAddress(hostname)) ||
-    /^lares-bot-[a-zA-Z0-9_.-]+$/.test(hostname)
+    /^rakazo-bot-[a-zA-Z0-9_.-]+$/.test(hostname)
   );
 }

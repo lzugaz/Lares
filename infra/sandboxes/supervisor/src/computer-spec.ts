@@ -226,7 +226,7 @@ export function resolveScreenNetworkMode(value: string | undefined): ScreenNetwo
  * endpoints. `restricted` keeps public internet egress but lets the operator drop
  * everything else with one host-side iptables rule set — the supervisor gives each
  * computer network a deterministic bridge interface name so the rules match by
- * interface (`-i lares-c+`) instead of ephemeral subnets. Enforcement lives on the
+ * interface (`-i rakazo-c+`) instead of ephemeral subnets. Enforcement lives on the
  * Docker host (infra/compose/restrict-computer-egress.sh) and is verified before
  * computers start (egress-probe.ts). The Compose stacks default to `auto`: restricted
  * when that check passes, open otherwise, so a stack installed before the rules
@@ -476,7 +476,7 @@ function computerMountSettings(mount: ComputerMount): Docker.MountSettings {
  * as its own VM path when the container also mounts a volume, as every Compose computer's home
  * does, so the inspected Source cannot be compared with the setting.
  */
-const MOUNT_SOURCES_LABEL = "lares.mountSources";
+const MOUNT_SOURCES_LABEL = "rakazo.mountSources";
 
 function mountSourcesLabel(mounts: ComputerMount[]) {
   return JSON.stringify(Object.fromEntries(mounts.map((mount) => [mount.target, mount.source])));
@@ -517,14 +517,16 @@ export function computerMountsMatch(
   );
 }
 
+// The container, network, bridge and label names below keep the former project name: the host
+// firewall rules and the computers already running match them, so a new spelling would orphan both.
 /**
  * Host bridge interface name for a computer network. Linux caps interface names
- * at 15 bytes (IFNAMSIZ), so "lares-c" gets a 7-hex-char suffix derived from the
+ * at 15 bytes (IFNAMSIZ), so "rakazo-c" gets a 7-hex-char suffix derived from the
  * same digest as the network name — deterministic across recreate, unique per bot.
  */
 export function computerBridgeNameFor(botId: string) {
   const hash = createHash("sha256").update(botId).digest("hex").slice(0, 7);
-  return `lares-c${hash}`;
+  return `rakazo-c${hash}`;
 }
 
 /**
@@ -589,7 +591,7 @@ export function computerNetworkCreateOptions(
     CheckDuplicate: true,
     ...(ipv6 && egress === "open" ? { EnableIPv6: true } : {}),
     ...(subnet ? { IPAM: { Config: [{ Subnet: subnet }] } } : {}),
-    Labels: { "rakazo.computerOwner": owner, "lares.botId": botId },
+    Labels: { "rakazo.computerOwner": owner, "rakazo.botId": botId },
     ...(egress === "restricted"
       ? { Options: { "com.docker.network.bridge.name": computerBridgeNameFor(botId) } }
       : {}),
@@ -745,9 +747,9 @@ export function containerCreateOptions(input: ComputerCreateInput) {
       ...(input.browserProxyPacUrl ? [`${BROWSER_PROXY_PAC_ENV}=${input.browserProxyPacUrl}`] : []),
     ],
     Labels: {
-      "lares.managed": "true",
-      "lares.botId": input.botId,
-      "lares.spaceId": input.spaceId,
+      "rakazo.managed": "true",
+      "rakazo.botId": input.botId,
+      "rakazo.spaceId": input.spaceId,
       ...(input.mounts?.length ? { [MOUNT_SOURCES_LABEL]: mountSourcesLabel(input.mounts) } : {}),
     },
     ExposedPorts: ports.ExposedPorts,
@@ -798,7 +800,7 @@ export function sanitizeIdentifier(botId: string) {
 }
 
 export function containerNameFor(botId: string) {
-  return `lares-bot-${sanitizeIdentifier(botId)}`;
+  return `rakazo-bot-${sanitizeIdentifier(botId)}`;
 }
 
 export function computerNetworkNameFor(botId: string) {
@@ -806,7 +808,7 @@ export function computerNetworkNameFor(botId: string) {
   // characters (e.g. "a/b" and "ab"). Do not change containerNameFor — that
   // name must stay stable so an existing computer can resume.
   const hash = createHash("sha256").update(botId).digest("hex").slice(0, 32);
-  return `lares-computer-${sanitizeIdentifier(botId).slice(0, 32)}-${hash}`;
+  return `rakazo-computer-${sanitizeIdentifier(botId).slice(0, 32)}-${hash}`;
 }
 
 /**
@@ -830,8 +832,8 @@ export function computerNetworkNamesForCleanup(botId: string) {
   const digest = createHash("sha256").update(botId).digest("hex");
   return [
     computerNetworkNameFor(botId),
-    `lares-computer-${safe}`,
-    `lares-computer-${safe.slice(0, 32)}-${digest.slice(0, 8)}`,
+    `rakazo-computer-${safe}`,
+    `rakazo-computer-${safe.slice(0, 32)}-${digest.slice(0, 8)}`,
   ];
 }
 
