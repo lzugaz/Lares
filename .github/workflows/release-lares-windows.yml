@@ -5,9 +5,10 @@ name: release-lares-windows
 # matching apps/desktop/package.json). Run by hand from a branch, it builds and checks everything
 # and keeps the files as a workflow artifact without touching a release.
 #
-# The installer is not code signed: it needs no certificate and no secrets, and Windows
-# SmartScreen warns the first time it runs (docs/windows.md). Windows runs the Docker stack only;
-# there is no native server bundle for it.
+# When the Azure Trusted Signing secrets and variables are set (docs/windows.md), electron-builder
+# signs the installer and the app, and updates must carry the same publisher name. Without them
+# the build is unsigned and Windows SmartScreen warns the first time it runs. Windows runs the
+# Docker stack only; there is no native server bundle for it.
 on:
   push:
     tags: ["v*"]
@@ -64,15 +65,37 @@ jobs:
       - name: Point the packaged update feed at this repository
         shell: bash
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
-      - name: Package the unsigned x64 installer
+      - name: Package the x64 installer, signed when Trusted Signing is configured
         shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        # The checked-in config only accepts signed updates; without a certificate there is no
-        # publisher to check, so this build turns that check off.
-        run: >-
-          pnpm --filter @lares/desktop exec electron-builder --win --x64 --publish never
-          -c.win.verifyUpdateCodeSignature=false
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          TRUSTED_SIGNING_ENDPOINT: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          TRUSTED_SIGNING_ACCOUNT: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          TRUSTED_SIGNING_PROFILE: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME }}
+        run: |
+          set -euo pipefail
+          args=(--win --x64 --publish never)
+          if [[ -n "$AZURE_TENANT_ID" && -n "$AZURE_CLIENT_ID" && -n "$AZURE_CLIENT_SECRET" \
+            && -n "$TRUSTED_SIGNING_ENDPOINT" && -n "$TRUSTED_SIGNING_ACCOUNT" \
+            && -n "$TRUSTED_SIGNING_PROFILE" && -n "$WINDOWS_PUBLISHER_NAME" ]]; then
+            echo "Signing with Azure Trusted Signing."
+            # The checked-in config already requires signed updates; publisherName binds them to this certificate.
+            args+=(
+              "-c.win.azureSignOptions.endpoint=$TRUSTED_SIGNING_ENDPOINT"
+              "-c.win.azureSignOptions.codeSigningAccountName=$TRUSTED_SIGNING_ACCOUNT"
+              "-c.win.azureSignOptions.certificateProfileName=$TRUSTED_SIGNING_PROFILE"
+              "-c.win.azureSignOptions.publisherName=$WINDOWS_PUBLISHER_NAME"
+            )
+          else
+            echo "::warning::Trusted Signing is not configured, so this installer is unsigned."
+            # Without a certificate there is no publisher to check, so this build turns that check off.
+            args+=(-c.win.verifyUpdateCodeSignature=false)
+          fi
+          pnpm --filter @lares/desktop exec electron-builder "${args[@]}"
       - name: Check the installer and the update feed
         shell: bash
         env:

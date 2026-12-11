@@ -19,9 +19,39 @@ describe("Lares Windows release workflow", () => {
     expect(workflow.jobs.build?.["runs-on"]).toMatch(/^windows-/);
   });
 
-  it("is unsigned, so it needs no secrets and turns off the signed-update check", () => {
-    expect(source).not.toMatch(/\$\{\{\s*secrets\.(?!GITHUB_TOKEN)/);
-    expect(source).toContain("-c.win.verifyUpdateCodeSignature=false");
+  it("signs with Trusted Signing only when every secret and variable is set", () => {
+    for (const name of ["AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"]) {
+      expect(source).toContain(`${name}: \${{ secrets.${name} }}`);
+      expect(source).toContain(`-n "$${name}"`);
+    }
+    for (const name of [
+      "TRUSTED_SIGNING_ENDPOINT",
+      "TRUSTED_SIGNING_ACCOUNT",
+      "TRUSTED_SIGNING_PROFILE",
+      "WINDOWS_PUBLISHER_NAME",
+    ]) {
+      expect(source).toContain(`${name}: \${{ vars.${name} }}`);
+      expect(source).toContain(`-n "$${name}"`);
+    }
+    for (const option of [
+      "endpoint",
+      "codeSigningAccountName",
+      "certificateProfileName",
+      "publisherName",
+    ]) {
+      expect(source).toContain(`-c.win.azureSignOptions.${option}=`);
+    }
+  });
+
+  it("turns off the signed-update check only in the unsigned branch, and reads no other secrets", () => {
+    const secrets = [...source.matchAll(/\$\{\{\s*secrets\.(\w+)/g)].map((m) => m[1]);
+    expect(new Set(secrets)).toEqual(
+      new Set(["GITHUB_TOKEN", "AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"]),
+    );
+    expect(source.match(/verifyUpdateCodeSignature=false/g)).toHaveLength(1);
+    expect(source.lastIndexOf("verifyUpdateCodeSignature=false")).toBeGreaterThan(
+      source.indexOf("\n          else\n"),
+    );
   });
 
   it("only uploads from a tag, to a release the Mac workflow creates", () => {
