@@ -118,7 +118,8 @@ export const INTEGRATION_CLAIMS_PATH = "/api/v1/integration-claims";
 /** Opened from the email that proves a claimant reads mail at the app's domain. */
 export const INTEGRATION_CLAIM_CONFIRM_PATH = "/api/v1/integration-claims/confirm";
 export const SUBMIT_PLUGIN_URL = "https://github.com/lzugaz/lares/blob/main/docs/build-a-plugin.md";
-export const INTEGRATIONS_DIRECTORY_URL = "https://rakazo.com/integrations/";
+export const INTEGRATIONS_DIRECTORY_URL =
+  "https://github.com/lzugaz/Lares/tree/main/examples/plugins/";
 export const integrationPageUrl = (slug: string) => `${INTEGRATIONS_DIRECTORY_URL}${slug}/`;
 
 /** People type a bare domain like `acme.com`, so a URL without a scheme gets `https://`. */

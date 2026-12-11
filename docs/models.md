@@ -28,8 +28,8 @@ Have a ChatGPT, Claude, OpenCode, or other plan? See [Model subscriptions](./mod
 for connection options, separate API billing, and provider restrictions.
 
 > [!NOTE]
-> On rakazo.com you can skip this and choose **Use Lares credits**, which includes monthly model
-> credits. See [Account and billing](./account.md).
+> On a server with billing turned on you can skip this and choose **Use Lares credits**, which
+> includes monthly model credits. See [Account and billing](./account.md).
 
 ## Main model and fallbacks
 

@@ -1,6 +1,6 @@
 # Lares
 
-[English](./lares-readme.md) | [简体中文](./lares-readme.zh-CN.md) | [日本語](./lares-readme.ja.md)
+[English](./developer-notes.md) | [简体中文](./developer-notes.zh-CN.md) | [日本語](./developer-notes.ja.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
 [![加入 Discord 社区](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
@@ -9,18 +9,11 @@
 
 ![Lares：由你掌控的 AI 队友](./readme-hero.png)
 
-Lares 是 Grok Bot 的开源、自托管替代方案。
+Lares 是开源、可自托管的 AI agent 平台。
 
 给每个 AI Bot 分配一份工作。每个 Bot 都有自己的记忆、例行任务、应用和计算机。在自己的机器上运行，模型随你选。
 
-可在[网页](https://app.rakazo.com)、[桌面端](https://rakazo.com/download/)、[iPhone](https://apps.apple.com/app/lares/id6801531099) 和
-[Android](https://play.google.com/store/apps/details?id=com.lares.app) 上使用。
-
-它也是 Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent 和 Claude Duet 的替代方案。
-
-详情见 [rakazo.com](https://rakazo.com)。
-
-本文是 [英文 README](./lares-readme.md) 的简体中文译文。[自托管指南](./zh-CN/self-host.md)已提供中文。
+本文是 [英文 README](./developer-notes.md) 的简体中文译文。[自托管指南](./zh-CN/self-host.md)已提供中文。
 
 ## 功能
 
@@ -291,7 +284,6 @@ Expo 应用提供与网页版相同的 17 种语言，在 **Account → Language
 在用户保存选择之前，设备语言或 `EXPO_PUBLIC_DEFAULT_UI_LOCALE` 仍决定初始语言目录。
 
 Electron 原生设置与菜单也支持网页版语言集，跟随已保存的应用选择；首次启动使用系统语言。
-营销首页（`apps/www`）通过页脚链接提供 15 种语言，含 `/zh/` 与 `/zh-tw/`；其他营销页主要仍为英文。
 
 ## 开发
 
@@ -344,17 +336,6 @@ pnpm test:e2e
 - [管理机器人的机器人](./fleet-management.md)
 - [无影云电脑](./wuying-computers.zh-CN.md)
 
-## 与其他产品对比
-
-- [Grok Bot](https://rakazo.com/grok-bot-alternative/)
-- [Claude Duet](https://rakazo.com/claude-duet-alternative/)
-- [Muse](https://rakazo.com/muse-alternative/)
-- [Dots](https://rakazo.com/dots-alternative/)
-- [Instinct](https://rakazo.com/instinct-alternative/)
-- [OpenClaw](https://rakazo.com/openclaw-alternative/)
-- [Hermes Agent](https://rakazo.com/hermes-alternative/)
-- [全部比较](https://rakazo.com/alternatives/)
-
 ## 致谢
 
 - [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
@@ -363,7 +344,6 @@ pnpm test:e2e
 - [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Incredibuild](https://www.incredibuild.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
-- [OpenSourceAlternatives.to](https://www.opensourcealternatives.to/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Enclave](https://enclave.ai/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 
 ## 技术栈

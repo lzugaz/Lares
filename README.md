@@ -101,7 +101,7 @@ Open the printed URL, create an account and start your first bot.
 | Onboarding and **Settings → Models → This computer** | The model picker in the app.                                                                                         |
 | Everything else                                      | Bots, memory, routines, computers, integrations and apps.                                                            |
 
-Only the server's owner can download models: the accounts in `RAKAZO_ADMIN_EMAILS`, or the only
+Only the server's owner can download models: the accounts in `LARES_ADMIN_EMAILS`, or the only
 account when no admins are named. New installs set `MCP_ALLOW_PRIVATE_ENDPOINT=true` so the app can
 reach Ollama on the same machine. Unset it on a public server shared with people you do not trust.
 
@@ -113,7 +113,7 @@ reach Ollama on the same machine. Unset it on a public server shared with people
 - [Computers](./docs/self-host-sandbox-providers.md) and [Docker computers](./docs/self-host-docker-computers.md)
 - [Production deployment](./docs/self-host-production.md), [backups](./docs/self-host-backups.md)
   and [upgrading](./docs/self-host-upgrading.md)
-- [Developer notes](./docs/rakazo-readme.md) on desktop, mobile and development
+- [Developer notes](./docs/developer-notes.md) on desktop, mobile and development
 
 ## Releasing
 
@@ -125,4 +125,4 @@ packages public in GitHub's package settings so installs can pull them without s
 
 Lares is a modified version of [Rakazo](https://github.com/elie222/rakazo) by Elie Steinbock and
 contributors, used under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for
-attributions. Lares is not affiliated with or endorsed by the Rakazo project.
+attributions. Lares is not affiliated with or endorsed by that project.

@@ -1,6 +1,6 @@
 # Lares
 
-[English](./lares-readme.md) | [简体中文](./lares-readme.zh-CN.md) | [日本語](./lares-readme.ja.md)
+[English](./developer-notes.md) | [简体中文](./developer-notes.zh-CN.md) | [日本語](./developer-notes.ja.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
 [![Discord コミュニティに参加](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
@@ -9,18 +9,11 @@
 
 ![Lares：本当に自分のものにできる AI チームメイト](./readme-hero.png)
 
-Lares は、Grok Bot のオープンソースかつセルフホスト可能な代替ツールです。
+Lares は、オープンソースでセルフホスト可能な AI エージェントプラットフォームです。
 
 AI ボットごとに仕事を任せましょう。それぞれがメモリ、ルーティン、アプリ、コンピューターを持ちます。自分のマシンで、好きなモデルを使って動かせます。
 
-[Web](https://app.rakazo.com)、[デスクトップ](https://rakazo.com/download/)、[iPhone](https://apps.apple.com/app/lares/id6801531099)、
-[Android](https://play.google.com/store/apps/details?id=com.lares.app) で利用できます。
-
-Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent、Claude Duet の代替ツールでもあります。
-
-詳しくは [rakazo.com](https://rakazo.com) をご覧ください。
-
-このドキュメントは[英語版 README](./lares-readme.md) の日本語訳です。リンク先のドキュメントは現在英語のみです。
+このドキュメントは[英語版 README](./developer-notes.md) の日本語訳です。リンク先のドキュメントは現在英語のみです。
 
 ## 機能
 
@@ -287,7 +280,6 @@ Português (Brasil)、简体中文、繁體中文、Español、Русский、
 Expo アプリでも **Account → Language**（アカウント → 言語）で同じ 17 言語を選べます。
 保存された選択がない場合は、デバイスの言語または `EXPO_PUBLIC_DEFAULT_UI_LOCALE` が最初のカタログを決めます。
 Electron ネイティブのセットアップ画面とメニューも Web UI と同じ言語に対応し、アプリで保存した言語（初回起動時はシステムの言語）を使います。
-マーケティング用ホームページ（`apps/www`）は、フッターの言語リンクから 15 言語で表示できます（`/zh/` と `/zh-tw/` を含む）。
 その他のマーケティングページは主に英語です。
 
 ## 開発
@@ -320,16 +312,6 @@ pnpm test:e2e
 - [モバイルのリリース](./mobile-release.md)
 - [パフォーマンステスト](./performance.md)
 - [ボットを管理するボット](./fleet-management.md)
-
-## Lares と他製品の比較
-
-- [Grok Bot](https://rakazo.com/grok-bot-alternative/)
-- [Muse](https://rakazo.com/muse-alternative/)
-- [Dots](https://rakazo.com/dots-alternative/)
-- [Instinct](https://rakazo.com/instinct-alternative/)
-- [OpenClaw](https://rakazo.com/openclaw-alternative/)
-- [Hermes Agent](https://rakazo.com/hermes-alternative/)
-- [すべての比較](https://rakazo.com/alternatives/)
 
 ## 謝辞
 

@@ -1,15 +1,12 @@
 # Lares
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/lares/id6801531099)
-[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.lares.app)
 
 ![Lares — AI teammates you actually own](./readme-hero.png)
 
 Lares là AI agent mã nguồn mở cho các trợ lý chạy liên tục, tự lưu trữ trên máy của bạn. Lares có trên web, ứng dụng desktop Electron và di động. Bạn có thể dùng mô hình và nhà cung cấp máy tính của riêng mình, hoặc chạy toàn bộ hệ thống trên máy cục bộ.
 
-Tài liệu này là bản dịch tiếng Việt của [README tiếng Anh](./lares-readme.md). Các tài liệu được liên kết hiện chỉ có tiếng Anh. Xem thêm tại [rakazo.com](https://rakazo.com).
+Tài liệu này là bản dịch tiếng Việt của [README tiếng Anh](./developer-notes.md). Các tài liệu được liên kết hiện chỉ có tiếng Anh.
 
 ## Bắt đầu nhanh (published images)
 

@@ -11,8 +11,7 @@ You can also choose **Get the mobile app** from the account menu in the web or d
 
 ## Sign in
 
-Sign in with your rakazo.com account. To use your own server instead, tap **Use a custom server** on
-the sign-in screen and enter its address. For a server on your local network, follow
+Tap **Use a custom server** on the sign-in screen and enter your server's address. For a server on your local network, follow
 [Connecting a phone on the same network](./self-host-clients.md#connecting-a-phone-on-the-same-network);
 over Tailscale, follow [Connecting a phone over Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale).
 To connect to the desktop app's **This computer** server, turn on **Phone access** in desktop

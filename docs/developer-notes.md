@@ -1,28 +1,19 @@
-# Lares (upstream README)
+# Lares developer notes
 
-> This is the README of [Lares](https://github.com/lzugaz/Lares), the project Lares is built on, kept for its detailed setup notes. Commands and image names below have been updated for Lares where they install it; links to rakazo.com, the app stores and Lares Cloud are Lares's own.
+> Detailed setup and development notes for [Lares](https://github.com/lzugaz/Lares). The [README](../README.md) has the overview.
 
-[English](./lares-readme.md) | [简体中文](./lares-readme.zh-CN.md) | [日本語](./lares-readme.ja.md)
+[English](./developer-notes.md) | [简体中文](./developer-notes.zh-CN.md) | [日本語](./developer-notes.ja.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/lares/id6801531099)
-[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.lares.app)
 
 ![Lares — AI teammates you actually own](./readme-hero.png)
 
-Lares is an open source, self-hosted alternative to Grok Bot.
+Lares is an open source, self-hosted AI agent platform.
 
 Give each AI bot a job. Each one has its own memory, routines, apps, and computer. Run it on your
 own machine, with the model you choose.
 
-Use it on the [web](https://app.rakazo.com), [desktop](https://rakazo.com/download/), [iPhone](https://apps.apple.com/app/lares/id6801531099), and
 [Android](https://play.google.com/store/apps/details?id=com.lares.app).
-
-It is also an alternative to Meta Muse, OpenAI Dots, Instinct, OpenClaw, Hermes Agent, and Claude
-Duet.
-
-Learn more at [rakazo.com](https://rakazo.com).
 
 ## Features
 
@@ -294,8 +285,7 @@ instance. The Docker stack keeps running after the app quits; the Docker-free se
 **Quit and Stop Bots** in the application menu stops the managed stack and quits; switching to
 another server also stops it.
 
-On Linux x64, [download the AppImage](https://rakazo.com/download/). It can connect to Lares Cloud,
-connect to an existing Lares server, or run a server on this computer. If you already use Snap,
+On Linux x64, download the AppImage from the [releases page](https://github.com/lzugaz/Lares/releases). It can connect to an existing Lares server, or run a server on this computer. If you already use Snap,
 Lares is also available in the [Snap Store](https://snapcraft.io/lares) for connecting to Lares
 Cloud or an existing server.
 
@@ -329,9 +319,7 @@ Português (Brasil), 简体中文, 繁體中文, Español, Русский, Fran�
 **Account → Language**. A device language or
 `EXPO_PUBLIC_DEFAULT_UI_LOCALE` still selects the starting catalog before a saved choice.
 Native Electron setup and menus also support the web UI's languages, following the saved app
-choice or, on first launch, the system language. The marketing homepage (`apps/www`) offers
-15 languages through footer links, including `/zh/` and `/zh-tw/`; other marketing pages remain
-primarily English.
+choice or, on first launch, the system language.
 
 ## Development
 
@@ -384,17 +372,6 @@ Chinese guides cover [self-hosting](./zh-CN/self-host.md), [models](./zh-CN/self
 - [Performance testing](./performance.md)
 - [Bots that manage bots](./fleet-management.md)
 
-## How Lares compares
-
-- [Grok Bot](https://rakazo.com/grok-bot-alternative/)
-- [Claude Duet](https://rakazo.com/claude-duet-alternative/)
-- [Muse](https://rakazo.com/muse-alternative/)
-- [Dots](https://rakazo.com/dots-alternative/)
-- [Instinct](https://rakazo.com/instinct-alternative/)
-- [OpenClaw](https://rakazo.com/openclaw-alternative/)
-- [Hermes Agent](https://rakazo.com/hermes-alternative/)
-- [All comparisons](https://rakazo.com/alternatives/)
-
 ## Thanks
 
 - [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
@@ -403,7 +380,6 @@ Chinese guides cover [self-hosting](./zh-CN/self-host.md), [models](./zh-CN/self
 - [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Incredibuild](https://www.incredibuild.com/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
-- [OpenSourceAlternatives.to](https://www.opensourcealternatives.to/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 - [Enclave](https://enclave.ai/?utm_source=github&utm_medium=referral&utm_campaign=lares_readme)
 
 ## Stack

@@ -34,7 +34,7 @@ test("renders the real logo in every requested pose in both themes", async ({ pa
       );
     expect(smallAnimations).toEqual([]);
     await expect(page.locator(".lares-bot-avatar-picture img")).toBeVisible();
-    await expect(page.locator(".lares-lares-avatar")).toBeVisible();
+    await expect(page.locator(".lares-logo-avatar")).toBeVisible();
     await captureScreenshot(page, testInfo, `logo-avatar-study-${theme}`);
   }
   expect(errors).toEqual([]);
@@ -738,12 +738,7 @@ test("native small-size indicators keep one-pixel strokes and omit fine detail i
 test("directional vector rim follows the source edge falloff without whitening the face", async ({
   page,
 }) => {
-  const original = await readFile(
-    new URL(
-      "../../../../packages/ui-tokens/assets/Lares.icon/Assets/orange-bot.png",
-      import.meta.url,
-    ),
-  );
+  const original = await readFile(new URL("../fixtures/orange-bot-original.png", import.meta.url));
   await page.goto("/e2e/fixtures/logo-avatars.html?compare=1&theme=light");
   const art = await page
     .getByRole("img", { name: "Idle", exact: true })

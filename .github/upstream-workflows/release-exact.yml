@@ -68,7 +68,7 @@ jobs:
           EXACT_NOTARY_PROFILE: lares-exact-release
           ALPHA_VERSION: ${{ inputs.version }}
           EXACT_BUILD_NUMBER: ${{ github.run_number }}
-          LARES_API_URL: https://app.rakazo.com
+          LARES_API_URL: https://lares.example.com
           CERTIFICATE: ${{ secrets.DESKTOP_MAC_CSC_LINK }}
           CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_MAC_CSC_KEY_PASSWORD }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}

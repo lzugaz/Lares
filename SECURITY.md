@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Email **security@rakazo.com** only. Do not open public GitHub issues for security bugs.
+Use [GitHub private vulnerability reporting](https://github.com/lzugaz/Lares/security/advisories/new) for this repository. Do not open public GitHub issues for security bugs.
 
 Please include:
 
@@ -14,8 +14,8 @@ We will acknowledge your report and work on a fix. Please do not file a public i
 
 ## Other contact
 
-- General support: **support@rakazo.com**
-- Maintainer: **elie@rakazo.com**
+Use [GitHub Issues](https://github.com/lzugaz/Lares/issues) for support questions and
+[GitHub Discussions](https://github.com/lzugaz/Lares/discussions) for general conversation.
 
 ## Scope
 

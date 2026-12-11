@@ -10,7 +10,7 @@ applying the instructions to your setup. Copy this prompt and fill in the placeh
 
 ```text
 Help me troubleshoot Lares using this guide:
-https://rakazo.com/docs/troubleshooting/
+https://github.com/lzugaz/Lares/blob/main/docs/troubleshooting.md
 
 Error code: <code from the relevant section below>
 App version: <version>

@@ -52,7 +52,7 @@ describe("logo-derived avatar prototype", () => {
 
   it("leaves a manually selected shape intact", () => {
     const html = renderToString(<BotAvatar color="#8B5CF6::lares_column" avatarSet="rakazo" />);
-    expect(html).toContain("lares-lares-avatar");
+    expect(html).toContain("lares-logo-avatar");
     expect(html).not.toContain("bot-avatar-body.png");
   });
 

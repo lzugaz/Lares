@@ -24,7 +24,7 @@ describe("BotAvatar", () => {
   // Button sizes any SVG without a size class, which beats width/height attributes but not inline styles.
   it("sizes the character with an inline style so icon sizing in a button cannot shrink it", () => {
     const html = renderToString(<BotAvatar color="#8B5CF6::lares_blob" size={26} />);
-    const svg = html.match(/<svg[^>]*lares-lares-avatar[^>]*>/)?.[0];
+    const svg = html.match(/<svg[^>]*lares-logo-avatar[^>]*>/)?.[0];
     expect(svg).toMatch(/style="[^"]*width:26px;height:26px/);
   });
 

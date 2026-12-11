@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For **security vulnerabilities**, email [security@rakazo.com](mailto:security@rakazo.com). See [SECURITY.md](https://github.com/lzugaz/Lares/blob/main/SECURITY.md).
+        For **security vulnerabilities**, use [private vulnerability reporting](https://github.com/lzugaz/Lares/security/advisories/new). See [SECURITY.md](https://github.com/lzugaz/Lares/blob/main/SECURITY.md).
 
         Setup steps are in [README.md](https://github.com/lzugaz/Lares/blob/main/README.md). Do not paste `.env` contents or API keys.
 

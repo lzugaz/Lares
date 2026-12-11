@@ -1,11 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerabilities
-    url: https://github.com/lzugaz/Lares/blob/main/SECURITY.md
-    about: Report security issues to security@rakazo.com — do not open a public issue.
+    url: https://github.com/lzugaz/Lares/security/advisories/new
+    about: Report security issues privately through GitHub - do not open a public issue.
   - name: User support
-    url: mailto:support@rakazo.com
+    url: https://github.com/lzugaz/Lares/issues
     about: Questions about using Lares or self-hosting help.
-  - name: Maintainer
-    url: mailto:elie@rakazo.com
-    about: Reach the maintainer directly.

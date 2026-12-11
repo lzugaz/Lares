@@ -5,14 +5,13 @@ everything on your own computer.
 
 ## Install
 
-Download it from [rakazo.com](https://rakazo.com). On Windows you can also install with
+Download it from the [releases page](https://github.com/lzugaz/Lares/releases). On Windows you can also install with
 `winget install Lares.Lares`, and on Linux from the Snap Store (the Linux AppImage needs FUSE 2).
 
 ## Choose a server
 
 The first time it opens, the app asks which server to use:
 
-- **Lares Cloud**: sign in to your rakazo.com account.
 - **This computer**: run your own Lares locally in Docker. If Docker isn't installed, the app offers
   the Docker Desktop download (Docker Engine on Linux) and carries on by itself once Docker is
   installed and open; if Docker is installed but stopped, the app opens it. Everything, including

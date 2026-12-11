@@ -60,25 +60,22 @@ In **Settings → General**:
 
 - **Export data** downloads a zip of your account: every space's chats, files and bot workspaces,
   including your private per-member chats and memory in shared spaces.
-- **Import data** loads an export, for example to move between rakazo.com and your own server
+- **Import data** loads an export, for example to move between two Lares servers
   (private per-member chats are restored for bots you created).
 - **Import an agent** brings in an OpenClaw, Hermes, ChatGPT, Grok Bot or Lares `.zip` export. See
   [Import an agent](./import-an-agent.md).
 - **Delete account** emails you a code, then permanently deletes your account and data.
 
-## Billing on rakazo.com
+## Billing
 
-rakazo.com is free to try; the sidebar shows when your free period ends. To keep going, choose a
-plan:
+Billing applies only on a server whose operator has turned it on; on your own server there is no
+subscription. Where it is on, **Settings → Billing** shows your plan, when it renews and the
+computer hours left. Choose **Manage** to change it.
 
 - **Use my subscription or API key**: connect a supported [model subscription](./model-subscriptions.md)
   or [model provider](./models.md) key. Your provider's allowance and billing apply.
 - **Use Lares credits**: model usage is paid from **Monthly credits** included in the plan. Choose
   **Add credits** for more. Monthly credits expire at renewal; credits you add don't.
-
-Both plans come in monthly or yearly, and include monthly hours on your bots' computers.
-**Settings → Billing** shows your plan, when it renews and the computer hours left. Choose
-**Manage** to change it. See [pricing](https://rakazo.com/pricing) for current plans.
 
 Cloud computers start at Standard size. On plans that offer larger sizes, choose **Computer size**
 in **Settings → Computers** to size all your bots' computers, in every Space. A Space's own settings

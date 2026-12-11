@@ -28,7 +28,7 @@ test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo
   const temple = studio.getByRole("button", { name: "Shape 8", exact: true });
   await temple.click();
   await expect(temple).toHaveAttribute("aria-pressed", "true");
-  await expect(studio.locator(".lares-lares-avatar[data-lares-style='temple']")).toHaveCount(1);
+  await expect(studio.locator(".lares-logo-avatar[data-lares-style='temple']")).toHaveCount(1);
 
   await studio.getByRole("button", { name: "Color #FFAF38" }).click();
   await expect(temple).toHaveAttribute("aria-pressed", "true");

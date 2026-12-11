@@ -168,7 +168,7 @@ function LaresAvatar({
       viewBox={art.viewBox}
       aria-hidden="true"
       className={cn(
-        "lares-mascot-avatar lares-lares-avatar overflow-visible select-none",
+        "lares-mascot-avatar lares-logo-avatar overflow-visible select-none",
         className,
       )}
       data-working={isWorking}
