@@ -76,7 +76,7 @@ describe("repoIdentity", () => {
   it("only calls the real upstream official", () => {
     expect(isOfficialRepoUrl("git@github.com:lzugaz/lares.git")).toBe(true);
     // Lares's own repository is not Lares's official source: updating from it would replace Lares.
-    expect(isOfficialRepoUrl("https://github.com/lzugaz/Lares.git")).toBe(false);
+    expect(isOfficialRepoUrl("https://github.com/example/upstream.git")).toBe(false);
     expect(isOfficialRepoUrl("https://github.com/attacker/lares")).toBe(false);
     expect(isOfficialRepoUrl("https://github.com/lzugaz/lares-fork")).toBe(false);
     expect(isOfficialRepoUrl("https://githubb.com/lzugaz/lares")).toBe(false);

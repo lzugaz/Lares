@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
+
 # Render names the service's public address only at runtime. A custom domain is set in
 # BETTER_AUTH_URL, which the other origins follow.
 export BETTER_AUTH_URL="${BETTER_AUTH_URL:-${RENDER_EXTERNAL_URL:?Render did not set RENDER_EXTERNAL_URL}}"

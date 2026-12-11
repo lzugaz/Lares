@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Nonzero exit exposes low storage, failed backups, or missing SSH rules to monitoring.
 set -euo pipefail
+
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
 messages=()
 report() { messages+=("$1"); echo "$1" >&2; }
 for target in / /var/backups; do

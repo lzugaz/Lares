@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { withoutLegacyNames } from "./compose-legacy.test-support.js";
 
 interface ComposeService {
   command?: unknown;
@@ -13,7 +14,9 @@ interface ComposeService {
 const repoRoot = path.resolve(import.meta.dirname, "../../..");
 
 function loadCompose(rel: string) {
-  return parse(readFileSync(path.resolve(repoRoot, rel), "utf8"), { merge: true }) as {
+  return parse(withoutLegacyNames(readFileSync(path.resolve(repoRoot, rel), "utf8")), {
+    merge: true,
+  }) as {
     services: Record<string, ComposeService>;
   };
 }

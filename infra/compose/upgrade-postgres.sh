@@ -10,6 +10,12 @@
 # Compose starts it. The 16 volume is only ever opened by a Postgres 16 server, so rolling back
 # is starting the previous release. Running it again after it succeeded changes nothing.
 set -Eeuo pipefail
+
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
 umask 077
 
 PROJECT_DIR="${LARES_DEPLOY_DIR:-/srv/rakazo}"

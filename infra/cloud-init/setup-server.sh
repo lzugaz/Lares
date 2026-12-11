@@ -5,6 +5,12 @@
 
 set -Eeuo pipefail
 
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
+
 readonly INSTALL_DIR="${LARES_INSTALL_DIR:-/opt/lares}"
 readonly SETTINGS_FILE="${LARES_SETTINGS_FILE:-/run/lares/settings.env}"
 readonly DOWNLOAD_BASE="${LARES_DOWNLOAD_BASE:-https://raw.githubusercontent.com/lzugaz/lares/main/infra/compose}"

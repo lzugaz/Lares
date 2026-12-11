@@ -34,6 +34,12 @@
 
 set -Eeuo pipefail
 
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
+
 IPTABLES="${LARES_IPTABLES:-iptables}"
 IP6TABLES="${LARES_IP6TABLES:-ip6tables}"
 SYSTEMCTL="${LARES_SYSTEMCTL:-systemctl}"

@@ -1,8 +1,18 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { config } from "dotenv";
+import { adoptLegacyEnv } from "./legacy-env.js";
 
 export function loadRootEnv(options: { allowInTests?: boolean } = {}) {
+  adoptLegacyEnv();
+  try {
+    loadEnvFile(options);
+  } finally {
+    adoptLegacyEnv();
+  }
+}
+
+function loadEnvFile(options: { allowInTests?: boolean }) {
   // Test runners and verification CLIs supply their own isolated environment.
   // Loading a developer's credentials here also changes otherwise offline tests.
   if (process.env.NODE_ENV === "test" && !options.allowInTests) return;

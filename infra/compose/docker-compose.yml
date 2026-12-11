@@ -45,11 +45,16 @@ x-app-environment: &app-environment # Runtime
   MAX_ATTACHMENTS_PER_MESSAGE:
   WORKSPACE_SAVE_MAX_GB:
   LARES_UPDATE_RESTART_SUPERVISOR:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_UPDATE_RESTART_SUPERVISOR:
   TICKET_BOARD_ENABLED:
   AUTH_RATE_LIMIT_ENABLED:
   USER_DEVICES_ENABLED:
   LARES_MESSAGE_USER_MAX_CHARS:
   LARES_BOT_MEMORY_MAX_KB:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_MESSAGE_USER_MAX_CHARS:
+  RAKAZO_BOT_MEMORY_MAX_KB:
   TEACH_RECORDING_TTL_MS:
   STUCK_WORK_NOTIFY_AFTER_MS:
   STUCK_WORK_EXPIRE_AFTER_MS:
@@ -68,6 +73,8 @@ x-app-environment: &app-environment # Runtime
   EMAIL_REPLY_TO:
   EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
   LARES_SECRETS_ALLOW_PRIVATE_HTTP:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
   EXPO_ACCESS_TOKEN:
   APNS_VOIP_KEY_ID:
   APNS_VOIP_TEAM_ID:
@@ -118,6 +125,8 @@ x-app-environment: &app-environment # Runtime
   PI_DEFAULT_CREDENTIALS:
   PI_SESSION_RECORDING:
   LARES_LIVE_MODEL_CATALOG:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LIVE_MODEL_CATALOG:
   OPENROUTER_API_KEY:
   ANTHROPIC_API_KEY:
   TYPESAFE_API_KEY:
@@ -132,10 +141,16 @@ x-app-environment: &app-environment # Runtime
   LARES_DECISION_URL:
   LARES_DECISION_API_KEY:
   LARES_LOCAL_MODELS_API_KEY:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LOCAL_MODELS:
+  RAKAZO_LOCAL_MODELS_URL:
+  RAKAZO_DECISION_URL:
+  RAKAZO_DECISION_API_KEY:
+  RAKAZO_LOCAL_MODELS_API_KEY:
   # Where a localhost model or speech URL goes: the computer running Docker.
   LARES_LOOPBACK_HOST: host.docker.internal
   # Kokoro, the voice every member has until they connect another (the kokoro service below).
-  LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+  LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}}
   LARES_LOCAL_VISION_MODELS:
   LARES_LOCAL_REASONING_MODELS:
   LARES_LOCAL_CONTEXT_WINDOW:
@@ -151,6 +166,22 @@ x-app-environment: &app-environment # Runtime
   LARES_AUTO_REVIEW_MIN_CONFIDENCE:
   LARES_AUTO_REVIEW_TIMEOUT_MS:
   LARES_CREDENTIAL_PROVIDER_ORIGINS:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LOCAL_VISION_MODELS:
+  RAKAZO_LOCAL_REASONING_MODELS:
+  RAKAZO_LOCAL_CONTEXT_WINDOW:
+  RAKAZO_LOCAL_MAX_TOKENS:
+  RAKAZO_LOCAL_TOKENS_PER_MINUTE:
+  RAKAZO_LOCAL_PROMPT_CACHE:
+  RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
+  RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
+  RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
+  RAKAZO_MODEL_PROVIDER_ALLOWLIST:
+  RAKAZO_AUTO_REVIEW_PROVIDER:
+  RAKAZO_AUTO_REVIEW_MODEL:
+  RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
+  RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
+  RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
   RELEASE_WATCH_EVAL_MODEL:
   FISH_TTS_MODEL:
   FISH_ASR_MODEL:
@@ -290,6 +321,8 @@ x-app-environment: &app-environment # Runtime
   RAILWAY_SANDBOX_REGION:
   RAILWAY_MAX_WORKSPACE_FILE_BYTES:
   LARES_COMPUTER_PROXY:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_COMPUTER_PROXY:
   WUYING_ACCESS_KEY_ID:
   WUYING_ACCESS_KEY_SECRET:
   WUYING_DESKTOP_ID:
@@ -396,6 +429,8 @@ x-app-environment: &app-environment # Runtime
   no_proxy: ${no_proxy:-${NO_PROXY:-}}
   # Hosts the proxy must be asked for by name instead of the checked address.
   LARES_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
 
 services:
   # Bot voice: Kokoro-82M (Apache 2.0) on the CPU, through the open source Kokoro-FastAPI server.
@@ -466,10 +501,10 @@ services:
       SUPERVISOR_PORT: "7091"
       DOCKER_SOCKET: /var/run/docker.sock
       LARES_COMPUTER_IMAGE: lares/computer:local
-      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-2g}
-      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-0}
-      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-2}
-      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-2048}
+      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-${RAKAZO_COMPUTER_MEMORY:-2g}}
+      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-${RAKAZO_COMPUTER_SWAP:-0}}
+      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-${RAKAZO_COMPUTER_CPUS:-2}}
+      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-${RAKAZO_COMPUTER_PIDS_LIMIT:-2048}}
       SANDBOX_COMMAND_TIMEOUT_MS: ${SANDBOX_COMMAND_TIMEOUT_MS:-300000}
       SANDBOX_TEAM_SCREEN_LIMIT: ${SANDBOX_TEAM_SCREEN_LIMIT:-0}
       SANDBOX_MAX_COMPUTERS_PER_SPACE: ${SANDBOX_MAX_COMPUTERS_PER_SPACE:-0}
@@ -561,6 +596,8 @@ services:
     environment:
       <<: *app-environment
       LARES_LOCAL_MODELS_KV_CACHE_TYPE:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
       # Sign-in, sessions, billing and inbound webhooks: API only.
       # Where the ingress forwards to: the inbound listener, never the app port.
       INGRESS_UPSTREAM_URL: http://api:${INGRESS_PORT:-3101}
@@ -570,6 +607,8 @@ services:
       BETTER_AUTH_URL:
       WEB_ORIGIN:
       LARES_EXTRA_AUTH_ORIGINS:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_EXTRA_AUTH_ORIGINS:
       AUTH_PASSWORD_ENABLED: ${AUTH_PASSWORD_ENABLED:-true}
       AUTH_BREACHED_PASSWORD_CHECK_ENABLED: ${AUTH_BREACHED_PASSWORD_CHECK_ENABLED:-false}
       PASSKEY_APPLE_APP_IDS:
@@ -597,11 +636,17 @@ services:
       SCIM_BEARER_TOKEN: ${SCIM_BEARER_TOKEN:-}
       SIGNUPS_ENABLED:
       LARES_FIRST_ACCOUNT_SETUP:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_FIRST_ACCOUNT_SETUP:
       SIGNUP_ALLOWLIST:
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
       LARES_DESKTOP_STACK_TOKEN:
       LARES_DESKTOP_PHONE_PAIRING:
       LARES_GIT_SHA:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_DESKTOP_STACK_TOKEN:
+      RAKAZO_DESKTOP_PHONE_PAIRING:
+      RAKAZO_GIT_SHA:
       SENTRY_BROWSER_DSN: ${SENTRY_BROWSER_DSN:-}
       PRIVACY_POLICY_URL:
       INBOUND_EMAIL_SECRET:
@@ -617,6 +662,10 @@ services:
       LARES_MIN_CLIENT_BUILD:
       LARES_NAV_LINKS:
       LARES_ADMIN_EMAILS:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_MIN_CLIENT_BUILD:
+      RAKAZO_NAV_LINKS:
+      RAKAZO_ADMIN_EMAILS:
       CREDIT_CODES:
       DEPLOYMENT_VOICE:
       VOICE_SUMMARY_MIN_CHARS:
@@ -693,14 +742,14 @@ services:
     environment:
       API_PROXY_TARGET: http://api:3100
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
-      LARES_HOST: ${LARES_HOST:-localhost}
-      LARES_ALLOWED_HOSTS: ${LARES_ALLOWED_HOSTS:-}
-      LARES_CSP_SCRIPT_SRC: ${LARES_CSP_SCRIPT_SRC:-}
-      LARES_CSP_CONNECT_SRC: ${LARES_CSP_CONNECT_SRC:-}
-      LARES_THEME: ${LARES_THEME:-}
+      LARES_HOST: ${LARES_HOST:-${RAKAZO_HOST:-localhost}}
+      LARES_ALLOWED_HOSTS: ${LARES_ALLOWED_HOSTS:-${RAKAZO_ALLOWED_HOSTS:-}}
+      LARES_CSP_SCRIPT_SRC: ${LARES_CSP_SCRIPT_SRC:-${RAKAZO_CSP_SCRIPT_SRC:-}}
+      LARES_CSP_CONNECT_SRC: ${LARES_CSP_CONNECT_SRC:-${RAKAZO_CSP_CONNECT_SRC:-}}
+      LARES_THEME: ${LARES_THEME:-${RAKAZO_THEME:-}}
       CRISP_WEBSITE_ID:
     ports:
-      - "${LARES_WEB_BIND:-127.0.0.1}:5173:5173"
+      - "${LARES_WEB_BIND:-${RAKAZO_WEB_BIND:-127.0.0.1}}:5173:5173"
     depends_on:
       - api
 
@@ -741,7 +790,7 @@ services:
     volumes:
       - laya-cache:/home/laya/.cache/huggingface
     ports:
-      - "127.0.0.1:${LARES_DECISION_PORT:-8123}:8000"
+      - "127.0.0.1:${LARES_DECISION_PORT:-${RAKAZO_DECISION_PORT:-8123}}:8000"
 
   # Opt-in (COMPOSE_PROFILES=tailscale): a tailnet node that serves the web app over HTTPS to
   # tailnet devices only, at https://<TAILSCALE_HOSTNAME>.<tailnet>.ts.net (docs/self-host-clients.md).

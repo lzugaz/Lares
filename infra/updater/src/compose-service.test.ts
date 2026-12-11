@@ -5,6 +5,7 @@ import path from "node:path";
 import { RECREATED_SERVICES } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { withoutLegacyNames } from "./compose-legacy.test-support.js";
 
 interface ComposeService {
   image?: string;
@@ -21,7 +22,7 @@ interface ComposeService {
 
 const composeDir = path.resolve(import.meta.dirname, "../../compose");
 const composeFile = path.join(composeDir, "docker-compose.prod.yml");
-const compose = parse(readFileSync(composeFile, "utf8"), { merge: true }) as {
+const compose = parse(withoutLegacyNames(readFileSync(composeFile, "utf8")), { merge: true }) as {
   services: Record<string, ComposeService>;
   networks: Record<string, unknown>;
 };
@@ -50,7 +51,9 @@ describe("worker error reporting configuration", () => {
     "docker-compose.prod.docker.yml",
   ])("passes optional settings through %s", (file) => {
     const { services } = parse(
-      readFileSync(path.resolve(import.meta.dirname, "../../compose", file), "utf8"),
+      withoutLegacyNames(
+        readFileSync(path.resolve(import.meta.dirname, "../../compose", file), "utf8"),
+      ),
       { merge: true },
     ) as { services: Record<string, ComposeService> };
     for (const key of ["SENTRY_DSN", "SENTRY_ENVIRONMENT", "SENTRY_RELEASE"]) {

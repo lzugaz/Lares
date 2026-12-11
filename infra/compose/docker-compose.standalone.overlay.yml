@@ -130,9 +130,9 @@ services:
       DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
       SANDBOX_SUPERVISOR_TOKEN: ${SANDBOX_SUPERVISOR_TOKEN:-}
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
-      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}}
+      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}}
     volumes:
       - secrets-api:/run/lares-secrets:ro
     depends_on: *after-secrets
@@ -142,8 +142,8 @@ services:
     environment:
       DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
       SANDBOX_SUPERVISOR_TOKEN: ${SANDBOX_SUPERVISOR_TOKEN:-}
-      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
-      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}}
+      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}}
     volumes:
       - secrets-worker:/run/lares-secrets:ro
     depends_on: *after-secrets
@@ -152,7 +152,7 @@ services:
     entrypoint: ["sh", "/run/lares-secrets/start", "docker-entrypoint.sh"]
     environment:
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      LARES_PUBLIC_URL: ${LARES_PUBLIC_URL:-}
+      LARES_PUBLIC_URL: ${LARES_PUBLIC_URL:-${RAKAZO_PUBLIC_URL:-}}
     volumes:
       - secrets-web:/run/lares-secrets:ro
     depends_on: *after-secrets

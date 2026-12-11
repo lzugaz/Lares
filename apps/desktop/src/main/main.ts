@@ -6,6 +6,7 @@ import path from "node:path";
 import type { HostScreen } from "@lares/adapters/host-screen";
 import { startUserDeviceClient } from "@lares/adapters/user-device-client";
 import type { DesktopLocalStackState, DesktopReachability, DesktopSetup } from "@lares/contracts";
+import { adoptLegacyEnv } from "@lares/core/node/legacy-env";
 import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
 import {
@@ -148,6 +149,8 @@ import { isMcpOAuthServerId, mcpOAuthPartition } from "./windows/window-open.js"
 
 process.setSourceMapsEnabled(true);
 installDesktopEarlyErrorReporting();
+adoptLegacyEnv();
+
 const PERFORMANCE_USER_DATA = process.env.LARES_PERFORMANCE_USER_DATA;
 /** Test hook: where the app-managed stack answers. Mode `new` still requires loopback. */
 const LOCAL_WEB_URL = process.env.LARES_LOCAL_WEB_URL?.trim() || DEFAULT_LOCAL_WEB_URL;

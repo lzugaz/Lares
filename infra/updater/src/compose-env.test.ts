@@ -275,7 +275,11 @@ describe("api and worker environment allowlists", () => {
     (_name, files) => {
       for (const service of ["api", "worker"] as const) {
         for (const file of files) expect(loadServices(file)[service]?.env_file).toBeUndefined();
-        const keys = Object.keys(stackEnvironment(files, service)).sort();
+        const passed = Object.keys(stackEnvironment(files, service));
+        // compat-shim(after v0.23.0): each setting is also passed under its name before the rename.
+        const legacy = passed.filter((key) => key.startsWith("RAKAZO_"));
+        for (const key of legacy) expect(passed).toContain(`LARES_${key.slice("RAKAZO_".length)}`);
+        const keys = passed.filter((key) => !legacy.includes(key)).sort();
         const expected = expectedKeys(service, files.includes("docker-compose.prod.yml"));
         expect({ service, keys }).toEqual({ service, keys: expected });
       }

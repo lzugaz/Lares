@@ -2,6 +2,25 @@
 
 set -Eeuo pipefail
 
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
+
+# compat-shim(after v0.23.0): rename RAKAZO_* keys an older install left in .env to LARES_*.
+if [[ -f .env ]] && grep -q '^[[:space:]]*\(export[[:space:]]\+\)\?RAKAZO_' .env; then
+  legacy_tmp="$(mktemp)"
+  awk '
+    { line = $0; if (match(line, /^[ \t]*(export[ \t]+)?RAKAZO_[A-Za-z0-9_]*[ \t]*=/)) { key = line; sub(/^[ \t]*(export[ \t]+)?RAKAZO_/, "", key); sub(/[ \t]*=.*/, "", key); legacy[key] = line; order[++n] = NR }
+      lines[NR] = line }
+    END { for (i = 1; i <= NR; i++) { l = lines[i]; if (match(l, /^[ \t]*(export[ \t]+)?LARES_[A-Za-z0-9_]*[ \t]*=/)) { k = l; sub(/^[ \t]*(export[ \t]+)?LARES_/, "", k); sub(/[ \t]*=.*/, "", k); have[k] = 1 } }
+      for (i = 1; i <= NR; i++) { l = lines[i]
+        if (match(l, /^[ \t]*(export[ \t]+)?RAKAZO_[A-Za-z0-9_]*[ \t]*=/)) { k = l; sub(/^[ \t]*(export[ \t]+)?RAKAZO_/, "", k); sub(/[ \t]*=.*/, "", k); if (k in have) continue; sub(/RAKAZO_/, "LARES_", l) }
+        print l } }' .env >"${legacy_tmp}" && cat "${legacy_tmp}" >.env
+  rm -f "${legacy_tmp}"
+fi
+
 # A pinned release gets its own Compose files. Like Compose, prefer the shell's tag over .env.
 image_tag="${LARES_IMAGE_TAG-}"
 if [[ -z "${LARES_IMAGE_TAG+x}" && -f .env ]]; then

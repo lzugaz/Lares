@@ -55,11 +55,16 @@ x-app-environment: &app-environment # Runtime
   MAX_ATTACHMENTS_PER_MESSAGE:
   WORKSPACE_SAVE_MAX_GB:
   LARES_UPDATE_RESTART_SUPERVISOR:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_UPDATE_RESTART_SUPERVISOR:
   TICKET_BOARD_ENABLED:
   AUTH_RATE_LIMIT_ENABLED:
   USER_DEVICES_ENABLED:
   LARES_MESSAGE_USER_MAX_CHARS:
   LARES_BOT_MEMORY_MAX_KB:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_MESSAGE_USER_MAX_CHARS:
+  RAKAZO_BOT_MEMORY_MAX_KB:
   TEACH_RECORDING_TTL_MS:
   STUCK_WORK_NOTIFY_AFTER_MS:
   STUCK_WORK_EXPIRE_AFTER_MS:
@@ -78,6 +83,8 @@ x-app-environment: &app-environment # Runtime
   EMAIL_REPLY_TO:
   EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
   LARES_SECRETS_ALLOW_PRIVATE_HTTP:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
   EXPO_ACCESS_TOKEN:
   APNS_VOIP_KEY_ID:
   APNS_VOIP_TEAM_ID:
@@ -128,6 +135,8 @@ x-app-environment: &app-environment # Runtime
   PI_DEFAULT_CREDENTIALS:
   PI_SESSION_RECORDING:
   LARES_LIVE_MODEL_CATALOG:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LIVE_MODEL_CATALOG:
   OPENROUTER_API_KEY:
   ANTHROPIC_API_KEY:
   TYPESAFE_API_KEY:
@@ -142,10 +151,16 @@ x-app-environment: &app-environment # Runtime
   LARES_DECISION_URL:
   LARES_DECISION_API_KEY:
   LARES_LOCAL_MODELS_API_KEY:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LOCAL_MODELS:
+  RAKAZO_LOCAL_MODELS_URL:
+  RAKAZO_DECISION_URL:
+  RAKAZO_DECISION_API_KEY:
+  RAKAZO_LOCAL_MODELS_API_KEY:
   # Where a localhost model or speech URL goes: the computer running Docker.
   LARES_LOOPBACK_HOST: host.docker.internal
   # Kokoro, the voice every member has until they connect another (the kokoro service below).
-  LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+  LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}}
   LARES_LOCAL_VISION_MODELS:
   LARES_LOCAL_REASONING_MODELS:
   LARES_LOCAL_CONTEXT_WINDOW:
@@ -161,6 +176,22 @@ x-app-environment: &app-environment # Runtime
   LARES_AUTO_REVIEW_MIN_CONFIDENCE:
   LARES_AUTO_REVIEW_TIMEOUT_MS:
   LARES_CREDENTIAL_PROVIDER_ORIGINS:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_LOCAL_VISION_MODELS:
+  RAKAZO_LOCAL_REASONING_MODELS:
+  RAKAZO_LOCAL_CONTEXT_WINDOW:
+  RAKAZO_LOCAL_MAX_TOKENS:
+  RAKAZO_LOCAL_TOKENS_PER_MINUTE:
+  RAKAZO_LOCAL_PROMPT_CACHE:
+  RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
+  RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
+  RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
+  RAKAZO_MODEL_PROVIDER_ALLOWLIST:
+  RAKAZO_AUTO_REVIEW_PROVIDER:
+  RAKAZO_AUTO_REVIEW_MODEL:
+  RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
+  RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
+  RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
   RELEASE_WATCH_EVAL_MODEL:
   FISH_TTS_MODEL:
   FISH_ASR_MODEL:
@@ -300,6 +331,8 @@ x-app-environment: &app-environment # Runtime
   RAILWAY_SANDBOX_REGION:
   RAILWAY_MAX_WORKSPACE_FILE_BYTES:
   LARES_COMPUTER_PROXY:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_COMPUTER_PROXY:
   WUYING_ACCESS_KEY_ID:
   WUYING_ACCESS_KEY_SECRET:
   WUYING_DESKTOP_ID:
@@ -406,6 +439,8 @@ x-app-environment: &app-environment # Runtime
   no_proxy: ${no_proxy:-${NO_PROXY:-}}
   # Hosts the proxy must be asked for by name instead of the checked address.
   LARES_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+  # compat-shim(after v0.23.0): settings an install made before the rename
+  RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
 
 services:
   # Bot voice: Kokoro-82M (Apache 2.0) on the CPU, through the open source Kokoro-FastAPI server.
@@ -457,7 +492,7 @@ services:
 
   # Pull-only stub so `compose up` fetches the published desktop image without a checkout.
   computer:
-    image: ${LARES_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${LARES_COMPUTER_IMAGE_TAG:-latest}
+    image: ${LARES_COMPUTER_IMAGE:-${RAKAZO_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}}:${LARES_COMPUTER_IMAGE_TAG:-${RAKAZO_COMPUTER_IMAGE_TAG:-latest}}
     # Keep locally cached rollback images; latest still refreshes when explicitly pulled.
     pull_policy: missing
     command: ["true"]
@@ -495,7 +530,7 @@ services:
   # Runs from the app image. Not published as its own image and not exposed on the host:
   # access to the supervisor is equivalent to control of the Docker host.
   supervisor:
-    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
     restart: unless-stopped
     command: ["pnpm", "--filter", "@lares/sandbox-supervisor", "start"]
     init: true
@@ -511,11 +546,11 @@ services:
       SUPERVISOR_HOST: "0.0.0.0"
       SUPERVISOR_PORT: "7091"
       DOCKER_SOCKET: /var/run/docker.sock
-      LARES_COMPUTER_IMAGE: ${LARES_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${LARES_COMPUTER_IMAGE_TAG:-latest}
-      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-2g}
-      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-0}
-      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-2}
-      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-2048}
+      LARES_COMPUTER_IMAGE: ${LARES_COMPUTER_IMAGE:-${RAKAZO_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}}:${LARES_COMPUTER_IMAGE_TAG:-${RAKAZO_COMPUTER_IMAGE_TAG:-latest}}
+      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-${RAKAZO_COMPUTER_MEMORY:-2g}}
+      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-${RAKAZO_COMPUTER_SWAP:-0}}
+      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-${RAKAZO_COMPUTER_CPUS:-2}}
+      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-${RAKAZO_COMPUTER_PIDS_LIMIT:-2048}}
       SANDBOX_COMMAND_TIMEOUT_MS: ${SANDBOX_COMMAND_TIMEOUT_MS:-300000}
       SANDBOX_TEAM_SCREEN_LIMIT: ${SANDBOX_TEAM_SCREEN_LIMIT:-0}
       SANDBOX_MAX_COMPUTERS_PER_SPACE: ${SANDBOX_MAX_COMPUTERS_PER_SPACE:-0}
@@ -561,7 +596,7 @@ services:
   # container gets the owner login: the API and worker connect as rakazo_app, which row-level
   # security binds, so code running in either cannot find a login that bypasses it.
   migrate:
-    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
     working_dir: /app/apps/api
     command: ["pnpm", "db:deploy"]
     restart: "no"
@@ -581,7 +616,7 @@ services:
         condition: service_healthy
 
   api:
-    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
     restart: unless-stopped
     # Node runs directly, not through pnpm: pnpm does not pass SIGTERM on, so a stop would kill the
     # process before its graceful shutdown finishes in-flight requests and jobs.
@@ -593,12 +628,14 @@ services:
     cap_drop:
       - ALL
     pids_limit: 256
-    mem_limit: ${LARES_API_MEMORY_LIMIT:-1536m}
+    mem_limit: ${LARES_API_MEMORY_LIMIT:-${RAKAZO_API_MEMORY_LIMIT:-1536m}}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
       <<: *app-environment
       LARES_LOCAL_MODELS_KV_CACHE_TYPE:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
       # Sign-in, sessions, billing and inbound webhooks: API only.
       # Where the ingress forwards to: the inbound listener, never the app port.
       INGRESS_UPSTREAM_URL: http://api:${INGRESS_PORT:-3101}
@@ -608,6 +645,8 @@ services:
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://127.0.0.1:5173}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:5173}
       LARES_EXTRA_AUTH_ORIGINS:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_EXTRA_AUTH_ORIGINS:
       AUTH_PASSWORD_ENABLED: ${AUTH_PASSWORD_ENABLED:-true}
       AUTH_BREACHED_PASSWORD_CHECK_ENABLED: ${AUTH_BREACHED_PASSWORD_CHECK_ENABLED:-false}
       PASSKEY_APPLE_APP_IDS:
@@ -635,11 +674,15 @@ services:
       SCIM_BEARER_TOKEN: ${SCIM_BEARER_TOKEN:-}
       SIGNUPS_ENABLED:
       LARES_FIRST_ACCOUNT_SETUP:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_FIRST_ACCOUNT_SETUP:
       SIGNUP_ALLOWLIST:
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
-      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-}
-      LARES_DESKTOP_PHONE_PAIRING: ${LARES_DESKTOP_PHONE_PAIRING:-}
+      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-${RAKAZO_DESKTOP_STACK_TOKEN:-}}
+      LARES_DESKTOP_PHONE_PAIRING: ${LARES_DESKTOP_PHONE_PAIRING:-${RAKAZO_DESKTOP_PHONE_PAIRING:-}}
       LARES_GIT_SHA:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_GIT_SHA:
       SENTRY_BROWSER_DSN: ${SENTRY_BROWSER_DSN:-}
       PRIVACY_POLICY_URL:
       INBOUND_EMAIL_SECRET:
@@ -655,13 +698,17 @@ services:
       LARES_MIN_CLIENT_BUILD:
       LARES_NAV_LINKS:
       LARES_ADMIN_EMAILS:
+      # compat-shim(after v0.23.0): settings an install made before the rename
+      RAKAZO_MIN_CLIENT_BUILD:
+      RAKAZO_NAV_LINKS:
+      RAKAZO_ADMIN_EMAILS:
       CREDIT_CODES:
       DEPLOYMENT_VOICE:
       VOICE_SUMMARY_MIN_CHARS:
       MAX_API_KEYS_PER_ACCOUNT:
       API_KEY_REQUESTS_PER_MINUTE:
     ports:
-      - "127.0.0.1:${LARES_API_PORT:-3100}:3100"
+      - "127.0.0.1:${LARES_API_PORT:-${RAKAZO_API_PORT:-3100}}:3100"
     volumes:
       - appdata:/data
       - ingress:/run/ingress
@@ -689,7 +736,7 @@ services:
       retries: 20
 
   worker:
-    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
     restart: unless-stopped
     # Directly, not through pnpm, so a stop reaches it (see the api command).
     working_dir: /app/apps/worker
@@ -711,7 +758,7 @@ services:
     cap_drop:
       - ALL
     pids_limit: 512
-    mem_limit: ${LARES_WORKER_MEMORY_LIMIT:-2g}
+    mem_limit: ${LARES_WORKER_MEMORY_LIMIT:-${RAKAZO_WORKER_MEMORY_LIMIT:-2g}}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
@@ -736,7 +783,7 @@ services:
         condition: service_healthy
 
   web:
-    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
     restart: unless-stopped
     # Directly, not through pnpm, so a stop reaches it (see the api command).
     working_dir: /app/apps/web
@@ -757,19 +804,19 @@ services:
       # Keep that fixed so pids_limit holds on many-core hosts (#2430).
       RAYON_NUM_THREADS: "4"
       API_PROXY_TARGET: http://api:3100
-      LARES_HOST: ${LARES_HOST:-localhost}
-      LARES_ALLOWED_HOSTS: ${LARES_ALLOWED_HOSTS:-}
+      LARES_HOST: ${LARES_HOST:-${RAKAZO_HOST:-localhost}}
+      LARES_ALLOWED_HOSTS: ${LARES_ALLOWED_HOSTS:-${RAKAZO_ALLOWED_HOSTS:-}}
       # Set only by the packaged desktop app. Its authenticated probe prevents a
       # source dev server on the same host port from impersonating this stack.
-      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-}
-      LARES_IMAGE_TAG: ${LARES_IMAGE_TAG:-latest}
+      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-${RAKAZO_DESKTOP_STACK_TOKEN:-}}
+      LARES_IMAGE_TAG: ${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
-      LARES_CSP_SCRIPT_SRC: ${LARES_CSP_SCRIPT_SRC:-}
-      LARES_CSP_CONNECT_SRC: ${LARES_CSP_CONNECT_SRC:-}
-      LARES_THEME: ${LARES_THEME:-}
+      LARES_CSP_SCRIPT_SRC: ${LARES_CSP_SCRIPT_SRC:-${RAKAZO_CSP_SCRIPT_SRC:-}}
+      LARES_CSP_CONNECT_SRC: ${LARES_CSP_CONNECT_SRC:-${RAKAZO_CSP_CONNECT_SRC:-}}
+      LARES_THEME: ${LARES_THEME:-${RAKAZO_THEME:-}}
       CRISP_WEBSITE_ID:
     ports:
-      - "${LARES_WEB_BIND:-127.0.0.1}:${LARES_WEB_PORT:-5173}:5173"
+      - "${LARES_WEB_BIND:-${RAKAZO_WEB_BIND:-127.0.0.1}}:${LARES_WEB_PORT:-${RAKAZO_WEB_PORT:-5173}}:5173"
     networks:
       - app
     depends_on:
@@ -831,7 +878,7 @@ services:
   # Opt-in only: this process has root-equivalent Docker access, never a published port.
   updater:
     profiles: [updater]
-    image: ${LARES_UPDATER_IMAGE:-ghcr.io/lzugaz/lares/updater}:${LARES_UPDATER_IMAGE_TAG:-latest}
+    image: ${LARES_UPDATER_IMAGE:-${RAKAZO_UPDATER_IMAGE:-ghcr.io/lzugaz/lares/updater}}:${LARES_UPDATER_IMAGE_TAG:-${RAKAZO_UPDATER_IMAGE_TAG:-latest}}
     restart: unless-stopped
     # Allow a 10-minute pull, 90-minute recreate and 90-minute recovery, plus checks.
     stop_grace_period: 4h
@@ -843,22 +890,22 @@ services:
     mem_limit: 1g
     environment:
       NODE_ENV: production
-      LARES_UPDATER_TOKEN: ${LARES_UPDATER_TOKEN:-}
+      LARES_UPDATER_TOKEN: ${LARES_UPDATER_TOKEN:-${RAKAZO_UPDATER_TOKEN:-}}
       LARES_UPDATER_HOST: "0.0.0.0"
       LARES_UPDATER_PORT: "7092"
-      LARES_IMAGE: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}
-      LARES_COMPUTER_IMAGE: ${LARES_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}
+      LARES_IMAGE: ${LARES_IMAGE:-${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}}
+      LARES_COMPUTER_IMAGE: ${LARES_COMPUTER_IMAGE:-${RAKAZO_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}}
       COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:-rakazo}
-      LARES_DEPLOY_DIR: ${LARES_DEPLOY_DIR:-/srv/rakazo}
-      LARES_COMPOSE_FILE: ${LARES_COMPOSE_FILE:-docker-compose.images.yml}
-      LARES_UPDATE_SERVICES: ${LARES_UPDATE_SERVICES:-supervisor,computer}
+      LARES_DEPLOY_DIR: ${LARES_DEPLOY_DIR:-${RAKAZO_DEPLOY_DIR:-/srv/rakazo}}
+      LARES_COMPOSE_FILE: ${LARES_COMPOSE_FILE:-${RAKAZO_COMPOSE_FILE:-docker-compose.images.yml}}
+      LARES_UPDATE_SERVICES: ${LARES_UPDATE_SERVICES:-${RAKAZO_UPDATE_SERVICES:-supervisor,computer}}
       COMPOSE_PATH_SEPARATOR: ${COMPOSE_PATH_SEPARATOR:-}
       # Starting the updater does not enable scheduling. Set 6 to check every six hours.
-      LARES_AUTO_UPDATE_INTERVAL_HOURS: ${LARES_AUTO_UPDATE_INTERVAL_HOURS:-0}
+      LARES_AUTO_UPDATE_INTERVAL_HOURS: ${LARES_AUTO_UPDATE_INTERVAL_HOURS:-${RAKAZO_AUTO_UPDATE_INTERVAL_HOURS:-0}}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ${LARES_DEPLOY_DIR:-/srv/rakazo}:${LARES_DEPLOY_DIR:-/srv/rakazo}
+      - ${LARES_DEPLOY_DIR:-${RAKAZO_DEPLOY_DIR:-/srv/rakazo}}:${LARES_DEPLOY_DIR:-${RAKAZO_DEPLOY_DIR:-/srv/rakazo}}
     networks:
       - control
     healthcheck:

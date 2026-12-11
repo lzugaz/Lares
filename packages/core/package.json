@@ -290,6 +290,11 @@
       "development": "./src/node/bot-memory-limit.ts",
       "default": "./src/node/bot-memory-limit.ts"
     },
+    "./node/legacy-env": {
+      "types": "./src/node/legacy-env.ts",
+      "development": "./src/node/legacy-env.ts",
+      "default": "./src/node/legacy-env.ts"
+    },
     "./node/load-root-env": {
       "types": "./src/node/load-root-env.ts",
       "development": "./src/node/load-root-env.ts",

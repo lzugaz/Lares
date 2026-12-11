@@ -10,6 +10,12 @@
 # enable and disable run on the server, from the checkout. restore and drill run on any machine with
 # Docker; the age identity comes on stdin and is only held in memory inside the restore container.
 set -Eeuo pipefail
+
+# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
+for legacy_name in $(compgen -v RAKAZO_ || true); do
+  current_name="LARES_${legacy_name#RAKAZO_}"
+  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
+done
 umask 077
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
