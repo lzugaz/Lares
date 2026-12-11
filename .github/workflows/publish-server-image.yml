@@ -327,8 +327,6 @@ jobs:
           digests-directory: /tmp/digests
           # Installs made before the repository moved still pull the personal account's packages.
           # Only main and release tags publish there, so only they receive the token.
-          mirror-image: ${{ github.repository == 'lzugaz/Lares' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && format('ghcr.io/lzugaz/lares/{0}', matrix.name) || '' }}
-          mirror-token: ${{ github.repository == 'lzugaz/Lares' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && secrets.LEGACY_GHCR_TOKEN || '' }}
 
   publish:
     name: Publish ${{ matrix.name }} image
@@ -377,5 +375,3 @@ jobs:
           digests-directory: /tmp/digests
           # Installs made before the repository moved still pull the personal account's packages.
           # Only main and release tags publish there, so only they receive the token.
-          mirror-image: ${{ github.repository == 'lzugaz/Lares' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && format('ghcr.io/lzugaz/lares/{0}', matrix.name) || '' }}
-          mirror-token: ${{ github.repository == 'lzugaz/Lares' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && secrets.LEGACY_GHCR_TOKEN || '' }}
