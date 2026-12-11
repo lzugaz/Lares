@@ -159,33 +159,26 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
     motion: 5,
     under: [
       {
-        d: "M10 36C10 14 36 6 64 6C92 6 118 14 118 36C102 27 83 23 64 23C45 23 26 27 10 36Z",
+        d: "M12 44C12 14 38 4 64 4C90 4 116 14 116 44C100 30 84 24 64 24C44 24 28 30 12 44Z",
         fill: "#D82C37",
       },
       {
-        d: "M30 28C38 17 50 12 64 12C78 12 90 17 98 28",
-        stroke: "#9E1B22",
-        width: 3,
-        cap: "round",
-      },
-      { d: "M46 21H82L78 33H50Z", fill: "#D49B28" },
-      {
-        d: "M64 32C98 32 116 50 116 78C116 106 94 118 64 118C34 118 12 106 12 78C12 50 30 32 64 32Z",
+        d: "M64 30C96 30 116 50 116 78C116 106 96 118 64 118C32 118 12 106 12 78C12 50 32 30 64 30Z",
         fill: "body",
       },
       {
-        d: "M20 44C34 34 50 32 64 32C78 32 94 34 108 44C104 54 86 54 64 54C42 54 24 54 20 44Z",
+        d: "M14 66C14 38 36 22 64 22C92 22 114 38 114 66C92 58 36 58 14 66Z",
         fill: "#E5A93C",
       },
-      { d: "M64 35L70 43L64 51L58 43Z", fill: "#D82C37" },
-      { d: "M20 46V74C20 82 32 82 32 74V48Z", fill: "#E5A93C" },
-      { d: "M108 46V74C108 82 96 82 96 74V48Z", fill: "#E5A93C" },
-      { d: "M26 56V68M102 56V68", stroke: "#B3781A", width: 3, cap: "round" },
+      { d: "M12 52C40 44 88 44 116 52L116 63C88 55 40 55 12 63Z", fill: "#C98B1E" },
+      { d: "M14 62H36L38 98C38 106 28 108 22 102C16 94 14 78 14 62Z", fill: "#E5A93C" },
+      { d: "M114 62H92L90 98C90 106 100 108 106 102C112 94 114 78 114 62Z", fill: "#E5A93C" },
+      { d: "M64 47L71 55L64 63L57 55Z", fill: "#D82C37" },
     ],
     over: [
-      { d: "M30 94C28 86 32 78 38 72", stroke: "#FFFFFF", width: 4, opacity: 0.55, cap: "round" },
+      { d: "M28 44C33 36 40 31 48 28", stroke: "#FFFFFF", width: 4, opacity: 0.55, cap: "round" },
     ],
-    eyes: { cx: [48, 80], cy: 72, width: 12, height: 26, tilt: 3 },
+    eyes: { cx: [51, 77], cy: 84, width: 12, height: 26, tilt: 3 },
   },
   laurel: {
     name: "Laurel",
@@ -229,37 +222,37 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
   },
   column: {
     name: "Column",
-    tinted: false,
+    tinted: true,
     motion: 8,
     under: [
-      { d: "M20 114H108C111 114 111 122 108 122H20C17 122 17 114 20 114Z", fill: "#DDD3C1" },
+      { d: "M20 114H108C111 114 111 122 108 122H20C17 122 17 114 20 114Z", fill: "deep" },
       {
         d: "M25 105C25 103 27 102 30 102H98C101 102 103 103 103 105C103 110 101 114 97 114H31C27 114 25 110 25 105Z",
-        fill: "#ECE3D4",
+        fill: "light",
       },
-      { d: "M32 34H96L100 103H28Z", fill: "#F6F1E7" },
+      { d: "M32 34H96L100 103H28Z", fill: "body" },
       {
         d: "M34 44L31 99M94 44L97 99M44 91V99M57 91V99M71 91V99M84 91V99",
-        stroke: "#D5C9B4",
+        stroke: "deep",
         width: 3,
         cap: "round",
       },
       {
         d: "M38 58C38 45 48 42 64 42C80 42 90 45 90 58V82C90 86 86 88 81 88H47C42 88 38 86 38 82Z",
-        fill: "#B8A58A",
+        fill: "deep",
       },
-      { d: "M36 34C46 40 82 40 92 34C92 40 82 43 64 43C46 43 36 40 36 34Z", fill: "#DDD3C1" },
+      { d: "M36 34C46 40 82 40 92 34C92 40 82 43 64 43C46 43 36 40 36 34Z", fill: "deep" },
       {
         d: "M26 15H102C115 15 122 22 122 30C122 39 113 44 104 44C95 44 89 39 90 32C90 35 80 37 64 37C48 37 38 35 38 32C39 39 33 44 24 44C15 44 6 39 6 30C6 22 13 15 26 15Z",
-        fill: "#F6F1E7",
+        fill: "body",
       },
       {
         d: "M24 39C18 39 12 35 12 29C12 23 18 19 25 19C31 19 35 23 35 28C35 32 31 34 27 34C24 34 22 32 23 29M104 39C110 39 116 35 116 29C116 23 110 19 103 19C97 19 93 23 93 28C93 32 97 34 101 34C104 34 106 32 105 29",
-        stroke: "#B8A58A",
+        stroke: "deep",
         width: 3.5,
         cap: "round",
       },
-      { d: "M22 8H106C109 8 110 15 106 15H22C18 15 19 8 22 8Z", fill: "#ECE3D4" },
+      { d: "M22 8H106C109 8 110 15 106 15H22C18 15 19 8 22 8Z", fill: "light" },
     ],
     over: [
       { d: "M11 25C10 28 11 32 15 35", stroke: "#FFFFFF", width: 3.5, opacity: 0.65, cap: "round" },
@@ -307,7 +300,7 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
   },
   scutum: {
     name: "Shield",
-    tinted: false,
+    tinted: true,
     motion: 2,
     under: [
       {
@@ -316,7 +309,7 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
       },
       {
         d: "M32 16 Q64 13 96 16 C104 17 106 22 106 30 L106 98 C106 106 104 111 96 112 Q64 115 32 112 C24 111 22 106 22 98 L22 30 C22 22 24 17 32 16 Z",
-        fill: "#DE4326",
+        fill: "body",
       },
       {
         d: "M50 75 L39 69 L43 68 L34 61 M78 75 L89 69 L85 68 L94 61 M50 88 L39 94 L43 95 L34 103 M78 88 L89 94 L85 95 L94 103",
@@ -402,44 +395,45 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
   },
   temple: {
     name: "Temple",
-    tinted: false,
+    tinted: true,
+    darkFace: true,
     motion: 8,
     under: [
       {
         d: "M12 110 H116 C119 110 121 112 121 115 V117 C121 120 119 122 116 122 H12 C9 122 7 120 7 117 V115 C7 112 9 110 12 110 Z",
-        fill: "#D8355A",
+        fill: "deep",
       },
       {
         d: "M18 100 H110 C113 100 115 102 115 105 V107 C115 110 113 112 110 112 H18 C15 112 13 110 13 107 V105 C13 102 15 100 18 100 Z",
-        fill: "#EC4C6E",
+        fill: "body",
       },
-      { d: "M22 50 H106 V102 H22 Z", fill: "#B22346" },
+      { d: "M22 50 H106 V102 H22 Z", fill: "deep" },
       { d: "M41 102 V72 C41 59 51 50 64 50 C77 50 87 59 87 72 V102 Z", fill: "#6D0E25" },
       {
         d: "M17 50 H39 C41 50 42 52 41 54 L39 56 H37 V96 H39 L41 98 C42 100 41 102 39 102 H17 C15 102 14 100 15 98 L17 96 H19 V56 H17 L15 54 C14 52 15 50 17 50 Z",
-        fill: "#F88FA8",
+        fill: "light",
       },
       {
         d: "M89 50 H111 C113 50 114 52 113 54 L111 56 H109 V96 H111 L113 98 C114 100 113 102 111 102 H89 C87 102 86 100 87 98 L89 96 H91 V56 H89 L87 54 C86 52 87 50 89 50 Z",
-        fill: "#F88FA8",
+        fill: "light",
       },
-      { d: "M28 62 V90 M100 62 V90", stroke: "#D8355A", width: 3, cap: "round" },
+      { d: "M28 62 V90 M100 62 V90", stroke: "deep", width: 3, cap: "round" },
       {
         d: "M13 43 H115 C117 43 119 45 119 47.5 C119 50 117 52 115 52 H13 C11 52 9 50 9 47.5 C9 45 11 43 13 43 Z",
-        fill: "#EC4C6E",
+        fill: "body",
       },
       {
         d: "M64 5 C67 5 69 7 69 10 C69 11 68 12 67 13 L64 15 L61 13 C60 12 59 11 59 10 C59 7 61 5 64 5 Z",
-        fill: "#FFA8BD",
+        fill: "light",
       },
       {
         d: "M7 43 C6 41 8 38 12 36 L58 9 C62 6 66 6 70 9 L116 36 C120 38 122 41 121 43 C120 45 118 46 115 46 H13 C10 46 8 45 7 43 Z",
-        fill: "#F3718D",
+        fill: "body",
       },
-      { d: "M24 40 L64 15 L104 40 Z", fill: "#FFA4B8" },
+      { d: "M24 40 L64 15 L104 40 Z", fill: "light" },
       {
         d: "M64 24 C67.3 24 70 26.7 70 30 C70 33.3 67.3 36 64 36 C60.7 36 58 33.3 58 30 C58 26.7 60.7 24 64 24 Z",
-        fill: "#EC4C6E",
+        fill: "body",
       },
     ],
     over: [{ d: "M25 33 L52 17", stroke: "#FFFFFF", width: 4, opacity: 0.6, cap: "round" }],
@@ -465,21 +459,21 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
   },
   amphora: {
     name: "Amphora",
-    tinted: false,
+    tinted: true,
     motion: 6,
     under: [
       {
         d: "M46 108 L41 120 C41 122 45 123 64 123 C83 123 87 122 87 120 L82 108 Z",
-        fill: "#8E3E1C",
+        fill: "deep",
       },
-      { d: "M52 22 C10 20 8 62 38 64 C42 64 43 59 39 57 C22 53 20 28 52 28 Z", fill: "#C8683C" },
+      { d: "M52 22 C10 20 8 62 38 64 C42 64 43 59 39 57 C22 53 20 28 52 28 Z", fill: "body" },
       {
         d: "M76 22 C118 20 120 62 90 64 C86 64 85 59 89 57 C106 53 108 28 76 28 Z",
-        fill: "#C8683C",
+        fill: "body",
       },
       {
         d: "M42 16 C42 10 50 7 64 7 C78 7 86 10 86 16 C86 21 80 23 76 24 L75 36 C89 40 99 52 99 68 C99 88 88 104 74 112 L54 112 C40 104 29 88 29 68 C29 52 39 40 53 36 L52 24 C48 23 42 21 42 16 Z",
-        fill: "#C8683C",
+        fill: "body",
       },
       {
         d: "M48 14 C48 11 55 9 64 9 C73 9 80 11 80 14 C80 16 73 17 64 17 C55 17 48 16 48 14 Z",
@@ -488,22 +482,22 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
       },
       {
         d: "M50 24 C56 26 72 26 78 24 L77 28 C71 30 57 30 51 28 Z",
-        fill: "#782E15",
+        fill: "deep",
         stroke: "none",
       },
       {
         d: "M34 45 C43 40 53 38 64 38 C75 38 85 40 94 45 L97 52 C86 47 75 45 64 45 C53 45 42 47 31 52 Z",
-        fill: "#782E15",
+        fill: "deep",
         stroke: "none",
       },
       {
         d: "M33 52 C43 47 53 45 64 45 C75 45 85 47 95 52 L96 55 C86 50 75 48 64 48 C53 48 42 50 32 55 Z",
-        fill: "#E5975E",
+        fill: "light",
         stroke: "none",
       },
       {
         d: "M37 92 C45 98 54 101 64 101 C74 101 83 98 91 92 L89 97 C81 103 73 106 64 106 C55 106 47 103 39 97 Z",
-        fill: "#782E15",
+        fill: "deep",
         stroke: "none",
       },
     ],
@@ -574,18 +568,18 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
   },
   bean: {
     name: "Lamp",
-    tinted: false,
+    tinted: true,
     motion: 6,
     under: [
-      { d: "M42 98 L38 106 C38 109 47 112 58 112 C69 112 78 109 78 106 L74 98 Z", fill: "#8E5A2B" },
-      { d: "M38 48 C12 48 10 82 38 82 L38 71 C22 71 22 59 38 59 Z", fill: "#8E5A2B" },
+      { d: "M42 98 L38 106 C38 109 47 112 58 112 C69 112 78 109 78 106 L74 98 Z", fill: "deep" },
+      { d: "M38 48 C12 48 10 82 38 82 L38 71 C22 71 22 59 38 59 Z", fill: "deep" },
       {
         d: "M44 42 C50 36 66 36 74 42 C84 46 96 52 108 55 C116 57 116 67 108 70 C98 73 90 80 84 88 C80 96 74 103 68 103 C58 104 48 104 44 102 C32 98 26 88 26 72 C26 56 34 44 44 42 Z",
-        fill: "#C98B4A",
+        fill: "body",
       },
       {
         d: "M36 45 C36 37 46 33 58 33 C70 33 80 37 80 45 C80 53 70 57 58 57 C46 57 36 53 36 45 Z",
-        fill: "#A6632B",
+        fill: "deep",
       },
       {
         d: "M55 45 C55 43 56.3 42 58 42 C59.7 42 61 43 61 45 C61 47 59.7 48 58 48 C56.3 48 55 47 55 45 Z",

@@ -1,4 +1,4 @@
-import { BOT_COLORS, LARES_AVATAR_STYLES } from "@lares/contracts";
+import { BOT_PICKER_COLORS, LARES_AVATAR_STYLES } from "@lares/contracts";
 import { botLookState, botLookWithColor, botLookWithStyle } from "@lares/core";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -48,7 +48,7 @@ export function BotLookPicker({
       <View>
         <Label>{t`Color`}</Label>
         <View accessibilityRole="radiogroup" style={grid}>
-          {BOT_COLORS.map((option, index) => {
+          {BOT_PICKER_COLORS.map((option, index) => {
             const selected = !photo && color.toLowerCase() === option.toLowerCase();
             return (
               <Pressable

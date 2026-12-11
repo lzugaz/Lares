@@ -96,4 +96,12 @@ describe("Lares bot styles", () => {
     await click("Reset");
     expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR);
   });
+
+  it("offers the extra palette", async () => {
+    await render("#8B5CF6::lares_temple");
+    await click("Customize bot avatar");
+    await click("Color #C8693E");
+    expect(changed).toHaveBeenLastCalledWith("#C8693E::lares_temple");
+    expect(document.querySelector('input[type="color"]')).toBeNull();
+  });
 });

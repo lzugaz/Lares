@@ -89,6 +89,27 @@ const LARES_BOT_COLOR = BOT_COLOR_LIST.find((color) => color.id === "wine")!.hex
 
 export const BOT_COLORS: readonly string[] = BOT_COLOR_LIST.map((color) => color.hex);
 
+/**
+ * More colors the pickers offer after the palette. Only the palette seeds a bot that has no color
+ * yet, so these never change how an existing bot looks.
+ */
+const BOT_EXTRA_COLORS: readonly string[] = [
+  "#E8DCC2", // plaster
+  "#6E1F2F", // burgundy
+  "#C8693E", // terracotta
+  "#D9A441", // ochre
+  "#7A8B3A", // olive
+  "#2F5D9E", // Roman blue
+  "#1F3A5F", // navy
+  "#6B2F7A", // Tyrian purple
+  "#3A3A44", // charcoal
+  "#8BE04E", // lime
+  "#5CC8FF", // sky
+];
+
+/** Every color the pickers list, in order. */
+export const BOT_PICKER_COLORS: readonly string[] = [...BOT_COLORS, ...BOT_EXTRA_COLORS];
+
 /** The Lares characters a bot can wear, in the order the pickers list them. */
 export const LARES_AVATAR_STYLES = [
   "centurion",

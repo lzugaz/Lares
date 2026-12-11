@@ -1,8 +1,7 @@
 import type { BotAvatarSet } from "@lares/contracts";
-import { LARES_AVATAR_STYLES } from "@lares/contracts";
+import { BOT_PICKER_COLORS, LARES_AVATAR_STYLES } from "@lares/contracts";
 import { botLookState, botLookWithColor, botLookWithStyle } from "@lares/core";
 import {
-  BOT_COLORS,
   BotAvatar,
   BotStylePreview,
   Dialog,
@@ -61,7 +60,7 @@ export function BotLookPicker({
           <Trans>Color</Trans>
         </div>
         <div className="grid grid-cols-6 place-items-center gap-2">
-          {BOT_COLORS.map((color) => {
+          {BOT_PICKER_COLORS.map((color) => {
             const selected = currentColor.toLowerCase() === color.toLowerCase() && !photo;
             return (
               <button
