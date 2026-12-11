@@ -1,0 +1,167 @@
+name: release-lares-mac
+
+# Builds the Lares app for Mac and publishes it on this repository's GitHub Releases when a version
+# tag (v0.1.0, matching apps/desktop/package.json) is pushed. Run by hand from a branch, it builds
+# everything and keeps the files as a workflow artifact without publishing a release.
+#
+# The app is ad-hoc signed and not notarized: it needs no Apple Developer account and no secrets.
+# The first time it opens, macOS asks the person to click Open Anyway (the disk image says how).
+# The native server bundle is published beside the app, at the address the app names for its own
+# version: https://github.com/<repo>/releases/download/v<version>/rakazo-server-darwin-arm64-<version>.tar.xz
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-lares-mac
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the Mac app and server bundle
+    # Apple silicon with the Xcode 26 the app icon needs.
+    runs-on: macos-26
+    timeout-minutes: 90
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Read the version and check the tag names it
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./apps/desktop/package.json').version")"
+          if [[ "$REF_TYPE" == "tag" && "$REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $REF_NAME does not match the desktop version $version in apps/desktop/package.json."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the database client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+      - name: Build the web app and the Electron app
+        run: pnpm --filter @rakazo/web build && pnpm --filter @rakazo/desktop build
+        env:
+          RAKAZO_ALLOW_DEV_SECRETS: "1"
+      - name: Build the server bundle the app downloads on Apple silicon
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          # Published beside the app rather than inside it, so the download does not grow.
+          node scripts/build-server-bundle.mjs "$RUNNER_TEMP/server-bundle" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}"
+          mkdir -p apps/desktop/build
+          cp "$RUNNER_TEMP/server-bundle/server-bundle.json" apps/desktop/build/server-bundle.json
+      - name: Point the packaged update feed at this repository
+        run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
+      - name: Package the universal app (ad-hoc signed, not notarized)
+        run: pnpm --filter @rakazo/desktop exec electron-builder --mac --universal --publish never
+      - name: Check the app, the update feed and the server bundle
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          app="apps/desktop/out/mac-universal/Lares.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          details="$(codesign -dv "$app" 2>&1)"
+          grep -q "Signature=adhoc" <<< "$details"
+          lipo "$app/Contents/MacOS/Lares" -verify_arch x86_64 arm64
+          node apps/desktop/scripts/release-feed.mjs --verify "$app/Contents/Resources/app-update.yml"
+
+          # The app names this bundle by address, size and hash; they must be the file we publish.
+          bundle="$RUNNER_TEMP/server-bundle/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          cmp "$RUNNER_TEMP/server-bundle/server-bundle.json" "$app/Contents/Resources/server-bundle.json"
+          node -e '
+            const [descriptor, file, repository, version] = process.argv.slice(1);
+            const fs = require("node:fs");
+            const { url, sha256, size } = JSON.parse(fs.readFileSync(descriptor, "utf8"));
+            const bytes = fs.readFileSync(file);
+            const actual = require("node:crypto").createHash("sha256").update(bytes).digest("hex");
+            if (actual !== sha256 || bytes.length !== size) throw new Error("server-bundle.json does not match the bundle");
+            const expected = `https://github.com/${repository}/releases/download/v${version}/${require("node:path").basename(file)}`;
+            if (url !== expected) throw new Error(`The bundle address is ${url}, not ${expected}`);
+          ' "$RUNNER_TEMP/server-bundle/server-bundle.json" "$bundle" "$GITHUB_REPOSITORY" "$RELEASE_VERSION"
+
+          test -f apps/desktop/out/latest-mac.yml
+          grep -Fqx "version: $RELEASE_VERSION" apps/desktop/out/latest-mac.yml
+          # GitHub renames assets with spaces, so every file the feed names must upload under that name.
+          sed -nE 's/^ *(- )?(url|path): +//p' apps/desktop/out/latest-mac.yml | while IFS= read -r file; do
+            if [[ "$file" == */* || ! -f "apps/desktop/out/$file" ]]; then
+              echo "::error::latest-mac.yml names $file, which is not a release file."
+              exit 1
+            fi
+          done
+          compgen -G 'apps/desktop/out/*.dmg' > /dev/null
+          compgen -G 'apps/desktop/out/*.pkg' > /dev/null
+          cp "$bundle" "$RUNNER_TEMP/server-bundle/server-bundle.json" apps/desktop/out/
+      - name: Keep the files for the release job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-mac
+          path: |
+            apps/desktop/out/*.dmg
+            apps/desktop/out/*.pkg
+            apps/desktop/out/*.zip
+            apps/desktop/out/*.blockmap
+            apps/desktop/out/latest-mac.yml
+            apps/desktop/out/rakazo-server-*.tar.xz
+            apps/desktop/out/server-bundle.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Publish the GitHub release
+    # A manual run from a branch builds and checks everything but publishes nothing.
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-mac
+          path: release-files
+      - name: Create the release with every file attached
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          test -s "release-files/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          cat > release-notes.md <<'EOF'
+          Download the `.pkg` below and open it to install Lares. Your Mac may first say it cannot be opened: open System Settings, then Privacy & Security, scroll down and click Open Anyway, then open the file again. You only do this once. The `.dmg` is the same app to drag into Applications yourself.
+
+          The other files are used by the app itself.
+          EOF
+          # A draft keeps the release private until every file is attached, so nobody gets a partial one.
+          gh release create "$RELEASE_TAG" release-files/* \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Lares $RELEASE_TAG" --notes-file release-notes.md --generate-notes
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest

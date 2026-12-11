@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "يستخدم Lares الكاميرا لتتمكن من إرفاق صور برسالة إلى بوت.",
+    "NSPhotoLibraryUsageDescription": "يستخدم Lares مكتبة الصور لتتمكن من إرفاق صور برسالة إلى بوت.",
+    "NSPhotoLibraryAddUsageDescription": "يحفظ Lares في مكتبة الصور الصور ومقاطع الفيديو التي تنزّلها من المُخرَجات.",
+    "NSLocalNetworkUsageDescription": "يتصل Lares بخادم Lares مستضاف ذاتيًا على شبكتك المحلية.",
+    "NSMicrophoneUsageDescription": "يستخدم Lares الميكروفون للمكالمات الصوتية مع بوتاتك.",
+    "NSSpeechRecognitionUsageDescription": "يحوّل Lares كلامك إلى رسائل أثناء المكالمات الصوتية.",
+    "NSFaceIDUsageDescription": "اسمح لـ Lares باستخدام Face ID."
+  }
+}

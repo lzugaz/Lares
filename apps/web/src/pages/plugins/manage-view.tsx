@@ -1,0 +1,276 @@
+import { Plural, Trans } from "@lingui/react/macro";
+import type { CapabilityInstall, ConnectionCatalogItem, McpServer } from "@rakazo/contracts";
+import { mcpServerConnection, mcpServerNeedsSignIn } from "@rakazo/contracts";
+import { catalogItemKey } from "@rakazo/core";
+import { Button } from "@rakazo/ui-web";
+import { useId, useState } from "react";
+import { McpOAuthClientSetup } from "../../components/integrations/McpOAuthClientSetup";
+import type { PluginSelection } from "../../components/integrations/plugin-marketplace";
+import {
+  PluginLogo,
+  ROW_BUTTON,
+  ROW_HOVER,
+  ROW_SHELL,
+} from "../../components/integrations/plugin-marketplace";
+import {
+  AvailabilityControl,
+  AvailabilityLabel,
+} from "../../components/integrations/space-availability";
+import type { TileContext } from "./parts";
+import { CatalogTile, ConnectionStatus, ConnectorIcon, ViewTitle } from "./parts";
+import type { PluginConnections } from "./use-plugin-connections";
+
+/** "Your apps": connected apps, installed plugins, MCP servers, and custom tool sources. */
+export function ManageView({
+  state,
+  tileContext,
+  connectedItems,
+  connectorInstalls,
+  standaloneServers,
+  appCount,
+  sourceError,
+  confirmingSource,
+  onRemoveSource,
+  onOpenMcp,
+  installedSelection,
+  pluginServers,
+  onOpenPlugin,
+  onBack,
+}: {
+  state: PluginConnections;
+  tileContext: TileContext;
+  connectedItems: ConnectionCatalogItem[];
+  connectorInstalls: CapabilityInstall[];
+  standaloneServers: McpServer[];
+  appCount: number;
+  sourceError: string | null;
+  /** The source whose removal asks again because it reaches other spaces. */
+  confirmingSource: string | null;
+  onRemoveSource: (install: CapabilityInstall) => void;
+  onOpenMcp?: () => void;
+  installedSelection: (install: CapabilityInstall) => PluginSelection;
+  pluginServers: (install: CapabilityInstall | undefined) => McpServer[];
+  onOpenPlugin: (selection: PluginSelection) => void;
+  onBack: () => void;
+}) {
+  const { mcpError, mcpQuery, sources, pending, refresh } = state;
+  const appPlugins = connectorInstalls;
+  const hasApps = appCount > 0 || Boolean(mcpError);
+  return (
+    <div data-testid="integrations-manage" className="space-y-8">
+      <ViewTitle title={<Trans>Your apps</Trans>} onBack={onBack} />
+
+      {hasApps ? (
+        <section data-testid="connected-apps">
+          {onOpenMcp && standaloneServers.length ? (
+            <div className="mb-2 flex justify-end">
+              <Button variant="link" size="xs" onClick={onOpenMcp}>
+                <Trans>Manage MCP servers</Trans>
+              </Button>
+            </div>
+          ) : null}
+          {mcpError ? (
+            <div
+              role="alert"
+              className="mb-2 flex items-center gap-2 px-2.5 text-body text-destructive"
+            >
+              {mcpError}
+              <Button variant="link" size="xs" onClick={() => void mcpQuery.refetch()}>
+                <Trans>Retry</Trans>
+              </Button>
+            </div>
+          ) : null}
+          {sourceError ? (
+            <p role="alert" className="mb-2 px-2.5 text-body text-destructive">
+              {sourceError}
+            </p>
+          ) : null}
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {connectedItems.map((item) => (
+              <CatalogTile
+                key={catalogItemKey(item)}
+                item={item}
+                label={item.name}
+                logo={item.logo}
+                tileTestId={false}
+                context={tileContext}
+              />
+            ))}
+            {appPlugins.map((install) => (
+              <InstalledPluginRow
+                key={`${install.id}:connector`}
+                install={install}
+                selection={installedSelection(install)}
+                servers={pluginServers(install)}
+                onOpen={onOpenPlugin}
+              />
+            ))}
+            <div data-testid="registered-mcp-servers" className="contents">
+              {standaloneServers.map((server) => (
+                <StandaloneServerRow key={server.id} server={server} refresh={refresh} />
+              ))}
+            </div>
+            <div data-testid="tool-sources" className="contents">
+              {sources.map((source) => (
+                <ToolSourceRow
+                  key={source.id}
+                  source={source}
+                  confirming={confirmingSource === source.id}
+                  removing={pending === source.id}
+                  onRemove={onRemoveSource}
+                  refresh={refresh}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+/** A saved MCP server. One that needs its own OAuth client opens that setup right here. */
+function StandaloneServerRow({
+  server,
+  refresh,
+}: {
+  server: McpServer;
+  refresh: PluginConnections["refresh"];
+}) {
+  const [settingUp, setSettingUp] = useState(false);
+  const needsClient = server.manageable !== false && mcpServerConnection(server) === "needs_client";
+  return (
+    <div
+      data-testid="registered-mcp-server"
+      className={`min-w-0 rounded-xl px-2.5 py-2${settingUp ? " sm:col-span-2" : ""}`}
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <ConnectorIcon name={server.name} logo={server.logo} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-body-lg font-medium">{server.name}</span>
+          <ConnectionStatus server={server} />
+        </span>
+        {needsClient && !settingUp ? (
+          <Button variant="secondary" size="sm" onClick={() => setSettingUp(true)}>
+            <Trans>Set up</Trans>
+          </Button>
+        ) : server.organization ? (
+          <span className="shrink-0 text-body-sm text-muted-foreground">
+            <Trans>Organization</Trans>
+          </span>
+        ) : (
+          <AvailabilityLabel availability={server.availability} />
+        )}
+      </div>
+      {needsClient && settingUp ? (
+        <McpOAuthClientSetup
+          server={server}
+          onSaved={async () => {
+            setSettingUp(false);
+            await refresh();
+          }}
+          onCancel={() => setSettingUp(false)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function ToolSourceRow({
+  source,
+  confirming,
+  removing,
+  onRemove,
+  refresh,
+}: {
+  source: CapabilityInstall;
+  confirming: boolean;
+  removing: boolean;
+  onRemove: (install: CapabilityInstall) => void;
+  refresh: PluginConnections["refresh"];
+}) {
+  // Ties the Remove button to its source name, so identical buttons tell apart for screen readers.
+  const nameId = useId();
+  return (
+    <div
+      data-testid="tool-source"
+      className="flex min-w-0 items-center gap-3 rounded-xl px-2.5 py-2"
+    >
+      <ConnectorIcon name={source.name} />
+      <span className="min-w-0 flex-1">
+        <span id={nameId} className="block truncate text-body-lg font-medium">
+          {source.name}
+        </span>
+        <span className="block truncate text-body-sm text-muted-foreground">
+          {source.kind === "api" ? "OpenAPI" : source.kind === "graphql" ? "GraphQL" : "MCP"}{" "}
+          {source.source}
+        </span>
+        <span className="mt-1 block">
+          <AvailabilityControl
+            kind="install"
+            id={source.id}
+            availability={source.availability}
+            onChanged={refresh}
+          />
+        </span>
+      </span>
+      <Button
+        type="button"
+        variant={confirming ? "destructive" : "secondary"}
+        size="sm"
+        aria-describedby={nameId}
+        disabled={removing}
+        onClick={() => onRemove(source)}
+      >
+        {removing ? (
+          <Trans>Removing…</Trans>
+        ) : confirming ? (
+          <Trans>Remove from every space?</Trans>
+        ) : (
+          <Trans>Remove</Trans>
+        )}
+      </Button>
+    </div>
+  );
+}
+
+function InstalledPluginRow({
+  install,
+  selection,
+  servers,
+  onOpen,
+}: {
+  install: CapabilityInstall;
+  selection: PluginSelection;
+  servers: McpServer[];
+  onOpen: (selection: PluginSelection) => void;
+}) {
+  const manageable = install.manageable !== false;
+  const signInNeeded = manageable && servers.some(mcpServerNeedsSignIn);
+  const setupNeeded = manageable && servers.some((s) => mcpServerConnection(s) === "needs_client");
+  return (
+    <div data-testid="installed-plugin" className={`${ROW_SHELL} ${ROW_HOVER}`}>
+      <button type="button" className={ROW_BUTTON} onClick={() => onOpen(selection)}>
+        <PluginLogo name={selection.name} logo={selection.logo} site={selection.site} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-body-lg font-medium">{selection.name}</span>
+          <span className="block truncate text-body-sm text-muted-foreground">
+            <Plural value={servers.length} one="# connector" other="# connectors" />
+          </span>
+        </span>
+      </button>
+      {install.organization ? (
+        <span className="text-body-sm text-muted-foreground">
+          <Trans>Organization</Trans>
+        </span>
+      ) : (
+        <AvailabilityLabel availability={install.availability} />
+      )}
+      {signInNeeded ? (
+        <Button variant="secondary" size="sm" onClick={() => onOpen(selection)}>
+          {setupNeeded ? <Trans>Set up</Trans> : <Trans>Sign in</Trans>}
+        </Button>
+      ) : null}
+    </div>
+  );
+}

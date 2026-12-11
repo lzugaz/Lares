@@ -1,0 +1,41 @@
+{
+  "name": "@rakazo/hardware",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Lares: detect this machine's RAM and GPU and pick the best local model it can run.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./speed-check": {
+      "types": "./src/speed-check.ts",
+      "development": "./src/speed-check.ts",
+      "default": "./src/speed-check.ts"
+    },
+    "./installed": {
+      "types": "./src/installed.ts",
+      "development": "./src/installed.ts",
+      "default": "./src/installed.ts"
+    },
+    "./recommend": {
+      "types": "./src/recommend.ts",
+      "development": "./src/recommend.ts",
+      "default": "./src/recommend.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsrs --noEmit -p tsconfig.json",
+    "setup": "tsx src/cli.ts",
+    "test": "vitest run --root ../.. packages/hardware/src"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

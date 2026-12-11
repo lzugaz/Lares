@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Lares использует камеру, чтобы вы могли прикреплять фото к сообщению для бота.",
+    "NSPhotoLibraryUsageDescription": "Lares использует медиатеку, чтобы вы могли прикреплять изображения к сообщению для бота.",
+    "NSPhotoLibraryAddUsageDescription": "Lares сохраняет в медиатеку фото и видео, которые вы скачиваете из артефактов.",
+    "NSLocalNetworkUsageDescription": "Lares подключается к собственному серверу Lares в вашей локальной сети.",
+    "NSMicrophoneUsageDescription": "Lares использует микрофон для голосовых звонков с вашими ботами.",
+    "NSSpeechRecognitionUsageDescription": "Lares превращает вашу речь в сообщения во время голосовых звонков.",
+    "NSFaceIDUsageDescription": "Разрешите Lares использовать Face ID."
+  }
+}

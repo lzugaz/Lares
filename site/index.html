@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lares · Household spirits for the age of AI</title>
+    <meta
+      name="description"
+      content="Lares runs open source AI teammates on your own computer with local models. You need no API keys and no cloud account."
+    />
+    <meta name="theme-color" content="#e3dfd5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://lares.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lares" />
+    <meta property="og:title" content="Lares · Household spirits for the age of AI" />
+    <meta
+      property="og:description"
+      content="Open source AI teammates that run on your computer with local models. You need no API keys and no cloud account."
+    />
+    <meta property="og:url" content="https://lares.pages.dev/" />
+    <meta property="og:image" content="https://lares.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LARES · Household spirits for the age of AI, on a plaster wall" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lares · Household spirits for the age of AI" />
+    <meta name="twitter:description" content="Open source AI teammates that run on your own hardware." />
+    <meta name="twitter:image" content="https://lares.pages.dev/og.png" />
+    <script>
+      document.documentElement.classList.add("js", "is-loading");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <svg viewBox="0 0 80 80" width="72" height="72">
+        <circle cx="40" cy="40" r="36" class="loader-track" />
+        <circle cx="40" cy="40" r="36" class="loader-bar" id="loaderBar" />
+      </svg>
+      <span class="loader-word">Lares</span>
+    </div>
+
+    <!-- Relief wall -->
+    <div class="wall" aria-hidden="true">
+      <canvas id="relief"></canvas>
+    </div>
+
+    <!-- Persistent chrome -->
+    <header class="chrome-top">
+      <a class="brand" href="#top" aria-label="Lares, back to top">
+        <svg class="mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <use href="#mark" />
+        </svg>
+        <span class="brand-word">Lares</span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+        <span class="menu-label" data-open="Menu" data-close="Close">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </header>
+    <a class="chrome-cta" href="https://github.com/lzugaz/Lares/releases/latest" id="ctaLink"><span>Download for Mac</span><i aria-hidden="true">&darr;</i></a>
+    <button type="button" class="progress" id="progress" aria-label="Scroll progress. Back to top">
+      <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+        <circle cx="22" cy="22" r="19" class="p-track" />
+        <circle cx="22" cy="22" r="19" class="p-bar" id="progressBar" />
+        <path d="M22 28V16M16.5 21.5L22 16l5.5 5.5" class="p-arrow" />
+      </svg>
+    </button>
+
+    <!-- Menu overlay -->
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+      <nav aria-label="Primary">
+        <ol class="menu-list">
+          <li><a href="#manifesto"><small>01</small><span>Manifesto</span></a></li>
+          <li><a href="#machine"><small>02</small><span>Your machine</span></a></li>
+          <li><a href="#features"><small>03</small><span>What they do</span></a></li>
+          <li><a href="#private"><small>04</small><span>Private by design</span></a></li>
+          <li><a href="#start"><small>05</small><span>Get started</span></a></li>
+        </ol>
+      </nav>
+      <div class="menu-foot">
+        <a href="https://github.com/lzugaz/Lares/releases/latest">Download for Mac &darr;</a>
+        <a href="https://github.com/lzugaz/Lares" rel="noopener" target="_blank">GitHub &nearr;</a>
+        <span>Open source &middot; Apache 2.0</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <section class="hero" id="top" data-scene="0" aria-labelledby="hero-title">
+        <div class="hero-glass" id="heroGlass" aria-hidden="true">
+          <svg class="hg-shelf" viewBox="0 0 100 200" focusable="false">
+            <defs>
+              <linearGradient id="hgShelf" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f1eee5" />
+                <stop offset="0.45" stop-color="#e6e1d6" />
+                <stop offset="1" stop-color="#d2ccbf" />
+              </linearGradient>
+            </defs>
+            <path class="hg-ledge" d="M-8 200 Q-8 197.5 -5 197.5 H329 Q334 197.5 334 202 V206 Q334 209 331 209 H-5 Q-8 209 -8 206Z" fill="url(#hgShelf)" />
+          </svg>
+          <svg class="hg-spill" viewBox="0 0 100 200" focusable="false">
+            <defs>
+              <filter id="hgGoo" filterUnits="userSpaceOnUse" x="170" y="30" width="190" height="265" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b" />
+                <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+                <feMorphology in="goo" operator="erode" radius="1" result="core" />
+                <feFlood style="flood-color: #5e1020" flood-opacity="0.6" result="rimc" />
+                <feComposite in="rimc" in2="goo" operator="in" result="rim" />
+                <feFlood style="flood-color: var(--wine)" result="wc" />
+                <feComposite in="wc" in2="core" operator="in" result="wine" />
+                <feMerge><feMergeNode in="rim" /><feMergeNode in="wine" /></feMerge>
+              </filter>
+            </defs>
+            <g class="hg-goo" filter="url(#hgGoo)"></g>
+            <path class="hg-pool" d="M261 198.2 C261.4 196.2 262.6 194.6 265 194.1 C272 193.4 277 194.3 284 194 C291 193.7 294 195 301 195.3 C308 195.6 312 194.4 318 194.6 C324 194.9 329 195.4 331.6 197.2 C333.4 198.4 334 200 333.8 202.5 C333.6 204.2 332.8 205.4 331.8 206.4 C331 205.2 329.2 204 328.7 202.2 C328.3 200.8 328.6 199.2 327.5 198.2Z" />
+            <path class="hg-sheen" d="M268 195.2 C274 194.8 278 195.5 285 195.3 C291 195.1 295 196.2 301 196.4 C307 196.5 312 195.6 317 195.7 C321 195.8 325 196.2 328 197" />
+            <ellipse class="hg-glint" cx="287" cy="195" rx="2.6" ry="0.45" />
+            <g class="hg-drip">
+              <path class="hg-drip-edge" pathLength="1" d="M330 204 C333 220 327 240 329 258 S328 268 328 276" />
+              <path class="hg-drip-core" pathLength="1" d="M330 204 C333 220 327 240 329 258 S328 268 328 276" />
+              <circle class="hg-bead" id="dripEnd" cx="328" cy="276" r="3.4" />
+            </g>
+          </svg>
+          <div class="hg-glass">
+            <svg viewBox="0 0 100 200" focusable="false">
+              <defs>
+                <linearGradient id="hgBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f4f1e9" />
+                  <stop offset="0.5" stop-color="#e6e1d6" />
+                  <stop offset="1" stop-color="#cbc5b8" />
+                </linearGradient>
+              </defs>
+              <path d="M14 198 C14 192 34 188 44 168 H56 C66 188 86 192 86 198Z" fill="url(#hgBody)" />
+              <rect x="45" y="96" width="10" height="74" fill="url(#hgBody)" />
+              <ellipse cx="50" cy="128" rx="9.5" ry="5.5" fill="url(#hgBody)" />
+              <path d="M14 20 C14 68 30 100 50 102 C70 100 86 68 86 20Z" fill="url(#hgBody)" />
+              <path d="M19 24 C19 64 33 95 50 97 C67 95 81 64 81 24" fill="none" stroke="#b9b3a5" stroke-width="1" opacity="0.7" />
+              <path d="M22 30 C22 56 30 78 41 90" fill="none" stroke="#fbf9f3" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+              <path d="M49 106 V166" stroke="#fbf9f3" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
+              <path d="M22 195 C30 193 38 190 43 182" fill="none" stroke="#fbf9f3" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
+              <ellipse cx="50" cy="20" rx="36" ry="5.6" fill="#d9d4c8" stroke="#f7f5ee" stroke-width="1.6" />
+              <ellipse cx="50" cy="21" rx="33" ry="3.8" fill="#cfc9bb" opacity="0.8" />
+            </svg>
+          </div>
+        </div>
+        <div class="hero-inner">
+          <p class="eyebrow hero-eyebrow fade">Open source &middot; Self-hosted &middot; Local models</p>
+          <h1 id="hero-title" class="display split" data-split="chars">Household spirits for the age of AI.</h1>
+          <div class="hero-foot">
+            <div class="hero-lead">
+              <p class="hero-sub fade">
+                Lares are AI teammates you own. They run on your computer with local models and answer
+                to you alone.
+              </p>
+              <a class="btn btn-wine hero-download fade" href="https://github.com/lzugaz/Lares/releases/latest">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+                <span>Download for Mac</span>
+              </a>
+            </div>
+            <p class="scroll-hint fade" aria-hidden="true"><span>Scroll down</span><i></i></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Manifesto -->
+      <section class="manifesto" id="manifesto" data-scene="1" aria-labelledby="manifesto-title">
+        <div class="manifesto-pin">
+          <h2 id="manifesto-title" class="eyebrow">Manifesto</h2>
+          <p class="manifesto-text" id="manifestoText">
+            Your AI should live in your house. You run it on your own hardware and keep its memory on
+            your own disk, so what you tell it stays home.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. The name -->
+      <section class="name" id="name" data-scene="2" aria-labelledby="name-title">
+        <div class="name-grid">
+          <div class="name-left">
+            <p class="eyebrow fade">The name</p>
+            <h2 id="name-title" class="headline split" data-split="chars">Every Roman home had its own Lares.</h2>
+          </div>
+          <div class="name-right">
+            <p class="lead fade">
+              Romans kept small guardian spirits by the hearth. The spirits guarded the house and served
+              the family.
+            </p>
+            <p class="body fade">
+              Yours run on your computer and work for you. One is a <em>Lar</em>. Together, <em>Lares</em>.
+              Each one keeps its own memory and routines and gets a computer to work in.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Your machine -->
+      <section class="machine" id="machine" data-scene="3" aria-labelledby="machine-title">
+        <div class="machine-grid">
+          <div class="machine-copy">
+            <p class="eyebrow fade">Hardware aware</p>
+            <h2 id="machine-title" class="headline split" data-split="chars">It knows your machine.</h2>
+            <p class="lead fade">
+              Lares reads your memory and graphics card, or your Apple Silicon chip. It picks the best
+              local model your computer can run, then downloads and sets it up for you.
+            </p>
+            <p class="cmd-inline fade">From a terminal, <code>pnpm lares:setup</code> does the same.</p>
+            <div class="rigs fade" role="tablist" aria-label="Example machines">
+              <button type="button" role="tab" aria-selected="true" data-rig="0">16 GB laptop</button>
+              <button type="button" role="tab" aria-selected="false" data-rig="1">MacBook Pro, 36 GB</button>
+              <button type="button" role="tab" aria-selected="false" data-rig="2">Desktop, 24 GB GPU</button>
+            </div>
+          </div>
+          <div class="term fade" id="term">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">~/Lares</span>
+              <span class="term-note">illustrative output</span>
+            </div>
+            <pre class="term-body" id="termBody"><span class="t-prompt">$</span> pnpm lares:setup
+<span class="t-ok">✓</span> Detecting hardware
+    platform   Linux · x86_64
+    memory     8 GB
+    gpu        none (CPU only)
+<span class="t-ok">✓</span> Choosing the best model for this machine
+    selected   llama3.2:3b</pre>
+            <div class="term-meter" id="termMeter">
+              <div class="meter-row">
+                <span>Memory for models</span><b id="meterBudget">~10 GB</b>
+                <div class="meter"><i id="meterBudgetBar"></i></div>
+              </div>
+              <div class="meter-row">
+                <span>Model with 32k context</span><b id="meterModel">7.8 GB</b>
+                <div class="meter meter-model"><i id="meterModelBar"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Features -->
+      <section class="features" id="features" data-scene="4" aria-labelledby="features-title">
+        <div class="features-head">
+          <p class="eyebrow fade">What they do</p>
+          <h2 id="features-title" class="headline split" data-split="chars">A whole household of helpers.</h2>
+        </div>
+
+        <article class="panel" aria-labelledby="f-memory">
+          <div class="frame" data-frame>
+            <div class="mock mock-memory" role="img" aria-label="Interface mockup of a bot's memory list">
+              <div class="mock-head"><b>Mira</b><span>Memory</span></div>
+              <ul class="mem-list">
+                <li><i></i><div><b>Mornings</b><span>Prefers meetings after 10:00. Likes a short brief at 8.</span></div></li>
+                <li><i></i><div><b>Invoices</b><span>Always sent to finance, PDF, last working day.</span></div></li>
+                <li><i></i><div><b>Tone</b><span>Plain and warm. No exclamation marks.</span></div></li>
+                <li class="mem-new"><i></i><div><b>Just learned</b><span>Project Olive ships on Thursday.</span></div></li>
+              </ul>
+              <div class="mock-input">Remember that the launch moved to Thursday<em></em></div>
+            </div>
+          </div>
+          <div class="panel-copy">
+            <p class="idx fade">01</p>
+            <h3 id="f-memory" class="caption split" data-split="chars">It remembers you.</h3>
+            <p class="body fade">Each Lar keeps its own memory of what you told it and how you like things done. That memory stays on your disk.</p>
+          </div>
+        </article>
+
+        <article class="panel panel-flip" aria-labelledby="f-routines">
+          <div class="frame" data-frame>
+            <div class="mock mock-routines" role="img" aria-label="Interface mockup of scheduled routines">
+              <div class="mock-head"><b>Routines</b><span>3 active</span></div>
+              <ul class="rt-list">
+                <li><div><b>Morning brief</b><span>Every weekday &middot; 08:00</span></div><i class="tg on"></i></li>
+                <li><div><b>Draft replies</b><span>When an email arrives from a client</span></div><i class="tg on"></i></li>
+                <li><div><b>Post deploy summary</b><span>On webhook &middot; /deploy</span></div><i class="tg on"></i></li>
+                <li class="dim"><div><b>Weekly review</b><span>Fridays &middot; 17:00</span></div><i class="tg"></i></li>
+              </ul>
+              <div class="rt-next"><span>Next run</span><b>Tomorrow, 08:00</b></div>
+            </div>
+          </div>
+          <div class="panel-copy">
+            <p class="idx fade">02</p>
+            <h3 id="f-routines" class="caption split" data-split="chars">It works while you sleep.</h3>
+            <p class="body fade">Give a Lar routines. Run them on a schedule, or let an email or a webhook wake it up.</p>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="f-computer">
+          <div class="frame" data-frame>
+            <div class="mock mock-computer" role="img" aria-label="Interface mockup of a bot's own computer with browser, terminal and files">
+              <div class="pc-bar"><i></i><i></i><i></i><span>sandbox &middot; Docker</span></div>
+              <div class="pc-body">
+                <div class="pc-files">
+                  <b>Files</b>
+                  <span>notes/</span><span>reports/</span><span class="sel">summary.md</span><span>data.csv</span>
+                </div>
+                <div class="pc-main">
+                  <div class="pc-browser"><span>&#9679; &#9679;</span><u>docs.example.com/pricing</u></div>
+                  <div class="pc-page"><s></s><s></s><s class="short"></s></div>
+                  <pre class="pc-term">$ python report.py
+reading data.csv … done
+wrote reports/summary.md</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-copy">
+            <p class="idx fade">03</p>
+            <h3 id="f-computer" class="caption split" data-split="chars">A computer of its own.</h3>
+            <p class="body fade">Each Lar gets a browser, a terminal and files inside a Docker sandbox, so it can work without touching your files.</p>
+          </div>
+        </article>
+
+        <article class="panel panel-flip" aria-labelledby="f-team">
+          <div class="frame" data-frame>
+            <div class="mock mock-chat" role="img" aria-label="Interface mockup of a group chat between bots">
+              <div class="mock-head"><b>Launch week</b><span>3 bots &middot; you</span></div>
+              <div class="msg me"><p>Get the launch ready for Thursday.</p></div>
+              <div class="msg"><em class="av a1">S</em><div><b>Scout</b><p>Researching three competitors. Sending notes to Quill.</p></div></div>
+              <div class="msg"><em class="av a2">Q</em><div><b>Quill</b><p>Draft is up. Ledger, can you check the numbers?</p></div></div>
+              <div class="msg"><em class="av a3">L</em><div><b>Ledger</b><p>Checked. One figure was off, fixed it.</p></div></div>
+              <div class="typing"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="panel-copy">
+            <p class="idx fade">04</p>
+            <h3 id="f-team" class="caption split" data-split="chars">Bots that work together.</h3>
+            <p class="body fade">Put your Lares in a group chat. They split the work and bring in subagents when a job needs more hands.</p>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="f-mcp">
+          <div class="frame" data-frame>
+            <div class="mock mock-mcp" role="img" aria-label="Interface mockup of connected apps">
+              <div class="mock-head"><b>Apps</b><span>via MCP</span></div>
+              <div class="app-grid">
+                <div class="app on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Calendar</b><i></i></div>
+                <div class="app on"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><b>Mail</b><i></i></div>
+                <div class="app on"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><b>Code</b><i></i></div>
+                <div class="app on"><svg viewBox="0 0 24 24"><path d="M4 5h9l2 2h5v12H4z"/></svg><b>Files</b><i></i></div>
+                <div class="app"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></svg><b>Chat</b><i></i></div>
+                <div class="app add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>Add server</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-copy">
+            <p class="idx fade">05</p>
+            <h3 id="f-mcp" class="caption split" data-split="chars">Plugs into any app.</h3>
+            <p class="body fade">Connect your calendar, mail, code and the other apps you use over MCP.</p>
+          </div>
+        </article>
+
+        <div class="also">
+          <p class="eyebrow fade">And also</p>
+          <ul class="also-list fade">
+            <li>Voice</li>
+            <li>Subagents</li>
+            <li>Pages &amp; dashboards your bots build</li>
+            <li>Web</li>
+            <li>Desktop</li>
+            <li>iPhone</li>
+            <li>Android</li>
+          </ul>
+          <p class="body fade">Each app connects to your own server, with no service in between.</p>
+        </div>
+      </section>
+
+      <!-- 6. Private by design -->
+      <section class="private" id="private" data-scene="6" aria-labelledby="private-title">
+        <p class="eyebrow fade" id="private-title">Private by design</p>
+        <ul class="nos">
+          <li><span class="split" data-split="chars">Your hardware.</span><small class="fade">Models, memory and files stay on your computer.</small></li>
+          <li><span class="split" data-split="chars">No sign-up.</span><small class="fade">Ollama runs the models, and you need no API key or account.</small></li>
+          <li><span class="split" data-split="chars">No bills.</span><small class="fade">You pay for the electricity your computer uses.</small></li>
+        </ul>
+      </section>
+
+      <!-- 7. Get started -->
+      <section class="start" id="start" data-scene="6.5" aria-labelledby="start-title">
+        <p class="eyebrow fade">Get started</p>
+        <h2 id="start-title" class="headline split" data-split="chars">Set up Lares in three steps.</h2>
+        <ol class="steps">
+          <li class="step fade">
+            <span class="step-n">1</span>
+            <div class="step-body">
+              <h3>Download Lares</h3>
+              <p>One app for Macs with Apple silicon. It installs what else it needs.</p>
+            </div>
+          </li>
+          <li class="step fade">
+            <span class="step-n">2</span>
+            <div class="step-body">
+              <h3>Open it</h3>
+              <p>Open the download and click Install. Lares installs its model engine with it.</p>
+            </div>
+          </li>
+          <li class="step fade">
+            <span class="step-n">3</span>
+            <div class="step-body">
+              <h3>Let it check your Mac</h3>
+              <p>Lares picks the best local model your Mac can run and downloads it. You create no account.</p>
+            </div>
+          </li>
+        </ol>
+        <a class="btn" href="https://github.com/lzugaz/Lares/releases/latest" id="downloadMac">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          <span>Download for Mac</span>
+        </a>
+        <p class="start-alt fade">On Linux or Windows? <a href="https://github.com/lzugaz/Lares#readme" target="_blank" rel="noopener">Run it with Docker</a>.</p>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer" data-scene="7">
+      <div class="footer-top">
+        <svg class="mark mark-lg" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark" /></svg>
+        <p id="footer-title" class="footer-word">Lares</p>
+        <p class="footer-tag">Household spirits for the age of AI.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2 class="eyebrow">Project</h2>
+          <ul>
+            <li><a href="https://github.com/lzugaz/Lares" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/lzugaz/Lares/releases/latest">Download for Mac</a></li>
+            <li><a href="#start">Get started</a></li>
+            <li><a href="#features">What they do</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">License</h2>
+          <ul>
+            <li>Open source, Apache 2.0</li>
+            <li>Runs on your hardware</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">Credit</h2>
+          <ul>
+            <li>Built on <a href="https://github.com/elie222/rakazo" target="_blank" rel="noopener">Rakazo</a> (Apache 2.0)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-credit">
+        Built on <a href="https://github.com/elie222/rakazo" target="_blank" rel="noopener">Rakazo (Apache 2.0)</a>.
+        Lares is open source under the Apache 2.0 license.
+      </p>
+    </footer>
+
+    <!-- Mark sprite: a lararium niche with a small flame -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="mark" viewBox="0 0 32 32">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 29h24M7 29V13.5L16 4l9 9.5V29" />
+          <path d="M11 29V16.5a5 5 0 0 1 10 0V29" />
+          <path fill="var(--wine)" stroke="var(--wine)" d="M16 26c-2.2 0-3.4-1.5-3.4-3.3 0-2.2 2.2-3.4 2.7-5.6.5.8 1.2 1.2 1.7 2 .6-.7.6-1.5.6-2.2 1.3 1.4 2.4 3 2.4 5.1 0 1.9-1.4 4-4 4z" />
+        </g>
+      </symbol>
+    </svg>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

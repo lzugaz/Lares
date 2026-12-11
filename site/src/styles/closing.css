@@ -1,0 +1,228 @@
+/* Private */
+.private {
+  padding-top: clamp(7rem, 18vh, 13rem);
+  padding-bottom: clamp(7rem, 18vh, 13rem);
+  max-width: 100%;
+}
+.private > * {
+  max-width: 88rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.nos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+.nos li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  padding: clamp(1.2rem, 3vh, 2.2rem) 0;
+  border-top: 1px solid var(--line);
+}
+.nos li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.nos span {
+  font-size: clamp(3.2rem, 11vw, 11rem);
+  line-height: 0.95;
+}
+.nos small {
+  font: 400 1rem var(--sans);
+  color: var(--ink-2);
+  max-width: 24ch;
+}
+
+/* Start */
+.start {
+  padding-top: clamp(5rem, 12vh, 9rem);
+  padding-bottom: clamp(6rem, 14vh, 10rem);
+  max-width: 100%;
+}
+.start > * {
+  max-width: 64rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+  margin-bottom: 3rem;
+  display: grid;
+}
+.step {
+  display: grid;
+  grid-template-columns: clamp(3rem, 7vw, 6rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.step-n {
+  font: 300 clamp(2.5rem, 5vw, 4.5rem) / 1 var(--serif);
+  color: var(--ink-3);
+}
+.step h3 {
+  font: 400 clamp(1.5rem, 2.4vw, 2.2rem) / 1.1 var(--serif);
+  margin: 0 0 0.6rem;
+}
+.step p {
+  margin: 0 0 1.1rem;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+.step p a {
+  text-underline-offset: 3px;
+}
+.cmd {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: rgba(247, 244, 238, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  max-width: 100%;
+}
+.cmd code {
+  font: 400 clamp(0.72rem, 1.1vw, 0.85rem) var(--mono);
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  flex: 1;
+}
+.cmd code::-webkit-scrollbar {
+  display: none;
+}
+.copy {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.68rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0 1.1rem;
+  cursor: pointer;
+  min-width: 5.5rem;
+  transition: background 0.3s;
+}
+.copy:hover {
+  background: rgba(27, 26, 24, 0.07);
+}
+.copy.done {
+  background: var(--ink);
+  color: #f3f0e8;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--ink);
+  color: #f3f0e8;
+  text-decoration: none;
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.7rem;
+  border-radius: 99px;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s;
+  box-shadow: 0 18px 40px -18px rgba(27, 26, 24, 0.6);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.start > .btn {
+  display: flex;
+  width: max-content;
+}
+.btn-wine,
+.start > .btn {
+  background: var(--wine);
+}
+.start-alt {
+  margin-top: 1.4rem;
+  font: 400 0.92rem var(--sans);
+  color: var(--ink-2);
+}
+.start-alt a {
+  color: inherit;
+}
+
+/* Footer */
+.footer {
+  padding-top: clamp(5rem, 12vh, 9rem);
+  padding-bottom: 6.5rem;
+  max-width: 100%;
+}
+.footer > * {
+  max-width: 88rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-top {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(4rem, 9vh, 7rem);
+}
+.mark-lg {
+  width: 56px;
+  height: 56px;
+  stroke-width: 0.8;
+}
+.footer-word {
+  font: 300 clamp(4rem, 14vw, 13rem) / 0.95 var(--serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0.4rem 0 0;
+  padding-left: 0.12em;
+}
+.footer-tag {
+  font: 400 clamp(1.2rem, 2vw, 1.7rem) var(--serif);
+  font-style: italic;
+  color: var(--ink-2);
+  margin: 0;
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+.footer-cols ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.footer-cols .eyebrow {
+  margin-bottom: 1rem;
+}
+.footer-credit {
+  margin-top: 3rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+.footer a {
+  text-underline-offset: 3px;
+}
+
+.step-body {
+  min-width: 0;
+}

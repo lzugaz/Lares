@@ -1,0 +1,227 @@
+/* Chrome */
+.chrome-top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(1rem, 2.2vw, 1.6rem) var(--pad);
+  pointer-events: none;
+}
+.chrome-top > * {
+  pointer-events: auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+}
+.mark {
+  color: var(--ink);
+}
+.brand-word {
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+.menu-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  gap: 0.8rem;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+.menu-icon {
+  display: inline-grid;
+  gap: 5px;
+  width: 22px;
+}
+.menu-icon i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+.menu-btn[aria-expanded="true"] .menu-icon i:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+.menu-btn[aria-expanded="true"] .menu-icon i:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+.chrome-cta {
+  position: fixed;
+  left: var(--pad);
+  bottom: clamp(1.1rem, 2.4vw, 1.9rem);
+  z-index: 60;
+  font: 500 0.78rem var(--sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  display: inline-flex;
+  gap: 0.7rem;
+  align-items: center;
+  /* a plaster pill, so it never sits bare on copy or carving */
+  padding: 0.5rem 0.95rem;
+  margin-left: -0.95rem;
+  border-radius: 99px;
+  background: rgba(228, 224, 214, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+/* the hero and closing buttons already say the same thing */
+html.cta-covered .chrome-cta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.chrome-cta i {
+  font-style: normal;
+  transition: transform 0.4s var(--ease);
+}
+.chrome-cta:hover i {
+  transform: translate(3px, -3px);
+}
+.progress {
+  position: fixed;
+  right: var(--pad);
+  bottom: clamp(0.9rem, 2vw, 1.5rem);
+  z-index: 60;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+  border-radius: 50%;
+  background: rgba(228, 224, 214, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.progress svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+.progress circle {
+  fill: none;
+  stroke-width: 1;
+}
+.p-track {
+  stroke: rgba(27, 26, 24, 0.3);
+}
+.p-bar {
+  stroke: var(--ink);
+  stroke-dasharray: 119.4;
+  stroke-dashoffset: 119.4;
+}
+.p-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  transform: rotate(90deg);
+  transform-origin: 22px 22px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.progress:hover .p-arrow,
+.progress:focus-visible .p-arrow {
+  opacity: 1;
+}
+
+/* Menu */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(231, 227, 218, 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem var(--pad) 5rem;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+}
+.menu.is-open {
+  visibility: visible;
+}
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  text-decoration: none;
+  font: 300 clamp(2.6rem, 7.5vw, 6.5rem) / 1.08 var(--serif);
+  letter-spacing: -0.02em;
+  padding: 0.05em 0;
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--ease);
+}
+.menu-list small {
+  font: 500 0.7rem var(--sans);
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+  width: 2.2rem;
+}
+.menu-list:hover a:not(:hover) {
+  opacity: 0.35;
+}
+.menu-list a:hover {
+  transform: translateX(0.5rem);
+}
+.menu-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  justify-content: space-between;
+  font: 500 0.75rem var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.menu-foot a,
+.menu-foot span {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* soft veils so the fixed chrome stays legible over content */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none;
+  height: 5.5rem;
+}
+body::before {
+  top: 0;
+  background: linear-gradient(
+    rgba(226, 222, 212, 0.92),
+    rgba(226, 222, 212, 0.8) 50%,
+    rgba(226, 222, 212, 0)
+  );
+}
+body::after {
+  bottom: 0;
+  background: linear-gradient(rgba(226, 222, 212, 0), rgba(226, 222, 212, 0.85));
+}

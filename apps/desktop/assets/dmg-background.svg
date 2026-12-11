@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400">
+  <!-- Source of background.png and background@2x.png. Icons sit at (170,150) and (490,150). -->
+  <rect width="660" height="400" fill="#f3f0e8"/>
+  <text x="330" y="54" text-anchor="middle" font-family="'Cormorant Garamond', 'Iowan Old Style', Georgia, serif" font-size="30" font-weight="500" fill="#1b1a18">Install Lares</text>
+  <rect x="108" y="88" width="124" height="124" rx="26" fill="#1b1a18" fill-opacity="0.05"/>
+  <rect x="428" y="88" width="124" height="124" rx="26" fill="#1b1a18" fill-opacity="0.05"/>
+  <path d="M262 150 H398 M382 134 L398 150 L382 166" fill="none" stroke="#a8233d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="252" x2="600" y2="252" stroke="#1b1a18" stroke-opacity="0.14"/>
+  <g font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1b1a18">
+    <text x="60" y="280"><tspan fill="#a8233d" font-weight="600">1.</tspan> Drag Lares to Applications.</text>
+    <text x="60" y="303"><tspan fill="#a8233d" font-weight="600">2.</tspan> Open Lares.</text>
+    <text x="60" y="326"><tspan fill="#a8233d" font-weight="600">3.</tspan> If your Mac says it can't be opened: open System Settings › Privacy &amp; Security,</text>
+    <text x="75" y="345">scroll down and click <tspan font-weight="600">Open Anyway</tspan>. You only do this once.</text>
+  </g>
+</svg>

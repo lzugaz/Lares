@@ -1,0 +1,252 @@
+/* Wine glass in the hero, and the stains it leaves behind */
+.hero {
+  position: relative;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+body {
+  position: relative;
+}
+
+.hero-glass {
+  --gw: clamp(86px, 7.6vw, 112px);
+  --u: calc(var(--gw) / 100);
+  position: absolute;
+  z-index: 0;
+  left: 51vw;
+  bottom: 24vh;
+  width: var(--gw);
+  height: calc(var(--gw) * 2);
+  pointer-events: none;
+}
+.js .hero-glass {
+  opacity: 0;
+}
+.js:not(.is-loading) .hero-glass {
+  opacity: 1;
+  transition: opacity 1.4s ease 1.3s;
+}
+.hero-glass svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hg-shelf,
+.hg-glass {
+  filter: drop-shadow(1.5px 2.5px 1.6px rgba(70, 58, 42, 0.38))
+    drop-shadow(-0.8px -0.8px 0.6px rgba(255, 255, 255, 0.8));
+}
+.hg-ledge {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 0.8;
+}
+.hg-glass {
+  position: absolute;
+  inset: 0;
+  transform-origin: 86% 99%;
+}
+.hg-glass {
+  will-change: transform;
+}
+
+.hg-pool,
+.hg-drip-edge,
+.hg-drip-core {
+  fill: var(--wine);
+  stroke: none;
+}
+.hg-pool {
+  stroke: #5e1020;
+  stroke-opacity: 0.5;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.hg-drip-edge,
+.hg-drip-core {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* a round cap leaves a dot even on a fully hidden dash */
+  opacity: 0;
+}
+.hero-glass.has-thread .hg-drip-edge,
+.hero-glass.has-thread .hg-drip-core,
+.hero-glass.is-fallen .hg-drip-edge,
+.hero-glass.is-fallen .hg-drip-core {
+  opacity: 1;
+}
+.hg-drip-edge {
+  stroke: #5e1020;
+  stroke-opacity: 0.6;
+  stroke-width: 4.6;
+}
+.hg-drip-core {
+  stroke: var(--wine);
+  stroke-width: 3.2;
+}
+.hg-bead {
+  fill: var(--wine);
+  stroke: #5e1020;
+  stroke-opacity: 0.5;
+  stroke-width: 0.7;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: scale(0);
+}
+.hg-goo {
+  display: none;
+}
+.is-playing .hg-goo {
+  display: inline;
+}
+
+/* Final state, used by the finished simulation and by reduced motion */
+.hero-glass.is-fallen .hg-glass {
+  transform: translateX(calc(var(--u) * 7)) rotate(90deg);
+}
+.hero-glass.is-fallen .hg-pool {
+  opacity: 1;
+}
+.hg-sheen,
+.hg-glint {
+  opacity: 0;
+  pointer-events: none;
+}
+.hg-sheen {
+  fill: none;
+  stroke: #f3b9c4;
+  stroke-opacity: 0.55;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+}
+.hg-glint {
+  fill: #fbe3e7;
+}
+.hero-glass.is-fallen .hg-sheen {
+  opacity: 1;
+}
+.hero-glass.is-fallen .hg-glint {
+  opacity: 0.6;
+}
+.hero-glass.is-fallen .hg-drip-edge,
+.hero-glass.is-fallen .hg-drip-core {
+  stroke-dashoffset: 0;
+}
+.hero-glass.is-fallen .hg-bead {
+  transform: none;
+  transition: transform 0.5s ease-out;
+}
+
+/* Recorded liquid: a canvas over the shelf, behind the glass, covering x 196..436, y 100..300 */
+.hg-liquid {
+  position: absolute;
+  left: 196%;
+  top: 50%;
+  width: 240%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}
+.has-liquid .hg-spill {
+  visibility: hidden;
+}
+
+@media (max-width: 860px) {
+  .hero-glass {
+    --gw: 70px;
+    left: 11vw;
+    bottom: auto;
+    top: 7.4rem;
+  }
+}
+
+/* Stains */
+.stains {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+@property --sp {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.stain {
+  position: absolute;
+  opacity: 0;
+  transform: rotate(var(--rot));
+  pointer-events: none;
+}
+.stain.on {
+  opacity: var(--o);
+}
+.st-body,
+.st-drops {
+  position: absolute;
+  inset: 0;
+}
+.stain svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The body soaks outward from its centre; the soft front hides the circular mask. */
+.st-body {
+  --sp: 0;
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    #000 calc(var(--sp) * 104% - 14%),
+    transparent calc(var(--sp) * 104%)
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    #000 calc(var(--sp) * 104% - 14%),
+    transparent calc(var(--sp) * 104%)
+  );
+}
+.stain.on .st-body {
+  --sp: 1;
+  transition: --sp calc(var(--dn, 1.1) * 1s) cubic-bezier(0.2, 0.65, 0.25, 1)
+    calc(var(--d, 0) * 1s + 0.3s);
+}
+.st-ring {
+  opacity: 0;
+}
+.stain.on .st-ring {
+  opacity: 1;
+  transition: opacity 0.7s ease-out calc(var(--d, 0) * 1s + 0.3s + var(--dn, 1.1) * 0.55s);
+}
+/* Satellite droplets land first, tiny and quick */
+.stain .drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.5);
+  opacity: 0;
+}
+.stain.on .drop {
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 0.2s ease-out calc(var(--d, 0) * 1s + var(--k, 0) * 0.05s),
+    opacity 0.12s ease-out calc(var(--d, 0) * 1s + var(--k, 0) * 0.05s);
+}
+.stain.still .st-body {
+  --sp: 1;
+}
+.stain.still .st-ring {
+  opacity: 1;
+}
+.stain.still,
+.stain.still *,
+.stain.still .drop {
+  transition: none;
+}

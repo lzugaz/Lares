@@ -1,0 +1,73 @@
+@media (max-width: 860px) {
+  .name-grid,
+  .machine-grid,
+  .panel,
+  .panel-flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .name-left,
+  .name-right {
+    grid-column: 1;
+  }
+  .panel-flip .frame,
+  .panel-flip .panel-copy {
+    order: 0;
+  }
+  .panel {
+    gap: 1.8rem;
+    margin-bottom: 5rem;
+  }
+  .hero-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .scroll-hint {
+    margin-right: 0;
+  }
+  .footer-cols {
+    grid-template-columns: 1fr;
+  }
+  .frame {
+    aspect-ratio: 5 / 4.6;
+  }
+  .step {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+  }
+  .brand-word {
+    font-size: 0.7rem;
+  }
+  .chrome-cta {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 520px) {
+  .pc-body {
+    grid-template-columns: 1fr;
+  }
+  .pc-files {
+    display: none;
+  }
+  .app-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .app:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint i,
+  .typing i,
+  .mock-input em {
+    animation: none;
+  }
+  .loader {
+    transition: none;
+  }
+}
+
+html.menu-open .chrome-cta,
+html.menu-open .progress {
+  opacity: 0;
+  pointer-events: none;
+}
