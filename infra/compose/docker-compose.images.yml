@@ -849,6 +849,26 @@ services:
       api:
         condition: service_healthy
 
+  # Opt-in (COMPOSE_PROFILES=decision, with LARES_DECISION_URL=http://laya:8000 in .env): a small
+  # local model that answers yes/no-style questions in one fast pass (docs/decision-engine.md).
+  # The image is published with each release; its weights download on the first request.
+  laya:
+    image: ${LARES_LAYA_IMAGE:-ghcr.io/lzugaz/lares/laya}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
+    profiles: [decision]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: 4g
+    volumes:
+      - laya-cache:/home/laya/.cache/huggingface
+    networks:
+      - app
+    ports:
+      - "127.0.0.1:${LARES_DECISION_PORT:-${RAKAZO_DECISION_PORT:-8123}}:8000"
+
   # Opt-in (COMPOSE_PROFILES=tailscale): a tailnet node that serves the web app over HTTPS to
   # tailnet devices only, at https://<TAILSCALE_HOSTNAME>.<tailnet>.ts.net (docs/self-host-clients.md).
   tailscale:
@@ -922,6 +942,7 @@ volumes:
   ingress:
   tailscale-ingress-state:
   tailscale-state:
+  laya-cache:
   pgdata:
   appdata:
   webassets:

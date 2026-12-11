@@ -27,6 +27,10 @@ const publishWorkflowFile = path.resolve(repoRoot, ".github/workflows/publish-se
 const compose = parse(withoutLegacyNames(readFileSync(composeFile, "utf8")), { merge: true }) as {
   services: Record<string, ComposeService>;
 };
+const macReleaseWorkflow = readFileSync(
+  path.resolve(repoRoot, ".github/workflows/release-lares-mac.yml"),
+  "utf8",
+);
 const publishWorkflow = parse(readFileSync(publishWorkflowFile, "utf8")) as {
   jobs?: {
     publish?: {
@@ -61,6 +65,7 @@ describe("the images compose file", () => {
       "computer",
       "data-init",
       "kokoro",
+      "laya",
       "migrate",
       "postgres",
       "supervisor",
@@ -132,6 +137,8 @@ describe("the images compose file", () => {
         .map((entry) => entry.name)
         .filter((name): name is string => typeof name === "string" && name.length > 0),
     );
+    // The decision engine image is published beside the Mac app, from the same release tag.
+    if (macReleaseWorkflow.includes("infra/laya/Dockerfile")) published.add("laya");
     const referenced = new Set<string>();
     for (const service of Object.values(compose.services)) {
       for (const name of firstPartyImageNames(service.image)) {

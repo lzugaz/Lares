@@ -9,7 +9,15 @@ const source = readFileSync(
 );
 const workflow = parse(source) as {
   on: { push: { tags: string[] }; workflow_dispatch: unknown };
-  jobs: Record<string, { if?: string; "runs-on": string; steps: { run?: string }[] }>;
+  jobs: Record<
+    string,
+    {
+      if?: string;
+      "runs-on": string;
+      permissions?: Record<string, string>;
+      steps: { run?: string; uses?: string }[];
+    }
+  >;
 };
 
 describe("Lares Mac release workflow", () => {
@@ -30,5 +38,19 @@ describe("Lares Mac release workflow", () => {
     expect(source).toContain("lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz");
     expect(source).toContain("release-files/*");
     expect(source).toContain("--universal");
+  });
+
+  it("publishes the decision engine image for both architectures with the workflow token, from a tag only", () => {
+    const image = workflow.jobs["laya-image"];
+    expect(image?.permissions).toEqual({ contents: "read", packages: "write" });
+    expect(source).toContain("infra/laya/Dockerfile");
+    expect(source).toContain("platforms: linux/${{ matrix.arch }}");
+    expect(source).toContain("push: ${{ github.ref_type == 'tag' }}");
+    expect(source).toContain("password: ${{ secrets.GITHUB_TOKEN }}");
+    expect(workflow.jobs["laya-manifest"]?.if).toBe("github.ref_type == 'tag'");
+    expect(source).toContain('"$image:$RELEASE_TAG-arm64" "$image:$RELEASE_TAG-amd64"');
+    for (const job of ["laya-image", "laya-manifest"])
+      for (const step of workflow.jobs[job]?.steps ?? [])
+        if (step.uses) expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
   });
 });

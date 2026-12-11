@@ -9,6 +9,7 @@ import path from "node:path";
 import { PassThrough } from "node:stream";
 import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LAYA_CONTAINER } from "./decision-engine.js";
 import type { RunDocker } from "./docker-cli.js";
 import { STACK_ENV_TEMPLATE, STACK_WEB_URL_FILE } from "./local-stack.js";
 import { DownloadError } from "./mac-runtime.js";
@@ -85,7 +86,13 @@ afterEach(async () => {
 const CLI = "/usr/local/bin/container";
 /** The voice server starts in the background after the stack is ready. */
 const isSpeechRun = (args: string[]) =>
-  args.includes(KOKORO_IMAGE) || args.includes(KOKORO_CONTAINER);
+  args.includes(KOKORO_IMAGE) || args.includes(KOKORO_CONTAINER) || isDecisionRun(args);
+const isDecisionRun = (args: string[]) =>
+  args.includes(LAYA_CONTAINER) || args.some((arg) => arg.includes("/lares/laya:"));
+const GIB = 1024 ** 3;
+/** Everything answers except the standard decision engine port. */
+const nothingOnDecisionPort = async (input: Parameters<typeof fetch>[0]) =>
+  String(input).includes(":8123") ? Promise.reject(new Error("refused")) : new Response("{}");
 
 /** What the computer runtime holds between launches: the database VM and its image. */
 function fakeRuntime() {
@@ -179,6 +186,9 @@ function harness(
       runtime.speech = Number(publish.split(":")[1]);
       return ok();
     }
+    if (command === `inspect ${LAYA_CONTAINER}`)
+      return { code: 1, stdout: "", stderr: `Error: container not found: ${LAYA_CONTAINER}` };
+    if (isDecisionRun(args) && args[0] !== "image") return ok();
     if (command === `image inspect ${KOKORO_IMAGE}`) return { code: 1, stdout: "", stderr: "no" };
     if (command === `image inspect ${POSTGRES_IMAGE}`)
       return runtime.image ? ok() : { code: 1, stdout: "", stderr: "not found" };
@@ -211,6 +221,7 @@ function harness(
     databaseAnswers: async () => undefined,
     portFree: async () => true,
     allocatePort: async () => nextPort++,
+    totalMemory: () => 8 * GIB,
     installers: {
       server: async () => ({
         dir: "/runtime/server-1.0.0/lares-server",
@@ -441,6 +452,64 @@ describe("NativeStackController", () => {
     expect(create?.args).toContain("127.0.0.1:40002:8880");
     expect(create?.args.at(-1)).toBe(KOKORO_IMAGE);
     await controller.stop();
+  });
+
+  it("runs the decision engine in its own VM on a Mac with memory to spare", async () => {
+    const { deps, runs, byName } = harness({
+      totalMemory: () => 16 * GIB,
+      fetch: nothingOnDecisionPort,
+    });
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() => expect(byName(LAYA_CONTAINER)).toHaveLength(1));
+    expect(byName("apps/api/dist/index.js")[0]?.env.LARES_DECISION_URL).toBe(
+      "http://127.0.0.1:40003",
+    );
+    const create = runs.find((call) => call.args[0] === "create" && isDecisionRun(call.args));
+    expect(create?.args).toContain("127.0.0.1:40003:8000");
+    expect(create?.args[create.args.indexOf("--memory") + 1]).toBe("3g");
+    expect(create?.args.at(-1)).toBe("ghcr.io/lzugaz/lares/laya:v1.0.0");
+    await controller.stop();
+  });
+
+  it("starts without the decision engine when its image cannot be pulled", async () => {
+    const harnessed = harness({ totalMemory: () => 16 * GIB, fetch: nothingOnDecisionPort });
+    const run = harnessed.deps.run;
+    const pulls: string[][] = [];
+    harnessed.deps.run = async (binary, args, options) => {
+      if (!(args[0] === "image" && isDecisionRun(args))) return run(binary, args, options);
+      if (args[1] === "pull") pulls.push(args);
+      return { code: 1, stdout: "", stderr: "denied" };
+    };
+    const lines: string[] = [];
+    harnessed.deps.onState = (state) => lines.push(...state.output);
+    const controller = new NativeStackController(harnessed.deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() => expect(pulls).toHaveLength(1));
+    await controller.stop();
+    expect(harnessed.byName(LAYA_CONTAINER)).toHaveLength(0);
+    expect(
+      harnessed.runs.some((call) => call.args[0] === "create" && isDecisionRun(call.args)),
+    ).toBe(false);
+    expect(lines.join("\n")).not.toMatch(/laya/i);
+  });
+
+  it("leaves the decision engine out below 16 GB, and when `.env` or something running names one", async () => {
+    const small = harness({ fetch: nothingOnDecisionPort });
+    const first = new NativeStackController(small.deps);
+    await first.start();
+    expect(small.runs.some((call) => isDecisionRun(call.args))).toBe(false);
+    expect(small.byName("apps/api/dist/index.js")[0]?.env.LARES_DECISION_URL).toBeUndefined();
+    await first.stop();
+
+    const answering = harness({ totalMemory: () => 32 * GIB });
+    const second = new NativeStackController(answering.deps);
+    await second.start();
+    expect(answering.runs.some((call) => isDecisionRun(call.args))).toBe(false);
+    expect(answering.byName("apps/api/dist/index.js")[0]?.env.LARES_DECISION_URL).toBe(
+      "http://127.0.0.1:8123",
+    );
+    await second.stop();
   });
 
   it("leaves voice to the server in `.env` when it names one", async () => {

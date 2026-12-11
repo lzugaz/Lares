@@ -13,9 +13,9 @@ Callers act only on `route: "auto"` and fall back to what they did before on any
 
 ## Turning it on
 
-- **Docker Compose** (source checkout): set `COMPOSE_PROFILES=decision` and `LARES_DECISION_URL=http://laya:8000` in `.env`. The `laya` service is built from `infra/laya/Dockerfile`, publishes `127.0.0.1:8123` only, and keeps weights in the `laya-cache` volume.
+- **Docker Compose** (source checkout; the desktop app's Docker stack and the images file pull the published `laya` image instead of building it): set `COMPOSE_PROFILES=decision` and `LARES_DECISION_URL=http://laya:8000` in `.env`. The `laya` service is built from `infra/laya/Dockerfile`, publishes `127.0.0.1:8123` only, and keeps weights in the `laya-cache` volume.
 - **Anywhere else**: run `laya-serve` yourself (`LAYA_HOST=127.0.0.1 LAYA_PORT=8123 LAYA_VEGA_DEFAULT=1`) and set `LARES_DECISION_URL`. Set `LARES_DECISION_API_KEY` if you start it with `LAYA_API_KEY`. A loopback address is mapped to the host from inside containers like the local model address.
-- **This computer on a Mac**: if something answers `http://127.0.0.1:8123/health` when the stack starts and `.env` names no `LARES_DECISION_URL`, the app points the server at it. The app does not install or start Laya itself yet: it would need a managed Python environment with PyTorch (about 1 GB) or a published container image for Apple's container runtime, neither of which can be pinned and verified like the Ollama download. Until then, run it with the Compose profile or `laya-serve`.
+- **This computer on a Mac**: with 16 GB of memory or more and no `LARES_DECISION_URL` in `.env`, the app runs Laya in its own VM of the container runtime (3 GB) after the stack is ready, from `ghcr.io/lzugaz/lares/laya:<app version>`, which each release publishes. The image is fetched the first time and the VM listens on a loopback port the app picks. If the image cannot be fetched or the Mac has less memory, the app skips it without a message. Something already answering `http://127.0.0.1:8123/health` is used instead of starting one.
 
 Model settings shows "Decision engine: Laya, on this computer" while the health check answers.
 

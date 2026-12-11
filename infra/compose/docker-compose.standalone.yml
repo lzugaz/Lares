@@ -1230,6 +1230,23 @@ services:
     depends_on:
       api:
         condition: service_healthy
+  laya:
+    image: ${LARES_LAYA_IMAGE:-ghcr.io/lzugaz/lares/laya}:${LARES_IMAGE_TAG:-${RAKAZO_IMAGE_TAG:-latest}}
+    profiles:
+      - decision
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: 4g
+    volumes:
+      - laya-cache:/home/laya/.cache/huggingface
+    networks:
+      - app
+    ports:
+      - 127.0.0.1:${LARES_DECISION_PORT:-${RAKAZO_DECISION_PORT:-8123}}:8000
   tailscale:
     image: ${TAILSCALE_IMAGE:-tailscale/tailscale:v1.94.2@sha256:95e528798bebe75f39b10e74e7051cf51188ee615934f232ba7ad06a3390ffa1}
     profiles:
@@ -1328,6 +1345,7 @@ volumes:
   ingress:
   tailscale-ingress-state:
   tailscale-state:
+  laya-cache:
   pgdata:
   appdata:
   webassets:

@@ -2,7 +2,7 @@
 // as VMs through the `local-vm` sandbox provider, driving the same setup state as Docker.
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { connect } from "node:net";
-import { homedir } from "node:os";
+import { homedir, totalmem } from "node:os";
 import path from "node:path";
 import type {
   DesktopLocalStackPhase,
@@ -12,7 +12,7 @@ import type {
 import { bestEffort } from "@lares/logging";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
-import { detectedDecisionEnv } from "./decision-engine.js";
+import { detectedDecisionEnv, layaVm, managesDecisionEngine } from "./decision-engine.js";
 import type { RunDocker } from "./docker-cli.js";
 import type { StackAliasDeps } from "./local-stack.js";
 import {
@@ -50,9 +50,11 @@ import {
   resolveContainerRuntime,
 } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
-import { KOKORO_CONTAINER, KOKORO_CONTAINER_PORT, prepareSpeechVm } from "./native-speech.js";
+import { KOKORO_VM } from "./native-speech.js";
 import type { ServiceSpec, SpawnProcess } from "./native-stack-processes.js";
 import { defaultSleep, Service, spawnProcess } from "./native-stack-processes.js";
+import type { HelperVm } from "./native-vm.js";
+import { inspectPublished, prepareVm } from "./native-vm.js";
 import type { ModelEngine } from "./ollama-engine.js";
 import { engineProgress, managedEngineEnv, OLLAMA_DIRECTORY } from "./ollama-engine.js";
 import { nativePhoneAccessMatches, resolveNativePhoneAccessEnv } from "./phone-access.js";
@@ -86,6 +88,7 @@ const STOP_GRACE_MS = 10_000;
 interface NativePorts {
   postgres?: number;
   kokoro?: number;
+  laya?: number;
   api?: number;
   /** Which runtime holds the database's volume: our own copy, or one the person runs. */
   database?: "ours" | "theirs";
@@ -130,6 +133,8 @@ export interface NativeStackDeps extends StackAliasDeps {
   portFree?: (port: number) => Promise<boolean>;
   allocatePort?: () => Promise<number>;
   detectLanIp?: () => string | null;
+  /** Bytes of memory this Mac has; decides whether it also runs the decision engine. */
+  totalMemory?: () => number;
   healthTimeoutMs?: number;
   installers?: Partial<{
     server: (
@@ -179,7 +184,7 @@ const servicesFailed = () => t("Lares services did not start. Check the output b
 export class NativeStackController extends StackLifecycle {
   private background: AbortController | null = null;
   /** The voice server's image fetch and start, which run after the stack is ready. */
-  private speech: AbortController | null = null;
+  private helpers: AbortController[] = [];
   private services: Service[] = [];
   private reclaimed = false;
   private quitStop: Promise<void> | "done" | null = null;
@@ -474,6 +479,11 @@ export class NativeStackController extends StackLifecycle {
     const managesSpeech = !stackEnv.get("LARES_LOCAL_SPEECH_URL");
     if (managesSpeech)
       ports.kokoro = await choosePort(ports.kokoro, portFree, allocate, [databasePort, ports.api]);
+    const detectedDecision = await detectedDecisionEnv(this.deps.fetch, stackEnv);
+    const memory = (this.deps.totalMemory ?? totalmem)();
+    const managesDecision = managesDecisionEngine(stackEnv, detectedDecision, memory);
+    const taken = [databasePort, ports.api, ports.kokoro ?? 0];
+    if (managesDecision) ports.laya = await choosePort(ports.laya, portFree, allocate, taken);
     await writePrivateFile(this.dir(NATIVE_PORTS_FILE), JSON.stringify(ports));
     const webPort = Number(new URL(this.currentWebUrl).port);
     const chosenWeb = await choosePort(webPort, portFree, allocate, [databasePort, ports.api]);
@@ -490,7 +500,8 @@ export class NativeStackController extends StackLifecycle {
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { LARES_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
-      ...(await detectedDecisionEnv(this.deps.fetch, stackEnv)),
+      ...detectedDecision,
+      ...(managesDecision ? { LARES_DECISION_URL: `http://127.0.0.1:${ports.laya}` } : {}),
     });
     const entry = (name: keyof ServerManifest["entrypoints"]) =>
       path.join(server.dir, server.manifest.entrypoints[name]);
@@ -568,7 +579,9 @@ export class NativeStackController extends StackLifecycle {
         this.startPrefetch();
         this.pullComputerImage(runtime.cli, computerImage);
         if (managesSpeech && ports.kokoro !== undefined)
-          this.startSpeech(runtime.cli, ports.kokoro);
+          this.startVm(KOKORO_VM, runtime.cli, ports.kokoro);
+        if (managesDecision && ports.laya !== undefined)
+          this.startVm(layaVm(this.deps.imageTag), runtime.cli, ports.laya);
         return;
       }
       if (Date.now() >= deadline) break;
@@ -668,66 +681,49 @@ export class NativeStackController extends StackLifecycle {
     return this.inspectPublished(cli, DATABASE_CONTAINER, 5432, signal);
   }
 
-  private async inspectPublished(
+  private inspectPublished(
     cli: string,
     container: string,
     containerPort: number,
     signal: AbortSignal,
-  ): Promise<{ running: boolean; port: number | undefined } | null> {
-    const result = await this.deps.run(cli, ["inspect", container], {
+  ) {
+    return inspectPublished(this.deps.run, cli, container, containerPort, {
       cwd: this.deps.stackDir,
       env: this.baseEnv(),
       timeoutMs: CLI_TIMEOUT_MS,
       signal,
     });
-    if (result.code !== 0) {
-      if (/not found/i.test(result.stderr)) return null;
-      throw new Error(`container inspect exited with code ${result.code}: ${result.stderr.trim()}`);
-    }
-    const [record] = JSON.parse(result.stdout || "[]") as {
-      configuration?: { publishedPorts?: { containerPort?: number; hostPort?: number }[] };
-      status?: { state?: string };
-    }[];
-    if (!record) return null;
-    return {
-      running: record.status?.state === "running",
-      port: record.configuration?.publishedPorts?.find(
-        (entry) => entry.containerPort === containerPort,
-      )?.hostPort,
-    };
   }
 
-  /** Starts the voice server once the stack is ready, so a first launch never waits on its image. */
-  private startSpeech(cli: string, port: number) {
+  /** Starts a helper VM once the stack is ready, so a first launch never waits on its image. */
+  private startVm(vm: HelperVm, cli: string, port: number) {
     const controller = new AbortController();
-    this.speech = controller;
+    this.helpers.push(controller);
     const { signal } = controller;
     const options = { cwd: this.deps.stackDir, env: this.baseEnv(), signal };
     const output = (line: string) => this.push({ type: "output", line });
-    prepareSpeechVm({
+    prepareVm(vm, {
       port,
       signal,
       output,
       probe: (args, timeoutMs, onLine) =>
         this.deps.run(cli, args, { ...options, timeoutMs, onLine }),
-      inspect: () => this.inspectPublished(cli, KOKORO_CONTAINER, KOKORO_CONTAINER_PORT, signal),
+      inspect: () => this.inspectPublished(cli, vm.container, vm.containerPort, signal),
       command: (args) => this.runtimeCommand(cli, args, signal),
     })
       .then(() =>
         this.service({
-          name: "kokoro",
+          name: vm.name,
           command: cli,
-          args: ["start", "--attach", KOKORO_CONTAINER],
+          args: ["start", "--attach", vm.container],
           cwd: this.deps.stackDir,
           env: this.baseEnv(),
           stopSignal: "SIGINT",
         }).start(),
       )
       .catch((error: unknown) => {
-        if (!signal.aborted)
-          output(
-            `The Kokoro voice could not be started: ${error instanceof Error ? error.message : String(error)}`,
-          );
+        if (!signal.aborted && vm.failure !== null)
+          output(`${vm.failure}: ${error instanceof Error ? error.message : String(error)}`);
       });
   }
 
@@ -847,8 +843,8 @@ export class NativeStackController extends StackLifecycle {
   private async stopServices() {
     this.background?.abort();
     this.background = null;
-    this.speech?.abort();
-    this.speech = null;
+    for (const helper of this.helpers) helper.abort();
+    this.helpers = [];
     const services = this.services;
     this.services = [];
     const database = services.filter((service) => service.spec.name === "postgres");
@@ -909,7 +905,7 @@ export class NativeStackController extends StackLifecycle {
   }
 
   private async rotateLogs() {
-    for (const name of ["postgres", "kokoro", "api", "worker", "web"]) {
+    for (const name of ["postgres", "kokoro", "laya", "api", "worker", "web"]) {
       await rename(this.dir("logs", `${name}.log`), this.dir("logs", `${name}.previous.log`)).catch(
         () => undefined,
       );

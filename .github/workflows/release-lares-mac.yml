@@ -6,6 +6,8 @@ name: release-lares-mac
 #
 # The app is ad-hoc signed and not notarized: it needs no Apple Developer account and no secrets.
 # The first time it opens, macOS asks the person to click Open Anyway (the disk image says how).
+# The decision engine image (infra/laya) is published to this repository's GitHub Packages under the
+# same version, for the app to pull on a Mac with enough memory and for the Windows Compose stack.
 # The native server bundle is published beside the app, at the address the app names for its own
 # version: https://github.com/<repo>/releases/download/v<version>/lares-server-darwin-arm64-<version>.tar.xz
 on:
@@ -165,3 +167,75 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "Lares $RELEASE_TAG" --notes-file release-notes.md --generate-notes
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+
+  laya-image:
+    name: Build the decision engine image (${{ matrix.arch }})
+    needs: build
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # The app pulls arm64 on a Mac; amd64 is for the Windows Compose stack. Each builds natively.
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+          - arch: amd64
+            runner: ubuntu-latest
+    steps:
+      - id: repo
+        # Image names must be lowercase; a repository's owner or name may not be.
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/laya" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Log in to GHCR
+        if: github.ref_type == 'tag'
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push the image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: infra/laya
+          file: infra/laya/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          push: ${{ github.ref_type == 'tag' }}
+          tags: ${{ steps.repo.outputs.image }}:${{ needs.build.outputs.tag }}-${{ matrix.arch }}
+          provenance: false
+          sbom: false
+
+  laya-manifest:
+    name: Publish the decision engine image
+    if: github.ref_type == 'tag'
+    needs: [build, laya-image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Log in to GHCR
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Join the two architectures under the version and latest
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/laya"
+          for name in "$RELEASE_TAG" latest; do
+            docker buildx imagetools create --tag "$image:$name" \
+              "$image:$RELEASE_TAG-arm64" "$image:$RELEASE_TAG-amd64"
+          done
