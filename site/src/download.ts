@@ -26,10 +26,15 @@ export async function linkDownloads() {
     const release = (await res.json()) as Release;
     const assets = release.assets ?? [];
     // The installer package puts Lares in Applications by itself; older releases only have the disk image.
-    const mac = assets.find((asset) => asset.name.endsWith(".pkg")) ?? assets.find((asset) => asset.name.endsWith(".dmg"));
+    const mac =
+      assets.find((asset) => asset.name.endsWith(".pkg")) ??
+      assets.find((asset) => asset.name.endsWith(".dmg"));
     // The Windows asset is named Lares-Setup-<version>.exe, so find it by pattern instead of building the URL.
     const win = assets.find((asset) => /^Lares-Setup-.+\.exe$/.test(asset.name));
-    for (const [kind, file] of [["mac", mac], ["win", win]] as const) {
+    for (const [kind, file] of [
+      ["mac", mac],
+      ["win", win],
+    ] as const) {
       if (!file) continue;
       for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[data-dl="${kind}"]`)) {
         link.href = file.browser_download_url;
