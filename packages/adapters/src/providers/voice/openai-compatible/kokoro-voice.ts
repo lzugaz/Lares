@@ -12,7 +12,7 @@ import type { VoiceProviderDefinition } from "../../../voice/voice-provider-desc
 import {
   OpenAiCompatibleVoiceProvider,
   serializeOpenAiCompatibleVoiceSecret,
-} from "../openai-compatible/openai-compatible-voice.js";
+} from "./openai-compatible-voice.js";
 
 export const KOKORO_VOICE_PROVIDER_ID = "kokoro";
 /** The voice a Kokoro server speaks with until someone picks another. */

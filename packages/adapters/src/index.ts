@@ -260,7 +260,7 @@ export * from "./providers/secret-store/infisical/infisical-secret-store.js";
 export * from "./providers/voice/cartesia/cartesia-voice.js";
 export * from "./providers/voice/elevenlabs/elevenlabs-voice.js";
 export * from "./providers/voice/fish-audio/fish-audio-voice.js";
-export * from "./providers/voice/kokoro/kokoro-voice.js";
+export * from "./providers/voice/openai-compatible/kokoro-voice.js";
 export * from "./providers/voice/macos/macos-voice.js";
 export * from "./providers/voice/openai/openai-voice.js";
 export * from "./providers/voice/openai-compatible/openai-compatible-voice.js";

@@ -139,7 +139,7 @@ x-app-environment: &app-environment # Runtime
   MODEL_STREAM_IDLE_TIMEOUT_MS:
   RAKAZO_LOCAL_MODELS:
   RAKAZO_LOCAL_MODELS_URL:
-  RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
+  RAKAZO_LOCAL_SPEECH_URL:
   RAKAZO_LOCAL_MODELS_API_KEY:
   RAKAZO_LOOPBACK_HOST:
   RAKAZO_LOCAL_VISION_MODELS:
@@ -585,6 +585,7 @@ services:
       replicas: ${RAKAZO_API_REPLICAS:-1}
     environment:
       <<: *app-environment
+      RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
       # Sign-in, sessions, billing and inbound webhooks: API only.
       # Where the ingress forwards to: the inbound listener, never the app port.
       INGRESS_UPSTREAM_URL: http://api:${INGRESS_PORT:-3101}
