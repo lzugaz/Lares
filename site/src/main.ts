@@ -2,7 +2,7 @@ import "./style.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { linkMacDownload } from "./download";
+import { linkDownloads } from "./download";
 import { initCssLamp } from "./lamp";
 import type { Relief } from "./relief";
 import { initSpill } from "./spill";
@@ -245,7 +245,7 @@ $("#progress").addEventListener("click", () => goTo("#top"));
     }
     html.classList.toggle("cta-covered", covers.size > 0);
   });
-  for (const el of $$(".hero-download, .start > .btn, .footer")) io.observe(el);
+  for (const el of $$(".hero-download, .start-dl, .footer")) io.observe(el);
 }
 
 /* ---------- copy buttons ---------- */
@@ -538,4 +538,4 @@ addEventListener("load", () => {
 void termStarted;
 boot();
 
-void linkMacDownload();
+void linkDownloads();

@@ -141,16 +141,25 @@
 .btn:hover {
   transform: translateY(-3px);
 }
-.start > .btn {
+.dl-row {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.start-dl {
   width: max-content;
+  max-width: 100%;
+}
+html[data-os="windows"] .dl-mac {
+  order: 2;
 }
 .btn-wine,
-.start > .btn {
+.start-dl .btn {
   background: var(--wine);
 }
 .start-alt {
   margin-top: 1.4rem;
+  max-width: 44rem;
   font: 400 0.92rem var(--sans);
   color: var(--ink-2);
 }
