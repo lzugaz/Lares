@@ -202,10 +202,12 @@ export * from "./notifications/realtime.js";
 export {
   alertOwnerNeeded,
   connectOwnerContact,
+  connectOwnerPush,
   contactOwner,
   disconnectOwnerContact,
   ownerContactEnabled,
   ownerContactStatus,
+  sendOwnerContactCode,
   setOwnerContactNotify,
   verifyOwnerContact,
 } from "./owner-contact/owner-contact.js";

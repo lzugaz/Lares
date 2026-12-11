@@ -1179,6 +1179,7 @@ msgid "Access key secret"
 msgstr "Access key secret"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "Access token (không bắt buộc)"
 
@@ -3615,6 +3616,10 @@ msgstr "Mã"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "Mã từ {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "Mã từ thông báo thử"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7544,6 +7549,10 @@ msgstr "Tập trung vào tin nhắn"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "Dành cho phê duyệt và câu hỏi, gửi tới {number}. Bot chỉ có thể liên hệ số này."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "Các yêu cầu phê duyệt và câu hỏi được gửi tới ứng dụng ntfy trên điện thoại của bạn. Cảnh báo khẩn có thể đổ chuông ngay cả khi bật Không làm phiền nếu bạn cho phép trong ứng dụng."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8012,6 +8021,10 @@ msgstr "Số giờ theo máy tính"
 msgid "How big is your team?"
 msgstr "Nhóm của bạn có bao nhiêu người?"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "Cách bot liên hệ với bạn"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8263,6 +8276,10 @@ msgstr "Cài ứng dụng"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "Cài cho tổ chức"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "Cài ứng dụng ntfy miễn phí và đăng ký chủ đề riêng của bạn bằng cách quét mã này hoặc mở liên kết. Bất kỳ ai biết tên chủ đề đều có thể đọc những gì được gửi tới đó, nên hãy giữ kín."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10501,6 +10518,18 @@ msgstr "đã tắt thông báo"
 msgid "Notifications silenced"
 msgstr "Đã tắt thông báo"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "Thông báo"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "Máy chủ ntfy (để trống để dùng ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "Mã QR đăng ký ntfy"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "Số"
@@ -11293,6 +11322,14 @@ msgstr "Cuộc gọi điện thoại"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "Đã ngắt kết nối điện thoại"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "Thông báo điện thoại"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "Thông báo điện thoại (miễn phí)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13301,6 +13338,10 @@ msgstr "Gửi <0>{code}</0> tới <1>{address}</1> từ {app} trong vòng 10 ph�
 msgid "Send a new code"
 msgstr "Gửi mã mới"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "Gửi lại"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "Gửi câu trả lời"
@@ -13331,6 +13372,10 @@ msgstr "Gửi thư trả lời"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "Gửi link đặt lại"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "Gửi thử"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13442,6 +13487,10 @@ msgstr "Thiết lập"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "Thiết lập Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "Thiết lập thông báo"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14557,6 +14606,10 @@ msgstr "Tin nhắn"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "Gửi mã cho tôi"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "Tin nhắn và cuộc gọi (Twilio, trả phí)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15839,6 +15892,10 @@ msgstr "Tải lên"
 msgid "Urgent"
 msgstr "Khẩn cấp"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "Cảnh báo khẩn"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15954,6 +16011,10 @@ msgstr "Dùng mô hình chính"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "Dùng máy tính của tôi"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "Dùng máy chủ ntfy của riêng tôi"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

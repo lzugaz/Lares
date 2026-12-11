@@ -1179,6 +1179,7 @@ msgid "Access key secret"
 msgstr "Access key secret"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "Access token (optional)"
 
@@ -3615,6 +3616,10 @@ msgstr "Code"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "Code from {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "Code from the test notification"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7544,6 +7549,10 @@ msgstr "Focus message"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "For approvals and questions, sent to {number}. Bots can only reach this number."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8012,6 +8021,10 @@ msgstr "Hours by computer"
 msgid "How big is your team?"
 msgstr "How big is your team?"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "How bots reach you"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8263,6 +8276,10 @@ msgstr "Install app"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "Install for organization"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10501,6 +10518,18 @@ msgstr "notifications silenced"
 msgid "Notifications silenced"
 msgstr "Notifications silenced"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "Notify"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "ntfy server (leave empty for ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "ntfy subscription QR code"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "Number"
@@ -11293,6 +11322,14 @@ msgstr "Phone call"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "Phone disconnected"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "Phone notifications"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "Phone notifications (free)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13301,6 +13338,10 @@ msgstr "Send <0>{code}</0> to <1>{address}</1> from {app} within 10 minutes."
 msgid "Send a new code"
 msgstr "Send a new code"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "Send again"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "Send answer"
@@ -13331,6 +13372,10 @@ msgstr "Send reply"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "Send reset link"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "Send test"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13442,6 +13487,10 @@ msgstr "Set up"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "Set up Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "Set up notifications"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14557,6 +14606,10 @@ msgstr "Text"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "Text me a code"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "Text messages and calls (Twilio, paid)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15839,6 +15892,10 @@ msgstr "Upload"
 msgid "Urgent"
 msgstr "Urgent"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "Urgent alert"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15954,6 +16011,10 @@ msgstr "Use main model"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "Use my computer"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "Use my own ntfy server"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

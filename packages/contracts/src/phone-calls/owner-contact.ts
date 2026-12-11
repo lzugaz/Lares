@@ -10,9 +10,15 @@ const OwnerContactStatusSchema = z.object({
   /** Phone providers this server can connect, with their display names. */
   providers: z.array(z.object({ id: z.string(), name: z.string() })),
   connected: z.boolean(),
+  /** Which provider is connected. */
+  provider: z.string().optional(),
   phoneNumber: z.string().optional(),
-  /** False until the owner enters the code sent to their number. */
+  /** Where to subscribe a push app, for a push provider. The topic is private to the owner. */
+  push: z.object({ server: z.string(), topic: z.string() }).optional(),
+  /** False until the owner enters the code sent to their number or app. */
   verified: z.boolean(),
+  /** A code was sent and can still be entered. */
+  codePending: z.boolean(),
   notify: OwnerContactChannelSchema,
 });
 export type OwnerContactStatus = z.infer<typeof OwnerContactStatusSchema>;
@@ -21,7 +27,7 @@ export type OwnerContactStatus = z.infer<typeof OwnerContactStatusSchema>;
 export const ownerContactRpc = {
   ownerContact: {
     status: oc.output(OwnerContactStatusSchema),
-    /** Saves the provider account and number, then texts a code to the number. */
+    /** Saves the phone provider account and number, then texts a code to the number. */
     connect: oc
       .input(
         z.object({
@@ -33,6 +39,22 @@ export const ownerContactRpc = {
         }),
       )
       .output(OwnerContactStatusSchema),
+    /** Makes the owner a private ntfy topic on the default or their own server. */
+    connectPush: oc
+      .input(
+        z.object({
+          server: z
+            .string()
+            .trim()
+            .max(200)
+            .regex(/^https:\/\/\S+$/)
+            .optional(),
+          token: z.string().trim().min(1).max(200).optional(),
+        }),
+      )
+      .output(OwnerContactStatusSchema),
+    /** Sends a fresh code to the connected number or app. */
+    sendCode: oc.output(OwnerContactStatusSchema),
     verify: oc
       .input(
         z.object({

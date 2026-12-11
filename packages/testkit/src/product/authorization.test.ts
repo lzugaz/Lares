@@ -941,6 +941,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
           phoneNumber: "+15550002222",
         },
       ],
+      ["ownerContact/connectPush", { token: "x" }],
+      ["ownerContact/sendCode"],
       ["ownerContact/verify", { code: "123456" }],
       ["ownerContact/setNotify", { channel: "off" }],
       ["ownerContact/disconnect"],

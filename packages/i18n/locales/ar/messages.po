@@ -1179,6 +1179,7 @@ msgid "Access key secret"
 msgstr "سر مفتاح الوصول"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "رمز الوصول (اختياري)"
 
@@ -3615,6 +3616,10 @@ msgstr "الرمز"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "رمز من {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "الرمز من الإشعار التجريبي"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7544,6 +7549,10 @@ msgstr "التركيز على الرسالة"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "للموافقات والأسئلة، يُرسل إلى {number}. يمكن للبوتات الوصول إلى هذا الرقم فقط."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "للموافقات والأسئلة، يُرسل إلى تطبيق ntfy على هاتفك. يمكن أن يرنّ التنبيه العاجل حتى في وضع عدم الإزعاج إذا سمحت بذلك في التطبيق."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8012,6 +8021,10 @@ msgstr "الساعات حسب الحاسوب"
 msgid "How big is your team?"
 msgstr "ما حجم فريقك؟"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "كيف تصل إليك الروبوتات"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8263,6 +8276,10 @@ msgstr "تثبيت التطبيق"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "تثبيت للمؤسسة"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "ثبّت تطبيق ntfy المجاني واشترك في موضوعك الخاص بمسح هذا الرمز أو فتح الرابط. يمكن لأي شخص يعرف اسم الموضوع قراءة ما يُرسل إليه، لذا أبقِه خاصًا."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10501,6 +10518,18 @@ msgstr "الإشعارات مكتومة"
 msgid "Notifications silenced"
 msgstr "الإشعارات مكتومة"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "إشعار"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "خادم ntfy (اتركه فارغًا لاستخدام ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "رمز QR للاشتراك في ntfy"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "رقم"
@@ -11293,6 +11322,14 @@ msgstr "مكالمة هاتفية"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "تم فصل الهاتف"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "إشعارات الهاتف"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "إشعارات الهاتف (مجانية)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13301,6 +13338,10 @@ msgstr "أرسل <0>{code}</0> إلى <1>{address}</1> من {app} خلال 10 د
 msgid "Send a new code"
 msgstr "إرسال رمز جديد"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "إرسال مرة أخرى"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "إرسال الإجابة"
@@ -13331,6 +13372,10 @@ msgstr "إرسال الرد"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "إرسال رابط إعادة التعيين"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "إرسال اختبار"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13442,6 +13487,10 @@ msgstr "إعداد"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "إعداد Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "إعداد الإشعارات"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14557,6 +14606,10 @@ msgstr "رسالة نصية"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "أرسل لي رمزًا"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "الرسائل النصية والمكالمات (Twilio، مدفوع)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15839,6 +15892,10 @@ msgstr "رفع"
 msgid "Urgent"
 msgstr "عاجل"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "تنبيه عاجل"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15954,6 +16011,10 @@ msgstr "استخدام النموذج الرئيسي"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "استخدام حاسوبي"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "استخدام خادم ntfy الخاص بي"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

@@ -1174,6 +1174,7 @@ msgid "Access key secret"
 msgstr "Секрет ключа доступу"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "Токен доступу (необов'язково)"
 
@@ -3610,6 +3611,10 @@ msgstr "Код"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "Код із {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "Код із тестового сповіщення"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7539,6 +7544,10 @@ msgstr "Сфокусувати повідомлення"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "Для підтверджень і запитань, надсилається на {number}. Боти можуть зв'язатися лише з цим номером."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "Підтвердження та запитання надсилаються в застосунок ntfy на вашому телефоні. Термінове сповіщення може пролунати навіть у режимі «Не турбувати», якщо ви дозволите це в застосунку."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8007,6 +8016,10 @@ msgstr "Години за комп'ютером"
 msgid "How big is your team?"
 msgstr "Наскільки велика ваша команда?"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "Як боти зв'язуються з вами"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8258,6 +8271,10 @@ msgstr "Встановити застосунок"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "Встановити для організації"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "Установіть безкоштовний застосунок ntfy і підпишіться на свою приватну тему, відсканувавши цей код або відкривши посилання. Будь-хто, хто знає назву теми, може читати надіслане до неї, тож тримайте її в таємниці."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10496,6 +10513,18 @@ msgstr "сповіщення вимкнено"
 msgid "Notifications silenced"
 msgstr "Сповіщення вимкнено"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "Сповіщати"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "Сервер ntfy (залиште порожнім для ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "QR-код підписки на ntfy"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "Число"
@@ -11288,6 +11317,14 @@ msgstr "Телефонний виклик"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "Телефон відключено"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "Сповіщення на телефон"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "Сповіщення на телефон (безкоштовно)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13296,6 +13333,10 @@ msgstr "Надішліть <0>{code}</0> на <1>{address}</1> з {app} прот
 msgid "Send a new code"
 msgstr "Надіслати новий код"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "Надіслати ще раз"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "Надіслати відповідь"
@@ -13326,6 +13367,10 @@ msgstr "Надіслати відповідь"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "Надіслати посилання для скидання"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "Надіслати тест"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13437,6 +13482,10 @@ msgstr "Налаштувати"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "Налаштувати Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "Налаштувати сповіщення"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14552,6 +14601,10 @@ msgstr "SMS"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "Надіслати мені код"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "SMS і дзвінки (Twilio, платно)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15834,6 +15887,10 @@ msgstr "Завантажити"
 msgid "Urgent"
 msgstr "Терміново"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "Термінове сповіщення"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15949,6 +16006,10 @@ msgstr "Використати основну модель"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "Використати мій комп'ютер"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "Використати мій власний сервер ntfy"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

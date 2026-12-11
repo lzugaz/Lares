@@ -66,13 +66,31 @@ Bots can call you too: ask "call me at 5 to go over the day", or a bot may call 
 the same reminder several times. You'll see that the bot is calling you; answer or **Decline**. A
 missed call shows **Call back** in the chat.
 
-## Get a text or call when a bot needs you
+## Get a notification, text or call when a bot needs you
 
-A bot can reach your own phone when it needs you and the chat may not be open: an approval, a
-question, or a finished job. This uses your own Twilio account, so it works on a local install and
-needs nothing from a hosted service.
+A bot can reach you when it needs you and the chat may not be open: an approval, a question, or a
+finished job. The default is free phone notifications through [ntfy](https://ntfy.sh), an
+open-source service with free iOS and Android apps. Twilio is an optional paid channel for real
+texts and calls.
 
-1. In **Settings → Voice**, under the phone section, enter your Twilio **account SID**, **auth
+### Phone notifications (free)
+
+1. In **Settings → Voice**, keep **Phone notifications (free)** and choose **Set up notifications**.
+   Lares makes you a long random topic. Install the ntfy app and subscribe by scanning the QR code
+   or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it
+   private. Lares never logs it.
+2. Choose **Send test**, then enter the six digits that arrive in the app.
+3. Set **Call or text me when a bot needs me** to **Notify** or **Urgent alert**.
+
+ntfy cannot place a phone call. **Urgent alert** sends the highest priority, which can sound through
+Do Not Disturb if you allow it in the ntfy app. The API must reach `https://ntfy.sh` over HTTPS. To
+use your own server, choose **Use my own ntfy server** and enter its public https address and, if
+it is protected, an access token (stored encrypted like Twilio credentials). The API only reaches
+public addresses.
+
+### Twilio (paid)
+
+1. In **Settings → Voice**, choose **Text messages and calls (Twilio, paid)** and enter your Twilio **account SID**, **auth
    token** and a Twilio number to send from, then your own phone number, with country codes
    (`+15551234567`). The auth token is stored encrypted and never shown again.
 2. Choose **Text me a code**, then enter the six digits sent to your phone. Nothing can be sent

@@ -1,7 +1,9 @@
 import {
   connectOwnerContact,
+  connectOwnerPush,
   disconnectOwnerContact,
   ownerContactStatus,
+  sendOwnerContactCode,
   setOwnerContactNotify,
   verifyOwnerContact,
 } from "@lares/adapters";
@@ -18,6 +20,12 @@ export function ownerContactRoutes(ctx: RouterContext) {
       ),
       connect: authed.ownerContact.connect.handler(({ context, input }) =>
         connectOwnerContact(contact, context.actor, input),
+      ),
+      connectPush: authed.ownerContact.connectPush.handler(({ context, input }) =>
+        connectOwnerPush(contact, context.actor, input),
+      ),
+      sendCode: authed.ownerContact.sendCode.handler(({ context }) =>
+        sendOwnerContactCode(contact, context.actor.userId),
       ),
       verify: authed.ownerContact.verify.handler(({ context, input }) =>
         verifyOwnerContact(contact, context.actor.userId, input.code),

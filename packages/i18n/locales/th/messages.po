@@ -1173,6 +1173,7 @@ msgid "Access key secret"
 msgstr "Access key secret"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "Access token (ไม่บังคับ)"
 
@@ -3609,6 +3610,10 @@ msgstr "รหัส"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "รหัสจาก {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "รหัสจากการแจ้งเตือนทดสอบ"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7538,6 +7543,10 @@ msgstr "ไปที่ช่องข้อความ"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "สำหรับการอนุมัติและคำถาม ส่งไปที่ {number} บอตติดต่อได้เฉพาะหมายเลขนี้"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "การขออนุมัติและคำถามจะส่งไปยังแอป ntfy บนโทรศัพท์ของคุณ การแจ้งเตือนด่วนอาจดังได้แม้ในโหมดห้ามรบกวน หากคุณอนุญาตในแอป"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8006,6 +8015,10 @@ msgstr "ชั่วโมงแยกตามคอมพิวเตอร์
 msgid "How big is your team?"
 msgstr "ทีมของคุณมีกี่คน"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "บอทติดต่อคุณอย่างไร"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8257,6 +8270,10 @@ msgstr "ติดตั้งแอป"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "ติดตั้งให้องค์กร"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "ติดตั้งแอป ntfy ฟรี แล้วสมัครรับหัวข้อส่วนตัวของคุณโดยสแกนรหัสนี้หรือเปิดลิงก์ ใครก็ตามที่รู้ชื่อหัวข้อสามารถอ่านสิ่งที่ส่งไปได้ ดังนั้นโปรดเก็บเป็นความลับ"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10495,6 +10512,18 @@ msgstr "ปิดเสียงการแจ้งเตือน"
 msgid "Notifications silenced"
 msgstr "ปิดเสียงการแจ้งเตือน"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "แจ้งเตือน"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "เซิร์ฟเวอร์ ntfy (เว้นว่างสำหรับ ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "คิวอาร์โค้ดสมัครรับ ntfy"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "หมายเลข"
@@ -11287,6 +11316,14 @@ msgstr "โทรศัพท์"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "ตัดการเชื่อมต่อโทรศัพท์แล้ว"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "การแจ้งเตือนทางโทรศัพท์"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "การแจ้งเตือนทางโทรศัพท์ (ฟรี)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13295,6 +13332,10 @@ msgstr "ส่ง <0>{code}</0> ไปที่ <1>{address}</1> จาก {app}
 msgid "Send a new code"
 msgstr "ส่งรหัสใหม่"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "ส่งอีกครั้ง"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "ส่งคำตอบ"
@@ -13325,6 +13366,10 @@ msgstr "ส่งข้อความตอบกลับ"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "ส่งลิงก์รีเซ็ต"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "ส่งทดสอบ"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13436,6 +13481,10 @@ msgstr "ตั้งค่า"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "ตั้งค่า Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "ตั้งค่าการแจ้งเตือน"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14551,6 +14600,10 @@ msgstr "ข้อความ"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "ส่งรหัสให้ฉัน"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "ข้อความและการโทร (Twilio, มีค่าใช้จ่าย)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15833,6 +15886,10 @@ msgstr "อัปโหลด"
 msgid "Urgent"
 msgstr "ด่วน"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "แจ้งเตือนด่วน"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15948,6 +16005,10 @@ msgstr "ใช้โมเดลหลัก"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "ใช้คอมพิวเตอร์ของฉัน"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "ใช้เซิร์ฟเวอร์ ntfy ของฉันเอง"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

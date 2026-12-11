@@ -32,7 +32,7 @@ describe("TwilioOwnerContact", () => {
     expect(Object.fromEntries(form)).toEqual({
       To: "+15552223333",
       From: "+15550001111",
-      Body: "Approve? & more",
+      Body: "Lares: Approve? & more",
     });
     expect(new Headers(request?.init.headers).get("Authorization")).toBe(
       `Basic ${Buffer.from(`${credentials.accountSid}:token-123`).toString("base64")}`,
@@ -45,10 +45,13 @@ describe("TwilioOwnerContact", () => {
       "+15552223333",
       "<b>Hi</b> & bye",
       new AbortController().signal,
+      { from: "Scout" },
     );
     expect(requests[0]?.url).toMatch(/Calls\.json$/);
     const twiml = new URLSearchParams(String(requests[0]?.init.body)).get("Twiml");
-    expect(twiml).toContain("<Say>&lt;b&gt;Hi&lt;/b&gt; &amp; bye</Say>");
+    expect(twiml).toContain(
+      "<Say>This is Lares, from Scout. &lt;b&gt;Hi&lt;/b&gt; &amp; bye</Say>",
+    );
   });
 
   it("fails with the status only", async () => {

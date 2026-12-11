@@ -1180,6 +1180,7 @@ msgid "Access key secret"
 msgstr "存取金鑰密碼"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "存取權杖（選填）"
 
@@ -3616,6 +3617,10 @@ msgstr "驗證碼"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "來自 {host} 的驗證碼"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "測試通知中的代碼"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7545,6 +7550,10 @@ msgstr "移至訊息欄"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "用於核准與提問，傳送至 {number}。機器人只能聯絡這個號碼。"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "核准與提問會傳送到你手機上的 ntfy 應用程式。若你在應用程式中允許，緊急提醒甚至可以在勿擾模式下響起。"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8013,6 +8022,10 @@ msgstr "各電腦時數"
 msgid "How big is your team?"
 msgstr "你的團隊有多大？"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "機器人如何聯絡你"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8264,6 +8277,10 @@ msgstr "安裝應用程式"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "為組織安裝"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "安裝免費的 ntfy 應用程式，掃描此 QR 碼或開啟連結來訂閱你的私人主題。任何知道主題名稱的人都能讀到傳送到該主題的內容，請務必保密。"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10502,6 +10519,18 @@ msgstr "通知已靜音"
 msgid "Notifications silenced"
 msgstr "通知已靜音"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "通知"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "ntfy 伺服器（使用 ntfy.sh 請留空）"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "ntfy 訂閱 QR 碼"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "號碼"
@@ -11294,6 +11323,14 @@ msgstr "語音通話"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "手機已中斷連線"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "手機通知"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "手機通知（免費）"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13302,6 +13339,10 @@ msgstr "請在 10 分鐘內從 {app} 將 <0>{code}</0> 傳送到 <1>{address}</1
 msgid "Send a new code"
 msgstr "傳送新驗證碼"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "重新傳送"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "傳送回答"
@@ -13332,6 +13373,10 @@ msgstr "傳送回覆"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "傳送重設連結"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "傳送測試"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13443,6 +13488,10 @@ msgstr "設定"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "設定 Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "設定通知"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14558,6 +14607,10 @@ msgstr "簡訊"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "傳送驗證碼給我"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "簡訊與電話（Twilio，付費）"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15840,6 +15893,10 @@ msgstr "上傳"
 msgid "Urgent"
 msgstr "緊急"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "緊急提醒"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "網址"
@@ -15955,6 +16012,10 @@ msgstr "使用主要模型"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "使用我的電腦"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "使用我自己的 ntfy 伺服器"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

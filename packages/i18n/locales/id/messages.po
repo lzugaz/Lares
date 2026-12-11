@@ -1173,6 +1173,7 @@ msgid "Access key secret"
 msgstr "Rahasia kunci akses"
 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Access token (optional)"
 msgstr "Token akses (opsional)"
 
@@ -3609,6 +3610,10 @@ msgstr "Kode"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Code from {host}"
 msgstr "Kode dari {host}"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Code from the test notification"
+msgstr "Kode dari notifikasi uji"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -7538,6 +7543,10 @@ msgstr "Fokus ke pesan"
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
 msgstr "Untuk persetujuan dan pertanyaan, dikirim ke {number}. Bot hanya dapat menghubungi nomor ini."
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
+msgstr "Untuk persetujuan dan pertanyaan, dikirim ke aplikasi ntfy di ponsel Anda. Peringatan mendesak dapat berbunyi bahkan dalam mode Jangan Ganggu jika Anda mengizinkannya di aplikasi."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Forgot password?"
@@ -8006,6 +8015,10 @@ msgstr "Jam per komputer"
 msgid "How big is your team?"
 msgstr "Seberapa besar tim Anda?"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "How bots reach you"
+msgstr "Cara bot menghubungi Anda"
+
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
@@ -8257,6 +8270,10 @@ msgstr "Instal aplikasi"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 msgid "Install for organization"
 msgstr "Instal untuk organisasi"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Install the free ntfy app and subscribe to your private topic by scanning this code or opening the link. Anyone who knows the topic name can read what is sent to it, so keep it private."
+msgstr "Pasang aplikasi ntfy gratis dan berlangganan topik pribadi Anda dengan memindai kode ini atau membuka tautan. Siapa pun yang tahu nama topik dapat membaca apa yang dikirim ke sana, jadi jaga kerahasiaannya."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -10495,6 +10512,18 @@ msgstr "notifikasi dibisukan"
 msgid "Notifications silenced"
 msgstr "Notifikasi dibisukan"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Notify"
+msgstr "Beri tahu"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy server (leave empty for ntfy.sh)"
+msgstr "Server ntfy (kosongkan untuk ntfy.sh)"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "ntfy subscription QR code"
+msgstr "Kode QR langganan ntfy"
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "Angka"
@@ -11287,6 +11316,14 @@ msgstr "Panggilan telepon"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone disconnected"
 msgstr "Sambungan ponsel diputus"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications"
+msgstr "Notifikasi ponsel"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Phone notifications (free)"
+msgstr "Notifikasi ponsel (gratis)"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phone pairing QR code"
@@ -13295,6 +13332,10 @@ msgstr "Kirim <0>{code}</0> ke <1>{address}</1> dari {app} dalam 10 menit."
 msgid "Send a new code"
 msgstr "Kirim kode baru"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send again"
+msgstr "Kirim lagi"
+
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Send answer"
 msgstr "Kirim jawaban"
@@ -13325,6 +13366,10 @@ msgstr "Kirim balasan"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Send reset link"
 msgstr "Kirim tautan reset"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Send test"
+msgstr "Kirim uji coba"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to {assistantName}"
@@ -13436,6 +13481,10 @@ msgstr "Siapkan"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
 msgstr "Siapkan Lares"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Set up notifications"
+msgstr "Atur notifikasi"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14551,6 +14600,10 @@ msgstr "Pesan teks"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text me a code"
 msgstr "Kirimi saya kode"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Text messages and calls (Twilio, paid)"
+msgstr "Pesan teks dan panggilan (Twilio, berbayar)"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Lares in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
@@ -15833,6 +15886,10 @@ msgstr "Unggah"
 msgid "Urgent"
 msgstr "Mendesak"
 
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Urgent alert"
+msgstr "Peringatan mendesak"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "URL"
@@ -15948,6 +16005,10 @@ msgstr "Gunakan model utama"
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Use my computer"
 msgstr "Gunakan komputer saya"
+
+#: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
+msgid "Use my own ntfy server"
+msgstr "Gunakan server ntfy saya sendiri"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"

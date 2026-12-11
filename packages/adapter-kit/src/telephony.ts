@@ -79,13 +79,37 @@ export interface TelephonyProvider {
   media: PhoneMediaCodec;
 }
 
-/** The owner's own phone-network account, with the number it sends from already bound. */
+/** How one message to the owner should look; every field is optional. */
+export interface OwnerContactOptions {
+  /** The bot sending it, shown so the owner knows who is asking. */
+  from?: string;
+  /** A link the owner's device opens when they tap the message. */
+  clickUrl?: string;
+}
+
+/**
+ * A channel to the owner's own device, with its destination already bound. A phone provider
+ * addresses an E.164 number; a push provider addresses a topic it holds, and ignores `to`.
+ */
 export interface OwnerContactProvider {
   describe(): AdapterDescriptor<{ text: boolean; call: boolean }>;
-  /** Sends one text message to an E.164 number. */
-  sendText(to: string, body: string, signal: AbortSignal): Promise<void>;
-  /** Rings an E.164 number and speaks the message aloud once, then hangs up. */
-  placeCall(to: string, message: string, signal: AbortSignal): Promise<void>;
+  /** Sends one text message to `to`. */
+  sendText(
+    to: string,
+    body: string,
+    signal: AbortSignal,
+    options?: OwnerContactOptions,
+  ): Promise<void>;
+  /**
+   * Gets the owner's attention urgently with the message: a phone provider rings `to` and speaks
+   * it once; a push provider sends its loudest alert, since it cannot ring a phone.
+   */
+  placeCall(
+    to: string,
+    message: string,
+    signal: AbortSignal,
+    options?: OwnerContactOptions,
+  ): Promise<void>;
 }
 
 /** What the owner enters to connect a phone provider. */
@@ -94,4 +118,14 @@ export interface OwnerContactCredentials {
   authToken: string;
   /** The number texts and calls come from, as E.164. */
   fromNumber: string;
+}
+
+/** Where push notifications to the owner go: an ntfy server and the owner's own topic. */
+export interface NtfyCredentials {
+  /** The server's origin, e.g. `https://ntfy.sh`. */
+  server: string;
+  /** Anyone who knows it can read what is sent, so it is long and random. */
+  topic: string;
+  /** Bearer token for a protected server. */
+  token?: string;
 }

@@ -1,4 +1,8 @@
-import type { OwnerContactCredentials, OwnerContactProvider } from "@lares/adapter-kit";
+import type {
+  OwnerContactCredentials,
+  OwnerContactOptions,
+  OwnerContactProvider,
+} from "@lares/adapter-kit";
 import { cancelResponseBody, deadlineSignal } from "@lares/core";
 
 const TIMEOUT_MS = 15_000;
@@ -19,21 +23,24 @@ export class TwilioOwnerContact implements OwnerContactProvider {
     };
   }
 
-  sendText(to: string, body: string, signal: AbortSignal) {
+  sendText(to: string, body: string, signal: AbortSignal, options?: OwnerContactOptions) {
+    const sender = options?.from ? ` (${options.from})` : "";
     return this.post(
       "Messages.json",
-      { To: to, From: this.credentials.fromNumber, Body: body },
+      { To: to, From: this.credentials.fromNumber, Body: `Lares${sender}: ${body}` },
       signal,
     );
   }
 
-  placeCall(to: string, message: string, signal: AbortSignal) {
+  placeCall(to: string, message: string, signal: AbortSignal, options?: OwnerContactOptions) {
+    const sender = options?.from ? `, from ${options.from}` : "";
+    const spoken = `This is Lares${sender}. ${message}`;
     return this.post(
       "Calls.json",
       {
         To: to,
         From: this.credentials.fromNumber,
-        Twiml: `<Response><Say>${escapeXml(message)}</Say><Pause length="1"/><Say>${escapeXml(message)}</Say></Response>`,
+        Twiml: `<Response><Say>${escapeXml(spoken)}</Say><Pause length="1"/><Say>${escapeXml(spoken)}</Say></Response>`,
       },
       signal,
     );

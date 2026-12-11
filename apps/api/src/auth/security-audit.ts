@@ -96,6 +96,7 @@ export const AUDITED_PROCEDURES: Record<string, AuditedProcedure> = {
   "paymentWallet.connect": { type: "credential.changed", kind: "payment_wallet" },
   "paymentWallet.disconnect": { type: "credential.deleted", kind: "payment_wallet" },
   "ownerContact.connect": { type: "credential.changed", kind: "owner_contact" },
+  "ownerContact.connectPush": { type: "credential.changed", kind: "owner_contact" },
   "ownerContact.disconnect": { type: "credential.deleted", kind: "owner_contact" },
   "deployment.update": {
     type: "deployment.settings.changed",

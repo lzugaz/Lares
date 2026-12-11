@@ -499,7 +499,7 @@ export const workTools: ConnectorTool[] = [
   {
     name: "contact_owner",
     description:
-      "Text or phone the owner's own phone number when you need them and the chat may not be open: an approval you cannot proceed without, a question only they can answer, or a finished job they asked to hear about. It can only reach the owner, never anyone else. Keep the message to one short plain sentence with no secrets; a call reads it aloud, a text is shown as is. Texts cost money and are limited per hour, so use it sparingly and prefer text over call unless it is urgent.",
+      "Text or phone the owner's own phone when you need them and the chat may not be open: an approval you cannot proceed without, a question only they can answer, or a finished job they asked to hear about. It can only reach the owner, never anyone else. Keep the message to one short plain sentence with no secrets; a call reads it aloud, a text is shown as is. Where the owner uses the free ntfy app instead of a phone number, a text is a normal notification and a call is an urgent one: ntfy cannot place a real phone call, but urgent priority can ring through Do Not Disturb if the owner allows it in the app. Texts and calls are limited per hour, so use it sparingly and prefer text over call unless it is urgent.",
     inputSchema: {
       type: "object",
       properties: {

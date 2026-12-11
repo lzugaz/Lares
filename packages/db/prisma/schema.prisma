@@ -1870,7 +1870,8 @@ model UserOwnerContact {
   provider         String
   /// The `secrets` row holding the provider's account credentials.
   secretId         String
-  phoneNumber      String
+  /// E.164; null for a push channel such as ntfy, whose destination is in the secret.
+  phoneNumber      String?
   verifiedAt       DateTime?
   /// SHA-256 of the pending code; never the code itself.
   codeHash         String?
