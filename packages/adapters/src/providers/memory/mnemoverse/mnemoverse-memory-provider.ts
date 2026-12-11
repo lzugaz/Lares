@@ -65,6 +65,7 @@ function domainName(prefix: string, id: string): string {
 }
 
 function isolatedDomain(botId: string): string {
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   return domainName("rakazo:bot:", botId);
 }
 

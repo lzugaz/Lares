@@ -36,6 +36,7 @@ export function masterKeysFromEnv(env: NodeJS.ProcessEnv = process.env): MasterK
       hkdfSync(
         "sha256",
         Buffer.from(resolveEncryptionKey(env), "utf8"),
+        // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
         Buffer.from("rakazo"),
         "rakazo/content-master-key/v1",
         32,

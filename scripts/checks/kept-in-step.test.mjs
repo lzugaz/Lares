@@ -60,9 +60,11 @@ test("the updater's default project name is the one production Compose pins", ()
 test("Kubernetes computers use the published Compose image repository", () => {
   const [image] = capture(
     "infra/compose/docker-compose.images.yml",
-    /^ {4}image: (\$\{LARES_COMPUTER_IMAGE:-[^}]+\}:\$\{LARES_COMPUTER_IMAGE_TAG:-[^}]+\})$/m,
+    /^ {4}image: (\$\{LARES_COMPUTER_IMAGE:-\$\{RAKAZO_COMPUTER_IMAGE:-[^}]+\}\}:\$\{LARES_COMPUTER_IMAGE_TAG:-\$\{RAKAZO_COMPUTER_IMAGE_TAG:-[^}]+\}\})$/m,
   )
-    .match(/:-([^}]+)\}:\$\{LARES_COMPUTER_IMAGE_TAG:-([^}]+)\}/)
+    .match(
+      /RAKAZO_COMPUTER_IMAGE:-([^}]+)\}\}:\$\{LARES_COMPUTER_IMAGE_TAG:-\$\{RAKAZO_COMPUTER_IMAGE_TAG:-([^}]+)\}/,
+    )
     .slice(1);
   assert.equal(
     // Source/main deployments retain their development channel; published installs use stable.

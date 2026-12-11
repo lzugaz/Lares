@@ -75,6 +75,7 @@ export class InfisicalSecretStore extends SecretChanges implements SecretStore {
     try {
       await this.authenticate();
       // Reading an absent key fails differently when the project, environment or folder is missing.
+      // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
       await this.request(`${SECRETS_PATH}/rakazo_start_check?${this.readQuery()}`, "GET");
     } catch (error) {
       if (error instanceof SecretNotFoundError) return;

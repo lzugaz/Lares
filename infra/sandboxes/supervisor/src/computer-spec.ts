@@ -220,6 +220,7 @@ export function resolveScreenNetworkMode(value: string | undefined): ScreenNetwo
   throw new Error(`Unsupported SANDBOX_SCREEN_NETWORK value: ${value}`);
 }
 
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 /**
  * Egress policy for per-bot computer networks. `open` gives full outbound access,
  * including the host's bridge addresses, the LAN, and link-local cloud metadata

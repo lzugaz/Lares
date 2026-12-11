@@ -152,6 +152,7 @@ export class AwsKmsKeyProvider implements KeyProvider {
 
 function encryptionContext(context: KeyWrapContext): Record<string, string> {
   return {
+    // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
     "rakazo:purpose": "space-key/v1",
     "rakazo:space": context.spaceId,
     "rakazo:version": String(context.version),

@@ -4,6 +4,7 @@ import { bestEffort } from "@lares/logging";
 import type { Notification } from "pg";
 import { Client } from "pg";
 
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 const POSTGRES_CHANNEL = "rakazo_events";
 const MAX_NOTIFY_PAYLOAD_BYTES = 7_900;
 

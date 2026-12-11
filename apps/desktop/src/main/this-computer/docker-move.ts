@@ -85,7 +85,8 @@ const DUMP_TIMEOUT_MS = 60 * 60_000;
 const READY_ATTEMPTS = 30;
 
 // The runtime role must exist before the restore, since the dump grants to it and its policies
-// name it. A move cut short may have created it already.
+// name it. A move cut short may have created it already. The role name is kept from the former
+// project name: existing databases already use it.
 const RUNTIME_ROLE_SQL = `DO $$ BEGIN
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'rakazo_app') THEN
     CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;

@@ -31,6 +31,7 @@ export class UserDeviceOfflineError extends Error {
 
 /** API and worker share ENCRYPTION_KEY; forwarding uses a key derived from it for this purpose only. */
 export function userDeviceForwardSecret(encryptionKey: string): string {
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   return createHmac("sha256", encryptionKey).update("rakazo:user-device-forward:v1").digest("hex");
 }
 

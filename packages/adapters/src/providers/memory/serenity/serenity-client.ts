@@ -348,6 +348,7 @@ async function withSerenityClient<T>(
       return assertNotRateLimited(response);
     },
   });
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   const client = createMcpClient({ name: "rakazo", version: "0.1.0" }, { capabilities: {} });
   try {
     await client.connect(transport, { signal: requestSignal, timeout: SERENITY_TIMEOUT_MS });

@@ -108,6 +108,7 @@ export function hasComputerIdentity(
   botId: string,
   spaceId: string,
 ) {
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   const labeledSpaceId = labels?.["rakazo.spaceId"] ?? labels?.["rakazo.workspaceId"];
   return labels?.["rakazo.botId"] === botId && labeledSpaceId === spaceId;
 }

@@ -6,7 +6,7 @@ import path from "node:path";
 import type { HostScreen } from "@lares/adapters/host-screen";
 import { startUserDeviceClient } from "@lares/adapters/user-device-client";
 import type { DesktopLocalStackState, DesktopReachability, DesktopSetup } from "@lares/contracts";
-import { adoptLegacyEnv } from "@lares/core/node/legacy-env";
+import "@lares/core/node/adopt-legacy-env";
 import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
 import {
@@ -141,7 +141,7 @@ import {
   sessionLoading,
   startAppIcon,
 } from "./windows/app-window.js";
-import { DEEP_LINK_SCHEME } from "./windows/deep-link.js";
+import { registerDeepLinkSchemes } from "./windows/deep-link.js";
 import { registerMenuIpc } from "./windows/menu-ipc.js";
 import { registerDeepLinkHandlers } from "./windows/second-instance.js";
 import { registerWindowControls } from "./windows/window-controls.js";
@@ -149,8 +149,6 @@ import { isMcpOAuthServerId, mcpOAuthPartition } from "./windows/window-open.js"
 
 process.setSourceMapsEnabled(true);
 installDesktopEarlyErrorReporting();
-adoptLegacyEnv();
-
 const PERFORMANCE_USER_DATA = process.env.LARES_PERFORMANCE_USER_DATA;
 /** Test hook: where the app-managed stack answers. Mode `new` still requires loopback. */
 const LOCAL_WEB_URL = process.env.LARES_LOCAL_WEB_URL?.trim() || DEFAULT_LOCAL_WEB_URL;
@@ -578,11 +576,7 @@ const deepLinks = hasSingleInstanceLock
 if (!hasSingleInstanceLock) app.quit();
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) return;
-  if (app.isPackaged) {
-    app.setAsDefaultProtocolClient(DEEP_LINK_SCHEME);
-    // compat-shim(after v0.23.0): links made before the rename use the old scheme.
-    app.setAsDefaultProtocolClient("rakazo");
-  }
+  if (app.isPackaged) registerDeepLinkSchemes(app);
   installSessionPermissions(session.defaultSession, permissionTarget);
   const userDataDir = app.getPath("userData");
   startDesktopLocale(

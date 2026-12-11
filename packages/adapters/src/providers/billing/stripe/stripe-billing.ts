@@ -238,6 +238,7 @@ export class StripeBillingProvider implements BillingProvider {
       )
         throw new BillingCheckoutCompletedError();
     }
+    // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
     const metadata = { rakazo_credit_cents: String(input.amountCents) };
     const session = checkoutSessionSchema.parse(
       await this.request("POST", "/v1/checkout/sessions", {

@@ -20,6 +20,7 @@ export default defineConfig({
     url:
       process.env.DATABASE_MIGRATION_URL ||
       process.env.DATABASE_URL ||
+      // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
       "postgres://rakazo:rakazo@127.0.0.1:5433/rakazo",
   },
 });

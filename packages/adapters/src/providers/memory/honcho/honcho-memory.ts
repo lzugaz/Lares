@@ -47,6 +47,7 @@ export const honchoMemory: MemoryProviderDefinition = {
         label: "Workspace",
         kind: "text",
         required: false,
+        // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
         placeholder: "rakazo-<space>",
         maxLength: 512,
         checks: [RESOURCE_ID],

@@ -10,6 +10,7 @@ export async function findBotContainer(botId: string, spaceId: string) {
     filters: {
       // Space IDs were preserved when workspaces became Spaces. Search by the
       // stable bot label, then validate either generation of the Space label.
+      // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
       label: [`rakazo.botId=${botId}`],
     },
   });

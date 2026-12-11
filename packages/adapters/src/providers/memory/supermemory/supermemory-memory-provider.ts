@@ -106,6 +106,7 @@ export async function prepareSupermemoryConnection(
   // Clearing a conversation deletes its memory, which only owner and admin keys may do.
   // Deleting a fresh random tag checks that without touching anyone's data.
   const deletable = await deleteSupermemoryContainer(
+    // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
     `rakazo:delete-probe:${randomUUID()}`,
     connection,
   );

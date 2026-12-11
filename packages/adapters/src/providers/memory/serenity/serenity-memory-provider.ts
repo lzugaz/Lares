@@ -161,6 +161,7 @@ export function sanitizeSerenityBrainLabel(label: string): string {
 // adding a path segment.
 export function serenityBotEntity(botId: string, brainLabel = ""): string {
   const label = sanitizeSerenityBrainLabel(brainLabel);
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   return label ? `rakazo-bot/${label}--${botId}` : `rakazo-bot/${botId}`;
 }
 

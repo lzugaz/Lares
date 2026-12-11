@@ -8606,6 +8606,10 @@ msgstr "Lares"
 msgid "Lares credits"
 msgstr "Créditos do Lares"
 
+#: apps/web/src/components/models/ProviderSettingsForm.tsx
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared e IDs que começam com bot- são reservados para o Lares."
+
 #: packages/i18n/src/computer-usage.ts
 msgid "Large"
 msgstr "Grande"
@@ -11709,10 +11713,6 @@ msgstr "Citar seleção"
 #: apps/web/src/pages/shell/composer/composer-quotes.tsx
 msgid "Quotes"
 msgstr "Citações"
-
-#: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "lares-shared and IDs starting with bot- are reserved for Lares."
-msgstr "lares-shared e IDs que começam com bot- são reservados para o Lares."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

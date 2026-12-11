@@ -35,6 +35,7 @@ async function routineItemIndexKey(db: PrismaClient, spaceId: string, create = f
     [original] = await ring.all(spaceId);
   }
   if (!original) return undefined;
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   return Buffer.from(hkdfSync("sha256", original.key, "", "rakazo/routine-items/v1", 32));
 }
 

@@ -8607,6 +8607,10 @@ msgstr "Lares"
 msgid "Lares credits"
 msgstr "Lares 額度"
 
+#: apps/web/src/components/models/ProviderSettingsForm.tsx
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared 以及以 bot- 開頭的 ID 為 Lares 保留。"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "Large"
 msgstr "大"
@@ -11710,10 +11714,6 @@ msgstr "引用所選內容"
 #: apps/web/src/pages/shell/composer/composer-quotes.tsx
 msgid "Quotes"
 msgstr "引用"
-
-#: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "lares-shared and IDs starting with bot- are reserved for Lares."
-msgstr "lares-shared 以及以 bot- 開頭的 ID 為 Lares 保留。"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

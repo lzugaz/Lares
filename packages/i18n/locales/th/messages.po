@@ -8600,6 +8600,10 @@ msgstr "Lares"
 msgid "Lares credits"
 msgstr "เครดิต Lares"
 
+#: apps/web/src/components/models/ProviderSettingsForm.tsx
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "Large"
 msgstr "ใหญ่"
@@ -11703,10 +11707,6 @@ msgstr "อ้างถึงส่วนที่เลือก"
 #: apps/web/src/pages/shell/composer/composer-quotes.tsx
 msgid "Quotes"
 msgstr "การอ้างถึง"
-
-#: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "lares-shared and IDs starting with bot- are reserved for Lares."
-msgstr "lares-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

@@ -25,6 +25,7 @@ export const BROWSER_EGRESS_INTERNAL_PATH = "/internal/user-devices/browser-egre
 export const BROWSER_EGRESS_SETUP_MS = 12_000;
 
 export function browserEgressTickets(secret: string) {
+  // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
   const key = createHmac("sha256", secret).update("rakazo:paired-browser-egress:v1").digest();
   const mac = (payload: string) => createHmac("sha256", key).update(payload).digest();
   return {

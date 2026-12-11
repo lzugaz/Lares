@@ -161,6 +161,7 @@ export async function reclaimIdleComputerNetworks() {
   const runtime = await inspectSupervisorContainer();
   const owner = computerNetworkOwnerFor(dataDir, runtime);
   const networks = await docker.listNetworks({
+    // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
     filters: { label: [`rakazo.computerOwner=${owner}`] },
   });
   for (const { Name, Labels } of networks) {

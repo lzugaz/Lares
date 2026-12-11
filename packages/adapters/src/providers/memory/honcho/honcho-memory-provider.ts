@@ -38,6 +38,7 @@ import {
 export const HONCHO_PROVIDER_ID = "honcho";
 
 // Shared peers are workspace-scoped; only an explicit workspace opts Spaces into sharing.
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 const SHARED_PEER_ID = honchoResourceId("rakazo-shared");
 const BOT_PEER_PREFIX = "bot-";
 

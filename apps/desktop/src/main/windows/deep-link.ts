@@ -1,8 +1,15 @@
 import { isBotChatRouteId, isReservedAppSegment } from "@lares/core";
 import { bestEffort } from "@lares/logging";
-import type { BrowserWindow } from "electron";
+import type { App, BrowserWindow } from "electron";
 
-export const DEEP_LINK_SCHEME = "lares";
+const DEEP_LINK_SCHEME = "lares";
+
+/** Registers the app as the handler for its links, and for the old scheme links were made with. */
+export function registerDeepLinkSchemes(app: Pick<App, "setAsDefaultProtocolClient">) {
+  app.setAsDefaultProtocolClient(DEEP_LINK_SCHEME);
+  // compat-shim(after v0.23.0): links made before the rename use the old scheme.
+  app.setAsDefaultProtocolClient("rakazo");
+}
 
 // compat-shim(after v0.23.0): links made before the rename use the old scheme.
 const BOT_LINK = /^(?:lares|rakazo):\/\/app\/([^/?#]+)(?:[?#].*)?$/i;

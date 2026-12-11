@@ -13,6 +13,7 @@ export const SEALED_FIELD = "$sealed";
 
 const IV_BYTES = 12;
 const TAG_BYTES = 16;
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 const AAD_VERSION = "rakazo/content/v1";
 
 export interface DataKey {

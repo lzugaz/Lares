@@ -1,6 +1,7 @@
 import { isIPv4 } from "node:net";
 import type Docker from "dockerode";
 
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 /**
  * Restricted egress is enforced by host firewall rules the supervisor cannot see
  * (infra/compose/restrict-computer-egress.sh); without them a restricted computer

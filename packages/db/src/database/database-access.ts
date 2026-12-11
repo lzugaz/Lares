@@ -7,6 +7,7 @@ import { rlsBypassKey, runAsSystem } from "./row-security.js";
  * NOLOGIN group role created by the row-level security migration. It holds the
  * runtime grants; the login in DATABASE_URL is this role or a member of it.
  */
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 export const RUNTIME_ROLE = "rakazo_app";
 
 export interface DatabaseUrls {

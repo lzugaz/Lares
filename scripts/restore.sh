@@ -70,6 +70,7 @@ wait_for_postgres || {
   printf '\n' >&2
   exit "$status"
 }
+  # Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 # Roles live outside the dump, and its grants name the runtime role. The API's
 # start (its migration step) gives that role its login and grants afterwards.
 "${compose[@]}" exec -T postgres sh -c 'exec psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"' sh --set=ON_ERROR_STOP=on -c \

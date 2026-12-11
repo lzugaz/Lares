@@ -67,6 +67,7 @@ stop_database() {
 }
 
 export NODE_ENV=production
+# Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 export DATABASE_URL="postgres://rakazo_app:${PG_APP_PASSWORD}@127.0.0.1:5432/rakazo"
 export DATA_DIR="$DATA/app"
 export WEB_ORIGIN="$SCHEME://$HOST" BETTER_AUTH_URL="$SCHEME://$HOST" LARES_HOST="$HOST"

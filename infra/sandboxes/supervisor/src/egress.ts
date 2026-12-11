@@ -13,6 +13,7 @@ import { EgressNotEnforced, verifyRestrictedEgress } from "./egress-probe.js";
 // `auto` starts open and becomes restricted once the probe shows the host rules are in place.
 export let computerEgressMode: ComputerEgressMode =
   computerEgressSetting === "restricted" ? "restricted" : "open";
+// Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 // Enforcement is host-side (DOCKER-USER/INPUT on rakazo-c* bridges); the flag only
 // names the interfaces. Refuse restricted computers until a probe shows the host
 // rules are in place. Only success is cached, so installing the rules needs no restart.

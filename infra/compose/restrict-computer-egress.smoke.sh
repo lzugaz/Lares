@@ -24,6 +24,7 @@ printed="$(PATH="$print_bin:$PATH" bash "$script" --print)"
 # under br_netfilter, where bridged frames traverse FORWARD) is returned to
 # Docker's own chains before any drop.
 last_v4_user="$(grep '^iptables -I DOCKER-USER' <<<"$printed" | tail -1)"
+# Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
 [[ "$last_v4_user" == 'iptables -I DOCKER-USER 1 -i rakazo-c+ -o rakazo-c+ -j RETURN' ]] ||
   fail "same-bridge RETURN must print last among IPv4 DOCKER-USER rules"
 grep -qxF 'ip6tables -I DOCKER-USER 1 -i rakazo-c+ -o rakazo-c+ -j RETURN' <<<"$printed" ||
