@@ -12,7 +12,7 @@ import {
 import { teamWorkspaceInstruction } from "./computer-support.prompt.js";
 
 describe("workspaceCwd", () => {
-  const root = "/home/user/lares-home";
+  const root = "/home/user/rakazo-home";
 
   it("maps empty, '.', '/', the root and home aliases to the root", () => {
     for (const cwd of [undefined, "", ".", "/", root, "/home/lares", "/home/user"]) {
@@ -46,7 +46,7 @@ describe("workspaceCwd", () => {
 
 describe("workspacePath", () => {
   it("keeps only the tail of a path already under the workspace root", () => {
-    const root = "/home/user/lares-home";
+    const root = "/home/user/rakazo-home";
     expect(workspacePath(root, `${root}/shared/x.md`)).toBe(`${root}/shared/x.md`);
     expect(
       workspacePath(root, resolveBotWorkspacePath("team", "bot-1", `${root}/shared/x.md`)),

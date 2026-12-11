@@ -1572,7 +1572,7 @@ describe("Hindsight connection", () => {
       "rakazo-0123456789abcdef0123456789ABCDEF",
       "rakazo-clegacyspaceid",
       "rakazo-private-team-bot-1",
-      "LARES-legacy-organization",
+      "RAKAZO-legacy-organization",
       "notes,rakazo-notes",
       "notes,rakazo-01234567-89ab-cdef-0123-456789abcdef-bot-9",
     ]) {

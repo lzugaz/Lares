@@ -260,7 +260,7 @@ describe("memory provider descriptors", () => {
     expect(connecting.shown("apiKey")).toMatchObject({ label: "API key", placeholder: "hch-…" });
     expect(connecting.shown("workspaceId")).toMatchObject({
       label: "Workspace",
-      placeholder: "lares-<space>",
+      placeholder: "rakazo-<space>",
       advanced: true,
     });
     expect(connecting.shown("userPeerId")).toBeUndefined();
@@ -272,11 +272,11 @@ describe("memory provider descriptors", () => {
     });
     expect(connecting.ready()).toBe(true);
 
-    for (const peer of ["bot-123", "lares-shared"]) {
+    for (const peer of ["bot-123", "rakazo-shared"]) {
       expect(isReservedHonchoPeerId(peer)).toBe(true);
       expect(connecting.fill({ userPeerId: peer }).ready()).toBe(false);
       expect(() => assertMemoryProviderSettings("honcho", connecting.sends().settings)).toThrow(
-        "lares-shared and IDs starting with bot- are reserved for Lares.",
+        "rakazo-shared and IDs starting with bot- are reserved for Lares.",
       );
     }
     for (const value of ["has space", "slash/id", "a".repeat(513)]) {

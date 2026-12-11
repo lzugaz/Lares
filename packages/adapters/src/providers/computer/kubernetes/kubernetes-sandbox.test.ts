@@ -194,7 +194,7 @@ describe("KubernetesSandboxProvider", () => {
         labels: {
           "app.kubernetes.io/name": "lares-computer",
           "example.test/tier": "computer",
-          "lares-bot-id": "bot-a",
+          "rakazo-bot-id": "bot-a",
         },
       },
       spec: {
@@ -321,7 +321,7 @@ describe("KubernetesSandboxProvider", () => {
     const read = vi
       .fn()
       .mockRejectedValueOnce(Object.assign(new Error("missing"), { code: 404 }))
-      .mockResolvedValue({ ...readyPod, metadata: { labels: { "lares-bot-id": "bot-b" } } });
+      .mockResolvedValue({ ...readyPod, metadata: { labels: { "rakazo-bot-id": "bot-b" } } });
     const create = vi.fn().mockRejectedValue(Object.assign(new Error("conflict"), { code: 409 }));
     const provider = providerFor({ readNamespacedPod: read, createNamespacedPod: create });
     await expect(
@@ -525,7 +525,7 @@ describe("KubernetesSandboxProvider", () => {
     const provider = providerFor({
       readNamespacedPod: vi
         .fn()
-        .mockResolvedValue({ ...readyPod, metadata: { labels: { "lares-bot-id": "bot-b" } } }),
+        .mockResolvedValue({ ...readyPod, metadata: { labels: { "rakazo-bot-id": "bot-b" } } }),
     });
     await expect(
       provider.provision(

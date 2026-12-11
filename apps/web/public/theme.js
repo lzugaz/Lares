@@ -1,8 +1,9 @@
 // Runs before first paint, as a file because the app's CSP blocks inline scripts.
 (() => {
   // compat-shim(after v0.23.0): move settings stored under the former name to the current one.
-  for (const storage of [window.localStorage, window.sessionStorage]) {
+  for (const read of [() => localStorage, () => sessionStorage]) {
     try {
+      const storage = read();
       for (const name of Object.keys(storage)) {
         const match = /^rakazo([.:])(.*)$/s.exec(name);
         if (!match) continue;

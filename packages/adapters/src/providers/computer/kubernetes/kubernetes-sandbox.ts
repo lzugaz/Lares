@@ -39,7 +39,7 @@ const REQUEST_TIMEOUT_MS = 10_000;
 const CONTAINER_NAME = "computer";
 // Names the bot that owns a computer pod. A pod carrying another bot's value is
 // never reused or replaced.
-const BOT_ID_LABEL = "lares-bot-id";
+const BOT_ID_LABEL = "rakazo-bot-id";
 const HOME_VOLUME = "home";
 export interface KubernetesSandboxOptions {
   namespace?: string;

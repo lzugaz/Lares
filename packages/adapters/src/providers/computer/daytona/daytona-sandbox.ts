@@ -585,7 +585,7 @@ export class DaytonaSandboxProvider extends LinuxDesktopSandbox implements Sandb
     if (cached) return cached;
     const home = (await sandbox.getUserHomeDir()) ?? (await sandbox.getWorkDir());
     if (!home) throw new Error("Daytona did not report a sandbox home directory");
-    const root = path.posix.join(home, "lares-home");
+    const root = path.posix.join(home, "rakazo-home");
     if (this.boxes.get(sandbox.id) === sandbox) this.workspaceRoots.set(sandbox.id, root);
     return root;
   }

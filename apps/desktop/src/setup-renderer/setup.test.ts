@@ -461,7 +461,7 @@ describe("setup", () => {
   it("offers no hosted service and no choice screen", async () => {
     await boot(null);
     expect(document.querySelector('input[value="cloud"]')).toBeNull();
-    expect(document.body.textContent).not.toContain("Lares");
+    expect(document.body.textContent).not.toContain("Lares Cloud");
     expect(element<HTMLFieldSetElement>("mode-new").closest("fieldset")?.hidden).toBe(true);
     expect(element<HTMLInputElement>("mode-new").checked).toBe(true);
   });

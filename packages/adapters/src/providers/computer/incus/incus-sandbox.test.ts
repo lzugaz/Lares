@@ -68,7 +68,7 @@ describe("IncusSandboxProvider", () => {
         alias: "lares/computer:v1",
       },
       config: {
-        "user.lares-bot-id": "bot-a",
+        "user.rakazo-bot-id": "bot-a",
         "limits.cpu": "1",
         "limits.memory": "1536MiB",
         "limits.processes": "512",
@@ -879,7 +879,7 @@ describe("IncusSandboxProvider", () => {
 
 describe("ociImageSource", () => {
   it.each([
-    ["ghcr.io/lzugaz/lares/computer:edge", "https://ghcr.io", "lzugaz/Lares/computer:edge"],
+    ["ghcr.io/lzugaz/lares/computer:edge", "https://ghcr.io", "lzugaz/lares/computer:edge"],
     [
       "registry.example.test:5000/computer@sha256:abc",
       "https://registry.example.test:5000",

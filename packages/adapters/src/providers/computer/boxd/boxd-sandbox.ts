@@ -68,10 +68,10 @@ import {
 
 const DISPLAY_START = 20;
 const HOME = "/home/boxd";
-const WORKSPACE = `${HOME}/lares-home`;
+const WORKSPACE = `${HOME}/rakazo-home`;
 const BROWSER_PROFILES = `${WORKSPACE}/.browser-profiles`;
 /** Outside the workspace so checkpoints never carry it. */
-const COMMAND_ENV = `${HOME}/.lares-command-env`;
+const COMMAND_ENV = `${HOME}/.rakazo-command-env`;
 /** The desktop gateway serves every screen and terminal on this port, each behind its own token. */
 const SCREEN_PORT = 6100;
 const SCREEN_PROXY = "screen";

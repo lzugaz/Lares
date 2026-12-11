@@ -1,7 +1,7 @@
 import { workspaceArchive } from "../../storage/workspace-archive.test-support.js";
 import type { CommandResult } from "./remote-desktop-sandbox.js";
 
-const WORKSPACE = "/home/user/lares-home/";
+const WORKSPACE = "/home/user/rakazo-home/";
 
 /**
  * Answers the export's archive script over a fake's in-memory files: one part holding every

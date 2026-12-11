@@ -76,7 +76,7 @@ Native file reads and workspace exports are limited to 8 MiB per file. A larger 
   `https://api.sb.createos.sh`, `s-2vcpu-2gb`, and `desktop:1`.
 - **Boat** provides a managed Linux desktop through `BOAT_API_KEY` and optionally
   `BOAT_API_URL`. Lares always creates or resumes sandboxes with `noEnv: true`, keeps the portable
-  workspace under `/home/user/lares-home`, and refreshes a two-hour TTL. Boat uses the shared Linux
+  workspace under `/home/user/rakazo-home`, and refreshes a two-hour TTL. Boat uses the shared Linux
   desktop runtime and protected port routes for concurrent bot desktops. Each bot has its own
   persistent Chrome profile; logins are not shared between bots.
 - **Local computer access** in the app-managed Electron instance runs commands on Windows, macOS,
@@ -173,7 +173,7 @@ Each pod runs the image's own user (uid 1000) with no service account token and 
 with all Linux capabilities dropped, privilege escalation off and the runtime's default seccomp
 profile, like a Docker computer (these apply to newly created pods; a pod that was already running
 keeps its old spec until it is stopped and recreated),
-and is labelled `app.kubernetes.io/name=lares-computer` and `lares-bot-id=<bot id>`. Commands,
+and is labelled `app.kubernetes.io/name=lares-computer` and `rakazo-bot-id=<bot id>`. Commands,
 file transfers and workspace save and restore go through `pods/exec`; save and restore stream the
 home as one tar archive. Screens use the image's desktop gateway on the pod IP, so the API, the
 worker and the web screen proxy must be able to reach pods in that namespace on port `6080` and the
@@ -249,7 +249,7 @@ supported sharing arrangement instead. See [local volume requirements](https://k
 
 Preserve the sandbox boundary when allowing the new volume. Admission should allow only the
 named home PVC, mounted at `/home/lares`, with a `subPath` exactly equal to
-`homes/` plus the pod's validated `lares-bot-id` label. Reject parent paths, a mount of the entire
+`homes/` plus the pod's validated `rakazo-bot-id` label. Reject parent paths, a mount of the entire
 claim, other home keys, host paths, injected credentials, and privileged containers. Keep the
 service-account token disabled. These restrictions constrain the pods created by the trusted
 computer manager; they do not make that manager an untrusted tenant. Validate admission using
@@ -343,7 +343,7 @@ own start command and every command run as uid 1000, set on the instance and on 
 than taken from the image's user, with no privilege
 escalation, the same boundary as a Docker computer, so a custom image must keep that command.
 
-Each start creates a new instance named `lares-<uuid>` and labelled `user.lares-bot-id=<bot id>`;
+Each start creates a new instance named `lares-<uuid>` and labelled `user.rakazo-bot-id=<bot id>`;
 one carrying another bot's id is never reused or deleted. Instances are ephemeral: Incus deletes
 one when it stops, and the saved workspace is the persistence boundary, copied in when a computer
 starts and saved back when it stops, as on Kubernetes. Only cache paths and the screen size are set

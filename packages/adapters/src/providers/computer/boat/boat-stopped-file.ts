@@ -21,9 +21,9 @@ type SnapshotClient = Pick<
 /** A slow snapshot lookup should give way to the normal live read. */
 const STOPPED_READ_TIMEOUT_MS = 30_000;
 const WORKSPACE_TREE_ROOTS = [
-  "home/user/lares-home",
-  "home_user/lares-home",
-  "lares-home",
+  "home/user/rakazo-home",
+  "home_user/rakazo-home",
+  "rakazo-home",
 ] as const;
 
 type Step = "get" | "latest" | "stop" | "file" | "read" | "tree";

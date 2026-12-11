@@ -125,7 +125,7 @@ describe("boxd computers", () => {
     expect(sent.cwd).toBe(`${BOXD_WORKSPACE}/notes`);
     // The command removed its environment file as it started.
     expect([...boxd.machine(computer.providerRef).files.keys()]).not.toContainEqual(
-      expect.stringContaining(".lares-command-env/"),
+      expect.stringContaining(".rakazo-command-env/"),
     );
   });
 

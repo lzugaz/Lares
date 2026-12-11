@@ -55,7 +55,7 @@ const IMAGE_USER = 1000;
 const IMAGE_COMMAND = "/usr/bin/env -u LD_PRELOAD /usr/local/bin/lares-computer";
 // Names the bot that owns an instance. An instance carrying another bot's value is never
 // reused or replaced.
-const BOT_ID_KEY = "user.lares-bot-id";
+const BOT_ID_KEY = "user.rakazo-bot-id";
 
 export interface IncusSandboxOptions {
   /** HTTPS address of the Incus API, such as `https://incus.example.test:8443`. */

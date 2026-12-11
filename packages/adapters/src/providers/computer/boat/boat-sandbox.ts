@@ -115,12 +115,12 @@ import { listBoatStoppedFiles, readBoatStoppedFile } from "./boat-stopped-file.j
 
 const DISPLAY_START = 20;
 const BOAT_HOME = "/home/user";
-const BOAT_WORKSPACE = `${BOAT_HOME}/lares-home`;
+const BOAT_WORKSPACE = `${BOAT_HOME}/rakazo-home`;
 const BOAT_BROWSER_PROFILES = `${BOAT_WORKSPACE}/.browser-profiles`;
 /** Outside the workspace so checkpoints never carry it. Boat runs every command as `user`. */
-const BOAT_COMMAND_ENV = "/home/user/.lares-command-env";
+const BOAT_COMMAND_ENV = "/home/user/.rakazo-command-env";
 /** Where an export archives the workspace; outside it for the same reason. */
-const BOAT_ARCHIVE_PREFIX = "/tmp/lares-workspace-archive-";
+const BOAT_ARCHIVE_PREFIX = "/tmp/rakazo-workspace-archive-";
 const BOAT_READY_TIMEOUT_MS = 5 * 60_000;
 const BOAT_RECOVER_POLL_MAX_MS = 15_000;
 const BOAT_RESTORE_RETRY_MS = 1_000;

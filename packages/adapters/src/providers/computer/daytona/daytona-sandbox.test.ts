@@ -301,10 +301,10 @@ describe("DaytonaSandboxProvider", () => {
       "packages/core/notes.txt",
     ]);
     const visited = listing.mock.calls.map(([directory]) => directory);
-    expect(visited).not.toContain("/home/daytona/lares-home/project/node_modules");
-    expect(visited).not.toContain("/home/daytona/lares-home/.cache");
-    expect(visited).not.toContain("/home/daytona/lares-home/.yarn/cache");
-    expect(visited).not.toContain("/home/daytona/lares-home/.browser-profiles/chromium/Cache");
+    expect(visited).not.toContain("/home/daytona/rakazo-home/project/node_modules");
+    expect(visited).not.toContain("/home/daytona/rakazo-home/.cache");
+    expect(visited).not.toContain("/home/daytona/rakazo-home/.yarn/cache");
+    expect(visited).not.toContain("/home/daytona/rakazo-home/.browser-profiles/chromium/Cache");
   });
 
   it("refuses an over-limit home before downloading any of its files", async () => {
@@ -420,7 +420,7 @@ describe("DaytonaSandboxProvider", () => {
     // Secrets go in the env field, never in command text.
     expect(fixture.executeCommand).toHaveBeenCalledWith(
       "'env' '-u' 'FAILED' '--' 'echo' 'hello'",
-      "/home/daytona/lares-home",
+      "/home/daytona/rakazo-home",
       { FAKE_TOKEN: "fake-secret" },
       300,
     );

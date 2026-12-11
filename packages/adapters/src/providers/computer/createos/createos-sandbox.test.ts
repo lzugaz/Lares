@@ -263,7 +263,7 @@ const computer: ComputerRef = {
 function createosBotProfile(botId: string) {
   return browserProfilePathForScreen(botId, {
     ...DEFAULT_DESKTOP_ENV,
-    browserProfilesDir: "/home/desktop/lares-home/.browser-profiles",
+    browserProfilesDir: "/home/desktop/rakazo-home/.browser-profiles",
   });
 }
 
@@ -408,7 +408,7 @@ describe("CreateOSSandboxProvider", () => {
     ]);
     const exec = fixture.execs.at(-1);
     expect(exec?.command).toBe(
-      `mkdir -p '/home/desktop/lares-home/notes' && cd '/home/desktop/lares-home/notes' && eval "$(cat)" && 'env' '-u' 'FAILED' '--' 'echo' 'hello'`,
+      `mkdir -p '/home/desktop/rakazo-home/notes' && cd '/home/desktop/rakazo-home/notes' && eval "$(cat)" && 'env' '-u' 'FAILED' '--' 'echo' 'hello'`,
     );
     expect(exec?.stdin).toBe("export TEST_VALUE='works'\n");
   });

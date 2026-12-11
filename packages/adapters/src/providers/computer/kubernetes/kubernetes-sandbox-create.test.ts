@@ -96,7 +96,7 @@ describe("Kubernetes pod create requests", () => {
         readNamespacedPod.mockReturnValue(deferred<V1Pod>().promise);
       else
         readNamespacedPod.mockResolvedValue({
-          metadata: { labels: state === "other bot" ? { "lares-bot-id": "bot-b" } : {} },
+          metadata: { labels: state === "other bot" ? { "rakazo-bot-id": "bot-b" } : {} },
         });
       const result = providerFor({
         createNamespacedPod,

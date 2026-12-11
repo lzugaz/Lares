@@ -58,7 +58,7 @@ import {
 const DISPLAY_START = 20;
 /** The page tools are optional, so a stalled download gives up as Boat's and Daytona's do. */
 const PAGE_BROWSER_INSTALL_MS = 120_000;
-const REMOTE_WORKSPACE = "/home/user/lares-home";
+const REMOTE_WORKSPACE = "/home/user/rakazo-home";
 const REMOTE_BROWSER_PROFILES = `${REMOTE_WORKSPACE}/.browser-profiles`;
 const REMOTE_ARCHIVE_PREFIX = "/tmp/lares-workspace-export-";
 /** Each part is one read, held in memory until the archive reader has consumed it. */

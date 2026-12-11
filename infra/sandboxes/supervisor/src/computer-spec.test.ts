@@ -663,7 +663,7 @@ describe("graphical computer spec", () => {
     expect(dockerfile).toMatch(/lares-browser\.desktop/);
     expect(dockerfile).toMatch(/control.py/);
     expect(dockerfile).toMatch(/USER 1000:1000/);
-    expect(start).toMatch(/rakazo-computer-control/);
+    expect(start).toMatch(/lares-computer-control/);
     expect(start).toMatch(/lares-browser/);
     expect(start).not.toMatch(/browser\.log/);
     expect(start).toMatch(/xdg-mime default lares-browser\.desktop/);
@@ -2818,7 +2818,7 @@ describe("computer home storage", () => {
       "utf8",
     );
     expect(start).toMatch(
-      /while true; do\s+\/usr\/local\/bin\/rakazo-computer-control\s+sleep 1\s+done >\/tmp\/lares\/control\.log 2>&1 &/,
+      /while true; do\s+\/usr\/local\/bin\/lares-computer-control\s+sleep 1\s+done >\/tmp\/lares\/control\.log 2>&1 &/,
     );
     // PID 1 terminates both the background loop and its current child on stop.
     expect(start).toContain("kill -TERM -- -1");
@@ -2844,7 +2844,7 @@ describe("computer home storage", () => {
             "control() { echo control; return 137; }",
             'sleep() { echo "delay $1"; attempts=$((attempts + 1)); if [ "$attempts" -eq 2 ]; then exit 0; fi; }',
             loop
-              ?.replace("/usr/local/bin/rakazo-computer-control", "control")
+              ?.replace("/usr/local/bin/lares-computer-control", "control")
               .replace(" >/tmp/lares/control.log 2>&1 &", ""),
           ].join("\n"),
         ],

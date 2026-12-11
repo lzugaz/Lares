@@ -211,7 +211,8 @@ COPY --chmod=644 user-env.sh /usr/local/lib/lares-user-env.sh
 COPY --chmod=755 control.py /usr/local/bin/lares-computer-control
 # Tells the supervisor this control service accepts scrolls aimed at a point and sideways
 # scrolls; it sends those to older images through its fallback instead.
-LABEL lares.control.aimedScroll="1"
+# The label name is kept from the former project name: the supervisor reads it from images of either generation.
+LABEL rakazo.control.aimedScroll="1"
 COPY --from=capture-builder /build/liblares-xcapture.so /usr/local/lib/liblares-xcapture.so
 COPY --chmod=755 lares-browser /usr/local/bin/lares-browser
 COPY --chmod=755 lares-browser-egress /usr/local/bin/lares-browser-egress

@@ -79,7 +79,7 @@ describe("instabox computer backend", () => {
       ctx,
     );
     const { files } = emulator.computers.get(computer.id)!;
-    files.set("/home/user/lares-home/notes/deep/x", { content: new Uint8Array(1), mode: 0o644 });
+    files.set("/home/user/rakazo-home/notes/deep/x", { content: new Uint8Array(1), mode: 0o644 });
     expect(await provider.listFiles(computer, "notes", ctx)).toEqual([
       { path: "notes/a b.txt", kind: "file", size: 2 },
       { path: "notes/deep", kind: "dir", size: 4096 },

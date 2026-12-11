@@ -45,7 +45,7 @@ describeE2b("live E2B canary", () => {
       signal: new AbortController().signal,
     };
     const computer = await sandbox.provision(
-      { botId: "canary", homePath: "/home/user/lares-home" },
+      { botId: "canary", homePath: "/home/user/rakazo-home" },
       ctx,
     );
     try {
@@ -75,7 +75,7 @@ describeBoat("live Boat canary", () => {
       userId: "boat-canary",
       signal: new AbortController().signal,
     };
-    const request = { botId: "boat-canary", homePath: "/home/user/lares-home" };
+    const request = { botId: "boat-canary", homePath: "/home/user/rakazo-home" };
     let computer = await sandbox.provision(request, ctx);
     try {
       await sandbox.prepare(computer, ctx);
@@ -129,7 +129,7 @@ describeBoxd("live boxd canary", () => {
       }
       return stdout;
     };
-    const request = { botId: "boxd-canary", homePath: "/home/boxd/lares-home" };
+    const request = { botId: "boxd-canary", homePath: "/home/boxd/rakazo-home" };
     let computer = await sandbox.provision(request, ctx);
     try {
       await sandbox.prepare(computer, ctx);
@@ -183,7 +183,7 @@ describeInstabox("live instabox canary", () => {
       }
       return stdout;
     };
-    const request = { botId: "instabox-canary", homePath: "/home/user/lares-home" };
+    const request = { botId: "instabox-canary", homePath: "/home/user/rakazo-home" };
     let computer = await sandbox.provision(request, ctx);
     try {
       await sandbox.prepare(computer, ctx);
@@ -308,7 +308,7 @@ describe.skipIf(!process.env.VERIFY_PROVIDERS || !process.env.NOVITA_API_KEY)(
         userId: "novita-canary",
         signal: new AbortController().signal,
       };
-      const request = { botId: "novita-canary", homePath: "/home/user/lares-home" };
+      const request = { botId: "novita-canary", homePath: "/home/user/rakazo-home" };
       let computer = await sandbox.provision(request, ctx);
       try {
         await sandbox.prepare(computer, ctx);
@@ -357,7 +357,7 @@ describeCreateos("live CreateOS canary", () => {
       userId: "createos-canary",
       signal: new AbortController().signal,
     };
-    const request = { botId: "createos-canary", homePath: "/home/desktop/lares-home" };
+    const request = { botId: "createos-canary", homePath: "/home/desktop/rakazo-home" };
     let computer = await sandbox.provision(request, ctx);
     try {
       await sandbox.prepare(computer, ctx);
