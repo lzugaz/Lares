@@ -3,13 +3,13 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Api, Model } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
+import { runWithLogContext } from "@lares/logging";
 import { SpanStatusCode } from "@opentelemetry/api";
 import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
   TracerProvider,
 } from "@opentelemetry/sdk-trace";
-import { runWithLogContext } from "@rakazo/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { internalAgentToolResult } from "../../../approvals/approval-effect.js";
 import { MISSING_TOOL_FINAL_RESPONSE_ERROR, PiAgentRuntime } from "../pi-runtime.js";
@@ -105,17 +105,17 @@ describe("Pi OpenTelemetry", () => {
     expect(spans).toHaveLength(6);
     for (const runId of ["first", "second"]) {
       const run = spans.find(
-        (s) => s.name === "rakazo.agent.run" && s.attributes["rakazo.run.id"] === runId,
+        (s) => s.name === "lares.agent.run" && s.attributes["lares.run.id"] === runId,
       )!;
       const children = spans.filter(
-        (s) => s.name !== run.name && s.attributes["rakazo.run.id"] === runId,
+        (s) => s.name !== run.name && s.attributes["lares.run.id"] === runId,
       );
       expect(children).toHaveLength(2);
       for (const span of children) {
         expect(span.spanContext().traceId).toBe(run.spanContext().traceId);
         expect(span.attributes).toMatchObject({
-          "rakazo.bot.id": ids.botId,
-          "rakazo.routine.id": ids.routineId,
+          "lares.bot.id": ids.botId,
+          "lares.routine.id": ids.routineId,
         });
       }
       const tool = children.find((s) => s.name === "pi.agent.tool")!;
@@ -321,7 +321,7 @@ describe("Pi OpenTelemetry", () => {
         failure === "provider" ? "private provider failure" : MISSING_TOOL_FINAL_RESPONSE_ERROR,
       );
       await provider.forceFlush();
-      const run = output.getFinishedSpans().find((span) => span.name === "rakazo.agent.run")!;
+      const run = output.getFinishedSpans().find((span) => span.name === "lares.agent.run")!;
       expect(run.status.code).toBe(SpanStatusCode.ERROR);
       expect(run.events).toEqual([]);
       expect(JSON.stringify(run.attributes)).not.toContain("private");
@@ -432,9 +432,9 @@ describe("Pi OpenTelemetry", () => {
       expect(spans.filter((span) => span.name === "pi.ai.request")).toHaveLength(2);
       const tool = spans.find((span) => span.name === "pi.agent.tool")!;
       expect(tool.attributes).toMatchObject({
-        "rakazo.bot.id": ids.botId,
-        "rakazo.run.id": ids.runId,
-        "rakazo.routine.id": ids.routineId,
+        "lares.bot.id": ids.botId,
+        "lares.run.id": ids.runId,
+        "lares.routine.id": ids.routineId,
         "pi.agent.tool.name": "fixture_tool",
         "pi.agent.tool.success": !failed,
       });

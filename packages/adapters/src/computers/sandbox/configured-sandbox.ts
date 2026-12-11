@@ -14,9 +14,9 @@ import type {
   UnreferencedMachine,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
 import { credentialDigest } from "../../secrets/credential-digest.js";
 import { cancelComputerRunWork, probeBackgroundWork, providerKeepsHome } from "../computer-idle.js";
 import {

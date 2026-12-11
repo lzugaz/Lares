@@ -1,10 +1,10 @@
-import { t } from "@lingui/core/macro";
 import type {
   PairedPhoneSession,
   PhonePairingCodeResponse,
   PhonePairingListResponse,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@lares/contracts";
+import { readBoundedJsonResponse } from "@lares/core";
+import { t } from "@lingui/core/macro";
 import { authErrorText } from "../query/user-error";
 
 async function parseError(response: Response, fallback: string): Promise<Error> {

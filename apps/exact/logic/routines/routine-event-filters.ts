@@ -3,19 +3,19 @@ import type {
   RoutineEventFilters,
   RoutineEventTrigger,
   RoutineWatch,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   buildRoutineEventFilters,
   ROUTINE_EVENT_CONTAINS_MAX,
   ROUTINE_EVENT_PHRASE_MAX_LENGTH,
   ROUTINE_EVENT_TRIGGERS,
   routineEventTriggers,
-} from "@rakazo/core/routine-presets";
+} from "@lares/core/routine-presets";
 import {
   describeRoutineEventField,
   englishRoutineEventMessage,
   routineEventConditionParts,
-} from "@rakazo/i18n/routine-event-messages";
+} from "@lares/i18n/routine-event-messages";
 import type { Result } from "../../app.contract.d.ts";
 import { Refusal } from "../api/client.ts";
 

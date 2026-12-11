@@ -20,7 +20,7 @@ ipcRenderer.on("desktop.settings.open", () => {
   for (const listener of settingsListeners) listener();
 });
 
-contextBridge.exposeInMainWorld("rakazoDesktop", {
+contextBridge.exposeInMainWorld("laresDesktop", {
   platform: process.platform,
   nativeWindowFrame: process.platform === "win32",
   clipboard: {
@@ -115,7 +115,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
       }
     : {}),
   // Main starts the window with this argument where it can install pages as apps.
-  ...(process.argv.includes("--rakazo-page-apps")
+  ...(process.argv.includes("--lares-page-apps")
     ? {
         pageApps: {
           install: (input) => ipcRenderer.invoke("desktop.pageApps.install", input),

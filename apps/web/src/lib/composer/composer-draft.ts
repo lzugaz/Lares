@@ -1,9 +1,9 @@
-import type { ComposerMentionBinding } from "@rakazo/core";
+import type { ComposerMentionBinding } from "@lares/core";
 import {
   createKeyedListeners,
   legacyBotDraftKey,
   validateComposerMentionBindings,
-} from "@rakazo/core";
+} from "@lares/core";
 
 export const COMPOSER_DRAFT_STORAGE_PREFIX = "rakazo.composerDraft.";
 const COMPOSER_BINDINGS_STORAGE_PREFIX = "rakazo.composerBindings.";

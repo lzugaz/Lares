@@ -63,7 +63,7 @@ def vitest_config_files(config):
     return sorted(paths)
 
 
-AREAS = ("web", "e2e", "www", "native", "compose", "all_packages")
+AREAS = ("web", "e2e", "native", "compose", "all_packages")
 EVERY_SHARD = "[1,2,3,4]"
 
 
@@ -72,7 +72,7 @@ def expect(*on, unit=EVERY_SHARD):
 
 
 PRODUCT = ("web", "e2e")
-EVERY_BROWSER_AREA = (*PRODUCT, "www")
+EVERY_BROWSER_AREA = PRODUCT
 
 
 class ChangedAreasTests(unittest.TestCase):
@@ -82,9 +82,7 @@ class ChangedAreasTests(unittest.TestCase):
             (".agents/skills/x/SKILL.md", expect(unit="[]")),
             (".claude/settings.json", expect(unit="[]")),
             ("CHANGELOG.md", expect(unit="[]")),
-            ("docs/getting-started.md", expect("www", unit="[1]")),
-            ("apps/www/src/page.astro", expect("www", unit="[1]")),
-            ("apps/www/package.json", expect(*EVERY_BROWSER_AREA, "all_packages")),
+            ("docs/getting-started.md", expect(unit="[1]")),
             ("apps/exact/app.forma", expect("web")),
             ("apps/worker/src/index.ts", expect("web")),
             ("packages/adapters/src/slack.ts", expect("web", "e2e")),
@@ -152,14 +150,6 @@ class ChangedAreasTests(unittest.TestCase):
             ["apps/c/src/stub.ts", "packages/a/src/setup.ts", "packages/b/src/extra-setup.ts"],
         )
 
-    def test_marketing_site_and_docs_together_stay_out_of_the_product_suites(self):
-        def change(root):
-            write("apps/www/src/page.astro")(root)
-            write("docs/getting-started.md")(root)
-            write("CHANGELOG.md")(root)
-
-        self.assertEqual(areas(change), expect("www", unit="[1]"))
-
     def test_a_rename_out_of_the_web_app_counts_its_old_path(self):
         def move(root):
             (root / "apps/mobile/assets").mkdir()
@@ -170,7 +160,7 @@ class ChangedAreasTests(unittest.TestCase):
     def test_browser_clients_skip_the_postgres_journeys(self):
         cases = [
             ("apps/web/src/app.ts", expect("web", "e2e")),
-            ("packages/ui-web/src/button.tsx", expect("web", "e2e", "www")),
+            ("packages/ui-web/src/button.tsx", expect("web", "e2e")),
             ("packages/chat-ui/src/thread.tsx", expect("web", "e2e")),
             ("apps/desktop/src/main/main.ts", expect("web", "e2e", "native")),
             ("apps/web/package.json", expect(*PRODUCT, "all_packages")),
@@ -187,33 +177,6 @@ class ChangedAreasTests(unittest.TestCase):
             ("scripts/checks/bundle-size.budgets.json", expect("web", unit="[]")),
             # Unit and script tests read the release workflows, but no product suite builds them.
             (".github/workflows/release-mobile.yml", expect("all_packages")),
-        ]
-        for path, expected in cases:
-            with self.subTest(path=path):
-                self.assertEqual(areas(write(path)), expected)
-
-    def test_www_packages_are_the_marketing_sites_workspace_dependencies(self):
-        repo = SCRIPT.parents[2]
-        manifests = {}
-        for manifest in [*repo.glob("apps/*/package.json"), *repo.glob("packages/*/package.json")]:
-            data = json.loads(manifest.read_text())
-            deps = {**data.get("dependencies", {}), **data.get("devDependencies", {}), **data.get("peerDependencies", {})}
-            manifests[data["name"]] = (manifest.parent, [name for name, spec in deps.items() if str(spec).startswith("workspace:")])
-        closure, pending = set(), list(manifests["@rakazo/www"][1])
-        while pending:
-            name = pending.pop()
-            if name not in closure:
-                closure.add(name)
-                pending.extend(manifests[name][1])
-        expected = sorted(manifests[name][0].name for name in closure)
-        declared = re.search(r'^WWW_PACKAGES="([^"]*)"$', SCRIPT.read_text(), re.M).group(1).split()
-        self.assertEqual(sorted(declared), expected)
-
-    def test_marketing_screenshots_follow_the_packages_the_site_imports(self):
-        cases = [
-            ("packages/contracts/src/clients/client-build.ts", expect(*EVERY_BROWSER_AREA)),
-            ("packages/db/src/database/client.ts", expect(*PRODUCT)),
-            ("apps/api/src/server.ts", expect(*PRODUCT)),
         ]
         for path, expected in cases:
             with self.subTest(path=path):

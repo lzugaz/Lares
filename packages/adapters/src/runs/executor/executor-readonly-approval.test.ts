@@ -5,24 +5,24 @@ import type {
   BrowserProvider,
   ConnectorCall,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { MemoryRevisionConflictError } from "@lares/adapter-kit";
 import type {
   ModelRoleSettings,
   ReplyMode,
   ScopedBatchAction,
   SpendingLimit,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   CATALOG_APPROVAL_TOOL,
   connectionToolRuleValue,
-} from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
-import { inboundRoutineBlock } from "@rakazo/core";
-import { approvalEffectKey, toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import type { PrismaClient } from "@rakazo/db";
-import { createPendingSteeringRun, sendUserMessage } from "@rakazo/db";
+} from "@lares/contracts";
+import type { ActionApprovalRule } from "@lares/core";
+import { inboundRoutineBlock } from "@lares/core";
+import { approvalEffectKey, toolEffectIdempotencyKey } from "@lares/core/node/approval-effect-key";
+import type { PrismaClient } from "@lares/db";
+import { createPendingSteeringRun, sendUserMessage } from "@lares/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   boundDirectApprovalRequest,
@@ -4636,8 +4636,8 @@ describe("selected approval decision model execution", () => {
 });
 
 it("tries a connected approval backup when the deployment checker is unavailable", async () => {
-  vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "missing-provider");
-  vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "missing-model");
+  vi.stubEnv("LARES_AUTO_REVIEW_PROVIDER", "missing-provider");
+  vi.stubEnv("LARES_AUTO_REVIEW_MODEL", "missing-model");
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
     new Response(
       JSON.stringify({
@@ -4693,8 +4693,8 @@ it("asks instead of using deployment credentials after a selected approval conne
 
 it("uses the OpenRouter environment key for a decision checker on another deployment provider", async () => {
   vi.stubEnv("PI_DEFAULT_PROVIDER", "anthropic");
-  vi.stubEnv("RAKAZO_AUTO_REVIEW_PROVIDER", "openrouter");
-  vi.stubEnv("RAKAZO_AUTO_REVIEW_MODEL", "typesafe/jev-1.14");
+  vi.stubEnv("LARES_AUTO_REVIEW_PROVIDER", "openrouter");
+  vi.stubEnv("LARES_AUTO_REVIEW_MODEL", "typesafe/jev-1.14");
   vi.stubEnv("OPENROUTER_API_KEY", "fake-environment-review-key");
   const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
     new Response(

@@ -1,6 +1,5 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { AccountItem, Bot, BotSection } from "@rakazo/contracts";
-import { botRemovalWarning } from "@rakazo/i18n/bot-removal";
+import type { AccountItem, Bot, BotSection } from "@lares/contracts";
+import { botRemovalWarning } from "@lares/i18n/bot-removal";
 import {
   Button,
   Checkbox,
@@ -13,7 +12,8 @@ import {
   Input,
   RadioGroup,
   RadioGroupItem,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import { useId, useState } from "react";

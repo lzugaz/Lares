@@ -1,4 +1,4 @@
-import { ComputerProviderDescriptorSchema } from "@rakazo/contracts";
+import { ComputerProviderDescriptorSchema } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import {
   computerProviderDescriptor,

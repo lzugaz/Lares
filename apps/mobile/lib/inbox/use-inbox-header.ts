@@ -1,5 +1,5 @@
+import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@rakazo/contracts";
 import type { Href } from "expo-router";
 import { useNavigation, useRouter } from "expo-router";
 import type { ReactNode } from "react";

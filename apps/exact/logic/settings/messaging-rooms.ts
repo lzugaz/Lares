@@ -1,6 +1,6 @@
-import type { AutomatedSenderPolicies, AutomatedSenderPolicyMode } from "@rakazo/contracts";
-import { ExternalConversationPolicySchema } from "@rakazo/contracts";
-import { messagingProviderName } from "@rakazo/core/messaging-providers";
+import type { AutomatedSenderPolicies, AutomatedSenderPolicyMode } from "@lares/contracts";
+import { ExternalConversationPolicySchema } from "@lares/contracts";
+import { messagingProviderName } from "@lares/core/messaging-providers";
 import {
   AUTOMATED_SENDER_MODES,
   ambientValue,
@@ -10,7 +10,7 @@ import {
   senderPolicy,
   withRollupHours,
   withSenderMode,
-} from "@rakazo/core/room-settings";
+} from "@lares/core/room-settings";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 

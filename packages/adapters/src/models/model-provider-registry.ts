@@ -1,12 +1,12 @@
-import type { MediaGenerationProvider, ModelUsageLookup } from "@rakazo/adapter-kit";
+import type { MediaGenerationProvider, ModelUsageLookup } from "@lares/adapter-kit";
 import type {
   ModelCatalogEntry,
   ModelOAuthSignInMode,
   ModelRoutingField,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { GOOGLE_KEY_AUTHENTICATION_ERROR, MODEL_KEY_REJECTED_ERROR } from "@rakazo/contracts";
-import { readBoundedJsonResponse, requestDeadline } from "@rakazo/core";
+} from "@lares/contracts";
+import { GOOGLE_KEY_AUTHENTICATION_ERROR, MODEL_KEY_REJECTED_ERROR } from "@lares/contracts";
+import { readBoundedJsonResponse, requestDeadline } from "@lares/core";
 import type { PlanLimitsProvider } from "../billing/plan-limits-providers.js";
 import {
   chatGptPlanLimitsProvider,

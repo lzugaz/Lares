@@ -1,16 +1,16 @@
-import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { useExternalLinkOpener } from "@rakazo/chat-ui/web";
-import type { MessageBlock } from "@rakazo/contracts";
-import { MCP_APP_VIEWER_PATH } from "@rakazo/contracts/content-security-policy";
+import { useTimeout } from "@lares/chat-ui/hooks";
+import { useExternalLinkOpener } from "@lares/chat-ui/web";
+import type { MessageBlock } from "@lares/contracts";
+import { MCP_APP_VIEWER_PATH } from "@lares/contracts/content-security-policy";
 import {
   composerDraftKey,
   createMcpAppHost,
   mcpAppCardHeight,
   mcpAppCsp,
   mcpAppDocument,
-} from "@rakazo/core";
-import { cn } from "@rakazo/ui-web";
+} from "@lares/core";
+import { cn } from "@lares/ui-web";
+import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { offerComposerText } from "../../lib/composer/composer-draft";
@@ -115,7 +115,7 @@ export function McpAppCard({ block, target }: { block: AppBlock; target: Artifac
       hostContext: contextRef.current,
       csp,
       send: (message) =>
-        frame.current?.contentWindow?.postMessage({ type: "rakazo-app:host", message }, "*"),
+        frame.current?.contentWindow?.postMessage({ type: "lares-app:host", message }, "*"),
       // One action per click or key, and only while this frame still holds the focus.
       allowAction: () => {
         const gesture = usedGesture.latest;
@@ -140,7 +140,7 @@ export function McpAppCard({ block, target }: { block: AppBlock; target: Artifac
   useEventListener(host ? window : null, "message", (event) => {
     if (!host || event.source !== frame.current?.contentWindow) return;
     const data = event.data as { type?: unknown; message?: unknown; gesture?: unknown };
-    if (data?.type !== "rakazo-app:view") return;
+    if (data?.type !== "lares-app:view") return;
     host.usedGesture.latest = typeof data.gesture === "string" ? data.gesture : null;
     const message = data.message as { method?: unknown };
     if (message?.method === "ui/initialize") setStarted(true);
@@ -185,7 +185,7 @@ export function McpAppCard({ block, target }: { block: AppBlock; target: Artifac
             referrerPolicy="no-referrer"
             onLoad={() =>
               frame.current?.contentWindow?.postMessage(
-                { type: "rakazo-app:load", ...appDocument },
+                { type: "lares-app:load", ...appDocument },
                 "*",
               )
             }

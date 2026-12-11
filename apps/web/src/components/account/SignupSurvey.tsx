@@ -1,11 +1,10 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { SignupSurvey as SignupSurveyAnswers } from "@rakazo/contracts";
+import type { SignupSurvey as SignupSurveyAnswers } from "@lares/contracts";
 import {
   SIGNUP_SURVEY_TEAM_SIZES,
   signupSurveyAsksTeamSize,
   signupSurveyTeamSizeLabel,
-} from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/contracts";
+import { bestEffort } from "@lares/logging/best-effort";
 import {
   Button,
   Input,
@@ -14,7 +13,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
 import { useSignOut } from "../../lib/auth/sign-out";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
@@ -136,7 +136,7 @@ export function SignupSurvey({ onDone }: { onDone: () => void }) {
 export function PrePaymentSignupSurvey({ onDone }: { onDone: () => void }) {
   const { signingOut, logOut } = useSignOut("/sign-in", toast.error);
   return (
-    <div className="min-h-full bg-background px-6 py-12" data-rakazo-surface="onboarding">
+    <div className="min-h-full bg-background px-6 py-12" data-lares-surface="onboarding">
       <AccountMenu signingOut={signingOut} onLogOut={() => void logOut()} />
       <div className="mx-auto w-full max-w-[560px]">
         <SignupSurvey onDone={onDone} />

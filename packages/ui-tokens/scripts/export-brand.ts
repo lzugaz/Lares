@@ -71,7 +71,7 @@ async function ico(name: string, sizes: number[]) {
   await writeFile(path(name), Buffer.concat([header, ...frames]));
 }
 
-for (const app of ["web", "www"]) {
+for (const app of ["web"]) {
   const publicDir = `apps/${app}/public`;
   await png(`${publicDir}/favicon-16x16.png`, 16, true);
   await png(`${publicDir}/favicon-32x32.png`, 32, true);
@@ -81,12 +81,6 @@ for (const app of ["web", "www"]) {
   await png(`${publicDir}/icon-512.png`, 512, false);
   await ico(`${publicDir}/favicon.ico`, [16, 32, 48]);
 }
-await mkdir(path("apps/www/public/brand"), { recursive: true });
-await png("apps/www/public/brand/rakazo-mark.png", 256, true);
-// The site header shows the mark at 36px; 72px covers 2x screens.
-await sharp(await mark(72, true))
-  .webp({ quality: 90 })
-  .toFile(path("apps/www/public/brand/rakazo-mark-72.webp"));
 await png("apps/mobile/assets/favicon.png", 128, true);
 await png("apps/mobile/assets/app-mark.png", 192, false);
 await png("apps/desktop/assets/icon.png", 1024, false);

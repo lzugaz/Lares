@@ -1,13 +1,12 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, Ticket, TicketPriority, TicketStatus } from "@rakazo/contracts";
-import { isTicketCompletedStatus, TICKET_STATUSES } from "@rakazo/contracts";
-import { Badge, Button } from "@rakazo/ui-web";
+import type { Bot, Ticket, TicketPriority, TicketStatus } from "@lares/contracts";
+import { isTicketCompletedStatus, TICKET_STATUSES } from "@lares/contracts";
+import { Badge, Button } from "@lares/ui-web";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web/components/ui/dropdown-menu";
+} from "@lares/ui-web/components/ui/dropdown-menu";
 import {
   Table,
   TableBody,
@@ -15,14 +14,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@rakazo/ui-web/components/ui/table";
+} from "@lares/ui-web/components/ui/table";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Ellipsis } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTicketPriorityLabels } from "./ticket-priority";
 import { useTicketStatusLabels } from "./ticket-status";
 
-const TICKET_DRAG_TYPE = "application/x-rakazo-ticket";
+const TICKET_DRAG_TYPE = "application/x-lares-ticket";
 
 const badgeColors = {
   success: { surface: "bg-success/10", dot: "bg-success" },

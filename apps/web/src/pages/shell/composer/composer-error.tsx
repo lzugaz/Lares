@@ -1,9 +1,9 @@
+import { computerHoursOut } from "@lares/contracts";
+import { isModelRequiredSendError, normalizeRunError, runErrorOffersRetry } from "@lares/core";
+import { translateRunError } from "@lares/i18n/run-error";
+import { Button } from "@lares/ui-web";
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/react/macro";
-import { computerHoursOut } from "@rakazo/contracts";
-import { isModelRequiredSendError, normalizeRunError, runErrorOffersRetry } from "@rakazo/core";
-import { translateRunError } from "@rakazo/i18n/run-error";
-import { Button } from "@rakazo/ui-web";
 import { FileIcon, RotateCw, X } from "lucide-react";
 import type { RefObject } from "react";
 import { useEffect, useId, useRef } from "react";

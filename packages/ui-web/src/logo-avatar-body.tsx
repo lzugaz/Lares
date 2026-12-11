@@ -3,7 +3,7 @@ import {
   LOGO_HELMET,
   LOGO_AVATAR_LIGHTING as lighting,
   logoAvatarPaint,
-} from "@rakazo/core";
+} from "@lares/core";
 import { memo } from "react";
 
 /** Fully vector body. The photographic grain is intentionally simplified. */

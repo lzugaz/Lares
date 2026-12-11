@@ -3,13 +3,13 @@ import type {
   McpServer,
   McpServerConnection,
   SpaceNavigation,
-} from "@rakazo/contracts";
-import { mcpServerConnection } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { mcpServerConnection } from "@lares/contracts";
 import {
   addedMcpEndpoints,
   customMcpServerInput,
   installedPluginParts,
-} from "@rakazo/core/app-catalog";
+} from "@lares/core/app-catalog";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

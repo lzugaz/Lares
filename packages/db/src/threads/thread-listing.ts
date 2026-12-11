@@ -4,7 +4,7 @@ import {
   BACKGROUND_RUN_TRIGGERS,
   isDeliveryMessage,
   plainTextFromMarkdown,
-} from "@rakazo/core";
+} from "@lares/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 

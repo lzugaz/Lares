@@ -1,4 +1,4 @@
-import { WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@rakazo/core";
+import { WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@lares/core";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -17,14 +17,14 @@ describe("BotAvatar", () => {
     );
     expect(html).toContain('data-lares-style="column"');
     expect(html).toContain('data-working="true"');
-    expect(html).toContain("rakazo-mascot-avatar-body-working");
-    expect(html).not.toContain("rakazo-bot-avatar-ring");
+    expect(html).toContain("lares-mascot-avatar-body-working");
+    expect(html).not.toContain("lares-bot-avatar-ring");
   });
 
   // Button sizes any SVG without a size class, which beats width/height attributes but not inline styles.
   it("sizes the character with an inline style so icon sizing in a button cannot shrink it", () => {
     const html = renderToString(<BotAvatar color="#8B5CF6::lares_blob" size={26} />);
-    const svg = html.match(/<svg[^>]*rakazo-lares-avatar[^>]*>/)?.[0];
+    const svg = html.match(/<svg[^>]*lares-lares-avatar[^>]*>/)?.[0];
     expect(svg).toMatch(/style="[^"]*width:26px;height:26px/);
   });
 
@@ -71,20 +71,20 @@ describe("BotAvatar", () => {
     );
     expect(html).toContain("<img");
     expect(html).not.toContain("<path");
-    expect(html).not.toContain("rakazo-mascot-avatar");
+    expect(html).not.toContain("lares-mascot-avatar");
   });
 
   it("keeps a working photo ring outside the clipped image and uses the status token", () => {
     const html = renderToString(
       <BotAvatar color="data:image/png;base64,abc" identity="maya" size={32} status="running" />,
     );
-    expect(html).toContain('class="rakazo-bot-avatar relative shrink-0 select-none"');
-    expect(html).toContain("rakazo-bot-avatar-picture");
-    expect(html).toContain("rakazo-bot-avatar-ring-working");
+    expect(html).toContain('class="lares-bot-avatar relative shrink-0 select-none"');
+    expect(html).toContain("lares-bot-avatar-picture");
+    expect(html).toContain("lares-bot-avatar-ring-working");
     expect(html).toContain("stroke-status-working");
     expect(html).toContain('data-working="true"');
-    expect(html.indexOf("rakazo-bot-avatar-picture")).toBeLessThan(
-      html.indexOf("rakazo-bot-avatar-ring"),
+    expect(html.indexOf("lares-bot-avatar-picture")).toBeLessThan(
+      html.indexOf("lares-bot-avatar-ring"),
     );
   });
 
@@ -94,7 +94,7 @@ describe("BotAvatar", () => {
         <BotAvatar color="data:image/png;base64,abc" identity="maya" size={32} status={status} />,
       );
       expect(html).toContain('data-working="false"');
-      expect(html).not.toContain("rakazo-bot-avatar-ring");
+      expect(html).not.toContain("lares-bot-avatar-ring");
     }
   });
 
@@ -102,9 +102,9 @@ describe("BotAvatar", () => {
     const html = renderToString(
       <BotAvatar color="data:image/png;base64,abc" identity="maya" size={32} status="idle" />,
     );
-    expect(html).toContain("rakazo-bot-avatar-picture");
+    expect(html).toContain("lares-bot-avatar-picture");
     expect(html).toContain('data-working="false"');
-    expect(html).not.toContain("rakazo-bot-avatar-ring");
+    expect(html).not.toContain("lares-bot-avatar-ring");
   });
 
   it("does not treat arbitrary http(s) color values as remote images", () => {

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import type { ComputerAction, ComputerObservation, ComputerRef } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
+import type { ComputerAction, ComputerObservation, ComputerRef } from "@lares/adapter-kit";
+import type { ComputerMode } from "@lares/contracts";
 
 export function toComputerRef(computer: {
   homeKey: string;
@@ -101,7 +101,7 @@ export function workspacePath(root: string, relative: string): string {
 }
 
 /** The workspace path bots see on every computer. */
-const VIRTUAL_HOME = "/home/rakazo";
+const VIRTUAL_HOME = "/home/lares";
 
 /**
  * The directory a command runs in. Empty, ".", "/", the workspace root and any home alias
@@ -210,10 +210,10 @@ export function outsideWorkspaceHome(value: string): boolean {
   return /^[\\/]/.test(value) && expandHomePrefix(value) === value;
 }
 
-// A leading ~ or /home/rakazo means the workspace root, the same as a leading /.
+// A leading ~ or /home/lares means the workspace root, the same as a leading /.
 function expandHomePrefix(value: string): string {
   return value.replace(
-    /^(?:~|[\\/]home[\\/]rakazo)([\\/]|$)/,
+    /^(?:~|[\\/]home[\\/]lares)([\\/]|$)/,
     (_, separator: string) => separator || "/",
   );
 }
@@ -224,4 +224,4 @@ function stripVirtualWorkspaceRoot(value: string): string | null {
   return portable.startsWith("/") ? portable.slice(1) : null;
 }
 
-export { shellQuote } from "@rakazo/core/node/desktop-runtime";
+export { shellQuote } from "@lares/core/node/desktop-runtime";

@@ -4,7 +4,7 @@ import { privateProfile } from "../../../cli-models/cli-process.js";
 import type { AcpAgentDescriptor } from "../../../runtime/acp/acp-agent.js";
 import { KIMI_CODE_CLI_PROVIDER_ID } from "./provider-id.js";
 
-const PROFILE_DIRECTORY = ".rakazo-kimi-code";
+const PROFILE_DIRECTORY = ".lares-kimi-code";
 
 /**
  * The profile settings a turn keeps: which models it can run and how. Everything else, such as

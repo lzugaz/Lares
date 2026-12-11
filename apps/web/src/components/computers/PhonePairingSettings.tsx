@@ -1,11 +1,10 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   DesktopPhoneAccessConfig,
   DesktopPhoneAccessMode,
   DesktopPhoneAccessState,
   PairedPhoneSession,
-} from "@rakazo/contracts";
-import { buildPhonePairingUrl, normalizeHttpsOrigin } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { buildPhonePairingUrl, normalizeHttpsOrigin } from "@lares/contracts";
 import {
   Button,
   Dialog,
@@ -18,7 +17,8 @@ import {
   ToggleGroupItem,
   toast,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, QrCode as QrCodeIcon, Smartphone, Trash2 } from "lucide-react";
 import { useState } from "react";

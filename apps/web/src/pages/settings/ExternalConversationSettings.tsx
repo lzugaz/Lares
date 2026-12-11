@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   AutomatedSenderPolicies,
   AutomatedSenderPolicyMode,
   Bot,
   ExternalConversation,
   ExternalConversationPolicy,
-} from "@rakazo/contracts";
-import type { ListenMode } from "@rakazo/core";
+} from "@lares/contracts";
+import type { ListenMode } from "@lares/core";
 import {
   AUTOMATED_SENDER_MODES,
   ambientValue,
@@ -15,7 +14,7 @@ import {
   senderPolicy,
   withRollupHours,
   withSenderMode,
-} from "@rakazo/core";
+} from "@lares/core";
 import {
   Button,
   FormActions,
@@ -30,7 +29,8 @@ import {
   SelectValue,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { RotateCcw } from "lucide-react";
 import { useId, useMemo, useRef, useState } from "react";
 import { useSave } from "../../lib/query/query";

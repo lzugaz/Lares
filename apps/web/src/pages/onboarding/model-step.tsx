@@ -1,5 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { isUnlistedCompatibleModel } from "@rakazo/core";
+import { isUnlistedCompatibleModel } from "@lares/core";
 import {
   Button,
   Disclosure,
@@ -11,7 +10,8 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { FoundModelPicker } from "../../components/models/FoundModelPicker";
 import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
 import { SubscriptionSignInSteps } from "../../components/models/SubscriptionSignInSteps";
@@ -19,7 +19,7 @@ import { CompatibleKeyField } from "../model-settings/compatible-key-field";
 import { LocalModelSetup } from "../model-settings/local-model-setup";
 import type { OnboardingModel } from "./use-onboarding-model";
 
-const CUSTOM_MODEL_OPTION = "__rakazo_custom_model__";
+const CUSTOM_MODEL_OPTION = "__lares_custom_model__";
 
 export function ModelStep({ model, fieldId }: { model: OnboardingModel; fieldId: string }) {
   const { t } = useLingui();

@@ -1,20 +1,20 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@lares/adapter-kit";
 import {
   routineJobKey,
   routineRetryJob,
   routineWakeupJob,
   runContinueJob,
   TransientModelError,
-} from "@rakazo/adapter-kit";
-import { ROUTINE_WATCH_DEFAULT_MINUTES } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import { ROUTINE_WATCH_DEFAULT_MINUTES } from "@lares/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   displayName,
   expandSkillReferencesInPrompt,
   isOneShotRoutineCrons,
   nextRoutineRunDateAcross,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   accountDeactivated,
   assertBotChatOpen,
@@ -23,8 +23,8 @@ import {
   SpaceDeletionInProgressError,
   spaceTakesWork,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { routineRunModelPin } from "../../models/model-selection.js";
 import { protectedComputerLifecycleRefusal } from "../../providers/computer/desktop/desktop-command-guard.js";
 import { findPendingRoutineTick, routineTimerNonce } from "../../routines/routine-coalescing.js";

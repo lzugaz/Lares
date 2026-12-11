@@ -23,28 +23,27 @@ export const AR_MESSAGES: Record<string, string> = {
   "Enter this code in Lares to confirm it's you:": "أدخل هذا الرمز في Lares لتأكيد هويتك:",
   Unsubscribe: "إلغاء الاشتراك",
   "Open Lares": "فتح Lares",
-  "We received your Rakazo plugin": "استلمنا إضافتك لـ Rakazo",
-  "Confirm your Rakazo page claim": "أكّد مطالبتك بصفحة في Rakazo",
+  "We received your Lares plugin": "استلمنا إضافتك لـ Lares",
+  "Confirm your Lares page claim": "أكّد مطالبتك بصفحة في Lares",
   "Confirm claim": "تأكيد المطالبة",
   "We review every claim once it's confirmed and will email you when it's done.":
     "نراجع كل مطالبة بعد تأكيدها، وسنراسلك عبر البريد الإلكتروني عند الانتهاء.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "تنتهي صلاحية هذا الرابط خلال يوم واحد. إذا لم تطالب بصفحة، فتجاهل هذه الرسالة.",
-  "Your Rakazo page claim: {name}": "مطالبتك بصفحة في Rakazo: {name}",
+  "Your Lares page claim: {name}": "مطالبتك بصفحة في Lares: {name}",
   "Your changes to the {name} page are approved.": "تمت الموافقة على تغييراتك على صفحة {name}.",
   "We couldn't approve your changes to the {name} page.":
     "تعذّرت علينا الموافقة على تغييراتك على صفحة {name}.",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "شكرًا لتقديمك إضافة إلى متجر Rakazo.",
+  "Thanks for submitting a plugin to the Lares marketplace.": "شكرًا لتقديمك إضافة إلى متجر Lares.",
   "We review every submission and will email you when it's done.":
     "نراجع كل طلب مقدّم، وسنراسلك عبر البريد الإلكتروني عند الانتهاء.",
   "If you did not submit a plugin, ignore this email.": "إذا لم تقدّم إضافة، فتجاهل هذه الرسالة.",
-  "{name} is in the Rakazo marketplace": "{name} متاح الآن في متجر Rakazo",
-  "Your Rakazo plugin submission: {name}": "إضافتك المقدّمة إلى Rakazo: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "أصبح {name} مدرجًا الآن في متجر إضافات Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "تعذّر علينا إدراج {name} في متجر إضافات Rakazo.",
+  "{name} is in the Lares marketplace": "{name} متاح الآن في متجر Lares",
+  "Your Lares plugin submission: {name}": "إضافتك المقدّمة إلى Lares: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "أصبح {name} مدرجًا الآن في متجر إضافات Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "تعذّر علينا إدراج {name} في متجر إضافات Lares.",
   "Your saved computer files will be deleted": "سيتم حذف ملفات الحاسوب المحفوظة",
   "Your saved computer files will be deleted on {date} unless you resubscribe.":
     "سيتم حذف ملفات الحاسوب المحفوظة في {date} ما لم تجدّد اشتراكك.",

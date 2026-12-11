@@ -1,6 +1,6 @@
-# Import an OpenClaw, Hermes, Grok Bot, ChatGPT or Rakazo agent
+# Import an OpenClaw, Hermes, Grok Bot, ChatGPT or Lares agent
 
-Moving from OpenClaw, Hermes Agent, Grok Bot or another assistant such as ChatGPT or Claude? Rakazo
+Moving from OpenClaw, Hermes Agent, Grok Bot or another assistant such as ChatGPT or Claude? Lares
 can turn it into a new bot, with its instructions, memory and skills, next to the bots you already
 have.
 
@@ -63,15 +63,15 @@ nothing is added to its memory for them. Connected apps with a remote MCP addres
 servers you sign in to again. Chats, files on the
 Bot's computer and sign-ins stay in Grok Bot.
 
-## From Rakazo
+## From Lares
 
-A bot's **Export** saves its setup as a file, for instance to bring it over from another Rakazo
+A bot's **Export** saves its setup as a file, for instance to bring it over from another Lares
 server or account. To save several bots at once, open the space's settings and choose **Export**
 next to **Bots**: tick the bots, or a group to tick all of its bots, and you get one `.zip` with
 each bot's export file in it. A bot that is too large for Import an agent to take, or that cannot
 be exported, is named instead and nothing downloads.
 
-1. Pick **Rakazo** and choose **Choose bot exports** for one or more export files (up to 16 MiB each)
+1. Pick **Lares** and choose **Choose bot exports** for one or more export files (up to 16 MiB each)
    or `.zip` files of them. Each export in a `.zip` is its own bot. Other files in it are skipped,
    except a file named like an export (`…-export.json`) that is too large or cannot be read, which
    is listed with why. One import takes up to 100 bots and about 4 million characters, so for a
@@ -115,7 +115,7 @@ not want:
 | Skills                                       | Skills in the library all your bots share                                |
 | Model                                        | The bot's model, when you have that provider connected or import its key |
 | MCP servers                                  | MCP servers the bot asks before using                                    |
-| Scheduled jobs, Grok Bot and Rakazo routines | Routines, paused until you turn them on                                  |
+| Scheduled jobs, Grok Bot and Lares routines  | Routines, paused until you turn them on                                  |
 | Workspace files (Grok Bot)                   | Files in the new bot's own workspace, only when you tick them            |
 | API keys                                     | Model connections, only when you tick **Include API keys**               |
 

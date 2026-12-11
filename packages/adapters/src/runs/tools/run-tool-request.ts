@@ -1,7 +1,7 @@
-import type { ConnectorCall, ConnectorTool } from "@rakazo/adapter-kit";
-import { BOT_INSTRUCTIONS_MAX_LENGTH, BotSecretAuth, OneTimeCodeTarget } from "@rakazo/contracts";
-import { approvalCardExpires, redactSecrets, textEditsGiven } from "@rakazo/core";
-import { runLoginKind } from "@rakazo/db";
+import type { ConnectorCall, ConnectorTool } from "@lares/adapter-kit";
+import { BOT_INSTRUCTIONS_MAX_LENGTH, BotSecretAuth, OneTimeCodeTarget } from "@lares/contracts";
+import { approvalCardExpires, redactSecrets, textEditsGiven } from "@lares/core";
+import { runLoginKind } from "@lares/db";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import type { TerminatingToolResult } from "../../approvals/approval-effect.js";
 import {

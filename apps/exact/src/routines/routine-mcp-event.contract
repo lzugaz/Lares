@@ -25,7 +25,7 @@ component McpEventTrigger
   derive blocked = busy or pending(json)
   derive jsonError = match json { case some(r) => r.error, case none => "" }
   derive serverProblem = failed(servers) ? "Could not load MCP servers." : pending(servers) ? "" : servers.length == 0 ? "Assign an MCP server to this bot first." : watch.serverId != "" and server.id == "" ? "The saved MCP server is unavailable." : ""
-  derive eventProblem = failed(choices) ? "Could not load MCP events." : pending(choices) ? "" : events.length == 0 ? "This server has no events Rakazo can watch." : watch.eventName != "" and event.name == "" ? "The saved MCP event is unavailable." : ""
+  derive eventProblem = failed(choices) ? "Could not load MCP events." : pending(choices) ? "" : events.length == 0 ? "This server has no events Lares can watch." : watch.eventName != "" and event.name == "" ? "The saved MCP event is unavailable." : ""
 
   action startEditing
     editing = true

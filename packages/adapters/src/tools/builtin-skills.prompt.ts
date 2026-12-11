@@ -1,4 +1,4 @@
-import { buildSkillMd } from "@rakazo/core";
+import { buildSkillMd } from "@lares/core";
 
 const LARES_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
   [

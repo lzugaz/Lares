@@ -1,16 +1,16 @@
-import { plural } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
 import {
   markRemoteImageLoaded,
   RemoteImagesContext,
   remoteImageRenders,
   useLinkFavicon,
   useNativeLinkConfirm,
-} from "@rakazo/chat-ui/native";
-import type { ProductItem } from "@rakazo/contracts";
-import { productLinkHref, productPhotos, productStoreName } from "@rakazo/core";
-import type { ColorTokens } from "@rakazo/ui-tokens";
-import { darkTokens, fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@lares/chat-ui/native";
+import type { ProductItem } from "@lares/contracts";
+import { productLinkHref, productPhotos, productStoreName } from "@lares/core";
+import type { ColorTokens } from "@lares/ui-tokens";
+import { darkTokens, fontWeight, typeScale } from "@lares/ui-tokens";
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { useContext, useRef, useState } from "react";
 import type { StyleProp, ViewInstance, ViewStyle } from "react-native";

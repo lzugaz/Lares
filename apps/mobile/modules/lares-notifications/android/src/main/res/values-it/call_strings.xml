@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="lares_call_channel">Chiamata in corso</string>
+  <string name="lares_call_title">Chiamata Lares</string>
+  <string name="lares_call_text">Il microfono è attivo</string>
+  <string name="lares_call_answer">Rispondi</string>
+  <string name="lares_call_decline">Rifiuta</string>
+</resources>

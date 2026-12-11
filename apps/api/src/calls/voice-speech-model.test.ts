@@ -1,6 +1,6 @@
-import * as adapters from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import * as db from "@rakazo/db";
+import * as adapters from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import * as db from "@lares/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { VoiceDeps } from "./voice.js";
 import { updateVoiceSpeechModel } from "./voice.js";

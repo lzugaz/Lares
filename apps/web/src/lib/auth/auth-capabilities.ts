@@ -1,9 +1,9 @@
-import type { AuthCapabilities } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AuthCapabilities } from "@lares/contracts";
+import { bestEffort } from "@lares/logging/best-effort";
 import { useEffect, useState } from "react";
 import { loadAuthCapabilities } from "./load-auth-capabilities";
 
-export type { AuthCapabilities } from "@rakazo/contracts";
+export type { AuthCapabilities } from "@lares/contracts";
 
 let capabilitiesRequest: Promise<AuthCapabilities> | undefined;
 let knownLocalOwner = false;

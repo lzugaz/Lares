@@ -1,4 +1,4 @@
-import type { ConnectorTool, SemanticMemoryProvider } from "@rakazo/adapter-kit";
+import type { ConnectorTool, SemanticMemoryProvider } from "@lares/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import type { ToolCall } from "../runs/tools/run-tool-gate.js";
@@ -356,15 +356,15 @@ describe("editMemory", () => {
       builtinAgentTools.find((entry) => entry.name === "remember")?.description;
 
     it("refuses a save over 4 KB by default", () => {
-      vi.stubEnv("RAKAZO_BOT_MEMORY_MAX_KB", undefined);
+      vi.stubEnv("LARES_BOT_MEMORY_MAX_KB", undefined);
       expect(editMemory("", [add(fiveKilobytes)])).toMatchObject({
         error: expect.stringContaining("over the 4096-byte limit"),
       });
       expect(rememberDescription()).toContain("the 4 KB limit");
     });
 
-    it("takes RAKAZO_BOT_MEMORY_MAX_KB for saves and the remember description", () => {
-      vi.stubEnv("RAKAZO_BOT_MEMORY_MAX_KB", " 32 ");
+    it("takes LARES_BOT_MEMORY_MAX_KB for saves and the remember description", () => {
+      vi.stubEnv("LARES_BOT_MEMORY_MAX_KB", " 32 ");
       expect(editMemory("", [add(fiveKilobytes)])).toEqual({ content: `${fiveKilobytes}\n` });
       expect(editMemory("", [add("x".repeat(33 * 1024))])).toMatchObject({
         error: expect.stringContaining("over the 32768-byte limit"),
@@ -372,8 +372,8 @@ describe("editMemory", () => {
       expect(rememberDescription()).toContain("the 32 KB limit");
     });
 
-    it.each(["0", "-5", "12.5", "lots"])("keeps 4 KB for RAKAZO_BOT_MEMORY_MAX_KB=%j", (value) => {
-      vi.stubEnv("RAKAZO_BOT_MEMORY_MAX_KB", value);
+    it.each(["0", "-5", "12.5", "lots"])("keeps 4 KB for LARES_BOT_MEMORY_MAX_KB=%j", (value) => {
+      vi.stubEnv("LARES_BOT_MEMORY_MAX_KB", value);
       expect(editMemory("", [add(fiveKilobytes)])).toMatchObject({
         error: expect.stringContaining("over the 4096-byte limit"),
       });

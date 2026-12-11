@@ -1,10 +1,10 @@
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { BrowserEgressConsentProof } from "@rakazo/contracts";
-import { MAX_RETRY_AFTER_MS } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import { BrowserEgressConsentProof } from "@lares/contracts";
+import { MAX_RETRY_AFTER_MS } from "@lares/core";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { serverHeadersFor } from "../setup/setup-config.js";
 import * as setupStore from "../setup/setup-store.js";
@@ -23,7 +23,7 @@ vi.mock("../setup/setup-store.js", async (actual) => {
   return { ...store, writePrivateFile: vi.fn(store.writePrivateFile) };
 });
 
-const origin = "https://rakazo.example.com";
+const origin = "https://lares.example.com";
 const other = "https://other.example.com";
 
 // Reversible stand-in for OS encryption that still keeps the plaintext off disk.
@@ -35,7 +35,7 @@ const cipher: DeviceTokenCipher = {
 
 let userData: string;
 beforeEach(async () => {
-  userData = await mkdtemp(path.join(tmpdir(), "rakazo-device-"));
+  userData = await mkdtemp(path.join(tmpdir(), "lares-device-"));
 });
 afterEach(async () => {
   vi.useRealTimers();
@@ -657,7 +657,7 @@ describe("remote computer access", () => {
     const first = clients[0]!.authorize();
     const second = clients[0]!.authorize();
     await vi.waitFor(() => expect(confirm).toHaveBeenCalledTimes(1));
-    expect(confirm).toHaveBeenCalledWith("rakazo.example.com");
+    expect(confirm).toHaveBeenCalledWith("lares.example.com");
     answer.resolve(true);
     expect(await Promise.all([first, second])).toEqual([true, true]);
     expect(await clients[0]!.authorize()).toBe(true);

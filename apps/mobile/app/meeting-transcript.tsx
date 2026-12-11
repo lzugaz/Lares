@@ -1,5 +1,5 @@
+import { transcriptTime } from "@lares/i18n/meeting";
 import { useLingui } from "@lingui/react/macro";
-import { transcriptTime } from "@rakazo/i18n/meeting";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import { SettingsGroup, SettingsRow } from "../components/settings/settings-group";

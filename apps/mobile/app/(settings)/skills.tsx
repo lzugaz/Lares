@@ -1,7 +1,7 @@
+import type { CapabilityInstall, SkillDirectoryEntry } from "@lares/contracts";
+import { filterSkillDirectoryResults, pluginSite, skillDirectoryQuery } from "@lares/core";
 import { ph, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall, SkillDirectoryEntry } from "@rakazo/contracts";
-import { filterSkillDirectoryResults, pluginSite, skillDirectoryQuery } from "@rakazo/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {

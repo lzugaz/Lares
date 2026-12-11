@@ -1,4 +1,4 @@
-import type { AgentToolExecutionObserver, ConnectorCall } from "@rakazo/adapter-kit";
+import type { AgentToolExecutionObserver, ConnectorCall } from "@lares/adapter-kit";
 import {
   approvalEffectStatusSources,
   approvalModeFromPreference,
@@ -23,11 +23,11 @@ import {
   toolRequiresApproval,
   toolRequiresExplicitApproval,
   writesRoutinePrompt,
-} from "@rakazo/core";
-import { normalizedHttpUrl, urlSite } from "@rakazo/core/egress";
-import { approvalEffectKey, toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { readJsonColumn, runSecretKind } from "@rakazo/db";
+} from "@lares/core";
+import { normalizedHttpUrl, urlSite } from "@lares/core/egress";
+import { approvalEffectKey, toolEffectIdempotencyKey } from "@lares/core/node/approval-effect-key";
+import type { Prisma } from "@lares/db";
+import { readJsonColumn, runSecretKind } from "@lares/db";
 import { z } from "zod";
 import type { ApprovalCardOptions } from "../../approvals/approval-ask.js";
 import {

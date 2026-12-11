@@ -1,8 +1,8 @@
+import type { ConversationMode } from "@lares/contracts";
+import { isEmptyBotMemory } from "@lares/contracts";
+import { shownOpenWork } from "@lares/core";
+import { writeSaved } from "@lares/core/query";
 import { useLingui } from "@lingui/react/macro";
-import type { ConversationMode } from "@rakazo/contracts";
-import { isEmptyBotMemory } from "@rakazo/contracts";
-import { shownOpenWork } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";

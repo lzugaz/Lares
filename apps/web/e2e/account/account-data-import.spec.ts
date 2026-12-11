@@ -1,12 +1,12 @@
+import type { SpaceNavigation } from "@lares/contracts";
+import { ACCOUNT_EXPORT_PAGE_PATH, ACCOUNT_IMPORT_PAGE_PATH } from "@lares/contracts";
 import { expect, test } from "@playwright/test";
-import type { SpaceNavigation } from "@rakazo/contracts";
-import { ACCOUNT_EXPORT_PAGE_PATH, ACCOUNT_IMPORT_PAGE_PATH } from "@rakazo/contracts";
 import { captureScreenshot, completeOnboarding, rpc, signup } from "../helpers/helpers";
 
 test("restores an account ZIP into the account shown on the import page", async ({
   page,
 }, testInfo) => {
-  const email = `account-import-${Date.now()}@rakazo.test`;
+  const email = `account-import-${Date.now()}@lares.test`;
   const password = "password12";
   await signup(page, email, password, "Backup Owner");
   await completeOnboarding(page);

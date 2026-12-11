@@ -1,6 +1,6 @@
 import type { MenuAction } from "@expo/ui/community/menu";
+import { MAX_SIGNED_IN_ACCOUNTS } from "@lares/contracts";
 import { ph, t } from "@lingui/core/macro";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@rakazo/contracts";
 import { defaultApiBase, displaySavedServer, usesCustomApiBase } from "./endpoint";
 import type { SavedServer } from "./saved-servers";
 import type { ParkedAccount, SignedInAccount } from "./server-sessions";

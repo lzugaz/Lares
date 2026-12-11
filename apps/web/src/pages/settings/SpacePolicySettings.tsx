@@ -1,9 +1,9 @@
+import type { SpacePolicy } from "@lares/contracts";
+import { parseModelOptionKey, spacePolicySettings } from "@lares/core";
+import { writeSaved } from "@lares/core/query";
+import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { Switch } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
-import type { SpacePolicy } from "@rakazo/contracts";
-import { parseModelOptionKey, spacePolicySettings } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { Switch } from "@rakazo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SettingsGroup, SettingsSwitchRow } from "../../components/settings/SettingsRows";
 import { spaceQueries, useQueryUserId, useSave, useSpaceQueries } from "../../lib/query/query";

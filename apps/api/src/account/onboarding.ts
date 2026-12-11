@@ -1,14 +1,14 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { ConnectorRegistry } from "@rakazo/adapters";
-import { wakeRun } from "@rakazo/adapters";
-import type { Actor, ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
+import type { JobPublisher } from "@lares/adapter-kit";
+import type { ConnectorRegistry } from "@lares/adapters";
+import { wakeRun } from "@lares/adapters";
+import type { Actor, ConnectionCatalogItem, MessageBlock } from "@lares/contracts";
 import {
   APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX,
   appConnectCard,
   connectedAppBlock,
   matchAppCatalog,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
@@ -17,8 +17,8 @@ import {
   organizationItemIn,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { requireBotThread } from "../bots/bot-thread.js";
 import { appConnectedPrompt } from "../bots/hidden-turns.prompt.js";
 import { queueConnectionFollowUp } from "../integrations/connection-follow-up.js";

@@ -3,10 +3,10 @@ import { cimd } from "@better-auth/cimd";
 import { fetchClientMetadataResource } from "@better-auth/cimd/node";
 import { mcp } from "@better-auth/mcp";
 import { createResourceServerChallenge } from "@better-auth/oauth-provider";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { ClientError } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware, isAPIError } from "better-auth/api";
 import {
@@ -21,7 +21,7 @@ import type { McpOAuthConfig } from "./mcp-oauth-config.js";
 import { MCP_SCOPE } from "./mcp-oauth-config.js";
 
 const SCOPES = [MCP_SCOPE, "offline_access"];
-const CONSENT_CLAIM = "rakazo_mcp_consent";
+const CONSENT_CLAIM = "lares_mcp_consent";
 const MCP_OAUTH_ENDPOINTS = new Set([
   "/oauth2/authorize",
   "/oauth2/consent",

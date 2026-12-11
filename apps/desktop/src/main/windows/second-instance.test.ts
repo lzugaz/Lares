@@ -8,7 +8,7 @@ import {
   secondInstanceWindow,
 } from "./second-instance.js";
 
-function fakeWindow(overrides: Partial<BrowserWindow> = {}, currentUrl = "https://rakazo.example") {
+function fakeWindow(overrides: Partial<BrowserWindow> = {}, currentUrl = "https://lares.example") {
   const loadURL = vi.fn(() => Promise.resolve());
   return {
     isDestroyed: vi.fn(() => false),
@@ -73,7 +73,7 @@ describe("desktop deep-link events", () => {
       ...handlers,
       isOpening,
       reopen,
-      launch: (...argv: string[]) => app.emit("second-instance", {}, ["Rakazo", ...argv]),
+      launch: (...argv: string[]) => app.emit("second-instance", {}, ["Lares", ...argv]),
       openUrl: (url: string) => {
         const preventDefault = vi.fn();
         app.emit("open-url", { preventDefault }, url);
@@ -93,29 +93,29 @@ describe("desktop deep-link events", () => {
     events.finishStartup();
     const win = fakeWindow({ isMinimized: () => true });
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example:8443";
+    desktop.currentTargetUrl = "https://lares.example:8443";
 
-    events.launch("rakazo://app/bot-99?m=abc");
+    events.launch("lares://app/bot-99?m=abc");
 
     expect(win.restore).toHaveBeenCalledOnce();
     expect(win.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example:8443/app/bot-99?m=abc",
+      "https://lares.example:8443/app/bot-99?m=abc",
     );
   });
 
   it("opens a cold-start argument once startup finishes", () => {
-    const events = listen(["Rakazo", "rakazo://app/cold"]);
+    const events = listen(["Lares", "lares://app/cold"]);
     const win = fakeWindow();
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://lares.example";
 
     events.applyPending();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
     events.finishStartup();
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/cold",
+      "https://lares.example/app/cold",
     );
   });
 
@@ -128,38 +128,38 @@ describe("desktop deep-link events", () => {
     desktop.setupWindow = setup;
     desktop.currentTargetUrl = "https://previous.example";
 
-    events.launch("rakazo://app/first");
+    events.launch("lares://app/first");
     expect(setup.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
 
     desktop.setupWindow = null;
     events.isOpening.mockReturnValue(true);
-    events.launch("rakazo://app/latest");
+    events.launch("lares://app/latest");
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
 
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://lares.example";
     events.isOpening.mockReturnValue(false);
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/latest",
+      "https://lares.example/app/latest",
     );
   });
 
   it("waits for startup before reopening a closed app for a macOS URL", () => {
     const events = listen();
-    expect(events.openUrl("rakazo://app/early")).toHaveBeenCalledOnce();
+    expect(events.openUrl("lares://app/early")).toHaveBeenCalledOnce();
     expect(events.reopen).not.toHaveBeenCalled();
     events.finishStartup();
 
-    events.openUrl("rakazo://app/reopen");
+    events.openUrl("lares://app/reopen");
     expect(events.reopen).toHaveBeenCalledOnce();
 
     const win = fakeWindow();
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://lares.example";
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/reopen",
+      "https://lares.example/app/reopen",
     );
   });
 
@@ -170,7 +170,7 @@ describe("desktop deep-link events", () => {
     desktop.mainWindow = win;
 
     events.launch("--regular-launch");
-    expect(events.openUrl("rakazo://billing")).not.toHaveBeenCalled();
+    expect(events.openUrl("lares://billing")).not.toHaveBeenCalled();
     expect(win.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
   });

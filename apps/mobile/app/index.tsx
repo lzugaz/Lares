@@ -1,9 +1,9 @@
+import type { SpaceBot, SpaceGroup } from "@lares/contracts";
+import { enabledWorkspaceApps } from "@lares/contracts";
+import { accountDisplay, chatSnoozed } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { enabledWorkspaceApps } from "@rakazo/contracts";
-import { accountDisplay, chatSnoozed } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
 import type { Href } from "expo-router";
 import {
   Redirect,

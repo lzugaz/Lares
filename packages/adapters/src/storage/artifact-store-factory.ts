@@ -7,14 +7,9 @@ import type {
   ArtifactStore,
   ArtifactStreamPut,
   ObjectStorage,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import {
-  ContentDecryptionError,
-  contentEncryptionOf,
-  openArtifact,
-  sealArtifact,
-} from "@rakazo/db";
+} from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
+import { ContentDecryptionError, contentEncryptionOf, openArtifact, sealArtifact } from "@lares/db";
 import {
   MEETING_TRANSCRIPT_STORAGE_PREFIX,
   meetingTranscriptText,

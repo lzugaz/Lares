@@ -1,5 +1,5 @@
-import type { BackgroundJobPayloads } from "@rakazo/adapter-kit";
-import { connectionCleanupJob } from "@rakazo/adapter-kit";
+import type { BackgroundJobPayloads } from "@lares/adapter-kit";
+import { connectionCleanupJob } from "@lares/adapter-kit";
 import {
   connectionCleanupRetryAt,
   connectionOwnerWhere,
@@ -11,18 +11,18 @@ import {
   providerScopeKey,
   readHostedSignIn,
   tryLockProviderConnectionScope,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { spaceToolKey } from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import {
   allowConnectedTool,
   IsolationError,
   ProviderTransactionBusyError,
   recordSecurityEvent,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {

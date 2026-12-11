@@ -26,7 +26,7 @@ it("clears iOS share metadata without clearing staged attachments", () => {
 });
 
 function withTemplateProject(run) {
-  const directory = mkdtempSync(join(tmpdir(), "rakazo-share-extension-"));
+  const directory = mkdtempSync(join(tmpdir(), "lares-share-extension-"));
   try {
     const file = join(directory, "project.pbxproj");
     writeFileSync(
@@ -52,10 +52,10 @@ it("names the pinned expo-sharing extension after the app", () => {
     });
     const original = readFileSync(join(directory, "Info.plist"), "utf8");
     expect(original).toContain("<string>$(PRODUCT_NAME)</string>");
-    const renamed = renameShareExtension(original, "Rakazo");
-    expect(renamed).toMatch(/<key>CFBundleDisplayName<\/key>\s*<string>Rakazo<\/string>/);
+    const renamed = renameShareExtension(original, "Lares");
+    expect(renamed).toMatch(/<key>CFBundleDisplayName<\/key>\s*<string>Lares<\/string>/);
     // The bundle name and everything else are untouched.
-    expect(renamed.replace("Rakazo", "$(PRODUCT_NAME)")).toBe(original);
+    expect(renamed.replace("Lares", "$(PRODUCT_NAME)")).toBe(original);
   });
 });
 

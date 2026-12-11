@@ -1,9 +1,9 @@
+import type { PlanLimits, PlanLimitWindow } from "@lares/contracts";
+import { modelCreditsUsd, planUsagePercent, planWindowRemainingPercent } from "@lares/contracts";
+import { formatFutureTimeUntil } from "@lares/core";
+import { writeSaved } from "@lares/core/query";
+import { Button, Progress } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PlanLimits, PlanLimitWindow } from "@rakazo/contracts";
-import { modelCreditsUsd, planUsagePercent, planWindowRemainingPercent } from "@rakazo/contracts";
-import { formatFutureTimeUntil } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { Button, Progress } from "@rakazo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

@@ -1,5 +1,5 @@
-import type { AdapterContext, FastDecisionRequest } from "@rakazo/adapter-kit";
-import { DecisionProviderError } from "@rakazo/adapter-kit";
+import type { AdapterContext, FastDecisionRequest } from "@lares/adapter-kit";
+import { DecisionProviderError } from "@lares/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import { decisionEngineReachable, decisionEngineUrl } from "./laya-config.js";
 import { LayaDecisionProvider } from "./laya-decisions.js";
@@ -82,15 +82,15 @@ describe("LayaDecisionProvider", () => {
 describe("decision engine configuration", () => {
   it("is off until a plain http address is set", () => {
     expect(decisionEngineUrl({})).toBeUndefined();
-    expect(decisionEngineUrl({ RAKAZO_DECISION_URL: "http://user:pw@host:1" })).toBeUndefined();
-    expect(decisionEngineUrl({ RAKAZO_DECISION_URL: "ftp://host" })).toBeUndefined();
-    expect(decisionEngineUrl({ RAKAZO_DECISION_URL: "http://laya:8000" })?.href).toBe(
+    expect(decisionEngineUrl({ LARES_DECISION_URL: "http://user:pw@host:1" })).toBeUndefined();
+    expect(decisionEngineUrl({ LARES_DECISION_URL: "ftp://host" })).toBeUndefined();
+    expect(decisionEngineUrl({ LARES_DECISION_URL: "http://laya:8000" })?.href).toBe(
       "http://laya:8000/",
     );
   });
 
   it("reports reachable only when the health check answers", async () => {
-    const env = { RAKAZO_DECISION_URL: "http://laya:8000" };
+    const env = { LARES_DECISION_URL: "http://laya:8000" };
     expect(await decisionEngineReachable(env, async () => new Response("{}"))).toBe(true);
     expect(await decisionEngineReachable(env, async () => new Response("", { status: 503 }))).toBe(
       false,

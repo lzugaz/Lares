@@ -1,11 +1,10 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
+import { useListSearch } from "@lares/chat-ui/hooks";
 import {
   isUnlistedCompatibleModel,
   offersFoundModels,
   sameCompatibleModelEndpoint,
   toggleEnabledModelId,
-} from "@rakazo/core";
+} from "@lares/core";
 import {
   Button,
   Checkbox,
@@ -14,14 +13,15 @@ import {
   Label,
   ListSearchInput,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
 import { Notice } from "../../components/Notice";
 
 import type { ModelSettingsState } from "./use-model-settings";
 
-const OTHER_MODEL = "__rakazo_custom_model__";
+const OTHER_MODEL = "__lares_custom_model__";
 
 export function CompatibleModelFields({
   keyField,

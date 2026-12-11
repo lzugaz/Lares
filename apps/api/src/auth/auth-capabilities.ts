@@ -1,8 +1,8 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import type { Auth } from "@rakazo/auth";
-import { MOBILE_PASSKEY_SIGN_IN_PATH, publicSignInProviders } from "@rakazo/auth";
-import type { AuthCapabilities } from "@rakazo/contracts";
-import type { Db } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@lares/adapter-kit";
+import type { Auth } from "@lares/auth";
+import { MOBILE_PASSKEY_SIGN_IN_PATH, publicSignInProviders } from "@lares/auth";
+import type { AuthCapabilities } from "@lares/contracts";
+import type { Db } from "@lares/db";
 import type { Hono } from "hono";
 import type { BillingService } from "../billing/billing.js";
 import type { AppEnv } from "../env.js";

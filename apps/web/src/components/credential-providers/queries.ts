@@ -3,8 +3,8 @@ import type {
   CredentialProvidersStatus,
   ProviderLogin,
   SettingsScope,
-} from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
+} from "@lares/contracts";
+import { writeSaved } from "@lares/core/query";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSpaceQueries } from "../../lib/query/query";
 import { useSpaceRpc } from "../../lib/query/space-rpc";

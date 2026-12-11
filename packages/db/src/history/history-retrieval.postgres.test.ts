@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
+import { HistorySearchInputSchema } from "@lares/contracts";
+import { escapeJsonSearchWildcards } from "@lares/core";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { HistorySearchInputSchema } from "@rakazo/contracts";
-import { escapeJsonSearchWildcards } from "@rakazo/core";
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "../database/client.js";

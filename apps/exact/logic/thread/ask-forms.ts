@@ -5,7 +5,7 @@ import type {
   RpcInput,
   ToolQuestionDraft,
   ToolQuestionField,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   encodeCardSecret,
   encodeContactSecret,
@@ -17,7 +17,7 @@ import {
   siteHost,
   toolQuestionInitialDraft,
   toolQuestionSentValues,
-} from "@rakazo/core/thread-cards";
+} from "@lares/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 import { ApiError, Refusal } from "../api/client.ts";
 

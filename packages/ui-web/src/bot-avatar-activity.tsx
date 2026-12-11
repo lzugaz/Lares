@@ -1,5 +1,5 @@
-import type { LogoAvatarActivity } from "@rakazo/core";
-import { logoAvatarStatusActivity } from "@rakazo/core";
+import type { LogoAvatarActivity } from "@lares/core";
+import { logoAvatarStatusActivity } from "@lares/core";
 import type { ReactNode } from "react";
 import { createContext } from "react";
 

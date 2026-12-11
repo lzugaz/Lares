@@ -1,17 +1,17 @@
 size 390x844
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
-answer fetch "https://rakazo.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["whatsapp"],"addresses":{"whatsapp":"Example messaging line"},"openSignup":false,"identities":[],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"},{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}]}}
-answer fetch "https://rakazo.test/rpc/messaging/installations/list" with 200 {"json":{"available":false,"installations":[]}}
-answer fetch "https://rakazo.test/rpc/messaging/channels/list" with 200 {"json":[]}
-answer fetch "https://rakazo.test/rpc/messaging/connections/list" with 200 {"json":[]}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
+answer fetch "https://lares.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["whatsapp"],"addresses":{"whatsapp":"Example messaging line"},"openSignup":false,"identities":[],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"},{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}]}}
+answer fetch "https://lares.test/rpc/messaging/installations/list" with 200 {"json":{"available":false,"installations":[]}}
+answer fetch "https://lares.test/rpc/messaging/channels/list" with 200 {"json":[]}
+answer fetch "https://lares.test/rpc/messaging/connections/list" with 200 {"json":[]}
 
 test "A person can choose a bot and get a messaging link code"
-  answer fetch "https://rakazo.test/rpc/messaging/link/start" with 200 {"json":{"code":"LINK-SAMPLE","expiresAt":"2099-01-01T00:00:00.000Z","shared":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/messaging/link/start" with 200 {"json":{"code":"LINK-SAMPLE","expiresAt":"2099-01-01T00:00:00.000Z","shared":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -26,10 +26,10 @@ test "A person can choose a bot and get a messaging link code"
   expect text "messaging-code" == "LINK-SAMPLE"
 
 test "A pending group invitation can be declined from messaging settings"
-  answer fetch "https://rakazo.test/rpc/messaging/channels/list" with 200 {"json":[{"id":"membership-1","channelId":"group-1","identityId":"identity-1","provider":"whatsapp","name":"Project group","status":"invited","memberCount":3}]}
-  answer fetch "https://rakazo.test/rpc/messaging/channels/respond" with 200 {"json":{"id":"membership-1","channelId":"group-1","identityId":"identity-1","provider":"whatsapp","name":"Project group","status":"declined","memberCount":3}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/messaging/channels/list" with 200 {"json":[{"id":"membership-1","channelId":"group-1","identityId":"identity-1","provider":"whatsapp","name":"Project group","status":"invited","memberCount":3}]}
+  answer fetch "https://lares.test/rpc/messaging/channels/respond" with 200 {"json":{"id":"membership-1","channelId":"group-1","identityId":"identity-1","provider":"whatsapp","name":"Project group","status":"declined","memberCount":3}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -37,17 +37,17 @@ test "A pending group invitation can be declined from messaging settings"
   clock data
   clock settle
   expect tree has "messaging-decline-membership-1"
-  answer fetch "https://rakazo.test/rpc/messaging/channels/list" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/messaging/channels/list" with 200 {"json":[]}
   tap "messaging-decline-membership-1"
   clock data
   expect tree missing "messaging-decline-membership-1"
 
 test "A workspace account only offers bots in the Space it can reach"
-  answer fetch "https://rakazo.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"addresses":{},"openSignup":false,"identities":[{"id":"workspace-identity","provider":"slack","address":"Team account","botId":"linked-bot","botName":"Triage","workspaceSpaceId":"s2"}],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"},{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}]}}
-  answer fetch "https://rakazo.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"personalLinkAvailable":true,"installations":[]}}
-  answer fetch "https://rakazo.test/rpc/messaging/link/start" with 200 {"json":{"code":"LINK-WORK","expiresAt":"2099-01-01T00:00:00.000Z","shared":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"addresses":{},"openSignup":false,"identities":[{"id":"workspace-identity","provider":"slack","address":"Team account","botId":"linked-bot","botName":"Triage","workspaceSpaceId":"s2"}],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"},{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}]}}
+  answer fetch "https://lares.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"personalLinkAvailable":true,"installations":[]}}
+  answer fetch "https://lares.test/rpc/messaging/link/start" with 200 {"json":{"code":"LINK-WORK","expiresAt":"2099-01-01T00:00:00.000Z","shared":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -59,10 +59,10 @@ test "A workspace account only offers bots in the Space it can reach"
   expect text "messaging-code" == "LINK-WORK"
 
 test "Setting up a workspace first needs a bot in this Space"
-  answer fetch "https://rakazo.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[],"linkableBots":[{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}],"hasWorkspaceBot":false}}
-  answer fetch "https://rakazo.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"installations":[]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[],"linkableBots":[{"id":"b2","name":"Planning","spaceId":"s2","spaceName":"Work"}],"hasWorkspaceBot":false}}
+  answer fetch "https://lares.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"installations":[]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -73,10 +73,10 @@ test "Setting up a workspace first needs a bot in this Space"
   expect tree missing "messaging-install-slack"
 
 test "A workspace bot already linked to DMs needs no new code"
-  answer fetch "https://rakazo.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[{"id":"workspace-identity","provider":"slack","address":"Team account","botId":"b1","botName":"Triage","workspaceSpaceId":"s1"}],"linkableBots":[],"hasWorkspaceBot":true}}
-  answer fetch "https://rakazo.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"personalLinkAvailable":true,"installations":[{"id":"installation","provider":"slack","workspaceName":"Team","botId":"b1","botName":"Triage"}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[{"id":"workspace-identity","provider":"slack","address":"Team account","botId":"b1","botName":"Triage","workspaceSpaceId":"s1"}],"linkableBots":[],"hasWorkspaceBot":true}}
+  answer fetch "https://lares.test/rpc/messaging/installations/list" with 200 {"json":{"available":true,"personalLinkAvailable":true,"installations":[{"id":"installation","provider":"slack","workspaceName":"Team","botId":"b1","botName":"Triage"}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

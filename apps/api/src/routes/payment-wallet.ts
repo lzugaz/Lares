@@ -1,12 +1,12 @@
-import { ORPCError } from "@orpc/server";
-import { PaymentWalletRequestRejected } from "@rakazo/adapter-kit";
-import type { PaymentWalletDeps } from "@rakazo/adapters";
+import { PaymentWalletRequestRejected } from "@lares/adapter-kit";
+import type { PaymentWalletDeps } from "@lares/adapters";
 import {
   connectPaymentWallet,
   disconnectPaymentWallet,
   paymentWalletStatus,
-} from "@rakazo/adapters";
-import { recordSecurityEvent } from "@rakazo/db";
+} from "@lares/adapters";
+import { recordSecurityEvent } from "@lares/db";
+import { ORPCError } from "@orpc/server";
 import { paymentWalletConnectedEvent } from "../auth/security-audit.js";
 import type { RouterContext } from "./context.js";
 

@@ -1,9 +1,5 @@
 import { createCipheriv, createHash } from "node:crypto";
-import {
-  BUILTIN_TOOL_NAMES,
-  DisabledBuiltinToolsSchema,
-  FLEET_TOOL_NAMES,
-} from "@rakazo/contracts";
+import { BUILTIN_TOOL_NAMES, DisabledBuiltinToolsSchema, FLEET_TOOL_NAMES } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import {
   offersAgentConnectionTools,

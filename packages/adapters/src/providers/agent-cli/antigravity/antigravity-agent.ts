@@ -4,7 +4,7 @@ import { privateProfile } from "../../../cli-models/cli-process.js";
 import type { AcpAgentDescriptor } from "../../../runtime/acp/acp-agent.js";
 import { ANTIGRAVITY_CLI_PROVIDER_ID } from "./provider-id.js";
 
-const PROFILE_DIRECTORY = ".rakazo-antigravity";
+const PROFILE_DIRECTORY = ".lares-antigravity";
 
 export const ANTIGRAVITY_SIGN_IN_COMMAND = `agy acp --gemini-dir "$HOME/${PROFILE_DIRECTORY}" --login`;
 

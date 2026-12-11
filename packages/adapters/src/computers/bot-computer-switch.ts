@@ -1,8 +1,8 @@
-import type { AgentHomeStore, SandboxProvider } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import type { Actor, Bot, ComputerMode } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, ClientError, computerUsingRuns, stoppedComputer } from "@rakazo/core";
-import type { createRepos, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { AgentHomeStore, SandboxProvider } from "@lares/adapter-kit";
+import { createAdapterContext } from "@lares/adapter-kit";
+import type { Actor, Bot, ComputerMode } from "@lares/contracts";
+import { ACTIVE_RUN_STATUSES, ClientError, computerUsingRuns, stoppedComputer } from "@lares/core";
+import type { createRepos, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   assertCanChangeBot,
   assertCanChangeLockedBot,
@@ -11,7 +11,7 @@ import {
   IsolationError,
   isRecordNotFound,
   recordComputerRunEnd,
-} from "@rakazo/db";
+} from "@lares/db";
 import { toComputerRef } from "./computer-lifecycle.js";
 import { checkpointAndStopComputer } from "./computer-workspace.js";
 import { endTeachingWithLease } from "./screens/computer-control.js";

@@ -1,4 +1,4 @@
-import { MEETING_MEDIA_PATH } from "@rakazo/adapters/meeting-media";
+import { MEETING_MEDIA_PATH } from "@lares/adapters/meeting-media";
 import { MEETING_SAMPLE_RATE } from "./meeting-audio.js";
 
 export const meetingPage = `<!doctype html>

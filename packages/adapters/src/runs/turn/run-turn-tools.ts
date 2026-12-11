@@ -1,5 +1,5 @@
-import { humanizeToolName, isBackgroundRunTrigger } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { humanizeToolName, isBackgroundRunTrigger } from "@lares/core";
+import { getLogger } from "@lares/logging";
 import { isToolPauseResult } from "../../approvals/approval-effect.js";
 import { returnBotMessageOutcome } from "../../messaging/bot-messages.js";
 import { clearRoutineBackoff } from "../../routines/routine-backoff.js";

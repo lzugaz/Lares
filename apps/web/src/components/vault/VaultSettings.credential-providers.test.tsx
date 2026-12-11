@@ -5,8 +5,8 @@ import type {
   CredentialProvidersStatus,
   ProviderLogin,
   SettingsScope,
-} from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import type { Root } from "react-dom/client";

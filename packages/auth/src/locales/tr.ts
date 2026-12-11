@@ -25,26 +25,26 @@ export const TR_MESSAGES: Record<string, string> = {
     "Siz olduğunuzu onaylamak için bu kodu Lares’ya girin:",
   Unsubscribe: "Abonelikten çık",
   "Open Lares": "Lares’yu açın",
-  "We received your Rakazo plugin": "Rakazo eklentinizi aldık",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Rakazo pazaryerine eklenti gönderdiğiniz için teşekkürler.",
+  "We received your Lares plugin": "Lares eklentinizi aldık",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Lares pazaryerine eklenti gönderdiğiniz için teşekkürler.",
   "We review every submission and will email you when it's done.":
     "Her gönderiyi inceliyoruz ve işimiz bitince size e-posta göndereceğiz.",
   "If you did not submit a plugin, ignore this email.":
     "Eklenti göndermediyseniz bu e-postayı yok sayın.",
-  "{name} is in the Rakazo marketplace": "{name}, Rakazo pazaryerinde",
-  "Your Rakazo plugin submission: {name}": "Rakazo eklenti gönderiniz: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} artık Rakazo eklenti pazaryerinde listeleniyor.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "{name} eklentisini Rakazo eklenti pazaryerinde listeleyemedik.",
-  "Confirm your Rakazo page claim": "Rakazo sayfa sahiplik talebinizi onaylayın",
+  "{name} is in the Lares marketplace": "{name}, Lares pazaryerinde",
+  "Your Lares plugin submission: {name}": "Lares eklenti gönderiniz: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} artık Lares eklenti pazaryerinde listeleniyor.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "{name} eklentisini Lares eklenti pazaryerinde listeleyemedik.",
+  "Confirm your Lares page claim": "Lares sayfa sahiplik talebinizi onaylayın",
   "Confirm claim": "Talebi onaylayın",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Her talebi onaylandıktan sonra inceliyor ve işimiz bitince size e-posta gönderiyoruz.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Bu bağlantının süresi bir gün içinde dolar. Bir sayfa talep etmediyseniz bu e-postayı yok sayın.",
-  "Your Rakazo page claim: {name}": "Rakazo sayfa sahiplik talebiniz: {name}",
+  "Your Lares page claim: {name}": "Lares sayfa sahiplik talebiniz: {name}",
   "Your changes to the {name} page are approved.":
     "{name} sayfasındaki değişiklikleriniz onaylandı.",
   "We couldn't approve your changes to the {name} page.":

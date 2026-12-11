@@ -1,9 +1,7 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { MenuView } from "@expo/ui/community/menu";
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
+import { useTimeout } from "@lares/chat-ui/hooks";
+import type { AgentSkillCatalogEntry } from "@lares/contracts";
 import type {
   buildComposerMentionOptions,
   ComposerMention,
@@ -11,7 +9,7 @@ import type {
   ComposerMentionQuery,
   ComposerMentionRange,
   SlashActionId,
-} from "@rakazo/core";
+} from "@lares/core";
 import {
   bindComposerMention,
   clampMentionHighlightIndex,
@@ -28,8 +26,10 @@ import {
   resolveMentionPickerKey,
   serializeComposerPrompt,
   truncateSlashDescription,
-} from "@rakazo/core";
-import { MAX_FONT_SCALE } from "@rakazo/ui-tokens";
+} from "@lares/core";
+import { MAX_FONT_SCALE } from "@lares/ui-tokens";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { ScrollViewInstance, TextInputInstance, ViewStyle } from "react-native";

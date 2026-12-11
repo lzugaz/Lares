@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { ORPCError } from "@orpc/server";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import type { PluginRepoFetcher } from "@rakazo/adapters";
+import type { TransactionalEmail } from "@lares/adapter-kit";
+import type { PluginRepoFetcher } from "@lares/adapters";
 import {
   fetchAnonymousGitHubRepo,
   NotRemoteMcpServerError,
@@ -9,21 +8,21 @@ import {
   pluginDisplayName,
   previewPluginInstall,
   readRemoteMcpDetails,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import {
   emailLocale,
   integrationClaimConfirmEmail,
   pluginSubmissionAdminEmail,
   pluginSubmissionReceivedEmail,
   pluginSubmissionReviewedEmail,
-} from "@rakazo/auth";
+} from "@lares/auth";
 import type {
   IntegrationClaim,
   PluginMarketplaceEntry,
   PluginSubmission,
   PluginSubmissionReview,
   PluginSubmissionStatus,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   INTEGRATION_CLAIM_CONFIRM_PATH,
   INTEGRATION_CLAIMS_PATH,
@@ -36,9 +35,10 @@ import {
   PluginSubmissionInputSchema,
   PluginSubmissionPreviewInputSchema,
   PluginSubmissionPreviewSchema,
-} from "@rakazo/contracts";
-import { ClientError, deadlineSignal, pluginCategory } from "@rakazo/core";
-import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@rakazo/db";
+} from "@lares/contracts";
+import { ClientError, deadlineSignal, pluginCategory } from "@lares/core";
+import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@lares/db";
+import { ORPCError } from "@orpc/server";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
@@ -47,7 +47,7 @@ import type { RouterDeps } from "../router.js";
 import { assertMcpRemoteEndpoint } from "./mcp-servers.js";
 import { rethrowUnlessPluginSourceFailed } from "./plugin-installs.js";
 
-const PLUGIN_REGISTRY = "Rakazo";
+const PLUGIN_REGISTRY = "Lares";
 const MAX_BODY_BYTES = 32 * 1024;
 const HOUR_MS = 60 * 60_000;
 const EMAIL_WINDOW_MS = 24 * HOUR_MS;

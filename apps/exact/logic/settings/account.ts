@@ -1,7 +1,7 @@
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts/auth";
-import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@rakazo/core/password-policy";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AccountSecurity } from "@lares/contracts";
+import { identityConfirmationProviders } from "@lares/contracts/auth";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@lares/core/password-policy";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import {
   ApiError,

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["LaresPdfViewModule"]
+  },
+  "android": {
+    "modules": ["com.lares.pdfview.LaresPdfViewModule"]
+  }
+}

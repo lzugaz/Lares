@@ -1,7 +1,7 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { linkedChatThread, ownerStopKey } from "@rakazo/adapters";
-import type { MessagingCommand } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+import type { MessagingInboundMessage } from "@lares/adapter-kit";
+import { linkedChatThread, ownerStopKey } from "@lares/adapters";
+import type { MessagingCommand } from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   accountPreferencesChangesScope,
   crossSpaceCommunicationAllowed,
@@ -9,7 +9,7 @@ import {
   redeemMessagingLinkCode,
   sharedBotMessagingIdentity,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@lares/db";
 import {
   cancelThreadRuns,
   finishThreadStop,

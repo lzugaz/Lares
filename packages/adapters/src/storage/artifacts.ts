@@ -10,15 +10,15 @@ import type {
   ArtifactStreamPut,
   NotificationMessage,
   NotificationProvider,
-} from "@rakazo/adapter-kit";
-import type { ContentKeyRing } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import type { ContentKeyRing } from "@lares/db";
 import {
   artifactKeyId,
   ContentDecryptionError,
   isSealedArtifact,
   openArtifact,
   sealArtifact,
-} from "@rakazo/db";
+} from "@lares/db";
 
 const O_NOFOLLOW = constants.O_NOFOLLOW ?? 0;
 const CREATE_FLAGS = constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | O_NOFOLLOW;

@@ -13,12 +13,12 @@ import type {
   StreamedPortableFile,
   TerminalRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
-import { retry } from "@rakazo/core";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { SandboxFileTooLargeError } from "@lares/adapter-kit";
+import type { ComputerSize } from "@lares/contracts";
+import { retry } from "@lares/core";
+import { boundedSandboxCommandTimeoutMs } from "@lares/core/node/sandbox-command";
+import { bestEffort, getLogger } from "@lares/logging";
 import { installPageBrowserCommand, privatePageInput } from "../../browser/page-browser-install.js";
 import { readWorkspaceArchive } from "../../storage/workspace-archive.js";
 import {
@@ -58,9 +58,9 @@ import {
 const DISPLAY_START = 20;
 /** The page tools are optional, so a stalled download gives up as Boat's and Daytona's do. */
 const PAGE_BROWSER_INSTALL_MS = 120_000;
-const REMOTE_WORKSPACE = "/home/user/rakazo-home";
+const REMOTE_WORKSPACE = "/home/user/lares-home";
 const REMOTE_BROWSER_PROFILES = `${REMOTE_WORKSPACE}/.browser-profiles`;
-const REMOTE_ARCHIVE_PREFIX = "/tmp/rakazo-workspace-export-";
+const REMOTE_ARCHIVE_PREFIX = "/tmp/lares-workspace-export-";
 /** Each part is one read, held in memory until the archive reader has consumed it. */
 const REMOTE_ARCHIVE_PART_BYTES = 32 * 1024 * 1024;
 const REMOTE_ARCHIVE_TIMEOUT_MS = 30 * 60_000;
@@ -174,7 +174,7 @@ export function remoteDesktopCreateOptions(botId: string, apiKey: string) {
   return {
     apiKey,
     timeoutMs: sandboxIdleMs(),
-    metadata: { botId, rakazo: "computer" },
+    metadata: { botId, lares: "computer" },
     resolution: [1280, 800] as [number, number],
     lifecycle: { onTimeout: "pause" as const, autoResume: false },
   };
@@ -445,7 +445,7 @@ export class RemoteDesktopSandboxProvider extends LinuxDesktopSandbox implements
   /** Without the page tools, bots keep the desktop tools, which still work. */
   private async installPageBrowser(computer: ComputerRef, context: AdapterContext): Promise<void> {
     // The installer carries the helper's files, more than one command may hold, so it runs from a file.
-    const script = `/tmp/rakazo-page-browser-${randomUUID()}.sh`;
+    const script = `/tmp/lares-page-browser-${randomUUID()}.sh`;
     let installed = false;
     let unsafeStop = false;
     let stage = "transfer";

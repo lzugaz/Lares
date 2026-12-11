@@ -1,17 +1,17 @@
 size 1100x760
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
-answer fetch "https://rakazo.test/rpc/organizations/list" with 200 {"json":{"activeOrganizationId":"o1","organizations":[{"id":"o1","name":"Example organization","role":"owner","defaultSpaceId":"s1","spaceIds":["s1"],"canManage":true}]}}
-answer fetch "https://rakazo.test/rpc/organizations/members/list" with 200 {"json":{"canManage":true,"members":[],"invitations":[]}}
-answer fetch "https://rakazo.test/rpc/models/list" with 200 {"json":[{"provider":"openai-compatible","providerName":"Custom server","id":"custom","label":"Custom","placeholder":true,"endpointPresets":[]}]}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
+answer fetch "https://lares.test/rpc/organizations/list" with 200 {"json":{"activeOrganizationId":"o1","organizations":[{"id":"o1","name":"Example organization","role":"owner","defaultSpaceId":"s1","spaceIds":["s1"],"canManage":true}]}}
+answer fetch "https://lares.test/rpc/organizations/members/list" with 200 {"json":{"canManage":true,"members":[],"invitations":[]}}
+answer fetch "https://lares.test/rpc/models/list" with 200 {"json":[{"provider":"openai-compatible","providerName":"Custom server","id":"custom","label":"Custom","placeholder":true,"endpointPresets":[]}]}
 
 test "An organization owner can add a shared compatible model from Settings"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/create" with 200 {"json":{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/create" with 200 {"json":{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -29,7 +29,7 @@ test "An organization owner can add a shared compatible model from Settings"
   type "organization-model-id" "example-model"
   type "organization-model-name" "Shared gateway"
   type "organization-model-key" "fixture-model-key"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":true}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":true}}
   tap "organization-model-save"
   clock data
   clock settle
@@ -37,10 +37,10 @@ test "An organization owner can add a shared compatible model from Settings"
   expect tree missing "organization-model-key"
 
 test "Removing an organization model asks for confirmation"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":true}}
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/remove" with 200 {"json":{"ok":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":true}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/remove" with 200 {"json":{"ok":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -50,16 +50,16 @@ test "Removing an organization model asks for confirmation"
   tap "organization-model-remove-o-model"
   expect tree has "organization-model-remove"
   expect tree has "organization-model-o-model-title"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
   tap "organization-model-remove"
   clock data
   clock settle
   expect tree missing "organization-model-o-model-title"
 
 test "An organization member can see shared models without changing them"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"openai-compatible","modelId":"example-model","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -71,9 +71,9 @@ test "An organization member can see shared models without changing them"
   expect tree missing "organization-model-remove-o-model"
 
 test "Back from organization models returns to Organization settings" on web
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

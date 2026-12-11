@@ -1,6 +1,6 @@
 import { createMockAdapter } from "@chat-adapter/tests";
-import type { AdapterContext, JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, JobPublisher, SecretStore } from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { MessagingSendError } from "./chat-sdk-surface.js";

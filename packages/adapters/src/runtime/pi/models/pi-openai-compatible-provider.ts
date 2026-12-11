@@ -13,7 +13,7 @@ import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messag
 import { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
 import { openAIResponsesApi } from "@earendil-works/pi-ai/api/openai-responses.lazy";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
-import type { ModelApiProtocol } from "@rakazo/contracts";
+import type { ModelApiProtocol } from "@lares/contracts";
 import {
   ConnectionSetupError,
   DEFAULT_MODEL_CONTEXT_WINDOW,
@@ -24,9 +24,9 @@ import {
   isNonPublicAddress,
   MODEL_KEY_REJECTED_ERROR,
   parseModelHeaders,
-} from "@rakazo/contracts";
-import { isAbortError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/contracts";
+import { isAbortError } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import type { Dispatcher } from "undici";
 import { Agent } from "undici";
 import type { ListedModelDetails } from "../../../models/endpoints/listed-model-details.js";
@@ -73,7 +73,7 @@ export { OPENAI_COMPATIBLE_PROVIDER_ID };
 export const OPENAI_COMPATIBLE_CATALOG_MODEL_ID = "custom";
 
 /** Model ids this endpoint serves with vision, declared by the operator. */
-export const OPENAI_COMPATIBLE_VISION_MODELS_ENV = "RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS";
+export const OPENAI_COMPATIBLE_VISION_MODELS_ENV = "LARES_OPENAI_COMPATIBLE_VISION_MODELS";
 
 export function openAiCompatibleVisionModelIds(): ReadonlySet<string> {
   return declaredVisionModelIds(OPENAI_COMPATIBLE_VISION_MODELS_ENV);

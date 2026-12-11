@@ -1,11 +1,11 @@
-appId: com.rakazo.app
+appId: com.lares.app
 name: Request cards
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///thread?botId=${RAKAZO_SCREENSHOT_CARDS_BOT_ID}&name=Support"
+      LARES_ACTIVE_EMAIL: ${LARES_SCREENSHOT_EMAIL}
+- openLink: "lares:///thread?botId=${LARES_SCREENSHOT_CARDS_BOT_ID}&name=Support"
 - extendedWaitUntil:
     visible: ".*api.example.test.*"
     timeout: 20000

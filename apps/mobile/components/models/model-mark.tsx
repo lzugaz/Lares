@@ -1,4 +1,4 @@
-import type { ModelMark } from "@rakazo/core";
+import type { ModelMark } from "@lares/core";
 import type { ColorValue } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { NativeSymbol } from "../native/native-symbol";

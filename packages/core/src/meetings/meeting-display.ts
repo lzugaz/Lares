@@ -1,4 +1,4 @@
-import type { MeetingCalendarOccurrence, MeetingPlatform } from "@rakazo/contracts";
+import type { MeetingCalendarOccurrence, MeetingPlatform } from "@lares/contracts";
 
 export const meetingPlatformNames: Record<MeetingPlatform, string> = {
   zoom: "Zoom",

@@ -1,9 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { storedRoutinesStartedBy } from "@rakazo/adapters";
-import type { EventFieldValue, RoutineEvent } from "@rakazo/core";
-import { INBOUND_ROUTINE_MAX } from "@rakazo/core";
-import { spacePaused } from "@rakazo/db";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
+import { storedRoutinesStartedBy } from "@lares/adapters";
+import type { EventFieldValue, RoutineEvent } from "@lares/core";
+import { INBOUND_ROUTINE_MAX } from "@lares/core";
+import { spacePaused } from "@lares/db";
 import type { Hono } from "hono";
 import { readBoundedBytes } from "../http/http-body.js";
 import { githubEventMetadataPrompt } from "../messaging/inbound-delivery.prompt.js";

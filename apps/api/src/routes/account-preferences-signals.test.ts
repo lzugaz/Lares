@@ -1,6 +1,6 @@
+import type { Actor } from "@lares/contracts";
+import { accountPreferencesChangesScope } from "@lares/db";
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
-import { accountPreferencesChangesScope } from "@rakazo/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -12,7 +12,7 @@ vi.mock("./shared.js", async (importOriginal) => {
     meDto: vi.fn(async () => ({
       ticketBoardEnabled: true,
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@lares.test",
       name: "User",
       spaceId: "space-1",
       isDeploymentOwner: true,
@@ -37,7 +37,7 @@ vi.mock("./shared.js", async (importOriginal) => {
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@lares.test",
   isDeploymentOwner: true,
 };
 

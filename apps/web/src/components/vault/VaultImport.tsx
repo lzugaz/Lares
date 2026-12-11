@@ -1,13 +1,13 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   BotSecretMetadata,
   VaultCsv,
   VaultImportResult,
   VaultImportRow,
-} from "@rakazo/contracts";
-import { newVaultImportRows, vaultImportCounts, vaultImportProblems } from "@rakazo/contracts";
-import { vaultImportProblemLines, vaultImportText } from "@rakazo/i18n/vault";
-import { Button, FormActions } from "@rakazo/ui-web";
+} from "@lares/contracts";
+import { newVaultImportRows, vaultImportCounts, vaultImportProblems } from "@lares/contracts";
+import { vaultImportProblemLines, vaultImportText } from "@lares/i18n/vault";
+import { Button, FormActions } from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { Notice } from "../Notice";
 import { SettingsPageHeader } from "../settings/SettingsPageHeader";

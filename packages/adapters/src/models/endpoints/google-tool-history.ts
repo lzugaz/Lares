@@ -1,5 +1,5 @@
 import type { Api, Model, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@lares/core";
 
 // Google's documented marker for function calls whose original signature is unavailable:
 // https://ai.google.dev/gemini-api/docs/generate-content/thought-signatures#faqs

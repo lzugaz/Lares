@@ -1,8 +1,8 @@
 import { randomInt } from "node:crypto";
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import type { BillingStatus } from "@rakazo/contracts";
-import { BYOK_TIERS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { BillingProvider } from "@lares/adapter-kit";
+import type { BillingStatus } from "@lares/contracts";
+import { BYOK_TIERS } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import {
   billingAccountForOrganization,
   extendByokFreePeriod,
@@ -11,8 +11,8 @@ import {
   isUniqueViolation,
   needsBillingPortal,
   reconcileCreditPurchase,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 
 const CODE_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
 const CODE_LENGTH = 8;

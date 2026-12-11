@@ -1,4 +1,4 @@
-import { shownOpenWork } from "@rakazo/core/open-work-list";
+import { shownOpenWork } from "@lares/core/open-work-list";
 import type { Sources } from "../../app.contract.d.ts";
 import { reply, rpc } from "../api/client.ts";
 

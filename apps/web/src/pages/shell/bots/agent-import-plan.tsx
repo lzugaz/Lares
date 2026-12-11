@@ -1,19 +1,19 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   AgentImportMemoryDestination,
   AgentImportPlan,
   AgentImportSkipReason,
   AgentImportStatus,
   AgentImportWarning,
-} from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH } from "@rakazo/contracts";
-import { looksLikeCredential } from "@rakazo/core";
-import { Checkbox, Input, Label, OptionSelect } from "@rakazo/ui-web";
+} from "@lares/contracts";
+import { BOT_NAME_MAX_LENGTH } from "@lares/contracts";
+import { looksLikeCredential } from "@lares/core";
+import { Checkbox, Input, Label, OptionSelect } from "@lares/ui-web";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@rakazo/ui-web/components/ui/collapsible";
+} from "@lares/ui-web/components/ui/collapsible";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { useImportStatusText } from "./import-status";

@@ -1,4 +1,4 @@
-import type { DesktopMenuCommand, DesktopSetup, DesktopUpdateState } from "@rakazo/contracts";
+import type { DesktopMenuCommand, DesktopSetup, DesktopUpdateState } from "@lares/contracts";
 import { app, dialog, Menu } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopLocale, t } from "../i18n.js";
@@ -152,10 +152,10 @@ function changeServerMenuItem(
     },
   };
   if (saved.length === 0) {
-    return { id: "change-rakazo-server", label: t("Change Lares Server…"), ...openSetup };
+    return { id: "change-lares-server", label: t("Change Lares Server…"), ...openSetup };
   }
   return {
-    id: "change-rakazo-server",
+    id: "change-lares-server",
     label: t("Switch Server"),
     submenu: [
       ...(current === null ? [] : [current]).map((server) => ({

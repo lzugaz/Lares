@@ -1,7 +1,7 @@
 import type { BoatApi } from "@boatdev/sdk";
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
-import { abortableDelay, deadlineSignal, withAbort } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { SandboxRateLimitError } from "@lares/adapter-kit";
+import { abortableDelay, deadlineSignal, withAbort } from "@lares/core";
+import { getLogger } from "@lares/logging";
 import { sandboxNotFoundError } from "../../../computers/sandbox/sandbox-errors.js";
 import { createPublicOnlyFetch } from "../../../web/web-ssrf.js";
 import type { BoatSecret } from "./boat-errors.js";

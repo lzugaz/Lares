@@ -1,12 +1,12 @@
-import type { PageState } from "@rakazo/contracts";
-import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@rakazo/contracts";
+import type { PageState } from "@lares/contracts";
+import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@lares/contracts";
 import {
   pageAskRequest,
   pageCopyRequest,
   pageLinkRequest,
   pageSourceRequest,
   pageStateRequest,
-} from "@rakazo/core";
+} from "@lares/core";
 
 /** What the page in the frame asked its app for, once it has been checked. */
 export type FrameRequest =
@@ -28,27 +28,27 @@ export function frameRequest(data: unknown): FrameRequest | null {
   if (!data || typeof data !== "object") return null;
   const message = data as Record<string, unknown>;
   switch (message.type) {
-    case "rakazo-page:state": {
+    case "lares-page:state": {
       const values = pageStateRequest(data);
       return values ? { kind: "state", values } : null;
     }
-    case "rakazo-page:open-link": {
+    case "lares-page:open-link": {
       const url = pageLinkRequest(data);
       return url ? { kind: "open-link", url } : null;
     }
-    case "rakazo-page:copy": {
+    case "lares-page:copy": {
       const copy = pageCopyRequest(data);
       return copy ? { kind: "copy", ...copy } : null;
     }
-    case "rakazo-page:ask": {
+    case "lares-page:ask": {
       const ask = pageAskRequest(data);
       return ask ? { kind: "ask", ...ask } : null;
     }
-    case "rakazo-page:source-fetch": {
+    case "lares-page:source-fetch": {
       const source = pageSourceRequest(data);
       return source ? { kind: "source", id: source.id } : null;
     }
-    case "rakazo-page:notify": {
+    case "lares-page:notify": {
       const title = line(message.title, PAGE_NOTIFY_TITLE_MAX_LENGTH);
       const body =
         message.body === undefined ? "" : line(message.body, PAGE_NOTIFY_BODY_MAX_LENGTH);

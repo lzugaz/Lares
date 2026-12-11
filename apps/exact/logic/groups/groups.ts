@@ -1,5 +1,5 @@
-import type { ListedBot } from "@rakazo/contracts";
-import { defaultGroupName, GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@rakazo/contracts/groups";
+import type { ListedBot } from "@lares/contracts";
+import { defaultGroupName, GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@lares/contracts/groups";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { botAvatar } from "../bots/avatar.ts";

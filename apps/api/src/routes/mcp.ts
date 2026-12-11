@@ -1,16 +1,15 @@
-import { ORPCError } from "@orpc/server";
-import type { McpServerHealthUpdate } from "@rakazo/adapters";
+import type { McpServerHealthUpdate } from "@lares/adapters";
 import {
   McpOAuthClientRequiredError,
   persistPreparedSecret,
   recordMcpServerHealth,
   wakeRun,
   writeMcpServerHealth,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@rakazo/contracts";
-import { ClientError, customMcpServerInput } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@lares/contracts";
+import { ClientError, customMcpServerInput } from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -32,9 +31,10 @@ import {
   personalOrOrganizationItemIn,
   serverSecretIn,
   serverSecretOwner,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
+import { markExpectedFailure } from "@lares/logging/hono";
+import { ORPCError } from "@orpc/server";
 import {
   checkMcpSignInCard,
   queueMcpConnectedRun,

@@ -1,5 +1,5 @@
-import type { VoiceProvider, VoiceUsage } from "@rakazo/adapter-kit";
-import type { VoiceCatalogEntry } from "@rakazo/contracts";
+import type { VoiceProvider, VoiceUsage } from "@lares/adapter-kit";
+import type { VoiceCatalogEntry } from "@lares/contracts";
 
 export interface VoiceProviderOptions {
   /** The caller's decision that this connection may reach a private address. */

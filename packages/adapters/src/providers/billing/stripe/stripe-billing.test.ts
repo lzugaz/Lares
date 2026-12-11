@@ -2,7 +2,7 @@ import {
   BillingCheckoutCompletedError,
   BillingCustomerNotFoundError,
   BillingPaymentNotCompletedError,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import {
   encodeStripeForm,

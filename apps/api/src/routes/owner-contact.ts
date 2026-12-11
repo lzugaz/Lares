@@ -4,7 +4,7 @@ import {
   ownerContactStatus,
   setOwnerContactNotify,
   verifyOwnerContact,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import type { RouterContext } from "./context.js";
 
 /** The signed-in user's own phone number and provider account: only they read or change them. */

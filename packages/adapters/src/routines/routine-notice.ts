@@ -1,11 +1,11 @@
-import type { RoutineEventChange } from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { RoutineEventChange } from "@lares/contracts";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { routineHomeThreadId } from "./routine-thread.js";
 import { stableStringify } from "./routine-watch.js";
 

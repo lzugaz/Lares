@@ -1,4 +1,4 @@
-import type { OwnerContactCredentials, OwnerContactProvider } from "@rakazo/adapter-kit";
+import type { OwnerContactCredentials, OwnerContactProvider } from "@lares/adapter-kit";
 
 const OWNER_CONTACT_PROVIDERS = ["twilio"] as const;
 type OwnerContactProviderId = (typeof OWNER_CONTACT_PROVIDERS)[number];

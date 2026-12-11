@@ -1,9 +1,9 @@
 import type { IncomingMessage } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+import type { MediaModelsView, ModelCredential, ModelRoleSettings } from "@lares/contracts";
 import type { Route } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { MediaModelsView, ModelCredential, ModelRoleSettings } from "@rakazo/contracts";
 import {
   captureScreenshot,
   chooseOption,
@@ -19,8 +19,8 @@ import {
   signup,
 } from "../helpers/helpers";
 
-const LOCAL_MODEL_ID = "rakazo-e2e-local-extended-reasoning-and-code-generation-model-preview";
-const SECOND_MODEL_ID = "rakazo-e2e-second";
+const LOCAL_MODEL_ID = "lares-e2e-local-extended-reasoning-and-code-generation-model-preview";
+const SECOND_MODEL_ID = "lares-e2e-second";
 const LOCAL_MODEL_REPLY = "OpenAI-compatible endpoint verified end to end.";
 
 test.afterEach(async ({ page }) => {
@@ -31,7 +31,7 @@ test.afterEach(async ({ page }) => {
 test("model settings cleanup frames", { tag: "@nightly" }, async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const stamp = Date.now();
-  await signup(page, `model-cleanup-${stamp}@rakazo.test`, "password12", "Model Preview");
+  await signup(page, `model-cleanup-${stamp}@lares.test`, "password12", "Model Preview");
   await completeOnboarding(page);
 
   // Keep account persistence real; the harness supplies offline provider verification.
@@ -205,7 +205,7 @@ test("connects, lists, and uses an OpenAI-compatible endpoint", async ({ page },
       const created = Math.floor(Date.now() / 1_000);
       response.write(
         `data: ${JSON.stringify({
-          id: "chatcmpl-rakazo-e2e",
+          id: "chatcmpl-lares-e2e",
           object: "chat.completion.chunk",
           created,
           model: LOCAL_MODEL_ID,
@@ -220,7 +220,7 @@ test("connects, lists, and uses an OpenAI-compatible endpoint", async ({ page },
       );
       response.write(
         `data: ${JSON.stringify({
-          id: "chatcmpl-rakazo-e2e",
+          id: "chatcmpl-lares-e2e",
           object: "chat.completion.chunk",
           created,
           model: LOCAL_MODEL_ID,
@@ -250,7 +250,7 @@ test("connects, lists, and uses an OpenAI-compatible endpoint", async ({ page },
     // the fake endpoint from settings instead, so skip that step on the client.
     const skipModelStep = process.env.AGENT_RUNTIME === "pi";
     if (skipModelStep) await page.route("**/rpc/me", fulfillWithoutModelStep);
-    await signup(page, `local-model-${stamp}@rakazo.test`, "password12", userName);
+    await signup(page, `local-model-${stamp}@lares.test`, "password12", userName);
     await completeOnboarding(page);
     if (skipModelStep) await page.unroute("**/rpc/me", fulfillWithoutModelStep);
 
@@ -439,7 +439,7 @@ test("connects, lists, and uses an OpenAI-compatible endpoint", async ({ page },
 
 test("a rejected subscription sign-in asks to sign in again", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `reconnect-${stamp}@rakazo.test`, "password12", "Reconnect Preview");
+  await signup(page, `reconnect-${stamp}@lares.test`, "password12", "Reconnect Preview");
   await completeOnboarding(page);
   await page.route("**/rpc/models/credentials", (route) =>
     route.fulfill({
@@ -511,7 +511,7 @@ test("a refused private model server names the setting that allows it", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `private-model-${stamp}@rakazo.test`, "password12", "Private Model Preview");
+  await signup(page, `private-model-${stamp}@lares.test`, "password12", "Private Model Preview");
   await completeOnboarding(page);
   // The e2e server allows private endpoints, so replay the refusal a default install sends.
   const message =
@@ -533,7 +533,7 @@ test("a refused private model server names the setting that allows it", async ({
 test("project-scoped model connection keeps its routing after reopening", async ({
   page,
 }, testInfo) => {
-  await signup(page, `model-project-${Date.now()}@rakazo.test`, "password12", "Model Preview");
+  await signup(page, `model-project-${Date.now()}@lares.test`, "password12", "Model Preview");
   await completeOnboarding(page);
   await openUserSettings(page, "models");
   const dialog = await openModelConnection(page, "Google Vertex AI");
@@ -561,7 +561,7 @@ test("project-scoped model connection keeps its routing after reopening", async 
 
 test("model funding connections", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `model-funding-${stamp}@rakazo.test`, "password12", "Model Settings");
+  await signup(page, `model-funding-${stamp}@lares.test`, "password12", "Model Settings");
   await completeOnboarding(page);
   const model = {
     provider: "example",
@@ -633,7 +633,7 @@ test("image and video models are chosen from the connections that make them", as
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `media-models-${stamp}@rakazo.test`, "password12", "Media Models");
+  await signup(page, `media-models-${stamp}@lares.test`, "password12", "Media Models");
   await completeOnboarding(page);
   // A media-capable key connection, without a real key or the provider's live catalog.
   await page.route("**/rpc/models/credentials", async (route) => {
@@ -711,7 +711,7 @@ test("an approval default the deployment pays for reads as included", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `approval-included-${stamp}@rakazo.test`, "password12", "Model Settings");
+  await signup(page, `approval-included-${stamp}@lares.test`, "password12", "Model Settings");
   await completeOnboarding(page);
   const included = {
     provider: "example",
@@ -797,7 +797,7 @@ test("a device-code sign-in shows its setup before issuing the code", async ({
   await page.route("**/rpc/models/completeOAuth", (route) =>
     route.fulfill({ json: { json: { status: "pending" } } }),
   );
-  await signup(page, `device-code-${stamp}@rakazo.test`, "password12", "Device Code Preview");
+  await signup(page, `device-code-${stamp}@lares.test`, "password12", "Device Code Preview");
   await chooseOption(page.getByLabel("Provider", { exact: true }), "ChatGPT subscription");
   await expect(
     page.getByText("Turn on device code sign-in in ChatGPT security settings"),
@@ -849,7 +849,7 @@ test("a pasted-code sign-in opens its page from a click and then takes the code"
   await page.route("**/rpc/models/completeOAuth", (route) =>
     route.fulfill({ json: { json: { status: "pending" } } }),
   );
-  await signup(page, `paste-code-${stamp}@rakazo.test`, "password12", "Paste Code Preview");
+  await signup(page, `paste-code-${stamp}@lares.test`, "password12", "Paste Code Preview");
   await chooseOption(page.getByLabel("Provider", { exact: true }), "Claude subscription");
   await page.getByRole("button", { name: "Sign in with Claude" }).click();
   const open = page.getByRole("link", { name: "Open auth.example.test" });

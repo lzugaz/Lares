@@ -1,26 +1,26 @@
 import { randomUUID } from "node:crypto";
-import { createRouterClient, ORPCError, onError } from "@orpc/server";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@lares/adapter-kit";
+import { taskCallbackJob } from "@lares/adapter-kit";
 import {
   apiKeyStillGrants,
   assertCallbackUrl,
   readPublicTask,
   taskCallbackSecret,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { McpOAuthGrant } from "@rakazo/auth/mcp-oauth";
-import type { Actor, PublicBot, PublicTask } from "@rakazo/contracts";
-import { taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/adapters";
+import type { Auth } from "@lares/auth";
+import type { McpOAuthGrant } from "@lares/auth/mcp-oauth";
+import type { Actor, PublicBot, PublicTask } from "@lares/contracts";
+import { taskSettled } from "@lares/contracts";
+import { ClientError, deadlineSignal } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   assertSpaceNotPaused,
   runAsSystem,
   runAsTenant,
   SpacePausedError,
   spacePaused,
-} from "@rakazo/db";
+} from "@lares/db";
+import { createRouterClient, ORPCError, onError } from "@orpc/server";
 import { clientErrorStatus } from "../client-error-status.js";
 import type { createRouter } from "../router.js";
 import { handleRpcError } from "../rpc-errors.js";

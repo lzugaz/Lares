@@ -1,10 +1,10 @@
-import { useLingui } from "@lingui/react/macro";
-import type { TicketPriority } from "@rakazo/contracts";
+import type { TicketPriority } from "@lares/contracts";
 import {
   TICKET_DESCRIPTION_MAX_LENGTH,
   TICKET_PRIORITIES,
   TICKET_TITLE_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
+import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, StyleSheet, Text } from "react-native";

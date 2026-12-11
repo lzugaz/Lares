@@ -1,14 +1,14 @@
-import type { MemoryStore } from "@rakazo/adapter-kit";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { MEMORY_INDEX_PATH } from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { MemoryStore } from "@lares/adapter-kit";
+import { MemoryRevisionConflictError } from "@lares/adapter-kit";
+import type { Actor } from "@lares/contracts";
+import { MEMORY_INDEX_PATH } from "@lares/contracts";
+import { ClientError, retry } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   lockPendingMemorySuggestion,
   reviewableMemorySuggestion,
   settleMemorySuggestion,
-} from "@rakazo/db";
+} from "@lares/db";
 import { stampMemoryEntry, userMemoryDate } from "./memory-expiry.js";
 import { editMemory } from "./memory-tools.js";
 

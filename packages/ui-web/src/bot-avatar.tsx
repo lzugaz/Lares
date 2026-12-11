@@ -1,10 +1,10 @@
-import type { BotAvatarSet, BotColorDef, LaresAvatarStyle } from "@rakazo/contracts";
+import type { BotAvatarSet, BotColorDef, LaresAvatarStyle } from "@lares/contracts";
 import {
   BOT_COLOR_LIST,
   BOT_COLORS,
   isBotAvatarFileUrl,
   parseBotAvatarValue,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   avatarIdentitySeed,
   avatarPhaseMs,
@@ -15,7 +15,7 @@ import {
   laresAvatarArt,
   laresStyleMotion,
   resolvePersonaColorDef,
-} from "@rakazo/core";
+} from "@lares/core";
 import type { CSSProperties } from "react";
 import { memo, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAvatarGaze } from "./hooks/use-avatar-gaze.js";
@@ -71,11 +71,11 @@ export const BotAvatar = memo(function BotAvatar({
   if (imageUrl && imageUrl !== failedImage) {
     return (
       <div
-        className={cn("rakazo-bot-avatar relative shrink-0 select-none", className)}
+        className={cn("lares-bot-avatar relative shrink-0 select-none", className)}
         data-working={isWorking}
         style={{ width: size, height: size }}
       >
-        <div className="rakazo-bot-avatar-picture relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-border bg-secondary">
+        <div className="lares-bot-avatar-picture relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-border bg-secondary">
           <img
             src={imageUrl}
             alt=""
@@ -85,7 +85,7 @@ export const BotAvatar = memo(function BotAvatar({
         </div>
         {isWorking ? (
           <svg
-            className="rakazo-bot-avatar-ring rakazo-bot-avatar-ring-working absolute pointer-events-none"
+            className="lares-bot-avatar-ring lares-bot-avatar-ring-working absolute pointer-events-none"
             style={{
               inset: -4,
               width: size + 8,
@@ -168,7 +168,7 @@ function LaresAvatar({
       viewBox={art.viewBox}
       aria-hidden="true"
       className={cn(
-        "rakazo-mascot-avatar rakazo-lares-avatar overflow-visible select-none",
+        "lares-mascot-avatar lares-lares-avatar overflow-visible select-none",
         className,
       )}
       data-working={isWorking}
@@ -182,20 +182,20 @@ function LaresAvatar({
           width: size,
           height: size,
           flex: "none",
-          "--rakazo-mascot-unit": `${unit}px`,
+          "--lares-mascot-unit": `${unit}px`,
         } as CSSProperties
       }
     >
       {(["idle", "working"] as const).map((mode) => (
         <g
           key={mode}
-          className={`rakazo-mascot-avatar-body rakazo-mascot-avatar-body-${mode}`}
+          className={`lares-mascot-avatar-body lares-mascot-avatar-body-${mode}`}
           data-avatar-gaze={mode === "idle" ? "head" : undefined}
           style={{
             filter:
               mode === "working"
                 ? `drop-shadow(0 0 ${Math.round(size * 0.16 * unit)}px ${color})`
-                : "drop-shadow(0 calc(2 * var(--rakazo-mascot-unit)) calc(3 * var(--rakazo-mascot-unit)) rgba(0,0,0,.28))",
+                : "drop-shadow(0 calc(2 * var(--lares-mascot-unit)) calc(3 * var(--lares-mascot-unit)) rgba(0,0,0,.28))",
           }}
         >
           <ArtLayers layers={art.under} />
@@ -203,7 +203,7 @@ function LaresAvatar({
         </g>
       ))}
       <g
-        className="rakazo-mascot-avatar-gaze"
+        className="lares-mascot-avatar-gaze"
         data-avatar-gaze="eyes"
         style={{ transformOrigin: eyeOrigin }}
       >
@@ -211,7 +211,7 @@ function LaresAvatar({
           {(["idle", "working"] as const).map((mode) => (
             <g
               key={mode}
-              className={`rakazo-mascot-avatar-eyes rakazo-mascot-avatar-eyes-${mode}`}
+              className={`lares-mascot-avatar-eyes lares-mascot-avatar-eyes-${mode}`}
               style={{ transformOrigin: eyeOrigin }}
             >
               {art.eyes.map((eye) => (

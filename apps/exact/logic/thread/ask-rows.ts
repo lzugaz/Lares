@@ -1,11 +1,11 @@
-import type { AskReceipt, MessageBlock } from "@rakazo/contracts";
-import { ALWAYS_ALLOW_BATCH_LABEL, receiptItems } from "@rakazo/core/action-approval";
+import type { AskReceipt, MessageBlock } from "@lares/contracts";
+import { ALWAYS_ALLOW_BATCH_LABEL, receiptItems } from "@lares/core/action-approval";
 import {
   askOptionLetter,
   isApprovalAskBlock,
   isSecretAskBlock,
   resolveAskChoice,
-} from "@rakazo/core/thread-cards";
+} from "@lares/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 import {
   DISMISS,

@@ -4,7 +4,7 @@ import { pageAppArgument } from "./page-app-launch.js";
 
 /** The desktop file's name; Electron gives the app's windows the same name as their class. */
 export function desktopFileName(appId: string): string {
-  return `rakazo-page-app-${appId}.desktop`;
+  return `lares-page-app-${appId}.desktop`;
 }
 
 export function applicationsDir(env: NodeJS.ProcessEnv, home = os.homedir()): string {

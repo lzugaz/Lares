@@ -1,14 +1,14 @@
-import type { AgentRunRequest, ComputerRef } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, ComputerRef } from "@lares/adapter-kit";
 import {
   SandboxDamagedError,
   SandboxProviderAccountError,
   SandboxRateLimitError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
+import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NoneSandboxProvider } from "../../providers/computer/none/none-sandbox.js";
 import { VaultKeyUnavailableError } from "../../secrets/bot-secrets.js";

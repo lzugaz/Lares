@@ -1,5 +1,5 @@
-import { COMPUTER_RECOVERY_REQUIRED_ERROR, COMPUTER_RUNNING_ERROR } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR, COMPUTER_RUNNING_ERROR } from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import { describe, expect, it, vi } from "vitest";
 import type { HomeVersion } from "./home-versions.js";
 import {

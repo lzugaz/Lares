@@ -6,12 +6,12 @@ import type {
   JobPublisher,
   JobQueueOrder,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { memoryRetainTurnJob, SandboxUnresponsiveError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { currentDbContext } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { memoryRetainTurnJob, SandboxUnresponsiveError } from "@lares/adapter-kit";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
+import { currentDbContext } from "@lares/db";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { describe, expect, it, vi } from "vitest";
 import type * as ComputerControl from "../../computers/screens/computer-control.js";
 import { expireComputerControl } from "../../computers/screens/computer-control.js";
@@ -314,7 +314,7 @@ describe("createBackgroundJobHandlers", () => {
 
   it("tries a control release again later when the computer provider is unreachable", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink] }));
+    installLogger(createLogger({ service: "lares-worker", sinks: [sink] }));
     vi.mocked(expireComputerControl).mockRejectedValueOnce(
       new SandboxUnresponsiveError("Boat could not be reached"),
     );

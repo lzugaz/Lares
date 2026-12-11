@@ -4,7 +4,7 @@ import {
   LARES_AVATAR_STYLES,
   parseBotAvatarValue,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   avatarEyeRects,
   BOT_COLOR_LIST,
@@ -14,8 +14,8 @@ import {
   laresAvatarArt,
   laresAvatarSilhouette,
   resolvePersonaColorDef,
-} from "@rakazo/core/avatar-art";
-import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
+} from "@lares/core/avatar-art";
+import { avatarSetRequest } from "@lares/i18n/avatar-set-request";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, reply, rpc, serverBase } from "../api/client.ts";
 import { keepNewBotDraft } from "../thread/drafts.ts";

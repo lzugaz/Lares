@@ -1,9 +1,9 @@
-import type { ComputerStatus, ComputerUpdate } from "@rakazo/contracts/computer";
+import type { ComputerStatus, ComputerUpdate } from "@lares/contracts/computer";
 import {
   COMPUTER_CONTROL_ALREADY_HELD,
   computerRepairAction,
   computerRepairBlocked,
-} from "@rakazo/contracts/computer";
+} from "@lares/contracts/computer";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 
@@ -137,7 +137,7 @@ export const panelSources: Pick<
 
   screenConnection: ([url, message]) => {
     try {
-      const state: unknown = JSON.parse(message)?.rakazoScreen;
+      const state: unknown = JSON.parse(message)?.laresScreen;
       return { url, ended: state === "failed" || state === "disconnected" };
     } catch {
       return { url, ended: false };

@@ -1,9 +1,9 @@
-import { artifactPreviewKind, MessageBlock } from "@rakazo/contracts";
-import { skippableMessageImages } from "@rakazo/core/attachment-mime";
-import type { LiveThreadMessage } from "@rakazo/core/live-thread";
-import { activeThreadRuns, isActive, threadWindowMessages } from "@rakazo/core/live-thread";
-import { newestPageCards, pageCardSuperseded } from "@rakazo/core/page-links";
-import { speakable, speechFromBlocks } from "@rakazo/core/speech-text";
+import { artifactPreviewKind, MessageBlock } from "@lares/contracts";
+import { skippableMessageImages } from "@lares/core/attachment-mime";
+import type { LiveThreadMessage } from "@lares/core/live-thread";
+import { activeThreadRuns, isActive, threadWindowMessages } from "@lares/core/live-thread";
+import { newestPageCards, pageCardSuperseded } from "@lares/core/page-links";
+import { speakable, speechFromBlocks } from "@lares/core/speech-text";
 import {
   answerableAskMessageIds,
   blocksWithoutQuoteComments,
@@ -27,8 +27,8 @@ import {
   replyLabel,
   replyLineLabel,
   separateAskAnswers,
-} from "@rakazo/core/thread-cards";
-import { isRetiredImportSetup } from "@rakazo/core/tool-activity";
+} from "@lares/core/thread-cards";
+import { isRetiredImportSetup } from "@lares/core/tool-activity";
 import type { Result } from "../../app.contract.d.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";
 import { toolQuestionRow } from "./ask-forms.ts";

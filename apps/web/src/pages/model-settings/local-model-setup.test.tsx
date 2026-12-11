@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
-import { recommendModels } from "@rakazo/hardware/recommend";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
+import { flush } from "@lares/core/test-async";
+import { recommendModels } from "@lares/hardware/recommend";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
-import type { DesktopSetup, DesktopStackProbeResponse } from "@rakazo/contracts";
-import { parseServerHeaders } from "@rakazo/contracts";
-import { isLoopbackHost, normalizeServerUrl } from "@rakazo/contracts/network-host";
-import { isAbortError, isTimeoutError } from "@rakazo/core";
+import type { DesktopSetup, DesktopStackProbeResponse } from "@lares/contracts";
+import { parseServerHeaders } from "@lares/contracts";
+import { isLoopbackHost, normalizeServerUrl } from "@lares/contracts/network-host";
+import { isAbortError, isTimeoutError } from "@lares/core";
 import { t } from "../i18n.js";
 
 /** Managed desktop origin; development keeps its usual web/API ports. */
 export const DEFAULT_LOCAL_WEB_URL = "http://127.0.0.1:45173";
 export const PROBE_RESPONSE_LIMIT_BYTES = 64 * 1024;
 
-export { normalizeServerUrl } from "@rakazo/contracts/network-host";
+export { normalizeServerUrl } from "@lares/contracts/network-host";
 
 export const SETUP_FILE_NAME = "setup.json";
 
@@ -71,10 +71,10 @@ export function maySendDesktopStackToken(serverUrl: string): boolean {
 }
 
 /**
- * Lares is local-first and never opens the hosted Rakazo service. A setup saved by an earlier
+ * Lares is local-first and never opens the hosted Lares service. A setup saved by an earlier
  * build for that service is refused like any unusable one, so setup runs instead.
  */
-function isHostedRakazo(hostname: string): boolean {
+function isHostedLares(hostname: string): boolean {
   return hostname === "rakazo.com" || hostname.endsWith(".rakazo.com");
 }
 
@@ -87,7 +87,7 @@ export function parseSetupInput(value: unknown): DesktopSetup | null {
   if (typeof serverUrl !== "string") return null;
 
   const normalized = normalizeServerUrl(serverUrl);
-  if (normalized === null || isHostedRakazo(new URL(normalized).hostname)) return null;
+  if (normalized === null || isHostedLares(new URL(normalized).hostname)) return null;
   if (mode === "new" && !isLoopbackHost(new URL(normalized).hostname)) return null;
   if (headers === undefined) return { mode, serverUrl: normalized };
   const parsed = parseServerHeaders(headers);
@@ -167,7 +167,7 @@ export function serializeSetup(setup: DesktopSetup, servers: readonly DesktopSet
 /**
  * Decides between the setup window and the app window. A first launch opens setup, which
  * starts This computer by itself where it can; a server of one's own is a choice made there. An explicit
- * `RAKAZO_WEB_URL` still wins over saved configuration so test and performance
+ * `LARES_WEB_URL` still wins over saved configuration so test and performance
  * harnesses can point the shell anywhere without touching a user's real setup.
  */
 export function resolveStartupTarget(input: {
@@ -220,13 +220,13 @@ export function servesBundledRenderer(targetUrl: string, managedLocalStack: bool
   }
 }
 
-/** Each Rakazo origin gets its own persistent cookie and storage partition. */
+/** Each Lares origin gets its own persistent cookie and storage partition. */
 export function sessionPartitionForServerUrl(targetUrl: string): string | null {
   try {
     const url = new URL(targetUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     const digest = createHash("sha256").update(url.origin).digest("hex").slice(0, 24);
-    return `persist:rakazo-${digest}`;
+    return `persist:lares-${digest}`;
   } catch {
     return null;
   }
@@ -246,7 +246,7 @@ export function safeExternalUrl(targetUrl: string): string | null {
   }
 }
 
-export function isRakazoHealth(value: unknown): boolean {
+export function isLaresHealth(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const json = (value as { json?: unknown }).json;
   return (

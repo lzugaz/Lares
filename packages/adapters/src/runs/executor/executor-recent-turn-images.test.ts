@@ -1,7 +1,7 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { AgentRunRequest } from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { createRunExecutor } from "./executor.js";
 import { executorDeps } from "./executor.test-support.js";

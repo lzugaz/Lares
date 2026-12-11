@@ -1,9 +1,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FakeSandboxProvider } from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import { runAsSystem } from "@rakazo/db";
+import { FakeSandboxProvider } from "@lares/adapters";
+import { deferred } from "@lares/core/test-async";
+import { runAsSystem } from "@lares/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../app.js";
 import { issueFirstAccountLink } from "./first-account-link.js";
@@ -20,7 +20,7 @@ describe.skipIf(!databaseUrl)("first-account setup", () => {
   let handles: Awaited<ReturnType<typeof createApp>>;
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-first-account-"));
+    dataDir = await mkdtemp(join(tmpdir(), "lares-first-account-"));
     handles = await createApp({
       databaseUrl: databaseUrl!,
       dataDir,

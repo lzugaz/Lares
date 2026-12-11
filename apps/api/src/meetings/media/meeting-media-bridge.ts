@@ -1,13 +1,13 @@
-import type { SpeechClip } from "@rakazo/adapter-kit";
+import type { SpeechClip } from "@lares/adapter-kit";
 import {
   MEETING_MEDIA_PATH,
   meetingMediaPageUrl,
   meetingMediaSignature,
-} from "@rakazo/adapters/meeting-media";
-import type { Actor } from "@rakazo/contracts";
-import { isAbortError, isTimeoutError, pollUntil, requestDeadline } from "@rakazo/core";
-import { timingSafeStringEqual } from "@rakazo/core/node/secrets-guard";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapters/meeting-media";
+import type { Actor } from "@lares/contracts";
+import { isAbortError, isTimeoutError, pollUntil, requestDeadline } from "@lares/core";
+import { timingSafeStringEqual } from "@lares/core/node/secrets-guard";
+import { getLogger } from "@lares/logging";
 import type { Hono } from "hono";
 import * as z from "zod";
 import { parseJson, readBoundedBody, readBoundedBytes } from "../../http/http-body.js";

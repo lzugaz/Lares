@@ -1,10 +1,9 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { LocalModelInstallEvent } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
-import { MODEL_CATALOG } from "@rakazo/hardware";
-import { planInstalled } from "@rakazo/hardware/installed";
-import { recommendModels } from "@rakazo/hardware/recommend";
-import { stepDownFits } from "@rakazo/hardware/speed-check";
+import type { LocalModelInstallEvent } from "@lares/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
+import { MODEL_CATALOG } from "@lares/hardware";
+import { planInstalled } from "@lares/hardware/installed";
+import { recommendModels } from "@lares/hardware/recommend";
+import { stepDownFits } from "@lares/hardware/speed-check";
 import {
   Button,
   Disclosure,
@@ -14,7 +13,8 @@ import {
   RadioGroup,
   RadioGroupItem,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Notice } from "../../components/Notice";

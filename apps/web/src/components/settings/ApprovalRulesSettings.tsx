@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
+import { useListSearch } from "@lares/chat-ui/hooks";
 import type {
   ActionApprovalRule,
   ActionAutoReviewSettings,
   ApprovalMode,
   SettingsScope,
-} from "@rakazo/contracts";
-import type { ApprovalRuleChoice } from "@rakazo/core";
+} from "@lares/contracts";
+import type { ApprovalRuleChoice } from "@lares/core";
 import {
   APPROVAL_RULE_EFFECTS,
   approvalRuleApplies,
@@ -14,9 +13,9 @@ import {
   approvalRuleEffectChoices,
   approvalRulePath,
   withSavedApprovalRule,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { approvalRuleTitle } from "@rakazo/i18n/approval-action";
+} from "@lares/core";
+import { writeSaved } from "@lares/core/query";
+import { approvalRuleTitle } from "@lares/i18n/approval-action";
 import {
   Button,
   Command,
@@ -31,7 +30,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";

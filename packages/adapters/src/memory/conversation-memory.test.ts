@@ -3,9 +3,9 @@ import type {
   BackgroundJob,
   SemanticMemoryProvider,
   SemanticMemoryResponse,
-} from "@rakazo/adapter-kit";
-import { memoryRetainTurnJob } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import { memoryRetainTurnJob } from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { createHindsightProvider } from "../providers/memory/hindsight/hindsight-memory-provider.js";
 import {

@@ -1,4 +1,4 @@
-import type { VoiceCatalogEntry, VoiceCredential } from "@rakazo/contracts";
+import type { VoiceCatalogEntry, VoiceCredential } from "@lares/contracts";
 
 /**
  * The provider picker. A connected provider says so. While a built-in voice (Kokoro) speaks,

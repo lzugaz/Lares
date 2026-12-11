@@ -11,7 +11,7 @@ import {
 import type * as I18n from "./i18n.js";
 
 it("loads packaged translations on demand and falls back when a catalog is missing", async () => {
-  const directory = await mkdtemp(path.join(tmpdir(), "rakazo-i18n-"));
+  const directory = await mkdtemp(path.join(tmpdir(), "lares-i18n-"));
   try {
     const localeDirectory = path.join(directory, "locales");
     const tags = await emitDesktopLocaleCatalogs(localeDirectory);

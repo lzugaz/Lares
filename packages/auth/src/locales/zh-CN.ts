@@ -23,23 +23,23 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "Enter this code in Lares to confirm it's you:": "在 Lares 中输入此验证码以确认是你本人：",
   Unsubscribe: "退订",
   "Open Lares": "打开 Lares",
-  "We received your Rakazo plugin": "我们已收到你的 Rakazo 插件",
-  "Thanks for submitting a plugin to the Rakazo marketplace.": "感谢你向 Rakazo 插件市场提交插件。",
+  "We received your Lares plugin": "我们已收到你的 Lares 插件",
+  "Thanks for submitting a plugin to the Lares marketplace.": "感谢你向 Lares 插件市场提交插件。",
   "We review every submission and will email you when it's done.":
     "我们会审核每一份提交，完成后会给你发邮件。",
   "If you did not submit a plugin, ignore this email.": "如果你没有提交插件，请忽略此邮件。",
-  "{name} is in the Rakazo marketplace": "{name} 已上架 Rakazo 插件市场",
-  "Your Rakazo plugin submission: {name}": "你的 Rakazo 插件提交：{name}",
-  "{name} is now listed in the Rakazo plugin marketplace.": "{name} 现已在 Rakazo 插件市场上架。",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "我们无法将 {name} 上架到 Rakazo 插件市场。",
-  "Confirm your Rakazo page claim": "确认你在 Rakazo 的页面认领",
+  "{name} is in the Lares marketplace": "{name} 已上架 Lares 插件市场",
+  "Your Lares plugin submission: {name}": "你的 Lares 插件提交：{name}",
+  "{name} is now listed in the Lares plugin marketplace.": "{name} 现已在 Lares 插件市场上架。",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "我们无法将 {name} 上架到 Lares 插件市场。",
+  "Confirm your Lares page claim": "确认你在 Lares 的页面认领",
   "Confirm claim": "确认认领",
   "We review every claim once it's confirmed and will email you when it's done.":
     "每项认领确认后我们都会审核，完成后会发邮件通知你。",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "此链接将在一天后失效。如果你没有认领页面，请忽略此邮件。",
-  "Your Rakazo page claim: {name}": "你在 Rakazo 的页面认领：{name}",
+  "Your Lares page claim: {name}": "你在 Lares 的页面认领：{name}",
   "Your changes to the {name} page are approved.": "你对 {name} 页面的修改已获批准。",
   "We couldn't approve your changes to the {name} page.": "我们无法批准你对 {name} 页面的修改。",
   "Your saved computer files will be deleted": "你保存的电脑文件将被删除",

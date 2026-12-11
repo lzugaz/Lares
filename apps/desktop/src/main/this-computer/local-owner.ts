@@ -2,8 +2,8 @@ import {
   LOCAL_OWNER_KEY_HEADER,
   LOCAL_OWNER_SIGN_IN_PATH,
   localOwnerKey,
-} from "@rakazo/core/node/local-owner";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/core/node/local-owner";
+import { bestEffort } from "@lares/logging";
 import type { BrowserWindow, Session } from "electron";
 
 const SIGN_IN_TIMEOUT_MS = 10_000;

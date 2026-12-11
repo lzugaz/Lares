@@ -1,4 +1,4 @@
-import { hasThinkingActivityMarker } from "@rakazo/contracts";
+import { hasThinkingActivityMarker } from "@lares/contracts";
 import { isBackgroundRunTrigger, isRunWaitingOnUser, isRunWorking } from "../runs/run-state.js";
 
 /** Minimal public stream fields used by web and native activity projections. */

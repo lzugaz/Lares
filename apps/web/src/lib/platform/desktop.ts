@@ -1,15 +1,15 @@
-import type { RakazoDesktop, RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+import type { LaresDesktop, LaresDesktopOAuthCallback } from "@lares/contracts";
 
-export type { RakazoDesktop, RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+export type { LaresDesktop, LaresDesktopOAuthCallback } from "@lares/contracts";
 
 declare global {
   interface Window {
-    rakazoDesktop?: RakazoDesktop;
+    laresDesktop?: LaresDesktop;
   }
 }
 
-export function desktopBridge(): RakazoDesktop | undefined {
-  return typeof window === "undefined" ? undefined : window.rakazoDesktop;
+export function desktopBridge(): LaresDesktop | undefined {
+  return typeof window === "undefined" ? undefined : window.laresDesktop;
 }
 
 /** Which app this is, as measurement names it. */
@@ -18,7 +18,7 @@ export function analyticsSurface(): "desktop" | "web" {
 }
 
 /** The compact `code#state` form the manual paste flow already accepts. */
-export function desktopOAuthCode(callback: RakazoDesktopOAuthCallback) {
+export function desktopOAuthCode(callback: LaresDesktopOAuthCallback) {
   return callback.state === undefined ? callback.code : `${callback.code}#${callback.state}`;
 }
 
@@ -53,7 +53,7 @@ export function onDesktopOAuthCallback(
   });
 }
 
-export function windowChromeKind(desktop?: RakazoDesktop): "none" | "darwin" | "controls" {
+export function windowChromeKind(desktop?: LaresDesktop): "none" | "darwin" | "controls" {
   if (!desktop || desktop.nativeWindowFrame) return "none";
   if (desktop.platform === "darwin") return "darwin";
   return "controls";

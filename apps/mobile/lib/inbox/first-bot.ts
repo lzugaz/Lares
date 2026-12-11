@@ -1,4 +1,4 @@
-import { isRetryableError } from "@rakazo/core";
+import { isRetryableError } from "@lares/core";
 
 /** Each Space's answer this launch, so an empty inbox asks once and a reload joins the asking. */
 const asked = new Map<string, Promise<string | null>>();

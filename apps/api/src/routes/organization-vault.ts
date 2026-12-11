@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { ProtectedBrowserError } from "@rakazo/adapters";
-import { organizationSignInProblems } from "@rakazo/contracts/organization-vault-problems";
-import { ClientError, deadlineSignal } from "@rakazo/core";
+import { ProtectedBrowserError } from "@lares/adapters";
+import { organizationSignInProblems } from "@lares/contracts/organization-vault-problems";
+import { ClientError, deadlineSignal } from "@lares/core";
 import {
   assertLeaseHeld,
   LeaseHeldError,
@@ -12,8 +12,8 @@ import {
   Prisma,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { RouterContext } from "./context.js";
 
 class InvalidOrganizationLoginAgentsError extends ClientError {

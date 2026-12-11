@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
-import { BOT_COLORS, LARES_AVATAR_STYLES, parseBotAvatarValue } from "@rakazo/contracts";
-import { botLookStyle, botLookWithStyle, resolvePersonaColorDef } from "@rakazo/core";
+import { BOT_COLORS, LARES_AVATAR_STYLES, parseBotAvatarValue } from "@lares/contracts";
+import { botLookStyle, botLookWithStyle, resolvePersonaColorDef } from "@lares/core";
 
 /** A uniform number in [0, 1). */
 export type Random = () => number;

@@ -4,8 +4,8 @@ import type {
   PhoneStreamTarget,
   PlacePhoneCallRequest,
   TelephonyProvider,
-} from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal, readBoundedJsonResponse } from "@rakazo/core";
+} from "@lares/adapter-kit";
+import { cancelResponseBody, deadlineSignal, readBoundedJsonResponse } from "@lares/core";
 import { z } from "zod";
 import {
   observation,

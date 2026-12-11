@@ -1,6 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
-import { presetAuth } from "@rakazo/core";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@lares/contracts";
+import { presetAuth } from "@lares/core";
 import {
   Button,
   Field,
@@ -9,8 +8,9 @@ import {
   Input,
   OptionSelect,
   SectionHeading,
-} from "@rakazo/ui-web";
-import { Disclosure } from "@rakazo/ui-web/components/ui/disclosure";
+} from "@lares/ui-web";
+import { Disclosure } from "@lares/ui-web/components/ui/disclosure";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { McpRedirectUriField } from "../../components/integrations/McpOAuthClientSetup";

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import { laresAvatarArt } from "@rakazo/core";
-import type { ColorTokens } from "@rakazo/ui-tokens";
-import { tokensForAppearance } from "@rakazo/ui-tokens";
+import { laresAvatarArt } from "@lares/core";
+import type { ColorTokens } from "@lares/ui-tokens";
+import { tokensForAppearance } from "@lares/ui-tokens";
 import type { ReactNode } from "react";
 import { act, createElement, useRef } from "react";
 import type { Root } from "react-dom/client";

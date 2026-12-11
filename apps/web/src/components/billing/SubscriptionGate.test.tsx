@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@lares/core/test-async";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
@@ -20,7 +20,7 @@ vi.mock("../../lib/query/rpc", () => ({
     },
   }),
   selectedSpaceId: () => space.selected,
-  SPACE_SELECTED_EVENT: "rakazo:space-selected",
+  SPACE_SELECTED_EVENT: "lares:space-selected",
 }));
 vi.mock("../../lib/bootstrap", () => ({ peekInitialBootstrap: () => undefined }));
 vi.mock("../../pages/auth/Paywall", () => ({
@@ -112,7 +112,7 @@ it("reloads billing for a newly selected Space", async () => {
 
   api.status.mockResolvedValue({ access: true });
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("lares:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("app");
@@ -127,7 +127,7 @@ it("keeps checking billing after a newly selected Space's read fails", async () 
 
   api.status.mockRejectedValueOnce(new Error("offline"));
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("lares:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("app");
@@ -161,7 +161,7 @@ it("hands the plan choice the client of the space its prices were read for", asy
 
   // Selecting another organization in this tab moves billing with it.
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("lares:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("paywall space-b");

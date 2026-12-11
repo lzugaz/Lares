@@ -1,4 +1,4 @@
-import { McpServerConfigInput } from "@rakazo/contracts";
+import { McpServerConfigInput } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import { buildMcpUpdateMaterial as buildFromParsed, mcpUpdateMoves } from "./mcp-material.js";
 

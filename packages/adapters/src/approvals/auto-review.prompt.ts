@@ -1,6 +1,6 @@
-import type { AutoReviewRequest, DecisionQuestion } from "@rakazo/adapter-kit";
-import type { LastingWrite } from "@rakazo/core";
-import { escapePromptData, lastingWriteKind } from "@rakazo/core";
+import type { AutoReviewRequest, DecisionQuestion } from "@lares/adapter-kit";
+import type { LastingWrite } from "@lares/core";
+import { escapePromptData, lastingWriteKind } from "@lares/core";
 import { formatCurrentTimeInstruction } from "../runs/assembly/current-time.prompt.js";
 import { isReviewedChanges } from "./changed-text-review-args.js";
 

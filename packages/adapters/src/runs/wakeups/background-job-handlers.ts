@@ -12,7 +12,7 @@ import type {
   PaymentWalletProvider,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   memoryRetainTurnJob,
   memoryRetainTurnRecoveryJobKey,
@@ -20,10 +20,10 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { runAsSystem, runAsTenant, SpacePausedError, spacePaused } from "@rakazo/db";
-import { enrichLogContext, getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
+import { runAsSystem, runAsTenant, SpacePausedError, spacePaused } from "@lares/db";
+import { enrichLogContext, getLogger } from "@lares/logging";
 import { expireApprovalCard } from "../../approvals/approval-expiry.js";
 import { expireTaughtSkillTeaching } from "../../bots/teaching-session.js";
 import { settleCallRequest } from "../../calls/call-request.js";

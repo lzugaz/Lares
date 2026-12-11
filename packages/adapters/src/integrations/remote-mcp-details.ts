@@ -1,6 +1,6 @@
-import { isRecord } from "@rakazo/core";
-import { registrableDomain } from "@rakazo/core/egress";
-import { bestEffort } from "@rakazo/logging";
+import { isRecord } from "@lares/core";
+import { registrableDomain } from "@lares/core/egress";
+import { bestEffort } from "@lares/logging";
 import type { ResolveHostname } from "../network/network-address.js";
 import { fetchSafeHttpRequest, fetchSafeWebText } from "../web/web-ssrf.js";
 

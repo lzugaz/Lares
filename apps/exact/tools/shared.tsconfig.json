@@ -8,7 +8,7 @@
     "rootDir": "../../../packages",
     "outDir": "../shared/.declarations",
     "paths": {
-      "@rakazo/contracts": ["../../../packages/contracts/src/index.ts"]
+      "@lares/contracts": ["../../../packages/contracts/src/index.ts"]
     }
   },
   "files": [
@@ -64,7 +64,7 @@
     "../../../packages/core/src/agent-import/index.ts",
     "../../../packages/contracts/src/bots/bot.ts",
     "../../../packages/core/src/agent-import/document.ts",
-    "../../../packages/core/src/agent-import/rakazo-export.ts",
+    "../../../packages/core/src/agent-import/lares-export.ts",
     "../../../packages/core/src/agent-import/selection.ts",
     "../../../packages/core/src/agent-import/setup.ts",
     "../../../packages/core/src/runs/tool-activity.ts",

@@ -25,7 +25,7 @@ function write(file: string, content: string) {
  * on Linux the shell that started it, still holds the owner login.
  */
 function start(overrides: Record<string, string> = {}) {
-  const root = mkdtempSync(path.join(os.tmpdir(), "rakazo-railway-"));
+  const root = mkdtempSync(path.join(os.tmpdir(), "lares-railway-"));
   temporaryDirectories.push(root);
   const bin = path.join(root, "bin");
   const log = path.join(root, "commands.log");

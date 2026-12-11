@@ -10,7 +10,7 @@ import type {
   RemoteDiskMount,
   RemoteDiskProvider,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type {
   RemoteDiskHomeRecord,
@@ -175,7 +175,7 @@ function makeInnerSandbox(options: {
       const script = request.argv[3] ?? "";
       const arg = request.argv[5] ?? "";
       if (script === "pwd -P") {
-        yield { type: "stdout", data: "/home/user/rakazo-home\n" };
+        yield { type: "stdout", data: "/home/user/lares-home\n" };
         yield { type: "exit", code: 0 };
         return;
       }
@@ -261,7 +261,7 @@ afterEach(async () => {
 });
 
 async function setupStore() {
-  const root = await mkdtemp(path.join(tmpdir(), "rakazo-remote-disk-sbx-"));
+  const root = await mkdtemp(path.join(tmpdir(), "lares-remote-disk-sbx-"));
   tempDirs.push(root);
   const disk = new StubRemoteDisk();
   const records = new StubRecords();
@@ -313,7 +313,7 @@ describe("RemoteDiskSandbox", () => {
     const mountCall = boat.executed.find((req) => req.argv[5]?.startsWith("MOUNT_DISK="));
     expect(mountCall?.env).toEqual({ ARCHIL_MOUNT_TOKEN: `secret-${boatToken}` });
     expect(mountCall?.outsideWorkspace).toBe(true);
-    expect(mountCall?.argv[6]).toBe("/home/user/rakazo-home");
+    expect(mountCall?.argv[6]).toBe("/home/user/lares-home");
 
     // Reconnect while mounted and token tracked skips remounting.
     await boatWrapped.prepare(boatRef, ctx());
@@ -331,7 +331,7 @@ describe("RemoteDiskSandbox", () => {
     expect(boat.stop).toHaveBeenCalledTimes(1);
     const unmountCall = boat.executed.find((req) => req.argv[5] === "UNMOUNT_DISK");
     expect(unmountCall?.outsideWorkspace).toBe(true);
-    expect(unmountCall?.argv[6]).toBe("/home/user/rakazo-home");
+    expect(unmountCall?.argv[6]).toBe("/home/user/lares-home");
     expect(disk.revoked).toContainEqual({ diskId: "dsk-1", tokenId: boatToken });
     expect(records.rows.get("home-1")?.mountTokenId).toBeNull();
 

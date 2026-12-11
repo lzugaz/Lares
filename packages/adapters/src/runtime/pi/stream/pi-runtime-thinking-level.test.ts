@@ -1,5 +1,5 @@
 import type { Api, Message, Model } from "@earendil-works/pi-ai";
-import { DEFAULT_MODEL_CONTEXT_WINDOW } from "@rakazo/contracts";
+import { DEFAULT_MODEL_CONTEXT_WINDOW } from "@lares/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { builtinAgentTools } from "../../../tools/builtin.tool-definition.js";
 import type * as RuntimeContext from "../../context/runtime-context.js";

@@ -1,13 +1,13 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { ModelAccountError, ModelOutputError, TransientModelError } from "@rakazo/adapter-kit";
+import { ModelAccountError, ModelOutputError, TransientModelError } from "@lares/adapter-kit";
 import {
   MODEL_CONTEXT_TOO_SMALL_ERROR,
   MODEL_CREDITS_EXHAUSTED_ERROR,
   MODEL_OUTPUT_LIMIT_ERROR,
   MODEL_UNPRICED_FOR_CREDITS_ERROR,
   modelFallbackFailure,
-} from "@rakazo/core";
+} from "@lares/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const provider = vi.hoisted(() => ({ errorMessage: "", rejectRequest: false, status: 400 }));
@@ -318,7 +318,7 @@ describe("Pi runtime errors", () => {
     await expect(failure).rejects.not.toBeInstanceOf(ModelAccountError);
   });
 
-  it("keeps a named provider's bare 400 a server error, since Rakazo may have built it wrong", async () => {
+  it("keeps a named provider's bare 400 a server error, since Lares may have built it wrong", async () => {
     provider.errorMessage = '400 "Invalid request parameters"';
     const failure = consume();
     await expect(failure).rejects.not.toBeInstanceOf(ModelAccountError);

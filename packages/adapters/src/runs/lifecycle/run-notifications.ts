@@ -1,5 +1,5 @@
-import type { NotificationMessage } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { NotificationMessage } from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   displayName,
@@ -8,8 +8,8 @@ import {
   redactSecrets,
   truncatedPlainText,
   truncatePlainText,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
 import {
   countUnreadInboxChats,
   ensureMemberThread,
@@ -17,8 +17,8 @@ import {
   membersSnoozing,
   memorySuggestionReviewerIds,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import { fastDecisions } from "../../attention/fast-decisions.js";
 import { ownerAttention } from "../../attention/owner-attention.js";
 import { memorySuggestionNotice } from "../../memory/memory-suggestions.prompt.js";

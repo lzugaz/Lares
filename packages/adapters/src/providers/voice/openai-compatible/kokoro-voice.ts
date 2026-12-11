@@ -7,7 +7,7 @@ import type {
   VoiceProvider,
   VoiceSynthesizeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import type { VoiceProviderDefinition } from "../../../voice/voice-provider-descriptor.js";
 import {
   OpenAiCompatibleVoiceProvider,
@@ -21,10 +21,10 @@ export const KOKORO_DEFAULT_VOICE = "af_heart";
 const KOKORO_MODEL = "kokoro";
 /**
  * The local Kokoro server's /v1 address, or undefined when this install runs none. The stack
- * that runs it (the Compose file or the desktop app) sets `RAKAZO_LOCAL_SPEECH_URL`.
+ * that runs it (the Compose file or the desktop app) sets `LARES_LOCAL_SPEECH_URL`.
  */
-export function kokoroSpeechUrl(source: { RAKAZO_LOCAL_SPEECH_URL?: string } = process.env) {
-  return source.RAKAZO_LOCAL_SPEECH_URL?.trim() || undefined;
+export function kokoroSpeechUrl(source: { LARES_LOCAL_SPEECH_URL?: string } = process.env) {
+  return source.LARES_LOCAL_SPEECH_URL?.trim() || undefined;
 }
 
 /**

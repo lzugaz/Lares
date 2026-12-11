@@ -37,7 +37,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-rakazo}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - secrets-postgres:/run/rakazo-secrets:ro
+      - secrets-postgres:/run/lares-secrets:ro
     networks:
       - data
     healthcheck:
@@ -49,7 +49,7 @@ services:
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
     command:
       - postgres
@@ -57,7 +57,7 @@ services:
       secrets:
         condition: service_completed_successfully
   computer:
-    image: ${RAKAZO_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${RAKAZO_COMPUTER_IMAGE_TAG:-latest}
+    image: ${LARES_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${LARES_COMPUTER_IMAGE_TAG:-latest}
     pull_policy: missing
     command:
       - "true"
@@ -86,12 +86,12 @@ services:
     volumes:
       - appdata:/data
   supervisor:
-    image: ${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
     restart: unless-stopped
     command:
       - pnpm
       - --filter
-      - "@rakazo/sandbox-supervisor"
+      - "@lares/sandbox-supervisor"
       - start
     init: true
     user: root
@@ -106,11 +106,11 @@ services:
       SUPERVISOR_HOST: 0.0.0.0
       SUPERVISOR_PORT: "7091"
       DOCKER_SOCKET: /var/run/docker.sock
-      RAKAZO_COMPUTER_IMAGE: ${RAKAZO_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${RAKAZO_COMPUTER_IMAGE_TAG:-latest}
-      RAKAZO_COMPUTER_MEMORY: ${RAKAZO_COMPUTER_MEMORY:-2g}
-      RAKAZO_COMPUTER_SWAP: ${RAKAZO_COMPUTER_SWAP:-0}
-      RAKAZO_COMPUTER_CPUS: ${RAKAZO_COMPUTER_CPUS:-2}
-      RAKAZO_COMPUTER_PIDS_LIMIT: ${RAKAZO_COMPUTER_PIDS_LIMIT:-2048}
+      LARES_COMPUTER_IMAGE: ${LARES_COMPUTER_IMAGE:-ghcr.io/lzugaz/lares/computer}:${LARES_COMPUTER_IMAGE_TAG:-latest}
+      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-2g}
+      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-0}
+      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-2}
+      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-2048}
       SANDBOX_COMMAND_TIMEOUT_MS: ${SANDBOX_COMMAND_TIMEOUT_MS:-300000}
       SANDBOX_TEAM_SCREEN_LIMIT: ${SANDBOX_TEAM_SCREEN_LIMIT:-0}
       SANDBOX_MAX_COMPUTERS_PER_SPACE: ${SANDBOX_MAX_COMPUTERS_PER_SPACE:-0}
@@ -135,7 +135,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - appdata:/data
-      - secrets-supervisor:/run/rakazo-secrets:ro
+      - secrets-supervisor:/run/lares-secrets:ro
     networks:
       - app
     depends_on:
@@ -156,10 +156,10 @@ services:
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
   migrate:
-    image: ${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
     working_dir: /app/apps/api
     command:
       - pnpm
@@ -183,12 +183,12 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
     volumes:
-      - secrets-migrate:/run/rakazo-secrets:ro
+      - secrets-migrate:/run/lares-secrets:ro
   api:
-    image: ${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
     restart: unless-stopped
     working_dir: /app/apps/api
     command:
@@ -201,7 +201,7 @@ services:
     cap_drop:
       - ALL
     pids_limit: 256
-    mem_limit: ${RAKAZO_API_MEMORY_LIMIT:-1536m}
+    mem_limit: ${LARES_API_MEMORY_LIMIT:-1536m}
     extra_hosts:
       - host.docker.internal:host-gateway
     environment:
@@ -239,16 +239,16 @@ services:
       REMOTE_DISK_OBJECT_ENDPOINT:
       WAKEUP_DRIVER: graphile
       AGENT_RUNTIME: pi
-      API_URL: ${API_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
       MAX_UPLOAD_SIZE_MB:
       MAX_ATTACHMENTS_PER_MESSAGE:
       WORKSPACE_SAVE_MAX_GB:
-      RAKAZO_UPDATE_RESTART_SUPERVISOR:
+      LARES_UPDATE_RESTART_SUPERVISOR:
       TICKET_BOARD_ENABLED:
       AUTH_RATE_LIMIT_ENABLED:
       USER_DEVICES_ENABLED:
-      RAKAZO_MESSAGE_USER_MAX_CHARS:
-      RAKAZO_BOT_MEMORY_MAX_KB:
+      LARES_MESSAGE_USER_MAX_CHARS:
+      LARES_BOT_MEMORY_MAX_KB:
       TEACH_RECORDING_TTL_MS:
       STUCK_WORK_NOTIFY_AFTER_MS:
       STUCK_WORK_EXPIRE_AFTER_MS:
@@ -264,7 +264,7 @@ services:
       EMAIL_FROM:
       EMAIL_REPLY_TO:
       EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
-      RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
+      LARES_SECRETS_ALLOW_PRIVATE_HTTP:
       EXPO_ACCESS_TOKEN:
       APNS_VOIP_KEY_ID:
       APNS_VOIP_TEAM_ID:
@@ -311,7 +311,7 @@ services:
       PI_DEFAULT_MODEL:
       PI_DEFAULT_CREDENTIALS:
       PI_SESSION_RECORDING:
-      RAKAZO_LIVE_MODEL_CATALOG:
+      LARES_LIVE_MODEL_CATALOG:
       OPENROUTER_API_KEY:
       ANTHROPIC_API_KEY:
       TYPESAFE_API_KEY:
@@ -321,28 +321,28 @@ services:
       MODEL_CONNECT_TIMEOUT_MS:
       MODEL_CREDIT_OFFERINGS:
       MODEL_STREAM_IDLE_TIMEOUT_MS:
-      RAKAZO_LOCAL_MODELS:
-      RAKAZO_LOCAL_MODELS_URL:
-      RAKAZO_DECISION_URL:
-      RAKAZO_DECISION_API_KEY:
-      RAKAZO_LOCAL_MODELS_API_KEY:
-      RAKAZO_LOOPBACK_HOST: host.docker.internal
-      RAKAZO_LOCAL_SPEECH_URL: ${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
-      RAKAZO_LOCAL_VISION_MODELS:
-      RAKAZO_LOCAL_REASONING_MODELS:
-      RAKAZO_LOCAL_CONTEXT_WINDOW:
-      RAKAZO_LOCAL_MAX_TOKENS:
-      RAKAZO_LOCAL_TOKENS_PER_MINUTE:
-      RAKAZO_LOCAL_PROMPT_CACHE:
-      RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
-      RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
-      RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
-      RAKAZO_MODEL_PROVIDER_ALLOWLIST:
-      RAKAZO_AUTO_REVIEW_PROVIDER:
-      RAKAZO_AUTO_REVIEW_MODEL:
-      RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
-      RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
-      RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
+      LARES_LOCAL_MODELS:
+      LARES_LOCAL_MODELS_URL:
+      LARES_DECISION_URL:
+      LARES_DECISION_API_KEY:
+      LARES_LOCAL_MODELS_API_KEY:
+      LARES_LOOPBACK_HOST: host.docker.internal
+      LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+      LARES_LOCAL_VISION_MODELS:
+      LARES_LOCAL_REASONING_MODELS:
+      LARES_LOCAL_CONTEXT_WINDOW:
+      LARES_LOCAL_MAX_TOKENS:
+      LARES_LOCAL_TOKENS_PER_MINUTE:
+      LARES_LOCAL_PROMPT_CACHE:
+      LARES_OPENAI_COMPATIBLE_VISION_MODELS:
+      LARES_OPENAI_COMPAT_ALLOW_PUBLIC:
+      LARES_OPENAI_COMPAT_PRIVATE_HOSTS:
+      LARES_MODEL_PROVIDER_ALLOWLIST:
+      LARES_AUTO_REVIEW_PROVIDER:
+      LARES_AUTO_REVIEW_MODEL:
+      LARES_AUTO_REVIEW_MIN_CONFIDENCE:
+      LARES_AUTO_REVIEW_TIMEOUT_MS:
+      LARES_CREDENTIAL_PROVIDER_ORIGINS:
       RELEASE_WATCH_EVAL_MODEL:
       FISH_TTS_MODEL:
       FISH_ASR_MODEL:
@@ -476,7 +476,7 @@ services:
       RAILWAY_ENVIRONMENT_ID:
       RAILWAY_SANDBOX_REGION:
       RAILWAY_MAX_WORKSPACE_FILE_BYTES:
-      RAKAZO_COMPUTER_PROXY:
+      LARES_COMPUTER_PROXY:
       WUYING_ACCESS_KEY_ID:
       WUYING_ACCESS_KEY_SECRET:
       WUYING_DESKTOP_ID:
@@ -578,15 +578,15 @@ services:
       http_proxy: ${http_proxy:-${HTTP_PROXY:-}}
       https_proxy: ${https_proxy:-${HTTPS_PROXY:-}}
       no_proxy: ${no_proxy:-${NO_PROXY:-}}
-      RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
-      RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE:
+      LARES_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+      LARES_LOCAL_MODELS_KV_CACHE_TYPE:
       INGRESS_UPSTREAM_URL: http://api:${INGRESS_PORT:-3101}
       API_HOST: 0.0.0.0
       API_PORT:
       BETTER_AUTH_SECRET:
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
-      WEB_ORIGIN: ${WEB_ORIGIN:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
-      RAKAZO_EXTRA_AUTH_ORIGINS:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
+      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
+      LARES_EXTRA_AUTH_ORIGINS:
       AUTH_PASSWORD_ENABLED: ${AUTH_PASSWORD_ENABLED:-true}
       AUTH_BREACHED_PASSWORD_CHECK_ENABLED: ${AUTH_BREACHED_PASSWORD_CHECK_ENABLED:-false}
       PASSKEY_APPLE_APP_IDS:
@@ -611,12 +611,12 @@ services:
       APPLE_PRIVATE_KEY_FILE: ${APPLE_PRIVATE_KEY_FILE:-}
       SCIM_BEARER_TOKEN: ${SCIM_BEARER_TOKEN:-}
       SIGNUPS_ENABLED:
-      RAKAZO_FIRST_ACCOUNT_SETUP:
+      LARES_FIRST_ACCOUNT_SETUP:
       SIGNUP_ALLOWLIST:
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      RAKAZO_DESKTOP_STACK_TOKEN: ${RAKAZO_DESKTOP_STACK_TOKEN:-}
-      RAKAZO_DESKTOP_PHONE_PAIRING: ${RAKAZO_DESKTOP_PHONE_PAIRING:-}
-      RAKAZO_GIT_SHA:
+      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-}
+      LARES_DESKTOP_PHONE_PAIRING: ${LARES_DESKTOP_PHONE_PAIRING:-}
+      LARES_GIT_SHA:
       SENTRY_BROWSER_DSN: ${SENTRY_BROWSER_DSN:-}
       PRIVACY_POLICY_URL:
       INBOUND_EMAIL_SECRET:
@@ -627,22 +627,22 @@ services:
       CRISP_WEBSITE_ID:
       INTEGRATIONS_CATALOG_URL:
       TEAM_CHAT_BOT_ID:
-      SLACK_RAKAZO_BOT_ID:
+      SLACK_LARES_BOT_ID:
       SPACE_TEARDOWN_TIMEOUT_MS:
-      RAKAZO_MIN_CLIENT_BUILD:
-      RAKAZO_NAV_LINKS:
-      RAKAZO_ADMIN_EMAILS:
+      LARES_MIN_CLIENT_BUILD:
+      LARES_NAV_LINKS:
+      LARES_ADMIN_EMAILS:
       CREDIT_CODES:
       DEPLOYMENT_VOICE:
       VOICE_SUMMARY_MIN_CHARS:
       MAX_API_KEYS_PER_ACCOUNT:
       API_KEY_REQUESTS_PER_MINUTE:
     ports:
-      - 127.0.0.1:${RAKAZO_API_PORT:-3100}:3100
+      - 127.0.0.1:${LARES_API_PORT:-3100}:3100
     volumes:
       - appdata:/data
       - ingress:/run/ingress
-      - secrets-api:/run/rakazo-secrets:ro
+      - secrets-api:/run/lares-secrets:ro
     networks:
       - app
       - data
@@ -669,10 +669,10 @@ services:
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
   worker:
-    image: ${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
     restart: unless-stopped
     working_dir: /app/apps/worker
     command:
@@ -696,7 +696,7 @@ services:
     cap_drop:
       - ALL
     pids_limit: 512
-    mem_limit: ${RAKAZO_WORKER_MEMORY_LIMIT:-2g}
+    mem_limit: ${LARES_WORKER_MEMORY_LIMIT:-2g}
     extra_hosts:
       - host.docker.internal:host-gateway
     environment:
@@ -734,16 +734,16 @@ services:
       REMOTE_DISK_OBJECT_ENDPOINT:
       WAKEUP_DRIVER: graphile
       AGENT_RUNTIME: pi
-      API_URL: ${API_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
       MAX_UPLOAD_SIZE_MB:
       MAX_ATTACHMENTS_PER_MESSAGE:
       WORKSPACE_SAVE_MAX_GB:
-      RAKAZO_UPDATE_RESTART_SUPERVISOR:
+      LARES_UPDATE_RESTART_SUPERVISOR:
       TICKET_BOARD_ENABLED:
       AUTH_RATE_LIMIT_ENABLED:
       USER_DEVICES_ENABLED:
-      RAKAZO_MESSAGE_USER_MAX_CHARS:
-      RAKAZO_BOT_MEMORY_MAX_KB:
+      LARES_MESSAGE_USER_MAX_CHARS:
+      LARES_BOT_MEMORY_MAX_KB:
       TEACH_RECORDING_TTL_MS:
       STUCK_WORK_NOTIFY_AFTER_MS:
       STUCK_WORK_EXPIRE_AFTER_MS:
@@ -759,7 +759,7 @@ services:
       EMAIL_FROM:
       EMAIL_REPLY_TO:
       EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
-      RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
+      LARES_SECRETS_ALLOW_PRIVATE_HTTP:
       EXPO_ACCESS_TOKEN:
       APNS_VOIP_KEY_ID:
       APNS_VOIP_TEAM_ID:
@@ -806,7 +806,7 @@ services:
       PI_DEFAULT_MODEL:
       PI_DEFAULT_CREDENTIALS:
       PI_SESSION_RECORDING:
-      RAKAZO_LIVE_MODEL_CATALOG:
+      LARES_LIVE_MODEL_CATALOG:
       OPENROUTER_API_KEY:
       ANTHROPIC_API_KEY:
       TYPESAFE_API_KEY:
@@ -816,28 +816,28 @@ services:
       MODEL_CONNECT_TIMEOUT_MS:
       MODEL_CREDIT_OFFERINGS:
       MODEL_STREAM_IDLE_TIMEOUT_MS:
-      RAKAZO_LOCAL_MODELS:
-      RAKAZO_LOCAL_MODELS_URL:
-      RAKAZO_DECISION_URL:
-      RAKAZO_DECISION_API_KEY:
-      RAKAZO_LOCAL_MODELS_API_KEY:
-      RAKAZO_LOOPBACK_HOST: host.docker.internal
-      RAKAZO_LOCAL_SPEECH_URL: ${RAKAZO_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
-      RAKAZO_LOCAL_VISION_MODELS:
-      RAKAZO_LOCAL_REASONING_MODELS:
-      RAKAZO_LOCAL_CONTEXT_WINDOW:
-      RAKAZO_LOCAL_MAX_TOKENS:
-      RAKAZO_LOCAL_TOKENS_PER_MINUTE:
-      RAKAZO_LOCAL_PROMPT_CACHE:
-      RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
-      RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
-      RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
-      RAKAZO_MODEL_PROVIDER_ALLOWLIST:
-      RAKAZO_AUTO_REVIEW_PROVIDER:
-      RAKAZO_AUTO_REVIEW_MODEL:
-      RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
-      RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
-      RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
+      LARES_LOCAL_MODELS:
+      LARES_LOCAL_MODELS_URL:
+      LARES_DECISION_URL:
+      LARES_DECISION_API_KEY:
+      LARES_LOCAL_MODELS_API_KEY:
+      LARES_LOOPBACK_HOST: host.docker.internal
+      LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+      LARES_LOCAL_VISION_MODELS:
+      LARES_LOCAL_REASONING_MODELS:
+      LARES_LOCAL_CONTEXT_WINDOW:
+      LARES_LOCAL_MAX_TOKENS:
+      LARES_LOCAL_TOKENS_PER_MINUTE:
+      LARES_LOCAL_PROMPT_CACHE:
+      LARES_OPENAI_COMPATIBLE_VISION_MODELS:
+      LARES_OPENAI_COMPAT_ALLOW_PUBLIC:
+      LARES_OPENAI_COMPAT_PRIVATE_HOSTS:
+      LARES_MODEL_PROVIDER_ALLOWLIST:
+      LARES_AUTO_REVIEW_PROVIDER:
+      LARES_AUTO_REVIEW_MODEL:
+      LARES_AUTO_REVIEW_MIN_CONFIDENCE:
+      LARES_AUTO_REVIEW_TIMEOUT_MS:
+      LARES_CREDENTIAL_PROVIDER_ORIGINS:
       RELEASE_WATCH_EVAL_MODEL:
       FISH_TTS_MODEL:
       FISH_ASR_MODEL:
@@ -971,7 +971,7 @@ services:
       RAILWAY_ENVIRONMENT_ID:
       RAILWAY_SANDBOX_REGION:
       RAILWAY_MAX_WORKSPACE_FILE_BYTES:
-      RAKAZO_COMPUTER_PROXY:
+      LARES_COMPUTER_PROXY:
       WUYING_ACCESS_KEY_ID:
       WUYING_ACCESS_KEY_SECRET:
       WUYING_DESKTOP_ID:
@@ -1073,13 +1073,13 @@ services:
       http_proxy: ${http_proxy:-${HTTP_PROXY:-}}
       https_proxy: ${https_proxy:-${HTTPS_PROXY:-}}
       no_proxy: ${no_proxy:-${NO_PROXY:-}}
-      RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
-      WEB_ORIGIN: ${WEB_ORIGIN:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      LARES_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+      WEB_ORIGIN: ${WEB_ORIGIN:-${LARES_PUBLIC_URL:-http://127.0.0.1:5173}}
       GRAPHILE_WORKER_CONCURRENCY:
       RUN_DRAIN_ENABLED:
     volumes:
       - appdata:/data
-      - secrets-worker:/run/rakazo-secrets:ro
+      - secrets-worker:/run/lares-secrets:ro
     networks:
       - app
       - data
@@ -1097,10 +1097,10 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
   web:
-    image: ${RAKAZO_IMAGE:-ghcr.io/lzugaz/lares/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${LARES_IMAGE:-ghcr.io/lzugaz/lares/app}:${LARES_IMAGE_TAG:-latest}
     restart: unless-stopped
     working_dir: /app/apps/web
     command:
@@ -1112,7 +1112,7 @@ services:
       - "5173"
     volumes:
       - webassets:/app/apps/web/asset-archive
-      - secrets-web:/run/rakazo-secrets:ro
+      - secrets-web:/run/lares-secrets:ro
     init: true
     security_opt:
       - no-new-privileges:true
@@ -1124,18 +1124,18 @@ services:
       NODE_ENV: production
       RAYON_NUM_THREADS: "4"
       API_PROXY_TARGET: http://api:3100
-      RAKAZO_HOST: ${RAKAZO_HOST:-localhost}
-      RAKAZO_ALLOWED_HOSTS: ${RAKAZO_ALLOWED_HOSTS:-}
-      RAKAZO_DESKTOP_STACK_TOKEN: ${RAKAZO_DESKTOP_STACK_TOKEN:-}
-      RAKAZO_IMAGE_TAG: ${RAKAZO_IMAGE_TAG:-latest}
+      LARES_HOST: ${LARES_HOST:-localhost}
+      LARES_ALLOWED_HOSTS: ${LARES_ALLOWED_HOSTS:-}
+      LARES_DESKTOP_STACK_TOKEN: ${LARES_DESKTOP_STACK_TOKEN:-}
+      LARES_IMAGE_TAG: ${LARES_IMAGE_TAG:-latest}
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      RAKAZO_CSP_SCRIPT_SRC: ${RAKAZO_CSP_SCRIPT_SRC:-}
-      RAKAZO_CSP_CONNECT_SRC: ${RAKAZO_CSP_CONNECT_SRC:-}
-      RAKAZO_THEME: ${RAKAZO_THEME:-}
+      LARES_CSP_SCRIPT_SRC: ${LARES_CSP_SCRIPT_SRC:-}
+      LARES_CSP_CONNECT_SRC: ${LARES_CSP_CONNECT_SRC:-}
+      LARES_THEME: ${LARES_THEME:-}
       CRISP_WEBSITE_ID:
-      RAKAZO_PUBLIC_URL: ${RAKAZO_PUBLIC_URL:-}
+      LARES_PUBLIC_URL: ${LARES_PUBLIC_URL:-}
     ports:
-      - ${RAKAZO_WEB_BIND:-127.0.0.1}:${RAKAZO_WEB_PORT:-5173}:5173
+      - ${LARES_WEB_BIND:-127.0.0.1}:${LARES_WEB_PORT:-5173}:5173
     networks:
       - app
     depends_on:
@@ -1145,7 +1145,7 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/lares-secrets/start
       - docker-entrypoint.sh
   tailscale-ingress:
     image: ${TAILSCALE_IMAGE:-tailscale/tailscale:v1.94.2@sha256:95e528798bebe75f39b10e74e7051cf51188ee615934f232ba7ad06a3390ffa1}
@@ -1182,11 +1182,11 @@ services:
       TS_STATE_DIR: /var/lib/tailscale
       TS_USERSPACE: "true"
       TS_SERVE_CONFIG: /tmp/serve.json
-      RAKAZO_SERVE_CONFIG: '{"TCP": {"443": {"HTTPS": true}}, "Web": {"$${TS_CERT_DOMAIN}:443": {"Handlers": {"/": {"Proxy": "http://web:5173"}}}}}'
+      LARES_SERVE_CONFIG: '{"TCP": {"443": {"HTTPS": true}}, "Web": {"$${TS_CERT_DOMAIN}:443": {"Handlers": {"/": {"Proxy": "http://web:5173"}}}}}'
     entrypoint:
       - /bin/sh
       - -c
-      - printf "%s" "$$RAKAZO_SERVE_CONFIG" > /tmp/serve.json && exec /usr/local/bin/containerboot
+      - printf "%s" "$$LARES_SERVE_CONFIG" > /tmp/serve.json && exec /usr/local/bin/containerboot
     volumes:
       - tailscale-state:/var/lib/tailscale
     networks:
@@ -1201,7 +1201,7 @@ services:
       - |
         set -eu
         umask 077
-        for entry in $$RAKAZO_GENERATED_SECRETS; do
+        for entry in $$LARES_GENERATED_SECRETS; do
           name=$${entry%%:*}
           rest=$${entry#*:}
           bytes=$${rest%%:*}
@@ -1213,21 +1213,21 @@ services:
         done
         sync
         find /services -mindepth 2 -delete
-        for entry in $$RAKAZO_GENERATED_SECRETS; do
+        for entry in $$LARES_GENERATED_SECRETS; do
           name=$${entry%%:*}
           for service in $$(echo "$${entry##*:}" | tr , ' '); do
             cp "/secrets/$$name" "/services/$$service/$$name"
           done
         done
         for dir in /services/*; do
-          printf '%s' "$$RAKAZO_START" > "$$dir/start"
+          printf '%s' "$$LARES_START" > "$$dir/start"
         done
         chown -R 1000:1000 /services
         chmod -R u=rX,go= /services
     environment:
-      RAKAZO_GENERATED_SECRETS: POSTGRES_PASSWORD:16:postgres,migrate POSTGRES_APP_PASSWORD:16:migrate,api,worker BETTER_AUTH_SECRET:32:api ENCRYPTION_KEY:32:api,worker SCREEN_PROXY_SECRET:32:api,web SANDBOX_SUPERVISOR_TOKEN:32:api,worker,supervisor
-      RAKAZO_START: |
-        for file in /run/rakazo-secrets/*; do
+      LARES_GENERATED_SECRETS: POSTGRES_PASSWORD:16:postgres,migrate POSTGRES_APP_PASSWORD:16:migrate,api,worker BETTER_AUTH_SECRET:32:api ENCRYPTION_KEY:32:api,worker SCREEN_PROXY_SECRET:32:api,web SANDBOX_SUPERVISOR_TOKEN:32:api,worker,supervisor
+      LARES_START: |
+        for file in /run/lares-secrets/*; do
           name=$${file##*/}
           case $$name in '' | *[!A-Z0-9_]*) continue ;; esac
           eval "current=\$${$$name:-}"
@@ -1239,10 +1239,10 @@ services:
         case $${DATABASE_MIGRATION_URL-} in
           *://*:@*) export DATABASE_MIGRATION_URL="$${DATABASE_MIGRATION_URL%%:@*}:$$POSTGRES_PASSWORD@$${DATABASE_MIGRATION_URL#*:@}" ;;
         esac
-        if [ -n "$${RAKAZO_PUBLIC_URL-}" ]; then
-          host=$${RAKAZO_PUBLIC_URL#*://}
+        if [ -n "$${LARES_PUBLIC_URL-}" ]; then
+          host=$${LARES_PUBLIC_URL#*://}
           host=$${host%%[/?#]*}
-          export RAKAZO_ALLOWED_HOSTS="$${RAKAZO_ALLOWED_HOSTS:+$$RAKAZO_ALLOWED_HOSTS,}$${host%%:*}"
+          export LARES_ALLOWED_HOSTS="$${LARES_ALLOWED_HOSTS:+$$LARES_ALLOWED_HOSTS,}$${host%%:*}"
         fi
         exec "$$@"
     network_mode: none

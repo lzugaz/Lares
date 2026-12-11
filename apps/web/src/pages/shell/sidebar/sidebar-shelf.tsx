@@ -1,9 +1,4 @@
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  SectionHeading,
-} from "@rakazo/ui-web";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, SectionHeading } from "@lares/ui-web";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";

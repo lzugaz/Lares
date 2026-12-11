@@ -25,26 +25,26 @@ export const DE_MESSAGES: Record<string, string> = {
     "Gib diesen Code in Lares ein, um zu bestätigen, dass du es bist:",
   Unsubscribe: "Abmelden",
   "Open Lares": "Öffne Lares",
-  "We received your Rakazo plugin": "Wir haben dein Rakazo-Plugin erhalten",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Danke, dass du ein Plugin für den Rakazo-Marktplatz eingereicht hast.",
+  "We received your Lares plugin": "Wir haben dein Lares-Plugin erhalten",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Danke, dass du ein Plugin für den Lares-Marktplatz eingereicht hast.",
   "We review every submission and will email you when it's done.":
     "Wir prüfen jede Einreichung und schreiben dir, sobald wir fertig sind.",
   "If you did not submit a plugin, ignore this email.":
     "Wenn du kein Plugin eingereicht hast, ignoriere diese E-Mail.",
-  "{name} is in the Rakazo marketplace": "{name} ist im Rakazo-Marktplatz",
-  "Your Rakazo plugin submission: {name}": "Deine Rakazo-Plugin-Einreichung: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} ist jetzt im Rakazo-Plugin-Marktplatz gelistet.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Wir konnten {name} nicht im Rakazo-Plugin-Marktplatz listen.",
-  "Confirm your Rakazo page claim": "Bestätige deinen Seitenanspruch bei Rakazo",
+  "{name} is in the Lares marketplace": "{name} ist im Lares-Marktplatz",
+  "Your Lares plugin submission: {name}": "Deine Lares-Plugin-Einreichung: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} ist jetzt im Lares-Plugin-Marktplatz gelistet.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Wir konnten {name} nicht im Lares-Plugin-Marktplatz listen.",
+  "Confirm your Lares page claim": "Bestätige deinen Seitenanspruch bei Lares",
   "Confirm claim": "Anspruch bestätigen",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Wir prüfen jeden Anspruch, sobald er bestätigt ist, und schreiben dir, wenn wir fertig sind.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Dieser Link läuft in einem Tag ab. Wenn du keine Seite beansprucht hast, ignoriere diese E-Mail.",
-  "Your Rakazo page claim: {name}": "Dein Seitenanspruch bei Rakazo: {name}",
+  "Your Lares page claim: {name}": "Dein Seitenanspruch bei Lares: {name}",
   "Your changes to the {name} page are approved.":
     "Deine Änderungen an der Seite {name} wurden genehmigt.",
   "We couldn't approve your changes to the {name} page.":

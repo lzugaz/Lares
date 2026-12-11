@@ -8,19 +8,19 @@ import type {
   DesktopReachability,
   DesktopSetup,
   DesktopSetupState,
-  RakazoSetup,
-} from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+  LaresSetup,
+} from "@lares/contracts";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ES_MESSAGES } from "../main/locales/es.js";
 import { HE_MESSAGES } from "../main/locales/he.js";
 import { PL_MESSAGES } from "../main/locales/pl.js";
 
-type DesktopSetupResult = Awaited<ReturnType<RakazoSetup["save"]>>;
+type DesktopSetupResult = Awaited<ReturnType<LaresSetup["save"]>>;
 
 const DEFAULT_LOCAL_URL = "http://127.0.0.1:6130";
-const ENGLISH: RakazoSetup["locale"] = { lang: "en", dir: "ltr", messages: {} };
+const ENGLISH: LaresSetup["locale"] = { lang: "en", dir: "ltr", messages: {} };
 
 // The jsdom environment replaces the global URL, so resolve the sibling files via Node's.
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
@@ -91,7 +91,7 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
   const links: string[] = [];
   let starts = 0;
 
-  const bridge: RakazoSetup = {
+  const bridge: LaresSetup = {
     platform,
     thisComputer: true,
     locale,
@@ -131,7 +131,7 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
       },
     },
   };
-  (window as { rakazoSetup?: RakazoSetup }).rakazoSetup = bridge;
+  (window as { laresSetup?: LaresSetup }).laresSetup = bridge;
   // Run the plain script the same way setup.html's script tag does.
   new Function(setupScript)();
 
@@ -186,7 +186,7 @@ describe("setup", () => {
   afterEach(() => {
     vi.useRealTimers();
     document.body.innerHTML = "";
-    delete (window as { rakazoSetup?: RakazoSetup }).rakazoSetup;
+    delete (window as { laresSetup?: LaresSetup }).laresSetup;
   });
 
   it.each([
@@ -461,7 +461,7 @@ describe("setup", () => {
   it("offers no hosted service and no choice screen", async () => {
     await boot(null);
     expect(document.querySelector('input[value="cloud"]')).toBeNull();
-    expect(document.body.textContent).not.toContain("Rakazo");
+    expect(document.body.textContent).not.toContain("Lares");
     expect(element<HTMLFieldSetElement>("mode-new").closest("fieldset")?.hidden).toBe(true);
     expect(element<HTMLInputElement>("mode-new").checked).toBe(true);
   });
@@ -673,7 +673,7 @@ describe("setup", () => {
     { language: "English", locale: ENGLISH, separator: ".", template: "{size} downloaded" },
     {
       language: "Polish",
-      locale: { lang: "pl", dir: "ltr", messages: PL_MESSAGES } satisfies RakazoSetup["locale"],
+      locale: { lang: "pl", dir: "ltr", messages: PL_MESSAGES } satisfies LaresSetup["locale"],
       separator: ",",
       template: "Pobrano {size}",
     },

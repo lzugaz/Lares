@@ -1,8 +1,8 @@
+import type { McpServerHealth } from "@lares/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@lares/contracts";
+import type { Prisma, PrismaClient } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import type { OAuthDiscoveryState } from "@modelcontextprotocol/sdk/client/auth.js";
-import type { McpServerHealth } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
 
 const HEALTH_MESSAGE_MAX = 2000;
 

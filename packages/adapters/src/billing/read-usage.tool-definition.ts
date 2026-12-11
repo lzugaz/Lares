@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@lares/adapter-kit";
 import { z } from "zod";
 
 export const READ_USAGE = "read_usage";

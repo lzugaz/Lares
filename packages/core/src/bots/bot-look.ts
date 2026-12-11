@@ -1,5 +1,5 @@
-import type { BotAvatarSet, LaresAvatarStyle } from "@rakazo/contracts";
-import { BOT_COLORS, LARES_AVATAR_STYLES, parseBotAvatarValue } from "@rakazo/contracts";
+import type { BotAvatarSet, LaresAvatarStyle } from "@lares/contracts";
+import { BOT_COLORS, LARES_AVATAR_STYLES, parseBotAvatarValue } from "@lares/contracts";
 import { DEFAULT_BOT_AVATAR_COLOR, resolvePersonaColorDef } from "../avatars/bot-avatar-colors.js";
 import { laresStyleForIdentity } from "../avatars/lares-avatar-art.js";
 import { newClientId } from "../primitives/client-id.js";

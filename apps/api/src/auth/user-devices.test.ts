@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import type { UserDeviceSocket } from "@rakazo/adapters";
+import type { UserDeviceSocket } from "@lares/adapters";
 import {
   hashUserDeviceToken,
   USER_DEVICE_DISCONNECT_PATH,
@@ -7,10 +7,10 @@ import {
   UserDeviceHub,
   UserDevices,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { BROWSER_EGRESS_BOTS_PATH, PAIRING_KEY_TAKEN } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { installSecurityEventStore } from "@rakazo/db";
+} from "@lares/adapters";
+import { BROWSER_EGRESS_BOTS_PATH, PAIRING_KEY_TAKEN } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { installSecurityEventStore } from "@lares/db";
 import { Hono } from "hono";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { endUserDeviceSession, mountUserDeviceRoutes } from "./user-devices.js";

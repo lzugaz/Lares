@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
-import type { MeetingJoinRequest } from "@rakazo/adapter-kit";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
+import type { MeetingJoinRequest } from "@lares/adapter-kit";
+import { resolveMeetingSigningKey } from "@lares/core/node/secrets-guard";
 
 export const MEETING_MEDIA_PATH = "/api/meetings/media";
 

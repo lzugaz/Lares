@@ -54,7 +54,7 @@ describe("mayManageLocalModels", () => {
 describe("localOllamaUrl", () => {
   it("uses the configured local model server without its /v1 suffix", () => {
     expect(localOllamaUrl({})).toBe("http://127.0.0.1:11434");
-    expect(localOllamaUrl({ RAKAZO_LOCAL_MODELS_URL: "http://gpu-box:11434/v1/" })).toBe(
+    expect(localOllamaUrl({ LARES_LOCAL_MODELS_URL: "http://gpu-box:11434/v1/" })).toBe(
       "http://gpu-box:11434",
     );
   });
@@ -63,7 +63,7 @@ describe("localOllamaUrl", () => {
 describe("kvCacheType", () => {
   it("budgets for q8 only when the engine's starter says so", () => {
     expect(kvCacheType({})).toBe("f16");
-    expect(kvCacheType({ RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE: " Q8_0 " })).toBe("q8_0");
+    expect(kvCacheType({ LARES_LOCAL_MODELS_KV_CACHE_TYPE: " Q8_0 " })).toBe("q8_0");
     expect(kvCacheType({ OLLAMA_KV_CACHE_TYPE: "q8_0", OLLAMA_FLASH_ATTENTION: "1" })).toBe("f16");
   });
 });
@@ -94,7 +94,7 @@ describe("installLocalModel", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address() as AddressInfo;
-    vi.stubEnv("RAKAZO_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
+    vi.stubEnv("LARES_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
     try {
       const events = [];
       for await (const event of installLocalModel(deps({ users: [owner] }), "u1", {
@@ -148,7 +148,7 @@ describe("installLocalModel", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address() as AddressInfo;
-    vi.stubEnv("RAKAZO_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
+    vi.stubEnv("LARES_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
     try {
       const events = [];
       for await (const event of installLocalModel(deps({ users: [owner] }), "u1", {
@@ -214,7 +214,7 @@ describe("installLocalModel", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address() as AddressInfo;
-    vi.stubEnv("RAKAZO_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
+    vi.stubEnv("LARES_LOCAL_MODELS_URL", `http://127.0.0.1:${port}/v1`);
     try {
       const status = await localModelStatus(deps({ users: [owner] }), "u1");
       expect(status.installedModels).toEqual([

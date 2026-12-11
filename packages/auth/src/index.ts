@@ -4,14 +4,14 @@ import type {
   PartnerProgram,
   ProductAnalytics,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   AnalyticsVisitorId,
   EXACT_SIGN_IN_CALLBACK_URL,
   LAST_SIGN_IN_COOKIE,
   PartnerClickId,
   SignupAttribution,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   analyticsVisitorIdFromHeaders,
   displayName,
@@ -23,8 +23,8 @@ import {
   partnerClickFromHeaders,
   signupAttributionFromHeaders,
   signupPolicyFromEnv,
-} from "@rakazo/core";
-import type { PrismaClient, SecurityEventType } from "@rakazo/db";
+} from "@lares/core";
+import type { PrismaClient, SecurityEventType } from "@lares/db";
 import {
   bootstrapUserSpace,
   clearAccountIdentity,
@@ -32,8 +32,8 @@ import {
   recordSecurityEvent,
   runAsSystem,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import type { BetterAuthOptions, BetterAuthPlugin } from "better-auth";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
@@ -183,7 +183,7 @@ export const SIGN_IN_CODE_EXPIRES_IN_SECONDS = 10 * 60;
 
 /**
  * The email OTP plugin also exposes OTP email verification, password reset and
- * email change. Rakazo uses links for those, so only sign-in codes stay open.
+ * email change. Lares uses links for those, so only sign-in codes stay open.
  */
 function isUnusedEmailCodePath(path: string, body: { type?: unknown } | undefined): boolean {
   if (path === SEND_SIGN_IN_CODE_PATH) return body?.type !== "sign-in";
@@ -194,7 +194,7 @@ function isUnusedEmailCodePath(path: string, body: { type?: unknown } | undefine
  * The only header Better Auth reads a client IP from. The API sets it from the socket peer and its
  * trusted proxies and drops any client-supplied copy, so a caller cannot choose its own address.
  */
-export const CLIENT_IP_HEADER = "x-rakazo-client-ip";
+export const CLIENT_IP_HEADER = "x-lares-client-ip";
 
 /** Routes that end sessions other than the caller's own sign-out. Recorded per deleted session. */
 const REVOCATION_PATHS = new Set([
@@ -770,7 +770,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
               internalAdapter: {
                 ...ctx.context.internalAdapter,
                 // Better Auth drops an unverified account's logins and sessions when a
-                // code proves the mailbox; credentials Rakazo stores elsewhere go too.
+                // code proves the mailbox; credentials Lares stores elsewhere go too.
                 ...(ctx.path === CODE_SIGN_IN_PATH
                   ? {
                       updateUser: async (...args: Parameters<typeof updateUser>) => {
@@ -1220,7 +1220,7 @@ export function buildTrustedOrigins({
   return [...new Set([...listed, ...extraOrigins, ...variants])];
 }
 
-const APP_SCHEME_ORIGIN = "rakazo://";
+const APP_SCHEME_ORIGIN = "lares://";
 const EXACT_SCHEME_ORIGIN = `${new URL(EXACT_SIGN_IN_CALLBACK_URL).protocol}//`;
 
 function requestOriginVariants(origin: string): string[] {

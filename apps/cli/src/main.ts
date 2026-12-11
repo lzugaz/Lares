@@ -1,12 +1,12 @@
 import { stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
-import type { PublicTask } from "@rakazo/contracts";
+import type { PublicTask } from "@lares/contracts";
 import { ApiError, createClient } from "./client.js";
 import { loadConfig, saveConfig } from "./config.js";
 import { waitFor } from "./wait.js";
 
-const USAGE = `Usage: rakazo <command>
+const USAGE = `Usage: lares <command>
 
   login [--url <server>] [--key <api key>]   Save the server and API key
   bots                                       List the bots you can use
@@ -16,7 +16,7 @@ const USAGE = `Usage: rakazo <command>
   task wait <task id>                        Wait until the task finishes or asks something
   task send <task id> <message> [--wait]
 
-<bot> is a bot's id or exact name. RAKAZO_URL and RAKAZO_API_KEY override saved login.
+<bot> is a bot's id or exact name. LARES_URL and LARES_API_KEY override saved login.
 `;
 
 function printTask(task: PublicTask & { callback_secret?: string }, json: boolean) {
@@ -82,7 +82,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   const config = await loadConfig();
-  if (!config) throw new Error("Run `rakazo login` or set RAKAZO_URL and RAKAZO_API_KEY");
+  if (!config) throw new Error("Run `lares login` or set LARES_URL and LARES_API_KEY");
   const client = createClient(config);
   const [sub, first, ...words] = rest;
 
@@ -94,7 +94,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   if (command === "chat") {
     const [bot, ...message] = rest;
-    if (!bot || message.length === 0) throw new Error("Usage: rakazo chat <bot> <message>");
+    if (!bot || message.length === 0) throw new Error("Usage: lares chat <bot> <message>");
     let reply = "";
     for await (const text of client.chat(bot, message.join(" "))) {
       // JSON output waits for the whole reply, so a script reads one object.
@@ -150,7 +150,7 @@ main(process.argv.slice(2)).then(
         : error instanceof Error
           ? error.message
           : String(error);
-    process.stderr.write(`rakazo: ${message}\n`);
+    process.stderr.write(`lares: ${message}\n`);
     process.exitCode = 1;
   },
 );

@@ -10,7 +10,7 @@ import {
 test("a group a bot creates after approval appears in the sidebar without a reload", async ({
   page,
 }, testInfo) => {
-  await signup(page, `bot-management-groups-${Date.now()}@rakazo.test`, "password12", "Bot Groups");
+  await signup(page, `bot-management-groups-${Date.now()}@lares.test`, "password12", "Bot Groups");
   await completeOnboarding(page);
   await page.waitForURL(/\/app\/[^/]+$/);
   const chiefId = activeBotId(page);
@@ -64,12 +64,7 @@ test(
   "model approvals use catalog labels and fit wide and narrow chats",
   { tag: "@nightly" },
   async ({ page }, testInfo) => {
-    await signup(
-      page,
-      `bot-management-model-${Date.now()}@rakazo.test`,
-      "password12",
-      "Bot Models",
-    );
+    await signup(page, `bot-management-model-${Date.now()}@lares.test`, "password12", "Bot Models");
     await completeOnboarding(page);
     await page.waitForURL(/\/app\/[^/]+$/);
     const chiefId = activeBotId(page);
@@ -136,7 +131,7 @@ test("the instruction rewrite approval says what approving does, and approving a
 }, testInfo) => {
   await signup(
     page,
-    `bot-management-instructions-${Date.now()}@rakazo.test`,
+    `bot-management-instructions-${Date.now()}@lares.test`,
     "password12",
     "Bot Instructions",
   );

@@ -1,5 +1,5 @@
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { deferred } from "@lares/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
@@ -566,7 +566,7 @@ dbTests("model credits ledger", () => {
   });
   it("withholds one unreadable entry's excess while purchases, calls and settlements go on", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink], level: "debug" }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink], level: "debug" }));
     const lots = async () =>
       (
         await prisma.modelCreditLot.aggregate({

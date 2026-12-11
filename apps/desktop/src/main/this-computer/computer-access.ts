@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@lares/logging";
 import { app, dialog } from "electron";
 import { appWindowTargets, desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";

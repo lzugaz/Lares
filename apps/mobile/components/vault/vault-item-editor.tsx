@@ -1,15 +1,15 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import type { ContactFields, VaultKind, VaultPolicy, VaultRevealed } from "@rakazo/contracts";
+import type { ContactFields, VaultKind, VaultPolicy, VaultRevealed } from "@lares/contracts";
 import {
   commandVariableName,
   decodeLoginSecret,
   VAULT_ALSO_ON_LIMIT,
   VaultItemNote,
   VaultItemTitle,
-} from "@rakazo/contracts";
-import { vaultAccessControls, vaultLoginSave } from "@rakazo/core";
-import { secretAnswerErrorText, vaultPolicyLabels } from "@rakazo/i18n/vault";
+} from "@lares/contracts";
+import { vaultAccessControls, vaultLoginSave } from "@lares/core";
+import { secretAnswerErrorText, vaultPolicyLabels } from "@lares/i18n/vault";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { TextInputInstance, TextInputProps } from "react-native";

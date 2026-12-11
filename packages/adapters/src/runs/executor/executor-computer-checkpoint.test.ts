@@ -1,7 +1,7 @@
 import type { AssistantMessage, Message, Model, ToolCall } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { AI_CONSENT_REQUIRED } from "@lares/contracts";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { beforeEach, expect, it, vi } from "vitest";
 import type * as AutoReviewModule from "../../approvals/auto-review.js";
 import { ComputerBusyError } from "../../computers/computer-lifecycle.js";

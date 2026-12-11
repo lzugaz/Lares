@@ -17,7 +17,7 @@ import {
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "rakazo-move-"));
+  dir = await mkdtemp(path.join(tmpdir(), "lares-move-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
@@ -130,10 +130,10 @@ describe("settleStackWhenNeeded", () => {
 
 const target = (dataDir: string) => ({
   cli: "/usr/local/bin/container",
-  container: "rakazo-postgres",
+  container: "lares-postgres",
   env: { PATH: "/usr/bin:/bin" },
-  user: "rakazo",
-  database: "rakazo",
+  user: "lares",
+  database: "lares",
   dataDir,
   signal: new AbortController().signal,
   onLine: () => undefined,
@@ -187,7 +187,7 @@ describe("moveDockerStack", () => {
       "compose docker-compose.images.yml --project-name rakazo-desktop stop web",
       "compose docker-compose.images.yml --project-name rakazo-desktop start postgres",
       "compose docker-compose.images.yml --project-name rakazo-desktop exec -T",
-      "/usr/local/bin/container exec --interactive rakazo-postgres",
+      "/usr/local/bin/container exec --interactive lares-postgres",
       "pipe",
       "compose docker-compose.images.yml --project-name rakazo-desktop ps --all",
       `cp abc123:/data/. ${dataDir}`,
@@ -209,14 +209,14 @@ describe("moveDockerStack", () => {
       args: [
         "exec",
         "--interactive",
-        "rakazo-postgres",
+        "lares-postgres",
         "pg_restore",
         "--no-owner",
         "--exit-on-error",
         "-U",
-        "rakazo",
+        "lares",
         "-d",
-        "rakazo",
+        "lares",
       ],
       env: { PATH: "/usr/bin:/bin" },
     });

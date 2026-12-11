@@ -1,8 +1,8 @@
+import type { CapabilityInstall, ConnectionCatalogItem, McpServer } from "@lares/contracts";
+import { mcpServerConnection, mcpServerNeedsSignIn } from "@lares/contracts";
+import { catalogItemKey } from "@lares/core";
+import { Button } from "@lares/ui-web";
 import { Plural, Trans } from "@lingui/react/macro";
-import type { CapabilityInstall, ConnectionCatalogItem, McpServer } from "@rakazo/contracts";
-import { mcpServerConnection, mcpServerNeedsSignIn } from "@rakazo/contracts";
-import { catalogItemKey } from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
 import { useId, useState } from "react";
 import { McpOAuthClientSetup } from "../../components/integrations/McpOAuthClientSetup";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";

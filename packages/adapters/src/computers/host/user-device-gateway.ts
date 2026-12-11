@@ -1,11 +1,11 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { UserDeviceSummary } from "@rakazo/contracts";
-import { PAIRED_DEVICE_KIND, USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { UserDeviceSummary } from "@lares/contracts";
+import { PAIRED_DEVICE_KIND, USER_DEVICE_CONNECT_PATH } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import { WebSocketServer } from "ws";
 import { revokeSignedOut } from "../../devices/registry/paired-device-session-revocation.js";
 import {

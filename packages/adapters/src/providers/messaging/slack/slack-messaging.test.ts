@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import type * as SlackAdapterModule from "@chat-adapter/slack";
-import type { AdapterContext, MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
+import type { AdapterContext, MessagingInboundMessage } from "@lares/adapter-kit";
+import { expectLinearTime } from "@lares/contracts/test-timing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatSdkMessagingSurface } from "../../../messaging/chat-sdk-surface.js";
 import { messagingPlatformsFromEnv } from "../../../messaging/messaging-platforms.js";
@@ -96,7 +96,7 @@ function mentionWebhook(retryNum?: number, text = "<@UBOT> ship it?"): Request {
   const signature = createHmac("sha256", signingSecret)
     .update(`v0:${timestamp}:${body}`)
     .digest("hex");
-  return new Request("https://rakazo.test/api/v1/messaging/webhook/slack", {
+  return new Request("https://lares.test/api/v1/messaging/webhook/slack", {
     method: "POST",
     headers: {
       "content-type": "application/json",

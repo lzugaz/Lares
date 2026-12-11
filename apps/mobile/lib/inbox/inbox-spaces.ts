@@ -1,6 +1,6 @@
+import type { SpaceBot, SpaceGroup } from "@lares/contracts";
+import { chatSnoozed, groupBotsForSidebar, logoAvatarNeedsAttention } from "@lares/core";
 import { ph, t } from "@lingui/core/macro";
-import type { SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { chatSnoozed, groupBotsForSidebar, logoAvatarNeedsAttention } from "@rakazo/core";
 import { rpc, selectedSpaceId } from "../api/api";
 import { adoptDeletedSpaceFallback, selectSpace } from "../api/api-server";
 import type { MobileBot, MobileGroup, MobileSpace } from "../api/mobile-types";

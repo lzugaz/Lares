@@ -1,17 +1,17 @@
-import { createRouterClient } from "@orpc/server";
-import { RPCHandler } from "@orpc/server/fetch";
-import type { BackgroundJob, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { connectionCleanupJob } from "@rakazo/adapter-kit";
+import type { BackgroundJob, ManagedConnectorProvider } from "@lares/adapter-kit";
+import { connectionCleanupJob } from "@lares/adapter-kit";
 import {
   EncryptedSecretStore,
   IntegrationProviderSettings,
   providerScopeKey,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { configureProviderTransactionPool, runProviderTransaction } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient } from "@lares/db";
+import { configureProviderTransactionPool, runProviderTransaction } from "@lares/db";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
+import { createRouterClient } from "@orpc/server";
+import { RPCHandler } from "@orpc/server/fetch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { appHandler, createRouter, handle } from "../router-test-support.js";
@@ -130,7 +130,7 @@ describe("connections.complete", () => {
             actor: {
               spaceId: "workspace-1",
               userId: "user-1",
-              email: "user@rakazo.test",
+              email: "user@lares.test",
               isDeploymentOwner: true,
             },
           },
@@ -207,12 +207,12 @@ describe("connections.complete", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/lares-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@lares.test",
       isDeploymentOwner: true,
     } satisfies Actor;
     const handler = new RPCHandler(createRouter(deps));
@@ -273,7 +273,7 @@ describe("connections.complete", () => {
             screenProxySecret: "fake-test-secret",
             sandboxProvider: "fake",
           },
-          dataDir: "/tmp/rakazo-router-test",
+          dataDir: "/tmp/lares-router-test",
         } as unknown as RouterDeps),
       );
       const slot = deferred();
@@ -299,7 +299,7 @@ describe("connections.complete", () => {
               actor: {
                 spaceId: "workspace-1",
                 userId: "user-1",
-                email: "user@rakazo.test",
+                email: "user@lares.test",
                 isDeploymentOwner: true,
               },
             },
@@ -395,7 +395,7 @@ describe("connections.complete", () => {
           screenProxySecret: "fake-test-secret",
           sandboxProvider: "fake",
         },
-        dataDir: "/tmp/rakazo-router-test",
+        dataDir: "/tmp/lares-router-test",
       } as unknown as RouterDeps),
     );
     const completeRequest = (connectionId: string, spaceId: string, userId: string) =>
@@ -409,7 +409,7 @@ describe("connections.complete", () => {
         {
           prefix: "/rpc",
           context: {
-            actor: { spaceId, userId, email: `${userId}@rakazo.test`, isDeploymentOwner: true },
+            actor: { spaceId, userId, email: `${userId}@lares.test`, isDeploymentOwner: true },
           },
         },
       );
@@ -437,7 +437,7 @@ describe("connections.complete", () => {
   });
 
   afterEach(() => {
-    installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+    installLogger(createLogger({ service: "lares-api", level: "off", sinks: [] }));
   });
 
   function pollFixture(status: string) {
@@ -522,7 +522,7 @@ describe("connections.complete", () => {
       } as unknown as RouterDeps),
     );
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink] }));
     async function complete(connectionId = row.id, signal?: AbortSignal) {
       return call("complete", connectionId, signal);
     }
@@ -543,7 +543,7 @@ describe("connections.complete", () => {
             actor: {
               spaceId: "workspace-1",
               userId: "user-1",
-              email: "user@rakazo.test",
+              email: "user@lares.test",
               isDeploymentOwner: true,
             },
             signal,
@@ -1021,14 +1021,14 @@ describe("connections.complete", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "user-1",
-            email: "user@rakazo.test",
+            email: "user@lares.test",
             isDeploymentOwner: true,
           },
         } as never,
       },
     );
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink] }));
 
     await client.connections.catalog({ connectorId: "composio" });
     await client.connections.catalog({ connectorId: "composio" });

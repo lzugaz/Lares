@@ -1,8 +1,8 @@
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { JobPublisher, NotificationProvider, RealtimeFanout } from "@rakazo/adapter-kit";
-import { configuredPhoneCalls, PhoneCallBridge } from "@rakazo/adapters";
-import type { ThreadEvents } from "@rakazo/db";
+import type { JobPublisher, NotificationProvider, RealtimeFanout } from "@lares/adapter-kit";
+import { configuredPhoneCalls, PhoneCallBridge } from "@lares/adapters";
+import type { ThreadEvents } from "@lares/db";
 import type { Hono } from "hono";
 import type { VoiceDeps } from "../calls/voice.js";
 import type { AppEnv } from "../env.js";

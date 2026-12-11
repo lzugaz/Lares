@@ -1,4 +1,4 @@
-import type { IngressProvider } from "@rakazo/adapter-kit";
+import type { IngressProvider } from "@lares/adapter-kit";
 import { describe, expect, it } from "vitest";
 import { webhooksCheck } from "./webhooks-commands.js";
 

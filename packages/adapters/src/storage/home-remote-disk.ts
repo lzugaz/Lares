@@ -18,12 +18,12 @@ import type {
   RemoteDiskMount,
   RemoteDiskProvider,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError, WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import { deadlineSignal, mapConcurrent, retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { SandboxFileTooLargeError, WorkspaceTooLargeError } from "@lares/adapter-kit";
+import { deadlineSignal, mapConcurrent, retry } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { normalizeWorkspacePath } from "../computers/screens/computer-support.js";
 import { LocalAgentHomeStore, newRevision } from "./home.js";
 import {
@@ -669,7 +669,7 @@ export class RemoteDiskAgentHomeStore extends LocalAgentHomeStore {
 
   /**
    * Retries revoking any stale mount tokens left on stopped/suspended computers after transient
-   * errors, then deletes orphaned Rakazo-owned remote disks past grace age.
+   * errors, then deletes orphaned Lares-owned remote disks past grace age.
    */
   async sweep(
     now = Date.now(),

@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { contactOwner, OWNER_CONTACT_PER_HOUR } from "./owner-contact.js";
 

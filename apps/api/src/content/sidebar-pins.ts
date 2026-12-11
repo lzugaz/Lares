@@ -1,8 +1,8 @@
-import type { Actor, SidebarPin, SidebarPinTarget } from "@rakazo/contracts";
-import { PageIconColorSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { isUniqueViolation, signalPage } from "@rakazo/db";
+import type { Actor, SidebarPin, SidebarPinTarget } from "@lares/contracts";
+import { PageIconColorSchema } from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
+import { isUniqueViolation, signalPage } from "@lares/db";
 
 const POSITION_STEP = 1024;
 export const MAX_SIDEBAR_PINS = 200;

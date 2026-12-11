@@ -1,14 +1,14 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { Actor, ModelSettings } from "@rakazo/contracts";
+import type { SecretStore } from "@lares/adapter-kit";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
+import type { Actor, ModelSettings } from "@lares/contracts";
 import {
   ConnectionSetupError,
   canonicalPiProviderId,
   selectCompatibleModelCredential,
   usableModelId,
-} from "@rakazo/contracts";
-import { MODEL_UNPRICED_FOR_CREDITS_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/contracts";
+import { MODEL_UNPRICED_FOR_CREDITS_ERROR } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   chooseModelCredential,
   findModelCredential,
@@ -16,7 +16,7 @@ import {
   GUEST_ROLE,
   modelCredentialProviderFilter,
   organizationForMember,
-} from "@rakazo/db";
+} from "@lares/db";
 import {
   assertPersonalCliAvailable,
   connectablePersonalCli,
@@ -217,7 +217,7 @@ export type SpaceCatalogAuth = {
   modelSettingsBySecretId?: Partial<Record<string, Record<string, ModelSettings>>>;
 };
 
-/** Whether this space would run the model on Rakazo credits rather than a member's own connection. */
+/** Whether this space would run the model on Lares credits rather than a member's own connection. */
 export function runsOnHostedCredits(
   auth: SpaceCatalogAuth,
   entry: { provider: string; id: string },

@@ -1,7 +1,7 @@
+import type { SignInProvider } from "@lares/contracts";
+import { LAST_SIGN_IN_COOKIE, lastSignInChoice, signInProviderGroups } from "@lares/contracts";
+import { Button } from "@lares/ui-web";
 import { Trans } from "@lingui/react/macro";
-import type { SignInProvider } from "@rakazo/contracts";
-import { LAST_SIGN_IN_COOKIE, lastSignInChoice, signInProviderGroups } from "@rakazo/contracts";
-import { Button } from "@rakazo/ui-web";
 import { KeyRound, Mail } from "lucide-react";
 import { useState } from "react";
 

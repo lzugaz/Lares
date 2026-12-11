@@ -1,8 +1,8 @@
 import { MenuView } from "@expo/ui/community/menu";
+import type { OrganizationInvitation, OrganizationMember } from "@lares/contracts";
+import { accountDisplay } from "@lares/core";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { OrganizationInvitation, OrganizationMember } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView, Share, StyleSheet } from "react-native";

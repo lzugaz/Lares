@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";
@@ -30,7 +30,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = state.selectedSpace) => ({
     apiBase: "http://api.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-lares-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));
@@ -108,7 +108,7 @@ const sentFrom = (spaceId: string) => ({
   requestContext: {
     apiBase: "http://api.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": spaceId },
+    headers: { "x-lares-space-id": spaceId },
   },
 });
 

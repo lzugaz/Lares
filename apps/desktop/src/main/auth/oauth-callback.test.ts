@@ -40,7 +40,7 @@ describe("loopback OAuth callbacks", () => {
 
   it("ignores non-http schemes and unparseable targets", () => {
     expect(oauthCallbackFrom("file:///callback?code=ac_123")).toBeUndefined();
-    expect(oauthCallbackFrom("rakazo://localhost/callback?code=ac_123")).toBeUndefined();
+    expect(oauthCallbackFrom("lares://localhost/callback?code=ac_123")).toBeUndefined();
     expect(oauthCallbackFrom("not a url")).toBeUndefined();
   });
 
@@ -66,19 +66,19 @@ it("lets SSO reach its API callback instead of capturing a separate loopback ori
   const url = "http://127.0.0.1:3100/api/auth/callback/oidc?code=sso-code&state=sso-state";
   expect(
     oauthCallbackFrom(url, {
-      frameName: "rakazo-sso-oauth",
+      frameName: "lares-sso-oauth",
       excludeOrigins: ["http://127.0.0.1:5173"],
     }),
   ).toBeUndefined();
   expect(
     oauthCallbackFrom("http://localhost:53692/callback?code=model-code", {
-      frameName: "rakazo-model-oauth",
+      frameName: "lares-model-oauth",
     }),
   ).toEqual({ code: "model-code" });
 });
 
 describe("MCP sign-in callbacks", () => {
-  const appOrigin = "https://rakazo.example.com";
+  const appOrigin = "https://lares.example.com";
 
   it("reads the code from the app's own callback route", () => {
     expect(

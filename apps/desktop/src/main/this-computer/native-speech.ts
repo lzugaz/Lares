@@ -3,7 +3,7 @@
 // stack; the model is part of the image, so nothing else is fetched.
 import type { RunDocker } from "./docker-cli.js";
 
-export const KOKORO_CONTAINER = "rakazo-kokoro";
+export const KOKORO_CONTAINER = "lares-kokoro";
 export const KOKORO_IMAGE =
   "ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44";
 export const KOKORO_CONTAINER_PORT = 8880;

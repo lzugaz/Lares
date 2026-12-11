@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { lockMcpOAuthMaterial, persistPreparedSecret } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
-import { serverSecretOwner } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@lares/adapter-kit";
+import { lockMcpOAuthMaterial, persistPreparedSecret } from "@lares/adapters";
+import type { PrismaClient } from "@lares/db";
+import { serverSecretOwner } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import type { McpSecretMaterial } from "./mcp-material.js";
 import { legacyMcpArgs } from "./mcp-material.js";
 

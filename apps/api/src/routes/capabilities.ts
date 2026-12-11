@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import { ORPCError } from "@orpc/server";
 import {
   applyMcpSourcePreset,
   createPluginMarketplace,
@@ -10,9 +9,9 @@ import {
   prepareGraphqlInstall,
   previewPluginInstall,
   verifyMcpInstall,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ConnectionSetupError, spaceToolKey } from "@rakazo/contracts";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { ConnectionSetupError, spaceToolKey } from "@lares/contracts";
 import {
   ClientError,
   CURATED_SKILL_PACKS,
@@ -21,8 +20,8 @@ import {
   mapConcurrent,
   matchesPluginQuery,
   mcpSourcePresetsFor,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -32,7 +31,8 @@ import {
   OrganizationAdminRequiredError,
   personalOrOrganizationItemIn,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@lares/db";
+import { ORPCError } from "@orpc/server";
 import { requireAdmin } from "../auth/admins.js";
 import { searchIntegrationCatalog } from "../integrations/integration-catalog.js";
 import { assertMcpRemoteEndpoint, mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";

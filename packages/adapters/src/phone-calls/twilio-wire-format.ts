@@ -1,4 +1,4 @@
-import type { PhoneCallObservation, PhoneMediaCodec, PhoneMediaEvent } from "@rakazo/adapter-kit";
+import type { PhoneCallObservation, PhoneMediaCodec, PhoneMediaEvent } from "@lares/adapter-kit";
 import { z } from "zod";
 
 /**

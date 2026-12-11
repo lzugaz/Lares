@@ -1,13 +1,13 @@
-import type { BillingByokPlan, BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import type { AnalyticsEvent, ByokInterval, ByokTier } from "@rakazo/contracts";
+import type { BillingByokPlan, BillingSubscriptionSnapshot } from "@lares/adapter-kit";
+import type { AnalyticsEvent, ByokInterval, ByokTier } from "@lares/contracts";
 import {
   BYOK_TIERS,
   ByokTierSchema,
   byokTierPriceCents,
   sandboxAllowanceHours,
-} from "@rakazo/contracts";
-import type { BillingAccount } from "@rakazo/db";
-import { hasBillingAccess, needsBillingPortal } from "@rakazo/db";
+} from "@lares/contracts";
+import type { BillingAccount } from "@lares/db";
+import { hasBillingAccess, needsBillingPortal } from "@lares/db";
 
 /**
  * Only the own-key plan has a trial: credits are resold at cost. An organization that has

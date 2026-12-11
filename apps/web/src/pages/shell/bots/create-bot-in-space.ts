@@ -1,5 +1,5 @@
-import type { Bot } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { Bot } from "@lares/contracts";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { RefObject } from "react";
 import type { RpcClient } from "../../../lib/query/rpc";
 import { rpcForSpace } from "../../../lib/query/rpc";

@@ -1,12 +1,12 @@
-import type { ModelCatalogEntry, ModelCredential } from "@rakazo/contracts";
-import { modelConnectionNames, providerDisplayName } from "@rakazo/contracts/model-backups";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts/model-connections";
-import { canonicalPiProviderId } from "@rakazo/contracts/model-provider";
+import type { ModelCatalogEntry, ModelCredential } from "@lares/contracts";
+import { modelConnectionNames, providerDisplayName } from "@lares/contracts/model-backups";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts/model-connections";
+import { canonicalPiProviderId } from "@lares/contracts/model-provider";
 import {
   compatibleEndpointPresets,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts/openai-compatible-ui";
-import { popularModelProvidersFirst } from "@rakazo/core/model-providers";
+} from "@lares/contracts/openai-compatible-ui";
+import { popularModelProvidersFirst } from "@lares/core/model-providers";
 
 /** A provider a connection can be made to: a catalog provider, or a hosted compatible service. */
 export type Connectable = { key: string; provider: string; name: string; baseUrl?: string };

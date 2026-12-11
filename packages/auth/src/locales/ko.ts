@@ -25,26 +25,26 @@ export const KO_MESSAGES: Record<string, string> = {
     "본인임을 확인하려면 Lares에서 이 코드를 입력하세요:",
   Unsubscribe: "수신 거부",
   "Open Lares": "Lares를 열고",
-  "We received your Rakazo plugin": "Rakazo 플러그인을 받았습니다",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Rakazo 마켓플레이스에 플러그인을 제출해 주셔서 감사합니다.",
+  "We received your Lares plugin": "Lares 플러그인을 받았습니다",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Lares 마켓플레이스에 플러그인을 제출해 주셔서 감사합니다.",
   "We review every submission and will email you when it's done.":
     "모든 제출물을 검토하며, 검토가 끝나면 이메일로 알려 드립니다.",
   "If you did not submit a plugin, ignore this email.":
     "플러그인을 제출하지 않았다면 이 이메일을 무시하세요.",
-  "{name} is in the Rakazo marketplace": "{name}이(가) Rakazo 마켓플레이스에 등록되었습니다",
-  "Your Rakazo plugin submission: {name}": "Rakazo 플러그인 제출: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name}이(가) 이제 Rakazo 플러그인 마켓플레이스에 등록되었습니다.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "{name}을(를) Rakazo 플러그인 마켓플레이스에 등록하지 못했습니다.",
-  "Confirm your Rakazo page claim": "Rakazo 페이지 소유권 요청을 확인하세요",
+  "{name} is in the Lares marketplace": "{name}이(가) Lares 마켓플레이스에 등록되었습니다",
+  "Your Lares plugin submission: {name}": "Lares 플러그인 제출: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name}이(가) 이제 Lares 플러그인 마켓플레이스에 등록되었습니다.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "{name}을(를) Lares 플러그인 마켓플레이스에 등록하지 못했습니다.",
+  "Confirm your Lares page claim": "Lares 페이지 소유권 요청을 확인하세요",
   "Confirm claim": "요청 확인",
   "We review every claim once it's confirmed and will email you when it's done.":
     "확인된 모든 요청을 검토한 후 완료되면 이메일로 알려 드립니다.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "이 링크는 하루 후에 만료됩니다. 페이지 소유권을 요청하지 않았다면 이 이메일을 무시하세요.",
-  "Your Rakazo page claim: {name}": "Rakazo 페이지 소유권 요청: {name}",
+  "Your Lares page claim: {name}": "Lares 페이지 소유권 요청: {name}",
   "Your changes to the {name} page are approved.": "{name} 페이지 변경 사항이 승인되었습니다.",
   "We couldn't approve your changes to the {name} page.":
     "{name} 페이지 변경 사항을 승인하지 못했습니다.",

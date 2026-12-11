@@ -5,17 +5,17 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { MeetingCalendarService, MemoryProviderResolver } from "@rakazo/adapters";
+} from "@lares/adapter-kit";
+import type { MeetingCalendarService, MemoryProviderResolver } from "@lares/adapters";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeAgentHome,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, stoppedComputer } from "@rakazo/core";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { ClientError, stoppedComputer } from "@lares/core";
+import type { HeldLease, PrismaClient } from "@lares/db";
 import {
   assertLeaseHeld,
   assertSpaceDeletable,
@@ -32,8 +32,8 @@ import {
   SPACE_DELETION_CLAIM_TIMEOUT_MS,
   SpaceDeletionInProgressError,
   withLease,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { rehomeItemsLeaving } from "./name-claims.js";
 import type { afterSpaceDeparture } from "./space-departure.js";
 

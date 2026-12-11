@@ -1,8 +1,8 @@
 # Upstream workflows (not run)
 
-These are Rakazo's GitHub Actions workflows, kept here unchanged so merges from
+These are Lares's GitHub Actions workflows, kept here unchanged so merges from
 upstream stay easy. GitHub only runs files in `.github/workflows/`, so none of
-these run in Lares. Most of them need Rakazo's own secrets and infrastructure
+these run in Lares. Most of them need Lares's own secrets and infrastructure
 (production deploys, app store releases, paid build machines, review bots).
 
 To turn one back on, move it into `.github/workflows/` and add the secrets it

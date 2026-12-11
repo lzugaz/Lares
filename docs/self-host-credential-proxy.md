@@ -1,6 +1,6 @@
 # Optional credential proxy for bot shells
 
-A credential proxy keeps API keys outside Rakazo and adds them to the HTTPS calls a bot's shell
+A credential proxy keeps API keys outside Lares and adds them to the HTTPS calls a bot's shell
 makes, so the keys never reach the bot or its computer. The bot holds one agent credential, saved
 in the vault as a [command variable](./bot-secrets.md#command-variables). The proxy decides which
 APIs that credential reaches, can ask a person to approve a call first, and records every call.
@@ -34,11 +34,11 @@ under that name. Only agent credentials (`oc_agent_...`) work; a managing key is
 
 Every bot that can use the item goes through the same OneCLI agent. To keep some bots out, limit
 the item to chosen bots in the Vault. To disconnect, disconnect the agent in OneCLI, which revokes
-the credential. Removing the item only stops Rakazo giving it to new commands.
+the credential. Removing the item only stops Lares giving it to new commands.
 
 ## What changes for a command
 
-Before a bot's shell command runs on a Linux computer, Rakazo reads the credential with the other
+Before a bot's shell command runs on a Linux computer, Lares reads the credential with the other
 command variables and adds OneCLI's settings: `HTTPS_PROXY` and `HTTP_PROXY`, `NO_PROXY` for
 local addresses and OneCLI itself, and certificate paths for common tools (`SSL_CERT_FILE`,
 `NODE_EXTRA_CA_CERTS`, `REQUESTS_CA_BUNDLE` and others). The first command of a run on each

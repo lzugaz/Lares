@@ -1,5 +1,5 @@
+import { runWithIdentityConfirmation } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import { runWithIdentityConfirmation } from "@rakazo/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Platform } from "react-native";
 import { errorText } from "../../lib/api/user-error";

@@ -2,18 +2,18 @@ import type {
   JobPublisher,
   MessagingInboundAttachment,
   TeamChatInboundMessage,
-} from "@rakazo/adapter-kit";
-import { teamChatEngageJob } from "@rakazo/adapter-kit";
-import type { TeamChat } from "@rakazo/adapters";
+} from "@lares/adapter-kit";
+import { teamChatEngageJob } from "@lares/adapter-kit";
+import type { TeamChat } from "@lares/adapters";
 import {
   TEAM_CHAT_ENGAGE_BACKUP_MS,
   TEAM_CHAT_ROUTING_MS,
   teamChatAttachmentNonce,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation, spacePaused } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapters";
+import { ATTACHMENT_MAX_COUNT } from "@lares/contracts";
+import type { Prisma, PrismaClient } from "@lares/db";
+import { isUniqueViolation, spacePaused } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import type { InboundAttachmentStore } from "./inbound-attachments.js";
 import { storeInboundAttachments } from "./inbound-attachments.js";
 import type { MessagingReceipts } from "./messaging-receipts.js";

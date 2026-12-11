@@ -14,15 +14,15 @@ import {
   FakeSandboxProvider,
   UserDevices,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { startUserDeviceClient } from "@rakazo/adapters/user-device-client";
-import type { AppHandles } from "@rakazo/api/app";
-import { createApp } from "@rakazo/api/app";
-import type { UserDevicePairResponse } from "@rakazo/contracts/user-devices";
-import { USER_DEVICE_PAIR_PATH } from "@rakazo/contracts/user-devices";
-import { withAbort } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import { runAsSystem } from "@rakazo/db";
+} from "@lares/adapters";
+import { startUserDeviceClient } from "@lares/adapters/user-device-client";
+import type { AppHandles } from "@lares/api/app";
+import { createApp } from "@lares/api/app";
+import type { UserDevicePairResponse } from "@lares/contracts/user-devices";
+import { USER_DEVICE_PAIR_PATH } from "@lares/contracts/user-devices";
+import { withAbort } from "@lares/core";
+import { deferred } from "@lares/core/test-async";
+import { runAsSystem } from "@lares/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sessionCookieHeader } from "../index.js";
 
@@ -32,7 +32,7 @@ const encryptionKey = "test-desktop-forwarding-encryption-key";
 type ForwardingApi = { handles: AppHandles; server: Server; url: string; dataDir: string };
 
 async function startForwardingApi(forwardHost?: string): Promise<ForwardingApi> {
-  const dataDir = await mkdtemp(join(tmpdir(), "rakazo-desktop-forward-"));
+  const dataDir = await mkdtemp(join(tmpdir(), "lares-desktop-forward-"));
   let handles: AppHandles | undefined;
   const server = serve({
     hostname: "127.0.0.1",

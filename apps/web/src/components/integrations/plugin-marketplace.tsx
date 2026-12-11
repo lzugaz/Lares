@@ -1,18 +1,17 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useLinkFavicon } from "@rakazo/chat-ui/web";
+import { useLinkFavicon } from "@lares/chat-ui/web";
 import type {
   CapabilityInstall,
   McpServer,
   PluginMarketplaceEntry,
   PluginPart,
   PluginPreview,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   MCP_OAUTH_CLIENT_REQUIRED,
   mcpServerConnection,
   mcpServerNeedsSignIn,
   PluginPreviewSchema,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   activeOrganizationForSpace,
   canShareWithOrganization,
@@ -21,8 +20,9 @@ import {
   pluginInstallScope,
   pluginSite,
   selectPluginInstall,
-} from "@rakazo/core";
-import { Button, Checkbox, Field, FieldLabel, Spinner } from "@rakazo/ui-web";
+} from "@lares/core";
+import { Button, Checkbox, Field, FieldLabel, Spinner } from "@lares/ui-web";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import {
   ArrowUpRight,
   Check,

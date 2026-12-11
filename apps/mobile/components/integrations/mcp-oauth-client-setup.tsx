@@ -1,14 +1,14 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { McpServer } from "@rakazo/contracts";
+import { useTimeout } from "@lares/chat-ui/hooks";
+import type { McpServer } from "@lares/contracts";
 import {
   MCP_OAUTH_CLIENT_GUIDE_URL,
   mcpOAuthIssuerHint,
   remoteMcpServerEdit,
   remoteMcpServerUpdate,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { QueryKey } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";

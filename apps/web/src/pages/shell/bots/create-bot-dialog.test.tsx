@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { Space } from "@rakazo/contracts";
+import type { Space } from "@lares/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";

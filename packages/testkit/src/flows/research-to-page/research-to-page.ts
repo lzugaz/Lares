@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { pollUntil } from "@rakazo/core";
+import { pollUntil } from "@lares/core";
 import type { JudgeInput } from "../../evals/judge.js";
 import type { Flow, FlowEvidence } from "../flow.js";
 import { check, runCommand } from "../flow.js";

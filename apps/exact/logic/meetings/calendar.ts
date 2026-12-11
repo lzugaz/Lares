@@ -1,8 +1,8 @@
-import { meetingCalendarActions, meetingPlatformNames } from "@rakazo/core/meeting-display";
+import { meetingCalendarActions, meetingPlatformNames } from "@lares/core/meeting-display";
 import {
   meetingCalendarActionMessages,
   meetingCalendarStatusMessage,
-} from "@rakazo/i18n/meeting-status";
+} from "@lares/i18n/meeting-status";
 import type { Sources } from "../../app.contract.d.ts";
 import { ApiError, reply, rpc } from "../api/client.ts";
 

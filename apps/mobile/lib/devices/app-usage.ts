@@ -1,9 +1,9 @@
-import type { AppUsageTodayResult } from "@rakazo/contracts";
-import { APP_USAGE_TODAY, DeviceActions, MAX_APP_USAGE_APPS } from "@rakazo/contracts";
+import type { AppUsageTodayResult } from "@lares/contracts";
+import { APP_USAGE_TODAY, DeviceActions, MAX_APP_USAGE_APPS } from "@lares/contracts";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import { Platform } from "react-native";
 
-type RakazoAppUsageNative = {
+type LaresAppUsageNative = {
   hasUsageAccess(): boolean;
   openUsageAccessSettings(): boolean;
   todayUsage(app: string | null, limit: number): Promise<unknown>;
@@ -11,7 +11,7 @@ type RakazoAppUsageNative = {
 
 const native =
   Platform.OS === "android"
-    ? requireOptionalNativeModule<RakazoAppUsageNative>("RakazoAppUsage")
+    ? requireOptionalNativeModule<LaresAppUsageNative>("LaresAppUsage")
     : null;
 
 /** Only an Android build with the app usage module can answer for this phone. */

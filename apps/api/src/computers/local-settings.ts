@@ -1,9 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
-import { sandboxKindCapabilities } from "@rakazo/adapters";
-import { LOCAL_COMPUTER_HOST_PATH, LOCAL_SETTINGS_TOKEN_HEADER } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { sandboxKindCapabilities } from "@lares/adapters";
+import { LOCAL_COMPUTER_HOST_PATH, LOCAL_SETTINGS_TOKEN_HEADER } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import type { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
 

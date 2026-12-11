@@ -1,5 +1,5 @@
 import type { GenericEndpointContext } from "@better-auth/core";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@rakazo/contracts";
+import { MAX_SIGNED_IN_ACCOUNTS } from "@lares/contracts";
 import type { BetterAuthPlugin } from "better-auth";
 import {
   APIError,

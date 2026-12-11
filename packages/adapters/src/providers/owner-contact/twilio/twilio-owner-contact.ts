@@ -1,5 +1,5 @@
-import type { OwnerContactCredentials, OwnerContactProvider } from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal } from "@rakazo/core";
+import type { OwnerContactCredentials, OwnerContactProvider } from "@lares/adapter-kit";
+import { cancelResponseBody, deadlineSignal } from "@lares/core";
 
 const TIMEOUT_MS = 15_000;
 

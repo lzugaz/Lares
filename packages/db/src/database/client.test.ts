@@ -1,4 +1,4 @@
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import type { Pool, PoolClient } from "pg";
 import { Client } from "pg";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -21,16 +21,16 @@ afterEach(async () => {
 
 describe("createDb", () => {
   it("caps the pg pool and swallows idle-client errors so they cannot crash the process", () => {
-    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo", {
+    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
       poolMax: 3,
-      applicationName: "rakazo-test",
+      applicationName: "lares-test",
     });
     pools.push(pool);
 
     expect(pool.options.max).toBe(3);
     expect(pool.options.connectionTimeoutMillis).toBe(10_000);
     expect(pool.options.idleTimeoutMillis).toBe(0);
-    expect(pool.options.application_name).toBe("rakazo-test");
+    expect(pool.options.application_name).toBe("lares-test");
     expect(pool.listenerCount("error")).toBeGreaterThan(0);
     expect(pool.listenerCount("connect")).toBeGreaterThan(0);
 
@@ -38,14 +38,14 @@ describe("createDb", () => {
   });
 
   it("defaults to a four-connection pool", () => {
-    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo");
+    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares");
     pools.push(pool);
     expect(pool.options.max).toBe(4);
   });
 
   it("logs timings and failures from the key pool's query checkout", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink], level: "debug" }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink], level: "debug" }));
     const sessionError = new Error("session setup failed");
     const connectError = new Error("Connection terminated due to connection timeout");
     let clock = 0;
@@ -65,8 +65,8 @@ describe("createDb", () => {
       return failSession ? Promise.reject(sessionError) : Promise.resolve({ rows: [] });
     }) as Client["query"]);
     vi.spyOn(Client.prototype, "end").mockImplementation((callback) => (callback as () => void)());
-    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo", {
-      applicationName: "rakazo-api",
+    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
+      applicationName: "lares-api",
     });
     try {
       await contentKeys.all("first-space");
@@ -84,7 +84,7 @@ describe("createDb", () => {
       const warnings = sink.events.filter((event) => event.message === "db.pool.saturated");
       expect(warnings).toMatchObject([
         {
-          "db.pool.name": "rakazo-api-keys",
+          "db.pool.name": "lares-api-keys",
           "db.pool.instance": expect.any(String),
           "db.pool.connection": "new",
           "db.pool.queue_ms": 0,
@@ -128,8 +128,8 @@ describe("createDb", () => {
       return Promise.resolve({ rows: [] });
     }) as Client["query"]);
     vi.spyOn(Client.prototype, "end").mockImplementation((callback) => (callback as () => void)());
-    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo", {
-      applicationName: "rakazo-api",
+    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
+      applicationName: "lares-api",
     });
     try {
       await expect(contentKeys.all("retry-space")).resolves.toEqual([]);
@@ -141,7 +141,7 @@ describe("createDb", () => {
   });
 
   it("lets a transaction wait for a busy pool past Prisma's 2s default", async () => {
-    const { prisma, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo");
+    const { prisma, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares");
     pools.push(pool);
     const released = new Error("connection freed after 2.5s");
     pool.connect = (() =>
@@ -153,7 +153,7 @@ describe("createDb", () => {
   it("refuses local master keys when a key manager is configured", () => {
     vi.stubEnv("MASTER_KEY_PROVIDER", "aws-kms");
     try {
-      expect(() => createDb("postgres://rakazo:rakazo@127.0.0.1:9/rakazo")).toThrow(
+      expect(() => createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares")).toThrow(
         "MASTER_KEY_PROVIDER needs createDb(url, { keyProvider })",
       );
     } finally {
@@ -268,7 +268,7 @@ describe("installConnectRetry", () => {
 describe("installSaturationReport", () => {
   it("warns once per interval when a checkout waited for a connection", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink], level: "debug" }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink], level: "debug" }));
     let clock = 0;
     const waits = [1_500, 10, 2_000, 10_000];
     const pool = {
@@ -283,7 +283,7 @@ describe("installSaturationReport", () => {
         callback(undefined, client, () => undefined);
       },
     } as unknown as Pool;
-    installSaturationReport(pool, "rakazo-api", () => clock);
+    installSaturationReport(pool, "lares-api", () => clock);
 
     await pool.connect();
     pool.connect(() => undefined);
@@ -293,7 +293,7 @@ describe("installSaturationReport", () => {
     const warnings = sink.events.filter((event) => event.message === "db.pool.saturated");
     expect(warnings).toMatchObject([
       {
-        "db.pool.name": "rakazo-api",
+        "db.pool.name": "lares-api",
         "db.pool.max": 4,
         "db.pool.waiting": 3,
         "db.pool.wait_ms": 1_500,

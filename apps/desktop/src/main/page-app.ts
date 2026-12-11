@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { PageAbility } from "@rakazo/contracts";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { PageAbility } from "@lares/contracts";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { BrowserWindow, MessageBoxOptions } from "electron";
 import { app, clipboard, dialog, Notification, nativeTheme, shell } from "electron";
 import { desktop } from "./desktop-state.js";
@@ -156,10 +156,10 @@ async function start() {
       pageAppMenu({
         name: title,
         win: current,
-        canOpenInRakazo: botId !== null,
-        openInRakazo: () => {
+        canOpenInLares: botId !== null,
+        openInLares: () => {
           if (botId === null) return;
-          const link = `rakazo://app/${encodeURIComponent(botId)}?page=${encodeURIComponent(pageId)}`;
+          const link = `lares://app/${encodeURIComponent(botId)}?page=${encodeURIComponent(pageId)}`;
           void bestEffort("open page in Lares", shell.openExternal(link));
         },
         reload: () => controller.refresh(true),

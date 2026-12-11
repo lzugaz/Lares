@@ -3,8 +3,8 @@ import type {
   ConnectionCatalogItem,
   PluginMarketplaceEntry,
   PluginPart,
-} from "@rakazo/contracts";
-import { PluginPartSchema, PluginPreviewSchema } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { PluginPartSchema, PluginPreviewSchema } from "@lares/contracts";
 import { catalogItemKey } from "./connection-catalog.js";
 
 export const PLUGIN_CATEGORIES = [
@@ -368,7 +368,7 @@ export function filterPluginBrands(
 /** Curated skill packs recommended by default in Skills. */
 export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
   {
-    id: "rakazo:last30days",
+    id: "lares:last30days",
     name: "last30days",
     displayName: "last30days",
     description:
@@ -378,7 +378,7 @@ export const CURATED_SKILL_PACKS: readonly PluginMarketplaceEntry[] = [
     logo: null,
     homepage: "https://github.com/mvanhorn/last30days-skill",
     domains: [],
-    registry: "Rakazo",
+    registry: "Lares",
     source: "https://github.com/mvanhorn/last30days-skill@7b4eb89f74979945734c6c8601ef25f78e5ce476",
     installedSource: "https://github.com/mvanhorn/last30days-skill",
     hasConnector: false,

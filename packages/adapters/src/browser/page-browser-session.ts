@@ -4,8 +4,8 @@ import type {
   BrowserNavigateResult,
   BrowserSnapshotNode,
   BrowserSnapshotResult,
-} from "@rakazo/adapter-kit";
-import type { PurchaseCardField } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import type { PurchaseCardField } from "@lares/contracts";
 import type { JSDOM } from "jsdom";
 
 const INTERACTIVE_SELECTOR = [

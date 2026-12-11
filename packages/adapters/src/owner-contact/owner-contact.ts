@@ -4,12 +4,12 @@ import type {
   OwnerContactCredentials,
   OwnerContactProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { OwnerContactChannel, OwnerContactStatus } from "@rakazo/contracts";
-import { OWNER_PHONE_PATTERN } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import type { OwnerContactChannel, OwnerContactStatus } from "@lares/contracts";
+import { OWNER_PHONE_PATTERN } from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import {
   createOwnerContactProvider,

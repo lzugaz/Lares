@@ -25,26 +25,26 @@ export const RU_MESSAGES: Record<string, string> = {
     "Введите этот код в Lares, чтобы подтвердить, что это вы:",
   Unsubscribe: "Отписаться",
   "Open Lares": "Откройте Lares",
-  "We received your Rakazo plugin": "Мы получили ваш плагин для Rakazo",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Спасибо, что отправили плагин в маркетплейс Rakazo.",
+  "We received your Lares plugin": "Мы получили ваш плагин для Lares",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Спасибо, что отправили плагин в маркетплейс Lares.",
   "We review every submission and will email you when it's done.":
     "Мы проверяем каждую заявку и напишем вам, когда закончим.",
   "If you did not submit a plugin, ignore this email.":
     "Если вы не отправляли плагин, проигнорируйте это письмо.",
-  "{name} is in the Rakazo marketplace": "{name} в маркетплейсе Rakazo",
-  "Your Rakazo plugin submission: {name}": "Ваша заявка на плагин Rakazo: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} теперь доступен в маркетплейсе плагинов Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Нам не удалось добавить {name} в маркетплейс плагинов Rakazo.",
-  "Confirm your Rakazo page claim": "Подтвердите заявку на права на страницу в Rakazo",
+  "{name} is in the Lares marketplace": "{name} в маркетплейсе Lares",
+  "Your Lares plugin submission: {name}": "Ваша заявка на плагин Lares: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} теперь доступен в маркетплейсе плагинов Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Нам не удалось добавить {name} в маркетплейс плагинов Lares.",
+  "Confirm your Lares page claim": "Подтвердите заявку на права на страницу в Lares",
   "Confirm claim": "Подтвердить заявку",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Мы проверяем каждую заявку после подтверждения и напишем вам, когда закончим.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Срок действия этой ссылки истекает через один день. Если вы не заявляли права на страницу, проигнорируйте это письмо.",
-  "Your Rakazo page claim: {name}": "Ваша заявка на права на страницу в Rakazo: {name}",
+  "Your Lares page claim: {name}": "Ваша заявка на права на страницу в Lares: {name}",
   "Your changes to the {name} page are approved.": "Ваши изменения на странице {name} одобрены.",
   "We couldn't approve your changes to the {name} page.":
     "Нам не удалось одобрить ваши изменения на странице {name}.",

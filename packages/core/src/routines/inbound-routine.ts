@@ -2,8 +2,8 @@ import type {
   RoutineEventFilter,
   RoutineEventFilters,
   RoutineEventTrigger,
-} from "@rakazo/contracts";
-import { ROUTINE_EVENT_WHOLE_FIELDS } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { ROUTINE_EVENT_WHOLE_FIELDS } from "@lares/contracts";
 
 export type InboundRoutine = { name: string; prompt: string };
 

@@ -1,11 +1,11 @@
-appId: com.rakazo.app
+appId: com.lares.app
 name: Messaging
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///messaging"
+      LARES_ACTIVE_EMAIL: ${LARES_SCREENSHOT_EMAIL}
+- openLink: "lares:///messaging"
 - extendedWaitUntil:
     visible: ".*#launch.*"
     timeout: 15000

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
+
+import type { ComputerSizeSetting } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import { i18n } from "@lingui/core";
-import type { ComputerSizeSetting } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
 import { notifyManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -16,7 +17,7 @@ vi.mock("../../lib/query/rpc", () => {
   return { rpc, rpcForSpace: () => rpc, createSpaceRpc: () => rpc, selectedSpaceId: () => null };
 });
 const toastError = vi.hoisted(() => vi.fn());
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@lares/ui-web", () => ({
   toast: { error: toastError },
   Button: ({
     size: _size,

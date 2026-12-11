@@ -1,4 +1,4 @@
-import type { PageDetail, PageSummary } from "@rakazo/contracts";
+import type { PageDetail, PageSummary } from "@lares/contracts";
 import type { QueryClient } from "@tanstack/react-query";
 import type { SpaceQueries } from "../query/query";
 import { errorCode } from "../query/user-error";

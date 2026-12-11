@@ -1,4 +1,4 @@
-import type { ChatModelChoice } from "@rakazo/core";
+import type { ChatModelChoice } from "@lares/core";
 import type { Href } from "expo-router";
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 

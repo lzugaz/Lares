@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { INVITED_TRIAL_WEEKS } from "@rakazo/contracts";
+import { INVITED_TRIAL_WEEKS } from "@lares/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agentImportEmail } from "./agent-import-email.js";
 import {

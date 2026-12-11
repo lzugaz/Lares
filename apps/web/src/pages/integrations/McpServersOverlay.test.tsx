@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { McpServer } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { McpServer } from "@lares/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement, ReactNode } from "react";
 import { act } from "react";
@@ -67,7 +67,7 @@ vi.mock("../../lib/integrations/mcp-connect", () => ({
 vi.mock("../../lib/copy-text", () => ({
   useCopyText: () => [false, vi.fn()] as const,
 }));
-vi.mock("@rakazo/ui-web", async () => {
+vi.mock("@lares/ui-web", async () => {
   const { cloneElement, createElement } = await import("react");
   const container = ({ children }: { children: ReactNode }) => createElement("div", null, children);
   return Object.fromEntries([
@@ -266,10 +266,10 @@ function oauthServer(id: string) {
 
 it("disconnecting also empties the server's own sign-in browser", async () => {
   const clear = vi.fn().mockResolvedValue(undefined);
-  window.rakazoDesktop = {
+  window.laresDesktop = {
     platform: "darwin",
     mcpBrowser: { clear, onOAuthCallback: () => () => {} },
-  } as unknown as NonNullable<Window["rakazoDesktop"]>;
+  } as unknown as NonNullable<Window["laresDesktop"]>;
   mocks.list.mockReset().mockResolvedValue([oauthServer("Mobbin")]);
   api.mcp.oauth.disconnect.mockReset().mockResolvedValue({ ok: true });
   const host = document.createElement("div");
@@ -285,7 +285,7 @@ it("disconnecting also empties the server's own sign-in browser", async () => {
     expect(api.mcp.oauth.disconnect).toHaveBeenCalledWith({ serverId: "Mobbin" });
   } finally {
     await act(async () => root.unmount());
-    delete window.rakazoDesktop;
+    delete window.laresDesktop;
   }
 });
 

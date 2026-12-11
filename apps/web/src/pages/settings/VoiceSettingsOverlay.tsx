@@ -1,4 +1,3 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   SettingsScope,
   VoiceCatalogEntry,
@@ -7,7 +6,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -18,9 +17,9 @@ import {
   savedVoiceTranscriptionVocabulary,
   selectVoiceProvider,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/contracts";
+import { fetchFresh } from "@lares/core/query";
+import { bestEffort } from "@lares/logging/best-effort";
 import {
   Button,
   Dialog,
@@ -35,7 +34,8 @@ import {
   OptionSelect,
   Spinner,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { Play, XIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";

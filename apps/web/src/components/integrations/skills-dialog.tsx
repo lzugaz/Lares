@@ -1,12 +1,11 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall, PluginMarketplaceEntry } from "@rakazo/contracts";
+import type { CapabilityInstall, PluginMarketplaceEntry } from "@lares/contracts";
 import {
   filterSkillDirectoryResults,
   installedPluginSelection,
   pluginSkillCount,
   skillDirectoryQuery,
   skillPacks,
-} from "@rakazo/core";
+} from "@lares/core";
 import {
   Button,
   Dialog,
@@ -19,7 +18,8 @@ import {
   Input,
   SectionHeading,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, LayoutTemplate, X } from "lucide-react";
 import { useState } from "react";

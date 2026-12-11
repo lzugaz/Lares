@@ -1,5 +1,4 @@
-import { ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
 import {
   changeUserTimezone,
   createReleaseFreshness,
@@ -16,23 +15,23 @@ import {
   PushSessionEndedError,
   settleCallRequest,
   validateCreditOfferingChoice,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import type {
   ActionApprovalRule,
   Actor,
   Me,
   SettingsScope,
   SpaceChangeKind,
-} from "@rakazo/contracts";
-import { toggleStoredLab } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { toggleStoredLab } from "@lares/contracts";
 import {
   abortableDelay,
   approvalModeFromPreference,
   approvalPreferenceFromMode,
   ClientError,
   callRequestClientNonce,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@lares/core";
+import { urlSite } from "@lares/core/egress";
 import {
   accountPreferencesChangesScope,
   auditLogAccess,
@@ -61,8 +60,9 @@ import {
   vaultChangesScope,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai-consent.js";
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";

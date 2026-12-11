@@ -21,10 +21,7 @@
       "!**/test-report",
       "!**/verify-report",
       "!**/data",
-      "!**/*.astro",
-      "!**/apps/www/.astro",
-      "!**/apps/www/.vercel",
-      "!**/apps/www/**/*.{css,json,mjs}"
+      "!**/*.astro"
     ]
   },
   "plugins": [
@@ -71,7 +68,7 @@
                   "{chat-adapter-sendblue,mppx,novita-sandbox,railway,sendblue}",
                   "{chat-adapter-sendblue,mppx,novita-sandbox,railway,sendblue}/**"
                 ],
-                "message": "This is a vendor SDK. Extend the provider-neutral interface in `@rakazo/adapter-kit`, implement it in `packages/adapters`, and load the SDK there with `import()`."
+                "message": "This is a vendor SDK. Extend the provider-neutral interface in `@lares/adapter-kit`, implement it in `packages/adapters`, and load the SDK there with `import()`."
               }
             ]
           }

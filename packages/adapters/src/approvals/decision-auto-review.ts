@@ -6,8 +6,8 @@ import type {
   AutoReviewRequest,
   AutoReviewResult,
   DecisionProvider,
-} from "@rakazo/adapter-kit";
-import { DecisionProviderError } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { DecisionProviderError } from "@lares/adapter-kit";
 import {
   autoReviewMinConfidence,
   autoReviewTimeoutMs,

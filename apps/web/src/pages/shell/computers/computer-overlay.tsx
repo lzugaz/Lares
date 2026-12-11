@@ -1,9 +1,9 @@
+import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@lares/contracts";
+import { computerPreviewPlaceholder } from "@lares/i18n/computer-preview";
+import { computerLabel } from "@lares/i18n/computer-usage";
+import { BotAvatar, Button } from "@lares/ui-web";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@rakazo/contracts";
-import { computerPreviewPlaceholder } from "@rakazo/i18n/computer-preview";
-import { computerLabel } from "@rakazo/i18n/computer-usage";
-import { BotAvatar, Button } from "@rakazo/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { SaveScreenshotButton } from "../../../components/computers/SaveScreenshotButton";

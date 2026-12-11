@@ -1,4 +1,4 @@
-import { KOKORO_DEFAULT_VOICE, KOKORO_VOICE_PROVIDER_ID, kokoroSpeechUrl } from "@rakazo/adapters";
+import { KOKORO_DEFAULT_VOICE, KOKORO_VOICE_PROVIDER_ID, kokoroSpeechUrl } from "@lares/adapters";
 
 /**
  * The voice an install speaks with when nothing is connected: Kokoro on this computer, with no

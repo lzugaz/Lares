@@ -17,7 +17,7 @@ struct TalkToBotIntent: AppIntent {
   }
 }
 
-struct RakazoShortcuts: AppShortcutsProvider {
+struct LaresShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(
       intent: TalkToBotIntent(),

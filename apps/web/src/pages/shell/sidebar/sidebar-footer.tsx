@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   NavLink,
   SwitchableAccount,
   WorkspaceAppDescriptor,
   WorkspaceAppId,
-} from "@rakazo/contracts";
-import { ANDROID_APP_STORE_URL, CHANGELOG_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
-import { workspaceAppLabel } from "@rakazo/i18n/workspace-apps";
+} from "@lares/contracts";
+import { ANDROID_APP_STORE_URL, CHANGELOG_URL, IOS_APP_STORE_URL } from "@lares/contracts";
+import { workspaceAppLabel } from "@lares/i18n/workspace-apps";
 import {
   AppMarkStack,
   Button,
@@ -14,7 +13,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   BookOpen,
   Building2,

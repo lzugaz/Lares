@@ -1,9 +1,6 @@
 // @vitest-environment jsdom
-import {
-  CATALOG_SEARCH_QUERY_MAX_LENGTH,
-  CATALOG_SEARCH_QUERY_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { CATALOG_SEARCH_QUERY_MAX_LENGTH, CATALOG_SEARCH_QUERY_MIN_LENGTH } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import type { Root } from "react-dom/client";
@@ -23,7 +20,7 @@ vi.mock("../../lib/api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-fixture" },
+    headers: { "x-lares-space-id": "space-fixture" },
   }),
   rpc: (proc: string, ...args: unknown[]) => state.rpc(proc, ...args),
 }));

@@ -1,6 +1,6 @@
 import type { networkInterfaces } from "node:os";
-import { CLIENT_IP_HEADER } from "@rakazo/auth";
-import { recordSecurityEvent } from "@rakazo/db";
+import { CLIENT_IP_HEADER } from "@lares/auth";
+import { recordSecurityEvent } from "@lares/db";
 import {
   createLogger,
   createTestSink,
@@ -8,7 +8,7 @@ import {
   getLogger,
   installLogger,
   runWithLogContext,
-} from "@rakazo/logging";
+} from "@lares/logging";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -194,7 +194,7 @@ describe("clientIpMiddleware", () => {
 
   it("keeps caller details on security events only", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink] }));
     const body = await fromSocket(app(["192.0.2.3"]), "192.0.2.3", {
       [header]: "203.0.113.5",
       "user-agent": "curl/8.5.0",

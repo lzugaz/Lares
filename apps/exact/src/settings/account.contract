@@ -146,7 +146,7 @@ component AccountPane
       if security.deleteWith != "" or canSignInToDelete
         DeleteAccount(deleteWith=security.deleteWith, signInAvailable=canSignInToDelete, platform=page.platform,
           deleted=deleted, refused=rereadSecurity)
-    dialog id="sign-out" role="alertdialog" aria-label="Sign out of Rakazo?"
+    dialog id="sign-out" role="alertdialog" aria-label="Sign out of Lares?"
       text known.email
       button press=signOut destructive=true commandfor="sign-out" command="close" testId="sign-out-confirm"
         text "Sign out"

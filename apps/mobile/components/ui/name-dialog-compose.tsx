@@ -6,8 +6,8 @@ import {
   TextButton,
   useNativeState,
 } from "@expo/ui/jetpack-compose";
+import { tokensForAppearance } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
-import { tokensForAppearance } from "@rakazo/ui-tokens";
 import { useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 import { useResolvedAppearance } from "../../lib/native/native";

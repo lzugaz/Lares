@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
-import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AccountMemoryProviderValue } from "@rakazo/adapters";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { AccountMemoryProviderValue } from "@lares/adapters";
 import {
   ACCOUNT_MEMORY_PROVIDER_KIND,
   accountMemoryProviderWhere,
@@ -17,12 +16,13 @@ import {
   prepareMemoryProviderConnection,
   spaceMemoryConnection,
   toStringRecord,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapters";
+import type { Actor, SettingsScope } from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@lares/db";
+import { getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 
 export interface MemoryProviderConfigDeps {
   prisma: PrismaClient;

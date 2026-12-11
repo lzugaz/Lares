@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { JobPublisher, NotificationProvider } from "@rakazo/adapter-kit";
-import { callExpireJob, callPickupBackupKey } from "@rakazo/adapter-kit";
-import type { IncomingBotCall, MessageBlock } from "@rakazo/contracts";
-import { resolveBotAvatarSet } from "@rakazo/contracts";
-import type { CallRequestBlock } from "@rakazo/core";
+import type { JobPublisher, NotificationProvider } from "@lares/adapter-kit";
+import { callExpireJob, callPickupBackupKey } from "@lares/adapter-kit";
+import type { IncomingBotCall, MessageBlock } from "@lares/contracts";
+import { resolveBotAvatarSet } from "@lares/contracts";
+import type { CallRequestBlock } from "@lares/core";
 import {
   CALL_CLIENT_NONCE_PREFIX,
   callIdFromClientNonce,
@@ -13,8 +13,8 @@ import {
   phoneCallSettings,
   ringingCall,
   sliceWellFormed,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
@@ -23,8 +23,8 @@ import {
   runAsSystem,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import { publishMessage, runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";

@@ -1,6 +1,6 @@
 import type { Server } from "node:http";
 import { createServer } from "node:http";
-import type { RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+import type { LaresDesktopOAuthCallback } from "@lares/contracts";
 import { t } from "../i18n.js";
 import type { IpcHandler } from "../ipc/ipc.js";
 import { LOOPBACK_HOSTS, mcpLoopbackRefusalFrom } from "./oauth-callback.js";
@@ -11,7 +11,7 @@ export async function openBrowserAuth(
   options: {
     signal: AbortSignal;
     openExternal: (url: string) => Promise<unknown>;
-    onCallback: (callback: RakazoDesktopOAuthCallback) => void;
+    onCallback: (callback: LaresDesktopOAuthCallback) => void;
     onClose?: () => void;
   },
 ): Promise<void> {

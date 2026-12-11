@@ -1,9 +1,9 @@
+import { useTimeout } from "@lares/chat-ui/hooks";
+import type { BotEmailAddress } from "@lares/contracts";
+import { parseBotEmailName, suggestedEmailName } from "@lares/contracts";
+import { writeSaved } from "@lares/core/query";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { BotEmailAddress } from "@rakazo/contracts";
-import { parseBotEmailName, suggestedEmailName } from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
 import * as Clipboard from "expo-clipboard";
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";

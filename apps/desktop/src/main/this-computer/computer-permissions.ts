@@ -1,6 +1,6 @@
 import type { EventEmitter } from "node:events";
 import { once } from "node:events";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@lares/logging";
 import type { ScreenPermissionApi } from "./host-screen.js";
 
 type SetupAction = "settings" | "restart" | "later";
@@ -54,7 +54,7 @@ export function createComputerPermissionSetup(deps: {
         deps.restart();
         return;
       }
-      // Resolves only when the person returns to Rakazo.
+      // Resolves only when the person returns to Lares.
       await deps.openSettings();
     }
   }

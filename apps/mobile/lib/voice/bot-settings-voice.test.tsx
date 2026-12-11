@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import * as Notifications from "expo-notifications";
 import type { ComponentProps, ReactNode } from "react";
@@ -69,7 +69,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "https://api.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-a" },
+    headers: { "x-lares-space-id": "space-a" },
   }),
   rpc: async (procedure: string, input?: unknown) => {
     if (procedure === "bots/update") {
@@ -894,13 +894,13 @@ describe("bot settings device voice menu", () => {
       {
         request: {
           identifier: "direct-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "thread-fixture" } },
+          content: { data: { "lares.botId": "bot-fixture", "lares.threadId": "thread-fixture" } },
         },
       },
       {
         request: {
           identifier: "group-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "group-thread" } },
+          content: { data: { "lares.botId": "bot-fixture", "lares.threadId": "group-thread" } },
         },
       },
     ] as never);

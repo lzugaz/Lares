@@ -1,6 +1,6 @@
-import { messagingReplyJobKey } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { externalConversationAsksPath, pageWebAppUrl } from "@rakazo/contracts";
+import { messagingReplyJobKey } from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
+import { externalConversationAsksPath, pageWebAppUrl } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   BOT_MESSAGE_MAX_HOPS,
@@ -12,8 +12,8 @@ import {
   pageLinksAsTitles,
   productTextLines,
   teamChatResponseText,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -30,7 +30,7 @@ import {
   sharedBotMessagingIdentity,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@lares/db";
 import { z } from "zod";
 import { loadRunOrigin } from "../runs/lifecycle/run-origin.js";
 import { isUserProgressClientNonce } from "../runs/lifecycle/user-progress.js";

@@ -1,20 +1,20 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
 import type {
   BillingStatus,
   PlanLimits,
   UsageSummary,
   WorkspaceAppDescriptor,
   WorkspaceAppId,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   CHANGELOG_URL,
   enabledWorkspaceApps,
   modelCreditsUsd,
   parseLabs,
   planWindowRemainingPercent,
-} from "@rakazo/contracts";
-import { accountDisplay, formatFutureTimeUntil } from "@rakazo/core";
+} from "@lares/contracts";
+import { accountDisplay, formatFutureTimeUntil } from "@lares/core";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";

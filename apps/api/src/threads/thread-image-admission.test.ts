@@ -1,6 +1,6 @@
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import { MODEL_IMAGE_INPUT_UNKNOWN } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor, MessageBlock } from "@lares/contracts";
+import { MODEL_IMAGE_INPUT_UNKNOWN } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { assertThreadImageInput } from "./thread-image-admission.js";
 import type { ThreadTarget } from "./thread-target.js";
@@ -241,7 +241,7 @@ describe("current image send admission", () => {
   );
 
   it("never probes a connection the allowlist refuses", async () => {
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter");
+    vi.stubEnv("LARES_MODEL_PROVIDER_ALLOWLIST", "openrouter");
     try {
       const { tx, send } = fixture();
       tx.bot.findFirst.mockResolvedValue({

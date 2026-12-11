@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { SANDBOXED_ARTIFACT_CSP } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { SANDBOXED_ARTIFACT_CSP } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import type { MenuItemConstructorOptions, Rectangle } from "electron";
 import { app, BrowserWindow, Menu, nativeTheme, protocol, screen, session } from "electron";
 import { t } from "../../i18n.js";
@@ -142,8 +142,8 @@ export function pageAppMenu(
   input: {
     name: string;
     win: BrowserWindow;
-    canOpenInRakazo: boolean;
-    openInRakazo: () => void;
+    canOpenInLares: boolean;
+    openInLares: () => void;
     reload: () => void;
     uninstall: () => void;
   },
@@ -161,7 +161,7 @@ function macPageAppMenu(input: Parameters<typeof pageAppMenu>[0]): MenuItemConst
       submenu: [
         { role: "about", label: t("About {name}", { name }) },
         { type: "separator" },
-        { label: t("Open in Lares"), enabled: input.canOpenInRakazo, click: input.openInRakazo },
+        { label: t("Open in Lares"), enabled: input.canOpenInLares, click: input.openInLares },
         { label: t("Uninstall…"), click: input.uninstall },
         { type: "separator" },
         { role: "hide", label: t("Hide {name}", { name }) },

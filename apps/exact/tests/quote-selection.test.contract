@@ -1,21 +1,21 @@
 // Select text in a fixture transcript and carry the passages through a reply.
 size 1100x760
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
-answer fetch "https://rakazo.test/api/auth/sign-out" with 200 {}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@rakazo.test", "spaceId": "s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "Alpha Beta Delta", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
-answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "First"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}]}}
-answer fetch "https://rakazo.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
-answer fetch "https://rakazo.test/rpc/bots/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/groups/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/connections/catalog" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/connections/list" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/pages/list" with 200 {"json": {"items": [{"id": "p1", "title": "Quarterly report", "botId": "b1", "groupId": null, "visibility": "private", "pinned": false, "updatedAt": "2026-01-01T09:00:00.000Z", "createdAt": "2026-01-01T09:00:00.000Z", "currentVersion": 1}], "nextCursor": null}}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
+answer fetch "https://lares.test/api/auth/sign-out" with 200 {}
+answer fetch "https://lares.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@lares.test", "spaceId": "s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "Alpha Beta Delta", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
+answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "First"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}]}}
+answer fetch "https://lares.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
+answer fetch "https://lares.test/rpc/bots/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/groups/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/connections/catalog" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/connections/list" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/pages/list" with 200 {"json": {"items": [{"id": "p1", "title": "Quarterly report", "botId": "b1", "groupId": null, "visibility": "private", "pinned": false, "updatedAt": "2026-01-01T09:00:00.000Z", "createdAt": "2026-01-01T09:00:00.000Z", "currentVersion": 1}], "nextCursor": null}}
 
 test "Selected passages are quoted in order and can carry individual comments" on web
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -30,8 +30,8 @@ test "Selected passages are quoted in order and can carry individual comments" o
   tap "quote-selection"
   expect text "draft-quote-1" == "First"
   type "quote-comment-0" "Check this"
-  answer fetch "https://rakazo.test/rpc/threads/send" with 200 {"json": {"taskId": "k1", "runId": "r1", "seq": 3}}
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 3, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "First"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}, {"id": "m3", "threadId": "t1", "seq": 3, "role": "user", "createdAt": "2026-01-01T09:01:00.000Z", "blocks": [{"kind": "text", "text": "Check this"}], "replyToMessageId": "m2", "replyQuote": "Beta", "replyQuotes": [{"messageId": "m2", "quote": "Beta", "comment": "Check this"}, {"messageId": "m1", "quote": "First"}]}]}}
+  answer fetch "https://lares.test/rpc/threads/send" with 200 {"json": {"taskId": "k1", "runId": "r1", "seq": 3}}
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 3, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "First"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}, {"id": "m3", "threadId": "t1", "seq": 3, "role": "user", "createdAt": "2026-01-01T09:01:00.000Z", "blocks": [{"kind": "text", "text": "Check this"}], "replyToMessageId": "m2", "replyQuote": "Beta", "replyQuotes": [{"messageId": "m2", "quote": "Beta", "comment": "Check this"}, {"messageId": "m1", "quote": "First"}]}]}}
   tap "send"
   clock data
   expect tree missing "composer-quotes"
@@ -40,8 +40,8 @@ test "Selected passages are quoted in order and can carry individual comments" o
   expect tree missing "message-m3"
 
 test "A quote-only draft returns to its own chat after reload" on web
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -63,8 +63,8 @@ test "A quote-only draft returns to its own chat after reload" on web
   expect tree missing "composer-quotes"
 
 test "A selection across two messages cannot be quoted" on web
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -74,9 +74,9 @@ test "A selection across two messages cannot be quoted" on web
   expect tree missing "quote-selection"
 
 test "An attachment with a quote keeps its own reply action" on web
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 3, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}, {"id": "m3", "threadId": "t1", "seq": 3, "role": "user", "createdAt": "2026-01-01T09:01:00.000Z", "blocks": [{"kind": "text", "text": "Check this"}, {"kind": "file", "artifactId": "a1", "mimeType": "application/pdf", "name": "notes.pdf", "size": 2048}], "replyToMessageId": "m2", "replyQuote": "Beta", "replyQuotes": [{"messageId": "m2", "quote": "Beta", "comment": "Check this"}]}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 3, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "Alpha Beta Delta"}]}, {"id": "m3", "threadId": "t1", "seq": 3, "role": "user", "createdAt": "2026-01-01T09:01:00.000Z", "blocks": [{"kind": "text", "text": "Check this"}, {"kind": "file", "artifactId": "a1", "mimeType": "application/pdf", "name": "notes.pdf", "size": 2048}], "replyToMessageId": "m2", "replyQuote": "Beta", "replyQuotes": [{"messageId": "m2", "quote": "Beta", "comment": "Check this"}]}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -90,8 +90,8 @@ test "An attachment with a quote keeps its own reply action" on web
 
 test "A phone can quote a word selected in a message" on ios
   size 390x844
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -107,8 +107,8 @@ test "A phone can quote a word selected in a message" on ios
   expect text "draft-quote-0" == "First"
 
 test "The Mac quote shortcut takes the selected passage" on macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -120,9 +120,9 @@ test "The Mac quote shortcut takes the selected passage" on macos
   expect text "draft-quote-0" == "First"
 
 test "A selected list item quotes its words without the display marker" on web
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "1. Seven"}]}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "1. Seven"}]}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -135,9 +135,9 @@ test "A selected list item quotes its words without the display marker" on web
   expect text "draft-quote-0" == "Seven"
 
 test "A selected channel message still offers a whole-message reply" on web
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "user", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "channel_message", "provider": "chat", "channelId": "ch1", "fromAddress": "lin@example.test", "fromLabel": "Lin", "text": "Imported"}]}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "user", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "channel_message", "provider": "chat", "channelId": "ch1", "fromAddress": "lin@example.test", "fromLabel": "Lin", "text": "Imported"}]}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

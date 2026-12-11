@@ -1,6 +1,6 @@
-import type { Routine, RoutineWatch, RpcInput, ThinkingLevel } from "@rakazo/contracts";
-import { parseModelOptionKey } from "@rakazo/core/model-providers";
-import type { CronPresetInput, CronUnit } from "@rakazo/core/routine-presets";
+import type { Routine, RoutineWatch, RpcInput, ThinkingLevel } from "@lares/contracts";
+import { parseModelOptionKey } from "@lares/core/model-providers";
+import type { CronPresetInput, CronUnit } from "@lares/core/routine-presets";
 import {
   CRON_FREQ_LABELS,
   CRON_FREQS,
@@ -25,7 +25,7 @@ import {
   routineWatchNarrowable,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core/routine-presets";
+} from "@lares/core/routine-presets";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { openedRoutines, routineEdit, routineRow } from "./routine-edit.ts";

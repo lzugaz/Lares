@@ -9,7 +9,7 @@ import { pageAppDataDir, pageAppsDataDir } from "./page-app-files.js";
 import type { InstalledPageApp } from "./registry.js";
 
 const TOKEN = `rkpa_${"a".repeat(43)}`;
-const SERVER = "https://rakazo.example.com";
+const SERVER = "https://lares.example.com";
 
 let appData: string;
 let apps: InstalledPageApp[];
@@ -24,7 +24,7 @@ const registry = {
 };
 
 beforeEach(async () => {
-  appData = await mkdtemp(path.join(tmpdir(), "rakazo-launchers-"));
+  appData = await mkdtemp(path.join(tmpdir(), "lares-launchers-"));
   apps = [];
 });
 afterEach(async () => {

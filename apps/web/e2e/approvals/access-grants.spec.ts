@@ -1,5 +1,5 @@
+import type { AccessGrant } from "@lares/contracts";
 import { expect, test } from "@playwright/test";
-import type { AccessGrant } from "@rakazo/contracts";
 import { captureScreenshot, completeOnboarding, makeAdmin, signup } from "../helpers/helpers";
 
 test.afterEach(async ({ page }) => {
@@ -9,7 +9,7 @@ test.afterEach(async ({ page }) => {
 
 test("an admin grants free access to an email", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  const admin = `access-admin-${stamp}@rakazo.test`;
+  const admin = `access-admin-${stamp}@lares.test`;
   await signup(page, admin, "password12", `Access Admin ${stamp}`);
   await completeOnboarding(page);
 

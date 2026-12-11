@@ -1,5 +1,5 @@
-import type { Routine } from "@rakazo/contracts";
-import { ROUTINE_DEFAULT_NAME, ROUTINE_DEFAULT_PROMPT } from "@rakazo/core";
+import type { Routine } from "@lares/contracts";
+import { ROUTINE_DEFAULT_NAME, ROUTINE_DEFAULT_PROMPT } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import {
   draftStateFromRoutine,

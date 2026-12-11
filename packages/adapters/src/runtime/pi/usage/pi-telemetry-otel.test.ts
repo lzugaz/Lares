@@ -2,13 +2,13 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { NOOP_TELEMETRY_CONTEXT } from "@earendil-works/pi-telemetry";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import type { SpanExporter } from "@opentelemetry/sdk-trace";
 import {
   InMemorySpanExporter,
   SimpleSpanProcessor,
   TracerProvider,
 } from "@opentelemetry/sdk-trace";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   createPiTelemetryExporter,

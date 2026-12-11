@@ -7,7 +7,7 @@ describe("markers stored before the rename", () => {
   it("expires a recovery notice in either wording", () => {
     const current = expireToolResultNotice(`${toolResultRecoveryNotice("a")} rest`);
     const legacy = expireToolResultNotice(
-      '[Rakazo shortened this result. Read it with read_tool_result, id "a".] rest',
+      '[Lares shortened this result. Read it with read_tool_result, id "a".] rest',
     );
     expect(current).toContain("[Lares shortened this result.");
     expect(legacy).toBe(current);
@@ -18,7 +18,7 @@ describe("markers stored before the rename", () => {
       isCompactedSummaryText("Lares-owned compacted context through message sequence 3."),
     ).toBe(true);
     expect(
-      isCompactedSummaryText("Rakazo-owned compacted context through message sequence 3."),
+      isCompactedSummaryText("Lares-owned compacted context through message sequence 3."),
     ).toBe(true);
   });
 });

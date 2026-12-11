@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { WebProviderBusyError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { AdapterContext } from "@lares/adapter-kit";
+import { WebProviderBusyError } from "@lares/adapter-kit";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { callRemoteMcpTool } from "../../../mcp/remote-mcp.js";
 import { MAX_WEB_FETCH_OFFSET } from "../../../web/web-limits.js";
@@ -224,7 +224,7 @@ describe("optional Parallel web provider", () => {
       for (const request of peer.requests) {
         expect(request.url).toBe("https://mcp.parallel.ai/mcp");
         expect(request.headers.get("user-agent")).toBe(
-          "Lares/0.1 (+https://github.com/elie222/rakazo; web tools)",
+          "Lares/0.1 (+https://github.com/lzugaz/Lares; web tools)",
         );
         expect(request.headers.has("authorization")).toBe(false);
         expect(request.headers.has("x-parallel-mcp-config")).toBe(false);
@@ -249,7 +249,7 @@ describe("optional Parallel web provider", () => {
         web_search: { override: { mode: "fast", advanced_settings: { max_results: 5 } } },
       });
       expect(request.headers.get("user-agent")).toBe(
-        "Lares/0.1 (+https://github.com/elie222/rakazo; web tools)",
+        "Lares/0.1 (+https://github.com/lzugaz/Lares; web tools)",
       );
     }
   });

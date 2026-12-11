@@ -1,4 +1,4 @@
-import { installConsoleLogger } from "@rakazo/logging/console-logger";
+import { installConsoleLogger } from "@lares/logging/console-logger";
 import type { Answer, Overlay, Sources } from "../app.contract.d.ts";
 import { appDetailSources } from "./apps/app-detail.ts";
 import { appsSources } from "./apps/apps.ts";

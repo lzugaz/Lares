@@ -1,6 +1,4 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import type { Bot, BotAvatarSet, ComputerMode, ThinkingLevel } from "@rakazo/contracts";
+import type { Bot, BotAvatarSet, ComputerMode, ThinkingLevel } from "@lares/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
@@ -8,17 +6,19 @@ import {
   hasLab,
   memberLimits,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   botLookState,
   botModelKey,
   botModelState,
   DEFAULT_BOT_AVATAR_COLOR,
   MODEL_SEARCH_THRESHOLD,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@lares/core";
+import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
+import { typeScale } from "@lares/ui-tokens";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { NativeStackNavigationProp } from "expo-router";
 import { Stack, useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import type { Voice } from "expo-speech";

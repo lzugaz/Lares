@@ -1,7 +1,7 @@
 import path from "node:path";
-import type { DesktopReachability, DesktopSetup } from "@rakazo/contracts";
-import { parseServerHeaders } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopReachability, DesktopSetup } from "@lares/contracts";
+import { parseServerHeaders } from "@lares/contracts";
+import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
 import { app, BrowserWindow, screen, shell } from "electron";
 import { desktop } from "../desktop-state.js";
@@ -181,7 +181,7 @@ type SetupIpcDeps = {
   onAppReady?: () => void;
 };
 
-/** The setup window's IPC. The channel map keeps a connected Rakazo server from calling any of it. */
+/** The setup window's IPC. The channel map keeps a connected Lares server from calling any of it. */
 export function registerSetupIpc({
   userDataDir,
   appOpener,

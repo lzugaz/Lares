@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Rakazo",
-    "slug": "rakazo",
+    "name": "Lares",
+    "slug": "lares",
     "owner": "inbox-zero",
-    "scheme": "rakazo",
+    "scheme": "lares",
     "version": "1.0.25",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -73,7 +73,7 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.com.rakazo.app",
+            "appGroupId": "group.com.lares.app",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -135,7 +135,7 @@
       "zh-Hant": "./locales/zh-Hant.json"
     },
     "ios": {
-      "bundleIdentifier": "com.rakazo.app",
+      "bundleIdentifier": "com.lares.app",
       "buildNumber": "1",
       "supportsTablet": true,
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
@@ -160,7 +160,7 @@
     },
     "android": {
       "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
-      "package": "com.rakazo.app",
+      "package": "com.lares.app",
       "versionCode": 10,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/icon.png",
@@ -183,33 +183,33 @@
             "ios": {
               "appExtensions": [
                 {
-                  "targetName": "RakazoWatch",
-                  "bundleIdentifier": "com.rakazo.app.watchkitapp",
+                  "targetName": "LaresWatch",
+                  "bundleIdentifier": "com.lares.app.watchkitapp",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
+                    "com.apple.security.application-groups": ["group.com.lares.app"]
                   }
                 },
                 {
-                  "targetName": "RakazoWatchComplications",
-                  "bundleIdentifier": "com.rakazo.app.watchkitapp.complications",
+                  "targetName": "LaresWatchComplications",
+                  "bundleIdentifier": "com.lares.app.watchkitapp.complications",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
+                    "com.apple.security.application-groups": ["group.com.lares.app"]
                   }
                 },
                 {
-                  "targetName": "RakazoWidgets",
-                  "bundleIdentifier": "com.rakazo.app.widgets"
+                  "targetName": "LaresWidgets",
+                  "bundleIdentifier": "com.lares.app.widgets"
                 },
                 {
                   "targetName": "expo-sharing-extension",
-                  "bundleIdentifier": "com.rakazo.app.expo-sharing-extension",
+                  "bundleIdentifier": "com.lares.app.expo-sharing-extension",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
+                    "com.apple.security.application-groups": ["group.com.lares.app"]
                   }
                 },
                 {
                   "targetName": "AgentNotifications",
-                  "bundleIdentifier": "com.rakazo.app.notifications",
+                  "bundleIdentifier": "com.lares.app.notifications",
                   "entitlements": {
                     "com.apple.developer.usernotifications.communication": true
                   }

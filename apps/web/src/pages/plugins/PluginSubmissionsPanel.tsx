@@ -1,10 +1,9 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   PluginSubmission,
   PluginSubmissionReview,
   PluginSubmissionStatus,
-} from "@rakazo/contracts";
-import { integrationPageUrl } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { integrationPageUrl } from "@lares/contracts";
 import {
   Button,
   Dialog,
@@ -19,7 +18,8 @@ import {
   TabsTrigger,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { FormEvent } from "react";

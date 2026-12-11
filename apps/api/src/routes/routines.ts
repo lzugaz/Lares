@@ -1,5 +1,4 @@
-import { ORPCError } from "@orpc/server";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@lares/adapter-kit";
 import {
   botsWithEventRoutines,
   eventFiltersAfterUpdate,
@@ -25,22 +24,22 @@ import {
   validateMcpRoutineEvent,
   validateRoutineWatch,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, RoutineWatch } from "@rakazo/contracts";
+} from "@lares/adapters";
+import type { Actor, RoutineWatch } from "@lares/contracts";
 import {
   canonicalPiProviderId,
   ROUTINE_TRIGGER_REQUIRED,
   RoutineEventFiltersSchema,
   routineEventFiltersIssue,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   expandSkillReferencesInPrompt,
   hasMixedOneShotSchedule,
   isOneShotRoutineCrons,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   IsolationError,
   isPrivateBot,
@@ -48,7 +47,8 @@ import {
   memberVisibleWhere,
   Prisma,
   routineActorVisibleWhere,
-} from "@rakazo/db";
+} from "@lares/db";
+import { ORPCError } from "@orpc/server";
 import { assertRoutineModel } from "../bots/model-pins.js";
 import { assertEmailTrigger } from "../email/bot-email-address.js";
 import { listRoutineRuns } from "../routines/routine-runs.js";

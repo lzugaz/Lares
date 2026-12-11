@@ -3,8 +3,8 @@ import { Agent as HttpsAgent } from "node:https";
 import type { Socket } from "node:net";
 import type { Duplex, Readable } from "node:stream";
 import type * as S3Sdk from "@aws-sdk/client-s3";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import { warnExpectedFailure } from "@rakazo/logging";
+import type { ObjectStorage } from "@lares/adapter-kit";
+import { warnExpectedFailure } from "@lares/logging";
 import type { ObjectStorageConnection } from "../../../storage/object-storage-common.js";
 import {
   ObjectStorageUnavailableError,

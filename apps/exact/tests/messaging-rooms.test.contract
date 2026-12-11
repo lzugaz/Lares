@@ -1,17 +1,17 @@
 size 390x844
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[],"externalConversations":[{"id":"x1","spaceId":"s1","botId":"b1","provider":"slack","displayName":"#launch","participantNames":["Grace","Linus"],"teamChatAmbientEnabled":null,"teamChatRules":null,"automatedSenderPolicies":{},"automatedSenders":[{"id":"ci","name":"CI Bot"}],"threadId":"t9","preview":"","unread":false,"updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
-answer fetch "https://rakazo.test/rpc/bots/list" with 200 {"json":[{"id":"b1","name":"Research","teamChatAmbientEnabled":false,"teamChatRules":"Be brief."}]}
-answer fetch "https://rakazo.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"}]}}
-answer fetch "https://rakazo.test/rpc/messaging/installations/list" with 200 {"json":{"available":false,"installations":[]}}
-answer fetch "https://rakazo.test/rpc/messaging/channels/list" with 200 {"json":[]}
-answer fetch "https://rakazo.test/rpc/messaging/connections/list" with 200 {"json":[]}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[],"externalConversations":[{"id":"x1","spaceId":"s1","botId":"b1","provider":"slack","displayName":"#launch","participantNames":["Grace","Linus"],"teamChatAmbientEnabled":null,"teamChatRules":null,"automatedSenderPolicies":{},"automatedSenders":[{"id":"ci","name":"CI Bot"}],"threadId":"t9","preview":"","unread":false,"updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
+answer fetch "https://lares.test/rpc/bots/list" with 200 {"json":[{"id":"b1","name":"Research","teamChatAmbientEnabled":false,"teamChatRules":"Be brief."}]}
+answer fetch "https://lares.test/rpc/messaging/status" with 200 {"json":{"enabled":true,"providers":["slack"],"openSignup":false,"identities":[],"linkableBots":[{"id":"b1","name":"Research","spaceId":"s1","spaceName":"Personal"}]}}
+answer fetch "https://lares.test/rpc/messaging/installations/list" with 200 {"json":{"available":false,"installations":[]}}
+answer fetch "https://lares.test/rpc/messaging/channels/list" with 200 {"json":[]}
+answer fetch "https://lares.test/rpc/messaging/connections/list" with 200 {"json":[]}
 
 test "Messaging lists a team-chat room and opens its settings"
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -31,9 +31,9 @@ test "Messaging lists a team-chat room and opens its settings"
   expect tree has "messaging-room-x1"
 
 test "A room's reply mode and sender handling save and close its settings"
-  answer fetch "https://rakazo.test/rpc/externalConversations/updatePolicy" with 200 {"json":{"teamChatAmbientEnabled":true,"teamChatRules":null,"automatedSenderPolicies":{"ci":{"name":"CI Bot","mode":"rollup","rollupHours":6}}}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/externalConversations/updatePolicy" with 200 {"json":{"teamChatAmbientEnabled":true,"teamChatRules":null,"automatedSenderPolicies":{"ci":{"name":"CI Bot","mode":"rollup","rollupHours":6}}}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -53,9 +53,9 @@ test "A room's reply mode and sender handling save and close its settings"
   expect tree has "messaging-room-x1"
 
 test "A refused room save keeps its settings open and says why"
-  answer fetch "https://rakazo.test/rpc/externalConversations/updatePolicy" with 403 {"json":{"code":"FORBIDDEN","message":"Only the person who linked this room can change it."}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/externalConversations/updatePolicy" with 403 {"json":{"code":"FORBIDDEN","message":"Only the person who linked this room can change it."}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -73,17 +73,17 @@ test "A refused room save keeps its settings open and says why"
   expect tree has "messaging-room-reset"
 
 test "A failed room list can be retried from Messaging"
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
-  answer fetch "https://rakazo.test/rpc/spaces/list" with 503 {"json":{"code":"SERVICE_UNAVAILABLE","message":"Try later."}}
+  answer fetch "https://lares.test/rpc/spaces/list" with 503 {"json":{"code":"SERVICE_UNAVAILABLE","message":"Try later."}}
   type "home" "/settings/messaging"
   clock data
   clock settle
   expect tree has "messaging-rooms-error"
-  answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[],"externalConversations":[{"id":"x1","spaceId":"s1","botId":"b1","provider":"slack","displayName":"#launch","participantNames":["Grace","Linus"],"teamChatAmbientEnabled":null,"teamChatRules":null,"automatedSenderPolicies":{},"automatedSenders":[{"id":"ci","name":"CI Bot"}],"threadId":"t9","preview":"","unread":false,"updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
+  answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[],"externalConversations":[{"id":"x1","spaceId":"s1","botId":"b1","provider":"slack","displayName":"#launch","participantNames":["Grace","Linus"],"teamChatAmbientEnabled":null,"teamChatRules":null,"automatedSenderPolicies":{},"automatedSenders":[{"id":"ci","name":"CI Bot"}],"threadId":"t9","preview":"","unread":false,"updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
   tap "messaging-rooms-retry"
   clock data
   clock settle
@@ -92,8 +92,8 @@ test "A failed room list can be retried from Messaging"
 
 test "In a window, a room's settings scroll to a whole Save and go back to the list" on web
   size 1280x800
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

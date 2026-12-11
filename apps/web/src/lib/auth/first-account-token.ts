@@ -1,4 +1,4 @@
-const setupTokenKey = "rakazo.firstAccountSetupToken";
+const setupTokenKey = "lares.firstAccountSetupToken";
 
 export function readFirstAccountSetupToken(): string | null {
   try {

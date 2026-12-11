@@ -63,19 +63,19 @@ describe("Kokoro voice", () => {
       provider.synthesize({ text: "x", voiceId: "af_heart", apiKey: "" }, ctx),
     ).rejects.toThrow(/not set up/);
     expect(kokoroSpeechUrl({})).toBeUndefined();
-    expect(kokoroSpeechUrl({ RAKAZO_LOCAL_SPEECH_URL: " http://kokoro:8880/v1 " })).toBe(
+    expect(kokoroSpeechUrl({ LARES_LOCAL_SPEECH_URL: " http://kokoro:8880/v1 " })).toBe(
       "http://kokoro:8880/v1",
     );
   });
 
   it("is the first, built-in, keyless entry of the catalog once a server is configured", () => {
-    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
+    vi.stubEnv("LARES_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
     const catalog = listVoiceCatalog();
     expect(catalog[0]).toMatchObject({ id: "kokoro", keyless: true, builtin: true });
     expect(catalog.filter((entry) => entry.builtin)).toHaveLength(1);
     expect(Object.keys(voiceProviders)[0]).toBe("kokoro");
     vi.unstubAllEnvs();
-    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "");
+    vi.stubEnv("LARES_LOCAL_SPEECH_URL", "");
     expect(listVoiceCatalog().some((entry) => entry.id === "kokoro")).toBe(false);
     expect(kokoroVoice.catalog.transcribe).toBe(false);
     vi.unstubAllEnvs();

@@ -1,5 +1,5 @@
-import type { RpcOutput } from "@rakazo/contracts";
-import { isLocalhostOrLoopbackIp } from "@rakazo/contracts";
+import type { RpcOutput } from "@lares/contracts";
+import { isLocalhostOrLoopbackIp } from "@lares/contracts";
 import * as z from "zod";
 import type { Sources, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
@@ -144,14 +144,14 @@ export const mcpSignInSources: Pick<
         !state ||
         ["state", "code", "error"].some((key) => params.getAll(key).length > 1)
       )
-        throw new Refusal("Start MCP sign-in again in Rakazo.");
+        throw new Refusal("Start MCP sign-in again in Lares.");
       const tokenHash = await signInHash(token);
       if (!sameSession(store, request)) return;
       const entries = pendingSignIns(store);
       const pending = entries.find(
         (entry) => entry.state === state && entry.base === base && entry.tokenHash === tokenHash,
       );
-      if (!pending) throw new Refusal("Start MCP sign-in again in Rakazo.");
+      if (!pending) throw new Refusal("Start MCP sign-in again in Lares.");
       saveSignIns(
         store,
         entries.filter((entry) => entry !== pending),

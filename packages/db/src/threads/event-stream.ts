@@ -1,6 +1,6 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import type { ProductEvent } from "@rakazo/contracts";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { RealtimeFanout } from "@lares/adapter-kit";
+import type { ProductEvent } from "@lares/contracts";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { PrismaClient } from "../database/client.js";
 import { JsonObject, readJsonColumn } from "../database/json-column.js";
 import { readRunTimingFields } from "../runs/run-timing.js";

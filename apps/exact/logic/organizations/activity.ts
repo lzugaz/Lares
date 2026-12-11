@@ -1,5 +1,5 @@
-import { activeOrganizationForSpace } from "@rakazo/core/organizations";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { activeOrganizationForSpace } from "@lares/core/organizations";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Sources, Storage, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rpc, serverBase, serverRequest } from "../api/client.ts";
 

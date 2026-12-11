@@ -14,10 +14,10 @@ import {
   DaytonaRateLimitError,
   DaytonaTimeoutError,
 } from "@daytona/sdk";
-import type { PageBrowserCommand } from "@rakazo/adapter-kit";
-import { SandboxRateLimitError, WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import { shellQuote } from "@rakazo/core/node/desktop-runtime";
-import { deferred } from "@rakazo/core/test-async";
+import type { PageBrowserCommand } from "@lares/adapter-kit";
+import { SandboxRateLimitError, WorkspaceTooLargeError } from "@lares/adapter-kit";
+import { shellQuote } from "@lares/core/node/desktop-runtime";
+import { deferred } from "@lares/core/test-async";
 import { parse } from "shell-quote";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { installPageBrowserCommand } from "../../../browser/page-browser-install.js";
@@ -78,29 +78,26 @@ describe("DaytonaSandboxProvider", () => {
     const registry = await mkdtemp(path.join(tmpdir(), "daytona-page-test-"));
     temporaryRoots.push(registry);
     fixture.executeCommand.mockImplementation(async (command, cwd, env, timeout) => {
-      if (!command.includes("/tmp/rakazo-page-input-")) return original(command, cwd, env, timeout);
+      if (!command.includes("/tmp/lares-page-input-")) return original(command, cwd, env, timeout);
       const helper = [
         "const fs = require('node:fs');",
         "const request = JSON.parse(fs.readFileSync(0, 'utf8'));",
         `if (fs.existsSync(${JSON.stringify(inputFile)}) || fs.existsSync(${JSON.stringify(inputFile.slice(0, inputFile.lastIndexOf("/")))})) process.exit(1);`,
-        "console.log(JSON.stringify({ok:true,completed:request.actions.length,display:process.env.DISPLAY,port:process.env.RAKAZO_CDP_PORT}));",
+        "console.log(JSON.stringify({ok:true,completed:request.actions.length,display:process.env.DISPLAY,port:process.env.LARES_CDP_PORT}));",
       ].join("\n");
       const script = parse(command).at(-1);
       let actual =
         typeof script === "string" && command.startsWith("bash -c ")
-          ? script.replace(
-              "/usr/local/bin/rakazo-page-browser act",
-              `node -e ${shellQuote(helper)}`,
-            )
+          ? script.replace("/usr/local/bin/lares-page-browser act", `node -e ${shellQuote(helper)}`)
           : command;
-      if (actual.includes("RAKAZO_BROWSER_ARGS_STDIN")) {
+      if (actual.includes("LARES_BROWSER_ARGS_STDIN")) {
         const slot = actual.match(/slot="\$dir\/([^"/]+)"/)?.[1];
         if (!slot) throw new Error("Expected a fenced desktop command");
         await writeFile(
           path.join(registry, slot),
           `${actual.includes("DISPLAY=:20") ? 0 : 1}\n\nview\n`,
         );
-        actual = actual.replaceAll("/tmp/rakazo/desktop-assignments", registry);
+        actual = actual.replaceAll("/tmp/lares/desktop-assignments", registry);
       }
       const result = await run("bash", ["-c", `flock() { :; }\n${actual}`]);
       return { exitCode: 0, result: result.stdout };
@@ -174,7 +171,7 @@ describe("DaytonaSandboxProvider", () => {
         if (failure === "cancel") controller.abort();
       });
       fixture.executeCommand.mockImplementation(async (command, cwd, env, timeout) => {
-        if (command.includes("/usr/local/bin/rakazo-page-browser snapshot")) {
+        if (command.includes("/usr/local/bin/lares-page-browser snapshot")) {
           dispatched++;
           if (failure === "timeout") throw new DaytonaProcessExecutionTimeoutError("timed out");
           throw new Error("fake-vault-password");
@@ -215,7 +212,7 @@ describe("DaytonaSandboxProvider", () => {
     const controller = new AbortController();
     let calls = 0;
     fixture.executeCommand.mockImplementation(async (command, cwd, env, timeout) => {
-      if (command.includes("/usr/local/bin/rakazo-page-browser snapshot")) {
+      if (command.includes("/usr/local/bin/lares-page-browser snapshot")) {
         calls++;
         dispatched.resolve();
         return finished.promise;
@@ -248,10 +245,10 @@ describe("DaytonaSandboxProvider", () => {
 
   it("forwards an optional snapshot name to create()", async () => {
     const fixture = daytonaFixture();
-    const provider = new DaytonaSandboxProvider({ snapshot: "rakazo-computer" }, fixture.client);
+    const provider = new DaytonaSandboxProvider({ snapshot: "lares-computer" }, fixture.client);
     await provider.provision({ botId: "bot-a", homePath: "/unused" }, context);
     expect(fixture.create).toHaveBeenCalledWith(
-      expect.objectContaining({ snapshot: "rakazo-computer" }),
+      expect.objectContaining({ snapshot: "lares-computer" }),
       { timeout: 120 },
     );
   });
@@ -304,10 +301,10 @@ describe("DaytonaSandboxProvider", () => {
       "packages/core/notes.txt",
     ]);
     const visited = listing.mock.calls.map(([directory]) => directory);
-    expect(visited).not.toContain("/home/daytona/rakazo-home/project/node_modules");
-    expect(visited).not.toContain("/home/daytona/rakazo-home/.cache");
-    expect(visited).not.toContain("/home/daytona/rakazo-home/.yarn/cache");
-    expect(visited).not.toContain("/home/daytona/rakazo-home/.browser-profiles/chromium/Cache");
+    expect(visited).not.toContain("/home/daytona/lares-home/project/node_modules");
+    expect(visited).not.toContain("/home/daytona/lares-home/.cache");
+    expect(visited).not.toContain("/home/daytona/lares-home/.yarn/cache");
+    expect(visited).not.toContain("/home/daytona/lares-home/.browser-profiles/chromium/Cache");
   });
 
   it("refuses an over-limit home before downloading any of its files", async () => {
@@ -401,8 +398,8 @@ describe("DaytonaSandboxProvider", () => {
     expect(computer).not.toHaveProperty("started");
     expect(fixture.create).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: expect.stringMatching(/^rakazo-/),
-        labels: { botId: "bot-a", rakazo: "computer" },
+        name: expect.stringMatching(/^lares-/),
+        labels: { botId: "bot-a", lares: "computer" },
         envVars: { VNC_RESOLUTION: "1280x800" },
       }),
       { timeout: 120 },
@@ -423,7 +420,7 @@ describe("DaytonaSandboxProvider", () => {
     // Secrets go in the env field, never in command text.
     expect(fixture.executeCommand).toHaveBeenCalledWith(
       "'env' '-u' 'FAILED' '--' 'echo' 'hello'",
-      "/home/daytona/rakazo-home",
+      "/home/daytona/lares-home",
       { FAKE_TOKEN: "fake-secret" },
       300,
     );
@@ -882,7 +879,7 @@ describe("DaytonaSandboxProvider", () => {
       timeout,
     );
     const name = fixture.create.mock.calls[0]?.[0].name;
-    expect(name).toMatch(/^rakazo-/);
+    expect(name).toMatch(/^lares-/);
     expect(fixture.get).toHaveBeenCalledWith(name);
     expect(fixture.deleteSandbox).toHaveBeenCalledOnce();
     expect(fixture.remote.missing).toBe(true);
@@ -972,11 +969,8 @@ describe("DaytonaSandboxProvider", () => {
     expect(fixture.remote.missing).toBe(true);
     await expect(provider.deleteMachine(byId, signal)).resolves.toBeUndefined();
 
-    Object.assign(fixture.remote, { missing: false, name: "rakazo-created-under" });
-    await provider.deleteMachine(
-      { provider: "daytona", machineId: "rakazo-created-under" },
-      signal,
-    );
+    Object.assign(fixture.remote, { missing: false, name: "lares-created-under" });
+    await provider.deleteMachine({ provider: "daytona", machineId: "lares-created-under" }, signal);
 
     expect(fixture.remote.missing).toBe(true);
   });
@@ -1111,7 +1105,7 @@ describe("DaytonaSandboxProvider", () => {
     const provider = new DaytonaSandboxProvider({}, fixture.client);
     const computer = await provider.provision({ botId: "bot-a", homePath: "/unused" }, context);
     await provider.prepare(computer, context);
-    // Stopped outside Rakazo, for example from the Daytona dashboard.
+    // Stopped outside Lares, for example from the Daytona dashboard.
     fixture.remote.state = "stopped";
     fixture.remote.desiredState = "stopped";
 

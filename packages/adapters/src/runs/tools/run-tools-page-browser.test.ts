@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@rakazo/adapter-kit";
-import { authenticatorKey, encodeLoginSecret } from "@rakazo/contracts";
-import { createStreamingRedactor } from "@rakazo/core";
-import { installAuditEventStore, runLoginKind } from "@rakazo/db";
-import * as Logging from "@rakazo/logging";
+import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@lares/adapter-kit";
+import { authenticatorKey, encodeLoginSecret } from "@lares/contracts";
+import { createStreamingRedactor } from "@lares/core";
+import { installAuditEventStore, runLoginKind } from "@lares/db";
+import * as Logging from "@lares/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FakeBrowserProvider } from "../../browser/fake-browser.js";
 import { ComputerBrowserProvider } from "../../computers/screens/computer-browser.js";

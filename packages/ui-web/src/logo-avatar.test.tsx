@@ -1,5 +1,5 @@
-import { BOT_COLOR_LIST } from "@rakazo/contracts";
-import { contrastRatio, logoAvatarPaint, seededLogoAvatarColor } from "@rakazo/core";
+import { BOT_COLOR_LIST } from "@lares/contracts";
+import { contrastRatio, logoAvatarPaint, seededLogoAvatarColor } from "@lares/core";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BotAvatar } from "./bot-avatar.js";
@@ -52,7 +52,7 @@ describe("logo-derived avatar prototype", () => {
 
   it("leaves a manually selected shape intact", () => {
     const html = renderToString(<BotAvatar color="#8B5CF6::lares_column" avatarSet="rakazo" />);
-    expect(html).toContain("rakazo-lares-avatar");
+    expect(html).toContain("lares-lares-avatar");
     expect(html).not.toContain("bot-avatar-body.png");
   });
 

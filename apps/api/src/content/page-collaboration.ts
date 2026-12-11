@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import type { ArtifactStore } from "@rakazo/adapter-kit";
-import type { Actor, PageComment, PageImageSource, PageReview, PageState } from "@rakazo/contracts";
-import { PageRevisionStatus } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { ArtifactStore } from "@lares/adapter-kit";
+import type { Actor, PageComment, PageImageSource, PageReview, PageState } from "@lares/contracts";
+import { PageRevisionStatus } from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   cancelPageGrantRequests,
   canPageRequestRevision,
@@ -20,7 +20,7 @@ import {
   signalPage,
   signalPageUsers,
   verifiedPageAccount,
-} from "@rakazo/db";
+} from "@lares/db";
 import { readPageImage } from "./pages.js";
 
 const LIST_SIZE = 40;

@@ -1,8 +1,7 @@
-import { ORPCError } from "@orpc/server";
-import { lockMcpOAuthMaterial } from "@rakazo/adapters";
-import type { AccountItem, Actor, AvailabilityKind, SpaceAvailability } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import { lockMcpOAuthMaterial } from "@lares/adapters";
+import type { AccountItem, Actor, AvailabilityKind, SpaceAvailability } from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { Prisma, PrismaClient } from "@lares/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -12,7 +11,8 @@ import {
   runAsSystem,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@lares/db";
+import { ORPCError } from "@orpc/server";
 
 /** What a user adds themselves follows them into every space; see VISION.md. */
 export function userAddedAvailability(actor: Pick<Actor, "spaceId">): SpaceAvailability {

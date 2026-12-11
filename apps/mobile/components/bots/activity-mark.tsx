@@ -1,7 +1,7 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { avatarPhotoDot } from "@rakazo/core";
-import { MAX_FONT_SCALE, typeScale } from "@rakazo/ui-tokens";
+import { useTimeout } from "@lares/chat-ui/hooks";
+import type { BotAvatarSet } from "@lares/contracts";
+import { avatarPhotoDot } from "@lares/core";
+import { MAX_FONT_SCALE, typeScale } from "@lares/ui-tokens";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";

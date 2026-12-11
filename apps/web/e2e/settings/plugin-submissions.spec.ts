@@ -1,5 +1,5 @@
+import type { PluginSubmission } from "@lares/contracts";
 import { expect, test } from "@playwright/test";
-import type { PluginSubmission } from "@rakazo/contracts";
 import { captureScreenshot, completeOnboarding, makeAdmin, signup } from "../helpers/helpers";
 
 test.afterEach(async ({ page }) => {
@@ -32,7 +32,7 @@ test("an admin reviews plugin submissions from the emailed admin link", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `plugin-admin-${stamp}@rakazo.test`, "password12", `Plugin Admin ${stamp}`);
+  await signup(page, `plugin-admin-${stamp}@lares.test`, "password12", `Plugin Admin ${stamp}`);
   await completeOnboarding(page);
 
   let submissions = [

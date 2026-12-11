@@ -5,37 +5,37 @@ import type {
   AgentImportWarning,
   BotAvatarSet,
   CreateRoutineInput,
+  LaresBotImport,
   McpServerConfigInput,
-  RakazoBotImport,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   AGENT_IMPORT_MAX_FILE_LENGTH,
   isValidTimeZone,
+  LARES_BOT_EXPORT_PATH,
   McpServerConfigInput as McpServerConfigSchema,
-  RAKAZO_BOT_EXPORT_PATH,
-} from "@rakazo/contracts";
-import type { GrokBot, RoutineTriggersAvailable } from "@rakazo/core";
+} from "@lares/contracts";
+import type { GrokBot, RoutineTriggersAvailable } from "@lares/core";
 import {
   AGENT_IMPORT_PROVIDER_KEYS,
   grokRoutineTrigger,
   grokSkillNames,
   isRecord,
+  laresRoutineName,
+  laresRoutineSchedulable,
   looksLikeCredential,
   mcpServerImportable,
   nextCronDateAcrossStrict,
   normalizeImportProvider,
   parseDotEnv,
-  rakazoRoutineName,
-  rakazoRoutineSchedulable,
   readAgentImportConfig,
   readGrokBotExportJson,
-  readRakazoBotImportJson,
-} from "@rakazo/core";
+  readLaresBotImportJson,
+} from "@lares/core";
 import { isCatalogProviderBaseUrl, listPiCatalog } from "../runtime/pi/models/pi-models.js";
 
 /**
  * Translates OpenClaw and Hermes settings (model, MCP servers, scheduled jobs, API keys)
- * into Rakazo's inputs. Mirrors what `hermes import-agent openclaw` and `openclaw migrate
+ * into Lares's inputs. Mirrors what `hermes import-agent openclaw` and `openclaw migrate
  * hermes` carry over, plus scheduled jobs, which those tools only archive.
  */
 
@@ -201,22 +201,22 @@ export function readBotExportImportSettings(
   file: AgentImportFile,
   triggers: RoutineTriggersAvailable,
 ): (AgentImportSettings & { keyValues: Map<string, string> }) | null {
-  if (file.path === RAKAZO_BOT_EXPORT_PATH) {
-    const exported = readRakazoBotImportJson(file.content);
-    return exported ? readRakazoBotImportSettings(exported) : null;
+  if (file.path === LARES_BOT_EXPORT_PATH) {
+    const exported = readLaresBotImportJson(file.content);
+    return exported ? readLaresBotImportSettings(exported) : null;
   }
   const [bot] = readGrokBotExportJson(file.content);
   return bot ? readGrokBotImportSettings(bot, triggers) : null;
 }
 
-/** A Rakazo bot's routines on schedules a save accepts; the others go to its chat. */
-function readRakazoBotImportSettings(
-  exported: RakazoBotImport,
+/** A Lares bot's routines on schedules a save accepts; the others go to its chat. */
+function readLaresBotImportSettings(
+  exported: LaresBotImport,
 ): AgentImportSettings & { keyValues: Map<string, string> } {
   const routines = exported.routines.flatMap((source, index): ImportedRoutine[] => {
-    if (!source.prompt.trim() || !rakazoRoutineSchedulable(source)) return [];
+    if (!source.prompt.trim() || !laresRoutineSchedulable(source)) return [];
     const timezone = isValidTimeZone(source.timezone) ? source.timezone : null;
-    const name = rakazoRoutineName(source, index);
+    const name = laresRoutineName(source, index);
     return [
       {
         id: `routine:${index}`,
@@ -496,10 +496,10 @@ function mcpServer(
     : isRecord(entry.tools)
       ? entry.tools
       : {};
-  // Rakazo only lists allowed tools; dropping an exclusion would grant more than the source.
+  // Lares only lists allowed tools; dropping an exclusion would grant more than the source.
   if (Array.isArray(filter.exclude) && filter.exclude.length > 0) return null;
   const warnings: AgentImportWarning[] = [];
-  // An approved server gets all its tools in Rakazo, so a source tool limit would widen.
+  // An approved server gets all its tools in Lares, so a source tool limit would widen.
   if (Array.isArray(filter.include) && filter.include.length > 0) warnings.push("dropped_settings");
   // MCP credentials are never imported: headers and env stay blank; only their names show.
   const names = (record: unknown) => (isRecord(record) ? Object.keys(record) : []);
@@ -525,7 +525,7 @@ function mcpServer(
     const env: Record<string, string> = {};
     const args = Array.isArray(entry.args) ? entry.args.map(String) : [];
     if (!stdioAllowed(text(entry.command))) warnings.unshift("unsupported_command");
-    // Rakazo runs servers on its computers: a working folder is dropped, local paths are absent.
+    // Lares runs servers on its computers: a working folder is dropped, local paths are absent.
     if (
       (entry.cwd !== undefined && entry.cwd !== "") ||
       [text(entry.command), ...args].some(isLocalPath)

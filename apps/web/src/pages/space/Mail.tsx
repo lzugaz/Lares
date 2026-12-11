@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   MailFolderView,
   MailLabelDto,
   MailMailboxDto,
   MailThreadSummaryDto,
-} from "@rakazo/contracts";
-import { MAIL_FOLDERS } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
+} from "@lares/contracts";
+import { MAIL_FOLDERS } from "@lares/contracts";
+import { followStream } from "@lares/core";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,7 +27,8 @@ import {
   OptionSelect,
   SectionHeading,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,
@@ -61,8 +61,8 @@ import type { MailLayoutMode } from "./mail/MailThreadList";
 import { MailThreadList } from "./mail/MailThreadList";
 import { ComposeMailDialog, ThreadViewer } from "./mail/MailViewers";
 
-const MAIL_LAYOUT_STORAGE_KEY = "rakazo:mail:layout";
-const MAIL_SIDEBAR_STORAGE_KEY = "rakazo:mail:sidebar-collapsed";
+const MAIL_LAYOUT_STORAGE_KEY = "lares:mail:layout";
+const MAIL_SIDEBAR_STORAGE_KEY = "lares:mail:sidebar-collapsed";
 
 function readStoredLayout(): MailLayoutMode {
   try {

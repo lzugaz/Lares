@@ -1,13 +1,13 @@
 import path from "node:path";
-import type { ComputerFile } from "@rakazo/adapter-kit";
+import type { ComputerFile } from "@lares/adapter-kit";
 import {
   isSandboxProviderOutage,
   SandboxFileTooLargeError,
   SandboxProviderAccountError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, ProductItemSchema, ProductsInputSchema } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
+import { ATTACHMENT_MAX_BYTES, ProductItemSchema, ProductsInputSchema } from "@lares/contracts";
 import {
   cloudAgentHttpsUrl,
   containsSecret,
@@ -19,10 +19,10 @@ import {
   redactSecrets,
   selectableMessageText,
   stripDirectionalControls,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Artifact, Prisma } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/core";
+import { messageReplyPreview } from "@lares/core/message-quote";
+import type { Artifact, Prisma } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { z } from "zod";
 import {
   resolveDuplicateEffectGate,

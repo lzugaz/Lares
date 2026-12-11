@@ -1,4 +1,4 @@
-import type { ModelCatalogEntry } from "@rakazo/contracts";
+import type { ModelCatalogEntry } from "@lares/contracts";
 import {
   openRouterDecisionModel,
   openRouterMicrosoftDecisionModel,

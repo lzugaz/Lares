@@ -5,29 +5,29 @@
 // Wide enough for a window's side-by-side panes. A phone keeps its own size.
 size 1100x760
 fail fetch "http://127.0.0.1"
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
-answer fetch "https://rakazo.test/api/auth/sign-out" with 200 {}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@rakazo.test", "spaceId": "s1", "phoneCallsEnabled": true}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
-answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "Is the report done?"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "The report is ready."}]}]}}
-answer fetch "https://rakazo.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
-answer fetch "https://rakazo.test/rpc/connections/catalog" with 200 {"json": [{"connectorId": "c1", "slug": "notes", "name": "Notes", "logo": null, "connected": false, "noAuth": false}, {"connectorId": "c1", "slug": "calendar", "name": "Calendar", "logo": null, "connected": false, "noAuth": false}, {"connectorId": "c1", "slug": "mail", "name": "Mail", "logo": null, "connected": true, "noAuth": false}]}
-answer fetch "https://rakazo.test/rpc/connections/list" with 200 {"json": [{"id": "n1", "connectorId": "c1", "provider": "mail", "displayName": "Mail", "status": "connected", "capabilities": [], "createdAt": "2026-01-01T08:00:00.000Z"}]}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
+answer fetch "https://lares.test/api/auth/sign-out" with 200 {}
+answer fetch "https://lares.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@lares.test", "spaceId": "s1", "phoneCallsEnabled": true}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
+answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "Is the report done?"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "The report is ready."}]}]}}
+answer fetch "https://lares.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
+answer fetch "https://lares.test/rpc/connections/catalog" with 200 {"json": [{"connectorId": "c1", "slug": "notes", "name": "Notes", "logo": null, "connected": false, "noAuth": false}, {"connectorId": "c1", "slug": "calendar", "name": "Calendar", "logo": null, "connected": false, "noAuth": false}, {"connectorId": "c1", "slug": "mail", "name": "Mail", "logo": null, "connected": true, "noAuth": false}]}
+answer fetch "https://lares.test/rpc/connections/list" with 200 {"json": [{"id": "n1", "connectorId": "c1", "provider": "mail", "displayName": "Mail", "status": "connected", "capabilities": [], "createdAt": "2026-01-01T08:00:00.000Z"}]}
 
-answer fetch "https://rakazo.test/rpc/spaces/members/list" with 200 {"json": {"spaceName": "Personal", "canManage": true, "members": [{"userId": "u1", "name": "Ada", "email": "ada@rakazo.test", "image": null, "role": "owner"}, {"userId": "u2", "name": "Grace", "email": "grace@rakazo.test", "image": null, "role": "member"}]}}
-answer fetch "https://rakazo.test/rpc/spaceSettings/overrides" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/bots/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/groups/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/health" with 200 {"json": {"ok": true, "version": "1.2.3"}}
-answer fetch "https://rakazo.test/rpc/bots/get" with 200 {"json": {"id": "b1", "name": "Research", "instructions": "Cite sources."}}
+answer fetch "https://lares.test/rpc/spaces/members/list" with 200 {"json": {"spaceName": "Personal", "canManage": true, "members": [{"userId": "u1", "name": "Ada", "email": "ada@lares.test", "image": null, "role": "owner"}, {"userId": "u2", "name": "Grace", "email": "grace@lares.test", "image": null, "role": "member"}]}}
+answer fetch "https://lares.test/rpc/spaceSettings/overrides" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/bots/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/groups/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/health" with 200 {"json": {"ok": true, "version": "1.2.3"}}
+answer fetch "https://lares.test/rpc/bots/get" with 200 {"json": {"id": "b1", "name": "Research", "instructions": "Cite sources."}}
 
 test "A voice call checks consent before offering the microphone"
   size 390x844
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[{"key":"fixture-voice","name":"Studio Speech","use":"voice","detail":"Speech","allowed":false}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[{"key":"fixture-voice","name":"Studio Speech","use":"voice","detail":"Speech","allowed":false}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -42,11 +42,11 @@ test "A voice call checks consent before offering the microphone"
 
 test "An on-screen approval holds the call microphone closed"
   size 390x844
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": {"id": "r1", "userId": "u1", "botId": "b1", "threadId": "t1", "taskId": "k1", "status": "waiting_input", "trigger": "user", "routineId": null, "modelProvider": null, "modelId": null, "error": null, "startedAt": null, "completedAt": null, "createdAt": "2026-01-01T09:00:00.000Z"}, "activeRuns": [{"id": "r1", "userId": "u1", "botId": "b1", "threadId": "t1", "taskId": "k1", "status": "waiting_input", "trigger": "user", "routineId": null, "modelProvider": null, "modelId": null, "error": null, "startedAt": null, "completedAt": null, "createdAt": "2026-01-01T09:00:00.000Z"}], "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "runId": "r1", "botId": "b1", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "ask", "text": "Rename and archive these notes?", "detail": "Notes Personal\ntools.notes.renameNote\ntools.notes.archiveNote", "status": "pending", "approvalEffectId": "effect-1", "actions": [{"id": "allow", "label": "Allow once"}, {"id": "always", "label": "Always allow these tools"}, {"id": "deny", "label": "Deny"}]}]}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": {"id": "r1", "userId": "u1", "botId": "b1", "threadId": "t1", "taskId": "k1", "status": "waiting_input", "trigger": "user", "routineId": null, "modelProvider": null, "modelId": null, "error": null, "startedAt": null, "completedAt": null, "createdAt": "2026-01-01T09:00:00.000Z"}, "activeRuns": [{"id": "r1", "userId": "u1", "botId": "b1", "threadId": "t1", "taskId": "k1", "status": "waiting_input", "trigger": "user", "routineId": null, "modelProvider": null, "modelId": null, "error": null, "startedAt": null, "completedAt": null, "createdAt": "2026-01-01T09:00:00.000Z"}], "messages": [{"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "runId": "r1", "botId": "b1", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "ask", "text": "Rename and archive these notes?", "detail": "Notes Personal\ntools.notes.renameNote\ntools.notes.archiveNote", "status": "pending", "approvalEffectId": "effect-1", "actions": [{"id": "allow", "label": "Allow once"}, {"id": "always", "label": "Always allow these tools"}, {"id": "deny", "label": "Deny"}]}]}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -58,26 +58,26 @@ test "An on-screen approval holds the call microphone closed"
   expect tree has "end-voice-call"
 
 test "A stale Call button respects a server that turned calling off"
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
   tap "chat-b1"
   clock data
-  answer fetch "https://rakazo.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@rakazo.test", "spaceId": "s1", "phoneCallsEnabled": false}}
+  answer fetch "https://lares.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@lares.test", "spaceId": "s1", "phoneCallsEnabled": false}}
   tap "start-voice-call"
   clock data
   expect text "voice-call-error" == "Calls are no longer available."
   expect tree missing "end-voice-call"
 
 test "The opening call cue finishes before the greeting"
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -93,14 +93,14 @@ test "The opening call cue finishes before the greeting"
   expect sent renderReadAloud.2 == "Hello Ada, Research here."
 
 test "Turning off the device greeting skips speech on the next outgoing call"
-  answer fetch "https://rakazo.test/rpc/voice/catalog" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/voice/credentials" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/catalog" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/voice/credentials" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -120,13 +120,13 @@ test "Turning off the device greeting skips speech on the next outgoing call"
   expect sent renderReadAloud times == 0
 
 test "An opaque account name is omitted from the call greeting"
-  answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"__fixture_identifier__","email":"ada@rakazo.test","spaceId":"s1","phoneCallsEnabled":true}}
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"__fixture_identifier__","email":"ada@lares.test","spaceId":"s1","phoneCallsEnabled":true}}
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -140,14 +140,14 @@ test "An opaque account name is omitted from the call greeting"
   expect sent renderReadAloud.2 == "Hello, Research here."
 
 test "Turning off call sounds leaves the outgoing greeting enabled"
-  answer fetch "https://rakazo.test/rpc/voice/catalog" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/voice/credentials" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/catalog" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/voice/credentials" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -167,15 +167,15 @@ test "Turning off call sounds leaves the outgoing greeting enabled"
 
 test "A recorded turn plays the closing cue after the microphone stops"
   prefer permission.microphone granted
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  answer fetch "https://rakazo.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
-  answer fetch "https://rakazo.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  answer fetch "https://lares.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
+  answer fetch "https://lares.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -199,16 +199,16 @@ test "A recorded turn plays the closing cue after the microphone stops"
 
 test "The waiting sound follows the turn cue and stops when its run is cancelled"
   prefer permission.microphone granted
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
     event {"json":{"id":"cancelled","spaceId":"s1","threadId":"t1","botId":"b1","seq":3,"type":"run.cancelled","runId":"run-fixture","createdAt":"2026-01-01T09:01:00.000Z","payload":{}}} after 9000
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  answer fetch "https://rakazo.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
-  answer fetch "https://rakazo.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  answer fetch "https://lares.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
+  answer fetch "https://lares.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -244,16 +244,16 @@ test "The waiting sound follows the turn cue and stops when its run is cancelled
 
 test "A routed view of the current call keeps just one waiting sound"
   prefer permission.microphone granted
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
     event {"json":{"id":"ready","spaceId":"s1","threadId":"t1","botId":"b1","seq":2,"type":"thread.meta","createdAt":"2026-01-01T09:00:00.000Z","payload":{}}}
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  answer fetch "https://rakazo.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
-  answer fetch "https://rakazo.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  answer fetch "https://lares.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
+  answer fetch "https://lares.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -278,7 +278,7 @@ test "A routed view of the current call keeps just one waiting sound"
   clock +10
   clock data
   expect sent nextCallWaitingClip times == 1
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":3,"olderCursor":null,"run":{"id":"run-fixture","botId":"b1","threadId":"t1","taskId":"task-fixture","status":"running","trigger":"user","routineId":null,"modelProvider":null,"modelId":null,"error":null,"startedAt":null,"completedAt":null,"createdAt":"2026-01-01T09:00:00.000Z"},"messages":[]}}
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":3,"olderCursor":null,"run":{"id":"run-fixture","botId":"b1","threadId":"t1","taskId":"task-fixture","status":"running","trigger":"user","routineId":null,"modelProvider":null,"modelId":null,"error":null,"startedAt":null,"completedAt":null,"createdAt":"2026-01-01T09:00:00.000Z"},"messages":[]}}
   type "home" "/chat/bot/b1"
   clock data
   clock settle
@@ -292,17 +292,17 @@ test "A routed view of the current call keeps just one waiting sound"
 
 test "Waiting resumes on reconnect only while the run is still active"
   prefer permission.microphone granted
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
     event {"json":{"id":"ready","spaceId":"s1","threadId":"t1","botId":"b1","seq":2,"type":"thread.meta","createdAt":"2026-01-01T09:00:00.000Z","payload":{}}}
     end after 6200
-  answer fetch "https://rakazo.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
-  answer fetch "https://rakazo.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
-  answer fetch "https://rakazo.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
-  answer fetch "https://rakazo.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
-  answer fetch "https://rakazo.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
-  answer fetch "https://rakazo.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/voice/status" with 200 {"json":{"configured":true,"ready":true,"transcribe":true,"provider":"voice-fixture","voiceId":"warm"}}
+  answer fetch "https://lares.test/rpc/aiConsent/status" with 200 {"json":{"scope":"space","version":"fixture-version","recipients":[]}}
+  answer fetch "https://lares.test/rpc/voice/prepare" with 200 {"json":{"ready":true,"utterances":[]}}
+  answer fetch "https://lares.test/api/voice/speak" with 503 {"error":"Fixture greeting reached speech."}
+  answer fetch "https://lares.test/api/voice/transcribe" with 200 {"text":"What is the next item?"}
+  answer fetch "https://lares.test/rpc/threads/send" with 200 {"json":{"seq":3,"runId":"run-fixture","taskId":"task-fixture"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -327,8 +327,8 @@ test "Waiting resumes on reconnect only while the run is still active"
   clock +10
   clock data
   expect sent nextCallWaitingClip times == 1
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":3,"olderCursor":null,"run":{"id":"run-fixture","botId":"b1","threadId":"t1","taskId":"task-fixture","status":"running","trigger":"user","routineId":null,"modelProvider":null,"modelId":null,"error":null,"startedAt":null,"completedAt":null,"createdAt":"2026-01-01T09:00:00.000Z"},"messages":[]}}
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":3,"olderCursor":null,"run":{"id":"run-fixture","botId":"b1","threadId":"t1","taskId":"task-fixture","status":"running","trigger":"user","routineId":null,"modelProvider":null,"modelId":null,"error":null,"startedAt":null,"completedAt":null,"createdAt":"2026-01-01T09:00:00.000Z"},"messages":[]}}
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
     event {"json":{"id":"ready-3","spaceId":"s1","threadId":"t1","botId":"b1","seq":3,"type":"thread.meta","createdAt":"2026-01-01T09:00:00.000Z","payload":{}}}
     end after 3200
   clock +2500
@@ -338,8 +338,8 @@ test "Waiting resumes on reconnect only while the run is still active"
   clock +10
   clock data
   expect sent nextCallWaitingClip times == 2
-  answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":4,"olderCursor":null,"run":null,"messages":[]}}
-  answer stream "https://rakazo.test/rpc/threads/subscribe" method POST with 200
+  answer fetch "https://lares.test/rpc/threads/get" with 200 {"json":{"threadId":"t1","botId":"b1","cursor":4,"olderCursor":null,"run":null,"messages":[]}}
+  answer stream "https://lares.test/rpc/threads/subscribe" method POST with 200
     event {"json":{"id":"ready-4","spaceId":"s1","threadId":"t1","botId":"b1","seq":4,"type":"thread.meta","createdAt":"2026-01-01T09:00:00.000Z","payload":{}}}
   clock +3400
   clock data

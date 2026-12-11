@@ -5,15 +5,15 @@ import { join } from "node:path";
 import type { AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { Api, Model, Models } from "@earendil-works/pi-ai";
 import { validateToolArguments } from "@earendil-works/pi-ai";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type {
   AdapterContext,
   AgentRunRequest,
   AgentRuntime,
   AgentRuntimeEvent,
-} from "@rakazo/adapter-kit";
-import { abortableDelay, pollUntil } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { abortableDelay, pollUntil } from "@lares/core";
+import { bestEffort, getLogger } from "@lares/logging";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { isTerminatingReplyResult, terminatingReplyText } from "../../approvals/approval-effect.js";
 import { cliEnv, privateFolder } from "../../cli-models/cli-process.js";
 import type { PersonalCliAccessCheck } from "../../cli-models/personal-access.js";
@@ -50,7 +50,7 @@ import { contentHash, turnText } from "./acp-turn.js";
 import { unknownToolText } from "./acp-turn.prompt.js";
 
 /** The MCP server name the CLI sees Lares's tools under. */
-export const ACP_TOOL_SERVER = "rakazo";
+export const ACP_TOOL_SERVER = "lares";
 
 /**
  * A CLI-run bot has one model, the CLI's, so there is no separate computer mode to switch into:
@@ -70,7 +70,7 @@ const MAX_REMEMBERED_REPLIES = 200;
 /** How long a turn that ends early waits for the CLI to settle its cancelled prompt. */
 const CANCEL_GRACE_MS = 3_000;
 
-const agentFolder = privateFolder("rakazo-agent-cli", false);
+const agentFolder = privateFolder("lares-agent-cli", false);
 
 let toolHostModels: Models | undefined;
 
@@ -198,7 +198,7 @@ async function runAcpTurn(
     createHash("sha256").update(`${descriptor.id}\0${request.botId}`).digest("hex").slice(0, 24),
   );
   await mkdir(cwd, { recursive: true, mode: 0o700 });
-  const files = await mkdtemp(join(tmpdir(), "rakazo-agent-cli-turn-"));
+  const files = await mkdtemp(join(tmpdir(), "lares-agent-cli-turn-"));
 
   const toolBudget = toolCallBudgetFor(request.runId, 0);
   let connection: AcpConnection | undefined;

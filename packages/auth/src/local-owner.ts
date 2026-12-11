@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { isMessagingEmail } from "@rakazo/core";
-import { isLocalOwnerKey, LOCAL_OWNER_KEY_HEADER } from "@rakazo/core/node/local-owner";
-import type { PrismaClient } from "@rakazo/db";
-import { bootstrapUserSpace, isUniqueViolation, runAsSystem } from "@rakazo/db";
+import { isMessagingEmail } from "@lares/core";
+import { isLocalOwnerKey, LOCAL_OWNER_KEY_HEADER } from "@lares/core/node/local-owner";
+import type { PrismaClient } from "@lares/db";
+import { bootstrapUserSpace, isUniqueViolation, runAsSystem } from "@lares/db";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";

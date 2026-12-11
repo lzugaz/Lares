@@ -1,5 +1,5 @@
-import type { LaresAvatarStyle } from "@rakazo/contracts";
-import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
+import type { LaresAvatarStyle } from "@lares/contracts";
+import { LARES_AVATAR_STYLES } from "@lares/contracts";
 import { avatarIdentitySeed } from "./avatar-shape.js";
 import { botEyeTone } from "./bot-avatar-colors.js";
 

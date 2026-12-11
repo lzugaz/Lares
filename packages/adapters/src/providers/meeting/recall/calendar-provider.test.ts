@@ -1,4 +1,4 @@
-import type { MeetingCalendarEvent } from "@rakazo/adapter-kit";
+import type { MeetingCalendarEvent } from "@lares/adapter-kit";
 import { describe, expect, it } from "vitest";
 import { RecallCalendarEmulator } from "./calendar-emulator.js";
 
@@ -6,7 +6,7 @@ const now = new Date("2026-11-18T10:00:00Z");
 const signal = new AbortController().signal;
 
 async function connect(emulator: RecallCalendarEmulator, connectionId: string) {
-  const redirectUri = "https://rakazo.example.test/api/meetings/calendar/oauth/callback";
+  const redirectUri = "https://lares.example.test/api/meetings/calendar/oauth/callback";
   const { provider } = emulator;
   const authorizationUrl = new URL(
     provider.authorizationUrl({

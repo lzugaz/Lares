@@ -27,7 +27,7 @@ import {
   splitErrorToolResultImages,
   transformMessages,
 } from "@earendil-works/pi-ai/api/transform-messages";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import { sanitizeSensitiveText } from "../../../runtime/pi/pi-runtime-errors.js";
 import { modelStreamIdleTimeoutMs } from "../../../runtime/pi/pi-runtime-limits.js";
 import type { ClaudeCodeProcess } from "./cli.js";
@@ -51,7 +51,7 @@ import {
 } from "./sessions.js";
 
 /** The CLI lists each MCP tool as `mcp__<server>__<tool>`. */
-const TOOL_SERVER = "rakazo";
+const TOOL_SERVER = "lares";
 const TOOL_PREFIX = `mcp__${TOOL_SERVER}__`;
 
 /**
@@ -403,7 +403,7 @@ export function streamClaudeCode(
         (index) => frames[index]?.type === "assistant",
       );
       taken = resumable;
-      files = await mkdtemp(join(tmpdir(), "rakazo-claude-code-request-"));
+      files = await mkdtemp(join(tmpdir(), "lares-claude-code-request-"));
       const cwd = workingFolder();
       await checkClaudeCode(cwd, options.signal);
       const systemFile = join(files, "system.md");

@@ -37,7 +37,7 @@ members App
       pickAuditDestination(auditFile)
   action pickAuditDestination(file: string)
     auditPicking = true
-    saveFile("organization-activity-save", file, "rakazo-activity-log.jsonl")
+    saveFile("organization-activity-save", file, "lares-activity-log.jsonl")
   task discardClosedAuditExport when not ownsAuditExport key=`${top(nav).id}:${sessionEpoch}:${inbox.spaceId}`
     change(discardUnclaimedAuditExport)
   action discardUnclaimedAuditExport

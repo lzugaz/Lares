@@ -43,7 +43,7 @@ jobs:
           xcrun swift --version
       - uses: ./.github/actions/setup-workspace
         with:
-          filter: "@rakazo/exact..."
+          filter: "@lares/exact..."
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.2
@@ -65,10 +65,10 @@ jobs:
         working-directory: apps/exact
         env:
           EXACT: ${{ runner.temp }}/exact
-          EXACT_NOTARY_PROFILE: rakazo-exact-release
+          EXACT_NOTARY_PROFILE: lares-exact-release
           ALPHA_VERSION: ${{ inputs.version }}
           EXACT_BUILD_NUMBER: ${{ github.run_number }}
-          RAKAZO_API_URL: https://app.rakazo.com
+          LARES_API_URL: https://app.rakazo.com
           CERTIFICATE: ${{ secrets.DESKTOP_MAC_CSC_LINK }}
           CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_MAC_CSC_KEY_PASSWORD }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
@@ -117,7 +117,7 @@ jobs:
           spctl --assess --type execute --verbose=2 "${apps[0]}"
           hdiutil detach "$mount" -quiet
           trap cleanup EXIT
-          cp "${installers[0]}" "$RUNNER_TEMP/exact-installer/Rakazo-Exact-$ALPHA_VERSION-mac-arm64.dmg"
+          cp "${installers[0]}" "$RUNNER_TEMP/exact-installer/Lares-Exact-$ALPHA_VERSION-mac-arm64.dmg"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: exact-mac-installer
@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="exact-v$ALPHA_VERSION"
-          asset="Rakazo-Exact-$ALPHA_VERSION-mac-arm64.dmg"
+          asset="Lares-Exact-$ALPHA_VERSION-mac-arm64.dmg"
           # A tag that already exists must name the commit this run built.
           if tagged="$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha 2>/dev/null)"; then
             test "$tagged" = "$GITHUB_SHA" || { echo "$tag points to $tagged, not $GITHUB_SHA" >&2; exit 1; }
@@ -153,5 +153,5 @@ jobs:
           fi
           gh release create "$tag" "$asset" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --latest=false \
-            --title "Rakazo Exact $ALPHA_VERSION" \
-            --notes "Rakazo Exact alpha for Apple silicon Macs running macOS 14 or later. Install the app from the disk image, then sign in using your Rakazo server."
+            --title "Lares Exact $ALPHA_VERSION" \
+            --notes "Lares Exact alpha for Apple silicon Macs running macOS 14 or later. Install the app from the disk image, then sign in using your Lares server."

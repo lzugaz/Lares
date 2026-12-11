@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
+import type { AgentImportPlan, Bot } from "@lares/contracts";
+import type * as Core from "@lares/core";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { i18n } from "@lingui/core";
-import type { AgentImportPlan, Bot } from "@rakazo/contracts";
-import type * as Core from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
 import { QueryClient } from "@tanstack/react-query";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -27,7 +27,7 @@ vi.mock("../../../lib/query/rpc", () => {
   return { rpc, rpcForSpace: () => rpc, createSpaceRpc: () => rpc, selectedSpaceId: () => null };
 });
 
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@lares/core", async (importOriginal) => ({
   ...(await importOriginal<typeof Core>()),
   openAgentImportArchive: (bytes: Uint8Array) => {
     const content = bytes[0] === 1 ? "First" : "Second";
@@ -674,13 +674,13 @@ describe("choosing a Lares bot's export", () => {
   };
   const choose = (...files: File[]) =>
     act(async () => {
-      const input = field<HTMLInputElement>('[data-testid="agent-import-rakazo-file"]');
+      const input = field<HTMLInputElement>('[data-testid="agent-import-lares-file"]');
       Object.defineProperty(input, "files", { configurable: true, value: files });
       input.dispatchEvent(new Event("change", { bubbles: true }));
     });
 
   it("sends neither its files nor its history, and keeps its import key when chosen again", async () => {
-    importPreview.mockResolvedValue({ ...plan, source: "rakazo" });
+    importPreview.mockResolvedValue({ ...plan, source: "lares" });
     importCreate.mockRejectedValue(new Error("server down"));
     await open("Lares");
     await choose(exportFile("juniper-export.json"));
@@ -763,7 +763,7 @@ describe("choosing a Lares bot's export", () => {
     Object.defineProperty(file, "text", { value: () => Promise.resolve(text) });
     return file;
   };
-  const rakazoBoxes = () => [
+  const laresBoxes = () => [
     ...container!.querySelectorAll<HTMLElement>(
       '[data-testid="agent-import-grok-bots"] [role="checkbox"]:not([data-disabled])',
     ),
@@ -784,7 +784,7 @@ describe("choosing a Lares bot's export", () => {
     importMany.mockResolvedValue([{ bot: { id: "a" } }, { bot: { id: "b" } }]);
     await press("Import 2 bots");
     await choose(fileOf("export.json", later), fileOf("other.json", named("Finch")));
-    expect(rakazoBoxes()).toHaveLength(1);
+    expect(laresBoxes()).toHaveLength(1);
     importMany.mockResolvedValue([{ bot: { id: "c" } }]);
     await press("Import 1 bot");
     expect(sentKeys(1)).toHaveLength(1);
@@ -793,7 +793,7 @@ describe("choosing a Lares bot's export", () => {
 
   it("drops a refusal once its bot is created from its review, then finishes", async () => {
     const made: string[] = [];
-    importPreview.mockResolvedValue({ ...plan, source: "rakazo" });
+    importPreview.mockResolvedValue({ ...plan, source: "lares" });
     importCreate.mockResolvedValue({ id: "b" });
     await open("Lares", <AgentImportForm onClose={noop} onCreated={(bot) => made.push(bot.id)} />);
     await choose(
@@ -801,7 +801,7 @@ describe("choosing a Lares bot's export", () => {
       fileOf("heron.json", named("Heron")),
       fileOf("finch.json", named("Finch")),
     );
-    await act(async () => rakazoBoxes()[2]!.click());
+    await act(async () => laresBoxes()[2]!.click());
     importMany.mockResolvedValue([
       { bot: { id: "a" } },
       { error: "Server text", data: { reason: "instructions_too_long" } },
@@ -813,7 +813,7 @@ describe("choosing a Lares bot's export", () => {
     expect(container!.textContent).not.toContain(
       "Its instructions are longer than a bot can have.",
     );
-    await act(async () => rakazoBoxes()[0]!.click());
+    await act(async () => laresBoxes()[0]!.click());
     importMany.mockResolvedValue([{ bot: { id: "c" } }]);
     await press("Import 1 bot");
     expect(made).toEqual(["a"]);
@@ -834,23 +834,23 @@ describe("choosing a Lares bot's export", () => {
     await open("Lares", <AgentImportForm onClose={noop} onCreated={(bot) => made.push(bot.id)} />);
     const big = withJournal(900_000);
     await choose(...Array.from({ length: 10 }, (_, index) => fileOf(`bot-${index}.json`, big)));
-    for (const box of rakazoBoxes().slice(4)) await act(async () => box.click());
+    for (const box of laresBoxes().slice(4)) await act(async () => box.click());
     importMany.mockResolvedValue(["a", "b", "c", "d"].map((id) => ({ bot: { id } })));
     await press("Import 4 bots");
     expect(made).toEqual([]);
-    expect(rakazoBoxes()).toHaveLength(6);
-    for (const box of rakazoBoxes().slice(0, 4)) await act(async () => box.click());
+    expect(laresBoxes()).toHaveLength(6);
+    for (const box of laresBoxes().slice(0, 4)) await act(async () => box.click());
     importMany.mockResolvedValue(["e", "f", "g", "h"].map((id) => ({ bot: { id } })));
     await press("Import 4 bots");
     expect(made).toEqual([]);
-    expect(rakazoBoxes()).toHaveLength(2);
+    expect(laresBoxes()).toHaveLength(2);
     await press("Done");
     expect(made).toEqual(["a"]);
   });
 
   it("goes back to the list after creating a reviewed bot while others are left", async () => {
     const made: string[] = [];
-    importPreview.mockResolvedValue({ ...plan, source: "rakazo" });
+    importPreview.mockResolvedValue({ ...plan, source: "lares" });
     importCreate.mockResolvedValue({ id: "a", name: "Juniper" });
     await open("Lares", <AgentImportForm onClose={noop} onCreated={(bot) => made.push(bot.id)} />);
     await choose(exportFile("juniper-export.json"), exportFile("juniper-export (1).json"));
@@ -869,7 +869,7 @@ describe("choosing a Lares bot's export", () => {
 
   it("shows a refused file after creating the only reviewable bot", async () => {
     const made: string[] = [];
-    importPreview.mockResolvedValue({ ...plan, source: "rakazo" });
+    importPreview.mockResolvedValue({ ...plan, source: "lares" });
     importCreate.mockResolvedValue({ id: "a", name: "Juniper" });
     await open("Lares", <AgentImportForm onClose={noop} onCreated={(bot) => made.push(bot.id)} />);
     await choose(exportFile("juniper-export.json"), fileOf("notes.json", "{}"));

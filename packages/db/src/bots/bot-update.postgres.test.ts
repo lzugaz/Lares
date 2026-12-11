@@ -66,7 +66,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
         data: {
           id: ids.userId,
           name: ids.userId,
-          email: `${ids.userId}@rakazo.test`,
+          email: `${ids.userId}@lares.test`,
           emailVerified: false,
           botAvatarSet: "organic",
         },
@@ -240,7 +240,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
     const ops = started();
     const holder = await barrierClient("thread lock barrier");
     try {
-      // Request A saves the default rakazo, then its restyle reads the owner's row
+      // Request A saves the default lares, then its restyle reads the owner's row
       // and waits on the thread lock with the share held.
       await runAsSystem("test fixture", () =>
         prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "rakazo" } }),
@@ -262,7 +262,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       await holder.query("COMMIT");
       await update;
       await newer;
-      // B's own pass lists the bot (now rakazo) and styles it to its own default.
+      // B's own pass lists the bot (now lares) and styles it to its own default.
       await restyle(prisma, "organic", ids);
     } finally {
       await holder.query("ROLLBACK").catch(() => undefined);
@@ -301,7 +301,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       await holder.query("COMMIT");
       await update;
       await newer;
-      // The newer pass lists the bot (now rakazo) and styles it to its own default.
+      // The newer pass lists the bot (now lares) and styles it to its own default.
       await restyle(prisma, "organic", ids);
     } finally {
       await holder.query("ROLLBACK").catch(() => undefined);

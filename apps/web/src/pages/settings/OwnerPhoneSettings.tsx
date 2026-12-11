@@ -1,7 +1,7 @@
+import type { OwnerContactChannel, OwnerContactStatus } from "@lares/contracts";
+import { writeSaved } from "@lares/core/query";
+import { Button, Field, FieldLabel, Input, OptionSelect } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { OwnerContactChannel, OwnerContactStatus } from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
-import { Button, Field, FieldLabel, Input, OptionSelect } from "@rakazo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Unplug } from "lucide-react";
 import { useId, useState } from "react";

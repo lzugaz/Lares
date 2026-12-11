@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { AdapterContext, SemanticMemoryConversationRequest } from "@rakazo/adapter-kit";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { AdapterContext, SemanticMemoryConversationRequest } from "@lares/adapter-kit";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
+import { createLogger, createTestSink, getLogger, installLogger } from "@lares/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ResolveHostname } from "../../../network/network-address.js";
 import { MemoryProviderPrivateEndpointRequiredError } from "../serenity/serenity-memory-provider.js";
@@ -1572,7 +1572,7 @@ describe("Hindsight connection", () => {
       "rakazo-0123456789abcdef0123456789ABCDEF",
       "rakazo-clegacyspaceid",
       "rakazo-private-team-bot-1",
-      "RAKAZO-legacy-organization",
+      "LARES-legacy-organization",
       "notes,rakazo-notes",
       "notes,rakazo-01234567-89ab-cdef-0123-456789abcdef-bot-9",
     ]) {

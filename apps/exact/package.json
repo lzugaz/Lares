@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/exact",
+  "name": "@lares/exact",
   "private": true,
   "scripts": {
     "parity": "node ../../scripts/feature-map/parity.mjs",
@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@orpc/contract": "1.16.2",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/i18n": "workspace:*",
-    "@rakazo/logging": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@lares/contracts": "workspace:*",
+    "@lares/core": "workspace:*",
+    "@lares/i18n": "workspace:*",
+    "@lares/logging": "workspace:*",
+    "@lares/ui-tokens": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

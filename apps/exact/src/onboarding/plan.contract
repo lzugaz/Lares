@@ -93,7 +93,7 @@ component PlanStep
             enabled=(not busy), press=start, testId="welcome-plan-continue")
           if plan.canSelectCredits and plan.planAction != "manage"
             SettingsSection(title="")
-              LinkRow(title="Rakazo credits", detail="", first=true, press=chooseCredits, testId="welcome-plan-credits")
+              LinkRow(title="Lares credits", detail="", first=true, press=chooseCredits, testId="welcome-plan-credits")
         if checkoutError != "" or refreshError != ""
           SettingsError(message=(checkoutError != "" ? checkoutError : refreshError), testId="welcome-plan-error")
         else if stillInactive and opened and not busy

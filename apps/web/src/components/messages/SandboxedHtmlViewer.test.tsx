@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { HTML_VIEWER_PATH } from "@rakazo/contracts/content-security-policy";
+import { HTML_VIEWER_PATH } from "@lares/contracts/content-security-policy";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
@@ -76,7 +76,7 @@ it("posts the guarded preview once the shell loads, and again on change or reloa
   );
   expect(document).toContain('<meta name="referrer" content="no-referrer">');
   expect(document).toContain("https://example.invalid/pixel.png");
-  expect(document).not.toContain("rakazo-page:scroll-preview");
+  expect(document).not.toContain("lares-page:scroll-preview");
 
   await view.rerender("<p>Next</p>");
   expect(view.postMessage.mock.lastCall?.[0]).toContain("<p>Next</p>");
@@ -90,14 +90,14 @@ it("scrolls a Page card without replacing its sandboxed document", async () => {
   const html = "<p>Long Page</p>";
   const view = await render(html, 0);
   await view.load();
-  expect(view.postMessage.mock.lastCall?.[0]).toContain("rakazo-page:scroll-preview");
+  expect(view.postMessage.mock.lastCall?.[0]).toContain("lares-page:scroll-preview");
   view.postMessage.mockClear();
 
   await view.rerender(html, 120);
-  const scroll = { type: "rakazo-page:scroll-preview", top: 120 };
+  const scroll = { type: "lares-page:scroll-preview", top: 120 };
   expect(view.postMessage.mock.calls).toEqual([[scroll, "*"]]);
 
-  const height = { type: "rakazo-page:height", height: 400 };
+  const height = { type: "lares-page:height", height: 400 };
   await act(async () => {
     window.dispatchEvent(new MessageEvent("message", { source: window, data: height }));
     window.dispatchEvent(
@@ -161,10 +161,10 @@ it("renders only string messages from the embedding app", () => {
   shellFrame.send(shellFrame.parent, "<p>Hello</p>");
   // The gesture guard goes first, ahead of anything the page runs.
   expect(shellFrame.preview.srcdoc).toMatch(
-    /^<script>[^<]*rakazo-page:gesture[^<]*<\/script><p>Hello<\/p>$/,
+    /^<script>[^<]*lares-page:gesture[^<]*<\/script><p>Hello<\/p>$/,
   );
 
-  const scroll = { type: "rakazo-page:scroll-preview", top: 120 };
+  const scroll = { type: "lares-page:scroll-preview", top: 120 };
   shellFrame.send({}, scroll);
   shellFrame.send(shellFrame.preview.contentWindow, scroll);
   shellFrame.send(shellFrame.parent, { ...scroll, top: -1 });
@@ -193,7 +193,7 @@ it("passes up only the id of a live source request from its own frame, and rebui
     {},
     { getElementById: () => preview },
   );
-  const fetch = { type: "rakazo-page:source-fetch", id: "sales" };
+  const fetch = { type: "lares-page:source-fetch", id: "sales" };
   const page = (data: unknown) => listener?.({ source: preview.contentWindow, data });
   const app = (data: unknown) => listener?.({ source: parent, data });
 
@@ -216,7 +216,7 @@ it("passes up only the id of a live source request from its own frame, and rebui
   const answered = () => preview.contentWindow.postMessage.mock.calls.map(([message]) => message);
   const asOf = "2026-10-31T12:00:00.000Z";
   app({
-    type: "rakazo-page:source",
+    type: "lares-page:source",
     id: "sales",
     ok: true,
     value: { a: 1 },
@@ -224,31 +224,31 @@ it("passes up only the id of a live source request from its own frame, and rebui
     token: "secret",
   });
   app({
-    type: "rakazo-page:source",
+    type: "lares-page:source",
     id: "sales",
     ok: false,
     error: "not_connected",
     detail: "acct_9",
   });
   app({
-    type: "rakazo-page:source",
+    type: "lares-page:source",
     id: "sales",
     ok: false,
     error: "Alice's account acct_9 failed",
   });
-  app({ type: "rakazo-page:source", id: "sales", ok: true, value: "x".repeat(300_000) });
+  app({ type: "lares-page:source", id: "sales", ok: true, value: "x".repeat(300_000) });
   expect(answered()).toEqual([
-    { type: "rakazo-page:source", id: "sales", ok: true, value: { a: 1 }, asOf },
-    { type: "rakazo-page:source", id: "sales", ok: false, error: "not_connected" },
-    { type: "rakazo-page:source", id: "sales", ok: false, error: "failed" },
-    { type: "rakazo-page:source", id: "sales", ok: false, error: "too_large" },
+    { type: "lares-page:source", id: "sales", ok: true, value: { a: 1 }, asOf },
+    { type: "lares-page:source", id: "sales", ok: false, error: "not_connected" },
+    { type: "lares-page:source", id: "sales", ok: false, error: "failed" },
+    { type: "lares-page:source", id: "sales", ok: false, error: "too_large" },
   ]);
   preview.contentWindow.postMessage.mockClear();
   listener?.({
     source: preview.contentWindow,
-    data: { type: "rakazo-page:source", id: "sales", ok: true, value: 1 },
+    data: { type: "lares-page:source", id: "sales", ok: true, value: 1 },
   });
-  listener?.({ source: {}, data: { type: "rakazo-page:source", id: "sales", ok: true, value: 1 } });
+  listener?.({ source: {}, data: { type: "lares-page:source", id: "sales", ok: true, value: 1 } });
   expect(answered()).toEqual([]);
 });
 
@@ -273,8 +273,8 @@ it("vouches for one click or key the guard saw, never a forged, stale or inactiv
   listener?.({ source: parent, data: "<p>Page</p>" });
   const key = /key = "([^"]+)"/.exec(preview.srcdoc)?.[1];
   const page = (data: object) => listener?.({ source: preview.contentWindow, data });
-  const gesture = (value = key) => page({ type: "rakazo-page:gesture", key: value });
-  const copy = (id: string) => page({ type: "rakazo-page:copy", id, text: id });
+  const gesture = (value = key) => page({ type: "lares-page:gesture", key: value });
+  const copy = (id: string) => page({ type: "lares-page:copy", id, text: id });
 
   copy("on load");
   gesture("forged");
@@ -282,7 +282,7 @@ it("vouches for one click or key the guard saw, never a forged, stale or inactiv
   gesture();
   copy("first");
   copy("same click");
-  const dimensions = { type: "rakazo-page:height", height: 300, scrollHeight: 900 };
+  const dimensions = { type: "lares-page:height", height: 300, scrollHeight: 900 };
   listener?.({ source: {}, data: dimensions });
   page({ ...dimensions, stray: "ignored" });
   page({ ...dimensions, height: 400, scrollHeight: Infinity });
@@ -312,20 +312,20 @@ it("vouches for one click or key the guard saw, never a forged, stale or inactiv
     null,
     `${key}:3`,
   ]);
-  expect(posted.filter(({ type }) => type === "rakazo-page:height")).toEqual([
+  expect(posted.filter(({ type }) => type === "lares-page:height")).toEqual([
     dimensions,
-    { type: "rakazo-page:height", height: 400 },
+    { type: "lares-page:height", height: 400 },
   ]);
 
   // Escape passes up with the guard's own key even after transient user activation expires.
   posted.length = 0;
-  page({ type: "rakazo-page:escape", key: "forged" });
-  page({ type: "rakazo-page:escape" });
+  page({ type: "lares-page:escape", key: "forged" });
+  page({ type: "lares-page:escape" });
   activation.isActive = false;
-  page({ type: "rakazo-page:escape", key });
+  page({ type: "lares-page:escape", key });
   activation.isActive = true;
-  page({ type: "rakazo-page:escape", key });
-  expect(posted).toEqual([{ type: "rakazo-page:escape" }, { type: "rakazo-page:escape" }]);
+  page({ type: "lares-page:escape", key });
+  expect(posted).toEqual([{ type: "lares-page:escape" }, { type: "lares-page:escape" }]);
 
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -343,13 +343,13 @@ it("calls onEscape only for an escape message from its focused viewer frame", as
       window.dispatchEvent(
         new MessageEvent("message", {
           source: view.iframe.contentWindow,
-          data: { type: "rakazo-page:escape" },
+          data: { type: "lares-page:escape" },
         }),
       );
       // Wrong source is ignored even when the frame is focused.
       view.iframe.focus();
       window.dispatchEvent(
-        new MessageEvent("message", { source: window, data: { type: "rakazo-page:escape" } }),
+        new MessageEvent("message", { source: window, data: { type: "lares-page:escape" } }),
       );
     });
     expect(onEscape).not.toHaveBeenCalled();
@@ -359,7 +359,7 @@ it("calls onEscape only for an escape message from its focused viewer frame", as
       window.dispatchEvent(
         new MessageEvent("message", {
           source: view.iframe.contentWindow,
-          data: { type: "rakazo-page:escape" },
+          data: { type: "lares-page:escape" },
         }),
       );
     });
@@ -534,7 +534,7 @@ it("guard script forwards only trusted, unhandled, non-editable Escape keys", as
     expect(captureListeners).toHaveLength(1);
     expect(bubbleListeners).toHaveLength(1);
 
-    const escapePosts = () => posted.filter((message) => message.type === "rakazo-page:escape");
+    const escapePosts = () => posted.filter((message) => message.type === "lares-page:escape");
     const fire = async (
       init: {
         trusted?: boolean;
@@ -634,7 +634,7 @@ it("guard script forwards only trusted, unhandled, non-editable Escape keys", as
     cssHiddenDialog.style.display = "none";
     doc.body.append(cssHiddenDialog);
     await fire({ target: doc.body });
-    expect(escapePosts()).toEqual([{ type: "rakazo-page:escape", key }]);
+    expect(escapePosts()).toEqual([{ type: "lares-page:escape", key }]);
   } finally {
     querySpy.mockRestore();
   }

@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
+import { skillReadFromTool } from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb, createGroupRepos, createRepos, runAsTenant } from "@lares/db";
+import { MarkdownMemoryStore } from "@lares/memory";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { skillReadFromTool } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb, createGroupRepos, createRepos, runAsTenant } from "@rakazo/db";
-import { MarkdownMemoryStore } from "@rakazo/memory";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -122,7 +122,7 @@ describePostgres("shared space content (PostgreSQL)", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-shared-content-test",
+      dataDir: "/tmp/lares-shared-content-test",
     } as unknown as RouterDeps;
     // As the app does, so domain errors answer with their own status.
     handler = new RPCHandler(createRouter(deps), {

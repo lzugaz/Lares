@@ -79,7 +79,7 @@ describe("mobile phone pairing", () => {
     expect(exchange?.init?.method).toBe("POST");
     expect(exchange?.init?.credentials).toBe("omit");
     expect(exchange?.init?.redirect).toBe("error");
-    expect(exchange?.init?.headers).toMatchObject({ origin: "rakazo://" });
+    expect(exchange?.init?.headers).toMatchObject({ origin: "lares://" });
     expect(JSON.parse(String(exchange?.init?.body))).toEqual({
       code: VALID_CODE,
       deviceName: "iPhone",

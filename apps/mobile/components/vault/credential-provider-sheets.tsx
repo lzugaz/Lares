@@ -5,11 +5,11 @@ import { ph } from "@lingui/core/macro";
  */
 
 import { MenuView } from "@expo/ui/community/menu";
+import type { CredentialProviderConnection, ProviderLogin } from "@lares/contracts";
+import { isIdentityConfirmationRequired, itemHttpsSites, neverAnswered } from "@lares/contracts";
+import { siteHost } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
-import type { CredentialProviderConnection, ProviderLogin } from "@rakazo/contracts";
-import { isIdentityConfirmationRequired, itemHttpsSites, neverAnswered } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
 import * as Clipboard from "expo-clipboard";
 import type { ReactNode } from "react";
 import { useState } from "react";

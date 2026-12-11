@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@lares/contracts";
 import { buildPlotParts, interactivePlotSpec } from "./plot-spec.js";
 
 function showChart() {

@@ -6,22 +6,22 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@rakazo/adapter-kit";
-import type { Actor, Bot, ComputerMode } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@lares/adapter-kit";
+import type { Actor, Bot, ComputerMode } from "@lares/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
   GROUP_MEMBER_MIN,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   RELEASED_CONTROL,
   retry,
   stoppedComputer,
-} from "@rakazo/core";
-import type { Computer, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { Computer, Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   assertCanChangeBot,
   assertCanChangeLockedBot,
@@ -42,8 +42,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   teamComputerUserId,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import {
   checkpointAndStopComputer,
   isTeamBotFolderName,

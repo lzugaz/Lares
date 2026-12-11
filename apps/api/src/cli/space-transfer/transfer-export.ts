@@ -1,8 +1,8 @@
 import type { Writable } from "node:stream";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import { WORKING_RUN_STATUSES } from "@rakazo/core";
-import type { Pool, PoolClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ObjectStorage } from "@lares/adapter-kit";
+import { WORKING_RUN_STATUSES } from "@lares/core";
+import type { Pool, PoolClient } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { BundleWriter } from "./transfer-bundle.js";
 import { TransferFiles } from "./transfer-files.js";
 import { FollowUpCollector } from "./transfer-follow-ups.js";

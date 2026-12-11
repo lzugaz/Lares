@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
+import type { CapabilityInstall, McpServer } from "@lares/contracts";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { CapabilityInstall, McpServer } from "@rakazo/contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -31,7 +31,7 @@ vi.mock("../../components/integrations/space-availability", () => ({
   AvailabilityControl: () => null,
   AvailabilityLabel: () => null,
 }));
-vi.mock("@rakazo/ui-web", async () => {
+vi.mock("@lares/ui-web", async () => {
   const { createElement } = await import("react");
   return {
     Button: ({

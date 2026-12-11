@@ -1,6 +1,6 @@
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { describe, expect, it, vi } from "vitest";
 import { deleteUnreferencedMachine, recordUnreferencedMachine } from "./sandbox-cleanup.js";
 import { MachineRecords, settleMachineCleanup, untilAborted } from "./sandbox-test-support.js";

@@ -1,20 +1,20 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
+import type { Bot } from "@lares/contracts";
 import {
   BOT_COLOR_LIST,
   BOT_DESCRIPTION_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
-  RAKAZO_BOT_EXPORT_PATH,
-} from "@rakazo/contracts";
-import type { AgentImportAssistant } from "@rakazo/core";
+  LARES_BOT_EXPORT_PATH,
+} from "@lares/contracts";
+import type { AgentImportAssistant } from "@lares/core";
 import {
   AGENT_IMPORT_ASSISTANTS,
   AGENT_IMPORT_PROMPT,
   agentImportSelection,
   GROK_BOT_EXPORT_PROMPT,
   grokBotExportJson,
-} from "@rakazo/core";
-import { Button, CopyTextFallback, Spinner, Textarea, useCopyText } from "@rakazo/ui-web";
+} from "@lares/core";
+import { Button, CopyTextFallback, Spinner, Textarea, useCopyText } from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowLeft, Check, Copy, MessagesSquare, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useId, useMemo, useState } from "react";
@@ -25,10 +25,10 @@ import { BotExportPicker } from "./bot-export-picker";
 import { useAgentImportSource } from "./use-agent-import-source";
 
 /**
- * What the import comes from: a named assistant, a bot's Export from another Rakazo server or
+ * What the import comes from: a named assistant, a bot's Export from another Lares server or
  * account, or any other assistant that can answer a prompt.
  */
-type Origin = AgentImportAssistant["id"] | "rakazo" | "another";
+type Origin = AgentImportAssistant["id"] | "lares" | "another";
 
 /** One of the bot colours per card, so each origin is told apart at a glance. */
 const ORIGIN_COLORS = ["wine", "violet", "cyan", "green", "blue"].map(
@@ -241,8 +241,8 @@ export function AgentImportForm({
     previewGrokReply,
     previewExport,
     pickGrokFiles,
-    rakazoBots,
-    pickRakazoFiles,
+    laresBots,
+    pickLaresFiles,
     exportBatch,
     setExportBatch,
     exportKeys,
@@ -252,7 +252,7 @@ export function AgentImportForm({
     ready,
   } = source;
   const [archiveInput, setArchiveInput] = useState<HTMLInputElement | null>(null);
-  const [rakazoInput, setRakazoInput] = useState<HTMLInputElement | null>(null);
+  const [laresInput, setLaresInput] = useState<HTMLInputElement | null>(null);
   useEventListener(folderInput, "cancel", stopReading);
   useEventListener(archiveInput, "cancel", stopReading);
   const grokRows = useMemo(
@@ -276,7 +276,7 @@ export function AgentImportForm({
   const [reply, setReply] = useState("");
   const [grokReply, setGrokReply] = useState("");
   const [creating, setCreatingState] = useState(false);
-  // The Rakazo export row a review was opened from.
+  // The Lares export row a review was opened from.
   const [reviewed, setReviewed] = useState<string | null>(null);
   function setCreating(next: boolean) {
     setCreatingState(next);
@@ -303,12 +303,12 @@ export function AgentImportForm({
         selection: agentImportSelection(plan, { unchecked, destinations, modelUsable }),
       });
       // Keep the list visible while it has any outstanding imports, groups, or refusals.
-      const batchRows = origin === "rakazo" ? rakazoBots : origin === "grok_bot" ? grokRows : [];
+      const batchRows = origin === "lares" ? laresBots : origin === "grok_bot" ? grokRows : [];
       const leftBots = batchRows.some(({ id }) => id !== reviewed && !exportBatch.created.has(id));
       const leftGroups =
         origin === "grok_bot" && grokGroups.length > exportBatch.createdGroups.size;
       const keepOpen =
-        origin === "rakazo"
+        origin === "lares"
           ? leftBots
           : origin === "grok_bot" && grokGroups.length > 0 && (leftBots || leftGroups);
       if (keepOpen && reviewed && batchRows.some((row) => row.id === reviewed)) {
@@ -357,7 +357,7 @@ export function AgentImportForm({
           <OriginCard
             name={t`Lares`}
             color={ORIGIN_COLORS[AGENT_IMPORT_ASSISTANTS.length]!}
-            onClick={() => setOrigin("rakazo")}
+            onClick={() => setOrigin("lares")}
           />
           <OriginCard
             name={t`Another assistant`}
@@ -407,42 +407,42 @@ export function AgentImportForm({
         </section>
       );
     }
-    if (origin === "rakazo")
+    if (origin === "lares")
       return (
-        <section data-testid="agent-import-rakazo">
+        <section data-testid="agent-import-lares">
           <input
-            ref={setRakazoInput}
+            ref={setLaresInput}
             type="file"
             multiple
             accept=".json,.zip,application/json,application/zip"
-            data-testid="agent-import-rakazo-file"
+            data-testid="agent-import-lares-file"
             className="hidden"
             onChange={(event) => {
-              void pickRakazoFiles(event.target.files);
+              void pickLaresFiles(event.target.files);
               event.target.value = "";
             }}
           />
           <div className="flex items-center gap-2">
             <Button
-              variant={rakazoBots.length ? "outline" : "default"}
+              variant={laresBots.length ? "outline" : "default"}
               disabled={busy || creating}
-              onClick={() => rakazoInput?.click()}
+              onClick={() => laresInput?.click()}
             >
               <Trans>Choose bot exports</Trans>
             </Button>
             {busy ? <Reading /> : null}
           </div>
-          {rakazoBots.length > 0 ? (
+          {laresBots.length > 0 ? (
             <BotExportPicker
-              bots={rakazoBots}
-              path={RAKAZO_BOT_EXPORT_PATH}
+              bots={laresBots}
+              path={LARES_BOT_EXPORT_PATH}
               batch={exportBatch}
               setBatch={setExportBatch}
               keys={exportKeys}
               busy={busy}
               onReview={(bot) => {
                 setReviewed(bot.id);
-                void previewExport(bot, RAKAZO_BOT_EXPORT_PATH);
+                void previewExport(bot, LARES_BOT_EXPORT_PATH);
               }}
               onCreatingChange={setCreating}
               onImported={onCreated}
@@ -529,7 +529,7 @@ export function AgentImportForm({
         <h2 className="min-w-0 flex-1 truncate text-body-lg font-medium text-foreground">
           {origin === "another" ? (
             <Trans>Another assistant</Trans>
-          ) : origin === "rakazo" ? (
+          ) : origin === "lares" ? (
             <Trans>Lares</Trans>
           ) : (
             (assistantName ?? <Trans>Import an agent</Trans>)

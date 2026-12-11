@@ -24,26 +24,26 @@ export const PL_MESSAGES: Record<string, string> = {
     "Wpisz ten kod w Lares, aby potwierdzić tożsamość:",
   Unsubscribe: "Zrezygnuj z otrzymywania wiadomości",
   "Open Lares": "Otwórz Lares",
-  "We received your Rakazo plugin": "Otrzymaliśmy Twoją wtyczkę do Rakazo",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Dziękujemy za zgłoszenie wtyczki do katalogu Rakazo.",
+  "We received your Lares plugin": "Otrzymaliśmy Twoją wtyczkę do Lares",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Dziękujemy za zgłoszenie wtyczki do katalogu Lares.",
   "We review every submission and will email you when it's done.":
     "Sprawdzamy każde zgłoszenie. Po weryfikacji wyślemy Ci e-mail.",
   "If you did not submit a plugin, ignore this email.":
     "Jeśli to nie Ty zgłaszasz wtyczkę, zignoruj tę wiadomość.",
-  "{name} is in the Rakazo marketplace": "{name} jest w katalogu Rakazo",
-  "Your Rakazo plugin submission: {name}": "Twoje zgłoszenie wtyczki do Rakazo: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} jest już dostępna w katalogu wtyczek Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Nie mogliśmy dodać {name} do katalogu wtyczek Rakazo.",
-  "Confirm your Rakazo page claim": "Potwierdź zgłoszenie praw do strony w Rakazo",
+  "{name} is in the Lares marketplace": "{name} jest w katalogu Lares",
+  "Your Lares plugin submission: {name}": "Twoje zgłoszenie wtyczki do Lares: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} jest już dostępna w katalogu wtyczek Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Nie mogliśmy dodać {name} do katalogu wtyczek Lares.",
+  "Confirm your Lares page claim": "Potwierdź zgłoszenie praw do strony w Lares",
   "Confirm claim": "Potwierdź zgłoszenie",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Sprawdzamy każde potwierdzone zgłoszenie. Po weryfikacji wyślemy Ci e-mail.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Ten link wygaśnie za jeden dzień. Jeśli to nie Ty zgłaszasz prawa do strony, zignoruj tę wiadomość.",
-  "Your Rakazo page claim: {name}": "Twoje zgłoszenie praw do strony w Rakazo: {name}",
+  "Your Lares page claim: {name}": "Twoje zgłoszenie praw do strony w Lares: {name}",
   "Your changes to the {name} page are approved.":
     "Twoje zmiany na stronie {name} zostały zatwierdzone.",
   "We couldn't approve your changes to the {name} page.":

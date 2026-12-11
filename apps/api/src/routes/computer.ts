@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { ORPCError } from "@orpc/server";
-import type { AgentHomeStore, SandboxProvider } from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, SandboxProvider } from "@lares/adapter-kit";
+import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@lares/adapter-kit";
 import {
   applyTeachingDesktopInput,
   ComputerScreenUnavailableError,
@@ -29,24 +28,24 @@ import {
   unwrapObjectAgentHomeStore,
   WorkspacePathError,
   wakeableComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
 import {
   attachmentMaxBytes,
   attachmentSizeLabel,
   ComputerCommandSchema,
   foldComputerCommands,
-} from "@rakazo/contracts";
-import { COMPUTER_SCREEN_PATH } from "@rakazo/contracts/content-security-policy";
+} from "@lares/contracts";
+import { COMPUTER_SCREEN_PATH } from "@lares/contracts/content-security-policy";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   computerUsingRuns,
   scrollDirection,
   stoppedComputer,
-} from "@rakazo/core";
-import { addScreenProxyCapability } from "@rakazo/core/node/screen-capability";
-import type { ComputerRunEnd, Prisma } from "@rakazo/db";
+} from "@lares/core";
+import { addScreenProxyCapability } from "@lares/core/node/screen-capability";
+import type { ComputerRunEnd, Prisma } from "@lares/db";
 import {
   expireComputerExecutionLeases,
   IsolationError,
@@ -54,8 +53,9 @@ import {
   isRecordNotFound,
   parseComputerMode,
   recordComputerRunEnd,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import {
   acquireBootLease,
   answerComputerRequest,

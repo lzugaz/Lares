@@ -1,4 +1,4 @@
-import { createLogger, createTestSink, installLogger, runWithLogContext } from "@rakazo/logging";
+import { createLogger, createTestSink, installLogger, runWithLogContext } from "@lares/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createSecurityEventPruner,
@@ -28,7 +28,7 @@ let store: ReturnType<typeof fakeStore>;
 
 beforeEach(() => {
   sink = createTestSink();
-  installLogger(createLogger({ service: "rakazo-api", sinks: [sink], level: "debug" }));
+  installLogger(createLogger({ service: "lares-api", sinks: [sink], level: "debug" }));
   store = fakeStore();
   installSecurityEventStore(store as never);
 });

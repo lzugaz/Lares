@@ -1,7 +1,7 @@
-import { aiRecipient, voiceEndpoint } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import { aiRecipient, voiceEndpoint } from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { AI_DISCLOSURE_VERSION } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 
 export async function hasCredentialVoiceConsent(
   prisma: Pick<PrismaClient, "aiDataConsent">,

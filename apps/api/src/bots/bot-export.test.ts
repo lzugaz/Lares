@@ -1,6 +1,6 @@
-import type { HomeExportOptions } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { HomeExportOptions } from "@lares/adapter-kit";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { handleHttpError } from "../rpc-errors.js";
@@ -9,7 +9,7 @@ import { mountBotsExportRoute } from "./bot-export.js";
 const actor: Actor = {
   userId: "user-1",
   spaceId: "space-1",
-  email: "grower@rakazo.test",
+  email: "grower@lares.test",
   isDeploymentOwner: false,
 };
 

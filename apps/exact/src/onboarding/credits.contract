@@ -21,7 +21,7 @@ component CreditChoice
     if failed(plan)
       ActionRow(label="Retry loading credits", destructive=false, busy=pending(plan), first=first, press=retry, testId="welcome-credits-retry")
     else if plan.loaded and plan.spaceId == spaceId and plan.canSelectCredits
-      LinkRow(title="Rakazo credits", detail="", first=first, press=select, testId="welcome-credits")
+      LinkRow(title="Lares credits", detail="", first=first, press=select, testId="welcome-credits")
 
 component CreditStep
   props
@@ -89,7 +89,7 @@ component CreditStep
         if checkoutSpace == spaceId
           TextButton(label="Check payment", enabled=(not busy), press=checkPayment, testId="welcome-credit-refresh")
       else
-        PrimaryButton(label="Use Rakazo credits", enabled=(not busy), press=chooseCredits, testId="welcome-credit-use")
+        PrimaryButton(label="Use Lares credits", enabled=(not busy), press=chooseCredits, testId="welcome-credit-use")
       if error != ""
         SettingsError(message=error, testId="welcome-credit-error")
       row justify-content="center" gap=12

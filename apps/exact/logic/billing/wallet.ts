@@ -1,4 +1,4 @@
-import type { PaymentWalletStatus } from "@rakazo/contracts";
+import type { PaymentWalletStatus } from "@lares/contracts";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 import { keptProfile } from "../auth/session.ts";

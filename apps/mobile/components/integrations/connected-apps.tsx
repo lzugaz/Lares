@@ -1,8 +1,8 @@
+import type { CapabilityInstall, McpServer, McpServerConnection } from "@lares/contracts";
+import { mcpServerConnection, mcpServerNeedsSignIn } from "@lares/contracts";
+import { mcpServerStatusLabel } from "@lares/i18n/plugin-catalog";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall, McpServer, McpServerConnection } from "@rakazo/contracts";
-import { mcpServerConnection, mcpServerNeedsSignIn } from "@rakazo/contracts";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
 import { useRouter } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";

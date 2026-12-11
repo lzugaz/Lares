@@ -1,10 +1,10 @@
-import { t } from "@lingui/core/macro";
 import {
   DESKTOP_MEETING_CALENDAR_DENIED,
   DESKTOP_MEETING_CALENDAR_FAILED,
   DESKTOP_MEETING_CALENDAR_UNAVAILABLE,
-} from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
+} from "@lares/contracts";
+import { deadlineSignal, withAbort } from "@lares/core";
+import { t } from "@lingui/core/macro";
 import { desktopBridge } from "../platform/desktop";
 import type { RpcClient } from "../query/rpc";
 

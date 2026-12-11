@@ -10,8 +10,8 @@ import {
   refreshable,
   shapes,
 } from "@expo/ui/swift-ui/modifiers";
+import { TICKET_STATUSES } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import { TICKET_STATUSES } from "@rakazo/contracts";
 import { useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 import { NativeInsetList, useInsetListEdges } from "../../components/native/native-inset-list";

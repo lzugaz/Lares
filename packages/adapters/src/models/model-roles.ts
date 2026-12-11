@@ -1,20 +1,20 @@
-import type { AgentRunRequest, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, SecretStore } from "@lares/adapter-kit";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
 import type {
   ModelRole,
   ModelRoleChoice,
   ModelRoleSettings,
   SettingsScope,
-} from "@rakazo/contracts";
-import { backupChoiceKey, modelRoleConnectionId, usableModelId } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/contracts";
+import { backupChoiceKey, modelRoleConnectionId, usableModelId } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import {
   appliedModelRole,
   holdsUnspentCreditGrant,
   organizationForMember,
   organizationModelConnectionIn,
   runAsSystem,
-} from "@rakazo/db";
+} from "@lares/db";
 import {
   isAutoReviewCheckerConfigured,
   resolveAutoReviewChecker,

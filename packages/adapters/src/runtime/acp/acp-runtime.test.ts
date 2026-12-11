@@ -8,8 +8,8 @@ import type {
   AgentRuntime,
   AgentRuntimeEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import { ConnectionSetupError } from "@lares/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   approvalPausedToolResult,
@@ -120,7 +120,7 @@ function promptText(index = -1) {
 const allowed = async () => undefined;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "rakazo-acp-test-"));
+  dir = mkdtempSync(join(tmpdir(), "lares-acp-test-"));
   recordFile = join(dir, "record.jsonl");
 });
 
@@ -130,7 +130,7 @@ afterEach(() => {
 });
 
 describe("acpAgentRuntime", () => {
-  it("runs a Rakazo tool the agent calls and streams its reply", async () => {
+  it("runs a Lares tool the agent calls and streams its reply", async () => {
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
     const input = request({ prompt: "What is the weather?" });
 
@@ -168,9 +168,9 @@ describe("acpAgentRuntime", () => {
     expect(recorded().find((event) => event.type === "unauthenticated")?.status).toBe(401);
   });
 
-  it("gives the agent Rakazo's instructions and only the allowlisted environment", async () => {
+  it("gives the agent Lares's instructions and only the allowlisted environment", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "sk-fake-openrouter-key");
-    vi.stubEnv("DATABASE_URL", "postgres://user:fake-password@db.example.invalid/rakazo");
+    vi.stubEnv("DATABASE_URL", "postgres://user:fake-password@db.example.invalid/lares");
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
 
     await collect(runtime, request());
@@ -179,7 +179,7 @@ describe("acpAgentRuntime", () => {
       argv: string[];
       env: Record<string, string>;
     };
-    expect(start.argv.slice(1)).toEqual(["You are Pip.", "rakazo"]);
+    expect(start.argv.slice(1)).toEqual(["You are Pip.", "lares"]);
     expect(start.env.PATH).toBe(process.env.PATH);
     expect(start.env.OPENROUTER_API_KEY).toBeUndefined();
     expect(start.env.DATABASE_URL).toBeUndefined();
@@ -435,7 +435,7 @@ describe("acpAgentRuntime", () => {
       request({ threadId, prompt: "Send a note", executeTool }),
     );
     const pausedArgs = executeTool.mock.calls[0]?.[1];
-    // The prompt Rakazo builds for a run resumed after the person approved the request.
+    // The prompt Lares builds for a run resumed after the person approved the request.
     const continuation = buildApprovalContinuation(
       [{ kind: "send_note", request: pausedArgs }],
       (args) => JSON.stringify(args),
@@ -479,7 +479,7 @@ describe("acpAgentRuntime", () => {
     expect(error?.message).toContain("tried to use its own tools (bash)");
   });
 
-  it("approves permission requests for Rakazo's own MCP tools", async () => {
+  it("approves permission requests for Lares's own MCP tools", async () => {
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
 
     const { text, error } = await collect(runtime, request({ prompt: "own-permission" }));
@@ -613,7 +613,7 @@ describe("acpAgentRuntime", () => {
     await collect(runtime, request({ threadId }));
     await collect(runtime, request({ threadId, prompt: "again" }));
 
-    const meta = { fake: { instructions: "You are Pip.", toolServer: "rakazo" } };
+    const meta = { fake: { instructions: "You are Pip.", toolServer: "lares" } };
     expect(requests("session/new")[0]?.params).toMatchObject({ _meta: meta });
     expect(requests("session/resume")[0]?.params).toMatchObject({ _meta: meta });
   });
@@ -647,7 +647,7 @@ describe("acpAgentRuntime", () => {
   });
 
   it("says when the agent CLI is not installed", async () => {
-    const runtime = acpAgentRuntime(fallback, descriptor({ command: "rakazo-no-such-agent-cli" }), {
+    const runtime = acpAgentRuntime(fallback, descriptor({ command: "lares-no-such-agent-cli" }), {
       accessCheck: allowed,
     });
 
@@ -983,7 +983,7 @@ describe("probeAcpAgent", () => {
     await expect(
       probeAcpAgent(
         descriptor({
-          command: "rakazo-definitely-not-installed-cli-binary",
+          command: "lares-definitely-not-installed-cli-binary",
           notInstalled: "Install Fake CLI first.",
         }),
       ),

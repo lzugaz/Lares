@@ -11,15 +11,15 @@ import type {
   ListCollectionRecordsInput,
   SaveCollectionRecordInput,
   UpdateCollectionInput,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   CollectionFieldSchema,
   CollectionRecordKeyKindSchema,
   CollectionRecordValuesSchema,
   CollectionViewSchema,
   PageIconColorSchema,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import * as z from "zod";
 import { readJsonColumn } from "../database/json-column.js";
 import { isUniqueViolation } from "../database/prisma-errors.js";

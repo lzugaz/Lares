@@ -1,7 +1,7 @@
+import type { LoginFieldInput } from "@lares/contracts";
+import { LOGIN_FIELD_LIMIT } from "@lares/contracts";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { LOGIN_FIELD_LIMIT } from "@rakazo/contracts";
 import type { RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import type { TextInputInstance } from "react-native";

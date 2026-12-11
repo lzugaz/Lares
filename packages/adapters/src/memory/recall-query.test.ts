@@ -1,4 +1,4 @@
-import { escapePromptData, INBOUND_PAYLOAD_TAG, inboundRoutineBlock } from "@rakazo/core";
+import { escapePromptData, INBOUND_PAYLOAD_TAG, inboundRoutineBlock } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import { runRecallQuery } from "./recall-query.js";
 

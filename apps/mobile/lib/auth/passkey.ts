@@ -1,6 +1,6 @@
+import type { AuthCapabilities } from "@lares/contracts";
+import { hostMatchesPasskeyRpId, passkeyOfferDismissedKey, shouldOfferPasskey } from "@lares/core";
 import { t } from "@lingui/core/macro";
-import type { AuthCapabilities } from "@rakazo/contracts";
-import { hostMatchesPasskeyRpId, passkeyOfferDismissedKey, shouldOfferPasskey } from "@rakazo/core";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
 import { Alert, Platform } from "react-native";
@@ -150,7 +150,7 @@ async function exclusive<T>(run: () => Promise<T>, idle: T): Promise<T> {
   }
 }
 
-const MOBILE_SIGN_IN_CALLBACK = "rakazo://sign-in";
+const MOBILE_SIGN_IN_CALLBACK = "lares://sign-in";
 
 async function savePasskeySession(
   flow: ReturnType<typeof captureFlow>,
@@ -173,7 +173,7 @@ async function signInWithBrowserPasskey(
 ): Promise<boolean> {
   const start = await fetchMobileJson<{ url?: string; verifier?: string }>(
     `${flow.apiBase}/api/auth/mobile-passkey/start`,
-    { ...WITHOUT_COOKIE_JAR, method: "POST", headers: { origin: "rakazo://" } },
+    { ...WITHOUT_COOKIE_JAR, method: "POST", headers: { origin: "lares://" } },
     {},
   );
   if (
@@ -195,7 +195,7 @@ async function signInWithBrowserPasskey(
   if (result.type !== "success") return false;
   const callback = new URL(result.url);
   if (
-    callback.protocol !== "rakazo:" ||
+    callback.protocol !== "lares:" ||
     callback.host !== "sign-in" ||
     (callback.pathname && callback.pathname !== "/")
   ) {
@@ -209,7 +209,7 @@ async function signInWithBrowserPasskey(
     {
       ...WITHOUT_COOKIE_JAR,
       method: "POST",
-      headers: { "content-type": "application/json", origin: "rakazo://" },
+      headers: { "content-type": "application/json", origin: "lares://" },
       body: JSON.stringify({ code, verifier: start.body.verifier }),
     },
     {},
@@ -240,7 +240,7 @@ export function signInWithPasskey(
     if (!passkeys) throw new Error(t`Could not continue`);
     const options = await fetchMobileJson<RequestOptions>(
       `${flow.apiBase}/api/auth/passkey/generate-authenticate-options`,
-      { ...WITHOUT_COOKIE_JAR, headers: { origin: "rakazo://" } },
+      { ...WITHOUT_COOKIE_JAR, headers: { origin: "lares://" } },
       {} as RequestOptions,
     );
     if (!options.response.ok || options.invalidJson)
@@ -261,7 +261,7 @@ export function signInWithPasskey(
       {
         ...WITHOUT_COOKIE_JAR,
         method: "POST",
-        headers: { "content-type": "application/json", origin: "rakazo://", cookie },
+        headers: { "content-type": "application/json", origin: "lares://", cookie },
         body: JSON.stringify({ response: credential }),
       },
       {},
@@ -282,7 +282,7 @@ export function addPasskey(): Promise<boolean> {
     flow.requireCurrent();
     const options = await fetchMobileJson<CreationOptions>(
       `${flow.apiBase}/api/auth/passkey/generate-register-options`,
-      { ...WITHOUT_COOKIE_JAR, headers: { origin: "rakazo://", ...headers } },
+      { ...WITHOUT_COOKIE_JAR, headers: { origin: "lares://", ...headers } },
       {} as CreationOptions,
     );
     if (!options.response.ok || options.invalidJson)
@@ -305,7 +305,7 @@ export function addPasskey(): Promise<boolean> {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          origin: "rakazo://",
+          origin: "lares://",
           cookie,
           ...headers,
         },
@@ -325,7 +325,7 @@ async function passkeyRequest<T>(path: string, body?: unknown): Promise<T> {
     {
       method: body === undefined ? "GET" : "POST",
       headers: {
-        origin: "rakazo://",
+        origin: "lares://",
         ...(body === undefined ? {} : { "content-type": "application/json" }),
         ...(await authHeaders()),
       },
@@ -373,7 +373,7 @@ async function passkeyOfferDue(userId: string): Promise<boolean> {
     session?: { createdAt?: string };
   } | null>(
     `${currentApiBase()}/api/auth/get-session`,
-    { headers: { origin: "rakazo://", ...(await authHeaders()) } },
+    { headers: { origin: "lares://", ...(await authHeaders()) } },
     null,
   );
   if (!response.ok || body?.user?.id !== userId || !body.user.createdAt || !body.session?.createdAt)

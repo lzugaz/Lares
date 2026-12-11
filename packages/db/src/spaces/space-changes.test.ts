@@ -1,5 +1,5 @@
-import { SpaceChangeKind } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import { SpaceChangeKind } from "@lares/contracts";
+import { flush } from "@lares/core/test-async";
 import { describe, expect, it } from "vitest";
 import { followSpaceChanges, publishSpaceChange } from "./space-changes.js";
 

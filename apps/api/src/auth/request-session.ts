@@ -1,8 +1,8 @@
-import type { Auth } from "@rakazo/auth";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, requireMembership, SpacePausedError, spacePaused } from "@rakazo/db";
-import { enrichLogContext, warnExpectedFailure } from "@rakazo/logging";
+import type { Auth } from "@lares/auth";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { IsolationError, requireMembership, SpacePausedError, spacePaused } from "@lares/db";
+import { enrichLogContext, warnExpectedFailure } from "@lares/logging";
 import type { Hono, MiddlewareHandler } from "hono";
 
 export function preventSessionResponseCaching(app: Hono) {
@@ -61,7 +61,7 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-rakazo-space-id"),
+    spaceId = request.headers.get("x-lares-space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);

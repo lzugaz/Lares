@@ -1,14 +1,14 @@
 size 1100x760
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1","billingEnabled":true}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1","billingEnabled":true}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]}]}}
 
 test "Starting paid billing asks for confirmation and refreshes the plan"
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"byokPriceCents":1500,"byokInterval":"month"}}
-  answer fetch "https://rakazo.test/rpc/billing/endTrial" with 200 {"json":{"access":true,"state":"active"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"byokPriceCents":1500,"byokInterval":"month"}}
+  answer fetch "https://lares.test/rpc/billing/endTrial" with 200 {"json":{"access":true,"state":"active"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -18,7 +18,7 @@ test "Starting paid billing asks for confirmation and refreshes the plan"
   tap "billing-start-plan-now"
   expect text "billing-status" == "Trial"
   expect tree has "billing-confirm-start-plan"
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"active","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"byokPriceCents":1500,"byokInterval":"month"}}
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"active","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"byokPriceCents":1500,"byokInterval":"month"}}
   tap "billing-confirm-start-plan"
   clock data
   clock settle
@@ -26,10 +26,10 @@ test "Starting paid billing asks for confirmation and refreshes the plan"
   expect tree missing "billing-start-plan-now"
 
 test "An owner can renew a cancelled trial with the yearly price shown"
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"canRenewByokTrial":true,"cancelAtPeriodEnd":true,"byokPriceCents":1500,"byokInterval":"month","byokTiers":[{"tier":"standard","name":"Standard","monthlyPriceCents":1500,"annualPriceCents":14400,"computerSize":"standard","computerHours":25}]}}
-  answer fetch "https://rakazo.test/rpc/billing/renewTrial" with 200 {"json":{"access":true,"state":"trialing"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"canRenewByokTrial":true,"cancelAtPeriodEnd":true,"byokPriceCents":1500,"byokInterval":"month","byokTiers":[{"tier":"standard","name":"Standard","monthlyPriceCents":1500,"annualPriceCents":14400,"computerSize":"standard","computerHours":25}]}}
+  answer fetch "https://lares.test/rpc/billing/renewTrial" with 200 {"json":{"access":true,"state":"trialing"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -40,7 +40,7 @@ test "An owner can renew a cancelled trial with the yearly price shown"
   tap "billing-renew-plan"
   tap "billing-renew-standard-year"
   expect text "billing-renew-terms" == "Your plan will continue for $144.00 / year when your trial ends."
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"canRenewByokTrial":true,"byokPriceCents":14400,"byokInterval":"year"}}
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"canRenewByokTrial":true,"byokPriceCents":14400,"byokInterval":"year"}}
   tap "billing-confirm-renew-trial"
   clock data
   clock settle
@@ -48,10 +48,10 @@ test "An owner can renew a cancelled trial with the yearly price shown"
   expect tree missing "billing-renew-plan"
 
 test "A cancelled trial without a direct renewal offer opens the billing portal"
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"cancelAtPeriodEnd":true}}
-  answer fetch "https://rakazo.test/rpc/billing/portal" with 200 {"json":{"url":"https://checkout.example/billing"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canEndTrial":true,"cancelAtPeriodEnd":true}}
+  answer fetch "https://lares.test/rpc/billing/portal" with 200 {"json":{"url":"https://checkout.example/billing"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -65,9 +65,9 @@ test "A cancelled trial without a direct renewal offer opens the billing portal"
   expect tree has "billing-refresh"
 
 test "Keeping the same plan quotes the rate from when the trial started"
-  answer fetch "https://rakazo.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canRenewByokTrial":true,"cancelAtPeriodEnd":true,"byokPriceCents":1200,"byokInterval":"month","byokTiers":[{"tier":"standard","name":"Standard","monthlyPriceCents":1500,"annualPriceCents":14400,"computerSize":"standard","computerHours":25}]}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/billing/status" with 200 {"json":{"funding":"byok","state":"trialing","access":true,"canManage":true,"hasCustomer":true,"canRenewByokTrial":true,"cancelAtPeriodEnd":true,"byokPriceCents":1200,"byokInterval":"month","byokTiers":[{"tier":"standard","name":"Standard","monthlyPriceCents":1500,"annualPriceCents":14400,"computerSize":"standard","computerHours":25}]}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

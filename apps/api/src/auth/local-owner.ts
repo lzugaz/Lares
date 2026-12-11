@@ -1,6 +1,6 @@
-import { CLIENT_IP_HEADER, ensureLocalOwner } from "@rakazo/auth";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { CLIENT_IP_HEADER, ensureLocalOwner } from "@lares/auth";
+import type { PrismaClient } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import type { AppEnv } from "../env.js";
 import { isLocalClientIp } from "../http/client-ip.js";
 

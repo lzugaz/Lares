@@ -1,4 +1,4 @@
-import type { RunErrorKind } from "@rakazo/contracts";
+import type { RunErrorKind } from "@lares/contracts";
 import {
   COMPUTER_DAMAGED_ERROR,
   COMPUTER_PROVIDER_UNAVAILABLE_ERROR,
@@ -8,7 +8,7 @@ import {
   COMPUTER_UNRESPONSIVE_ERROR,
   isComputerAllowanceUsed,
   providerQuotaResetAt,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import { stuckWorkStatusMessages } from "./stuck-work.js";
 
 export const MISSING_TOOL_FINAL_RESPONSE_ERROR =

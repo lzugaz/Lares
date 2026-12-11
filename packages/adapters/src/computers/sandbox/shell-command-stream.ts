@@ -1,8 +1,8 @@
 import { setImmediate } from "node:timers/promises";
-import type { ProcessEvent } from "@rakazo/adapter-kit";
-import { SandboxCwdMissingError } from "@rakazo/adapter-kit";
-import { redactedRanges, redactSecrets } from "@rakazo/core";
-import { BoundedCommandOutput, COMMAND_OUTPUT_OMITTED } from "@rakazo/core/node/sandbox-command";
+import type { ProcessEvent } from "@lares/adapter-kit";
+import { SandboxCwdMissingError } from "@lares/adapter-kit";
+import { redactedRanges, redactSecrets } from "@lares/core";
+import { BoundedCommandOutput, COMMAND_OUTPUT_OMITTED } from "@lares/core/node/sandbox-command";
 import { automated } from "../../messaging/automated-messages.prompt.js";
 import { shortenPlainText } from "../../runtime/context/context-selection.js";
 import { TOOL_RESULT_TEXT_LIMIT } from "../../runtime/pi/pi-runtime-limits.js";

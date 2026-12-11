@@ -25,26 +25,26 @@ export const NL_MESSAGES: Record<string, string> = {
     "Voer deze code in Lares in om te bevestigen dat jij het bent:",
   Unsubscribe: "Afmelden",
   "Open Lares": "Open Lares",
-  "We received your Rakazo plugin": "We hebben je Rakazo-plug-in ontvangen",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Bedankt voor het insturen van een plug-in voor de Rakazo-marketplace.",
+  "We received your Lares plugin": "We hebben je Lares-plug-in ontvangen",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Bedankt voor het insturen van een plug-in voor de Lares-marketplace.",
   "We review every submission and will email you when it's done.":
     "We beoordelen elke inzending en mailen je zodra we klaar zijn.",
   "If you did not submit a plugin, ignore this email.":
     "Heb je geen plug-in ingestuurd? Negeer dan deze e-mail.",
-  "{name} is in the Rakazo marketplace": "{name} staat in de Rakazo-marketplace",
-  "Your Rakazo plugin submission: {name}": "Je Rakazo-plug-ininzending: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} staat nu in de Rakazo-pluginmarketplace.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "We konden {name} niet opnemen in de Rakazo-pluginmarketplace.",
-  "Confirm your Rakazo page claim": "Bevestig je paginaclaim bij Rakazo",
+  "{name} is in the Lares marketplace": "{name} staat in de Lares-marketplace",
+  "Your Lares plugin submission: {name}": "Je Lares-plug-ininzending: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} staat nu in de Lares-pluginmarketplace.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "We konden {name} niet opnemen in de Lares-pluginmarketplace.",
+  "Confirm your Lares page claim": "Bevestig je paginaclaim bij Lares",
   "Confirm claim": "Claim bevestigen",
   "We review every claim once it's confirmed and will email you when it's done.":
     "We beoordelen elke claim zodra die is bevestigd en mailen je wanneer we klaar zijn.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Deze link verloopt over één dag. Als je geen pagina hebt geclaimd, negeer dan deze e-mail.",
-  "Your Rakazo page claim: {name}": "Je paginaclaim bij Rakazo: {name}",
+  "Your Lares page claim: {name}": "Je paginaclaim bij Lares: {name}",
   "Your changes to the {name} page are approved.":
     "Je wijzigingen aan de pagina {name} zijn goedgekeurd.",
   "We couldn't approve your changes to the {name} page.":

@@ -1,18 +1,18 @@
+import type { AppContract, ProductEvent } from "@lares/contracts";
+import { CLIENT_BUILD_HEADER, formatClientBuild } from "@lares/contracts";
+import { displayIdentityEvent, displayIdentityResult } from "@lares/core";
+import { identityLabels } from "@lares/i18n/identity-display";
+import { clientCorrelationHeaders, responseCorrelation } from "@lares/logging/monitoring";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import type { ContractRouterClient } from "@orpc/contract";
-import type { AppContract, ProductEvent } from "@rakazo/contracts";
-import { CLIENT_BUILD_HEADER, formatClientBuild } from "@rakazo/contracts";
-import { displayIdentityEvent, displayIdentityResult } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
-import { clientCorrelationHeaders, responseCorrelation } from "@rakazo/logging/monitoring";
 import { authClient } from "../auth/auth";
 import { i18n } from "../locale/i18n";
 import { CLIENT_BUILD } from "../platform/client-build";
 import { reportClientError } from "../platform/monitoring";
 
-const SPACE_STORAGE_KEY = "rakazo:space-id";
-export const ORGANIZATION_SPACES_STORAGE_KEY = "rakazo:org-spaces";
+const SPACE_STORAGE_KEY = "lares:space-id";
+export const ORGANIZATION_SPACES_STORAGE_KEY = "lares:org-spaces";
 
 type RpcClientContext = {
   spaceId?: string | null;
@@ -30,7 +30,7 @@ export function selectedSpaceId(): string | null {
 }
 
 /** Fired after the selected Space changes, so per-organization state (billing) can reload. */
-export const SPACE_SELECTED_EVENT = "rakazo:space-selected";
+export const SPACE_SELECTED_EVENT = "lares:space-selected";
 
 export function selectSpace(id: string): boolean {
   let selected: boolean;
@@ -58,14 +58,14 @@ export function clearSpaceSelection(): void {
   }
 }
 
-/** Adds `x-rakazo-space-id` when a space is selected. */
+/** Adds `x-lares-space-id` when a space is selected. */
 export function withSpaceHeaders(
   init?: HeadersInit,
   spaceId: string | null = selectedSpaceId(),
 ): Headers {
   const headers = new Headers(init);
-  if (spaceId) headers.set("x-rakazo-space-id", spaceId);
-  else headers.delete("x-rakazo-space-id");
+  if (spaceId) headers.set("x-lares-space-id", spaceId);
+  else headers.delete("x-lares-space-id");
   return headers;
 }
 

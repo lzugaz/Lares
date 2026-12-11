@@ -1,6 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { CalendarEntry, CalendarEntryStatus } from "@rakazo/contracts";
-import { ClientError, followStream } from "@rakazo/core";
+import type { CalendarEntry, CalendarEntryStatus } from "@lares/contracts";
+import { ClientError, followStream } from "@lares/core";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,7 +33,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Calendar as CalendarIcon,

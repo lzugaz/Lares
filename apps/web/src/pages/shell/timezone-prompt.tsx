@@ -1,6 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { Me } from "@rakazo/contracts";
-import { deviceTimezoneStep, localTimezone, timeZonePlace } from "@rakazo/core";
+import type { Me } from "@lares/contracts";
+import { deviceTimezoneStep, localTimezone, timeZonePlace } from "@lares/core";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,7 +8,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { keepTimezone, keptTimezones } from "../../lib/locale/kept-timezone";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

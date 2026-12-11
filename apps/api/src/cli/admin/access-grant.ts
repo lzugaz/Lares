@@ -1,5 +1,5 @@
-import type { ByokTier } from "@rakazo/contracts";
-import { BYOK_TIERS, ByokTierSchema } from "@rakazo/contracts";
+import type { ByokTier } from "@lares/contracts";
+import { BYOK_TIERS, ByokTierSchema } from "@lares/contracts";
 import {
   activeFreeByokTier,
   FREE_BYOK_ACCOUNT_SELECT,
@@ -7,7 +7,7 @@ import {
   isOwnerRole,
   needsBillingPortal,
   publishOrganizationChange,
-} from "@rakazo/db";
+} from "@lares/db";
 import { applyAccessGrants, createAccessGrant } from "../../auth/access-grants.js";
 import { adminEmail, findAdminAccount } from "./account-target.js";
 import type { AdminCommand, AdminContext } from "./admin-command.js";

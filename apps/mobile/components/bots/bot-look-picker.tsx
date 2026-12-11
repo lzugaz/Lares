@@ -1,7 +1,7 @@
+import { BOT_COLORS, LARES_AVATAR_STYLES } from "@lares/contracts";
+import { botLookState, botLookWithColor, botLookWithStyle } from "@lares/core";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { BOT_COLORS, LARES_AVATAR_STYLES } from "@rakazo/contracts";
-import { botLookState, botLookWithColor, botLookWithStyle } from "@rakazo/core";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useMobileTokens } from "../../lib/native/native";

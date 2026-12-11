@@ -1,5 +1,5 @@
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
-import type { CatalogConnectionTarget } from "@rakazo/core/app-catalog";
+import type { Connection, ConnectionCatalogItem } from "@lares/contracts";
+import type { CatalogConnectionTarget } from "@lares/core/app-catalog";
 import {
   buildFeaturedConnectorTiles,
   catalogConnectionBegin,
@@ -10,11 +10,11 @@ import {
   isCatalogItemConnected,
   matchFeaturedConnectorId,
   nextCatalogAccountLabel,
-} from "@rakazo/core/app-catalog";
+} from "@lares/core/app-catalog";
 import {
   activeOrganizationForSpace,
   connectionSharingOrganization,
-} from "@rakazo/core/organizations";
+} from "@lares/core/organizations";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

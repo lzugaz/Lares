@@ -1,14 +1,12 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { AgentImportMemoryDestination, AgentImportPlan, Bot, Group } from "@rakazo/contracts";
+import { useTimeout } from "@lares/chat-ui/hooks";
+import type { AgentImportMemoryDestination, AgentImportPlan, Bot, Group } from "@lares/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
   BOT_NAME_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
-} from "@rakazo/contracts";
-import type { GrokBot, GrokBotGroup, ResolvedGrokBotGroup } from "@rakazo/core";
+} from "@lares/contracts";
+import type { GrokBot, GrokBotGroup, ResolvedGrokBotGroup } from "@lares/core";
 import {
   AGENT_IMPORT_NOT_FOUND,
   agentImportSelection,
@@ -20,7 +18,9 @@ import {
   parseGrokBotBundle,
   resolveGrokBotGroups,
   restoreGrokBotGroups,
-} from "@rakazo/core";
+} from "@lares/core";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import * as Clipboard from "expo-clipboard";
 import { useRouter } from "expo-router";
 import { useMemo, useRef, useState } from "react";

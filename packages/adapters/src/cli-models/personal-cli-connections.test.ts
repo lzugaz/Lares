@@ -1,6 +1,6 @@
-import type { AgentRunRequest, AgentRuntime } from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntime } from "@lares/adapter-kit";
+import { ConnectionSetupError } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildModelConnectPlaintext, modelCredentialDto } from "../models/model-connect.js";
 import {
@@ -48,13 +48,13 @@ describe("personalCliCatalogEntries", () => {
         placeholder: true,
         images: true,
         cliSetup: {
-          signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+          signInCommand: 'agy acp --gemini-dir "$HOME/.lares-antigravity" --login',
         },
       }),
     ]);
   });
 
-  it("stays unavailable on hosted Rakazo, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
+  it("stays unavailable on hosted Lares, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),
@@ -86,7 +86,7 @@ describe("personalCliCatalogEntries", () => {
       }),
     ).toEqual([]);
 
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
+    vi.stubEnv("LARES_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),

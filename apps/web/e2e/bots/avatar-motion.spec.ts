@@ -1,5 +1,5 @@
+import { avatarIdentitySeed, avatarPhaseMs } from "@lares/core";
 import { expect, test } from "@playwright/test";
-import { avatarIdentitySeed, avatarPhaseMs } from "@rakazo/core";
 import { captureScreenshot } from "../helpers/helpers";
 
 test("photo working avatars show a visible ring while idle avatars stay plain", async ({
@@ -11,8 +11,8 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
   const working = page.locator(".avatar-working");
   await expect(working).toBeVisible();
   await expect(working).toHaveAttribute("data-working", "true");
-  const picture = working.locator(".rakazo-bot-avatar-picture");
-  const ring = working.locator(".rakazo-bot-avatar-ring");
+  const picture = working.locator(".lares-bot-avatar-picture");
+  const ring = working.locator(".lares-bot-avatar-ring");
   await expect(picture).toBeVisible();
   await expect(ring).toBeVisible();
 
@@ -31,9 +31,9 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
   });
   expect(overflow).not.toBe("hidden");
   expect(pictureOverflow).toBe("hidden");
-  expect(ringAnimation).toBe("rakazo-avatar-spin");
+  expect(ringAnimation).toBe("lares-avatar-spin");
   expect(ringColor).toBe(workingColor);
-  expect(pictureAnimation).toBe("rakazo-avatar-breathe");
+  expect(pictureAnimation).toBe("lares-avatar-breathe");
   const firstPictureTransform = await picture.evaluate((el) => getComputedStyle(el).transform);
   await page.waitForTimeout(300);
   const secondPictureTransform = await picture.evaluate((el) => getComputedStyle(el).transform);
@@ -41,8 +41,8 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
 
   const idle = page.locator(".avatar-idle");
   await expect(idle).toHaveAttribute("data-working", "false");
-  await expect(idle.locator(".rakazo-bot-avatar-ring")).toHaveCount(0);
-  await expect(idle.locator(".rakazo-bot-avatar-picture")).toHaveCSS("animation-name", "none");
+  await expect(idle.locator(".lares-bot-avatar-ring")).toHaveCount(0);
+  await expect(idle.locator(".lares-bot-avatar-picture")).toHaveCSS("animation-name", "none");
   await captureScreenshot(page, testInfo, "avatar-photo-working-and-idle");
 });
 
@@ -54,8 +54,8 @@ test("photo avatar animations stay still when reduced motion is enabled", async 
   await expect(avatar).toBeVisible();
   await expect(avatar).toHaveAttribute("data-working", "true");
 
-  const ring = avatar.locator(".rakazo-bot-avatar-ring");
-  const picture = avatar.locator(".rakazo-bot-avatar-picture");
+  const ring = avatar.locator(".lares-bot-avatar-ring");
+  const picture = avatar.locator(".lares-bot-avatar-picture");
   await expect(ring).toBeVisible();
   const snapshot = () =>
     Promise.all([
@@ -82,10 +82,10 @@ test("a working Lares character moves its body, with no ring", async ({ page }) 
   await page.goto("/e2e/fixtures/avatar-motion.html");
   const shape = page.locator(".avatar-shape-working");
   await expect(shape).toHaveAttribute("data-working", "true");
-  await expect(page.locator(".rakazo-bot-avatar-ring")).toHaveCount(1);
-  await expect(shape.locator(".rakazo-mascot-avatar-body-working")).toHaveCSS("opacity", "1");
-  await expect(shape.locator(".rakazo-mascot-avatar-body-working")).toHaveCSS(
+  await expect(page.locator(".lares-bot-avatar-ring")).toHaveCount(1);
+  await expect(shape.locator(".lares-mascot-avatar-body-working")).toHaveCSS("opacity", "1");
+  await expect(shape.locator(".lares-mascot-avatar-body-working")).toHaveCSS(
     "animation-name",
-    /rakazo-mascot-/,
+    /lares-mascot-/,
   );
 });

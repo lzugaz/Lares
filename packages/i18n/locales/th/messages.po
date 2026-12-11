@@ -11705,8 +11705,8 @@ msgid "Quotes"
 msgstr "การอ้างถึง"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Lares."
-msgstr "rakazo-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

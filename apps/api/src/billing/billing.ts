@@ -1,4 +1,3 @@
-import { ORPCError } from "@orpc/server";
 import type {
   BillingPrice,
   BillingProvider,
@@ -9,8 +8,8 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@lares/adapter-kit";
 import {
   holdsBillingSubscription,
   mediaBalance,
@@ -19,7 +18,7 @@ import {
   sandboxDisplayedHourMicros,
   sandboxHoursLeft,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import type {
   Actor,
   BillingClient,
@@ -27,16 +26,16 @@ import type {
   ByokInterval,
   ByokPlanQuote,
   ByokTier,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   INVITED_TRIAL_WEEKS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
   TRIAL_DAYS,
-} from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@lares/contracts";
+import { ClientError, retry } from "@lares/core";
+import type { BillingAccount, PrismaClient } from "@lares/db";
 import {
   activeFreeByokTier,
   billingAccountForOrganization,
@@ -63,8 +62,9 @@ import {
   syncBillingSnapshot,
   syncCreditPurchases,
   unexpiredCreditAccount,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import { applyAccessGrants, grantCreditCode } from "../auth/access-grants.js";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import { createByokPlanChanger } from "./byok-plan-changes.js";

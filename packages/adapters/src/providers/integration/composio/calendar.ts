@@ -5,14 +5,14 @@ import type {
   ConnectedCalendarOperation,
   ConnectedCalendarProvider,
   ConnectedConnector,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import type {
   CalendarRef,
   CalendarResponse,
   EventDraft as EventDraftSchema,
-} from "@rakazo/contracts";
-import { CalendarResults } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/contracts";
+import { CalendarResults } from "@lares/contracts";
+import { getLogger } from "@lares/logging";
 import * as z from "zod";
 import { accessRefusal, isComposioOutage, sanitizeIntegrationError } from "./composio-errors.js";
 import { CALENDAR_READ_ONLY_DETAIL } from "./composio-refusals.prompt.js";
@@ -288,7 +288,7 @@ async function google(
           `RRULE:FREQ=${recurrence.frequency.toUpperCase()};INTERVAL=${recurrence.interval}${recurrence.count ? `;COUNT=${recurrence.count}` : ""}`,
         ],
       }),
-      extendedProperties: { private: { rakazoRequest: eventId } },
+      extendedProperties: { private: { laresRequest: eventId } },
     },
   });
   const saved =
@@ -297,12 +297,12 @@ async function google(
       : response;
   if (!okay(saved)) return response.status === 409 ? { status: "uncertain" } : failure(saved, true);
   const result = z
-    .object({ id, extendedProperties: z.object({ private: z.object({ rakazoRequest: text }) }) })
+    .object({ id, extendedProperties: z.object({ private: z.object({ laresRequest: text }) }) })
     .safeParse(saved.data);
   if (
     !result.success ||
     result.data.id !== eventId ||
-    result.data.extendedProperties.private.rakazoRequest !== eventId
+    result.data.extendedProperties.private.laresRequest !== eventId
   )
     return { status: "uncertain" };
   return okayResult(operation.action, { id: eventId, calendar });

@@ -1,4 +1,4 @@
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
+import type { ToolQuestion, ToolQuestionAnswer } from "@lares/contracts";
 
 export interface AdapterContext {
   operationId: string;

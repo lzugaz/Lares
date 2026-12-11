@@ -1,6 +1,6 @@
-import type { EffectiveApprovalTarget, SettingsScope } from "@rakazo/contracts";
-import { ANY_SITE_RULE_VALUE, APPROVAL_RULES_CHANGED, ScopedBatchAction } from "@rakazo/contracts";
-import { approvalRuleTargetKey, ClientError, toolAllowsStandingApproval } from "@rakazo/core";
+import type { EffectiveApprovalTarget, SettingsScope } from "@lares/contracts";
+import { ANY_SITE_RULE_VALUE, APPROVAL_RULES_CHANGED, ScopedBatchAction } from "@lares/contracts";
+import { approvalRuleTargetKey, ClientError, toolAllowsStandingApproval } from "@lares/core";
 import * as z from "zod";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

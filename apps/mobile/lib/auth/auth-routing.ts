@@ -1,4 +1,4 @@
-import type { AuthMode } from "@rakazo/core";
+import type { AuthMode } from "@lares/core";
 import { router } from "expo-router";
 
 export const explicitSignInRoute = {

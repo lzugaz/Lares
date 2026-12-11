@@ -1,7 +1,7 @@
-import type { RpcInput } from "@rakazo/contracts";
-import { artifactPreviewKind, attachmentSizeLabel } from "@rakazo/contracts";
-import { inferAttachmentMimeType } from "@rakazo/core/attachment-mime";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { RpcInput } from "@lares/contracts";
+import { artifactPreviewKind, attachmentSizeLabel } from "@lares/contracts";
+import { inferAttachmentMimeType } from "@lares/core/attachment-mime";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, rpc, rpcFromFile, serverBase } from "../api/client.ts";
 import { threadTarget } from "./thread-store.ts";

@@ -1,5 +1,5 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
+import type { TransactionalEmail } from "@lares/adapter-kit";
 import { Link, Text } from "react-email";
 import { Button, emailText, greeting, linkStyle, message } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";

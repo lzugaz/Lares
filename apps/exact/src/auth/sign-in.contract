@@ -52,7 +52,7 @@ component SignIn
     : codeStep or usingCode ? "Continue"
     : mode == "up" ? "Create account" : mode == "forgot" ? "Send reset link" : "Sign in")
   derive title = (sent or codeStep ? "Check your email"
-    : chooser or not options.password ? "Welcome to Rakazo"
+    : chooser or not options.password ? "Welcome to Lares"
     : mode == "up" ? "Create your account" : mode == "forgot" ? "Reset your password" : "Welcome back")
   view
     column navigationKey=`${entry.id}` navigationBar="none" position="absolute" inset=0 background-color="background"

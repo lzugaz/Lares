@@ -72,7 +72,7 @@ component MeetingTranscriptScreen
             SettingsButton(label="Delete transcript", kind="secondary", enabled=(not busy),
               press=askDelete, testId="transcript-delete")
       dialog id="delete-transcript-dialog" role="alertdialog" aria-label="Delete this transcript?"
-        text "The transcript will be removed from Rakazo."
+        text "The transcript will be removed from Lares."
         button commandfor="delete-transcript-dialog" command="close"
           text "Cancel"
         button press=confirmDelete commandfor="delete-transcript-dialog" command="close" destructive=true testId="transcript-delete-confirm"

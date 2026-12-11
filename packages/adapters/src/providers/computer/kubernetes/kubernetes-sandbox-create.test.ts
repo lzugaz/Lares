@@ -1,7 +1,7 @@
 import type { ConfigurationOptions, V1Pod } from "@kubernetes/client-node";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@lares/adapter-kit";
+import { deferred } from "@lares/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { providerFor, readyPod } from "./kubernetes-sandbox.test-support.js";
 
@@ -72,7 +72,7 @@ describe("Kubernetes pod create requests", () => {
       expect(outcome).toBe("pending");
       expect(readNamespacedPod).toHaveBeenCalledTimes(2);
       const name = createNamespacedPod.mock.calls[0]?.[0].body.metadata.name;
-      expect(readNamespacedPod.mock.calls[1]?.[0]).toEqual({ name, namespace: "rakazo-sandboxes" });
+      expect(readNamespacedPod.mock.calls[1]?.[0]).toEqual({ name, namespace: "lares-sandboxes" });
       expect(deleteNamespacedPod.mock.calls[0]?.[0]).toMatchObject({ name });
       expect((await sdkSignal(readNamespacedPod.mock.calls[1]?.[1])).aborted).toBe(false);
       expect((await sdkSignal(deleteNamespacedPod.mock.calls[0]?.[1])).aborted).toBe(false);
@@ -96,7 +96,7 @@ describe("Kubernetes pod create requests", () => {
         readNamespacedPod.mockReturnValue(deferred<V1Pod>().promise);
       else
         readNamespacedPod.mockResolvedValue({
-          metadata: { labels: state === "other bot" ? { "rakazo-bot-id": "bot-b" } : {} },
+          metadata: { labels: state === "other bot" ? { "lares-bot-id": "bot-b" } : {} },
         });
       const result = providerFor({
         createNamespacedPod,

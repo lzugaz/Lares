@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import { lstat, mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
-import type { DesktopSetup } from "@rakazo/contracts";
+import type { DesktopSetup } from "@lares/contracts";
 import {
   parseStoredServers,
   parseStoredSetup,

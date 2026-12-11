@@ -1,5 +1,5 @@
-import type { OutgoingDraft } from "@rakazo/contracts";
-import { CATALOG_APPROVAL_TOOL, outgoingDraftAnswer } from "@rakazo/contracts";
+import type { OutgoingDraft } from "@lares/contracts";
+import { CATALOG_APPROVAL_TOOL, outgoingDraftAnswer } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import { editOutgoingDraft } from "./outgoing-draft.js";
 

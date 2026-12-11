@@ -1,6 +1,6 @@
-import type { ComputerProviderSettings } from "@rakazo/contracts";
-import { safeComputerProviderProblem } from "@rakazo/contracts/computer";
-import { initialSettingsValues } from "@rakazo/core/provider-settings-form";
+import type { ComputerProviderSettings } from "@lares/contracts";
+import { safeComputerProviderProblem } from "@lares/contracts/computer";
+import { initialSettingsValues } from "@lares/core/provider-settings-form";
 import type { Args, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 import { keptProfile } from "../auth/session.ts";

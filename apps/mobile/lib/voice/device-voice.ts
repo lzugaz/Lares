@@ -1,10 +1,10 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@lares/logging/best-effort";
 import * as SecureStore from "expo-secure-store";
 import { rpc } from "../api/api";
 
 // New key so devices that silently defaulted to on-device voice without a provider reset to off.
-export const DEVICE_VOICE_KEY = "rakazo.device-voice.opt-in";
-const LEGACY_DEVICE_VOICE_KEY = "rakazo.device-voice";
+export const DEVICE_VOICE_KEY = "lares.device-voice.opt-in";
+const LEGACY_DEVICE_VOICE_KEY = "lares.device-voice";
 
 let choices = 0;
 let lastWrite: Promise<unknown> = Promise.resolve();

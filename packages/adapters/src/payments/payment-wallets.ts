@@ -3,16 +3,16 @@ import type {
   PaymentWalletCredential,
   PaymentWalletProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   PaymentWalletDisconnected,
   PaymentWalletRequestRejected,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { PaymentWalletStatus } from "@rakazo/contracts";
-import { WalletVerificationUrlSchema } from "@rakazo/contracts";
-import type { PaymentWallet, Prisma, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import type { PaymentWalletStatus } from "@lares/contracts";
+import { WalletVerificationUrlSchema } from "@lares/contracts";
+import type { PaymentWallet, Prisma, PrismaClient } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import { withRefreshLock } from "../locks/refresh-lock.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";

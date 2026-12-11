@@ -1,4 +1,4 @@
-import { modelRoleChoiceKey } from "@rakazo/contracts";
+import { modelRoleChoiceKey } from "@lares/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
@@ -41,7 +41,7 @@ describePostgres("model roles (PostgreSQL)", () => {
       data: {
         id: userId,
         name: "Model Roles",
-        email: `${userId}@rakazo.test`,
+        email: `${userId}@lares.test`,
         emailVerified: false,
       },
     });

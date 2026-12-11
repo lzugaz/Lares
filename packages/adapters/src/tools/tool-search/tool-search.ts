@@ -1,5 +1,5 @@
-import type { ToolSearchHit, ToolSearchRequest, ToolSearchResult } from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+import type { ToolSearchHit, ToolSearchRequest, ToolSearchResult } from "@lares/adapter-kit";
+import { bestEffort } from "@lares/logging";
 import { catalogEntryScore } from "../lazy-tool-catalog.js";
 
 interface SourceResult {

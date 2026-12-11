@@ -1,6 +1,6 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { runContinueJob } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { JobPublisher } from "@lares/adapter-kit";
+import { runContinueJob } from "@lares/adapter-kit";
+import { getLogger } from "@lares/logging";
 
 /**
  * Nudges a committed run to start now, or at `at`. It never rejects: the run row is the durable

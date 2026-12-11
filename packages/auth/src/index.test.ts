@@ -187,7 +187,7 @@ describe("buildTrustedOrigins", () => {
   }
 
   const mobile = [
-    "rakazo://",
+    "lares://",
     "http://localhost:8081",
     "http://127.0.0.1:8081",
     "http://localhost:19006",
@@ -218,14 +218,14 @@ describe("passwordResetEmail", () => {
   it("keeps the reset URL in text and escapes user-controlled HTML", async () => {
     const message = await passwordResetEmail(
       { id: "user-1", email: "ada@example.test", name: '<Ada & "team">' },
-      "https://rakazo.test/reset-password?token=secret&next=1",
+      "https://lares.test/reset-password?token=secret&next=1",
     );
 
     expect(message).toMatchObject({
       to: "ada@example.test",
       subject: "Reset your Lares password",
     });
-    expect(message.text).toContain("https://rakazo.test/reset-password?token=secret&next=1");
+    expect(message.text).toContain("https://lares.test/reset-password?token=secret&next=1");
     expect(message.html).toContain("&lt;Ada &amp; &quot;team&quot;&gt;");
     expect(message.html).toContain("token=secret&amp;next=1");
     expect(message.html).not.toContain('<Ada & "team">');

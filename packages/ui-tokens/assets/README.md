@@ -5,7 +5,7 @@ with Xcode 26 or newer. Its one layer, `Assets/lares.png`, is the full 1024-pixe
 the shrine in relief, lit from the top left, with a glossy wine flame, the way the website
 carves it into plaster.
 
-`pnpm --filter @rakazo/ui-tokens export:brand` draws that tile from `scripts/render-icon.ts`
+`pnpm --filter @lares/ui-tokens export:brand` draws that tile from `scripts/render-icon.ts`
 (SVG lighting filters blended with sharp, so nothing is hand-painted) and writes every export:
 
 - `Lares.icon/Assets/lares.png`: the source layer itself.
@@ -23,14 +23,10 @@ Under 64 pixels the relief shading blurs away, so favicons are drawn as a bolder
 same shrine and flame (`renderSmall`). Android supplies its own mask; never bake Mac corners, a
 rim, or an outer shadow into adaptive layers.
 
-After exporting, run `pnpm exec tsx apps/www/src/marketing/scripts/render-og.mjs` to refresh the
-marketing page social cards; set `CHROME_PATH` to a headless Chrome executable when
-it is not available at the script's default location.
-
 ## App icon
 
 The app ships one icon, `default` in `APP_ICONS`
-(`packages/contracts/src/clients/app-icons.ts`). Run `pnpm --filter @rakazo/ui-tokens
+(`packages/contracts/src/clients/app-icons.ts`). Run `pnpm --filter @lares/ui-tokens
 export:app-icons` after `export:brand`: it writes the desktop Dock and taskbar files, the
 180-pixel mobile image and the web thumbnail. Add an id to `APP_ICONS` and a source image here
 to offer a choice again; the settings pickers return when there is more than one.

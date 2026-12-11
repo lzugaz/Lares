@@ -1,16 +1,16 @@
-import type { ModelCallObserver } from "@rakazo/adapter-kit";
+import type { ModelCallObserver } from "@lares/adapter-kit";
 import {
   claimFirstGrantSpend,
   creditAccount,
   organizationForMember,
   recordModelCreditReceipt,
   reserveModelCredits,
-} from "@rakazo/db";
+} from "@lares/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HttpDecisionProvider } from "../../approvals/http-decisions.js";
 import { hostedModelCreditObserver } from "./model-credit-observer.js";
 
-vi.mock("@rakazo/db", () => ({
+vi.mock("@lares/db", () => ({
   claimFirstGrantSpend: vi.fn(),
   organizationForMember: vi.fn(),
   creditAccount: vi.fn(),

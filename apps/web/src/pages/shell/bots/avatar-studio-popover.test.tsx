@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
-import { DEFAULT_BOT_AVATAR_COLOR } from "@rakazo/ui-web";
+import { LARES_AVATAR_STYLES } from "@lares/contracts";
+import { DEFAULT_BOT_AVATAR_COLOR } from "@lares/ui-web";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

@@ -1,7 +1,7 @@
+import type { AccountChatPreferencesPatch } from "@lares/contracts";
+import { APP_LOCALE_LABELS } from "@lares/core";
+import { appIconLabel } from "@lares/i18n/app-icon";
 import { useLingui } from "@lingui/react/macro";
-import type { AccountChatPreferencesPatch } from "@rakazo/contracts";
-import { APP_LOCALE_LABELS } from "@rakazo/core";
-import { appIconLabel } from "@rakazo/i18n/app-icon";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";

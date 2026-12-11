@@ -3,8 +3,8 @@ import {
   ResponseBodyTooLargeError,
   readBoundedJsonResponse,
   withAbort,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import { EventSourceParserStream, ParseError } from "eventsource-parser/stream";
 import * as z from "zod";
 import { encodeMcpHeader } from "./event-headers.js";

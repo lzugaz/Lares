@@ -1,4 +1,4 @@
-import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
+import { LARES_AVATAR_STYLES } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import {
   LARES_AVATAR_STYLE_NAMES,

@@ -1,5 +1,5 @@
 import type { Model } from "@earendil-works/pi-ai";
-import type { AgentRunRequest, ConnectorTool } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, ConnectorTool } from "@lares/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import { internalAgentToolResult } from "../../../approvals/approval-effect.js";
 import { selectContext, shortenToolResultText } from "../../context/context-selection.js";

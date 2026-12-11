@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: lares-web\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-26 00:00+0000\n"
 "PO-Revision-Date: \n"
@@ -11712,8 +11712,8 @@ msgid "Quotes"
 msgstr "引用"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Lares."
-msgstr "rakazo-shared 以及以 bot- 開頭的 ID 為 Lares 保留。"
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared 以及以 bot- 開頭的 ID 為 Lares 保留。"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

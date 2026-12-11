@@ -1,5 +1,5 @@
-import type { AdapterContext, BrowserEgressRoute, ComputerRef } from "@rakazo/adapter-kit";
-import { SandboxDamagedError } from "@rakazo/adapter-kit";
+import type { AdapterContext, BrowserEgressRoute, ComputerRef } from "@lares/adapter-kit";
+import { SandboxDamagedError } from "@lares/adapter-kit";
 import { expect, it, vi } from "vitest";
 import type { RunHold } from "../lifecycle/run-attempt.js";
 import { runBrowserRouting } from "./run-browser-routing.js";

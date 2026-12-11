@@ -1,9 +1,9 @@
-import type { PrismaPushTokenStore, WorkActivities } from "@rakazo/adapters";
-import { removePiUserSessions } from "@rakazo/adapters";
-import type { AuthEnv } from "@rakazo/auth";
-import type { ThreadEvents } from "@rakazo/db";
-import { fullMembershipOrganizationIds } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { PrismaPushTokenStore, WorkActivities } from "@lares/adapters";
+import { removePiUserSessions } from "@lares/adapters";
+import type { AuthEnv } from "@lares/auth";
+import type { ThreadEvents } from "@lares/db";
+import { fullMembershipOrganizationIds } from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import { deleteAccountContent } from "../account/account-deletion.js";
 import type { BillingService } from "../billing/billing.js";
 import type { SpaceDeletionDeps } from "../spaces/space-deletion.js";

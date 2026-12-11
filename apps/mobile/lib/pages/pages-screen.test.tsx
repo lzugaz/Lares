@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { PageVisibility } from "@rakazo/contracts";
+import type { PageVisibility } from "@lares/contracts";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -67,7 +67,7 @@ vi.mock("@expo/ui/community/menu", () => ({
   },
 }));
 vi.mock("../layout/side-insets", () => ({ useSideInsets: () => ({}) }));
-vi.mock("@rakazo/chat-ui/native", () => ({ PageIcon: () => null }));
+vi.mock("@lares/chat-ui/native", () => ({ PageIcon: () => null }));
 vi.mock("expo-clipboard", () => ({ setStringAsync: async () => true }));
 vi.mock("expo-router", () => ({
   useLocalSearchParams: () => ({ botId: "b1" }),

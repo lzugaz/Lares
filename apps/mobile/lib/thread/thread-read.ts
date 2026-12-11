@@ -1,6 +1,6 @@
+import type { ReadBoundary } from "@lares/core";
+import { createChatQueues, settleReadBoundary } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import type { ReadBoundary } from "@rakazo/core";
-import { createChatQueues, settleReadBoundary } from "@rakazo/core";
 import { useNavigation } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 import { Alert, AppState } from "react-native";

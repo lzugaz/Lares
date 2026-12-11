@@ -1,10 +1,10 @@
-import type { ProductItem } from "@rakazo/contracts";
+import type { ProductItem } from "@lares/contracts";
 import {
   flatProductText,
   productLinkHref,
   productPhotos,
   productStoreName,
-} from "@rakazo/core/thread-cards";
+} from "@lares/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 
 type Cards = Result<"thread">["rows"][number]["products"];

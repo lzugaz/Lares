@@ -3,8 +3,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { RunStatus } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import type { RunStatus } from "@lares/contracts";
 import {
   assertTransition,
   BACKGROUND_HELPER_TRIGGER,
@@ -15,17 +15,17 @@ import {
   redactSecrets,
   truncatePlainText,
   userRunError,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma, PrismaClient } from "@lares/db";
 import {
   databaseOutage,
   retryWhileDatabaseUnavailable,
   spaceTakesWork,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { sanitizedError } from "@rakazo/logging/monitoring";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
+import { sanitizedError } from "@lares/logging/monitoring";
 import {
   routineSleepNotAfter,
   scheduleComputerSleep,
@@ -544,7 +544,7 @@ export async function retryRunSetup(
   );
   const reportedSetupError = sanitizedError(setupError, (text) => redactSecrets(text, runSecrets));
   // An outage at the computer provider or the key manager, or a paused turn's tool going
-  // offline, is retried like any setup failure, but is not a Rakazo bug to report.
+  // offline, is retried like any setup failure, but is not a Lares bug to report.
   const providerOutage =
     setupError instanceof SandboxUnavailableError ||
     setupError instanceof SandboxRateLimitError ||

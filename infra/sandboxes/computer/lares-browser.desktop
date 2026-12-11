@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lares Browser
+Comment=Chromium with Lares container flags and profile isolation
+Exec=/usr/local/bin/lares-browser %U
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;
+StartupNotify=false

@@ -1,4 +1,4 @@
-import { laresAvatarArt, laresAvatarSilhouette } from "@rakazo/core";
+import { laresAvatarArt, laresAvatarSilhouette } from "@lares/core";
 import type { ReactNode } from "react";
 import { memo, useId } from "react";
 import type { ColorValue } from "react-native";

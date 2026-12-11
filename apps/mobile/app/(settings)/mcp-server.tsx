@@ -1,7 +1,5 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { mcpServerConnection, mcpServerNeedsSignIn } from "@rakazo/contracts";
-import type { McpServerAccess, RemoteMcpServerEdit } from "@rakazo/core";
+import { mcpServerConnection, mcpServerNeedsSignIn } from "@lares/contracts";
+import type { McpServerAccess, RemoteMcpServerEdit } from "@lares/core";
 import {
   mcpAdvancedInUse,
   mcpHeaderEditValid,
@@ -10,8 +8,10 @@ import {
   remoteMcpServerEdit,
   remoteMcpServerUpdate,
   sameMcpServerAccess,
-} from "@rakazo/core";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
+} from "@lares/core";
+import { mcpServerStatusLabel } from "@lares/i18n/plugin-catalog";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";

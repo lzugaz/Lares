@@ -25,12 +25,12 @@ export interface Run {
   aborted: boolean;
 }
 
-export function vm(name: string, botId = "bot-a", tags = ["rakazo"], status = "running"): Vm {
+export function vm(name: string, botId = "bot-a", tags = ["lares"], status = "running"): Vm {
   return {
     name,
     host: `${name}.exe.xyz`,
     status,
-    comment: `rakazo computer for bot ${botId}`,
+    comment: `lares computer for bot ${botId}`,
     tags,
     boots: 0,
   };

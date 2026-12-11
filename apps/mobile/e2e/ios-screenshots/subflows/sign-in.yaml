@@ -1,4 +1,4 @@
-appId: com.rakazo.app
+appId: com.lares.app
 ---
 - runFlow: launch-app.yaml
 - runFlow:
@@ -10,9 +10,9 @@ appId: com.rakazo.app
     visible: "Sign in to Lares"
     timeout: 15000
 - tapOn: "Email"
-- inputText: ${RAKAZO_ACTIVE_EMAIL}
+- inputText: ${LARES_ACTIVE_EMAIL}
 - tapOn: "Password"
-- inputText: ${RAKAZO_SCREENSHOT_PASSWORD}
+- inputText: ${LARES_SCREENSHOT_PASSWORD}
 # hideKeyboard fails on newer simulators; tapping the title dismisses the keyboard everywhere.
 - tapOn: "Sign in to Lares"
 - tapOn: "Sign in"

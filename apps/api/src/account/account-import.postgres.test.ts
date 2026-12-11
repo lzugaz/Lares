@@ -7,12 +7,12 @@ import type {
   ArtifactStore,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { LocalAgentHomeStore } from "@rakazo/adapters";
-import type { AccountExportRecord, Actor } from "@rakazo/contracts";
-import { PAGE_SOURCE_MAX_BYTES } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb, createOrganizationForUser } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import { LocalAgentHomeStore } from "@lares/adapters";
+import type { AccountExportRecord, Actor } from "@lares/contracts";
+import { PAGE_SOURCE_MAX_BYTES } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb, createOrganizationForUser } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AccountImportError, importAccount } from "./account-import.js";
 import {
@@ -323,7 +323,7 @@ describePostgres("account import (PostgreSQL)", () => {
   const actor: Actor = {
     userId,
     spaceId: baseSpaceId,
-    email: `${userId}@rakazo.test`,
+    email: `${userId}@lares.test`,
     isDeploymentOwner: false,
   };
   const stored = new Map<string, Uint8Array>();
@@ -393,7 +393,7 @@ describePostgres("account import (PostgreSQL)", () => {
     db = createDb(databaseUrl!, { encryptContent: true });
     prisma = db.prisma;
     system = asSystem(prisma);
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-account-import-"));
+    root = await mkdtemp(path.join(tmpdir(), "lares-account-import-"));
     home = new LocalAgentHomeStore(root);
     const now = new Date();
     await system.user.create({

@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { ArtifactStore, MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+import type { ArtifactStore, MessagingInboundAttachment } from "@lares/adapter-kit";
+import { createAdapterContext } from "@lares/adapter-kit";
+import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
@@ -12,7 +12,7 @@ import {
   isAttachmentAudioMimeType,
   isStepScreenshotMimeType,
   STEP_SCREENSHOT_MIME_TYPES,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   AttachmentValidationError,
   attachmentStoredName,
@@ -25,8 +25,8 @@ import {
   retry,
   validateAttachmentMimeType,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   ChatMovedError,
   HIDDEN_ARTIFACT_MIME_TYPES,
@@ -36,7 +36,7 @@ import {
   memberVisibleWhere,
   Prisma,
   withResolvedArtifactVersion,
-} from "@rakazo/db";
+} from "@lares/db";
 import { InboundAttachmentUnavailableError } from "../messaging/inbound-attachments.js";
 import type { DownloadBudget } from "../messaging/intake/download-budget.js";
 

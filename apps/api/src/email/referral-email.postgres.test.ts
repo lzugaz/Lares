@@ -1,7 +1,7 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@lares/adapter-kit";
+import { writeEmailCopyDir } from "@lares/auth/test-email-copy";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb } from "@lares/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { sendReferralEmails } from "./referral-email.js";
 

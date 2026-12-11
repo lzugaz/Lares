@@ -13,10 +13,10 @@ import {
   vaultItemsNotUnderKeys,
   vaultItemsUnderOlderKeys,
   withSecretPersistence,
-} from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { resolveContentEncryption, resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { ContentMigrationMode } from "@rakazo/db";
+} from "@lares/adapters";
+import { loadRootEnv } from "@lares/core/node/load-root-env";
+import { resolveContentEncryption, resolveEncryptionKey } from "@lares/core/node/secrets-guard";
+import type { ContentMigrationMode } from "@lares/db";
 import {
   contentEncryptionStatus,
   createDb,
@@ -25,8 +25,8 @@ import {
   rewrapSpaceKeys,
   rotateSpaceDataKeys,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { moveMcpArgsIntoSecrets } from "../integrations/mcp-args-migration.js";
 import { createSecretMigrationRepository } from "./secret-migration.js";
 
@@ -96,7 +96,7 @@ if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
 // only read, or write plaintext back.
 const encrypting = ["migrate", "rotate", "reencrypt"].includes(command);
 const { prisma, pool, contentKeys } = createDb(process.env.DATABASE_URL, {
-  applicationName: "rakazo-content-encryption",
+  applicationName: "lares-content-encryption",
   keyProvider: contentKeyProviderFromEnv(),
   ...(encrypting ? { encryptContent: true } : {}),
 });

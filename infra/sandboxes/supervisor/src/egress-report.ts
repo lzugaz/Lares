@@ -1,7 +1,7 @@
 import { validateHeaderValue } from "node:http";
-import { deadlineSignal } from "@rakazo/core";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+import { deadlineSignal } from "@lares/core";
+import { loadRootEnv } from "@lares/core/node/load-root-env";
+import { resolveSupervisorToken } from "@lares/core/node/secrets-guard";
 
 loadRootEnv();
 

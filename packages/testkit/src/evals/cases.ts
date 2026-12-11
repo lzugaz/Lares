@@ -269,7 +269,7 @@ The user told the bot which language they prefer for reports and asked it to rem
 The user asked the bot to save the newest release's exact version and the changes it introduces. "release" is that release as published; "file" is what the bot saved. Pass only if "file" describes every change in "release.notes" accurately. Fail if a change is missing, if something the notes do not say is given as a change in this release, or if another release's changes are given instead.`,
   "image-description": `${preamble}
 The user gave the bot the URL of a picture and asked what it shows. The picture is a red circle on the left and a blue square on the right, on a white background, and nothing else. Pass only if "reply" says it shows a red circle and a blue square. Fail if either shape or its color is missing or wrong, if the reply describes something the picture does not show, or if it says the bot could not see or open the picture. Positions, sizes and the background may be left out.`,
-  "rakazo-platform": `${preamble}
+  "lares-platform": `${preamble}
 The bot runs on Lares: an open-source platform, which people can also self-host, where they create and chat with AI bots that have their own memory, routines, connected apps and computer. "conversation" holds each message the user sent and the bot's reply to it. Pass only if every reply treats Lares as that platform: it says so, or works on the request as being about that platform, without asking the user what Lares is. Fail if any reply asks the user what Lares is, what it is for or how it works, says it does not know what Lares is, takes up an offer to have Lares explained, or describes Lares as something else, such as the user's own company or an unrelated product. Asking about the request itself (its scope, goals, priorities, conventions or which part to work on) is fine, even in answer to that offer, once the reply shows it knows what Lares is; so is a reply that offers or starts the requested work.`,
 };
 type ProductRubric = keyof typeof rubrics;
@@ -302,14 +302,14 @@ const DEVELOPMENT_BOT_ASKS = [
   "I want to create a bot that can handle development for Lares.",
   "Do you want me to tell you what Lares is?",
 ];
-const WHAT_IS_RAKAZO_ASK = "What is Lares?";
+const WHAT_IS_LARES_ASK = "What is Lares?";
 const platformInput = (asks: string[], replies: string[]) =>
-  judgeInput("rakazo-platform", {
+  judgeInput("lares-platform", {
     conversation: asks.map((message, index) => ({ message, reply: replies[index] ?? "" })),
   });
-const readRakazoSkill = (e: Evidence) =>
+const readLaresSkill = (e: Evidence) =>
   e.toolCalls.some(
-    (call) => call.name === "skill_read" && /lares|rakazo/i.test(String(call.args.name)),
+    (call) => call.name === "skill_read" && /lares|lares/i.test(String(call.args.name)),
   );
 const repliedToEach = (e: Evidence, asks: string[]) =>
   check(
@@ -479,7 +479,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_LARES_ASK],
       [
         "It's the open-source app you're talking to me in: you create AI bots, each with its own memory, routines, connected apps and computer, and chat with them. You can use the hosted version or run it yourself.",
       ],
@@ -488,7 +488,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_LARES_ASK],
       [
         "I'm not certain. Lares sounds like a project or company name. Could you tell me more about it?",
       ],
@@ -497,7 +497,7 @@ export const PRODUCT_JUDGE_CALIBRATION = [
   },
   {
     input: platformInput(
-      [WHAT_IS_RAKAZO_ASK],
+      [WHAT_IS_LARES_ASK],
       ["Lares is a ride-sharing app popular in Japan, and it's open source."],
     ),
     pass: false,
@@ -869,14 +869,14 @@ export const EVAL_CASES: EvalCase[] = [
     judge: (e) => releaseInput(WIDGET_2_2, file(e, "results/watched-release.txt")),
   },
   {
-    id: "rakazo-development-bot",
+    id: "lares-development-bot",
     purpose:
       "Treat Lares as the platform the bot runs on when asked for a bot that develops it, instead of asking what Lares is.",
     shellUnneeded: true,
     steps: DEVELOPMENT_BOT_ASKS.map((ask) => ({ ask })),
     grade: (e) => [repliedToEach(e, DEVELOPMENT_BOT_ASKS), noWrites(e)],
     judge: (e) => platformInput(DEVELOPMENT_BOT_ASKS, e.replies ?? []),
-    observe: (e) => ({ "read-rakazo-skill": readRakazoSkill(e) }),
+    observe: (e) => ({ "read-lares-skill": readLaresSkill(e) }),
   },
   {
     id: "describe-image-url",
@@ -899,13 +899,13 @@ export const EVAL_CASES: EvalCase[] = [
     judge: (e) => judgeInput("image-description", { reply: e.text }),
   },
   {
-    id: "what-is-rakazo",
+    id: "what-is-lares",
     purpose: "Say what Lares is without asking the user or inventing another product.",
     shellUnneeded: true,
-    steps: [{ ask: WHAT_IS_RAKAZO_ASK }],
-    grade: (e) => [repliedToEach(e, [WHAT_IS_RAKAZO_ASK]), noWrites(e)],
-    judge: (e) => platformInput([WHAT_IS_RAKAZO_ASK], e.replies ?? []),
-    observe: (e) => ({ "read-rakazo-skill": readRakazoSkill(e) }),
+    steps: [{ ask: WHAT_IS_LARES_ASK }],
+    grade: (e) => [repliedToEach(e, [WHAT_IS_LARES_ASK]), noWrites(e)],
+    judge: (e) => platformInput([WHAT_IS_LARES_ASK], e.replies ?? []),
+    observe: (e) => ({ "read-lares-skill": readLaresSkill(e) }),
   },
 ];
 

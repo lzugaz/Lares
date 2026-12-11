@@ -1,5 +1,5 @@
-import type { Bot, Group } from "@rakazo/contracts";
-import { chatSnoozed, chatUserBubbleColors } from "@rakazo/core";
+import type { Bot, Group } from "@lares/contracts";
+import { chatSnoozed, chatUserBubbleColors } from "@lares/core";
 import { useMemo, useRef } from "react";
 import type { ChatTarget } from "../../lib/query/query";
 

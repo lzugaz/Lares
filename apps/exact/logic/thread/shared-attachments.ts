@@ -1,6 +1,6 @@
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { inferAttachmentMimeType } from "@rakazo/core/attachment-mime";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { ATTACHMENT_MAX_COUNT } from "@lares/contracts";
+import { inferAttachmentMimeType } from "@lares/core/attachment-mime";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Storage } from "../../app.contract.d.ts";
 
 const FILES = "app:/data/shared-attachments";

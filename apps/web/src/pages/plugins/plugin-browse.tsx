@@ -1,11 +1,10 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   ConnectionCatalogItem,
   McpSourcePreset,
   PluginMarketplaceEntry,
-} from "@rakazo/contracts";
-import { SUBMIT_PLUGIN_URL } from "@rakazo/contracts";
-import type { CatalogMcpServer } from "@rakazo/core";
+} from "@lares/contracts";
+import { SUBMIT_PLUGIN_URL } from "@lares/contracts";
+import type { CatalogMcpServer } from "@lares/core";
 import {
   addedMcpEndpoints,
   browseMcpPresets,
@@ -17,8 +16,9 @@ import {
   OTHER_PLUGINS,
   presetsOutsideCatalog,
   publicMcpCatalogQuery,
-} from "@rakazo/core";
-import { Button, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@lares/core";
+import { Button, SectionHeading, Spinner } from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";

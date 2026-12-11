@@ -1,9 +1,9 @@
 import path from "node:path";
-import type { AgentToolExecutionResult, ProcessEvent } from "@rakazo/adapter-kit";
-import type { ApprovalMode } from "@rakazo/core";
-import { redactSecrets } from "@rakazo/core";
-import { sandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { AgentToolExecutionResult, ProcessEvent } from "@lares/adapter-kit";
+import type { ApprovalMode } from "@lares/core";
+import { redactSecrets } from "@lares/core";
+import { sandboxCommandTimeoutMs } from "@lares/core/node/sandbox-command";
+import { bestEffort, getLogger } from "@lares/logging";
 import { z } from "zod";
 import { internalAgentToolResult } from "../../approvals/approval-effect.js";
 import type { HostComputerEnvironment } from "../../computers/host/host-computer-protocol.js";

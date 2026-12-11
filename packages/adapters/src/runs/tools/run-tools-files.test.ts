@@ -1,5 +1,5 @@
-import { SandboxFileTooLargeError, SandboxProviderAccountError } from "@rakazo/adapter-kit";
-import { productTextLines } from "@rakazo/core";
+import { SandboxFileTooLargeError, SandboxProviderAccountError } from "@lares/adapter-kit";
+import { productTextLines } from "@lares/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import type * as RunMessagesModule from "../assembly/run-messages.js";

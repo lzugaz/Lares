@@ -38,8 +38,8 @@ export function managedEngineEnv(
   engine: ModelEngine | undefined,
   stackEnv: Map<string, string>,
 ): Record<string, string> {
-  return engine?.alive() && !stackEnv.get("RAKAZO_LOCAL_MODELS_URL")
-    ? { RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE: MEMORY_SAVERS.OLLAMA_KV_CACHE_TYPE }
+  return engine?.alive() && !stackEnv.get("LARES_LOCAL_MODELS_URL")
+    ? { LARES_LOCAL_MODELS_KV_CACHE_TYPE: MEMORY_SAVERS.OLLAMA_KV_CACHE_TYPE }
     : {};
 }
 

@@ -1,4 +1,4 @@
-import { PAGE_PREVIEW_SCROLL_MESSAGE } from "@rakazo/core/page-viewer";
+import { PAGE_PREVIEW_SCROLL_MESSAGE } from "@lares/core/page-viewer";
 
 // The shell only relays preview geometry to Exact and scroll offsets to the opaque page.
 export function scrollablePagePreview(document: string): string {
@@ -24,7 +24,7 @@ export function scrollablePagePreview(document: string): string {
   addEventListener("message", (event) => {
     if (event.source === frame.contentWindow) {
       const report = event.data;
-      if (report?.type !== "rakazo-page:height") return;
+      if (report?.type !== "lares-page:height") return;
       const height = report.scrollHeight ?? report.height;
       if (typeof height !== "number" || !Number.isFinite(height) || height < 0) return;
       documentHeight = Math.min(Number.MAX_SAFE_INTEGER, Math.ceil(height));

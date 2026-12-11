@@ -1,4 +1,4 @@
-import { BotAvatarValueSchema, isBotAvatarFileUrl, parseBotAvatarValue } from "@rakazo/contracts";
+import { BotAvatarValueSchema, isBotAvatarFileUrl, parseBotAvatarValue } from "@lares/contracts";
 import { botLookStyle } from "../bots/bot-look.js";
 import { resolvePersonaColorDef } from "./bot-avatar-colors.js";
 import { LARES_AVATAR_VIEWBOX, laresAvatarMarkup } from "./lares-avatar-art.js";

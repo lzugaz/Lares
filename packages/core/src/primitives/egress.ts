@@ -1,4 +1,4 @@
-import { trimEndChars } from "@rakazo/contracts";
+import { trimEndChars } from "@lares/contracts";
 import { parse } from "tldts";
 
 /**

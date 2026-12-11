@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
+
+import type { LaresDesktop, WorkspaceAppDescriptor } from "@lares/contracts";
+import { WORKSPACE_APPS } from "@lares/contracts";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { RakazoDesktop, WorkspaceAppDescriptor } from "@rakazo/contracts";
-import { WORKSPACE_APPS } from "@rakazo/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -36,7 +37,7 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
-  delete window.rakazoDesktop;
+  delete window.laresDesktop;
 });
 
 async function render(path: string, apps: readonly WorkspaceAppDescriptor[]) {
@@ -124,9 +125,9 @@ it("switches between organizations, marking unread chats in the others", async (
 
 it.each([
   ["in a browser", undefined],
-  ["with a native Windows frame", { platform: "win32", nativeWindowFrame: true } as RakazoDesktop],
+  ["with a native Windows frame", { platform: "win32", nativeWindowFrame: true } as LaresDesktop],
 ] as const)("aligns the top of the rail with the sidebar %s", async (_surface, desktop) => {
-  window.rakazoDesktop = desktop;
+  window.laresDesktop = desktop;
   await render("/app", WORKSPACE_APPS);
   const rail = host.querySelector('[data-testid="app-rail"]')!;
   expect(rail.classList).toContain("pt-0.5");
@@ -138,7 +139,7 @@ it.each([
 });
 
 it("clears the macOS window controls at the top of the rail", async () => {
-  window.rakazoDesktop = { platform: "darwin" } as RakazoDesktop;
+  window.laresDesktop = { platform: "darwin" } as LaresDesktop;
   await render("/app", WORKSPACE_APPS);
   const rail = host.querySelector('[data-testid="app-rail"]')!;
   expect(rail.classList).toContain("pt-5");

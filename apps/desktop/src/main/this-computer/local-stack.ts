@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { copyFile, lstat, mkdir, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
-import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@lares/contracts";
+import { bestEffort } from "@lares/logging";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { DockerFailureKind, RunDocker, RunDockerResult } from "./docker-cli.js";
@@ -127,7 +127,7 @@ const GENERATED_SECRETS: Record<string, number> = {
   SCREEN_PROXY_SECRET: 32,
   SANDBOX_SUPERVISOR_TOKEN: 32,
 };
-const LAUNCH_SUPPLIED = ["RAKAZO_IMAGE_TAG", "RAKAZO_COMPUTER_IMAGE_TAG"];
+const LAUNCH_SUPPLIED = ["LARES_IMAGE_TAG", "LARES_COMPUTER_IMAGE_TAG"];
 
 /**
  * Port of install-images.sh `create_env`: fills the empty secret lines with random
@@ -876,11 +876,11 @@ export class LocalStackController extends StackLifecycle {
       this.currentLanIp,
     );
     const extraAuthOrigins = mergeCommaList(
-      this.currentStackEnv.get("RAKAZO_EXTRA_AUTH_ORIGINS"),
+      this.currentStackEnv.get("LARES_EXTRA_AUTH_ORIGINS"),
       phoneNet.extraAuthOrigins,
     );
     const allowedHosts = mergeCommaList(
-      this.currentStackEnv.get("RAKAZO_ALLOWED_HOSTS"),
+      this.currentStackEnv.get("LARES_ALLOWED_HOSTS"),
       phoneNet.allowedHosts,
     );
     return this.deps.run(binary, args, {
@@ -888,8 +888,8 @@ export class LocalStackController extends StackLifecycle {
       env: dockerSpawnEnv(this.deps.platform, this.deps.env, binary, {
         SANDBOX_HOST_URL: this.deps.hostComputer?.url ?? "",
         SANDBOX_HOST_TOKEN: this.deps.hostComputer?.token ?? "",
-        RAKAZO_IMAGE_TAG: this.deps.imageTag,
-        RAKAZO_COMPUTER_IMAGE_TAG: this.deps.imageTag,
+        LARES_IMAGE_TAG: this.deps.imageTag,
+        LARES_COMPUTER_IMAGE_TAG: this.deps.imageTag,
         // Restricted egress needs host iptables rules. Docker Desktop keeps its
         // bridges inside its VM where the host cannot add them, and the app cannot
         // install root firewall rules on Linux either, so the stack would refuse
@@ -902,20 +902,20 @@ export class LocalStackController extends StackLifecycle {
         MCP_ALLOW_PRIVATE_ENDPOINT: "true",
         // The model runtime does not map localhost to the host the way connection settings do,
         // so the containers are told where the engine on this computer is, unless `.env` says.
-        ...(this.currentStackEnv.get("RAKAZO_LOCAL_MODELS_URL")
+        ...(this.currentStackEnv.get("LARES_LOCAL_MODELS_URL")
           ? {}
-          : { RAKAZO_LOCAL_MODELS_URL: HOST_MODELS_URL }),
+          : { LARES_LOCAL_MODELS_URL: HOST_MODELS_URL }),
         ...managedEngineEnv(this.deps.engine, this.currentStackEnv),
         ...(this.currentStackToken === null
           ? {}
-          : { RAKAZO_DESKTOP_STACK_TOKEN: this.currentStackToken }),
-        RAKAZO_WEB_BIND: phoneNet.webBind,
-        RAKAZO_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
-        ...(extraAuthOrigins ? { RAKAZO_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
-        ...(allowedHosts ? { RAKAZO_ALLOWED_HOSTS: allowedHosts } : {}),
-        RAKAZO_WEB_PORT: new URL(this.currentWebUrl).port || "80",
+          : { LARES_DESKTOP_STACK_TOKEN: this.currentStackToken }),
+        LARES_WEB_BIND: phoneNet.webBind,
+        LARES_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
+        ...(extraAuthOrigins ? { LARES_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
+        ...(allowedHosts ? { LARES_ALLOWED_HOSTS: allowedHosts } : {}),
+        LARES_WEB_PORT: new URL(this.currentWebUrl).port || "80",
         // Only web needs a stable host address. Docker allocates the API host port.
-        RAKAZO_API_PORT: "0",
+        LARES_API_PORT: "0",
         BETTER_AUTH_URL: this.currentWebUrl,
         WEB_ORIGIN: this.currentWebUrl,
         API_URL: this.currentWebUrl,

@@ -1,5 +1,5 @@
-import { FLEET_WRITE_TOOL_NAMES } from "@rakazo/contracts";
-import { runReadsThreadHistory, toolRequiresExplicitApproval } from "@rakazo/core";
+import { FLEET_WRITE_TOOL_NAMES } from "@lares/contracts";
+import { runReadsThreadHistory, toolRequiresExplicitApproval } from "@lares/core";
 import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { SCHEDULE_TOOL_NAMES } from "../../tools/schedule-tools.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
@@ -153,7 +153,7 @@ export function dockerComputerToolInstruction(
     : builtinOffered(disabled, "shell");
   if (shellOffered) {
     parts.push(
-      "This computer is a Debian trixie container running unprivileged with persistent home `/home/rakazo`. There is no sudo, cron, Docker daemon, or running systemd; system packages cannot be installed with `apt` at runtime, and `pip` is not installed, so `uv` is the way to add Python packages (`uv run --with <package>` runs a script with a library). Also installed: `git`, `ssh`, `curl`, `jq`, `unzip`, `rg`, `fd`, `file`, `sqlite3`, ImageMagick, and a graphical browser (Chromium by default).",
+      "This computer is a Debian trixie container running unprivileged with persistent home `/home/lares`. There is no sudo, cron, Docker daemon, or running systemd; system packages cannot be installed with `apt` at runtime, and `pip` is not installed, so `uv` is the way to add Python packages (`uv run --with <package>` runs a script with a library). Also installed: `git`, `ssh`, `curl`, `jq`, `unzip`, `rg`, `fd`, `file`, `sqlite3`, ImageMagick, and a graphical browser (Chromium by default).",
     );
   }
   if (shellOffered) {
@@ -420,7 +420,7 @@ function formatPrivateChatNote(quotedRequester: string | undefined, ownComputer:
 }
 
 /** Bots otherwise learn only their own name, and ask the user what Lares is. */
-export const RAKAZO_PLATFORM_INSTRUCTION =
+export const LARES_PLATFORM_INSTRUCTION =
   "You run on Lares, the open-source platform where the user creates and chats with bots like you. You know Lares, so never ask the user to explain it; read the Lares skill when you need details.";
 
 const CURRENT_TURN_DATA_LABEL = "Current turn data from Lares";
@@ -468,7 +468,7 @@ export function userTurnInstructions(parts: {
   userComputer?: UserComputerState;
 }): (string | undefined)[] {
   return [
-    RAKAZO_PLATFORM_INSTRUCTION,
+    LARES_PLATFORM_INSTRUCTION,
     parts.botInstructions,
     parts.historyRetrievalEnabled &&
     builtinOffered(parts.disabledBuiltinTools, "search_history") &&

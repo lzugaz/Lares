@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createLocaleHandler,
@@ -27,11 +27,11 @@ const srcDir = path.resolve(import.meta.dirname, "..");
 /** Product and vendor names the setup page shows as they are. */
 const UNTRANSLATED = new Set([
   "Lares",
-  "Rakazo Cloud",
+  "Lares Cloud",
   "Docker Desktop",
   "OrbStack",
   "Docker Engine",
-  "https://rakazo.example.com",
+  "https://lares.example.com",
 ]);
 
 /** Literal `t("…")` ids; the formatter keeps every string double-quoted. */
@@ -227,7 +227,7 @@ describe("desktop language", () => {
   it.each(["es-AR", "pl-PL"])(
     "opens the next launch in the reported language %s",
     async (locale) => {
-      const userData = await mkdtemp(path.join(tmpdir(), "rakazo-locale-"));
+      const userData = await mkdtemp(path.join(tmpdir(), "lares-locale-"));
       try {
         await expect(readUiLocale(userData)).resolves.toBeNull();
         const handle = createLocaleHandler(

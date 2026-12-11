@@ -26,26 +26,26 @@ export const JA_MESSAGES: Record<string, string> = {
     "ご本人であることを確認するには、Laresで次のコードを入力してください:",
   Unsubscribe: "配信停止",
   "Open Lares": "Laresを開き",
-  "We received your Rakazo plugin": "Rakazoプラグインを受け付けました",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Rakazoマーケットプレイスにプラグインを申請いただきありがとうございます。",
+  "We received your Lares plugin": "Laresプラグインを受け付けました",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Laresマーケットプレイスにプラグインを申請いただきありがとうございます。",
   "We review every submission and will email you when it's done.":
     "すべての申請を審査し、完了したらメールでお知らせします。",
   "If you did not submit a plugin, ignore this email.":
     "プラグインを申請した覚えがない場合は、このメールを無視してください。",
-  "{name} is in the Rakazo marketplace": "{name}がRakazoマーケットプレイスに掲載されました",
-  "Your Rakazo plugin submission: {name}": "Rakazoプラグインの申請: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name}はRakazoプラグインマーケットプレイスに掲載されました。",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "{name}をRakazoプラグインマーケットプレイスに掲載できませんでした。",
-  "Confirm your Rakazo page claim": "Rakazo のページ所有権申請を確認してください",
+  "{name} is in the Lares marketplace": "{name}がLaresマーケットプレイスに掲載されました",
+  "Your Lares plugin submission: {name}": "Laresプラグインの申請: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name}はLaresプラグインマーケットプレイスに掲載されました。",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "{name}をLaresプラグインマーケットプレイスに掲載できませんでした。",
+  "Confirm your Lares page claim": "Lares のページ所有権申請を確認してください",
   "Confirm claim": "所有権申請を確認",
   "We review every claim once it's confirmed and will email you when it's done.":
     "所有権申請は確認後にすべて審査し、完了したらメールでお知らせします。",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "このリンクの有効期限は1日です。ページの所有権を申請していない場合は、このメールを無視してください。",
-  "Your Rakazo page claim: {name}": "Rakazo のページ所有権申請: {name}",
+  "Your Lares page claim: {name}": "Lares のページ所有権申請: {name}",
   "Your changes to the {name} page are approved.": "{name} ページへの変更が承認されました。",
   "We couldn't approve your changes to the {name} page.":
     "{name} ページへの変更を承認できませんでした。",

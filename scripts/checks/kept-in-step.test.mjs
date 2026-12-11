@@ -20,7 +20,7 @@ function capture(file, pattern) {
 test("Android's recent-runs page size matches the API's", () => {
   assert.equal(
     capture(
-      "apps/mobile/modules/rakazo-notifications/android/src/main/java/com/rakazo/notifications/RakazoNotificationService.kt",
+      "apps/mobile/modules/lares-notifications/android/src/main/java/com/lares/notifications/LaresNotificationService.kt",
       /const val RECENT_LIMIT = (\d+)/,
     ),
     capture("apps/api/src/threads/runs.ts", /const RECENT_LIMIT = (\d+);/),
@@ -30,7 +30,7 @@ test("Android's recent-runs page size matches the API's", () => {
 test("iOS file drop finds the composer by its test id", () => {
   assert.equal(
     capture(
-      "apps/mobile/modules/rakazo-file-drop/ios/RakazoFileDropModule.swift",
+      "apps/mobile/modules/lares-file-drop/ios/LaresFileDropModule.swift",
       /static let composerID = "([^"]+)"/,
     ),
     capture("apps/mobile/components/composer/thread-composer.tsx", /testID="(chat-composer[^"]*)"/),
@@ -60,9 +60,9 @@ test("the updater's default project name is the one production Compose pins", ()
 test("Kubernetes computers use the published Compose image repository", () => {
   const [image] = capture(
     "infra/compose/docker-compose.images.yml",
-    /^ {4}image: (\$\{RAKAZO_COMPUTER_IMAGE:-[^}]+\}:\$\{RAKAZO_COMPUTER_IMAGE_TAG:-[^}]+\})$/m,
+    /^ {4}image: (\$\{LARES_COMPUTER_IMAGE:-[^}]+\}:\$\{LARES_COMPUTER_IMAGE_TAG:-[^}]+\})$/m,
   )
-    .match(/:-([^}]+)\}:\$\{RAKAZO_COMPUTER_IMAGE_TAG:-([^}]+)\}/)
+    .match(/:-([^}]+)\}:\$\{LARES_COMPUTER_IMAGE_TAG:-([^}]+)\}/)
     .slice(1);
   assert.equal(
     // Source/main deployments retain their development channel; published installs use stable.
@@ -85,7 +85,7 @@ test("table column widths are capped at the cell's own max-width", () => {
 });
 
 test("Depot's pull request test workflow is the one GitHub runs on main", () => {
-  // Lares keeps Rakazo's workflows in .github/upstream-workflows, where GitHub does not run them.
+  // Lares keeps Lares's workflows in .github/upstream-workflows, where GitHub does not run them.
   const [depot, github] = [".depot/workflows", ".github/upstream-workflows"].map((folder) =>
     readFileSync(path.join(root, folder, "test-suites.yml"), "utf8"),
   );

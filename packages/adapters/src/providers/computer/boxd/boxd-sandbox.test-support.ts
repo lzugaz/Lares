@@ -9,7 +9,7 @@ import type {
   Snapshot,
 } from "@boxd-sh/sdk";
 import { ConflictError, FilesystemError, NotFoundError } from "@boxd-sh/sdk";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { parse } from "shell-quote";
 import { findEntryRecord } from "../../../computers/sandbox/workspace-shell.test-support.js";
 import {
@@ -19,7 +19,7 @@ import {
 import type { BoxdSandboxClient } from "./boxd-sandbox.js";
 import { BOXD_COMPUTER_SNAPSHOT, BoxdSandboxProvider } from "./boxd-sandbox.js";
 
-export const BOXD_WORKSPACE = "/home/boxd/rakazo-home";
+export const BOXD_WORKSPACE = "/home/boxd/lares-home";
 
 interface FakeMachine {
   id: string;

@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@lares/logging/best-effort";
 import * as z from "zod";
 import type { Storage } from "../../app.contract.d.ts";
 import { Refusal } from "../api/client.ts";

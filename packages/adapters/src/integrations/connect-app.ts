@@ -1,7 +1,7 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { spaceToolKey } from "@rakazo/contracts";
-import { appConnectCard, matchAppCatalog, matchesAppConnection } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { AdapterContext, ManagedConnectorProvider } from "@lares/adapter-kit";
+import { spaceToolKey } from "@lares/contracts";
+import { appConnectCard, matchAppCatalog, matchesAppConnection } from "@lares/core";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   assertToolAllowed,
@@ -9,8 +9,8 @@ import {
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { loadOrganizationReconnectCheck } from "./connection-context.js";
 import { DEFAULT_CONNECTOR_ID } from "./connector-registry.js";
 

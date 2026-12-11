@@ -1,6 +1,6 @@
+import type { SidebarPin } from "@lares/contracts";
+import { hasLab } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import type { SidebarPin } from "@rakazo/contracts";
-import { hasLab } from "@rakazo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";

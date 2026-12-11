@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+import type { MessageBlock } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { storedMessageBlocks } from "@lares/db";
 
 export type TeamChatReply = NonNullable<Awaited<ReturnType<typeof loadTeamChatReply>>>;
 

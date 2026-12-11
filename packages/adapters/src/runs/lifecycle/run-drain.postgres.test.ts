@@ -9,11 +9,11 @@ import type {
   BackgroundJobHandlers,
   JobPublisher,
   JobQueueOrder,
-} from "@rakazo/adapter-kit";
-import type { ToolHistory } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import type { ToolHistory } from "@lares/contracts";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient } from "@lares/db";
 import {
   asSystem,
   cancelRunsInTransaction,
@@ -22,7 +22,7 @@ import {
   loadRunTurnCheckpoint,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@lares/db";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout, PostgresRealtimeFanout } from "../../notifications/realtime.js";
 import { FakeSandboxProvider } from "../../providers/computer/fake/fake-sandbox.js";
@@ -90,7 +90,7 @@ describePostgres("a stopping process and the runs it is executing (PostgreSQL)",
     prisma = db.prisma;
     system = asSystem(prisma);
     leaseSignals = new PostgresRealtimeFanout({ connectionString: url!, publisher: db.pool });
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-run-drain-"));
+    dataDir = await mkdtemp(join(tmpdir(), "lares-run-drain-"));
     defaultModelBefore = await system.deploymentSettings.findUnique({
       where: { id: "default" },
       select: { defaultModelProvider: true, defaultModelId: true },

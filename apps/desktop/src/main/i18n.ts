@@ -1,7 +1,7 @@
-import type { TextDirection } from "@rakazo/core/text-direction";
-import { textDirectionForLocale } from "@rakazo/core/text-direction";
-import { translate } from "@rakazo/core/translate";
-import { matchUiLocale } from "@rakazo/core/ui-locale";
+import type { TextDirection } from "@lares/core/text-direction";
+import { textDirectionForLocale } from "@lares/core/text-direction";
+import { translate } from "@lares/core/translate";
+import { matchUiLocale } from "@lares/core/ui-locale";
 import type { DesktopCatalogTag, DesktopMessages } from "./locale-catalogs.js";
 import { desktopCatalogTags, loadDesktopCatalog } from "./locale-catalogs.js";
 

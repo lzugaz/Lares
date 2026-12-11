@@ -1,5 +1,5 @@
-import type { ThreadSnapshot } from "@rakazo/contracts";
-import { AppLocaleSchema } from "@rakazo/contracts";
+import type { ThreadSnapshot } from "@lares/contracts";
+import { AppLocaleSchema } from "@lares/contracts";
 import {
   callClientNonce,
   callIsRinging,
@@ -11,12 +11,12 @@ import {
   newClientId,
   nextWaitUnit,
   respondToIncomingCall,
-} from "@rakazo/core/call-client";
-import { displayName } from "@rakazo/core/display-name";
-import { callAutoLanguagePreference } from "@rakazo/core/speech-locale";
-import { speechFromBlocks } from "@rakazo/core/speech-text";
-import { matchUiLocale } from "@rakazo/core/ui-locale";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/core/call-client";
+import { displayName } from "@lares/core/display-name";
+import { callAutoLanguagePreference } from "@lares/core/speech-locale";
+import { speechFromBlocks } from "@lares/core/speech-text";
+import { matchUiLocale } from "@lares/core/ui-locale";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Sources, Storage, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 import type { CallRecord } from "./call-records.ts";

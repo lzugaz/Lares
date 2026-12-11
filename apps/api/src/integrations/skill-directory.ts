@@ -1,5 +1,5 @@
-import type { SkillDirectoryEntry } from "@rakazo/contracts";
-import { ClientError, cancelResponseBody, deadlineSignal, isRecord } from "@rakazo/core";
+import type { SkillDirectoryEntry } from "@lares/contracts";
+import { ClientError, cancelResponseBody, deadlineSignal, isRecord } from "@lares/core";
 
 const SKILLS_DIRECTORY_URL = "https://skills.sh/api/search";
 const RESPONSE_LIMIT = 512_000;

@@ -1,7 +1,6 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { BotSecretMetadata, ProviderLogin, SettingsScope } from "@rakazo/contracts";
-import { itemHttpsSites, neverAnswered } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
+import type { BotSecretMetadata, ProviderLogin, SettingsScope } from "@lares/contracts";
+import { itemHttpsSites, neverAnswered } from "@lares/contracts";
+import { siteHost } from "@lares/core";
 import {
   Button,
   DropdownMenuItem,
@@ -11,7 +10,8 @@ import {
   FormActions,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { useSave } from "../../lib/query/query";

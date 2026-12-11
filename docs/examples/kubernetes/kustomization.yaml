@@ -13,53 +13,53 @@ resources:
   - network-policy.yaml
   - sandbox-policy.yaml
 configMapGenerator:
-  - name: rakazo-config
-    namespace: rakazo
+  - name: lares-config
+    namespace: lares
     envs:
       - config.env
-  - name: rakazo-installation
-    namespace: rakazo
+  - name: lares-installation
+    namespace: lares
     envs:
       - installation.env
-  - name: rakazo-migration-state
-    namespace: rakazo
+  - name: lares-migration-state
+    namespace: lares
     envs:
       - migration.env
 secretGenerator:
-  - name: rakazo-secrets
-    namespace: rakazo
+  - name: lares-secrets
+    namespace: lares
     envs:
       - secrets.env
 generatorOptions:
   disableNameSuffixHash: true
   labels:
-    rakazo.example/phase: foundation
+    lares.example/phase: foundation
 replacements:
   - source:
       kind: ConfigMap
-      name: rakazo-installation
+      name: lares-installation
       fieldPath: data.KUBERNETES_API_CIDR
     targets:
       - select:
           kind: NetworkPolicy
-          name: rakazo-api
+          name: lares-api
         fieldPaths:
           - spec.egress.5.to.0.ipBlock.cidr
       - select:
           kind: NetworkPolicy
-          name: rakazo-worker
+          name: lares-worker
         fieldPaths:
           - spec.egress.5.to.0.ipBlock.cidr
   # Render the image boundary from the same setting as API/worker; no runtime
   # admission parameter lookup or extra ConfigMap access is needed by the controller.
   - source:
       kind: ConfigMap
-      name: rakazo-config
+      name: lares-config
       fieldPath: data.KUBERNETES_SANDBOX_COMPUTER_IMAGE
     targets:
       - select:
           kind: ValidatingAdmissionPolicy
-          name: rakazo-example-computers
+          name: lares-example-computers
         fieldPaths:
           - spec.validations.0.expression
         options:
@@ -67,12 +67,12 @@ replacements:
           index: 1
   - source:
       kind: ConfigMap
-      name: rakazo-installation
+      name: lares-installation
       fieldPath: data.PREVIOUS_COMPUTER_IMAGE
     targets:
       - select:
           kind: ValidatingAdmissionPolicy
-          name: rakazo-example-computers
+          name: lares-example-computers
         fieldPaths:
           - spec.validations.0.expression
         options:

@@ -1,4 +1,4 @@
-import { catalogItemAccounts, catalogItemKey } from "@rakazo/core/app-catalog";
+import { catalogItemAccounts, catalogItemKey } from "@lares/core/app-catalog";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { readCatalog } from "./apps.ts";
 

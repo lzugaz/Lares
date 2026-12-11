@@ -1,4 +1,4 @@
-import { escapePromptData } from "@rakazo/core";
+import { escapePromptData } from "@lares/core";
 import { formatCurrentTimeInstruction } from "../../runs/assembly/current-time.prompt.js";
 import { RECALLED_MEMORY_LEAD } from "./runtime-context.prompt.js";
 
@@ -25,7 +25,7 @@ export const MAX_RECALLED_MEMORIES = 5;
 
 const COMPACTED_SUMMARY_LEAD = "Lares-owned compacted context through message sequence ";
 // compat-shim(after v0.23.0): summaries stored before the rename.
-const LEGACY_COMPACTED_SUMMARY_LEAD = "Rakazo-owned compacted context through message sequence ";
+const LEGACY_COMPACTED_SUMMARY_LEAD = "Lares-owned compacted context through message sequence ";
 
 export function isCompactedSummaryText(text: string): boolean {
   return text.startsWith(COMPACTED_SUMMARY_LEAD) || text.startsWith(LEGACY_COMPACTED_SUMMARY_LEAD);

@@ -1,6 +1,6 @@
+import { BOT_NAME_MAX_LENGTH, memberLimits } from "@lares/contracts";
+import { chooseSpaceId, newBotLook, newBotLookInput } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import { BOT_NAME_MAX_LENGTH, memberLimits } from "@rakazo/contracts";
-import { chooseSpaceId, newBotLook, newBotLookInput } from "@rakazo/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";

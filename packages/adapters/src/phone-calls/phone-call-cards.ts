@@ -1,14 +1,14 @@
-import type { MessageBlock, PhoneCallLine } from "@rakazo/contracts";
-import { PHONE_CALL_MAX_LINES } from "@rakazo/contracts";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { MessageBlock, PhoneCallLine } from "@lares/contracts";
+import { PHONE_CALL_MAX_LINES } from "@lares/contracts";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
   runAsSystem,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { readPhoneCallLines } from "./phone-call-readers.js";
 
 export type PhoneCallBlock = Extract<MessageBlock, { kind: "phone_call" }>;

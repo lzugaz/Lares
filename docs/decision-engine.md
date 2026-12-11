@@ -1,6 +1,6 @@
 # Decision engine (Laya)
 
-A small local model that answers bounded questions in one fast pass (about 33 ms on a GPU, 0.2 to 1.5 s on a CPU) with a calibrated probability, an `abstain` flag, a conformal `predictionSet` and a `route` (`auto` or `review`). It never generates text. It is optional and off until `RAKAZO_DECISION_URL` points at a server that speaks the `/v1/systemone` decision protocol; the adapter is `packages/adapters/src/providers/decision/laya/` and the neutral interface is `FastDecisionProvider` in `@rakazo/adapter-kit`.
+A small local model that answers bounded questions in one fast pass (about 33 ms on a GPU, 0.2 to 1.5 s on a CPU) with a calibrated probability, an `abstain` flag, a conformal `predictionSet` and a `route` (`auto` or `review`). It never generates text. It is optional and off until `LARES_DECISION_URL` points at a server that speaks the `/v1/systemone` decision protocol; the adapter is `packages/adapters/src/providers/decision/laya/` and the neutral interface is `FastDecisionProvider` in `@lares/adapter-kit`.
 
 Callers act only on `route: "auto"` and fall back to what they did before on any error, abstain or `review`.
 
@@ -13,9 +13,9 @@ Callers act only on `route: "auto"` and fall back to what they did before on any
 
 ## Turning it on
 
-- **Docker Compose** (source checkout): set `COMPOSE_PROFILES=decision` and `RAKAZO_DECISION_URL=http://laya:8000` in `.env`. The `laya` service is built from `infra/laya/Dockerfile`, publishes `127.0.0.1:8123` only, and keeps weights in the `laya-cache` volume.
-- **Anywhere else**: run `laya-serve` yourself (`LAYA_HOST=127.0.0.1 LAYA_PORT=8123 LAYA_VEGA_DEFAULT=1`) and set `RAKAZO_DECISION_URL`. Set `RAKAZO_DECISION_API_KEY` if you start it with `LAYA_API_KEY`. A loopback address is mapped to the host from inside containers like the local model address.
-- **This computer on a Mac**: if something answers `http://127.0.0.1:8123/health` when the stack starts and `.env` names no `RAKAZO_DECISION_URL`, the app points the server at it. The app does not install or start Laya itself yet: it would need a managed Python environment with PyTorch (about 1 GB) or a published container image for Apple's container runtime, neither of which can be pinned and verified like the Ollama download. Until then, run it with the Compose profile or `laya-serve`.
+- **Docker Compose** (source checkout): set `COMPOSE_PROFILES=decision` and `LARES_DECISION_URL=http://laya:8000` in `.env`. The `laya` service is built from `infra/laya/Dockerfile`, publishes `127.0.0.1:8123` only, and keeps weights in the `laya-cache` volume.
+- **Anywhere else**: run `laya-serve` yourself (`LAYA_HOST=127.0.0.1 LAYA_PORT=8123 LAYA_VEGA_DEFAULT=1`) and set `LARES_DECISION_URL`. Set `LARES_DECISION_API_KEY` if you start it with `LAYA_API_KEY`. A loopback address is mapped to the host from inside containers like the local model address.
+- **This computer on a Mac**: if something answers `http://127.0.0.1:8123/health` when the stack starts and `.env` names no `LARES_DECISION_URL`, the app points the server at it. The app does not install or start Laya itself yet: it would need a managed Python environment with PyTorch (about 1 GB) or a published container image for Apple's container runtime, neither of which can be pinned and verified like the Ollama download. Until then, run it with the Compose profile or `laya-serve`.
 
 Model settings shows "Decision engine: Laya, on this computer" while the health check answers.
 

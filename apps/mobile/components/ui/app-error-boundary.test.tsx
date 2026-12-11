@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@lares/core/test-async";
 import * as SplashScreen from "expo-splash-screen";
 import type { ReactNode } from "react";
 import { act } from "react";

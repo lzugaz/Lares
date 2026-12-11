@@ -6,10 +6,10 @@ import { captureScreenshot, completeOnboarding, signup } from "../helpers/helper
 for (const platform of ["win32", "darwin"]) {
   test(`account menu quit and stop bots on ${platform}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1280, height: 860 });
-    await signup(page, `quit-stop-${platform}-${Date.now()}@rakazo.test`, "password12", "Quit QA");
+    await signup(page, `quit-stop-${platform}-${Date.now()}@lares.test`, "password12", "Quit QA");
     await completeOnboarding(page);
     await page.addInitScript((platform) => {
-      Object.defineProperty(window, "rakazoDesktop", {
+      Object.defineProperty(window, "laresDesktop", {
         value: {
           platform,
           nativeWindowFrame: platform === "win32",

@@ -7,23 +7,23 @@ import type {
   MessagingSendRequest,
   MessagingSendResult,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   MESSAGING_SEND_MAX_ATTEMPTS,
   messagingReplyJob,
   messagingReplyJobKey,
   messagingSendJobKey,
   RetryJobLaterError,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   BOT_MESSAGE_MAX_HOPS,
   CHAT_APP_ASK_NOTE,
   CHAT_APP_TAKEOVER_NOTE,
   TAKEOVER_COMPUTER_PENDING_STATE,
-} from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { SpaceDeletionInProgressError } from "@rakazo/db";
+} from "@lares/core";
+import { deferred } from "@lares/core/test-async";
+import type { Prisma, PrismaClient } from "@lares/db";
+import { SpaceDeletionInProgressError } from "@lares/db";
 import type { Adapter } from "chat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SlackInstallProvider } from "../providers/messaging/slack/slack-install-provider.js";
@@ -3677,7 +3677,7 @@ describe("reply-only, window, eligibility, paused sends and early receipts", () 
     ]);
     expect(await t.delivery.allowsUnsolicitedDirect("sendblue")).toBe(false);
 
-    // Unsolicited bot_message stays in Rakazo.
+    // Unsolicited bot_message stays in Lares.
     addRun(t.world, {
       id: "run-bot",
       trigger: "bot_message",

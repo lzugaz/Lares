@@ -9,7 +9,7 @@ export function warmWindowTtlMs(value: string | undefined) {
     : DEFAULT_WARM_WINDOW_TTL_MS;
 }
 
-// Keep in sync with the web background tokens from @rakazo/ui-tokens (asserted in tests).
+// Keep in sync with the web background tokens from @lares/ui-tokens (asserted in tests).
 // Do not import that package here: desktop packs compiled JS only and ui-tokens is a
 // TypeScript source / devDependency.
 const DARK_BACKGROUND = "#171513";

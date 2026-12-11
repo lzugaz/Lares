@@ -42,7 +42,7 @@ function prepareDesktop({
   installsTools = true,
   onlyWebsockifyMissing = false,
 } = {}) {
-  const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-"));
+  const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-"));
   try {
     const calls = path.join(bin, "calls");
     const repaired = path.join(bin, "repaired");
@@ -136,7 +136,7 @@ describe("provider desktop preparation", () => {
   });
 
   it("finishes an interrupted dpkg state before running apt-get --fix-broken", () => {
-    const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-dpkg-"));
+    const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-dpkg-"));
     try {
       const configured = path.join(bin, "configured");
       const calls = path.join(bin, "calls");
@@ -190,7 +190,7 @@ done
   });
 
   it("still runs apt-get --fix-broken when dpkg --configure -a exits nonzero", () => {
-    const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-dpkg-fail-"));
+    const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-dpkg-fail-"));
     try {
       const repaired = path.join(bin, "repaired");
       const calls = path.join(bin, "calls");
@@ -310,7 +310,7 @@ done
   });
 
   it("still prepares the desktop when only the emoji font cannot be installed", () => {
-    const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-"));
+    const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-"));
     try {
       const calls = path.join(bin, "calls");
       const fakes: Record<string, string> = {
@@ -355,7 +355,7 @@ done
   ])(
     "links python to python3 only when the image has no python ($hasPython, $existing)",
     ({ hasPython, existing, linked }) => {
-      const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-"));
+      const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-"));
       try {
         const fakes: Record<string, string> = {
           id: "#!/bin/sh\necho 1000\n",
@@ -396,7 +396,7 @@ done
   );
 
   it("retries the package-list refresh while its lock is busy, then gives up", () => {
-    const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-"));
+    const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-"));
     try {
       const calls = path.join(bin, "calls");
       const fakes = {
@@ -424,7 +424,7 @@ done
   });
 
   it("fails when the package index cannot be updated", () => {
-    const bin = mkdtempSync(path.join(tmpdir(), "rakazo-prepare-"));
+    const bin = mkdtempSync(path.join(tmpdir(), "lares-prepare-"));
     try {
       const calls = path.join(bin, "calls");
       // PATH holds only these fakes, so every desktop tool is missing and nothing runs as root.

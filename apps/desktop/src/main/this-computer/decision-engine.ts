@@ -11,12 +11,12 @@ export async function detectedDecisionEnv(
   fetch: Fetch,
   stackEnv: Map<string, string>,
 ): Promise<Record<string, string>> {
-  if (stackEnv.get("RAKAZO_DECISION_URL")) return {};
+  if (stackEnv.get("LARES_DECISION_URL")) return {};
   try {
     const response = await fetch(`${DECISION_ENGINE_URL}/health`, {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
-    return response.ok ? { RAKAZO_DECISION_URL: DECISION_ENGINE_URL } : {};
+    return response.ok ? { LARES_DECISION_URL: DECISION_ENGINE_URL } : {};
   } catch {
     return {};
   }

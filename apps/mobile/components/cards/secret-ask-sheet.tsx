@@ -1,8 +1,8 @@
+import type { LoginFieldInput } from "@lares/contracts";
+import { LoginSecretValue, loginCardFields } from "@lares/contracts";
+import { secretAnswerErrorText } from "@lares/i18n/vault";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { LoginSecretValue, loginCardFields } from "@rakazo/contracts";
-import { secretAnswerErrorText } from "@rakazo/i18n/vault";
 import { useEffect, useRef, useState } from "react";
 import type { TextInputInstance } from "react-native";
 import { Modal, ScrollView, StyleSheet, Text, View } from "react-native";

@@ -23,7 +23,7 @@ test("onboarding cannot continue with an empty or failed model catalog", async (
     unavailable === "failed" ? route.abort() : route.fulfill({ json: { json: [] } }),
   );
   const stamp = Date.now();
-  await signup(page, `catalog-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `catalog-${stamp}@lares.test`, "password12", "Model setup");
 
   for (const next of ["empty", "failed"] as const) {
     if (next === "failed") {
@@ -51,7 +51,7 @@ test("hosted compatible providers appear in onboarding and require a key", async
     return route.fulfill({ json: { json: { models: ["first-model", "second-model"] } } });
   });
   const stamp = Date.now();
-  await signup(page, `hosted-models-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `hosted-models-${stamp}@lares.test`, "password12", "Model setup");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
   const providerPicker = page.getByRole("combobox", { name: "Provider" });
   const continueButton = page.getByRole("button", { name: "Continue", exact: true });
@@ -108,7 +108,7 @@ test("Lares credits are chosen like a provider, with nothing else to fill in", a
     funding = route.request().postDataJSON().json;
     await route.fulfill({ json: { json: { ok: true } } });
   });
-  await signup(page, `credits-${Date.now()}@rakazo.test`, "password12", "Credits");
+  await signup(page, `credits-${Date.now()}@lares.test`, "password12", "Credits");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible({
     timeout: 20_000,
   });
@@ -118,7 +118,7 @@ test("Lares credits are chosen like a provider, with nothing else to fill in", a
   await page.getByRole("option", { name: "Lares credits", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Model", exact: true })).toHaveCount(0);
   await expect(page.getByLabel(/API key/)).toHaveCount(0);
-  await captureScreenshot(page, testInfo, "onboarding-rakazo-credits");
+  await captureScreenshot(page, testInfo, "onboarding-lares-credits");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect.poll(() => funding).toEqual({ funding: "credits", surface: "web" });
 });

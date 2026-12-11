@@ -1,5 +1,5 @@
-import type { AdapterContext, FastDecisionProvider } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, FastDecisionProvider } from "@lares/adapter-kit";
+import { getLogger } from "@lares/logging";
 import { OWNER_ATTENTION_QUESTION, OWNER_ATTENTION_VERSION } from "./owner-attention.prompt.js";
 
 type OwnerAttentionLevel = "none" | "in-app" | "text" | "call";

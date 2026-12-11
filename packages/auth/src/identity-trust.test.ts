@@ -1,7 +1,7 @@
 import { createHash, createHmac, generateKeyPairSync, randomBytes, sign } from "node:crypto";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import type * as Db from "@rakazo/db";
-import { bootstrapUserSpace, recordSecurityEvent, SpaceDeletionInProgressError } from "@rakazo/db";
+import type { TransactionalEmail } from "@lares/adapter-kit";
+import type * as Db from "@lares/db";
+import { bootstrapUserSpace, recordSecurityEvent, SpaceDeletionInProgressError } from "@lares/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuthEnv } from "./index.js";
 import { CLIENT_IP_HEADER, createAuth } from "./index.js";
@@ -29,7 +29,7 @@ vi.mock("better-auth/adapters/prisma", async () => {
     },
   };
 });
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@lares/db", async (original) => ({
   ...(await original<typeof Db>()),
   bootstrapUserSpace: vi.fn(async () => ({ spaceId: "space-1" })),
   leaveInvitedSpaces: vi.fn(async () => ({ ownedOrganizationIds: [] })),
@@ -299,8 +299,8 @@ it("stores validated signup attribution once, hides it from auth responses, and 
       headers: {
         "content-type": "application/json",
         origin: "http://web.example.test",
-        cookie: `rakazo_signup_attribution=${encodeURIComponent(JSON.stringify(attribution))}`,
-        "x-rakazo-signup-surface": "android",
+        cookie: `lares_signup_attribution=${encodeURIComponent(JSON.stringify(attribution))}`,
+        "x-lares-signup-surface": "android",
       },
       body: JSON.stringify({
         email: "new@example.test",
@@ -349,7 +349,7 @@ it("keeps the partner link click a signup came from and reports the signup to th
       headers: {
         "content-type": "application/json",
         origin: "http://web.example.test",
-        cookie: "rakazo_partner_click=click_1",
+        cookie: "lares_partner_click=click_1",
       },
       body: JSON.stringify({
         email: "partner@example.test",
@@ -1042,7 +1042,7 @@ describe("email code sign-in", () => {
     expect((await f.signin()).status).toBe(200);
   });
 
-  it("closes the OTP routes Rakazo does not use", async () => {
+  it("closes the OTP routes Lares does not use", async () => {
     const f = fixture();
     for (const type of ["email-verification", "forget-password", "change-email"]) {
       expect((await f.sendCode("approved@example.test", type)).status, type).toBe(404);
@@ -1237,7 +1237,7 @@ describe("passkeys", () => {
     const started = await f.auth.handler(
       new Request("https://auth.example.test/api/auth/mobile-passkey/start", {
         method: "POST",
-        headers: { origin: "rakazo://" },
+        headers: { origin: "lares://" },
       }),
     );
     expect(started.status).toBe(200);
@@ -1266,7 +1266,7 @@ describe("passkeys", () => {
       f.auth.handler(
         new Request("https://auth.example.test/api/auth/mobile-passkey/exchange", {
           method: "POST",
-          headers: { origin: "rakazo://", "content-type": "application/json" },
+          headers: { origin: "lares://", "content-type": "application/json" },
           body: JSON.stringify(body),
         }),
       );

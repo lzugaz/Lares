@@ -1,6 +1,5 @@
-import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { AvatarEyes, AvatarMotionMode } from "@rakazo/core";
+import type { BotAvatarSet } from "@lares/contracts";
+import type { AvatarEyes, AvatarMotionMode } from "@lares/core";
 import {
   AVATAR_LID_CLOSE,
   AVATAR_MOTION_UNITS,
@@ -16,7 +15,8 @@ import {
   avatarWorkingDot,
   isRunWorking,
   laresAvatarArt,
-} from "@rakazo/core";
+} from "@lares/core";
+import { useLingui } from "@lingui/react/macro";
 import { memo, useEffect } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {

@@ -1,14 +1,12 @@
 import type { MenuAction, MenuComponentRef } from "@expo/ui/community/menu";
 import { MenuView } from "@expo/ui/community/menu";
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@lares/chat-ui/hooks";
 import type {
   MessagingAgentConnection,
   MessagingChannelMembership,
   MessagingInstallationSummary,
   MessagingStatus,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   createMessagingLinkGuard,
   isTelegramProvider,
@@ -16,7 +14,9 @@ import {
   messagingLinkUrl,
   messagingProviderName,
   messagingRequests,
-} from "@rakazo/core";
+} from "@lares/core";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { ReactElement } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

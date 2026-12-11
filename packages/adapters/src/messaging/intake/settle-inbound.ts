@@ -1,18 +1,18 @@
-import type { BackgroundJobPayloads, JobPublisher, JobQueueOrder } from "@rakazo/adapter-kit";
-import { messagingInboundSettleJobKey, messagingInboundSettleQueue } from "@rakazo/adapter-kit";
+import type { BackgroundJobPayloads, JobPublisher, JobQueueOrder } from "@lares/adapter-kit";
+import { messagingInboundSettleJobKey, messagingInboundSettleQueue } from "@lares/adapter-kit";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
   ATTACHMENT_MAX_COUNT,
   isAllowedAttachmentMimeType,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   inferAttachmentMimeType,
   messageBlockForArtifact,
   promptTextForAttachments,
   sanitizeMessagingLabel,
-} from "@rakazo/core";
-import type { ContentLocation, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { ContentLocation, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   accountDeactivated,
   ContentDecryptionError,
@@ -22,8 +22,8 @@ import {
   encryptText,
   Prisma,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { wakeRun } from "../../runs/wakeups/wake-run.js";
 import {
   isLinkedChat,

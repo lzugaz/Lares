@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@lares/logging";
 import { app, shell } from "electron";
 import { pageAppBundleId, pageAppName, uniqueBundleName } from "./bundle-name.js";
 import { applicationsDir, desktopEntry, desktopFileName } from "./desktop-entry.js";
@@ -81,7 +81,7 @@ function linuxLauncher(): PageAppLauncher {
   };
 }
 
-/** The shortcuts in Rakazo's Start Menu folder that start this app. */
+/** The shortcuts in Lares's Start Menu folder that start this app. */
 async function ownShortcuts(folder: string, appId: string): Promise<string[]> {
   if (!existsSync(folder)) return [];
   const argument = pageAppArgument(appId);
@@ -141,7 +141,7 @@ function ownShortcut(shortcut: string, argument: string): boolean {
   }
 }
 
-/** Removes the launcher of an app that uninstalls itself, wherever Rakazo put it. */
+/** Removes the launcher of an app that uninstalls itself, wherever Lares put it. */
 export async function removeOwnLauncher(appId: string, appData: string) {
   if (process.platform !== "win32") {
     await rm(path.join(applicationsDir(process.env), desktopFileName(appId)), { force: true });

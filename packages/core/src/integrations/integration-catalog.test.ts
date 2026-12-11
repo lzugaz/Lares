@@ -1,4 +1,4 @@
-import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@rakazo/contracts";
+import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import {
   browseMcpPresets,
@@ -88,14 +88,14 @@ describe("mcpSourcePresetsFor", () => {
   it("offers a service that limits sign-in origins only where it signs in", () => {
     expect(ids("https://app.rakazo.com")).not.toContain("postiz");
     expect(ids("http://127.0.0.1:5173")).toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).not.toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("linear");
+    expect(ids("https://lares.self-hosted.example")).not.toContain("postiz");
+    expect(ids("https://lares.self-hosted.example")).toContain("linear");
   });
 
   it("leaves out an aggregator the deployment already runs as its integration provider", () => {
-    expect(ids("https://rakazo.self-hosted.example")).toContain("composio");
+    expect(ids("https://lares.self-hosted.example")).toContain("composio");
     expect(
-      mcpSourcePresetsFor("https://rakazo.self-hosted.example", ["composio"]).map(({ id }) => id),
+      mcpSourcePresetsFor("https://lares.self-hosted.example", ["composio"]).map(({ id }) => id),
     ).not.toContain("composio");
   });
 });

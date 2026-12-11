@@ -1,11 +1,10 @@
-import { ORPCError } from "@orpc/server";
 import type {
   McpOAuthBroker,
   McpOAuthSummary,
   McpServerHealthUpdate,
   McpServerProbe,
   McpStdioPolicy,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -15,16 +14,16 @@ import {
   mcpStdioRefusal,
   recordMcpServerHealth,
   removeMcpServerInTransaction,
-} from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerConfigInput, SpaceAvailability } from "@rakazo/contracts";
+} from "@lares/adapters";
+import type { Actor, McpServer, McpServerConfigInput, SpaceAvailability } from "@lares/contracts";
 import {
   ConnectionSetupError,
   MCP_SERVER_IN_ORGANIZATION,
   McpServerSchema,
   mcpOAuthEnvReferences,
-} from "@rakazo/contracts";
-import { ClientError, mcpAppLogo } from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma } from "@rakazo/db";
+} from "@lares/contracts";
+import { ClientError, mcpAppLogo } from "@lares/core";
+import type { McpServer as McpServerRow, Prisma } from "@lares/db";
 import {
   assertNameFreeWhereAvailable,
   assertToolAllowed,
@@ -34,8 +33,9 @@ import {
   serverSecretIn,
   spaceAvailability,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

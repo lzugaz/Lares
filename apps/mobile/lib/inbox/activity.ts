@@ -1,5 +1,5 @@
-import type { RunActivityRow } from "@rakazo/contracts";
-import { formatRelativeTime } from "@rakazo/i18n/activity";
+import type { RunActivityRow } from "@lares/contracts";
+import { formatRelativeTime } from "@lares/i18n/activity";
 import { rpc } from "../api/api";
 import { dateLocaleForUi } from "../i18n/i18n";
 

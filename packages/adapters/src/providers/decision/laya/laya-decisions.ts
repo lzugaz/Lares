@@ -4,10 +4,10 @@ import type {
   FastDecisionProvider,
   FastDecisionRequest,
   FastDecisionResult,
-} from "@rakazo/adapter-kit";
-import { DecisionProviderError } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { DecisionProviderError } from "@lares/adapter-kit";
+import { deadlineSignal } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import { z } from "zod";
 import { readBodyCapped } from "../../../web/web-ssrf.js";
 

@@ -1,5 +1,5 @@
 import type { Message } from "@earendil-works/pi-ai";
-import { modelImageLimitError } from "@rakazo/core";
+import { modelImageLimitError } from "@lares/core";
 import {
   SCREENSHOT_REMOVED_NOTE,
   STALE_PAGE_STATE_NOTE,

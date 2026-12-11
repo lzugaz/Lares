@@ -1,9 +1,9 @@
+import type { ConnectionCatalogItem } from "@lares/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@lares/contracts";
+import type { ConnectionOwnerChoice } from "@lares/core";
+import { catalogItemAccounts, catalogItemKey } from "@lares/core";
+import { Button, FieldGroup, Input, Spinner } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionCatalogItem } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import type { ConnectionOwnerChoice } from "@rakazo/core";
-import { catalogItemAccounts, catalogItemKey } from "@rakazo/core";
-import { Button, FieldGroup, Input, Spinner } from "@rakazo/ui-web";
 import { ChevronLeft, Plus } from "lucide-react";
 import { useState } from "react";
 import { ConnectionOwnerPicker } from "../../components/integrations/connection-owner-picker";

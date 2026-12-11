@@ -6,7 +6,7 @@ import type {
   JobPublisher,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
 import {
   computerControlExpireJobKey,
   machineCleanupJobKey,
@@ -15,9 +15,9 @@ import {
   SandboxSizeUnavailableError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { ComputerSize, ComputerState, ComputerUpdate } from "@rakazo/contracts";
-import { COMPUTER_BUSY_ERROR, COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import type { ComputerSize, ComputerState, ComputerUpdate } from "@lares/contracts";
+import { COMPUTER_BUSY_ERROR, COMPUTER_RECOVERY_REQUIRED_ERROR } from "@lares/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -30,9 +30,9 @@ import {
   RELEASED_CONTROL,
   stoppedComputer,
   WakeLatch,
-} from "@rakazo/core";
-import { parseScreenLeaseId, screenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import { parseScreenLeaseId, screenLeaseId } from "@lares/core/node/screen-lease";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   computerLeaseTopic,
   computerServesBot,
@@ -45,8 +45,8 @@ import {
   runsOnComputer,
   spaceTakesWork,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import { resolveAgentHomePath } from "../storage/home.js";
 import { ObjectAgentHomeStore, unwrapObjectAgentHomeStore } from "../storage/home-object-store.js";
 import { RemoteDiskAgentHomeStore } from "../storage/home-remote-disk.js";

@@ -43,7 +43,7 @@ members ThreadPane
   action transitionMcpApps
     match first(retiringApps)
       case some(frame)
-        postMessage("{\"type\":\"rakazo-app:dispose\"}", frame.id)
+        postMessage("{\"type\":\"lares-app:dispose\"}", frame.id)
         appDisposals = appDisposals.concat([frame.id])
       case none
         shownMcpApps = wantedApps

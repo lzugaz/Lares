@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import type { Credential, OAuthCredential } from "@earendil-works/pi-ai";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb, runAsTenant } from "@rakazo/db";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb, runAsTenant } from "@lares/db";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { PostgresRealtimeFanout } from "../../../notifications/realtime.js";
 import { EncryptedSecretStore } from "../../../secrets/secrets.js";
@@ -312,7 +312,7 @@ describePostgres("model sign-in across API processes (PostgreSQL contract)", () 
   async function apiProcess() {
     vi.resetModules();
     // The client comes from the process's own module graph, so it sees that graph's tenant scope.
-    const dbModule = await import("@rakazo/db");
+    const dbModule = await import("@lares/db");
     const db = dbModule.createDb(databaseUrl!);
     databases.push(db);
     cleanup ??= dbModule.asSystem(db.prisma);

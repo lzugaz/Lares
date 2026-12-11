@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@lares/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { botThreadPreviews } from "../bots/bot-previews.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
@@ -110,7 +110,7 @@ describePostgres("content encryption (PostgreSQL)", () => {
         data: {
           id: userId,
           name: "Encryption",
-          email: `${userId}@rakazo.test`,
+          email: `${userId}@lares.test`,
           emailVerified: false,
         },
       });
@@ -747,7 +747,7 @@ describePostgres("content encryption (PostgreSQL)", () => {
         data: {
           id: goneUser,
           name: "Gone",
-          email: `${goneUser}@rakazo.test`,
+          email: `${goneUser}@lares.test`,
           emailVerified: false,
         },
       });

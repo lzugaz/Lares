@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { LoginField, LoginSecretValue, PurchaseCardField } from "@rakazo/contracts";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { LoginField, LoginSecretValue, PurchaseCardField } from "@lares/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
@@ -9,9 +9,9 @@ import {
   decodeLoginSecret,
   OneTimeCodeTarget,
   sameLoginFieldLabel,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runLoginKind } from "@rakazo/db";
+} from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { runLoginKind } from "@lares/db";
 import { z } from "zod";
 import { PROVIDER_FILL_FAILED } from "../../credential-providers/external-login.prompt.js";
 import type {

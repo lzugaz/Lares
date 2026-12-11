@@ -1,8 +1,8 @@
+import type { Bot } from "@lares/contracts";
+import { botsWithOwnModel } from "@lares/core";
+import { Button, Popover, PopoverContent, PopoverTrigger, toast } from "@lares/ui-web";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { botsWithOwnModel } from "@rakazo/core";
-import { Button, Popover, PopoverContent, PopoverTrigger, toast } from "@rakazo/ui-web";
 import { Bot as BotIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSave } from "../../lib/query/query";

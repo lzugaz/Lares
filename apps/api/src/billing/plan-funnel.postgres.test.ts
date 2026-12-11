@@ -1,9 +1,9 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { BillingEmulator } from "@rakazo/adapters";
-import type { Actor, AnalyticsEvent, AnalyticsPersonProperties } from "@rakazo/contracts";
-import { BYOK_TIERS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, billingAccountForOrganization, createDb } from "@rakazo/db";
+import type { ProductAnalytics } from "@lares/adapter-kit";
+import { BillingEmulator } from "@lares/adapters";
+import type { Actor, AnalyticsEvent, AnalyticsPersonProperties } from "@lares/contracts";
+import { BYOK_TIERS } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, billingAccountForOrganization, createDb } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createBillingService, TRIAL_DAYS } from "./billing.js";
 
@@ -20,7 +20,7 @@ dbTests("plan choice funnel", () => {
   const actor: Actor = {
     userId,
     spaceId,
-    email: `funnel-${stamp}@rakazo.test`,
+    email: `funnel-${stamp}@lares.test`,
     isDeploymentOwner: false,
   };
   const provider = new BillingEmulator({ modelCredits: true, namespace: `funnel-${stamp}` });
@@ -49,7 +49,7 @@ dbTests("plan choice funnel", () => {
         data: {
           id: fixture.userId,
           name: "Demo owner",
-          email: `${fixture.userId}@rakazo.test`,
+          email: `${fixture.userId}@lares.test`,
           emailVerified: false,
         },
       });

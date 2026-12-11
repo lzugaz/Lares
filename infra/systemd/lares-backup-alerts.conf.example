@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/lares-backup.service.d/alerts.conf
+[Unit]
+OnFailure=lares-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/lares-host-alert backup-failure ""
+ReadWritePaths=/var/lib/lares/alerts
+StateDirectory=lares/alerts
+StateDirectoryMode=0700

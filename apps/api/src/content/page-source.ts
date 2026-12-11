@@ -4,20 +4,20 @@ import type {
   ConnectorCall,
   ConnectorProvider,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { connectedContextFor, declaredRead } from "@rakazo/adapters";
+} from "@lares/adapter-kit";
+import { connectedContextFor, declaredRead } from "@lares/adapters";
 import type {
   PageLiveBinding,
   PageSourceError,
   PageSourceRead,
   PageSourceReadInput,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   PAGE_LIVE_RESULT_MAX_BYTES,
   PAGE_SOURCE_ERROR_CODES,
   pageLiveRefreshSeconds,
-} from "@rakazo/contracts";
-import type { ActionApprovalRule, ClientErrorKind } from "@rakazo/core";
+} from "@lares/contracts";
+import type { ActionApprovalRule, ClientErrorKind } from "@lares/core";
 import {
   abortableDelay,
   ClientError,
@@ -26,11 +26,11 @@ import {
   deadlineSignal,
   watchToolRefusal,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, listApprovalRules } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { pageLiveBindings } from "@rakazo/page-kit/compile";
+} from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { IsolationError, listApprovalRules } from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
+import { pageLiveBindings } from "@lares/page-kit/compile";
 import { windowCounter } from "../http/window-counter.js";
 import { readPageReview } from "./page-collaboration.js";
 

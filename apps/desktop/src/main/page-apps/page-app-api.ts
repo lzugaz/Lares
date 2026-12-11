@@ -4,7 +4,7 @@ import type {
   PageAskEvent,
   PageSourceTick,
   PageState,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   knownPageAbilities,
   PAGE_APP_API_PATH,
@@ -14,19 +14,19 @@ import {
   PageIconColorSchema,
   PageImageSourceSchema,
   PageSourceTickSchema,
-} from "@rakazo/contracts";
-import { deadlineSignal, PAGE_RUNTIME_PATH } from "@rakazo/core";
+} from "@lares/contracts";
+import { deadlineSignal, PAGE_RUNTIME_PATH } from "@lares/core";
 
 const REVOKE_DEADLINE_MS = 15_000;
 const CHANGES_SILENCE_MS = 60_000;
 
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@lares/logging";
 
 const strings = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
 
 /**
- * The view as this app reads it. An app is a copy of the Rakazo that made it and can trail the
+ * The view as this app reads it. An app is a copy of the Lares that made it and can trail the
  * server, so what a newer server adds (a field, an ability, an icon color) is left out, not refused.
  */
 export function readPageAppView(value: unknown): PageAppView {

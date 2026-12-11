@@ -5,7 +5,7 @@ import { associatedPasskeyRpIds, PASSKEY_RP_ID, passkeyEntitlements } from "./pa
 
 // The build under test names its own domain; none is assumed.
 vi.hoisted(() => {
-  process.env.RAKAZO_PASSKEY_RP_ID = "lares.example.org";
+  process.env.LARES_PASSKEY_RP_ID = "lares.example.org";
 });
 
 const root = path.resolve(import.meta.dirname, "../../..");
@@ -45,7 +45,7 @@ describe("passkeyEntitlements", () => {
     const plist = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId);
     expect(plist.startsWith(base.slice(0, base.lastIndexOf("</dict>")).trimEnd())).toBe(true);
     expect(plist).toContain(
-      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.dev.rakazo.desktop</string>",
+      "<key>com.apple.application-identifier</key>\n    <string>ABCDE12345.dev.lares.desktop</string>",
     );
     expect(plist).toContain(
       `<key>com.apple.developer.associated-domains</key>\n    <array>\n      <string>webcredentials:${PASSKEY_RP_ID}</string>\n    </array>\n  </dict>\n</plist>`,
@@ -71,7 +71,7 @@ describe("passkeyEntitlements", () => {
     expect(() => passkeyEntitlements(base, "", pkg.build.appId)).toThrow();
     expect(() => passkeyEntitlements(base, "abcde12345", pkg.build.appId)).toThrow();
     expect(() => passkeyEntitlements(base, "ABCDE12345</string>", pkg.build.appId)).toThrow();
-    expect(() => passkeyEntitlements(base, "ABCDE12345", "dev rakazo")).toThrow();
+    expect(() => passkeyEntitlements(base, "ABCDE12345", "dev lares")).toThrow();
     const derived = passkeyEntitlements(base, "ABCDE12345", pkg.build.appId);
     expect(() => passkeyEntitlements(derived, "ABCDE12345", pkg.build.appId)).toThrow();
   });
@@ -84,7 +84,7 @@ describe("self-hosted passkey domain", () => {
   });
 
   async function load(rpId: string) {
-    vi.stubEnv("RAKAZO_PASSKEY_RP_ID", rpId);
+    vi.stubEnv("LARES_PASSKEY_RP_ID", rpId);
     vi.resetModules();
     return import("./passkeys.js");
   }
@@ -101,24 +101,24 @@ describe("self-hosted passkey domain", () => {
       }),
     ).toEqual([]);
     expect(() => passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toThrow(
-      "RAKAZO_PASSKEY_RP_ID",
+      "LARES_PASSKEY_RP_ID",
     );
   });
 
-  it("associates the build with RAKAZO_PASSKEY_RP_ID", async () => {
-    const passkeys = await load(" Rakazo.Example.org ");
-    expect(passkeys.PASSKEY_RP_ID).toBe("rakazo.example.org");
+  it("associates the build with LARES_PASSKEY_RP_ID", async () => {
+    const passkeys = await load(" Lares.Example.org ");
+    expect(passkeys.PASSKEY_RP_ID).toBe("lares.example.org");
     expect(passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toContain(
-      "<string>webcredentials:rakazo.example.org</string>",
+      "<string>webcredentials:lares.example.org</string>",
     );
   });
 
-  it.each(["https://rakazo.example.org", "localhost", "192.168.1.20", "rakazo.example.org:8443"])(
+  it.each(["https://lares.example.org", "localhost", "192.168.1.20", "lares.example.org:8443"])(
     "refuses to sign entitlements for %s",
     async (rpId) => {
       const passkeys = await load(rpId);
       expect(() => passkeys.passkeyEntitlements(base, "ABCDE12345", pkg.build.appId)).toThrow(
-        "RAKAZO_PASSKEY_RP_ID",
+        "LARES_PASSKEY_RP_ID",
       );
     },
   );

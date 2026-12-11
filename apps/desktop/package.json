@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/desktop",
+  "name": "@lares/desktop",
   "productName": "Lares",
   "version": "0.1.2",
   "author": {
@@ -11,12 +11,12 @@
   "scripts": {
     "dev": "pnpm build && electron .",
     "build": "node scripts/build.mjs && node scripts/copy-static.mjs && node scripts/build-speech.mjs",
-    "pack": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --mac --win --linux",
-    "pack:dir": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --dir",
+    "pack": "pnpm --filter @lares/web build && pnpm build && electron-builder --mac --win --linux",
+    "pack:dir": "pnpm --filter @lares/web build && pnpm build && electron-builder --dir",
     "check": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.jsdom.json && tsrs --noEmit -p e2e/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
     "test": "vitest run --root ../.. apps/desktop/src",
     "test:e2e": "pnpm build && playwright test --config e2e/playwright.config.ts",
-    "release": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --publish never"
+    "release": "pnpm --filter @lares/web build && pnpm build && electron-builder --publish never"
   },
   "dependencies": {
     "@sentry/electron": "8.3.0",
@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
-    "@rakazo/adapters": "workspace:*",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/logging": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@lares/adapters": "workspace:*",
+    "@lares/contracts": "workspace:*",
+    "@lares/core": "workspace:*",
+    "@lares/logging": "workspace:*",
+    "@lares/ui-tokens": "workspace:*",
     "electron": "45.2.3",
     "electron-builder": "26.18.1",
     "esbuild": "0.28.2",
@@ -38,12 +38,12 @@
     "yaml": "2.9.1"
   },
   "build": {
-    "appId": "dev.rakazo.desktop",
+    "appId": "dev.lares.desktop",
     "protocols": [
       {
         "name": "Lares",
         "schemes": [
-          "rakazo"
+          "lares"
         ]
       }
     ],
@@ -74,7 +74,7 @@
       }
     ],
     "extraMetadata": {
-      "name": "rakazo",
+      "name": "lares",
       "main": "dist/launch.js"
     },
     "mac": {
@@ -89,8 +89,8 @@
       },
       "extraResources": [
         {
-          "from": "build/speech/rakazo-speech",
-          "to": "speech/rakazo-speech"
+          "from": "build/speech/lares-speech",
+          "to": "speech/lares-speech"
         },
         {
           "from": "assets/es.lproj",
@@ -145,7 +145,7 @@
       "verifyUpdateCodeSignature": true
     },
     "linux": {
-      "executableName": "rakazo",
+      "executableName": "lares",
       "icon": "assets/icon.png",
       "target": [
         "AppImage"
@@ -169,7 +169,7 @@
           "browser-support"
         ],
         "environment": {
-          "RAKAZO_DISABLE_AUTO_UPDATE": "1"
+          "LARES_DISABLE_AUTO_UPDATE": "1"
         }
       }
     },

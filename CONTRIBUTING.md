@@ -1,6 +1,6 @@
-# Contributing to Rakazo
+# Contributing to Lares
 
-Thanks for helping improve Rakazo. Keep changes focused and testable.
+Thanks for helping improve Lares. Keep changes focused and testable.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ The main checkout is the original clone, located through `git worktree list` rat
 a fixed directory or branch name.
 Worktrees attached to a bare repository skip copying because there is no original checkout.
 The source must be a Git-ignored regular file; symbolic links are rejected.
-Settings such as `RAKAZO_DEV_TAILNET=1` are inherited only when you enabled them locally;
+Settings such as `LARES_DEV_TAILNET=1` are inherited only when you enabled them locally;
 the setup command does not enable sharing or change any settings. If the main checkout
 has no `.env`, development uses its usual defaults.
 
@@ -81,7 +81,7 @@ Keep message IDs, placeholders, JSX markers, and ICU plural branches intact; do 
 generated `*.js`/`*.mjs` catalog files or unrelated changes to existing catalogs.
 
 Update the shared and platform locale tests, including normalization and plural rules, and a
-UI E2E scenario for each supported surface. The marketing homepage in `apps/www` and the
+UI E2E scenario for each supported surface. The
 native Electron setup window and menus (`apps/desktop/src/main/locale-catalogs.ts` and `apps/desktop/src/main/locales/`) have
 separate localization paths; scope and test those changes explicitly instead of assuming the
 web catalog covers them.

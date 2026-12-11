@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import { MEETING_TRANSCRIPT_STORAGE_PREFIX } from "@rakazo/adapters";
+import type { ObjectStorage } from "@lares/adapter-kit";
+import { MEETING_TRANSCRIPT_STORAGE_PREFIX } from "@lares/adapters";
 import type { Row } from "./transfer-selection.js";
 import { TransferError } from "./transfer-selection.js";
 

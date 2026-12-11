@@ -5,40 +5,40 @@ import type {
   ModelCredential,
   ModelHeaderRow,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { providerDisplayName } from "@rakazo/contracts/model-backups";
+} from "@lares/contracts";
+import { providerDisplayName } from "@lares/contracts/model-backups";
 import {
   MAX_ENABLED_MODEL_IDS,
   MODEL_API_PROTOCOLS,
   ModelApiProtocolSchema,
   modelRoutingForm,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts/model-connections";
-import { ModelHeaderRowsSchema } from "@rakazo/contracts/model-headers";
+} from "@lares/contracts/model-connections";
+import { ModelHeaderRowsSchema } from "@lares/contracts/model-headers";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts/openai-compatible-ui";
+} from "@lares/contracts/openai-compatible-ui";
 import {
   modelConnectionFormSecrets,
   sanitizeModelConnectionError,
-} from "@rakazo/core/model-connection-error";
+} from "@lares/core/model-connection-error";
 import {
   compatibleConnectionReady,
   connectionFormFields,
   connectionFormModelId,
   modelConnectRequest,
-} from "@rakazo/core/model-connection-form";
-import { waitForModelOAuthCompletion } from "@rakazo/core/model-oauth";
-import { compatibleModelDiscovery } from "@rakazo/core/model-probe";
+} from "@lares/core/model-connection-form";
+import { waitForModelOAuthCompletion } from "@lares/core/model-oauth";
+import { compatibleModelDiscovery } from "@lares/core/model-probe";
 import {
   clampCatalogThinkingLevel,
   compatibleModelRows,
   savedCompatibleModelIds,
-} from "@rakazo/core/model-providers";
-import { isFirstModelConnection } from "@rakazo/core/model-role-settings";
-import { connectionModels } from "@rakazo/core/model-settings-form";
+} from "@lares/core/model-providers";
+import { isFirstModelConnection } from "@lares/core/model-role-settings";
+import { connectionModels } from "@lares/core/model-settings-form";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { connectableByKey, connectionNames, modelRef } from "./providers.ts";

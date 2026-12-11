@@ -1,6 +1,6 @@
 # Changelog
 
-Notable product changes in Rakazo. See GitHub Releases for tagged builds.
+Notable product changes in Lares. See GitHub Releases for tagged builds.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
-- **Desktop:** The app no longer opens a hosted service. On **This computer** there is no sign-in: the app signs its one owner in with a key derived from a secret in its own data folder, only from this computer, and the server closes sign-ups and turns off passkeys and plans there. A setup saved for the hosted Rakazo service is ignored and setup opens instead. A server reached with **Connect to a server instead** keeps its normal sign-in.
+- **Desktop:** The app no longer opens a hosted service. On **This computer** there is no sign-in: the app signs its one owner in with a key derived from a secret in its own data folder, only from this computer, and the server closes sign-ups and turns off passkeys and plans there. A setup saved for the hosted Lares service is ignored and setup opens instead. A server reached with **Connect to a server instead** keeps its normal sign-in.
 
 ## [0.23.0] - 2026-12-09
 
@@ -41,8 +41,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 
 - Signing out of the mobile or desktop app no longer signs a different account out of the same browser.
-- MCP tool results are limited to the standard MCP result fields, so a remote MCP server can no longer pass off its output as one of Rakazo's own trusted tool results.
-- Helper scripts that Rakazo runs inside Linux computers start Python in isolated mode (`-I`), so files placed in the computer's workspace cannot take them over. Existing Docker computers get this for the helpers bundled in the computer image once that image is updated.
+- MCP tool results are limited to the standard MCP result fields, so a remote MCP server can no longer pass off its output as one of Lares's own trusted tool results.
+- Helper scripts that Lares runs inside Linux computers start Python in isolated mode (`-I`), so files placed in the computer's workspace cannot take them over. Existing Docker computers get this for the helpers bundled in the computer image once that image is updated.
 - Approval cards for site-sending calls (`paid_request`) show the request headers too, and batch arguments that cannot be parsed are shown as written, with secrets redacted.
 - Text sanitization keeps removing direction-changing characters from name and title fields when another key in the same object needs repair.
 - Bots can no longer edit the memory archive through `remember`.
@@ -55,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A personal remote MCP server can have several accounts (such as Personal and Work) from its menu (**Add account**).
 - Settings → Usage on web and desktop, and Account on mobile, show the remaining allowance and reset times of connected ChatGPT and Claude subscriptions, with a refresh button per connection.
 - Text a bot over iMessage, RCS, SMS or WhatsApp through Linq, with one-tap links on phones and a QR code on web and desktop for linking. Off until a deployment configures it. See [Linq messaging](docs/linq-messaging.md).
-- Bots' shell commands can go through a credential proxy that adds API keys to HTTPS calls, so keys stay outside Rakazo. OneCLI is the first provider, off unless `CREDENTIAL_PROXY_PROVIDER=onecli` is set. See [credential proxy](docs/self-host-credential-proxy.md).
+- Bots' shell commands can go through a credential proxy that adds API keys to HTTPS calls, so keys stay outside Lares. OneCLI is the first provider, off unless `CREDENTIAL_PROXY_PROVIDER=onecli` is set. See [credential proxy](docs/self-host-credential-proxy.md).
 - Bot computers can keep their home folder on a remote disk shared across sandbox providers, with Archil as the first provider (`REMOTE_DISK_PROVIDER=archil`). See [storage](docs/self-host-storage.md).
 
 ### Changed
@@ -72,9 +72,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- Antigravity bots can use Rakazo's tools again with the current Antigravity CLI.
+- Antigravity bots can use Lares's tools again with the current Antigravity CLI.
 - Gmail tools act on the right mailbox when two Gmail accounts are connected.
-- On Android, ChatGPT and Claude subscription sign-in opens in a browser tab inside Rakazo, so the ChatGPT app no longer takes over the page.
+- On Android, ChatGPT and Claude subscription sign-in opens in a browser tab inside Lares, so the ChatGPT app no longer takes over the page.
 - Connecting a Gemini key that Google cannot authenticate explains how to get the full key from Google AI Studio.
 - MCP servers on `http://` loopback addresses receive their OAuth credentials when `MCP_ALLOW_PRIVATE_ENDPOINT=true`.
 - MCP connections no longer drop themselves while refreshing their own OAuth token.
@@ -89,7 +89,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Self-host upgrade notes
 
-- The images Compose file (`infra/compose/docker-compose.images.yml`) now reads `RAKAZO_API_MEMORY_LIMIT`, `RAKAZO_WORKER_MEMORY_LIMIT` and `POSTGRES_MEMORY_LIMIT` from `.env`, so an override file is no longer needed to raise them. Application updates don't replace Compose files, so download the new file to use these settings. See [upgrading](docs/self-host-upgrading.md).
+- The images Compose file (`infra/compose/docker-compose.images.yml`) now reads `LARES_API_MEMORY_LIMIT`, `LARES_WORKER_MEMORY_LIMIT` and `POSTGRES_MEMORY_LIMIT` from `.env`, so an override file is no longer needed to raise them. Application updates don't replace Compose files, so download the new file to use these settings. See [upgrading](docs/self-host-upgrading.md).
 - Private per-member chats rely on database row-level security. If the API and worker connect as the database owner or as a role that bypasses row-level security, they rely on the application's checks alone, and `pnpm db:migrate`, the API and the worker warn about it. To enforce it, set `DATABASE_MIGRATION_URL` to the owner and `DATABASE_URL` to a separate app login. See [database roles](docs/self-host-configuration.md#database-roles).
 
 ## [0.21.0] - 2026-12-08
@@ -97,7 +97,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 
 - Updated `DOMPurify` (3.5.0) and `Engine.IO` (6.6.13) to patched releases (`GHSA-hrxw-jjj6-2g2j`, `GHSA-c8pq-854x-25q2`).
-- Cross-site cookie-authenticated browser requests to `GET /api/audit-events/export` are refused with HTTP 403, and cookie-authenticated requests must include the `x-rakazo-space-id` header. See [audit log](docs/self-host-audit-log.md).
+- Cross-site cookie-authenticated browser requests to `GET /api/audit-events/export` are refused with HTTP 403, and cookie-authenticated requests must include the `x-lares-space-id` header. See [audit log](docs/self-host-audit-log.md).
 - Direct MCP calls through Executor save and check approval rules per individual action instead of sharing one rule across all actions, and editing an organization connection invalidates saved allows for the old configuration.
 - Personal voice connections check AI data-sharing consent on the server before synthesizing speech or transcribing audio (including in meetings), and paused computer runs recheck model data-sharing declines before resuming.
 - A bot using a named personal model connection stops and asks you to reconnect if that key is removed, instead of falling back to a deployment or backup key.
@@ -106,7 +106,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Restoring a bot home archive on Windows rejects unsafe path segments such as `.. `, including when separated by backslashes.
 - Account ZIP64 import rejects offsets and sizes beyond JavaScript's safe integer range as unreadable exports.
 - Agent import flags setup notes and instructions that contain pasted API-key headers so they start unchecked in import review.
-- The systemd backup unit (`infra/systemd/rakazo-backup.service`) enables `NoNewPrivileges`, `PrivateDevices`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `ProtectHome=read-only` and `RestrictAddressFamilies`, matching sibling units.
+- The systemd backup unit (`infra/systemd/lares-backup.service`) enables `NoNewPrivileges`, `PrivateDevices`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `ProtectHome=read-only` and `RestrictAddressFamilies`, matching sibling units.
 
 ### Added
 
@@ -115,15 +115,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Arabic (`ar`), Indonesian (`id`), Italian (`it`) and Ukrainian (`uk`) interface languages across web, desktop, mobile, Pages and account emails.
 - Pin up to 20 messages per chat from the message menu and jump back to them from the chat header on web, desktop and mobile.
 - Export bot and group chats as Markdown files (including questions, cards, products, pages, charts, routine changes and calls) from the sidebar context menu on web and desktop or the bot profile and group settings on mobile.
-- Export selected bots or whole groups from Space settings (**Bots → Export** on web and desktop) as a `.zip` archive, and restore them through **Import an agent → Rakazo**.
+- Export selected bots or whole groups from Space settings (**Bots → Export** on web and desktop) as a `.zip` archive, and restore them through **Import an agent → Lares**.
 - Pick which bot answers in a Slack workspace when connecting or in workspace settings (**Change bot**), and assign a different bot per channel across web, desktop and mobile.
 - Archive and restore tickets (both people and bots), and filter the board by **All on board**, **Open tickets** or **Archived** across web, desktop and mobile.
 - Routine triggers can filter email, webhook, Git, chat and watched MCP deliveries by keywords or field conditions, and routines have a **Remember reported and skipped items** setting to track items over the past 30 days.
 - Ask a bot in chat to discover connected app events and create or edit MCP event watches directly.
 - Custom MCP server managers can set each tool to **Default**, **Allow**, **Ask** or **Block** under **Tool permissions**.
-- When connecting an MCP server or plugin whose authorization server does not support dynamic client registration, Rakazo prompts inline for a pre-registered OAuth client with the copyable Redirect URI upfront across web, desktop and mobile; admins can set shared defaults under **Admin → Server defaults → MCP OAuth clients** (or `MCP_OAUTH_DEFAULT_CLIENTS`). See [integrations](docs/self-host-integrations.md).
+- When connecting an MCP server or plugin whose authorization server does not support dynamic client registration, Lares prompts inline for a pre-registered OAuth client with the copyable Redirect URI upfront across web, desktop and mobile; admins can set shared defaults under **Admin → Server defaults → MCP OAuth clients** (or `MCP_OAUTH_DEFAULT_CLIENTS`). See [integrations](docs/self-host-integrations.md).
 - Install plugins that ship `.claude-plugin/plugin.json` or `.codex-plugin/plugin.json` manifests, and submit a hosted MCP server's `https://` URL directly in the plugin submission form. See [build a plugin](docs/build-a-plugin.md).
-- Bots generating a login password with `generate_secret` can save it directly into a paired self-hosted password manager when the provider advertises `"saves": true`, without storing a copy in Rakazo's vault. See [external credentials](docs/external-credentials.md).
+- Bots generating a login password with `generate_secret` can save it directly into a paired self-hosted password manager when the provider advertises `"saves": true`, without storing a copy in Lares's vault. See [external credentials](docs/external-credentials.md).
 - Bots can attach a fresh screenshot of their computer's display to a chat (including during routines), and bots on Incus computers can use the page browser tools (`browser_navigate`, `browser_snapshot`, `browser_act`).
 - Skip an image in future model turns from message actions while keeping it visible in chat, copy a message's ID from its menu, and use **Try again** when a model returns an empty or malformed reply before starting work, across web, desktop and mobile.
 - Choose which Space to create a bot in from the **New bot** form when you belong to more than one Space, across web, desktop and mobile.
@@ -140,7 +140,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added the **Short texts** lab (**Reply in short texts** in bot settings) so bots reply in brief text-message bubbles, send a quick note before slow answers, and place long deliverables on a saved page with a short summary in chat.
 - Any bot can fill logins from a paired self-hosted password manager under the same approval rules as vault logins, instead of requiring a dedicated login bot. See [external credentials](docs/external-credentials.md).
 - When you message a bot while it is handling another bot's message, your message runs next instead of waiting behind newer bot-to-bot messages and routines; finished delegated work returns its answer to the requesting bot without cluttering the recipient's chat.
-- Bots check a connected app's website in their browser when its tools come back without what you asked, read omitted parts of shortened connector results in pages during the same attempt, search conversation history when saved memory notes conflict, provide a draft with placeholders when asked to write something personal without background details, create dedicated bots per area when setting up a team, and read `rakazo.com/changelog.md` when asked what changed in Rakazo.
+- Bots check a connected app's website in their browser when its tools come back without what you asked, read omitted parts of shortened connector results in pages during the same attempt, search conversation history when saved memory notes conflict, provide a draft with placeholders when asked to write something personal without background details, create dedicated bots per area when setting up a team, and read `rakazo.com/changelog.md` when asked what changed in Lares.
 - Google and Microsoft calendar errors (and connected tool errors such as Gmail) report the underlying cause and matching recovery step instead of a generic denial.
 - Changing **Detect call language automatically** (or a bot's voice on mobile) during an active call takes effect on the next turn without hanging up.
 - On Android, required app updates try an over-the-air update first, then direct Google Play installs to Google Play and sideloads to the GitHub APK.
@@ -167,16 +167,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Model and MCP settings: OpenRouter `@preset/*` and custom `PI_DEFAULT_MODEL` models get the standard 262,144-token context window and survive catalog refreshes; fallback models show their own **Thinking** menu; thinking changes validate against the chosen connection; saving a model API key refreshes open pickers across sessions; cancelling a code-based model sign-in finishes cleanly; MCP server lists handle legacy `streamable-http`/`http` transport spellings; and editing an MCP server preserves or clears its stored OAuth client ID.
 - Connector tool calls coerce unambiguous scalar arguments to the declared schema type; photos, files and voice memos over Photon iMessage streams download and reach the bot; bots can reply to Lark DMs with a `thread_id` and retry after a failed Lark adapter load; ordinary words containing `sk-` (such as `ask-first`) are no longer redacted as API keys; and bots can read and delete skills across Unicode normalization forms.
 - Routines and run state: scheduled routines cap replayed history after the compaction cursor and stay quiet when a conditional reporting instruction is not met; bots remember pictures they inspected late in a tool-heavy reply; and deleting a bot or superseding a message no longer overwrites runs already completed or claimed.
-- Web and desktop UI: plain `<a href>` links in bot pages open through the external link prompt or scroll to `#section` anchors; bot pages using `usePageState` overwrite unreadable legacy state; chart series 4 and 5 use distinct colors and donut center labels stay inside the ring; an open computer preview switches from "Asleep" to live when a run starts it; RTL/LTR direction is detected per Markdown block; table sorting and Page review dates use the active app locale; IME Enter confirmation no longer triggers the find bar or blurs voice inputs; narrow chat panes wrap composer controls onto two rows; empty MCP app cards fold away; the desktop auto-updater resets if quitting for an install is cancelled; and `rakazo` CLI handles SSE streams without a trailing blank line.
+- Web and desktop UI: plain `<a href>` links in bot pages open through the external link prompt or scroll to `#section` anchors; bot pages using `usePageState` overwrite unreadable legacy state; chart series 4 and 5 use distinct colors and donut center labels stay inside the ring; an open computer preview switches from "Asleep" to live when a run starts it; RTL/LTR direction is detected per Markdown block; table sorting and Page review dates use the active app locale; IME Enter confirmation no longer triggers the find bar or blurs voice inputs; narrow chat panes wrap composer controls onto two rows; empty MCP app cards fold away; the desktop auto-updater resets if quitting for an install is cancelled; and `lares` CLI handles SSE streams without a trailing blank line.
 - Mobile fixes: fixed an Android crash on inline MCP app cards, Android keyboard gap after ending a call, Android phantom pre-restart app usage counts, picking a model in bot settings, Labs opening when a server adds unrecognized flags, CRLF SSE live updates, `{placeholder}` interpolation in English fallbacks, legacy `in`/`in-ID` Indonesian locale mapping, read-aloud continuing across screen locks, dictation across recognizer restarts and unspaced scripts, bot deletion progress and timeout, answered question card widths on iOS, unfolded iOS inbox rotation layout, and retry buttons on failed artifact loads.
 - Account, billing and exports: open tabs refresh live after preference, Space override and page pin changes; owners with a canceled, past-due or incomplete Stripe subscription see **Manage billing** on the paywall; account data export tokens stay valid until the archive succeeds; chat exports over 16 MiB show a clear size error; and cancelling member removal clears any prior error.
 
 ### Self-host upgrade notes
 
-- In `infra/compose/docker-compose.prod.yml`, `postgres`, `api` and `worker` no longer use swap (`memswap_limit` matches `mem_limit`) and recreate on deploy. Verify `RAKAZO_API_MEMORY_LIMIT`, `RAKAZO_WORKER_MEMORY_LIMIT` (`2g` default) and `POSTGRES_MEMORY_LIMIT` (`2560m` default) leave room above peak usage. See [API and worker memory](docs/self-host-configuration.md#api-and-worker-memory) and [Postgres memory](docs/self-host-configuration.md#postgres-memory).
-- Cookie-authenticated scripts calling `GET /api/audit-events/export` must send the `x-rakazo-space-id` header (or use a bearer token). See [audit log](docs/self-host-audit-log.md).
+- In `infra/compose/docker-compose.prod.yml`, `postgres`, `api` and `worker` no longer use swap (`memswap_limit` matches `mem_limit`) and recreate on deploy. Verify `LARES_API_MEMORY_LIMIT`, `LARES_WORKER_MEMORY_LIMIT` (`2g` default) and `POSTGRES_MEMORY_LIMIT` (`2560m` default) leave room above peak usage. See [API and worker memory](docs/self-host-configuration.md#api-and-worker-memory) and [Postgres memory](docs/self-host-configuration.md#postgres-memory).
+- Cookie-authenticated scripts calling `GET /api/audit-events/export` must send the `x-lares-space-id` header (or use a bearer token). See [audit log](docs/self-host-audit-log.md).
 - If you installed restricted computer egress on the Docker host, re-run `sudo bash infra/compose/restrict-computer-egress.sh` from the updated release to apply the LAN fix and refresh the installed systemd script.
-- If you installed `infra/systemd/rakazo-backup.service` to `/etc/systemd/system/`, update the unit file and run `sudo systemctl daemon-reload` for the new hardening directives.
+- If you installed `infra/systemd/lares-backup.service` to `/etc/systemd/system/`, update the unit file and run `sudo systemctl daemon-reload` for the new hardening directives.
 - `infra/compose/backup-prod.sh` now decodes escaped characters in double-quoted `.env` values and strips inline `#` comments before trimming whitespace.
 - Before switching bot homes between object storage and local disk (`HOME_STORAGE=local`), stop the bot computers and wait for their final saves. Then stop the API and worker replicas before running `home-storage localize` or `home-storage migrate`. See [keeping homes on local disk](docs/self-host-storage.md#keeping-homes-on-local-disk).
 
@@ -189,14 +189,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Quote several passages in one reply. Pick "Quote" on more than one message and each quote stacks above the message field with its own short comment.
-- Self-hosters can create the first account in a browser from a short-lived link printed on their server, with public registration closed. Set `RAKAZO_FIRST_ACCOUNT_SETUP=true`. See [first-account setup link](docs/self-host-accounts.md#first-account-setup-link).
+- Self-hosters can create the first account in a browser from a short-lived link printed on their server, with public registration closed. Set `LARES_FIRST_ACCOUNT_SETUP=true`. See [first-account setup link](docs/self-host-accounts.md#first-account-setup-link).
 - Bots can show products as cards in the chat, with photo, rating, price and store. Chat apps get the same products as plain text.
 - When you connect the same provider more than once, the bot model picker lists each connection's models separately, and the bot runs on the connection you picked.
 - A bot answering in a Slack channel posts approval requests in the thread with a link where its owner approves or declines.
 - Copy and paste text to and from a remote desktop in the built-in viewer.
 - `WEB_PROVIDER` accepts a comma-separated list, and bots' web search and page reads move to the next provider when one fails. See [integrations](docs/self-host-integrations.md).
 - Bots can change part of a routine's instructions without resending the whole prompt.
-- Docker bot computers can use swap on top of their memory limit with `RAKAZO_COMPUTER_SWAP` (`0`, no swap, when unset). See [Docker computers](docs/self-host-docker-computers.md).
+- Docker bot computers can use swap on top of their memory limit with `LARES_COMPUTER_SWAP` (`0`, no swap, when unset). See [Docker computers](docs/self-host-docker-computers.md).
 
 ### Changed
 
@@ -211,7 +211,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- Picking "Rakazo credits" during onboarding with no credits on the account opens the plan choice instead of reloading the same step.
+- Picking "Lares credits" during onboarding with no credits on the account opens the plan choice instead of reloading the same step.
 - A bot can start background helpers after you answer its greeting card.
 - A local-vm computer starts when its home directory is mode 0700.
 - A run whose originating conversation no longer authorizes the task says so instead of showing a generic error.
@@ -225,12 +225,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Keep a bot's website logins in your own password manager instead of the Vault. Pair a small gateway running next to it, and a login bot fills those logins on the right site without the password reaching the model. Off unless the operator sets `RAKAZO_CREDENTIAL_PROVIDER_ORIGINS`. See [external credentials](docs/external-credentials.md).
+- Keep a bot's website logins in your own password manager instead of the Vault. Pair a small gateway running next to it, and a login bot fills those logins on the right site without the password reaching the model. Off unless the operator sets `LARES_CREDENTIAL_PROVIDER_ORIGINS`. See [external credentials](docs/external-credentials.md).
 - Ask a bot how much time you spent in an app today on a paired Android phone. Turn on "Let bots read app usage" under "This phone" in the Android app's settings.
 - Bots can make their own profile pictures. The "Custom" bot style opens an Avatar designer bot that makes a matching set for all your bots, and "Generate" in a bot's avatar studio offers four options of itself.
 - Self-hosted servers can use Brave, Exa, Octen or their own SearXNG instance for bots' web search by setting `WEB_PROVIDER`. DuckDuckGo stays the default. See [integrations](docs/self-host-integrations.md).
 - Operators can delete a cloud computer no bot uses with `admin.js computer delete <computer-id> --confirm`. Without `--confirm` it shows what it would delete.
-- Self-hosted servers can raise how much a bot keeps in its memory with `RAKAZO_BOT_MEMORY_MAX_KB` (4 KB when unset).
+- Self-hosted servers can raise how much a bot keeps in its memory with `LARES_BOT_MEMORY_MAX_KB` (4 KB when unset).
 - A day after someone starts an own-key plan without connecting a model, they get a one-time model credit so they can try their bots first.
 - The admin page warns when the server is two weeks or more behind the newest release, with a link to the upgrade guide.
 - The self-host diagnostics report shows job queue health and the last day's failed runs by kind of failure.
@@ -267,7 +267,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Imported bots that use an MCP server shared across Spaces no longer report missing credentials.
 - Accounts with an unverified email can verify it from the credit redeem page and collect the credits there.
 - Tapping a notification for the chat already open on mobile refreshes it.
-- `rakazo task --wait` reconnects through brief server errors instead of exiting.
+- `lares task --wait` reconnects through brief server errors instead of exiting.
 - A bot reading a page falls back to a direct fetch when the web provider is rate limited or briefly down.
 - Email to bots in a paused Space is deferred so the sender retries it, instead of being dropped.
 - `space-transfer` no longer runs out of memory reading a bundle quickly, and a rehearsal skips a stored file deleted during the export.
@@ -288,12 +288,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Switch organizations from the left rail on web and desktop, with a dot on any other organization that has an unread chat. On mobile, the organization menu and the inbox title show the same marks.
 - The desktop app lists the servers you used before in the app menu, so you can switch between them in one click. Each server keeps its own sign-in.
-- The desktop app has a tray icon that shows unread chats. Its Quick Ask item brings Rakazo forward and focuses the composer.
-- Rakazo for Windows can be installed with `winget install Rakazo.Rakazo`, and Rakazo for Linux is on the Snap Store.
+- The desktop app has a tray icon that shows unread chats. Its Quick Ask item brings Lares forward and focuses the composer.
+- Lares for Windows can be installed with `winget install Lares.Lares`, and Lares for Linux is on the Snap Store.
 - On Apple Watch you can speak to a bot from any chat. A "Talk to Bot" shortcut opens a chosen bot and starts listening, and it can be assigned to the Action button on Apple Watch Ultra.
 - A bot can upload a file from its own computer to a connected app's file input, for example a report into a Drive folder.
 - Unread pinned chats on mobile show the same dot as inbox rows.
-- Self-hosted Rakazo can run bot computers on exe.dev VMs.
+- Self-hosted Lares can run bot computers on exe.dev VMs.
 - Newer models such as GLM-5.4 appear in the picker for Z.AI and Zhipu connections.
 - Operators can pause a Space with `admin.js space pause <space-id>`, check it with `space status`, and resume it with `space resume`. Members of a paused Space see "This space is paused".
 - A `space-transfer` operator CLI moves Spaces and their members between installs with their history, bots, routines, connections and computers. `--rehearsal` practices a transfer on real data without pausing the source.
@@ -314,16 +314,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A bot that needs a shared team computer while a teammate's end-of-turn save is running waits for the save instead of failing with "Computer is busy".
 - A review link you can't open says why it may be unavailable, instead of "Resource not found".
 - The Go module cache no longer fills a computer's saved home, which stops oversized workspace exports and worker out-of-memory crashes.
-- On Mac, full screen keeps working after Rakazo reopens a window, and Back, Forward and Settings shortcuts work on the Board and other pages outside the chat.
+- On Mac, full screen keeps working after Lares reopens a window, and Back, Forward and Settings shortcuts work on the Board and other pages outside the chat.
 - Vault and Artifacts search match accented names however the accents are encoded.
 - A sidebar chat from the same weekday last week shows its date instead of the weekday.
-- When a model server refuses the reasoning effort and lists accepted values, Rakazo retries with an accepted one.
+- When a model server refuses the reasoning effort and lists accepted values, Lares retries with an accepted one.
 - The Antigravity CLI runs with its own profile again, so the operator's everyday settings are not loaded into a bot turn.
 - The production deploy script ignores one-off `docker compose run` containers, so it no longer stops an operator's long-running CLI command.
 
 ### Self-host upgrade notes
 
-- Antigravity CLI users: sign in to the new profile once with `agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login`, as the user that runs the Rakazo worker. The CLI must support `--gemini-dir` and `--process-per-session`.
+- Antigravity CLI users: sign in to the new profile once with `agy acp --gemini-dir "$HOME/.lares-antigravity" --login`, as the user that runs the Lares worker. The CLI must support `--gemini-dir` and `--process-per-session`.
 - `infra/compose/upgrade-postgres.sh` reads `POSTGRES_APP_PASSWORD` from `.env` with the same quoting and comment rules as Compose.
 
 ## [0.17.0] - 2026-12-01
@@ -343,7 +343,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Organizations can share capabilities with the whole team. Owners and admins can add an MCP server once for every member's bots, connect managed apps (including several accounts for the same app), create shared skills, install shared plugins and save a shared website login. Admins add shared model keys on a Models page in Settings > Organization, and members pick them in the model picker under "Organization".
-- API keys in Settings let scripts and other agents hand work to a bot. A key works with OpenAI-compatible SDKs (pick a bot as the model) and with a task API for long jobs. An MCP server and the `rakazo` CLI, now on npm as `@rakazo/cli`, are also available. MCP clients can also sign in in a browser instead of using a key, and you can disconnect them from account settings.
+- API keys in Settings let scripts and other agents hand work to a bot. A key works with OpenAI-compatible SDKs (pick a bot as the model) and with a task API for long jobs. An MCP server and the `lares` CLI, now on npm as `@lares/cli`, are also available. MCP clients can also sign in in a browser instead of using a key, and you can disconnect them from account settings.
 - A page a bot built can be installed as its own app: in Applications with its own Dock icon on Mac, with a Start Menu or launcher entry on Windows and Linux, and through Install app or Add to Home Screen in browsers.
 - Pages can ask their bot a question with `askBot("...")`, show notifications with `notify(title, body?)` once installed, and remember what each signed-in reader does on them (checklist ticks, notes, choices) with `usePageState(key, initial)`.
 - Bots can put pictures and small outline icons on the pages they build, photo galleries open full screen, and a bot can list the pages it can reach with `save_page` and `{"list": true}`.
@@ -351,9 +351,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Routines on web and desktop can watch a connected MCP server and start a run when matching events arrive.
 - A bot's webhook URL also accepts deliveries signed with the bot's webhook key (Standard Webhooks `webhook-*` or `svix-*` headers), for services that offer only a URL and a secret. On mobile, a routine can be started by a webhook too.
 - A routine started by a webhook can stay silent when its prompt says to report only when there is something to report.
-- Import one or more bots from Rakazo's own export files, and import every Grok bot from one export.
+- Import one or more bots from Lares's own export files, and import every Grok bot from one export.
 - Vietnamese is a UI language on web, desktop and mobile.
-- Settings has an **App icon** choice with ten Rakazo character variants. The pick applies on desktop and iPhone.
+- Settings has an **App icon** choice with ten Lares character variants. The pick applies on desktop and iPhone.
 - Attach EPUB books to a chat, and MP4 attachments play in the conversation on web, desktop and mobile.
 - LaTeX typesets in bot replies on web and desktop.
 - Eligible failed replies show **Try again** above the composer, so the bot answers the original message without resending it.
@@ -364,16 +364,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An account can connect its own sandbox provider by signing in instead of pasting an API key. Boat is the first provider to offer this.
 - Kubernetes computers get the page tools (`browser_navigate`, `browser_snapshot`, `browser_act`), so a login saved with `request_secret` fills with `browser_act fill_secret` there as it does on Docker, Boat and Daytona computers.
 - DigitalOcean can run bot computers (`SANDBOX_PROVIDER=digitalocean` and `DIGITALOCEAN_TOKEN`) and can be the app catalog behind Integrations (`DIGITALOCEAN_ACTION_GATEWAY_TOKEN`).
-- Self-hosters running Rakazo on their own computer can run bots through the OpenCode CLI or the Antigravity CLI (`agy`).
+- Self-hosters running Lares on their own computer can run bots through the OpenCode CLI or the Antigravity CLI (`agy`).
 - Postiz can be connected by signing in.
 - Operators can set `CREDIT_CODES` (`CODE:dollars` or `CODE:dollars:max-accounts`) so organization owners redeem free model credits at `/redeem/CODE`, and the operator CLI can grant any own-key plan tier for a fixed number of free months.
 - Owners with a cancelled trial can keep it and choose a plan from Billing, and new users can pick a Standard, Pro, Max or Ultra own-key plan at sign-up.
 - When a bot submits a bug report or feedback, the chat shows a receipt with the saved text.
 - Apple Watch: put a bot on the watch face. Tapping it opens that bot's chat and starts listening.
 - Mobile: Duplicate in a bot profile's menu. iPad: Return sends from a hardware keyboard and Shift+Return inserts a newline.
-- Desktop: `rakazo://app/<botId>` opens that bot's chat, the window reopens at its last size and position, and trackpad swipes and mouse back and forward buttons navigate.
+- Desktop: `lares://app/<botId>` opens that bot's chat, the window reopens at its last size and position, and trackpad swipes and mouse back and forward buttons navigate.
 - Desktop on Apple silicon Macs without Docker downloads the next version's server in the background once an update is ready, so This computer starts in seconds after restarting.
-- Self-hosters using Docker Compose can reach Rakazo privately over Tailscale with HTTPS through the `tailscale` Compose profile.
+- Self-hosters using Docker Compose can reach Lares privately over Tailscale with HTTPS through the `tailscale` Compose profile.
 - A Deploy to Render button starts a web service with a persistent disk and a private Postgres database.
 - `PLUGIN_GITHUB_TOKEN` (optional) is used when browsing and importing plugins, and `PARALLEL_API_KEY` (optional) is sent when `WEB_PROVIDER=parallel` ([models](docs/self-host-models.md)).
 - `USER_DEVICE_FORWARD_ORIGIN` lets an API instance advertise a private address for paired desktop calls.
@@ -473,9 +473,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A Settings gear sits at the bottom of the mobile chat sidebar, and the Apple Watch chat shows a typing bubble while a bot works.
 - Links to the web app show a preview card when pasted into social and chat apps.
 - Single sign-on: `OIDC_AUTHORIZATION_PARAMS` adds parameters to the sign-in request, such as `domain_hint=example.com`, and `OIDC_EMAIL_VERIFIED_CLAIM` names the claim that proves the email for providers that leave `email_verified` out ([accounts](docs/self-host-accounts.md)).
-- Install on any VPS with no SSH by pasting the cloud-init user data file into the host's create-server form, and `infra/compose/docker-compose.standalone.yml` starts Rakazo from a Compose URL with no shell, installer or `.env` ([self-hosting](docs/self-host.md)).
+- Install on any VPS with no SSH by pasting the cloud-init user data file into the host's create-server form, and `infra/compose/docker-compose.standalone.yml` starts Lares from a Compose URL with no shell, installer or `.env` ([self-hosting](docs/self-host.md)).
 - The one-line installer installs Docker when it is missing on a fresh Linux server run as root. The docs now give the minimum server size: 2 vCPUs and 4 GB of RAM.
-- Self-hosters can build and sign their own iOS app with `RAKAZO_IOS_BUNDLE_ID`, `RAKAZO_APPLE_TEAM_ID`, `RAKAZO_EXPO_PROJECT_ID` and `RAKAZO_EXPO_OWNER`, with no edits to the app's config files.
+- Self-hosters can build and sign their own iOS app with `LARES_IOS_BUNDLE_ID`, `LARES_APPLE_TEAM_ID`, `LARES_EXPO_PROJECT_ID` and `LARES_EXPO_OWNER`, with no edits to the app's config files.
 - Operator commands: `admin.js access grant <email> <free-months>` gives an account free months of the own-key plan, and `billing refund <email>` with no invoice previews the newest paid invoice ([self-hosting](docs/self-host.md)).
 
 ### Changed
@@ -509,13 +509,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Browser dictation in a language the browser can't recognize switches to the connected transcription provider.
 - Credential requests wrap on mobile instead of being cut off.
 - Pi tools whose nested inputs accept any JSON value take object arguments again.
-- Desktop: **Let bots use this computer** works on Linux desktops Chromium does not recognize, such as Hyprland, Sway and i3, when a system keyring runs; **This computer** setup no longer stops when Rakazo's data folder is reached through a symlink; and the macOS server finds command-line tools installed for the current user.
+- Desktop: **Let bots use this computer** works on Linux desktops Chromium does not recognize, such as Hyprland, Sway and i3, when a system keyring runs; **This computer** setup no longer stops when Lares's data folder is reached through a symlink; and the macOS server finds command-line tools installed for the current user.
 
 ### Self-host upgrade notes
 
 - Signed-in API requests from origins outside the deployment's trusted web origins are now refused. A server whose sign-in already works is unaffected.
 - A server started without `NODE_ENV=production` has no sign-in rate limit unless you set `AUTH_RATE_LIMIT_ENABLED=true`.
-- If you run Claude Code signed in with `claude auth login`, switch to the setup token (`RAKAZO_CLAUDE_CODE_SETUP_TOKEN=1`) to keep your account email away from the model.
+- If you run Claude Code signed in with `claude auth login`, switch to the setup token (`LARES_CLAUDE_CODE_SETUP_TOKEN=1`) to keep your account email away from the model.
 - When a bot, role or chat leaves the thinking level unset, a model now runs at its connection's saved level instead of medium.
 - If you install with the standalone Compose file, back up its `secrets` volume with the database, because it holds the generated `ENCRYPTION_KEY`.
 
@@ -524,7 +524,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 
 - Changing an MCP server's URL no longer carries its stored bearer token, header values or an OAuth client that never signed in to the new address. Before, the connection check after saving sent the old token to the new URL.
-- `RAKAZO_NAV_LINKS` also rejects links to the app's own routes written in other letter cases or percent-encoded, such as `/API/me`, matching how the bundled proxy routes them.
+- `LARES_NAV_LINKS` also rejects links to the app's own routes written in other letter cases or percent-encoded, such as `/API/me`, matching how the bundled proxy routes them.
 - Password managers no longer fill or save in the vault's login fields.
 - The web server refuses to start when its build id is not a plain timestamp, so a malformed id cannot touch files outside the asset archive.
 
@@ -577,8 +577,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `BOT_MESSAGE_MAX_HOPS` is removed. The bot-to-bot limit is now a fixed 100.
 - Webhook ingress is off unless `INGRESS_PROVIDER` is set. When set, the API opens a second port, 3101, and Compose gains an opt-in `tailscale-ingress` profile.
 - A routine that already meets the five-failure rule pauses on its next failure after upgrading.
-- New opt-in `RAKAZO_CLAUDE_CODE_SETUP_TOKEN=1` passes `CLAUDE_CODE_OAUTH_TOKEN` to the Claude Code CLI provider so a headless server can run model turns ([models](docs/self-host-models.md)).
-- If you use `RAKAZO_NAV_LINKS`, a link reaching an app route through different casing or percent-encoding is now rejected.
+- New opt-in `LARES_CLAUDE_CODE_SETUP_TOKEN=1` passes `CLAUDE_CODE_OAUTH_TOKEN` to the Claude Code CLI provider so a headless server can run model turns ([models](docs/self-host-models.md)).
+- If you use `LARES_NAV_LINKS`, a link reaching an app route through different casing or percent-encoding is now rejected.
 
 ## [0.14.0] - 2026-11-22
 
@@ -607,13 +607,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Organizations have an **Activity log** with export. Owners and admins see every event, other members their own.
 - Model setup follows the same steps on every platform, and keys without credits are refused when connecting. New choices include GPT-6.2 Sol and Astra for ChatGPT account connections, OpenRouter for voice, Mnemoverse for memory, Microsoft Decision 1.1 for Auto Review, and Concentrate AI as a hosted preset. Connections that support it have a **Zero data retention** switch.
 - Admins can set the shared model and key for everyone in **Settings → Models → Default for everyone** on web and desktop.
-- Billing offers an **Ultra** plan for customers who bring their own model, and paid plans get an included speech allowance when hosted speech is configured. Mobile users on a self-hosted server can choose an optional **Support Rakazo** subscription.
+- Billing offers an **Ultra** plan for customers who bring their own model, and paid plans get an included speech allowance when hosted speech is configured. Mobile users on a self-hosted server can choose an optional **Support Lares** subscription.
 - Thai is available as a UI language. Encrypted chat search finds Chinese and Japanese terms in the middle of a sentence.
 - Cmd+Shift+M opens the composer's model list and Cmd+Shift+E cycles thinking levels. Desktop's Connect apps moves to Cmd+Shift+A, and right-click offers **Copy Link Address**.
 - **Import an agent** sits next to **New bot**, and a new account's first bot offers to move from another assistant.
 - On mobile, select several messages to copy, switch back to servers you used before, and rate the app from Settings. Wide screens can hide the chat list.
 - The full-window computer view can save a screenshot. Desktop's local server can create more than one account from the app window.
-- Self-hosters can generate images through any OpenAI Images API server with `MEDIA_GENERATION_PROVIDER=openai` and `MEDIA_GENERATION_BASE_URL`, limit connectable model providers with `RAKAZO_MODEL_PROVIDER_ALLOWLIST`, set unattended approval expiry with `UNATTENDED_APPROVAL_EXPIRE_AFTER_MS`, and limit Telegram bots to direct chats with `TELEGRAM_GROUPS=off`. The supervisor `egress` command reports whether new computers get restricted network access ([Docker computers](docs/self-host-docker-computers.md)).
+- Self-hosters can generate images through any OpenAI Images API server with `MEDIA_GENERATION_PROVIDER=openai` and `MEDIA_GENERATION_BASE_URL`, limit connectable model providers with `LARES_MODEL_PROVIDER_ALLOWLIST`, set unattended approval expiry with `UNATTENDED_APPROVAL_EXPIRE_AFTER_MS`, and limit Telegram bots to direct chats with `TELEGRAM_GROUPS=off`. The supervisor `egress` command reports whether new computers get restricted network access ([Docker computers](docs/self-host-docker-computers.md)).
 
 ### Changed
 
@@ -649,7 +649,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - After deploying and once the previous release has stopped, run `content-encryption migrate` to encrypt existing run prompts. Before rolling back, set `CONTENT_ENCRYPTION=off` on the API and workers, then run `content-encryption decrypt` ([content encryption](docs/content-encryption.md)).
 - Welcome, referral, model connection reminder and agent import emails are sent only when `EMAIL_COPY_DIR` holds their copy. `WELCOME_EMAIL_ENABLED` is removed.
-- These settings now stop startup when their value cannot be read: `SIGNUPS_ENABLED`, `TELEGRAM_GROUPS`, `LARK_DOMAIN`, `RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE` (0 to 1), `AUDIT_EVENT_RETENTION_DAYS`, `USER_DEVICES_ENABLED`, `RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC`, `RAKAZO_LIVE_MODEL_CATALOG` and `MAX_TOOL_CALLS_PER_TURN`. `RAKAZO_LOCAL_MODELS_URL` refuses embedded credentials; use `RAKAZO_LOCAL_MODELS_API_KEY`.
+- These settings now stop startup when their value cannot be read: `SIGNUPS_ENABLED`, `TELEGRAM_GROUPS`, `LARK_DOMAIN`, `LARES_AUTO_REVIEW_MIN_CONFIDENCE` (0 to 1), `AUDIT_EVENT_RETENTION_DAYS`, `USER_DEVICES_ENABLED`, `LARES_OPENAI_COMPAT_ALLOW_PUBLIC`, `LARES_LIVE_MODEL_CATALOG` and `MAX_TOOL_CALLS_PER_TURN`. `LARES_LOCAL_MODELS_URL` refuses embedded credentials; use `LARES_LOCAL_MODELS_API_KEY`.
 - `SANDBOX_TEAM_SCREEN_LIMIT` and `SANDBOX_MAX_COMPUTERS_PER_SPACE` now reach the supervisor on Compose installs. On the native desktop stack, ` #` in `.env` starts a comment; quote values that contain it.
 - Monitoring outside the deployment's network should use `/health` instead of `/internal/health`. Log tooling matching `Completed task` or `Failed task` should match `job_queue.log` events instead.
 - Members whose voice used a zero data retention connection need a separate voice key. Phone calendars and reminders need the new mobile app build.
@@ -666,7 +666,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Meeting bots can join supported calls and return speaker-labeled transcripts to Rakazo. Schedule attendance from Google Calendar for one-off and recurring events. Configured bots can also speak live or show a branded camera ([meeting setup](docs/self-host-meetings.md)).
+- Meeting bots can join supported calls and return speaker-labeled transcripts to Lares. Schedule attendance from Google Calendar for one-off and recurring events. Configured bots can also speak live or show a branded camera ([meeting setup](docs/self-host-meetings.md)).
 - Edit plain-text Gmail and Slack drafts in the approval card before sending. Connected MCP servers can also ask a question or request confirmation in chat.
 - Run routines from webhooks, Git events, connected chat messages, and email. Choose whether a routine runs alongside a chat or as a turn within it. Bots can post to groups they belong to from another chat or routine and hand work back to a coordinator when a step is done.
 - Invite outside guests to a specific Space by email. Members can see which Spaces include guests ([Spaces](docs/spaces.md)).
@@ -674,7 +674,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Sign in to catalog MCP servers from web and mobile. MCP calls can wait up to six minutes, and reuse the session's tool list.
 - Attach QuickTime, 3GP, HEIC and HEIF files, plus RAR and 7z archives. WhatsApp replies support files and images. Text and Markdown previews can be copied directly.
 - Apple Watch users can read recent chats, reply, and respond to eligible requests. Mobile message notifications reach every signed-in device.
-- Billing shows computer hours by computer and lets users choose Rakazo credits or their own model connection where both are available.
+- Billing shows computer hours by computer and lets users choose Lares credits or their own model connection where both are available.
 - Saved logins can select an option in a native dropdown without exposing the saved value to the bot.
 - Self-hosters can opt into scheduled stable Compose updates and set chat history retention with `CHAT_HISTORY_RETENTION_DAYS` ([upgrading](docs/self-host-upgrading.md#scheduled-stable-updates), [configuration](docs/self-host-configuration.md)).
 - Docker computers can route selected sites through a browser proxy script with `SANDBOX_COMPUTER_BROWSER_PROXY_PAC_URL`. Operators can set the saved-workspace limit with `WORKSPACE_SAVE_MAX_GB` ([Docker computers](docs/self-host-docker-computers.md#browser-proxy), [storage](docs/self-host-storage.md)).
@@ -794,9 +794,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Plain HTTP `SENTRY_DSN` collectors are disabled; use trusted HTTPS to keep error reporting enabled.
 - The migration sets the database's default timezone to UTC. Reconnect existing sessions; if the migration login cannot change that setting, follow its warning and run the command as the database owner. Remove conflicting runtime-role timezone settings.
 - Optional `RUN_DRAIN_ENABLED=true` lets stopping workers finish turns before handing work over. Custom deploys should start replacements before stopping old workers ([run execution](docs/run-execution.md)).
-- Optional `RAKAZO_API_REPLICAS` and `RAKAZO_WORKER_REPLICAS` scale the production Compose stack. Multiple API replicas require webhook delivery for Telegram and iMessage and sufficient database connections during deploy overlap ([configuration](docs/self-host-configuration.md#more-api-and-worker-containers)).
-- Optional `RAKAZO_LOCAL_TOKENS_PER_MINUTE` paces local model calls, `RAKAZO_LOCAL_PROMPT_CACHE=off` tunes context trimming for servers without prompt caching, and `STUCK_WORK_NOTIFY_AFTER_MS` / `STUCK_WORK_EXPIRE_AFTER_MS` control stalled-run reminders and expiry ([local models](docs/self-host-models.md), [configuration](docs/self-host-configuration.md)).
-- `COMPUTER_DEFAULT_MODE=dedicated` gives new bots a Private computer. GPU access through `SANDBOX_COMPUTER_COMPUTE_GPUS` and browser proxying through `RAKAZO_COMPUTER_PROXY` are opt-in: GPUs expose the host driver to bots, and proxy credentials are readable inside the computer. Enable them only for trusted users ([computer providers](docs/self-host-sandbox-providers.md)).
+- Optional `LARES_API_REPLICAS` and `LARES_WORKER_REPLICAS` scale the production Compose stack. Multiple API replicas require webhook delivery for Telegram and iMessage and sufficient database connections during deploy overlap ([configuration](docs/self-host-configuration.md#more-api-and-worker-containers)).
+- Optional `LARES_LOCAL_TOKENS_PER_MINUTE` paces local model calls, `LARES_LOCAL_PROMPT_CACHE=off` tunes context trimming for servers without prompt caching, and `STUCK_WORK_NOTIFY_AFTER_MS` / `STUCK_WORK_EXPIRE_AFTER_MS` control stalled-run reminders and expiry ([local models](docs/self-host-models.md), [configuration](docs/self-host-configuration.md)).
+- `COMPUTER_DEFAULT_MODE=dedicated` gives new bots a Private computer. GPU access through `SANDBOX_COMPUTER_COMPUTE_GPUS` and browser proxying through `LARES_COMPUTER_PROXY` are opt-in: GPUs expose the host driver to bots, and proxy credentials are readable inside the computer. Enable them only for trusted users ([computer providers](docs/self-host-sandbox-providers.md)).
 
 ## [0.11.0] - 2026-11-12
 
@@ -923,7 +923,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Connected MCP servers can show interactive apps in chat. Bots can also use optional deployment-funded paid data services for read-only lookups, with approval and credit accounting ([integrations](docs/self-host-integrations.md)).
 - Create bots from ready-made templates, and choose **Messages** under **Replies** to keep working notes with tool steps while showing deliberate messages and the final answer in chat ([bots and chats](docs/bots-and-chats.md)).
 - Bots can find files shared earlier in chat, send files to each other by path, read large files in line ranges, and look up the tool work behind earlier replies. Finished generated videos arrive automatically.
-- Self-hosters can provision and deactivate accounts through SCIM, and theme web and desktop colors, fonts and corners with `RAKAZO_THEME` ([accounts](docs/self-host-accounts.md), [themes](docs/self-host-clients.md)).
+- Self-hosters can provision and deactivate accounts through SCIM, and theme web and desktop colors, fonts and corners with `LARES_THEME` ([accounts](docs/self-host-accounts.md), [themes](docs/self-host-clients.md)).
 - Mobile gains optional haptic feedback and an App Store update link in Settings. Haptics need the new app build.
 
 ### Changed
@@ -968,7 +968,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - On iPhone and iPad, an image pasted into a chat's message field is added as an attachment, as on web. Text copied with it still goes into the field. This needs the new app build.
-- On iPhone and iPad, Rakazo appears in the share sheet. Share a link, text, photos or files from any app, pick a bot, and it lands in that bot's message field as a draft. This needs the new app build.
+- On iPhone and iPad, Lares appears in the share sheet. Share a link, text, photos or files from any app, pick a bot, and it lands in that bot's message field as a draft. This needs the new app build.
 - More keyboard shortcuts on web and desktop: start a group chat, connect apps, open the chat's details panel, jump to the message box and dictate. Cmd/Ctrl+/ lists every shortcut, as do **Keyboard shortcuts** in the command menu and **Help** in the desktop app.
 - Cmd/Ctrl+F in the desktop app finds text in the open chat, highlighting every match and stepping through them. Searching bots moves to Cmd/Ctrl+Shift+F.
 - The web app is fully translated into Turkish. Before, large parts of it fell back to English.
@@ -997,7 +997,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Updated Better Auth to 1.7.16 for its November security fixes. The most serious one was in mobile sign-in, where the authorization proxy could sign values it did not issue. The others fix OAuth sign-in treating an unverified provider email as verified, email codes whose attempt limit could be raced, email-change links that stayed valid after the address changed hands, and passkey checks that skipped origin and user verification.
 - Signing out, signing in to another account, or switching server on mobile now stops read-aloud and clears the replies still waiting to be read. Before, the phone kept reading the previous account's bot replies over the sign-in screen.
 - Disconnecting an MCP server's OAuth stays in effect even when a sign-in was still finishing, including the first sign-in to a server. A late token no longer marks the server as connected again, and a sign-in the disconnect ended can't be completed.
-- A connected tool named `delete_bot` now runs on its own service. Before, it was sent to Rakazo's built-in bot archiving instead.
+- A connected tool named `delete_bot` now runs on its own service. Before, it was sent to Lares's built-in bot archiving instead.
 - After signing in as another account on mobile, the call card no longer shows the previous account's initial.
 - The Android app limits how much a notification check can download in the background, so a faulty server or proxy can't make it use unbounded memory.
 - When a computer's saved files are deleted after the retention period, a copy cached on a computer host is deleted too.
@@ -1007,7 +1007,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - One login can own several organizations, such as "Personal" and "Work", each with its own billing. Create one in **Settings → Organization** and switch between them from the account menu.
-- Rakazo is available in Polish on web, desktop and mobile, including account emails.
+- Lares is available in Polish on web, desktop and mobile, including account emails.
 - The own-model plan comes in three tiers. Standard is the existing plan. **Pro** and **Max** give bigger cloud computers and more computer hours each month. Choose a tier when you subscribe, and move between tiers from **Billing** on web and mobile.
 - Bots can hand screen and browser work to a second model. Set a **Computer-use model** in **Settings → Models** and a bot on a text-only or self-hosted model passes visual tasks to it in the middle of a reply, then answers you. When it's left empty, nothing changes.
 - The web and desktop app notifies you when an agent in another chat finishes a reply, asks you something, asks you to take over its screen, or fails. Clicking the notification opens that chat, and muted chats stay quiet. Web and desktop notifications now show the agent's avatar.
@@ -1051,7 +1051,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Dark mode has clearer contrast, chat text is a little larger, and each bot has one bright color shared by its avatar, name and your message bubbles.
-- How your bots look is now one account setting, **Bot style** in Settings (Original or Rakazo), instead of a choice on every new bot. Changing it restyles all your bots, except one you gave its own style in its avatar editor.
+- How your bots look is now one account setting, **Bot style** in Settings (Original or Lares), instead of a choice on every new bot. Changing it restyles all your bots, except one you gave its own style in its avatar editor.
 - Text fields no longer have a grey fill that made them look disabled.
 - A bot rewriting its own instructions no longer posts an "Instructions updated" card in the chat.
 - A failed daily check-in no longer notifies the bot's owner, and the bot isn't tried again for a week.
@@ -1079,7 +1079,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A bot connected to Slack uses the owner's memory and notes, and its memory and note tools, only when the owner writes to it. Coworkers, guests in shared channels and other apps get group-chat treatment: no owner memory, no notes, and nothing that writes to them. Owners of workspaces connected before this update who never used **Link DMs** get these restricted replies until they link DMs or reconnect the workspace.
 - When a run has read outside content, such as a channel message, a webhook or another bot's reply, the bot still can't change your model, thinking level, voice, read-aloud or account settings. If it keeps trying, it now stops and tells you to make the change in Settings or ask again in a fresh chat, instead of repeating the same error.
 - Previews of files on a stopped computer now check that the file actually opened is inside the computer's home folder. A guest could swap a folder for a link while the computer was stopping and make the API read an unrelated file on the server.
-- Computer screen pages stay sandboxed when Rakazo runs behind another reverse proxy. A computer can no longer get a downstream proxy to strip the sandbox policy and run its content as the app.
+- Computer screen pages stay sandboxed when Lares runs behind another reverse proxy. A computer can no longer get a downstream proxy to strip the sandbox policy and run its content as the app.
 - The computer screen proxy now forwards only the request headers noVNC needs, so headers meant for an access proxy, such as a service token's client ID and secret, no longer reach the bot's computer. Its credential check no longer reveals the length of its secret through response timing.
 - One unusual input can no longer keep a shared server process busy for minutes or crash it. This covers very long Slack messages, web pages with unclosed tags, chart specs with very fine intervals, and large request bodies from signed-out callers. Slack messages over 8,000 characters reach the bot as raw Slack markup. Chart specs beyond the new limits fail with an error, and specs that set `aspectRatio` are asked to use `height` instead.
 - A remote MCP server can send back at most 16 MB per response, so one broken or hostile server can no longer use up the memory of the API or worker it talks to.
@@ -1106,7 +1106,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Bots on Boat computers get the page tools (`browser_navigate`, `browser_snapshot`, `browser_act`), which Docker computers already had.
 - In **Settings → Computer**, admins can choose where new computers run without editing environment variables. Any account can also send its own Team Computers to a Wuying cloud desktop it brings ([Wuying cloud computers](docs/wuying-computers.md)).
 - `COMPUTER_MAX_ACTIVE_UNBILLED_MS` limits how long a Docker or Kubernetes computer stays up in one stretch, even if background work or an open screen is keeping it awake. The computer resumes the next time it is used. It is off by default ([sandbox providers](docs/self-host-sandbox-providers.md)).
-- Self-hosters can use a local model listed in `RAKAZO_LOCAL_MODELS` as the deployment default with no API key. Set `PI_DEFAULT_PROVIDER=local`, `PI_DEFAULT_MODEL` and `PI_DEFAULT_CREDENTIALS=host` ([models](docs/self-host-models.md)).
+- Self-hosters can use a local model listed in `LARES_LOCAL_MODELS` as the deployment default with no API key. Set `PI_DEFAULT_PROVIDER=local`, `PI_DEFAULT_MODEL` and `PI_DEFAULT_CREDENTIALS=host` ([models](docs/self-host-models.md)).
 - On iPhone, a Record Message action for Shortcuts and the Action button. You talk, and the words go to the bot you talked to last, with a Live Activity in the Dynamic Island and on the Lock Screen showing its progress.
 - The mobile app opens text files, PDFs and videos inside the app on iOS and Android instead of a download or share screen, including attachments you tap in a chat. Android PDFs can be zoomed.
 - The own-key plan ("Your subscription or API key") can be paid yearly. A Monthly / Yearly switch on the paywall shows how much yearly saves, and monthly subscribers can switch from Billing on web and mobile with "Switch to yearly −20%".
@@ -1119,7 +1119,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Messaging your bot just "stop" or "stop now" while it works stops it, as if you had pressed Stop. This works in the app chat and in your private chat with the bot on a chat app, where it replies "Nothing is running." when the bot is idle.
 - Self-hosters can set `MODEL_STREAM_TIMEOUT_MS`, `MODEL_STREAM_IDLE_TIMEOUT_MS` and `MODEL_CONNECT_TIMEOUT_MS` (defaults 120 s, 180 s and 30 s), for example when bots share one local model server and queue for minutes.
 - Invited friends get two weeks free. A gift button in the chat header opens a short invite sheet on web and mobile, and tapping the bot's name opens a simpler bot profile that holds the actions the old menu had.
-- Self-hosters can list local models that support thinking in `RAKAZO_LOCAL_REASONING_MODELS`. Those models get thinking levels, and the chosen level is sent to the local server ([models](docs/self-host-models.md)).
+- Self-hosters can list local models that support thinking in `LARES_LOCAL_REASONING_MODELS`. Those models get thinking levels, and the chosen level is sent to the local server ([models](docs/self-host-models.md)).
 
 ### Changed
 
@@ -1133,7 +1133,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Computer hours now reset when the team's billing period renews instead of on the 1st of the month. A free trial includes some computer time. Cancelling a trial stops computer time right away, but the rest of the trial keeps working. Owners on a trial can press "Start plan now" to start paying and get the full allowance.
 - The app now shows the price you actually pay for the own-key plan. Web billing settings show your plan with its price and renewal date, and the mobile plan picker marks the plan you're on.
 - When a Space has used up this month's computer allowance, routines that need the computer wait longer between attempts, up to a day, and stop sending a failure notice every few minutes.
-- Opening Rakazo while signed out goes straight to sign up, or to sign in if you have used the app on that browser or desktop before. The welcome screen is gone.
+- Opening Lares while signed out goes straight to sign up, or to sign in if you have used the app on that browser or desktop before. The welcome screen is gone.
 - When the server refuses an old web app version, the page no longer reloads at once if that would lose work: during a call, while a send is waiting, while you type, or while a dialog is open. A small notice offers to reload now.
 - When you pick a model provider, the popular ones still come first, and the rest are now in alphabetical order on web, onboarding and mobile.
 - Fenced blocks marked `text`, `txt` or `plaintext` in chat now wrap and use the message font, so drafts such as emails read without scrolling sideways.
@@ -1156,7 +1156,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Text a bot writes just before asking you a question is no longer lost. It now appears above the question card.
 - In group chats, bots no longer mistake another bot's earlier messages for their own, and can tell who said what.
 - A text you send your bot from Telegram, SMS, iMessage or a group while it is busy with something you started in the app is now answered in that chat, not inside the app.
-- When Rakazo fails to handle a Telegram message, Telegram's retry is now processed instead of being dropped.
+- When Lares fails to handle a Telegram message, Telegram's retry is now processed instead of being dropped.
 - Choosing "Always allow" for a site on a paid request card now saves that site, so later runs stop asking.
 - Pipedream read-only tools with hyphenated names, like `gmail-find-email`, no longer ask for approval in Ask mode. Pipedream apps connected before account pinning get their tools back when the person has exactly one account for that app.
 - Tools from connected servers whose input schema points to another part of itself can be called again instead of failing with "Reference not found". A stale or failed MCP session no longer blocks tool listing or a run until discovery times out.
@@ -1207,12 +1207,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Logs redact more sensitive data. Header values echoed in error messages, stacks and reasons are replaced with fixed text, the host audit shipper redacts sensitive free text before it truncates it, and caller IP and user agent are kept only on security events.
 - While someone is teaching a bot on its computer, `open_path` and `launch_app` are refused like the other screen tools. A routine, webhook or channel run can no longer open windows on the screen being recorded.
 - Log redaction now hides the credential after any HTTP auth scheme (`Basic`, `Digest`, `token`, not only `Bearer`), API keys in headers like `x-api-key`, and quoted JSON fields such as `access_token`, `refresh_token` and `client_secret`. A very long log message can no longer stall the server while it is being redacted.
-- The MCP SDK is upgraded to 1.32.2, which fixes two client-side advisories about OAuth credentials and cross-origin redirects. Rakazo already blocked both paths, so this is a second layer of protection.
+- The MCP SDK is upgraded to 1.32.2, which fixes two client-side advisories about OAuth credentials and cross-origin redirects. Lares already blocked both paths, so this is a second layer of protection.
 - When a batch of Composio actions includes a split-out Dropbox folder listing, that listing must now use an account the workspace connected. A call naming any other account is refused before anything in the batch runs.
 - Composio and Pipedream connections now record the exact external account you approved and use only that account, so people with several accounts on one app no longer get tools acting as whichever account the provider picks. Older Pipedream connections that never stored an account stop offering tools until they are reconnected.
 - A bot's memory tools remove the Serenity access token from errors and results before the model sees them, in case the server or a proxy repeats it.
 - Values you set for an MCP server's environment variables and headers are hidden from tool results and errors, whatever their names. Short values, numbers and common config words stay visible.
-- When stdio MCP servers are allowed through `npx`, Rakazo starts only a plain npm registry package (`npx <pkg>`, optionally with `-y`, or `npx -p <pkg> <bin>`) and installs it without running install scripts. Any other `npx` form is refused with "This npx command isn't supported here" ([integrations](docs/self-host-integrations.md#mcp-servers)).
+- When stdio MCP servers are allowed through `npx`, Lares starts only a plain npm registry package (`npx <pkg>`, optionally with `-y`, or `npx -p <pkg> <bin>`) and installs it without running install scripts. Any other `npx` form is refused with "This npx command isn't supported here" ([integrations](docs/self-host-integrations.md#mcp-servers)).
 - Saving a remote MCP server whose URL holds a credential in its query string (`?api_key=`, `?token=` and similar) is refused, with a message asking for it in a header, where it is stored encrypted. Servers already saved keep working.
 - In a shared Space, only the person who made a routine can delete it, the same rule as editing it.
 - The packaged desktop app labels a request to its local stack as coming from the app only when it really does. Sign-in popups and the sandboxed preview of bot-made HTML can no longer pass the API's origin checks as the app.
@@ -1223,11 +1223,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Auto Review shows its checker an action's full arguments, up to 8,000 characters, instead of only the first 1,200. Longer actions always ask the owner, with the reason "Too long to review.", so a batch can't get approved with its later steps unread.
 - Charts and diagrams a bot draws stay inside their own frame. They can no longer restyle or cover the app, load remote images, or open links without the "Open external link?" prompt, and Mermaid diagrams can't inject their own CSS or fonts.
 - Deploys set the runtime database login with a password hash instead of the plain password, so the password can't end up in database logs. The limits on plugin submissions and CSP reports group IPv6 callers by /64 network, and a flood of new callers no longer resets everyone's limit.
-- Connecting a Slack workspace now finishes on a signed-in Rakazo page, and only the person who started the connection can finish it. Before, anyone who opened your approval link could connect their workspace to your bot. The redirect URL registered in Slack does not change.
+- Connecting a Slack workspace now finishes on a signed-in Lares page, and only the person who started the connection can finish it. Before, anyone who opened your approval link could connect their workspace to your bot. The redirect URL registered in Slack does not change.
 - A web voice call ends when you sign out, another tab signs out, or another account signs in, and the page then reloads. A late hang-up or answer can no longer go out with the next user's session. Signing out now always goes to the sign-in page.
 - Stdio MCP servers can no longer be launched through package managers or runners other than `npx`: `npm`, `pnpm`, `yarn`, `bun`, `bunx`, `deno`, `uv`, `uvx`, `pipx` and `corepack` are refused even if the command allowlist includes them, because they can download and run any code. Install servers from other ecosystems on the host and allowlist their binary instead.
 - A mobile voice call now ends when you sign out, sign in to another account or switch server. Before, the call's later requests could go out under the new session.
-- When another worker takes over a bot's run, the worker it was taken from can no longer run tools that reach outside Rakazo, message other bots, request calls, launch cloud agents or change the takeover card. A stalled worker that woke up late could repeat an action the user only asked for once.
+- When another worker takes over a bot's run, the worker it was taken from can no longer run tools that reach outside Lares, message other bots, request calls, launch cloud agents or change the takeover card. A stalled worker that woke up late could repeat an action the user only asked for once.
 - The desktop app window now stays on its connected server when that server redirects to another site. The other site opens in the system browser instead of loading inside the app window, and the desktop sign-in and update actions only answer the server's own page.
 - A routine that watches a command's output now hides saved-login hidden fields and recent card numbers and payment tokens in its change note and pause message, the same way runs already do. A watch whose output contained one of these values fires once more after upgrading.
 - Computers that run as Kubernetes pods get the same container restrictions as Docker computers: every Linux capability dropped, privilege escalation off, and the runtime's default seccomp profile. This applies to newly started pods.
@@ -1245,9 +1245,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - When you add a custom MCP server, OpenAPI or GraphQL source on mobile, you can choose how it signs in: bearer token, an API key in a header you name, or OAuth in your browser for MCP servers.
 - `SANDBOX_COMPUTER_MOUNTS` (Docker computers only) mounts host folders into every bot computer as `source:target[:rw][:rslave]` entries. Mounts are read-only unless an entry adds `rw`, and every bot in every Space sees them. Risky source paths are refused at startup ([shared host folders](docs/self-host-docker-computers.md#shared-host-folders)).
 - `MAX_ATTACHMENTS_PER_MESSAGE` (1 to 100, default 4) sets how many files fit in one message. Web, desktop and mobile use the server's limit.
-- Plugin authors can submit a public GitHub repository to the Rakazo marketplace from the website or the API. Admins approve or reject submissions on `/admin/plugins`, and approved plugins are listed under "Rakazo" in the in-app marketplace. Admins are the verified accounts listed in the optional `RAKAZO_ADMIN_EMAILS`.
+- Plugin authors can submit a public GitHub repository to the Lares marketplace from the website or the API. Admins approve or reject submissions on `/admin/plugins`, and approved plugins are listed under "Lares" in the in-app marketplace. Admins are the verified accounts listed in the optional `LARES_ADMIN_EMAILS`.
 - boxd as a remote computer provider: set `SANDBOX_PROVIDER=boxd` and `BOXD_API_KEY` (and optionally `BOXD_ORG`). Each computer runs in its own microVM, and stopping one suspends it with its memory, so open programs and pages are still there when it resumes.
-- Wuying as a computer provider (`SANDBOX_PROVIDER=wuying`): Team and Private Computers can run on an existing Alibaba Cloud Wuying Windows cloud computer, and people can watch or take over its screen in Rakazo. Set it up with the `WUYING_*` settings. Everything on it shares one Windows desktop and account, so it is only for trusted deployments.
+- Wuying as a computer provider (`SANDBOX_PROVIDER=wuying`): Team and Private Computers can run on an existing Alibaba Cloud Wuying Windows cloud computer, and people can watch or take over its screen in Lares. Set it up with the `WUYING_*` settings. Everything on it shares one Windows desktop and account, so it is only for trusted deployments.
 - The mobile and desktop apps can use a self-hosted server behind an access proxy such as Cloudflare Access. When choosing an existing server, add request headers (for example a service token). The apps send them only to that server, and the computer screen keeps working through the proxy.
 - On the macOS desktop app, dictation and the listening side of voice calls use the Mac's built-in speech recognition, so they work without a voice provider. When the language has a local model, recognition stays on the Mac.
 - Excel spreadsheets (XLS and XLSX) can be attached to chat messages on web and mobile.
@@ -1257,11 +1257,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - On mobile, swipe an unzoomed image down to close the image viewer.
 - A production API now logs a warning at startup when `ENCRYPTION_KEY` is shorter than 32 characters or still the example value from `.env.example`. The key is still accepted.
 - Bots can change their own instructions, model, thinking level, read-aloud and voice when you ask in a chat you started. Changes to model, thinking, read-aloud or voice post a "Settings updated" card with Undo. Bots can also read or change your timezone and marketing-email setting from chat. Instruction changes go through the usual approval, which Auto Review can grant, and are kept in instruction history. Runs someone else started cannot change instructions.
-- Bots answer questions about how Rakazo works, such as connecting Slack, credits, computers or self-hosting, by reading the matching published docs page instead of guessing.
+- Bots answer questions about how Lares works, such as connecting Slack, credits, computers or self-hosting, by reading the matching published docs page instead of guessing.
 - On a Mac running the desktop app, bots can see and use one app at a time in the background without moving your pointer or changing focus. You allow it once per space, covering every bot and chat of yours there. The first time a bot uses an app, the desktop app downloads a pinned, checksum-verified driver and asks macOS for Accessibility and Screen Recording permission.
 - Each organization has a permanent audit log of consequential bot actions, who approved or denied them, auto-review decisions, and changes to approval rules, credentials, secrets, spaces and sign-ins. Owners and admins can export it as JSON Lines. Self-hosters can set retention with `AUDIT_EVENT_RETENTION_DAYS` (default 365) and forward events with `AUDIT_LOG_WEBHOOK_URL` and `AUDIT_LOG_WEBHOOK_AUTHORIZATION`.
 - Self-hosters can run `docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js` to print a redacted report to paste into a GitHub issue. It covers the revision, enabled features, migration status, MCP server health and recent runs, and leaves out names, secrets and content ([reporting a problem](docs/self-host.md#reporting-a-problem)).
-- `RAKAZO_WEB_BIND` lets the self-hosted Compose stacks publish the web port on the local network, so a phone on the same Wi-Fi can connect. It defaults to `127.0.0.1`, and the API and all other ports stay on loopback.
+- `LARES_WEB_BIND` lets the self-hosted Compose stacks publish the web port on the local network, so a phone on the same Wi-Fi can connect. It defaults to `127.0.0.1`, and the API and all other ports stay on loopback.
 - On deployments that sell model credits, admins can give free model credits or free own-key months to any email from `/admin/access`. The person receives the grant once their email is verified, whether they signed up before or after it was made.
 - On paid hosted billing, each organization gets a monthly allowance for cloud computers: $5 (25 hours) on own-key plans, and 20% of the monthly amount on credit plans. Billing shows "Computer hours left". Once the allowance is used up, computers don't start until next month, and a running computer is saved and stopped. Self-hosted installs without credit billing have no limit. Computer time for a computer the provider lost now ends when it was last seen running.
 - Custom endpoint model connections have a Protocol setting on web and mobile: Chat Completions, Responses or Anthropic Messages. This lets you use servers and gateways that don't serve Chat Completions. Existing connections keep Chat Completions.
@@ -1275,7 +1275,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Bots can now use apps on the owner's Windows PC through the desktop app, as they already could on a Mac. The first time a bot needs an app, the desktop downloads a small, checksum-verified screen driver. Windows security settings such as Smart App Control can stop that driver from starting.
 - New desktop keyboard shortcuts: Cmd/Ctrl+, opens Settings, Cmd+1–9 jumps to a bot, Esc in the message box stops the reply, Cmd+F searches, Cmd+B toggles the sidebar, and Cmd+[ / Cmd+] go back and forward. Typing anywhere moves focus to the message box, and the app menus now list these shortcuts, including a new Go menu.
 - iOS Shortcuts and Siri actions: Message Bot, Ask Bot (returns the reply), Run Routine, Open Bot and Start Voice Chat. They also work from the Action button.
-- Self-hosters who sign their own apps can set `RAKAZO_PASSKEY_RP_ID` at build time so the macOS app's passkeys work on their own domain. `RAKAZO_PASSKEY_DEVELOPER_MODE=1` lets iOS and macOS development builds use passkeys on a server that is only reachable on a private network.
+- Self-hosters who sign their own apps can set `LARES_PASSKEY_RP_ID` at build time so the macOS app's passkeys work on their own domain. `LARES_PASSKEY_DEVELOPER_MODE=1` lets iOS and macOS development builds use passkeys on a server that is only reachable on a private network.
 - Each MCP server has a **Keep tool results whole** option under Advanced, so long results such as email bodies are no longer cut in the middle. If a whole result cannot fit the model, the turn fails with a message naming the setting.
 - The bot's page tools can now read and act inside embedded frames, including filling saved logins in sign-in forms framed from the login's own site. `browser_navigate` returns the page, so no extra snapshot is needed. On Docker computers the page browser now runs on agent-browser. The computer image and API should be updated together.
 - Bots have a `feedback` tool for bug reports and suggestions. It follows the normal approval modes, is offered only in chats the user started, and saves reports on the server with the chat and run they came from. On a self-hosted server the reports stay with the operator.
@@ -1283,24 +1283,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Only admins listed in `RAKAZO_ADMIN_EMAILS` can add or edit stdio MCP servers, and bots can add remote servers only. Deployments that use stdio servers should set `RAKAZO_ADMIN_EMAILS` before upgrading; existing stdio servers keep running ([integrations](docs/self-host-integrations.md)).
+- Only admins listed in `LARES_ADMIN_EMAILS` can add or edit stdio MCP servers, and bots can add remote servers only. Deployments that use stdio servers should set `LARES_ADMIN_EMAILS` before upgrading; existing stdio servers keep running ([integrations](docs/self-host-integrations.md)).
 - Messages between bots show up in a bot's chat as one centered line, such as "Messaged X", "Message from X" or "N messages with X". Tapping it opens the bot-to-bot conversation read-only. Replies meant for you stay in your chat.
 - A bot you tag in the message box appears as a card where you typed it, with its avatar and color, instead of as a separate pill. Backspace removes the whole mention. On mobile the mention is tinted in place.
 - Importing an agent from OpenClaw, Hermes or another assistant starts only from "Import an agent" in Settings → General, and always creates a new bot. Import no longer appears in onboarding, the New bot dialog or chat drag-and-drop, and it can no longer replace Chief, merge into an existing bot or be undone.
 - When a bot asks you to take over its computer, it now answers your other messages and other bots while it waits. A takeover request that nobody acts on ends after 30 minutes instead of a day.
 - Bots switch to the Space's backup model when the provider rejects the main model's key or sign-in, or that connection is gone, instead of failing. A main model with thinking turned on can now fall back to a backup that can't think, which runs with thinking off. Runs pinned to one model still fail as before.
-- When a provider rejects a subscription sign-in for good, Rakazo keeps the model connection and every Space's model choices, and marks the connection "Sign in again". Signing in again renews the same connection, so you don't have to set up each Space again.
+- When a provider rejects a subscription sign-in for good, Lares keeps the model connection and every Space's model choices, and marks the connection "Sign in again". Signing in again renews the same connection, so you don't have to set up each Space again.
 - An MCP server that only connects with a registered OAuth client now shows "Needs an OAuth client ID" instead of a raw error. Connect opens its Advanced settings with the client ID field focused. After you add a remote server, its first check result shows in place.
 - The desktop app on Windows uses the standard Windows title bar and window buttons instead of macOS-style colored buttons.
 - On Android, the inbox **+** opens a native dropdown with icons (New bot, New group chat, New private space) instead of an alert dialog.
-- New bots with the Rakazo avatar style get a color from the avatar color picker. Existing bots keep their saved color.
+- New bots with the Lares avatar style get a color from the avatar color picker. Existing bots keep their saved color.
 - Mobile voice prepares the next sentence's audio while the current one plays, so multi-sentence replies have no extra pause between sentences.
 - A computer can go to sleep while its run waits on an unanswered question or approval. Answering the card starts the computer again.
 - With object storage turned on, only Docker computers download their saved home before starting. Remote computers resume their own disk without waiting on that download and without failing when the stored copy can't be reached.
 - Account, product and marketplace emails share one branded layout. When welcome emails, a mail provider and referrals are all enabled, account owners get one email about Invite friends about a day after signing up.
 - Runs that need a computer keep retrying for about a quarter of an hour during a computer provider outage, instead of failing after about a minute and a half. More Boat failures count as provider outages, such as an account out of paid time and failed file transfers, so computers answer "unavailable, try again" instead of a server error.
 - Computer home saves leave out caches, dependencies, build output, logs and core dumps, and new saves are limited to 5 GiB and one million files. When a computer can't be saved, its chat gets a note saying so, and the computer keeps running unsaved.
-- A plugin with a skill that has the same name as a built-in skill can now be installed. Rakazo leaves out just that skill, and the plugin preview lists it under "Not added" with the reason, instead of refusing the whole plugin.
+- A plugin with a skill that has the same name as a built-in skill can now be installed. Lares leaves out just that skill, and the plugin preview lists it under "Not added" with the reason, instead of refusing the whole plugin.
 - The bot list loads faster for bots with long run histories, such as bots with frequent routines. The new index is built without blocking writes, but it can take a while to build during the deploy on a large database.
 - Opening a monthly checkout no longer holds a database connection while waiting on the payment provider, so slow checkouts can't stall other requests on the same server.
 - The read-only peer chat closes with an X in the header instead of a text button, and its title stays centered.
@@ -1320,7 +1320,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - In a routine's run history, a run that posted nothing says "No reply". Runs that did reply open at their first message.
 - General and Approvals settings use consistent titled groups. "Advanced" is now an always-open "Chat" group, export, import and delete account sit in a "Data" group, and "Link SSO" moves into Security.
 - A custom OpenAI-compatible connection can set a maximum output token limit above 131,072, up to the context window ceiling.
-- The monthly Rakazo credits picker adds a $30 option, which is now the default for new subscriptions. Existing subscribers keep their amount.
+- The monthly Lares credits picker adds a $30 option, which is now the default for new subscriptions. Existing subscribers keep their amount.
 - Bot avatars now hold still while their bot is idle and stop animating offscreen or when the page is hidden. The app also skips redrawing when the sidebar's background check finds nothing new. An idle desktop window uses far less CPU and GPU.
 
 ### Removed
@@ -1329,17 +1329,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- `RAKAZO_LOCAL_MAX_TOKENS` is now the output limit a local model is asked for. It was only a ceiling, so
+- `LARES_LOCAL_MAX_TOKENS` is now the output limit a local model is asked for. It was only a ceiling, so
   every request still asked for 4096 tokens and a longer reply was cut off and retried. The limit stays
-  within a quarter of `RAKAZO_LOCAL_CONTEXT_WINDOW`, and a max-tokens value set on the connection
+  within a quarter of `LARES_LOCAL_CONTEXT_WINDOW`, and a max-tokens value set on the connection
   overrides it.
 - A bot with more than twenty MCP tools reaches them through the lazy tool catalog, and every call through it arrived with empty arguments, so a search or scrape failed with "expected string, received undefined". A free-form object parameter no longer carries an empty `properties` map, which grammar-constrained providers read as "no keys allowed", so the arguments the model builds arrive intact.
 - Arguments of a stdio MCP server, which can carry tokens, are stored encrypted with its other credentials and are no longer returned to clients; leaving them blank when editing keeps them. Arguments saved earlier move into encrypted storage automatically when the API starts.
 - `MAX_UPLOAD_SIZE_MB` now applies to every API route. Before, uploads above 10 MiB were still rejected and clients were still told the limit was 10 MiB.
 - "Use my computer" now connects on deployments where the web server fronts the API, such as the Railway template. Before, pairing worked but the computer stayed Offline.
-- When the computer image is missing on the Docker host, the supervisor now pulls it or builds the stock `rakazo/computer` image, instead of failing every start until a restart. This covers a fresh host or one cleaned with `docker system prune -a`.
+- When the computer image is missing on the Docker host, the supervisor now pulls it or builds the stock `lares/computer` image, instead of failing every start until a restart. This covers a fresh host or one cleaned with `docker system prune -a`.
 - Boat, E2B, Novita, Daytona and CreateOS computers that are already running are reused by each run instead of reconnected. Open screens and takeovers no longer disconnect when a bot run starts.
-- When Boat's per-IP rate limit refuses a request, Rakazo waits the time Boat gives and sends it once more, instead of failing the run or marking the computer broken.
+- When Boat's per-IP rate limit refuses a request, Lares waits the time Boat gives and sends it once more, instead of failing the run or marking the computer broken.
 - A computer Update that fails while saving leaves the computer running instead of marking it broken. Before, the Recover that followed rebuilt it from the last save and lost newer work.
 - A lost database reply while saving a computer's home no longer lets a later start or Files read replace recent work with an older snapshot.
 - Deleting or replacing a Docker computer now reports an error when Docker fails to remove the container, and keeps the computer so it can be tried again. Before, the container could keep running with nothing tracking it.
@@ -1380,7 +1380,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - With several hostnames in `TRUSTED_PROXIES`, one that stops resolving no longer stops the others from refreshing. Before, a recreated proxy could stop being trusted, and every client then appeared to come from the proxy.
 - Only one chat app link code works at a time, even when two codes are requested at the same moment.
 - When a model can't use tools, or a ChatGPT sign-in token has expired, the run now shows the clear message offering another model or pointing to your connection settings, instead of a generic provider error.
-- The desktop app no longer closes its window and shows a setup error when a server takes more than 20 seconds to load at launch. Updates that fail because the app runs from its disk image or the disk is full now say "Move Rakazo to Applications to install updates." or "Free up disk space to install updates.", and a failed bot export shows an error.
+- The desktop app no longer closes its window and shows a setup error when a server takes more than 20 seconds to load at launch. Updates that fail because the app runs from its disk image or the disk is full now say "Move Lares to Applications to install updates." or "Free up disk space to install updates.", and a failed bot export shows an error.
 - Changing monthly credits after the monthly plan has ended now refreshes the billing screen so it offers Subscribe again, instead of failing with a server error.
 - MCP sign-in no longer gets cancelled while you are still signing in with providers whose login pages cut the popup's link to the app. Closing the popup still cancels right away.
 - The Android app no longer replaces a working computer screen with "Retry screen" after fifteen seconds.
@@ -1410,7 +1410,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Removing a bot from a group while it is working now frees its computer straight away, instead of leaving it "busy" elsewhere for up to 24 hours.
 - A run that finishes while you edit, archive or dissolve its group keeps its real result instead of being marked cancelled.
 - With `SANDBOX_PROVIDER=none`, chats no longer stay blank because the computer status fails to load.
-- The computer screen now connects when Rakazo sits behind an identity-aware reverse proxy such as Cloudflare Access.
+- The computer screen now connects when Lares sits behind an identity-aware reverse proxy such as Cloudflare Access.
 - Wuying computer screens fetch a new one-time login code each time they open or reconnect, instead of staying black after a reopen or bot switch.
 - Boat sandboxes that are slow to archive now put off going to sleep and try again later instead of failing. Boat errors behind Cloudflare (520–526, 530) are treated as a Boat outage and retried.
 - Remote MCP servers, GraphQL connectors and self-hosted memory services that answer with a redirect are now refused straight away instead of hanging until a timeout.
@@ -1428,7 +1428,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - When an MCP server sends a result as both structured data and a duplicate JSON text block, the bot receives it once. Large results no longer lose half their room to the copy.
 - An MCP server that rejects its OAuth token before it expires now gets a refreshed token, or shows as needing a reconnect, instead of failing every run.
 - Very large connector tool results no longer freeze the worker for tens of seconds, which used to make unrelated scheduled runs fail with database errors. Email code sign-in for unverified accounts works again.
-- An organization that switches Billing to its own key before connecting one keeps running on its remaining Rakazo credits instead of failing every run.
+- An organization that switches Billing to its own key before connecting one keeps running on its remaining Lares credits instead of failing every run.
 - A bot with its own model on one of your connections can now run even when no main model is set.
 - Long chats no longer pay for a new summary on every turn after a summary comes back over its size limit. Compaction retries after 50 more messages.
 - Windows desktop installs can download updates again, because the update feed now names the uploaded installer correctly. The Linux app no longer crash-loops when started by a launcher that closed its output.
@@ -1450,7 +1450,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Self-host upgrade notes
 
 - Production Compose hosts: rerun `harden-host.sh` and recreate Caddy now to block the remote path to CVE-2026-98432, then install the fixed kernel and reboot as soon as your distribution ships it.
-- If you run stdio MCP servers, list at least one admin in `RAKAZO_ADMIN_EMAILS` before upgrading. Without one nobody can add or edit them, though existing servers keep running.
+- If you run stdio MCP servers, list at least one admin in `LARES_ADMIN_EMAILS` before upgrading. Without one nobody can add or edit them, though existing servers keep running.
 - If `SANDBOX_COMPUTER_DNS` is set, computers with restricted or `auto` egress now start only after one of those servers answers from a computer network. A private resolver that restricted egress blocks used to make every lookup time out without warning. Now the start fails with an error that names the setting, so point it at servers reachable from there, such as public resolvers ([self-hosting](docs/self-host.md)).
 - If you allow stdio MCP servers through `npx`, a server set up with any `npx` form other than `npx <pkg>` (optionally with `-y`) or `npx -p <pkg> <bin>` stops connecting until it is edited. A package that only works after its own install script runs also stops working ([integrations](docs/self-host-integrations.md#mcp-servers)).
 - If your stdio command allowlist includes a runner other than `npx` (for example `uvx`, `pnpm` or `bunx`), servers launched through it stop starting. Switch them to `npx` or to a binary installed on the host.
@@ -1513,9 +1513,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Stdio MCP servers can connect with OAuth from the MCP servers settings. Rakazo runs the authorization against the provider you name (for example Google), stores the grant encrypted, refreshes it, and passes it to the process through environment variables (`{{oauth.access_token}}` and similar references) or through credential files written to a private temporary directory, so packages that expect a browser login or a token file run unattended. Any client can also limit the scopes it requests.
+- Stdio MCP servers can connect with OAuth from the MCP servers settings. Lares runs the authorization against the provider you name (for example Google), stores the grant encrypted, refreshes it, and passes it to the process through environment variables (`{{oauth.access_token}}` and similar references) or through credential files written to a private temporary directory, so packages that expect a browser login or a token file run unattended. Any client can also limit the scopes it requests.
 - Stdio MCP servers can be given environment variables when added in **MCP servers**, under **Advanced**. Values are stored encrypted, like the other server credentials, so API keys a local server reads from its environment no longer have to be pasted into a chat. The form's secret fields no longer invite the browser to fill in a saved password.
-- Honcho memory can read an existing Honcho user peer. After entering the workspace another Honcho app already uses, a Space can name that app's user peer under User peer, and recall then includes what Honcho already knows about the user. Rakazo only reads that peer through Honcho's chat; it never creates it or writes conclusions to it.
+- Honcho memory can read an existing Honcho user peer. After entering the workspace another Honcho app already uses, a Space can name that app's user peer under User peer, and recall then includes what Honcho already knows about the user. Lares only reads that peer through Honcho's chat; it never creates it or writes conclusions to it.
 - Remote MCP servers whose OAuth provider does not offer dynamic client registration can now be connected: enter a client you created in the provider's console under **Advanced** when adding the server, and allow the **Redirect URI** shown there. The client is stored encrypted, its secret is never returned, and it survives **Disconnect**; switching to a different client drops the current grant.
 
 ### Fixed
@@ -1531,9 +1531,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The API and worker connect as a separate database login, `rakazo_app`, whose password is `POSTGRES_APP_PASSWORD` in `.env`. `install-images.sh`, the updater, the desktop app and `deploy-main.sh` add it when it is missing. If you upgrade a source checkout (`docker-compose.yml`) or run the production Compose commands by hand, first run `echo "POSTGRES_APP_PASSWORD=$(openssl rand -hex 16)" >> .env`. Otherwise Compose stops with `Set POSTGRES_APP_PASSWORD in .env`.
 - The API and worker containers receive only the settings they read, not the whole `.env`. A setting whose name you choose, such as `TELEGRAM_BOT_TOKEN_<NAME>`, needs an [override file](docs/self-host-configuration.md#settings-with-names-you-choose). `install-images.sh` names every `.env` setting that no container receives, and layers `docker-compose.override.yml` when it is present.
 - Unless `SANDBOX_COMPUTER_EGRESS` is set, Docker computers use restricted egress when the host firewall rules are installed, and open egress as before when they are not ([restricted computer egress](docs/self-host-docker-computers.md#restricted-computer-egress)).
-- Only the deployment owner can use an OpenAI-compatible model or voice server on a private address, such as a LAN Ollama, `host.docker.internal` or a host listed in `RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS`. Other users' runs on such a connection fail with "Private model endpoints are limited to the deployment owner." Set `MCP_ALLOW_PRIVATE_ENDPOINT=true` to allow them for every user, or serve the models to everyone with `RAKAZO_LOCAL_MODELS`.
+- Only the deployment owner can use an OpenAI-compatible model or voice server on a private address, such as a LAN Ollama, `host.docker.internal` or a host listed in `LARES_OPENAI_COMPAT_PRIVATE_HOSTS`. Other users' runs on such a connection fail with "Private model endpoints are limited to the deployment owner." Set `MCP_ALLOW_PRIVATE_ENDPOINT=true` to allow them for every user, or serve the models to everyone with `LARES_LOCAL_MODELS`.
 - A bot asks before fetching a site that it was not given in the run. This includes routines. Choose **Always allow** on the approval card or turn on Auto Review. Webhook runs refuse such sites.
-- The web app sends a strict Content-Security-Policy, which blocks scripts that a CDN or proxy injects. Search the API logs for `csp.violation` and add the origins with `RAKAZO_CSP_SCRIPT_SRC` and `RAKAZO_CSP_CONNECT_SRC`.
+- The web app sends a strict Content-Security-Policy, which blocks scripts that a CDN or proxy injects. Search the API logs for `csp.violation` and add the origins with `LARES_CSP_SCRIPT_SRC` and `LARES_CSP_CONNECT_SRC`.
 - Mobile app users need to sign in again once.
 
 ## [0.3.0] - 2026-10-20

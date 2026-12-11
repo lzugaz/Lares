@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { SecretStore } from "@lares/adapter-kit";
+import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@lares/contracts";
+import { withAbort } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { combineSignals, redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { RemoteTransportDependencies } from "../mcp/remote-mcp.js";
 import {

@@ -1,6 +1,6 @@
-import type { PageAppView } from "@rakazo/contracts";
-import { pageAskAnswer, pageSourceAnswer } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { PageAppView } from "@lares/contracts";
+import { pageAskAnswer, pageSourceAnswer } from "@lares/core";
+import { deferred, flush } from "@lares/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import type { PageAppApi } from "../page-app-api.js";
 import { PageAppRequestError } from "../page-app-api.js";
@@ -45,7 +45,7 @@ async function askRefused(status: number) {
   await vi.waitFor(() => expect(host.show).toHaveBeenCalled());
   const shown = controller.screen() as { frame: string; gestureKey: string };
   const answer = await controller.message(
-    { type: "rakazo-page:ask", id: "q1", text: "How many?", gesture: `${shown.gestureKey}:1` },
+    { type: "lares-page:ask", id: "q1", text: "How many?", gesture: `${shown.gestureKey}:1` },
     shown.frame,
   );
   return { answer, shown, controller, host };
@@ -140,7 +140,7 @@ describe("a page app's live source", () => {
     const { controller, shown } = await opened(source);
     const answer = await controller.message(
       {
-        type: "rakazo-page:source-fetch",
+        type: "lares-page:source-fetch",
         id: "sales",
         tool: "stripe_delete_customer",
         args: { a: 1 },
@@ -148,30 +148,30 @@ describe("a page app's live source", () => {
       shown.frame,
     );
     expect(source.mock.calls).toEqual([["sales", 1, expect.any(AbortSignal)]]);
-    expect(answer).toEqual({ type: "rakazo-page:source", id: "sales", ok: true, value: [1], asOf });
+    expect(answer).toEqual({ type: "lares-page:source", id: "sales", ok: true, value: [1], asOf });
   });
 
   it("answers an error code and nothing the server or the failure said", async () => {
     const { controller, shown } = await opened(async () => ({ error: "not_connected" }));
     expect(
-      await controller.message({ type: "rakazo-page:source-fetch", id: "sales" }, shown.frame),
+      await controller.message({ type: "lares-page:source-fetch", id: "sales" }, shown.frame),
     ).toEqual(pageSourceAnswer("sales", { error: "not_connected" }));
     const thrown = await opened(async () => {
       throw new Error("acct_9 is Alice's");
     });
     expect(
       await thrown.controller.message(
-        { type: "rakazo-page:source-fetch", id: "sales" },
+        { type: "lares-page:source-fetch", id: "sales" },
         thrown.shown.frame,
       ),
-    ).toEqual({ type: "rakazo-page:source", id: "sales", ok: false, error: "failed" });
+    ).toEqual({ type: "lares-page:source", id: "sales", ok: false, error: "failed" });
   });
 
   it("answers only the frame now shown, and removes the app when its token no longer works", async () => {
     const source = vi.fn(async () => ({ value: 1, asOf }));
     const { controller, host, shown } = await opened(source);
     expect(
-      await controller.message({ type: "rakazo-page:source-fetch", id: "sales" }, "other-frame"),
+      await controller.message({ type: "lares-page:source-fetch", id: "sales" }, "other-frame"),
     ).toBeNull();
     expect(source).not.toHaveBeenCalled();
 
@@ -179,7 +179,7 @@ describe("a page app's live source", () => {
       throw new PageAppRequestError(401);
     });
     await revoked.controller.message(
-      { type: "rakazo-page:source-fetch", id: "sales" },
+      { type: "lares-page:source-fetch", id: "sales" },
       revoked.shown.frame,
     );
     expect(revoked.host.removed).toHaveBeenCalled();
@@ -197,7 +197,7 @@ describe("a page app's live source", () => {
     const fetchSales = (
       controller: { message: (d: unknown, f: unknown) => Promise<unknown> },
       frame: string,
-    ) => controller.message({ type: "rakazo-page:source-fetch", id: "sales" }, frame);
+    ) => controller.message({ type: "lares-page:source-fetch", id: "sales" }, frame);
 
     it("reads again on a tick and posts the reading to the frame that asked", async () => {
       const now = vi.spyOn(Date, "now");

@@ -1,4 +1,3 @@
-import { Readability } from "@mozilla/readability";
 import type {
   AdapterContext,
   WebFetchRequest,
@@ -6,8 +5,9 @@ import type {
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
-} from "@rakazo/adapter-kit";
-import { WebProviderBusyError } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { WebProviderBusyError } from "@lares/adapter-kit";
+import { Readability } from "@mozilla/readability";
 import { isToolImage } from "../../../media/tool-result-image.js";
 import {
   clampMaxChars,
@@ -76,8 +76,7 @@ export class KeylessHttpWebProvider implements WebProvider {
     this.searchTimeoutMs = options.searchTimeoutMs ?? 15_000;
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? 15_000;
     this.maxBufferBytes = options.maxBufferBytes ?? 5 * 1024 * 1024;
-    this.userAgent =
-      options.userAgent ?? "Lares/0.1 (+https://github.com/elie222/rakazo; web tools)";
+    this.userAgent = options.userAgent ?? "Lares/0.1 (+https://github.com/lzugaz/Lares; web tools)";
   }
 
   describe() {

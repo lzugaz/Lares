@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
+import { deferred } from "@lares/core/test-async";
+import type { LogEvent } from "@lares/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@lares/logging";
 import type { PrismaPg } from "@prisma/adapter-pg";
-import { deferred } from "@rakazo/core/test-async";
-import type { LogEvent } from "@rakazo/logging";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { encryptText } from "../encryption/content-crypto.js";
 import { withContentEncryption } from "../encryption/content-encryption.js";

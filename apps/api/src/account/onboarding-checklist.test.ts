@@ -1,12 +1,12 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { getOnboardingChecklist } from "./onboarding-checklist.js";
 
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "ada@rakazo.test",
+  email: "ada@lares.test",
   isDeploymentOwner: false,
 };
 

@@ -3,15 +3,15 @@ import type {
   JobQueueOrder,
   MessagingInboundMessage,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery } from "@rakazo/adapters";
-import { abortableDelay } from "@rakazo/core";
+} from "@lares/adapter-kit";
+import type { MessagingDelivery } from "@lares/adapters";
+import { abortableDelay } from "@lares/core";
 import type {
   MessagingIdentityRequest,
   PrismaClient,
   ProvisionedMessagingIdentity,
   ThreadEvents,
-} from "@rakazo/db";
+} from "@lares/db";
 import type { InboundAttachmentStore } from "./inbound-attachments.js";
 import type { DirectIntake } from "./intake/direct-intake.js";
 import {

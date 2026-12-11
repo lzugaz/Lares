@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
-import { ORPCError } from "@orpc/server";
-import { decisionEngineReachable, loopbackOnHost } from "@rakazo/adapters";
-import type { LocalModelInstallEvent, LocalModelStatus } from "@rakazo/contracts";
+import { decisionEngineReachable, loopbackOnHost } from "@lares/adapters";
+import type { LocalModelInstallEvent, LocalModelStatus } from "@lares/contracts";
 import {
   contextVariantName,
   DEFAULT_OLLAMA_URL,
@@ -10,7 +9,8 @@ import {
   isTooSlow,
   MODEL_CATALOG,
   OllamaClient,
-} from "@rakazo/hardware";
+} from "@lares/hardware";
+import { ORPCError } from "@orpc/server";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 
@@ -29,14 +29,14 @@ export async function mayManageLocalModels(deps: LocalModelDeps, userId: string)
 }
 
 /** The Ollama the deployment's local models use, as configured for the API and worker. */
-export function localOllamaUrl(source: { RAKAZO_LOCAL_MODELS_URL?: string } = process.env): string {
-  const configured = source.RAKAZO_LOCAL_MODELS_URL?.trim();
+export function localOllamaUrl(source: { LARES_LOCAL_MODELS_URL?: string } = process.env): string {
+  const configured = source.LARES_LOCAL_MODELS_URL?.trim();
   return (configured || DEFAULT_OLLAMA_URL).replace(/\/+$/, "").replace(/\/v1$/, "");
 }
 
 /** Inside a container the server sees the container's limits, not the machine's GPU. */
 function seesHostHardware(): boolean {
-  return !process.env.RAKAZO_LOOPBACK_HOST?.trim() && !existsSync("/.dockerenv");
+  return !process.env.LARES_LOOPBACK_HOST?.trim() && !existsSync("/.dockerenv");
 }
 
 function ollamaClient(url: string): OllamaClient {
@@ -106,7 +106,7 @@ type InstallChoice = { modelId: string; contextWindow: number };
  * engine says so (the desktop app, for the one it runs); otherwise assume the default, f16.
  */
 export function kvCacheType(source: NodeJS.ProcessEnv = process.env): "f16" | "q8_0" {
-  return source.RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE?.trim().toLowerCase() === "q8_0" ? "q8_0" : "f16";
+  return source.LARES_LOCAL_MODELS_KV_CACHE_TYPE?.trim().toLowerCase() === "q8_0" ? "q8_0" : "f16";
 }
 
 export async function* installLocalModel(

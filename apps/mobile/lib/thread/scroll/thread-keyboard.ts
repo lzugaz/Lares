@@ -1,4 +1,4 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@lares/chat-ui/hooks";
 import { useState } from "react";
 import {
   KeyboardController,

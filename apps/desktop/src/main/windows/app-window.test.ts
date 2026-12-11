@@ -1,8 +1,8 @@
 import { EventEmitter } from "node:events";
 import type { PathLike } from "node:fs";
 import path from "node:path";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { desktop } from "../desktop-state.js";
 import { sessionPartitionForServerUrl } from "../setup/setup-config.js";
@@ -19,7 +19,7 @@ type ProbeWindow = EventEmitter & {
   destroy: ReturnType<typeof vi.fn<() => void>>;
 };
 
-const USER_DATA = "/tmp/rakazo-user-data";
+const USER_DATA = "/tmp/lares-user-data";
 const TARGET = "https://app.example.com/chat";
 const ORIGIN = "https://app.example.com";
 
@@ -51,9 +51,9 @@ vi.mock("node:fs/promises", async (importOriginal) => {
 
 vi.mock("electron", () => ({
   app: {
-    getPath: () => "/tmp/rakazo-user-data",
+    getPath: () => "/tmp/lares-user-data",
     isPackaged: false,
-    getAppPath: () => "/tmp/rakazo-app",
+    getAppPath: () => "/tmp/lares-app",
   },
   BrowserWindow: vi.fn(function BrowserWindow() {
     let destroyed = false;

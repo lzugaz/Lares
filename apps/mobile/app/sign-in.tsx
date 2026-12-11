@@ -1,6 +1,4 @@
-import { ph } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
-import { signInProviders } from "@rakazo/contracts";
+import { signInProviders } from "@lares/contracts";
 import {
   authCapabilities,
   authFlow,
@@ -9,8 +7,10 @@ import {
   MAX_PASSWORD_LENGTH,
   PASSWORD_RULES,
   suggestEmailCorrection,
-} from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
+} from "@lares/core";
+import { fetchFresh } from "@lares/core/query";
+import { ph } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
   useCallback,

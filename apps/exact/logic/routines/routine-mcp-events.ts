@@ -1,10 +1,10 @@
-import type { RoutineWatch } from "@rakazo/contracts";
+import type { RoutineWatch } from "@lares/contracts";
 import {
   applyMcpEventFilterEdits,
   McpRoutineEventSchema,
   mcpEventLabel,
   readMcpEventArguments,
-} from "@rakazo/core/routine-presets";
+} from "@lares/core/routine-presets";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 

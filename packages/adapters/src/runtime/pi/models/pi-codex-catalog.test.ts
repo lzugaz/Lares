@@ -1,6 +1,6 @@
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { parseModelSecret } from "../../../models/model-secret.js";
 import { listAvailablePiCatalog } from "./pi-catalog-availability.js";
@@ -135,7 +135,7 @@ describe("fetchCodexCatalog", () => {
     const headers = new Headers(init?.headers);
     expect(headers.get("authorization")).toBe(`Bearer ${ACCESS_TOKEN}`);
     expect(headers.get("chatgpt-account-id")).toBe(ACCOUNT_ID);
-    expect(headers.get("originator")).toBe("rakazo");
+    expect(headers.get("originator")).toBe("lares");
     expect(headers.get("accept")).toBe("application/json");
   });
 

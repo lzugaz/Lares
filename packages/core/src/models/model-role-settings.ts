@@ -6,8 +6,8 @@ import type {
   ModelRoleView,
   RpcOutput,
   SettingsScope,
-} from "@rakazo/contracts";
-import { modelRoleChoiceKey } from "@rakazo/contracts";
+} from "@lares/contracts";
+import { modelRoleChoiceKey } from "@lares/contracts";
 
 /** The same model on another connection is another row. */
 export function sameModelRoleChoice(left: ModelRoleChoice, right: ModelRoleChoice): boolean {

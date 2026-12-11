@@ -1,5 +1,5 @@
-import type { AccountItem, SpaceSetting } from "@rakazo/contracts";
-import { spaceInvitee } from "@rakazo/core/organizations";
+import type { AccountItem, SpaceSetting } from "@lares/contracts";
+import { spaceInvitee } from "@lares/core/organizations";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { invited, KEPT, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

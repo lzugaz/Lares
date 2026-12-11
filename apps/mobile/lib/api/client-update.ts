@@ -1,4 +1,3 @@
-import { t } from "@lingui/core/macro";
 import {
   ANDROID_APK_URL,
   ANDROID_APP_STORE_URL,
@@ -6,9 +5,10 @@ import {
   CLIENT_BUILD_HEADER,
   formatClientBuild,
   IOS_APP_STORE_URL,
-} from "@rakazo/contracts";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/contracts";
+import { requestDeadline, withAbort } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
+import { t } from "@lingui/core/macro";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import * as Updates from "expo-updates";
 import type { AppStateStatus } from "react-native";
@@ -122,7 +122,7 @@ export async function reloadAppForRecovery(timeoutMs = UPDATE_CHECK_TIMEOUT_MS):
 async function androidUpdateUrl(): Promise<string> {
   const native = requireOptionalNativeModule<{
     getInstallSource(): Promise<"play" | "apk" | null>;
-  }>("RakazoInstallSource");
+  }>("LaresInstallSource");
   const source = await bestEffort("read Android install source", native?.getInstallSource());
   if (source === "play") return ANDROID_APP_STORE_URL;
   if (source === "apk") return ANDROID_APK_URL;

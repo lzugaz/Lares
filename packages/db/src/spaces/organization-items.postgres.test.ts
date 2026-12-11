@@ -76,7 +76,7 @@ describe.skipIf(!enabled)("an organization's MCP servers (PostgreSQL)", () => {
         [outsider, otherOrganizationId, "owner"],
       ] as const) {
         await prisma.user.create({
-          data: { id: userId, name: userId, email: `${userId}@rakazo.test`, emailVerified: false },
+          data: { id: userId, name: userId, email: `${userId}@lares.test`, emailVerified: false },
         });
         await prisma.member.create({
           data: { id: `${userId}-m`, organizationId: orgId, userId, role, createdAt: new Date() },

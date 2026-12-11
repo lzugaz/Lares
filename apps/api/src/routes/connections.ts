@@ -1,22 +1,22 @@
-import type { AdapterContext, ConnectorCatalogItem } from "@rakazo/adapter-kit";
+import type { AdapterContext, ConnectorCatalogItem } from "@lares/adapter-kit";
 import {
   connectedContext,
   isLazyCatalogControlRoute,
   loadOrganizationReconnectCheck,
   planLiveConnectionSync,
   sanitizeIntegrationError,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import type { AppPermissionTool } from "@rakazo/core";
+} from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import { spaceToolKey } from "@lares/contracts";
+import type { AppPermissionTool } from "@lares/core";
 import {
   appToolApprovalKey,
   availableChatApps,
   deadlineSignal,
   isAvailableChatApp,
   withAbort,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@lares/core";
+import type { Prisma } from "@lares/db";
 import {
   allowConnectedTool,
   connectionIn,
@@ -25,8 +25,8 @@ import {
   managedOrganizationId,
   recordSecurityEvent,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import {
   completeConnection,

@@ -1,14 +1,14 @@
-import type { ModelCallObserver, ProductAnalytics } from "@rakazo/adapter-kit";
-import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCallObserver, ProductAnalytics } from "@lares/adapter-kit";
+import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
 import {
   claimFirstGrantSpend,
   creditAccount,
   organizationForMember,
   recordModelCreditReceipt,
   reserveModelCredits,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 
 import { modelCreditOfferings, offeringUsage } from "../../model-credits/offerings.js";
 import { maximumModelCallCost } from "../../runtime/pi/usage/pi-usage.js";

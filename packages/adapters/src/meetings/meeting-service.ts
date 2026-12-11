@@ -6,19 +6,19 @@ import type {
   MeetingJoinRequest,
   MeetingObservation,
   MeetingProvider,
-} from "@rakazo/adapter-kit";
-import { MeetingJoinRejected } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import { MeetingJoinRejected } from "@lares/adapter-kit";
+import type { Actor } from "@lares/contracts";
 import {
   hasLeftMeeting,
   MEETING_LEFT_STATUSES,
   MeetingPlatformSchema,
   MeetingStatusSchema,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
+import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { parseMeetingUrl } from "./meeting-link.js";
 import { meetingTranscriptArtifact, readMeetingTurns } from "./meeting-transcript.js";
 

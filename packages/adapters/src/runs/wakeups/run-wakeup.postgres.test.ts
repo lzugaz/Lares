@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import type { BackgroundJobHandlers, JobPublisher, JobQueueOrder } from "@rakazo/adapter-kit";
-import { runContinueJob } from "@rakazo/adapter-kit";
-import { stuckWorkStatusMessage } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { BackgroundJobHandlers, JobPublisher, JobQueueOrder } from "@lares/adapter-kit";
+import { runContinueJob } from "@lares/adapter-kit";
+import { stuckWorkStatusMessage } from "@lares/core";
+import { deferred } from "@lares/core/test-async";
+import type { PrismaClient } from "@lares/db";
 import {
   appendEvent,
   appendEventInTransaction,
@@ -15,8 +15,8 @@ import {
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../../notifications/realtime.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
@@ -36,7 +36,7 @@ describePostgres("direct run dispatch (PostgreSQL)", () => {
   let db: ReturnType<typeof createDb>;
   let system: PrismaClient;
   let identity: { userId: string; spaceId: string; botId: string; threadId: string };
-  const address = `dispatch-${randomUUID()}@rakazo.test`;
+  const address = `dispatch-${randomUUID()}@lares.test`;
   beforeAll(async () => {
     db = createDb(url!);
     system = asSystem(db.prisma);

@@ -1,4 +1,4 @@
-import { LOCAL_OWNER_KEY_HEADER, localOwnerKey } from "@rakazo/core/node/local-owner";
+import { LOCAL_OWNER_KEY_HEADER, localOwnerKey } from "@lares/core/node/local-owner";
 import { describe, expect, it, vi } from "vitest";
 import { renewLocalOwnerOnFocus, signInLocalOwner } from "./local-owner.js";
 

@@ -1,19 +1,19 @@
 size 1100x760
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]},{"id":"s2","name":"Work","bots":[],"groups":[]}]}}
-answer fetch "https://rakazo.test/rpc/spaceSettings/overrides" with 200 {"json":["models"]}
-answer fetch "https://rakazo.test/rpc/models/credentials" with 200 {"json":[{"id":"k1","provider":"acme","label":"Acme","modelId":null}]}
-answer fetch "https://rakazo.test/rpc/models/forRole" with 200 {"json":[{"provider":"acme","providerName":"Acme","id":"acme-swift","label":"Swift"},{"provider":"acme","providerName":"Acme","id":"acme-long","label":"Long"}]}
-answer fetch "https://rakazo.test/rpc/models/role" with 200 {"json":{"primary":{"provider":"acme","modelId":"acme-swift","credentialId":"k1"},"backups":[{"provider":"acme","modelId":"acme-long","credentialId":"k1"}]}}
-answer fetch "https://rakazo.test/rpc/models/media" with 200 {"json":{"image":{"options":[],"selected":null},"video":{"options":[],"selected":null}}}
-answer fetch "https://rakazo.test/rpc/models/organizationConnections/select" with 200 {"json":{"ok":true}}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal"},"spaces":[{"id":"s1","name":"Personal","bots":[],"groups":[]},{"id":"s2","name":"Work","bots":[],"groups":[]}]}}
+answer fetch "https://lares.test/rpc/spaceSettings/overrides" with 200 {"json":["models"]}
+answer fetch "https://lares.test/rpc/models/credentials" with 200 {"json":[{"id":"k1","provider":"acme","label":"Acme","modelId":null}]}
+answer fetch "https://lares.test/rpc/models/forRole" with 200 {"json":[{"provider":"acme","providerName":"Acme","id":"acme-swift","label":"Swift"},{"provider":"acme","providerName":"Acme","id":"acme-long","label":"Long"}]}
+answer fetch "https://lares.test/rpc/models/role" with 200 {"json":{"primary":{"provider":"acme","modelId":"acme-swift","credentialId":"k1"},"backups":[{"provider":"acme","modelId":"acme-long","credentialId":"k1"}]}}
+answer fetch "https://lares.test/rpc/models/media" with 200 {"json":{"image":{"options":[],"selected":null},"video":{"options":[],"selected":null}}}
+answer fetch "https://lares.test/rpc/models/organizationConnections/select" with 200 {"json":{"ok":true}}
 
 test "Choosing a shared model makes it the Space's main model"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -21,7 +21,7 @@ test "Choosing a shared model makes it the Space's main model"
   clock data
   clock settle
   tap "role-main-pick"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
   tap "pick-main-2"
   clock data
   clock settle
@@ -30,9 +30,9 @@ test "Choosing a shared model makes it the Space's main model"
   expect text "role-main-1-title" == "Long"
 
 test "Removing the shared main model restores the Space's own choice"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -40,7 +40,7 @@ test "Removing the shared main model restores the Space's own choice"
   clock data
   clock settle
   tap "role-main-0-menu"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
   expect text "role-main-0-remove" == "Use Space model"
   tap "role-main-0-remove"
   clock data
@@ -48,11 +48,11 @@ test "Removing the shared main model restores the Space's own choice"
   expect text "role-main-0-title" == "Swift"
 
 test "An inherited Space can choose a shared model from account settings"
-  answer fetch "https://rakazo.test/rpc/spaceSettings/overrides" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/models/list" with 200 {"json":[{"provider":"acme","providerName":"Acme","id":"acme-swift","label":"Swift"}]}
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/spaceSettings/overrides" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/models/list" with 200 {"json":[{"provider":"acme","providerName":"Acme","id":"acme-swift","label":"Swift"}]}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":null,"canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -60,16 +60,16 @@ test "An inherited Space can choose a shared model from account settings"
   clock data
   clock settle
   tap "role-main-pick"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
   tap "pick-main-2"
   clock data
   clock settle
   expect text "role-main-0-title" == "Shared gateway"
 
 test "A failed organization model read keeps the main model closed until retry succeeds"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 503 {"json":{"message":"Temporarily unavailable."}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 503 {"json":{"message":"Temporarily unavailable."}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -78,17 +78,17 @@ test "A failed organization model read keeps the main model closed until retry s
   clock settle
   expect tree missing "role-main-pick"
   expect tree missing "role-main-0-menu"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway"}],"selectedId":"o-model","canManage":false}}
   tap "main-model-retry"
   clock data
   clock settle
   expect text "role-main-0-title" == "Shared gateway"
 
 test "The computer hint uses the active shared model's image capability"
-  answer fetch "https://rakazo.test/rpc/models/role" with 200 {"json":{"primary":null,"backups":[]}}
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway","supportsImages":false}],"selectedId":"o-model","canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/role" with 200 {"json":{"primary":null,"backups":[]}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[{"id":"o-model","provider":"acme","modelId":"acme-swift","label":"Shared gateway","supportsImages":false}],"selectedId":"o-model","canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -98,9 +98,9 @@ test "The computer hint uses the active shared model's image capability"
   expect text "role-computer-empty" == "Choose a model that can see the screen"
 
 test "A removed shared model can be cleared so the Space model runs again"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":"o-model","canManage":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":"o-model","canManage":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -109,7 +109,7 @@ test "A removed shared model can be cleared so the Space model runs again"
   clock settle
   expect text "role-main-0-title" == "Shared model unavailable"
   tap "role-main-0-menu"
-  answer fetch "https://rakazo.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":false}}
+  answer fetch "https://lares.test/rpc/models/organizationConnections/available" with 200 {"json":{"connections":[],"selectedId":null,"canManage":false}}
   tap "role-main-0-remove"
   clock data
   clock settle

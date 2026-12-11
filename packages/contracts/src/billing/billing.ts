@@ -135,8 +135,8 @@ export const BillingClientSchema = z.enum(["mobile", "exact"]).optional();
 export type BillingClient = z.infer<typeof BillingClientSchema>;
 
 /** The deep links the API uses to return checkout to each native app. */
-export const MOBILE_BILLING_CALLBACK_URL = "rakazo://billing";
-export const EXACT_BILLING_CALLBACK_URL = "rakazo-exact://billing-checkout";
+export const MOBILE_BILLING_CALLBACK_URL = "lares://billing";
+export const EXACT_BILLING_CALLBACK_URL = "lares-exact://billing-checkout";
 
 export const BILLING_CANCELLATION_REASONS = [
   "too_expensive",

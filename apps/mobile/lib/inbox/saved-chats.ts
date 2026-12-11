@@ -1,5 +1,5 @@
-import { displayIdentityResult, identitySource } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+import { displayIdentityResult, identitySource } from "@lares/core";
+import { identityLabels } from "@lares/i18n/identity-display";
 import { Directory, File, Paths } from "expo-file-system";
 import { currentApiBase, selectedSpaceId } from "../api/api";
 import type {

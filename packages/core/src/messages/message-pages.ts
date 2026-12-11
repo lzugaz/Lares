@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@lares/contracts";
 
 interface MessageIdentity {
   id: string;

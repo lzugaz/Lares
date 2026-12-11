@@ -1,19 +1,19 @@
-import type { CalendarSource } from "@rakazo/adapter-kit";
+import type { CalendarSource } from "@lares/adapter-kit";
 import type {
   Actor,
   CalendarEntry,
   CalendarRangeInput,
   CreateCalendarEntryInput,
   UpdateCalendarEntryInput,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/contracts";
+import { ClientError } from "@lares/core";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
 import {
   createWorkspaceCalendarEntry,
   deleteWorkspaceCalendarEntry,
   listWorkspaceCalendarRange,
   updateWorkspaceCalendarEntry,
-} from "@rakazo/db";
+} from "@lares/db";
 
 async function requireSpaceMembership(prisma: PrismaClient, actor: Actor) {
   const member = await prisma.spaceMember.findUnique({

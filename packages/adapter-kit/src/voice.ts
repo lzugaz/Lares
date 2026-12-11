@@ -1,4 +1,4 @@
-import type { VoiceAccountErrorCode } from "@rakazo/contracts";
+import type { VoiceAccountErrorCode } from "@lares/contracts";
 
 export interface VoiceInfo {
   id: string;

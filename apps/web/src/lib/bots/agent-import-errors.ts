@@ -1,7 +1,7 @@
+import { agentImportErrorReason } from "@lares/contracts";
+import type { GrokBotExportErrorCode } from "@lares/core";
+import { translateRunError } from "@lares/i18n/run-error";
 import { t } from "@lingui/core/macro";
-import { agentImportErrorReason } from "@rakazo/contracts";
-import type { GrokBotExportErrorCode } from "@rakazo/core";
-import { translateRunError } from "@rakazo/i18n/run-error";
 
 function errorProvider(error: unknown): string {
   const data = error && typeof error === "object" && "data" in error ? error.data : undefined;
@@ -62,12 +62,12 @@ export function grokBotErrorText(code: GrokBotExportErrorCode): string {
   }
 }
 
-export function rakazoExportErrorText(code: GrokBotExportErrorCode): string {
+export function laresExportErrorText(code: GrokBotExportErrorCode): string {
   return code === "not_export" ? t`That isn't a bot export from Lares.` : grokBotErrorText(code);
 }
 
-/** A refused Rakazo bot import, in words that fit its one block of instructions. */
-export function rakazoImportErrorText(error: unknown): string | undefined {
+/** A refused Lares bot import, in words that fit its one block of instructions. */
+export function laresImportErrorText(error: unknown): string | undefined {
   return agentImportErrorReason(error) === "instructions_too_long"
     ? t`Its instructions are longer than a bot can have.`
     : agentImportErrorText(error);

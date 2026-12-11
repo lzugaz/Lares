@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred, flush } from "@lares/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
@@ -27,7 +27,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = selectedSpaceId()) => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-lares-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));
@@ -188,7 +188,7 @@ const pinned = {
   requestContext: {
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-shared" },
+    headers: { "x-lares-space-id": "space-shared" },
   },
 };
 const reads = () => rpc.mock.calls.filter(([procedure]) => procedure === "spaces/members/list");
@@ -206,7 +206,7 @@ async function render(canManage: boolean) {
       };
     if (procedure === "spaces/invites/create") {
       server.openInvites += 1;
-      return { url: "https://rakazo.example/invite/token-1", expiresAt: "2026-10-29T00:00:00Z" };
+      return { url: "https://lares.example/invite/token-1", expiresAt: "2026-10-29T00:00:00Z" };
     }
     if (procedure === "spaces/invites/cancel") server.openInvites = 0;
     if (procedure === "spaces/members/remove")
@@ -235,7 +235,7 @@ it("lets the owner share an invite link and remove a member after confirming", a
   await act(async () => buttonNamed("Share invite link")?.click());
   await act(flush);
   expect(rpc).toHaveBeenCalledWith("spaces/invites/create", { spaceId: "space-shared" }, pinned);
-  expect(share).toHaveBeenCalledWith({ url: "https://rakazo.example/invite/token-1" });
+  expect(share).toHaveBeenCalledWith({ url: "https://lares.example/invite/token-1" });
   // An open link can be cancelled until someone uses it.
   await act(async () => buttonNamed("Cancel open invites")?.click());
   await act(flush);
@@ -397,7 +397,7 @@ it("tags guests, and says before inviting someone by email that they are outside
         organizationName: "Acme",
       };
     if (procedure === "spaces/invites/create")
-      return { url: "https://rakazo.example/invite/token-2", expiresAt: "", emailed: true };
+      return { url: "https://lares.example/invite/token-2", expiresAt: "", emailed: true };
     return { ok: true };
   });
   await act(async () => queryClient.invalidateQueries());

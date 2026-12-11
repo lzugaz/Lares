@@ -1,11 +1,10 @@
-import { t } from "@lingui/core/macro";
 import type {
   BotSecretMetadata,
   ContactFields,
   LoginFieldInput,
   VaultKind,
   VaultRevealed,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   BotSecretName,
   CardSecretValue,
@@ -23,11 +22,12 @@ import {
   vaultItemSubtitle as sharedSubtitle,
   VAULT_KINDS,
   vaultKind,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
+import { t } from "@lingui/core/macro";
 
 export type CredentialAuth = NonNullable<BotSecretMetadata["auth"]>;
 export type VaultItem = BotSecretMetadata & { auth: CredentialAuth };
-export type { VaultBots } from "@rakazo/core";
+export type { VaultBots } from "@lares/core";
 /** What a save sends: no name for a new item, which the server names from its title. */
 export type VaultDestination = { name?: string; origin?: string; auth: CredentialAuth };
 

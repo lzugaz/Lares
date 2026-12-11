@@ -1,11 +1,11 @@
-import type { WebProvider } from "@rakazo/adapter-kit";
+import type { WebProvider } from "@lares/adapter-kit";
 import {
   cancelResponseBody,
   deadlineSignal,
   parseRetryAfter,
   readResponseWithin,
   sliceWellFormed,
-} from "@rakazo/core";
+} from "@lares/core";
 import { z } from "zod";
 import { combineSignals } from "../integrations/connector-safety.js";
 import { webProviderBusy } from "./web-fetch-fallback.js";

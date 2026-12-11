@@ -1,7 +1,7 @@
+import type { Bot, Group, ThreadSnapshot } from "@lares/contracts";
+import { MEETING_CALENDAR_RETURN_PARAM } from "@lares/contracts";
+import { BotAvatar, Button, GroupAvatar } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
-import { MEETING_CALENDAR_RETURN_PARAM } from "@rakazo/contracts";
-import { BotAvatar, Button, GroupAvatar } from "@rakazo/ui-web";
 import { Gift, Menu, Phone, Video } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";

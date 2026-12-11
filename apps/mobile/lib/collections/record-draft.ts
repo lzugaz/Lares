@@ -1,4 +1,4 @@
-import type { CollectionField } from "@rakazo/contracts";
+import type { CollectionField } from "@lares/contracts";
 import { isValidCalendarDay } from "../calendar/calendar-event-draft";
 
 type RecordDraft = {

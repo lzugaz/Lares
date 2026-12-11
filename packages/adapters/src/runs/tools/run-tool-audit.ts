@@ -1,6 +1,6 @@
-import { humanizeToolName } from "@rakazo/core";
-import type { AuditEventInput } from "@rakazo/db";
-import { recordAuditEvent } from "@rakazo/db";
+import { humanizeToolName } from "@lares/core";
+import type { AuditEventInput } from "@lares/db";
+import { recordAuditEvent } from "@lares/db";
 import type { RunContext } from "../assembly/run-context.js";
 
 /** A bot's consequential tool call, recorded in its organization's audit log. */

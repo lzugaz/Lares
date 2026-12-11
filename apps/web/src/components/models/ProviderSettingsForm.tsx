@@ -1,6 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { ProviderSettingsField } from "@rakazo/contracts";
-import type { SettingsFieldProblem } from "@rakazo/core";
+import type { ProviderSettingsField } from "@lares/contracts";
+import type { SettingsFieldProblem } from "@lares/core";
 import {
   initialSettingsValues,
   keepsSavedSecrets,
@@ -8,7 +7,7 @@ import {
   settingsFormReady,
   settingsSubmission,
   visibleSettingsFields,
-} from "@rakazo/core";
+} from "@lares/core";
 import {
   Button,
   Collapsible,
@@ -23,7 +22,8 @@ import {
   Switch,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { ChevronDownIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
@@ -51,7 +51,7 @@ function useFieldText() {
     "MCP endpoint": t`MCP endpoint`,
     Medium: t`Medium`,
     "Organization API key": t`Organization API key`,
-    "rakazo-shared and IDs starting with bot- are reserved for Lares.": t`rakazo-shared and IDs starting with bot- are reserved for Lares.`,
+    "lares-shared and IDs starting with bot- are reserved for Lares.": t`lares-shared and IDs starting with bot- are reserved for Lares.`,
     "Recall and write": t`Recall and write`,
     "Recall automatically": t`Recall automatically`,
     "Recall depth": t`Recall depth`,

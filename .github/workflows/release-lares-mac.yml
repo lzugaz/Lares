@@ -7,7 +7,7 @@ name: release-lares-mac
 # The app is ad-hoc signed and not notarized: it needs no Apple Developer account and no secrets.
 # The first time it opens, macOS asks the person to click Open Anyway (the disk image says how).
 # The native server bundle is published beside the app, at the address the app names for its own
-# version: https://github.com/<repo>/releases/download/v<version>/rakazo-server-darwin-arm64-<version>.tar.xz
+# version: https://github.com/<repo>/releases/download/v<version>/lares-server-darwin-arm64-<version>.tar.xz
 on:
   push:
     tags: ["v*"]
@@ -58,9 +58,9 @@ jobs:
         env:
           DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
       - name: Build the web app and the Electron app
-        run: pnpm --filter @rakazo/web build && pnpm --filter @rakazo/desktop build
+        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build
         env:
-          RAKAZO_ALLOW_DEV_SECRETS: "1"
+          LARES_ALLOW_DEV_SECRETS: "1"
       - name: Build the server bundle the app downloads on Apple silicon
         shell: bash
         env:
@@ -76,7 +76,7 @@ jobs:
       - name: Point the packaged update feed at this repository
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
       - name: Package the universal app (ad-hoc signed, not notarized)
-        run: pnpm --filter @rakazo/desktop exec electron-builder --mac --universal --publish never
+        run: pnpm --filter @lares/desktop exec electron-builder --mac --universal --publish never
       - name: Check the app, the update feed and the server bundle
         shell: bash
         env:
@@ -91,7 +91,7 @@ jobs:
           node apps/desktop/scripts/release-feed.mjs --verify "$app/Contents/Resources/app-update.yml"
 
           # The app names this bundle by address, size and hash; they must be the file we publish.
-          bundle="$RUNNER_TEMP/server-bundle/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          bundle="$RUNNER_TEMP/server-bundle/lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
           cmp "$RUNNER_TEMP/server-bundle/server-bundle.json" "$app/Contents/Resources/server-bundle.json"
           node -e '
             const [descriptor, file, repository, version] = process.argv.slice(1);
@@ -126,7 +126,7 @@ jobs:
             apps/desktop/out/*.zip
             apps/desktop/out/*.blockmap
             apps/desktop/out/latest-mac.yml
-            apps/desktop/out/rakazo-server-*.tar.xz
+            apps/desktop/out/lares-server-*.tar.xz
             apps/desktop/out/server-bundle.json
           if-no-files-found: error
           compression-level: 0
@@ -154,7 +154,7 @@ jobs:
           RELEASE_VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          test -s "release-files/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          test -s "release-files/lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
           cat > release-notes.md <<'EOF'
           Download the `.pkg` below and open it to install Lares. Your Mac may first say it cannot be opened: open System Settings, then Privacy & Security, scroll down and click Open Anyway, then open the file again. You only do this once. The `.dmg` is the same app to drag into Applications yourself.
 

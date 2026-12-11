@@ -1,16 +1,16 @@
 size 390x844
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","groups":[],"bots":[{"id":"b1","name":"Research","preview":"","unread":false,"pinned":false,"status":"idle","color":"#3EC5A8","updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
-answer fetch "https://rakazo.test/rpc/bots/get" with 200 {"json":{"id":"b1","name":"Research","instructions":"Cite sources."}}
-answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"stopped","screenAvailable":false}}
-answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[]}
-answer fetch "https://rakazo.test/rpc/computer/boot" with 200 {"json":{"ok":true}}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth":true,"passwordReset":false,"resetUrl":null,"demoAccount":null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token":"fixture-token.signature"}
+answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json":{"current":{"id":"s1","name":"Personal","bots":[],"groups":[]},"spaces":[{"id":"s1","name":"Personal","groups":[],"bots":[{"id":"b1","name":"Research","preview":"","unread":false,"pinned":false,"status":"idle","color":"#3EC5A8","updatedAt":"2026-01-01T09:00:00.000Z"}]}]}}
+answer fetch "https://lares.test/rpc/bots/get" with 200 {"json":{"id":"b1","name":"Research","instructions":"Cite sources."}}
+answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"stopped","screenAvailable":false}}
+answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[]}
+answer fetch "https://lares.test/rpc/computer/boot" with 200 {"json":{"ok":true}}
 
 test "A narrow layout can open and wake a bot's computer from its details"
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -22,18 +22,18 @@ test "A narrow layout can open and wake a bot's computer from its details"
   clock settle
   expect text "computer-title" == "Research’s computer"
   expect tree has "computer-start"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":false}}
   tap "computer-start"
   clock data
   clock settle
   expect tree has "computer-stop"
 
 test "A failed refresh replaces a stale computer preview with Retry"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}}
-  answer fetch "https://rakazo.test/rpc/computer/stop" with 200 {"json":{"ok":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}}
+  answer fetch "https://lares.test/rpc/computer/stop" with 200 {"json":{"ok":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -44,24 +44,24 @@ test "A failed refresh replaces a stale computer preview with Retry"
   clock data
   clock settle
   expect tree has "computer-preview"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 500 {"json":{"message":"Unavailable"}}
+  answer fetch "https://lares.test/rpc/computer/status" with 500 {"json":{"message":"Unavailable"}}
   tap "computer-stop"
   clock data
   clock settle
   expect tree missing "computer-preview"
   expect tree has "computer-retry"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"stopped","screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"stopped","screenAvailable":false}}
   tap "computer-retry"
   clock data
   clock settle
   expect tree has "computer-start"
 
 test "Live view opens from the computer preview"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -78,11 +78,11 @@ test "Live view opens from the computer preview"
   expect tree missing "computer-live-frame"
 
 test "A successful screen retry removes the offer to recover a running computer"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":null}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":null}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -94,7 +94,7 @@ test "A successful screen retry removes the offer to recover a running computer"
   clock settle
   expect tree has "computer-live-retry"
   expect text "computer-repair-live" == "Recover computer"
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
   tap "computer-live-retry"
   clock data
   clock settle
@@ -102,11 +102,11 @@ test "A successful screen retry removes the offer to recover a running computer"
   expect tree missing "computer-repair-live"
 
 test "A top-level live viewer offers to open the browser"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"embedded-screen://desktop?code=fake","externalUrl":"https://screen.rakazo.test/computer-screen/screen.html#code=fake&view_only=true"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"embedded-screen://desktop?code=fake","externalUrl":"https://screen.lares.test/computer-screen/screen.html#code=fake&view_only=true"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -120,14 +120,14 @@ test "A top-level live viewer offers to open the browser"
   expect tree missing "computer-live-frame"
 
 test "Control can move from another window only after an explicit choice"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
-  answer fetch "https://rakazo.test/rpc/computer/takeover" with 409 {"json":{"code":"COMPUTER_CONTROL_ALREADY_HELD","message":"You already control this computer."}}
-  answer fetch "https://rakazo.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
-  answer fetch "https://rakazo.test/rpc/computer/release" with 200 {"json":{"ok":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/takeover" with 409 {"json":{"code":"COMPUTER_CONTROL_ALREADY_HELD","message":"You already control this computer."}}
+  answer fetch "https://lares.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
+  answer fetch "https://lares.test/rpc/computer/release" with 200 {"json":{"ok":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -141,14 +141,14 @@ test "Control can move from another window only after an explicit choice"
   tap "computer-control"
   clock data
   expect text "computer-control" == "Move control here"
-  answer fetch "https://rakazo.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-one","expiresAt":"2026-01-01T09:00:00.000Z"}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/control/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-one","expiresAt":"2026-01-01T09:00:00.000Z"}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/control/test-screen/embed.html"}}
   tap "computer-control"
   clock data
   clock settle
   expect text "computer-control" == "Hand back"
   expect tree has "computer-live-frame"
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
   tap "computer-control"
   clock data
   clock settle
@@ -156,14 +156,14 @@ test "Control can move from another window only after an explicit choice"
   expect tree has "computer-live-frame"
 
 test "A failed handback can be retried from the computer preview"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
-  answer fetch "https://rakazo.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-one","expiresAt":"2026-01-01T09:00:00.000Z"}}
-  answer fetch "https://rakazo.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
-  answer fetch "https://rakazo.test/rpc/computer/release" with 503 {"json":{"message":"Computer is unavailable."}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"state":"running","screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-one","expiresAt":"2026-01-01T09:00:00.000Z"}}
+  answer fetch "https://lares.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
+  answer fetch "https://lares.test/rpc/computer/release" with 503 {"json":{"message":"Computer is unavailable."}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -173,7 +173,7 @@ test "A failed handback can be retried from the computer preview"
   tap "computer-live"
   clock data
   clock settle
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/control/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/control/test-screen/embed.html"}}
   tap "computer-control"
   clock data
   clock settle
@@ -182,16 +182,16 @@ test "A failed handback can be retried from the computer preview"
   clock data
   expect tree missing "computer-live-frame"
   expect text "computer-control-error" == "Computer is unavailable."
-  answer fetch "https://rakazo.test/rpc/computer/release" with 200 {"json":{"ok":true}}
+  answer fetch "https://lares.test/rpc/computer/release" with 200 {"json":{"ok":true}}
   tap "computer-handback-retry"
   clock data
   expect tree missing "computer-handback-retry"
 
 test "A broken computer can still wake from the compact preview" on web
   size 1200x760
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -202,14 +202,14 @@ test "A broken computer can still wake from the compact preview" on web
   expect tree has "computer-start"
 
 test "Recovery follows the computer's progress through live updates"
-  answer stream "https://rakazo.test/rpc/notifications/subscribe" method POST with 200
+  answer stream "https://lares.test/rpc/notifications/subscribe" method POST with 200
     event {"json":{"type":"roster"}}
     event {"json":{"type":"computerUpdates"}} after 10000
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/computer/recover" with 200 {"json":{"id":"repair-1","botId":"b1","action":"recover","status":"queued","stage":"preparing","mode":"dedicated","name":"Research"}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/computer/recover" with 200 {"json":{"id":"repair-1","botId":"b1","action":"recover","status":"queued","stage":"preparing","mode":"dedicated","name":"Research"}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -220,15 +220,15 @@ test "Recovery follows the computer's progress through live updates"
   expect text "computer-repair" == "Recover computer"
   tap "computer-repair"
   expect sent repairComputer times == 0
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[{"id":"repair-1","botId":"b1","action":"recover","status":"running","stage":"restoring","mode":"dedicated","name":"Research"}]}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[{"id":"repair-1","botId":"b1","action":"recover","status":"running","stage":"restoring","mode":"dedicated","name":"Research"}]}
   tap "computer-repair-confirm"
   clock data
   clock settle
   expect sent repairComputer.1 == "s1"
   expect sent repairComputer.2 == "recover"
   expect text "computer-repair-progress" == "Restoring your workspace"
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[{"id":"earlier-repair","botId":"b1","action":"recover","status":"failed","stage":"restoring","mode":"dedicated","name":"Research"}]}
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[{"id":"earlier-repair","botId":"b1","action":"recover","status":"failed","stage":"restoring","mode":"dedicated","name":"Research"}]}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":false}}
   clock +10000
   clock data
   clock settle
@@ -237,11 +237,11 @@ test "Recovery follows the computer's progress through live updates"
   expect tree has "computer-stop"
 
 test "A computer without in-place recovery offers a confirmed reset"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":false,"screenAvailable":false}}
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[]}
-  answer fetch "https://rakazo.test/rpc/computer/reset" with 200 {"json":{"botId":"b1","state":"stopped","canUpdate":false,"screenAvailable":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":false,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[]}
+  answer fetch "https://lares.test/rpc/computer/reset" with 200 {"json":{"botId":"b1","state":"stopped","canUpdate":false,"screenAvailable":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -259,10 +259,10 @@ test "A computer without in-place recovery offers a confirmed reset"
   expect tree missing "computer-repair-error"
 
 test "Recovery rechecks the computer after confirmation"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[]}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[]}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -270,7 +270,7 @@ test "Recovery rechecks the computer after confirmation"
   clock data
   clock settle
   tap "computer-repair"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":true,"screenAvailable":false}}
   tap "computer-repair-confirm"
   clock data
   clock settle
@@ -278,10 +278,10 @@ test "Recovery rechecks the computer after confirmation"
   expect tree has "computer-stop"
 
 test "Recovery refuses a different computer with the same repair state"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
-  answer fetch "https://rakazo.test/rpc/computer/updates" with 200 {"json":[]}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/updates" with 200 {"json":[]}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -289,7 +289,7 @@ test "Recovery refuses a different computer with the same repair state"
   clock data
   clock settle
   tap "computer-repair"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-2","state":"error","canUpdate":true,"screenAvailable":false}}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-2","state":"error","canUpdate":true,"screenAvailable":false}}
   tap "computer-repair-confirm"
   clock data
   clock settle
@@ -297,18 +297,18 @@ test "Recovery refuses a different computer with the same repair state"
   expect tree has "computer-repair"
 
 test "A person's screen lease can be handed back by a confirmed reset"
-  answer stream "https://rakazo.test/rpc/notifications/subscribe" method POST with 200
+  answer stream "https://lares.test/rpc/notifications/subscribe" method POST with 200
     event {"json":{"type":"roster"}}
     event {"json":{"type":"computerUpdates"}} after 10000
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":false,"screenAvailable":true}}
-  answer fetch "https://rakazo.test/rpc/computer/preview" with 200 {"json":{"image":null}}
-  answer fetch "https://rakazo.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.rakazo.test/novnc/session/view/test-screen/embed.html"}}
-  answer fetch "https://rakazo.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-fixture","expiresAt":"2026-01-01T10:00:00.000Z"}}
-  answer fetch "https://rakazo.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
-  answer fetch "https://rakazo.test/rpc/computer/release" with 200 {"json":{"ok":true}}
-  answer fetch "https://rakazo.test/rpc/computer/reset" with 200 {"json":{"botId":"b1","state":"stopped","screenAvailable":false}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"running","canUpdate":false,"screenAvailable":true}}
+  answer fetch "https://lares.test/rpc/computer/preview" with 200 {"json":{"image":null}}
+  answer fetch "https://lares.test/rpc/computer/screenUrl" with 200 {"json":{"url":"https://screen.lares.test/novnc/session/view/test-screen/embed.html"}}
+  answer fetch "https://lares.test/rpc/computer/takeover" with 200 {"json":{"leaseId":"lease-fixture","expiresAt":"2026-01-01T10:00:00.000Z"}}
+  answer fetch "https://lares.test/rpc/computer/heartbeat" with 200 {"json":{"ok":true}}
+  answer fetch "https://lares.test/rpc/computer/release" with 200 {"json":{"ok":true}}
+  answer fetch "https://lares.test/rpc/computer/reset" with 200 {"json":{"botId":"b1","state":"stopped","screenAvailable":false}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -321,7 +321,7 @@ test "A person's screen lease can be handed back by a confirmed reset"
   clock data
   clock settle
   expect text "computer-control" == "Hand back"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":false,"screenAvailable":false,"controlHolder":"user","controlBotId":"b1","controlLeaseId":"lease-fixture"}}
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":false,"screenAvailable":false,"controlHolder":"user","controlBotId":"b1","controlLeaseId":"lease-fixture"}}
   clock +10000
   clock data
   expect enabled "computer-repair"
@@ -333,9 +333,9 @@ test "A person's screen lease can be handed back by a confirmed reset"
   expect tree missing "computer-repair-error"
 
 test "Another bot's active lease blocks repair of the shared computer"
-  answer fetch "https://rakazo.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false,"repairBlocked":true}}
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  answer fetch "https://lares.test/rpc/computer/status" with 200 {"json":{"botId":"b1","computerId":"computer-1","state":"error","canUpdate":true,"screenAvailable":false,"repairBlocked":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data

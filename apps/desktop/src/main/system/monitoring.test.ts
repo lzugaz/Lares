@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const transport = vi.hoisted(() => ({
@@ -252,7 +252,7 @@ describe("desktop monitoring", () => {
     monitor.reportDesktopError(new Error("second"), "desktop.startup");
     await vi.waitFor(() => expect(sdk.captureException).toHaveBeenCalledTimes(2));
     expect(sdk.init).toHaveBeenCalledTimes(1);
-    expect(sdk.init.mock.calls[0]![0].release).toBe("rakazo-desktop@1.0.0");
+    expect(sdk.init.mock.calls[0]![0].release).toBe("lares-desktop@1.0.0");
   });
 
   it("shows the main-process error dialog only after an uncaught exception is sent", async () => {

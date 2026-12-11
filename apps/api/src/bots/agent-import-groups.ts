@@ -1,7 +1,7 @@
+import type { Actor, AgentImportGroupsInput, Group } from "@lares/contracts";
+import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@lares/contracts";
+import { ClientError, isRecord } from "@lares/core";
 import { ORPCError } from "@orpc/server";
-import type { Actor, AgentImportGroupsInput, Group } from "@rakazo/contracts";
-import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@rakazo/contracts";
-import { ClientError, isRecord } from "@rakazo/core";
 import type { AgentImportServices } from "./agent-import.js";
 
 /**

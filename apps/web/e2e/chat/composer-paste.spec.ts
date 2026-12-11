@@ -11,7 +11,7 @@ test("large pasted text can stay inline or use the normal file upload", async ({
   page,
   context,
 }, testInfo) => {
-  await signup(page, `paste-${Date.now()}@rakazo.test`, "password12", "Paste Tester");
+  await signup(page, `paste-${Date.now()}@lares.test`, "password12", "Paste Tester");
   await completeOnboarding(page);
   const composer = page.getByRole("combobox", { name: /Message/ });
   const choice = page.getByRole("group", { name: "Large paste" });
@@ -51,9 +51,9 @@ test("large pasted text can stay inline or use the normal file upload", async ({
   const uploaded = page.waitForResponse((response) => isAttachmentUpload(response.request()));
   await composer.press("Enter");
   const upload = await uploaded;
-  expect(
-    decodeURIComponent((await upload.request().allHeaders())["x-rakazo-file-name"] ?? ""),
-  ).toBe("pasted-text.txt");
+  expect(decodeURIComponent((await upload.request().allHeaders())["x-lares-file-name"] ?? "")).toBe(
+    "pasted-text.txt",
+  );
   expect(await uploadedAttachmentText(page, upload)).toBe(log);
   await expect(page.getByRole("button", { name: "Remove pasted-text.txt" })).toHaveCount(0);
 

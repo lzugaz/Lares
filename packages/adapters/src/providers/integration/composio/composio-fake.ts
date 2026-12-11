@@ -10,7 +10,7 @@ import type {
 import { collectPages } from "../../../integrations/connector-catalog.js";
 import type { EmulatedGithubRelease } from "../../../routines/release-watch.js";
 import {
-  DEFAULT_RAKAZO_EMULATED_RELEASES,
+  DEFAULT_LARES_EMULATED_RELEASES,
   RELEASE_WATCH_GITHUB_TOOL_NAMES,
 } from "../../../routines/release-watch.js";
 import type { ToolkitDirectoryEntry } from "./composio-catalog-cache.js";
@@ -160,7 +160,7 @@ const GITHUB_TOOLS: SessionTools = [
       type: "object",
       properties: {
         owner: { type: "string", description: "Repository owner, e.g. elie222" },
-        repo: { type: "string", description: "Repository name, e.g. rakazo" },
+        repo: { type: "string", description: "Repository name, e.g. lares" },
       },
       required: ["owner", "repo"],
     },
@@ -215,7 +215,7 @@ export class FakeComposioClient implements ComposioClient {
   failAccountList = false;
   private readonly sessionsById = new Map<string, ComposioSession>();
   private readonly mailboxesByUser = new Map<string, Mailbox>();
-  private githubReleases: EmulatedGithubRelease[] = [...DEFAULT_RAKAZO_EMULATED_RELEASES];
+  private githubReleases: EmulatedGithubRelease[] = [...DEFAULT_LARES_EMULATED_RELEASES];
   private nextId = 0;
 
   private readonly directory: readonly ToolkitDirectoryEntry[];
@@ -497,7 +497,7 @@ export class FakeComposioClient implements ComposioClient {
 
   private runGithub(tool: string, args: Record<string, unknown>): Record<string, unknown> {
     const owner = String(args.owner ?? args.owner_name ?? "elie222");
-    const repo = String(args.repo ?? args.repository ?? "rakazo");
+    const repo = String(args.repo ?? args.repository ?? "lares");
     const matched = this.githubReleases.filter(
       (release) =>
         release.owner.toLowerCase() === owner.toLowerCase() &&
@@ -701,7 +701,7 @@ function seedMailbox(): Mailbox {
         messageId: "18c5f5d1a2b3c4d5",
         threadId: "18c5f5d1a2b3c4d5",
         subject: "Welcome to Lares",
-        sender: "hello@rakazo.test",
+        sender: "hello@lares.test",
         to: "me@example.test",
         snippet: "Your inbox is ready for agent workflows.",
         messageText: "Your inbox is ready for agent workflows.\n\n— Lares",

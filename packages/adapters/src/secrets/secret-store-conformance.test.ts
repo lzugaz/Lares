@@ -1,6 +1,6 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { AdapterContext, SecretStore } from "@lares/adapter-kit";
+import { deferred } from "@lares/core/test-async";
+import { createLogger, createTestSink, getLogger, installLogger } from "@lares/logging";
 import { describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../notifications/realtime.js";
 import {
@@ -434,7 +434,7 @@ describe("Infisical lifecycle and REST", () => {
     let first = true;
     const fetcher: typeof fetch = async (input, init) => {
       const response = await fake.fetcher(input, init);
-      if (init?.method === "GET" && !String(input).includes("rakazo_start_check") && first) {
+      if (init?.method === "GET" && !String(input).includes("lares_start_check") && first) {
         first = false;
         reading.resolve();
         await gate.promise;
@@ -559,7 +559,7 @@ describe("Infisical lifecycle and REST", () => {
     let gets = 0;
     const fetcher: typeof fetch = async (input, init) => {
       const response = await fake.fetcher(input, init);
-      if (init?.method === "GET" && !String(input).includes("rakazo_start_check") && ++gets === 1) {
+      if (init?.method === "GET" && !String(input).includes("lares_start_check") && ++gets === 1) {
         reading.resolve();
         await gate.promise;
       }

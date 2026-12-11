@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
-import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PluginMcpServerEntry, PluginRepoFetcher } from "@rakazo/adapters";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { PluginMcpServerEntry, PluginRepoFetcher } from "@lares/adapters";
 import {
   buildMcpCredentialBlob,
   isPluginLoadFault,
@@ -9,11 +8,11 @@ import {
   persistPreparedSecret,
   pluginPreviewDto,
   previewPluginInstall,
-} from "@rakazo/adapters";
-import type { Actor, CapabilityInstall, PluginPart } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import { ClientError, installedPluginParts } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@lares/adapters";
+import type { Actor, CapabilityInstall, PluginPart } from "@lares/contracts";
+import { spaceToolKey } from "@lares/contracts";
+import { ClientError, installedPluginParts } from "@lares/core";
+import type { Prisma, PrismaClient } from "@lares/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -31,8 +30,9 @@ import {
   requireManagedOrganizationId,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import { assertNotInOrganization } from "./mcp-servers.js";
 
 export type PluginInstallOAuthInspection = {

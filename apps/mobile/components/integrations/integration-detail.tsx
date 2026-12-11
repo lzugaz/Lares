@@ -1,9 +1,9 @@
+import type { Connection, ConnectionCatalogItem, RpcOutput } from "@lares/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@lares/contracts";
+import type { CatalogConnectionTarget, ConnectionOwnerChoice } from "@lares/core";
+import { catalogItemKey } from "@lares/core";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Connection, ConnectionCatalogItem, RpcOutput } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import type { CatalogConnectionTarget, ConnectionOwnerChoice } from "@rakazo/core";
-import { catalogItemKey } from "@rakazo/core";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";

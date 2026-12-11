@@ -1,4 +1,4 @@
-import { AgentImportArchiveError } from "@rakazo/core";
+import { AgentImportArchiveError } from "@lares/core";
 import * as DocumentPicker from "expo-document-picker";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isSettingsLink } from "../settings/settings-sheet";

@@ -5,8 +5,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import { COMPUTER_PROVIDER_UNAVAILABLE_ERROR } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import { COMPUTER_PROVIDER_UNAVAILABLE_ERROR } from "@lares/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isSandboxGoneError } from "../../../computers/sandbox/sandbox-errors.js";
 import {

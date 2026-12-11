@@ -1,6 +1,6 @@
-import type { PhoneCallService } from "@rakazo/adapters";
-import { PHONE_CALL_ROUTES, PHONE_LINE_INBOUND_MESSAGE } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
+import type { PhoneCallService } from "@lares/adapters";
+import { PHONE_CALL_ROUTES, PHONE_LINE_INBOUND_MESSAGE } from "@lares/adapters";
+import { ClientError } from "@lares/core";
 import type { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
 import type { RouterContext } from "../routes/context.js";

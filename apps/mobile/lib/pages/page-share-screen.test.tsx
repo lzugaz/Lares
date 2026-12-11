@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@lares/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -82,12 +82,12 @@ vi.mock("../api/session", () => ({
 }));
 vi.mock("./page-runtime", () => ({ loadPageRuntime: async () => "" }));
 vi.mock("../api/api", () => ({
-  currentApiBase: () => "https://rakazo.example",
+  currentApiBase: () => "https://lares.example",
   selectedSpaceId: () => "space-1",
   captureApiRequestContext: async () => ({
-    apiBase: "https://rakazo.example",
+    apiBase: "https://lares.example",
     sessionGeneration: 0,
-    headers: { "x-rakazo-space-id": "space-1" },
+    headers: { "x-lares-space-id": "space-1" },
   }),
   rpc: vi.fn(async (proc: string, input: { visibility?: "private" | "link"; link?: true }) => {
     if (proc === "pages/get") {
@@ -102,7 +102,7 @@ vi.mock("../api/api", () => ({
       host.server = {
         visibility: input.visibility!,
         shareUrl:
-          input.visibility === "link" ? `https://rakazo.example/p/${host.sent.length}` : null,
+          input.visibility === "link" ? `https://lares.example/p/${host.sent.length}` : null,
       };
       if (host.loseAnswer) throw new TypeError("Network request failed");
       return { ...host.server };
@@ -175,7 +175,7 @@ it("shows what the server has after a lost answer, unknown if it can't say, and 
 });
 
 it("says a page that could not be read in the user's words, and Try again reads it again", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://lares.example/p/1" };
   host.readFails = true;
   const { root, row, press, checked, text } = await sheet();
   expect(text()).toBe("Could not reach the serverTry again");
@@ -187,7 +187,7 @@ it("says a page that could not be read in the user's words, and Try again reads 
 });
 
 it("shows a retry when a refresh fails after sharing controls loaded", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://lares.example/p/1" };
   const { root, row, press, checked, text } = await sheet();
   try {
     expect(row("Copy link")).not.toBeNull();
@@ -243,7 +243,7 @@ it("clears a reviewer load error when the owner leaves Specific people", async (
 });
 
 it("drops the copied mark once the link is turned off, since turning it on issues a new one", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://lares.example/p/1" };
   const { root, row, press } = await sheet();
   const mark = () => row("Copy link")?.querySelector("i")?.getAttribute("data-symbol");
   expect(mark()).toBe("doc.on.doc");

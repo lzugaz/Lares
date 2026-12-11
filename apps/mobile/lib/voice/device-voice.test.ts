@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@lares/core/test-async";
 import * as SecureStore from "expo-secure-store";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -50,7 +50,7 @@ describe("device voice preference", () => {
   });
 
   it("preserves a legacy on-device choice when a hosted voice is ready", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("lares.device-voice", "1");
     status.ready = true;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(true);
@@ -58,7 +58,7 @@ describe("device voice preference", () => {
   });
 
   it("resets a legacy auto-default when no hosted voice is ready", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("lares.device-voice", "1");
     status.ready = false;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(false);
@@ -66,7 +66,7 @@ describe("device voice preference", () => {
   });
 
   it("fails closed without persisting when migrating a legacy choice offline", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("lares.device-voice", "1");
     status.fail = true;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(true);

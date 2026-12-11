@@ -1,11 +1,11 @@
-import type { RoutineHistory, RoutineRun } from "@rakazo/contracts";
+import type { RoutineHistory, RoutineRun } from "@lares/contracts";
 import {
   formatRoutineRunAt,
   mergeRoutineRunPages,
   routineHistoryPage,
   routineRunLateness,
-} from "@rakazo/core/routine-presets";
-import { normalizeRunError } from "@rakazo/core/thread-cards";
+} from "@lares/core/routine-presets";
+import { normalizeRunError } from "@lares/core/thread-cards";
 import type { Sources } from "../../app.contract.d.ts";
 import { rpc } from "../api/client.ts";
 

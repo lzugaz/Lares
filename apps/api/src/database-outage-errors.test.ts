@@ -1,15 +1,15 @@
-import { ORPCError } from "@orpc/server";
-import { SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { DatabaseOutage, databaseOutage } from "@rakazo/db";
-import type { TestSink } from "@rakazo/logging";
+import { SandboxUnavailableError } from "@lares/adapter-kit";
+import { DatabaseOutage, databaseOutage } from "@lares/db";
+import type { TestSink } from "@lares/logging";
 import {
   createLogger,
   createTestSink,
   getLogger,
   installLogger,
   runWithLogContext,
-} from "@rakazo/logging";
-import { requestLogging } from "@rakazo/logging/hono";
+} from "@lares/logging";
+import { requestLogging } from "@lares/logging/hono";
+import { ORPCError } from "@orpc/server";
 import { Hono } from "hono";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { authLibraryLogger, withAuthLibraryFailures } from "./auth/auth-library-failures.js";
@@ -22,7 +22,7 @@ beforeEach(() => {
   const failed = vi.spyOn(databaseOutage, "failed").mockImplementation(outage.failed.bind(outage));
   const previousLogger = getLogger();
   sink = createTestSink();
-  installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+  installLogger(createLogger({ service: "lares-api", sinks: [sink] }));
   return () => {
     failed.mockRestore();
     installLogger(previousLogger);

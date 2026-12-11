@@ -1,4 +1,4 @@
-import type { SignupAttribution as Attribution } from "@rakazo/contracts";
+import type { SignupAttribution as Attribution } from "@lares/contracts";
 import {
   ANALYTICS_VISITOR_COOKIE,
   AnalyticsVisitorId,
@@ -6,7 +6,7 @@ import {
   PartnerClickId,
   SIGNUP_ATTRIBUTION_COOKIE,
   SignupAttribution,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import { getDomain } from "tldts";
 import { signupAttributionFromCookie } from "./signup-attribution.js";
 
@@ -88,7 +88,7 @@ export function rememberPartnerClick(
 }
 
 /** Keeps a click the program reported for this visit, as `rememberPartnerClick` does. */
-export function rememberPartnerClickId(
+function rememberPartnerClickId(
   browser: { location: { href: string }; document: { cookie: string } },
   clickId: string | null,
 ): void {

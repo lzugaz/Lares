@@ -1,4 +1,4 @@
-import type { FastDecisionProvider } from "@rakazo/adapter-kit";
+import type { FastDecisionProvider } from "@lares/adapter-kit";
 import { createLayaDecisionProvider } from "../providers/decision/laya/laya-config.js";
 
 let cached: { key: string; provider: Promise<FastDecisionProvider | undefined> } | undefined;
@@ -8,7 +8,7 @@ let cached: { key: string; provider: Promise<FastDecisionProvider | undefined> }
  * configured address.
  */
 export function fastDecisions(env: NodeJS.ProcessEnv = process.env) {
-  const key = `${env.RAKAZO_DECISION_URL ?? ""}\n${env.RAKAZO_DECISION_API_KEY ?? ""}`;
+  const key = `${env.LARES_DECISION_URL ?? ""}\n${env.LARES_DECISION_API_KEY ?? ""}`;
   if (cached?.key !== key) cached = { key, provider: createLayaDecisionProvider(env) };
   return cached.provider;
 }

@@ -1,4 +1,4 @@
-import type { ToolSearchRequest, ToolSearchResult } from "@rakazo/adapter-kit";
+import type { ToolSearchRequest, ToolSearchResult } from "@lares/adapter-kit";
 import { connectableApps, withAllowedConnections } from "../../integrations/connection-context.js";
 import { PAID_SERVICE_SEARCH_LIMIT } from "../../payments/paid-service-tools.js";
 import { appCatalogSource } from "../../tools/tool-search/app-catalog-source.js";

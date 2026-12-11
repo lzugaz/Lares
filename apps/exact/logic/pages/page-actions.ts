@@ -1,5 +1,5 @@
 import { writeText } from "@exact/clipboard";
-import { AI_CONSENT_REQUIRED, PageAskEventSchema } from "@rakazo/contracts";
+import { AI_CONSENT_REQUIRED, PageAskEventSchema } from "@lares/contracts";
 import {
   pageAskAnswer,
   pageAskRequest,
@@ -7,7 +7,7 @@ import {
   pageCopyResult,
   pageLinkRequest,
   pageReplyText,
-} from "@rakazo/core/page-viewer";
+} from "@lares/core/page-viewer";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { reply, rpc, rpcStream } from "../api/client.ts";
 import { threadTarget } from "../thread/thread-store.ts";
@@ -50,7 +50,7 @@ export function readPageAction(message: unknown, frame: string): Result<"heardPa
     message &&
     typeof message === "object" &&
     "type" in message &&
-    message.type === "rakazo-page:reply"
+    message.type === "lares-page:reply"
   ) {
     const text = pageReplyText("text" in message ? message.text : null);
     if (text) return { ...NO_ACTION, kind: "reply", text, frame };

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
+
+import type { ComputerSizeSetting } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import { i18n } from "@lingui/core";
-import type { ComputerSizeSetting } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, useEffect } from "react";
@@ -31,7 +32,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-fixture") => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-lares-space-id": spaceId } : {},
   }),
   rpc: (method: string, body: unknown) => {
     if (method === "cloudComputers/size/get") return mocks.cloud(body);

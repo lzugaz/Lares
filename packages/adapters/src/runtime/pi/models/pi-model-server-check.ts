@@ -1,7 +1,7 @@
-import type { AgentRunModel } from "@rakazo/adapter-kit";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
-import { deadlineSignal, isUnreachableModelServerError, normalizeRunError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { AgentRunModel } from "@lares/adapter-kit";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
+import { deadlineSignal, isUnreachableModelServerError, normalizeRunError } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import { localBaseUrl, localModelFetch } from "./pi-local-provider.js";
 import { LOCAL_PROVIDER_ID } from "./pi-local-provider-id.js";
 import { createOpenAiCompatibleFetch } from "./pi-openai-compatible-provider.js";

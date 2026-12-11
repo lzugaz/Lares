@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Storage } from "../../app.contract.d.ts";
 
 export const DICTATION_CACHE = "app:/cache/dictation";

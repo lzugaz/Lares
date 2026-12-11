@@ -25,26 +25,26 @@ export const FR_MESSAGES: Record<string, string> = {
     "Saisissez ce code dans Lares pour confirmer que c’est bien vous :",
   Unsubscribe: "Se désabonner",
   "Open Lares": "Ouvrez Lares",
-  "We received your Rakazo plugin": "Nous avons reçu votre plugin Rakazo",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Merci d’avoir proposé un plugin sur la marketplace Rakazo.",
+  "We received your Lares plugin": "Nous avons reçu votre plugin Lares",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Merci d’avoir proposé un plugin sur la marketplace Lares.",
   "We review every submission and will email you when it's done.":
     "Nous examinons chaque proposition et vous écrirons une fois l’examen terminé.",
   "If you did not submit a plugin, ignore this email.":
     "Si vous n’avez proposé aucun plugin, ignorez cet e-mail.",
-  "{name} is in the Rakazo marketplace": "{name} est sur la marketplace Rakazo",
-  "Your Rakazo plugin submission: {name}": "Votre proposition de plugin Rakazo : {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} figure désormais sur la marketplace de plugins Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Nous n’avons pas pu publier {name} sur la marketplace de plugins Rakazo.",
-  "Confirm your Rakazo page claim": "Confirmez votre revendication de page sur Rakazo",
+  "{name} is in the Lares marketplace": "{name} est sur la marketplace Lares",
+  "Your Lares plugin submission: {name}": "Votre proposition de plugin Lares : {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} figure désormais sur la marketplace de plugins Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Nous n’avons pas pu publier {name} sur la marketplace de plugins Lares.",
+  "Confirm your Lares page claim": "Confirmez votre revendication de page sur Lares",
   "Confirm claim": "Confirmer la revendication",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Nous examinons chaque revendication une fois confirmée et vous écrirons quand ce sera fait.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Ce lien expire dans un jour. Si vous n’avez revendiqué aucune page, ignorez cet e-mail.",
-  "Your Rakazo page claim: {name}": "Votre revendication de page sur Rakazo : {name}",
+  "Your Lares page claim: {name}": "Votre revendication de page sur Lares : {name}",
   "Your changes to the {name} page are approved.":
     "Vos modifications de la page {name} sont approuvées.",
   "We couldn't approve your changes to the {name} page.":

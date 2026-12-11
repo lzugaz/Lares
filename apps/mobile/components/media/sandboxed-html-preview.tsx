@@ -1,4 +1,4 @@
-import { withSandboxedArtifactCsp } from "@rakazo/core";
+import { withSandboxedArtifactCsp } from "@lares/core";
 import { useRef } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";

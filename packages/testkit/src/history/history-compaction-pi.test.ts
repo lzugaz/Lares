@@ -1,6 +1,6 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { PiAgentRuntime } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+import type { JobPublisher } from "@lares/adapter-kit";
+import { PiAgentRuntime } from "@lares/adapters";
+import type { PrismaClient } from "@lares/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { compactHistory } from "../../../adapters/src/runtime/context/history-compaction.js";
 import { startModelEmulator } from "../model-emulator.js";

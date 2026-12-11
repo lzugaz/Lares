@@ -19,16 +19,16 @@ export const AGENT_IMPORT_MAX_PATH_LENGTH = 300;
 export const GROK_BOT_EXPORT_PATH = "grok-bot-export.json";
 /** A Bot with many full-text skills writes more than one Markdown file may hold. */
 export const GROK_BOT_EXPORT_MAX_LENGTH = 1_000_000;
-/** The one path a Rakazo bot import sends: the chosen export, without what stays behind. */
-export const RAKAZO_BOT_EXPORT_PATH = "rakazo-bot-export.json";
-export const RAKAZO_EXPORT_MAX_BYTES = 16 * 1024 * 1024;
-const EXPORT_PATHS: ReadonlySet<string> = new Set([GROK_BOT_EXPORT_PATH, RAKAZO_BOT_EXPORT_PATH]);
+/** The one path a Lares bot import sends: the chosen export, without what stays behind. */
+export const LARES_BOT_EXPORT_PATH = "lares-bot-export.json";
+export const LARES_EXPORT_MAX_BYTES = 16 * 1024 * 1024;
+const EXPORT_PATHS: ReadonlySet<string> = new Set([GROK_BOT_EXPORT_PATH, LARES_BOT_EXPORT_PATH]);
 
 /**
  * A bot's Export as an import sends it. Its workspace files and chat history never leave the
  * device; `leftOut` names which of them the export had.
  */
-export const RakazoBotImportSchema = ExportManifestSchema.pick({ version: true }).extend({
+export const LaresBotImportSchema = ExportManifestSchema.pick({ version: true }).extend({
   // As many as a create may tick.
   memory: ExportManifestSchema.shape.memory.max(AGENT_IMPORT_MAX_FILES),
   routines: ExportManifestSchema.shape.routines.max(AGENT_IMPORT_MAX_FILES),
@@ -38,7 +38,7 @@ export const RakazoBotImportSchema = ExportManifestSchema.pick({ version: true }
   }),
   leftOut: z.array(z.enum(["files", "history"])).max(2),
 });
-export type RakazoBotImport = z.infer<typeof RakazoBotImportSchema>;
+export type LaresBotImport = z.infer<typeof LaresBotImportSchema>;
 
 /** The only non-Markdown files an import may send, optionally under the chosen folder's name. */
 const AGENT_IMPORT_CONFIG_PATH =
@@ -96,12 +96,12 @@ export const AgentImportSourceSchema = z.enum([
   "document",
   "template",
   "grok_bot",
-  "rakazo",
+  "lares",
 ]);
 export type AgentImportSource = z.infer<typeof AgentImportSourceSchema>;
 
 /**
- * Why an item may not work in Rakazo. Items with a warning start unticked;
+ * Why an item may not work in Lares. Items with a warning start unticked;
  * `unsupported_command` cannot run at all and cannot be selected.
  */
 export const AgentImportWarningSchema = z.enum([
@@ -219,7 +219,7 @@ export const AgentImportSkipReasonSchema = z.enum([
   "reconnect",
   /** Text that looks like it holds a key, with no box to tick it by. */
   "contains_key",
-  /** Kept by the bot it was exported from: a Rakazo bot's workspace files and chat history. */
+  /** Kept by the bot it was exported from: a Lares bot's workspace files and chat history. */
   "not_copied",
 ]);
 export type AgentImportSkipReason = z.infer<typeof AgentImportSkipReasonSchema>;

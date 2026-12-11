@@ -1,8 +1,8 @@
+import type { SearchHit } from "@lares/contracts";
+import { searchHitListKey } from "@lares/core";
+import { searchKindLabel } from "@lares/i18n/search";
+import { Button, ContextMenuTrigger } from "@lares/ui-web";
 import { Trans } from "@lingui/react/macro";
-import type { SearchHit } from "@rakazo/contracts";
-import { searchHitListKey } from "@rakazo/core";
-import { searchKindLabel } from "@rakazo/i18n/search";
-import { Button, ContextMenuTrigger } from "@rakazo/ui-web";
 import { Fragment } from "react";
 import type { ChatMenuState, ChatMenuTarget } from "../shell/chat/chat-context-menu";
 import { ChatMenu } from "../shell/chat/chat-context-menu";

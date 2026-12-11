@@ -1,6 +1,6 @@
-import type { PageDetail, PageSummary, PageVisibility } from "@rakazo/contracts";
-import { PAGE_LIST_MAX_LIMIT } from "@rakazo/contracts";
-import { uniquePages } from "@rakazo/core/page-links";
+import type { PageDetail, PageSummary, PageVisibility } from "@lares/contracts";
+import { PAGE_LIST_MAX_LIMIT } from "@lares/contracts";
+import { uniquePages } from "@lares/core/page-links";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { ApiError, reply, rpc } from "../api/client.ts";
 

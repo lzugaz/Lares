@@ -35,7 +35,7 @@ component WelcomeScreen
       padding-top="max(var(--exact-safe-area-inset-top), env(titlebar-area-height, 52px))" box-sizing="border-box"
       testId="welcome"
       column flex=1 min-height=0 width="36rem" max-width="100%" align-self="center"
-        text "Welcome to Rakazo" role="heading" aria-level=1 font="-exact-title1" text-align="center"
+        text "Welcome to Lares" role="heading" aria-level=1 font="-exact-title1" text-align="center"
           margin="16px 16px 0" testId="welcome-title"
         if welcome.survey
           SignupSurvey(answered=answered, signOut=signOut)
@@ -85,8 +85,8 @@ component SignupSurvey
   view
     SettingsPage(inset=16, testId="signup-survey")
       // Each question is labelled above its own control, and a dropdown says to choose until it has an answer.
-      SettingsSection(title="How will you use Rakazo?")
-        select value=use change=pickUse aria-label="How will you use Rakazo?" min-height="row.default"
+      SettingsSection(title="How will you use Lares?")
+        select value=use change=pickUse aria-label="How will you use Lares?" min-height="row.default"
           padding="0 16px" border="none" outline="none" background-color="transparent" color="foreground"
           testId="survey-use"
           option "Choose" value=""
@@ -104,9 +104,9 @@ component SignupSurvey
         input value=source input=editSource aria-label="How did you hear about us?" maxlength=500
           min-height="row.default" padding="0 16px" border="none" outline="none" background-color="transparent"
           color="foreground" testId="survey-source"
-      SettingsSection(title="What do you most want Rakazo to help with?")
+      SettingsSection(title="What do you most want Lares to help with?")
         textarea value=reason input=editReason rows=4 maxlength=2000 placeholder="Optional"
-          aria-label="What do you most want Rakazo to help with?" padding="12px 16px" border="none" outline="none"
+          aria-label="What do you most want Lares to help with?" padding="12px 16px" border="none" outline="none"
           background-color="transparent" color="foreground" testId="survey-reason"
       if error != ""
         SettingsError(message=error, testId="survey-error")

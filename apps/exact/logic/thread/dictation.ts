@@ -1,6 +1,6 @@
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
-import { readVoiceError } from "@rakazo/core/voice-response";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { AI_CONSENT_REQUIRED } from "@lares/contracts";
+import { readVoiceError } from "@lares/core/voice-response";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc, serverRequest } from "../api/client.ts";
 import { INLINE_UPLOAD_MAX_BYTES, toBase64 } from "./attachments.ts";

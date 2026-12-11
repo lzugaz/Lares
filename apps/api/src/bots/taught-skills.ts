@@ -1,12 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { ORPCError } from "@orpc/server";
-import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@lares/adapter-kit";
 import {
   createAdapterContext,
   skillTeachingExpireJob,
   skillTeachingExpireJobKey,
-} from "@rakazo/adapter-kit";
-import type { TaughtSkillRow, TeachComputerInput } from "@rakazo/adapters";
+} from "@lares/adapter-kit";
+import type { TaughtSkillRow, TeachComputerInput } from "@lares/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -27,9 +26,9 @@ import {
   sandboxKindCapabilities,
   screenLeaseIdForRun,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock, TaughtSkill } from "@rakazo/contracts";
-import type { SkillPlaybook, TeachRecordingEvent } from "@rakazo/core";
+} from "@lares/adapters";
+import type { Actor, MessageBlock, TaughtSkill } from "@lares/contracts";
+import type { SkillPlaybook, TeachRecordingEvent } from "@lares/core";
 import {
   ACTIVE_RUN_STATUSES,
   buildPlaybookFromRecording,
@@ -38,8 +37,8 @@ import {
   formatSkillRunPrompt,
   runStatusSources,
   teachRecordingTtlMs,
-} from "@rakazo/core";
-import type { createRepos, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import type { createRepos, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   assertCanChangeBot,
   changeMessageBlocks,
@@ -52,8 +51,9 @@ import {
   storedMessageBlocks,
   taughtSkillChatId,
   taughtSkillVisibleWhere,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { getLogger } from "@lares/logging";
+import { ORPCError } from "@orpc/server";
 import { getComputerBot, takeComputerControl } from "../computers/computer-control.js";
 
 export interface TaughtSkillsDeps {

@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui/react/macro";
 import {
   ModelHeaderRowsSchema,
   modelHeadersInput,
@@ -6,9 +5,10 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   openAiCompatibleConnectReady,
   providerDisplayName,
-} from "@rakazo/contracts";
-import { connectionFormFields, pickCatalogModelId, popularModelProvidersFirst } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@lares/contracts";
+import { connectionFormFields, pickCatalogModelId, popularModelProvidersFirst } from "@lares/core";
+import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useBilling } from "../../components/billing/SubscriptionGate";
 import { useCopyText } from "../../lib/copy-text";
@@ -20,7 +20,7 @@ import { LOCAL_PROVIDER_ID, useLocalModelStatus } from "../model-settings/local-
 import { useModelConnectionForm } from "../model-settings/use-model-connection-form";
 
 /** Lares credits sit among the providers as the one choice that needs no account of its own. */
-const CREDITS_OPTION = "__rakazo_credits__";
+const CREDITS_OPTION = "__lares_credits__";
 /** Select value for a hosted compatible service; the rest of the value is its base URL. */
 const ENDPOINT_PRESET_OPTION = "endpoint-preset:";
 /** A provider whose catalog entry offers both sign-in and a key appears once per way to connect. */

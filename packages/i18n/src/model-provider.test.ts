@@ -1,10 +1,10 @@
-import { i18n } from "@lingui/core";
 import {
   connectedBackupOptions,
   modelConnectionNames,
   providerDisplayName,
-} from "@rakazo/contracts";
-import { botModelState, connectedModelChoices } from "@rakazo/core";
+} from "@lares/contracts";
+import { botModelState, connectedModelChoices } from "@lares/core";
+import { i18n } from "@lingui/core";
 import { afterEach, expect, it } from "vitest";
 import { messages as germanMessages } from "../locales/de/messages.po";
 import { localizeModelEntry } from "./model-provider";

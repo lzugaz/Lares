@@ -1,7 +1,7 @@
 import type { OAuthCredential } from "@earendil-works/pi-ai";
-import type { PlanLimitWindow } from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { PlanLimitWindow } from "@lares/contracts";
+import { readBoundedJsonResponse } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import { oauthCredentialAccountId } from "../runtime/pi/models/model-auth-resolution.js";
 
 const MAX_BYTES = 64 * 1024;
@@ -146,7 +146,7 @@ export const chatGptPlanLimitsProvider: PlanLimitsProvider = {
       await getJson(fetchImpl, "https://chatgpt.com/backend-api/wham/usage", {
         authorization: `Bearer ${credential.access}`,
         "chatgpt-account-id": accountId,
-        originator: "rakazo",
+        originator: "lares",
       }),
       now,
     );

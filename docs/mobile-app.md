@@ -4,8 +4,8 @@ Chat with your bots, answer their questions, watch their computers and take call
 
 ## Install
 
-- iPhone, iPhone Duo and iPad: [App Store](https://apps.apple.com/app/rakazo/id6801531099).
-- Android: [Google Play](https://play.google.com/store/apps/details?id=com.rakazo.app).
+- iPhone, iPhone Duo and iPad: [App Store](https://apps.apple.com/app/lares/id6801531099).
+- Android: [Google Play](https://play.google.com/store/apps/details?id=com.lares.app).
 
 You can also choose **Get the mobile app** from the account menu in the web or desktop app.
 
@@ -65,7 +65,7 @@ working status while a bot runs.
 
 ## Shortcuts and Siri
 
-On iPhone, Rakazo adds actions to Shortcuts, Siri and the Action button:
+On iPhone, Lares adds actions to Shortcuts, Siri and the Action button:
 
 - **Message Bot** and **Ask Bot**: send a message. Ask Bot also returns the reply.
 - **Record Message**: talk, then pause or press again to send it to the bot whose chat you opened last.
@@ -77,8 +77,8 @@ assigned to the Action button on Apple Watch Ultra.
 
 ## Share to a bot
 
-On iOS, open another app's share sheet and choose **Rakazo** to share text, a link, images or files.
+On iOS, open another app's share sheet and choose **Lares** to share text, a link, images or files.
 Pick a bot to open the chat with the shared content in the draft, then review it before sending.
 
-On Android, share text, images, audio, video, PDFs or files from another app to Rakazo.
+On Android, share text, images, audio, video, PDFs or files from another app to Lares.
 Pick a bot to open the chat with the shared content in the draft, then review it before sending.

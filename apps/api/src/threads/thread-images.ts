@@ -1,13 +1,13 @@
-import type { Actor } from "@rakazo/contracts";
-import { isModelImageBlock, MessageBlock } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { Actor } from "@lares/contracts";
+import { isModelImageBlock, MessageBlock } from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
   loadMessageAuthor,
   readMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@lares/db";
 import type { RouterDeps } from "../router.js";
 import type { ThreadTarget } from "./thread-target.js";
 

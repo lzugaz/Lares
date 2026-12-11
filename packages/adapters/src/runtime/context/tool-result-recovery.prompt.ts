@@ -7,7 +7,7 @@ const RECOVERY_NOTICE_LEAD = '[Lares shortened this result. Read it with read_to
 const RECOVERY_NOTICE_END = '".]';
 // compat-shim(after v0.23.0): notices stored in conversations saved before the rename.
 const LEGACY_RECOVERY_NOTICE_LEAD =
-  '[Rakazo shortened this result. Read it with read_tool_result, id "';
+  '[Lares shortened this result. Read it with read_tool_result, id "';
 const RECOVERY_EXPIRED =
   "[Lares shortened this result. The omitted text was kept for the earlier attempt and is now unavailable.]";
 

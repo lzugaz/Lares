@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@rakazo/core";
-import { webLightTokens as lightTokens, webDarkTokens } from "@rakazo/ui-tokens";
+import type { TransactionalEmail } from "@lares/adapter-kit";
+import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@lares/core";
+import { webLightTokens as lightTokens, webDarkTokens } from "@lares/ui-tokens";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import {
@@ -168,7 +168,7 @@ export async function message(
                   letterSpacing: "-0.5px",
                 }}
               >
-                rakazo
+                lares
               </Text>
             )}
             {content}

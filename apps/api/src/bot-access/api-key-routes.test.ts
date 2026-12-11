@@ -1,7 +1,7 @@
+import type { Actor } from "@lares/contracts";
+import { IDENTITY_CONFIRMATION_REQUIRED } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
-import { IDENTITY_CONFIRMATION_REQUIRED } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router-test-support.js";
@@ -10,7 +10,7 @@ import { MAX_API_KEYS_PER_ACCOUNT } from "./api-key-routes.js";
 const actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@lares.test",
   isDeploymentOwner: false,
 } satisfies Actor;
 

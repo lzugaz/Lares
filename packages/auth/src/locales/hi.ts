@@ -24,26 +24,26 @@ export const HI_MESSAGES: Record<string, string> = {
     "यह पुष्टि करने के लिए कि यह आप ही हैं, Lares में यह कोड डालें:",
   Unsubscribe: "सदस्यता छोड़ें",
   "Open Lares": "Lares खोलें",
-  "We received your Rakazo plugin": "हमें आपका Rakazo प्लगइन मिल गया है",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Rakazo मार्केटप्लेस में प्लगइन भेजने के लिए धन्यवाद।",
+  "We received your Lares plugin": "हमें आपका Lares प्लगइन मिल गया है",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Lares मार्केटप्लेस में प्लगइन भेजने के लिए धन्यवाद।",
   "We review every submission and will email you when it's done.":
     "हम हर सबमिशन की समीक्षा करते हैं और पूरा होने पर आपको ईमेल करेंगे।",
   "If you did not submit a plugin, ignore this email.":
     "अगर आपने कोई प्लगइन नहीं भेजा है, तो इस ईमेल को अनदेखा करें।",
-  "{name} is in the Rakazo marketplace": "{name} Rakazo मार्केटप्लेस में है",
-  "Your Rakazo plugin submission: {name}": "आपका Rakazo प्लगइन सबमिशन: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} अब Rakazo प्लगइन मार्केटप्लेस में लिस्ट है।",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "हम {name} को Rakazo प्लगइन मार्केटप्लेस में लिस्ट नहीं कर सके।",
-  "Confirm your Rakazo page claim": "Rakazo पर अपने पेज दावे की पुष्टि करें",
+  "{name} is in the Lares marketplace": "{name} Lares मार्केटप्लेस में है",
+  "Your Lares plugin submission: {name}": "आपका Lares प्लगइन सबमिशन: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} अब Lares प्लगइन मार्केटप्लेस में लिस्ट है।",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "हम {name} को Lares प्लगइन मार्केटप्लेस में लिस्ट नहीं कर सके।",
+  "Confirm your Lares page claim": "Lares पर अपने पेज दावे की पुष्टि करें",
   "Confirm claim": "दावे की पुष्टि करें",
   "We review every claim once it's confirmed and will email you when it's done.":
     "पुष्टि होने के बाद हम हर दावे की समीक्षा करते हैं और पूरा होने पर आपको ईमेल करेंगे।",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "यह लिंक एक दिन में समाप्त हो जाएगा। अगर आपने किसी पेज का दावा नहीं किया है, तो इस ईमेल को अनदेखा करें।",
-  "Your Rakazo page claim: {name}": "Rakazo पर आपका पेज दावा: {name}",
+  "Your Lares page claim: {name}": "Lares पर आपका पेज दावा: {name}",
   "Your changes to the {name} page are approved.": "{name} पेज में आपके बदलाव स्वीकृत हो गए हैं।",
   "We couldn't approve your changes to the {name} page.":
     "हम {name} पेज में आपके बदलावों को स्वीकृत नहीं कर सके।",

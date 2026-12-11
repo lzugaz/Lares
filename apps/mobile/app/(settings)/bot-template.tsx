@@ -1,10 +1,10 @@
+import { ChatMarkdown } from "@lares/chat-ui/native";
+import type { Bot, BotTemplateListing } from "@lares/contracts";
+import { isBotTemplateChanged } from "@lares/contracts";
+import { botTemplateApps, formatCron } from "@lares/core";
+import { cronLabels } from "@lares/i18n/cron";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { Bot, BotTemplateListing } from "@rakazo/contracts";
-import { isBotTemplateChanged } from "@rakazo/contracts";
-import { botTemplateApps, formatCron } from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
 import { useQuery } from "@tanstack/react-query";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import type { ReactNode } from "react";

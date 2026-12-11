@@ -1,12 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   Collection,
   CollectionField,
   CollectionRecord,
   CollectionViewType,
-} from "@rakazo/contracts";
-import { defaultCollectionFields } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
+} from "@lares/contracts";
+import { defaultCollectionFields } from "@lares/contracts";
+import { followStream } from "@lares/core";
 import {
   Badge,
   Button,
@@ -36,7 +35,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,

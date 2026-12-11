@@ -1,5 +1,5 @@
-import type { Routine } from "@rakazo/contracts";
-import { defaultCronPreset, draftFromRoutine, emptyRoutineDraft, routineCopy } from "@rakazo/core";
+import type { Routine } from "@lares/contracts";
+import { defaultCronPreset, draftFromRoutine, emptyRoutineDraft, routineCopy } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import { routineDraftChanged, routineSaveRequest } from "./routine-draft";
 

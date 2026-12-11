@@ -1,4 +1,4 @@
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@lares/logging";
 import { describe, expect, it, vi } from "vitest";
 import { DesktopDeviceForwarder } from "./desktop-forwarding.js";
 

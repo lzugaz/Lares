@@ -1,4 +1,4 @@
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@lares/core";
 import {
   archiveCollection,
   archiveCollectionRecord,
@@ -10,7 +10,7 @@ import {
   listCollections,
   saveCollectionRecord,
   updateCollection,
-} from "@rakazo/db";
+} from "@lares/db";
 import type { RouterContext } from "./context.js";
 
 export function collectionsRoutes(ctx: RouterContext) {

@@ -1,9 +1,9 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { VoiceInfo } from "@rakazo/contracts";
-import { ComputerModeSchema } from "@rakazo/contracts";
-import { ClientError, redactSecrets } from "@rakazo/core";
-import type { ThreadEvents } from "@rakazo/db";
-import { commitBotUpdate, createRepos } from "@rakazo/db";
+import type { AdapterContext } from "@lares/adapter-kit";
+import type { VoiceInfo } from "@lares/contracts";
+import { ComputerModeSchema } from "@lares/contracts";
+import { ClientError, redactSecrets } from "@lares/core";
+import type { ThreadEvents } from "@lares/db";
+import { commitBotUpdate, createRepos } from "@lares/db";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import type { BotComputerSwitchDeps } from "../computers/bot-computer-switch.js";

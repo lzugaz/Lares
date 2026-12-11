@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
-import { i18n } from "@lingui/core";
+
 import type {
   MediaModelsView,
   ModelCatalogEntry,
   ModelCredential,
   ModelRoleView,
-} from "@rakazo/contracts";
-
-import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+} from "@lares/contracts";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
+import { i18n } from "@lingui/core";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
@@ -35,7 +35,7 @@ const { push, back, replace, params, rpcCalls, saved, pinnedTo, focus } = vi.hoi
   pinnedTo: (spaceId: string) => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": spaceId },
+    headers: { "x-lares-space-id": spaceId },
   }),
   push: vi.fn(),
   back: vi.fn(),
@@ -896,7 +896,7 @@ it("reads and saves a Space override's model settings in that Space", async () =
     for (const procedure of ["models/credentials", "models/list", "models/saveModelSettings"])
       expect(
         rpcCalls.find(([called]) => called === procedure)?.[2]?.requestContext?.headers,
-      ).toEqual({ "x-rakazo-space-id": "space-override" });
+      ).toEqual({ "x-lares-space-id": "space-override" });
   } finally {
     delete params.credentialId;
     delete params.modelId;

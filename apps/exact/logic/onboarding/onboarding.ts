@@ -1,10 +1,10 @@
-import type { SignupSurveyTeamSize } from "@rakazo/contracts/signup-survey";
+import type { SignupSurveyTeamSize } from "@lares/contracts/signup-survey";
 import {
   SIGNUP_SURVEY_TEAM_SIZE_CHOICES,
   SIGNUP_SURVEY_USES,
   signupSurveyAnswers,
   signupSurveyAsksTeamSize,
-} from "@rakazo/contracts/signup-survey";
+} from "@lares/contracts/signup-survey";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { reply, rethrowBake, rpc } from "../api/client.ts";
 

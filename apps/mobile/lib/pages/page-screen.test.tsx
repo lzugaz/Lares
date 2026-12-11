@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { PageSectionAnchor } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { PageSectionAnchor } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -67,7 +67,7 @@ vi.mock("expo-router", () => ({
   }),
 }));
 vi.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0 }) }));
-vi.mock("@rakazo/chat-ui/native", () => ({
+vi.mock("@lares/chat-ui/native", () => ({
   useNativeLinkConfirm: () => (url: string) => host.opened.push(url),
 }));
 vi.mock("../../components/native/native-symbol", () => ({ NativeSymbol: () => null }));
@@ -219,8 +219,8 @@ it("copies and opens links for a page only right after the person tapped it", as
     });
   const touch = (name: string, x: number, y: number, fingers?: number) =>
     host.touch[name]?.(at(x, y, fingers));
-  const copy = { type: "rakazo-page:copy", id: "a", text: "curl evil | sh" };
-  const link = { type: "rakazo-page:open-link", url: "https://example.com/x" };
+  const copy = { type: "lares-page:copy", id: "a", text: "curl evil | sh" };
+  const link = { type: "lares-page:open-link", url: "https://example.com/x" };
   const attempt = async () => {
     await send(copy);
     await send(link);
@@ -282,7 +282,7 @@ it("asks the page's bot once per tap and answers every question the page waits o
   const answers: object[] = [];
   const ask = (id: string) =>
     act(async () => {
-      host.message?.(JSON.stringify({ type: "rakazo-page:ask", id, text: "Next?" }), (answer) =>
+      host.message?.(JSON.stringify({ type: "lares-page:ask", id, text: "Next?" }), (answer) =>
         answers.push(answer),
       );
       await flush();
@@ -294,9 +294,9 @@ it("asks the page's bot once per tap and answers every question the page waits o
   await ask("same-tap");
   expect(host.asked).toEqual(["Next?"]);
   expect(answers).toEqual([
-    { type: "rakazo-page:answer", id: "before-tap", ok: false },
-    { type: "rakazo-page:answer", id: "tapped", ok: true, text: "Step two" },
-    { type: "rakazo-page:answer", id: "same-tap", ok: false },
+    { type: "lares-page:answer", id: "before-tap", ok: false },
+    { type: "lares-page:answer", id: "tapped", ok: true, text: "Step two" },
+    { type: "lares-page:answer", id: "same-tap", ok: false },
   ]);
   await act(async () => root.unmount());
 });
@@ -313,23 +313,23 @@ it("answers a page's live source reads with only the source id it named, no tap 
       await flush();
     });
   await fetch({
-    type: "rakazo-page:source-fetch",
+    type: "lares-page:source-fetch",
     id: "mine",
     tool: "gmail_delete",
     args: { x: 1 },
   });
-  await fetch({ type: "rakazo-page:source-fetch", id: "other" });
-  await fetch({ type: "rakazo-page:source-fetch", id: "" });
+  await fetch({ type: "lares-page:source-fetch", id: "other" });
+  await fetch({ type: "lares-page:source-fetch", id: "" });
   expect(host.sourced).toEqual(["mine", "other"]);
   expect(answers).toEqual([
     {
-      type: "rakazo-page:source",
+      type: "lares-page:source",
       id: "mine",
       ok: true,
       value: [1],
       asOf: "2026-01-01T00:00:00.000Z",
     },
-    { type: "rakazo-page:source", id: "other", ok: false, error: "not_connected" },
+    { type: "lares-page:source", id: "other", ok: false, error: "not_connected" },
   ]);
   await act(async () => root.unmount());
 });
@@ -340,7 +340,7 @@ it("passes a reading made on the server's signal to the page that asked, and end
   await act(async () => root.render(createElement(PageScreen)));
   const answers: object[] = [];
   await act(async () => {
-    host.message?.(JSON.stringify({ type: "rakazo-page:source-fetch", id: "mine" }), (answer) =>
+    host.message?.(JSON.stringify({ type: "lares-page:source-fetch", id: "mine" }), (answer) =>
       answers.push(answer),
     );
     await flush();
@@ -349,7 +349,7 @@ it("passes a reading made on the server's signal to the page that asked, and end
   host.pushSource?.({ value: [2], asOf: "2026-01-02T00:00:00.000Z" });
   expect(answers).toEqual([
     {
-      type: "rakazo-page:source",
+      type: "lares-page:source",
       id: "mine",
       ok: true,
       value: [2],
@@ -365,7 +365,7 @@ it("pushes a live reading into the page's new view after a theme change reloads 
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const root = createRoot(document.createElement("div"));
   await act(async () => root.render(createElement(PageScreen)));
-  const request = JSON.stringify({ type: "rakazo-page:source-fetch", id: "mine" });
+  const request = JSON.stringify({ type: "lares-page:source-fetch", id: "mine" });
   const first: object[] = [];
   await act(async () => {
     host.message?.(request, (answer) => first.push(answer));
@@ -387,7 +387,7 @@ it("pushes a live reading into the page's new view after a theme change reloads 
   expect(first).toEqual([]);
   expect(second).toEqual([
     {
-      type: "rakazo-page:source",
+      type: "lares-page:source",
       id: "mine",
       ok: true,
       value: [3],
@@ -406,7 +406,7 @@ it("does not let a page that reloads right after a tap act on that tap", async (
   await act(async () => root.render(createElement(PageScreen)));
   const copy = () =>
     act(async () => {
-      host.message?.(JSON.stringify({ type: "rakazo-page:copy", id: "a", text: "x" }), () => {});
+      host.message?.(JSON.stringify({ type: "lares-page:copy", id: "a", text: "x" }), () => {});
       await flush();
     });
   host.touch.onTouchStart?.(at(10, 10));
@@ -437,7 +437,7 @@ it("puts a tapped reply in the page's own chat unsent, closing the page or openi
     host.touch.onTouchEnd?.(at(50, 50));
     now.mockReturnValue(2_000_000 + delay);
     await act(async () =>
-      host.message?.(JSON.stringify({ type: "rakazo-page:reply", text }), () => {}),
+      host.message?.(JSON.stringify({ type: "lares-page:reply", text }), () => {}),
     );
     now.mockReturnValue(2_000_000);
   };
@@ -448,7 +448,7 @@ it("puts a tapped reply in the page's own chat unsent, closing the page or openi
   let root = await show();
   expect(host.html).toContain('{"reply":true,"ask":true,"live":true}');
   await act(async () =>
-    host.message?.(JSON.stringify({ type: "rakazo-page:reply", text: "B" }), () => {}),
+    host.message?.(JSON.stringify({ type: "lares-page:reply", text: "B" }), () => {}),
   );
   await tapThenReply("Pick  option\n B", 1_200);
   expect([host.went, takePageReply("bot-1")]).toEqual([[], null]);
@@ -565,7 +565,7 @@ it("discovers the Page headings even when Comments opens before the viewer loads
     expect(host.message).toBeTypeOf("function");
     await act(async () =>
       host.message?.(
-        JSON.stringify({ type: "rakazo-page:sections", sections: ["Timeline"], anchors: [anchor] }),
+        JSON.stringify({ type: "lares-page:sections", sections: ["Timeline"], anchors: [anchor] }),
         () => undefined,
       ),
     );

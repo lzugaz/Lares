@@ -1,22 +1,22 @@
 // The command menu and the window's keyboard shortcuts, against fixtures only.
 // They belong to the window layout, which a phone does not have.
 size 1100x760
-answer fetch "https://rakazo.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
-answer fetch "https://rakazo.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
-answer fetch "https://rakazo.test/api/auth/sign-out" with 200 {}
-answer fetch "https://rakazo.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@rakazo.test", "spaceId": "s1"}}
-answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
-answer fetch "https://rakazo.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "Is the report done?"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "The report is ready."}]}]}}
-answer fetch "https://rakazo.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
-answer fetch "https://rakazo.test/rpc/bots/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/groups/listArchived" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/connections/catalog" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/connections/list" with 200 {"json": []}
-answer fetch "https://rakazo.test/rpc/pages/list" with 200 {"json": {"items": [{"id": "p1", "title": "Quarterly report", "botId": "b1", "groupId": null, "visibility": "private", "pinned": false, "updatedAt": "2026-01-01T09:00:00.000Z", "createdAt": "2026-01-01T09:00:00.000Z", "currentVersion": 1}], "nextCursor": null}}
+answer fetch "https://lares.test/api/auth/capabilities" with 200 {"passwordAuth": true, "passwordReset": false, "resetUrl": null, "demoAccount": null}
+answer fetch "https://lares.test/api/auth/sign-in/email" with 200 {"token": "fixture-token.signature"}
+answer fetch "https://lares.test/api/auth/sign-out" with 200 {}
+answer fetch "https://lares.test/rpc/me" with 200 {"json": {"userId": "u1", "name": "Ada", "email": "ada@lares.test", "spaceId": "s1"}}
+answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
+answer fetch "https://lares.test/rpc/threads/get" with 200 {"json": {"threadId": "t1", "botId": "b1", "cursor": 2, "olderCursor": null, "run": null, "messages": [{"id": "m1", "threadId": "t1", "seq": 1, "role": "user", "createdAt": "2026-01-01T08:59:00.000Z", "blocks": [{"kind": "text", "text": "Is the report done?"}]}, {"id": "m2", "threadId": "t1", "seq": 2, "role": "bot", "createdAt": "2026-01-01T09:00:00.000Z", "blocks": [{"kind": "text", "text": "The report is ready."}]}]}}
+answer fetch "https://lares.test/rpc/threads/markRead" with 200 {"json": {"ok": true, "unreadAfterSeq": null}}
+answer fetch "https://lares.test/rpc/bots/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/groups/listArchived" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/connections/catalog" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/connections/list" with 200 {"json": []}
+answer fetch "https://lares.test/rpc/pages/list" with 200 {"json": {"items": [{"id": "p1", "title": "Quarterly report", "botId": "b1", "groupId": null, "visibility": "private", "pinned": false, "updatedAt": "2026-01-01T09:00:00.000Z", "createdAt": "2026-01-01T09:00:00.000Z", "currentVersion": 1}], "nextCursor": null}}
 
 test "the command menu opens a chat typed into it" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -35,8 +35,8 @@ test "the command menu opens a chat typed into it" on web, macos
   expect text "thread-title" == "Standup"
 
 test "arrow keys choose a row of the command menu" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -49,8 +49,8 @@ test "arrow keys choose a row of the command menu" on web, macos
   expect tree has "new-group-screen"
 
 test "a page title the search starts with leads the command menu" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -64,8 +64,8 @@ test "a page title the search starts with leads the command menu" on web, macos
   expect tree has "page-screen"
 
 test "the next and previous chat shortcuts go round the list" on web
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -83,8 +83,8 @@ test "the next and previous chat shortcuts go round the list" on web
   expect text "thread-title" == "Standup"
 
 test "the browser's chat-switch chords leave the composer's text selection alone" on web
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -97,8 +97,8 @@ test "the browser's chat-switch chords leave the composer's text selection alone
   expect text "thread-title" == "Research"
 
 test "the compact sidebar keeps chats selectable and the draft focused" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -118,8 +118,8 @@ test "the compact sidebar keeps chats selectable and the draft focused" on web, 
   expect text "preview-b1" == "The report is ready."
 
 test "search expands the compact sidebar" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -129,8 +129,8 @@ test "search expands the compact sidebar" on web, macos
   expect focused "search"
 
 test "the shortcuts list opens from its chord and from the command menu" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -148,8 +148,8 @@ test "the shortcuts list opens from its chord and from the command menu" on web,
   expect tree has "keyboard-shortcuts-done"
 
 test "the command menu switches the appearance and marks the one chosen" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -162,8 +162,8 @@ test "the command menu switches the appearance and marks the one chosen" on web,
   expect tree missing "command-check-action:appearance-system"
 
 test "the command menu opens a settings pane" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -175,12 +175,12 @@ test "the command menu opens a settings pane" on web, macos
   expect text "settings-title" == "Memory"
 
 test "the command menu can open Labs when the account has a Lab" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
-  answer fetch "https://rakazo.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@rakazo.test","spaceId":"s1","labsAvailable":["board"],"labs":[]}}
+  answer fetch "https://lares.test/rpc/me" with 200 {"json":{"userId":"u1","name":"Ada","email":"ada@lares.test","spaceId":"s1","labsAvailable":["board"],"labs":[]}}
   reload
   clock +10
   clock data
@@ -194,8 +194,8 @@ test "the command menu can open Labs when the account has a Lab" on web, macos
   expect tree has "lab-board"
 
 test "the new and focus shortcuts open the create menu and the composer" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -208,8 +208,8 @@ test "the new and focus shortcuts open the create menu and the composer" on web,
 
 test "Chat Details opens in a smaller window without taking composer focus" on web, macos
   size 900x760
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -227,8 +227,8 @@ test "Chat Details opens in a smaller window without taking composer focus" on w
   expect text "panel-name" == "Research"
 
 test "Back and Forward revisit the chats the window showed" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -247,8 +247,8 @@ test "Back and Forward revisit the chats the window showed" on web, macos
   expect text "thread-title" == "Standup"
 
 test "Picking another chat after Back clears the previous Forward visits" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -267,8 +267,8 @@ test "Picking another chat after Back clears the previous Forward visits" on web
   expect text "thread-title" == "Research"
 
 test "The split-view history resets when leaving and returning to a Space" on web, macos
-  type "server" "rakazo.test"
-  type "email" "ada@rakazo.test"
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
   type "password" "correct-password"
   tap "sign-in-submit"
   clock data
@@ -277,12 +277,12 @@ test "The split-view history resets when leaving and returning to a Space" on we
   tap "chat-b2"
   clock data
   expect tree has "shortcut-history-back"
-  answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s2", "name": "Work"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
+  answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s2", "name": "Work"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
   tap "spaces"
   tap "space-s2"
   clock data
   expect text "space-name" == "Work"
-  answer fetch "https://rakazo.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
+  answer fetch "https://lares.test/rpc/spaces/list" with 200 {"json": {"current": {"id": "s1", "name": "Personal"}, "spaces": [{"id": "s1", "name": "Personal", "groups": [], "bots": [{"id": "b1", "name": "Research", "preview": "The report is ready.", "unread": true, "status": "idle", "color": "#3EC5A8", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T09:00:00.000Z"}, {"id": "b2", "name": "Standup", "preview": "", "unread": false, "status": "idle", "color": "#F5A03C", "pinned": false, "parentBotId": null, "runErrorId": null, "updatedAt": "2026-01-01T08:00:00.000Z"}]}, {"id": "s2", "name": "Work", "groups": [], "bots": []}]}}
   tap "spaces"
   tap "space-s1"
   clock data

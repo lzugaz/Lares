@@ -1,9 +1,9 @@
-import type { BrowserEgressRoute } from "@rakazo/adapter-kit";
-import { BROWSER_EGRESS_BROWSER_PATH } from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { BrowserEgressRoute } from "@lares/adapter-kit";
+import { BROWSER_EGRESS_BROWSER_PATH } from "@lares/contracts";
+import { deadlineSignal, withAbort } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { runAsSystem } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { browserEgressTickets } from "../devices/transport/browser-egress-ticket.js";
 import {
   BROWSER_EGRESS_RUN_TRIGGERS,

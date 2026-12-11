@@ -1,5 +1,5 @@
-import type { Routine, TaughtSkill, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { withLiveStreamingProgress } from "@rakazo/core";
+import type { Routine, TaughtSkill, ThreadMessage, ThreadSnapshot } from "@lares/contracts";
+import { withLiveStreamingProgress } from "@lares/core";
 import { useEffect, useRef, useState } from "react";
 
 export type PinnedAround = {

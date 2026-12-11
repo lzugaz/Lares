@@ -10,9 +10,9 @@ import type {
   SemanticMemoryResponse,
   SemanticMemoryResult,
   SemanticMemorySaveRequest,
-} from "@rakazo/adapter-kit";
-import { byteLength, deadlineSignal, sliceWellFormed, truncateUtf8 } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/adapter-kit";
+import { byteLength, deadlineSignal, sliceWellFormed, truncateUtf8 } from "@lares/core";
+import { getLogger } from "@lares/logging";
 import { warnMemoryAccountRefused } from "../../../memory/memory-failures.js";
 import { memoryConnectionIdentity } from "../../../memory/memory-provider-descriptor.js";
 import {

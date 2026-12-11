@@ -1,12 +1,12 @@
-import type { AgentRunModel, SemanticMemoryProvider } from "@rakazo/adapter-kit";
+import type { AgentRunModel, SemanticMemoryProvider } from "@lares/adapter-kit";
 import {
   commandVariableName,
   hasLab,
   resolveLabs,
   spaceToolAllowed,
   spaceToolKey,
-} from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@rakazo/core";
+} from "@lares/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@lares/core";
 import {
   connectionListIn,
   effectiveMemoryScope,
@@ -19,8 +19,8 @@ import {
   readMessageBlocks,
   readSpacePolicy,
   teamChatRunFromOwner,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import { cloudAgentForActor } from "../../cloud-agents/cloud-agent-service.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import {

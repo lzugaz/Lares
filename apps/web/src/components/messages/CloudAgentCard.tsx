@@ -1,9 +1,9 @@
+import { useExternalLinkOpener } from "@lares/chat-ui/web";
+import type { MessageBlock } from "@lares/contracts";
+import { cloudAgentHttpsUrl } from "@lares/core";
+import { Badge } from "@lares/ui-web/components/ui/badge";
+import { Card, CardContent } from "@lares/ui-web/components/ui/card";
 import { Trans } from "@lingui/react/macro";
-import { useExternalLinkOpener } from "@rakazo/chat-ui/web";
-import type { MessageBlock } from "@rakazo/contracts";
-import { cloudAgentHttpsUrl } from "@rakazo/core";
-import { Badge } from "@rakazo/ui-web/components/ui/badge";
-import { Card, CardContent } from "@rakazo/ui-web/components/ui/card";
 import type { MouseEvent } from "react";
 
 export function CloudAgentCard({

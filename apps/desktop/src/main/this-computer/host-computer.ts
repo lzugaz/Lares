@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { rm } from "node:fs/promises";
 import path from "node:path";
-import { startHostComputerServer } from "@rakazo/adapters/host-computer-server";
-import type { HostScreen } from "@rakazo/adapters/host-screen";
+import { startHostComputerServer } from "@lares/adapters/host-computer-server";
+import type { HostScreen } from "@lares/adapters/host-screen";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { StackChoice } from "./docker-move.js";
 

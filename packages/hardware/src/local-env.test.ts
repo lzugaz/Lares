@@ -20,12 +20,12 @@ describe("localModelEnv", () => {
     const name = contextVariantName("qwen3:8b", 32_768);
     expect(name).toBe("lares-qwen3-8b:32k");
     expect(localModelEnv({ modelName: name, fit: fitOf("qwen3:8b") })).toEqual({
-      RAKAZO_LOCAL_MODELS: name,
-      RAKAZO_LOCAL_MODELS_URL: "http://127.0.0.1:11434/v1",
-      RAKAZO_LOCAL_CONTEXT_WINDOW: "32768",
-      RAKAZO_LOCAL_MAX_TOKENS: "8192",
-      RAKAZO_LOCAL_VISION_MODELS: "",
-      RAKAZO_LOCAL_REASONING_MODELS: name,
+      LARES_LOCAL_MODELS: name,
+      LARES_LOCAL_MODELS_URL: "http://127.0.0.1:11434/v1",
+      LARES_LOCAL_CONTEXT_WINDOW: "32768",
+      LARES_LOCAL_MAX_TOKENS: "8192",
+      LARES_LOCAL_VISION_MODELS: "",
+      LARES_LOCAL_REASONING_MODELS: name,
       PI_DEFAULT_PROVIDER: "local",
       PI_DEFAULT_MODEL: name,
       PI_DEFAULT_CREDENTIALS: "host",
@@ -40,12 +40,12 @@ describe("localModelEnv", () => {
       ollamaUrl: "http://gpu-box:11434/v1/",
     });
     expect(env).toMatchObject({
-      RAKAZO_LOCAL_MODELS: "main,eyes",
-      RAKAZO_LOCAL_MODELS_URL: "http://gpu-box:11434/v1",
-      RAKAZO_LOCAL_CONTEXT_WINDOW: "16384",
-      RAKAZO_LOCAL_MAX_TOKENS: "4096",
-      RAKAZO_LOCAL_VISION_MODELS: "eyes",
-      RAKAZO_LOCAL_REASONING_MODELS: "main",
+      LARES_LOCAL_MODELS: "main,eyes",
+      LARES_LOCAL_MODELS_URL: "http://gpu-box:11434/v1",
+      LARES_LOCAL_CONTEXT_WINDOW: "16384",
+      LARES_LOCAL_MAX_TOKENS: "4096",
+      LARES_LOCAL_VISION_MODELS: "eyes",
+      LARES_LOCAL_REASONING_MODELS: "main",
     });
   });
 });

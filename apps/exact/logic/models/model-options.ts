@@ -1,8 +1,5 @@
-import type { ModelSettings, ThinkingLevel } from "@rakazo/contracts";
-import {
-  MAX_MODEL_CONTEXT_WINDOW,
-  MAX_MODEL_MAX_TOKENS,
-} from "@rakazo/contracts/model-connections";
+import type { ModelSettings, ThinkingLevel } from "@lares/contracts";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@lares/contracts/model-connections";
 import {
   catalogEntryFor,
   connectionServesModel,
@@ -14,7 +11,7 @@ import {
   modelSettingsFields,
   modelSettingsRequest,
   modelSettingsThinkingLevels,
-} from "@rakazo/core/model-settings-form";
+} from "@lares/core/model-settings-form";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { THINKING_LABELS } from "../bots/bot-model.ts";

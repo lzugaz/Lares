@@ -1,13 +1,12 @@
-import { useLingui } from "@lingui/react/macro";
-import { markdownCodeBlocks } from "@rakazo/chat-ui/native";
+import { markdownCodeBlocks } from "@lares/chat-ui/native";
 import type {
   BotAvatarSet,
   LoginFieldInput,
   MessageBlock,
   MessageReaction,
-} from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+} from "@lares/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@lares/contracts";
+import type { ChildBotBlock, PeerExchange } from "@lares/core";
 import {
   blocksWithoutQuoteComments,
   canMarkMessageUnread,
@@ -19,10 +18,11 @@ import {
   selectableMessageText,
   skippableMessageImages,
   speechFromBlocks,
-} from "@rakazo/core";
-import { imageSkipActionLabel, skippedImageLabel } from "@rakazo/i18n/image-skip";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@lares/core";
+import { imageSkipActionLabel, skippedImageLabel } from "@lares/i18n/image-skip";
+import { bestEffort } from "@lares/logging/best-effort";
+import { typeScale } from "@lares/ui-tokens";
+import { useLingui } from "@lingui/react/macro";
 import * as Clipboard from "expo-clipboard";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GestureResponderEvent, LayoutChangeEvent } from "react-native";

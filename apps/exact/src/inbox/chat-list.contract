@@ -58,14 +58,14 @@ component ChatList
         link href="/settings" target=(page.platform == "macos" ? "settings" : "_self") aria-keyshortcuts="Meta+, Control+," aria-label="Settings" testId="open-settings"
           image "symbol:person"
         if page.platform == "ios"
-          text (inbox.spaceName == "" ? "Rakazo" : inbox.spaceName) role="heading" aria-level=2 flex=1
+          text (inbox.spaceName == "" ? "Lares" : inbox.spaceName) role="heading" aria-level=2 flex=1
             contextPopover="space-menu" testId="space-name"
         else
           row role="heading" aria-level=2 flex=1 min-width=0
-            button popovertarget="space-menu" aria-label=`${inbox.spaceName == "" ? "Rakazo" : inbox.spaceName}, switch Space`
+            button popovertarget="space-menu" aria-label=`${inbox.spaceName == "" ? "Lares" : inbox.spaceName}, switch Space`
               display="flex" align-items="center" gap=4 min-width=0 padding=0 border="none" background-color="transparent"
               color="foreground" overflow="hidden" testId="spaces"
-              text (inbox.spaceName == "" ? "Rakazo" : inbox.spaceName) testId="space-name"
+              text (inbox.spaceName == "" ? "Lares" : inbox.spaceName) testId="space-name"
               image "symbol:chooser" aria-hidden="true"
         button press=toggleSearch aria-label="Search" testId="toggle-search"
           image "symbol:search"
@@ -164,7 +164,7 @@ component Sidebar
         if mini
           image "symbol:layers" font="-exact-subheadline"
         else
-          text (inbox.spaceName == "" ? "Rakazo" : inbox.spaceName) font="-exact-subheadline" testId="space-name"
+          text (inbox.spaceName == "" ? "Lares" : inbox.spaceName) font="-exact-subheadline" testId="space-name"
       if searching and not mini
         SearchField(query=query, search=search)
       column flex=1 min-height=0 position="relative"
@@ -344,7 +344,7 @@ component ChatRows
     if arranging
       dropOn = eligible and over ? key : dropOn == key ? "" : dropOn
   action dropInSection(section: string, event: DragEvent)
-    if event.text == "rakazo-roster"
+    if event.text == "lares-roster"
       placeInSection(section)
   action placeInSection(section: string)
     if arranging and not draggedChat.pinned and draggedChat.sectionId != section
@@ -764,7 +764,7 @@ component RosterChat
   action lift
     start(chat.id)
   action land(event: DragEvent)
-    if accepts and event.text == "rakazo-roster"
+    if accepts and event.text == "lares-roster"
       landOn(chat.kind, chat.id)
   action moveKey(k: string, e: KeyboardEvent)
     if grip
@@ -835,7 +835,7 @@ component ChatEntry
         background-color=(chat.id == selected ? (mini ? "accent" : "sidebar-accent") : chat.id == pointed ? (mini ? "sidebar-accent" : "accent") : "transparent")
         title=(mini ? chat.name : "") aria-label=(mini ? (chat.unread ? `${chat.name}, unread` : chat.name) : "")
         aria-current=(chat.id == selected ? "true" : "false")
-        draggable=arrange dataTransfer=DataTransfer(text="rakazo-roster") dragstart=startDrag dragend=finishDrag
+        draggable=arrange dataTransfer=DataTransfer(text="lares-roster") dragstart=startDrag dragend=finishDrag
         key=keyMove
         if mini
           box position="relative"
@@ -901,7 +901,7 @@ component ChatTile
     else
       button press=pick(chat.id) appearance="none" width=width box-sizing="border-box" padding=0
         background-color="transparent" color="foreground" contextmenu=aim(chat.id) contextPopover="chat-menu"
-        draggable=arrange dataTransfer=DataTransfer(text="rakazo-roster") dragstart=startDrag dragend=finishDrag
+        draggable=arrange dataTransfer=DataTransfer(text="lares-roster") dragstart=startDrag dragend=finishDrag
         key=keyMove
         testId=`chat-${chat.id}`
         TileFace(chat=chat, selected=(chat.id == selected))

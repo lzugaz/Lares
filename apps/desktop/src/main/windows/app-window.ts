@@ -1,10 +1,10 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { AppIcon } from "@rakazo/contracts";
-import { DEFAULT_APP_ICON } from "@rakazo/contracts";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { AppIcon } from "@lares/contracts";
+import { DEFAULT_APP_ICON } from "@lares/contracts";
+import { requestDeadline, withAbort } from "@lares/core";
+import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
 import { app, BrowserWindow, Menu, nativeTheme, net, screen, session, shell } from "electron";
 import {
@@ -65,9 +65,9 @@ export const PROBE_TIMEOUT_MS = 8_000;
 /** The server or the network refused the page; the setup window says so and the server logs its side. */
 export class ServerUnavailable extends Error {}
 const bundledRendererInstallations = new Set<string>();
-const WARM_WINDOW_TTL_MS = warmWindowTtlMs(process.env.RAKAZO_WARM_WINDOW_TTL_MS);
+const WARM_WINDOW_TTL_MS = warmWindowTtlMs(process.env.LARES_WARM_WINDOW_TTL_MS);
 /** Test hook: how long a loaded page may take to mount the app before the server is rejected. */
-const appMountTimeout = Number(process.env.RAKAZO_APP_MOUNT_TIMEOUT_MS);
+const appMountTimeout = Number(process.env.LARES_APP_MOUNT_TIMEOUT_MS);
 const APP_MOUNT_TIMEOUT_MS = appMountTimeout > 0 ? appMountTimeout : undefined;
 export function markOnce(name: string) {
   if (performance.getEntriesByName(name).length === 0) performance.mark(name);
@@ -464,7 +464,7 @@ export function createWindow(url: string, partition: string | null) {
     if (
       process.platform === "darwin" &&
       !desktop.quitting &&
-      process.env.RAKAZO_DISABLE_WARM_WINDOW !== "1"
+      process.env.LARES_DISABLE_WARM_WINDOW !== "1"
     ) {
       event.preventDefault();
       win.hide();
@@ -637,7 +637,7 @@ export async function installBundledRenderer(
   partition: string | null,
   managedLocalStack: boolean,
 ) {
-  if (!app.isPackaged || process.env.RAKAZO_DISABLE_BUNDLED_RENDERER === "1") return;
+  if (!app.isPackaged || process.env.LARES_DISABLE_BUNDLED_RENDERER === "1") return;
   if (!servesBundledRenderer(targetUrl, managedLocalStack)) return;
   const webUrl = new URL(targetUrl);
   const installationKey = `${partition ?? "default"}:${webUrl.protocol}`;

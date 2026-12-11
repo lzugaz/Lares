@@ -1,5 +1,5 @@
-import type { ModelSettings } from "@rakazo/contracts";
-import { DEFAULT_MODEL_MAX_TOKENS, withModelDefaults } from "@rakazo/contracts";
+import type { ModelSettings } from "@lares/contracts";
+import { DEFAULT_MODEL_MAX_TOKENS, withModelDefaults } from "@lares/contracts";
 import { REASONING_MODEL_MAX_TOKENS } from "../runtime/pi/pi-runtime-limits.js";
 import { isPrivateOpenAiCompatibleHostname } from "./endpoints/openai-compatible-url.js";
 import type { StoredModelSecret } from "./model-secret.js";

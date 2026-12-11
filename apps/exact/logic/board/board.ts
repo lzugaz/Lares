@@ -1,4 +1,4 @@
-import type { Ticket, TicketPriority, TicketStatus } from "@rakazo/contracts";
+import type { Ticket, TicketPriority, TicketStatus } from "@lares/contracts";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { chatName } from "../inbox/inbox.ts";

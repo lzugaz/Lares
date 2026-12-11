@@ -1,5 +1,5 @@
-import type { WorkspaceAppId } from "@rakazo/contracts";
-import { workspaceAppLabel } from "@rakazo/i18n/workspace-apps";
+import type { WorkspaceAppId } from "@lares/contracts";
+import { workspaceAppLabel } from "@lares/i18n/workspace-apps";
 import type { ComponentProps } from "react";
 import type { NativeSymbol } from "../../components/native/native-symbol";
 

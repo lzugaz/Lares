@@ -1,6 +1,5 @@
-import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { CodexLiveCatalog } from "@rakazo/adapters";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { CodexLiveCatalog } from "@lares/adapters";
 import {
   CHATGPT_OAUTH_PROVIDER,
   codexLiveModel,
@@ -18,12 +17,13 @@ import {
   runtimeModelAcceptsImages,
   selectConfiguredModel,
   selectedOrganizationModelConnection,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
-import { MODEL_IMAGE_INPUT_ERROR, MODEL_IMAGE_INPUT_UNKNOWN } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { appliedModelRole, findModelCredential, findModelCredentialById } from "@rakazo/db";
+} from "@lares/adapters";
+import type { Actor, MessageBlock } from "@lares/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
+import { MODEL_IMAGE_INPUT_ERROR, MODEL_IMAGE_INPUT_UNKNOWN } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { appliedModelRole, findModelCredential, findModelCredentialById } from "@lares/db";
+import { ORPCError } from "@orpc/server";
 
 type ModelChoice = {
   modelProvider: string | null;

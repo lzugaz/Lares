@@ -52,7 +52,7 @@ const pinned = {
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "rakazo-engine-"));
+  dir = await mkdtemp(path.join(tmpdir(), "lares-engine-"));
 });
 afterEach(async () => {
   vi.useRealTimers();
@@ -212,12 +212,12 @@ describe("managedEngineEnv", () => {
   const engine = (alive: boolean) => ({ alive: () => alive, ensure: vi.fn(), stop: vi.fn() });
 
   it("tells the server about the 8-bit cache only for an engine this app runs", () => {
-    const q8 = { RAKAZO_LOCAL_MODELS_KV_CACHE_TYPE: "q8_0" };
+    const q8 = { LARES_LOCAL_MODELS_KV_CACHE_TYPE: "q8_0" };
     expect(managedEngineEnv(engine(true), new Map())).toEqual(q8);
     expect(managedEngineEnv(engine(false), new Map())).toEqual({});
     expect(managedEngineEnv(undefined, new Map())).toEqual({});
     expect(
-      managedEngineEnv(engine(true), new Map([["RAKAZO_LOCAL_MODELS_URL", "http://gpu:11434/v1"]])),
+      managedEngineEnv(engine(true), new Map([["LARES_LOCAL_MODELS_URL", "http://gpu:11434/v1"]])),
     ).toEqual({});
   });
 });

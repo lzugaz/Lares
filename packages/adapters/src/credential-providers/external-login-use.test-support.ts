@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient, SpaceKeyRecord } from "@rakazo/db";
-import { ContentKeyRing, encryptText, LocalKeyProvider } from "@rakazo/db";
+import type { SecretStore } from "@lares/adapter-kit";
+import type { PrismaClient, SpaceKeyRecord } from "@lares/db";
+import { ContentKeyRing, encryptText, LocalKeyProvider } from "@lares/db";
 import { vi } from "vitest";
 import { fakeDatabase } from "../secrets/bot-secrets.test-support.js";
 import {

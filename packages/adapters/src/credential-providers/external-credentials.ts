@@ -7,9 +7,9 @@ import {
   randomBytes,
   timingSafeEqual,
 } from "node:crypto";
-import { PROVIDER_UNREACHABLE } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { PROVIDER_UNREACHABLE } from "@lares/contracts";
+import { ClientError, deadlineSignal } from "@lares/core";
+import { getLogger } from "@lares/logging";
 import { readBodyCapped } from "../web/web-ssrf.js";
 
 /**
@@ -172,13 +172,13 @@ export function canonicalProviderOrigin(text: string): string | undefined {
 }
 
 /**
- * Providers the deployment names for this person, from RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
+ * Providers the deployment names for this person, from LARES_CREDENTIAL_PROVIDER_ORIGINS:
  * comma- or space-separated entries, each `origin` (anyone here may connect it) or
  * `origin@userId+userId` (only those people). Unset or empty hides the feature.
  */
 export function credentialProviderOriginsFor(
   userId: string,
-  value = process.env.RAKAZO_CREDENTIAL_PROVIDER_ORIGINS,
+  value = process.env.LARES_CREDENTIAL_PROVIDER_ORIGINS,
 ): string[] {
   const origins = new Set<string>();
   for (const entry of (value ?? "").split(/[\s,]+/).filter(Boolean)) {

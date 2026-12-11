@@ -1,6 +1,6 @@
+import { useTimeout } from "@lares/chat-ui/hooks";
+import { botColors, typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { botColors, typeScale } from "@rakazo/ui-tokens";
 import type { NativeStackNavigationProp } from "expo-router";
 import { useFocusEffect, useNavigation, useRouter } from "expo-router";
 import {

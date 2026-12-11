@@ -1,6 +1,6 @@
-import type { Routine, RpcInput } from "@rakazo/contracts";
-import { filtersForActiveTriggers, routineEventTriggers } from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
+import type { Routine, RpcInput } from "@lares/contracts";
+import { filtersForActiveTriggers, routineEventTriggers } from "@lares/contracts";
+import type { RoutineDraft } from "@lares/core";
 import {
   cronFromPreset,
   draftFromRoutine,
@@ -11,7 +11,7 @@ import {
   routineEndUpdate,
   routineEventTriggered,
   routineItemTrackingUpdate,
-} from "@rakazo/core";
+} from "@lares/core";
 import type { RoutineWebTrigger } from "./routine";
 import { routineWebTriggers } from "./routine";
 

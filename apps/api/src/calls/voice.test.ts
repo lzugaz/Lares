@@ -1,10 +1,10 @@
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import * as adapters from "@rakazo/adapters";
-import { VoiceProviderRefusedError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import * as db from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { VoiceAccountError } from "@lares/adapter-kit";
+import * as adapters from "@lares/adapters";
+import { VoiceProviderRefusedError } from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import * as db from "@lares/db";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { Hono } from "hono";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isVoiceProviderFailure } from "../voice/http-errors.js";
@@ -619,7 +619,7 @@ describe("synthesizeVoice", () => {
     [undefined, 403],
   ] as const)("answers %s from the provider with HTTP %i and a warning", async (code, status) => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "lares-api", sinks: [sink] }));
     const synthesize = vi
       .fn()
       .mockRejectedValue(
@@ -667,7 +667,7 @@ describe("synthesizeVoice", () => {
       code,
     });
     expect(sink.events.map((event) => event.level)).toEqual(["warn"]);
-    installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+    installLogger(createLogger({ service: "lares-api", level: "off", sinks: [] }));
   });
 });
 
@@ -738,7 +738,7 @@ describe("voiceCredentialPlaintext", () => {
   });
 
   it("rejects a public server address as a bad request", () => {
-    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
+    vi.stubEnv("LARES_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
     try {
       expect(() =>
         voiceCredentialPlaintext({
@@ -1225,7 +1225,7 @@ describe("the built-in Kokoro voice", () => {
   });
 
   it("is the voice when nothing is connected and the install runs a Kokoro server", async () => {
-    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
+    vi.stubEnv("LARES_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
     vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
     await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
       ready: true,
@@ -1241,13 +1241,13 @@ describe("the built-in Kokoro voice", () => {
   });
 
   it("is off without a server, and never replaces a connection the member made", async () => {
-    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "");
+    vi.stubEnv("LARES_LOCAL_SPEECH_URL", "");
     vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
     await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
       ready: false,
       provider: null,
     });
-    vi.stubEnv("RAKAZO_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
+    vi.stubEnv("LARES_LOCAL_SPEECH_URL", "http://kokoro:8880/v1");
     vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue({
       provider: "elevenlabs",
       voiceId: "v1",

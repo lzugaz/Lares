@@ -13,8 +13,8 @@ const manifest = {
   repository,
   engines,
   publishConfig,
-  bin: { rakazo: bin.rakazo.replace("./dist/", "./") },
-  files: ["rakazo.js"],
+  bin: { lares: bin.lares.replace("./dist/", "./") },
+  files: ["lares.js"],
 };
 writeFileSync(
   new URL("../dist/package.json", import.meta.url),

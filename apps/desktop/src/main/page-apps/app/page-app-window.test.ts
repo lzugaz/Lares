@@ -7,8 +7,8 @@ vi.mock("electron", () => ({}));
 const input = {
   name: "Deals",
   win: { isAlwaysOnTop: () => false } as unknown as BrowserWindow,
-  canOpenInRakazo: true,
-  openInRakazo: () => undefined,
+  canOpenInLares: true,
+  openInLares: () => undefined,
   reload: () => undefined,
   uninstall: () => undefined,
 };

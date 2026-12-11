@@ -2,8 +2,8 @@ import {
   DEFAULT_CONTEXT_STRATEGY,
   historyCompactJob,
   memoryRetainTurnJob,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+} from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   containsSecret,
@@ -14,8 +14,8 @@ import {
   quietDelegatedReplyBlocks,
   redactSecrets,
   withoutLastToolStepNotes,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/core";
+import { getLogger } from "@lares/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
   answeredSteeringMessageIds,

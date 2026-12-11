@@ -1,5 +1,5 @@
+import { parsePhonePairingParams, parsePhonePairingUrl } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import { parsePhonePairingParams, parsePhonePairingUrl } from "@rakazo/contracts";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useContext, useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
@@ -155,7 +155,7 @@ export default function PairScreen() {
                 onSubmitEditing={() => {
                   if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
                 }}
-                placeholder="rakazo://pair?…"
+                placeholder="lares://pair?…"
                 placeholderTextColor={tokens.mutedForeground}
                 returnKeyType="go"
                 style={{

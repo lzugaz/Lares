@@ -1,11 +1,11 @@
-import type { AppPermissionTool, AppToolPermission } from "@rakazo/core/action-approval";
+import type { AppPermissionTool, AppToolPermission } from "@lares/core/action-approval";
 import {
   appToolPermissionChoices,
   appToolPermissionRequest,
   appToolRules,
   groupAppPermissionTools,
-} from "@rakazo/core/action-approval";
-import { appToolLabel } from "@rakazo/core/app-catalog";
+} from "@lares/core/action-approval";
+import { appToolLabel } from "@lares/core/app-catalog";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { itemOf, readCatalog } from "./apps.ts";

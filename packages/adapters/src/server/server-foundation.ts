@@ -4,10 +4,10 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import { resolveMeetingSigningKey } from "@lares/core/node/secrets-guard";
+import { isVitestRuntime } from "@lares/core/node/test-runtime";
+import type { PrismaClient, ThreadEvents } from "@lares/db";
 import {
   createThreadEvents,
   describeRowSecurity,
@@ -18,8 +18,8 @@ import {
   rowSecurityWarning,
   timeZoneWarning,
   verifyContentKeys,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { Experiments } from "../analytics/experiments.js";
 import { addExperimentTags, createExperiments } from "../analytics/experiments.js";
 import { createProductAnalytics } from "../analytics/product-analytics.js";

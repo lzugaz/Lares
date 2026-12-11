@@ -1,8 +1,8 @@
+import type { IntegrationCatalogResult } from "@lares/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@lares/contracts";
+import { signInMcpServers } from "@lares/core";
+import { Button, Disclosure, Input } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogResult } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import { signInMcpServers } from "@rakazo/core";
-import { Button, Disclosure, Input } from "@rakazo/ui-web";
 import { useState } from "react";
 import { connectMcpEndpoint } from "../../lib/integrations/mcp-connect";
 import { rpc } from "../../lib/query/rpc";

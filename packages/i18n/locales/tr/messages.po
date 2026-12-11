@@ -11711,8 +11711,8 @@ msgid "Quotes"
 msgstr "Alıntılar"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Lares."
-msgstr "rakazo-shared ve bot- ile başlayan kimlikler Lares için ayrılmıştır."
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared ve bot- ile başlayan kimlikler Lares için ayrılmıştır."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

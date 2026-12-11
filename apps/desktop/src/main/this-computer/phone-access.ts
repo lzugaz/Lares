@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
-import type { DesktopPhoneAccessConfig, DesktopPhoneAccessState } from "@rakazo/contracts";
-import { normalizeHttpsOrigin } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopPhoneAccessConfig, DesktopPhoneAccessState } from "@lares/contracts";
+import { normalizeHttpsOrigin } from "@lares/contracts";
+import { bestEffort } from "@lares/logging";
 import { desktop } from "../desktop-state.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
@@ -194,19 +194,19 @@ export async function resolveNativePhoneAccessEnv(
   const lanIp = (deps.detectLanIp ?? detectLanIpv4)();
   const phoneNet = phoneAccessStackEnv(config, localWebUrl, lanIp);
   const extraAuthOrigins = mergeCommaList(
-    stackEnv.get("RAKAZO_EXTRA_AUTH_ORIGINS"),
+    stackEnv.get("LARES_EXTRA_AUTH_ORIGINS"),
     phoneNet.extraAuthOrigins,
   );
-  const allowedHosts = mergeCommaList(stackEnv.get("RAKAZO_ALLOWED_HOSTS"), phoneNet.allowedHosts);
+  const allowedHosts = mergeCommaList(stackEnv.get("LARES_ALLOWED_HOSTS"), phoneNet.allowedHosts);
   recordAppliedLanBind(deps.stackDir, phoneNet.webBind === "0.0.0.0");
   return {
     apiEnv: {
-      RAKAZO_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
-      ...(extraAuthOrigins ? { RAKAZO_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
+      LARES_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
+      ...(extraAuthOrigins ? { LARES_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
     },
     webEnv: {
       WEB_HOST: phoneNet.webBind,
-      ...(allowedHosts ? { RAKAZO_ALLOWED_HOSTS: allowedHosts } : {}),
+      ...(allowedHosts ? { LARES_ALLOWED_HOSTS: allowedHosts } : {}),
     },
     identity: phoneAccessStackIdentity(config),
   };

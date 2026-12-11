@@ -16,7 +16,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "http://api.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-1" },
+    headers: { "x-lares-space-id": "space-1" },
   }),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));

@@ -1,14 +1,14 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerSize, ComputerSizeSetting, SettingsScope } from "@rakazo/contracts";
+import type { ComputerSize, ComputerSizeSetting, SettingsScope } from "@lares/contracts";
 import {
   applySavedComputerSize,
   computerSizeOptions,
   pickComputerSize,
   SAME_AS_ACCOUNT_SIZE,
-} from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
-import { computerSizeLabel } from "@rakazo/i18n/computer-usage";
-import { Button, OptionSelect } from "@rakazo/ui-web";
+} from "@lares/contracts";
+import { writeSaved } from "@lares/core/query";
+import { computerSizeLabel } from "@lares/i18n/computer-usage";
+import { Button, OptionSelect } from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

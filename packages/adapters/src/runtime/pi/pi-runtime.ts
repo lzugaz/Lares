@@ -10,15 +10,15 @@ import type {
   AgentSteeringMessage,
   AgentUsage,
   ModelCallObserver,
-} from "@rakazo/adapter-kit";
-import { ModelAccountError, ModelOutputError, TransientModelError } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { ModelAccountError, ModelOutputError, TransientModelError } from "@lares/adapter-kit";
 import {
   MISSING_TOOL_FINAL_RESPONSE_ERROR,
   MODEL_IMAGE_INPUT_ERROR,
   MODEL_OUTPUT_CUT_ERROR,
   modelFallbackFailure,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@lares/core";
+import { getLogger } from "@lares/logging";
 import {
   isTerminatingReplyResult,
   terminatingReplyText,
@@ -137,7 +137,7 @@ const MAX_SILENT_TOOL_CONTINUATIONS = 3;
 // Shown as a failed-run error, not an assistant message. Asking the user to
 // continue stores that sentence as the reply, and the next "continue" runs
 // tools and misses a final answer again.
-export { MISSING_TOOL_FINAL_RESPONSE_ERROR } from "@rakazo/core";
+export { MISSING_TOOL_FINAL_RESPONSE_ERROR } from "@lares/core";
 
 export interface PiAgentRuntimeOptions {
   /** Directory where Pi JSONL sessions are written. Omit to disable recording. */
@@ -384,7 +384,7 @@ export class PiAgentRuntime implements AgentRuntime {
           restored
             ? (restored.historyMessageIds ??
                 history.flatMap((message) => {
-                  const id = (message as Message & { rakazoMessageId?: string }).rakazoMessageId;
+                  const id = (message as Message & { laresMessageId?: string }).laresMessageId;
                   return id ? [id] : [];
                 }))
             : [
@@ -1268,7 +1268,7 @@ export class PiAgentRuntime implements AgentRuntime {
               // then popping trailing historical replies leaves an already
               // answered older user message as the final turn; the model then
               // re-answers that stale message instead of the card choice
-              // (elie222/rakazo#8232). Put that pre-checkpoint history before
+              // (lzugaz/Lares#8232). Put that pre-checkpoint history before
               // the restored pause turn. Checkpoints that already represented
               // the thread history keep the append path for intervening turns.
               const historyPredatesCheckpoint =
@@ -1303,7 +1303,7 @@ export class PiAgentRuntime implements AgentRuntime {
                 agent.state.messages.pop();
                 last = agent.state.messages.at(-1);
               }
-              // Alternative rakazo#8232 trigger: a regular card whose checkpoint already
+              // Alternative lares#8232 trigger: a regular card whose checkpoint already
               // represented the earlier history replays turns that arrived while the card
               // waited. After popping trailing historical replies, an intervening user
               // message can be left as the final turn, so the model answers that newer

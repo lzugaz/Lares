@@ -1,6 +1,6 @@
-import type { AutoReviewResult } from "@rakazo/adapter-kit";
-import { DecisionProviderError } from "@rakazo/adapter-kit";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { AutoReviewResult } from "@lares/adapter-kit";
+import { DecisionProviderError } from "@lares/adapter-kit";
+import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   HostedModelCreditsRequiredError,

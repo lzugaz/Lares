@@ -1,4 +1,4 @@
-import { uniquePages } from "@rakazo/core/page-links";
+import { uniquePages } from "@lares/core/page-links";
 import type { Sources } from "../../app.contract.d.ts";
 import { rpc } from "../api/client.ts";
 

@@ -1,4 +1,4 @@
-import { safeOrganizationSignInProblem } from "@rakazo/contracts/organization-vault-problems";
+import { safeOrganizationSignInProblem } from "@lares/contracts/organization-vault-problems";
 import type { Sources } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc } from "../api/client.ts";
 import { organizationRequest } from "./scope.ts";

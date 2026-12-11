@@ -3,14 +3,14 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import type { PageLiveBinding } from "@rakazo/contracts";
-import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
-import { ClientError } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { IsolationError } from "@rakazo/db";
+} from "@lares/adapter-kit";
+import type { PageLiveBinding } from "@lares/contracts";
+import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@lares/contracts";
+import type { ActionApprovalRule } from "@lares/core";
+import { ClientError } from "@lares/core";
+import type { Deferred } from "@lares/core/test-async";
+import { deferred, flush } from "@lares/core/test-async";
+import { IsolationError } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   createPageSourceReader,

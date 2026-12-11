@@ -15,7 +15,7 @@ import {
 
 describe("desktop phone access config", () => {
   it("defaults to loopback-only off mode and persists valid configs privately", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "rakazo-phone-access-"));
+    const dir = await mkdtemp(path.join(tmpdir(), "lares-phone-access-"));
     try {
       expect(await readPhoneAccessConfig(dir)).toEqual(DEFAULT_PHONE_ACCESS);
 

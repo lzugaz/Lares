@@ -1,5 +1,5 @@
-import type { LocalHardware } from "@rakazo/contracts";
-import type { recommendModels } from "@rakazo/hardware/recommend";
+import type { LocalHardware } from "@lares/contracts";
+import type { recommendModels } from "@lares/hardware/recommend";
 
 type HardwareInput = Parameters<typeof recommendModels>[0];
 export type ModelFit = ReturnType<typeof recommendModels>["fits"][number];

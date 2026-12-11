@@ -1,9 +1,9 @@
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
+import { expectLinearTime } from "@lares/contracts/test-timing";
 import {
   legacyScopedToolEffectIdempotencyKey,
   toolEffectIdempotencyKey,
-} from "@rakazo/core/node/approval-effect-key";
-import { RunHistoryWriteError } from "@rakazo/db";
+} from "@lares/core/node/approval-effect-key";
+import { RunHistoryWriteError } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   buildApprovalContinuation,

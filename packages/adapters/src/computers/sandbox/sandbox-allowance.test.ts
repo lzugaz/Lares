@@ -1,8 +1,8 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
-import type { ByokTier } from "@rakazo/contracts";
-import { SANDBOX_HOURLY_COST_MICROS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { planComputerSize } from "@rakazo/db";
+import type { SandboxProvider } from "@lares/adapter-kit";
+import type { ByokTier } from "@lares/contracts";
+import { SANDBOX_HOURLY_COST_MICROS } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { planComputerSize } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   sandboxAllowance,

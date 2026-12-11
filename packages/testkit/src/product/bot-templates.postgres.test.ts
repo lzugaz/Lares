@@ -1,12 +1,12 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { ComposioConnector, FakeComposioClient } from "@rakazo/adapters";
-import type { Bot, BotTemplateListing, MessageBlock } from "@rakazo/contracts";
-import { BOT_TEMPLATE_CHANGED } from "@rakazo/contracts";
-import { buildSkillMd, findBotTemplate } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { createDb } from "@rakazo/db";
+import { ComposioConnector, FakeComposioClient } from "@lares/adapters";
+import type { Bot, BotTemplateListing, MessageBlock } from "@lares/contracts";
+import { BOT_TEMPLATE_CHANGED } from "@lares/contracts";
+import { buildSkillMd, findBotTemplate } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { createDb } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { sessionCookieHeader } from "../index.js";
 import { asSystem } from "../system-db.js";
@@ -29,8 +29,8 @@ describeIntegration("bot templates", () => {
   let dataDir = "";
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-bot-templates-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "lares-bot-templates-"));
+    const { createApp } = await import("@lares/api/app");
     const handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,
@@ -53,7 +53,7 @@ describeIntegration("bot templates", () => {
   });
 
   it("creates the bot, its skill and a paused routine, and asks only for missing apps", async () => {
-    const cookie = await signup(app, `template-${stamp}@rakazo.test`);
+    const cookie = await signup(app, `template-${stamp}@lares.test`);
     const owner = await ownerOf(cookie);
     // Gmail is already connected, so only the calendar is asked for.
     await composio.begin(
@@ -112,7 +112,7 @@ describeIntegration("bot templates", () => {
   });
 
   it("returns the existing bot on a repeat, even from an older preview, until it is deleted", async () => {
-    const cookie = await signup(app, `template-repeat-${stamp}@rakazo.test`);
+    const cookie = await signup(app, `template-repeat-${stamp}@lares.test`);
     const owner = await ownerOf(cookie);
     const input = { templateId: triage.id, version: triage.version };
 
@@ -164,7 +164,7 @@ describeIntegration("bot templates", () => {
   });
 
   it("renames its skill on a clash and points the routine at the new name", async () => {
-    const cookie = await signup(app, `template-clash-${stamp}@rakazo.test`);
+    const cookie = await signup(app, `template-clash-${stamp}@lares.test`);
     const existing = buildSkillMd({ name: "Inbox triage", description: "Mine", body: "Mine." });
     await rpc(app, cookie, "agentSkills/create", { content: existing });
     // The name the preview showed in the user's language is the one the bot gets.
@@ -194,7 +194,7 @@ describeIntegration("bot templates", () => {
   });
 
   it("writes nothing when the last write fails", async () => {
-    const cookie = await signup(app, `template-rollback-${stamp}@rakazo.test`);
+    const cookie = await signup(app, `template-rollback-${stamp}@lares.test`);
     const owner = await ownerOf(cookie);
     const count = async () => ({
       bots: await db.bot.count({ where: owner }),

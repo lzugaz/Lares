@@ -25,30 +25,30 @@ export const ID_MESSAGES: Record<string, string> = {
     "Masukkan kode ini di Lares untuk mengonfirmasi bahwa ini Anda:",
   Unsubscribe: "Berhenti berlangganan",
   "Open Lares": "Buka Lares",
-  "We received your Rakazo plugin": "Kami telah menerima plugin Rakazo Anda",
-  "Confirm your Rakazo page claim": "Konfirmasi klaim halaman Rakazo Anda",
+  "We received your Lares plugin": "Kami telah menerima plugin Lares Anda",
+  "Confirm your Lares page claim": "Konfirmasi klaim halaman Lares Anda",
   "Confirm claim": "Konfirmasi klaim",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Kami meninjau setiap klaim setelah dikonfirmasi dan akan mengirim email kepada Anda jika sudah selesai.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Tautan ini kedaluwarsa dalam satu hari. Jika Anda tidak mengklaim halaman, abaikan email ini.",
-  "Your Rakazo page claim: {name}": "Klaim halaman Rakazo Anda: {name}",
+  "Your Lares page claim: {name}": "Klaim halaman Lares Anda: {name}",
   "Your changes to the {name} page are approved.":
     "Perubahan Anda pada halaman {name} telah disetujui.",
   "We couldn't approve your changes to the {name} page.":
     "Kami tidak dapat menyetujui perubahan Anda pada halaman {name}.",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Terima kasih telah mengirimkan plugin ke marketplace Rakazo.",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Terima kasih telah mengirimkan plugin ke marketplace Lares.",
   "We review every submission and will email you when it's done.":
     "Kami meninjau setiap kiriman dan akan mengirim email kepada Anda jika sudah selesai.",
   "If you did not submit a plugin, ignore this email.":
     "Jika Anda tidak mengirimkan plugin, abaikan email ini.",
-  "{name} is in the Rakazo marketplace": "{name} tersedia di marketplace Rakazo",
-  "Your Rakazo plugin submission: {name}": "Kiriman plugin Rakazo Anda: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} sekarang tercantum di marketplace plugin Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Kami tidak dapat mencantumkan {name} di marketplace plugin Rakazo.",
+  "{name} is in the Lares marketplace": "{name} tersedia di marketplace Lares",
+  "Your Lares plugin submission: {name}": "Kiriman plugin Lares Anda: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} sekarang tercantum di marketplace plugin Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Kami tidak dapat mencantumkan {name} di marketplace plugin Lares.",
   "Your saved computer files will be deleted": "File komputer Anda yang tersimpan akan dihapus",
   "Your saved computer files will be deleted on {date} unless you resubscribe.":
     "File komputer Anda yang tersimpan akan dihapus pada {date} kecuali Anda berlangganan kembali.",

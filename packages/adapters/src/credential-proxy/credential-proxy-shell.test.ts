@@ -3,8 +3,8 @@ import type {
   ComputerRef,
   CredentialProxyProvider,
   ProcessEvent,
-} from "@rakazo/adapter-kit";
-import { CredentialProxyRefused } from "@rakazo/adapter-kit";
+} from "@lares/adapter-kit";
+import { CredentialProxyRefused } from "@lares/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import { credentialProxyEnvironment } from "./credential-proxy-shell.js";

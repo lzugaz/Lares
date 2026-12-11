@@ -1,4 +1,4 @@
-import { DEFAULT_COMPOSE_PROJECT_NAME, isLocalImageTag } from "@rakazo/core";
+import { DEFAULT_COMPOSE_PROJECT_NAME, isLocalImageTag } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_COMPOSE_FILE,
@@ -11,8 +11,8 @@ import {
 } from "./updater-logic.js";
 
 const base = {
-  RAKAZO_DEPLOY_DIR: "/srv/rakazo",
-  RAKAZO_UPDATER_TOKEN: "fake-review-updater-token-000000000000",
+  LARES_DEPLOY_DIR: "/srv/rakazo",
+  LARES_UPDATER_TOKEN: "fake-review-updater-token-000000000000",
 } as const;
 
 describe("resolveUpdaterConfig", () => {
@@ -24,44 +24,44 @@ describe("resolveUpdaterConfig", () => {
       updateServices: ["api", "worker", "web"],
       envFile: "/srv/rakazo/.env",
       projectName: DEFAULT_COMPOSE_PROJECT_NAME,
-      token: base.RAKAZO_UPDATER_TOKEN,
+      token: base.LARES_UPDATER_TOKEN,
       port: DEFAULT_UPDATER_PORT,
       autoUpdateIntervalMs: 0,
     });
   });
 
   it("only schedules when an operator explicitly selects a valid interval", () => {
-    expect(resolveUpdaterConfig({ ...base, RAKAZO_AUTO_UPDATE_INTERVAL_HOURS: "6" })).toMatchObject(
-      { autoUpdateIntervalMs: 6 * 3_600_000 },
-    );
+    expect(resolveUpdaterConfig({ ...base, LARES_AUTO_UPDATE_INTERVAL_HOURS: "6" })).toMatchObject({
+      autoUpdateIntervalMs: 6 * 3_600_000,
+    });
     for (const hours of ["true", "-1", "0.5", "169", "Infinity"]) {
       expect(() =>
-        resolveUpdaterConfig({ ...base, RAKAZO_AUTO_UPDATE_INTERVAL_HOURS: hours }),
-      ).toThrow(/RAKAZO_AUTO_UPDATE_INTERVAL_HOURS/);
+        resolveUpdaterConfig({ ...base, LARES_AUTO_UPDATE_INTERVAL_HOURS: hours }),
+      ).toThrow(/LARES_AUTO_UPDATE_INTERVAL_HOURS/);
     }
   });
 
   it("disables unsupported mirror scheduling without taking down manual controls", () => {
     const config = resolveUpdaterConfig({
       ...base,
-      RAKAZO_IMAGE: "registry.example.com/custom/app",
-      RAKAZO_AUTO_UPDATE_INTERVAL_HOURS: "6",
+      LARES_IMAGE: "registry.example.com/custom/app",
+      LARES_AUTO_UPDATE_INTERVAL_HOURS: "6",
     });
     expect(config.autoUpdateIntervalMs).toBe(0);
     expect(config.autoUpdateDisabledReason).toMatch(/manual controls remain available/);
     expect(
-      resolveUpdaterConfig({ ...base, RAKAZO_IMAGE: "registry.example.com/custom/app" }),
+      resolveUpdaterConfig({ ...base, LARES_IMAGE: "registry.example.com/custom/app" }),
     ).toMatchObject({ autoUpdateIntervalMs: 0, autoUpdateDisabledReason: null });
   });
 
   it("disables scheduling for a managed mirrored computer repository", () => {
     const env = {
       ...base,
-      RAKAZO_COMPUTER_IMAGE: "registry.example.com/mirror/computer",
-      RAKAZO_AUTO_UPDATE_INTERVAL_HOURS: "6",
+      LARES_COMPUTER_IMAGE: "registry.example.com/mirror/computer",
+      LARES_AUTO_UPDATE_INTERVAL_HOURS: "6",
     };
     expect(
-      resolveUpdaterConfig({ ...env, RAKAZO_UPDATE_SERVICES: "supervisor,computer" }),
+      resolveUpdaterConfig({ ...env, LARES_UPDATE_SERVICES: "supervisor,computer" }),
     ).toMatchObject({
       autoUpdateIntervalMs: 0,
       autoUpdateDisabledReason: expect.stringContaining("managed computer"),
@@ -77,7 +77,7 @@ describe("resolveUpdaterConfig", () => {
       resolveUpdaterConfig({ ...base, COMPOSE_PROJECT_NAME: "operator-stack" }).projectName,
     ).toBe("operator-stack");
     expect(
-      resolveUpdaterConfig({ ...base, RAKAZO_COMPOSE_PROJECT_NAME: "manual-stack" }).projectName,
+      resolveUpdaterConfig({ ...base, LARES_COMPOSE_PROJECT_NAME: "manual-stack" }).projectName,
     ).toBe("manual-stack");
   });
 
@@ -89,20 +89,20 @@ describe("resolveUpdaterConfig", () => {
 
   it("binds to loopback unless the deployment says otherwise, so a stray port is not a door", () => {
     expect(resolveUpdaterConfig({ ...base }).host).toBe("127.0.0.1");
-    expect(resolveUpdaterConfig({ ...base, RAKAZO_UPDATER_HOST: "0.0.0.0" }).host).toBe("0.0.0.0");
+    expect(resolveUpdaterConfig({ ...base, LARES_UPDATER_HOST: "0.0.0.0" }).host).toBe("0.0.0.0");
   });
 
   it("refuses a deployment directory that is missing or relative", () => {
-    expect(() => resolveUpdaterConfig({ RAKAZO_UPDATER_TOKEN: "t" })).toThrow(/RAKAZO_DEPLOY_DIR/);
-    expect(() => resolveUpdaterConfig({ ...base, RAKAZO_DEPLOY_DIR: "srv/rakazo" })).toThrow(
-      /RAKAZO_DEPLOY_DIR/,
+    expect(() => resolveUpdaterConfig({ LARES_UPDATER_TOKEN: "t" })).toThrow(/LARES_DEPLOY_DIR/);
+    expect(() => resolveUpdaterConfig({ ...base, LARES_DEPLOY_DIR: "srv/lares" })).toThrow(
+      /LARES_DEPLOY_DIR/,
     );
   });
 
   it("refuses a compose path that escapes the deployment directory", () => {
     for (const composeFile of ["/etc/compose.yml", "../../etc/compose.yml", "a/../../b.yml"]) {
-      expect(() => resolveUpdaterConfig({ ...base, RAKAZO_COMPOSE_FILE: composeFile })).toThrow(
-        /RAKAZO_COMPOSE_FILE/,
+      expect(() => resolveUpdaterConfig({ ...base, LARES_COMPOSE_FILE: composeFile })).toThrow(
+        /LARES_COMPOSE_FILE/,
       );
     }
   });
@@ -111,7 +111,7 @@ describe("resolveUpdaterConfig", () => {
     expect(
       resolveUpdaterConfig({
         ...base,
-        RAKAZO_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:ops/overlay.yml",
+        LARES_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:ops/overlay.yml",
       }).composeFiles,
     ).toEqual(["/srv/rakazo/infra/compose/docker-compose.prod.yml", "/srv/rakazo/ops/overlay.yml"]);
   });
@@ -121,7 +121,7 @@ describe("resolveUpdaterConfig", () => {
       resolveUpdaterConfig({
         ...base,
         COMPOSE_PATH_SEPARATOR: ",",
-        RAKAZO_COMPOSE_FILE: "a.yml,b.yml",
+        LARES_COMPOSE_FILE: "a.yml,b.yml",
       }).composeFiles,
     ).toEqual(["/srv/rakazo/a.yml", "/srv/rakazo/b.yml"]);
   });
@@ -130,71 +130,69 @@ describe("resolveUpdaterConfig", () => {
     expect(() =>
       resolveUpdaterConfig({
         ...base,
-        RAKAZO_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:../../etc/compose.yml",
+        LARES_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:../../etc/compose.yml",
       }),
-    ).toThrow(/RAKAZO_COMPOSE_FILE/);
+    ).toThrow(/LARES_COMPOSE_FILE/);
     expect(() =>
       resolveUpdaterConfig({
         ...base,
-        RAKAZO_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:/etc/compose.yml",
+        LARES_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:/etc/compose.yml",
       }),
-    ).toThrow(/RAKAZO_COMPOSE_FILE/);
+    ).toThrow(/LARES_COMPOSE_FILE/);
   });
 
   it("refuses a Compose file list that names nothing", () => {
-    expect(() => resolveUpdaterConfig({ ...base, RAKAZO_COMPOSE_FILE: ":  :" })).toThrow(
-      /RAKAZO_COMPOSE_FILE/,
+    expect(() => resolveUpdaterConfig({ ...base, LARES_COMPOSE_FILE: ":  :" })).toThrow(
+      /LARES_COMPOSE_FILE/,
     );
   });
 
   it("appends the deployment's extra services to the built-in set", () => {
     expect(
-      resolveUpdaterConfig({ ...base, RAKAZO_UPDATE_SERVICES: "supervisor, caddy" }).updateServices,
+      resolveUpdaterConfig({ ...base, LARES_UPDATE_SERVICES: "supervisor, caddy" }).updateServices,
     ).toEqual(["api", "worker", "web", "supervisor", "caddy"]);
   });
 
-  it("cannot drop a built-in service, however RAKAZO_UPDATE_SERVICES is written", () => {
+  it("cannot drop a built-in service, however LARES_UPDATE_SERVICES is written", () => {
     const services = resolveUpdaterConfig({
       ...base,
-      RAKAZO_UPDATE_SERVICES: "web,supervisor",
+      LARES_UPDATE_SERVICES: "web,supervisor",
     }).updateServices;
     expect(services).toEqual(["api", "worker", "web", "supervisor"]);
   });
 
   it("refuses to recreate the updater, which would kill the run mid-flight", () => {
     expect(() =>
-      resolveUpdaterConfig({ ...base, RAKAZO_UPDATE_SERVICES: "supervisor,updater" }),
+      resolveUpdaterConfig({ ...base, LARES_UPDATE_SERVICES: "supervisor,updater" }),
     ).toThrow(/updater/);
   });
 
   it("refuses a service name it would not hand to compose as one argument", () => {
     for (const service of ["--build", "a b", "-f", "api;rm"]) {
       expect(() =>
-        resolveUpdaterConfig({ ...base, RAKAZO_UPDATE_SERVICES: `supervisor,${service}` }),
-      ).toThrow(/RAKAZO_UPDATE_SERVICES/);
+        resolveUpdaterConfig({ ...base, LARES_UPDATE_SERVICES: `supervisor,${service}` }),
+      ).toThrow(/LARES_UPDATE_SERVICES/);
     }
   });
 
   it("refuses an image name it would not be willing to hand to compose", () => {
-    expect(() => resolveUpdaterConfig({ ...base, RAKAZO_IMAGE: "Bad Name" })).toThrow(
-      /RAKAZO_IMAGE/,
-    );
-    expect(resolveUpdaterConfig({ ...base, RAKAZO_IMAGE: "ghcr.io/me/app" }).image).toBe(
+    expect(() => resolveUpdaterConfig({ ...base, LARES_IMAGE: "Bad Name" })).toThrow(/LARES_IMAGE/);
+    expect(resolveUpdaterConfig({ ...base, LARES_IMAGE: "ghcr.io/me/app" }).image).toBe(
       "ghcr.io/me/app",
     );
   });
 
   it("refuses a port that is not a port", () => {
-    expect(() => resolveUpdaterConfig({ ...base, RAKAZO_UPDATER_PORT: "0" })).toThrow(/port/);
-    expect(() => resolveUpdaterConfig({ ...base, RAKAZO_UPDATER_PORT: "seven" })).toThrow(/port/);
+    expect(() => resolveUpdaterConfig({ ...base, LARES_UPDATER_PORT: "0" })).toThrow(/port/);
+    expect(() => resolveUpdaterConfig({ ...base, LARES_UPDATER_PORT: "seven" })).toThrow(/port/);
   });
 });
 
 describe("readEnvAssignment", () => {
   it("reads the last assignment, ignoring comments and blank lines", () => {
-    const contents = ["# RAKAZO_IMAGE_TAG=commented", "", "A=1", "A=2"].join("\n");
+    const contents = ["# LARES_IMAGE_TAG=commented", "", "A=1", "A=2"].join("\n");
     expect(readEnvAssignment(contents, "A")).toBe("2");
-    expect(readEnvAssignment(contents, "RAKAZO_IMAGE_TAG")).toBeNull();
+    expect(readEnvAssignment(contents, "LARES_IMAGE_TAG")).toBeNull();
   });
 
   it("removes one layer of quoting", () => {
@@ -228,7 +226,7 @@ describe("readEnvAssignment", () => {
   });
 
   it("does not match a key that merely shares a prefix", () => {
-    expect(readEnvAssignment("RAKAZO_IMAGE_TAG_PREVIOUS=v1", "RAKAZO_IMAGE_TAG")).toBeNull();
+    expect(readEnvAssignment("LARES_IMAGE_TAG_PREVIOUS=v1", "LARES_IMAGE_TAG")).toBeNull();
   });
 
   it.each([
@@ -240,10 +238,10 @@ describe("readEnvAssignment", () => {
     expect(readEnvAssignment(contents, "A")).toBe(expected);
   });
 
-  it.each(["exported=no", "OTHER_RAKAZO_IMAGE_TAG=x", "# export RAKAZO_IMAGE_TAG=x"])(
-    "does not match %j for the key RAKAZO_IMAGE_TAG",
+  it.each(["exported=no", "OTHER_LARES_IMAGE_TAG=x", "# export LARES_IMAGE_TAG=x"])(
+    "does not match %j for the key LARES_IMAGE_TAG",
     (line) => {
-      expect(readEnvAssignment(line, "RAKAZO_IMAGE_TAG")).toBeNull();
+      expect(readEnvAssignment(line, "LARES_IMAGE_TAG")).toBeNull();
     },
   );
 });
@@ -284,19 +282,19 @@ describe("missingSecretAssignments", () => {
 
 describe("readTagState", () => {
   it("reads the pinned tag and the rollback tag", () => {
-    const contents = "RAKAZO_IMAGE_TAG=v1.1.0\nRAKAZO_IMAGE_TAG_PREVIOUS=v1.0.0\n";
+    const contents = "LARES_IMAGE_TAG=v1.1.0\nLARES_IMAGE_TAG_PREVIOUS=v1.0.0\n";
     expect(readTagState(contents)).toEqual({ currentTag: "v1.1.0", previousTag: "v1.0.0" });
   });
 
   it("reads export-prefixed tags, as Compose does", () => {
-    const contents = "export RAKAZO_IMAGE_TAG=v1.2.3\nexport RAKAZO_IMAGE_TAG_PREVIOUS=v1.2.2\n";
+    const contents = "export LARES_IMAGE_TAG=v1.2.3\nexport LARES_IMAGE_TAG_PREVIOUS=v1.2.2\n";
     expect(readTagState(contents)).toEqual({ currentTag: "v1.2.3", previousTag: "v1.2.2" });
   });
 
   it.each(["", '"', "'"])("reads tags with inline comments and %j quoting", (quote) => {
     const contents = [
-      `RAKAZO_IMAGE_TAG=${quote}v1.2.3${quote} # pinned`,
-      `RAKAZO_IMAGE_TAG_PREVIOUS=${quote}v1.2.2${quote} # rollback`,
+      `LARES_IMAGE_TAG=${quote}v1.2.3${quote} # pinned`,
+      `LARES_IMAGE_TAG_PREVIOUS=${quote}v1.2.2${quote} # rollback`,
     ].join("\n");
     expect(readTagState(contents)).toEqual({ currentTag: "v1.2.3", previousTag: "v1.2.2" });
   });
@@ -306,7 +304,7 @@ describe("readTagState", () => {
   });
 
   it("ignores values in the file that are not usable tags", () => {
-    const contents = "RAKAZO_IMAGE_TAG=-rm\nRAKAZO_IMAGE_TAG_PREVIOUS=$(id)\n";
+    const contents = "LARES_IMAGE_TAG=-rm\nLARES_IMAGE_TAG_PREVIOUS=$(id)\n";
     expect(readTagState(contents)).toEqual({ currentTag: "local", previousTag: null });
   });
 

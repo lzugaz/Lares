@@ -1,6 +1,6 @@
-import type { BotAvatarSet, LaresAvatarStyle } from "@rakazo/contracts";
-import { parseBotAvatarValue } from "@rakazo/contracts";
-import { botLookStyle, resolvePersonaColorDef } from "@rakazo/core";
+import type { BotAvatarSet, LaresAvatarStyle } from "@lares/contracts";
+import { parseBotAvatarValue } from "@lares/contracts";
+import { botLookStyle, resolvePersonaColorDef } from "@lares/core";
 
 export type MobileBotAvatarPresentation =
   | { kind: "image"; imageUrl: string }

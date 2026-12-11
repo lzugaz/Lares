@@ -1,5 +1,5 @@
 <!-- exact:begin (exact new writes this block; bun exact.mjs update rewrites it) -->
-# rakazo: an Exact app
+# lares: an Exact app
 
 Run `bun exact.mjs --help` first to create `.exact/checkout`; set `EXACT=<checkout>` if needed.
 
@@ -32,14 +32,14 @@ whether notes are sent and whether to keep a diary; under `never`, skip all of t
 
 ## This app
 
-This is Rakazo Exact, the alpha client built with Exact, for macOS, iOS and web. Keep alpha setup in this folder and use
-the shared Rakazo API. Use the Exact revision documented in `README.md` for verification. When
+This is Lares Exact, the alpha client built with Exact, for macOS, iOS and web. Keep alpha setup in this folder and use
+the shared Lares API. Use the Exact revision documented in `README.md` for verification. When
 updating that revision, verify the three supported hosts before changing the documented pin.
 Only distribute a build or submit feedback to Exact when the user asks.
 
 Read `README.md` for the layout and its rules, and follow them: screens in `src/<feature>/`, their
 shapes beside them, their data in `logic/<feature>/`, shared controls in `src/ui/`, and
-`app.contract` as the navigation shell. Reuse `@rakazo/contracts` types and the `@rakazo/core`
+`app.contract` as the navigation shell. Reuse `@lares/contracts` types and the `@lares/core`
 entries rather than restating server shapes or shared behaviour, and run `bun run shared` after
 changing either package. Tests use fixture answers only, so they pass with no server running.
 
@@ -49,7 +49,7 @@ Setup:
 
 - Exact runs from a checkout (`EXACT=<path>`), with Bun 1.4.2 and the Apple Silicon Rust toolchain. `EXACT_IDENTITY=-` signs the Mac build ad hoc.
 - `bun run shared` first, and again after changing `packages/contracts` or `packages/core`: `shared/` is generated and not committed. `bun run tokens` regenerates `app.forma`.
-- `tools/dev-backend.sh [port]` is a throwaway API with scripted bots and a demo account. `.env.local` holds `RAKAZO_API_URL`. The web build is trusted by it only on port 8765 (`bun exact.mjs agent web --port 8765 …`). `tools/dev-backend.sh --connectors [port] [postgres-port] [container]` adds offline app connectors, so Connect apps has a catalog.
+- `tools/dev-backend.sh [port]` is a throwaway API with scripted bots and a demo account. `.env.local` holds `LARES_API_URL`. The web build is trusted by it only on port 8765 (`bun exact.mjs agent web --port 8765 …`). `tools/dev-backend.sh --connectors [port] [postgres-port] [container]` adds offline app connectors, so Connect apps has a catalog.
 - An Exact package (`@exact/in-app-browser`) is not a `package.json` dependency: `exact add` writes a `file:` path into the checkout, which fails every install where no checkout exists. Name it in `tools/link-packages.mjs` instead; `bun run shared` links it into `node_modules`.
 
 The loop:

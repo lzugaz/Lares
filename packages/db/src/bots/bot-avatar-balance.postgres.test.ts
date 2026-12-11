@@ -1,5 +1,5 @@
-import { LARES_AVATAR_STYLES, parseBotAvatarValue } from "@rakazo/contracts";
-import { botLookStyle, newClientId } from "@rakazo/core";
+import { LARES_AVATAR_STYLES, parseBotAvatarValue } from "@lares/contracts";
+import { botLookStyle, newClientId } from "@lares/core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";

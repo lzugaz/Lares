@@ -1,5 +1,5 @@
-import type { PageState } from "@rakazo/contracts";
-import { errorCode } from "@rakazo/core";
+import type { PageState } from "@lares/contracts";
+import { errorCode } from "@lares/core";
 import { useCallback, useEffect, useRef } from "react";
 
 export type PageStateSave = { pageId: string; values: PageState };

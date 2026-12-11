@@ -1,5 +1,5 @@
-import type { LabFeature, WorkspaceAppDescriptor } from "@rakazo/contracts";
-import { enabledWorkspaceApps } from "@rakazo/contracts";
+import type { LabFeature, WorkspaceAppDescriptor } from "@lares/contracts";
+import { enabledWorkspaceApps } from "@lares/contracts";
 import { useMemo, useSyncExternalStore } from "react";
 import { getLabs, subscribeLabs } from "./bootstrap";
 

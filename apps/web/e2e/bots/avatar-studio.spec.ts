@@ -3,7 +3,7 @@ import { captureScreenshot, completeOnboarding, openBotPanel, signup } from "../
 
 test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `avatar-studio-${stamp}@rakazo.test`, "password12", "Avatar Studio");
+  await signup(page, `avatar-studio-${stamp}@lares.test`, "password12", "Avatar Studio");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -28,7 +28,7 @@ test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo
   const temple = studio.getByRole("button", { name: "Shape 8", exact: true });
   await temple.click();
   await expect(temple).toHaveAttribute("aria-pressed", "true");
-  await expect(studio.locator(".rakazo-lares-avatar[data-lares-style='temple']")).toHaveCount(1);
+  await expect(studio.locator(".lares-lares-avatar[data-lares-style='temple']")).toHaveCount(1);
 
   await studio.getByRole("button", { name: "Color #FFAF38" }).click();
   await expect(temple).toHaveAttribute("aria-pressed", "true");

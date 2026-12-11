@@ -1,6 +1,6 @@
 import { MenuView } from "@expo/ui/community/menu";
+import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@rakazo/contracts";
 import type { Href } from "expo-router";
 import { useRouter } from "expo-router";
 import type { ReactNode } from "react";

@@ -25,30 +25,30 @@ export const IT_MESSAGES: Record<string, string> = {
     "Inserisci questo codice in Lares per confermare la tua identità:",
   Unsubscribe: "Annulla iscrizione",
   "Open Lares": "Apri Lares",
-  "We received your Rakazo plugin": "Abbiamo ricevuto il tuo plugin per Rakazo",
-  "Confirm your Rakazo page claim": "Conferma la rivendicazione della tua pagina Rakazo",
+  "We received your Lares plugin": "Abbiamo ricevuto il tuo plugin per Lares",
+  "Confirm your Lares page claim": "Conferma la rivendicazione della tua pagina Lares",
   "Confirm claim": "Conferma rivendicazione",
   "We review every claim once it's confirmed and will email you when it's done.":
     "Esaminiamo ogni rivendicazione una volta confermata e ti invieremo un'email al termine.",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "Questo link scade tra un giorno. Se non hai rivendicato una pagina, ignora questa email.",
-  "Your Rakazo page claim: {name}": "La tua rivendicazione della pagina Rakazo: {name}",
+  "Your Lares page claim: {name}": "La tua rivendicazione della pagina Lares: {name}",
   "Your changes to the {name} page are approved.":
     "Le tue modifiche alla pagina {name} sono state approvate.",
   "We couldn't approve your changes to the {name} page.":
     "Non abbiamo potuto approvare le tue modifiche alla pagina {name}.",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Grazie per aver inviato un plugin al marketplace di Rakazo.",
+  "Thanks for submitting a plugin to the Lares marketplace.":
+    "Grazie per aver inviato un plugin al marketplace di Lares.",
   "We review every submission and will email you when it's done.":
     "Esaminiamo ogni invio e ti invieremo un'email al termine.",
   "If you did not submit a plugin, ignore this email.":
     "Se non hai inviato alcun plugin, ignora questa email.",
-  "{name} is in the Rakazo marketplace": "{name} è nel marketplace di Rakazo",
-  "Your Rakazo plugin submission: {name}": "Il tuo invio del plugin su Rakazo: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name} è ora pubblicato nel marketplace dei plugin di Rakazo.",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "Non abbiamo potuto pubblicare {name} nel marketplace dei plugin di Rakazo.",
+  "{name} is in the Lares marketplace": "{name} è nel marketplace di Lares",
+  "Your Lares plugin submission: {name}": "Il tuo invio del plugin su Lares: {name}",
+  "{name} is now listed in the Lares plugin marketplace.":
+    "{name} è ora pubblicato nel marketplace dei plugin di Lares.",
+  "We couldn't list {name} in the Lares plugin marketplace.":
+    "Non abbiamo potuto pubblicare {name} nel marketplace dei plugin di Lares.",
   "Your saved computer files will be deleted": "I file salvati del tuo computer verranno eliminati",
   "Your saved computer files will be deleted on {date} unless you resubscribe.":
     "I file salvati del tuo computer verranno eliminati il {date} a meno che non riattivi l'abbonamento.",

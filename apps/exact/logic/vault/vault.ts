@@ -1,14 +1,14 @@
-import type { AccountSecurity, VaultKind, VaultPolicy, VaultRevealed } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts/auth";
-import { VaultPolicy as Policies } from "@rakazo/contracts/bot-secrets";
-import { VAULT_KINDS, vaultKind } from "@rakazo/contracts/vault-items";
+import type { AccountSecurity, VaultKind, VaultPolicy, VaultRevealed } from "@lares/contracts";
+import { identityConfirmationProviders } from "@lares/contracts/auth";
+import { VaultPolicy as Policies } from "@lares/contracts/bot-secrets";
+import { VAULT_KINDS, vaultKind } from "@lares/contracts/vault-items";
 import {
   siteHost,
   vaultAccessControls,
   vaultBotChoices,
   vaultBotsChoosable,
   vaultSaveDrops,
-} from "@rakazo/core/vault";
+} from "@lares/core/vault";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, auth, KEPT, reply, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { signInHash } from "../auth/session.ts";

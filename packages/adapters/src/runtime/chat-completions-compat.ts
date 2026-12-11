@@ -1,5 +1,5 @@
 import type { Api, Model, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@lares/core";
 
 /**
  * OpenAI-compatible servers render `messages` through the model's chat template and

@@ -1,5 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import type { DeploymentModelSettings as Settings } from "@rakazo/contracts";
+import type { DeploymentModelSettings as Settings } from "@lares/contracts";
 import {
   Button,
   Field,
@@ -10,7 +9,8 @@ import {
   OptionSelect,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@lares/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { Notice } from "../../components/Notice";

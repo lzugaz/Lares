@@ -1,7 +1,7 @@
-import type { BillingPlanPayment, PartnerProgram } from "@rakazo/adapter-kit";
-import { BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb } from "@rakazo/db";
+import type { BillingPlanPayment, PartnerProgram } from "@lares/adapter-kit";
+import { BillingCustomerNotFoundError } from "@lares/adapter-kit";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createPartnerSales } from "./partner-sales.js";
 
@@ -23,7 +23,7 @@ dbTests("partner program sales", () => {
       data: {
         id,
         name,
-        email: `${id}@rakazo.test`,
+        email: `${id}@lares.test`,
         emailVerified: true,
         signupPartnerClickId: partnerClickId,
       },

@@ -1,6 +1,6 @@
-# Rakazo Exact (alpha)
+# Lares Exact (alpha)
 
-Rakazo Exact is an alpha Rakazo client built with [Exact](https://github.com/expo/exact), Expo's
+Lares Exact is an alpha Lares client built with [Exact](https://github.com/expo/exact), Expo's
 framework with a Rust engine. The screens are written in its Contract language and the data code in
 TypeScript.
 One source builds a native iOS app, a native macOS app and a web app. It talks to the same API as
@@ -56,7 +56,7 @@ kanban columns side by side on a window and sections on a phone, or a table. A t
 to another column; a ticket opens with its title, description, owner, status, priority and comments,
 and a new one is created from the board. A run's alert shows as the system's notification unless its
 chat is open in front, and opens that chat when tapped. The app's icon counts the unread chats of
-every Space that are not snoozed. A `rakazo-exact://` link in the web's shape (`/app/<bot>`,
+every Space that are not snoozed. A `lares-exact://` link in the web's shape (`/app/<bot>`,
 `/app/g/<group>`, `/app?settings=<section>`, each with an optional `space`) opens that chat or
 settings pane.
 
@@ -69,7 +69,7 @@ settings pane.
 | `src/ui/`          | The component library, one component per job: `avatar` (the drawn bot face), `buttons`, `fields`, `settings` (the cards settings are built from), `sheet` (a sheet's size), `table` (a Markdown table) and `icons` (generated: the icons Exact's symbols lack, drawn from Lucide). Screens compose these with the platform's own bars, sheets, lists and alerts. |
 | `app.ts`           | The data module's entry. It only re-exports from `logic/`.                                                                                                                                                                                                                                                                                                       |
 | `logic/<feature>/` | The data module, in TypeScript, with the same feature folders as `src/`. `api/` is the transport (RPC calls, auth routes, live streams) and `common/` holds what more than one feature uses.                                                                                                                                                                     |
-| `app.forma`        | The colour, corner radius, control height and row height tokens, generated from `@rakazo/ui-tokens` by `bun run tokens`. Screens name tokens (`background`, `radius.card`, `control.sm`), never values.                                                                                                                                                          |
+| `app.forma`        | The colour, corner radius, control height and row height tokens, generated from `@lares/ui-tokens` by `bun run tokens`. Screens name tokens (`background`, `radius.card`, `control.sm`), never values.                                                                                                                                                           |
 | `tests/`           | Tests, one `*.test.contract` file per feature. They run unchanged on every host against fixture answers, with no network.                                                                                                                                                                                                                                        |
 | `tools/`           | Scripts for developing the app: `dev-backend.sh`, `sync-shared.mjs` and `link-packages.mjs` (`bun run shared`), `sync-tokens.mjs` (`bun run tokens`). Nothing the app reads at run time.                                                                                                                                                                         |
 | `shared/`          | Generated, not committed. See below.                                                                                                                                                                                                                                                                                                                             |
@@ -89,13 +89,13 @@ settings pane.
   writes is a verb (`sendMessage`, `renameSpace`) and answers through `reply()`, so a refusal
   reaches the screen as `error` text. Every request goes through `rpc()`, `auth()` or
   `rpcStream()` in `logic/api/client.ts`.
-- Server types come from `@rakazo/contracts` with `import type`, and a source's own answer from
-  `Result<"name">`. Behaviour the other clients share comes from `@rakazo/core`, never a copy.
+- Server types come from `@lares/contracts` with `import type`, and a source's own answer from
+  `Result<"name">`. Behaviour the other clients share comes from `@lares/core`, never a copy.
 
 ## Shared code
 
-The app shares server address validation, a bot's email address names, which memory notes are empty or deletable, a group's member limits and default name, the Labs features, and types from `@rakazo/contracts` and the entries of
-`@rakazo/core`, so it behaves as the other clients do: `live-thread` folds thread events, `thread-cards` reads questions (and what answers them), drafts,
+The app shares server address validation, a bot's email address names, which memory notes are empty or deletable, a group's member limits and default name, the Labs features, and types from `@lares/contracts` and the entries of
+`@lares/core`, so it behaves as the other clients do: `live-thread` folds thread events, `thread-cards` reads questions (and what answers them), drafts,
 helpers, app connections, bot-to-bot exchanges, tool work, files and how each is labelled and previewed, failed runs, what a message offers (copy, reply, reactions), who a reply names, a chat's preview line and the bots a message names, `avatar-art` draws bot avatars, group avatars and chat colours,
 `app-catalog` orders the app catalog, tells what is connected and holds the server, plugin and source rules Connect apps shares, `routine-presets` holds the
 routine schedule presets, drafts, copies and run history the web's editor uses, `search` keys, dedupes and previews the Space search's results, `bot-sections` groups the chat list into pinned
@@ -122,11 +122,11 @@ To share more of core, export it from one of those entries, or add an entry to
 
 ## Where Exact stands
 
-`scripts/feature-map/feature-map.mjs` lists what a person can do in Rakazo, where web, mobile and Exact each have
+`scripts/feature-map/feature-map.mjs` lists what a person can do in Lares, where web, mobile and Exact each have
 it, and Exact's status. To print Exact's gaps, missing first, from the repository root:
 
 ```sh
-pnpm --filter @rakazo/exact parity
+pnpm --filter @lares/exact parity
 ```
 
 The same command lists any web route, settings section or right panel, Expo route, or Exact route
@@ -136,10 +136,10 @@ fails on it. Mark a feature `done` or `partial` only after reading the Exact scr
 ## Build a macOS alpha download
 
 The `release-exact` workflow on `main` takes a version such as `0.1.0-alpha.1`. It builds
-`Rakazo Exact.app` for Apple silicon, signs it with Developer ID, notarizes the app and disk
+`Lares Exact.app` for Apple silicon, signs it with Developer ID, notarizes the app and disk
 image, and drafts a separate GitHub prerelease. Publish the draft after testing the disk image
-on a Mac. The installer keeps Rakazo Exact beside the standard Rakazo app and defaults to
-Rakazo Cloud. The sign-in screen can also use a self-hosted Rakazo server.
+on a Mac. The installer keeps Lares Exact beside the standard Lares app and defaults to
+Lares Cloud. The sign-in screen can also use a self-hosted Lares server.
 
 The workflow uses the desktop release environment's Developer ID certificate and Apple
 notarization credentials. The iOS and web alpha still use their own build and distribution paths.
@@ -148,7 +148,7 @@ notarization credentials. The iOS and web alpha still use their own build and di
 
 Use an Apple silicon Mac with Xcode, Rust and Bun 1.4.2. See the
 [Exact prerequisites](https://github.com/expo/exact/blob/dd58f7527a7c7357dba3a450870738cd4c41bb30/README.md#quick-start)
-for the SDKs and toolchain. The local demo API also needs Docker and Rakazo's Node and pnpm
+for the SDKs and toolchain. The local demo API also needs Docker and Lares's Node and pnpm
 toolchain.
 
 Set up Exact once. Use the tested revision below, since Exact is still changing quickly.
@@ -160,7 +160,7 @@ git checkout dd58f7527a7c7357dba3a450870738cd4c41bb30
 bun scripts/exact.mjs setup
 ```
 
-From the Rakazo repository root, start the demo API and leave it running:
+From the Lares repository root, start the demo API and leave it running:
 
 ```sh
 pnpm install
@@ -168,13 +168,13 @@ pnpm db:generate
 apps/exact/tools/dev-backend.sh --connectors
 ```
 
-In a second terminal, from the Rakazo repository root:
+In a second terminal, from the Lares repository root:
 
 ```sh
 cd apps/exact
 export EXACT=/absolute/path/to/exact
 bun run shared
-printf '%s\n' 'RAKAZO_API_URL=http://127.0.0.1:3140' > .env.local
+printf '%s\n' 'LARES_API_URL=http://127.0.0.1:3140' > .env.local
 EXACT_IDENTITY=- bun exact.mjs mac --run
 ```
 
@@ -192,7 +192,7 @@ bun exact.mjs test web          # or test macos, test ios
 bun run build:web && bun run start  # build locally, then serve the static output
 ```
 
-The Exact alpha builds with its own toolchain and is outside Rakazo's production build.
+The Exact alpha builds with its own toolchain and is outside Lares's production build.
 
 ## Platform limits
 

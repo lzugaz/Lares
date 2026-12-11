@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@lares/core/test-async";
 import type { BrowserWindow, MenuItemConstructorOptions } from "electron";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { desktop } from "../desktop-state.js";
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   switchToSavedServer: vi.fn(),
 }));
 vi.mock("electron", () => ({
-  app: { name: "Rakazo" },
+  app: { name: "Lares" },
   dialog: { showMessageBox: mocks.showMessageBox },
   Menu: {
     buildFromTemplate: (template: MenuItemConstructorOptions[]) => {
@@ -72,7 +72,7 @@ afterEach(() => {
 
 describe("the server menu", () => {
   const cloud = { mode: "existing" as const, serverUrl: "https://cloud.example.test" };
-  const selfHosted = { mode: "existing" as const, serverUrl: "https://rakazo.example.test" };
+  const selfHosted = { mode: "existing" as const, serverUrl: "https://lares.example.test" };
 
   it("switches straight to a saved server and rebuilds to show the outcome", async () => {
     desktop.localStack = { managedStackRunning: () => false } as typeof desktop.localStack;
@@ -88,9 +88,9 @@ describe("the server menu", () => {
       updaterEnvironment: {} as never,
     })();
     expect(item("cloud.example.test")?.checked).toBe(true);
-    item("rakazo.example.test")!.click!(undefined as never, undefined, {} as never);
+    item("lares.example.test")!.click!(undefined as never, undefined, {} as never);
     expect(mocks.switchToSavedServer).toHaveBeenCalledExactlyOnceWith(selfHosted);
-    await vi.waitFor(() => expect(item("rakazo.example.test")?.checked).toBe(true));
+    await vi.waitFor(() => expect(item("lares.example.test")?.checked).toBe(true));
     expect(item("cloud.example.test")?.checked).toBe(false);
   });
 
@@ -107,11 +107,11 @@ describe("the server menu", () => {
       revokeLocalComputerAccess: async () => {},
       updaterEnvironment: {} as never,
     })();
-    item("rakazo.example.test")!.click!(undefined as never, undefined, {} as never);
+    item("lares.example.test")!.click!(undefined as never, undefined, {} as never);
     await vi.waitFor(() =>
       expect(mocks.showMessageBox).toHaveBeenCalledWith(
         expect.objectContaining({
-          message: "rakazo.example.test",
+          message: "lares.example.test",
           detail: "Could not reach that address.",
         }),
       ),

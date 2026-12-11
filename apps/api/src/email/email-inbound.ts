@@ -1,23 +1,23 @@
 import { createHash } from "node:crypto";
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import type { InboundEmail } from "@rakazo/adapters";
+import type { MessagingInboundAttachment } from "@lares/adapter-kit";
+import type { InboundEmail } from "@lares/adapters";
 import {
   INBOUND_EMAIL_MAX_BYTES,
   ownerChatThreadId,
   readInboundEmail,
   resolveInboundThread,
   storedRoutinesStartedBy,
-} from "@rakazo/adapters";
-import type { RoutineEmailSenders } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import type { EventFieldValue, RoutineEvent } from "@rakazo/core";
+} from "@lares/adapters";
+import type { RoutineEmailSenders } from "@lares/contracts";
+import { ATTACHMENT_MAX_COUNT } from "@lares/contracts";
+import type { EventFieldValue, RoutineEvent } from "@lares/core";
 import {
   AttachmentValidationError,
   INBOUND_ROUTINE_MAX,
   sanitizeMessagingLabel,
-} from "@rakazo/core";
-import { hasValidBearerToken } from "@rakazo/core/node/secrets-guard";
-import type { EmailAttachment, ThreadEvents } from "@rakazo/db";
+} from "@lares/core";
+import { hasValidBearerToken } from "@lares/core/node/secrets-guard";
+import type { EmailAttachment, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
   assertBotChatOpen,
@@ -29,8 +29,8 @@ import {
   SpaceDeletionInProgressError,
   spacePaused,
   storedEmailAttachments,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { Hono } from "hono";
 import { cancelBody, readBoundedBytes } from "../http/http-body.js";
 import {

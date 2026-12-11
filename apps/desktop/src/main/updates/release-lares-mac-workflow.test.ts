@@ -27,7 +27,7 @@ describe("Lares Mac release workflow", () => {
   it("publishes only from a tag, with the server bundle beside the app at the address the app reads", () => {
     expect(workflow.jobs.publish?.if).toBe("github.ref_type == 'tag'");
     expect(source).toContain("/releases/download/");
-    expect(source).toContain("rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz");
+    expect(source).toContain("lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz");
     expect(source).toContain("release-files/*");
     expect(source).toContain("--universal");
   });

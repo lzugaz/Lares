@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { parseMcpOAuthAuthorizationParams } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@lares/adapter-kit";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
+import { parseMcpOAuthAuthorizationParams } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { getLogger } from "@lares/logging";
 import { z } from "zod";
 
 const ENV_NAME = "MCP_OAUTH_DEFAULT_CLIENTS";

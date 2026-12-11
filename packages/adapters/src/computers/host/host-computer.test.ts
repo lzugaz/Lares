@@ -10,9 +10,9 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { ComputerRef, ProcessEvent } from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { ComputerRef, ProcessEvent } from "@lares/adapter-kit";
+import { SandboxFileTooLargeError } from "@lares/adapter-kit";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { win32NtRelativeAvailable } from "../../providers/computer/desktop/desktop-sandbox-win32-path.js";
 import { LocalAgentHomeStore } from "../../storage/home.js";
@@ -54,7 +54,7 @@ describe("native host computer transport", () => {
   let url: string;
   let computer: ComputerRef;
   beforeEach(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), "rakazo-host-test-")));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), "lares-host-test-")));
     server = await startHostComputerServer({ root, token, hostname: "127.0.0.1" });
     url = `http://127.0.0.1:${server.port}`;
     client = new HostComputerSandbox(url, token);
@@ -158,11 +158,11 @@ describe("native host computer transport", () => {
           argv: [
             process.execPath,
             "-e",
-            "console.log(process.argv[1]); console.error(process.env.RAKAZO_TEST_REMOVED ?? 'unset')",
+            "console.log(process.argv[1]); console.error(process.env.LARES_TEST_REMOVED ?? 'unset')",
             payload,
           ],
-          env: { ...nodeEnv, RAKAZO_TEST_REMOVED: "remove" },
-          unsetEnv: ["RAKAZO_TEST_REMOVED"],
+          env: { ...nodeEnv, LARES_TEST_REMOVED: "remove" },
+          unsetEnv: ["LARES_TEST_REMOVED"],
         },
         context,
       ),

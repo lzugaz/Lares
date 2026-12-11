@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@lares/adapter-kit";
 
 export const collectionToolDefinitions: ConnectorTool[] = [
   {

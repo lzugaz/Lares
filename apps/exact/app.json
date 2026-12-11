@@ -8,7 +8,7 @@
         "src": "assets/splash.png",
         "width": 200
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["lares-exact"]
     },
     "macos": {
       "minimumOS": "14.0",
@@ -18,7 +18,7 @@
         "minWidth": 760,
         "minHeight": 520
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["lares-exact"]
     }
   },
   "deploy": {
@@ -29,10 +29,10 @@
     }
   },
   "$schema": ".exact/checkout/scripts/app.schema.json",
-  "name": "Rakazo Exact",
+  "name": "Lares Exact",
   "data": ["op-ignore", "lpignore", "bwignore", "form-type"],
-  "short_name": "Rakazo Exact",
-  "id": "com.rakazo.exact",
+  "short_name": "Lares Exact",
+  "id": "com.lares.exact",
   "start_url": "/",
   "display": "standalone",
   "share_target": {
@@ -78,8 +78,8 @@
     "background_color": "#141414"
   },
   "app": {
-    "id": "com.rakazo.exact",
-    "name": "Rakazo Exact"
+    "id": "com.lares.exact",
+    "name": "Lares Exact"
   },
-  "env": ["RAKAZO_API_URL"]
+  "env": ["LARES_API_URL"]
 }

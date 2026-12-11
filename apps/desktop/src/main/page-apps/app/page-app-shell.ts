@@ -2,7 +2,7 @@ import type { BrowserWindow } from "electron";
 import type { IpcCaller } from "../../ipc/ipc.js";
 
 /** Serves the app window's shell and the page's frame, each with its own policy. */
-export const PAGE_APP_SCHEME = "rakazo-page-app";
+export const PAGE_APP_SCHEME = "lares-page-app";
 export const SHELL_ORIGIN = `${PAGE_APP_SCHEME}://shell`;
 export const SHELL_URL = `${SHELL_ORIGIN}/page-app-shell.html`;
 export const FRAME_ORIGIN = `${PAGE_APP_SCHEME}://frame`;

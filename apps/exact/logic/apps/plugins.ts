@@ -1,5 +1,5 @@
-import type { CapabilityInstall, McpServer, PluginPart, PluginPreview } from "@rakazo/contracts";
-import { PluginPartSchema } from "@rakazo/contracts";
+import type { CapabilityInstall, McpServer, PluginPart, PluginPreview } from "@lares/contracts";
+import { PluginPartSchema } from "@lares/contracts";
 import {
   browsablePlugins,
   catalogItemKey,
@@ -13,10 +13,10 @@ import {
   pluginInstallIsReadOnly,
   pluginSearchText,
   selectPluginInstall,
-} from "@rakazo/core/app-catalog";
-import { canShareWithOrganization, organizationOfSpace } from "@rakazo/core/organizations";
-import { pluginCategoryName } from "@rakazo/i18n/plugin-category-messages";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/core/app-catalog";
+import { canShareWithOrganization, organizationOfSpace } from "@lares/core/organizations";
+import { pluginCategoryName } from "@lares/i18n/plugin-category-messages";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { reply, rethrowBake, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

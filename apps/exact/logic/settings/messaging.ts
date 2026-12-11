@@ -1,5 +1,5 @@
-import { messagingChatApps, messagingProviderName } from "@rakazo/core/messaging-providers";
-import { messagingRequests } from "@rakazo/core/messaging-requests";
+import { messagingChatApps, messagingProviderName } from "@lares/core/messaging-providers";
+import { messagingRequests } from "@lares/core/messaging-requests";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 

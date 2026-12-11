@@ -21,7 +21,7 @@ interface LocalEnvInput {
 
 /**
  * The deployment-local model settings documented in docs/self-host-models.md. A localhost URL
- * also works under Docker Compose, which maps it to the host through RAKAZO_LOOPBACK_HOST.
+ * also works under Docker Compose, which maps it to the host through LARES_LOOPBACK_HOST.
  */
 export function localModelEnv(input: LocalEnvInput): Record<string, string> {
   const { modelName, fit, vision } = input;
@@ -44,12 +44,12 @@ export function localModelEnv(input: LocalEnvInput): Record<string, string> {
     vision ? vision.fit.contextWindow : Number.POSITIVE_INFINITY,
   );
   return {
-    RAKAZO_LOCAL_MODELS: models.join(","),
-    RAKAZO_LOCAL_MODELS_URL: `${trimSlash(input.ollamaUrl ?? DEFAULT_OLLAMA_URL)}/v1`,
-    RAKAZO_LOCAL_CONTEXT_WINDOW: String(contextWindow),
-    RAKAZO_LOCAL_MAX_TOKENS: String(Math.min(8192, Math.floor(contextWindow / 4))),
-    RAKAZO_LOCAL_VISION_MODELS: visionModels.join(","),
-    RAKAZO_LOCAL_REASONING_MODELS: reasoningModels.join(","),
+    LARES_LOCAL_MODELS: models.join(","),
+    LARES_LOCAL_MODELS_URL: `${trimSlash(input.ollamaUrl ?? DEFAULT_OLLAMA_URL)}/v1`,
+    LARES_LOCAL_CONTEXT_WINDOW: String(contextWindow),
+    LARES_LOCAL_MAX_TOKENS: String(Math.min(8192, Math.floor(contextWindow / 4))),
+    LARES_LOCAL_VISION_MODELS: visionModels.join(","),
+    LARES_LOCAL_REASONING_MODELS: reasoningModels.join(","),
     PI_DEFAULT_PROVIDER: "local",
     PI_DEFAULT_MODEL: modelName,
     PI_DEFAULT_CREDENTIALS: "host",

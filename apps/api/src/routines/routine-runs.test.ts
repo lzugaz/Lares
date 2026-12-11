@@ -1,15 +1,15 @@
-import type { Actor } from "@rakazo/contracts";
-import { RoutineHistorySchema } from "@rakazo/contracts";
-import { runFailureError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { memberVisibleWhere, routineActorVisibleWhere } from "@rakazo/db";
+import type { Actor } from "@lares/contracts";
+import { RoutineHistorySchema } from "@lares/contracts";
+import { runFailureError } from "@lares/core";
+import type { PrismaClient } from "@lares/db";
+import { memberVisibleWhere, routineActorVisibleWhere } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { listRoutineRuns } from "./routine-runs.js";
 
 const actor: Actor = {
   userId: "user-1",
   spaceId: "space-1",
-  email: "user@rakazo.test",
+  email: "user@lares.test",
   isDeploymentOwner: false,
 };
 const at = new Date("2026-01-02T12:00:00Z");

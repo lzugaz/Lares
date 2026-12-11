@@ -1,4 +1,4 @@
-import type { AgentUsage } from "@rakazo/adapter-kit";
+import type { AgentUsage } from "@lares/adapter-kit";
 import { z } from "zod";
 import {
   modelProviderAllowed,

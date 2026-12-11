@@ -1,4 +1,4 @@
-import { formatMinorAmount } from "@rakazo/core/spending";
+import { formatMinorAmount } from "@lares/core/spending";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { ApiError, auth, KEPT, reply, rethrowBake, rpc } from "../api/client.ts";
 import { issuedToken } from "../auth/session.ts";
@@ -48,7 +48,7 @@ export function invitePath(text: string): string {
   } catch {
     return "";
   }
-  // The app's own scheme reads its first segment as the host: rakazo-exact://invite/abc.
+  // The app's own scheme reads its first segment as the host: lares-exact://invite/abc.
   const path =
     url.protocol.startsWith("http") || url.protocol === "app:"
       ? url.pathname

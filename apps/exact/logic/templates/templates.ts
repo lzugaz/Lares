@@ -1,7 +1,7 @@
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
-import { isCatalogItemConnected } from "@rakazo/core/app-catalog";
-import { botTemplateApps } from "@rakazo/core/bot-templates";
-import { formatCron } from "@rakazo/core/routine-presets";
+import type { Connection, ConnectionCatalogItem } from "@lares/contracts";
+import { isCatalogItemConnected } from "@lares/core/app-catalog";
+import { botTemplateApps } from "@lares/core/bot-templates";
+import { formatCron } from "@lares/core/routine-presets";
 import type { Sources } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

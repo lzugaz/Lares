@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui/react/macro";
 import type {
   VoiceCatalogEntry,
   VoiceCredential,
@@ -6,7 +5,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -15,9 +14,10 @@ import {
   remainingVoiceDraftEdits,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@lares/contracts";
+import { fetchFresh, writeSaved } from "@lares/core/query";
+import { bestEffort } from "@lares/logging/best-effort";
+import { useLingui } from "@lingui/react/macro";
 import { isCancelledError } from "@tanstack/react-query";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

@@ -1,9 +1,9 @@
+import type { ConnectionCatalogItem, McpServer, PluginMarketplaceEntry } from "@lares/contracts";
+import { mcpServerConnection } from "@lares/contracts";
+import { catalogItemAccounts, catalogItemKey } from "@lares/core";
+import { mcpServerStatusLabel } from "@lares/i18n/plugin-catalog";
+import { Button, SectionHeading } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionCatalogItem, McpServer, PluginMarketplaceEntry } from "@rakazo/contracts";
-import { mcpServerConnection } from "@rakazo/contracts";
-import { catalogItemAccounts, catalogItemKey } from "@rakazo/core";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
-import { Button, SectionHeading } from "@rakazo/ui-web";
 import { Check, ChevronLeft, CircleAlert, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { ROW_BUTTON, ROW_HOVER, ROW_SHELL } from "../../components/integrations/plugin-marketplace";

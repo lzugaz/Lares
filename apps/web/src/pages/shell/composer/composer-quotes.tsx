@@ -1,7 +1,7 @@
+import type { ThreadMessage } from "@lares/contracts";
+import { REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@lares/contracts";
+import { Button, Input } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@rakazo/contracts";
-import { Button, Input } from "@rakazo/ui-web";
 import { X } from "lucide-react";
 import { useDismissOnEscape } from "../chat/chat-context";
 import type { ArmedQuote } from "./use-composer-actions";

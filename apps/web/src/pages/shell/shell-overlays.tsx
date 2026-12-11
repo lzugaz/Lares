@@ -1,8 +1,8 @@
+import type { Bot, BotAvatarSet, LabFeature, Me, Space } from "@lares/contracts";
+import { parseLabs, withLab } from "@lares/contracts";
+import type { connectedAppMarks } from "@lares/core";
+import { chatThreadKey } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, BotAvatarSet, LabFeature, Me, Space } from "@rakazo/contracts";
-import { parseLabs, withLab } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
-import { chatThreadKey } from "@rakazo/core";
 import type { RefObject } from "react";
 import { useEffect } from "react";
 import { lazyOverlay } from "../../components/ErrorBoundary";

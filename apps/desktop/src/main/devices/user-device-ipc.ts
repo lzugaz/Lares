@@ -1,5 +1,5 @@
-import type { RakazoDesktopDevice } from "@rakazo/contracts";
-import { BrowserEgressHosts, Id } from "@rakazo/contracts";
+import type { LaresDesktopDevice } from "@lares/contracts";
+import { BrowserEgressHosts, Id } from "@lares/contracts";
 import { dialog } from "electron";
 import { desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";
@@ -35,7 +35,7 @@ export function registerUserDeviceIpc() {
   /** The remote server the app window shows; null for the local stack, or once the window moved on. */
   const remoteDeviceOrigin = (event: IpcCaller) =>
     sentFrom("app", event) ? remoteServerOrigin() : null;
-  const deviceState = async (origin: string | null): Promise<RakazoDesktopDevice | null> => {
+  const deviceState = async (origin: string | null): Promise<LaresDesktopDevice | null> => {
     const state = origin === null ? null : desktop.userDevices?.state(origin);
     return state ? { ...state, name: await deviceName() } : null;
   };

@@ -1,4 +1,4 @@
-import type { DesktopSetup } from "@rakazo/contracts";
+import type { DesktopSetup } from "@lares/contracts";
 import { dialog } from "electron";
 import { desktop } from "../desktop-state.js";
 import { handleIpc } from "../ipc/ipc.js";

@@ -1,5 +1,5 @@
-import type { DesktopLocalStackPhase, DesktopLocalStackState } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { DesktopLocalStackPhase, DesktopLocalStackState } from "@lares/contracts";
+import { deferred, flush } from "@lares/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { reportDesktopError } from "../system/monitoring.js";
 import {
@@ -114,7 +114,7 @@ describe("stop stack left behind", () => {
     await stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: running,
       rebuildMenu,
     }).decided;
@@ -128,7 +128,7 @@ describe("stop stack left behind", () => {
     await stopStackLeftBehind({
       previousMode: "new",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: unflagged,
       rebuildMenu: vi.fn(),
     }).decided;
@@ -214,7 +214,7 @@ describe("stop stack left behind", () => {
     const stop = stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: own,
       rebuildMenu: vi.fn(),
     });
@@ -272,7 +272,7 @@ describe("stop stack left behind", () => {
     await stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: pulling,
       rebuildMenu: vi.fn(),
     }).decided;
@@ -286,7 +286,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: missing,
       rebuildMenu: vi.fn(),
     });
@@ -301,7 +301,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://lares.example",
       stack: idle,
       rebuildMenu: vi.fn(),
     });
@@ -319,7 +319,7 @@ describe("stop stack left behind", () => {
       stopStackLeftBehind({
         previousMode: "existing",
         mode: "existing",
-        serverUrl: "https://rakazo.example",
+        serverUrl: "https://lares.example",
         stack: rejecting,
         rebuildMenu,
       });

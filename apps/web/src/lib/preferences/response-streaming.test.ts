@@ -1,4 +1,4 @@
-import { RESPONSE_STREAMING_STORAGE_KEY } from "@rakazo/core";
+import { RESPONSE_STREAMING_STORAGE_KEY } from "@lares/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(() => {

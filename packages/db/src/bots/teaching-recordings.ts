@@ -1,7 +1,7 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import type { TeachRecordingEvent, TeachSnapshot } from "@rakazo/core";
-import { buildPlaybookFromRecording } from "@rakazo/core";
+import type { RealtimeFanout } from "@lares/adapter-kit";
+import type { MessageBlock } from "@lares/contracts";
+import type { TeachRecordingEvent, TeachSnapshot } from "@lares/core";
+import { buildPlaybookFromRecording } from "@lares/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { runAsSystemInTransaction } from "../database/row-security.js";
 import { notifyRealtime } from "../threads/event-stream.js";

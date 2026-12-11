@@ -1,4 +1,4 @@
-import { chatThreadKey, shownBotThreadId } from "@rakazo/core";
+import { chatThreadKey, shownBotThreadId } from "@lares/core";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -203,8 +203,8 @@ describe("legacy send envelope cleanup", () => {
       "composerNonce",
       "composerBindings",
     ]) {
-      storage.setItem(`rakazo.${namespace}.bot:old`, "private");
-      storage.setItem(`rakazo.${namespace}.group:old`, "private");
+      storage.setItem(`lares.${namespace}.bot:old`, "private");
+      storage.setItem(`lares.${namespace}.group:old`, "private");
     }
     storage.setItem("unrelated", "keep");
     vi.stubGlobal("localStorage", storage);

@@ -1,5 +1,5 @@
-import type { Group, ThreadSnapshot } from "@rakazo/contracts";
-import type { LiveThreadSnapshot } from "@rakazo/core/live-thread";
+import type { Group, ThreadSnapshot } from "@lares/contracts";
+import type { LiveThreadSnapshot } from "@lares/core/live-thread";
 
 /** One open chat: its snapshot as live events have patched it, and the state of its stream. */
 export type OpenThread = {

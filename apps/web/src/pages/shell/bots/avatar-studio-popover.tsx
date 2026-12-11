@@ -1,8 +1,6 @@
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { LARES_AVATAR_STYLES } from "@rakazo/contracts";
-import { botLookState, botLookWithColor, botLookWithStyle } from "@rakazo/core";
+import type { BotAvatarSet } from "@lares/contracts";
+import { LARES_AVATAR_STYLES } from "@lares/contracts";
+import { botLookState, botLookWithColor, botLookWithStyle } from "@lares/core";
 import {
   BOT_COLORS,
   BotAvatar,
@@ -18,8 +16,10 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@rakazo/ui-web";
-import { Button } from "@rakazo/ui-web/components/ui/button";
+} from "@lares/ui-web";
+import { Button } from "@lares/ui-web/components/ui/button";
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
 import { Check, Pencil, Sparkles, Upload, X } from "lucide-react";
 import type { ClipboardEvent, DragEvent } from "react";
 import { useRef, useState } from "react";

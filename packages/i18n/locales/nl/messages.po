@@ -6,10 +6,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: lares-web\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: \n"
-"Last-Translator: Rakazo\n"
+"Last-Translator: Lares\n"
 "Language-Team: Dutch\n"
 "Plural-Forms: \n"
 
@@ -11711,8 +11711,8 @@ msgid "Quotes"
 msgstr "Citaten"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Lares."
-msgstr "rakazo-shared en ID's die met bot- beginnen zijn gereserveerd voor Lares."
+msgid "lares-shared and IDs starting with bot- are reserved for Lares."
+msgstr "lares-shared en ID's die met bot- beginnen zijn gereserveerd voor Lares."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Lares"

@@ -1,9 +1,9 @@
-import type { AccountExportManifest, AccountExportRecord } from "@rakazo/contracts";
+import type { AccountExportManifest, AccountExportRecord } from "@lares/contracts";
 import {
   PageIconColorSchema,
   ReplyQuotesSchema,
   RoutineEventFiltersSchema,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import { conversationModeOf } from "../bots/member-threads.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import {

@@ -1,11 +1,11 @@
+import type { Bot } from "@lares/contracts";
+import { chatThreadKey, composerDraftKey } from "@lares/core";
+import { avatarSetRequest } from "@lares/i18n/avatar-set-request";
+import { toast } from "@lares/ui-web";
+import { Button } from "@lares/ui-web/components/ui/button";
 import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { chatThreadKey, composerDraftKey } from "@rakazo/core";
-import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
-import { toast } from "@rakazo/ui-web";
-import { Button } from "@rakazo/ui-web/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { SettingsRow } from "../../../components/settings/SettingsRows";
 import { replaceComposerDraft } from "../../../lib/composer/composer-draft";

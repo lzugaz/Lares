@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { Bot } from "@rakazo/contracts";
-import { foldPeerReplies } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Bot } from "@lares/contracts";
+import { foldPeerReplies } from "@lares/core";
+import { deferred, flush } from "@lares/core/test-async";
 import { act, lazy, StrictMode, Suspense, useEffect, useRef } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

@@ -3,8 +3,8 @@ import {
   pluginSearchText,
   pluginSkillCount,
   skillPacks,
-} from "@rakazo/core/app-catalog";
-import { activeOrganizationForSpace, canShareWithOrganization } from "@rakazo/core/organizations";
+} from "@lares/core/app-catalog";
+import { activeOrganizationForSpace, canShareWithOrganization } from "@lares/core/organizations";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { reply, rethrowBake, rpc } from "../api/client.ts";
 

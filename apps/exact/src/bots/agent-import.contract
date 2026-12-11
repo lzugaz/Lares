@@ -8,7 +8,7 @@ use sheetSide from "../ui/sheet.contract"
 
 // Where an import comes from. `kind` is "backup" (an assistant's folder, chosen as a backup of it),
 // "prompt" (an assistant that writes an export when sent `prompt`), "export" (a bot's Export from
-// Rakazo) or "document" (any other assistant, sent `prompt`). `home` is a backup's folder.
+// Lares) or "document" (any other assistant, sent `prompt`). `home` is a backup's folder.
 shape ImportOrigin
   id: string
   name: string

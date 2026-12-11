@@ -32,7 +32,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm checks
       - name: Typecheck the packages Lares changes
-        run: pnpm --filter @rakazo/hardware --filter @rakazo/contracts --filter @rakazo/api --filter @rakazo/web check
+        run: pnpm --filter @lares/hardware --filter @lares/contracts --filter @lares/api --filter @lares/web check
       - name: Unit tests for the packages Lares changes
         run: pnpm vitest run packages/hardware apps/api/src/models apps/web/src/pages/onboarding apps/web/src/pages/model-settings
 

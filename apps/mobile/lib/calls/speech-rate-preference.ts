@@ -1,4 +1,4 @@
-import { speechRatePreference } from "@rakazo/core";
+import { speechRatePreference } from "@lares/core";
 import { createDevicePreference } from "../preferences/device-preference";
 
 export const {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { BillingStatus, Bot } from "@rakazo/contracts";
-import { BOT_COLORS } from "@rakazo/contracts";
-import type * as UiWeb from "@rakazo/ui-web";
+import type { BillingStatus, Bot } from "@lares/contracts";
+import { BOT_COLORS } from "@lares/contracts";
+import type * as UiWeb from "@lares/ui-web";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";
@@ -12,7 +12,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const billing = vi.hoisted(() => ({ status: null as Partial<BillingStatus> | null }));
 const writeText = vi.hoisted(() => vi.fn(async () => undefined));
 
-vi.mock("@rakazo/ui-web", async (importOriginal) => {
+vi.mock("@lares/ui-web", async (importOriginal) => {
   const { useCopyText } = await importOriginal<typeof UiWeb>();
   const Plain = ({ children }: { children?: ReactNode }) => <>{children}</>;
   return {
@@ -57,7 +57,7 @@ afterEach(() => {
   container.remove();
   billing.status = null;
   writeText.mockClear();
-  delete window.rakazoDesktop;
+  delete window.laresDesktop;
   vi.unstubAllGlobals();
 });
 
@@ -86,7 +86,7 @@ function renderHeader({ inGroup = false } = {}) {
 const gift = () => container.querySelector<HTMLButtonElement>('[aria-label="Invite a friend"]');
 
 it("clears the macOS traffic lights beside Open navigation on a narrow desktop window", () => {
-  window.rakazoDesktop = { platform: "darwin" } as never;
+  window.laresDesktop = { platform: "darwin" } as never;
   renderHeader();
   expect(container.querySelector('[aria-label="Open navigation"]')!.className).toContain(
     "md:hidden",
@@ -95,7 +95,7 @@ it("clears the macOS traffic lights beside Open navigation on a narrow desktop w
   expect(spacer?.className).toContain("md:hidden");
   expect(spacer?.style.width).toBe("72px");
 
-  delete window.rakazoDesktop;
+  delete window.laresDesktop;
   renderHeader();
   expect(container.querySelector(".app-drag")).toBeNull();
 });

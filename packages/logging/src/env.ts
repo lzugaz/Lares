@@ -39,8 +39,8 @@ export function createServiceLogger(options: {
 }
 
 export const SERVICE_NAMES = {
-  api: "rakazo-api",
-  worker: "rakazo-worker",
-  supervisor: "rakazo-sandbox-supervisor",
-  updater: "rakazo-updater",
+  api: "lares-api",
+  worker: "lares-worker",
+  supervisor: "lares-sandbox-supervisor",
+  updater: "lares-updater",
 } as const;

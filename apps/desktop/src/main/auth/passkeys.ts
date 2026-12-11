@@ -3,11 +3,11 @@ import path from "node:path";
 /**
  * The only relying party a build is associated with (`webcredentials:` entitlement), or null.
  * A stack on this computer has no sign-in and no passkeys, so a build has one only when its
- * maker sets `RAKAZO_PASSKEY_RP_ID` for a domain they run. The bundler inlines it, so the app and
+ * maker sets `LARES_PASSKEY_RP_ID` for a domain they run. The bundler inlines it, so the app and
  * its entitlements must be built with the same value.
  */
 export const PASSKEY_RP_ID: string | null =
-  process.env.RAKAZO_PASSKEY_RP_ID?.trim().toLowerCase() || null;
+  process.env.LARES_PASSKEY_RP_ID?.trim().toLowerCase() || null;
 
 /**
  * Relying parties whose passkeys this build can use through the system passkey sheet. The
@@ -44,7 +44,7 @@ export function passkeyEntitlements(
     throw new Error("Apple Team ID must be 10 uppercase letters or digits");
   if (!BUNDLE_ID.test(bundleId)) throw new Error("Invalid bundle identifier");
   if (PASSKEY_RP_ID === null || !DOMAIN.test(PASSKEY_RP_ID))
-    throw new Error("RAKAZO_PASSKEY_RP_ID must be a domain name");
+    throw new Error("LARES_PASSKEY_RP_ID must be a domain name");
   const end = base.lastIndexOf("</dict>");
   if (end === -1 || base.includes("com.apple.developer.associated-domains")) {
     throw new Error("Unexpected base entitlements");

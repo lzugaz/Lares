@@ -8,7 +8,7 @@ import {
   DESKTOP_STACK_CHALLENGE_HEADER,
   DESKTOP_STACK_PROOF_HEADER,
   stackIdentityProof,
-} from "@rakazo/core/node/desktop-stack-identity";
+} from "@lares/core/node/desktop-stack-identity";
 import type { ResolvedEndpoint } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { STACK_TOKEN_FILE, STACK_WEB_URL_FILE } from "./local-stack.js";
@@ -30,7 +30,7 @@ describe("stackAddressVerifier", () => {
 
   beforeEach(async () => {
     received.mockClear();
-    dir = await mkdtemp(path.join(tmpdir(), "rakazo-alias-"));
+    dir = await mkdtemp(path.join(tmpdir(), "lares-alias-"));
     await writeFile(path.join(dir, STACK_TOKEN_FILE), TOKEN);
     server = createServer((request, response) => {
       received(request.headers);
@@ -58,7 +58,7 @@ describe("stackAddressVerifier", () => {
 
     expect(await verify(`http://localhost:${port}`, `http://${IP}:${port}`)).toBe(true);
     expect(received).toHaveBeenCalledOnce();
-    expect(received.mock.calls[0]?.[0]).not.toHaveProperty("x-rakazo-desktop-stack-token");
+    expect(received.mock.calls[0]?.[0]).not.toHaveProperty("x-lares-desktop-stack-token");
   });
 
   it("verifies the recorded exact managed address on relaunch", async () => {

@@ -2,10 +2,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-database
+  name: lares-database
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    lares.example/phase: foundation
+  namespace: lares
 spec:
   accessModes:
     - ReadWriteOnce
@@ -17,10 +17,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-data
+  name: lares-data
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    lares.example/phase: foundation
+  namespace: lares
 spec:
   accessModes:
     - ReadWriteOnce
@@ -32,10 +32,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-web-assets
+  name: lares-web-assets
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    lares.example/phase: foundation
+  namespace: lares
 spec:
   accessModes:
     - ReadWriteOnce

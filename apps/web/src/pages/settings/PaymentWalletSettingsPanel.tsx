@@ -1,6 +1,6 @@
+import { writeSaved } from "@lares/core/query";
+import { Button } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { writeSaved } from "@rakazo/core/query";
-import { Button } from "@rakazo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Unplug } from "lucide-react";
 import { useState } from "react";

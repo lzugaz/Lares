@@ -1,4 +1,4 @@
-import type { DecisionQuestion } from "@rakazo/adapter-kit";
+import type { DecisionQuestion } from "@lares/adapter-kit";
 
 /** Bump when the question or its options change: answers are only comparable within a version. */
 export const OWNER_ATTENTION_VERSION = "owner-attention-v1";

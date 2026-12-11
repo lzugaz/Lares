@@ -1,6 +1,6 @@
-import type { AuthCapabilities } from "@rakazo/contracts";
-import { authCapabilitiesSchema, legacyAuthCapabilitiesSchema } from "@rakazo/contracts";
-import { ResponseBodyTooLargeError, readBoundedJsonResponse } from "@rakazo/core";
+import type { AuthCapabilities } from "@lares/contracts";
+import { authCapabilitiesSchema, legacyAuthCapabilitiesSchema } from "@lares/contracts";
+import { ResponseBodyTooLargeError, readBoundedJsonResponse } from "@lares/core";
 
 const TIMEOUT_MS = 8_000;
 const MAX_RESPONSE_BYTES = 64 * 1024;

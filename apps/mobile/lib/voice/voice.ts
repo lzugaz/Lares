@@ -1,6 +1,5 @@
-import { t } from "@lingui/core/macro";
-import type { SettingsScope } from "@rakazo/contracts";
-import type { SpeechFeed } from "@rakazo/core";
+import type { SettingsScope } from "@lares/contracts";
+import type { SpeechFeed } from "@lares/core";
 import {
   createSpeechFeed,
   ensureAiDataConsent,
@@ -10,7 +9,8 @@ import {
   toUtterances,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
-} from "@rakazo/core";
+} from "@lares/core";
+import { t } from "@lingui/core/macro";
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import type * as ExpoSpeech from "expo-speech";
@@ -685,7 +685,7 @@ async function renderUtterance(
           method: "POST",
           headers: {
             "content-type": "application/json",
-            origin: "rakazo://",
+            origin: "lares://",
             ...requestContext.headers,
           },
           body: JSON.stringify({
@@ -858,7 +858,7 @@ async function playWithNativeAudio(bytes: Uint8Array, session?: HostedSession): 
   await enterReadAloudAudio();
   const file = new File(
     Paths.cache,
-    `rakazo-voice-${Date.now()}.${speechClipType(bytes).extension}`,
+    `lares-voice-${Date.now()}.${speechClipType(bytes).extension}`,
   );
   file.create({ overwrite: true });
   file.writeSync(bytesToBase64(bytes), { encoding: "base64" });

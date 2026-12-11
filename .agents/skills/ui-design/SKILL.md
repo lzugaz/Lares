@@ -1,9 +1,9 @@
 ---
 name: ui-design
-description: How Rakazo UI looks and how to check it. Use whenever you build or change UI on web, desktop or mobile, before calling it done, and whenever you look at a screenshot of your own UI.
+description: How Lares UI looks and how to check it. Use whenever you build or change UI on web, desktop or mobile, before calling it done, and whenever you look at a screenshot of your own UI.
 ---
 
-# Rakazo UI design
+# Lares UI design
 
 ## Principles
 

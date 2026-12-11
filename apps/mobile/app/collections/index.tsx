@@ -1,5 +1,5 @@
+import type { Collection, CollectionField, CollectionRecord } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
-import type { Collection, CollectionField, CollectionRecord } from "@rakazo/contracts";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import {

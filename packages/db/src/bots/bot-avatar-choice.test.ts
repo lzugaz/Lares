@@ -1,5 +1,5 @@
-import { BOT_COLOR_LIST, BOT_COLORS, LARES_AVATAR_STYLES } from "@rakazo/contracts";
-import { botLookStyle, botLookWithStyle } from "@rakazo/core";
+import { BOT_COLOR_LIST, BOT_COLORS, LARES_AVATAR_STYLES } from "@lares/contracts";
+import { botLookStyle, botLookWithStyle } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import { chooseBotAvatar, pickLeastUsed } from "./bot-avatar-choice.js";
 

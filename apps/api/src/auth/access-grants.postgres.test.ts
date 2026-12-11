@@ -1,7 +1,7 @@
-import { BillingEmulator } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb } from "@rakazo/db";
+import { BillingEmulator } from "@lares/adapters";
+import type { Actor } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
+import { asSystem, createDb } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createBillingService } from "../billing/billing.js";
 import { createAccessGrant, revokeAccessGrant } from "./access-grants.js";
@@ -22,7 +22,7 @@ dbTests("access grants", () => {
   async function signUp(name: string, emailVerified = true): Promise<Actor> {
     const id = `grant-${name}-${stamp}`;
     const createdAt = new Date();
-    const email = `${id}@rakazo.test`;
+    const email = `${id}@lares.test`;
     await prisma.user.create({ data: { id, name, email, emailVerified } });
     await prisma.organization.create({ data: { id, name, slug: id, createdAt } });
     await prisma.space.create({
@@ -36,7 +36,7 @@ dbTests("access grants", () => {
     return { userId: id, spaceId: id, email, isDeploymentOwner: false };
   }
 
-  const emailFor = (name: string) => `grant-${name}-${stamp}@rakazo.test`;
+  const emailFor = (name: string) => `grant-${name}-${stamp}@lares.test`;
   const grant = (email: string, input: { creditCents?: number; freeMonths?: number }) =>
     createAccessGrant(prisma, admin.userId, { email: email.toUpperCase(), ...input });
 
@@ -48,7 +48,7 @@ dbTests("access grants", () => {
   });
 
   afterAll(async () => {
-    await prisma.accessGrant.deleteMany({ where: { email: { endsWith: `${stamp}@rakazo.test` } } });
+    await prisma.accessGrant.deleteMany({ where: { email: { endsWith: `${stamp}@lares.test` } } });
     await prisma.organization.deleteMany({ where: { id: { in: organizations } } });
     await prisma.user.deleteMany({ where: { id: { in: users } } });
     await db.prisma.$disconnect();

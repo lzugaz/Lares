@@ -1,10 +1,10 @@
+import { Button, buttonVariants, toast } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button, buttonVariants, toast } from "@rakazo/ui-web";
 import { Star } from "lucide-react";
 
 // Separate keys so a count written by another tab can never undo a dismissal.
-export const STAR_PROMPT_SENT_KEY = "rakazo.githubStarPrompt.sent";
-export const STAR_PROMPT_DISMISSED_KEY = "rakazo.githubStarPrompt.dismissed";
+export const STAR_PROMPT_SENT_KEY = "lares.githubStarPrompt.sent";
+export const STAR_PROMPT_DISMISSED_KEY = "lares.githubStarPrompt.dismissed";
 const REPOSITORY_URL = "https://github.com/lzugaz/lares";
 const MESSAGES_BEFORE_ASKING = 5;
 const TOAST_ID = "github-star-prompt";

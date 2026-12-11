@@ -1,6 +1,5 @@
-import { implement, ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { CatalogReads } from "@rakazo/adapters";
+import { SecretStoreUnavailableError } from "@lares/adapter-kit";
+import type { CatalogReads } from "@lares/adapters";
 import {
   adminDeploymentModel,
   applyCodexLiveCatalog,
@@ -46,7 +45,7 @@ import {
   validateConnectedModelChoice,
   validateCreditOfferingChoice,
   withLiveModelSettings,
-} from "@rakazo/adapters";
+} from "@lares/adapters";
 import type {
   Actor,
   ModelCatalogEntry,
@@ -54,23 +53,24 @@ import type {
   ModelRoleChoice,
   ModelRoleView,
   SettingsScope,
-} from "@rakazo/contracts";
+} from "@lares/contracts";
 import {
   appContract,
   canonicalPiProviderId,
   hasLab,
   modelSupportsRole,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import {
   assertSpaceNotPaused,
   createGroupRepos,
   createRepos,
   recordSecurityEvent,
   runAsTenant,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@lares/db";
+import { bestEffort } from "@lares/logging";
+import { implement, ORPCError } from "@orpc/server";
 import { procedureSecurityEvent } from "../auth/security-audit.js";
 import { createAgentImportServices } from "../bots/agent-import-services.js";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
