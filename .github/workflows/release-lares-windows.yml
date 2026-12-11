@@ -1,0 +1,141 @@
+name: release-lares-windows
+
+# Builds the Lares app for Windows (x64 NSIS installer plus the latest.yml update feed) and attaches
+# it to the GitHub release that release-lares-mac creates for the same version tag (v0.1.0,
+# matching apps/desktop/package.json). Run by hand from a branch, it builds and checks everything
+# and keeps the files as a workflow artifact without touching a release.
+#
+# The installer is not code signed: it needs no certificate and no secrets, and Windows
+# SmartScreen warns the first time it runs (docs/windows.md). Windows runs the Docker stack only;
+# there is no native server bundle for it.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-lares-windows
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Read the version and check the tag names it
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./apps/desktop/package.json').version")"
+          if [[ "$REF_TYPE" == "tag" && "$REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $REF_NAME does not match the desktop version $version in apps/desktop/package.json."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the database client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+      - name: Build the web app and the Electron app
+        shell: bash
+        run: pnpm --filter @rakazo/web build && pnpm --filter @rakazo/desktop build
+        env:
+          RAKAZO_ALLOW_DEV_SECRETS: "1"
+      - name: Point the packaged update feed at this repository
+        shell: bash
+        run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
+      - name: Package the unsigned x64 installer
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        # The checked-in config only accepts signed updates; without a certificate there is no
+        # publisher to check, so this build turns that check off.
+        run: >-
+          pnpm --filter @rakazo/desktop exec electron-builder --win --x64 --publish never
+          -c.win.verifyUpdateCodeSignature=false
+      - name: Check the installer and the update feed
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          out=apps/desktop/out
+          test -f "$out/Lares-Setup-$RELEASE_VERSION.exe"
+          test -f "$out/win-unpacked/Lares.exe"
+          node apps/desktop/scripts/release-feed.mjs --verify "$out/win-unpacked/resources/app-update.yml"
+          test -f "$out/latest.yml"
+          grep -Fqx "version: $RELEASE_VERSION" "$out/latest.yml"
+          # GitHub renames assets with spaces, so every file the feed names must upload under that name.
+          sed -nE 's/^ *(- )?(url|path): +//p' "$out/latest.yml" | while IFS= read -r file; do
+            if [[ "$file" == */* || ! -f "$out/$file" ]]; then
+              echo "::error::latest.yml names $file, which is not a release file."
+              exit 1
+            fi
+          done
+      - name: Keep the files for the release job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-windows
+          path: |
+            apps/desktop/out/*.exe
+            apps/desktop/out/*.blockmap
+            apps/desktop/out/latest.yml
+            !apps/desktop/out/win-unpacked
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Attach the installer to the GitHub release
+    # A manual run from a branch builds and checks everything but publishes nothing.
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    # Long enough to wait for the Mac workflow, which creates the release.
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-windows
+          path: release-files
+      - name: Upload to the release once the Mac workflow has created it
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # The Mac workflow creates the release as a draft and publishes it when its files are
+          # attached. Creating it here too would race it, so wait for it and upload with --clobber.
+          for _ in $(seq 1 110); do
+            # `release list` also shows drafts, which `release view` by tag does not.
+            if gh release list --repo "$GITHUB_REPOSITORY" --json tagName --jq '.[].tagName' | grep -Fqx "$RELEASE_TAG"; then
+              gh release upload "$RELEASE_TAG" release-files/* --repo "$GITHUB_REPOSITORY" --clobber
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "::error::Release $RELEASE_TAG was never created. Run release-lares-mac for this tag, then re-run this workflow."
+          exit 1
