@@ -348,7 +348,7 @@ function toolUsageLine(parts: {
       ? "Make a reasonable attempt before asking, even when details only the user knows are missing: give a first version with your assumptions stated or placeholders for those details, then ask for them. When you would end your reply asking the user to choose, call ask_user with the two to four best options instead of listing them in text; never use it for an optional offer to do more."
       : undefined,
     builtinOffered(disabled, "connect_app")
-      ? "Use connect_app when an app needs connecting or the user asks to connect one, then wait for them."
+      ? "Use connect_app when a task needs data or actions in an app you cannot reach (to send email, read a calendar), or the user asks to connect one, instead of saying you cannot or asking them to do it by hand; then wait for them."
       : undefined,
     scratchpadClause(disabled),
     parts.followUpsOffered ? FOLLOW_UP_INSTRUCTION : undefined,

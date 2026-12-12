@@ -14,6 +14,35 @@ const APP_DESCRIPTIONS: Record<string, string> = {
   hackernews: "Search stories and discussions.",
 };
 
+/** What a bot may ask for instead of an app name, and the apps that provide it. */
+const APP_CAPABILITIES: Record<string, readonly string[]> = {
+  email: ["Gmail", "Outlook"],
+  mail: ["Gmail", "Outlook"],
+  inbox: ["Gmail", "Outlook"],
+  calendar: ["Google Calendar", "Outlook Calendar"],
+  files: ["Google Drive"],
+  drive: ["Google Drive"],
+  documents: ["Google Docs"],
+  spreadsheet: ["Google Sheets"],
+  chat: ["Slack"],
+  messaging: ["Slack"],
+  notes: ["Notion"],
+};
+
+export function appCapabilityApps(app: string): readonly string[] {
+  return APP_CAPABILITIES[app.trim().toLowerCase()] ?? [];
+}
+
+/** The catalog's apps that provide a capability such as email; empty for an app name. */
+export function matchAppCapability(catalog: ConnectionCatalogItem[], app: string) {
+  const found = new Map<string, ConnectionCatalogItem>();
+  for (const name of appCapabilityApps(app)) {
+    const entry = matchAppCatalog(catalog, name);
+    if (entry) found.set(`${entry.connectorId}:${entry.slug}`, entry);
+  }
+  return [...found.values()];
+}
+
 export function matchAppCatalog(catalog: ConnectionCatalogItem[], app: string) {
   const query = app.trim().toLowerCase();
   return (

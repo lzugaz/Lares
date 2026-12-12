@@ -104,7 +104,24 @@ describe("connect_app execution", () => {
   it("does not accept model card objects or unknown apps", async () => {
     const f = fixture();
     await f.call({ app: "Gmail", name: "untrusted", logo: "untrusted" });
-    expect(await f.call("unavailable")).toHaveProperty("error");
+    expect(await f.call("unavailable")).toEqual({ status: "not_in_catalog" });
+    expect(stored).toHaveLength(0);
+  });
+  it("shows the Gmail card when the bot needs email and nothing is connected", async () => {
+    const f = fixture();
+    expect(await f.call("email")).toMatchObject({ status: "pending" });
+    expect(stored[0]?.blocks).toMatchObject([
+      { kind: "app_connect", provider: "gmail", name: "Gmail", status: "pending" },
+    ]);
+  });
+  it("offers a choice when several catalog apps provide the capability", async () => {
+    const f = fixture([entry, { ...entry, slug: "outlook", name: "Outlook" }]);
+    expect(await f.call("email")).toMatchObject({ status: "choices", apps: ["Gmail", "Outlook"] });
+    expect(stored).toHaveLength(0);
+  });
+  it("reports a capability already connected through one app", async () => {
+    const f = fixture([entry, { ...entry, slug: "outlook", name: "Outlook", connected: true }]);
+    expect(await f.call("email")).toMatchObject({ status: "connected" });
     expect(stored).toHaveLength(0);
   });
   it("returns connected state without posting", async () => {

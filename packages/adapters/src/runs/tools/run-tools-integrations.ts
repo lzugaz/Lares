@@ -4,6 +4,7 @@ import { normalizedHttpUrl } from "@lares/core/egress";
 import { getLogger } from "@lares/logging";
 import { executeCloudAgentTool } from "../../cloud-agents/cloud-agent-service.js";
 import { connectApp } from "../../integrations/connect-app.js";
+import { connectAppViaMcp } from "../../integrations/connect-app-mcp.js";
 import { withAllowedConnections } from "../../integrations/connection-context.js";
 import {
   redactConnectorPayload,
@@ -16,7 +17,7 @@ import { collectLogIds } from "../../providers/integration/composio/composio-con
 import { storeMcpAppHtml } from "../../storage/thread-artifacts.js";
 import { webFetchFromTool, webSearchFromTool } from "../../web/web-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
-import { conversationGroupId } from "../assembly/run-context.js";
+import { conversationGroupId, markReadOutsideContent } from "../assembly/run-context.js";
 import { publishMessage } from "../assembly/run-messages.js";
 import { runScopedToolExecutionId } from "../lifecycle/run-effects.js";
 import {
@@ -206,19 +207,30 @@ export const integrationTools: ToolHandlers = {
     return call.finish(await removeMcpServerFromTool(ctx.deps, ctx.run, call.args));
   },
   async connect_app(ctx, call) {
-    const { deps, run, runId, context } = ctx;
+    const { deps, run, runId, context, bot } = ctx;
     const { args, executionId, applied } = call;
     await flushProgress(ctx);
     await showNarrationStatus(ctx, await publishMidTurnNarration(ctx, true));
-    return call.finish(
-      await connectApp(
-        deps,
-        deps.connectors?.managedProviders?.() ?? [],
-        context,
-        run,
-        args.app,
-        applied?.effect.id ?? runScopedToolExecutionId(runId, executionId),
-      ),
+    const effectId = applied?.effect.id ?? runScopedToolExecutionId(runId, executionId);
+    const result = await connectApp(
+      deps,
+      deps.connectors?.managedProviders?.() ?? [],
+      context,
+      run,
+      args.app,
+      effectId,
     );
+    if (!("status" in result) || result.status !== "not_in_catalog") return call.finish(result);
+    const viaMcp = await connectAppViaMcp(
+      deps,
+      run,
+      bot.id,
+      String(args.app).trim(),
+      effectId,
+      context.signal,
+    );
+    // Registry listings are written by third parties.
+    if ("servers" in viaMcp) await markReadOutsideContent(ctx, viaMcp.servers);
+    return call.finish(viaMcp);
   },
 };
