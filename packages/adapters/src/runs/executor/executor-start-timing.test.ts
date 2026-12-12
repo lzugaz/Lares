@@ -57,6 +57,7 @@ function fixture(
     $queryRaw: vi.fn(async () => []),
     space: { findUnique: vi.fn(async () => null), findFirst: vi.fn(async () => null) },
     user: { findUnique: vi.fn(async () => null) },
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: { findUnique: async () => ({ id: "member-1" }) },
     run: {
       findUnique: vi.fn(async () => run),

@@ -527,7 +527,11 @@ export function userTurnInstructions(parts: {
     offeredBuiltinClause(
       parts.disabledBuiltinTools,
       "make_chart",
-      "For charts, use make_chart (load it with find_tool): pick a type and pass the rows, and it infers columns and formatting. Use render_plot only for charts make_chart cannot draw.",
+      `For charts, use make_chart (load it with find_tool): pick a type and pass the rows, and it infers columns and formatting.${
+        builtinOffered(parts.disabledBuiltinTools, "render_plot")
+          ? " Use render_plot only for charts make_chart cannot draw."
+          : ""
+      }`,
     ),
     offeredBuiltinClause(
       parts.disabledBuiltinTools,

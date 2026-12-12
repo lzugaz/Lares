@@ -53,7 +53,9 @@ export function chooseBotAvatar(
 ): { id: string; color: string } {
   const id = previewId ?? cuidShapedId(random, now);
   const given = color === undefined ? undefined : parseBotAvatarValue(color);
-  if (color !== undefined && given?.kind === "lares") return { id, color };
+  if (color !== undefined && (given?.kind === "lares" || given?.kind === "image")) {
+    return { id, color };
+  }
   const avatars = existing.flatMap((bot) => {
     const avatar = parseBotAvatarValue(bot.color);
     if (avatar.kind === "image") return [];

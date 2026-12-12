@@ -155,6 +155,7 @@ async function runWithModel(
     $executeRaw: vi.fn(async () => 0),
     $queryRaw: vi.fn(async () => []),
     space: { findUnique: vi.fn(async () => null), findFirst: vi.fn(async () => null) },
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: {
       findUnique: vi.fn(async () => ({ id: "member-1" })),
       findMany: vi.fn(async () => [{ userId: "user-1" }]),

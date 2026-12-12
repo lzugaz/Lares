@@ -67,6 +67,11 @@ if (!process.env.VERIFY_PROVIDERS) {
     delete process.env.REALTIME_DATABASE_URL;
   }
 }
+// A developer or CI proxy would route the HTTP clients under test through it.
+for (const name of ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY"]) {
+  delete process.env[name];
+  delete process.env[name.toLowerCase()];
+}
 delete process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
 delete process.env.OTEL_EXPORTER_OTLP_HEADERS;
 delete process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;

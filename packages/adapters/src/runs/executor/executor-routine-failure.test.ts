@@ -97,6 +97,7 @@ async function failRun(scenario: Scenario) {
     yield { type: "text" as const, text: "Reminder sent." };
   });
   const prisma = {
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: { findUnique: vi.fn(async () => ({ id: "member-1" })) },
     user: { findUnique: vi.fn(async () => null) },
     run: {
@@ -749,6 +750,7 @@ function retryHarness(scenario: RetryScenario = {}) {
     },
   };
   const prisma = {
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: { findUnique: vi.fn(async () => ({ id: "member-1" })) },
     user: { findUnique: vi.fn(async () => null) },
     run: {

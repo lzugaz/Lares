@@ -96,6 +96,7 @@ async function runInSpace(space: Space, options: RunOptions = {}) {
       findFirst: vi.fn(async () => ({ organizationId: "org-1" })),
     },
     user: { findUnique: vi.fn(async () => null), findMany: users },
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: {
       findUnique: vi.fn(async () => ({ id: "member-1" })),
       findMany: vi.fn(async () => [

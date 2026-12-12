@@ -347,6 +347,9 @@ describeWithDatabase("API authorization and resource isolation", () => {
   it("rejects unauthenticated calls to every protected RPC family", async () => {
     const calls = exhaustiveProtectedCalls([
       ["me"],
+      ["aboutMe/read"],
+      ["aboutMe/edit", { revision: 0, line: 0, content: null }],
+      ["aboutMe/forgetAll"],
       ["apiKeys/list"],
       ["apiKeys/settingsPage"],
       ["apiKeys/create", { name: "script" }],
@@ -393,6 +396,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["models/disconnect"],
       ["models/deployment/get"],
       ["models/deployment/update", { provider: null }],
+      ["models/local/status"],
+      ["models/local/install", { modelId: "test-model", contextWindow: 8192 }],
       ["mcp/defaultClients/get"],
       [
         "mcp/defaultClients/save",

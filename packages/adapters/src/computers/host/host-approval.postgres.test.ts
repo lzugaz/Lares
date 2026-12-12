@@ -5,7 +5,11 @@ import type { RunContext } from "../../runs/assembly/run-context.js";
 import { userComputerGate } from "../../runs/tools/run-tools-user-computer.js";
 import { withHostComputerScreen } from "./host-computer-device.js";
 
-const databaseUrl = process.env.VERIFY_DATABASE === "1" ? process.env.DATABASE_URL : undefined;
+// Switching the settings trigger off needs the table owner, so this runs on the owner login.
+const databaseUrl =
+  process.env.VERIFY_DATABASE === "1"
+    ? (process.env.DATABASE_MIGRATION_URL ?? process.env.DATABASE_URL)
+    : undefined;
 const token = "ab".repeat(32);
 const TRIGGER = "deployment_settings_host_enabled_at";
 

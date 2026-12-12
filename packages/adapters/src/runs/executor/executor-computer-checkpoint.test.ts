@@ -260,6 +260,7 @@ function fixture(runId = "run-1") {
     space: { findUnique: vi.fn(async () => null), findFirst: vi.fn(async () => null) },
     $queryRaw: vi.fn(async () => []),
     $executeRaw: vi.fn(async () => 0),
+    userOwnerContact: { findUnique: async () => null },
     spaceMember: { findUnique: async () => ({ id: "member-1" }) },
     usageRecord: {
       createMany: vi.fn(async (_input: { data: Array<{ model: string }> }) => ({ count: 1 })),

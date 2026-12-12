@@ -93,6 +93,8 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   user_action_approval_rules: byUser,
   user_action_auto_review_preferences: byUser,
   spending_limits: byUser,
+  user_profiles: byUser,
+  user_owner_contacts: byUser,
   payment_wallets: {
     user: OWN,
     secrets: [{ column: "ciphertext", recordId: (row) => `payment-wallet:${row.userId}` }],
@@ -363,6 +365,7 @@ export const REFERENCE_TARGETS = ["secrets", "user"] as const;
 export const SOFT_REFERENCES: ReadonlyArray<{ table: string; column: string; target: string }> = [
   { table: "user_model_credentials", column: "secretId", target: "secrets" },
   { table: "user_voice_credentials", column: "secretId", target: "secrets" },
+  { table: "user_owner_contacts", column: "secretId", target: "secrets" },
   { table: "connections", column: "secretId", target: "secrets" },
   { table: "capability_installs", column: "secretId", target: "secrets" },
   { table: "browser_profiles", column: "secretId", target: "secrets" },
