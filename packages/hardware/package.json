@@ -11,6 +11,11 @@
       "development": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./catalog": {
+      "types": "./src/catalog.ts",
+      "development": "./src/catalog.ts",
+      "default": "./src/catalog.ts"
+    },
     "./speed-check": {
       "types": "./src/speed-check.ts",
       "development": "./src/speed-check.ts",

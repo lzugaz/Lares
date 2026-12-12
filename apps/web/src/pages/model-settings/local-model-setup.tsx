@@ -1,6 +1,6 @@
 import type { LocalModelInstallEvent } from "@lares/contracts";
 import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
-import { MODEL_CATALOG } from "@lares/hardware";
+import { MODEL_CATALOG } from "@lares/hardware/catalog";
 import { planInstalled } from "@lares/hardware/installed";
 import { recommendModels } from "@lares/hardware/recommend";
 import { stepDownFits } from "@lares/hardware/speed-check";
