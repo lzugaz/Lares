@@ -333,6 +333,7 @@ const OWN_STATE_RESULT_TOOLS = new Set([
   "recall_memory",
   "reflect_memory",
   "remember",
+  "make_chart",
   "render_plot",
   "show_products",
   "request_secret",

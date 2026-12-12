@@ -222,9 +222,75 @@ export const conversationTools: ConnectorTool[] = [
     inputSchema: z.toJSONSchema(z.object({ name: BotSecretName })),
   },
   {
+    name: "make_chart",
+    description:
+      'Make a chart from tabular data and attach it to the chat: use this first for any chart. Pick a type and pass rows; x and y are inferred when left out (first text or date column for x, numeric columns for y), several y columns or a series column both work, and messy numbers ("$1,234", "12%", "1.2k") and dates ("Jan 2026") are read for you. Types: line, area, stacked_area, bar, horizontal_bar, grouped_bar, stacked_bar, percent_stacked_bar, pie, donut, scatter (size makes bubbles), histogram, heatmap, box, combo (bars plus lines), kpi (big number with change and trend). Call with {"help": true} for one example per type. An error names the column to fix.',
+    inputSchema: {
+      type: "object",
+      properties: {
+        help: { type: "boolean", description: "List the chart types with an example each." },
+        type: {
+          type: "string",
+          enum: [
+            "line",
+            "area",
+            "stacked_area",
+            "bar",
+            "horizontal_bar",
+            "grouped_bar",
+            "stacked_bar",
+            "percent_stacked_bar",
+            "pie",
+            "donut",
+            "scatter",
+            "histogram",
+            "heatmap",
+            "box",
+            "combo",
+            "kpi",
+          ],
+        },
+        title: { type: "string" },
+        subtitle: { type: "string" },
+        data: {
+          description: "Rows as objects, or CSV/TSV text with a header line.",
+          anyOf: [{ type: "array", items: { type: "object" } }, { type: "string" }],
+        },
+        data_path: {
+          type: "string",
+          description: "Workspace path of a .csv, .tsv or .json file to use instead of data.",
+        },
+        x: { type: "string", description: "Category, date or number column for the x axis." },
+        y: {
+          description: "Value column, or several for one series each.",
+          anyOf: [{ type: "string" }, { type: "array", items: { type: "string" } }],
+        },
+        series: { type: "string", description: "Column that splits the data into series." },
+        size: { type: "string", description: "Numeric column that sizes scatter dots." },
+        value_format: { type: "string", enum: ["number", "currency", "percent", "compact"] },
+        currency: { type: "string", description: 'Currency code such as "EUR"; default USD.' },
+        stacked: { type: "boolean" },
+        horizontal: { type: "boolean" },
+        sort: { type: "string", enum: ["none", "asc", "desc"] },
+        x_label: { type: "string" },
+        y_label: { type: "string" },
+        annotate_last: { type: "boolean", description: "Label the last value of each line." },
+        path: {
+          type: "string",
+          description: "Output PNG path in this bot's home. Default charts/plot-<n>.png.",
+        },
+        attach: {
+          type: "boolean",
+          description: "Attach the chart to the chat (default true).",
+        },
+      },
+      required: ["type"],
+    },
+  },
+  {
     name: "render_plot",
     description:
-      'Render a chart from tabular data as a PNG and attach it to the chat. Backed by Observable Plot: bar, line, area, scatter, histogram, heatmap, box plot, facets, and more via a declarative JSON spec. Call with {"charts": true} FIRST to list every chart type with a complete runnable example spec ({"charts": "<keyword>"} searches), then copy the closest example and substitute your rows and columns. {"help": true} returns the full guide. Pass rows inline as data, or data_path for a .csv/.tsv/.json file in your home.',
+      'Advanced charts as a raw Observable Plot spec; use make_chart first and this only for what it cannot draw (facets, maps, regression, custom marks). Renders a PNG and attaches it to the chat. Backed by Observable Plot: bar, line, area, scatter, histogram, heatmap, box plot, facets, and more via a declarative JSON spec. Call with {"charts": true} FIRST to list every chart type with a complete runnable example spec ({"charts": "<keyword>"} searches), then copy the closest example and substitute your rows and columns. {"help": true} returns the full guide. Pass rows inline as data, or data_path for a .csv/.tsv/.json file in your home.',
     inputSchema: {
       type: "object",
       properties: {

@@ -47,6 +47,7 @@ import { attachWorkspaceFileToThread } from "../../storage/thread-artifacts.js";
 import type { RunWorkspace } from "../../tools/workspace-file-tools.js";
 import {
   listFilesFromTool,
+  makeChartFromTool,
   readFileFromTool,
   renderPlotFromTool,
 } from "../../tools/workspace-file-tools.js";
@@ -268,6 +269,12 @@ export const fileTools: ToolHandlers = {
     const { args, executionId } = call;
     const workspace = runWorkspace(ctx, call);
     return renderPlotFromTool(deps, run, args, executionId, workspace, call.finish);
+  },
+  async make_chart(ctx, call) {
+    const { deps, run } = ctx;
+    const { args, executionId } = call;
+    const workspace = runWorkspace(ctx, call);
+    return makeChartFromTool(deps, run, args, executionId, workspace, call.finish);
   },
   async show_products({ deps, run, secrets }, call) {
     const parsed = ProductsInputSchema.safeParse(call.args);

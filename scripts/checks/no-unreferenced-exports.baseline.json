@@ -814,7 +814,6 @@
   "packages/core/src/peers/peer-messages.ts:PeerMessage",
   "packages/core/src/peers/peer-messages.ts:isPeerBlock",
   "packages/core/src/plot/plot-catalog.ts:ChartCatalogEntry",
-  "packages/core/src/plot/plot-spec.ts:PlotMarkSpec",
   "packages/core/src/plot/plot-spec.ts:PlotParts",
   "packages/core/src/primitives/format-file-size.ts:FileSizeUnit",
   "packages/core/src/primitives/retry.ts:PollOptions",

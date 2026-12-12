@@ -269,6 +269,7 @@ function ChartCanvas({
   const [error, setError] = useState<string | null>(null);
   const [meta, setMeta] = useState<{
     title?: string;
+    subtitle?: string;
     swatches: { label: string; color: string }[];
   }>({ swatches: [] });
   useEffect(() => {
@@ -281,7 +282,7 @@ function ChartCanvas({
         );
         if (cancelled || !ref.current) return;
         const parts = buildPlotParts(interactivePlotSpec(spec), data, document, { width, height });
-        setMeta({ title: parts.title, swatches: parts.swatches });
+        setMeta({ title: parts.title, subtitle: parts.subtitle, swatches: parts.swatches });
         setError(null);
         ref.current.replaceChildren(parts.plotted);
       } catch (err) {
@@ -302,6 +303,9 @@ function ChartCanvas({
     <div className="text-foreground/75">
       {meta.title ? (
         <div className="mb-1 text-body-lg font-semibold text-foreground">{meta.title}</div>
+      ) : null}
+      {meta.subtitle ? (
+        <div className="mb-1 text-label text-muted-foreground">{meta.subtitle}</div>
       ) : null}
       {meta.swatches.length > 0 ? (
         <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1">

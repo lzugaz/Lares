@@ -9,6 +9,9 @@ import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@lares/adapte
 import type { ComputerMode, MessageBlock } from "@lares/contracts";
 import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@lares/contracts";
 import { inferAttachmentMimeType, redactSecrets } from "@lares/core";
+import type { MakeChartArgs } from "@lares/core/make-chart";
+import { makeChart } from "@lares/core/make-chart";
+import { MAKE_CHART_GUIDE } from "@lares/core/make-chart-guide";
 import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@lares/core/plot-catalog";
 import { getLogger } from "@lares/logging";
 import {
@@ -373,23 +376,137 @@ export function matchesRunChart(
   return false;
 }
 
+type ChartRunContext = {
+  id: string;
+  spaceId: string;
+  userId: string;
+  threadId: string;
+  botId: string;
+  trigger: string;
+};
+
+async function readChartFile(
+  deps: ExecutorDeps,
+  workspace: RunWorkspace,
+  dataPath: string,
+): Promise<string> {
+  const { botId, computerMode, computer, context } = workspace;
+  const bytes = await deps.sandbox.readFile(
+    await computer(),
+    resolveBotWorkspacePath(computerMode, botId, dataPath),
+    context,
+    { maxBytes: deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES },
+  );
+  return new TextDecoder().decode(bytes);
+}
+
+/** Rasterize, save and attach a chart that render_plot or make_chart produced. */
+async function publishChart(
+  deps: ExecutorDeps,
+  run: ChartRunContext,
+  workspace: RunWorkspace,
+  executionId: string,
+  chart: { spec: PlotSpec; rows: unknown[] | undefined },
+  args: Record<string, unknown>,
+  onRendered: () => void,
+) {
+  const { botId, computerMode, computer, context } = workspace;
+  const { JSDOM } = await import("jsdom");
+  const svg = renderPlotSpecToSvg(chart.spec, chart.rows, new JSDOM("").window.document);
+  onRendered();
+  const png = await plotSvgToPng(svg);
+  const explicitPath =
+    typeof args.path === "string" && args.path.trim() ? args.path.trim() : undefined;
+  const outPath = explicitPath ?? `charts/plot-${Date.now()}.png`;
+  workspace.markDirty();
+  await deps.sandbox.writeFile(
+    await computer(),
+    {
+      path: resolveBotWorkspacePath(computerMode, botId, outPath),
+      content: png,
+    },
+    context,
+  );
+  let attached = false;
+  const chartName = path.posix.basename(outPath.replace(/\\/g, "/")) || "chart";
+  const chartRows = chart.rows ?? chart.spec.data ?? [];
+  const chartSpec = { ...(chart.spec as Record<string, unknown>) };
+  delete chartSpec.data;
+  const chartTarget = {
+    name: chartName,
+    explicitName: explicitPath !== undefined,
+    title: normalizedChartTitle(chartSpec),
+    dataKey: chartDataKey(chartRows),
+    plottedFields: chartPlottedFields(chartSpec, chartRows),
+  };
+  const chartFits =
+    Array.isArray(chartRows) &&
+    JSON.stringify({ spec: chartSpec, data: chartRows }).length <= 200_000;
+  if (args.attach !== false && chartFits) {
+    // Live inline chart: the client re-renders the validated spec
+    // and the PNG stays on disk as the exportable copy.
+    await publishOrReplaceRunBlock(
+      deps,
+      run,
+      {
+        kind: "chart",
+        name: chartName,
+        spec: chartSpec,
+        data: chartRows,
+      },
+      (existing) => matchesRunChart(existing, chartTarget),
+    );
+    attached = true;
+  } else if (args.attach !== false && deps.artifacts) {
+    const result = await attachWorkspaceFileToThread(
+      {
+        prisma: deps.prisma,
+        artifacts: deps.artifacts,
+        maxUploadSizeBytes: deps.maxUploadSizeBytes,
+        events: deps.events,
+      },
+      {
+        spaceId: run.spaceId,
+        userId: run.userId,
+        botId,
+        groupId: workspace.groupId,
+        runId: run.id,
+        filePath: outPath,
+        bytes: png,
+        operationId: executionId,
+      },
+    );
+    await publishOrReplaceRunBlock(deps, run, result.block, (existing) =>
+      matchesRunChart(existing, chartTarget),
+    );
+    attached = true;
+  }
+  return { path: outPath, attached };
+}
+
+function chartFailure(
+  tool: string,
+  error: unknown,
+  botId: string,
+  runSecrets: Parameters<typeof redactSecrets>[1],
+  modelFault: boolean,
+) {
+  const message = redactSecrets(error instanceof Error ? error.message : String(error), runSecrets);
+  if (isSandboxProviderOutage(error)) getLogger().warn(`${tool} failed`, { reason: message });
+  else if (!modelFault) getLogger().error(`${tool} failed for bot ${botId}: ${message}`);
+  return message;
+}
+
 /** render_plot: returns the chart guide or catalog, or renders a chart into the workspace and chat. */
 export async function renderPlotFromTool(
   deps: ExecutorDeps,
-  run: {
-    id: string;
-    spaceId: string;
-    userId: string;
-    threadId: string;
-    botId: string;
-    trigger: string;
-  },
+  run: ChartRunContext,
   args: Record<string, unknown>,
   executionId: string,
   workspace: RunWorkspace,
   finish: (result: unknown) => Promise<unknown>,
 ) {
-  const { botId, computerMode, computer, context, runSecrets } = workspace;
+  const { botId, runSecrets } = workspace;
   if (args.charts !== undefined) {
     const query = typeof args.charts === "string" ? args.charts : undefined;
     return {
@@ -404,102 +521,80 @@ export async function renderPlotFromTool(
   // everything else (reading the data file, rasterizing, attaching) is ours.
   let checkingSpec = false;
   try {
-    const { JSDOM } = await import("jsdom");
     let rows = Array.isArray(args.data) ? (args.data as unknown[]) : undefined;
     const dataPath =
       typeof args.data_path === "string" && args.data_path ? args.data_path : undefined;
     if (!rows && dataPath) {
-      const bytes = await deps.sandbox.readFile(
-        await computer(),
-        resolveBotWorkspacePath(computerMode, botId, dataPath),
-        context,
-        { maxBytes: deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES },
-      );
+      const text = await readChartFile(deps, workspace, dataPath);
       checkingSpec = true;
-      rows = parsePlotData(dataPath, new TextDecoder().decode(bytes));
+      rows = parsePlotData(dataPath, text);
     }
     checkingSpec = true;
     assertPlotDataWithinLimits(args.spec as PlotSpec, rows);
-    const svg = renderPlotSpecToSvg(args.spec as PlotSpec, rows, new JSDOM("").window.document);
-    checkingSpec = false;
-    const png = await plotSvgToPng(svg);
-    const explicitPath =
-      typeof args.path === "string" && args.path.trim() ? args.path.trim() : undefined;
-    const outPath = explicitPath ?? `charts/plot-${Date.now()}.png`;
-    workspace.markDirty();
-    await deps.sandbox.writeFile(
-      await computer(),
-      {
-        path: resolveBotWorkspacePath(computerMode, botId, outPath),
-        content: png,
+    const done = await publishChart(
+      deps,
+      run,
+      workspace,
+      executionId,
+      { spec: args.spec as PlotSpec, rows },
+      args,
+      () => {
+        checkingSpec = false;
       },
-      context,
     );
-    let attached = false;
-    const chartName = path.posix.basename(outPath.replace(/\\/g, "/")) || "chart";
-    const chartRows = rows ?? (args.spec as { data?: unknown[] }).data ?? [];
-    const chartSpec = { ...(args.spec as Record<string, unknown>) };
-    delete chartSpec.data;
-    const chartTarget = {
-      name: chartName,
-      explicitName: explicitPath !== undefined,
-      title: normalizedChartTitle(chartSpec),
-      dataKey: chartDataKey(chartRows),
-      plottedFields: chartPlottedFields(chartSpec, chartRows),
-    };
-    const chartFits =
-      Array.isArray(chartRows) &&
-      JSON.stringify({ spec: chartSpec, data: chartRows }).length <= 200_000;
-    if (args.attach !== false && chartFits) {
-      // Live inline chart: the client re-renders the validated spec
-      // and the PNG stays on disk as the exportable copy.
-      await publishOrReplaceRunBlock(
-        deps,
-        run,
-        {
-          kind: "chart",
-          name: chartName,
-          spec: chartSpec,
-          data: chartRows,
-        },
-        (existing) => matchesRunChart(existing, chartTarget),
-      );
-      attached = true;
-    } else if (args.attach !== false && deps.artifacts) {
-      const result = await attachWorkspaceFileToThread(
-        {
-          prisma: deps.prisma,
-          artifacts: deps.artifacts,
-          maxUploadSizeBytes: deps.maxUploadSizeBytes,
-          events: deps.events,
-        },
-        {
-          spaceId: run.spaceId,
-          userId: run.userId,
-          botId,
-          groupId: workspace.groupId,
-          runId: run.id,
-          filePath: outPath,
-          bytes: png,
-          operationId: executionId,
-        },
-      );
-      await publishOrReplaceRunBlock(deps, run, result.block, (existing) =>
-        matchesRunChart(existing, chartTarget),
-      );
-      attached = true;
-    }
-    return finish({ ok: true, path: outPath, attached });
+    return finish({ ok: true, ...done });
   } catch (error) {
-    const message = redactSecrets(
-      error instanceof Error ? error.message : String(error),
-      runSecrets,
-    );
-    if (isSandboxProviderOutage(error)) getLogger().warn("render_plot failed", { reason: message });
-    else if (!checkingSpec) getLogger().error(`render_plot failed for bot ${botId}: ${message}`);
     return finish({
-      error: message,
-      hint: 'Call render_plot with {"charts": true} for runnable example specs, or {"help": true} for the full guide.',
+      error: chartFailure("render_plot", error, botId, runSecrets, checkingSpec),
+      hint: 'Prefer make_chart for ordinary charts. For render_plot, call it with {"charts": true} for runnable example specs, or {"help": true} for the full guide.',
+    });
+  }
+}
+
+/** make_chart: compiles the flat arguments to a plot spec, then renders and attaches it like render_plot. */
+export async function makeChartFromTool(
+  deps: ExecutorDeps,
+  run: ChartRunContext,
+  args: Record<string, unknown>,
+  executionId: string,
+  workspace: RunWorkspace,
+  finish: (result: unknown) => Promise<unknown>,
+) {
+  const { botId, runSecrets } = workspace;
+  if (
+    args.help === true ||
+    args.charts !== undefined ||
+    (!args.type && !args.data && !args.data_path)
+  ) {
+    return { charts: MAKE_CHART_GUIDE };
+  }
+  let checkingSpec = false;
+  try {
+    const dataPath =
+      typeof args.data_path === "string" && args.data_path ? args.data_path : undefined;
+    let data = args.data;
+    if ((data === undefined || data === null || data === "") && dataPath) {
+      data = await readChartFile(deps, workspace, dataPath);
+    }
+    checkingSpec = true;
+    const chart = makeChart({ ...(args as MakeChartArgs), data });
+    assertPlotDataWithinLimits(chart.spec, chart.rows);
+    const done = await publishChart(
+      deps,
+      run,
+      workspace,
+      executionId,
+      { spec: chart.spec, rows: chart.rows.length ? chart.rows : undefined },
+      args,
+      () => {
+        checkingSpec = false;
+      },
+    );
+    return finish({ ok: true, ...done });
+  } catch (error) {
+    return finish({
+      error: chartFailure("make_chart", error, botId, runSecrets, checkingSpec),
+      hint: 'Fix the named problem and call make_chart again. {"help": true} lists chart types.',
     });
   }
 }

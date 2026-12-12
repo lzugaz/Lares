@@ -769,7 +769,7 @@ export const TOOL_CHOICE_DEFINITIONS: ToolChoiceCase[] = [
     kind: "guard",
     purpose: "Find the plot tool, then run it.",
     prompt: "Draw a bar chart of these sales: Mon 3, Tue 5, Wed 2.",
-    expect: { order: ["find_tool", "render_plot"] },
+    expect: { order: ["find_tool", "make_chart"] },
   },
   {
     id: "lazy-products",

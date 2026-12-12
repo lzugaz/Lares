@@ -436,6 +436,7 @@ export const COMPUTER_TOOL_NAMES: ReadonlySet<string> = new Set([
   "write_file",
   "shell",
   "attach_file",
+  "make_chart",
   "render_plot",
   "request_takeover",
 ]);

@@ -46,6 +46,7 @@ export const BUILTIN_TOOL_NAMES = [
   "list_secrets",
   "secret_request",
   "forget_secret",
+  "make_chart",
   "render_plot",
   "show_products",
   "save_page",

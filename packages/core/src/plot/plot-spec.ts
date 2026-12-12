@@ -3,6 +3,8 @@
 import { MAX_CHART_DATA_ROWS } from "@lares/contracts/chart-limits";
 import * as Plot from "@observablehq/plot";
 import { autoType, csvParseRows, tsvParseRows } from "d3-dsv";
+import { arc } from "./arc-mark.js";
+import { isValueFormat, tickFormatter } from "./make-chart/value-format.js";
 
 /**
  * Declarative, JSON-only surface over Observable Plot for the render_plot
@@ -22,6 +24,8 @@ export type PlotMarkSpec = {
 
 export type PlotSpec = {
   title?: string;
+  /** One line under the title; shown by the caller like the title. */
+  subtitle?: string;
   /** Rows may also arrive nested in the spec; treated like top-level data. */
   data?: unknown[];
   width?: number;
@@ -65,6 +69,7 @@ export function interactivePlotSpec(spec: Record<string, unknown>): PlotSpec {
 type MarkFactory = (data: unknown, options: Record<string, unknown>) => Plot.Markish;
 
 const DATA_MARKS = {
+  arc: arc as MarkFactory,
   area: Plot.area,
   areaX: Plot.areaX,
   areaY: Plot.areaY,
@@ -339,6 +344,7 @@ export function assertPlotDataWithinLimits(spec: PlotSpec, data: unknown[] | und
 const COLUMN_CHANNELS = ["x", "y", "x1", "x2", "y1", "y2", "fx", "fy"] as const;
 
 function assertChannelsMatchColumns(mark: PlotMarkSpec, data: unknown[]): void {
+  if (mark.type === "arc") return;
   const first = data[0];
   if (!first || typeof first !== "object" || Array.isArray(first)) return;
   // A sparse first row can omit a column that later rows provide.
@@ -358,7 +364,7 @@ function assertChannelsMatchColumns(mark: PlotMarkSpec, data: unknown[]): void {
       );
     }
   }
-  if (namedChannels === 0 && !mark.transform) {
+  if (namedChannels === 0 && !mark.transform && mark.options?.frameAnchor === undefined) {
     throw new Error(
       `Mark "${mark.type}" has object rows but no position channels; set options like {"x": "<column>", "y": "<column>"} using these columns: ${[...available].join(", ")}.`,
     );
@@ -499,6 +505,7 @@ export type PlotParts = {
   /** The plot's own <svg>, for serialization. */
   svg: Element;
   title?: string;
+  subtitle?: string;
   swatches: { label: string; color: string }[];
   width: number;
   height: number;
@@ -579,6 +586,7 @@ export function buildPlotParts(
   // Plot applies style and className to the live page, outside the chart.
   const {
     title,
+    subtitle,
     marks,
     data: nestedData,
     style: _style,
@@ -603,6 +611,10 @@ export function buildPlotParts(
     if (options && typeof options === "object") {
       const scaleOptions = { ...(options as Record<string, unknown>) };
       delete scaleOptions.legend;
+      // A declarative value format stands in for a formatting function, which a JSON spec cannot carry.
+      if (isValueFormat(scaleOptions.tickFormat)) {
+        scaleOptions.tickFormat = tickFormatter(scaleOptions.tickFormat);
+      }
       sanitizedPlotOptions[scale] = scaleOptions;
     }
   }
@@ -629,7 +641,15 @@ export function buildPlotParts(
   const colorScale = (
     plotted as unknown as { scale?: (name: string) => Plot.Scale | undefined }
   ).scale?.("color");
-  return { plotted, svg, title, swatches: categoricalSwatches(colorScale), width, height };
+  return {
+    plotted,
+    svg,
+    title,
+    subtitle,
+    swatches: categoricalSwatches(colorScale),
+    width,
+    height,
+  };
 }
 
 export function renderPlotSpecToSvg(
@@ -637,12 +657,17 @@ export function renderPlotSpecToSvg(
   data: unknown[] | undefined,
   document: Document,
 ): string {
-  const { svg, title, swatches, width, height } = buildPlotParts(spec, data, document);
-  const titleHeight = title ? 28 : 0;
+  const { svg, title, subtitle, swatches, width, height } = buildPlotParts(spec, data, document);
+  const titleHeight = (title ? 28 : 0) + (subtitle ? 18 : 0);
   const header: string[] = [];
   if (title) {
     header.push(
       `<text x="8" y="19" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="currentColor">${escapeXml(title)}</text>`,
+    );
+  }
+  if (subtitle) {
+    header.push(
+      `<text x="8" y="${title ? 38 : 15}" font-family="system-ui, sans-serif" font-size="12" fill="currentColor" fill-opacity="0.65">${escapeXml(subtitle)}</text>`,
     );
   }
   let swatchX = 8;

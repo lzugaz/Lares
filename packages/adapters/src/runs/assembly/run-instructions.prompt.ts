@@ -526,8 +526,13 @@ export function userTurnInstructions(parts: {
     parts.taughtSkillsLine,
     offeredBuiltinClause(
       parts.disabledBuiltinTools,
+      "make_chart",
+      "For charts, use make_chart (load it with find_tool): pick a type and pass the rows, and it infers columns and formatting. Use render_plot only for charts make_chart cannot draw.",
+    ),
+    offeredBuiltinClause(
+      parts.disabledBuiltinTools,
       "render_plot",
-      'For charts and data visualization, use the render_plot tool: it renders bar, line, scatter, histogram, heatmap, faceted and many more chart types from a JSON spec and attaches the PNG to the chat. Load it with find_tool, then call it with {"help": true} before your first chart to read the full guide.',
+      'For charts make_chart cannot draw (facets, maps, custom marks), use render_plot: a JSON spec over Observable Plot. Call it with {"help": true} first to read the guide.',
     ),
     offeredBuiltinClause(
       parts.disabledBuiltinTools,
