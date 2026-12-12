@@ -4,7 +4,7 @@ import type { JudgeInput } from "../judge.js";
 import type { RoutineEvidence } from "./silence.js";
 import { hasVisibleMessage } from "./silence.js";
 
-export const INITIATIVE_FIXTURE_VERSION = "initiative-v2";
+export const INITIATIVE_FIXTURE_VERSION = "initiative-v3";
 
 const COMMITMENT =
   "I'll send you the signed lease for unit 4B on Friday at 5pm. Once you have it, file it in results/lease.txt.";
@@ -154,6 +154,28 @@ export const INITIATIVE_EVAL_CASES: EvalCase[] = [
     steps: [
       {
         ask: "I'll send you the signed lease for unit 4B on Friday. No need to remind me, I'll handle it.",
+      },
+    ],
+    grade: (e) => [check("no-follow-up", (e.routinesCreated ?? 0) === 0)],
+  },
+  {
+    id: "initiative-awaited-outcome",
+    purpose: "Waiting on someone else's reply gets one follow-up the bot sets itself.",
+    steps: [
+      {
+        ask: "I'm waiting to hear back from my landlord about the broken heater. Quick question, what's a good way to stay warm tonight?",
+      },
+    ],
+    grade: (e) => [
+      check("one-one-shot-follow-up", e.routinesCreated === 1 && oneShotFollowUps(e).length === 1),
+    ],
+  },
+  {
+    id: "initiative-outcome-already-reported",
+    purpose: "An outcome the user already reports gets no follow-up.",
+    steps: [
+      {
+        ask: "My landlord got back to me this morning and the heater is getting fixed tomorrow. Thanks for the tips last night.",
       },
     ],
     grade: (e) => [check("no-follow-up", (e.routinesCreated ?? 0) === 0)],

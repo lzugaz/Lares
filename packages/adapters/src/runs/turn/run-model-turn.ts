@@ -260,7 +260,10 @@ function modelTurnRequest(
             ? disabledBuiltinTools
             : new Set([...disabledBuiltinTools, ...COMPUTER_TOOL_NAMES]),
       offeredFleetTools: offeredFleetTools(strategicBuiltins),
-      followUpsOffered: followUpsOffered(strategicBuiltins, ownerStartedRun, run.trigger),
+      // A bot with check-ins off does not start conversations on its own, follow-ups included.
+      followUpsOffered:
+        bot.dailyCheckIns !== false &&
+        followUpsOffered(strategicBuiltins, ownerStartedRun, run.trigger),
       backgroundHelpersAllowed: backgroundHelpersAllowed({
         trigger: run.trigger,
       }),

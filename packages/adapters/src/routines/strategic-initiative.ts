@@ -10,6 +10,7 @@ import {
 import { bestEffort, getLogger } from "@lares/logging";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
+import { reconcileRequestPatterns } from "./patterns/request-pattern-suggestions.js";
 import { initiativePrompt } from "./strategic-initiative.prompt.js";
 
 const STRATEGIC_INITIATIVE_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -159,13 +160,16 @@ export function createStrategicInitiativeReconciler(deps: {
         "park forgotten open work",
         parkForgottenOpenWork({ prisma: deps.prisma, now, pageSize: 100 }),
       );
-      return reconcileStrategicInitiatives({
+      const sweep = {
         prisma: deps.prisma,
         jobs: deps.jobs,
         billingEnabled: await modelCreditBillingEnabled(deps),
         now,
         pageSize: 100,
-      });
+      };
+      await reconcileStrategicInitiatives(sweep);
+      // After the check-in, which a bot's one unprompted message of the day goes to first.
+      await bestEffort("suggest routines for repeated requests", reconcileRequestPatterns(sweep));
     })()
       .then(
         () => {
