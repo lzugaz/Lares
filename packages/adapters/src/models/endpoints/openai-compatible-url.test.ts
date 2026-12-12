@@ -6,6 +6,7 @@ import {
   normalizeOpenAiCompatibleBaseUrl,
   openAiCompatAllowPublicHosts,
   PRIVATE_MODEL_ENDPOINT_MESSAGE,
+  servedLocally,
 } from "./openai-compatible-url.js";
 
 const OWNER = { allowPrivate: true };
@@ -282,5 +283,20 @@ describe("model provider allowlist and built-in public hosts", () => {
     expect(assertAllowedOpenAiCompatibleUrl("http://127.0.0.1:8000/v1", OWNER).href).toBe(
       "http://127.0.0.1:8000/v1",
     );
+  });
+
+  it("counts the local provider and private endpoints as served locally", () => {
+    expect(servedLocally({ provider: "local" })).toBe(true);
+    for (const baseUrl of [
+      "http://127.0.0.1:11434/v1",
+      "http://host.docker.internal:11434/v1",
+      "http://192.168.1.20:1234/v1",
+    ])
+      expect(servedLocally({ provider: "openai-compatible", baseUrl })).toBe(true);
+    expect(
+      servedLocally({ provider: "openai-compatible", baseUrl: "https://api.example.test/v1" }),
+    ).toBe(false);
+    expect(servedLocally({ provider: "openrouter" })).toBe(false);
+    expect(servedLocally({ provider: "openai-compatible", baseUrl: "not a url" })).toBe(false);
   });
 });

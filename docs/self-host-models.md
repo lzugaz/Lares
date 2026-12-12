@@ -136,6 +136,15 @@ tokens) gets nothing from that, and old page snapshots are only sent again on ev
 `LARES_LOCAL_PROMPT_CACHE=off` to declare this: stale page state is then trimmed once about 3,000
 tokens of it have built up. Unset, behaviour is unchanged.
 
+A model on `LARES_LOCAL_MODELS_URL`, or on a connection to a private or loopback address, reads
+every prompt token on your own hardware. Its runs list a compact set of tools and reach the
+others (routines, saved secrets, bot settings, chat history, subagents) through `find_tool`,
+which roughly halves the tool definitions a bot sends. When you run Ollama yourself, start it
+with `OLLAMA_KEEP_ALIVE=-1` (or a long duration such as `24h`): by default Ollama unloads a model
+after five idle minutes, which drops its prompt cache, so the next message reads the bot's whole
+prompt again. `OLLAMA_FLASH_ATTENTION=1` and `OLLAMA_KV_CACHE_TYPE=q8_0` halve the context
+cache's memory on a GPU. The desktop app sets all three for the engine it runs.
+
 The loopback default is suitable when running Lares from a source checkout. From containers,
 prefer a stable LAN RFC1918 address (not Compose service DNS alone). On Docker Desktop,
 `host.docker.internal` also works.

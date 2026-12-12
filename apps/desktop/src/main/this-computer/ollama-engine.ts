@@ -30,6 +30,13 @@ const OLLAMA_ADDRESS = "127.0.0.1:11434";
 const MEMORY_SAVERS = { OLLAMA_FLASH_ATTENTION: "1", OLLAMA_KV_CACHE_TYPE: "q8_0" } as const;
 
 /**
+ * Keeps a loaded model loaded instead of unloading it after Ollama's default five idle minutes.
+ * Unloading drops the engine's prompt cache, so the next message after a pause would make the model
+ * read the bot's whole prompt again, which takes minutes on a laptop with a small model.
+ */
+const KEEP_LOADED = { OLLAMA_KEEP_ALIVE: "-1" } as const;
+
+/**
  * What the server is told about the engine, only when it is the one this app runs (a running
  * process of ours, and no address in `.env` pointing elsewhere), so the model picker budgets for
  * the 8-bit context cache.
@@ -202,7 +209,12 @@ export class OllamaEngine implements ModelEngine {
       const value = this.deps.env[name];
       return value === undefined ? [] : [[name, value] as const];
     });
-    return { ...Object.fromEntries(inherited), OLLAMA_HOST: OLLAMA_ADDRESS, ...MEMORY_SAVERS };
+    return {
+      ...Object.fromEntries(inherited),
+      OLLAMA_HOST: OLLAMA_ADDRESS,
+      ...MEMORY_SAVERS,
+      ...KEEP_LOADED,
+    };
   }
 }
 

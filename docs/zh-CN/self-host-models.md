@@ -73,6 +73,8 @@ LARES_LOCAL_PROMPT_CACHE=off
 
 Lares 在两次调用之间保持运行中较早的消息不变，让服务器的提示词缓存持续命中，并且只有在裁剪旧页面状态比缓存节省更多时才裁剪。同一聊天中的新消息会以上一回合发送时的原样开头，因此缓存在回合之间也能延续。没有提示词缓存的服务器（若干托管网关和机密计算端点不报告缓存 token）无法从中获益，旧页面快照只会在每次调用时重复发送。设置 `LARES_LOCAL_PROMPT_CACHE=off` 来声明这一点：过期页面状态累积到约 3,000 个 token 时就会被裁剪。未设置时行为不变。
 
+`LARES_LOCAL_MODELS_URL` 上的模型，或连接到私有地址、回环地址的模型，会在你自己的硬件上读取每个提示词 token。它的运行只列出一组精简的工具，其余工具（例行任务、保存的密钥、机器人设置、聊天历史、子代理）通过 `find_tool` 获取，工具定义大约减半。自行运行 Ollama 时，请用 `OLLAMA_KEEP_ALIVE=-1`（或较长的时长，如 `24h`）启动：Ollama 默认在空闲五分钟后卸载模型，这会丢掉它的提示词缓存，下一条消息就要重新读取机器人的整个提示词。`OLLAMA_FLASH_ATTENTION=1` 和 `OLLAMA_KV_CACHE_TYPE=q8_0` 可在 GPU 上把上下文缓存的内存减半。桌面应用会为它运行的引擎设置这三项。
+
 回环地址默认值适用于从源码检出运行 Lares。从容器访问时，宜使用稳定的局域网 RFC1918 地址（不要只依赖 Compose 服务 DNS）。在 Docker Desktop 上，`host.docker.internal` 也可以使用。在 Docker Desktop 上，机器人计算机的 shell 通常也能通过同一主机名访问绑定在宿主机 `127.0.0.1` 上的服务。机器人运行期间，不要在回环地址上运行未经认证的敏感服务，或用防火墙阻断这条路径。Linux 默认不提供相同的 `host.docker.internal` 行为。只配置自己掌控的端点：发送给该模型的提示词、附件和工具结果会经由此 URL 离开 Lares。将 `LARES_LOCAL_MODELS` 留空可禁用此提供商。
 
 ## Claude Code CLI

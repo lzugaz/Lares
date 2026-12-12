@@ -157,6 +157,7 @@ describe("OllamaEngine", () => {
       OLLAMA_HOST: "127.0.0.1:11434",
       OLLAMA_FLASH_ATTENTION: "1",
       OLLAMA_KV_CACHE_TYPE: "q8_0",
+      OLLAMA_KEEP_ALIVE: "-1",
     });
     expect(await readFile(path.join(dir, OLLAMA_DIRECTORY, "ollama"), "utf8")).toBe("binary");
     expect(engine.alive()).toBe(true);

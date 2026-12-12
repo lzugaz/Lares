@@ -15,8 +15,8 @@ import { GIB } from "./types.js";
 export interface RecommendOptions {
   catalog?: readonly CatalogModel[];
   /**
-   * Context windows to try, largest first. A bot's instructions and tool list alone take about
-   * 25k tokens, so 32k is the smallest that leaves room to work; 16k is a last resort. Windows
+   * Context windows to try, largest first. On a local model a bot's instructions and compact tool
+   * list take about 8k tokens, so 32k leaves room to work; 16k is a last resort. Windows
    * above MIN_AGENT_CONTEXT are used only when they keep the placement the 32k window gets.
    */
   contextWindows?: readonly number[];

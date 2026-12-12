@@ -20,6 +20,8 @@ export interface ConnectorTool {
   label?: string;
   /** In-process routing metadata. It is never exposed to the model. */
   route?: ConnectorRoute;
+  /** Offered, but listed to the model only through find_tool and run with use_tool. */
+  deferred?: boolean;
   /** The `ui://` resource an MCP server shows this tool's result with (MCP Apps). */
   appResourceUri?: string;
 }

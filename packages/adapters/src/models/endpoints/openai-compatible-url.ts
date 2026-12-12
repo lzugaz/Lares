@@ -12,6 +12,7 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
 } from "@lares/contracts";
 import { parseEnvFlag } from "@lares/core";
+import { LOCAL_PROVIDER_ID } from "../../runtime/pi/models/pi-local-provider-id.js";
 import { modelProviderAllowlist } from "../model-provider-allowlist.js";
 
 export { normalizeOpenAiCompatibleBaseUrl, OPENAI_COMPATIBLE_PROVIDER_ID };
@@ -87,6 +88,17 @@ export function isPrivateOpenAiCompatibleHostname(hostname: string): boolean {
   return (process.env.LARES_OPENAI_COMPAT_PRIVATE_HOSTS ?? "")
     .split(",")
     .some((entry) => entry.trim() !== "" && normalizeHost(entry.trim()) === normalized);
+}
+
+/**
+ * Whether the model runs on a server on the operator's own machine or network, which processes
+ * every prompt token on their hardware: the deployment's local provider, or a connection to a
+ * private address.
+ */
+export function servedLocally(model: { provider: string; baseUrl?: string }): boolean {
+  if (model.provider === LOCAL_PROVIDER_ID) return true;
+  if (!model.baseUrl || !URL.canParse(model.baseUrl)) return false;
+  return isPrivateOpenAiCompatibleHostname(new URL(model.baseUrl).hostname);
 }
 
 /**

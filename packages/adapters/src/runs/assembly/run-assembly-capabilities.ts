@@ -40,6 +40,7 @@ import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-d
 import type { RunMediaSources } from "../../media/media-sources.js";
 import { approvedModelCreditOffering } from "../../model-credits/offerings.js";
 import { resolveDeploymentModel } from "../../models/deployment-model.js";
+import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import {
   memberHoldsUnspentCreditGrant,
   ORGANIZATION_MODEL_CONNECTION_PREFIX,
@@ -73,6 +74,7 @@ import {
 import { backgroundHelpersAllowed } from "../../tasks/background-helpers.js";
 import { TASK_CATALOG_GUIDANCE } from "../../tasks/task-catalog.prompt.js";
 import { agentConnectionTools, builtinAgentTools } from "../../tools/builtin.tool-definition.js";
+import { compactToolListing } from "../../tools/builtin-tool-bridge.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
 import { APPROVED_EFFECT_REPLAY_ORDER } from "../lifecycle/run-effects.js";
 import { createRunWorkspaceCheckpoint, failRunBeforeTurn } from "../lifecycle/run-lifecycle.js";
@@ -756,6 +758,7 @@ export async function selectRunTools(
     emailName,
     graphicalToolsAllowed,
     hasMessagingIdentity,
+    mainRunModel,
     ownerStartedRun,
     pageBrowserAllowed,
     paymentWalletEnabled,
@@ -923,10 +926,12 @@ export async function selectRunTools(
   ].reduce<string>(appendOutsideText, "");
   // The creation intro only asks what the bot is for (see selectBuiltinToolsForRun),
   // so it gets no connector tools either.
-  const tools =
+  const offered =
     run.trigger === "created"
       ? strategicBuiltins
       : [...strategicBuiltins, ...strategicConnectorTools];
+  // A local server reads every listed schema on the operator's own hardware, on every cold start.
+  const tools = servedLocally(mainRunModel) ? compactToolListing(offered) : offered;
   // Reasons come from the bot's own settings, not the handoff_to_bot entry added above.
   const unavailableToolReasons = unavailableBuiltinToolReasons(
     {

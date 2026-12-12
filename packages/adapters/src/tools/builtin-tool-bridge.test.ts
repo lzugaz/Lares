@@ -6,7 +6,13 @@ import {
 } from "../runs/tools/run-tool-selection.js";
 import { describeToolActivity } from "../runtime/pi/tools/pi-runtime-tools.js";
 import { FIND_TOOL, USE_TOOL } from "./builtin.tool-definition.js";
-import { CORE_BUILTIN_TOOL_NAMES, findTools, partitionTools } from "./builtin-tool-bridge.js";
+import {
+  COMPACT_DEFERRED_TOOL_NAMES,
+  CORE_BUILTIN_TOOL_NAMES,
+  compactToolListing,
+  findTools,
+  partitionTools,
+} from "./builtin-tool-bridge.js";
 
 const find = async (
   deferred: ConnectorTool[],
@@ -92,6 +98,24 @@ describe("built-in tool bridge", () => {
         "scratchpad_add",
       ]),
     );
+  });
+
+  it("lists a compact tool set for a model on a local server, and defers the rest", async () => {
+    const full = partitionTools(ownerChat);
+    const { listed, deferred } = partitionTools(compactToolListing(ownerChat));
+    const listedNames = listed.map((tool) => tool.name);
+    for (const name of COMPACT_DEFERRED_TOOL_NAMES) {
+      expect(listedNames).not.toContain(name);
+      expect(deferred.map((tool) => tool.name)).toContain(name);
+    }
+    expect(listedNames).toEqual(expect.arrayContaining(["shell", "remember", "ask_user"]));
+    // About half the full listing: every listed byte is prefilled on the operator's hardware.
+    expect(definitionBytes(listed)).toBeLessThanOrEqual(19_000);
+    expect(definitionBytes(listed)).toBeLessThan(definitionBytes(full.listed) / 2 + 1_000);
+    expect((await find(deferred, { names: ["schedule_create"] })).tools[0]).toMatchObject({
+      name: "schedule_create",
+      next: "use_tool",
+    });
   });
 
   it("names only real built-ins as core", () => {

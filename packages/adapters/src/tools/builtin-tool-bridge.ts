@@ -99,8 +99,34 @@ const AREAS: Array<[area: string, matches: (name: string) => boolean]> = [
   ["phone calls", (name) => ["place_call", "read_phone_call", "contact_owner"].includes(name)],
 ];
 
-export function isDeferredTool(name: string): boolean {
-  return BUILTIN_AGENT_TOOL_NAMES.has(name) && !CORE_BUILTIN_TOOL_NAMES.has(name);
+/**
+ * Core built-ins with long schemas that most turns do not use. A model on a local server
+ * processes every listed token on the operator's own hardware, so its runs reach these through
+ * find_tool too (see compactToolListing).
+ */
+export const COMPACT_DEFERRED_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "schedule_create",
+  "schedule_list",
+  "request_secret",
+  "update_bot",
+  "update_preferences",
+  "search_history",
+  "read_history",
+  "run_subagent",
+]);
+
+function isDeferredTool(tool: ConnectorTool): boolean {
+  return (
+    tool.deferred === true ||
+    (BUILTIN_AGENT_TOOL_NAMES.has(tool.name) && !CORE_BUILTIN_TOOL_NAMES.has(tool.name))
+  );
+}
+
+/** Marks the long, less used core built-ins deferred, for a model on a local server. */
+export function compactToolListing<T extends ConnectorTool>(tools: readonly T[]): T[] {
+  return tools.map((tool) =>
+    COMPACT_DEFERRED_TOOL_NAMES.has(tool.name) && !tool.route ? { ...tool, deferred: true } : tool,
+  );
 }
 
 /** Splits a run's offered tools into the ones listed to the model and the deferred built-ins. */
@@ -108,8 +134,8 @@ export function partitionTools(tools: readonly ConnectorTool[]): {
   listed: ConnectorTool[];
   deferred: ConnectorTool[];
 } {
-  const deferred = tools.filter((tool) => isDeferredTool(tool.name));
-  const listed = tools.filter((tool) => !isDeferredTool(tool.name));
+  const deferred = tools.filter(isDeferredTool);
+  const listed = tools.filter((tool) => !isDeferredTool(tool));
   const canSearchPaid = listed.some((tool) => tool.name === "service_call");
   if (!deferred.length && !canSearchPaid) return { listed, deferred };
 
