@@ -11,6 +11,7 @@ import {
   MAX_RPC_RESPONSE_BYTES,
   productTextLines,
   resolveAskChoice,
+  tableTextLines,
 } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { historyMessageText } from "@lares/db";
@@ -166,6 +167,7 @@ const BLOCK_MARKDOWN: { [K in MessageBlock["kind"]]: (block: Block<K>) => string
   // chatMarkdown lists a message's files after its text.
   file: omitted,
   image: omitted,
+  table: (block) => tableTextLines(block),
   // Work in progress and tool views: their outcome is in the reply.
   progress: omitted,
   steps: omitted,
