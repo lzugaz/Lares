@@ -4791,6 +4791,7 @@ msgstr "לא ניתן לצאת מהמרחב"
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5348,6 +5349,7 @@ msgstr "לא ניתן להריץ את הרוטינה"
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
@@ -6302,6 +6304,7 @@ msgstr "היקף ברירת מחדל"
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
@@ -6928,6 +6931,7 @@ msgstr "גרסה קודמת"
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -7585,6 +7589,18 @@ msgstr "לאישורים ושאלות, נשלח אל {number}. בוטים יכו
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "לאישורים ולשאלות, נשלח לאפליקציית ntfy בטלפון שלך. התראה דחופה יכולה להישמע גם במצב נא לא להפריע אם תאפשר זאת באפליקציה."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything"
+msgstr "שכח הכול"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about me"
+msgstr "שכח הכול עליי"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about you?"
+msgstr "לשכוח הכול עליך?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10535,6 +10551,10 @@ msgstr "עדיין לא נשמר כלום."
 msgid "Nothing scheduled"
 msgstr "אין פריטים מתוכננים"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Nothing yet. Bots save lasting facts about you as you chat."
+msgstr "עדיין אין כלום. בוטים שומרים עובדות קבועות עליך תוך כדי השיחה."
+
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Notification settings"
 msgstr "הגדרות התראות"
@@ -10751,6 +10771,10 @@ msgstr "רק כשמופיע בו"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Only you"
 msgstr "רק את/ה"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Only you see this. Edit or delete anything."
+msgstr "רק אתה רואה את זה. אפשר לערוך או למחוק הכול."
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/bot-template.tsx
@@ -13668,6 +13692,10 @@ msgstr "שיתוף, כל מי שיש לו את הקישור יכול לצפות"
 msgid "Shared"
 msgstr "משותף"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Shared by all your bots"
+msgstr "משותף לכל הבוטים שלך"
+
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Shared logins"
@@ -16446,6 +16474,10 @@ msgstr "על מה לעקוב"
 msgid "What you get back"
 msgstr "מה מקבלים בחזרה"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "What your bots know about you"
+msgstr "מה שהבוטים שלך יודעים עליך"
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "מה שהבוטים שלך זוכרים בין צ׳אטים."
@@ -16711,6 +16743,10 @@ msgstr "הבוט שלך"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "הבוט יוסר מהפגישות הקרובות ביומן הזה."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
+msgstr "הבוטים שלך מאבדים את הפרופיל המשותף, את העיר השמורה ואת הזיכרון הפרטי שלהם עליך. זיכרון שמשותף לכל מרחב נשאר."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card is charged {annualPrice} today, less the unused part of this month."

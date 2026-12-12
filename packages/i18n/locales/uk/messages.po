@@ -4786,6 +4786,7 @@ msgstr "Не вдалося вийти з простору"
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5343,6 +5344,7 @@ msgstr "Не вдалося запустити рутину"
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
@@ -6297,6 +6299,7 @@ msgstr "Типовий обсяг"
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
@@ -6923,6 +6926,7 @@ msgstr "Попереднє виправлення"
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -7580,6 +7584,18 @@ msgstr "Для підтверджень і запитань, надсилаєт�
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Підтвердження та запитання надсилаються в застосунок ntfy на вашому телефоні. Термінове сповіщення може пролунати навіть у режимі «Не турбувати», якщо ви дозволите це в застосунку."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything"
+msgstr "Забути все"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about me"
+msgstr "Забути все про мене"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about you?"
+msgstr "Забути все про вас?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10530,6 +10546,10 @@ msgstr "Ще нічого не збережено."
 msgid "Nothing scheduled"
 msgstr "Нічого не заплановано"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Nothing yet. Bots save lasting facts about you as you chat."
+msgstr "Поки нічого. Боти зберігають сталі факти про вас під час спілкування."
+
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Notification settings"
 msgstr "Налаштування сповіщень"
@@ -10746,6 +10766,10 @@ msgstr "Лише коли містить"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Only you"
 msgstr "Лише ви"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Only you see this. Edit or delete anything."
+msgstr "Це бачите лише ви. Можна змінити або видалити будь-що."
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/bot-template.tsx
@@ -13663,6 +13687,10 @@ msgstr "Спільний доступ, переглядати може будь-
 msgid "Shared"
 msgstr "Спільне"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Shared by all your bots"
+msgstr "Спільне для всіх ваших ботів"
+
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Shared logins"
@@ -16441,6 +16469,10 @@ msgstr "За чим стежити"
 msgid "What you get back"
 msgstr "Що ви отримаєте"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "What your bots know about you"
+msgstr "Що ваші боти знають про вас"
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Що ваші боти пам'ятають між чатами."
@@ -16706,6 +16738,10 @@ msgstr "Ваш бот"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Вашого бота буде вилучено з майбутніх зустрічей у цьому календарі."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
+msgstr "Ваші боти втратять спільний профіль, збережене місто та свою приватну пам'ять про вас. Пам'ять, спільна для всього простору, залишиться."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card is charged {annualPrice} today, less the unused part of this month."

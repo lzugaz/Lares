@@ -6,17 +6,21 @@ import {
   MEMORY_ARCHIVE_PATH,
   MEMORY_INDEX_PATH,
   MEMORY_SUGGESTION_MAX_LENGTH,
+  OwnerLocationSchema,
 } from "@lares/contracts";
 import { escapePromptData, REDACTED_MARKER, redactedRanges, redactSecrets } from "@lares/core";
 import {
   canManageBotConversationMode,
   createMemorySuggestion,
+  editUserProfile,
   isPrivateBot,
   isSpaceOwner,
   readHistory,
   searchHistory,
+  USER_PROFILE_MAX_BYTES,
 } from "@lares/db";
 import { bestEffort } from "@lares/logging";
+import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { stampMemoryEntry, userMemoryDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
@@ -31,6 +35,14 @@ import {
 } from "../../memory/memory-suggestions.prompt.js";
 import { droppedQuotes, editMemory, readMemoryArchiveEntries } from "../../memory/memory-tools.js";
 import { shownRecalledMemory } from "../../memory/recalled-memory.js";
+import { profileSubject } from "../../memory/user-profile.js";
+import {
+  USER_PROFILE_BAD_LOCATION,
+  USER_PROFILE_CONTAINS_CREDENTIALS,
+  USER_PROFILE_NEEDS_CHANGE,
+  USER_PROFILE_NOT_SHARED,
+  USER_PROFILE_UNAVAILABLE,
+} from "../../memory/user-profile.prompt.js";
 import { MAX_RECALLED_MEMORIES } from "../../runtime/context/history-compaction.prompt.js";
 import { RememberInputSchema } from "../../tools/builtin-conversation.tool-definition.js";
 import { ReadMemoryArchiveInputSchema } from "../../tools/builtin-memory.tool-definition.js";
@@ -208,6 +220,50 @@ function errorLines(ctx: RunContext, stored: string): (lines: string[]) => strin
   };
 }
 
+/** `remember` with about_user: the person's profile, one set of lasting facts for all their bots. */
+async function saveProfile(
+  ctx: RunContext,
+  call: ToolCall,
+  input: z.infer<typeof RememberInputSchema>,
+) {
+  const { deps, run } = ctx;
+  if (input.shared) return call.finish({ error: USER_PROFILE_NOT_SHARED });
+  const userId = await profileSubject(deps.prisma, run, {
+    privateMemberUserId: ctx.privateMemberUserId,
+    ownerStartedRun: ctx.source.ownerStartedRun,
+  });
+  if (!userId) return call.finish({ error: USER_PROFILE_UNAVAILABLE });
+  if (!input.operations.length && input.location === undefined)
+    return call.finish({ error: USER_PROFILE_NEEDS_CHANGE });
+  const location =
+    input.location === undefined ? undefined : OwnerLocationSchema.safeParse(input.location);
+  if (location && !location.success) return call.finish({ error: USER_PROFILE_BAD_LOCATION });
+  const written = [
+    input.location ?? "",
+    ...input.operations.flatMap((op) => ("content" in op ? [op.content] : [])),
+  ];
+  if (written.some((text) => redactSecrets(text, ctx.secrets) !== text))
+    return call.finish({ error: USER_PROFILE_CONTAINS_CREDENTIALS });
+  let failure: { error: string; entries: string[] } | undefined;
+  let alreadySaved: string[] | undefined;
+  await editUserProfile(deps.prisma, { spaceId: run.spaceId, userId }, (current) => {
+    const edit = editMemory(current.content, input.operations, USER_PROFILE_MAX_BYTES);
+    if ("error" in edit) {
+      failure = edit;
+      return current.content;
+    }
+    alreadySaved = edit.alreadySaved;
+    return edit.content;
+  });
+  if (failure) return call.finish(failure);
+  if (location?.success)
+    await deps.prisma.user.update({ where: { id: userId }, data: { location: location.data } });
+  return call.finish({
+    ok: true,
+    ...(alreadySaved && { alreadySaved, note: ALREADY_SAVED_NOTE }),
+  });
+}
+
 /** Memory documents, semantic memory and thread history. */
 export const memoryTools: ToolHandlers = {
   async remember(ctx, call) {
@@ -215,6 +271,9 @@ export const memoryTools: ToolHandlers = {
     const { args } = call;
     const parsed = RememberInputSchema.safeParse(args);
     if (!parsed.success) return call.finish({ error: argsError(parsed.error) });
+    if (parsed.data.about_user) return saveProfile(ctx, call, parsed.data);
+    if (!parsed.data.operations.length)
+      return call.finish({ error: "operations needs at least one entry." });
     const today = await userMemoryDate(deps.prisma, run.userId, deps.now?.() ?? new Date());
     const operations = parsed.data.operations.map((operation) =>
       operation.action !== "remove" && operation.content?.trim()

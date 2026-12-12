@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **One profile of you, shared by all your bots, and a page that shows it.** Bots now save lasting facts about you (the name you go by, where you live, diet, family, work, how you like to be spoken to) once, with `remember`'s new `about_user` option, so telling one bot you moved updates every bot. Only you see it, only in your own private chats (or a space you are alone in). **Settings → Memory** lists it and each bot's private memory of you, lets you edit or delete any entry, and can forget everything about you.
 - **Bots can text or call you when they need you.** Connect your own Twilio account and verify your phone number in **Settings → Voice**, then choose **Call or text me when a bot needs me**. Approvals and questions reach your phone, and bots get a `contact_owner` tool that can only reach your verified number, at most six times an hour.
 
 - **Bots can search the web reliably and know roughly where you are.** Docker and the Mac app now run a private SearXNG search service (DuckDuckGo stays as the backup), and **Settings → General** has an optional **Your city or area** so bots can answer "nearby" questions or ask where you are.

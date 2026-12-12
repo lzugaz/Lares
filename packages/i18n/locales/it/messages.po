@@ -4785,6 +4785,7 @@ msgstr "Impossibile abbandonare lo spazio"
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5342,6 +5343,7 @@ msgstr "Impossibile eseguire la routine"
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
@@ -6296,6 +6298,7 @@ msgstr "Ambito predefinito"
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
@@ -6922,6 +6925,7 @@ msgstr "Revisione precedente"
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -7579,6 +7583,18 @@ msgstr "Per approvazioni e domande, inviato a {number}. I bot possono raggiunger
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Per approvazioni e domande, inviato all'app ntfy sul tuo telefono. Un avviso urgente può suonare anche in Non disturbare se lo consenti nell'app."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything"
+msgstr "Dimentica tutto"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about me"
+msgstr "Dimentica tutto di me"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about you?"
+msgstr "Dimenticare tutto di te?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10529,6 +10545,10 @@ msgstr "Ancora nulla di salvato."
 msgid "Nothing scheduled"
 msgstr "Nessuna attività pianificata"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Nothing yet. Bots save lasting facts about you as you chat."
+msgstr "Ancora niente. I bot salvano fatti duraturi su di te mentre chatti."
+
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Notification settings"
 msgstr "Impostazioni notifiche"
@@ -10745,6 +10765,10 @@ msgstr "Solo quando contiene"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Only you"
 msgstr "Solo tu"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Only you see this. Edit or delete anything."
+msgstr "Solo tu vedi questo. Modifica o elimina qualsiasi cosa."
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/bot-template.tsx
@@ -13662,6 +13686,10 @@ msgstr "Condividi, chiunque abbia il link può visualizzare"
 msgid "Shared"
 msgstr "Condiviso"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Shared by all your bots"
+msgstr "Condiviso da tutti i tuoi bot"
+
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Shared logins"
@@ -16440,6 +16468,10 @@ msgstr "Cosa monitorare"
 msgid "What you get back"
 msgstr "Cosa ottieni"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "What your bots know about you"
+msgstr "Cosa sanno di te i tuoi bot"
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Cosa ricordano i tuoi bot tra una chat e l'altra."
@@ -16705,6 +16737,10 @@ msgstr "Il tuo bot"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Il tuo bot verrà rimosso dalle prossime riunioni in questo calendario."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
+msgstr "I tuoi bot perdono il profilo condiviso, la città salvata e la loro memoria privata su di te. La memoria condivisa da un intero spazio resta."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card is charged {annualPrice} today, less the unused part of this month."

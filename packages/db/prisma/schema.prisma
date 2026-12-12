@@ -37,6 +37,7 @@ model AiDataDecline {
 
 model User {
   ownerContact UserOwnerContact?
+  profile UserProfile?
   oauthClients OauthClient[]
   oauthRefreshTokens OauthRefreshToken[]
   oauthAccessTokens OauthAccessToken[]
@@ -1863,6 +1864,18 @@ model Payment {
 
   @@index([userId, createdAt])
   @@map("payments")
+}
+
+/// What every bot of one person knows about them: lasting facts, one per line. One row per user,
+/// whatever the Space; shown only in that person's own chats.
+model UserProfile {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String   @default("")
+  revision  Int      @default(1)
+  updatedAt DateTime @updatedAt
+
+  @@map("user_profiles")
 }
 
 /// How a user's bots reach their phone: their own phone-network account and verified number.

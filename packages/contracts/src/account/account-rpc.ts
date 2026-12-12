@@ -6,6 +6,7 @@ import { Id } from "../ids.js";
 import { LabFeatureSchema } from "../labs.js";
 import { botId } from "../rpc/inputs.js";
 import { SettingsScopeSchema } from "../settings-scope.js";
+import { AboutMeEditInput, AboutMeSchema } from "./about-me.js";
 import { ExportManifestSchema } from "./account-export.js";
 import { AiConsentQuerySchema, AiConsentStatusSchema } from "./ai-consent.js";
 import { AnalyticsModelSignInStepInput, AnalyticsScreenInput } from "./analytics.js";
@@ -114,6 +115,13 @@ export const accountRpc = {
       .output(MeSchema),
     /** Saves a detected timezone only while none is saved, so it never replaces a choice. */
     adoptTimezone: oc.input(z.object({ timezone: TimeZoneSchema })).output(MeSchema),
+  },
+  /** Everything bots remember about the signed-in person, which only they can read or change. */
+  aboutMe: {
+    read: oc.output(AboutMeSchema),
+    edit: oc.input(AboutMeEditInput).output(z.object({ ok: z.literal(true) })),
+    /** Deletes the shared profile, the saved location and every bot's private memory of them. */
+    forgetAll: oc.output(z.object({ ok: z.literal(true) })),
   },
   bootstrap: oc
     .input(z.object({ botId: Id.optional(), groupId: Id.optional() }))

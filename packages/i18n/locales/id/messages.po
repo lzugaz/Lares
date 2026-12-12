@@ -4785,6 +4785,7 @@ msgstr "Tidak dapat meninggalkan ruang"
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5342,6 +5343,7 @@ msgstr "Tidak dapat menjalankan rutinitas"
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
@@ -6296,6 +6298,7 @@ msgstr "Cakupan default"
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
@@ -6922,6 +6925,7 @@ msgstr "Revisi sebelumnya"
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -7579,6 +7583,18 @@ msgstr "Untuk persetujuan dan pertanyaan, dikirim ke {number}. Bot hanya dapat m
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Untuk persetujuan dan pertanyaan, dikirim ke aplikasi ntfy di ponsel Anda. Peringatan mendesak dapat berbunyi bahkan dalam mode Jangan Ganggu jika Anda mengizinkannya di aplikasi."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything"
+msgstr "Lupakan semuanya"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about me"
+msgstr "Lupakan semua tentang saya"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about you?"
+msgstr "Lupakan semua tentang Anda?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10529,6 +10545,10 @@ msgstr "Belum ada yang disimpan."
 msgid "Nothing scheduled"
 msgstr "Tidak ada jadwal"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Nothing yet. Bots save lasting facts about you as you chat."
+msgstr "Belum ada. Bot menyimpan fakta tetap tentang Anda saat Anda mengobrol."
+
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Notification settings"
 msgstr "Pengaturan notifikasi"
@@ -10745,6 +10765,10 @@ msgstr "Hanya jika berisi"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Only you"
 msgstr "Hanya Anda"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Only you see this. Edit or delete anything."
+msgstr "Hanya Anda yang melihat ini. Ubah atau hapus apa saja."
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/bot-template.tsx
@@ -13662,6 +13686,10 @@ msgstr "Bagikan, siapa saja yang memiliki tautan dapat melihat"
 msgid "Shared"
 msgstr "Dibagikan"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Shared by all your bots"
+msgstr "Dibagikan ke semua bot Anda"
+
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Shared logins"
@@ -16440,6 +16468,10 @@ msgstr "Yang perlu dipantau"
 msgid "What you get back"
 msgstr "Yang Anda dapatkan"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "What your bots know about you"
+msgstr "Yang diketahui bot Anda tentang Anda"
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Hal yang diingat bot Anda di antara obrolan."
@@ -16705,6 +16737,10 @@ msgstr "Bot Anda"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Bot Anda akan dihapus dari rapat mendatang di kalender ini."
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
+msgstr "Bot Anda kehilangan profil bersama, kota yang tersimpan, dan memori pribadi mereka tentang Anda. Memori bersama seluruh ruang tetap ada."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card is charged {annualPrice} today, less the unused part of this month."

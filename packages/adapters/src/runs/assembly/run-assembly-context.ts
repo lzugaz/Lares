@@ -13,6 +13,7 @@ import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
 import { shownRecalledMemory } from "../../memory/recalled-memory.js";
+import { loadUserProfileBlock } from "../../memory/user-profile.js";
 import { routineItemsPrompt } from "../../routines/items/routine-items.prompt.js";
 import { ROUTINE_ITEMS_TOOL } from "../../routines/items/routine-items.tool-definition.js";
 import { routineEnded } from "../../routines/routine-end.js";
@@ -455,6 +456,14 @@ export async function buildTurnPrompt(
           !parts.records.computerOff,
         )
       : undefined;
+  // Per-turn like the time: any of the person's bots may have changed it since the last run.
+  const userProfile = await bestEffort(
+    "load the person's profile",
+    loadUserProfileBlock(deps.prisma, run, {
+      privateMemberUserId: parts.records.privateMemberUserId,
+      ownerStartedRun,
+    }),
+  );
   const ownerInTheChat = ownerStartedRun && run.trigger !== "routine" && run.trigger !== "helper";
   const prompt = [
     replyContext,
@@ -478,6 +487,7 @@ export async function buildTurnPrompt(
     ]
       .filter(Boolean)
       .join(" ")}\n</current_time>`,
+    userProfile ? redactSecrets(userProfile, runSecrets) : undefined,
     // Per-turn for the same reason: a desktop connecting must not change the cacheable prefix.
     userComputerConnected === undefined
       ? undefined

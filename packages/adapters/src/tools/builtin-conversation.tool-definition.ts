@@ -54,7 +54,7 @@ export const RememberInputSchema = z.object({
         z.object({ action: z.literal("remove"), old_text: memoryEntryOldText("remove") }),
       ]),
     )
-    .min(1),
+    .default([]),
   path: z
     .string()
     .optional()
@@ -64,6 +64,18 @@ export const RememberInputSchema = z.object({
     .optional()
     .describe(
       "Edit the Space's shared memory, read by every bot here: rules, decisions and facts about the user or team that all bots should follow. Your own role and how you work stay in yours.",
+    ),
+  about_user: z
+    .boolean()
+    .optional()
+    .describe(
+      "Edit the person's own profile, which only they and all their bots see: the name they go by, family, diet, work, how they like to be spoken to. Replace an entry that changed instead of adding a second.",
+    ),
+  location: z
+    .string()
+    .optional()
+    .describe(
+      "With about_user: the person's city or area, replacing the saved one; empty clears it.",
     ),
 });
 

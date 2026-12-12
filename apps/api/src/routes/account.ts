@@ -63,6 +63,7 @@ import {
 } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { ORPCError } from "@orpc/server";
+import { aboutMeService } from "../account/about-me.js";
 import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai-consent.js";
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";
@@ -104,7 +105,25 @@ export function accountRoutes(ctx: RouterContext) {
   const preferencesChanged = (userId: string) =>
     deps.events.publishSpaceChange?.(accountPreferencesChangesScope(userId), "preferences");
 
+  const aboutMe = aboutMeService(deps);
+  const aboutMeChanged = (userId: string) =>
+    deps.events.publishSpaceChange?.(accountPreferencesChangesScope(userId), "memory");
+
   return {
+    aboutMe: {
+      read: authed.aboutMe.read.handler(({ context }) => aboutMe.read(context.actor)),
+      edit: authed.aboutMe.edit.handler(async ({ context, input }) => {
+        await aboutMe.edit(context.actor, input);
+        await aboutMeChanged(context.actor.userId);
+        return { ok: true as const };
+      }),
+      forgetAll: authed.aboutMe.forgetAll.handler(async ({ context }) => {
+        await aboutMe.forgetAll(context.actor);
+        await aboutMeChanged(context.actor.userId);
+        await preferencesChanged(context.actor.userId);
+        return { ok: true as const };
+      }),
+    },
     releaseFreshness: authed.releaseFreshness.handler(async ({ context }) => {
       await requireAdmin(deps, context.actor.userId);
       return releaseFreshness();

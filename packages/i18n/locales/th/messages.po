@@ -4785,6 +4785,7 @@ msgstr "ออกจากสเปซไม่สำเร็จ"
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5342,6 +5343,7 @@ msgstr "รันรูทีนไม่สำเร็จ"
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
@@ -6296,6 +6298,7 @@ msgstr "ขอบเขตเริ่มต้น"
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
@@ -6922,6 +6925,7 @@ msgstr "ฉบับแก้ไขก่อนหน้า"
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -7579,6 +7583,18 @@ msgstr "สำหรับการอนุมัติและคำถาม
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "การขออนุมัติและคำถามจะส่งไปยังแอป ntfy บนโทรศัพท์ของคุณ การแจ้งเตือนด่วนอาจดังได้แม้ในโหมดห้ามรบกวน หากคุณอนุญาตในแอป"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything"
+msgstr "ลืมทุกอย่าง"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about me"
+msgstr "ลืมทุกอย่างเกี่ยวกับฉัน"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Forget everything about you?"
+msgstr "ลืมทุกอย่างเกี่ยวกับคุณ?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -10529,6 +10545,10 @@ msgstr "ยังไม่มีรายการที่บันทึกไ
 msgid "Nothing scheduled"
 msgstr "ไม่มีกำหนดการ"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Nothing yet. Bots save lasting facts about you as you chat."
+msgstr "ยังไม่มีอะไร บอทจะบันทึกข้อมูลถาวรเกี่ยวกับคุณขณะที่คุณแชต"
+
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Notification settings"
 msgstr "การตั้งค่าการแจ้งเตือน"
@@ -10745,6 +10765,10 @@ msgstr "เฉพาะเมื่อมีคำว่า"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Only you"
 msgstr "เฉพาะคุณ"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Only you see this. Edit or delete anything."
+msgstr "มีแค่คุณที่เห็นสิ่งนี้ แก้ไขหรือลบได้ทุกอย่าง"
 
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/bot-template.tsx
@@ -13662,6 +13686,10 @@ msgstr "แชร์: ทุกคนที่มีลิงก์สามา�
 msgid "Shared"
 msgstr "แชร์"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Shared by all your bots"
+msgstr "ใช้ร่วมกันในบอททุกตัวของคุณ"
+
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Shared logins"
@@ -16440,6 +16468,10 @@ msgstr "สิ่งที่จะเฝ้าดู"
 msgid "What you get back"
 msgstr "สิ่งที่จะได้รับ"
 
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "What your bots know about you"
+msgstr "สิ่งที่บอทรู้เกี่ยวกับคุณ"
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "สิ่งที่บอทจดจำระหว่างแชท"
@@ -16705,6 +16737,10 @@ msgstr "บอทของคุณ"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "บอทของคุณจะถูกนำออกจากการประชุมที่กำลังจะมาถึงในปฏิทินนี้"
+
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
+msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
+msgstr "บอทของคุณจะสูญเสียโปรไฟล์ที่ใช้ร่วมกัน เมืองที่บันทึกไว้ และความจำส่วนตัวที่มีเกี่ยวกับคุณ ความจำที่ใช้ร่วมกันทั้งสเปซจะยังอยู่"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card is charged {annualPrice} today, less the unused part of this month."
