@@ -17,7 +17,7 @@ import { collectLogIds } from "../../providers/integration/composio/composio-con
 import { storeMcpAppHtml } from "../../storage/thread-artifacts.js";
 import { webFetchFromTool, webSearchFromTool } from "../../web/web-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
-import { conversationGroupId, markReadOutsideContent } from "../assembly/run-context.js";
+import { conversationGroupId } from "../assembly/run-context.js";
 import { publishMessage } from "../assembly/run-messages.js";
 import { runScopedToolExecutionId } from "../lifecycle/run-effects.js";
 import {
@@ -221,16 +221,8 @@ export const integrationTools: ToolHandlers = {
       effectId,
     );
     if (!("status" in result) || result.status !== "not_in_catalog") return call.finish(result);
-    const viaMcp = await connectAppViaMcp(
-      deps,
-      run,
-      bot.id,
-      String(args.app).trim(),
-      effectId,
-      context.signal,
+    return call.finish(
+      await connectAppViaMcp(deps, run, bot.id, String(args.app).trim(), effectId),
     );
-    // Registry listings are written by third parties.
-    if ("servers" in viaMcp) await markReadOutsideContent(ctx, viaMcp.servers);
-    return call.finish(viaMcp);
   },
 };
