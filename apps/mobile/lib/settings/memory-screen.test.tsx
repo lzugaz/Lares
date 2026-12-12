@@ -23,7 +23,11 @@ vi.mock("../api/api", () => ({
   currentApiBase: () => "https://app.example.test",
   selectedSpaceId: () => "space-fixture",
   captureApiRequestContext: async () => ({ apiBase: "https://app.example.test", headers: {} }),
-  rpc: (method: string, input: unknown) => mocks.rpc(method, input),
+  // What the bots know about the person has its own tests; here it is empty.
+  rpc: (method: string, input: unknown) =>
+    method === "aboutMe/read"
+      ? { location: null, profile: { revision: 0, entries: [] }, bots: [] }
+      : mocks.rpc(method, input),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));
 vi.mock("expo-router", () => ({

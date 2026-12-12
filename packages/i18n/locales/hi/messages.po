@@ -2890,6 +2890,7 @@ msgid "Can't read images"
 msgstr "तस्वीरें नहीं पढ़ सकता"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2897,6 +2898,7 @@ msgstr "तस्वीरें नहीं पढ़ सकता"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3493,6 +3495,7 @@ msgstr "क्लाइंट सीक्रेट"
 msgid "Client secret (optional)"
 msgstr "क्लाइंट सीक्रेट (वैकल्पिक)"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4782,6 +4785,7 @@ msgid "Could not leave space"
 msgstr "स्पेस छोड़ा नहीं जा सका"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5339,10 +5343,12 @@ msgstr "फ़ोन की पेयरिंग रद्द नहीं ह�
 msgid "Could not run routine"
 msgstr "रूटीन चलाया नहीं जा सका"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6275,6 +6281,7 @@ msgstr "डिफ़ॉल्ट मॉडल"
 msgid "Default scope"
 msgstr "डिफ़ॉल्ट स्कोप"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6919,6 +6926,7 @@ msgstr "हर नाम का उपयोग केवल एक बार �
 msgid "Earlier revision"
 msgstr "पिछला संशोधन"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7590,14 +7598,17 @@ msgstr "अनुमोदन और प्रश्नों के लिए, 
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "स्वीकृतियों और सवालों के लिए, आपके फ़ोन के ntfy ऐप पर भेजा जाता है। अगर आप ऐप में अनुमति दें तो जरूरी अलर्ट डू नॉट डिस्टर्ब में भी बज सकता है।"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "सब भूल जाएँ"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "मेरे बारे में सब भूल जाएँ"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "अपने बारे में सब कुछ भूल जाएँ?"
@@ -10551,6 +10562,7 @@ msgstr "अभी कुछ सहेजा नहीं गया।"
 msgid "Nothing scheduled"
 msgstr "कुछ भी शेड्यूल नहीं है"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "अभी कुछ नहीं। चैट के दौरान बॉट आपके बारे में स्थायी बातें सहेजते हैं।"
@@ -12941,6 +12953,7 @@ msgstr "सैंडबॉक्स"
 msgid "Saturday"
 msgstr "शनिवार"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13692,6 +13705,7 @@ msgstr "शेयर करें, लिंक वाला कोई भी �
 msgid "Shared"
 msgstr "साझा"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "आपके सभी बॉट के साथ साझा"
@@ -15184,6 +15198,7 @@ msgstr "इस महीने"
 msgid "This month's computer hours are used up."
 msgstr "इस महीने के कंप्यूटर घंटे खत्म हो गए।"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "यह नोट बदल गया"
@@ -16474,6 +16489,7 @@ msgstr "किसकी निगरानी करें"
 msgid "What you get back"
 msgstr "आपको क्या मिलेगा"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "आपके बॉट आपके बारे में क्या जानते हैं"
@@ -16744,6 +16760,7 @@ msgstr "आपका बॉट"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "आपका बॉट इस कैलेंडर की आगामी मीटिंग से हटा दिया जाएगा।"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "आपके बॉट आपकी साझा प्रोफ़ाइल, सहेजा हुआ शहर और आपके बारे में अपनी निजी मेमोरी खो देंगे। पूरे स्पेस की साझा मेमोरी बनी रहती है।"
@@ -16774,6 +16791,9 @@ msgstr "आपके कार्ड से शुल्क नहीं लि�
 msgid "Your changes aren't saved. Check your connection."
 msgstr "आपके बदलाव सहेजे नहीं गए। अपना कनेक्शन जाँचें।"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "आपका शहर या क्षेत्र"

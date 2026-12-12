@@ -2884,6 +2884,7 @@ msgid "Can't read images"
 msgstr "อ่านรูปภาพไม่ได้"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2891,6 +2892,7 @@ msgstr "อ่านรูปภาพไม่ได้"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3487,6 +3489,7 @@ msgstr "Client secret"
 msgid "Client secret (optional)"
 msgstr "Client secret (ไม่บังคับ)"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4776,6 +4779,7 @@ msgid "Could not leave space"
 msgstr "ออกจากสเปซไม่สำเร็จ"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5333,10 +5337,12 @@ msgstr "เพิกถอนสิทธิ์ของโทรศัพท์
 msgid "Could not run routine"
 msgstr "รันรูทีนไม่สำเร็จ"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6269,6 +6275,7 @@ msgstr "โมเดลเริ่มต้น"
 msgid "Default scope"
 msgstr "ขอบเขตเริ่มต้น"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6913,6 +6920,7 @@ msgstr "แต่ละชื่อใช้ได้ครั้งเดีย
 msgid "Earlier revision"
 msgstr "ฉบับแก้ไขก่อนหน้า"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7584,14 +7592,17 @@ msgstr "สำหรับการอนุมัติและคำถาม
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "การขออนุมัติและคำถามจะส่งไปยังแอป ntfy บนโทรศัพท์ของคุณ การแจ้งเตือนด่วนอาจดังได้แม้ในโหมดห้ามรบกวน หากคุณอนุญาตในแอป"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "ลืมทุกอย่าง"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "ลืมทุกอย่างเกี่ยวกับฉัน"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "ลืมทุกอย่างเกี่ยวกับคุณ?"
@@ -10545,6 +10556,7 @@ msgstr "ยังไม่มีรายการที่บันทึกไ
 msgid "Nothing scheduled"
 msgstr "ไม่มีกำหนดการ"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "ยังไม่มีอะไร บอทจะบันทึกข้อมูลถาวรเกี่ยวกับคุณขณะที่คุณแชต"
@@ -12935,6 +12947,7 @@ msgstr "แซนด์บ็อกซ์"
 msgid "Saturday"
 msgstr "วันเสาร์"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13686,6 +13699,7 @@ msgstr "แชร์: ทุกคนที่มีลิงก์สามา�
 msgid "Shared"
 msgstr "แชร์"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "ใช้ร่วมกันในบอททุกตัวของคุณ"
@@ -15178,6 +15192,7 @@ msgstr "เดือนนี้"
 msgid "This month's computer hours are used up."
 msgstr "ชั่วโมงคอมพิวเตอร์ของเดือนนี้ถูกใช้หมดแล้ว"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "โน้ตนี้มีการเปลี่ยนแปลง"
@@ -16468,6 +16483,7 @@ msgstr "สิ่งที่จะเฝ้าดู"
 msgid "What you get back"
 msgstr "สิ่งที่จะได้รับ"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "สิ่งที่บอทรู้เกี่ยวกับคุณ"
@@ -16738,6 +16754,7 @@ msgstr "บอทของคุณ"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "บอทของคุณจะถูกนำออกจากการประชุมที่กำลังจะมาถึงในปฏิทินนี้"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "บอทของคุณจะสูญเสียโปรไฟล์ที่ใช้ร่วมกัน เมืองที่บันทึกไว้ และความจำส่วนตัวที่มีเกี่ยวกับคุณ ความจำที่ใช้ร่วมกันทั้งสเปซจะยังอยู่"
@@ -16768,6 +16785,9 @@ msgstr "ยังไม่มีการตัดเงินจากบัต
 msgid "Your changes aren't saved. Check your connection."
 msgstr "การเปลี่ยนแปลงของคุณยังไม่ได้บันทึก ตรวจสอบการเชื่อมต่อ"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "เมืองหรือพื้นที่ของคุณ"

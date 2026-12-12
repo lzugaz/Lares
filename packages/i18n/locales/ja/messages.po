@@ -2890,6 +2890,7 @@ msgid "Can't read images"
 msgstr "画像を読み取れません"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2897,6 +2898,7 @@ msgstr "画像を読み取れません"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3493,6 +3495,7 @@ msgstr "クライアントシークレット"
 msgid "Client secret (optional)"
 msgstr "クライアントシークレット（任意）"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4782,6 +4785,7 @@ msgid "Could not leave space"
 msgstr "スペースから退出できませんでした"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5339,10 +5343,12 @@ msgstr "スマートフォンのアクセス権を取り消せませんでした
 msgid "Could not run routine"
 msgstr "ルーティンを実行できませんでした"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6275,6 +6281,7 @@ msgstr "デフォルトのモデル"
 msgid "Default scope"
 msgstr "デフォルトの範囲"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6919,6 +6926,7 @@ msgstr "各名前は一度だけ使用できます。"
 msgid "Earlier revision"
 msgstr "以前の改訂版"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7590,14 +7598,17 @@ msgstr "承認や質問について {number} に送信します。ボットは�
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "承認や質問は、スマートフォンのntfyアプリに送られます。アプリで許可すれば、緊急アラートはおやすみモード中でも鳴ることがあります。"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "すべて忘れる"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "自分に関することをすべて忘れる"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "あなたに関することをすべて忘れますか？"
@@ -10551,6 +10562,7 @@ msgstr "まだ何も保存されていません。"
 msgid "Nothing scheduled"
 msgstr "予定はありません"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "まだありません。チャットの中で、ボットがあなたについての変わらない情報を保存します。"
@@ -12941,6 +12953,7 @@ msgstr "サンドボックス"
 msgid "Saturday"
 msgstr "土曜日"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13692,6 +13705,7 @@ msgstr "共有、リンクを知っている人は誰でも閲覧可能"
 msgid "Shared"
 msgstr "共有"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "すべてのボットで共有"
@@ -15184,6 +15198,7 @@ msgstr "今月"
 msgid "This month's computer hours are used up."
 msgstr "今月のコンピューター時間を使い切りました。"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "このメモは変更されました"
@@ -16474,6 +16489,7 @@ msgstr "監視する対象"
 msgid "What you get back"
 msgstr "得られる結果"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "ボットがあなたについて知っていること"
@@ -16744,6 +16760,7 @@ msgstr "あなたのボット"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "このカレンダーの今後の会議からボットが外されます。"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "ボットは、共有プロフィール、保存された都市、あなたについての非公開メモリを失います。スペース全体で共有されるメモリは残ります。"
@@ -16774,6 +16791,9 @@ msgstr "カードへの請求は行われていません"
 msgid "Your changes aren't saved. Check your connection."
 msgstr "変更は保存されていません。接続を確認してください。"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "お住まいの市区町村または地域"

@@ -2890,6 +2890,7 @@ msgid "Can't read images"
 msgstr "Не может читать изображения"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2897,6 +2898,7 @@ msgstr "Не может читать изображения"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3493,6 +3495,7 @@ msgstr "Секрет клиента"
 msgid "Client secret (optional)"
 msgstr "Секрет клиента (необязательно)"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4782,6 +4785,7 @@ msgid "Could not leave space"
 msgstr "Не удалось покинуть пространство"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5339,10 +5343,12 @@ msgstr "Не удалось отозвать доступ у телефона"
 msgid "Could not run routine"
 msgstr "Не удалось запустить задачу"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6275,6 +6281,7 @@ msgstr "Модель по умолчанию"
 msgid "Default scope"
 msgstr "Область действия по умолчанию"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6919,6 +6926,7 @@ msgstr "Каждое имя можно использовать только о�
 msgid "Earlier revision"
 msgstr "Более ранняя версия"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7590,14 +7598,17 @@ msgstr "Для подтверждений и вопросов, отправля�
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Подтверждения и вопросы отправляются в приложение ntfy на вашем телефоне. Срочное оповещение может прозвучать даже в режиме «Не беспокоить», если вы разрешите это в приложении."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "Забыть всё"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "Забыть всё обо мне"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "Забыть всё о вас?"
@@ -10551,6 +10562,7 @@ msgstr "Пока ничего не сохранено."
 msgid "Nothing scheduled"
 msgstr "Ничего не запланировано"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "Пока ничего. Боты сохраняют устойчивые факты о вас по ходу общения."
@@ -12941,6 +12953,7 @@ msgstr "Песочница"
 msgid "Saturday"
 msgstr "суббота"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13692,6 +13705,7 @@ msgstr "Поделиться, по ссылке может смотреть лю
 msgid "Shared"
 msgstr "Общий"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "Общее для всех ваших ботов"
@@ -15184,6 +15198,7 @@ msgstr "В этом месяце"
 msgid "This month's computer hours are used up."
 msgstr "Часы компьютера на этот месяц израсходованы."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "Эта заметка изменилась"
@@ -16474,6 +16489,7 @@ msgstr "Что отслеживать"
 msgid "What you get back"
 msgstr "Что вы получите"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "Что ваши боты знают о вас"
@@ -16744,6 +16760,7 @@ msgstr "Ваш бот"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Бот будет удалён из предстоящих встреч в этом календаре."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "Ваши боты потеряют общий профиль, сохранённый город и свою личную память о вас. Память, общая для всего пространства, останется."
@@ -16774,6 +16791,9 @@ msgstr "С вашей карты не списаны средства"
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Изменения не сохранены. Проверьте подключение."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "Ваш город или район"

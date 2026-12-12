@@ -2884,6 +2884,7 @@ msgid "Can't read images"
 msgstr "Tidak dapat membaca gambar"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2891,6 +2892,7 @@ msgstr "Tidak dapat membaca gambar"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3487,6 +3489,7 @@ msgstr "Rahasia klien"
 msgid "Client secret (optional)"
 msgstr "Client secret (opsional)"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4776,6 +4779,7 @@ msgid "Could not leave space"
 msgstr "Tidak dapat meninggalkan ruang"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5333,10 +5337,12 @@ msgstr "Tidak dapat mencabut akses ponsel"
 msgid "Could not run routine"
 msgstr "Tidak dapat menjalankan rutinitas"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6269,6 +6275,7 @@ msgstr "Model default"
 msgid "Default scope"
 msgstr "Cakupan default"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6913,6 +6920,7 @@ msgstr "Setiap nama hanya dapat digunakan sekali."
 msgid "Earlier revision"
 msgstr "Revisi sebelumnya"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7584,14 +7592,17 @@ msgstr "Untuk persetujuan dan pertanyaan, dikirim ke {number}. Bot hanya dapat m
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Untuk persetujuan dan pertanyaan, dikirim ke aplikasi ntfy di ponsel Anda. Peringatan mendesak dapat berbunyi bahkan dalam mode Jangan Ganggu jika Anda mengizinkannya di aplikasi."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "Lupakan semuanya"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "Lupakan semua tentang saya"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "Lupakan semua tentang Anda?"
@@ -10545,6 +10556,7 @@ msgstr "Belum ada yang disimpan."
 msgid "Nothing scheduled"
 msgstr "Tidak ada jadwal"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "Belum ada. Bot menyimpan fakta tetap tentang Anda saat Anda mengobrol."
@@ -12935,6 +12947,7 @@ msgstr "Sandbox"
 msgid "Saturday"
 msgstr "Sabtu"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13686,6 +13699,7 @@ msgstr "Bagikan, siapa saja yang memiliki tautan dapat melihat"
 msgid "Shared"
 msgstr "Dibagikan"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "Dibagikan ke semua bot Anda"
@@ -15178,6 +15192,7 @@ msgstr "Bulan ini"
 msgid "This month's computer hours are used up."
 msgstr "Jam komputer bulan ini sudah habis."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "Catatan ini telah berubah"
@@ -16468,6 +16483,7 @@ msgstr "Yang perlu dipantau"
 msgid "What you get back"
 msgstr "Yang Anda dapatkan"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "Yang diketahui bot Anda tentang Anda"
@@ -16738,6 +16754,7 @@ msgstr "Bot Anda"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Bot Anda akan dihapus dari rapat mendatang di kalender ini."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "Bot Anda kehilangan profil bersama, kota yang tersimpan, dan memori pribadi mereka tentang Anda. Memori bersama seluruh ruang tetap ada."
@@ -16768,6 +16785,9 @@ msgstr "Kartu Anda tidak ditagih"
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Perubahan Anda belum disimpan. Periksa koneksi Anda."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "Kota atau area Anda"

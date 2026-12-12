@@ -2891,6 +2891,7 @@ msgid "Can't read images"
 msgstr "無法讀取影像"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2898,6 +2899,7 @@ msgstr "無法讀取影像"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3494,6 +3496,7 @@ msgstr "用戶端密鑰"
 msgid "Client secret (optional)"
 msgstr "用戶端密鑰（選填）"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4783,6 +4786,7 @@ msgid "Could not leave space"
 msgstr "無法退出空間"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5340,10 +5344,12 @@ msgstr "無法撤銷這支手機的存取權"
 msgid "Could not run routine"
 msgstr "無法執行例行任務"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6276,6 +6282,7 @@ msgstr "預設模型"
 msgid "Default scope"
 msgstr "預設範圍"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6920,6 +6927,7 @@ msgstr "每個名稱只能使用一次。"
 msgid "Earlier revision"
 msgstr "較早版本"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7591,14 +7599,17 @@ msgstr "用於核准與提問，傳送至 {number}。機器人只能聯絡這個
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "核准與提問會傳送到你手機上的 ntfy 應用程式。若你在應用程式中允許，緊急提醒甚至可以在勿擾模式下響起。"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "全部忘掉"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "忘掉關於我的一切"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "忘掉關於你的一切？"
@@ -10552,6 +10563,7 @@ msgstr "尚未儲存任何內容。"
 msgid "Nothing scheduled"
 msgstr "沒有排定的行程"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "目前沒有內容。機器人會在聊天時儲存關於你的長期資訊。"
@@ -12942,6 +12954,7 @@ msgstr "沙箱"
 msgid "Saturday"
 msgstr "週六"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13693,6 +13706,7 @@ msgstr "共用，任何擁有連結的人都能檢視"
 msgid "Shared"
 msgstr "共享"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "所有機器人共用"
@@ -15185,6 +15199,7 @@ msgstr "本月"
 msgid "This month's computer hours are used up."
 msgstr "本月的電腦時數已用完。"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "這則筆記已變更"
@@ -16475,6 +16490,7 @@ msgstr "監視內容"
 msgid "What you get back"
 msgstr "回傳結果"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "你的機器人對你的了解"
@@ -16745,6 +16761,7 @@ msgstr "你的機器人"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "你的機器人將退出此日曆中即將舉行的會議。"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "你的機器人將失去你的共用資料、已儲存的城市，以及對你的私人記憶。整個空間共用的記憶會保留。"
@@ -16775,6 +16792,9 @@ msgstr "你的卡片未被扣款"
 msgid "Your changes aren't saved. Check your connection."
 msgstr "你的變更尚未儲存。請檢查網路連線。"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "你所在的城市或地區"

@@ -2890,6 +2890,7 @@ msgid "Can't read images"
 msgstr "Không đọc được ảnh"
 
 #: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 #: apps/mobile/app/(settings)/archived-bots.tsx
 #: apps/mobile/app/(settings)/billing.tsx
@@ -2897,6 +2898,7 @@ msgstr "Không đọc được ảnh"
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
@@ -3493,6 +3495,7 @@ msgstr "Client secret"
 msgid "Client secret (optional)"
 msgstr "Client secret (tuỳ chọn)"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/calendar/index.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4782,6 +4785,7 @@ msgid "Could not leave space"
 msgstr "Không rời được không gian"
 
 #: apps/mobile/app/(settings)/computers.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/components/ui/app-error-boundary.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5339,10 +5343,12 @@ msgstr "Không thể thu hồi quyền truy cập của điện thoại"
 msgid "Could not run routine"
 msgstr "Không chạy được tác vụ định kỳ"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -6275,6 +6281,7 @@ msgstr "Mô hình mặc định"
 msgid "Default scope"
 msgstr "Phạm vi mặc định"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/organization/index.tsx
@@ -6919,6 +6926,7 @@ msgstr "Mỗi tên chỉ dùng được một lần."
 msgid "Earlier revision"
 msgstr "Bản sửa trước"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/bots/memory-suggestions.tsx
@@ -7590,14 +7598,17 @@ msgstr "Dành cho phê duyệt và câu hỏi, gửi tới {number}. Bot chỉ c
 msgid "For approvals and questions, sent to the ntfy app on your phone. An urgent alert can sound even in Do Not Disturb if you allow it in the app."
 msgstr "Các yêu cầu phê duyệt và câu hỏi được gửi tới ứng dụng ntfy trên điện thoại của bạn. Cảnh báo khẩn có thể đổ chuông ngay cả khi bật Không làm phiền nếu bạn cho phép trong ứng dụng."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything"
 msgstr "Quên tất cả"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about me"
 msgstr "Quên mọi thứ về tôi"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Forget everything about you?"
 msgstr "Quên mọi thứ về bạn?"
@@ -10551,6 +10562,7 @@ msgstr "Chưa lưu gì."
 msgid "Nothing scheduled"
 msgstr "Chưa có lịch"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
 msgstr "Chưa có gì. Trợ lý lưu các thông tin lâu dài về bạn khi bạn trò chuyện."
@@ -12941,6 +12953,7 @@ msgstr "Sandbox"
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 #: apps/mobile/app/(settings)/model-connection.tsx
@@ -13692,6 +13705,7 @@ msgstr "Chia sẻ, ai có link đều xem được"
 msgid "Shared"
 msgstr "Đã chia sẻ"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Shared by all your bots"
 msgstr "Dùng chung cho mọi trợ lý của bạn"
@@ -15184,6 +15198,7 @@ msgstr "Tháng này"
 msgid "This month's computer hours are used up."
 msgstr "Đã dùng hết giờ máy tính của tháng này."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note changed"
 msgstr "Ghi chú này đã thay đổi"
@@ -16474,6 +16489,7 @@ msgstr "Theo dõi những gì"
 msgid "What you get back"
 msgstr "Bạn nhận lại được gì"
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "What your bots know about you"
 msgstr "Những gì trợ lý của bạn biết về bạn"
@@ -16744,6 +16760,7 @@ msgstr "Trợ lý của bạn"
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Trợ lý của bạn sẽ bị gỡ khỏi các cuộc họp sắp tới trên lịch này."
 
+#: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Your bots lose your shared profile, your saved city and their private memory of you. Memory shared by a whole space stays."
 msgstr "Các trợ lý của bạn sẽ mất hồ sơ dùng chung, thành phố đã lưu và bộ nhớ riêng về bạn. Bộ nhớ dùng chung của cả không gian vẫn được giữ."
@@ -16774,6 +16791,9 @@ msgstr "Thẻ của bạn chưa bị trừ tiền"
 msgid "Your changes aren't saved. Check your connection."
 msgstr "Thay đổi của bạn chưa được lưu. Hãy kiểm tra kết nối."
 
+#: apps/mobile/app/(settings)/about-you/entry.tsx
+#: apps/mobile/app/(settings)/memory.tsx
+#: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "Thành phố hoặc khu vực của bạn"
