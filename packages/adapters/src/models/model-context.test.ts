@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { selectBuiltinToolsForRun } from "../runs/tools/run-tool-selection.js";
 import { selectContext } from "../runtime/context/context-selection.js";
 import { resolveCompletionMaxTokens } from "../runtime/pi/pi-runtime-limits.js";
+import { partitionTools } from "../tools/builtin-tool-bridge.js";
 
 const instructions = [
   "You are a helpful assistant for a small bakery. Answer customer questions about opening hours, prices, allergens and custom cake orders. Keep replies short and friendly, and never promise a delivery time you cannot confirm.",
@@ -11,14 +12,17 @@ const instructions = [
 ].join("\n\n");
 
 function typicalBotBudget(contextWindow: number) {
-  const tools = selectBuiltinToolsForRun({
-    historyRetrievalEnabled: true,
-    graphicalToolsAllowed: false,
-    groupId: null,
-    trigger: "user",
-    semanticMemoryEnabled: false,
-    messagingChannelRun: false,
-  }).map((tool) => ({
+  // A run sends only the listed tools; the rest are found on demand.
+  const tools = partitionTools(
+    selectBuiltinToolsForRun({
+      historyRetrievalEnabled: true,
+      graphicalToolsAllowed: false,
+      groupId: null,
+      trigger: "user",
+      semanticMemoryEnabled: false,
+      messagingChannelRun: false,
+    }),
+  ).listed.map((tool) => ({
     name: tool.name,
     description: tool.description,
     parameters: tool.inputSchema,
