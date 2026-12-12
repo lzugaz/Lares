@@ -16,6 +16,7 @@ import {
   acceptedReasoningEfforts,
   modelsForRequest,
   resolveRuntimeModel,
+  thinkingLevelFor,
 } from "./pi-runtime-models.js";
 
 function requestModel(id: string, baseUrl: string): Pick<AgentRunRequest, "model"> {
@@ -331,4 +332,30 @@ it("keeps protocol selection scoped to the request connection", () => {
   expect(legacy.getModel(OPENAI_COMPATIBLE_PROVIDER_ID, "fixture-model")?.api).toBe(
     "openai-completions",
   );
+});
+
+describe("default thinking level", () => {
+  const reasoningModel = (provider: string, baseUrl: string) =>
+    ({
+      id: "example",
+      provider,
+      baseUrl,
+      reasoning: true,
+      thinkingLevelMap: { off: "none" },
+    }) as Model<Api>;
+  const local = reasoningModel(OPENAI_COMPATIBLE_PROVIDER_ID, "http://127.0.0.1:11434/v1");
+  const hosted = reasoningModel(OPENAI_COMPATIBLE_PROVIDER_ID, "https://api.example.test/v1");
+
+  it("is off for a locally served model when none is set", () => {
+    expect(thinkingLevelFor(local)).toBe("off");
+    expect(thinkingLevelFor(local, null)).toBe("off");
+  });
+
+  it("keeps an explicit level on a locally served model", () => {
+    expect(thinkingLevelFor(local, "high")).toBe("high");
+  });
+
+  it("leaves a hosted model on the standard default", () => {
+    expect(thinkingLevelFor(hosted)).toBe("medium");
+  });
 });

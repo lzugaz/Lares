@@ -133,7 +133,14 @@ describe("local model reasoning on the wire", () => {
       ...localServer,
       LARES_LOCAL_REASONING_MODELS: "example-model",
     });
-    expect(listed.reasoning_effort).toBe("medium");
+    // A local model thinks only when the bot asks it to.
+    expect(listed.reasoning_effort).toBe("none");
+
+    const asked = await wireRequest(
+      { ...localServer, LARES_LOCAL_REASONING_MODELS: "example-model" },
+      { thinkingLevel: "high" },
+    );
+    expect(asked.reasoning_effort).toBe("high");
   });
 });
 

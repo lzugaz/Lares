@@ -18,6 +18,7 @@ import {
 import { DEFAULT_OPENROUTER_MODEL_ID } from "../../models/deployment-model.js";
 import { withDataRetention } from "../../models/endpoints/data-retention.js";
 import { withVertexRouting } from "../../models/endpoints/google-vertex-routing.js";
+import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import { PiRuntimeCredentialStore, toOAuthCredential } from "./models/pi-credentials.js";
 import {
   resolveLiveModelSibling,
@@ -57,14 +58,17 @@ function catalogModels(): Models {
 // Reasoning-capable models must not start at "off": for OpenRouter, pi-ai maps
 // that to reasoning.effort "none", which 400s on endpoints that mandate
 // reasoning (e.g. google/gemini-3.7-flash). Keep a real level when model.reasoning
-// is set; plain models stay off.
+// is set; plain models stay off. A model served on the operator's own machine or network
+// defaults to off instead: thinking tokens are slow there, and the endpoints accept "none".
+// A level the bot or connection sets still wins.
 export function thinkingLevelFor(
   model: Model<Api>,
   preferred?: ModelThinkingLevel | null,
 ): ModelThinkingLevel {
   if (!model.reasoning) return "off";
   if (preferred) return clampThinkingLevel(model, preferred);
-  return clampThinkingLevel(model, DEFAULT_THINKING_LEVEL);
+  const fallback = servedLocally(model) ? "off" : DEFAULT_THINKING_LEVEL;
+  return clampThinkingLevel(model, fallback);
 }
 
 function configuredOpenRouterModel(

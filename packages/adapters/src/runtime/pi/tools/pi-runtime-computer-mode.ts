@@ -1,6 +1,5 @@
 import type { AgentTool } from "@earendil-works/pi-agent-core";
 import type { AgentRunModel, AgentRunRequest } from "@lares/adapter-kit";
-import { DEFAULT_THINKING_LEVEL } from "@lares/contracts";
 import type {
   ComputerModeCheckpoint,
   TurnModelSelection,
@@ -107,7 +106,7 @@ export function computerTarget(
   if (!selected.model.input.includes("image") || config.acceptsImages === false)
     throw new Error("Computer model must support image input");
   return {
-    config: { ...config, thinkingLevel: config.thinkingLevel ?? DEFAULT_THINKING_LEVEL },
+    config,
     models: selected.models,
     model: modelForCompletion(selected.model, config.maxTokens, contextBudgetTokens),
     cardMaxTokens: cardOutputCeiling(selected.model, selected.hasCardCeiling),
