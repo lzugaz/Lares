@@ -509,6 +509,63 @@ export type PlotParts = {
  * Shared by the server (which composes a standalone SVG for PNG export) and
  * the browser (which mounts the element live and draws title/legend as HTML).
  */
+const ISO_DATE = /^[+-]?\d{4,6}-\d{2}(-\d{2})?([T ]|$)/;
+const SERIES_MARKS = new Set(["line", "lineY", "lineX", "dot", "dotY", "dotX", "areaY", "areaX"]);
+
+/** Several lines or dots plotted from different columns with no color of their own all draw in
+    the same ink and cannot be told apart. Color each by its column name so the chart gets
+    distinct colors and a legend. */
+function colorSeriesMarks(marks: PlotMarkSpec[]): PlotMarkSpec[] {
+  const valueField = (mark: PlotMarkSpec) => {
+    const options = mark.options ?? {};
+    const field = mark.type.endsWith("X") ? options.x : options.y;
+    return typeof field === "string" ? field : undefined;
+  };
+  const uncolored = marks.filter(
+    (mark) =>
+      SERIES_MARKS.has(mark.type) &&
+      !mark.transform &&
+      valueField(mark) &&
+      !["stroke", "fill", "z"].some((key) => key in (mark.options ?? {})),
+  );
+  if (new Set(uncolored.map(valueField)).size < 2) return marks;
+  return marks.map((mark) => {
+    if (!uncolored.includes(mark)) return mark;
+    const series = valueField(mark)!;
+    const channel = mark.type.startsWith("area") ? "fill" : "stroke";
+    return { ...mark, options: { ...mark.options, [channel]: () => series } };
+  });
+}
+
+/** Plot sorts text categories alphabetically, so months come out Apr, Aug, Dec… Keep the order
+    the rows arrived in unless the spec chose a domain or sort itself. */
+function inputOrderDomain(
+  scale: "x" | "y",
+  marks: PlotMarkSpec[],
+  scaleOptions: unknown,
+  rowsOf: (mark: PlotMarkSpec) => unknown[],
+): string[] | undefined {
+  const options = (scaleOptions ?? {}) as Record<string, unknown>;
+  if (
+    "domain" in options ||
+    ("type" in options && options.type !== "point" && options.type !== "band")
+  )
+    return undefined;
+  const seen = new Set<string>();
+  for (const mark of marks) {
+    const field = mark.options?.[scale];
+    if (typeof field !== "string" || mark.transform || "sort" in (mark.options ?? {})) continue;
+    for (const row of rowsOf(mark)) {
+      const value = (row as Record<string, unknown> | null)?.[field];
+      if (value === undefined || value === null) continue;
+      // Plot reads ISO dates as time, which already orders itself.
+      if (typeof value !== "string" || ISO_DATE.test(value)) return undefined;
+      seen.add(value);
+    }
+  }
+  return seen.size > 1 ? [...seen] : undefined;
+}
+
 export function buildPlotParts(
   spec: PlotSpec,
   data: unknown[] | undefined,
@@ -549,12 +606,20 @@ export function buildPlotParts(
       sanitizedPlotOptions[scale] = scaleOptions;
     }
   }
+  const readableMarks = colorSeriesMarks(marks);
+  for (const scale of ["x", "y"] as const) {
+    const domain = inputOrderDomain(scale, readableMarks, sanitizedPlotOptions[scale], (mark) => {
+      const rows = mark.data ?? sharedData;
+      return Array.isArray(rows) && rows.length ? normalizeData(rows) : [];
+    });
+    if (domain) sanitizedPlotOptions[scale] = { ...(sanitizedPlotOptions[scale] ?? {}), domain };
+  }
   const plotted = Plot.plot({
     ...(sanitizedPlotOptions as Plot.PlotOptions),
     document,
     ...(overrides.width ? { width: overrides.width } : {}),
     ...(overrides.height ? { height: overrides.height } : {}),
-    marks: marks.map((mark) => buildMark(mark, sharedData, normalizeData)),
+    marks: readableMarks.map((mark) => buildMark(mark, sharedData, normalizeData)),
   });
   sanitizePlot(plotted);
   const svg = plotted.tagName === "svg" ? plotted : plotted.querySelector("svg");
