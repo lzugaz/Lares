@@ -2386,6 +2386,10 @@ msgstr "शेल कमांड के लिए {commandVariable} के र�
 msgid "Avatar Studio"
 msgstr "अवतार स्टूडियो"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Average"
+msgstr "औसत"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "घर से बाहर"
@@ -4155,6 +4159,7 @@ msgstr "संदर्भ सहेजने और याद करने क�
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Copied"
 msgstr "कॉपी किया गया"
@@ -4265,6 +4270,10 @@ msgstr "समीक्षा लिंक कॉपी करें"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Copy rows"
 msgstr "पंक्तियाँ कॉपी करें"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Copy table"
+msgstr "तालिका कॉपी करें"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -6085,6 +6094,10 @@ msgstr "Cron"
 msgid "Cron expression"
 msgstr "Cron एक्सप्रेशन"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "CSV"
+msgstr "CSV"
+
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Currency"
@@ -6851,6 +6864,10 @@ msgstr "PDF डाउनलोड करें"
 msgid "Download progress"
 msgstr "डाउनलोड की प्रगति"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Download table"
+msgstr "तालिका डाउनलोड करें"
+
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
 msgstr "अपडेट डाउनलोड करें"
@@ -7277,6 +7294,10 @@ msgstr "उदा.: Project Falcon"
 msgid "exact-model-id"
 msgstr "exact-model-id"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Excel"
+msgstr "Excel"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "विस्तृत करें"
@@ -7482,6 +7503,10 @@ msgstr "तारीख के अनुसार फ़िल्टर कर�
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Filter by who made it"
 msgstr "किसने बनाया, उसके अनुसार फ़िल्टर करें"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Filter rows"
+msgstr "पंक्तियाँ फ़िल्टर करें"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -10266,6 +10291,10 @@ msgstr "अभी तक कोई रूटीन नहीं"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "No rows"
 msgstr "कोई पंक्ति नहीं"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "No rows match"
+msgstr "कोई पंक्ति मेल नहीं खाती"
 
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
@@ -13717,6 +13746,7 @@ msgstr "सूची दिखाएँ"
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Show more"
@@ -13767,6 +13797,17 @@ msgstr "ट्रांसक्रिप्ट दिखाएँ: {title}, {du
 #: apps/web/src/pages/shell/chat/routine-event-row.tsx
 msgid "Show webhook key"
 msgstr "वेबहुक कुंजी दिखाएँ"
+
+#. placeholder {0}: visible.length.toLocaleString(locale)
+#. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Showing {0} of {1} rows"
+msgstr "{1} में से {0} पंक्तियाँ दिखाई जा रही हैं"
+
+#. placeholder {0}: rows.length
+#: apps/mobile/components/thread/table-block.tsx
+msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
+msgstr "{total} में से {0} पंक्तियाँ दिखाई जा रही हैं। क्रमबद्ध करने, फ़िल्टर करने और डाउनलोड करने के लिए इस चैट को वेब पर खोलें।"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
@@ -15456,6 +15497,7 @@ msgstr "विषय निगरानी"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
 msgstr "कुल"
 

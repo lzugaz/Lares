@@ -2386,6 +2386,10 @@ msgstr "متاح لأوامر الصدفة باسم {commandVariable}"
 msgid "Avatar Studio"
 msgstr "Avatar Studio"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Average"
+msgstr "المتوسط"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "خارج المنزل"
@@ -4155,6 +4159,7 @@ msgstr "تُرسَل المحادثات والأسماء والذكريات وع
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Copied"
 msgstr "تم النسخ"
@@ -4265,6 +4270,10 @@ msgstr "نسخ رابط المراجعة"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Copy rows"
 msgstr "نسخ الصفوف"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Copy table"
+msgstr "نسخ الجدول"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -6085,6 +6094,10 @@ msgstr "Cron"
 msgid "Cron expression"
 msgstr "تعبير Cron"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "CSV"
+msgstr "CSV"
+
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Currency"
@@ -6851,6 +6864,10 @@ msgstr "تنزيل PDF"
 msgid "Download progress"
 msgstr "تقدّم التنزيل"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Download table"
+msgstr "تنزيل الجدول"
+
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
 msgstr "تنزيل التحديث"
@@ -7277,6 +7294,10 @@ msgstr "مثال: مشروع الصقر"
 msgid "exact-model-id"
 msgstr "exact-model-id"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Excel"
+msgstr "Excel"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "توسيع"
@@ -7482,6 +7503,10 @@ msgstr "تصفية حسب التاريخ"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Filter by who made it"
 msgstr "تصفية حسب المنشئ"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Filter rows"
+msgstr "تصفية الصفوف"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -10266,6 +10291,10 @@ msgstr "لا توجد روتينات بعد"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "No rows"
 msgstr "لا توجد صفوف"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "No rows match"
+msgstr "لا توجد صفوف مطابقة"
 
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
@@ -13717,6 +13746,7 @@ msgstr "إظهار القائمة"
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Show more"
@@ -13767,6 +13797,17 @@ msgstr "إظهار النص المكتوب: {title}، {duration}"
 #: apps/web/src/pages/shell/chat/routine-event-row.tsx
 msgid "Show webhook key"
 msgstr "إظهار مفتاح Webhook"
+
+#. placeholder {0}: visible.length.toLocaleString(locale)
+#. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Showing {0} of {1} rows"
+msgstr "عرض {0} من {1} صفًا"
+
+#. placeholder {0}: rows.length
+#: apps/mobile/components/thread/table-block.tsx
+msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
+msgstr "عرض {0} من {total} صفًا. افتح هذه المحادثة على الويب للفرز والتصفية والتنزيل."
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
@@ -15456,6 +15497,7 @@ msgstr "مراقبة موضوع"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
 msgstr "الإجمالي"
 

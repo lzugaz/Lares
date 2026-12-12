@@ -2381,6 +2381,10 @@ msgstr "Доступно командам оболонки як {commandVariable
 msgid "Avatar Studio"
 msgstr "Студія аватарів"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Average"
+msgstr "Середнє"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "Поза домом"
@@ -4150,6 +4154,7 @@ msgstr "Розмови, імена, спогади, пошукові запит�
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Copied"
 msgstr "Скопійовано"
@@ -4260,6 +4265,10 @@ msgstr "Копіювати посилання на відгук"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Copy rows"
 msgstr "Копіювати рядки"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Copy table"
+msgstr "Копіювати таблицю"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -6080,6 +6089,10 @@ msgstr "Cron"
 msgid "Cron expression"
 msgstr "Вираз cron"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "CSV"
+msgstr "CSV"
+
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Currency"
@@ -6846,6 +6859,10 @@ msgstr "Завантажити PDF"
 msgid "Download progress"
 msgstr "Перебіг завантаження"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Download table"
+msgstr "Завантажити таблицю"
+
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
 msgstr "Завантажити оновлення"
@@ -7272,6 +7289,10 @@ msgstr "Напр.: Project Falcon"
 msgid "exact-model-id"
 msgstr "exact-model-id"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Excel"
+msgstr "Excel"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "Розгорнути"
@@ -7477,6 +7498,10 @@ msgstr "Фільтрувати за датою"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Filter by who made it"
 msgstr "Фільтрувати за автором"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Filter rows"
+msgstr "Фільтрувати рядки"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -10261,6 +10286,10 @@ msgstr "Рутин ще немає"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "No rows"
 msgstr "Немає рядків"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "No rows match"
+msgstr "Немає відповідних рядків"
 
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
@@ -13712,6 +13741,7 @@ msgstr "Показати список"
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Show more"
@@ -13762,6 +13792,17 @@ msgstr "Показати транскрипт: {title}, {duration}"
 #: apps/web/src/pages/shell/chat/routine-event-row.tsx
 msgid "Show webhook key"
 msgstr "Показати ключ вебхука"
+
+#. placeholder {0}: visible.length.toLocaleString(locale)
+#. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Showing {0} of {1} rows"
+msgstr "Показано рядків: {0} з {1}"
+
+#. placeholder {0}: rows.length
+#: apps/mobile/components/thread/table-block.tsx
+msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
+msgstr "Показано рядків: {0} з {total}. Відкрийте цей чат у вебі, щоб сортувати, фільтрувати й завантажувати."
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
@@ -15451,6 +15492,7 @@ msgstr "Стеження за темою"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
 msgstr "Усього"
 

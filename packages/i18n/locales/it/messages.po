@@ -2380,6 +2380,10 @@ msgstr "Disponibile per i comandi shell come {commandVariable}"
 msgid "Avatar Studio"
 msgstr "Avatar Studio"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Average"
+msgstr "Media"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "Fuori casa"
@@ -4149,6 +4153,7 @@ msgstr "Conversazioni, nomi, memorie, ricerche e gli ID di bot e Spazi vengono i
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Copied"
 msgstr "Copiato"
@@ -4259,6 +4264,10 @@ msgstr "Copia link di revisione"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Copy rows"
 msgstr "Copia righe"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Copy table"
+msgstr "Copia tabella"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -6079,6 +6088,10 @@ msgstr "Cron"
 msgid "Cron expression"
 msgstr "Espressione Cron"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "CSV"
+msgstr "CSV"
+
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Currency"
@@ -6845,6 +6858,10 @@ msgstr "Scarica PDF"
 msgid "Download progress"
 msgstr "Avanzamento del download"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Download table"
+msgstr "Scarica tabella"
+
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
 msgstr "Scarica l’aggiornamento"
@@ -7271,6 +7288,10 @@ msgstr "Es.: Progetto Falcon"
 msgid "exact-model-id"
 msgstr "exact-model-id"
 
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Excel"
+msgstr "Excel"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "Espandi"
@@ -7476,6 +7497,10 @@ msgstr "Filtra per data"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Filter by who made it"
 msgstr "Filtra per chi l'ha creato"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Filter rows"
+msgstr "Filtra righe"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -10260,6 +10285,10 @@ msgstr "Ancora nessuna routine"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "No rows"
 msgstr "Nessuna riga"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "No rows match"
+msgstr "Nessuna riga corrispondente"
 
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
@@ -13711,6 +13740,7 @@ msgstr "Mostra elenco"
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Show more"
@@ -13761,6 +13791,17 @@ msgstr "Mostra trascrizione: {title}, {duration}"
 #: apps/web/src/pages/shell/chat/routine-event-row.tsx
 msgid "Show webhook key"
 msgstr "Mostra chiave webhook"
+
+#. placeholder {0}: visible.length.toLocaleString(locale)
+#. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Showing {0} of {1} rows"
+msgstr "Visualizzazione di {0} righe su {1}"
+
+#. placeholder {0}: rows.length
+#: apps/mobile/components/thread/table-block.tsx
+msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
+msgstr "Visualizzazione di {0} righe su {total}. Apri questa chat sul web per ordinare, filtrare e scaricare."
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
@@ -15450,6 +15491,7 @@ msgstr "Monitoraggio argomenti"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
 msgstr "Totale"
 

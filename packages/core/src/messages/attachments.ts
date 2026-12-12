@@ -17,6 +17,7 @@ import { askOptionLetter, isQuestionAskBlock } from "../asks/ask-kind.js";
 import { positiveIntFromEnv } from "../deployment/env-flag.js";
 import { sliceWellFormed } from "../primitives/utf8.js";
 import { isApprovalAskBlock, isSecretAskBlock } from "../runs/action-approval.js";
+import { tableTextLines } from "../table/table-view.js";
 import { skippedImageMarker } from "./attachments.prompt.js";
 import { productTextLines } from "./product-text.js";
 
@@ -273,6 +274,7 @@ function blockHistoryText(block: MessageBlock): string {
   // without them a later turn cannot tell what it already did.
   if (block.kind === "steps") return toolStepsHistoryText(block.steps);
   if (block.kind === "chart") return `[chart: ${block.name}]`;
+  if (block.kind === "table") return `[table: ${tableTextLines(block, { maxRows: 5 }).join("; ")}]`;
   if (block.kind === "products") return `[products: ${productTextLines(block).join("; ")}]`;
   if (block.kind === "app") return `[app: ${block.server} showed ${block.tool}]`;
   if (block.kind === "image") {

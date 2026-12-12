@@ -69,6 +69,7 @@ import {
 import { MessageHoverActions } from "./message-hover-actions";
 import { ProductsBlockView } from "./products-block";
 import { RoutineEventRow } from "./routine-event-row";
+import { TableBlockView } from "./table-block";
 
 export const MessageView = memo(function MessageView({
   artifactTarget,
@@ -545,6 +546,13 @@ export const MessageView = memo(function MessageView({
             );
           }
           if (block.kind === "products") return <ProductsBlockView key={i} items={block.items} />;
+          if (block.kind === "table") {
+            return (
+              <div key={i} className="flex justify-start">
+                <TableBlockView block={block} />
+              </div>
+            );
+          }
           if (block.kind === "chart") {
             return (
               <div key={i} className="flex justify-start">

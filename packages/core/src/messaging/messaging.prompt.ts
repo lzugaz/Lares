@@ -1,6 +1,7 @@
 import type { MessageBlock } from "@lares/contracts";
 import { productTextLines } from "../messages/product-text.js";
 import { stripDirectionalControls } from "../messages/text-safety.js";
+import { tableTextLines } from "../table/table-view.js";
 
 /** Instruction-stack note for bots whose owner has a messaging identity. */
 export function messagingDmSurfaceNote(): string {
@@ -85,8 +86,8 @@ export function teamChatResponseText(
   let reply = "";
   for (const block of blocks) {
     if (block.kind === "text") reply += block.text;
-    if (block.kind === "products") {
-      const products = productTextLines(block);
+    if (block.kind === "products" || block.kind === "table") {
+      const products = block.kind === "table" ? tableTextLines(block) : productTextLines(block);
       if (!products.length) continue;
       if (reply.trim()) sections.push(reply.trim());
       sections.push(products.join("\n"));

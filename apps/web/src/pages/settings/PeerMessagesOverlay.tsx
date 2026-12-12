@@ -30,6 +30,7 @@ import { useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
 import { ArtifactImage, ChartBlockView } from "../shell/chat/message-cards";
 import { ProductsBlockView } from "../shell/chat/products-block";
+import { TableBlockView } from "../shell/chat/table-block";
 
 /**
  * Full-screen view-only transcript of a bot-to-bot exchange.
@@ -196,7 +197,7 @@ export function PeerMessagesOverlay({
                   className={`flex ${sent ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`${peerMessage.blocks?.some((block) => block.kind === "page" || block.kind === "chart" || block.kind === "products") ? "w-[552px]" : ""} max-w-[80%] rounded-2xl px-4 py-2.5 ${
+                    className={`${peerMessage.blocks?.some((block) => block.kind === "page" || block.kind === "chart" || block.kind === "products" || block.kind === "table") ? "w-[552px]" : ""} max-w-[80%] rounded-2xl px-4 py-2.5 ${
                       sent ? "bg-accent" : "bg-muted"
                     }`}
                   >
@@ -235,6 +236,8 @@ export function PeerMessagesOverlay({
                           />
                         ) : block.kind === "products" ? (
                           <ProductsBlockView key={index} items={block.items} />
+                        ) : block.kind === "table" ? (
+                          <TableBlockView key={index} block={block} />
                         ) : block.kind === "page" ? (
                           <PageBlockCard
                             key={index}

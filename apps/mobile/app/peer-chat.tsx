@@ -6,6 +6,7 @@ import {
   newestPageCards,
   peerConversations,
   productTextLines,
+  tableTextLines,
 } from "@lares/core";
 import { typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
@@ -206,6 +207,12 @@ export default function PeerChat() {
                     );
                   if (block.kind === "chart")
                     return <Text key={index} style={styles.muted}>{`[chart: ${block.name}]`}</Text>;
+                  if (block.kind === "table")
+                    return (
+                      <Text key={index} style={styles.muted}>
+                        {tableTextLines(block).join("\n")}
+                      </Text>
+                    );
                   if (block.kind === "products")
                     return (
                       <Text key={index} style={styles.muted}>

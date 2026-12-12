@@ -1,5 +1,5 @@
 import { messagingReplyJobKey } from "@lares/adapter-kit";
-import type { MessageBlock } from "@lares/contracts";
+import type { MessageBlock, TableBlock } from "@lares/contracts";
 import { externalConversationAsksPath, pageWebAppUrl } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
@@ -11,6 +11,7 @@ import {
   pageLink,
   pageLinksAsTitles,
   productTextLines,
+  tableTextLines,
   teamChatResponseText,
 } from "@lares/core";
 import type { Prisma } from "@lares/db";
@@ -875,6 +876,7 @@ function extractText(
         if (block?.kind === "text" && typeof block.text === "string")
           return [pageLinksAsTitles(block.text, options.pageLink)];
         if (block?.kind === "products") return productTextLines(block);
+        if (block?.kind === "table") return tableTextLines(block as TableBlock);
         if (options.asks && block?.kind === "ask") {
           const ask = chatAppAskText(block as MessageBlock, options.appUrl);
           return ask ? [ask] : [];

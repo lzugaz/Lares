@@ -49,6 +49,7 @@ export const BUILTIN_TOOL_NAMES = [
   "make_chart",
   "render_plot",
   "show_products",
+  "show_table",
   "save_page",
   "generate_image",
   "generate_video",

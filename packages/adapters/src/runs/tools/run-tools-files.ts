@@ -44,6 +44,7 @@ import { mediaVideoProviderForSource, readMediaJobSource } from "../../media/med
 import { hostedMediaPrice } from "../../media/media-usage.js";
 import { mediaDelivery, scheduleMediaPoll } from "../../media/media-video-poll.js";
 import { attachWorkspaceFileToThread } from "../../storage/thread-artifacts.js";
+import { tableBlockFromTool } from "../../tools/table-tool.js";
 import type { RunWorkspace } from "../../tools/workspace-file-tools.js";
 import {
   listFilesFromTool,
@@ -340,6 +341,27 @@ export const fileTools: ToolHandlers = {
       return call.finish({ error: "These products together contain a secret. Don't show them." });
     const message = await publishMessage(deps, run, "bot", [block]);
     return call.finish({ shown: message === null ? 0 : checked.data.items.length });
+  },
+  async show_table(ctx, call) {
+    const { deps, run, secrets } = ctx;
+    const result = await tableBlockFromTool(call.args, {
+      secrets,
+      readFile: async (filePath) => {
+        const workspace = runWorkspace(ctx, call);
+        return deps.sandbox.readFile(
+          await workspace.computer(),
+          resolveBotWorkspacePath(workspace.computerMode, workspace.botId, filePath),
+          workspace.context,
+          { maxBytes: deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES },
+        );
+      },
+    });
+    if ("error" in result) return call.finish({ error: result.error });
+    await publishMessage(deps, run, "bot", [result.block]);
+    return call.finish({
+      shown: result.block.rows.length,
+      ...(result.block.truncated ? { omitted: result.block.truncated } : {}),
+    });
   },
   async attach_file(ctx, call) {
     const { deps, run, bot } = ctx;

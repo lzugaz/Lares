@@ -334,6 +334,95 @@ export const conversationTools: ConnectorTool[] = [
     inputSchema: z.toJSONSchema(ProductsInputSchema, { io: "input" }),
   },
   {
+    name: "show_table",
+    description:
+      'Show a clean, sortable table card in the chat. Use it whenever the answer is rows and columns: comparisons, lists with attributes, results, schedules, top-N lists, records, anything of more than a few rows or columns. The reader can sort, filter, copy to a spreadsheet and download. Use render_plot instead when the point is a trend or shape, and plain text for one or two facts. Pass rows as data: objects, arrays whose first row is the header, or CSV/TSV/markdown table text; or data_path for a .csv, .tsv, .json or .xlsx file in your home. Numbers, currency ("$1,234"), percents ("12%"), dates, links and yes/no are detected and formatted for you; set columns[].format only to override. Percent columns show 12 as 12%, and fractions such as 0.12 as 12%. Say what the table shows in your reply; do not repeat its rows. Up to 5,000 rows are kept.',
+    inputSchema: {
+      type: "object",
+      properties: {
+        title: { type: "string", description: "Short heading above the table." },
+        data: {
+          description:
+            "The rows: an array of objects, an array of arrays with the header first, or CSV, TSV or markdown table text.",
+        },
+        data_path: {
+          type: "string",
+          description: "Path of a .csv, .tsv, .json or .xlsx file in your home, instead of data.",
+        },
+        columns: {
+          type: "array",
+          description:
+            "Columns to show, in order; omit for all. Each is a column name or an object.",
+          items: {
+            anyOf: [
+              { type: "string" },
+              {
+                type: "object",
+                properties: {
+                  name: { type: "string", description: "The column's name in the data." },
+                  label: { type: "string", description: "Heading to show instead of the name." },
+                  format: {
+                    type: "string",
+                    enum: [
+                      "text",
+                      "number",
+                      "currency",
+                      "percent",
+                      "date",
+                      "link",
+                      "badge",
+                      "boolean",
+                    ],
+                  },
+                  currency: { type: "string", description: 'Code such as "EUR" (default USD).' },
+                  decimals: { type: "integer", description: "Digits after the point, 0 to 10." },
+                  align: { type: "string", enum: ["left", "center", "right"] },
+                },
+                required: ["name"],
+              },
+            ],
+          },
+        },
+        sort_by: { type: "string", description: "Column to sort by first." },
+        sort_desc: { type: "boolean", description: "Sort largest or latest first." },
+        group_by: { type: "string", description: "Column whose values become group headings." },
+        totals: {
+          type: "array",
+          description:
+            'Numeric columns to total in a footer row: names, or {column, op: "sum" | "avg"}.',
+          items: {
+            anyOf: [
+              { type: "string" },
+              {
+                type: "object",
+                properties: {
+                  column: { type: "string" },
+                  op: { type: "string", enum: ["sum", "avg"] },
+                },
+                required: ["column"],
+              },
+            ],
+          },
+        },
+        highlight: {
+          type: "array",
+          description:
+            'Color cells that meet a rule, e.g. {"column": "Change", "op": "<", "value": 0, "tone": "bad"}. The first matching rule wins.',
+          items: {
+            type: "object",
+            properties: {
+              column: { type: "string" },
+              op: { type: "string", enum: [">", ">=", "<", "<=", "=", "!=", "contains"] },
+              value: { type: ["string", "number"] },
+              tone: { type: "string", enum: ["good", "bad", "neutral"] },
+            },
+            required: ["column", "op", "value", "tone"],
+          },
+        },
+      },
+    },
+  },
+  {
     name: "save_page",
     description:
       'Save a page the user opens from the chat: a dashboard, report, tracker or comparison. Pass the page as JSX source written against the Lares page kit; call with {"help": true} first for the kit guide. Problems come back with line numbers and nothing is saved. To change a page, pass its pageId with edits (applied together, or not at all) or full source; pass only pageId to read its current source. A result with sharedByLink is a page the user shared: anyone with its link sees each save at once. A read also returns readerState: what the user set on the page controls that save.',

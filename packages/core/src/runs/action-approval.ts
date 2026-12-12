@@ -336,6 +336,7 @@ const OWN_STATE_RESULT_TOOLS = new Set([
   "make_chart",
   "render_plot",
   "show_products",
+  "show_table",
   "request_secret",
   "save_memory",
   "save_page",

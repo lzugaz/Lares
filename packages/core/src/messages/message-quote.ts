@@ -196,6 +196,8 @@ function replyBlockText(block: MessageBlock): string {
       return block.name;
     case "products":
       return block.items.map((item) => item.title).join(", ");
+    case "table":
+      return block.title ?? block.columns.map((column) => column.label).join(", ");
     case "app":
       return block.server;
     case "tool_question":

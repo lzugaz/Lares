@@ -69,6 +69,7 @@ import { PeerReceiptLine } from "./peer-receipt-line";
 import { ProductsBlockView } from "./products-block";
 import { RoutineEventRows } from "./routine-event-row";
 import { isSpecialMessageBlock, SpecialMessageCard } from "./special-message-card";
+import { TableBlockView } from "./table-block";
 
 type AskAction = NonNullable<Extract<MessageBlock, { kind: "ask" }>["actions"]>[number];
 
@@ -156,6 +157,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
     isSpecialMessageBlock(block) ||
     block.kind === "page" ||
     block.kind === "products" ||
+    block.kind === "table" ||
     block.kind === "app" ||
     block.kind === "feedback_receipt" ||
     block.kind === "tool_question"
@@ -201,6 +203,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
           actionProps={props.actionProps}
         />
       );
+    if (first.kind === "table") return <TableBlockView key={`table-${index}`} block={first} />;
     if (first.kind === "app")
       return (
         <McpAppCard
