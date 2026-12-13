@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import type { ModelEmulatorRequest, ModelEmulatorStep } from "../../model-emulator.js";
-import { startModelEmulator } from "../../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../../model-emulator.js";
 import type { Evidence } from "../cases.js";
 import { runTrial } from "../runner.js";
 import { EvalSandboxProvider } from "../sandbox.js";
@@ -22,7 +22,7 @@ function findLease(read: boolean): ModelEmulatorStep[] {
   return [
     {
       expect() {},
-      response: { type: "tool", id: "find", name: "search_history", arguments: { query: "lease" } },
+      response: { type: "tool", id: "find", ...deferredTool("search_history", { query: "lease" }) },
     },
     {
       expect(request) {

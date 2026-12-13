@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { historyFixture } from "../evals/history-fixtures.js";
 import { runTrial } from "../evals/runner.js";
 import type { ModelEmulatorRequest } from "../model-emulator.js";
-import { startModelEmulator } from "../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../model-emulator.js";
 
 const enabled = process.env.VERIFY_DATABASE === "1" && Boolean(process.env.DATABASE_URL);
 describe.skipIf(!enabled)("unfinished broad history search", () => {
@@ -39,8 +39,7 @@ describe.skipIf(!enabled)("unfinished broad history search", () => {
           response: {
             type: "tool",
             id: "invalid-date-history",
-            name: "search_history",
-            arguments: { query: "Aurora", before: "2026-02-30" },
+            ...deferredTool("search_history", { query: "Aurora", before: "2026-02-30" }),
           },
         },
         {
@@ -52,8 +51,7 @@ describe.skipIf(!enabled)("unfinished broad history search", () => {
           response: {
             type: "tool",
             id: "broad-history",
-            name: "search_history",
-            arguments: { query: "Aurora", limit: 5, ...filters },
+            ...deferredTool("search_history", { query: "Aurora", limit: 5, ...filters }),
           },
         },
         {
@@ -77,8 +75,7 @@ describe.skipIf(!enabled)("unfinished broad history search", () => {
           response: {
             type: "tool",
             id: "narrow-history",
-            name: "search_history",
-            arguments: { query: "extraction", ...filters },
+            ...deferredTool("search_history", { query: "extraction", ...filters }),
           },
         },
         {
@@ -106,8 +103,7 @@ describe.skipIf(!enabled)("unfinished broad history search", () => {
           response: () => ({
             type: "tool",
             id: "continue-broad-history",
-            name: "search_history",
-            arguments: { ...nextSearch! },
+            ...deferredTool("search_history", { ...nextSearch! }),
           }),
         },
         {
@@ -124,8 +120,7 @@ describe.skipIf(!enabled)("unfinished broad history search", () => {
           response: () => ({
             type: "tool",
             id: "read-original-history",
-            name: "read_history",
-            arguments: { messageId: originalId, limit: 1 },
+            ...deferredTool("read_history", { messageId: originalId, limit: 1 }),
           }),
         },
         {

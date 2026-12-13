@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { discardBotIntroRun } from "../discard-bot-intro.js";
 import { sessionCookieHeader } from "../index.js";
 import type { ModelEmulatorRequest } from "../model-emulator.js";
-import { startModelEmulator } from "../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../model-emulator.js";
 import { asSystem } from "../system-db.js";
 
 const enabled = process.env.VERIFY_DATABASE === "1" && Boolean(process.env.DATABASE_URL);
@@ -33,8 +33,7 @@ describe.skipIf(!enabled)("earlier files through history tools", () => {
           response: {
             type: "tool",
             id: "find-lease",
-            name: "search_history",
-            arguments: { query: "lease" },
+            ...deferredTool("search_history", { query: "lease" }),
           },
         },
         {

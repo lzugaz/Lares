@@ -52,6 +52,14 @@ export interface ModelEmulatorStep {
 }
 
 /**
+ * A call to a long, less used built-in that a model on a local server (the emulator listens on
+ * loopback) reaches through use_tool instead of calling it by name.
+ */
+export function deferredTool(name: string, args: unknown) {
+  return { name: "use_tool", arguments: { name, arguments: args } };
+}
+
+/**
  * A loopback-only model protocol fixture. Pi itself and its HTTP/SSE transport
  * stay real. This tests execution, not whether a model can choose these actions.
  * Always call assertComplete: a runtime can consume a provider failure without

@@ -4,7 +4,7 @@ import path from "node:path";
 import { deferred } from "@lares/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import type { ModelEmulatorRequest, ModelEmulatorStep } from "../../model-emulator.js";
-import { startModelEmulator } from "../../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../../model-emulator.js";
 import type { EvalCase } from "../cases.js";
 import type { EvalJudge } from "../judge.js";
 import { runTrial } from "../runner.js";
@@ -93,8 +93,7 @@ async function runGroupBudgetTrial(fixture: {
           return {
             type: "tool" as const,
             id: `subject-search-${subjectCalls}`,
-            name: "search_history",
-            arguments: { query: `release-${subjectCalls}` },
+            ...deferredTool("search_history", { query: `release-${subjectCalls}` }),
           };
         if (fixture.handoff && subjectCalls === subjectTools + 1)
           return {
@@ -116,8 +115,7 @@ async function runGroupBudgetTrial(fixture: {
         return {
           type: "tool" as const,
           id: `member-search-${memberCalls}`,
-          name: "search_history",
-          arguments: { query: `release-${memberCalls}` },
+          ...deferredTool("search_history", { query: `release-${memberCalls}` }),
         };
       return { type: "text" as const, text: "I checked every record; nothing blocks." };
     },

@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { discardBotIntroRun } from "../discard-bot-intro.js";
 import { sessionCookieHeader } from "../index.js";
 import type { ModelEmulatorRequest } from "../model-emulator.js";
-import { startModelEmulator } from "../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../model-emulator.js";
 import { asSystem } from "../system-db.js";
 
 const enabled = process.env.VERIFY_DATABASE === "1" && Boolean(process.env.DATABASE_URL);
@@ -48,8 +48,7 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
           response: {
             type: "tool",
             id: "history-read",
-            name: "read_history",
-            arguments: { messageId, limit: 1 },
+            ...deferredTool("read_history", { messageId, limit: 1 }),
           },
         },
         {
@@ -57,8 +56,7 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
           response: {
             type: "tool",
             id: "history-search",
-            name: "search_history",
-            arguments: { query: "redaction canary" },
+            ...deferredTool("search_history", { query: "redaction canary" }),
           },
         },
         {
@@ -66,8 +64,10 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
           response: {
             type: "tool",
             id: "search-current-question",
-            name: "search_history",
-            arguments: { query: "incoming-exclusive-canary", beforeSeq: 999999 },
+            ...deferredTool("search_history", {
+              query: "incoming-exclusive-canary",
+              beforeSeq: 999999,
+            }),
           },
         },
         {
@@ -130,8 +130,10 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
           response: {
             type: "tool",
             id: "steered-history-search",
-            name: "search_history",
-            arguments: { scope: "my_chats", queries: ["redaction", "canary"] },
+            ...deferredTool("search_history", {
+              scope: "my_chats",
+              queries: ["redaction", "canary"],
+            }),
           },
         },
         {
@@ -149,8 +151,7 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
           response: {
             type: "tool",
             id: "group-history-read",
-            name: "read_history",
-            arguments: { messageId: groupMessageId, limit: 1 },
+            ...deferredTool("read_history", { messageId: groupMessageId, limit: 1 }),
           },
         },
         ...Array.from({ length: 21 }, (_, page) => ({
@@ -193,13 +194,12 @@ describe.skipIf(!enabled)("history retrieval through executor", () => {
               ? {
                   type: "tool" as const,
                   id: `group-artifact-page-${page}`,
-                  name: "read_history",
-                  arguments: {
+                  ...deferredTool("read_history", {
                     messageId: groupMessageId,
                     limit: 1,
                     linkedRunId: decoded.runs[0].id,
                     artifactAfterId: decoded.nextArtifactId,
-                  },
+                  }),
                 }
               : { type: "text" as const, text: "Group history checked." };
           },

@@ -10,7 +10,7 @@ import { runAutoReviewJudge } from "../../../adapters/src/approvals/auto-review.
 import { compactHistory } from "../../../adapters/src/runtime/context/history-compaction.js";
 import { discardBotIntroRun } from "../discard-bot-intro.js";
 import { sessionCookieHeader } from "../index.js";
-import { startModelEmulator } from "../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../model-emulator.js";
 import { asSystem } from "../system-db.js";
 
 const enabled = process.env.VERIFY_DATABASE === "1" && Boolean(process.env.DATABASE_URL);
@@ -35,8 +35,10 @@ describe.skipIf(!enabled)("persisted Pi usage accounting", () => {
           response: {
             type: "tool",
             id: "helper-call",
-            name: "run_subagent",
-            arguments: { name: "helper", task: "Inspect the synthetic fixture." },
+            ...deferredTool("run_subagent", {
+              name: "helper",
+              task: "Inspect the synthetic fixture.",
+            }),
           },
           usage,
         },

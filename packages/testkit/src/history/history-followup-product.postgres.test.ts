@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { historyFixture } from "../evals/history-fixtures.js";
 import { runTrial } from "../evals/runner.js";
 import type { ModelEmulatorRequest } from "../model-emulator.js";
-import { startModelEmulator } from "../model-emulator.js";
+import { deferredTool, startModelEmulator } from "../model-emulator.js";
 
 const enabled = process.env.VERIFY_DATABASE === "1" && Boolean(process.env.DATABASE_URL);
 describe.skipIf(!enabled)("persisted source-verified history followups", () => {
@@ -49,8 +49,7 @@ describe.skipIf(!enabled)("persisted source-verified history followups", () => {
             response: {
               type: "tool",
               id: "lookup-calibration",
-              name: "search_history",
-              arguments: { query: "calibration" },
+              ...deferredTool("search_history", { query: "calibration" }),
             },
           },
           {
@@ -64,8 +63,7 @@ describe.skipIf(!enabled)("persisted source-verified history followups", () => {
             response: () => ({
               type: "tool",
               id: "verify-original",
-              name: "read_history",
-              arguments: { messageId: originalId, limit: 1 },
+              ...deferredTool("read_history", { messageId: originalId, limit: 1 }),
             }),
           },
           {
