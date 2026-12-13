@@ -1,0 +1,264 @@
+import type { AdapterContext } from "@lares/adapter-kit";
+import { estimateTextTokens } from "@lares/adapters/context-selection";
+import type { MemoryEntry } from "@lares/adapters/memory-index";
+import { entryKey, newerFirst, rankMemoryEntries } from "@lares/adapters/memory-index";
+import { candidates, decideRelevant, selectTurnMemory } from "@lares/adapters/memory-selection";
+import type { RecordingDecisions } from "../clients/decisions.js";
+import type { Ollama } from "../clients/ollama.js";
+import { rerank } from "../clients/reranker.js";
+import { MODEL_SELECTION_FORMAT, modelSelectionPrompt } from "../prompts/selection.prompt.js";
+import type { BuiltCorpus } from "./corpus.js";
+import type { EmbeddingIndex } from "./embeddings.js";
+import { dot } from "./embeddings.js";
+
+export const CONDITIONS = [
+  "full",
+  "recency",
+  "bm25",
+  "embed",
+  "hybrid",
+  "hybrid-ce",
+  "hybrid-llm",
+  "bm25-laya",
+  "hybrid-laya",
+  "shipped",
+  "shipped-laya",
+] as const;
+export type Condition = (typeof CONDITIONS)[number];
+
+/** What each condition needs running beside the runner. */
+export const NEEDS: Record<Condition, Array<"embed" | "rerank" | "chat" | "decisions">> = {
+  full: [],
+  recency: [],
+  bm25: [],
+  embed: ["embed"],
+  hybrid: ["embed"],
+  "hybrid-ce": ["embed", "rerank"],
+  "hybrid-llm": ["embed", "chat"],
+  "bm25-laya": ["decisions"],
+  "hybrid-laya": ["embed", "decisions"],
+  shipped: [],
+  "shipped-laya": ["decisions"],
+};
+
+export type SelectorDeps = {
+  ollama: Ollama;
+  embeddings?: EmbeddingIndex;
+  rerankerUrl?: string;
+  decisions?: RecordingDecisions;
+  chatModel: string;
+  numCtx: number;
+  seed: number;
+  think: boolean;
+  context: AdapterContext;
+};
+
+/**
+ * A selector's answer: entries best first. `final` means the list is already the selection (it
+ * is not cut to K or the token budget), as for full memory and the shipped function.
+ */
+export type Ranked = { entries: MemoryEntry[]; final?: boolean; info?: Record<string, unknown> };
+type Scored = Array<{ entry: MemoryEntry; score: number }>;
+
+/** Reciprocal rank fusion constant (Cormack et al., 2009). */
+const RRF_K = 60;
+
+function bm25(corpus: BuiltCorpus, query: string): Scored {
+  return rankMemoryEntries(corpus.entries, { text: query });
+}
+
+async function dense(corpus: BuiltCorpus, query: string, deps: SelectorDeps): Promise<Scored> {
+  const index = deps.embeddings!;
+  const vectors = await index.documents(
+    corpus.entries.map((entry) => entry.text),
+    deps.context.signal,
+  );
+  const q = await index.query(query, deps.context.signal);
+  return corpus.entries
+    .map((entry, i) => ({ entry, score: dot(q, vectors[i]!) }))
+    .sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry));
+}
+
+/** Lexical and embedding rankings fused by reciprocal rank. */
+async function hybrid(corpus: BuiltCorpus, query: string, deps: SelectorDeps): Promise<Scored> {
+  const fused = new Map<string, { entry: MemoryEntry; score: number }>();
+  const add = (list: Scored) =>
+    list.forEach(({ entry }, rank) => {
+      const key = entryKey(entry);
+      const current = fused.get(key) ?? { entry, score: 0 };
+      current.score += 1 / (RRF_K + rank + 1);
+      fused.set(key, current);
+    });
+  add(bm25(corpus, query));
+  add(await dense(corpus, query, deps));
+  return [...fused.values()].sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry));
+}
+
+/** The product's candidate pool: the 12 best-ranked entries, topped up with the newest. */
+function pool(ranked: Scored, corpus: BuiltCorpus): Scored {
+  return candidates(ranked, corpus.entries);
+}
+
+async function withLaya(
+  ranked: Scored,
+  corpus: BuiltCorpus,
+  query: string,
+  deps: SelectorDeps,
+): Promise<Ranked> {
+  const weighed = pool(ranked, corpus);
+  const relevant = await decideRelevant(
+    deps.decisions!,
+    weighed,
+    { text: query },
+    deps.context,
+    (t) => t,
+  );
+  const calls = deps.decisions!.take();
+  return {
+    entries: relevant ?? ranked.map(({ entry }) => entry),
+    info: { pool: weighed.length, fallback: relevant === undefined, decisionCalls: calls },
+  };
+}
+
+async function withModel(
+  ranked: Scored,
+  corpus: BuiltCorpus,
+  query: string,
+  deps: SelectorDeps,
+): Promise<Ranked> {
+  const weighed = pool(ranked, corpus).map(({ entry }) => entry);
+  const reply = await deps.ollama.chat({
+    model: deps.chatModel,
+    messages: [
+      {
+        role: "user",
+        content: modelSelectionPrompt(
+          query,
+          weighed.map((entry) => entry.text),
+        ),
+      },
+    ],
+    numCtx: deps.numCtx,
+    seed: deps.seed,
+    think: deps.think,
+    format: MODEL_SELECTION_FORMAT,
+    maxTokens: 200,
+    signal: deps.context.signal,
+  });
+  const needed = parseNeeded(reply.text, weighed.length);
+  return {
+    entries: needed ? weighed.filter((_, index) => needed.has(index + 1)) : weighed,
+    info: {
+      pool: weighed.length,
+      fallback: !needed,
+      reply: reply.text.slice(0, 300),
+      modelMs: reply.totalMs,
+    },
+  };
+}
+
+/** Note numbers from `{"needed": [...]}`, or undefined when the reply is not that shape. */
+export function parseNeeded(text: string, count: number): Set<number> | undefined {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return undefined;
+  try {
+    const parsed = JSON.parse(text.slice(start, end + 1)) as { needed?: unknown };
+    if (!Array.isArray(parsed.needed)) return undefined;
+    return new Set(
+      parsed.needed.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= count),
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+async function shipped(
+  corpus: BuiltCorpus,
+  query: string,
+  deps: SelectorDeps,
+  laya: boolean,
+): Promise<Ranked> {
+  const { documents, indexed } = await selectTurnMemory({
+    documents: corpus.documents,
+    query: { text: query },
+    servedLocally: true,
+    ...(laya ? { decisions: deps.decisions! } : {}),
+    context: deps.context,
+  });
+  const shown = new Set(
+    documents.flatMap((d) =>
+      d.content.split("\n").map((line) => `${d.scope}\0${d.path}\0${line.trim()}`),
+    ),
+  );
+  const calls = laya ? deps.decisions!.take() : [];
+  return {
+    entries: corpus.entries.filter((e) => shown.has(`${e.scope}\0${e.path}\0${e.text}`)),
+    final: true,
+    info: {
+      indexed,
+      ...(laya ? { decisionCalls: calls, fallback: indexed && !calls.some((c) => c.ok) } : {}),
+    },
+  };
+}
+
+export async function runSelector(
+  condition: Condition,
+  corpus: BuiltCorpus,
+  query: string,
+  deps: SelectorDeps,
+): Promise<Ranked> {
+  const entries = (list: Scored) => list.map(({ entry }) => entry);
+  switch (condition) {
+    case "full":
+      return { entries: corpus.entries, final: true };
+    case "recency":
+      return { entries: [...corpus.entries].sort(newerFirst) };
+    case "bm25":
+      return { entries: entries(bm25(corpus, query)) };
+    case "embed":
+      return { entries: entries(await dense(corpus, query, deps)) };
+    case "hybrid":
+      return { entries: entries(await hybrid(corpus, query, deps)) };
+    case "hybrid-ce": {
+      const weighed = entries(pool(await hybrid(corpus, query, deps), corpus));
+      const scores = await rerank(
+        deps.rerankerUrl!,
+        query,
+        weighed.map((e) => e.text),
+        deps.context.signal,
+      );
+      const order = weighed
+        .map((entry, i) => ({ entry, score: scores[i]! }))
+        .sort((a, b) => b.score - a.score);
+      return { entries: entries(order), info: { pool: weighed.length } };
+    }
+    case "hybrid-llm":
+      return withModel(await hybrid(corpus, query, deps), corpus, query, deps);
+    case "bm25-laya":
+      return withLaya(bm25(corpus, query), corpus, query, deps);
+    case "hybrid-laya":
+      return withLaya(await hybrid(corpus, query, deps), corpus, query, deps);
+    case "shipped":
+      return shipped(corpus, query, deps, false);
+    case "shipped-laya":
+      return shipped(corpus, query, deps, true);
+  }
+}
+
+/**
+ * The same cut for every ranked selector: the first K entries, skipping any that would pass the
+ * token budget, as the product's own `take` does with bytes.
+ */
+export function pack(ranked: MemoryEntry[], k: number, budgetTokens: number): MemoryEntry[] {
+  const chosen: MemoryEntry[] = [];
+  let used = 0;
+  for (const entry of ranked) {
+    if (chosen.length >= k) break;
+    const tokens = estimateTextTokens(entry.text) + 1;
+    if (used + tokens > budgetTokens) continue;
+    chosen.push(entry);
+    used += tokens;
+  }
+  return chosen;
+}

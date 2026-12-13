@@ -11,6 +11,13 @@
     "./host-screen": "./src/computers/screens/host-screen.ts",
     "./meeting-media": "./src/meetings/meeting-media-grant.ts",
     "./model-json": "./src/models/model-json.ts",
+    "./context-selection": "./src/runtime/context/context-selection.ts",
+    "./laya-config": "./src/providers/decision/laya/laya-config.ts",
+    "./memory-context-prompt": "./src/memory/memory-context.prompt.ts",
+    "./memory-index": "./src/memory/memory-index.ts",
+    "./memory-relevance-prompt": "./src/memory/memory-relevance.prompt.ts",
+    "./memory-selection": "./src/memory/memory-selection.ts",
+    "./memory-selection-test-support": "./src/memory/memory-selection.test-support.ts",
     "./personal-cli-runtime": "./src/cli-models/personal-cli-runtime.ts",
     "./wuying-screen-policy": "./src/providers/computer/wuying/wuying-screen-policy.ts",
     "./user-device-client": "./src/devices/transport/user-device-client.ts"

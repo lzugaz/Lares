@@ -4,6 +4,7 @@ packages:
   - "infra/sandboxes/protected-browser"
   - "infra/sandboxes/supervisor"
   - "infra/updater"
+  - "research/*"
 
 engineStrict: true
 strictPeerDependencies: false

@@ -88,7 +88,7 @@ export async function selectTurnMemory(input: {
 }
 
 /** The best-ranked entries, then the newest unranked ones, so the engine can find what no word matched. */
-function candidates(
+export function candidates(
   ranked: Array<{ entry: MemoryEntry; score: number }>,
   rest: MemoryEntry[],
 ): Array<{ entry: MemoryEntry; score: number }> {
@@ -106,7 +106,7 @@ function candidates(
  * that words matched; entries it is sure are unneeded are left out. Undefined when it is
  * unavailable or misses the deadline, so the word ranking decides.
  */
-async function decideRelevant(
+export async function decideRelevant(
   provider: FastDecisionProvider,
   weighed: Array<{ entry: MemoryEntry; score: number }>,
   query: TurnMemoryQuery,

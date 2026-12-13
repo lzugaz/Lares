@@ -1,0 +1,17 @@
+{
+  "name": "@lares/memory-eval",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Lares research: does a fast decision model make memory for small local models faster and better?",
+  "scripts": {
+    "check": "tsrs --noEmit -p tsconfig.json",
+    "eval": "tsx src/cli.ts",
+    "test": "vitest run --root ../.. research/memory-eval"
+  },
+  "dependencies": {
+    "@lares/adapter-kit": "workspace:*",
+    "@lares/adapters": "workspace:*"
+  }
+}
