@@ -14,7 +14,7 @@ import {
   startTurnModel,
 } from "./run-assembly-capabilities.js";
 import { buildTurnPrompt, createRunContext } from "./run-assembly-context.js";
-import { loadTurnContext, readThreadHistory } from "./run-assembly-history.js";
+import { loadTurnContext, readThreadHistory, selectRunMemory } from "./run-assembly-history.js";
 import type { ConnectedRun } from "./run-assembly-records.js";
 import { connectRun, loadRunRecords, loadSavedTurn } from "./run-assembly-records.js";
 import { loadComputerInstructions } from "./run-computer-instructions.js";
@@ -26,10 +26,15 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
   const records = await loadRunRecords(services, hold, { saved });
   const connected = await connectRun(services, hold, { records });
   const thread = await readThreadHistory(hold, { records });
-  const turnContext = await loadTurnContext(hold, { records, connected, thread });
+  const loadedContext = await loadTurnContext(hold, { records, connected, thread });
   const model = await startTurnModel(hold, { saved, records });
   if (!model) return;
-  const computer = await prepareRunComputer(hold, { records, connected, turnContext, model });
+  const computer = await prepareRunComputer(hold, {
+    records,
+    connected,
+    turnContext: loadedContext,
+    model,
+  });
   const capabilities = await resolveRunCapabilities(services, hold, {
     saved,
     records,
@@ -37,6 +42,12 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
     thread,
     model,
     computer,
+  });
+  const turnContext = await selectRunMemory(hold, {
+    records,
+    connected,
+    turnContext: loadedContext,
+    mainRunModel: capabilities.mainRunModel,
   });
   const meetingChat = isMeetingChat(hold.run, records.thread, capabilities.sourceMessage);
   const meetings = meetingChat

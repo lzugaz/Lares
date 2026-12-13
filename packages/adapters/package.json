@@ -89,6 +89,7 @@
   },
   "devDependencies": {
     "@chat-adapter/tests": "4.44.0",
+    "@lares/memory": "workspace:*",
     "@types/jsdom": "30.0.0",
     "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",

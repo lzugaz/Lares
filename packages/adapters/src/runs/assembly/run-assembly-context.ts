@@ -272,6 +272,7 @@ export async function createRunContext(
     memory: {
       semantic: semanticMemory,
       scope: memoryScope,
+      indexed: parts.turnContext.memoryIndexed,
     },
     scripted,
     script,

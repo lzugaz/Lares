@@ -20,12 +20,16 @@ const SEMANTIC_MEMORY_TOOL_NAMES = new Set([
   "reflect_memory",
 ]);
 
-/** `forget_memory` and `reflect_memory` are offered only when the provider implements that optional verb. */
+/**
+ * `forget_memory` and `reflect_memory` are offered only when the provider implements that optional
+ * verb. `recall_memory` is also offered when the turn shows only some memory entries, to find the rest.
+ */
 export function selectMemoryTools(
   tools: ConnectorTool[],
   semanticMemoryConfigured: boolean,
   semanticMemoryForgets: boolean,
   semanticMemoryReflects: boolean,
+  memoryIndexed = false,
 ): ConnectorTool[] {
   return semanticMemoryConfigured
     ? tools.filter(
@@ -33,7 +37,11 @@ export function selectMemoryTools(
           (semanticMemoryForgets || tool.name !== "forget_memory") &&
           (semanticMemoryReflects || tool.name !== "reflect_memory"),
       )
-    : tools.filter((tool) => !SEMANTIC_MEMORY_TOOL_NAMES.has(tool.name));
+    : tools.filter(
+        (tool) =>
+          !SEMANTIC_MEMORY_TOOL_NAMES.has(tool.name) ||
+          (memoryIndexed && tool.name === "recall_memory"),
+      );
 }
 
 export function appendMemoryFact(existing: string, fact: string): string {

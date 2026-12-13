@@ -198,6 +198,8 @@ export function selectBuiltinToolsForRun(options: {
   semanticMemoryForgets?: boolean;
   /** The configured provider can answer a question from many memories. */
   semanticMemoryReflects?: boolean;
+  /** The turn shows only some memory entries (see selectTurnMemory). */
+  memoryIndexed?: boolean;
   cloudAgentEnabled?: boolean;
   cloudAgentCleanupEnabled?: boolean;
   /** The run's user connected a payment wallet. */
@@ -277,6 +279,7 @@ export function selectBuiltinToolsForRun(options: {
       options.semanticMemoryEnabled,
       Boolean(options.semanticMemoryForgets),
       Boolean(options.semanticMemoryReflects),
+      Boolean(options.memoryIndexed),
     ),
     Boolean(options.cloudAgentEnabled),
     Boolean(options.cloudAgentCleanupEnabled),

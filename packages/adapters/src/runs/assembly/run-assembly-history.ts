@@ -1,16 +1,24 @@
 import type { SemanticMemoryResult } from "@lares/adapter-kit";
 import { isModelImageBlock } from "@lares/contracts";
-import { botMessageAllowsSilence, sliceWellFormed, userTurnMessageForRun } from "@lares/core";
+import {
+  botMessageAllowsSilence,
+  redactSecrets,
+  sliceWellFormed,
+  userTurnMessageForRun,
+} from "@lares/core";
 import {
   isPartialReplyClientNonce,
   loadCurrentRunImageMessages,
   storedMessageBlocks,
 } from "@lares/db";
+import { fastDecisions } from "../../attention/fast-decisions.js";
 import { loadAgentMemory } from "../../memory/memory-context.js";
 import { latestEndedDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
+import { selectTurnMemory } from "../../memory/memory-selection.js";
 import { runRecallQuery } from "../../memory/recall-query.js";
 import { PARTIAL_REPLY_NOTE } from "../../messaging/automated-messages.prompt.js";
+import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import {
   historyWindowSize,
   selectCompactedHistory,
@@ -344,6 +352,8 @@ export async function loadTurnContext(
     discovered,
     currentTurnImages,
     memoryDocuments: memoryResult.documents,
+    /** Set by selectRunMemory when only some entries are shown. */
+    memoryIndexed: false,
     memoryArchiveAvailable: memoryResult.hasArchive,
     scratchpadContext,
     ticketContext,
@@ -353,3 +363,44 @@ export async function loadTurnContext(
 }
 
 export type TurnContext = Awaited<ReturnType<typeof loadTurnContext>>;
+
+const MEMORY_QUERY_CONTEXT_CHARS = 1_000;
+
+/**
+ * The memory entries the turn shows, picked once the model that reads them is known: a model on
+ * the operator's own server, or memory too big to read whole, gets the entries this turn needs.
+ */
+export async function selectRunMemory(
+  hold: RunHold,
+  parts: {
+    records: RunRecords;
+    connected: ConnectedRun;
+    turnContext: TurnContext;
+    mainRunModel: { provider: string; baseUrl?: string };
+  },
+): Promise<TurnContext> {
+  const { deps, run, secrets } = hold;
+  const { peerMessage, task } = parts.records;
+  const { turnContext } = parts;
+  if (!turnContext.memoryDocuments.length) return turnContext;
+  const memory = await selectTurnMemory({
+    documents: turnContext.memoryDocuments,
+    query: {
+      text: runRecallQuery({
+        trigger: run.trigger,
+        taskPrompt: task.prompt,
+        peerMessageText: peerMessage?.text,
+      }),
+      // A short follow-up ("and her birthday?") is about what was just said.
+      context: turnContext.history
+        .slice(-2)
+        .map(({ content }) => sliceWellFormed(content, MEMORY_QUERY_CONTEXT_CHARS))
+        .join("\n"),
+    },
+    servedLocally: servedLocally(parts.mainRunModel),
+    decisions: deps.fastDecisions ?? (await fastDecisions()),
+    context: parts.connected.context,
+    hide: (text) => redactSecrets(text, secrets),
+  });
+  return { ...turnContext, memoryDocuments: memory.documents, memoryIndexed: memory.indexed };
+}

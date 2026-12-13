@@ -167,9 +167,11 @@ function modelTurnRequest(
   const { ctx } = turn;
   const { script, state } = turn.ctx;
   const { effects } = turn.ctx.state;
-  // The scripted runtime interprets the prompt as fixture commands.
+  // The scripted runtime interprets the prompt as fixture commands. Entries picked for this turn
+  // change with each request, so they stay out of the cacheable instructions on every trigger.
   const currentTurnDataInPrompt =
-    !scripted && (run.trigger === "user" || run.trigger === "follow_up");
+    !scripted &&
+    (run.trigger === "user" || run.trigger === "follow_up" || turn.turnContext.memoryIndexed);
   // Each document is hidden whole before it is cut to fit; the rest covers headings.
   const memoryText = buildAgentMemoryPrompt(memoryDocuments, undefined, (content) =>
     redactSecrets(content, runSecrets),

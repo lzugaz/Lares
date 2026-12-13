@@ -22,8 +22,11 @@ import {
 import { bestEffort } from "@lares/logging";
 import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
-import { stampMemoryEntry, userMemoryDate } from "../../memory/memory-expiry.js";
+import { readAgentMemory } from "../../memory/memory-context.js";
+import { RECALL_NO_MATCH_NOTE, SCOPE_LABELS } from "../../memory/memory-context.prompt.js";
+import { latestEndedDate, stampMemoryEntry, userMemoryDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
+import { memoryEntries, rankMemoryEntries } from "../../memory/memory-index.js";
 import {
   TEAM_LEARNING_ALREADY_SUGGESTED_NOTE,
   TEAM_LEARNING_CONTAINS_CREDENTIALS,
@@ -264,6 +267,40 @@ async function saveProfile(
   });
 }
 
+const RECALLED_ENTRIES = 8;
+
+/**
+ * The memory entries that best match a query, from the same documents the turn's prompt reads:
+ * a private chat's member memory only for its member. Hidden as the prompt hides them, whole
+ * documents first so no value is split across entries.
+ */
+async function recallMemoryEntries(ctx: RunContext, query: string) {
+  const { deps, bot, context } = ctx;
+  const documents = await readAgentMemory(
+    deps.memory,
+    bot.id,
+    context,
+    latestEndedDate(deps.now?.() ?? new Date()),
+    ctx.privateMemberUserId ?? undefined,
+  );
+  const entries = rankMemoryEntries(
+    memoryEntries(
+      documents.map((document) => ({
+        ...document,
+        content: redactSecrets(document.content, ctx.secrets),
+      })),
+    ),
+    { text: query },
+  )
+    .slice(0, RECALLED_ENTRIES)
+    .map(({ entry }) => ({
+      memory: SCOPE_LABELS[entry.scope],
+      ...(entry.heading && { heading: entry.heading }),
+      text: escapePromptData(entry.text),
+    }));
+  return entries.length ? { entries } : { entries, note: RECALL_NO_MATCH_NOTE };
+}
+
 /** Memory documents, semantic memory and thread history. */
 export const memoryTools: ToolHandlers = {
   async remember(ctx, call) {
@@ -465,6 +502,10 @@ export const memoryTools: ToolHandlers = {
   async recall_memory(ctx, call) {
     const { bot, thread, context } = ctx;
     const { args } = call;
+    const builtin = ctx.memory.indexed
+      ? await recallMemoryEntries(ctx, String(args.query ?? ""))
+      : undefined;
+    if (!ctx.memory.semantic) return call.finish(builtin ?? { entries: [] });
     const response = await ctx.memory.semantic!.recall(
       {
         query: String(args.query ?? ""),
@@ -479,13 +520,13 @@ export const memoryTools: ToolHandlers = {
     );
     if (!response.ok) {
       reportRecallFailure(response);
-      return response;
+      return builtin ? { ...response, ...builtin } : response;
     }
     // Ids and entities stay as the provider gave them: forget_memory sends them back.
     const shown = response.value.map((recalled) => shownRecalledMemory(recalled, ctx.secrets));
     // All recalled knowledge is derived data; an omitted provider marker cannot certify it.
     if (shown.length > 0) await markReadOutsideContent(ctx, shown);
-    return { ...response, value: shown };
+    return { ...response, value: shown, ...builtin };
   },
   async reflect_memory(ctx, call) {
     const { bot, context } = ctx;

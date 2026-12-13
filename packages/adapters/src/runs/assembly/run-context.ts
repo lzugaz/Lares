@@ -390,6 +390,8 @@ export interface RunContext {
   memory: {
     semantic: SemanticMemoryProvider | null;
     scope: ReturnType<typeof effectiveMemoryScope> | null;
+    /** The turn shows only some built-in memory entries; recall_memory searches the rest. */
+    indexed?: boolean;
   };
   scripted: boolean;
   script: ReturnType<typeof inferScript> | undefined;

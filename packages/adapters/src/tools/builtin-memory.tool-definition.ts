@@ -235,7 +235,7 @@ export const memoryTools: ConnectorTool[] = [
   },
   {
     name: "recall_memory",
-    description: "Semantically search this bot's durable memory for facts relevant to a query.",
+    description: "Search durable memory for facts relevant to a query.",
     inputSchema: {
       type: "object",
       properties: {

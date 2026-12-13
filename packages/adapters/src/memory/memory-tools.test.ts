@@ -31,6 +31,11 @@ describe("selectMemoryTools", () => {
     expect(names).toEqual(["remember", "shell"]);
   });
 
+  it("offers recall_memory alone when the turn shows only some built-in memory", () => {
+    const names = selectMemoryTools(allThree, false, false, false, true).map((t) => t.name);
+    expect(names).toEqual(["remember", "recall_memory", "shell"]);
+  });
+
   it("keeps native remember beside semantic memory tools when configured", () => {
     const names = selectMemoryTools(allThree, true, true, true).map((t) => t.name);
     expect(names).toEqual([
