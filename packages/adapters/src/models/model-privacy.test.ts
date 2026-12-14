@@ -1,6 +1,7 @@
 import { PrivacyModeError } from "@lares/core";
 import { describe, expect, it } from "vitest";
-import { assertModelAllowedInPrivacyMode, mainModelServedLocally } from "./model-privacy.js";
+import { mainModelServedLocally } from "./main-model-locality.js";
+import { assertModelAllowedInPrivacyMode } from "./model-privacy.js";
 
 const accounts = (privacyMode: boolean) =>
   ({ user: { findUnique: async () => ({ privacyMode }) } }) as never;
