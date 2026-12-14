@@ -34,7 +34,7 @@ jobs:
       - name: Typecheck the packages Lares changes
         run: pnpm --filter @lares/hardware --filter @lares/contracts --filter @lares/core --filter @lares/adapters --filter @lares/testkit --filter @lares/api --filter @lares/web --filter @lares/mobile --filter @lares/desktop check
       - name: Unit tests for the packages Lares changes
-        run: pnpm vitest run packages/hardware apps/api/src/models apps/api/src/threads apps/web/src/pages/onboarding apps/web/src/pages/model-settings apps/web/src/pages/settings apps/web/src/pages/shell/composer packages/adapters/src/runs packages/adapters/src/tools packages/adapters/src/integrations packages/adapters/src/routines packages/adapters/src/memory packages/core/src/plot packages/core/src/table apps/mobile/lib/settings research/memory-eval
+        run: pnpm vitest run packages/hardware apps/api/src/models apps/api/src/threads apps/web/src/pages/onboarding apps/web/src/pages/model-settings apps/web/src/pages/settings apps/web/src/pages/shell/composer packages/adapters/src/runs packages/adapters/src/tools packages/adapters/src/integrations packages/adapters/src/routines packages/adapters/src/memory packages/adapters/src/knowledge packages/core/src/plot packages/core/src/table apps/mobile/lib/settings research/memory-eval
 
   integration:
     name: Postgres integration tests (${{ matrix.shard }})
