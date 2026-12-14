@@ -44,8 +44,8 @@ describe("botLookState", () => {
   it("takes a character from the id when none is saved, and the centurion for the removed logo set", () => {
     expect(botLookStyle("#00C972", "maya")).toBe(laresStyleForIdentity("maya"));
     // compat-shim(after v0.23.0)
-    expect(botLookStyle("#00C972", "maya", "rakazo")).toBe("centurion");
-    expect(botLookStyle("#00C972::lares_blob", "maya", "rakazo")).toBe("blob");
+    expect(botLookStyle("#00C972", "maya", "lares")).toBe("centurion");
+    expect(botLookStyle("#00C972::lares_blob", "maya", "lares")).toBe("blob");
   });
 
   it("selects a color saved as its earlier value", () => {

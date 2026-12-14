@@ -37,8 +37,8 @@ CREATE FUNCTION app_organization_item(organization_id text) RETURNS boolean
   $$;
 REVOKE EXECUTE ON FUNCTION app_organization_item(text) FROM PUBLIC;
 DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT EXECUTE ON FUNCTION app_organization_item(text) TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT EXECUTE ON FUNCTION app_organization_item(text) TO lares_app;
   END IF;
 END $$;
 

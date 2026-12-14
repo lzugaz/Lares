@@ -33,7 +33,7 @@ export const PREVIOUS_IMAGE_TAG_ENV = "LARES_IMAGE_TAG_PREVIOUS";
  * injected `COMPOSE_PROJECT_NAME` (it does, into running services) and no dedicated override is set.
  */
 // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-export const DEFAULT_COMPOSE_PROJECT_NAME = "rakazo-prod";
+export const DEFAULT_COMPOSE_PROJECT_NAME = "lares-prod";
 export const COMPOSE_PROJECT_NAME_ENV = "COMPOSE_PROJECT_NAME";
 export const COMPOSE_PROJECT_NAME_OVERRIDE_ENV = "LARES_COMPOSE_PROJECT_NAME";
 

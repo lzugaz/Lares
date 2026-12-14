@@ -153,7 +153,7 @@ Lares uses two Postgres logins:
 
 - The owner (`POSTGRES_USER`, or `DATABASE_MIGRATION_URL` outside Compose) runs migrations and
   owns the tables.
-- The app login (`rakazo_app` with `POSTGRES_APP_PASSWORD`, or `DATABASE_URL`) is not a
+- The app login (`lares_app` with `POSTGRES_APP_PASSWORD`, or `DATABASE_URL`) is not a
   superuser, cannot bypass row-level security, cannot create objects, and can only read and write
   the app tables.
 
@@ -161,9 +161,9 @@ Lares uses two Postgres logins:
 one-shot `migrate` container runs before the API starts) applies the migrations and the job queue
 schema as the owner. Only that container gets the owner login, so code running in the API or
 worker cannot find one that bypasses row-level security. It then creates the app login named in `DATABASE_URL`, or updates its
-password, and grants it the `rakazo_app` role. When migrations run as a role without
+password, and grants it the `lares_app` role. When migrations run as a role without
 `CREATEROLE`, as on some managed Postgres, create the login yourself and
-`GRANT rakazo_app TO <login>`.
+`GRANT lares_app TO <login>`.
 
 Messages, events, threads, memory, artifacts, secrets, model and voice credentials, skills, bots,
 runs, tasks, routines, connections, MCP servers and sign-ins, computers, boards and tickets,

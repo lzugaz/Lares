@@ -27,7 +27,7 @@ export function mcpOAuthPartition(appUrl: string, serverId: string) {
     .digest("hex")
     .slice(0, 24);
   // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-  return `persist:rakazo-mcp-${digest}`;
+  return `persist:lares-mcp-${digest}`;
 }
 
 export function shouldOpenInAppPopup(

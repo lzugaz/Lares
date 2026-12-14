@@ -31,8 +31,8 @@ ALTER TABLE "memory_suggestions" ADD CONSTRAINT "memory_suggestions_botId_fkey" 
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "memory_suggestions" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "memory_suggestions" TO lares_app;
   END IF;
 END $$;
 

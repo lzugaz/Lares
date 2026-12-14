@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_USER: rakazo
+      POSTGRES_USER: lares
       POSTGRES_PASSWORD: topology-only-password
-      POSTGRES_DB: rakazo
+      POSTGRES_DB: lares
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -41,10 +41,10 @@ services:
       SANDBOX_SUPERVISOR_TOKEN: topology-only-supervisor-token-at-least-32-characters
       DOCKER_SOCKET: /var/run/docker.sock
       LARES_COMPUTER_IMAGE: ${TOPOLOGY_COMPUTER_IMAGE:-lares/computer:topology}
-      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-${RAKAZO_COMPUTER_MEMORY:-2g}}
-      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-${RAKAZO_COMPUTER_SWAP:-0}}
-      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-${RAKAZO_COMPUTER_CPUS:-2}}
-      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-${RAKAZO_COMPUTER_PIDS_LIMIT:-2048}}
+      LARES_COMPUTER_MEMORY: ${LARES_COMPUTER_MEMORY:-2g}
+      LARES_COMPUTER_SWAP: ${LARES_COMPUTER_SWAP:-0}
+      LARES_COMPUTER_CPUS: ${LARES_COMPUTER_CPUS:-2}
+      LARES_COMPUTER_PIDS_LIMIT: ${LARES_COMPUTER_PIDS_LIMIT:-2048}
       SANDBOX_SCREEN_NETWORK: isolated
       # Test stack: CI runners do not install the host egress ruleset.
       SANDBOX_COMPUTER_EGRESS: ${SANDBOX_COMPUTER_EGRESS:-open}
@@ -82,14 +82,14 @@ services:
       - bash
       - -lc
       # The owner URL lives only in this command, so neither process environment holds it.
-      - DATABASE_MIGRATION_URL=postgres://rakazo:topology-only-password@postgres:5432/rakazo pnpm db:deploy && exec node --enable-source-maps dist/index.js
+      - DATABASE_MIGRATION_URL=postgres://lares:topology-only-password@postgres:5432/lares pnpm db:deploy && exec node --enable-source-maps dist/index.js
     environment: &app-environment
       MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-10}
       MAX_ATTACHMENTS_PER_MESSAGE:
       MAX_API_KEYS_PER_ACCOUNT:
       API_KEY_REQUESTS_PER_MINUTE:
       NODE_ENV: production
-      DATABASE_URL: postgres://rakazo_app:topology-only-runtime-password@postgres:5432/rakazo
+      DATABASE_URL: postgres://lares_app:topology-only-runtime-password@postgres:5432/lares
       DATA_DIR: /data
       BETTER_AUTH_SECRET: topology-only-auth-secret-at-least-32-characters
       SCREEN_PROXY_SECRET: topology-only-screen-proxy-secret-at-least-32-characters

@@ -31,9 +31,9 @@ source checkout (ไม่ใช่ Compose) ยังอัปเกรดแ�
 ## อัปเกรดเป็น login ฐานข้อมูลแยกของแอป
 
 release ที่มี [role ของฐานข้อมูล](./self-host-configuration.md#role-ของฐานข้อมูล) ต้องมี `POSTGRES_APP_PASSWORD` ใน `.env` แอป desktop, `install-images.sh`, updater sidecar และ `infra/compose/deploy-main.sh` จะเพิ่มให้ถ้ายังไม่มี
-ที่อื่นให้เพิ่มเอง (`openssl rand -hex 16`) ก่อน pull ไม่อย่างนั้น Compose จะหยุดตอนตรวจ config ด้วย `Set POSTGRES_APP_PASSWORD in .env` เมื่อเริ่มครั้งแรก API จะสร้าง login `rakazo_app` แล้ว API และ worker จะเชื่อมต่อในนามนั้น นอกนั้นไม่มีอะไรเปลี่ยน และการอัปเกรดไม่เขียนข้อมูลใหม่
+ที่อื่นให้เพิ่มเอง (`openssl rand -hex 16`) ก่อน pull ไม่อย่างนั้น Compose จะหยุดตอนตรวจ config ด้วย `Set POSTGRES_APP_PASSWORD in .env` เมื่อเริ่มครั้งแรก API จะสร้าง login `lares_app` แล้ว API และ worker จะเชื่อมต่อในนามนั้น นอกนั้นไม่มีอะไรเปลี่ยน และการอัปเกรดไม่เขียนข้อมูลใหม่
 
-ถ้าฟีเจอร์ใดทำงานผิดภายใต้ row-level security ให้รัน `ALTER ROLE <login> BYPASSRLS;` กับ login ใน `DATABASE_URL` (`rakazo_app` ใน Compose) ในนามของ superuser (owner ของ Compose เป็น superuser) แล้ว restart API และ worker คุณสมบัติของ role ไม่ถ่ายทอดต่อ การ grant ให้ `rakazo_app` จึงไม่มีผลกับ login ที่แยกต่างหาก จากนั้นแอปจะทำงานเหมือนเดิมพร้อมคำเตือนตอนเริ่ม และ migration ภายหลังจะไม่แตะ login นั้น ยกเลิกด้วย `NOBYPASSRLS` แล้ว restart อีกครั้ง จากนั้นค้นใน log ของ API และ worker หา `violates row-level security` และ `without a tenant or system context` release เก่าจะไม่สนตัวแปรที่เพิ่มมาและเชื่อมต่อในนาม owner แต่ release ในวันเดียวกันยังเข้ารหัสเนื้อหาที่จัดเก็บด้วย: ให้รัน `content-encryption decrypt` ก่อน rollback ย้อนไปก่อน release เหล่านั้น ([content encryption](../content-encryption.md#rollout)) ไม่อย่างนั้น release เก่าจะแสดง ciphertext
+ถ้าฟีเจอร์ใดทำงานผิดภายใต้ row-level security ให้รัน `ALTER ROLE <login> BYPASSRLS;` กับ login ใน `DATABASE_URL` (`lares_app` ใน Compose) ในนามของ superuser (owner ของ Compose เป็น superuser) แล้ว restart API และ worker คุณสมบัติของ role ไม่ถ่ายทอดต่อ การ grant ให้ `lares_app` จึงไม่มีผลกับ login ที่แยกต่างหาก จากนั้นแอปจะทำงานเหมือนเดิมพร้อมคำเตือนตอนเริ่ม และ migration ภายหลังจะไม่แตะ login นั้น ยกเลิกด้วย `NOBYPASSRLS` แล้ว restart อีกครั้ง จากนั้นค้นใน log ของ API และ worker หา `violates row-level security` และ `without a tenant or system context` release เก่าจะไม่สนตัวแปรที่เพิ่มมาและเชื่อมต่อในนาม owner แต่ release ในวันเดียวกันยังเข้ารหัสเนื้อหาที่จัดเก็บด้วย: ให้รัน `content-encryption decrypt` ก่อน rollback ย้อนไปก่อน release เหล่านั้น ([content encryption](../content-encryption.md#rollout)) ไม่อย่างนั้น release เก่าจะแสดง ciphertext
 
 ## อัปเกรดเป็น Postgres 18
 
@@ -42,14 +42,14 @@ release ที่มี [role ของฐานข้อมูล](./self-host-
 สำรองข้อมูลและรัน drill กับ backup นั้นก่อน ([การสำรองแบบเข้ารหัส](./self-host-backups.md#การสำรองแบบเข้ารหัสและนอกไซต์)) จากนั้นอัปเดต checkout และรันการอัปเกรดในนาม root:
 
 ```bash
-cd /srv/rakazo
+cd /srv/lares
 git pull --ff-only
 sudo infra/compose/upgrade-postgres.sh
 ```
 
 ถ้า stack ใช้ไฟล์ Compose อื่นด้วย เช่น overlay ของ Docker computers หรือ stack ของ source checkout ให้ส่งทุกไฟล์: `sudo LARES_DEPLOY_DIR="$PWD" infra/compose/upgrade-postgres.sh infra/compose/docker-compose.yml` ตั้ง `COMPOSE_PROJECT_NAME` ถ้า stack รันด้วย `-p` แบบกำหนดเอง และบนเครือข่ายที่จำกัด ให้ตั้ง `LARES_POSTGRES_16_IMAGE` เป็น mirror ของ image Postgres 16 เดิม (ตอนนี้ `POSTGRES_IMAGE` ต้องเป็น image ของ Postgres 18)
 
-สคริปต์จะหยุด stack คัดลอกทุก role (พร้อมรหัสผ่าน) และทุกฐานข้อมูลจาก Postgres 16 ด้วย `pg_dumpall` แล้วเปรียบเทียบ role, membership, ownership, grant, policy ของ row-level security, sequence และจำนวนแถวของทุกตาราง และตรวจว่า `rakazo_app` sign-in ด้วย `POSTGRES_APP_PASSWORD` ได้และไม่ข้าม row-level security หลังจากนั้นเท่านั้นจึงสลับไปใช้ Postgres 18 และ restart บริการที่รันอยู่ เว็บไซต์จะใช้ไม่ได้ตลอดการคัดลอก ซึ่งใช้เวลาประมาณเท่ากับการ dump และ restore ฐานข้อมูล: ไม่กี่นาทีสำหรับฐานข้อมูลขนาดเล็ก ต้องมีพื้นที่ดิสก์ว่าง 125% ของขนาดโฟลเดอร์ข้อมูลฐานข้อมูลเดิม บวก 1 GiB การรันซ้ำหลังสำเร็จแล้วจะไม่ทำอะไร ถ้าขั้นใดล้มเหลว สคริปต์จะหยุดโดย stack ยังหยุดอยู่และข้อมูล Postgres 16 ไม่เปลี่ยน แก้ error แล้วรันอีกครั้ง บนเครื่อง production ให้รัน deploy ที่หยุดไปอีกครั้งหลังจากนั้น
+สคริปต์จะหยุด stack คัดลอกทุก role (พร้อมรหัสผ่าน) และทุกฐานข้อมูลจาก Postgres 16 ด้วย `pg_dumpall` แล้วเปรียบเทียบ role, membership, ownership, grant, policy ของ row-level security, sequence และจำนวนแถวของทุกตาราง และตรวจว่า `lares_app` sign-in ด้วย `POSTGRES_APP_PASSWORD` ได้และไม่ข้าม row-level security หลังจากนั้นเท่านั้นจึงสลับไปใช้ Postgres 18 และ restart บริการที่รันอยู่ เว็บไซต์จะใช้ไม่ได้ตลอดการคัดลอก ซึ่งใช้เวลาประมาณเท่ากับการ dump และ restore ฐานข้อมูล: ไม่กี่นาทีสำหรับฐานข้อมูลขนาดเล็ก ต้องมีพื้นที่ดิสก์ว่าง 125% ของขนาดโฟลเดอร์ข้อมูลฐานข้อมูลเดิม บวก 1 GiB การรันซ้ำหลังสำเร็จแล้วจะไม่ทำอะไร ถ้าขั้นใดล้มเหลว สคริปต์จะหยุดโดย stack ยังหยุดอยู่และข้อมูล Postgres 16 ไม่เปลี่ยน แก้ error แล้วรันอีกครั้ง บนเครื่อง production ให้รัน deploy ที่หยุดไปอีกครั้งหลังจากนั้น
 
 volume ของ Postgres 16 ยังอยู่เหมือนเดิมแบบ mount อ่านอย่างเดียว ถ้าจะ rollback ให้ checkout release ก่อนหน้าแล้วเริ่ม stack: จะรัน Postgres 16 บนข้อมูลเดิม ทุกอย่างที่เขียนหลังอัปเกรดมีอยู่บน Postgres 18 เท่านั้น จึงควร rollback ทันทีหรือไม่ rollback เลย และหยุด deploy จาก CI จนกว่าจะอัปเกรดอีกครั้ง เมื่อไม่ต้องใช้ rollback แล้ว ให้หยุด `postgres` ลบ volume `<project>_pgdata` แล้วเริ่มใหม่ Compose จะสร้าง volume นั้นใหม่แบบว่าง
 
@@ -148,7 +148,7 @@ API อัปเดตตัวเองไม่ได้ เพราะ image
 
 ```dotenv
 COMPOSE_PROFILES=updater
-LARES_DEPLOY_DIR=/srv/rakazo
+LARES_DEPLOY_DIR=/srv/lares
 LARES_AUTO_UPDATE_INTERVAL_HOURS=6
 ```
 
@@ -220,11 +220,11 @@ fetch("http://127.0.0.1:7092/rollback", {
 
 ## deploy directory ต้องเป็น path เดียว
 
-`LARES_DEPLOY_DIR` ถูก bind mount เข้า updater ที่ path เดียวกับที่อ่านมา (`${LARES_DEPLOY_DIR}:${LARES_DEPLOY_DIR}`) และเรื่องนี้จำเป็นต่อการทำงาน ไม่ใช่แค่ความเรียบร้อย production Compose ตั้งทั้งสองฝั่งเป็น `/srv/rakazo` เป็นค่าเริ่มต้น ตั้งตัวแปรนี้สำหรับโครงสร้างอื่น เมื่อ updater รัน `docker compose -p <project> --file $LARES_DEPLOY_DIR/infra/compose/docker-compose.prod.yml up -d` Compose CLI *ภายใน*คอนเทนเนอร์จะขยาย bind mount แบบ relative ของไฟล์นี้ (`../../.env`, `./Caddyfile.prod`) เทียบกับ path นั้น แล้วส่งผลให้ daemon daemon ต้อง resolve string เดียวกันได้ ไม่อย่างนั้นจะสร้างโฟลเดอร์ว่างเงียบ ๆ ในที่ที่ควรเป็น `.env` และ Caddyfile ของคุณ Compose ให้ใช้ค่า `-p` ที่มีผลใน interpolation ได้ แต่ไม่ใส่ลงในสภาพแวดล้อมของคอนเทนเนอร์อัตโนมัติ ไฟล์ production จึงกำหนด `COMPOSE_PROJECT_NAME` ให้ updater อย่างชัดเจน sidecar ที่รันเดี่ยวตั้ง `LARES_COMPOSE_PROJECT_NAME` แทนได้ ค่าสำรองสุดท้ายคือ `rakazo-prod` ถ้าไม่ส่งค่านี้ต่อ stack ที่เริ่มด้วย `-p something-else` จะถูกปล่อยไว้ ขณะที่ project ที่สองพร้อม volume Postgres ว่างใหม่ขึ้นมาข้าง ๆ
+`LARES_DEPLOY_DIR` ถูก bind mount เข้า updater ที่ path เดียวกับที่อ่านมา (`${LARES_DEPLOY_DIR}:${LARES_DEPLOY_DIR}`) และเรื่องนี้จำเป็นต่อการทำงาน ไม่ใช่แค่ความเรียบร้อย production Compose ตั้งทั้งสองฝั่งเป็น `/srv/lares` เป็นค่าเริ่มต้น ตั้งตัวแปรนี้สำหรับโครงสร้างอื่น เมื่อ updater รัน `docker compose -p <project> --file $LARES_DEPLOY_DIR/infra/compose/docker-compose.prod.yml up -d` Compose CLI *ภายใน*คอนเทนเนอร์จะขยาย bind mount แบบ relative ของไฟล์นี้ (`../../.env`, `./Caddyfile.prod`) เทียบกับ path นั้น แล้วส่งผลให้ daemon daemon ต้อง resolve string เดียวกันได้ ไม่อย่างนั้นจะสร้างโฟลเดอร์ว่างเงียบ ๆ ในที่ที่ควรเป็น `.env` และ Caddyfile ของคุณ Compose ให้ใช้ค่า `-p` ที่มีผลใน interpolation ได้ แต่ไม่ใส่ลงในสภาพแวดล้อมของคอนเทนเนอร์อัตโนมัติ ไฟล์ production จึงกำหนด `COMPOSE_PROJECT_NAME` ให้ updater อย่างชัดเจน sidecar ที่รันเดี่ยวตั้ง `LARES_COMPOSE_PROJECT_NAME` แทนได้ ค่าสำรองสุดท้ายคือ `lares-prod` ถ้าไม่ส่งค่านี้ต่อ stack ที่เริ่มด้วย `-p something-else` จะถูกปล่อยไว้ ขณะที่ project ที่สองพร้อม volume Postgres ว่างใหม่ขึ้นมาข้าง ๆ
 
 ค่านี้จึงต้องเป็น path ที่ **daemon** เห็น ซึ่งไม่ใช่ path ที่ shell ของคุณเห็นเสมอไป:
 
-- **Linux** daemon ใช้ filesystem ร่วมกับเครื่อง path ของ checkout จึงเป็นคำตอบ: `/srv/rakazo` เป็นค่าเริ่มต้นและโครงสร้าง production ที่รองรับ ตั้ง `LARES_DEPLOY_DIR` อย่างชัดเจนเมื่อ checkout อยู่ที่อื่น
+- **Linux** daemon ใช้ filesystem ร่วมกับเครื่อง path ของ checkout จึงเป็นคำตอบ: `/srv/lares` เป็นค่าเริ่มต้นและโครงสร้าง production ที่รองรับ ตั้ง `LARES_DEPLOY_DIR` อย่างชัดเจนเมื่อ checkout อยู่ที่อื่น
 - **Docker Desktop (Windows/macOS)** daemon รันใน VM ที่ mount drive ของคุณไว้ที่อื่น บน Windows `C:` อยู่ที่ `/run/desktop/mnt/host/c` checkout ที่ `C:\Users\you\lares` จึงเป็น `LARES_DEPLOY_DIR=/run/desktop/mnt/host/c/Users/you/lares` Git บนเครื่องอาจใช้ `core.autocrlf=true` updater ไม่สน diff ที่ต่างกันแค่ CR จึงไม่ขวาง `/apply` ตรวจ mount ก่อน deploy:
 
 ```bash

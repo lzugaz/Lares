@@ -349,7 +349,7 @@ async function withSerenityClient<T>(
     },
   });
   // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-  const client = createMcpClient({ name: "rakazo", version: "0.1.0" }, { capabilities: {} });
+  const client = createMcpClient({ name: "lares", version: "0.1.0" }, { capabilities: {} });
   try {
     await client.connect(transport, { signal: requestSignal, timeout: SERENITY_TIMEOUT_MS });
     // A server or proxy may echo the bearer token it received; never hand it to the model.

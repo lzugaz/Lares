@@ -66,11 +66,11 @@ function domainName(prefix: string, id: string): string {
 
 function isolatedDomain(botId: string): string {
   // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-  return domainName("rakazo:bot:", botId);
+  return domainName("lares:bot:", botId);
 }
 
 function sharedDomain(spaceId: string): string {
-  return domainName("rakazo:space:", spaceId);
+  return domainName("lares:space:", spaceId);
 }
 
 /** Where a save goes: the Space's own domain when shared, the bot's otherwise. */

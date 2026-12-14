@@ -345,7 +345,7 @@ describe("account preferences", () => {
       new Request("http://127.0.0.1/rpc/preferences/update", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ json: { botAvatarSet: "rakazo" } }),
+        body: JSON.stringify({ json: { botAvatarSet: "lares" } }),
       }),
       { prefix: "/rpc", context: { actor } },
     );
@@ -353,11 +353,11 @@ describe("account preferences", () => {
     expect(response.status).toBe(200);
     expect(update).toHaveBeenCalledWith({
       where: { id: "user-1" },
-      data: { botAvatarSet: "rakazo" },
+      data: { botAvatarSet: "lares" },
     });
     expect(botFindMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: "user-1", avatarSetPinned: false, avatarSet: { not: "rakazo" } },
+        where: { userId: "user-1", avatarSetPinned: false, avatarSet: { not: "lares" } },
       }),
     );
   });
@@ -1230,7 +1230,7 @@ describe("export.bot", () => {
   async function exportManifest(
     scope: "team" | "dedicated",
     home: LocalAgentHomeStore,
-    botFields?: { color?: string; avatarSet?: "organic" | "rakazo"; conversationMode?: "private" },
+    botFields?: { color?: string; avatarSet?: "organic" | "lares"; conversationMode?: "private" },
   ) {
     const prisma = {
       bot: {
@@ -1284,9 +1284,9 @@ describe("export.bot", () => {
     async (color) => {
       const manifest = await exportManifest("team", await homeWith({}), {
         color,
-        avatarSet: "rakazo",
+        avatarSet: "lares",
       });
-      expect(manifest.bot).toMatchObject({ color, avatarSet: "rakazo" });
+      expect(manifest.bot).toMatchObject({ color, avatarSet: "lares" });
     },
   );
 

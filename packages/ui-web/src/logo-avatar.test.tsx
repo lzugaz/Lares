@@ -45,13 +45,13 @@ describe("logo-derived avatar prototype", () => {
   });
 
   it("leaves an uploaded avatar intact", () => {
-    const html = renderToString(<BotAvatar color="data:image/png;base64,abc" avatarSet="rakazo" />);
+    const html = renderToString(<BotAvatar color="data:image/png;base64,abc" avatarSet="lares" />);
     expect(html).toContain('src="data:image/png;base64,abc"');
     expect(html).not.toContain("bot-avatar-body.png");
   });
 
   it("leaves a manually selected shape intact", () => {
-    const html = renderToString(<BotAvatar color="#8B5CF6::lares_column" avatarSet="rakazo" />);
+    const html = renderToString(<BotAvatar color="#8B5CF6::lares_column" avatarSet="lares" />);
     expect(html).toContain("lares-logo-avatar");
     expect(html).not.toContain("bot-avatar-body.png");
   });

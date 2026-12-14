@@ -184,16 +184,16 @@ describe("moveDockerStack", () => {
           : `${call.binary} ${call.args.slice(0, 3).join(" ")}`.trim(),
       ),
     ).toEqual([
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop web",
-      "compose docker-compose.images.yml --project-name rakazo-desktop start postgres",
-      "compose docker-compose.images.yml --project-name rakazo-desktop exec -T",
+      "compose docker-compose.images.yml --project-name lares-desktop stop web",
+      "compose docker-compose.images.yml --project-name lares-desktop start postgres",
+      "compose docker-compose.images.yml --project-name lares-desktop exec -T",
       "/usr/local/bin/container exec --interactive lares-postgres",
       "pipe",
-      "compose docker-compose.images.yml --project-name rakazo-desktop ps --all",
+      "compose docker-compose.images.yml --project-name lares-desktop ps --all",
       `cp abc123:/data/. ${dataDir}`,
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop",
+      "compose docker-compose.images.yml --project-name lares-desktop stop",
     ]);
-    expect(calls[3]?.input).toContain("CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS");
+    expect(calls[3]?.input).toContain("CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS");
     const [from, to] = piped[0]!;
     expect(from.command).toBe("/usr/local/bin/docker");
     expect(from.args.slice(-6)).toEqual([

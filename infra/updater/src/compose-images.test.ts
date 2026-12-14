@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { withoutLegacyNames } from "./compose-legacy.test-support.js";
 
 interface ComposeService {
   image?: string;
@@ -24,7 +23,7 @@ interface ComposeService {
 const repoRoot = path.resolve(import.meta.dirname, "../../..");
 const composeFile = path.resolve(repoRoot, "infra/compose/docker-compose.images.yml");
 const publishWorkflowFile = path.resolve(repoRoot, ".github/workflows/publish-server-image.yml");
-const compose = parse(withoutLegacyNames(readFileSync(composeFile, "utf8")), { merge: true }) as {
+const compose = parse(readFileSync(composeFile, "utf8"), { merge: true }) as {
   services: Record<string, ComposeService>;
   configs: Record<string, { content?: string }>;
 };
@@ -127,7 +126,7 @@ describe("the images compose file", () => {
       interpolated("LARES_UPDATE_SERVICES", "supervisor,computer"),
     );
     expect(updater?.volumes).toContain(
-      `${interpolated("LARES_DEPLOY_DIR", "/srv/rakazo")}:${interpolated("LARES_DEPLOY_DIR", "/srv/rakazo")}`,
+      `${interpolated("LARES_DEPLOY_DIR", "/srv/lares")}:${interpolated("LARES_DEPLOY_DIR", "/srv/lares")}`,
     );
     expect(compose.services.api?.environment?.LARES_UPDATER_TOKEN).toBeUndefined();
     expect(compose.services.worker?.environment?.LARES_UPDATER_TOKEN).toBeUndefined();

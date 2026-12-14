@@ -48,7 +48,7 @@ export const honchoMemory: MemoryProviderDefinition = {
         kind: "text",
         required: false,
         // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-        placeholder: "rakazo-<space>",
+        placeholder: "lares-<space>",
         maxLength: 512,
         checks: [RESOURCE_ID],
         advanced: true,
@@ -67,7 +67,7 @@ export const honchoMemory: MemoryProviderDefinition = {
           {
             // Lares writes to these peers, so they cannot be read as the user's own peer.
             pattern: UNRESERVED_HONCHO_PEER_PATTERN,
-            message: "rakazo-shared and IDs starting with bot- are reserved for Lares.",
+            message: "lares-shared and IDs starting with bot- are reserved for Lares.",
           },
         ],
         advanced: true,

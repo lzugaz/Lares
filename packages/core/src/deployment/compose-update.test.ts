@@ -37,8 +37,8 @@ import {
 } from "./compose-update.js";
 
 const target = {
-  composeFiles: ["/srv/rakazo/infra/compose/docker-compose.prod.yml"],
-  envFiles: ["/srv/rakazo/.env"],
+  composeFiles: ["/srv/lares/infra/compose/docker-compose.prod.yml"],
+  envFiles: ["/srv/lares/.env"],
 };
 
 describe("image references", () => {
@@ -176,7 +176,7 @@ describe("compose argv construction", () => {
         "-p",
         DEFAULT_COMPOSE_PROJECT_NAME,
         "--env-file",
-        "/srv/rakazo/.env",
+        "/srv/lares/.env",
         "--file",
         ...target.composeFiles,
         "pull",
@@ -191,8 +191,8 @@ describe("compose argv construction", () => {
     const overlaid = {
       ...target,
       composeFiles: [
-        "/srv/rakazo/infra/compose/docker-compose.prod.yml",
-        "/srv/rakazo/ops/compose/docker-compose.sandbox.yml",
+        "/srv/lares/infra/compose/docker-compose.prod.yml",
+        "/srv/lares/ops/compose/docker-compose.sandbox.yml",
       ],
     };
     for (const invocation of [
@@ -239,8 +239,8 @@ describe("compose argv construction", () => {
     const overlaid = {
       ...target,
       composeFiles: [
-        "/srv/rakazo/infra/compose/docker-compose.prod.yml",
-        "/srv/rakazo/ops/compose/docker-compose.sandbox.yml",
+        "/srv/lares/infra/compose/docker-compose.prod.yml",
+        "/srv/lares/ops/compose/docker-compose.sandbox.yml",
       ],
       services: ["api", "worker", "web", "supervisor"],
     };
@@ -268,8 +268,8 @@ describe("compose argv construction", () => {
   });
 
   it("defaults -p to the name pinned in the compose file", () => {
-    expect(DEFAULT_COMPOSE_PROJECT_NAME).toBe("rakazo-prod");
-    expect(composePsArgv(target).args.slice(0, 3)).toEqual(["compose", "-p", "rakazo-prod"]);
+    expect(DEFAULT_COMPOSE_PROJECT_NAME).toBe("lares-prod");
+    expect(composePsArgv(target).args.slice(0, 3)).toEqual(["compose", "-p", "lares-prod"]);
   });
 
   it("refuses a project name that could be parsed as another flag or a second argument", () => {

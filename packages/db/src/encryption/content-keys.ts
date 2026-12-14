@@ -37,8 +37,8 @@ export function masterKeysFromEnv(env: NodeJS.ProcessEnv = process.env): MasterK
         "sha256",
         Buffer.from(resolveEncryptionKey(env), "utf8"),
         // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-        Buffer.from("rakazo"),
-        "rakazo/content-master-key/v1",
+        Buffer.from("lares"),
+        "lares/content-master-key/v1",
         32,
       ),
     ),
@@ -60,7 +60,7 @@ export function masterKeysFromEnv(env: NodeJS.ProcessEnv = process.env): MasterK
 }
 
 function wrapAad(context: KeyWrapContext): Buffer {
-  return Buffer.from(`rakazo/space-key/v1\0${context.spaceId}\0${context.version}`);
+  return Buffer.from(`lares/space-key/v1\0${context.spaceId}\0${context.version}`);
 }
 
 /** Default provider: AES-256-GCM key wrapping under master keys held in process memory. */

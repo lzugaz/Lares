@@ -4,15 +4,12 @@ import type { App, BrowserWindow } from "electron";
 
 const DEEP_LINK_SCHEME = "lares";
 
-/** Registers the app as the handler for its links, and for the old scheme links were made with. */
+/** Registers the app as the handler for its links. */
 export function registerDeepLinkSchemes(app: Pick<App, "setAsDefaultProtocolClient">) {
   app.setAsDefaultProtocolClient(DEEP_LINK_SCHEME);
-  // compat-shim(after v0.23.0): links made before the rename use the old scheme.
-  app.setAsDefaultProtocolClient("rakazo");
 }
 
-// compat-shim(after v0.23.0): links made before the rename use the old scheme.
-const BOT_LINK = /^(?:lares|rakazo):\/\/app\/([^/?#]+)(?:[?#].*)?$/i;
+const BOT_LINK = /^lares:\/\/app\/([^/?#]+)(?:[?#].*)?$/i;
 // biome-ignore lint/suspicious/noControlCharactersInRegex: reject raw controls before URL normalization.
 const CONTROL_OR_WHITESPACE = /[\u0000-\u0020\u007f\s]/u;
 

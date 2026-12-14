@@ -3,7 +3,6 @@ import { copyFile, lstat, mkdir, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@lares/contracts";
-import { renameLegacyEnvKeys } from "@lares/core/node/legacy-env";
 import { bestEffort } from "@lares/logging";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
@@ -28,7 +27,7 @@ import {
 } from "./phone-access.js";
 
 export const STACK_DIR_NAME = "stack";
-export const STACK_PROJECT_NAME = "rakazo-desktop";
+export const STACK_PROJECT_NAME = "lares-desktop";
 export const STACK_COMPOSE_FILE = "docker-compose.images.yml";
 export const STACK_ENV_TEMPLATE = ".env.images.example";
 export const STACK_ENV_FILE = ".env";
@@ -192,13 +191,10 @@ export async function ensureStackEnv(
   const info = await lstat(destination).catch(() => undefined);
   if (info && !info.isSymbolicLink()) {
     const stored = await readFile(destination, "utf8");
-    // compat-shim(after v0.23.0): a stack created before the rename names its settings RAKAZO_*.
-    const current = renameLegacyEnvKeys(stored);
-    if (current !== stored) await writePrivateFile(destination, current);
-    const missing = missingStackSecrets(current, randomHex);
+    const missing = missingStackSecrets(stored, randomHex);
     if (missing) {
-      const separator = current === "" || current.endsWith("\n") ? "" : "\n";
-      await writePrivateFile(destination, `${current}${separator}${missing}`);
+      const separator = stored === "" || stored.endsWith("\n") ? "" : "\n";
+      await writePrivateFile(destination, `${stored}${separator}${missing}`);
     }
     return "kept";
   }

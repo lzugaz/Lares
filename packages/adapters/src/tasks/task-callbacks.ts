@@ -57,7 +57,7 @@ export async function assertCallbackUrl(
 
 /** The key every callback secret is derived from, so no callback secret is stored. */
 export function taskCallbackRootKey(encryptionKey: string): string {
-  return createHmac("sha256", encryptionKey).update("rakazo:task-callback:v1").digest("hex");
+  return createHmac("sha256", encryptionKey).update("lares:task-callback:v1").digest("hex");
 }
 
 /**
@@ -177,9 +177,6 @@ export async function deliverTaskCallback(
           "content-type": "application/json",
           [TASK_CALLBACK_SIGNATURE_HEADER]: signature,
           [TASK_CALLBACK_DELIVERY_HEADER]: delivery,
-          // compat-shim(after v0.23.0): receivers set up before the rename verify these names.
-          "x-rakazo-signature": signature,
-          "x-rakazo-delivery": delivery,
         },
         body,
       },

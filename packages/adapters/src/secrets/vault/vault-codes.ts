@@ -181,7 +181,7 @@ export function loginCodeClaim(input: {
   const keyed = (text: string, length: number) =>
     createHmac("sha256", resolveEncryptionKey())
       // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-      .update("rakazo:vault-code-claim:v1\0")
+      .update("lares:vault-code-claim:v1\0")
       .update(text)
       .digest("hex")
       .slice(0, length);

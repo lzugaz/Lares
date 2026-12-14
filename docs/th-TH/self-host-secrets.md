@@ -10,15 +10,15 @@ credential ที่จำเป็นและที่ไม่บังคั
 
 `bash install-images.sh` (เมื่อยังไม่มี `.env`) จะคัดลอก `.env.images.example` แล้วเติมคีย์ที่ว่างด้วย `openssl`:
 
-| Key                        | ค่าที่ตัวติดตั้งเติม           | หน้าที่                                                              |
-| -------------------------- | ---------------------- | ----------------------------------------------------------------- |
-| `POSTGRES_PASSWORD`        | `openssl rand -hex 16` | รหัสผ่านเจ้าของ Postgres ภายใน Compose (ใช้กับ migration)              |
-| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | รหัสผ่านของ login `rakazo_app` ของแอป ซึ่ง row-level security มีผลกับมัน |
-| `BETTER_AUTH_SECRET`       | `openssl rand -hex 32` | ลงนาม auth/session                                                |
-| `ENCRYPTION_KEY`           | `openssl rand -hex 32` | เข้ารหัส credential ที่เก็บไว้                                          |
-| `SCREEN_PROXY_SECRET`      | `openssl rand -hex 32` | ลงนาม capability ของหน้าจอ `/novnc/*` อายุสั้น                        |
-| `SANDBOX_SUPERVISOR_TOKEN` | `openssl rand -hex 32` | การยืนยันตัวตนระหว่าง API ↔ sandbox supervisor                        |
-| `LARES_UPDATER_TOKEN`      | `openssl rand -hex 32` | credential เฉพาะของ updater ไม่ถูกใช้จนกว่าจะเปิด updater profile      |
+| Key                        | ค่าที่ตัวติดตั้งเติม           | หน้าที่                                                             |
+| -------------------------- | ---------------------- | ---------------------------------------------------------------- |
+| `POSTGRES_PASSWORD`        | `openssl rand -hex 16` | รหัสผ่านเจ้าของ Postgres ภายใน Compose (ใช้กับ migration)             |
+| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | รหัสผ่านของ login `lares_app` ของแอป ซึ่ง row-level security มีผลกับมัน |
+| `BETTER_AUTH_SECRET`       | `openssl rand -hex 32` | ลงนาม auth/session                                               |
+| `ENCRYPTION_KEY`           | `openssl rand -hex 32` | เข้ารหัส credential ที่เก็บไว้                                         |
+| `SCREEN_PROXY_SECRET`      | `openssl rand -hex 32` | ลงนาม capability ของหน้าจอ `/novnc/*` อายุสั้น                       |
+| `SANDBOX_SUPERVISOR_TOKEN` | `openssl rand -hex 32` | การยืนยันตัวตนระหว่าง API ↔ sandbox supervisor                       |
+| `LARES_UPDATER_TOKEN`      | `openssl rand -hex 32` | credential เฉพาะของ updater ไม่ถูกใช้จนกว่าจะเปิด updater profile     |
 
 การรันซ้ำจะ**เก็บ** `.env` เดิมไว้ (ไม่หมุน secret) จะเพิ่มเฉพาะ `POSTGRES_APP_PASSWORD` เมื่อ `.env` รุ่นเก่ายังไม่มี คีย์บังคับที่ว่างยังคงล้มเหลวแบบปิดไว้ก่อนตอน Compose validate (`${VAR:?Set … in .env}`)
 

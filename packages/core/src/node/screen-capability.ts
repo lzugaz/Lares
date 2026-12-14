@@ -284,6 +284,6 @@ function isAllowedTargetName(hostname: string) {
     hostname === "localhost" ||
     (ipVersion(hostname) !== 0 && isPrivateNetworkAddress(hostname)) ||
     // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-    /^rakazo-bot-[a-zA-Z0-9_.-]+$/.test(hostname)
+    /^lares-bot-[a-zA-Z0-9_.-]+$/.test(hostname)
   );
 }

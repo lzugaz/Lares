@@ -31,7 +31,7 @@ describe("mobile thread subscription", () => {
       spaceId: "space-1",
       name: "Caller",
       color: "",
-      avatarSet: "rakazo",
+      avatarSet: "lares",
       incomingCall: {
         callId: "call-1",
         reason: "Review",

@@ -3,7 +3,7 @@
 -- `computerLeaseTopic` in packages/db/src/runs/lease-signals.ts.
 CREATE OR REPLACE FUNCTION signal_lease_topic(topic text) RETURNS void
 LANGUAGE sql AS $signal$
-  SELECT pg_notify('rakazo_events', json_build_object('topic', topic, 'payload', '')::text);
+  SELECT pg_notify('lares_events', json_build_object('topic', topic, 'payload', '')::text);
 $signal$;
 
 -- A running attempt stops when its run is cancelled, recovered by another attempt, or its

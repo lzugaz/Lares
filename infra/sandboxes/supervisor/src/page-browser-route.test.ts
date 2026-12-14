@@ -21,7 +21,7 @@ beforeEach(() => {
   mock.stdin.length = 0;
   mock.inspect.mockResolvedValue({
     Config: {
-      Labels: { "rakazo.managed": "true", "rakazo.botId": "home", "rakazo.spaceId": "space" },
+      Labels: { "lares.managed": "true", "lares.botId": "home", "lares.spaceId": "space" },
     },
   });
   mock.exec.mockImplementation(async (options: { Cmd: string[] }) => ({
@@ -531,7 +531,7 @@ describe("screen setup reuse", () => {
   beforeEach(() => {
     mock.inspect.mockResolvedValue({
       Config: {
-        Labels: { "rakazo.managed": "true", "rakazo.botId": "home", "rakazo.spaceId": "space" },
+        Labels: { "lares.managed": "true", "lares.botId": "home", "lares.spaceId": "space" },
       },
       State: { StartedAt: bootedAt },
     });

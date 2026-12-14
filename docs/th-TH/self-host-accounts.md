@@ -241,9 +241,9 @@ passkey เปิดเมื่อ `WEB_ORIGIN` เป็นโดเมน HTT
 แอป native ใช้ passkey ของโดเมนได้เฉพาะเมื่อโดเมนรับรองแอปนั้น และแอปถูก build สำหรับโดเมนนั้น associated domain ของแอป iOS มาจาก `EXPO_PUBLIC_API_URL` ตอน build build ของเดสก์ท็อป macOS ใช้ค่าจาก `LARES_PASSKEY_RP_ID` (ไม่มีค่าเริ่มต้น): ตั้งเป็นโดเมนเดียวกันสำหรับ `pnpm build` และ `apps/desktop/scripts/passkey-entitlements.ts` แล้ว package ด้วย electron-builder โดยตั้ง `-c.mac.entitlements` เป็นผลลัพธ์ของสคริปต์นั้น และ `-c.mac.provisioningProfile` เป็น profile สำหรับ App ID ของคุณที่มี capability Associated Domains แบบเดียวกับ release workflow ถ้าขาดอย่างใดอย่างหนึ่ง macOS จะไม่สนการผูกโดเมนและแอปจะซ่อน passkey เมื่อ CDN ของ Apple เข้าถึงเซิร์ฟเวอร์ไม่ได้ (เครือข่ายส่วนตัวหรือ VPN อย่าง Tailscale) ให้ตั้ง `LARES_PASSKEY_DEVELOPER_MODE=1` สำหรับ build ใดก็ได้ด้วย แอปที่ลงนามแบบ development จะดึงไฟล์ association เอง เมื่อเปิด associated-domains developer mode แล้ว (Settings > Developer บน iOS หรือ `sudo swcutil developer-mode -e true` บน macOS ซึ่งแอปต้องอยู่ใน `/Applications` ด้วย) ถ้าจะให้ build ใช้ passkey ของเซิร์ฟเวอร์นี้ ให้ตั้ง:
 
 ```bash
-# iOS and the macOS desktop app (dev.rakazo.desktop): <Apple Team ID>.<bundle id>, comma-separated.
+# iOS and the macOS desktop app (dev.lares.desktop): <Apple Team ID>.<bundle id>, comma-separated.
 # Served as /.well-known/apple-app-site-association.
-PASSKEY_APPLE_APP_IDS=ABCDE12345.com.lares.app,ABCDE12345.dev.rakazo.desktop
+PASSKEY_APPLE_APP_IDS=ABCDE12345.com.lares.app,ABCDE12345.dev.lares.desktop
 # Android: SHA-256 fingerprints of the app signing certificates, comma-separated.
 # Served as /.well-known/assetlinks.json and accepted as passkey origins.
 PASSKEY_ANDROID_CERT_SHA256=AA:BB:...:FF

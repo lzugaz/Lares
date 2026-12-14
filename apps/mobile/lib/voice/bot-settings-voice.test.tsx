@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
   autoSpeak: false,
   dailyCheckIns: undefined as boolean | undefined,
   fleetManagement: false,
-  avatarSet: undefined as "organic" | "rakazo" | undefined,
+  avatarSet: undefined as "organic" | "lares" | undefined,
   focus: undefined as string | undefined,
   os: "ios",
   work: [] as unknown[],

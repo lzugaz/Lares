@@ -66,7 +66,7 @@ function fixture() {
         throw Object.assign(new Error("daemon unavailable"), { statusCode: 500 });
       return {
         Config: {
-          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
+          Labels: { "lares.managed": "true", "lares.botId": "bot", "lares.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: computer.running, StartedAt: computer.startedAt },

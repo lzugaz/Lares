@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { withoutLegacyNames } from "./compose-legacy.test-support.js";
 
 interface ComposeService {
   command?: unknown;
@@ -14,7 +13,7 @@ interface ComposeService {
 const repoRoot = path.resolve(import.meta.dirname, "../../..");
 
 function loadCompose(rel: string) {
-  return parse(withoutLegacyNames(readFileSync(path.resolve(repoRoot, rel), "utf8")), {
+  return parse(readFileSync(path.resolve(repoRoot, rel), "utf8"), {
     merge: true,
   }) as {
     services: Record<string, ComposeService>;
@@ -54,16 +53,16 @@ describe("source-checkout compose postgres hardening", () => {
     expect(postgres?.environment?.POSTGRES_PASSWORD).toBe(
       "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}",
     );
-    expect(postgres?.environment?.POSTGRES_USER).toBe("${POSTGRES_USER:-rakazo}");
-    expect(postgres?.environment?.POSTGRES_DB).toBe("${POSTGRES_DB:-rakazo}");
+    expect(postgres?.environment?.POSTGRES_USER).toBe("${POSTGRES_USER:-lares}");
+    expect(postgres?.environment?.POSTGRES_DB).toBe("${POSTGRES_DB:-lares}");
     for (const name of ["api", "worker"] as const) {
       expect(compose.services[name]?.environment?.DATABASE_URL).toBe(
-        "postgres://rakazo_app:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-rakazo}",
+        "postgres://lares_app:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-lares}",
       );
     }
     // Only the migrate container gets the owner login; the API starts once it has finished.
     expect(compose.services.migrate?.environment?.DATABASE_MIGRATION_URL).toBe(
-      "postgres://${POSTGRES_USER:-rakazo}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-rakazo}",
+      "postgres://${POSTGRES_USER:-lares}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-lares}",
     );
     expect(compose.services.migrate?.command).toEqual(["pnpm", "db:deploy"]);
     for (const name of ["api", "worker"] as const)

@@ -65,14 +65,14 @@ import { nativePhoneAccessMatches, resolveNativePhoneAccessEnv } from "./phone-a
 const ACTIVE_PHASES = new Set<DesktopLocalStackPhase>(["starting", "waiting-healthy", "ready"]);
 export const NATIVE_PORTS_FILE = ".native-ports";
 /** The database VM, network, volume (former project name kept for stored data); computers are `lares-<uuid>`. */
-export const DATABASE_CONTAINER = "rakazo-postgres";
+export const DATABASE_CONTAINER = "lares-postgres";
 /** The image and digest Compose runs, so both stacks run the same database. */
 export const POSTGRES_IMAGE =
   "postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5";
 const POSTGRES_PLATFORM = "linux/arm64";
 /** The owner and database. Fixed, so the owner can never be the runtime login whatever the `.env` names. */
-const NATIVE_OWNER = "rakazo";
-const NATIVE_DATABASE = "rakazo";
+const NATIVE_OWNER = "lares";
+const NATIVE_DATABASE = "lares";
 /** Written once a Docker move has copied everything, so a cut-short move reruns. */
 const DOCKER_IMPORTED = ".docker-imported";
 const COMPUTER_IMAGE = "ghcr.io/lzugaz/lares/computer";
@@ -446,7 +446,7 @@ export class NativeStackController extends StackLifecycle {
       }
     }
 
-    const databaseUrl = at("rakazo_app", appPassword);
+    const databaseUrl = at("lares_app", appPassword);
     const migrated = await this.deps.run(
       this.deps.nodeBinary,
       [path.join(server.dir, server.manifest.entrypoints.migrate)],

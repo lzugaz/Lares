@@ -132,7 +132,7 @@ describe("graphical computer spec", () => {
 
   it("creates a VNC desktop, not an alpine sleep fallback", () => {
     const options = containerCreateOptions({
-      name: "rakazo-bot-abc",
+      name: "lares-bot-abc",
       image: COMPUTER_IMAGE,
       botId: "abc",
       spaceId: "ws",
@@ -182,7 +182,7 @@ describe("graphical computer spec", () => {
       homePath: "/var/lares/homes/bot_isolation",
       networkMode,
     });
-    expect(networkMode).toMatch(/^rakazo-computer-bot_isolation-[0-9a-f]{32}$/);
+    expect(networkMode).toMatch(/^lares-computer-bot_isolation-[0-9a-f]{32}$/);
     expect(options.HostConfig.NetworkMode).toBe(networkMode);
     expect(options.HostConfig.PortBindings["6080/tcp"]).toEqual([
       { HostIp: "127.0.0.1", HostPort: "0" },
@@ -218,7 +218,7 @@ describe("graphical computer spec", () => {
 
   it("sets DNS servers on computers only when configured", () => {
     const base = {
-      name: "rakazo-bot-x",
+      name: "lares-bot-x",
       image: "img",
       botId: "x",
       spaceId: "s",
@@ -263,7 +263,7 @@ describe("graphical computer spec", () => {
 
   it("hands computers the browser PAC URL only when configured", () => {
     const base = {
-      name: "rakazo-bot-x",
+      name: "lares-bot-x",
       image: "img",
       botId: "x",
       spaceId: "s",
@@ -286,7 +286,7 @@ describe("graphical computer spec", () => {
 
   it("gives computers host GPUs only when configured", () => {
     const base = {
-      name: "rakazo-bot-x",
+      name: "lares-bot-x",
       image: "img",
       botId: "x",
       spaceId: "s",
@@ -359,7 +359,7 @@ describe("graphical computer spec", () => {
 
   it("adds host mounts beside either kind of home", () => {
     const base = {
-      name: "rakazo-bot-x",
+      name: "lares-bot-x",
       image: "img",
       botId: "x",
       spaceId: "s",
@@ -407,7 +407,7 @@ describe("graphical computer spec", () => {
     // Labels as the computer was created with `created` mounts.
     const labels = (created: typeof desired) =>
       containerCreateOptions({
-        name: "rakazo-bot-x",
+        name: "lares-bot-x",
         image: "img",
         botId: "x",
         spaceId: "s",
@@ -500,7 +500,7 @@ describe("graphical computer spec", () => {
   it("derives deterministic host bridge names within the 15-byte interface limit", () => {
     for (const botId of ["bot", "a/b", "bot with spaces", "x".repeat(80)]) {
       const name = computerBridgeNameFor(botId);
-      expect(name).toMatch(/^rakazo-c[0-9a-f]{7}$/);
+      expect(name).toMatch(/^lares-c[0-9a-f]{7}$/);
       expect(Buffer.byteLength(name)).toBeLessThanOrEqual(15);
       expect(computerBridgeNameFor(botId)).toBe(name);
     }
@@ -514,7 +514,7 @@ describe("graphical computer spec", () => {
       Driver: "bridge",
       CheckDuplicate: true,
       EnableIPv6: true,
-      Labels: { "rakazo.computerOwner": "owner", "rakazo.botId": "bot_1" },
+      Labels: { "lares.computerOwner": "owner", "lares.botId": "bot_1" },
     });
     expect(open).not.toHaveProperty("Options");
 
@@ -524,7 +524,7 @@ describe("graphical computer spec", () => {
     });
     expect(computerNetworkCreateOptions("bot_1", "owner")).toEqual(open);
     // The bridge name differs from the network name so `docker network` output
-    // still shows the readable rakazo-computer-* name while iptables matches the interface.
+    // still shows the readable lares-computer-* name while iptables matches the interface.
     expect(restricted.Options?.["com.docker.network.bridge.name"]).not.toBe(restricted.Name);
   });
 
@@ -564,7 +564,7 @@ describe("graphical computer spec", () => {
       "could not find an available, non-overlapping IPv6 address pool among the defaults to assign to the network",
       // IPv6 off in the kernel (drivers/bridge/setup_ipv6_linux.go), wrapped by
       // the daemon ("failed to create network ...").
-      "Error response from daemon: failed to create network rakazo-computer-bot_1: Cannot read IPv6 setup for bridge br-x: open /proc/sys/net/ipv6/conf/br-x/disable_ipv6: no such file or directory",
+      "Error response from daemon: failed to create network lares-computer-bot_1: Cannot read IPv6 setup for bridge br-x: open /proc/sys/net/ipv6/conf/br-x/disable_ipv6: no such file or directory",
       "Unable to enable IPv6 addresses on bridge: ...",
       // ip6tables disabled in the daemon config (setup_ip_tables_linux.go at v26.1.4).
       "Cannot program chains, EnableIP6Tables is disabled",
@@ -590,7 +590,7 @@ describe("graphical computer spec", () => {
   it("lists prior network name variants for cleanup", () => {
     const names = computerNetworkNamesForCleanup("bot_1");
     expect(names[0]).toBe(computerNetworkNameFor("bot_1"));
-    expect(names).toContain("rakazo-computer-bot_1");
+    expect(names).toContain("lares-computer-bot_1");
     expect(names.some((name) => /-[0-9a-f]{8}$/.test(name))).toBe(true);
     expect(names.some((name) => /-[0-9a-f]{32}$/.test(name))).toBe(true);
   });
@@ -636,7 +636,7 @@ describe("graphical computer spec", () => {
     expect(isRegistryQualifiedImage("localhost/lares/computer:local")).toBe(true);
     expect(isRegistryQualifiedImage("docker.io/lares/computer:edge")).toBe(true);
     expect(isRegistryQualifiedImage("Registry/lares/computer:edge")).toBe(true);
-    expect(isRegistryQualifiedImage("rakazO/computer:edge")).toBe(true);
+    expect(isRegistryQualifiedImage("larEs/computer:edge")).toBe(true);
     expect(isRegistryQualifiedImage("lares/computer:local")).toBe(false);
     expect(isRegistryQualifiedImage("lares/computer@sha256:0123")).toBe(false);
     expect(isRegistryQualifiedImage("computer:local")).toBe(false);
@@ -2175,7 +2175,7 @@ describe("graphical computer spec", () => {
   );
 
   it("keeps container names stable so a bot can resume", () => {
-    expect(containerNameFor("bot_1")).toBe("rakazo-bot-bot_1");
+    expect(containerNameFor("bot_1")).toBe("lares-bot-bot_1");
     expect(containerNameFor("bot_1")).toBe(containerNameFor("bot_1"));
   });
 
@@ -2234,8 +2234,8 @@ describe("graphical computer spec", () => {
     expect(
       resolveScreenPublishTarget({
         screenNetwork: "isolated",
-        networkMode: "rakazo-computer-bot-1",
-        networks: { "rakazo-computer-bot-1": { IPAddress: "172.20.0.4" } },
+        networkMode: "lares-computer-bot-1",
+        networks: { "lares-computer-bot-1": { IPAddress: "172.20.0.4" } },
         hostPort: "49152",
         containerPort: "6080",
       }),
@@ -2244,7 +2244,7 @@ describe("graphical computer spec", () => {
 
   it("does not publish computer control port 7070 on the host", () => {
     const options = containerCreateOptions({
-      name: "rakazo-bot-ctrl",
+      name: "lares-bot-ctrl",
       image: COMPUTER_IMAGE,
       botId: "ctrl",
       spaceId: "ws",
@@ -2257,7 +2257,7 @@ describe("graphical computer spec", () => {
 
   it("publishes the control port to loopback only when explicitly opted in", () => {
     const options = containerCreateOptions({
-      name: "rakazo-bot-ctrl",
+      name: "lares-bot-ctrl",
       image: COMPUTER_IMAGE,
       botId: "ctrl",
       spaceId: "ws",
@@ -2564,7 +2564,7 @@ describe("computer resource limits", () => {
   });
 
   const createInput = {
-    name: "rakazo-bot-x",
+    name: "lares-bot-x",
     image: "lares/computer:local",
     botId: "bot-x",
     spaceId: "ws",

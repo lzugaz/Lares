@@ -70,15 +70,6 @@ export function maySendDesktopStackToken(serverUrl: string): boolean {
   }
 }
 
-/**
- * Lares is local-first and never opens the hosted Lares service. A setup saved by an earlier
- * build for that service is refused like any unusable one, so setup runs instead.
- */
-function isHostedLares(hostname: string): boolean {
-  // compat-shim(after v0.23.0): the hosted upstream service an earlier build could have saved.
-  return hostname === "rakazo.com" || hostname.endsWith(".rakazo.com");
-}
-
 /** Validates an untrusted value (saved file or IPC payload) into a usable setup. */
 export function parseSetupInput(value: unknown): DesktopSetup | null {
   if (typeof value !== "object" || value === null) return null;
@@ -88,7 +79,7 @@ export function parseSetupInput(value: unknown): DesktopSetup | null {
   if (typeof serverUrl !== "string") return null;
 
   const normalized = normalizeServerUrl(serverUrl);
-  if (normalized === null || isHostedLares(new URL(normalized).hostname)) return null;
+  if (normalized === null) return null;
   if (mode === "new" && !isLoopbackHost(new URL(normalized).hostname)) return null;
   if (headers === undefined) return { mode, serverUrl: normalized };
   const parsed = parseServerHeaders(headers);
@@ -230,7 +221,7 @@ export function sessionPartitionForServerUrl(targetUrl: string): string | null {
     const url = new URL(targetUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     const digest = createHash("sha256").update(url.origin).digest("hex").slice(0, 24);
-    return `persist:rakazo-${digest}`;
+    return `persist:lares-${digest}`;
   } catch {
     return null;
   }

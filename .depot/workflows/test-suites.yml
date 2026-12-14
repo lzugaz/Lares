@@ -62,12 +62,12 @@ jobs:
           turbo: build
       - run: pnpm db:generate
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       # The size budgets read the bundles this step just built, in a fraction of a second.
       - run: pnpm build && node scripts/checks/bundle-size.mjs
         if: env.WEB == 'true'
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
           BETTER_AUTH_SECRET: ci-build-auth-secret-at-least-32-characters
           ENCRYPTION_KEY: ci-build-encryption-key-at-least-32-characters
           electron_config_cache: ${{ runner.temp }}/electron-cache
@@ -117,7 +117,7 @@ jobs:
         run: pnpm lint
       - run: pnpm db:generate
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       - name: Typecheck
         if: steps.areas.outputs.all_packages != 'false'
         run: pnpm check
@@ -200,7 +200,7 @@ jobs:
       - run: pnpm db:generate
         if: steps.unit.outputs.run == 'true'
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       - name: Unit tests
         if: steps.unit.outputs.run == 'true' && steps.areas.outputs.all_packages != 'false'
         env:
@@ -261,7 +261,7 @@ jobs:
       - run: pnpm db:generate
         if: steps.unit.outputs.run == 'true'
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       - name: Install age for the encrypted backup round trip
         if: steps.unit.outputs.run == 'true'
         run: |

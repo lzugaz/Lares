@@ -47,7 +47,7 @@ container logs, default no-new-privileges, and the kernel NAT path instead of Do
    `POSTGRES_PASSWORD`, `POSTGRES_APP_PASSWORD`, `BETTER_AUTH_SECRET`, `ENCRYPTION_KEY`,
    `SCREEN_PROXY_SECRET`, `OPENROUTER_API_KEY`, the API key for your selected sandbox provider,
    `LARES_HOST`, and the three public origins. Set `LARES_DEPLOY_DIR` when the checkout is not at
-   the supported Linux default, `/srv/rakazo`. Use URL-safe random values for database credentials.
+   the supported Linux default, `/srv/lares`. Use URL-safe random values for database credentials.
    If you enable the `updater` profile, also set a dedicated `LARES_UPDATER_TOKEN` (at least 32
    characters) that differs from `BETTER_AUTH_SECRET`, `SANDBOX_SUPERVISOR_TOKEN`, and
    `SCREEN_PROXY_SECRET`.
@@ -68,9 +68,9 @@ SANDBOX_PROVIDER=e2b
 AGENT_RUNTIME=pi
 WAKEUP_DRIVER=graphile
 DATA_DIR=/data
-# Absolute path of this checkout as the Docker daemon sees it. /srv/rakazo is the Linux default;
+# Absolute path of this checkout as the Docker daemon sees it. /srv/lares is the Linux default;
 # set this explicitly for every other layout. See "The deploy directory must be one path" in Upgrading.
-LARES_DEPLOY_DIR=/srv/rakazo
+LARES_DEPLOY_DIR=/srv/lares
 LARES_IMAGE_TAG=local
 # Optional: required only with `--profile updater`.
 # LARES_UPDATER_TOKEN=replace-with-32-plus-character-updater-token
@@ -180,7 +180,7 @@ finds the lock held exits non-zero. A deploy refuses to start with less than
 `LARES_DEPLOY_MIN_FREE_GB` (default `5`) free, and after a healthy rollout it keeps the current and
 previous app images (the previous ones tagged `lares-rollback`), removes untagged images, and
 trims the build cache that fallback builds leave to `LARES_DEPLOY_BUILD_CACHE_GB` (8 GB by default).
-For a checkout outside `/srv/rakazo`, put `LARES_DEPLOY_DIR=/absolute/path` (and any of these
+For a checkout outside `/srv/lares`, put `LARES_DEPLOY_DIR=/absolute/path` (and any of these
 settings) in a root-owned `/etc/lares/deploy.env` readable by the deploy user. The launcher runs
 `infra/compose/deploy-main.sh` from `origin/main`, so deploy changes apply on the next deploy; only
 a change to the launcher itself needs

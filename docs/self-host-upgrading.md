@@ -55,12 +55,12 @@ desktop app, `install-images.sh`, the updater sidecar and `infra/compose/deploy-
 when it is missing.
 Elsewhere, add it yourself (`openssl rand -hex 16`) before you pull, or Compose stops at config
 validation with `Set POSTGRES_APP_PASSWORD in .env`. On first start, the API creates the
-`rakazo_app` login, and the API and worker then connect as it. Nothing else changes, and the
+`lares_app` login, and the API and worker then connect as it. Nothing else changes, and the
 upgrade does not rewrite any data.
 
 If a feature misbehaves under row-level security, run `ALTER ROLE <login> BYPASSRLS;` on the login
-in `DATABASE_URL` (`rakazo_app` in Compose) as a superuser (the Compose owner is one), then
-restart the API and worker. Role attributes are not inherited, so granting it to `rakazo_app` does
+in `DATABASE_URL` (`lares_app` in Compose) as a superuser (the Compose owner is one), then
+restart the API and worker. Role attributes are not inherited, so granting it to `lares_app` does
 nothing for a separate login. The app then runs as before, with a startup warning, and later
 migrations leave that login alone. Undo it with
 `NOBYPASSRLS` and another restart, then search the API and worker logs for
@@ -82,7 +82,7 @@ Take a backup and run the drill on it first ([encrypted backups](./self-host-bac
 Then update the checkout and run the upgrade as root:
 
 ```bash
-cd /srv/rakazo
+cd /srv/lares
 git pull --ff-only
 sudo infra/compose/upgrade-postgres.sh
 ```
@@ -96,7 +96,7 @@ now name a Postgres 18 image).
 
 The script stops the stack, copies every role (with its password) and database from Postgres 16
 with `pg_dumpall`, and compares roles, memberships, ownership, grants, row-level security
-policies, sequences and the row count of every table. It also checks that `rakazo_app` signs in
+policies, sequences and the row count of every table. It also checks that `lares_app` signs in
 with `POSTGRES_APP_PASSWORD` and does not bypass row-level security. Only then does it switch
 Postgres 18 over and restart the services that were running. The site is down for the whole copy,
 which takes about as long as dumping and restoring the database: a few minutes for a small one.
@@ -267,7 +267,7 @@ For a published-image installation on Linux, add these settings to the host's `.
 
 ```dotenv
 COMPOSE_PROFILES=updater
-LARES_DEPLOY_DIR=/srv/rakazo
+LARES_DEPLOY_DIR=/srv/lares
 LARES_AUTO_UPDATE_INTERVAL_HOURS=6
 ```
 
@@ -403,7 +403,7 @@ manually before scheduling can proceed. Cloud CI deployment triggers remain unch
 
 `LARES_DEPLOY_DIR` is bind-mounted into the updater at the same path it is read from
 (`${LARES_DEPLOY_DIR}:${LARES_DEPLOY_DIR}`), and that is load-bearing rather than tidy. Production
-Compose defaults both sides to `/srv/rakazo`; set the variable for any other layout. When the
+Compose defaults both sides to `/srv/lares`; set the variable for any other layout. When the
 updater runs `docker compose -p <project> --file $LARES_DEPLOY_DIR/infra/compose/docker-compose.prod.yml up -d`,
 the Compose CLI _inside_ the container expands this file's relative bind mounts — `../../.env`,
 `./Caddyfile.prod` — against that path and hands the results to the daemon. The daemon has to be
@@ -411,7 +411,7 @@ able to resolve the same strings, or it silently creates empty directories where
 Caddyfile should be. Compose makes the effective `-p` value available for interpolation but does
 not automatically put it in a container's environment, so the production file explicitly assigns
 `COMPOSE_PROJECT_NAME` to the updater. A standalone sidecar can instead set
-`LARES_COMPOSE_PROJECT_NAME`; the final fallback is `rakazo-prod`. Without that propagation, a
+`LARES_COMPOSE_PROJECT_NAME`; the final fallback is `lares-prod`. Without that propagation, a
 stack started with `-p something-else` would be left alone while a second project with a new empty
 Postgres volume came up beside it.
 
@@ -419,7 +419,7 @@ The value therefore has to be the path **the daemon** sees, which is not always 
 sees:
 
 - **Linux.** The daemon shares the host filesystem, so the checkout path is the answer:
-  `/srv/rakazo` is the default and supported production layout. Set `LARES_DEPLOY_DIR` explicitly
+  `/srv/lares` is the default and supported production layout. Set `LARES_DEPLOY_DIR` explicitly
   when the checkout is elsewhere.
 - **Docker Desktop (Windows/macOS).** The daemon runs in a VM that mounts your drive somewhere else.
   On Windows, `C:` appears at `/run/desktop/mnt/host/c`, so a checkout at `C:\Users\you\lares` is

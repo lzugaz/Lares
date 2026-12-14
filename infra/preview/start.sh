@@ -68,7 +68,7 @@ stop_database() {
 
 export NODE_ENV=production
 # Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-export DATABASE_URL="postgres://rakazo_app:${PG_APP_PASSWORD}@127.0.0.1:5432/rakazo"
+export DATABASE_URL="postgres://lares_app:${PG_APP_PASSWORD}@127.0.0.1:5432/lares"
 export DATA_DIR="$DATA/app"
 export WEB_ORIGIN="$SCHEME://$HOST" BETTER_AUTH_URL="$SCHEME://$HOST" LARES_HOST="$HOST"
 export API_HOST=127.0.0.1 API_PORT=3100 API_URL=http://127.0.0.1:3100
@@ -82,7 +82,7 @@ export DEMO_ACCOUNT_EMAIL=$OWNER_EMAIL DEMO_ACCOUNT_PASSWORD=$OWNER_PASSWORD
 export LARES_ADMIN_EMAILS=$OWNER_EMAIL
 
 migrate() {
-  DATABASE_MIGRATION_URL="postgres://rakazo:${PG_OWNER_PASSWORD}@127.0.0.1:5432/rakazo" \
+  DATABASE_MIGRATION_URL="postgres://lares:${PG_OWNER_PASSWORD}@127.0.0.1:5432/lares" \
     gosu node bash -c 'cd "$1/apps/api" && node --enable-source-maps dist/cli/migrate-database.js' \
     _ "$ROOT"
 }

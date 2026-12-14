@@ -237,9 +237,9 @@ docker compose --env-file .env -f docker-compose.images.yml exec api \
 原生应用只有在域名为它背书且应用为该域名构建时，才能使用该域名的通行密钥。iOS 应用的关联域名来自构建时的 `EXPO_PUBLIC_API_URL`。macOS 桌面构建来自 `LARES_PASSKEY_RP_ID`（无默认值）：`pnpm build` 和 `apps/desktop/scripts/passkey-entitlements.ts` 都要设置为同一域名，然后用该脚本输出作为 electron-builder 的 `-c.mac.entitlements`，并用带 Associated Domains 能力的 App ID profile 作为 `-c.mac.provisioningProfile`，与发布流程相同。缺少任一项，macOS 都会忽略关联，应用会隐藏通行密钥。当 Apple CDN 无法访问服务器（私网或 Tailscale 等 VPN）时，任一构建还要设置 `LARES_PASSKEY_DEVELOPER_MODE=1`：开发签名应用会自行获取关联文件，前提是开启关联域名开发者模式（iOS 在 Settings > Developer，macOS 运行 `sudo swcutil developer-mode -e true`，且应用必须位于 `/Applications`）。要让构建使用这个服务器的通行密钥，请设置：
 
 ```bash
-# iOS 和 macOS 桌面应用（dev.rakazo.desktop）：<Apple Team ID>.<bundle id>，逗号分隔。
+# iOS 和 macOS 桌面应用（dev.lares.desktop）：<Apple Team ID>.<bundle id>，逗号分隔。
 # 通过 /.well-known/apple-app-site-association 提供。
-PASSKEY_APPLE_APP_IDS=ABCDE12345.com.lares.app,ABCDE12345.dev.rakazo.desktop
+PASSKEY_APPLE_APP_IDS=ABCDE12345.com.lares.app,ABCDE12345.dev.lares.desktop
 # Android：应用签名证书的 SHA-256 指纹，逗号分隔。
 # 通过 /.well-known/assetlinks.json 提供，并作为通行密钥 origin 接受。
 PASSKEY_ANDROID_CERT_SHA256=AA:BB:...:FF

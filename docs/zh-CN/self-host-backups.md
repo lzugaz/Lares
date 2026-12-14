@@ -52,10 +52,10 @@ SQL 提交后的文件替换失败不能自动回滚数据库。应保持应用�
 脚本先清理遗留的未完成快照和超额历史，再检查容量；空间不足时保留最新的已验证快照，失败时清理该次未完成输出。
 仅有本地快照无法应对整台服务器丢失。
 
-默认部署目录是 `/srv/rakazo`。其他目录可在 root 所有、权限为 `0600` 的 `/etc/lares/backup.env` 中设置：
+默认部署目录是 `/srv/lares`。其他目录可在 root 所有、权限为 `0600` 的 `/etc/lares/backup.env` 中设置：
 
 ```env
-LARES_DEPLOY_DIR=/srv/rakazo
+LARES_DEPLOY_DIR=/srv/lares
 LARES_BACKUP_KEEP=3
 LARES_BACKUP_MAX_GB=50
 LARES_BACKUP_MIN_FREE_GB=5
@@ -175,20 +175,20 @@ bash infra/compose/backup-drill.sh ./<stamp> lares-backup.key
 以下命令应在存放身份文件的机器上、同一个 Bash 会话中执行。先替换快照目录和卷名。
 `VOLUME` 必须是 API 当前挂载到 `/data` 的数据卷；使用自定义 Compose 项目名时，卷名通常也会不同。
 
-对于[已发布镜像安装](#已发布镜像安装)，在其部署目录中执行相同步骤（代替 `/srv/rakazo`），并使用
-`COMPOSE="sudo docker compose --env-file .env -f docker-compose.images.yml"`（每叠加一个 overlay 就再加一个 `-f`）和 `VOLUME=rakazo_appdata`。
+对于[已发布镜像安装](#已发布镜像安装)，在其部署目录中执行相同步骤（代替 `/srv/lares`），并使用
+`COMPOSE="sudo docker compose --env-file .env -f docker-compose.images.yml"`（每叠加一个 overlay 就再加一个 `-f`）和 `VOLUME=lares_appdata`。
 该栈的 `supervisor` 也会写入数据卷，因此凡是步骤中写 `api worker web` 的地方，都改为停止和启动 `api worker web supervisor`。
 
 ```bash
 set -euo pipefail
 umask 077
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-VOLUME=rakazo-prod_appdata
+VOLUME=lares-prod_appdata
 
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web"
 ROLLBACK_DUMP="$(mktemp "$PWD/before-restore.dump.XXXXXX")"
 if ! ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
   > "$ROLLBACK_DUMP"; then
   printf '恢复前数据库导出失败。不要使用 %s 这个不完整文件，并保持应用停止。\n' "$ROLLBACK_DUMP" >&2
   exit 1
@@ -203,12 +203,12 @@ age -d -i lares-backup.key <stamp>/appdata.tgz.age | ssh deploy@app.example.com 
   "sudo tar -xzf - --numeric-owner -C '$RESTORE/staged'"
 
 age -d -i lares-backup.key <stamp>/lares.dump.age | ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
 
 ssh deploy@app.example.com \
   "sudo mv -- '$APPDATA' '$RESTORE/previous' && sudo mv -- '$RESTORE/staged' '$APPDATA'"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
+  "cd /srv/lares && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
 ```
 
 归档必须先成功解包，然后才能开始导入 SQL。干净的临时目录和回滚目录都位于数据卷活动目录的同级，
@@ -231,13 +231,13 @@ ssh deploy@app.example.com \
 明文快照没有 `.age` 后缀，应分别用 `cat` 代替 `age -d`，文件名是 `lares.dump` 和 `appdata.tgz`；
 干净目录与回滚步骤不变。
 
-恢复到新部署时，必须先创建 `rakazo_app` 角色，再执行上述流程。备份会把权限授予该角色，
+恢复到新部署时，必须先创建 `lares_app` 角色，再执行上述流程。备份会把权限授予该角色，
 而新部署只有迁移会创建它，因此缺少角色时 `pg_restore` 会停止。
 不要先运行迁移：比快照更新的表会阻止恢复；流程最后启动应用时才会应用迁移。
 
 ```bash
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait postgres"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
 ```
 
 ## 时间点恢复
@@ -281,7 +281,7 @@ PITR_AGE_RECIPIENTS=age1pq1exampleprimaryrecipient age1pq1examplerecoveryrecipie
 sudo infra/compose/pitr.sh enable
 ```
 
-该命令会创建 `rakazo_pitr` 复制登录、在 `pg_hba.conf` 中允许它，设置 `archive_timeout` 和
+该命令会创建 `lares_pitr` 复制登录、在 `pg_hba.conf` 中允许它，设置 `archive_timeout` 和
 `max_slot_wal_keep_size`，并重新加载 Postgres，不会重启它。随后 sidecar 会创建第一份基础备份。
 修改 `PITR_DATABASE_PASSWORD` 或 `PITR_MAX_WAL_GB` 后，以及把 Postgres 移到新集群后，都要再次运行 `enable`。
 上传内容按集群的系统标识分组，因此新集群不会覆盖旧集群的 WAL。
@@ -306,11 +306,11 @@ sudo infra/compose/pitr.sh drill < lares-backup.key
 
 ```bash
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web pitr postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web pitr postgres"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' rakazo-prod_postgres" \
+  "cd /srv/lares && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' lares-prod_postgres" \
   < lares-backup.key
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait"
 ```
 
 恢复会选择目标时间之前最近完成的完整基础备份，重放 WAL 到目标时间并提升数据库，从而开启新的时间线；
@@ -318,7 +318,7 @@ sidecar 会为它创建新的基础备份。恢复期间应暂停 CI 部署。�
 
 ```bash
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
+  "cd /srv/lares && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
 ```
 
 关闭 PITR 时，先从 `COMPOSE_PROFILES` 中移除 `pitr`，再运行 `sudo infra/compose/pitr.sh disable`。

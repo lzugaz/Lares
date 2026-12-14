@@ -6,7 +6,6 @@ import path from "node:path";
 import type { HostScreen } from "@lares/adapters/host-screen";
 import { startUserDeviceClient } from "@lares/adapters/user-device-client";
 import type { DesktopLocalStackState, DesktopReachability, DesktopSetup } from "@lares/contracts";
-import "@lares/core/node/adopt-legacy-env";
 import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
 import {

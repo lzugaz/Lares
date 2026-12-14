@@ -162,10 +162,10 @@ export async function reclaimIdleComputerNetworks() {
   const owner = computerNetworkOwnerFor(dataDir, runtime);
   const networks = await docker.listNetworks({
     // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-    filters: { label: [`rakazo.computerOwner=${owner}`] },
+    filters: { label: [`lares.computerOwner=${owner}`] },
   });
   for (const { Name, Labels } of networks) {
-    const botId = Labels?.["rakazo.botId"];
+    const botId = Labels?.["lares.botId"];
     if (!botId || Name !== computerNetworkNameFor(botId)) continue;
     await withBotLifecycleLock(botId, () => removeUnusedComputerNetwork(Name)).catch((error) => {
       getLogger().error("computer network reclaim failed", error);
@@ -325,7 +325,7 @@ async function stopBotContainers(containerIds: string[], botId: string) {
       const inspected = await container.inspect().catch(() => undefined);
       // A failed inspect is not proof this endpoint belongs to someone else.
       // Only a successful inspect of a different bot may skip the stop.
-      if (inspected && inspected.Config.Labels?.["rakazo.botId"] !== botId) return;
+      if (inspected && inspected.Config.Labels?.["lares.botId"] !== botId) return;
       if (!inspected) return;
       await stopContainer(container);
       stoppedIds.add(containerId);
@@ -362,7 +362,7 @@ export async function removeBotNetwork(botId: string) {
             .inspect()
             .catch(() => undefined)
         )?.Config.Labels ?? {};
-      const owner = labels["rakazo.botId"];
+      const owner = labels["lares.botId"];
       owners.push(owner);
       if (owner === botId) {
         await network.disconnect({ Container: containerId, Force: true }).catch(() => undefined);

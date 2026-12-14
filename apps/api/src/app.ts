@@ -858,7 +858,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       browserEgressEnabled,
       publishSpaceChange: events.publishSpaceChange,
       pairingSecret: createHmac("sha256", env.encryptionKey)
-        .update("rakazo:user-device-pair:v1")
+        .update("lares:user-device-pair:v1")
         .digest("hex"),
       session: async (request) => {
         const found = await readSession(request);

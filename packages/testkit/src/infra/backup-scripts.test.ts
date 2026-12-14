@@ -623,7 +623,7 @@ describe("development restore failures", () => {
       });
       expect(result.status).toBe(fail ? 3 : 0);
       const psql = f.commands().filter((args) => args.includes("psql"));
-      expect(psql[0]?.at(-1)).toContain("CREATE ROLE rakazo_app NOLOGIN");
+      expect(psql[0]?.at(-1)).toContain("CREATE ROLE lares_app NOLOGIN");
       const command = psql.find((args) => args.includes("--single-transaction"));
       expect(command).toEqual(
         expect.arrayContaining([
@@ -855,7 +855,7 @@ PATH=/usr/bin:/bin exec mv "$@"
 describe("production backup deployment and archive behavior", () => {
   backupIt.each([false, true])("uses the configured deployment directory: %s", (custom) => {
     const f = fixture();
-    const deployment = custom ? f.checkout : "/srv/rakazo";
+    const deployment = custom ? f.checkout : "/srv/lares";
     const result = f.run(
       "infra/compose/backup-prod.sh",
       [],

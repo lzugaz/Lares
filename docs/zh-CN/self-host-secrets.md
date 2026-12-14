@@ -10,15 +10,15 @@
 
 运行 `bash install-images.sh`（且不存在 `.env`）时，脚本会复制 `.env.images.example`，并用 `openssl` 填充空密钥：
 
-| 变量                       | 安装器生成值           | 作用                                                 |
-| -------------------------- | ---------------------- | ---------------------------------------------------- |
-| `POSTGRES_PASSWORD`        | `openssl rand -hex 16` | Compose 内 Postgres 所有者密码（迁移使用）           |
-| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | 应用 `rakazo_app` 登录的密码，行级安全应用在该登录上 |
-| `BETTER_AUTH_SECRET`       | `openssl rand -hex 32` | 登录和会话签名                                       |
-| `ENCRYPTION_KEY`           | `openssl rand -hex 32` | 加密静态存储的凭据                                   |
-| `SCREEN_PROXY_SECRET`      | `openssl rand -hex 32` | 签名短期的 `/novnc/*` 屏幕能力                       |
-| `SANDBOX_SUPERVISOR_TOKEN` | `openssl rand -hex 32` | API 与沙箱监督服务之间的认证                         |
-| `LARES_UPDATER_TOKEN`      | `openssl rand -hex 32` | 专用更新器凭据；启用更新器 profile 前不会使用        |
+| 变量                       | 安装器生成值           | 作用                                                |
+| -------------------------- | ---------------------- | --------------------------------------------------- |
+| `POSTGRES_PASSWORD`        | `openssl rand -hex 16` | Compose 内 Postgres 所有者密码（迁移使用）          |
+| `POSTGRES_APP_PASSWORD`    | `openssl rand -hex 16` | 应用 `lares_app` 登录的密码，行级安全应用在该登录上 |
+| `BETTER_AUTH_SECRET`       | `openssl rand -hex 32` | 登录和会话签名                                      |
+| `ENCRYPTION_KEY`           | `openssl rand -hex 32` | 加密静态存储的凭据                                  |
+| `SCREEN_PROXY_SECRET`      | `openssl rand -hex 32` | 签名短期的 `/novnc/*` 屏幕能力                      |
+| `SANDBOX_SUPERVISOR_TOKEN` | `openssl rand -hex 32` | API 与沙箱监督服务之间的认证                        |
+| `LARES_UPDATER_TOKEN`      | `openssl rand -hex 32` | 专用更新器凭据；启用更新器 profile 前不会使用       |
 
 再次运行会**保留**现有 `.env`（不会轮换密钥）；只在旧 `.env` 缺少 `POSTGRES_APP_PASSWORD` 时追加。空的必需变量仍会在 Compose 校验时立即失败（`${VAR:?Set … in .env}`）。
 

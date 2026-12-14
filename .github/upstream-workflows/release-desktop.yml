@@ -102,7 +102,7 @@ jobs:
       - name: Generate the database client for desktop compilation
         run: pnpm db:generate
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       - name: Build renderer and Electron main process
         run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build
         env:

@@ -1,14 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
-for legacy_name in $(compgen -v RAKAZO_ || true); do
-  current_name="LARES_${legacy_name#RAKAZO_}"
-  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
-done
 umask 077
 
-PROJECT_DIR="${LARES_DEPLOY_DIR:-/srv/rakazo}"
+PROJECT_DIR="${LARES_DEPLOY_DIR:-/srv/lares}"
 [[ "${PROJECT_DIR}" == /* ]] || { echo "LARES_DEPLOY_DIR must be an absolute path" >&2; exit 1; }
 ENV_FILE="${PROJECT_DIR}/.env"
 trim() {

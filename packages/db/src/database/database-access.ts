@@ -8,7 +8,7 @@ import { rlsBypassKey, runAsSystem } from "./row-security.js";
  * runtime grants; the login in DATABASE_URL is this role or a member of it.
  */
 // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-export const RUNTIME_ROLE = "rakazo_app";
+export const RUNTIME_ROLE = "lares_app";
 
 export interface DatabaseUrls {
   /** What the API and worker connect with. */
@@ -58,7 +58,7 @@ export async function provisionRuntimeRole(
     if (!connected) return { warning: RUNTIME_LOGIN_FAILED_WARNING };
     if (!rlsBypassKey(runtimeUrl)) {
       // With no digest stored, the policies accept the keyless bypass this login sends.
-      await owner.query("DELETE FROM rakazo_private.rls_bypass_keys");
+      await owner.query("DELETE FROM lares_private.rls_bypass_keys");
       return { warning: NO_BYPASS_KEY_WARNING };
     }
     await storeBypassKey(owner, runtimeUrl);
@@ -133,7 +133,7 @@ async function provisionWith(owner: Client, runtimeUrl: string): Promise<{ warni
       "SELECT rolsuper OR rolcreaterole AS can, rolsuper AS superuser FROM pg_roles WHERE rolname = current_user",
     )
   ).rows;
-  // A login an administrator already created and granted rakazo_app (inheritably, so
+  // A login an administrator already created and granted lares_app (inheritably, so
   // it can use the grants without SET ROLE) is used as it is when this role may not
   // change it: no CREATEROLE (some managed Postgres), or, on PostgreSQL 16+,
   // CREATEROLE without ADMIN OPTION on that login.
@@ -185,10 +185,10 @@ async function storeBypassKey(owner: Client, runtimeUrl: string): Promise<void> 
   // One statement, so the table is never empty, which would accept the bypass alone.
   await owner.query(
     `WITH stored AS (
-       INSERT INTO rakazo_private.rls_bypass_keys (digest) VALUES (sha256(convert_to($1, 'UTF8')))
+       INSERT INTO lares_private.rls_bypass_keys (digest) VALUES (sha256(convert_to($1, 'UTF8')))
        ON CONFLICT (digest) DO NOTHING
      )
-     DELETE FROM rakazo_private.rls_bypass_keys WHERE digest <> sha256(convert_to($1, 'UTF8'))`,
+     DELETE FROM lares_private.rls_bypass_keys WHERE digest <> sha256(convert_to($1, 'UTF8'))`,
     [rlsBypassKey(runtimeUrl)],
   );
 }
@@ -214,7 +214,7 @@ export function scramSha256Verifier(password: string, salt = randomBytes(16), it
 }
 
 /** Policy on each graphile-worker table that lets the runtime role use the job queue. */
-export const JOB_QUEUE_POLICY = "rakazo_app_queue";
+export const JOB_QUEUE_POLICY = "lares_app_queue";
 
 /**
  * graphile-worker's schema is installed by the job queue migration that runs

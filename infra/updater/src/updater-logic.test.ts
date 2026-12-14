@@ -11,7 +11,7 @@ import {
 } from "./updater-logic.js";
 
 const base = {
-  LARES_DEPLOY_DIR: "/srv/rakazo",
+  LARES_DEPLOY_DIR: "/srv/lares",
   LARES_UPDATER_TOKEN: "fake-review-updater-token-000000000000",
 } as const;
 
@@ -19,10 +19,10 @@ describe("resolveUpdaterConfig", () => {
   it("derives the compose file, env file, and defaults from the deployment directory", () => {
     const config = resolveUpdaterConfig({ ...base });
     expect(config).toMatchObject({
-      deployDir: "/srv/rakazo",
-      composeFiles: [`/srv/rakazo/${DEFAULT_COMPOSE_FILE}`],
+      deployDir: "/srv/lares",
+      composeFiles: [`/srv/lares/${DEFAULT_COMPOSE_FILE}`],
       updateServices: ["api", "worker", "web"],
-      envFile: "/srv/rakazo/.env",
+      envFile: "/srv/lares/.env",
       projectName: DEFAULT_COMPOSE_PROJECT_NAME,
       token: base.LARES_UPDATER_TOKEN,
       port: DEFAULT_UPDATER_PORT,
@@ -113,7 +113,7 @@ describe("resolveUpdaterConfig", () => {
         ...base,
         LARES_COMPOSE_FILE: "infra/compose/docker-compose.prod.yml:ops/overlay.yml",
       }).composeFiles,
-    ).toEqual(["/srv/rakazo/infra/compose/docker-compose.prod.yml", "/srv/rakazo/ops/overlay.yml"]);
+    ).toEqual(["/srv/lares/infra/compose/docker-compose.prod.yml", "/srv/lares/ops/overlay.yml"]);
   });
 
   it("honours COMPOSE_PATH_SEPARATOR the way Compose does", () => {
@@ -123,7 +123,7 @@ describe("resolveUpdaterConfig", () => {
         COMPOSE_PATH_SEPARATOR: ",",
         LARES_COMPOSE_FILE: "a.yml,b.yml",
       }).composeFiles,
-    ).toEqual(["/srv/rakazo/a.yml", "/srv/rakazo/b.yml"]);
+    ).toEqual(["/srv/lares/a.yml", "/srv/lares/b.yml"]);
   });
 
   it("checks every entry in a list, not just the first", () => {

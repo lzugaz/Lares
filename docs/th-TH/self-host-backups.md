@@ -31,7 +31,7 @@
 
 สำหรับ production แบบ VM เดียว ให้ติดตั้ง `infra/compose/backup-prod.sh` เป็น `/usr/local/sbin/lares-backup` และเปิด `lares-backup.timer` ที่ให้มา สคริปต์สร้าง dump ของ Postgres แบบ custom format ที่ตรวจแล้ว พร้อม archive ข้อมูลแอปไว้ใต้ `/var/backups/lares` ด้วยสิทธิ์ `0600` เก็บ snapshot ที่ตรวจแล้วได้สูงสุด `LARES_BACKUP_KEEP` ชุด (ค่าเริ่มต้น `3`) ภายใต้ขีดจำกัด `LARES_BACKUP_MAX_GB` (ค่าเริ่มต้น `50` GiB) และกันพื้นที่ว่างไว้ `LARES_BACKUP_MIN_FREE_GB` (ค่าเริ่มต้น `5` GiB) ก่อนเริ่ม สคริปต์ลบ snapshot ที่ค้างไม่ครบและประวัติที่เกิน แล้วประเมินพื้นที่โดยปรับขนาด archive appdata ครั้งก่อนตามการเติบโตของข้อมูล appdata บวกขนาด dump ฐานข้อมูลครั้งก่อน snapshot ที่ไม่มี metadata ขนาดต้นทางจะใช้ขนาดต้นทางจริงในการประเมินครั้งแรก ถ้าพื้นที่ไม่พอ สคริปต์จะเก็บ snapshot ที่ตรวจแล้วล่าสุดไว้ จำกัดขนาดไฟล์ผลลัพธ์ และลบ snapshot ที่ไม่ครบของการรันที่ล้มเหลว snapshot ที่อยู่ในเครื่องอย่างเดียวจะหายไปพร้อมเครื่อง ให้เข้ารหัสและคัดลอกไปเก็บนอกไซต์ตามด้านล่าง
 
-การสำรองตามกำหนดเวลาใช้ `/srv/rakazo` เป็นค่าเริ่มต้น ถ้า deploy ไว้ที่อื่น ให้ตั้ง `LARES_DEPLOY_DIR=/absolute/path/to/checkout` ใน `/etc/lares/backup.env` ที่ root เป็นเจ้าของ (สิทธิ์ `0600`) service อ่านไฟล์ทางเลือกนี้ทุกครั้งที่รัน และสคริปต์ใช้ `.env` กับไฟล์ production Compose ของ checkout ที่เลือก ถ้าเริ่ม stack ด้วย `-p` แบบกำหนดเอง ให้ตั้ง `COMPOSE_PROJECT_NAME` เดียวกันในไฟล์นั้น และตั้งค่าการเก็บรักษาและพื้นที่ไว้ที่นั่นด้วย เมื่ออัปเดตการติดตั้งเดิม ให้ติดตั้งสคริปต์และ unit ใหม่ แล้วรัน `systemctl daemon-reload` การ pull repository ไม่ได้อัปเดตสำเนาใน `/usr/local/sbin`
+การสำรองตามกำหนดเวลาใช้ `/srv/lares` เป็นค่าเริ่มต้น ถ้า deploy ไว้ที่อื่น ให้ตั้ง `LARES_DEPLOY_DIR=/absolute/path/to/checkout` ใน `/etc/lares/backup.env` ที่ root เป็นเจ้าของ (สิทธิ์ `0600`) service อ่านไฟล์ทางเลือกนี้ทุกครั้งที่รัน และสคริปต์ใช้ `.env` กับไฟล์ production Compose ของ checkout ที่เลือก ถ้าเริ่ม stack ด้วย `-p` แบบกำหนดเอง ให้ตั้ง `COMPOSE_PROJECT_NAME` เดียวกันในไฟล์นั้น และตั้งค่าการเก็บรักษาและพื้นที่ไว้ที่นั่นด้วย เมื่ออัปเดตการติดตั้งเดิม ให้ติดตั้งสคริปต์และ unit ใหม่ แล้วรัน `systemctl daemon-reload` การ pull repository ไม่ได้อัปเดตสำเนาใน `/usr/local/sbin`
 
 ### การติดตั้งด้วย published images
 
@@ -110,18 +110,18 @@ bash infra/compose/backup-drill.sh ./<stamp> lares-backup.key
 
 รันคำสั่งเหล่านี้ใน Bash session เดียวบนเครื่องที่มี identity file แก้ชื่อ snapshot และ volume ก่อน `VOLUME` ต้องเป็น volume ที่ API mount อยู่ที่ `/data` ในขณะนี้ ซึ่งอาจต่างไปถ้า stack ใช้ชื่อ project อื่น
 
-สำหรับ[การติดตั้งด้วย published images](#การติดตั้งด้วย-published-images) ให้รันขั้นตอนเดียวกันจากโฟลเดอร์ deploy ของการติดตั้งนั้นแทน `/srv/rakazo` โดยใช้ `COMPOSE="sudo docker compose --env-file .env -f docker-compose.images.yml"` (เพิ่ม `-f` สำหรับแต่ละ overlay ที่ซ้อนไว้) และ `VOLUME=rakazo_appdata` `supervisor` ของ stack นั้นก็เขียนลง volume ด้วย จึงต้องหยุดและเริ่ม `api worker web supervisor` ในทุกขั้นที่ระบุ `api worker web`
+สำหรับ[การติดตั้งด้วย published images](#การติดตั้งด้วย-published-images) ให้รันขั้นตอนเดียวกันจากโฟลเดอร์ deploy ของการติดตั้งนั้นแทน `/srv/lares` โดยใช้ `COMPOSE="sudo docker compose --env-file .env -f docker-compose.images.yml"` (เพิ่ม `-f` สำหรับแต่ละ overlay ที่ซ้อนไว้) และ `VOLUME=lares_appdata` `supervisor` ของ stack นั้นก็เขียนลง volume ด้วย จึงต้องหยุดและเริ่ม `api worker web supervisor` ในทุกขั้นที่ระบุ `api worker web`
 
 ```bash
 set -euo pipefail
 umask 077
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-VOLUME=rakazo-prod_appdata
+VOLUME=lares-prod_appdata
 
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web"
 ROLLBACK_DUMP="$(mktemp "$PWD/before-restore.dump.XXXXXX")"
 if ! ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
   > "$ROLLBACK_DUMP"; then
   printf 'Pre-restore dump failed. Do not use the partial file at %s. Keep the application stopped.\n' "$ROLLBACK_DUMP" >&2
   exit 1
@@ -136,12 +136,12 @@ age -d -i lares-backup.key <stamp>/appdata.tgz.age | ssh deploy@app.example.com 
   "sudo tar -xzf - --numeric-owner -C '$RESTORE/staged'"
 
 age -d -i lares-backup.key <stamp>/lares.dump.age | ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
 
 ssh deploy@app.example.com \
   "sudo mv -- '$APPDATA' '$RESTORE/previous' && sudo mv -- '$RESTORE/staged' '$APPDATA'"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
+  "cd /srv/lares && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
 ```
 
 archive ต้องแตกสำเร็จก่อนเริ่ม import SQL โฟลเดอร์ staging ที่สะอาดและโฟลเดอร์ rollback อยู่ข้างโฟลเดอร์ข้อมูลที่ใช้งานของ volume บน filesystem เดียวกัน การสร้างคอนเทนเนอร์ของแอปใหม่ทำให้คอนเทนเนอร์ mount โฟลเดอร์ที่แทนที่แล้ว `--single-transaction` rollback error ของ SQL ได้ แต่ไม่ครอบคลุมการสลับโฟลเดอร์ หลัง import commit แล้ว ถ้าการสลับหรือการเริ่มระบบล้มเหลว ฐานข้อมูลกับโฟลเดอร์ที่ใช้งานอาจไม่ตรงกัน ถ้าเริ่มระบบไม่สำเร็จ ให้หยุด `api worker web` อีกครั้ง รวมถึงคอนเทนเนอร์ที่เริ่มไปแล้ว
@@ -152,11 +152,11 @@ archive ต้องแตกสำเร็จก่อนเริ่ม impor
 
 snapshot แบบ plaintext ใช้ `cat` แทน `age -d` และใช้ชื่อไฟล์ `lares.dump` และ `appdata.tgz` ใช้ขั้นตอนโฟลเดอร์สะอาดแบบเดียวกัน
 
-ถ้ากู้คืนลง stack ใหม่ ให้สร้าง role `rakazo_app` ก่อนทำขั้นตอนด้านบน dump มีการ grant ให้ role นี้ และบน stack ใหม่มีแค่ขั้น migration ที่จะสร้าง role นี้ `pg_restore` จึงหยุดถ้าไม่มี อย่ารัน migration ก่อน เพราะตารางที่ใหม่กว่า snapshot จะขวางการกู้คืน การเริ่มระบบขั้นสุดท้ายของขั้นตอนจะ apply migration ให้เอง
+ถ้ากู้คืนลง stack ใหม่ ให้สร้าง role `lares_app` ก่อนทำขั้นตอนด้านบน dump มีการ grant ให้ role นี้ และบน stack ใหม่มีแค่ขั้น migration ที่จะสร้าง role นี้ `pg_restore` จึงหยุดถ้าไม่มี อย่ารัน migration ก่อน เพราะตารางที่ใหม่กว่า snapshot จะขวางการกู้คืน การเริ่มระบบขั้นสุดท้ายของขั้นตอนจะ apply migration ให้เอง
 
 ```bash
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait postgres"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
 ```
 
 ## กู้คืนไปยังช่วงเวลาที่ต้องการ
@@ -188,7 +188,7 @@ PITR_AGE_RECIPIENTS=age1exampleprimaryrecipient age1examplerecoveryrecipient
 sudo infra/compose/pitr.sh enable
 ```
 
-คำสั่งนี้สร้าง replication login `rakazo_pitr` อนุญาตใน `pg_hba.conf` ตั้ง `archive_timeout` และ `max_slot_wal_keep_size` แล้ว reload Postgres โดยไม่ restart จากนั้น sidecar จะทำ base backup แรก รัน `enable` อีกครั้งหลังเปลี่ยน `PITR_DATABASE_PASSWORD` หรือ `PITR_MAX_WAL_GB` หรือหลังย้าย Postgres ไป cluster ใหม่ การอัปโหลดแยกกลุ่มตาม system identifier ของ cluster ดังนั้น cluster ใหม่จะไม่เขียนทับ WAL ของ cluster เก่า
+คำสั่งนี้สร้าง replication login `lares_pitr` อนุญาตใน `pg_hba.conf` ตั้ง `archive_timeout` และ `max_slot_wal_keep_size` แล้ว reload Postgres โดยไม่ restart จากนั้น sidecar จะทำ base backup แรก รัน `enable` อีกครั้งหลังเปลี่ยน `PITR_DATABASE_PASSWORD` หรือ `PITR_MAX_WAL_GB` หรือหลังย้าย Postgres ไป cluster ใหม่ การอัปโหลดแยกกลุ่มตาม system identifier ของ cluster ดังนั้น cluster ใหม่จะไม่เขียนทับ WAL ของ cluster เก่า
 
 health check ของ sidecar จะ fail เมื่อมีการอัปโหลดรอนานเกินสิบนาที การรับข้อมูลหยุดชั่วคราว ไม่มีอะไรส่งจาก slot หรือ base backup ล่าสุดเก่ากว่า 30 ชั่วโมง ถ้าตั้ง `LARES_MONITOR_COMPOSE_PROJECT` ไว้ host check จะแจ้งเตือนเรื่องนี้ ดูรายละเอียดด้วย:
 
@@ -206,18 +206,18 @@ sudo infra/compose/pitr.sh drill < lares-backup.key
 
 ```bash
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web pitr postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web pitr postgres"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' rakazo-prod_postgres" \
+  "cd /srv/lares && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' lares-prod_postgres" \
   < lares-backup.key
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait"
 ```
 
 การกู้คืนใช้ base backup ล่าสุดที่เสร็จก่อนเวลาเป้าหมาย replay WAL จนถึงเวลานั้น แล้ว promote ผลลัพธ์ ซึ่งเริ่ม timeline ใหม่ และ sidecar จะทำ base backup ใหม่ให้ timeline นั้น หยุด deploy จาก CI ระหว่างกู้คืน เมื่อตรวจฐานข้อมูลที่กู้คืนแล้วว่าถูกต้อง ให้ลบ cluster เก่า:
 
 ```bash
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
+  "cd /srv/lares && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
 ```
 
 ถ้าจะปิด ให้เอา `pitr` ออกจาก `COMPOSE_PROFILES` แล้วรัน `sudo infra/compose/pitr.sh disable` คำสั่งนี้ลบ sidecar, slot (Postgres จึงเลิกเก็บ WAL ไว้ให้), login และค่าที่ตั้งไว้ backup ที่อัปโหลดแล้วยังอยู่ใน bucket

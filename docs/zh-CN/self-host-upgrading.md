@@ -63,8 +63,8 @@ docker compose --env-file .env -f infra/compose/docker-compose.prod.yml \
 
 使用独立应用数据库角色的版本需要 `.env` 中的 `POSTGRES_APP_PASSWORD`。
 桌面端、镜像安装器、更新器和 `deploy-main.sh` 会在缺失时补充；其他部署应在更新前自行生成，例如 `openssl rand -hex 16`。
-缺失时 Compose 会在配置验证阶段停止。首次启动会创建 `rakazo_app`，API 和 worker 随后使用它连接。
-若功能在行级安全下异常，可在 `DATABASE_URL` 对应登录（Compose 中为 `rakazo_app`）上由超级用户执行
+缺失时 Compose 会在配置验证阶段停止。首次启动会创建 `lares_app`，API 和 worker 随后使用它连接。
+若功能在行级安全下异常，可在 `DATABASE_URL` 对应登录（Compose 中为 `lares_app`）上由超级用户执行
 `ALTER ROLE <login> BYPASSRLS;`，然后重启 API 与 worker。撤销使用 `NOBYPASSRLS` 并重启，再在日志中搜索
 `violates row-level security` 与 `without a tenant or system context`。
 
@@ -80,7 +80,7 @@ docker compose --env-file .env -f infra/compose/docker-compose.prod.yml \
 先[备份并演练](./self-host-backups.md)，再在生产服务器运行：
 
 ```bash
-cd /srv/rakazo
+cd /srv/lares
 git pull --ff-only
 sudo infra/compose/upgrade-postgres.sh
 ```
@@ -214,7 +214,7 @@ Fork 构建失败也会恢复更新前的分支与提交。数据库迁移不会
 
 ```dotenv
 COMPOSE_PROFILES=updater
-LARES_DEPLOY_DIR=/srv/rakazo
+LARES_DEPLOY_DIR=/srv/lares
 LARES_AUTO_UPDATE_INTERVAL_HOURS=6
 ```
 
@@ -257,12 +257,12 @@ docker compose --env-file .env -f docker-compose.images.yml logs --tail 50 updat
 ## 部署目录必须是同一路径
 
 `LARES_DEPLOY_DIR` 以相同路径绑定挂载进更新器（`${LARES_DEPLOY_DIR}:${LARES_DEPLOY_DIR}`），这是负载相关而非仅为整洁。
-生产 Compose 默认两侧为 `/srv/rakazo`；其他布局须显式设置。更新器在容器内执行 `docker compose` 时，
+生产 Compose 默认两侧为 `/srv/lares`；其他布局须显式设置。更新器在容器内执行 `docker compose` 时，
 本文件中的相对绑定挂载（`../../.env`、`./Caddyfile.prod` 等）相对该路径展开；守护进程必须能解析相同字符串，
 否则会静默创建空目录。须将 `COMPOSE_PROJECT_NAME` 传入更新器；独立 sidecar 可设 `LARES_COMPOSE_PROJECT_NAME`，
-否则回退为 `rakazo-prod`。
+否则回退为 `lares-prod`。
 
-- **Linux：** 守护进程与宿主共享文件系统，检出路径即可，例如 `/srv/rakazo`。
+- **Linux：** 守护进程与宿主共享文件系统，检出路径即可，例如 `/srv/lares`。
 - **Docker Desktop（Windows/macOS）：** 守护进程在虚拟机中，`C:` 在 Windows 上常映射为 `/run/desktop/mnt/host/c`，
   因此 `C:\\Users\\you\\lares` 应设为 `LARES_DEPLOY_DIR=/run/desktop/mnt/host/c/Users/you/lares`。
   勿用 Windows 原生路径（盘符冒号会导致 `mount denied`），勿用 `/mnt/c/...`（可能静默为空目录）。

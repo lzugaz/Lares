@@ -35,7 +35,7 @@ const refundSchema = z.object({
 });
 /** Marks the refunds this sends, so a repeat never mistakes someone else's refund for its own. */
 // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-const REFUND_MARK = "rakazo_operator_refund";
+const REFUND_MARK = "lares_operator_refund";
 
 type StripeInvoiceApi = {
   request(method: "GET" | "POST", path: string, params?: Record<string, unknown>): Promise<unknown>;

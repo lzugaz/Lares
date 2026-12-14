@@ -13,7 +13,7 @@ let container: HTMLDivElement;
 let root: Root;
 const changed = vi.fn<(value: string) => void>();
 
-function Harness({ value: initial, avatarSet }: { value: string; avatarSet?: "rakazo" }) {
+function Harness({ value: initial, avatarSet }: { value: string; avatarSet?: "lares" }) {
   const [value, setValue] = useState(initial);
   return (
     <AvatarStudioPopover
@@ -55,7 +55,7 @@ function button(name: string) {
 async function click(name: string) {
   await act(async () => button(name).click());
 }
-async function render(value: string, avatarSet?: "rakazo") {
+async function render(value: string, avatarSet?: "lares") {
   await act(async () => root.render(<Harness value={value} avatarSet={avatarSet} />));
 }
 

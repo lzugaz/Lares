@@ -21,7 +21,7 @@ CREATE POLICY user_knowledge_folders_system ON "user_knowledge_folders"
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "user_knowledge_folders" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "user_knowledge_folders" TO lares_app;
   END IF;
 END $$;

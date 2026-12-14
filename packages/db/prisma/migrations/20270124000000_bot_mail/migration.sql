@@ -42,9 +42,9 @@ ALTER TABLE "bot_email_message_labels" ADD CONSTRAINT "bot_email_message_labels_
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "email_labels" TO rakazo_app;
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "bot_email_message_labels" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "email_labels" TO lares_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "bot_email_message_labels" TO lares_app;
   END IF;
 END $$;
 

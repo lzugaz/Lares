@@ -16,11 +16,11 @@ function tags(svg: string, name: string): Attributes[] {
   );
 }
 
-it.each<[string, { color: string; avatarSet?: "rakazo" }]>([
+it.each<[string, { color: string; avatarSet?: "lares" }]>([
   ["plain color", { color: "#14b8a6" }],
   ["earlier studio shape", { color: "#8B5CF6::shape_3" }],
   ["Lares character", { color: "#A8233D::lares_centurion" }],
-  ["removed logo set", { color: "#14b8a6", avatarSet: "rakazo" }],
+  ["removed logo set", { color: "#14b8a6", avatarSet: "lares" }],
 ])("draws the %s notification portrait from the chat avatar's geometry", (_, avatar) => {
   const bot = { id: "agent-1", ...avatar };
   const source = notificationAvatarSource(bot);

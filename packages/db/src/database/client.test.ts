@@ -21,7 +21,7 @@ afterEach(async () => {
 
 describe("createDb", () => {
   it("caps the pg pool and swallows idle-client errors so they cannot crash the process", () => {
-    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
+    const { pool } = createDb("postgres://lares:lares@127.0.0.1:9/lares", {
       poolMax: 3,
       applicationName: "lares-test",
     });
@@ -38,7 +38,7 @@ describe("createDb", () => {
   });
 
   it("defaults to a four-connection pool", () => {
-    const { pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares");
+    const { pool } = createDb("postgres://lares:lares@127.0.0.1:9/lares");
     pools.push(pool);
     expect(pool.options.max).toBe(4);
   });
@@ -65,7 +65,7 @@ describe("createDb", () => {
       return failSession ? Promise.reject(sessionError) : Promise.resolve({ rows: [] });
     }) as Client["query"]);
     vi.spyOn(Client.prototype, "end").mockImplementation((callback) => (callback as () => void)());
-    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
+    const { contentKeys, pool } = createDb("postgres://lares:lares@127.0.0.1:9/lares", {
       applicationName: "lares-api",
     });
     try {
@@ -128,7 +128,7 @@ describe("createDb", () => {
       return Promise.resolve({ rows: [] });
     }) as Client["query"]);
     vi.spyOn(Client.prototype, "end").mockImplementation((callback) => (callback as () => void)());
-    const { contentKeys, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares", {
+    const { contentKeys, pool } = createDb("postgres://lares:lares@127.0.0.1:9/lares", {
       applicationName: "lares-api",
     });
     try {
@@ -141,7 +141,7 @@ describe("createDb", () => {
   });
 
   it("lets a transaction wait for a busy pool past Prisma's 2s default", async () => {
-    const { prisma, pool } = createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares");
+    const { prisma, pool } = createDb("postgres://lares:lares@127.0.0.1:9/lares");
     pools.push(pool);
     const released = new Error("connection freed after 2.5s");
     pool.connect = (() =>
@@ -153,7 +153,7 @@ describe("createDb", () => {
   it("refuses local master keys when a key manager is configured", () => {
     vi.stubEnv("MASTER_KEY_PROVIDER", "aws-kms");
     try {
-      expect(() => createDb("postgres://rakazo:rakazo@127.0.0.1:9/lares")).toThrow(
+      expect(() => createDb("postgres://lares:lares@127.0.0.1:9/lares")).toThrow(
         "MASTER_KEY_PROVIDER needs createDb(url, { keyProvider })",
       );
     } finally {

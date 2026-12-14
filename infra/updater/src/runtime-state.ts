@@ -210,7 +210,7 @@ export async function pruneUpdateImages(
       "-a",
       "--format",
       // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-      '{{.Label "com.docker.compose.project"}}\t{{.Label "rakazo.managed"}}',
+      '{{.Label "com.docker.compose.project"}}\t{{.Label "lares.managed"}}',
     ],
     options,
   );

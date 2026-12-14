@@ -13,7 +13,6 @@ describe("Lares skill", () => {
       (match) => match[0],
     );
     expect(urls).toEqual(LARES_DOCS_URLS);
-    expect(skill.content).not.toContain("rakazo.com");
     for (const url of urls) {
       expect(url.startsWith(RAW), url).toBe(true);
       expect(existsSync(repoFile(url.slice(RAW.length))), url).toBe(true);

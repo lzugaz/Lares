@@ -1,15 +1,9 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { config } from "dotenv";
-import { adoptLegacyEnv } from "./legacy-env.js";
 
 export function loadRootEnv(options: { allowInTests?: boolean } = {}) {
-  adoptLegacyEnv();
-  try {
-    loadEnvFile(options);
-  } finally {
-    adoptLegacyEnv();
-  }
+  loadEnvFile(options);
 }
 
 function loadEnvFile(options: { allowInTests?: boolean }) {

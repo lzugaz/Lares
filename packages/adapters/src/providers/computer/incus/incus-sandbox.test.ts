@@ -68,7 +68,7 @@ describe("IncusSandboxProvider", () => {
         alias: "lares/computer:v1",
       },
       config: {
-        "user.rakazo-bot-id": "bot-a",
+        "user.lares-bot-id": "bot-a",
         "limits.cpu": "1",
         "limits.memory": "1536MiB",
         "limits.processes": "512",

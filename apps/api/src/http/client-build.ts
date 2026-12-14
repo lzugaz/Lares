@@ -34,13 +34,7 @@ export function clientBuildMiddleware(options: {
   minimums: MinimumClientBuilds;
 }): MiddlewareHandler {
   return async (c, next) => {
-    if (
-      clientUpdateRequired(
-        // compat-shim(after v0.23.0): a client loaded before the rename sends the old name.
-        c.req.header(CLIENT_BUILD_HEADER) ?? c.req.header("x-rakazo-client-build"),
-        options.minimums,
-      )
-    ) {
+    if (clientUpdateRequired(c.req.header(CLIENT_BUILD_HEADER), options.minimums)) {
       // The oRPC error shape, so web and mobile clients read it like any other RPC failure.
       return c.json(
         {

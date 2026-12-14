@@ -70,7 +70,7 @@ verified snapshot when capacity is insufficient, caps output file sizes, and rem
 partial snapshot. Local snapshots alone do not survive losing the host; encrypt them and copy them
 off-site as described below.
 
-The scheduled backup uses `/srv/rakazo` by default. For another deployment directory, set
+The scheduled backup uses `/srv/lares` by default. For another deployment directory, set
 `LARES_DEPLOY_DIR=/absolute/path/to/checkout` in a root-owned `/etc/lares/backup.env`
 (mode `0600`). The service reads this optional file on each run; the script uses the selected
 checkout's `.env` and production Compose file. If the stack was started with a custom `-p`,
@@ -209,21 +209,21 @@ snapshot and volume names first. `VOLUME` must name the volume the API currently
 `/data`, which can differ when the stack uses another project name.
 
 For a [published-images install](#published-images-installs), run the same steps from its
-deployment directory in place of `/srv/rakazo`, with
+deployment directory in place of `/srv/lares`, with
 `COMPOSE="sudo docker compose --env-file .env -f docker-compose.images.yml"` (add `-f` for each
-overlay you layer) and `VOLUME=rakazo_appdata`. That stack's `supervisor` also writes to the
+overlay you layer) and `VOLUME=lares_appdata`. That stack's `supervisor` also writes to the
 volume, so stop and start `api worker web supervisor` wherever the steps name `api worker web`.
 
 ```bash
 set -euo pipefail
 umask 077
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-VOLUME=rakazo-prod_appdata
+VOLUME=lares-prod_appdata
 
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web"
 ROLLBACK_DUMP="$(mktemp "$PWD/before-restore.dump.XXXXXX")"
 if ! ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_dump -Fc -U \"\$POSTGRES_USER\" \"\$POSTGRES_DB\"'" \
   > "$ROLLBACK_DUMP"; then
   printf 'Pre-restore dump failed. Do not use the partial file at %s. Keep the application stopped.\n' "$ROLLBACK_DUMP" >&2
   exit 1
@@ -238,12 +238,12 @@ age -d -i lares-backup.key <stamp>/appdata.tgz.age | ssh deploy@app.example.com 
   "sudo tar -xzf - --numeric-owner -C '$RESTORE/staged'"
 
 age -d -i lares-backup.key <stamp>/lares.dump.age | ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
+  "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"'"
 
 ssh deploy@app.example.com \
   "sudo mv -- '$APPDATA' '$RESTORE/previous' && sudo mv -- '$RESTORE/staged' '$APPDATA'"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
+  "cd /srv/lares && $COMPOSE up -d --force-recreate --wait --pull never api worker web"
 ```
 
 The archive must extract successfully before the SQL import starts. The clean staging directory
@@ -271,14 +271,14 @@ before moving anything. Switching the tree alone does not roll back the database
 Plaintext snapshots use `cat` in place of `age -d` and the filenames `lares.dump` and
 `appdata.tgz`. Use the same clean-directory procedure.
 
-To restore into a new stack, create the `rakazo_app` role before the procedure above. The dump
+To restore into a new stack, create the `lares_app` role before the procedure above. The dump
 grants to it, and on a new stack only the migration step would create it, so `pg_restore`
 stops without it. Do not run the migrations first: tables newer than the snapshot would block
 the restore. The procedure's final start applies them.
 
 ```bash
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait postgres"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE\"'"
 ```
 
 ## Point-in-time recovery
@@ -327,7 +327,7 @@ unset for AWS S3. Then turn it on from the checkout:
 sudo infra/compose/pitr.sh enable
 ```
 
-This creates the `rakazo_pitr` replication login, allows it in `pg_hba.conf`, sets
+This creates the `lares_pitr` replication login, allows it in `pg_hba.conf`, sets
 `archive_timeout` and `max_slot_wal_keep_size`, and reloads Postgres without restarting it. The
 sidecar then takes its first base backup. Run `enable` again after changing `PITR_DATABASE_PASSWORD`
 or `PITR_MAX_WAL_GB`, or after moving Postgres to a new cluster. Uploads are grouped by the
@@ -356,11 +356,11 @@ unless it names a zone:
 
 ```bash
 COMPOSE="sudo docker compose --env-file .env -f infra/compose/docker-compose.prod.yml"
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE stop api worker web pitr postgres"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE stop api worker web pitr postgres"
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' rakazo-prod_postgres" \
+  "cd /srv/lares && sudo infra/compose/pitr.sh restore '2026-01-31 09:41:00+00' lares-prod_postgres" \
   < lares-backup.key
-ssh deploy@app.example.com "cd /srv/rakazo && $COMPOSE up -d --wait"
+ssh deploy@app.example.com "cd /srv/lares && $COMPOSE up -d --wait"
 ```
 
 The restore uses the newest base backup that finished before the target, replays WAL up to it, and
@@ -369,7 +369,7 @@ CI deploys during recovery. Once the restored database checks out, remove the ol
 
 ```bash
 ssh deploy@app.example.com \
-  "cd /srv/rakazo && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
+  "cd /srv/lares && $COMPOSE run --rm --no-deps --entrypoint sh postgres -c 'rm -rf \"\$PGDATA\".before-restore-*'"
 ```
 
 To turn it off, remove `pitr` from `COMPOSE_PROFILES`, then run `sudo infra/compose/pitr.sh disable`.

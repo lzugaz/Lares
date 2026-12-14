@@ -75,8 +75,8 @@ ALTER TABLE "member_memory_revisions" ADD CONSTRAINT "member_memory_revisions_do
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "member_memory_documents", "member_memory_revisions" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "member_memory_documents", "member_memory_revisions" TO lares_app;
   END IF;
 END $$;
 

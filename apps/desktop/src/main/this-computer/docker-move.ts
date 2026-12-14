@@ -87,8 +87,8 @@ const READY_ATTEMPTS = 30;
 // name it. A move cut short may have created it already. The role name is kept from the former
 // project name: existing databases already use it.
 const RUNTIME_ROLE_SQL = `DO $$ BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'lares_app') THEN
+    CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
   END IF;
 END $$;
 `;

@@ -50,7 +50,7 @@ describe("BotAvatar", () => {
   it("maps an earlier studio shape and the removed logo set onto Lares characters", () => {
     const shaped = renderToString(<BotAvatar color="#8B5CF6::shape_3" identity="maya" />);
     expect(shaped).toContain('data-lares-style="column"');
-    const logo = renderToString(<BotAvatar color="#8B5CF6" avatarSet="rakazo" identity="maya" />);
+    const logo = renderToString(<BotAvatar color="#8B5CF6" avatarSet="lares" identity="maya" />);
     expect(logo).toContain('data-lares-style="centurion"');
   });
 

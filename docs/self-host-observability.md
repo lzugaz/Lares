@@ -295,7 +295,7 @@ and timer and enable `lares-host-check.timer`. Checks run every five minutes and
 space, failed backups, a verified backup older than 36 hours, missing configured IPv4 SSH rules, or
 installed updates waiting for a reboot.
 To also check API and worker containers, set `LARES_MONITOR_COMPOSE_PROJECT` in `backup.env` to
-the Compose project name (`rakazo-prod` for production). The worker probe checks heartbeat and
+the Compose project name (`lares-prod` for production). The worker probe checks heartbeat and
 reconciliation freshness. Leave the variable unset if container monitoring is managed elsewhere.
 
 The dedicated-volume check is enabled only by `LARES_BACKUP_REQUIRE_VOLUME=1` in `backup.env`.

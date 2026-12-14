@@ -5,7 +5,6 @@ import path from "node:path";
 import { RECREATED_SERVICES } from "@lares/core";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { withoutLegacyNames } from "./compose-legacy.test-support.js";
 
 interface ComposeService {
   image?: string;
@@ -22,7 +21,7 @@ interface ComposeService {
 
 const composeDir = path.resolve(import.meta.dirname, "../../compose");
 const composeFile = path.join(composeDir, "docker-compose.prod.yml");
-const compose = parse(withoutLegacyNames(readFileSync(composeFile, "utf8")), { merge: true }) as {
+const compose = parse(readFileSync(composeFile, "utf8"), { merge: true }) as {
   services: Record<string, ComposeService>;
   networks: Record<string, unknown>;
 };
@@ -51,9 +50,7 @@ describe("worker error reporting configuration", () => {
     "docker-compose.prod.docker.yml",
   ])("passes optional settings through %s", (file) => {
     const { services } = parse(
-      withoutLegacyNames(
-        readFileSync(path.resolve(import.meta.dirname, "../../compose", file), "utf8"),
-      ),
+      readFileSync(path.resolve(import.meta.dirname, "../../compose", file), "utf8"),
       { merge: true },
     ) as { services: Record<string, ComposeService> };
     for (const key of ["SENTRY_DSN", "SENTRY_ENVIRONMENT", "SENTRY_RELEASE"]) {
@@ -101,7 +98,7 @@ describe("the updater compose service", () => {
   it("is bind-mounted at the same path it has on the host", () => {
     const mount = (updater.volumes ?? []).find((volume) => volume.includes("LARES_DEPLOY_DIR"));
     // biome-ignore lint/suspicious/noTemplateCurlyInString: this is the literal Compose expression
-    const deployDir = "${LARES_DEPLOY_DIR:-/srv/rakazo}";
+    const deployDir = "${LARES_DEPLOY_DIR:-/srv/lares}";
     const separatorIndex = mount?.indexOf("}:${") ?? -1;
     const source = separatorIndex < 0 ? undefined : mount?.slice(0, separatorIndex + 1);
     const destination = separatorIndex < 0 ? undefined : mount?.slice(separatorIndex + 2);
@@ -151,7 +148,7 @@ describe("the updater compose service", () => {
 
   it("injects the actual Compose project name into the updater container", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: this is the literal Compose expression
-    expect(updater.environment?.COMPOSE_PROJECT_NAME).toBe("${COMPOSE_PROJECT_NAME:-rakazo-prod}");
+    expect(updater.environment?.COMPOSE_PROJECT_NAME).toBe("${COMPOSE_PROJECT_NAME:-lares-prod}");
   });
 
   it("does not load the application env_file into the root-equivalent process", () => {
@@ -219,7 +216,7 @@ describe("the point-in-time recovery sidecar", () => {
       "PITR_SECRET_ACCESS_KEY",
       "TINI_KILL_PROCESS_GROUP",
     ]);
-    expect(pitr.environment?.PGUSER).toBe("rakazo_pitr");
+    expect(pitr.environment?.PGUSER).toBe("lares_pitr");
     expect(pitr.environment?.PGPASSWORD).toBe(interpolated("PITR_DATABASE_PASSWORD"));
     expect(pitr.env_file).toBeUndefined();
     expect(pitr.ports).toBeUndefined();

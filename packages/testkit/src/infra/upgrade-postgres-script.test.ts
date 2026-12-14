@@ -44,7 +44,7 @@ if (args[0] === "compose" && args.includes("run")) {
     if (cmd.includes("SELECT rolsuper") || cmd.includes("rolcanlogin")) {
       console.log("1");
     } else if (cmd.includes("pg_roles")) {
-      console.log("role|rakazo_app|t");
+      console.log("role|lares_app|t");
     } else if (cmd.includes("server_version")) {
       console.log("18.1");
     } else if (cmd.includes("count(*)")) {

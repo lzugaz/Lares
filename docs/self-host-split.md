@@ -102,21 +102,21 @@ ALTER SCHEMA public OWNER TO lares_owner;
 ```
 
 The runtime login is the one named in `DATABASE_URL`. Pick its name and a hexadecimal password
-(they go into a URL and need no escaping). The migrate job creates the group role `rakazo_app`, the
+(they go into a URL and need no escaping). The migrate job creates the group role `lares_app`, the
 runtime login and its grants, or updates its password. Lares needs no extensions. Managed servers
 usually require TLS: add `?sslmode=require` to both URLs.
 
 ```text
-DATABASE_MIGRATION_URL=postgres://<owner>:<password>@<host>:5432/rakazo
-DATABASE_URL=postgres://<runtime login>:<password>@<host>:5432/rakazo
+DATABASE_MIGRATION_URL=postgres://<owner>:<password>@<host>:5432/lares
+DATABASE_URL=postgres://<runtime login>:<password>@<host>:5432/lares
 ```
 
 If the owner cannot create roles, create them first and the job uses them as they are:
 
 ```sql
-CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS;
+CREATE ROLE lares_app NOLOGIN NOSUPERUSER NOBYPASSRLS;
 CREATE ROLE <runtime login> LOGIN PASSWORD '<password>' NOBYPASSRLS;
-GRANT rakazo_app TO <runtime login>;
+GRANT lares_app TO <runtime login>;
 ```
 
 A database for Lares may share a server with other applications' databases. Two Lares databases on

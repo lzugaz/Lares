@@ -243,13 +243,13 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       // Request A saves the default lares, then its restyle reads the owner's row
       // and waits on the thread lock with the share held.
       await runAsSystem("test fixture", () =>
-        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "rakazo" } }),
+        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "lares" } }),
       );
       await holder.query("BEGIN");
       await holder.query("SELECT id FROM threads WHERE id = $1 FOR UPDATE", [ids.threadId]);
       const { rows: own } = await holder.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
       const deadline = performance.now() + BARRIER_POLL_BUDGET_MS;
-      const update = ops.track(restyle(unhurried(), "rakazo", ids));
+      const update = ops.track(restyle(unhurried(), "lares", ids));
       const updatePid = await waitForBlockedOn(own[0]!.pid, "the restyle", deadline);
       // Request B saves the default organic while A waits: it queues on A's share of
       // the owner's row, so it cannot slip between A's read and A's write.
@@ -280,7 +280,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
     const holder = await barrierClient("bot row lock barrier");
     try {
       await runAsSystem("test fixture", () =>
-        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "rakazo" } }),
+        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "lares" } }),
       );
       // The bot row is held, so the restyle sits between its FOR SHARE read of the
       // default and its bot write, provably past the read.
@@ -288,7 +288,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       await holder.query("SELECT id FROM bots WHERE id = $1 FOR UPDATE", [ids.botId]);
       const { rows: own } = await holder.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
       const deadline = performance.now() + BARRIER_POLL_BUDGET_MS;
-      const update = ops.track(restyle(unhurried(), "rakazo", ids));
+      const update = ops.track(restyle(unhurried(), "lares", ids));
       const updatePid = await waitForBlockedOn(own[0]!.pid, "the restyle", deadline);
       const newer = ops.track(
         runAsSystem("test fixture", () =>
@@ -333,7 +333,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
     };
     try {
       await runAsSystem("test fixture", () =>
-        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "rakazo" } }),
+        prisma.user.update({ where: { id: ids.userId }, data: { botAvatarSet: "lares" } }),
       );
       const before = await deadlocks();
       // A routine wake holds its routine row and then inserts a task whose foreign
@@ -359,7 +359,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       await waitForBlockedOn(wakePid[0]!.pid, "the timezone save", deadline);
       // The restyle takes the user share first; taking the thread first instead would
       // close the cycle thread ← task ← routine ← user around its own write.
-      const update = ops.track(restyle(unhurried(), "rakazo", ids));
+      const update = ops.track(restyle(unhurried(), "lares", ids));
       await waitForBlockedOn(zonePid[0]!.pid, "the restyle", deadline);
       const task = ops.track(
         routineWake.query(
@@ -378,7 +378,7 @@ describePostgres("commitBotUpdate against a moving default avatar set (PostgreSQ
       await zoneSave.query("COMMIT").catch(() => zoneSave.query("ROLLBACK"));
       await update;
       expect(await deadlocks()).toBe(before);
-      expect((await rows()).bot.avatarSet).toBe("rakazo");
+      expect((await rows()).bot.avatarSet).toBe("lares");
     } finally {
       await routineWake.query("ROLLBACK").catch(() => undefined);
       await zoneSave.query("ROLLBACK").catch(() => undefined);

@@ -162,12 +162,12 @@ export function sanitizeSerenityBrainLabel(label: string): string {
 export function serenityBotEntity(botId: string, brainLabel = ""): string {
   const label = sanitizeSerenityBrainLabel(brainLabel);
   // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-  return label ? `rakazo-bot/${label}--${botId}` : `rakazo-bot/${botId}`;
+  return label ? `lares-bot/${label}--${botId}` : `lares-bot/${botId}`;
 }
 
 export function serenitySpaceEntity(spaceId: string, brainLabel = ""): string {
   const label = sanitizeSerenityBrainLabel(brainLabel);
-  return label ? `rakazo-space/${label}--${spaceId}` : `rakazo-space/${spaceId}`;
+  return label ? `lares-space/${label}--${spaceId}` : `lares-space/${spaceId}`;
 }
 
 function recallEntities(
@@ -198,7 +198,7 @@ function rememberOperationKey(runScope: string, entity: string, fact: string): s
     .update(`${runScope}\n${entity}\n${fact.trim()}`)
     .digest("hex")
     .slice(0, 48);
-  return `rakazo:${digest}`;
+  return `lares:${digest}`;
 }
 
 const wordSegmenter = new Intl.Segmenter("en", { granularity: "word" });
@@ -327,7 +327,7 @@ export class SerenityMemoryProvider implements SemanticMemoryProvider {
       context.spaceId,
       this.connection.brainLabel,
     );
-    const provenance = `rakazo space:${context.spaceId} bot:${request.botId}`;
+    const provenance = `lares space:${context.spaceId} bot:${request.botId}`;
     const result = await rememberSerenity(request.content, provenance, this.connection, {
       entity,
       operationKey: rememberOperationKey(

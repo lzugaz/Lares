@@ -19,7 +19,7 @@ function provider(routes: Record<string, unknown>) {
   return { stripe, paths };
 }
 
-const plan = { subscription_details: { metadata: { rakazo_plan: "byok" } } };
+const plan = { subscription_details: { metadata: { lares_plan: "byok" } } };
 const since = new Date(1_790_000_000_000);
 
 describe("Stripe own-key plan payments", () => {
@@ -46,7 +46,7 @@ describe("Stripe own-key plan payments", () => {
           currency: "usd",
           amount_paid: 2000,
           created: 1_799_000_000,
-          parent: { subscription_details: { metadata: { rakazo_credit_cents: "2000" } } },
+          parent: { subscription_details: { metadata: { lares_credit_cents: "2000" } } },
         },
         {
           id: "in_credit_top_up",

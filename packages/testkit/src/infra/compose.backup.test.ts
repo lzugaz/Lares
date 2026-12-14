@@ -81,7 +81,7 @@ describeBackup("compose backup and restore", () => {
           "-X",
           "--set=ON_ERROR_STOP=on",
           "-c",
-          "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN CREATE ROLE rakazo_app NOLOGIN; END IF; END $$",
+          "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN CREATE ROLE lares_app NOLOGIN; END IF; END $$",
         ]),
         { stdio: "pipe", timeout: 20_000 },
       );

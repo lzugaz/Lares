@@ -67,7 +67,7 @@ jobs:
           filter: "@lares/web..."
       - run: pnpm db:generate
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
       - run: pnpm --filter @lares/web build
         env:
           LARES_ALLOW_DEV_SECRETS: "1"
@@ -102,7 +102,7 @@ jobs:
           filter: "@lares/desktop..."
       - run: pnpm db:generate
         env:
-          DATABASE_URL: postgres://rakazo:rakazo@127.0.0.1:5433/rakazo
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
           electron_config_cache: ${{ runner.temp }}/electron-cache
       - run: pnpm --filter @lares/desktop build
         env:

@@ -40,7 +40,7 @@ describe("normalizeRepoUrl", () => {
       "http://github.com/me/lares",
       "git://github.com/me/lares",
       "file:///etc/passwd",
-      "/srv/rakazo",
+      "/srv/lares",
       "https://github.com",
       "https://github.com/onlyone",
       "https://github.com/me/../../etc",

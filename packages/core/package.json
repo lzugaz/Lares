@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
-  "sideEffects": [
-    "./src/node/adopt-legacy-env.ts"
-  ],
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -291,16 +288,6 @@
       "types": "./src/node/bot-memory-limit.ts",
       "development": "./src/node/bot-memory-limit.ts",
       "default": "./src/node/bot-memory-limit.ts"
-    },
-    "./node/adopt-legacy-env": {
-      "types": "./src/node/adopt-legacy-env.ts",
-      "development": "./src/node/adopt-legacy-env.ts",
-      "default": "./src/node/adopt-legacy-env.ts"
-    },
-    "./node/legacy-env": {
-      "types": "./src/node/legacy-env.ts",
-      "development": "./src/node/legacy-env.ts",
-      "default": "./src/node/legacy-env.ts"
     },
     "./node/load-root-env": {
       "types": "./src/node/load-root-env.ts",

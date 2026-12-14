@@ -37,7 +37,7 @@ export interface BotLookState {
 
 /**
  * The character a stored value draws. A value without one takes it from the bot's id, and a
- * bot saved under the removed Lares logo set (`avatarSet: "rakazo"`) wears the centurion.
+ * bot saved under the removed Lares logo set (`avatarSet: "lares"`) wears the centurion.
  * compat-shim(after v0.23.0): the `avatarSet` branch only serves bots saved before the sets went.
  */
 export function botLookStyle(
@@ -47,7 +47,7 @@ export function botLookStyle(
 ): LaresAvatarStyle {
   const parsed = parseBotAvatarValue(value);
   if (parsed.kind === "lares") return parsed.style;
-  return avatarSet === "rakazo" && parsed.kind === "color"
+  return avatarSet === "lares" && parsed.kind === "color"
     ? "centurion"
     : laresStyleForIdentity(identity);
 }

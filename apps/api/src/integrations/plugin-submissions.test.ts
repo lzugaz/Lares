@@ -285,7 +285,7 @@ describe("public plugin submissions", () => {
     };
     const prisma = { pluginSubmission: { findFirst: async () => listing } };
     const fetch = withListedServers(prisma as never, fetchAnonymousGitHubRepo);
-    const repo = await fetch(parsePluginSource("https://rakazo.com/mcp/sub-1"));
+    const repo = await fetch(parsePluginSource("https://lares.invalid/mcp/sub-1"));
     const plugin = parsePluginDirectory({ ...repo, fallbackName: "sub-1" });
     expect(plugin.skills).toEqual([]);
     expect(plugin.mcpServers).toEqual([

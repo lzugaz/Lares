@@ -12,7 +12,7 @@ describe("mobile bot avatar presentation", () => {
 
   it("maps an earlier studio shape and the removed logo set onto Lares characters", () => {
     expect(mobileBotAvatarPresentation("#8B5CF6::shape_3")).toMatchObject({ style: "column" });
-    expect(mobileBotAvatarPresentation("#8B5CF6", "bot", "rakazo")).toMatchObject({
+    expect(mobileBotAvatarPresentation("#8B5CF6", "bot", "lares")).toMatchObject({
       style: "centurion",
     });
   });

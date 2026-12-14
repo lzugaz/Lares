@@ -15,7 +15,7 @@ Answers to paste into the SignPath Foundation open source application form. The 
 
 ## Description
 
-Lares is an open source desktop app that gives you AI bots that each do a job, with their own memory, routines and computer. The bots run on your own machine with local models, or on a server you connect to. On Windows the app runs its stack in Docker Desktop. Lares is a modified version of the Apache 2.0 project Rakazo and keeps its license and notices.
+Lares is an open source desktop app that gives you AI bots that each do a job, with their own memory, routines and computer. The bots run on your own machine with local models, or on a server you connect to. On Windows the app runs its stack in Docker Desktop.
 
 ## How releases are built
 

@@ -4,7 +4,7 @@
 <plist version="1.0">
   <dict>
     <key>CFBundleIdentifier</key>
-    <string>dev.rakazo.desktop.speech</string>
+    <string>dev.lares.desktop.speech</string>
     <key>CFBundleName</key>
     <string>Lares</string>
     <key>NSSpeechRecognitionUsageDescription</key>

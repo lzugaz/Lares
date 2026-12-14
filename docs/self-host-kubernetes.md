@@ -116,8 +116,8 @@ owner = secrets.token_hex(24)
 runtime = secrets.token_hex(24)
 values = {
     "POSTGRES_PASSWORD": owner,
-    "DATABASE_MIGRATION_URL": f"postgres://rakazo:{owner}@lares-postgres:5432/rakazo",
-    "DATABASE_URL": f"postgres://rakazo_app:{runtime}@lares-postgres:5432/rakazo",
+    "DATABASE_MIGRATION_URL": f"postgres://lares:{owner}@lares-postgres:5432/lares",
+    "DATABASE_URL": f"postgres://lares_app:{runtime}@lares-postgres:5432/lares",
     "ENCRYPTION_KEY": secrets.token_hex(32),
     "BETTER_AUTH_SECRET": secrets.token_hex(32),
     "SCREEN_PROXY_SECRET": secrets.token_hex(32),

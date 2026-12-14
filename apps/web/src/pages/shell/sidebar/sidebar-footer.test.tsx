@@ -163,7 +163,6 @@ it("opens integrations and keeps the existing account actions and links", async 
     (link) => link.textContent === "Changelog",
   );
   expect(changelog?.getAttribute("href")).toBe(CHANGELOG_URL);
-  expect(CHANGELOG_URL).not.toContain("rakazo.com");
   expect(host.querySelector('[data-testid="user-menu-trigger"]')?.getAttribute("aria-label")).toBe(
     "Account menu for Demo User",
   );

@@ -39,7 +39,7 @@ export const HONCHO_PROVIDER_ID = "honcho";
 
 // Shared peers are workspace-scoped; only an explicit workspace opts Spaces into sharing.
 // Kept from the former project name: stored data or running systems use this spelling, so changing it would orphan them.
-const SHARED_PEER_ID = honchoResourceId("rakazo-shared");
+const SHARED_PEER_ID = honchoResourceId("lares-shared");
 const BOT_PEER_PREFIX = "bot-";
 
 const DEFAULT_REASONING_LEVEL: HonchoReasoningLevel = "low";
@@ -64,7 +64,7 @@ export function honchoRequiresPrivateEndpoint(settings: Record<string, string>):
 /** Spaces do not share memory implicitly, so each Space gets its own Honcho workspace by default. */
 export function honchoWorkspaceId(settings: Record<string, string>, spaceId: string): string {
   const configured = settings.workspaceId?.trim();
-  return honchoResourceId(configured || `rakazo-${spaceId}`);
+  return honchoResourceId(configured || `lares-${spaceId}`);
 }
 
 export function honchoBotPeerId(botId: string): string {

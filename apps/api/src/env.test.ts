@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { loadEnv, parseExtraAuthOrigins, withEnvOverrides } from "./env.js";
 
 const base = {
-  DATABASE_URL: "postgres://rakazo:rakazo@127.0.0.1:5433/rakazo",
+  DATABASE_URL: "postgres://lares:lares@127.0.0.1:5433/lares",
   NODE_ENV: "test",
 };
 

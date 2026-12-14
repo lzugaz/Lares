@@ -26,9 +26,9 @@ services:
   postgres:
     image: ${OLD_IMAGE}
     environment:
-      POSTGRES_USER: rakazo
+      POSTGRES_USER: lares
       POSTGRES_PASSWORD: owner-test-password
-      POSTGRES_DB: rakazo
+      POSTGRES_DB: lares
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -53,16 +53,16 @@ sql() { "$@" exec -T postgres psql -X -At -v ON_ERROR_STOP=1 -U lares -d lares; 
 as_app() {
   # shellcheck disable=SC2016 # expanded inside the container
   "${new[@]}" exec -T -e PGPASSWORD=app-test-password postgres sh -c \
-    'psql -X -At -v ON_ERROR_STOP=1 -h "$(hostname)" -U rakazo_app -d lares -c "$1"' sh "$1"
+    'psql -X -At -v ON_ERROR_STOP=1 -h "$(hostname)" -U lares_app -d lares -c "$1"' sh "$1"
 }
 
 "${old[@]}" up -d --wait --quiet-pull postgres
 # The shape the row-level security migration and provisionRuntimeRole leave behind.
 sql "${old[@]}" >/dev/null <<'SQL'
-CREATE ROLE rakazo_app LOGIN PASSWORD 'app-test-password' NOSUPERUSER NOBYPASSRLS;
-GRANT CONNECT ON DATABASE lares TO rakazo_app;
+CREATE ROLE lares_app LOGIN PASSWORD 'app-test-password' NOSUPERUSER NOBYPASSRLS;
+GRANT CONNECT ON DATABASE lares TO lares_app;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO rakazo_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO lares_app;
 CREATE TABLE threads (id serial PRIMARY KEY, "spaceId" text NOT NULL, title text);
 INSERT INTO threads ("spaceId", title)
   SELECT CASE WHEN i % 2 = 0 THEN 'space-a' ELSE 'space-b' END, 'thread ' || i
@@ -72,8 +72,8 @@ CREATE POLICY threads_tenant ON threads
   USING ("spaceId" = NULLIF(current_setting('app.space_id', true), ''));
 CREATE POLICY threads_system ON threads
   USING (current_setting('app.rls_bypass', true) = 'on');
-GRANT USAGE ON SCHEMA public TO rakazo_app;
-GRANT USAGE, SELECT ON SEQUENCE threads_id_seq TO rakazo_app;
+GRANT USAGE ON SCHEMA public TO lares_app;
+GRANT USAGE, SELECT ON SEQUENCE threads_id_seq TO lares_app;
 SQL
 "${old[@]}" stop postgres >/dev/null
 

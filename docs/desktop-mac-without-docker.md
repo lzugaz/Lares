@@ -63,7 +63,7 @@ A start, in order:
    `logs/postgres.log` and the app sees it stop. The start waits for the server that listens on the
    network: on a new volume the image's setup server also reports ready.
 4. Runs the bundle's migrate entrypoint (owner login `lares` with `POSTGRES_PASSWORD`, runtime
-   login `rakazo_app` with `POSTGRES_APP_PASSWORD`). The owner's name is fixed rather than read
+   login `lares_app` with `POSTGRES_APP_PASSWORD`). The owner's name is fixed rather than read
    from `POSTGRES_USER`, so it can never be the runtime login.
 5. Spawns API, worker and web with `ELECTRON_RUN_AS_NODE=1` on loopback ports. The API and worker get
    the `.env` minus Compose-only and owner-login lines (including `DATABASE_MIGRATION_URL`), plus
@@ -186,7 +186,7 @@ Nothing below is in the app download. All of it is fetched the first time **This
   answer in `.desktop-stack-choice`. **Keep Docker** keeps today's path. **Move** keeps the same
   `.env` (so `BETTER_AUTH_SECRET`, `ENCRYPTION_KEY` and the other secrets carry over) and, on the
   next start, after the database VM is up and before migrations: empties the `lares` database,
-  stops the Docker API, worker, web and supervisor, creates the `rakazo_app` role if it is missing,
+  stops the Docker API, worker, web and supervisor, creates the `lares_app` role if it is missing,
   then streams `pg_dump --format=custom` from the Docker database container through the app into
   `pg_restore --no-owner --exit-on-error` in the database VM. Both run each database's own tools
   over its local socket, so no password is used and no shell runs on the Mac. It then copies `/data`

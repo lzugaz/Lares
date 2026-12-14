@@ -35,7 +35,6 @@ import {
   upsertEnvAssignments,
   validateUpdateRequest,
 } from "@lares/core";
-import { adoptLegacyEnv, renameLegacyEnvKeys } from "@lares/core/node/legacy-env";
 import { hasValidBearerToken } from "@lares/core/node/secrets-guard";
 import type { Logger } from "@lares/logging";
 import { bestEffort, SERVICE_NAMES } from "@lares/logging";
@@ -364,7 +363,7 @@ export function createUpdaterApp(
 
   async function readEnvFile() {
     try {
-      return renameLegacyEnvKeys(await readFile(config.envFile, "utf8"));
+      return await readFile(config.envFile, "utf8");
     } catch (error) {
       throw new UpdateRefused(
         `Could not read the deployment environment file at ${config.envFile}: ${error instanceof Error ? error.message : String(error)}`,
@@ -917,7 +916,6 @@ export function createUpdaterApp(
 }
 
 async function startUpdater() {
-  adoptLegacyEnv();
   const logger = await createRootLogger(SERVICE_NAMES.updater);
   const config = resolveUpdaterConfig(process.env);
   const app = createUpdaterApp(config, { logger });

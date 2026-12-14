@@ -19,7 +19,7 @@ CREATE POLICY "memory_embeddings_system" ON "memory_embeddings"
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "memory_embeddings" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "memory_embeddings" TO lares_app;
   END IF;
 END $$;

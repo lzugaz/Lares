@@ -2,12 +2,6 @@
 
 set -Eeuo pipefail
 
-# compat-shim(after v0.23.0): an install made before the rename still sets RAKAZO_* names.
-for legacy_name in $(compgen -v RAKAZO_ || true); do
-  current_name="LARES_${legacy_name#RAKAZO_}"
-  [[ -n "${!current_name+x}" ]] || export "${current_name}=${!legacy_name}"
-done
-
 DEPLOY_USER="${DEPLOY_USER:-deploy}"
 SSH_PORT="${SSH_PORT:-22}"
 [[ "${SSH_PORT}" =~ ^[0-9]+$ ]] && ((SSH_PORT > 0 && SSH_PORT <= 65535)) || { echo "Invalid SSH_PORT" >&2; exit 1; }
@@ -156,7 +150,7 @@ systemctl restart lares-drop-ip-options.service
 if [[ -z "${LARES_DEPLOY_DIR:-}" && -r /etc/lares/deploy.env ]]; then
   LARES_DEPLOY_DIR="$(sed -n 's/^LARES_DEPLOY_DIR=//p' /etc/lares/deploy.env | tail -1 | tr -d '"')"
 fi
-DEPLOY_DIR="${LARES_DEPLOY_DIR:-/srv/rakazo}"
+DEPLOY_DIR="${LARES_DEPLOY_DIR:-/srv/lares}"
 [[ "${DEPLOY_DIR}" == /* ]] || { echo "LARES_DEPLOY_DIR must be an absolute path" >&2; exit 1; }
 DEPLOY_HOME="$(getent passwd "${DEPLOY_USER}" | cut -d: -f6)"
 

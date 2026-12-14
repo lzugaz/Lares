@@ -23,10 +23,7 @@ const ARTIFACT_PATH = "/api/artifacts";
 /** The file's name rides in a header, URI-encoded, so it stays out of URL access logs. */
 function fileNameHeader(request: Request) {
   try {
-    // compat-shim(after v0.23.0): a client loaded before the rename sends the old name.
-    const name =
-      request.headers.get("x-lares-file-name") ?? request.headers.get("x-rakazo-file-name");
-    return decodeURIComponent(name ?? "");
+    return decodeURIComponent(request.headers.get("x-lares-file-name") ?? "");
   } catch {
     return "";
   }

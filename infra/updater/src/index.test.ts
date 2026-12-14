@@ -752,10 +752,10 @@ describe("child process environment", () => {
     // The child environment is rebuilt from an allowlist, so GIT_CONFIG_* set on the Compose
     // service never reaches git. Without these three, every git call exits 128 with "detected
     // dubious ownership" on the layout docs/self-host-production.md recommends.
-    const env = commandEnvironment({ LARES_DEPLOY_DIR: "/srv/rakazo" });
+    const env = commandEnvironment({ LARES_DEPLOY_DIR: "/srv/lares" });
     expect(env.GIT_CONFIG_COUNT).toBe("1");
     expect(env.GIT_CONFIG_KEY_0).toBe("safe.directory");
-    expect(env.GIT_CONFIG_VALUE_0).toBe("/srv/rakazo");
+    expect(env.GIT_CONFIG_VALUE_0).toBe("/srv/lares");
   });
 
   it("keeps the exemption scoped to the deployment directory, whoever calls it", () => {

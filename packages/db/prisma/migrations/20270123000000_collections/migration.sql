@@ -162,12 +162,12 @@ ALTER TABLE "sidebar_pins" ADD CONSTRAINT "sidebar_pins_target_xor_check" CHECK 
 
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app') THEN
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "collections" TO rakazo_app;
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_records" TO rakazo_app;
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_keys" TO rakazo_app;
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_relations" TO rakazo_app;
-    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_activities" TO rakazo_app;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'lares_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "collections" TO lares_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_records" TO lares_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_keys" TO lares_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_relations" TO lares_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON "collection_record_activities" TO lares_app;
   END IF;
 END $$;
 

@@ -1,7 +1,6 @@
 import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
-import { adoptLegacyEnv } from "@lares/core/node/legacy-env";
 
 export type CliConfig = { url: string; key: string };
 
@@ -19,19 +18,14 @@ export async function loadConfig(
   given: NodeJS.ProcessEnv = process.env,
 ): Promise<CliConfig | null> {
   const env = { ...given };
-  adoptLegacyEnv(env);
   const fromEnv = (url: string, key: string) => ({ url: url.replace(/\/+$/, ""), key });
   // The environment alone is enough; a broken saved file must not stand in its way.
   if (env.LARES_URL && env.LARES_API_KEY) return fromEnv(env.LARES_URL, env.LARES_API_KEY);
   let saved: Partial<CliConfig> = {};
-  // compat-shim(after v0.23.0): the login saved under the folder from before the rename.
-  for (const file of [configPath(env), configFolder(env, "rakazo")]) {
-    try {
-      saved = JSON.parse(await readFile(file, "utf8")) as Partial<CliConfig>;
-      break;
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    }
+  try {
+    saved = JSON.parse(await readFile(configPath(env), "utf8")) as Partial<CliConfig>;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
   const url = env.LARES_URL || saved.url;
   // A saved key goes only to the server it was saved for, never to one the environment names.

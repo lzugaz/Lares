@@ -155,7 +155,7 @@ describe("BotAvatar", () => {
 
   function render(
     color: string,
-    avatarSet?: "organic" | "rakazo",
+    avatarSet?: "organic" | "lares",
     props: Partial<BotAvatarProps> = {},
     focused = true,
   ) {
@@ -274,12 +274,12 @@ describe("BotAvatar", () => {
   it("draws an earlier studio shape and the removed logo set as Lares characters", () => {
     const shape = render("#8B5CF6::shape_3");
     expect(bodies(shape)).toEqual(bodies(render("#8B5CF6::lares_column")));
-    const logo = render("#8B5CF6", "rakazo");
+    const logo = render("#8B5CF6", "lares");
     expect(bodies(logo)).toEqual(bodies(render("#8B5CF6::lares_centurion")));
   });
 
   it("keeps a custom picture when the stored set is the removed logo set", () => {
-    const view = render("data:image/png;base64,abc", "rakazo");
+    const view = render("data:image/png;base64,abc", "lares");
     expect(view.querySelector("img")?.getAttribute("src")).toBe("data:image/png;base64,abc");
     expect(bodies(view)).toEqual([]);
   });
