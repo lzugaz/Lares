@@ -6,11 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-14
+
+### Changed
+
+- **Clean install required.** Every leftover upstream name is gone: the database login and name, server folders, container names, `LARES_*` settings only, the Mac app ID (`dev.lares.desktop`) and `lares://` links. Earlier Lares installs and account exports do not carry over; install fresh.
+- **Faster local models.** Local models see a shorter tool list (more tools are found on demand), think only when asked, stay loaded in Ollama, and get only the memory a turn needs.
+
 ### Added
 
+- **Privacy mode.** **Settings → General → Privacy** keeps everything on this computer: online models, web search and browsing, email and chat-app sends, push, online apps and app servers, cloud computers, hosted memory and analytics are refused while it is on. A lock in the sidebar shows it.
+- **Ask your own documents.** Add folders in **Settings → Memory → Documents bots can search** (Mac app) and bots answer from your text, Markdown and CSV files with the file and line. Hidden files, keys and credential files are never read.
+- **Memory search by meaning.** With a local model and `ollama pull nomic-embed-text`, memory and document search also find entries that mean the same thing without sharing words.
+- **Better model suggestions.** Model settings suggests a newer or better-fitting local model for this computer, with one click to download and switch.
+- **Connect apps when needed.** When a task needs an app you have not connected, the bot asks you to connect it. Dropbox, Square and Intercom join the one-step app list.
+- **Follow-ups and patterns.** Bots follow up on open items and notice requests you repeat, and offer to make them routines.
 - **One profile of you, shared by all your bots, and a page that shows it.** Bots now save lasting facts about you (the name you go by, where you live, diet, family, work, how you like to be spoken to) once, with `remember`'s new `about_user` option, so telling one bot you moved updates every bot. Only you see it, only in your own private chats (or a space you are alone in). **Settings → Memory** lists it and each bot's private memory of you, lets you edit or delete any entry, and can forget everything about you.
 - **Bots can text or call you when they need you.** Connect your own Twilio account and verify your phone number in **Settings → Voice**, then choose **Call or text me when a bot needs me**. Approvals and questions reach your phone, and bots get a `contact_owner` tool that can only reach your verified number, at most six times an hour.
-
 - **Bots can search the web reliably and know roughly where you are.** Docker and the Mac app now run a private SearXNG search service (DuckDuckGo stays as the backup), and **Settings → General** has an optional **Your city or area** so bots can answer "nearby" questions or ask where you are.
 
 ### Security
