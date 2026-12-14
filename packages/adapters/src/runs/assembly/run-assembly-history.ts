@@ -1,4 +1,4 @@
-import type { SemanticMemoryResult } from "@lares/adapter-kit";
+import type { AgentRunRequest, SemanticMemoryResult } from "@lares/adapter-kit";
 import { isModelImageBlock } from "@lares/contracts";
 import {
   botMessageAllowsSilence,
@@ -13,6 +13,9 @@ import {
 } from "@lares/db";
 import { fastDecisions } from "../../attention/fast-decisions.js";
 import { loadAgentMemory } from "../../memory/memory-context.js";
+import { databaseVectorCache } from "../../memory/memory-embedding-cache.js";
+import type { MeaningRanker } from "../../memory/memory-embeddings.js";
+import { createMeaningRanker, memoryEmbedderFor } from "../../memory/memory-embeddings.js";
 import { latestEndedDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
 import { selectTurnMemory } from "../../memory/memory-selection.js";
@@ -354,6 +357,7 @@ export async function loadTurnContext(
     memoryDocuments: memoryResult.documents,
     /** Set by selectRunMemory when only some entries are shown. */
     memoryIndexed: false,
+    memoryMeaning: undefined as MeaningRanker | undefined,
     memoryArchiveAvailable: memoryResult.hasArchive,
     scratchpadContext,
     ticketContext,
@@ -376,13 +380,20 @@ export async function selectRunMemory(
     records: RunRecords;
     connected: ConnectedRun;
     turnContext: TurnContext;
-    mainRunModel: { provider: string; baseUrl?: string };
+    mainRunModel: Pick<
+      AgentRunRequest["model"],
+      "provider" | "baseUrl" | "apiKey" | "headers" | "allowPrivateEndpoint"
+    >;
   },
 ): Promise<TurnContext> {
   const { deps, run, secrets } = hold;
   const { peerMessage, task } = parts.records;
   const { turnContext } = parts;
   if (!turnContext.memoryDocuments.length) return turnContext;
+  const embedder = memoryEmbedderFor(parts.mainRunModel);
+  const meaning = embedder
+    ? createMeaningRanker({ embedder, cache: databaseVectorCache(deps.prisma, run.spaceId) })
+    : undefined;
   const memory = await selectTurnMemory({
     documents: turnContext.memoryDocuments,
     query: {
@@ -399,8 +410,14 @@ export async function selectRunMemory(
     },
     servedLocally: servedLocally(parts.mainRunModel),
     decisions: deps.fastDecisions ?? (await fastDecisions()),
+    meaning,
     context: parts.connected.context,
     hide: (text) => redactSecrets(text, secrets),
   });
-  return { ...turnContext, memoryDocuments: memory.documents, memoryIndexed: memory.indexed };
+  return {
+    ...turnContext,
+    memoryDocuments: memory.documents,
+    memoryIndexed: memory.indexed,
+    memoryMeaning: meaning,
+  };
 }

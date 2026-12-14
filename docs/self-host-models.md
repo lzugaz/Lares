@@ -109,6 +109,25 @@ keys, it stays on the API and worker and is redacted from run output. Use HTTPS 
 is trusted. To make a local model the deployment model, set `PI_DEFAULT_PROVIDER=local`,
 `PI_DEFAULT_MODEL` to one of `LARES_LOCAL_MODELS` and `PI_DEFAULT_CREDENTIALS=host`.
 
+### Memory search by meaning
+
+A bot whose memory is too long to read whole picks the entries each turn needs by shared words. To
+also match by meaning (a question about what to cook finds "is vegetarian"), pull a small embedding
+model on the same server and name it:
+
+```sh
+ollama pull nomic-embed-text
+```
+
+```env
+LARES_LOCAL_EMBEDDING_MODEL=nomic-embed-text
+```
+
+It applies to runs whose model is served locally and uses that model's connection (`/v1/embeddings`).
+Each entry is embedded once and its vector is cached in the database. The search has a short
+deadline; if the server is down, slow or lacks the model, the turn uses the word ranking and the
+server is not asked again for 30 seconds.
+
 A model in `LARES_LOCAL_REASONING_MODELS` offers thinking levels and sends the chosen level as
 `reasoning_effort` (`medium` by default, `none` when thinking is off). Other local models never
 receive the field.

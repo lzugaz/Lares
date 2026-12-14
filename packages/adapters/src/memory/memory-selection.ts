@@ -3,14 +3,10 @@ import { byteLength, deadlineSignal, sliceWellFormed, withAbort } from "@lares/c
 import { getLogger } from "@lares/logging";
 import type { MemoryPromptDocument } from "./memory-context.prompt.js";
 import { agentMemoryMaxBytes } from "./memory-context.prompt.js";
+import type { MeaningRanker } from "./memory-embeddings.js";
+import { rankForTurn } from "./memory-embeddings.js";
 import type { MemoryEntry } from "./memory-index.js";
-import {
-  documentsWithEntries,
-  entryKey,
-  memoryEntries,
-  newerFirst,
-  rankMemoryEntries,
-} from "./memory-index.js";
+import { documentsWithEntries, entryKey, memoryEntries, newerFirst } from "./memory-index.js";
 import { MEMORY_RELEVANCE_VERSION, memoryRelevanceQuestion } from "./memory-relevance.prompt.js";
 
 /**
@@ -35,7 +31,8 @@ type TurnMemory = { documents: MemoryPromptDocument[]; indexed: boolean };
 
 /**
  * Memory over the budget is shown as entries: those with an end (a state in force), the newest,
- * then those this turn is about, ranked by shared words and, when a decision engine is configured,
+ * then those this turn is about, ranked by shared words (fused with closeness in meaning when an
+ * embedding model is configured) and, when a decision engine is configured,
  * by its answer on whether the turn needs each. A model on a local server gets a small budget and
  * a few entries; any other only past the size it could read whole, filled up to that size.
  */
@@ -44,6 +41,8 @@ export async function selectTurnMemory(input: {
   query: TurnMemoryQuery;
   servedLocally: boolean;
   decisions?: FastDecisionProvider;
+  /** Finds entries by meaning, fused with the word ranking; absent leaves the word ranking alone. */
+  meaning?: MeaningRanker;
   context: AdapterContext;
   /** Hides protected values in text sent to the decision engine. */
   hide?: (text: string) => string;
@@ -61,7 +60,7 @@ export async function selectTurnMemory(input: {
   const core = [...entries.filter((entry) => entry.ends).sort(newerFirst), ...recent];
   const coreKeys = new Set(core.map(entryKey));
   const rest = entries.filter((entry) => !coreKeys.has(entryKey(entry)));
-  const ranked = rankMemoryEntries(rest, query);
+  const ranked = await rankForTurn(rest, query, input.meaning, input.context.signal);
   const relevant =
     (input.decisions &&
       (await decideRelevant(

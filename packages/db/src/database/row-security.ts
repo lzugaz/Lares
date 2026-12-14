@@ -136,6 +136,7 @@ export const ROW_SECURITY_MODELS: ReadonlySet<string> = new Set([
   "NativeCalendarRequest",
   "DeviceInvocation",
   "MemoryRevision",
+  "MemoryEmbedding",
   "MemberMemoryDocument",
   "MemberMemoryRevision",
   "MemorySuggestion",

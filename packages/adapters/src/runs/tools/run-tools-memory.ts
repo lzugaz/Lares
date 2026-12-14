@@ -24,9 +24,10 @@ import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { readAgentMemory } from "../../memory/memory-context.js";
 import { RECALL_NO_MATCH_NOTE, SCOPE_LABELS } from "../../memory/memory-context.prompt.js";
+import { rankForTurn } from "../../memory/memory-embeddings.js";
 import { latestEndedDate, stampMemoryEntry, userMemoryDate } from "../../memory/memory-expiry.js";
 import { reportRecallFailure } from "../../memory/memory-failures.js";
-import { memoryEntries, rankMemoryEntries } from "../../memory/memory-index.js";
+import { memoryEntries } from "../../memory/memory-index.js";
 import {
   TEAM_LEARNING_ALREADY_SUGGESTED_NOTE,
   TEAM_LEARNING_CONTAINS_CREDENTIALS,
@@ -283,7 +284,7 @@ async function recallMemoryEntries(ctx: RunContext, query: string) {
     latestEndedDate(deps.now?.() ?? new Date()),
     ctx.privateMemberUserId ?? undefined,
   );
-  const entries = rankMemoryEntries(
+  const ranked = await rankForTurn(
     memoryEntries(
       documents.map((document) => ({
         ...document,
@@ -291,13 +292,14 @@ async function recallMemoryEntries(ctx: RunContext, query: string) {
       })),
     ),
     { text: query },
-  )
-    .slice(0, RECALLED_ENTRIES)
-    .map(({ entry }) => ({
-      memory: SCOPE_LABELS[entry.scope],
-      ...(entry.heading && { heading: entry.heading }),
-      text: escapePromptData(entry.text),
-    }));
+    ctx.memory.meaning,
+    context.signal,
+  );
+  const entries = ranked.slice(0, RECALLED_ENTRIES).map(({ entry }) => ({
+    memory: SCOPE_LABELS[entry.scope],
+    ...(entry.heading && { heading: entry.heading }),
+    text: escapePromptData(entry.text),
+  }));
   return entries.length ? { entries } : { entries, note: RECALL_NO_MATCH_NOTE };
 }
 

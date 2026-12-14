@@ -51,6 +51,7 @@ import type { ComputerExecutionLease } from "../../computers/computer-lifecycle.
 import type { UnchangedVisualStreak } from "../../computers/screens/computer-tools.js";
 import type { selectRunConnections } from "../../integrations/connection-context.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
+import type { MeaningRanker } from "../../memory/memory-embeddings.js";
 import type { loadBotMessageContext } from "../../messaging/bot-messages.js";
 import { routineItemNotes } from "../../routines/items/routine-items.tool-definition.js";
 import { namedAgentTools } from "../../runtime/pi/tools/pi-runtime-tools.js";
@@ -392,6 +393,8 @@ export interface RunContext {
     scope: ReturnType<typeof effectiveMemoryScope> | null;
     /** The turn shows only some built-in memory entries; recall_memory searches the rest. */
     indexed?: boolean;
+    /** Finds entries by meaning when an embedding model is configured. */
+    meaning?: MeaningRanker;
   };
   scripted: boolean;
   script: ReturnType<typeof inferScript> | undefined;

@@ -1,0 +1,258 @@
+import { createHash } from "node:crypto";
+import { deadlineSignal } from "@lares/core";
+import { bestEffort, getLogger } from "@lares/logging";
+import {
+  assertAllowedOpenAiCompatibleUrl,
+  loopbackOnHost,
+  servedLocally,
+} from "../models/endpoints/openai-compatible-url.js";
+import { localBaseUrl } from "../runtime/pi/models/pi-local-provider.js";
+import { LOCAL_PROVIDER_ID, localModelsApiKey } from "../runtime/pi/models/pi-local-provider-id.js";
+import type { MemoryEntry } from "./memory-index.js";
+import { entryKey, newerFirst, rankMemoryEntries } from "./memory-index.js";
+
+/** Embedding model on the operator's local OpenAI-compatible server; unset keeps word ranking only. */
+const EMBEDDING_MODEL_ENV = "LARES_LOCAL_EMBEDDING_MODEL";
+
+/** The whole meaning search for a turn: a slower answer is dropped for the word ranking. */
+const MEANING_DEADLINE_MS = 1_200;
+/** After a failure the server is not asked again for this long. */
+const COOLDOWN_MS = 30_000;
+const BATCH = 32;
+/** Entries the meaning ranking keeps; the rest only add noise to the fusion. */
+const MEANING_TOP = 20;
+/** Reciprocal rank fusion constant (Cormack et al., 2009). */
+const RRF_K = 60;
+const MAX_LIVE_VECTORS = 5_000;
+
+type Scored = Array<{ entry: MemoryEntry; score: number }>;
+
+export type MemoryEmbedder = {
+  /** Names the endpoint and model, so vectors and failures are never shared across servers. */
+  id: string;
+  model: string;
+  embed(texts: string[], signal: AbortSignal): Promise<Float32Array[]>;
+};
+
+/** Vectors kept by content hash, so an entry is embedded once per model, not once per turn. */
+export type VectorCache = {
+  read(model: string, hashes: string[]): Promise<Map<string, Float32Array>>;
+  write(model: string, vectors: Map<string, Float32Array>): Promise<void>;
+};
+
+/** Entries ranked by closeness in meaning to the text; undefined when the search is unavailable. */
+export type MeaningRanker = (
+  entries: readonly MemoryEntry[],
+  text: string,
+  signal?: AbortSignal,
+) => Promise<Scored | undefined>;
+
+/** The prefixes some embedding models are trained with for queries and for the texts searched. */
+function instructions(model: string): { query: string; document: string } {
+  if (model.startsWith("nomic-embed-text"))
+    return { query: "search_query: ", document: "search_document: " };
+  if (model.startsWith("embeddinggemma"))
+    return { query: "task: search result | query: ", document: "title: none | text: " };
+  if (model.startsWith("mxbai-embed"))
+    return { query: "Represent this sentence for searching relevant passages: ", document: "" };
+  return { query: "", document: "" };
+}
+
+function normalize(vector: ArrayLike<number>): Float32Array {
+  const out = Float32Array.from(vector);
+  let norm = 0;
+  for (const value of out) norm += value * value;
+  norm = Math.sqrt(norm) || 1;
+  return out.map((value) => value / norm);
+}
+
+/** An embedding server speaking the OpenAI `/embeddings` protocol, as Ollama does under `/v1`. */
+export function openAiCompatibleEmbedder(input: {
+  baseUrl: string;
+  model: string;
+  apiKey?: string;
+  headers?: Record<string, string>;
+  fetch?: typeof fetch;
+}): MemoryEmbedder {
+  const url = `${input.baseUrl.replace(/\/+$/, "")}/embeddings`;
+  const send = input.fetch ?? fetch;
+  return {
+    id: `${url}\0${input.model}`,
+    model: input.model,
+    async embed(texts, signal) {
+      const response = await send(url, {
+        method: "POST",
+        signal,
+        headers: {
+          "content-type": "application/json",
+          ...(input.apiKey ? { authorization: `Bearer ${input.apiKey}` } : {}),
+          ...input.headers,
+        },
+        body: JSON.stringify({ model: input.model, input: texts }),
+      });
+      if (!response.ok) throw new Error(`embeddings request failed with ${response.status}`);
+      const body = (await response.json()) as {
+        data?: Array<{ index?: number; embedding?: number[] }>;
+      };
+      const rows = [...(body.data ?? [])].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+      if (rows.length !== texts.length || rows.some((row) => !Array.isArray(row.embedding)))
+        throw new Error("embeddings response did not match the request");
+      return rows.map((row) => normalize(row.embedding!));
+    },
+  };
+}
+
+/**
+ * The embedder for a run on the operator's own model server, over the run's own connection, or
+ * undefined while `LARES_LOCAL_EMBEDDING_MODEL` is unset or the model runs anywhere else.
+ */
+export function memoryEmbedderFor(
+  model: {
+    provider: string;
+    baseUrl?: string;
+    apiKey?: string;
+    headers?: Record<string, string>;
+    allowPrivateEndpoint?: boolean;
+  },
+  env: NodeJS.ProcessEnv = process.env,
+): MemoryEmbedder | undefined {
+  const name = env[EMBEDDING_MODEL_ENV]?.trim();
+  if (!name || !servedLocally(model)) return undefined;
+  try {
+    const local = model.provider === LOCAL_PROVIDER_ID;
+    const base = loopbackOnHost(
+      assertAllowedOpenAiCompatibleUrl(local ? localBaseUrl() : (model.baseUrl ?? ""), {
+        allowPrivate: local || model.allowPrivateEndpoint === true,
+      }),
+    );
+    return openAiCompatibleEmbedder({
+      baseUrl: base.href,
+      model: name,
+      apiKey: local ? localModelsApiKey(env) : model.apiKey,
+      headers: model.headers,
+    });
+  } catch (error) {
+    getLogger().warn("memory embeddings not available for this model connection", { error });
+    return undefined;
+  }
+}
+
+function documentText(entry: MemoryEntry): string {
+  return `${entry.heading.replace(/^#+\s*/, "")} ${entry.text}`.trim();
+}
+
+const hashOf = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 32);
+
+// Vectors this process has seen, so a turn rarely reads the cache store; and servers that
+// failed lately, so a down server costs one failed request per cooldown, not one per turn.
+const live = new Map<string, Float32Array>();
+const downUntil = new Map<string, number>();
+
+function remember(key: string, vector: Float32Array) {
+  live.delete(key);
+  live.set(key, vector);
+  if (live.size > MAX_LIVE_VECTORS) live.delete(live.keys().next().value!);
+}
+
+/**
+ * Ranks entries by meaning: the entries and the text are embedded (entries only once, from the
+ * cache after that) and ordered by cosine similarity. Any failure or a missed deadline gives
+ * undefined, and vectors already computed are kept for the next turn.
+ */
+export function createMeaningRanker(input: {
+  embedder: MemoryEmbedder;
+  cache?: VectorCache;
+  now?: () => number;
+}): MeaningRanker {
+  const { embedder, cache } = input;
+  const now = input.now ?? Date.now;
+  const prefixes = instructions(embedder.model);
+  return async (entries, text, outer) => {
+    if (!entries.length || !text.trim() || now() < (downUntil.get(embedder.id) ?? 0))
+      return undefined;
+    const signal = deadlineSignal(MEANING_DEADLINE_MS, outer);
+    try {
+      const documents = entries.map((entry) => {
+        const prompt = prefixes.document + documentText(entry);
+        return { entry, key: `${embedder.id}\0${hashOf(prompt)}`, hash: hashOf(prompt), prompt };
+      });
+      const unseen = documents.filter(({ key }) => !live.has(key));
+      if (cache && unseen.length) {
+        const stored = await bestEffort(
+          "read cached memory vectors",
+          cache.read(
+            embedder.model,
+            unseen.map(({ hash }) => hash),
+          ),
+        );
+        for (const { key, hash } of unseen) {
+          const vector = stored?.get(hash);
+          if (vector) remember(key, vector);
+        }
+      }
+      // The query and the missing entries are embedded together; each batch is saved as it
+      // returns, so a timeout loses no finished work.
+      const missing = new Map(
+        documents.filter(({ key }) => !live.has(key)).map((document) => [document.key, document]),
+      );
+      const pending = [...missing.values()];
+      const embedMissing = async () => {
+        for (let start = 0; start < pending.length; start += BATCH) {
+          const batch = pending.slice(start, start + BATCH);
+          const vectors = await embedder.embed(
+            batch.map(({ prompt }) => prompt),
+            signal,
+          );
+          const fresh = new Map<string, Float32Array>();
+          batch.forEach(({ key, hash }, index) => {
+            remember(key, vectors[index]!);
+            fresh.set(hash, vectors[index]!);
+          });
+          if (cache) await bestEffort("save memory vectors", cache.write(embedder.model, fresh));
+        }
+      };
+      const [[query]] = await Promise.all([
+        embedder.embed([prefixes.query + text], signal),
+        embedMissing(),
+      ]);
+      return documents
+        .map(({ entry, key }) => {
+          const vector = live.get(key)!;
+          let score = 0;
+          for (let i = 0; i < query!.length; i += 1) score += query![i]! * (vector[i] ?? 0);
+          return { entry, score };
+        })
+        .sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry))
+        .slice(0, MEANING_TOP);
+    } catch (error) {
+      downUntil.set(embedder.id, now() + COOLDOWN_MS);
+      getLogger().warn("memory meaning search unavailable", { error });
+      return undefined;
+    }
+  };
+}
+
+/** Reciprocal rank fusion: an entry ranked well by any list ranks well, by several better. */
+export function fuseRankings(lists: Scored[]): Scored {
+  const fused = new Map<string, { entry: MemoryEntry; score: number }>();
+  for (const list of lists)
+    list.forEach(({ entry }, rank) => {
+      const key = entryKey(entry);
+      const current = fused.get(key) ?? { entry, score: 0 };
+      current.score += 1 / (RRF_K + rank + 1);
+      fused.set(key, current);
+    });
+  return [...fused.values()].sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry));
+}
+
+/** Word ranking, fused with the ranking by meaning when there is one; the word ranking alone otherwise. */
+export async function rankForTurn(
+  entries: readonly MemoryEntry[],
+  query: { text: string; context?: string },
+  meaning?: MeaningRanker,
+  signal?: AbortSignal,
+): Promise<Scored> {
+  const words = rankMemoryEntries(entries, query);
+  const byMeaning = await meaning?.(entries, query.text, signal);
+  return byMeaning?.length ? fuseRankings([words, byMeaning]) : words;
+}

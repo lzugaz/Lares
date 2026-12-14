@@ -970,6 +970,7 @@ model Member {
 }
 
 model Space {
+  memoryEmbeddings MemoryEmbedding[]
   meetingSessions MeetingSession[]
   meetingAllowanceUses MeetingAllowanceUse[]
   aiDataConsents              AiDataConsent[]
@@ -2388,6 +2389,21 @@ model MemoryRevision {
 
   @@unique([documentId, revision])
   @@map("memory_revisions")
+}
+
+/// A text's embedding by content hash, so meaning search embeds each memory entry once per model.
+/// Holds no text: a vector is only looked up by a caller that already has the text.
+model MemoryEmbedding {
+  spaceId     String
+  space       Space    @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  model       String
+  contentHash String
+  /// Little-endian float32 values of the normalised vector.
+  vector      Bytes
+  createdAt   DateTime @default(now())
+
+  @@id([spaceId, model, contentHash])
+  @@map("memory_embeddings")
 }
 
 /// A member's private memory with a private bot: never shown to other members.
