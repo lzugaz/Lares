@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { asSystem, createDb, runAsTenant } from "@lares/db";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { userKnowledgeRoots } from "./knowledge-search.js";
 
 // The runtime login applies row-level security as a deployment does; the owner login seeds.
@@ -18,8 +18,12 @@ describe.skipIf(!enabled)("a person's document folders (PostgreSQL)", () => {
   let owner: ReturnType<typeof createDb>;
   let app: ReturnType<typeof createDb>;
 
-  beforeAll(async () => {
+  // The suite config restores the environment before every test.
+  beforeEach(() => {
     vi.stubEnv("LARES_KNOWLEDGE_FOLDERS", "on");
+  });
+
+  beforeAll(async () => {
     owner = createDb(migrationUrl!);
     app = createDb(runtimeUrl!, { poolMax: 4 });
     const system = asSystem(owner.prisma);
@@ -45,7 +49,6 @@ describe.skipIf(!enabled)("a person's document folders (PostgreSQL)", () => {
   });
 
   afterAll(async () => {
-    vi.unstubAllEnvs();
     if (!owner) return;
     const system = asSystem(owner.prisma);
     await system.space.deleteMany({ where: { id: spaceId } });

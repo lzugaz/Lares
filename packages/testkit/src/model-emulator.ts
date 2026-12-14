@@ -86,6 +86,12 @@ export async function startModelEmulator(options: {
       response.end(JSON.stringify({ object: "list", data: [{ id: modelId, object: "model" }] }));
       return;
     }
+    // Like a local server without the embedding model pulled, so memory falls back to words.
+    if (request.url === "/v1/embeddings") {
+      response.writeHead(404, { "content-type": "application/json" });
+      response.end(JSON.stringify({ error: { message: "model not found" } }));
+      return;
+    }
     void (async () => {
       assert.equal(request.method, "POST", "Expected a model POST request");
       assert.equal(request.url, "/v1/chat/completions", "Unexpected model endpoint");
