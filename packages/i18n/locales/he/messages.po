@@ -2577,6 +2577,11 @@ msgstr "לחסום"
 msgid "Blocked"
 msgstr "חסום"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "חוסם מודלים מתארחים, גישה לאינטרנט, אפליקציות מקוונות, דוא\"ל והודעות יוצאים, מחשבי ענן ומדידת שימוש."
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3230,6 +3235,10 @@ msgstr "צ׳אטים"
 msgid "Chats and other work"
 msgstr "צ׳אטים ועבודה אחרת"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "שיחות ייכשלו עד שתבחר מודל שרץ במחשב הזה."
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3324,6 +3333,7 @@ msgstr "בחירת צורה או צבע לבוט, או העלאת תמונה"
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5383,6 +5393,7 @@ msgstr "לא ניתן להריץ את הרוטינה"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8650,6 +8661,11 @@ msgstr "קנבן"
 msgid "Keep"
 msgstr "להשאיר"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "השאר הכול במחשב הזה"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "השארה בטקסט"
@@ -11707,9 +11723,15 @@ msgstr "קודם: {value}"
 msgid "Priority"
 msgstr "עדיפות"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "פרטיות"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "מצב הפרטיות פעיל: שום דבר לא יוצא מהמחשב הזה"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16866,6 +16888,14 @@ msgstr "הנתונים שלך"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "היום שלך במבט אחד, בכל בוקר של יום עבודה"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "מודל ברירת המחדל שלך רץ באינטרנט"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "מודל ברירת המחדל שלך רץ באינטרנט. בחר מודל מקומי במודלים."
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

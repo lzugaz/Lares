@@ -5,6 +5,7 @@ import {
   findConnectedModelCredential,
   hasHostedModelCredits,
   hostCredentialSource,
+  mainModelServedLocally,
   mcpStdioAvailable,
   memberHoldsUnspentCreditGrant,
   resolveMemberMainModel,
@@ -50,6 +51,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         ...chatPreferencesSelect,
         notificationSounds: true,
         labs: true,
+        privacyMode: true,
         signupSurvey: { select: { userId: true } },
         signupSurface: true,
         billingTrialUsedAt: true,
@@ -110,6 +112,17 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     timezone: user.timezone ?? null,
     location: user.location ?? null,
     locale: user.locale ?? null,
+    privacyMode: user.privacyMode,
+    // Runs stop on a model hosted online, so the account is told before they do.
+    privacyDefaultModelOnline:
+      user.privacyMode &&
+      !setup.needsModel &&
+      !(await mainModelServedLocally(
+        { prisma: deps.prisma, secretStore: deps.secrets },
+        actor.userId,
+        setup.main,
+        deps.env.defaultProvider,
+      )),
     billingEnabled: Boolean(deps.billing),
     // Only billing deployments ask; self-hosted installs never see the survey.
     needsSignupSurvey: Boolean(deps.billing) && !user.signupSurvey,

@@ -212,7 +212,7 @@ export async function retainRunConversation(
   if (!thread || thread.spaceId !== run.spaceId || (thread.botId !== run.botId && !thread.groupId))
     return done;
   const inGroup = Boolean(thread.groupId);
-  const configured = await deps.memoryProviders.resolve(run.spaceId);
+  const configured = await deps.memoryProviders.resolve(run.spaceId, run.userId);
   const provider = configured?.provider;
   if (!configured || !provider?.retainConversation) return done;
   const connectionIdentity = provider.connectionIdentity;
@@ -440,7 +440,7 @@ async function retainedRunProvider(
   pending: PendingTurn,
 ): Promise<{ run: RetainRun; provider: SemanticMemoryProvider } | undefined> {
   const run = { id: runId, ...pending.source };
-  const provider = (await deps.memoryProviders.resolve(run.spaceId))?.provider;
+  const provider = (await deps.memoryProviders.resolve(run.spaceId, run.userId))?.provider;
   if (!provider || provider.connectionIdentity !== pending.connectionIdentity) {
     getLogger().warn("memory.retain-turn stopped after its memory connection changed");
     return undefined;

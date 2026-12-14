@@ -2577,6 +2577,11 @@ msgstr "ブロック"
 msgid "Blocked"
 msgstr "ブロック中"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "ホスト型モデル、Webアクセス、オンラインアプリ、送信メールとメッセージ、クラウドコンピュータ、テレメトリをブロックします。"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3230,6 +3235,10 @@ msgstr "チャット"
 msgid "Chats and other work"
 msgstr "チャットとその他の作業"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "このコンピュータで動作するモデルを選ぶまで、チャットは失敗します。"
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3324,6 +3333,7 @@ msgstr "ボットの形や色を選ぶか、画像をアップロード"
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5383,6 +5393,7 @@ msgstr "ルーティンを実行できませんでした"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8650,6 +8661,11 @@ msgstr "かんばん"
 msgid "Keep"
 msgstr "そのまま"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "すべてをこのコンピュータ内に保つ"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "テキストのまま"
@@ -11707,9 +11723,15 @@ msgstr "以前: {value}"
 msgid "Priority"
 msgstr "優先度"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "プライバシー"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "プライバシーモードがオンです。このコンピュータの外には何も出ません"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16866,6 +16888,14 @@ msgstr "あなたのデータ"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "平日の朝ごとに、1日の予定をひと目で"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "既定のモデルはオンラインで動作します"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "既定のモデルはオンラインで動作します。モデルでローカルモデルを選んでください。"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

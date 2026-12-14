@@ -2,7 +2,12 @@ import { randomUUID } from "node:crypto";
 import type { AgentRunModel, AgentRuntime, SecretStore } from "@lares/adapter-kit";
 import { redactSecrets, savedThinkingLevel } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
-import { findModelCredential, findModelCredentialById, recordUsage } from "@lares/db";
+import {
+  findModelCredential,
+  findModelCredentialById,
+  privacyModeOn,
+  recordUsage,
+} from "@lares/db";
 import { getLogger } from "@lares/logging";
 import {
   approvedModelCreditOffering,
@@ -14,6 +19,7 @@ import {
   loadAdminDeploymentModelKey,
   matchingAdminDeploymentModel,
 } from "../../models/deployment-model.js";
+import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import {
   persistRefreshedModelCredential,
   refreshStoredModelCredential,
@@ -132,6 +138,12 @@ export class ModelTeamChatEngagementJudge implements TeamChatEngagementJudge {
         secretsToRedact.push(...values),
       );
       if (!resolved) return { act: false };
+      // Channel messages would go to a model hosted online; the bot answers without the check.
+      if (
+        !servedLocally(resolved.model) &&
+        (await privacyModeOn(this.deps.prisma, input.bot.userId))
+      )
+        return { act: false };
       secretsToRedact.push(
         ...secretValuesToRedact({
           kind: "openai_compatible",

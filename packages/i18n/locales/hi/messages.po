@@ -2577,6 +2577,11 @@ msgstr "ब्लॉक करें"
 msgid "Blocked"
 msgstr "ब्लॉक किया गया"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "होस्ट किए गए मॉडल, वेब एक्सेस, ऑनलाइन ऐप्स, आउटगोइंग ईमेल और संदेश, क्लाउड कंप्यूटर और टेलीमेट्री को ब्लॉक करता है।"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3230,6 +3235,10 @@ msgstr "चैट"
 msgid "Chats and other work"
 msgstr "चैट और अन्य काम"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "जब तक आप इस कंप्यूटर पर चलने वाला मॉडल नहीं चुनते, चैट विफल होंगी।"
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3324,6 +3333,7 @@ msgstr "बॉट का आकार और रंग चुनें, या �
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5383,6 +5393,7 @@ msgstr "रूटीन चलाया नहीं जा सका"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8650,6 +8661,11 @@ msgstr "कानबान"
 msgid "Keep"
 msgstr "रहने दें"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "सब कुछ इसी कंप्यूटर पर रखें"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "इनलाइन रखें"
@@ -11707,9 +11723,15 @@ msgstr "पहले: {value}"
 msgid "Priority"
 msgstr "प्राथमिकता"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "गोपनीयता"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "निजता मोड चालू है: इस कंप्यूटर से कुछ भी बाहर नहीं जाता"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16866,6 +16888,14 @@ msgstr "आपका डेटा"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "हर कार्यदिवस की सुबह, आपका दिन एक नज़र में"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "आपका डिफ़ॉल्ट मॉडल ऑनलाइन चलता है"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "आपका डिफ़ॉल्ट मॉडल ऑनलाइन चलता है। मॉडल में कोई स्थानीय मॉडल चुनें।"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

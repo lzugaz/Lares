@@ -18,6 +18,7 @@ import {
   mayCreateBots,
   PrivateChatComputerOffError,
   parseComputerMode,
+  privacyModeOn,
 } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect.js";
@@ -318,7 +319,12 @@ export async function prepareRunComputer(
   );
   const computerKind =
     (await deps.sandbox.provisionKind?.(storedComputer.homeKey)) ?? storedComputer.kind;
-  const computerAvailable = !computerOff && !sandboxKindCapabilities(computerKind).unavailable;
+  // A computer on another host would carry the run's files and commands off this one.
+  const computerAvailable =
+    !computerOff &&
+    !sandboxKindCapabilities(computerKind).unavailable &&
+    (sandboxKindCapabilities(computerKind).runsLocally === true ||
+      !(await privacyModeOn(deps.prisma, run.userId)));
   const workspaceCheckpoint = createRunWorkspaceCheckpoint(
     async () => {
       // A save would close the browsers on the user who has the screen.
@@ -732,6 +738,7 @@ export async function selectRunTools(
   const { contextStrategy, paidServices, credentialProxy } = services;
   const { deps, run, runId } = hold;
   const { checkpointLoadError, turnCheckpoint } = parts.saved;
+  const privacyMode = await privacyModeOn(deps.prisma, run.userId);
   const {
     bot,
     channelId,
@@ -867,6 +874,7 @@ export async function selectRunTools(
       emailInbox,
       emailClaimable: Boolean(deps.inboundEmailDomain) && !emailName && run.userId === bot.userId,
       emailSend: Boolean(deps.email),
+      privacyMode,
     }).filter(
       (tool) => tool.name !== "run_subagent" || backgroundHelpersAllowed({ trigger: run.trigger }),
     ),
@@ -944,6 +952,7 @@ export async function selectRunTools(
       trigger: run.trigger,
       disabledBuiltinTools: bot.disabledBuiltinTools,
       computerAvailable,
+      privacyMode,
     },
     tools,
   );
@@ -957,6 +966,7 @@ export async function selectRunTools(
   });
   const approvedEffectReplays = createApprovedEffectReplayQueue(approvedEffects);
   return {
+    privacyMode,
     teammates,
     myChatsAllowed,
     strategicBuiltins,

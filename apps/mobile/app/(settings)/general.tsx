@@ -95,6 +95,14 @@ export default function General() {
     stale: [meRead.queryKey],
     onFailed: () => Alert.alert(t`Could not save`),
   });
+  const privacySave = useSave({
+    target: ACCOUNT_SETTINGS,
+    save: async (privacyMode: boolean, send) => {
+      queryClient.setQueryData(meRead.queryKey, await send("preferences/update", { privacyMode }));
+    },
+    stale: [meRead.queryKey],
+    onFailed: () => Alert.alert(t`Could not save`),
+  });
   const { data: appIcon } = useScreenQuery(appIconRead);
   const appearance = getCachedAppearancePreference();
   const enterToSend = useComposerHardwareEnterPreference();
@@ -330,6 +338,22 @@ export default function General() {
             {soundSwitch}
           </SettingsGroup>
         ) : null}
+
+        {me?.privacyMode === undefined ? null : (
+          <SettingsGroup accessibilityLabel={t`Privacy`} label={t`Privacy`}>
+            <SettingsSwitch
+              label={t`Keep everything on this computer`}
+              detail={
+                me.privacyMode && me.privacyDefaultModelOnline
+                  ? t`Your default model runs online. Choose a local model in Models.`
+                  : t`Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry.`
+              }
+              value={me.privacyMode}
+              disabled={loadingAccount || privacySave.pending}
+              onChange={(checked) => privacySave.run(checked)}
+            />
+          </SettingsGroup>
+        )}
 
         <SettingsGroup>
           <SettingsSwitch

@@ -2577,6 +2577,11 @@ msgstr "차단"
 msgid "Blocked"
 msgstr "차단됨"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "호스팅 모델, 웹 접근, 온라인 앱, 발신 이메일과 메시지, 클라우드 컴퓨터, 원격 측정을 차단합니다."
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3230,6 +3235,10 @@ msgstr "채팅"
 msgid "Chats and other work"
 msgstr "채팅 및 기타 작업"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "이 컴퓨터에서 실행되는 모델을 고르기 전까지 채팅이 실패합니다."
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3324,6 +3333,7 @@ msgstr "봇 모양과 색을 고르거나 이미지를 업로드하세요"
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5383,6 +5393,7 @@ msgstr "루틴을 실행할 수 없습니다"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8650,6 +8661,11 @@ msgstr "칸반"
 msgid "Keep"
 msgstr "유지"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "모든 것을 이 컴퓨터에 보관"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "텍스트로 유지"
@@ -11707,9 +11723,15 @@ msgstr "이전: {value}"
 msgid "Priority"
 msgstr "우선순위"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "개인정보"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "개인정보 보호 모드가 켜져 있습니다. 이 컴퓨터 밖으로 나가는 것은 없습니다"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16866,6 +16888,14 @@ msgstr "내 데이터"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "평일 아침마다 하루 일정을 한눈에 보여 줍니다"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "기본 모델이 온라인에서 실행됩니다"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "기본 모델이 온라인에서 실행됩니다. 모델에서 로컬 모델을 선택하세요."
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

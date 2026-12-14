@@ -2577,6 +2577,11 @@ msgstr "阻止"
 msgid "Blocked"
 msgstr "已阻塞"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "屏蔽托管模型、网络访问、在线应用、外发邮件和消息、云电脑以及遥测。"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3230,6 +3235,10 @@ msgstr "聊天"
 msgid "Chats and other work"
 msgstr "聊天和其他工作"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "在你选择在这台电脑上运行的模型之前，聊天会失败。"
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3324,6 +3333,7 @@ msgstr "选择 Bot 形状和颜色，或上传图片"
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5383,6 +5393,7 @@ msgstr "无法运行例行任务"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8650,6 +8661,11 @@ msgstr "看板"
 msgid "Keep"
 msgstr "保留"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "将一切保留在这台电脑上"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "保留在正文中"
@@ -11707,9 +11723,15 @@ msgstr "之前：{value}"
 msgid "Priority"
 msgstr "优先级"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "隐私"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "隐私模式已开启：任何内容都不会离开这台电脑"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16866,6 +16888,14 @@ msgstr "你的数据"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "每个工作日早上，一眼了解当天安排"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "你的默认模型在线运行"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "你的默认模型在线运行。请在“模型”中选择本地模型。"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

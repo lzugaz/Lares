@@ -26,6 +26,7 @@ import {
   Gauge,
   History,
   Link2,
+  Lock,
   LogOut,
   Mail,
   Plug,
@@ -47,6 +48,8 @@ import type { Organization } from "../../../lib/spaces/organizations";
 
 type Props = {
   mini?: boolean;
+  /** Shows the lock that says nothing leaves this computer; it opens Settings. */
+  privacyMode?: boolean;
   name: string;
   initials: string | null;
   image?: string | null;
@@ -95,6 +98,7 @@ export function sidebarMarkCount(availableWidth: number) {
 
 export function SidebarFooter({
   mini = false,
+  privacyMode = false,
   name,
   initials,
   image,
@@ -401,6 +405,20 @@ export function SidebarFooter({
             ringClassName="ring-secondary group-hover/button:ring-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
           />
         </Button>
+      ) : null}
+      {privacyMode ? (
+        <IconTooltip label={t`Privacy mode is on: nothing leaves this computer`}>
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className="rounded-full text-muted-foreground"
+            data-testid="privacy-mode-indicator"
+            aria-label={t`Privacy mode is on: nothing leaves this computer`}
+            onClick={onSettings}
+          >
+            <Lock aria-hidden="true" />
+          </Button>
+        </IconTooltip>
       ) : null}
       {update.available ? (
         <IconTooltip label={t`Install update`}>

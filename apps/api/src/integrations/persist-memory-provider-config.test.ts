@@ -81,6 +81,7 @@ function makeDeps(
   );
   const deleteConfig = vi.fn().mockResolvedValue({ id: "cfg-1" });
   const prisma = {
+    user: { findUnique: vi.fn().mockResolvedValue({ privacyMode: false }) },
     spaceMember: {
       findUnique: vi
         .fn()

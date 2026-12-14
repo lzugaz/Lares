@@ -1,6 +1,8 @@
+import type { ProductAnalytics } from "@lares/adapter-kit";
 import { AnalyticsEvent, AnalyticsScreenInput } from "@lares/contracts";
+import { flush } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createProductAnalytics } from "./product-analytics.js";
+import { createProductAnalytics, withoutPrivateAccounts } from "./product-analytics.js";
 
 const env = {
   ANALYTICS_PROVIDER: "posthog",
@@ -228,5 +230,42 @@ describe("content-free product analytics", () => {
     expect(
       AnalyticsEvent.safeParse({ name: "tool_connected", displayName: "Work Gmail" }).success,
     ).toBe(false);
+  });
+});
+
+describe("withoutPrivateAccounts", () => {
+  const recorder = () => {
+    const sent: string[] = [];
+    const analytics: ProductAnalytics = {
+      capture: (userId) => void sent.push(`capture:${userId}`),
+      setPersonProperties: (userId) => void sent.push(`person:${userId}`),
+      flush: async () => undefined,
+    };
+    return { sent, analytics };
+  };
+  const event = { name: "screen_viewed" } as never;
+
+  it("drops what concerns an account in privacy mode and lets the rest through", async () => {
+    const { sent, analytics } = recorder();
+    const wrapped = withoutPrivateAccounts(analytics, async (userId) => userId === "private")!;
+
+    wrapped.capture("private", event);
+    wrapped.setPersonProperties("private", {} as never);
+    wrapped.capture("open", event);
+    await flush();
+
+    expect(sent).toEqual(["capture:open"]);
+  });
+
+  it("treats an unreadable setting as private", async () => {
+    const { sent, analytics } = recorder();
+    const wrapped = withoutPrivateAccounts(analytics, async () => {
+      throw new Error("database down");
+    })!;
+
+    wrapped.capture("u", event);
+    await flush();
+
+    expect(sent).toEqual([]);
   });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { agentConnectionTools } from "../../tools/builtin.tool-definition.js";
+import { isOnlineTool } from "./run-tool-privacy.js";
 import {
   BUILTIN_AGENT_TOOL_NAMES,
   COMPUTER_TOOL_NAMES,
@@ -151,6 +152,56 @@ describe("unavailableBuiltinToolReasons", () => {
 
     expect(reasons).not.toHaveProperty("not_a_tool");
     for (const name of Object.keys(reasons)) expect(knownBuiltins.has(name)).toBe(true);
+  });
+});
+
+describe("privacy mode", () => {
+  const options = {
+    graphicalToolsAllowed: true,
+    pageBrowserAllowed: true,
+    groupId: null,
+    trigger: "user",
+    semanticMemoryEnabled: false,
+    messagingChannelRun: false,
+    emailInbox: true,
+    emailSend: true,
+    mediaImagesEnabled: true,
+    cloudAgentEnabled: true,
+  };
+  const names = (privacyMode: boolean) =>
+    new Set(selectBuiltinToolsForRun({ ...options, privacyMode }).map((tool) => tool.name));
+
+  it("withholds every tool that leaves this computer and keeps the local ones", () => {
+    const open = names(false);
+    const private_ = names(true);
+    const online = [
+      "web_search",
+      "web_fetch",
+      "browser_navigate",
+      "send_email",
+      "read_email",
+      "generate_image",
+      "cloud_agent_launch",
+    ];
+    for (const name of online) {
+      expect(open.has(name)).toBe(true);
+      expect(private_.has(name)).toBe(false);
+    }
+    for (const name of ["shell", "write_file", "recall_memory", "schedule_create", "ask_user"]) {
+      expect(private_.has(name) || !open.has(name)).toBe(true);
+    }
+    expect(private_.has("shell")).toBe(true);
+  });
+
+  it("tells the model why a withheld tool is missing", () => {
+    const reasons = unavailableBuiltinToolReasons(
+      { groupId: null, trigger: "user", privacyMode: true },
+      [],
+    );
+
+    expect(reasons.web_search).toContain("privacy mode");
+    expect(isOnlineTool("web_search")).toBe(true);
+    expect(isOnlineTool("shell")).toBe(false);
   });
 });
 

@@ -17,6 +17,7 @@ import {
   Sidebar,
 } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal } from "lucide-react";
 import type { ReactNode, Ref, UIEvent } from "react";
 import { useEffect, useState } from "react";
@@ -37,7 +38,7 @@ import { useSignOut } from "../../../lib/auth/sign-out";
 import { desktopBridge } from "../../../lib/platform/desktop";
 import type { BotsSidebarDensity } from "../../../lib/preferences/bots-sidebar-density-pref";
 import type { SpaceQueries } from "../../../lib/query/query";
-import { useQueryUserId } from "../../../lib/query/query";
+import { useQueryUserId, useSpaceQueries } from "../../../lib/query/query";
 import type { RpcClient } from "../../../lib/query/rpc";
 import { switchOrganization, useOrganizations } from "../../../lib/spaces/organizations";
 import { useWorkspaceApps } from "../../../lib/use-lab";
@@ -417,6 +418,8 @@ function ShellSidebarFooter({
 }) {
   const { t, i18n } = useLingui();
   const userId = useQueryUserId();
+  const queries = useSpaceQueries();
+  const { data: me } = useQuery({ ...queries.me.queryOptions(), enabled: Boolean(userId) });
   const { organizations, activeOrganizationId } = useOrganizations();
   const { status: billing, showPlans } = useBilling();
   // The owner of a stack on this computer has no account to show, leave, share or pay for.
@@ -482,6 +485,7 @@ function ShellSidebarFooter({
       ) : null}
       <SidebarFooter
         mini={mini}
+        privacyMode={me?.privacyMode === true}
         logos={logos}
         name={userName}
         initials={initials}

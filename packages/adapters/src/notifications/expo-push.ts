@@ -179,6 +179,8 @@ export type ExpoPushOptions = {
   /** Sent as a bearer token when the Expo project enforces enhanced push security. */
   accessToken?: string;
   retryDelaysMs?: readonly number[];
+  /** Whether this user's notifications must not leave the computer (privacy mode). */
+  withheld?: (userId: string) => Promise<boolean>;
 };
 
 export class ExpoPushProvider implements NotificationProvider {
@@ -188,6 +190,7 @@ export class ExpoPushProvider implements NotificationProvider {
   private readonly jobs?: JobPublisher;
   private readonly accessToken?: string;
   private readonly retryDelaysMs: readonly number[];
+  private readonly withheld?: ExpoPushOptions["withheld"];
 
   constructor(
     private readonly tokens: PushTokenStore,
@@ -199,6 +202,7 @@ export class ExpoPushProvider implements NotificationProvider {
     this.jobs = options.jobs;
     this.accessToken = options.accessToken?.trim() || undefined;
     this.retryDelaysMs = options.retryDelaysMs ?? EXPO_PUSH_RETRY_DELAYS_MS;
+    this.withheld = options.withheld;
   }
 
   describe() {
@@ -219,6 +223,7 @@ export class ExpoPushProvider implements NotificationProvider {
   }
 
   async incomingCall(userId: string, call: IncomingCallPush): Promise<void> {
+    if (await this.withheld?.(userId)) return;
     const devices = (await this.tokens.devices?.(userId)) ?? [];
     await Promise.allSettled(
       devices.map(async (device) => {
@@ -322,6 +327,8 @@ export class ExpoPushProvider implements NotificationProvider {
    * device took the push, so a retry never repeats it on a device that already has it.
    */
   async deliver(message: NotificationMessage, context: AdapterContext): Promise<ExpoPushDelivery> {
+    // The push goes through Expo's and the phone maker's servers; the app still shows the alert.
+    if (await this.withheld?.(context.userId)) return "undeliverable";
     const registrations = await this.deliverableTokens(context.userId);
     const urgent = chatAlertNeedsAttention(message.kind);
     const sound =

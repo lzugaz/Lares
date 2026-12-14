@@ -68,6 +68,10 @@ export const MeSchema = z.object({
    * Absent from servers that predate it.
    */
   locale: z.string().nullable().optional(),
+  /** Requests stay on this computer: the server refuses or skips anything that would leave it. Absent from older servers. */
+  privacyMode: z.boolean().optional(),
+  /** Privacy mode is on and the default model runs somewhere else, so runs would stop. */
+  privacyDefaultModelOnline: z.boolean().optional(),
   billingEnabled: z.boolean(),
   /** True until a user of a billing deployment answers or skips the signup survey. Absent from older servers. */
   needsSignupSurvey: z.boolean().optional(),

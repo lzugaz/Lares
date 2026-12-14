@@ -2571,6 +2571,11 @@ msgstr "บล็อก"
 msgid "Blocked"
 msgstr "ถูกบล็อก"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Blocks hosted models, web access, online apps, outgoing email and messages, cloud computers and telemetry."
+msgstr "บล็อกโมเดลที่โฮสต์ การเข้าถึงเว็บ แอปออนไลน์ อีเมลและข้อความขาออก คอมพิวเตอร์บนคลาวด์ และเทเลเมทรี"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/board.tsx
@@ -3224,6 +3229,10 @@ msgstr "แชท"
 msgid "Chats and other work"
 msgstr "แชทและงานอื่น ๆ"
 
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Chats will fail until you choose a model that runs on this computer."
+msgstr "แชตจะล้มเหลวจนกว่าคุณจะเลือกโมเดลที่ทำงานบนคอมพิวเตอร์เครื่องนี้"
+
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
@@ -3318,6 +3327,7 @@ msgstr "เลือกรูปทรงหรือสีของบอท �
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Choose a model"
@@ -5377,6 +5387,7 @@ msgstr "รันรูทีนไม่สำเร็จ"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -8644,6 +8655,11 @@ msgstr "Kanban"
 msgid "Keep"
 msgstr "คงเดิม"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Keep everything on this computer"
+msgstr "เก็บทุกอย่างไว้บนคอมพิวเตอร์เครื่องนี้"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "คงเป็นข้อความ"
@@ -11701,9 +11717,15 @@ msgstr "ก่อนหน้านี้: {value}"
 msgid "Priority"
 msgstr "ลำดับความสำคัญ"
 
+#: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/app/paywall.tsx
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "ความเป็นส่วนตัว"
+
+#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+msgid "Privacy mode is on: nothing leaves this computer"
+msgstr "โหมดความเป็นส่วนตัวเปิดอยู่: ไม่มีอะไรออกจากคอมพิวเตอร์เครื่องนี้"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Privacy policies"
@@ -16860,6 +16882,14 @@ msgstr "ข้อมูลของคุณ"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "ภาพรวมของวันในหน้าเดียว ทุกเช้าวันธรรมดา"
+
+#: apps/web/src/pages/settings/PrivacyModeSettings.tsx
+msgid "Your default model runs online"
+msgstr "โมเดลเริ่มต้นของคุณทำงานแบบออนไลน์"
+
+#: apps/mobile/app/(settings)/general.tsx
+msgid "Your default model runs online. Choose a local model in Models."
+msgstr "โมเดลเริ่มต้นของคุณทำงานแบบออนไลน์ เลือกโมเดลในเครื่องได้ที่โมเดล"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx

@@ -85,6 +85,8 @@ model User {
   /// emails then follow the language of the browser that asked for them.
   locale                      String?
   labs                        String[]                     @default([])
+  /// Keeps this person's requests on this computer: the server refuses or skips anything that would send their data elsewhere.
+  privacyMode                 Boolean                      @default(false)
   marketingEmailOptOutAt      DateTime?
   modelConnectStarts          Int                          @default(0)
   pendingCreditsConnect       Int?

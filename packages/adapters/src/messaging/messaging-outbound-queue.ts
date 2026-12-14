@@ -15,6 +15,7 @@ import {
   databaseCapacityBackoffMs,
   databaseOutage,
   isDatabaseUnavailable,
+  privacyModeOn,
   runAsSystem,
   spacePaused,
 } from "@lares/db";
@@ -663,6 +664,8 @@ export class MessagingOutboundQueue {
       // Nothing more reaches a deactivated person's chat app, including what was queued before.
       if (!identity || (await accountDeactivated(this.deps.prisma, identity.userId)))
         return { kind: "failed" };
+      // Privacy mode keeps the reply in Lares: a chat app's servers are not this computer.
+      if (await privacyModeOn(this.deps.prisma, identity.userId)) return { kind: "failed" };
       const platform = await this.resolvePlatform(identity.provider);
       // Reply-only platforms keep unsolicited notices (connection invites, peer confirmations)
       // in Lares, even when an older release or external caller queued one.
@@ -753,17 +756,22 @@ export class MessagingOutboundQueue {
   /** Group posts, the group intro, and team-chat replies go straight to their provider thread. */
   private async sendToThread(row: LaneRow, context: AdapterContext): Promise<SendOutcome> {
     if (!row.threadId) return { kind: "failed" };
-    if (row.kind === "group" || row.kind === "intro") {
-      // A reply a deactivated person's bot queued for a group is not posted after all.
-      const source = row.sourceMessageId
-        ? await this.deps.prisma.message.findUnique({
-            where: { id: row.sourceMessageId },
-            select: { thread: { select: { userId: true } } },
-          })
-        : null;
-      if (source && (await accountDeactivated(this.deps.prisma, source.thread.userId)))
-        return { kind: "failed" };
-    }
+    const source = row.sourceMessageId
+      ? await this.deps.prisma.message.findUnique({
+          where: { id: row.sourceMessageId },
+          select: { thread: { select: { userId: true } } },
+        })
+      : null;
+    // A reply a deactivated person's bot queued for a group is not posted after all.
+    if (
+      source &&
+      (row.kind === "group" || row.kind === "intro") &&
+      (await accountDeactivated(this.deps.prisma, source.thread.userId))
+    )
+      return { kind: "failed" };
+    // Privacy mode keeps the reply in Lares.
+    if (source && (await privacyModeOn(this.deps.prisma, source.thread.userId)))
+      return { kind: "failed" };
     const sent = await this.deps.messaging.sendToThread(
       { threadId: row.threadId, body: row.body, idempotencyKey: row.idempotencyKey },
       context,

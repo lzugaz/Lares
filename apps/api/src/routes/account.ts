@@ -301,6 +301,7 @@ export function accountRoutes(ctx: RouterContext) {
         const baseData = {
           ...(input.locale === undefined ? {} : { locale: input.locale }),
           ...(input.location === undefined ? {} : { location: input.location }),
+          ...(input.privacyMode === undefined ? {} : { privacyMode: input.privacyMode }),
           ...(botAvatarSet === undefined ? {} : { botAvatarSet }),
           ...input.chatPreferences,
         };

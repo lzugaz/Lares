@@ -33,11 +33,13 @@ describe("connections.begin", () => {
     const create = vi.fn();
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => {
         const tx = {
           $executeRaw: vi.fn().mockResolvedValue(undefined),
           $queryRaw: vi.fn().mockResolvedValue([]),
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           connection: {
             findMany: vi.fn().mockResolvedValue([{ id: "conn-old", status: "revoked" }]),
             update,
@@ -154,6 +156,7 @@ describe("connections.begin", () => {
     const tx = {
       $executeRaw: vi.fn().mockResolvedValue(undefined),
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       connection: {
         findMany: vi.fn().mockResolvedValue([]),
         create: vi.fn().mockResolvedValue({ id: "conn-1", status: "pending" }),
@@ -162,6 +165,7 @@ describe("connections.begin", () => {
     };
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       connection: { updateMany: rootUpdateMany },
       $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(tx)),
     } as unknown as PrismaClient;
@@ -252,6 +256,7 @@ describe("connections.begin", () => {
       // The scope's lock, free unless a test says another flow holds it.
       $queryRaw: vi.fn().mockResolvedValue([{ locked: true }]),
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       connection: {
         findMany: vi.fn().mockResolvedValue([]),
         create: vi.fn().mockResolvedValue({ id: "conn-1", status: "pending" }),
@@ -267,6 +272,7 @@ describe("connections.begin", () => {
     const prisma = {
       connection: root,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(tx)),
     } as unknown as PrismaClient;
     const begin = vi.fn(async () => ({ state, authorizationUrl }));
@@ -298,7 +304,10 @@ describe("connections.begin", () => {
     const begin = (deps: object, connectorId?: string) =>
       beginConnection(
         {
-          prisma: { spacePolicy: { findUnique: async () => null } },
+          prisma: {
+            spacePolicy: { findUnique: async () => null },
+            user: { findUnique: async () => null },
+          },
           connectors: { defaultConnectorId: "first-connector", managed },
           ...deps,
         } as never,
@@ -738,6 +747,7 @@ describe("connections.begin", () => {
     const tx = {
       $executeRaw: vi.fn().mockResolvedValue(undefined),
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       connection: {
         findMany: vi.fn().mockResolvedValue([]),
         create: vi.fn().mockResolvedValue({ id: "conn-1", status: "pending" }),
@@ -745,6 +755,7 @@ describe("connections.begin", () => {
     };
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       connection: { updateMany: rootUpdateMany },
       $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(tx)),
     } as unknown as PrismaClient;
@@ -803,7 +814,10 @@ describe("integration setup authorization", () => {
     async ({ owner, configured, needsSetup }) => {
       const lookup = vi.fn(async () => configured);
       const deps = {
-        prisma: { spacePolicy: { findUnique: async () => null } },
+        prisma: {
+          spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
+        },
         env: { webOrigin: "https://example.test" },
         integrationSettings: { configured: lookup },
       } as unknown as RouterDeps;
@@ -837,7 +851,10 @@ describe("integration setup authorization", () => {
   it("rejects provider credentials from a non-owner before verification or persistence", async () => {
     const save = vi.fn();
     const deps = {
-      prisma: { spacePolicy: { findUnique: async () => null } },
+      prisma: {
+        spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
+      },
       env: { webOrigin: "https://example.test" },
       integrationSettings: { save },
     } as unknown as RouterDeps;
@@ -883,7 +900,11 @@ describe("connection tool listing", () => {
     const connector = { discoverTools, ...(hasCatalog ? { listAppTools } : {}) };
     const client = createRouterClient(
       createRouter({
-        prisma: { spacePolicy: { findUnique: async () => null }, connection: { findMany } },
+        prisma: {
+          spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
+          connection: { findMany },
+        },
         connectors: { managed: () => connector },
       } as unknown as RouterDeps),
       {
@@ -950,6 +971,7 @@ describe("connection tool listing", () => {
       createRouter({
         prisma: {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           connection: { findMany: async () => [{ id: "connection-1" }, { id: "connection-2" }] },
         },
         connectors: { managed: () => ({ listAppTools }) },
@@ -989,6 +1011,7 @@ describe("connection tool listing", () => {
       createRouter({
         prisma: {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           connection: { findMany: async () => [{ id: "connection-1" }, { id: "connection-2" }] },
         },
         connectors: { managed: () => ({ listAppTools }) },
@@ -1011,6 +1034,7 @@ describe("connection tool listing", () => {
       createRouter({
         prisma: {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           connection: { findMany: async () => [{ id: "connection-1" }] },
         },
         connectors: {
@@ -1048,6 +1072,7 @@ describe("connection tool listing", () => {
       createRouter({
         prisma: {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           connection: { findMany: async () => [{ id: "connection-1" }] },
         },
         connectors: { managed: () => ({ discoverTools: vi.fn(), listAppTools }) },

@@ -34,6 +34,7 @@ it("runs a model at its own level, else at the one its connection keeps for that
     const deps = {
       billingEnabled: false,
       prisma: {
+        user: { findUnique: async () => null },
         secret: { findFirst: async () => ({ id: credential.secretId, ciphertext: "sealed" }) },
       },
       secretStore: { load: async () => secret },

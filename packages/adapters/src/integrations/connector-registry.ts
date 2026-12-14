@@ -16,11 +16,24 @@ import { sanitizeIntegrationError } from "../providers/integration/composio/comp
  */
 export const DEFAULT_CONNECTOR_ID = "composio";
 
+/** The one connector that reads each server's own address, so privacy mode can still use it. */
+const PRIVACY_CONNECTOR_ID = "mcp";
+
+export const PRIVACY_CONNECTOR_REFUSAL =
+  "Privacy mode is on, so this connector is unavailable. Turn it off in Settings to use it.";
+
 export class ConnectorRegistry implements ConnectorProvider {
   readonly defaultConnectorId = DEFAULT_CONNECTOR_ID;
   private readonly providers = new Map<string, ConnectorProvider>();
 
-  constructor(providers: ConnectorProvider[]) {
+  /**
+   * `privacyMode` says whether a user keeps requests on this computer. Then only MCP servers
+   * answer, and each of them refuses an address that is not local.
+   */
+  constructor(
+    providers: ConnectorProvider[],
+    private readonly privacyMode: (userId: string) => Promise<boolean> = async () => false,
+  ) {
     for (const provider of providers) {
       const id = provider.describe().id;
       if (this.providers.has(id)) throw new Error(`Duplicate connector id ${id}`);
@@ -54,8 +67,11 @@ export class ConnectorRegistry implements ConnectorProvider {
   async discoverTools(context: AdapterContext): Promise<ConnectorTool[]> {
     const discovered: ConnectorTool[] = [];
     const used = new Set<string>();
+    const inPrivacyMode = await this.privacyMode(context.userId);
     const providerTools = await Promise.all(
       [...this.providers].map(async ([connectorId, provider]) => {
+        if (inPrivacyMode && connectorId !== PRIVACY_CONNECTOR_ID)
+          return [connectorId, []] as const;
         try {
           return [connectorId, await provider.discoverTools(context)] as const;
         } catch (error) {
@@ -89,6 +105,10 @@ export class ConnectorRegistry implements ConnectorProvider {
   async *execute(call: ConnectorCall, context: AdapterContext): AsyncIterable<ConnectorEvent> {
     const connectorId = call.route?.connectorId ?? this.defaultConnectorId;
     const provider = this.providers.get(connectorId);
+    if (connectorId !== PRIVACY_CONNECTOR_ID && (await this.privacyMode(context.userId))) {
+      yield { type: "error", message: PRIVACY_CONNECTOR_REFUSAL };
+      return;
+    }
     if (!provider) {
       yield { type: "error", message: `unknown connector ${connectorId}` };
       return;
@@ -123,6 +143,8 @@ export class ConnectorRegistry implements ConnectorProvider {
     context: AdapterContext,
   ): Promise<{ call: ConnectorCall; tool: ConnectorTool } | undefined> {
     const connectorId = call.route?.connectorId;
+    const inPrivacyMode = await this.privacyMode(context.userId);
+    if (inPrivacyMode && connectorId !== PRIVACY_CONNECTOR_ID) return undefined;
     if (!connectorId) {
       for (const provider of this.providers.values()) {
         const resolved = await provider.resolveCall?.(call, context);
@@ -152,9 +174,10 @@ function isManagedConnectorProvider(
 export function createConnectorStack(
   composio: ComposioProvider | undefined,
   providers: ConnectorProvider[] = [],
+  privacyMode?: (userId: string) => Promise<boolean>,
 ) {
   return {
     composio,
-    connector: new ConnectorRegistry([...(composio ? [composio] : []), ...providers]),
+    connector: new ConnectorRegistry([...(composio ? [composio] : []), ...providers], privacyMode),
   };
 }

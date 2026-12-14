@@ -35,6 +35,7 @@ import {
 import { bestEffort, getLogger } from "@lares/logging";
 import { markExpectedFailure } from "@lares/logging/hono";
 import { ORPCError } from "@orpc/server";
+import { assertEndpointAllowed } from "../account/privacy-mode.js";
 import {
   checkMcpSignInCard,
   queueMcpConnectedRun,
@@ -282,6 +283,7 @@ export function mcpRoutes(ctx: RouterContext) {
       const commandChanged = existing.command !== ("command" in config ? config.command : null);
       if (endpointChanged && nextEndpoint) {
         await assertMcpRemoteEndpoint(nextEndpoint, deps);
+        await assertEndpointAllowed(deps.prisma, actor.userId, nextEndpoint, "a remote server");
         if (!existing.organizationId)
           await assertNotInOrganization(deps.prisma, actor, nextEndpoint, existing.id);
       }

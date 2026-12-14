@@ -15,6 +15,7 @@ import {
   restoredModelsIncludeDeclinedRecipient,
   withoutDeclinedModels,
 } from "../../models/model-ai-recipient.js";
+import { assertModelAllowedInPrivacyMode } from "../../models/model-privacy.js";
 import type { DeploymentModelDefaults } from "../../models/model-roles.js";
 import {
   effectiveModelRole,
@@ -164,6 +165,12 @@ export async function startRunModel(
               },
             ),
       };
+      // A model restored from an earlier turn never passed through the resolvers above.
+      if (pinned)
+        await assertModelAllowedInPrivacyMode(deps.prisma, run.userId, {
+          provider: pinned.provider,
+          baseUrl: pinned.baseUrl,
+        });
     } catch (error) {
       // An incompatible saved model or a dead (already retired) credential is a
       // configuration error: record it on the run rather than retrying setup.

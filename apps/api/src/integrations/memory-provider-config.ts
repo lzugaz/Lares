@@ -23,6 +23,7 @@ import type { PrismaClient } from "@lares/db";
 import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import { ORPCError } from "@orpc/server";
+import { assertOnlineAllowed } from "../account/privacy-mode.js";
 
 export interface MemoryProviderConfigDeps {
   prisma: PrismaClient;
@@ -321,6 +322,8 @@ async function saveMemoryProviderConnection(
     ) {
       throw new ORPCError("FORBIDDEN");
     }
+    if (!memoryProviderRequiresPrivateEndpoint(input.provider, classifiedSettings))
+      await assertOnlineAllowed(deps.prisma, actor.userId, "a hosted memory service");
     prepared = await prepare({
       ...input,
       settings: classifiedSettings,

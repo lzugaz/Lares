@@ -18,7 +18,12 @@ import {
   resolveMcpOAuthFileTemplate,
 } from "@lares/contracts";
 import type { McpServer, PrismaClient, ThreadEvents } from "@lares/db";
-import { personalOrOrganizationItemIn, serverSecretIn, usableMcpServerIn } from "@lares/db";
+import {
+  personalOrOrganizationItemIn,
+  privacyModeOn,
+  serverSecretIn,
+  usableMcpServerIn,
+} from "@lares/db";
 import { getLogger } from "@lares/logging";
 import { sanitizedError } from "@lares/logging/monitoring";
 import { UnauthorizedError } from "@modelcontextprotocol/sdk/client/auth.js";
@@ -39,6 +44,7 @@ import {
   sanitizeConnectorError,
 } from "../integrations/connector-safety.js";
 import { mcpToolFields } from "../integrations/mcp-tool-metadata.js";
+import { servedLocally } from "../models/endpoints/openai-compatible-url.js";
 import { appendToolCompletionAudit } from "../runs/turn/tool-completion-audit.js";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import type { CatalogEntry } from "../tools/lazy-tool-catalog.js";
@@ -251,6 +257,17 @@ function keepsMcpSession(
 }
 
 /** A redacted connect failure that keeps whether it was expected, which its message loses. */
+/** A remote server at an address that is not on this computer or network. */
+function leavesThisComputer(server: Pick<McpServer, "transport" | "endpoint">): boolean {
+  return (
+    server.transport !== "stdio" &&
+    !(server.endpoint && servedLocally({ provider: "mcp", baseUrl: server.endpoint }))
+  );
+}
+
+const PRIVACY_MCP_REFUSAL =
+  "Privacy mode is on, so this server, which is not on this computer, is unavailable.";
+
 class McpConnectFailure extends Error {
   constructor(
     message: string,
@@ -509,9 +526,16 @@ export class McpConnector implements ConnectorProvider {
     const assignments = all.filter(
       (item) => !item.server.organizationId || !ownSlugs.has(item.server.slug),
     );
-    const catalogGroups = mcpCatalogGroups(assignments.map(({ server }) => server));
+    // Privacy mode leaves only the servers on this computer or network.
+    const privacyMode =
+      assignments.some(({ server }) => leavesThisComputer(server)) &&
+      (await privacyModeOn(this.prisma, context.userId));
+    const offered = privacyMode
+      ? assignments.filter(({ server }) => !leavesThisComputer(server))
+      : assignments;
+    const catalogGroups = mcpCatalogGroups(offered.map(({ server }) => server));
     const groups = await Promise.all(
-      assignments.map(async (assignment): Promise<ConnectorTool[]> => {
+      offered.map(async (assignment): Promise<ConnectorTool[]> => {
         const startedAt = Date.now();
         const server = assignment.server;
         const catalogGroup = catalogGroups.get(server.id);
@@ -1289,6 +1313,8 @@ export class McpConnector implements ConnectorProvider {
     credentialDir?: string;
     launchSecrets?: string[];
   }> {
+    if (leavesThisComputer(server) && (await privacyModeOn(this.prisma, context.userId)))
+      throw new McpConnectFailure(PRIVACY_MCP_REFUSAL, undefined);
     let session = new McpSession({ name: `lares-${server.slug}`, elicitation: true });
     let credentialDir: string | undefined;
     const launchSecrets: string[] = [];

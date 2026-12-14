@@ -150,3 +150,31 @@ function logAnalytics(): ProductAnalytics {
     flush: async () => {},
   };
 }
+
+/** Sends nothing about an account that keeps its requests on this computer. */
+export function withoutPrivateAccounts(
+  analytics: ProductAnalytics | undefined,
+  privateAccount: (userId: string) => Promise<boolean>,
+): ProductAnalytics | undefined {
+  if (!analytics) return analytics;
+  // An unreadable setting counts as private: analytics may be lost, never leaked.
+  const sendUnlessPrivate = (userId: string, send: () => void) =>
+    void privateAccount(userId)
+      .catch(() => true)
+      .then((priv) => {
+        if (!priv) send();
+      });
+  return {
+    ...analytics,
+    capture: (userId, event, identity, experiments) =>
+      sendUnlessPrivate(userId, () => analytics.capture(userId, event, identity, experiments)),
+    setPersonProperties: (userId, properties) =>
+      sendUnlessPrivate(userId, () => analytics.setPersonProperties(userId, properties)),
+    ...(analytics.aliasVisitor
+      ? {
+          aliasVisitor: (userId: string, visitorId: string) =>
+            sendUnlessPrivate(userId, () => analytics.aliasVisitor?.(userId, visitorId)),
+        }
+      : {}),
+  };
+}

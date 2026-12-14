@@ -14,6 +14,7 @@ import {
   installAuditEventStore,
   installSecurityEventStore,
   observeThreadChanges,
+  privacyModeOn,
   pushSessionExpiresAt,
   rowSecurityWarning,
   timeZoneWarning,
@@ -22,7 +23,7 @@ import {
 import { bestEffort, getLogger } from "@lares/logging";
 import type { Experiments } from "../analytics/experiments.js";
 import { addExperimentTags, createExperiments } from "../analytics/experiments.js";
-import { createProductAnalytics } from "../analytics/product-analytics.js";
+import { createProductAnalytics, withoutPrivateAccounts } from "../analytics/product-analytics.js";
 import type { ApnsVoipConfig } from "../calls/apns-voip.js";
 import { createApnsActivityProvider, createApnsVoipProvider } from "../calls/apns-voip-config.js";
 import { meetingCalendarScope } from "../meetings/calendar/calendar-notifications.js";
@@ -143,7 +144,10 @@ export async function startServerFoundation(input: {
       masterKeyIds: unreadableMasterKeys,
     });
   const experiments = createExperiments(input.runningExperiments);
-  const analytics = addExperimentTags(createProductAnalytics(), experiments);
+  const analytics = withoutPrivateAccounts(
+    addExperimentTags(createProductAnalytics(), experiments),
+    (userId) => privacyModeOn(prisma, userId),
+  );
   const events = createThreadEvents(prisma, realtime, {
     analytics,
     runSecretWriter: createRunSecretWriter(secrets),
@@ -187,6 +191,7 @@ export async function createPushDelivery(input: {
             select: { notificationSounds: true },
           })
         )?.notificationSounds === true,
+      withheld: (userId) => privacyModeOn(prisma, userId),
       jobs: input.jobs,
       accessToken: input.expoAccessToken,
       voip: await createApnsVoipProvider(apnsVoip),

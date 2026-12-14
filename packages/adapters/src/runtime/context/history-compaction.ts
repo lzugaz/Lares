@@ -2,7 +2,7 @@ import type { AgentRunRequest, AgentRuntime, JobPublisher } from "@lares/adapter
 import { historyCompactJob } from "@lares/adapter-kit";
 import { blocksToAgentHistoryText, botMessageContext } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
-import { recordUsage, runAsTenant, storedMessageBlocks } from "@lares/db";
+import { privacyModeOn, recordUsage, runAsTenant, storedMessageBlocks } from "@lares/db";
 import { getLogger, unwrapJobPayload } from "@lares/logging";
 import type {
   ConfiguredMemoryProvider,
@@ -10,6 +10,7 @@ import type {
 } from "../../memory/memory-provider-factory.js";
 import { modelCreditOfferings } from "../../model-credits/offerings.js";
 import { resolveDeploymentModel } from "../../models/deployment-model.js";
+import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import { modelBilling } from "../../models/model-secret.js";
 import {
   historyCompactionInstructions,
@@ -412,6 +413,11 @@ export async function compactHistory(
             billing: modelBilling({}),
           };
         })();
+  // The summary would go to a model hosted online; the history stays as it is.
+  if (!servedLocally(model) && (await privacyModeOn(deps.prisma, userId))) {
+    getLogger().info(`history.compact skipped for thread ${threadId}: privacy mode`);
+    return;
+  }
   if (!deps.runtime.describe().capabilities.compaction || model.provider === "scripted") {
     getLogger().info(`history.compact skipped for thread ${threadId}: no usable summarizer model`);
     return;
@@ -517,7 +523,7 @@ export async function compactHistory(
   let semanticMemory: ConfiguredMemoryProvider | null = null;
   if (!isPrivateMemberThread) {
     try {
-      semanticMemory = await deps.memoryProviders.resolve(thread.spaceId);
+      semanticMemory = await deps.memoryProviders.resolve(thread.spaceId, userId);
     } catch (error) {
       getLogger().error("Failed to load semantic memory provider for history compaction", error);
     }

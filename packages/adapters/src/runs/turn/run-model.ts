@@ -11,7 +11,7 @@ import {
   creditOfferingFromConnectionId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
 } from "@lares/contracts";
-import { MISSING_MODEL_RUN_ERROR, savedThinkingLevel } from "@lares/core";
+import { MISSING_MODEL_RUN_ERROR, PrivacyModeError, savedThinkingLevel } from "@lares/core";
 import { readSpacePolicy } from "@lares/db";
 import {
   approvedModelCreditOffering,
@@ -46,6 +46,7 @@ import {
   retireToReconnectMarker,
   withModelCredentialLock,
 } from "../../models/model-credential-refresh.js";
+import { assertModelAllowedInPrivacyMode } from "../../models/model-privacy.js";
 import {
   MODEL_PROVIDER_NOT_ALLOWED_ERROR,
   modelProviderAllowed,
@@ -89,6 +90,7 @@ export function runtimeFallbackModel(runtime: AgentRuntime) {
 export function isTerminalModelSetupError(error: unknown): boolean {
   return (
     error instanceof UnavailableModelForAuthError ||
+    error instanceof PrivacyModeError ||
     error instanceof ModelCreditConnectionUnavailableError ||
     error instanceof HostedModelCreditsRequiredError ||
     isRetiredModelCredentialError(error) ||
@@ -227,6 +229,11 @@ export async function resolveModelKey(...args: Parameters<typeof resolveModelKey
   }
   const credential = args[3];
   const material = await resolveModelKeyMaterial(...args);
+  if (!deps.runtime?.describe().capabilities.scripted)
+    await assertModelAllowedInPrivacyMode(deps.prisma, userId, {
+      provider,
+      baseUrl: material.baseUrl,
+    });
   const deployment = resolveDeploymentModel();
   // Local and compatible endpoints can intentionally be keyless. Host auth is
   // allowed only for the deployment provider that explicitly opted into it.
@@ -302,11 +309,16 @@ export async function resolveOrganizationModelKey(
   if (authError) throw new UnavailableModelForAuthError(authError);
   const apiKey = secret.kind === "api_key" ? secret.key : secret.apiKey;
   if (!apiKey?.trim()) throw new UnavailableModelForAuthError(MISSING_MODEL_RUN_ERROR);
+  const fields = storedModelRunFields(deps, secret, provider, modelId, {
+    defaultModel: modelId,
+    supportsImages: row.supportsImages,
+  });
+  await assertModelAllowedInPrivacyMode(deps.prisma, scope.userId, {
+    provider,
+    baseUrl: fields.baseUrl,
+  });
   return {
-    ...storedModelRunFields(deps, secret, provider, modelId, {
-      defaultModel: modelId,
-      supportsImages: row.supportsImages,
-    }),
+    ...fields,
     apiKey,
     billing: "organization",
     redact,

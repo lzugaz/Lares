@@ -7,6 +7,7 @@ export const fakeComputer: ComputerProviderDefinition = {
     inPlaceUpdate: true,
     nativeShell: false,
     runsOnUserMachine: false,
+    runsLocally: true,
     screen: DEFAULT_COMPUTER_SCREEN,
     serverHomeMount: "never",
     serverOwnsStoredTeamHome: false,

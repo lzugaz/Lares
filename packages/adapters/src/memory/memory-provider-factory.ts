@@ -3,7 +3,7 @@ import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@l
 import type { MemoryProviderDescriptor } from "@lares/contracts";
 import { settingsFieldProblem, visibleSettingsFields } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
-import { isOwnerRole, runAsSystem } from "@lares/db";
+import { isOwnerRole, privacyModeOn, runAsSystem } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import {
   isUnreadableAccountMemoryProvider,
@@ -34,7 +34,8 @@ export interface ConfiguredMemoryProvider {
 }
 
 export interface MemoryProviderResolver {
-  resolve(spaceId: string): Promise<ConfiguredMemoryProvider | null>;
+  /** With `userId`, an account in privacy mode gets only a provider on this computer or network. */
+  resolve(spaceId: string, userId?: string): Promise<ConfiguredMemoryProvider | null>;
 }
 
 function memoryProviderAdapter(provider: string): MemoryProviderDefinition {
@@ -196,7 +197,10 @@ export function spaceMemoryConnection(
   };
 }
 
-type EffectiveMemoryClient = Pick<PrismaClient, "spaceMemoryConfig" | "spaceMember" | "secret">;
+type EffectiveMemoryClient = Pick<
+  PrismaClient,
+  "spaceMemoryConfig" | "spaceMember" | "secret" | "user"
+>;
 
 export interface EffectiveMemoryProvider {
   provider: string;
@@ -270,13 +274,16 @@ export class SpaceMemoryProviderResolver implements MemoryProviderResolver {
     private readonly secrets: SecretStore,
   ) {}
 
-  async resolve(spaceId: string): Promise<ConfiguredMemoryProvider | null> {
+  async resolve(spaceId: string, userId?: string): Promise<ConfiguredMemoryProvider | null> {
     const config = await findEffectiveMemoryProvider(this.prisma, this.secrets, spaceId);
     if (!config) return null;
     const { settings } = config;
     if (memoryProviderRequiresPrivateEndpoint(config.provider, settings)) {
       // Saved configurations cannot bypass an operator's current network policy.
       if (process.env.MCP_ALLOW_PRIVATE_ENDPOINT !== "true") return null;
+    } else if (await privacyModeOn(this.prisma, userId)) {
+      // A hosted memory service would receive what the account says and what bots remember.
+      return null;
     }
     const adapter = memoryProviderAdapter(config.provider);
     try {

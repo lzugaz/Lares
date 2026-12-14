@@ -36,6 +36,7 @@ import {
 } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import { ORPCError } from "@orpc/server";
+import { assertEndpointAllowed } from "../account/privacy-mode.js";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";
@@ -422,6 +423,8 @@ export function createMcpServers(deps: RouterDeps, mcpOAuth: McpOAuthBroker) {
   };
   const prepareMcpServer = async (actor: Actor, input: McpServerConfigInput) => {
     await assertMcpRemoteEndpoint("endpoint" in input ? input.endpoint : null, deps);
+    if ("endpoint" in input)
+      await assertEndpointAllowed(deps.prisma, actor.userId, input.endpoint, "a remote server");
     if (input.transport === "stdio") {
       await assertMcpStdioCommand(input.command, actor, deps);
       assertMcpOAuthTemplates(input.env, input.files ?? {}, Boolean(input.oauthClient));

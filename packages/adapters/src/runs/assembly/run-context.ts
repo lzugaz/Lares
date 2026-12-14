@@ -337,6 +337,8 @@ export interface RunTools {
   builtins: ConnectorTool[];
   connector: Map<string, ConnectorTool>;
   disabled: Set<string>;
+  /** Privacy mode was on when the run's tools were chosen. */
+  privacyMode: boolean;
   connectedPlugins: ReturnType<typeof selectRunConnections>;
   approvedReplays: ApprovedEffectReplayQueue;
 }

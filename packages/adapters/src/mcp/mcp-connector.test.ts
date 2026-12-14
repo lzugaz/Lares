@@ -213,6 +213,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -300,6 +301,7 @@ describe("MCP connector session cache", () => {
         {
           mcpServer: { ...NO_SHARED_SERVERS, findFirst: async () => ({ secretId: "secret-1" }) },
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: async () => [assignment], findFirst: async () => assignment },
           secret: { findFirst: async () => ({ id: "secret-1", ciphertext: "secret-ref" }) },
         } as never,
@@ -437,6 +439,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           mcpServer: {
             ...NO_SHARED_SERVERS,
             findFirst: async () => ({ secretId: currentSecretId }),
@@ -505,6 +508,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -570,6 +574,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -627,6 +632,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment()]),
         findFirst: vi.fn(async () => assignment()),
@@ -681,6 +687,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -770,6 +777,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -831,6 +839,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -876,6 +885,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: { findMany: async () => [unavailable, unique] },
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: async () =>
             [first, second].map((server) => ({ ...ASSIGNMENT, serverId: server.id, server })),
@@ -931,6 +941,7 @@ describe("MCP connector session cache", () => {
         {
           mcpServer: NO_SHARED_SERVERS,
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: {
             findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
             findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -972,6 +983,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: vi.fn().mockResolvedValue([assignment]),
           findFirst: vi.fn().mockResolvedValue(assignment),
@@ -999,6 +1011,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
       run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },
     };
@@ -1039,6 +1052,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockRejectedValue(new Error("lookup failed")) },
       run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },
     };
@@ -1073,6 +1087,7 @@ describe("MCP connector session cache", () => {
     const append = vi.fn().mockResolvedValue(undefined);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
       run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },
       mcpServer: { ...NO_SHARED_SERVERS, updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
@@ -1119,6 +1134,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
       secret: { findFirst: vi.fn().mockResolvedValue({ id: "secret-1", ciphertext: "encrypted" }) },
       run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },
@@ -1162,6 +1178,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([localAssignment]),
         findFirst: vi.fn().mockResolvedValue(localAssignment),
@@ -1212,6 +1229,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
       run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },
     };
@@ -1253,6 +1271,7 @@ describe("MCP connector session cache", () => {
       new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: {
             findMany: vi.fn(async () => [{ ...ASSIGNMENT, server }]),
           },
@@ -1375,6 +1394,7 @@ describe("MCP connector session cache", () => {
         const connector = new McpConnector(
           {
             spacePolicy: { findUnique: async () => null },
+            user: { findUnique: async () => null },
             botMcpServer: { findMany: vi.fn(async () => [ASSIGNMENT]) },
             mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
           } as never,
@@ -1406,6 +1426,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => [{ ...ASSIGNMENT, server }]) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
         } as never,
@@ -1437,6 +1458,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => []) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
         } as never,
@@ -1464,6 +1486,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => []) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
         } as never,
@@ -1494,6 +1517,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => [ASSIGNMENT]) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
         } as never,
@@ -1584,6 +1608,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => []) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
         } as never,
@@ -1622,6 +1647,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => [{ ...ASSIGNMENT, server }]) },
           // A reconnect replaced the secret and bumped the revision this run still holds.
           mcpServer: {
@@ -1872,6 +1898,7 @@ describe("MCP connector session cache", () => {
       const connector = new McpConnector(
         {
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn(async () => [ASSIGNMENT]) },
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
         } as never,
@@ -1920,6 +1947,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
       } as never,
       {} as never,
@@ -1944,6 +1972,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([]) },
       } as never,
       {} as never,
@@ -1982,6 +2011,7 @@ describe("MCP connector session cache", () => {
         integrationProviderConfig: { findUnique: vi.fn().mockResolvedValue(null) },
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
           findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -2068,6 +2098,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -2264,6 +2295,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -2305,6 +2337,7 @@ describe("MCP connector session cache", () => {
         findFirst: vi.fn().mockResolvedValue(shared),
       },
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([]),
         findFirst: vi.fn().mockResolvedValue(null),
@@ -2392,6 +2425,7 @@ describe("MCP connector session cache", () => {
         {
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: {
             findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
             findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -2458,6 +2492,7 @@ describe("MCP connector session cache", () => {
         {
           mcpServer: { ...NO_SHARED_SERVERS, updateMany: vi.fn(async () => ({ count: 1 })) },
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
         } as never,
         {} as never,
@@ -2568,6 +2603,7 @@ describe("MCP connector session cache", () => {
     const assigned = {
       mcpServer: { ...NO_SHARED_SERVERS, updateMany: vi.fn(async () => ({ count: 1 })) },
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
     };
 
@@ -2595,6 +2631,7 @@ describe("MCP connector session cache", () => {
             updateMany: vi.fn(async () => ({ count: 1 })),
           },
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn().mockResolvedValue([]) },
         },
         { append: vi.fn(), notify: vi.fn() },
@@ -2641,6 +2678,7 @@ describe("MCP connector session cache", () => {
         {
           mcpServer: NO_SHARED_SERVERS,
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
         } as never,
         {} as never,
@@ -2707,6 +2745,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
       deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
     };
@@ -2735,6 +2774,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
       secret: { findFirst: vi.fn().mockResolvedValue({ id: "secret-1", ciphertext: "encrypted" }) },
       deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
@@ -2830,6 +2870,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
       secret: { findFirst: vi.fn().mockResolvedValue({ id: "secret-1", ciphertext: "encrypted" }) },
       deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
@@ -2873,6 +2914,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
       secret: { findFirst: vi.fn().mockResolvedValue({ id: "secret-1", ciphertext: "encrypted" }) },
       deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
@@ -2910,6 +2952,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -2962,6 +3005,7 @@ describe("MCP connector session cache", () => {
       const prisma = {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
           findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3015,6 +3059,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3080,6 +3125,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3148,6 +3194,7 @@ describe("MCP connector session cache", () => {
       });
       const prisma = {
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([assignment]) },
         mcpServer: {
           ...NO_SHARED_SERVERS,
@@ -3219,6 +3266,7 @@ describe("MCP connector session cache", () => {
     const connector = new McpConnector(
       {
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn(async () => [assignment]) },
         mcpServer: {
           ...NO_SHARED_SERVERS,
@@ -3272,6 +3320,7 @@ describe("MCP connector session cache", () => {
     });
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([assignment]),
         findFirst: vi.fn().mockResolvedValue(assignment),
@@ -3331,6 +3380,7 @@ describe("MCP connector session cache", () => {
       const load = vi.fn();
       const prisma = {
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         mcpServer: {
           findFirst: vi.fn(async ({ where }: { where: { revision: number } }) =>
             scenario === "changed configuration" && where.revision === 1
@@ -3401,6 +3451,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
           findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3468,6 +3519,7 @@ describe("MCP connector session cache", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: {
           findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
           findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3519,6 +3571,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
     };
     const connector = new McpConnector(prisma as never, {} as never, {
@@ -3560,6 +3613,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn().mockResolvedValue([ASSIGNMENT]) },
     };
     const connector = new McpConnector(prisma as never, {} as never, {
@@ -3596,6 +3650,7 @@ describe("MCP connector session cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn().mockResolvedValue([ASSIGNMENT]),
         findFirst: vi.fn().mockResolvedValue(ASSIGNMENT),
@@ -3636,6 +3691,7 @@ describe("MCP connector tool list cache", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [ASSIGNMENT]),
         findFirst: vi.fn(async () => ASSIGNMENT),
@@ -3712,6 +3768,7 @@ describe("MCP connector tool list cache", () => {
     const prisma = {
       mcpServer: { ...NO_SHARED_SERVERS, updateMany },
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [ASSIGNMENT]),
         findFirst: vi.fn(async () => ASSIGNMENT),
@@ -3894,6 +3951,7 @@ describe("MCP connector stdio OAuth", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -3961,6 +4019,7 @@ describe("MCP connector stdio OAuth", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn(async () => [{ ...ASSIGNMENT, server }]) },
     };
     const connector = new McpConnector(prisma as never, {} as never, {
@@ -4236,6 +4295,7 @@ describe("MCP connector stdio credential files", () => {
     const prisma = {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst: vi.fn(async () => assignment),
@@ -4661,6 +4721,7 @@ describe("MCP connector private endpoints", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([privateAssignment]) },
         deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "owner" })) },
       } as never,
@@ -4687,6 +4748,7 @@ describe("MCP connector private endpoints", () => {
         {
           mcpServer: NO_SHARED_SERVERS,
           spacePolicy: { findUnique: async () => null },
+          user: { findUnique: async () => null },
           botMcpServer: {
             findMany: vi
               .fn()
@@ -4716,6 +4778,7 @@ describe("MCP connector private endpoints", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([privateAssignment]) },
         deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
       } as never,
@@ -4745,6 +4808,7 @@ describe("MCP connector private endpoints", () => {
       {
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
+        user: { findUnique: async () => null },
         botMcpServer: { findMany: vi.fn().mockResolvedValue([lanDnsAssignment]) },
         deploymentSettings: { findUnique: vi.fn(async () => ({ ownerUserId: "u1" })) },
       } as never,
@@ -4820,6 +4884,7 @@ function scopedMcpFixture(organizationId: string | null = null) {
     {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [assignment]),
         findFirst,
@@ -5024,6 +5089,7 @@ it("preserves explicit MCP read-only annotations for unattended consumers", asyn
     {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: { findMany: vi.fn(async () => [ASSIGNMENT]) },
     } as never,
     new EncryptedSecretStore("fake-key"),
@@ -5063,6 +5129,7 @@ it.each([
     {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [{ ...ASSIGNMENT, server: { ...SERVER, endpoint } }]),
       },
@@ -5109,6 +5176,7 @@ it("drops a text block that repeats structuredContent while keeping errors intac
     {
       mcpServer: NO_SHARED_SERVERS,
       spacePolicy: { findUnique: async () => null },
+      user: { findUnique: async () => null },
       botMcpServer: {
         findMany: vi.fn(async () => [ASSIGNMENT]),
         findFirst: vi.fn(async () => ASSIGNMENT),
@@ -5195,6 +5263,7 @@ it("does not record a missing client for a server nobody has signed in to yet", 
   const writes = vi.fn().mockResolvedValue({ count: 1 });
   const prisma = {
     spacePolicy: { findUnique: async () => null },
+    user: { findUnique: async () => null },
     botMcpServer: { findMany: vi.fn(async () => []) },
     mcpServer: { ...NO_SHARED_SERVERS, updateMany: writes },
     secret: { findFirst: vi.fn(async () => null) },
@@ -5230,6 +5299,7 @@ it("redacts a default client secret that is not part of the stored credential", 
   const prisma = {
     mcpServer: NO_SHARED_SERVERS,
     spacePolicy: { findUnique: async () => null },
+    user: { findUnique: async () => null },
     botMcpServer: { findMany: vi.fn().mockResolvedValue([localAssignment]) },
     secret: { findFirst: vi.fn().mockResolvedValue({ id: "secret-1", ciphertext: "encrypted" }) },
     run: { findUnique: vi.fn().mockResolvedValue({ threadId: "thread-1" }) },

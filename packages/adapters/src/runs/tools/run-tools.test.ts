@@ -109,6 +109,17 @@ describe("dispatchTool audit outcomes", () => {
     expect(gateToolCall).not.toHaveBeenCalled();
     expect(audited).toEqual([]);
   });
+  it.each(["web_fetch", "send_email", "cloud_agent_launch"])(
+    "refuses %s before approval or execution in privacy mode, whatever the runtime emits",
+    async (name) => {
+      const base = dispatchContext(false);
+      const ctx = { ...base, tools: { ...base.tools, privacyMode: true } };
+      vi.mocked(gateToolCall).mockClear();
+      const result = await applyTool(ctx as never, name, { url: "https://example.com" }, "call-1");
+      expect(result).toMatchObject({ error: expect.stringContaining("privacy mode") });
+      expect(gateToolCall).not.toHaveBeenCalled();
+    },
+  );
   it("marks a replayed outside tool result before handing it to the model", async () => {
     const ctx = dispatchContext(false);
     vi.mocked(gateToolCall).mockResolvedValueOnce({

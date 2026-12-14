@@ -100,6 +100,8 @@ export const accountRpc = {
             locale: AppLocaleSchema.optional(),
             /** Toggles one Labs feature without disturbing other stored lab keys. */
             labToggle: z.object({ feature: LabFeatureSchema, enabled: z.boolean() }).optional(),
+            /** Keeps every request on this computer; the server enforces it. */
+            privacyMode: z.boolean().optional(),
           })
           .refine(
             (input) =>
@@ -109,7 +111,8 @@ export const accountRpc = {
               input.timezone !== undefined ||
               input.location !== undefined ||
               input.locale !== undefined ||
-              input.labToggle !== undefined,
+              input.labToggle !== undefined ||
+              input.privacyMode !== undefined,
             { message: "Nothing to update" },
           ),
       )

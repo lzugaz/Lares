@@ -42,6 +42,7 @@ import { refusal } from "../turn/tool-refusal.js";
 import { auditToolCall } from "./run-tool-audit.js";
 import type { ToolHandler } from "./run-tool-gate.js";
 import { gateToolCall } from "./run-tool-gate.js";
+import { isOnlineTool } from "./run-tool-privacy.js";
 import { prepareToolRequest, resolveToolRequest } from "./run-tool-request.js";
 import {
   BUILTIN_AGENT_TOOL_NAMES,
@@ -50,7 +51,10 @@ import {
   PRIVATE_CHAT_HIDDEN_TOOLS,
   SUBAGENT_HIDDEN_TOOLS,
 } from "./run-tool-selection.js";
-import { computerUnavailableToolReason } from "./run-tool-selection.prompt.js";
+import {
+  computerUnavailableToolReason,
+  privacyModeToolUnavailableReason,
+} from "./run-tool-selection.prompt.js";
 import { collectionTools } from "./run-tools-collections.js";
 import { computerTools, pageBrowserTool } from "./run-tools-computer.js";
 import { emailTools } from "./run-tools-email.js";
@@ -291,6 +295,9 @@ async function dispatchTool(
   }
   if (ctx.tools.disabled.has(name)) {
     return refuse(refusal("tool_disabled", "This tool is disabled for this bot."));
+  }
+  if (ctx.tools.privacyMode && isOnlineTool(name)) {
+    return refuse(refusal("privacy_mode", privacyModeToolUnavailableReason(name)));
   }
   // A routine with its owner's computer may run only what it was offered, whatever name the
   // runtime emits. It is offered no catalog or connector tool, so no call of its remaps either.

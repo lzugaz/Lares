@@ -46,6 +46,18 @@ afterEach(() => {
 });
 
 describe("SpaceMemoryProviderResolver", () => {
+  it("gives an account in privacy mode no hosted memory service, and others the same one", async () => {
+    const credentials = JSON.stringify({ apiKey: "fake-key" });
+    const { resolver, prisma } = resolverFor(credentials);
+    const user = { findUnique: vi.fn(async () => ({ privacyMode: true })) };
+    Object.assign(prisma, { user });
+
+    expect(await resolver.resolve("space-1", "private-user")).toBeNull();
+    expect(await resolver.resolve("space-1")).not.toBeNull();
+    user.findUnique.mockResolvedValue({ privacyMode: false });
+    expect(await resolver.resolve("space-1", "open-user")).not.toBeNull();
+  });
+
   it("uses the Space owner's account connection when the Space has none of its own", async () => {
     const { resolver, prisma, secrets } = resolverFor(
       JSON.stringify({

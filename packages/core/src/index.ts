@@ -5,6 +5,7 @@ export * from "./account/organization-domains.js";
 export * from "./account/organizations.js";
 export * from "./account/passkey-offer.js";
 export * from "./account/password-policy.js";
+export * from "./account/privacy-mode.js";
 export * from "./account/product-analytics.js";
 export * from "./account/signup-attribution.js";
 export * from "./account/signup-policy.js";

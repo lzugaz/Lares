@@ -26,6 +26,7 @@ import {
   createChatHistoryPruner,
   createRetentionPruner,
   createSecurityEventPruner,
+  privacyModeOn,
   pruneRoutineItems,
   securityEventRetentionDays,
 } from "@lares/db";
@@ -245,14 +246,18 @@ export function createConnectorRuntime(
     pipedream,
     digitalocean,
   });
-  const stack = createConnectorStack(composio, [
-    installed,
-    ...integrationSettings
-      .providers()
-      .filter((provider) => !composio || provider.describe().id !== "composio"),
-    mcp,
-    ...(overrides.connectors ?? []),
-  ]);
+  const stack = createConnectorStack(
+    composio,
+    [
+      installed,
+      ...integrationSettings
+        .providers()
+        .filter((provider) => !composio || provider.describe().id !== "composio"),
+      mcp,
+      ...(overrides.connectors ?? []),
+    ],
+    (userId) => privacyModeOn(prisma, userId),
+  );
   integrationSettings.warmDirectories();
   const userCloudAgents = new T3CodeConnections(prisma, mcpOAuth, {
     ...network,

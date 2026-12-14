@@ -69,6 +69,7 @@ import type { RpcClient } from "../../lib/query/rpc";
 import { authErrorText } from "../../lib/query/user-error";
 import { CustomAvatarsOption } from "../shell/bots/custom-avatars-option";
 import { AppearancePicker } from "./AppearancePicker";
+import { PrivacyModeSettings } from "./PrivacyModeSettings";
 
 export type SettingsGeneralProps = {
   email?: string | null;
@@ -82,6 +83,8 @@ export type SettingsGeneralProps = {
   onImportAgent?: () => void;
   /** Opens a bot's chat, such as the one that makes a set of avatars. */
   onOpenBot?: (bot: Bot) => void;
+  /** Opens the Models section, where a local model can be chosen. */
+  onOpenModels?: () => void;
 };
 
 export function GeneralSettingsPanels({
@@ -93,6 +96,7 @@ export function GeneralSettingsPanels({
   onAccountImported,
   onImportAgent,
   onOpenBot,
+  onOpenModels,
 }: SettingsGeneralProps) {
   const { t } = useLingui();
   // The owner of a stack on this computer has no sign-in: no email, password, passkey or
@@ -455,6 +459,16 @@ export function GeneralSettingsPanels({
           onCheckedChange={(checked) => remoteImagesPreference.set(checked)}
         />
       </SettingsGroup>
+
+      {me?.privacyMode !== undefined ? (
+        <PrivacyModeSettings
+          privacyMode={me.privacyMode}
+          defaultModelOnline={me.privacyDefaultModelOnline === true}
+          disabled={loadingAccount}
+          onOpenModels={onOpenModels}
+          meKey={meRead.queryKey}
+        />
+      ) : null}
 
       {desktopBridge() && me?.chatPreferences?.notificationSounds !== undefined ? (
         <SettingsGroup title={<Trans>Notifications</Trans>}>

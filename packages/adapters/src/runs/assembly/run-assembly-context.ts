@@ -262,6 +262,7 @@ export async function createRunContext(
       builtins: strategicBuiltins,
       connector: connectorTools,
       disabled: disabledBuiltinTools,
+      privacyMode: parts.tools.privacyMode,
       connectedPlugins,
       approvedReplays: approvedEffectReplays,
       routineItems: tools.some(({ name }) => name === ROUTINE_ITEMS_TOOL)

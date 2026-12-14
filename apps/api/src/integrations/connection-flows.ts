@@ -46,6 +46,7 @@ import {
   runAsSystem,
 } from "@lares/db";
 import { getLogger } from "@lares/logging";
+import { assertOnlineAllowed } from "../account/privacy-mode.js";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {
@@ -223,6 +224,7 @@ export async function beginConnection(
   reconnecting?: ReconnectingConnection,
 ) {
   // Every connect and reconnect, a member's own or an organization's, starts here.
+  await assertOnlineAllowed(deps.prisma, context.actor.userId, "connecting an online app");
   await assertToolAllowed(deps.prisma, context.actor, [spaceToolKey("app", request.provider)]);
   const owner = connectionFlowOwner(context.actor, organizationId);
   const owned = connectionOwnerWhere(owner);

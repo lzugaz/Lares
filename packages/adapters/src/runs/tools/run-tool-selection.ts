@@ -31,12 +31,14 @@ import {
   SCHEDULE_TOOL_NAMES,
 } from "../../tools/schedule-tools.js";
 import { SKILL_TOOL_NAMES } from "../../tools/skill-tools.js";
+import { isOnlineTool } from "./run-tool-privacy.js";
 import {
   backgroundRunToolUnavailableReason,
   computerUnavailableToolReason,
   createdRunToolUnavailableReason,
   disabledBuiltinToolUnavailableReason,
   groupMessageBotUnavailableReason,
+  privacyModeToolUnavailableReason,
   routineRunToolUnavailableReason,
 } from "./run-tool-selection.prompt.js";
 import { USER_COMPUTER_SCREEN_TOOLS, USER_COMPUTER_TOOLS } from "./run-tools-user-computer.js";
@@ -242,6 +244,8 @@ export function selectBuiltinToolsForRun(options: {
   emailClaimable?: boolean;
   /** The inbox may be read and this server can send email. */
   emailSend?: boolean;
+  /** Privacy mode: nothing that leaves this computer is offered. */
+  privacyMode?: boolean;
 }) {
   const disabled = disabledBuiltinToolSet(options.disabledBuiltinTools);
   const ownerStartedRun = isOwnerStartedRun(
@@ -290,6 +294,7 @@ export function selectBuiltinToolsForRun(options: {
   ).filter(
     (tool) =>
       !disabled.has(tool.name) &&
+      (!options.privacyMode || !isOnlineTool(tool.name)) &&
       (options.computerAvailable !== false || !COMPUTER_TOOL_NAMES.has(tool.name)) &&
       (options.trigger !== "created" || CREATED_RUN_TOOL_NAMES.has(tool.name)) &&
       (options.trigger !== BACKGROUND_HELPER_TRIGGER || !SUBAGENT_HIDDEN_TOOLS.has(tool.name)) &&
@@ -401,6 +406,7 @@ export function unavailableBuiltinToolReasons(
     trigger: string;
     disabledBuiltinTools?: readonly string[];
     computerAvailable?: boolean;
+    privacyMode?: boolean;
   },
   offered: readonly { name: string }[],
 ): Record<string, string> {
@@ -413,6 +419,8 @@ export function unavailableBuiltinToolReasons(
       reasons[name] = createdRunToolUnavailableReason(name);
     } else if (disabled.has(name)) {
       reasons[name] = disabledBuiltinToolUnavailableReason(name);
+    } else if (options.privacyMode && isOnlineTool(name)) {
+      reasons[name] = privacyModeToolUnavailableReason(name);
     } else if (options.computerAvailable === false && COMPUTER_TOOL_NAMES.has(name)) {
       reasons[name] = computerUnavailableToolReason(name);
     } else if (options.groupId && name === "message_bot") {

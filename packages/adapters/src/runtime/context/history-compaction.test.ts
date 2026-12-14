@@ -362,6 +362,7 @@ function compactionHarness(
       count: vi.fn(async () => options.spaceMembers ?? 1),
     },
     user: {
+      findUnique: async () => null,
       findMany: vi.fn(async (args: { where: { id: { in: string[] } } }) =>
         args.where.id.in.map((id) => ({ id, name: id === "user-1" ? "Ava" : "Ben" })),
       ),

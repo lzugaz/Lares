@@ -7,6 +7,7 @@ it("starts on the authorized organization key without hosted model access", asyn
   const load = vi.fn(async () => "fixture-organization-key");
   const deps = {
     prisma: {
+      user: { findUnique: async () => null },
       organizationModelConnection: {
         findFirst: async () => ({ secretId: "fixture", ciphertext: "sealed" }),
       },
@@ -48,6 +49,7 @@ it("fails a removed organization selection before reading saved personal backups
     .mockResolvedValue([{ provider: "openai", modelId: "fixture-backup", position: 1 }]);
   const deps = {
     prisma: {
+      user: { findUnique: async () => null },
       organizationModelConnection: { findFirst: async () => null },
       userModelRoleChoice: { findMany: findPersonalChoices },
       spaceSettingOverride: { findUnique: async () => null },
@@ -80,6 +82,7 @@ it("leaves out a backup whose provider the member declined in the Space", async 
   const declined = aiRecipient({ provider: "openai", use: "model" })!;
   const deps = {
     prisma: {
+      user: { findUnique: async () => null },
       userModelRoleChoice: {
         findMany: async () => [
           { provider: "anthropic", modelId: "fixture-primary", position: 0 },

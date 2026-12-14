@@ -12,7 +12,11 @@ import { renderTeamChatEngagementPrompt } from "./team-chat-judge.prompt.js";
 
 class ModelTeamChatEngagementJudge extends Judge {
   constructor(deps: ConstructorParameters<typeof Judge>[0]) {
-    super({ ...deps, prisma: withModelRoles(deps.prisma) });
+    // The judge reads the owner's privacy setting; a fixture that sets none has it off.
+    super({
+      ...deps,
+      prisma: withModelRoles({ ...{ user: { findUnique: async () => null } }, ...deps.prisma }),
+    });
   }
 }
 
@@ -801,10 +805,12 @@ describe("team chat engagement judge", () => {
   it.each(["saved", "lookup failure"])(
     "judges with optional owner timezone (%s)",
     async (state) => {
-      const findUnique = vi.fn(async () => ({ timezone: "Pacific/Auckland" }));
-      if (state === "lookup failure") {
-        findUnique.mockRejectedValueOnce(new Error("lookup unavailable"));
-      }
+      const findUnique = vi.fn(async (query: { select: { timezone?: true } }) => {
+        // The privacy setting is read from the same table; only the timezone lookup fails.
+        if (!query.select.timezone) return { privacyMode: false };
+        if (state === "lookup failure") throw new Error("lookup unavailable");
+        return { timezone: "Pacific/Auckland" };
+      });
       const prisma = {
         user: { findUnique },
         deploymentSettings: { findUnique: vi.fn(async () => null) },

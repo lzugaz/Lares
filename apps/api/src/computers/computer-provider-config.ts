@@ -27,6 +27,7 @@ import {
   recordSecretCleanup,
   refreshComputerProvider,
   revokeComputerGrant,
+  sandboxKindCapabilities,
   savedSecretIn,
 } from "@lares/adapters";
 import type { Actor, ComputerProviderSettings, ComputerProviderUpdate } from "@lares/contracts";
@@ -37,6 +38,7 @@ import type { PrismaClient } from "@lares/db";
 import { Prisma, runAsSystem, withTransactionRetry } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { ORPCError } from "@orpc/server";
+import { assertOnlineAllowed } from "../account/privacy-mode.js";
 import { requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 
@@ -299,6 +301,16 @@ async function assertAccountCanChoose(deps: ComputerProviderConfigDeps) {
     throw new ClientError("BAD_REQUEST", computerProviderProblems.accountSettingsUnavailable);
 }
 
+/** A provider whose computers run on another host would carry the account's work off this one. */
+async function assertCloudComputersAllowed(
+  deps: ComputerProviderConfigDeps,
+  actor: Actor,
+  provider: string,
+) {
+  if (!sandboxKindCapabilities(provider).runsLocally)
+    await assertOnlineAllowed(deps.prisma, actor.userId, "a cloud computer provider");
+}
+
 function signInRedirectUri(deps: ComputerProviderConfigDeps) {
   return new URL(COMPUTER_SIGN_IN_CALLBACK_PATH, deps.env.webOrigin).href;
 }
@@ -310,6 +322,7 @@ export async function beginAccountComputerSignIn(
   provider: string,
 ): Promise<{ url: string }> {
   await assertAccountCanChoose(deps);
+  await assertCloudComputersAllowed(deps, actor, provider);
   const client = signInClient(deps, provider);
   if (!client || !deps.env.computerSignInKey)
     throw new ClientError("BAD_REQUEST", "This provider cannot be connected by signing in");
@@ -357,6 +370,7 @@ export async function updateAccountComputerSettings(
   // Going back to the default stays open, so an account can always remove its saved keys.
   if (input.provider === "default") return saveAccountConnection(deps, actor, () => null);
   await assertAccountCanChoose(deps);
+  await assertCloudComputersAllowed(deps, actor, input.provider);
   return saveAccountConnection(deps, actor, (previous) =>
     checkedSettings(deps, actor, input, previous, true),
   );
