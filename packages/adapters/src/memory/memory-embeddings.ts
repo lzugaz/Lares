@@ -11,13 +11,14 @@ import { LOCAL_PROVIDER_ID, localModelsApiKey } from "../runtime/pi/models/pi-lo
 import type { MemoryEntry } from "./memory-index.js";
 import { entryKey, newerFirst, rankByWords } from "./memory-index.js";
 
-/** Embedding model on the operator's local OpenAI-compatible server; unset keeps word ranking only. */
-const EMBEDDING_MODEL_ENV = "LARES_LOCAL_EMBEDDING_MODEL";
+/** Small (about 270 MB) embedding model asked of the local server, which may not have it pulled. */
+const DEFAULT_EMBEDDING_MODEL = "nomic-embed-text";
 
 /** The whole meaning search for a turn: a slower answer is dropped for the word ranking. */
 const MEANING_DEADLINE_MS = 1_200;
-/** After a failure the server is not asked again for this long. */
+/** After a failure the server is not asked again for this long; longer when it lacks the model. */
 const COOLDOWN_MS = 30_000;
+const MISSING_MODEL_COOLDOWN_MS = 10 * 60_000;
 const BATCH = 32;
 /** Entries the meaning ranking keeps; the rest only add noise to the fusion. */
 const MEANING_TOP = 20;
@@ -70,6 +71,8 @@ function normalize(vector: ArrayLike<number>): Float32Array {
   return out.map((value) => value / norm);
 }
 
+class EmbeddingModelMissing extends Error {}
+
 /** An embedding server speaking the OpenAI `/embeddings` protocol, as Ollama does under `/v1`. */
 export function openAiCompatibleEmbedder(input: {
   baseUrl: string;
@@ -94,6 +97,8 @@ export function openAiCompatibleEmbedder(input: {
         },
         body: JSON.stringify({ model: input.model, input: texts }),
       });
+      if (response.status === 404 || (!response.ok && /not found/i.test(await response.text())))
+        throw new EmbeddingModelMissing(`embedding model ${input.model} is not on the server`);
       if (!response.ok) throw new Error(`embeddings request failed with ${response.status}`);
       const body = (await response.json()) as {
         data?: Array<{ index?: number; embedding?: number[] }>;
@@ -108,7 +113,8 @@ export function openAiCompatibleEmbedder(input: {
 
 /**
  * The embedder for a run on the operator's own model server, over the run's own connection, or
- * undefined while `LARES_LOCAL_EMBEDDING_MODEL` is unset or the model runs anywhere else.
+ * undefined when the model runs anywhere else. It asks for the default embedding model; a server
+ * without it fails the search, which then falls back to word ranking.
  */
 export function memoryEmbedderFor(
   model: {
@@ -120,8 +126,7 @@ export function memoryEmbedderFor(
   },
   env: NodeJS.ProcessEnv = process.env,
 ): MemoryEmbedder | undefined {
-  const name = env[EMBEDDING_MODEL_ENV]?.trim();
-  if (!name || !servedLocally(model)) return undefined;
+  if (!servedLocally(model)) return undefined;
   try {
     const local = model.provider === LOCAL_PROVIDER_ID;
     const base = loopbackOnHost(
@@ -131,7 +136,7 @@ export function memoryEmbedderFor(
     );
     return openAiCompatibleEmbedder({
       baseUrl: base.href,
-      model: name,
+      model: DEFAULT_EMBEDDING_MODEL,
       apiKey: local ? localModelsApiKey(env) : model.apiKey,
       headers: model.headers,
     });
@@ -226,7 +231,9 @@ export function createMeaningRanker(input: {
         .slice(0, MEANING_TOP);
     } catch (error) {
       // A long search that ran out of time saved what it embedded, and may be asked again at once.
-      if (options?.deadlineMs === undefined || !signal.aborted)
+      if (error instanceof EmbeddingModelMissing)
+        downUntil.set(embedder.id, now() + MISSING_MODEL_COOLDOWN_MS);
+      else if (options?.deadlineMs === undefined || !signal.aborted)
         downUntil.set(embedder.id, now() + COOLDOWN_MS);
       getLogger().warn("memory meaning search unavailable", { error });
       return undefined;

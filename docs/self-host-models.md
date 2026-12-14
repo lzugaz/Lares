@@ -111,22 +111,18 @@ is trusted. To make a local model the deployment model, set `PI_DEFAULT_PROVIDER
 
 ### Memory search by meaning
 
-A bot whose memory is too long to read whole picks the entries each turn needs by shared words. To
-also match by meaning (a question about what to cook finds "is vegetarian"), pull a small embedding
-model on the same server and name it:
+A bot whose memory is too long to read whole picks the entries each turn needs by shared words. For
+runs on a local model it also matches by meaning (a question about what to cook finds "is
+vegetarian"), with no setting: pull the small embedding model on the same server.
 
 ```sh
 ollama pull nomic-embed-text
 ```
 
-```env
-LARES_LOCAL_EMBEDDING_MODEL=nomic-embed-text
-```
-
-It applies to runs whose model is served locally and uses that model's connection (`/v1/embeddings`).
-Each entry is embedded once and its vector is cached in the database. The search has a short
-deadline; if the server is down, slow or lacks the model, the turn uses the word ranking and the
-server is not asked again for 30 seconds.
+It uses that model's connection (`/v1/embeddings`). Each entry is embedded once and its vector is
+cached in the database. The search has a short deadline. If the server is down or slow, the turn
+uses the word ranking and the server is not asked again for 30 seconds; if it lacks the model,
+not for 10 minutes.
 
 A model in `LARES_LOCAL_REASONING_MODELS` offers thinking levels and sends the chosen level as
 `reasoning_effort` (`medium` by default, `none` when thinking is off). Other local models never

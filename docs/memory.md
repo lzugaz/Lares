@@ -112,7 +112,7 @@ Under **Settings → Memory → Documents bots can search** you can add folders 
 Your bots then find passages in them with `search_files` and name the file and line they came from.
 It reads `.txt`, `.md`, `.markdown`, `.rst`, `.org`, `.csv` and `.tsv` files; PDFs are skipped
 because the server bundles no PDF text extractor. Files are read where the server runs and are
-never sent to a hosted service. With `LARES_LOCAL_EMBEDDING_MODEL` set
+never sent to a hosted service. With the local embedding model pulled
 ([models](./self-host-models.md#memory-search-by-meaning)) passages are also found by meaning.
 
 - Off by default. The Mac app without Docker turns it on, because its server runs on your computer

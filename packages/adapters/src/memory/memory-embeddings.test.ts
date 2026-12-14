@@ -136,10 +136,33 @@ describe("meaning search over memory entries", () => {
 });
 
 describe("the embedding endpoint", () => {
-  const env = { LARES_LOCAL_EMBEDDING_MODEL: "nomic-embed-text" };
+  it("waits ten minutes before asking a server that lacks the model, not thirty seconds", async () => {
+    let calls = 0;
+    const embedder = openAiCompatibleEmbedder({
+      baseUrl: "http://127.0.0.1:11434/v1",
+      model: "m",
+      fetch: async () => {
+        calls += 1;
+        return new Response('{"error":"model not found"}', { status: 404 });
+      },
+    });
+    let clock = 0;
+    const meaning = createMeaningRanker({ embedder, now: () => clock });
+    const rank = () => meaning(entries, (entry) => entry.text, "jazz");
+    expect(await rank()).toBeUndefined();
+    const first = calls;
+    clock = 60_000;
+    expect(await rank()).toBeUndefined();
+    expect(calls).toBe(first);
+    clock = 11 * 60_000;
+    await rank();
+    expect(calls).toBeGreaterThan(first);
+  });
 
-  it("is off unless a model is named, and for models served elsewhere", () => {
-    expect(memoryEmbedderFor({ provider: "local" }, {})).toBeUndefined();
+  const env = {};
+
+  it("is on for the local server without any setting, and off for models served elsewhere", () => {
+    expect(memoryEmbedderFor({ provider: "local" }, {})?.model).toBe("nomic-embed-text");
     expect(
       memoryEmbedderFor(
         { provider: "openai-compatible", baseUrl: "https://api.example.com/v1" },
