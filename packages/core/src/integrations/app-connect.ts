@@ -20,13 +20,15 @@ const APP_CAPABILITIES: Record<string, readonly string[]> = {
   mail: ["Gmail", "Outlook"],
   inbox: ["Gmail", "Outlook"],
   calendar: ["Google Calendar", "Outlook Calendar"],
-  files: ["Google Drive"],
-  drive: ["Google Drive"],
+  files: ["Google Drive", "OneDrive", "Dropbox"],
+  drive: ["Google Drive", "OneDrive", "Dropbox"],
   documents: ["Google Docs"],
   spreadsheet: ["Google Sheets"],
   chat: ["Slack"],
   messaging: ["Slack"],
   notes: ["Notion"],
+  design: ["Canva"],
+  support: ["Intercom"],
 };
 
 export function appCapabilityApps(app: string): readonly string[] {

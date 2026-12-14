@@ -53,6 +53,27 @@ const SIGN_IN_PRESETS: PresetRow[] = [
     "Look up customers, payments, and subscriptions",
   ],
   [
+    "dropbox",
+    "Dropbox",
+    "https://mcp.dropbox.com/mcp",
+    "https://dropbox.com",
+    "Search and read files",
+  ],
+  [
+    "square",
+    "Square",
+    "https://mcp.squareup.com/mcp",
+    "https://squareup.com",
+    "Look up sales, orders, and customers",
+  ],
+  [
+    "intercom",
+    "Intercom",
+    "https://mcp.intercom.com/mcp",
+    "https://intercom.com",
+    "Search conversations and contacts",
+  ],
+  [
     "monday",
     "monday.com",
     "https://mcp.monday.com/mcp",
