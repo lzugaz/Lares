@@ -151,6 +151,5 @@ after you connect them with your own keys.
 
 ## Credits and license
 
-Lares is a modified version of [Rakazo](https://github.com/elie222/rakazo) by Elie Steinbock and
-contributors, used under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for
-attributions. Lares is not affiliated with or endorsed by that project.
+Lares is open source under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for the
+projects it builds on and their attributions.
