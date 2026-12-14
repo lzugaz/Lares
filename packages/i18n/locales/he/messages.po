@@ -134,6 +134,11 @@ msgstr "טיוטת {0}"
 msgid "{0} fields"
 msgstr "שדות: {0}"
 
+#. placeholder {0}: folder.files
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} files indexed"
+msgstr "{0} קבצים נוספו לאינדקס"
+
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} GB"
@@ -215,6 +220,11 @@ msgstr "תגובת {0}"
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "{0} rollup hours"
 msgstr "שעות סיכום של {0}"
+
+#. placeholder {0}: folder.skipped
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} skipped"
+msgstr "{0} דולגו"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -1309,6 +1319,7 @@ msgstr "יומן פעילות"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 #: apps/web/src/pages/plugins/parts.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add"
 msgstr "הוספה"
@@ -1466,6 +1477,10 @@ msgstr "הוספת חלופה"
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 msgid "Add field"
 msgstr "הוספת שדה"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Add folder"
+msgstr "הוספת תיקייה"
 
 #: apps/mobile/components/integrations/header-rows-editor.tsx
 #: apps/web/src/components/models/ModelHeadersEditor.tsx
@@ -4804,6 +4819,7 @@ msgstr "לא ניתן לצאת מהמרחב"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5366,6 +5382,7 @@ msgstr "לא ניתן להריץ את הרוטינה"
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -6797,6 +6814,10 @@ msgstr "תיעוד"
 msgid "Document changed. Reopen to edit the latest version."
 msgstr "המסמך השתנה. יש לפתוח אותו מחדש כדי לערוך את הגרסה העדכנית."
 
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Documents bots can search"
+msgstr "מסמכים שבוטים יכולים לחפש בהם"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Don’t have an account?"
@@ -7605,6 +7626,14 @@ msgstr "משלים את חיבור ה-MCP…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "מעבר להודעה"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder path"
+msgstr "נתיב התיקייה"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder search is off on this server."
+msgstr "החיפוש בתיקיות כבוי בשרת הזה."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
@@ -12179,6 +12208,7 @@ msgstr "שרת MCP מרוחק"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/plugins/connector-detail.tsx
 #: apps/web/src/pages/plugins/manage-view.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Remove"
@@ -15333,6 +15363,10 @@ msgstr "השרת הזה חוסם מודלים בכתובות פרטיות. הב�
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."
 msgstr "לא ניתן להקצות את השרת הזה בלי בוט."
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "This server cannot read this folder."
+msgstr "השרת הזה לא יכול לקרוא את התיקייה הזו."
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx

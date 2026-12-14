@@ -134,6 +134,11 @@ msgstr "{0} ड्राफ़्ट"
 msgid "{0} fields"
 msgstr "{0} फ़ील्ड"
 
+#. placeholder {0}: folder.files
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} files indexed"
+msgstr "{0} फ़ाइलें इंडेक्स की गईं"
+
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} GB"
@@ -215,6 +220,11 @@ msgstr "{0} उत्तर"
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "{0} rollup hours"
 msgstr "{0} के समूहन घंटे"
+
+#. placeholder {0}: folder.skipped
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} skipped"
+msgstr "{0} छोड़ी गईं"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -1309,6 +1319,7 @@ msgstr "गतिविधि लॉग"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 #: apps/web/src/pages/plugins/parts.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add"
 msgstr "जोड़ें"
@@ -1466,6 +1477,10 @@ msgstr "फ़ॉलबैक जोड़ें"
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 msgid "Add field"
 msgstr "फ़ील्ड जोड़ें"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Add folder"
+msgstr "फ़ोल्डर जोड़ें"
 
 #: apps/mobile/components/integrations/header-rows-editor.tsx
 #: apps/web/src/components/models/ModelHeadersEditor.tsx
@@ -4804,6 +4819,7 @@ msgstr "स्पेस छोड़ा नहीं जा सका"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5366,6 +5382,7 @@ msgstr "रूटीन चलाया नहीं जा सका"
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -6797,6 +6814,10 @@ msgstr "दस्तावेज़"
 msgid "Document changed. Reopen to edit the latest version."
 msgstr "दस्तावेज़ बदल गया है। नवीनतम संस्करण संपादित करने के लिए फिर से खोलें।"
 
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Documents bots can search"
+msgstr "दस्तावेज़ जिनमें बॉट खोज सकते हैं"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Don’t have an account?"
@@ -7605,6 +7626,14 @@ msgstr "MCP कनेक्शन पूरा हो रहा है…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "संदेश पर जाएं"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder path"
+msgstr "फ़ोल्डर का पाथ"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder search is off on this server."
+msgstr "इस सर्वर पर फ़ोल्डर खोज बंद है।"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
@@ -12179,6 +12208,7 @@ msgstr "रिमोट MCP सर्वर"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/plugins/connector-detail.tsx
 #: apps/web/src/pages/plugins/manage-view.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Remove"
@@ -15333,6 +15363,10 @@ msgstr "यह सर्वर निजी पतों पर मौजूद 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."
 msgstr "बॉट के बिना यह सर्वर असाइन नहीं किया जा सकता।"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "This server cannot read this folder."
+msgstr "यह सर्वर इस फ़ोल्डर को नहीं पढ़ सकता।"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx

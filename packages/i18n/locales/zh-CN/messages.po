@@ -134,6 +134,11 @@ msgstr "{0} 草稿"
 msgid "{0} fields"
 msgstr "{0} 个字段"
 
+#. placeholder {0}: folder.files
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} files indexed"
+msgstr "已索引 {0} 个文件"
+
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} GB"
@@ -215,6 +220,11 @@ msgstr "{0} 回复"
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "{0} rollup hours"
 msgstr "{0} 的合并间隔（小时）"
+
+#. placeholder {0}: folder.skipped
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} skipped"
+msgstr "已跳过 {0} 个"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -1309,6 +1319,7 @@ msgstr "活动日志"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 #: apps/web/src/pages/plugins/parts.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add"
 msgstr "添加"
@@ -1466,6 +1477,10 @@ msgstr "添加备用模型"
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 msgid "Add field"
 msgstr "添加字段"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Add folder"
+msgstr "添加文件夹"
 
 #: apps/mobile/components/integrations/header-rows-editor.tsx
 #: apps/web/src/components/models/ModelHeadersEditor.tsx
@@ -4804,6 +4819,7 @@ msgstr "无法退出空间"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5366,6 +5382,7 @@ msgstr "无法运行例行任务"
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -6797,6 +6814,10 @@ msgstr "文档"
 msgid "Document changed. Reopen to edit the latest version."
 msgstr "文档已更改。请重新打开以编辑最新版本。"
 
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Documents bots can search"
+msgstr "机器人可以搜索的文档"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Don’t have an account?"
@@ -7605,6 +7626,14 @@ msgstr "正在完成 MCP 连接…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "聚焦消息框"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder path"
+msgstr "文件夹路径"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder search is off on this server."
+msgstr "此服务器已关闭文件夹搜索。"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
@@ -12179,6 +12208,7 @@ msgstr "远程 MCP 服务器"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/plugins/connector-detail.tsx
 #: apps/web/src/pages/plugins/manage-view.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Remove"
@@ -15333,6 +15363,10 @@ msgstr "此服务器会阻止私有地址上的模型。服务器所有者可以
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."
 msgstr "没有 Bot 就无法分配此服务器。"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "This server cannot read this folder."
+msgstr "此服务器无法读取该文件夹。"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx

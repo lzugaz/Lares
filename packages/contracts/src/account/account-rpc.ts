@@ -11,6 +11,7 @@ import { ExportManifestSchema } from "./account-export.js";
 import { AiConsentQuerySchema, AiConsentStatusSchema } from "./ai-consent.js";
 import { AnalyticsModelSignInStepInput, AnalyticsScreenInput } from "./analytics.js";
 import { AuditEventListInputSchema, AuditEventPageSchema } from "./audit-events.js";
+import { KnowledgeFolderAddInput, KnowledgeFoldersSchema } from "./knowledge-folders.js";
 import { AppBootstrapSchema, MeSchema, SignupSurveySchema } from "./me.js";
 import { OnboardingChecklistSchema } from "./onboarding-checklist.js";
 import {
@@ -122,6 +123,12 @@ export const accountRpc = {
     edit: oc.input(AboutMeEditInput).output(z.object({ ok: z.literal(true) })),
     /** Deletes the shared profile, the saved location and every bot's private memory of them. */
     forgetAll: oc.output(z.object({ ok: z.literal(true) })),
+  },
+  /** Folders of documents the signed-in person lets their bots search. */
+  knowledgeFolders: {
+    list: oc.output(KnowledgeFoldersSchema),
+    add: oc.input(KnowledgeFolderAddInput).output(z.object({ ok: z.literal(true) })),
+    remove: oc.input(z.object({ id: Id })).output(z.object({ ok: z.literal(true) })),
   },
   bootstrap: oc
     .input(z.object({ botId: Id.optional(), groupId: Id.optional() }))

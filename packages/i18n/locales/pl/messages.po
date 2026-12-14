@@ -134,6 +134,11 @@ msgstr "Wersja robocza: {0}"
 msgid "{0} fields"
 msgstr "Pola: {0}"
 
+#. placeholder {0}: folder.files
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} files indexed"
+msgstr "Zaindeksowane pliki: {0}"
+
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} GB"
@@ -215,6 +220,11 @@ msgstr "Odpowiedź: {0}"
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "{0} rollup hours"
 msgstr "Godziny podsumowań {0}"
+
+#. placeholder {0}: folder.skipped
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "{0} skipped"
+msgstr "Pominięte: {0}"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -1309,6 +1319,7 @@ msgstr "Dziennik aktywności"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/plugins/domain-search.tsx
 #: apps/web/src/pages/plugins/parts.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add"
 msgstr "Dodaj"
@@ -1466,6 +1477,10 @@ msgstr "Dodaj model zapasowy"
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 msgid "Add field"
 msgstr "Dodaj pole"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Add folder"
+msgstr "Dodaj folder"
 
 #: apps/mobile/components/integrations/header-rows-editor.tsx
 #: apps/web/src/components/models/ModelHeadersEditor.tsx
@@ -4804,6 +4819,7 @@ msgstr "Nie udało się opuścić przestrzeni"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/lib/auth/user-devices.ts
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Could not load"
@@ -5366,6 +5382,7 @@ msgstr "Nie udało się uruchomić rutyny"
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -6797,6 +6814,10 @@ msgstr "Dokumentacja"
 msgid "Document changed. Reopen to edit the latest version."
 msgstr "Dokument się zmienił. Otwórz go ponownie, aby edytować najnowszą wersję."
 
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Documents bots can search"
+msgstr "Dokumenty, które boty mogą przeszukiwać"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Don’t have an account?"
@@ -7605,6 +7626,14 @@ msgstr "Kończenie połączenia MCP…"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
 msgstr "Przejdź do wiadomości"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder path"
+msgstr "Ścieżka folderu"
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "Folder search is off on this server."
+msgstr "Wyszukiwanie w folderach jest wyłączone na tym serwerze."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "For approvals and questions, sent to {number}. Bots can only reach this number."
@@ -12179,6 +12208,7 @@ msgstr "Zdalny serwer MCP"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/plugins/connector-detail.tsx
 #: apps/web/src/pages/plugins/manage-view.tsx
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/OrganizationModelsSettings.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Remove"
@@ -15333,6 +15363,10 @@ msgstr "Ten serwer blokuje modele pod adresami prywatnymi. Właściciel serwera 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."
 msgstr "Nie można przypisać tego serwera bez bota."
+
+#: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
+msgid "This server cannot read this folder."
+msgstr "Ten serwer nie może odczytać tego folderu."
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx

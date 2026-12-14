@@ -59,12 +59,15 @@ describe("meaning search over memory entries", () => {
   });
 
   it("rewards an entry that both rankings place high", () => {
-    const [a, b, c] = entries.map((entry) => ({ entry, score: 1 }));
-    const fused = fuseRankings([
-      [b!, a!],
-      [a!, c!],
-    ]);
-    expect(fused.map(({ entry }) => entry.text)).toEqual([a, b, c].map((x) => x!.entry.text));
+    const [a, b, c] = entries.map((item) => ({ item, score: 1 }));
+    const fused = fuseRankings(
+      [
+        [b!, a!],
+        [a!, c!],
+      ],
+      (item) => item.text,
+    );
+    expect(fused.map(({ item }) => item.text)).toEqual([a, b, c].map((x) => x!.item.text));
   });
 
   it("falls back to the word ranking when the server fails, then waits before asking again", async () => {
@@ -100,20 +103,34 @@ describe("meaning search over memory entries", () => {
       },
     };
     const meaning = createMeaningRanker({ embedder });
-    expect(await meaning(entries, "jazz", AbortSignal.abort())).toBeUndefined();
+    expect(
+      await meaning(entries, (entry) => entry.text, "jazz", { signal: AbortSignal.abort() }),
+    ).toBeUndefined();
   });
 
   it("embeds each entry once and reuses the cache after a restart", async () => {
     const { cache, stored } = memoryCache();
     const first = fakeEmbedder("cache-a");
-    await createMeaningRanker({ embedder: first.embedder, cache })(entries, "cook");
+    await createMeaningRanker({ embedder: first.embedder, cache })(
+      entries,
+      (entry) => entry.text,
+      "cook",
+    );
     expect(first.calls.flat().filter((text) => text.includes("jazz"))).toHaveLength(1);
     expect(stored.size).toBe(entries.length);
-    await createMeaningRanker({ embedder: first.embedder, cache })(entries, "dinner");
+    await createMeaningRanker({ embedder: first.embedder, cache })(
+      entries,
+      (entry) => entry.text,
+      "dinner",
+    );
     expect(first.calls.flat().filter((text) => text.includes("jazz"))).toHaveLength(1);
     // A new process has no live vectors, only the cache.
     const second = fakeEmbedder("cache-b");
-    await createMeaningRanker({ embedder: second.embedder, cache })(entries, "cook");
+    await createMeaningRanker({ embedder: second.embedder, cache })(
+      entries,
+      (entry) => entry.text,
+      "cook",
+    );
     expect(second.calls.flat().filter((text) => text.includes("jazz"))).toHaveLength(0);
   });
 });

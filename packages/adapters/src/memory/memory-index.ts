@@ -100,15 +100,30 @@ export function rankMemoryEntries(
   entries: readonly MemoryEntry[],
   query: { text: string; context?: string },
 ): Array<{ entry: MemoryEntry; score: number }> {
+  return rankByWords(
+    entries,
+    (entry) => `${entry.heading.replace(HEADING, "")} ${entry.text}`,
+    query,
+    newerFirst,
+  ).map(({ item, score }) => ({ entry: item, score }));
+}
+
+/** Items that share words with the query, best first, scored with BM25; ties go to `tieBreak`. */
+export function rankByWords<T>(
+  items: readonly T[],
+  textOf: (item: T) => string,
+  query: { text: string; context?: string },
+  tieBreak: (left: T, right: T) => number = () => 0,
+): Array<{ item: T; score: number }> {
   const weights = new Map<string, number>();
   for (const term of memoryTerms(query.context ?? "")) weights.set(term, 0.3);
   for (const term of memoryTerms(query.text)) weights.set(term, 1);
-  if (!weights.size || !entries.length) return [];
-  const documents = entries.map((entry) => {
+  if (!weights.size || !items.length) return [];
+  const documents = items.map((item) => {
     const counts = new Map<string, number>();
-    const terms = memoryTerms(`${entry.heading.replace(HEADING, "")} ${entry.text}`);
+    const terms = memoryTerms(textOf(item));
     for (const term of terms) counts.set(term, (counts.get(term) ?? 0) + 1);
-    return { entry, counts, length: terms.length };
+    return { item, counts, length: terms.length };
   });
   const average = documents.reduce((sum, document) => sum + document.length, 0) / documents.length;
   const frequency = new Map<string, number>();
@@ -116,7 +131,7 @@ export function rankMemoryEntries(
     for (const term of counts.keys())
       if (weights.has(term)) frequency.set(term, (frequency.get(term) ?? 0) + 1);
   return documents
-    .map(({ entry, counts, length }) => {
+    .map(({ item, counts, length }) => {
       let score = 0;
       for (const [term, weight] of weights) {
         const count = counts.get(term);
@@ -126,10 +141,10 @@ export function rankMemoryEntries(
         score +=
           weight * idf * ((count * (K1 + 1)) / (count + K1 * (1 - B + (B * length) / average)));
       }
-      return { entry, score };
+      return { item, score };
     })
     .filter(({ score }) => score > 0)
-    .sort((left, right) => right.score - left.score || newerFirst(left.entry, right.entry));
+    .sort((left, right) => right.score - left.score || tieBreak(left.item, right.item));
 }
 
 /** Newest saved first; an entry written later in its document is newer than one above it. */

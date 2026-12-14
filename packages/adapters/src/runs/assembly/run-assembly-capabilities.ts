@@ -37,6 +37,7 @@ import { checkpointRunComputerWorkspace } from "../../computers/computer-workspa
 import { sandboxKindCapabilities } from "../../computers/sandbox/sandbox-kind-capabilities.js";
 import { grantedPhones } from "../../devices/registry/paired-phones.js";
 import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-definition.js";
+import { userKnowledgeRoots } from "../../knowledge/knowledge-search.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
 import { approvedModelCreditOffering } from "../../model-credits/offerings.js";
 import { resolveDeploymentModel } from "../../models/deployment-model.js";
@@ -821,6 +822,9 @@ export async function selectRunTools(
       historyMyChats: myChatsAllowed,
       ownPromptOnly: ownerComputerRoutine,
       routineItemsEnabled: Boolean(parts.records.routineItems),
+      knowledgeFolders:
+        (await userKnowledgeRoots(deps.prisma, run, { privateMemberUserId, ownerStartedRun }))
+          .length > 0,
       meetingTranscriptsAvailable: parts.meetingTranscriptsAvailable,
       memoryArchiveAvailable: parts.turnContext.memoryArchiveAvailable,
       computerAvailable,

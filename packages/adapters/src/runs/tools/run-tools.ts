@@ -17,6 +17,8 @@ import {
 } from "../../credential-proxy/credential-proxy-tools.js";
 import { phoneAppUsage } from "../../devices/tools/phone-app-usage.js";
 import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-definition.js";
+import { searchFiles } from "../../knowledge/knowledge-search.js";
+import { SEARCH_FILES } from "../../knowledge/knowledge-search.tool-definition.js";
 import { listChatTranscripts, readChatMeeting } from "../../meetings/meeting-chat.js";
 import {
   meetingTranscriptArgs,
@@ -117,6 +119,7 @@ const TOOL_HANDLERS = new Map<string, ToolHandler>([
   ...Object.entries(emailTools),
   ...personalCalendarTools.map(({ name }) => [name, calendarTool] as const),
   [PHONE_APP_USAGE_TOOL, phoneAppUsage],
+  [SEARCH_FILES, searchFiles],
   [
     READ_USAGE,
     async (ctx, call) => {

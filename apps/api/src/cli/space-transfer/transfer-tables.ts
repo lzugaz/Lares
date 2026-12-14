@@ -94,6 +94,9 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   user_action_auto_review_preferences: byUser,
   spending_limits: byUser,
   user_profiles: byUser,
+  user_knowledge_folders: {
+    skip: "folder paths name the source machine; choose the folders again on the destination",
+  },
   user_owner_contacts: byUser,
   payment_wallets: {
     user: OWN,

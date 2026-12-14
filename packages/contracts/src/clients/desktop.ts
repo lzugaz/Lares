@@ -151,6 +151,11 @@ export interface LaresDesktop {
     revokeAccess: () => Promise<void>;
     onConfigure: (listener: () => void) => () => void;
   };
+  /** Absent on older desktop releases and remote servers; bots search only folders chosen here. */
+  knowledge?: {
+    /** A native folder picker; the chosen path, or null when cancelled or not the app's own server. */
+    chooseFolder: () => Promise<string | null>;
+  };
   /** Optional for compatibility with older desktop releases. */
   device?: {
     /** Null when the app shows its own local server. */

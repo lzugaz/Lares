@@ -96,6 +96,7 @@ export const ipcChannels = {
   "desktop.device.setBrowserEgress":
     appPage<NonNullable<Desktop["device"]["setBrowserEgress"]>>(null),
   "desktop.device.state": appPage<Desktop["device"]["state"]>(null),
+  "desktop.knowledge.chooseFolder": appPage<Desktop["knowledge"]["chooseFolder"]>(null),
   "desktop.locale.set": appPage<Desktop["locale"]["set"]>(undefined),
   "desktop.mcpBrowser.clear": appPage<Desktop["mcpBrowser"]["clear"]>(REJECTS),
   "desktop.monitoring.enabled": appPage<Desktop["monitoring"]["enabled"]>(false),

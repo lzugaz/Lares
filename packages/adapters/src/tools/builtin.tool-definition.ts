@@ -3,6 +3,7 @@ import { FLEET_TOOL_NAMES } from "@lares/contracts";
 import { readUsageTool } from "../billing/read-usage.tool-definition.js";
 import { connectCredentialProxyTool } from "../credential-proxy/credential-proxy.tool-definition.js";
 import { phoneAppUsageTool } from "../devices/tools/phone-app-usage.tool-definition.js";
+import { searchFilesTool } from "../knowledge/knowledge-search.tool-definition.js";
 import { meetingTranscriptTool } from "../meetings/meeting-chat.tool-definition.js";
 import { personalCalendarTools } from "../personal-calendar/personal-calendar.tool-definition.js";
 import { routineItemsTool } from "../routines/items/routine-items.tool-definition.js";
@@ -36,6 +37,7 @@ export const builtinAgentTools: ConnectorTool[] = [
   ...personalCalendarTools,
   phoneAppUsageTool,
   readUsageTool,
+  searchFilesTool,
   ...fleetTools,
 ];
 

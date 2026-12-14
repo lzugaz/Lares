@@ -21,6 +21,7 @@ import { SETTINGS_CONTENT_WIDTH } from "../../components/settings/SettingsRows";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { errorCode, errorText } from "../../lib/query/user-error";
 import { AboutYouSettings } from "./AboutYouSettings";
+import { KnowledgeFoldersSettings } from "./KnowledgeFoldersSettings";
 import { SharedNotesSettings, SpaceSharedNotesPage } from "./SharedNotesSettings";
 
 type MemoryScope = "isolated" | "shared";
@@ -83,6 +84,7 @@ export function MemorySettingsOverlay({
       <div className="rk-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-6 sm:px-8 sm:pb-8">
         <div className={`space-y-8 ${SETTINGS_CONTENT_WIDTH}`}>
           {openSpace ? null : <AboutYouSettings />}
+          {openSpace ? null : <KnowledgeFoldersSettings />}
           {openSpace ? (
             <SpaceSharedNotesPage
               space={openSpace}

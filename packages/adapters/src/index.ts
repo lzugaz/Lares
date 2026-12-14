@@ -118,6 +118,13 @@ export * from "./integrations/plugin-connectors.js";
 export * from "./integrations/plugin-marketplace.js";
 export * from "./integrations/remote-mcp-details.js";
 export * from "./integrations/third-party-connector-emulator.js";
+export {
+  checkKnowledgeFolder,
+  KNOWLEDGE_LIMITS,
+  KnowledgeFolderRefusal,
+  knowledgeFoldersEnabled,
+} from "./knowledge/knowledge-files.js";
+export { knowledgeStatus } from "./knowledge/knowledge-index.js";
 export * from "./locks/advisory-lock.js";
 export * from "./mcp/events/event-client.js";
 export * from "./mcp/mcp-connector.js";

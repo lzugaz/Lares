@@ -36,6 +36,7 @@ model AiDataDecline {
 }
 
 model User {
+  knowledgeFolders UserKnowledgeFolder[]
   ownerContact UserOwnerContact?
   profile UserProfile?
   oauthClients OauthClient[]
@@ -2389,6 +2390,19 @@ model MemoryRevision {
 
   @@unique([documentId, revision])
   @@map("memory_revisions")
+}
+
+/// A folder of documents a person lets their bots search. The path is on the machine that runs
+/// the server; bots read it only in chats that belong to this person alone.
+model UserKnowledgeFolder {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path      String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, path])
+  @@map("user_knowledge_folders")
 }
 
 /// A text's embedding by content hash, so meaning search embeds each memory entry once per model.

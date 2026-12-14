@@ -12,6 +12,7 @@ import {
   connectCredentialProxyTool,
 } from "../../credential-proxy/credential-proxy.tool-definition.js";
 import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-definition.js";
+import { SEARCH_FILES } from "../../knowledge/knowledge-search.tool-definition.js";
 import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";
 import { selectMemoryTools } from "../../memory/memory-tools.js";
 import { filterImageReturningComputerTools } from "../../models/model-vision.js";
@@ -60,6 +61,7 @@ export const READ_ONLY_AGENT_TOOLS = new Set([
   "task_catalog",
   "recall_memory",
   "reflect_memory",
+  SEARCH_FILES,
   "schedule_list",
   "schedule_events",
   "scratchpad_list",
@@ -185,6 +187,8 @@ export function selectBuiltinToolsForRun(options: {
   meetingTranscriptsAvailable?: boolean;
   memoryArchiveAvailable?: boolean;
   routineItemsEnabled?: boolean;
+  /** The person chose document folders and this chat is theirs alone. */
+  knowledgeFolders?: boolean;
   /** False when the bot's computer provider is unavailable (e.g. SANDBOX_PROVIDER=none). */
   computerAvailable?: boolean;
   graphicalToolsAllowed: boolean;
@@ -323,6 +327,7 @@ export function selectBuiltinToolsForRun(options: {
       (options.userComputerScreen || !USER_COMPUTER_SCREEN_TOOLS.has(tool.name)) &&
       (options.phoneAppUsage || tool.name !== PHONE_APP_USAGE_TOOL) &&
       (options.routineItemsEnabled || tool.name !== ROUTINE_ITEMS_TOOL) &&
+      (options.knowledgeFolders || tool.name !== SEARCH_FILES) &&
       // Already on a call, or reached through a messaging channel that cannot ring.
       ((options.phoneCallsEnabled &&
         !options.groupId &&

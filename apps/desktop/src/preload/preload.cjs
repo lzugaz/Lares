@@ -53,6 +53,9 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     revokeAccess: () => ipcRenderer.invoke("desktop.computer.revokeAccess"),
     onConfigure: subscribe("desktop.computer.configure"),
   },
+  knowledge: {
+    chooseFolder: () => ipcRenderer.invoke("desktop.knowledge.chooseFolder"),
+  },
   server: {
     change: () => ipcRenderer.invoke("desktop.server.change"),
     saved: () => ipcRenderer.invoke("desktop.server.saved"),

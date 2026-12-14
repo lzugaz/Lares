@@ -493,6 +493,8 @@ export class NativeStackController extends StackLifecycle {
       LOCAL_VM_CLI: runtime.cli,
       LOCAL_VM_COMPUTER_IMAGE: computerImage,
       LARES_DESKTOP_STACK_TOKEN: stackToken,
+      // The server runs on this computer, so folders chosen in the app are the ones it reads.
+      LARES_KNOWLEDGE_FOLDERS: "on",
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { LARES_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),

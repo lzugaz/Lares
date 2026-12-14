@@ -9,7 +9,7 @@ import {
 import { localBaseUrl } from "../runtime/pi/models/pi-local-provider.js";
 import { LOCAL_PROVIDER_ID, localModelsApiKey } from "../runtime/pi/models/pi-local-provider-id.js";
 import type { MemoryEntry } from "./memory-index.js";
-import { entryKey, newerFirst, rankMemoryEntries } from "./memory-index.js";
+import { entryKey, newerFirst, rankByWords } from "./memory-index.js";
 
 /** Embedding model on the operator's local OpenAI-compatible server; unset keeps word ranking only. */
 const EMBEDDING_MODEL_ENV = "LARES_LOCAL_EMBEDDING_MODEL";
@@ -23,9 +23,9 @@ const BATCH = 32;
 const MEANING_TOP = 20;
 /** Reciprocal rank fusion constant (Cormack et al., 2009). */
 const RRF_K = 60;
-const MAX_LIVE_VECTORS = 5_000;
+const MAX_LIVE_VECTORS = 10_000;
 
-type Scored = Array<{ entry: MemoryEntry; score: number }>;
+type Scored<T> = Array<{ item: T; score: number }>;
 
 export type MemoryEmbedder = {
   /** Names the endpoint and model, so vectors and failures are never shared across servers. */
@@ -40,12 +40,16 @@ export type VectorCache = {
   write(model: string, vectors: Map<string, Float32Array>): Promise<void>;
 };
 
-/** Entries ranked by closeness in meaning to the text; undefined when the search is unavailable. */
-export type MeaningRanker = (
-  entries: readonly MemoryEntry[],
+/**
+ * Items ranked by closeness in meaning to the text, best first; undefined when the search is
+ * unavailable. `deadlineMs` replaces the short default for work that may embed many items.
+ */
+export type MeaningRanker = <T>(
+  items: readonly T[],
+  textOf: (item: T) => string,
   text: string,
-  signal?: AbortSignal,
-) => Promise<Scored | undefined>;
+  options?: { signal?: AbortSignal; deadlineMs?: number },
+) => Promise<Scored<T> | undefined>;
 
 /** The prefixes some embedding models are trained with for queries and for the texts searched. */
 function instructions(model: string): { query: string; document: string } {
@@ -137,10 +141,6 @@ export function memoryEmbedderFor(
   }
 }
 
-function documentText(entry: MemoryEntry): string {
-  return `${entry.heading.replace(/^#+\s*/, "")} ${entry.text}`.trim();
-}
-
 const hashOf = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 32);
 
 // Vectors this process has seen, so a turn rarely reads the cache store; and servers that
@@ -167,14 +167,14 @@ export function createMeaningRanker(input: {
   const { embedder, cache } = input;
   const now = input.now ?? Date.now;
   const prefixes = instructions(embedder.model);
-  return async (entries, text, outer) => {
-    if (!entries.length || !text.trim() || now() < (downUntil.get(embedder.id) ?? 0))
+  return async (items, textOf, text, options) => {
+    if (!items.length || !text.trim() || now() < (downUntil.get(embedder.id) ?? 0))
       return undefined;
-    const signal = deadlineSignal(MEANING_DEADLINE_MS, outer);
+    const signal = deadlineSignal(options?.deadlineMs ?? MEANING_DEADLINE_MS, options?.signal);
     try {
-      const documents = entries.map((entry) => {
-        const prompt = prefixes.document + documentText(entry);
-        return { entry, key: `${embedder.id}\0${hashOf(prompt)}`, hash: hashOf(prompt), prompt };
+      const documents = items.map((item) => {
+        const prompt = prefixes.document + textOf(item);
+        return { item, key: `${embedder.id}\0${hashOf(prompt)}`, hash: hashOf(prompt), prompt };
       });
       const unseen = documents.filter(({ key }) => !live.has(key));
       if (cache && unseen.length) {
@@ -216,43 +216,72 @@ export function createMeaningRanker(input: {
         embedMissing(),
       ]);
       return documents
-        .map(({ entry, key }) => {
+        .map(({ item, key }) => {
           const vector = live.get(key)!;
           let score = 0;
           for (let i = 0; i < query!.length; i += 1) score += query![i]! * (vector[i] ?? 0);
-          return { entry, score };
+          return { item, score };
         })
-        .sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry))
+        .sort((a, b) => b.score - a.score)
         .slice(0, MEANING_TOP);
     } catch (error) {
-      downUntil.set(embedder.id, now() + COOLDOWN_MS);
+      // A long search that ran out of time saved what it embedded, and may be asked again at once.
+      if (options?.deadlineMs === undefined || !signal.aborted)
+        downUntil.set(embedder.id, now() + COOLDOWN_MS);
       getLogger().warn("memory meaning search unavailable", { error });
       return undefined;
     }
   };
 }
 
-/** Reciprocal rank fusion: an entry ranked well by any list ranks well, by several better. */
-export function fuseRankings(lists: Scored[]): Scored {
-  const fused = new Map<string, { entry: MemoryEntry; score: number }>();
+/** Reciprocal rank fusion: an item ranked well by any list ranks well, by several better. */
+export function fuseRankings<T>(
+  lists: Array<Scored<T>>,
+  keyOf: (item: T) => string,
+  tieBreak: (left: T, right: T) => number = () => 0,
+): Scored<T> {
+  const fused = new Map<string, { item: T; score: number }>();
   for (const list of lists)
-    list.forEach(({ entry }, rank) => {
-      const key = entryKey(entry);
-      const current = fused.get(key) ?? { entry, score: 0 };
+    list.forEach(({ item }, rank) => {
+      const key = keyOf(item);
+      const current = fused.get(key) ?? { item, score: 0 };
       current.score += 1 / (RRF_K + rank + 1);
       fused.set(key, current);
     });
-  return [...fused.values()].sort((a, b) => b.score - a.score || newerFirst(a.entry, b.entry));
+  return [...fused.values()].sort((a, b) => b.score - a.score || tieBreak(a.item, b.item));
 }
 
 /** Word ranking, fused with the ranking by meaning when there is one; the word ranking alone otherwise. */
+export async function rankHybrid<T>(input: {
+  items: readonly T[];
+  textOf: (item: T) => string;
+  keyOf: (item: T) => string;
+  query: { text: string; context?: string };
+  meaning?: MeaningRanker;
+  options?: { signal?: AbortSignal; deadlineMs?: number };
+  tieBreak?: (left: T, right: T) => number;
+}): Promise<Scored<T>> {
+  const { items, textOf, keyOf, query, tieBreak } = input;
+  const words = rankByWords(items, textOf, query, tieBreak);
+  const byMeaning = await input.meaning?.(items, textOf, query.text, input.options);
+  return byMeaning?.length ? fuseRankings([words, byMeaning], keyOf, tieBreak) : words;
+}
+
+/** Memory entries ranked for a turn, by shared words and, when there is one, by meaning. */
 export async function rankForTurn(
   entries: readonly MemoryEntry[],
   query: { text: string; context?: string },
   meaning?: MeaningRanker,
   signal?: AbortSignal,
-): Promise<Scored> {
-  const words = rankMemoryEntries(entries, query);
-  const byMeaning = await meaning?.(entries, query.text, signal);
-  return byMeaning?.length ? fuseRankings([words, byMeaning]) : words;
+): Promise<Array<{ entry: MemoryEntry; score: number }>> {
+  const ranked = await rankHybrid({
+    items: entries,
+    textOf: (entry) => `${entry.heading.replace(/^#+\s*/, "")} ${entry.text}`.trim(),
+    keyOf: entryKey,
+    query,
+    meaning,
+    options: { signal },
+    tieBreak: newerFirst,
+  });
+  return ranked.map(({ item, score }) => ({ entry: item, score }));
 }

@@ -106,6 +106,25 @@ There is no per-run clean flag or ancestry graph. This avoids both claiming that
 attest a clean source and making ordinary work wait on provenance bookkeeping. Cross-bot learning
 remains enabled, and sharing knowledge never bypasses the receiving Space's access checks.
 
+## Ask your own files
+
+Under **Settings → Memory → Documents bots can search** you can add folders of notes and documents.
+Your bots then find passages in them with `search_files` and name the file and line they came from.
+It reads `.txt`, `.md`, `.markdown`, `.rst`, `.org`, `.csv` and `.tsv` files; PDFs are skipped
+because the server bundles no PDF text extractor. Files are read where the server runs and are
+never sent to a hosted service. With `LARES_LOCAL_EMBEDDING_MODEL` set
+([models](./self-host-models.md#memory-search-by-meaning)) passages are also found by meaning.
+
+- Off by default. The Mac app without Docker turns it on, because its server runs on your computer
+  and the folder picker is the only way a path gets there. For another server, set
+  `LARES_KNOWLEDGE_FOLDERS=on` only on a machine you alone use: the server reads any folder a
+  signed-in user names (Docker needs the folder mounted into the API and worker).
+- Only folders you add are read, and only in chats that are yours alone, never in a shared chat.
+- Hidden files and folders, `.env` files, keys, certificates and files named for credentials are
+  never indexed. Symbolic links are not followed. Files over 2 MB, and anything past 5,000 files
+  per account, are left out; the folder row shows how many were skipped.
+- Changed files are read again on the next search (at most every 15 seconds).
+
 ## Open work
 
 Separate from memory, each bot keeps a short list of **Open work**: things it has started and not

@@ -389,11 +389,11 @@ export async function selectRunMemory(
   const { deps, run, secrets } = hold;
   const { peerMessage, task } = parts.records;
   const { turnContext } = parts;
-  if (!turnContext.memoryDocuments.length) return turnContext;
   const embedder = memoryEmbedderFor(parts.mainRunModel);
   const meaning = embedder
     ? createMeaningRanker({ embedder, cache: databaseVectorCache(deps.prisma, run.spaceId) })
     : undefined;
+  if (!turnContext.memoryDocuments.length) return { ...turnContext, memoryMeaning: meaning };
   const memory = await selectTurnMemory({
     documents: turnContext.memoryDocuments,
     query: {

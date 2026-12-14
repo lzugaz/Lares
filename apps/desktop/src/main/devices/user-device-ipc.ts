@@ -5,6 +5,7 @@ import { desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";
 import type { IpcCaller } from "../ipc/ipc.js";
 import { handleIpc, sentFrom } from "../ipc/ipc.js";
+import { chooseKnowledgeFolder } from "../this-computer/knowledge-folder.js";
 import { remoteServerOrigin } from "../windows/app-window.js";
 import { deviceName } from "./user-device.js";
 
@@ -32,6 +33,7 @@ export async function confirmBrowserEgress(
 }
 
 export function registerUserDeviceIpc() {
+  handleIpc("desktop.knowledge.chooseFolder", chooseKnowledgeFolder);
   /** The remote server the app window shows; null for the local stack, or once the window moved on. */
   const remoteDeviceOrigin = (event: IpcCaller) =>
     sentFrom("app", event) ? remoteServerOrigin() : null;
