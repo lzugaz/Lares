@@ -22,6 +22,10 @@ const KIB = 1024;
  * results for the family, and reports of running them locally; a model gets no more than its
  * size class supports even when a vendor claims more. Only add a model after checking its exact
  * tag and download size: https://registry.ollama.ai/v2/library/<name>/manifests/<tag>.
+ *
+ * `supersedes` lists the models a newer entry replaces, which is the only thing that triggers an
+ * upgrade suggestion (see suggest.ts). It stays within one role: a vision model replaces vision
+ * models, a coder replaces coders. New entries arrive with app updates; nothing is fetched.
  */
 export const MODEL_CATALOG: readonly CatalogModel[] = [
   {
@@ -192,6 +196,7 @@ export const MODEL_CATALOG: readonly CatalogModel[] = [
     vision: true,
     reasoning: true,
     quality: 38,
+    supersedes: ["qwen3:1.7b", "qwen3:4b"],
   },
   {
     id: "gemma4:e4b",
@@ -218,6 +223,7 @@ export const MODEL_CATALOG: readonly CatalogModel[] = [
     vision: true,
     reasoning: true,
     quality: 47,
+    supersedes: ["qwen3:8b", "qwen3-vl:8b"],
   },
   {
     id: "gemma4:12b",
@@ -283,6 +289,7 @@ export const MODEL_CATALOG: readonly CatalogModel[] = [
     vision: true,
     reasoning: true,
     quality: 66,
+    supersedes: ["qwen3:8b", "qwen3:14b", "qwen3-vl:8b", "qwen3.5:9b", "mistral-small3.2:24b"],
   },
   {
     id: "qwen3.6:35b",
@@ -296,6 +303,7 @@ export const MODEL_CATALOG: readonly CatalogModel[] = [
     vision: true,
     reasoning: true,
     quality: 64,
+    supersedes: ["qwen3:30b", "qwen3-vl:30b"],
   },
 ];
 

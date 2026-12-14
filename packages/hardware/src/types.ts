@@ -44,6 +44,11 @@ export interface CatalogModel {
   reasoning: boolean;
   /** Relative quality for agent work (tool use, following instructions), 0-100. */
   quality: number;
+  /**
+   * Catalog ids this model replaces: older generations or weaker models of the same role (same
+   * input kinds, same job). Only these pairs ever produce an upgrade suggestion.
+   */
+  supersedes?: readonly string[];
 }
 
 /** A model Ollama already has, as `/api/tags` describes it. */

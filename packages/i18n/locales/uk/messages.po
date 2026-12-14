@@ -446,6 +446,10 @@ msgstr "{count} год тому"
 msgid "{count}m ago"
 msgstr "{count} хв тому"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} надто велика для комфортної роботи на цьому комп'ютері. {label} відповідатиме швидше."
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days} днів безплатно"
@@ -514,6 +518,10 @@ msgstr "{label}: {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label}: {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} — новіша й потужніша модель, яка добре працює на цьому комп'ютері та може замінити {currentLabel}."
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6755,6 +6763,10 @@ msgstr "Закрити помилку"
 msgid "Dismiss request"
 msgstr "Відхилити запит"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "Приховати пропозицію"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6843,6 +6855,10 @@ msgstr "Завантажити"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "Завантажити {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "Завантажити {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16009,6 +16025,7 @@ msgid "Use {hostLabel}"
 msgstr "Використати {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "Використати {label}"

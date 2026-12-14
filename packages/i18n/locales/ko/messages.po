@@ -451,6 +451,10 @@ msgstr "{count}시간 전"
 msgid "{count}m ago"
 msgstr "{count}분 전"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel}은(는) 이 컴퓨터에서 원활하게 실행하기에 너무 큽니다. {label}이(가) 더 빠르게 응답합니다."
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days}일 무료"
@@ -519,6 +523,10 @@ msgstr "{label}에 {accepted} 포함"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label}: {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label}은(는) 이 컴퓨터에서 잘 실행되는 더 새롭고 강력한 모델로, {currentLabel}을(를) 대체할 수 있습니다."
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6760,6 +6768,10 @@ msgstr "오류 닫기"
 msgid "Dismiss request"
 msgstr "요청 닫기"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "제안 닫기"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6848,6 +6860,10 @@ msgstr "다운로드"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "{0} 다운로드"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "{label} 다운로드"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16014,6 +16030,7 @@ msgid "Use {hostLabel}"
 msgstr "{hostLabel} 사용"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "{label} 사용"

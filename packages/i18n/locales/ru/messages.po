@@ -451,6 +451,10 @@ msgstr "{count} ч назад"
 msgid "{count}m ago"
 msgstr "{count} мин назад"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} слишком велика для комфортной работы на этом компьютере. {label} будет отвечать быстрее."
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days} дн. бесплатно"
@@ -519,6 +523,10 @@ msgstr "{label} содержит {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label}: {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} — более новая и сильная модель, которая хорошо работает на этом компьютере и может заменить {currentLabel}."
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6760,6 +6768,10 @@ msgstr "Закрыть ошибку"
 msgid "Dismiss request"
 msgstr "Отклонить запрос"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "Скрыть предложение"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6848,6 +6860,10 @@ msgstr "Скачать"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "Скачать {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "Скачать {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16014,6 +16030,7 @@ msgid "Use {hostLabel}"
 msgstr "Используйте {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "Использовать {label}"

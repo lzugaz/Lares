@@ -26,6 +26,11 @@
       "development": "./src/installed.ts",
       "default": "./src/installed.ts"
     },
+    "./suggest": {
+      "types": "./src/suggest.ts",
+      "development": "./src/suggest.ts",
+      "default": "./src/suggest.ts"
+    },
     "./recommend": {
       "types": "./src/recommend.ts",
       "development": "./src/recommend.ts",

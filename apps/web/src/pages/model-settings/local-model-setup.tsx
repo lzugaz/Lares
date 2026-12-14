@@ -55,16 +55,20 @@ export function useLocalModelStatus() {
 export function LocalModelSetup({
   onConnected,
   makeDefault = true,
+  startModelId,
 }: {
   onConnected: (connection: LocalConnection) => void | Promise<void>;
   /** False when the model joins a list without becoming the main model. */
   makeDefault?: boolean;
+  /** Download (or switch to) this catalog model at once, as if it were picked and confirmed. */
+  startModelId?: string;
 }) {
   const { t, i18n } = useLingui();
   const status = useLocalModelStatus();
   const [machine, setMachine] = useState<DescribedMachine | null>(null);
   const [changing, setChanging] = useState(false);
-  const [chosenId, setChosenId] = useState<string | null>(null);
+  const [chosenId, setChosenId] = useState<string | null>(startModelId ?? null);
+  const startedRef = useRef(false);
   const [progress, setProgress] = useState<InstallProgress | null>(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -346,6 +350,15 @@ export function LocalModelSetup({
         </Progress>
       ) : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
+      {startModelId && selected?.model.id === startModelId ? (
+        <RunOnce
+          run={() => {
+            if (startedRef.current) return;
+            startedRef.current = true;
+            void install(selected);
+          }}
+        />
+      ) : null}
       {selected ? (
         <div>
           <Button disabled={running} onClick={() => void install(selected)}>
@@ -361,6 +374,11 @@ export function LocalModelSetup({
       ) : null}
     </div>
   );
+}
+
+function RunOnce({ run }: { run: () => void }) {
+  useEffect(run, [run]);
+  return null;
 }
 
 function FitRow({

@@ -451,6 +451,10 @@ msgstr "{count}時間前"
 msgid "{count}m ago"
 msgstr "{count}分前"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} はこのコンピューターで快適に動かすには大きすぎます。{label} のほうが速く応答します。"
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days}日間無料"
@@ -519,6 +523,10 @@ msgstr "{label}に{accepted}を含む"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label}が{accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} は、このコンピューターで快適に動く、より新しく高性能なモデルです。{currentLabel} の代わりに使えます。"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6760,6 +6768,10 @@ msgstr "エラーを閉じる"
 msgid "Dismiss request"
 msgstr "リクエストを閉じる"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "提案を閉じる"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6848,6 +6860,10 @@ msgstr "ダウンロード"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "{0}をダウンロード"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "{label} をダウンロード"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16014,6 +16030,7 @@ msgid "Use {hostLabel}"
 msgstr "{hostLabel}を使用"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "{label}を使用"

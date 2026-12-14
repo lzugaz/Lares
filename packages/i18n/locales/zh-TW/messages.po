@@ -452,6 +452,10 @@ msgstr "{count} 小時前"
 msgid "{count}m ago"
 msgstr "{count} 分鐘前"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} 對這台電腦來說太大，執行不順暢。{label} 回應更快。"
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "免費 {days} 天"
@@ -520,6 +524,10 @@ msgstr "{label} 包含 {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label} 為 {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} 是更新、更強的模型，能在這台電腦上順暢執行，可以取代 {currentLabel}。"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6761,6 +6769,10 @@ msgstr "關閉錯誤"
 msgid "Dismiss request"
 msgstr "忽略要求"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "忽略建議"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6849,6 +6861,10 @@ msgstr "下載"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "下載 {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "下載 {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16015,6 +16031,7 @@ msgid "Use {hostLabel}"
 msgstr "使用 {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "使用 {label}"

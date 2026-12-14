@@ -445,6 +445,10 @@ msgstr "{count}j lalu"
 msgid "{count}m ago"
 msgstr "{count}m lalu"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} terlalu besar untuk dijalankan dengan nyaman di komputer ini. {label} akan merespons lebih cepat."
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days} hari gratis"
@@ -513,6 +517,10 @@ msgstr "{label} memiliki {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label} adalah {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} adalah model yang lebih baru dan lebih kuat yang berjalan baik di komputer ini, sehingga bisa menggantikan {currentLabel}."
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6754,6 +6762,10 @@ msgstr "Tutup error"
 msgid "Dismiss request"
 msgstr "Abaikan permintaan"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "Tutup saran"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6842,6 +6854,10 @@ msgstr "Unduh"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "Unduh {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "Unduh {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16008,6 +16024,7 @@ msgid "Use {hostLabel}"
 msgstr "Gunakan {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "Gunakan {label}"

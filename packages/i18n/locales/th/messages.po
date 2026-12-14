@@ -445,6 +445,10 @@ msgstr "{count} ชั่วโมงก่อน"
 msgid "{count}m ago"
 msgstr "{count} นาทีก่อน"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} ใหญ่เกินกว่าที่คอมพิวเตอร์เครื่องนี้จะรันได้อย่างสบาย {label} จะตอบสนองเร็วกว่า"
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "ฟรี {days} วัน"
@@ -513,6 +517,10 @@ msgstr "{label} มี {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label} คือ {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} เป็นโมเดลที่ใหม่และเก่งกว่า ทำงานบนคอมพิวเตอร์เครื่องนี้ได้ดี จึงใช้แทน {currentLabel} ได้"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6754,6 +6762,10 @@ msgstr "ปิดข้อผิดพลาด"
 msgid "Dismiss request"
 msgstr "ปิดคำขอ"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "ปิดคำแนะนำ"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6842,6 +6854,10 @@ msgstr "ดาวน์โหลด"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "ดาวน์โหลด {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "ดาวน์โหลด {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16008,6 +16024,7 @@ msgid "Use {hostLabel}"
 msgstr "ใช้ {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "ใช้ {label}"

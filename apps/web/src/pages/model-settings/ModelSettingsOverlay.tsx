@@ -36,11 +36,13 @@ import { SettingsPageHeader } from "../../components/settings/SettingsPageHeader
 import { SettingsCard } from "../../components/settings/SettingsRows";
 import type { ModelCredential } from "../../lib/models/model-auth";
 import { useSpaceQueries } from "../../lib/query/query";
+import { useSpaceRpc } from "../../lib/query/space-rpc";
 import { CompatibleModelFields } from "./compatible-model-fields";
 import { CompatibleKeyInput, ConnectionControls } from "./connection-controls";
 import { DecisionEngineStatus } from "./decision-engine-status";
 import type { LocalConnection } from "./local-model-setup";
 import { LOCAL_PROVIDER_ID, LocalModelSetup, useLocalModelStatus } from "./local-model-setup";
+import { LocalModelSuggestion } from "./local-model-suggestion";
 import type { ModelRoleConnectIntent } from "./ModelRoleSettings";
 import { ModelRoleSettings, useModelRole } from "./ModelRoleSettings";
 import { MediaModelSettings } from "./media-model-settings";
@@ -108,7 +110,12 @@ export function ModelSettingsOverlay({
   // The rest of the page stays where it was.
   const [connectionAt, setConnectionAt] = useState<string | null>(null);
   // The panel at connectionAt downloads a model onto this computer instead of a provider form.
-  const [localIntent, setLocalIntent] = useState<{ makeDefault: boolean } | null>(null);
+  const [localIntent, setLocalIntent] = useState<{
+    makeDefault: boolean;
+    startModelId?: string;
+  } | null>(null);
+  const rpc = useSpaceRpc();
+  const [mainRoleRevision, setMainRoleRevision] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     panelRef.current?.scrollIntoView?.({ block: "nearest" });
@@ -182,6 +189,16 @@ export function ModelSettingsOverlay({
   const computerRole = useModelRole(me, scope, "computer");
   const mainChoice = mainRole?.primary ?? mainRole?.deploymentPrimary ?? null;
   // The server answers as runs do. A model it could not check may not see, so the list shows.
+  // The main model runs on this computer when its connection is the server's own Ollama.
+  const localStatus = useLocalModelStatus().data;
+  const mainConnection = credentials.find((entry) => entry.id === mainChoice?.credentialId);
+  const mainLocalModel =
+    mainChoice &&
+    localStatus?.ollama.baseUrl &&
+    mainConnection?.provider === OPENAI_COMPATIBLE_PROVIDER_ID &&
+    savedCompatibleEndpointMatches(localStatus.ollama.baseUrl, mainConnection.baseUrl)
+      ? mainChoice.modelId
+      : null;
   const mainSeesImages = !mainChoice || mainRole?.seesImages === true;
   const showComputer =
     computerOpened ||
@@ -200,11 +217,15 @@ export function ModelSettingsOverlay({
     intent: ModelRoleConnectIntent | null,
     credentialId: string | null,
     at: string,
+    startModelId?: string,
   ) {
     setPage(null);
     if (next.id === LOCAL_PROVIDER_ID) {
       intentRef.current = null;
-      setLocalIntent({ makeDefault: intent?.makeDefault ?? false });
+      setLocalIntent({
+        makeDefault: intent?.makeDefault ?? false,
+        ...(startModelId ? { startModelId } : {}),
+      });
       localConnectedRef.current = async (choice) => {
         await model.refresh();
         setConnectionAt(null);
@@ -378,6 +399,7 @@ export function ModelSettingsOverlay({
           children: (
             <LocalModelSetup
               makeDefault={localIntent.makeDefault}
+              startModelId={localIntent.startModelId}
               onConnected={(choice) => localConnectedRef.current(choice)}
             />
           ),
@@ -423,6 +445,7 @@ export function ModelSettingsOverlay({
       {me && !loading ? (
         <>
           <ModelRoleSettings
+            key={mainRoleRevision}
             userId={me.userId}
             spaceId={me.spaceId}
             scope={scope}
@@ -458,6 +481,30 @@ export function ModelSettingsOverlay({
               )
             }
           />
+          {mainLocalModel && connectionAt !== "main" ? (
+            <LocalModelSuggestion
+              currentModel={mainLocalModel}
+              onAccept={(modelId) =>
+                openConnection(
+                  { id: LOCAL_PROVIDER_ID, name: t`This computer` },
+                  {
+                    makeDefault: true,
+                    onConnected: async (choice) => {
+                      await rpc.models.setRole(
+                        { role: "main", expectedUserId: me.userId, scope, primary: choice },
+                        { context: { spaceId: me.spaceId } },
+                      );
+                      // The list below reads the role once on mount.
+                      setMainRoleRevision((revision) => revision + 1);
+                    },
+                  },
+                  null,
+                  "main",
+                  modelId,
+                )
+              }
+            />
+          ) : null}
           {!firstConnection && approvalMode === "auto" ? (
             <ModelRoleSettings
               userId={me.userId}

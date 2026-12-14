@@ -14,4 +14,10 @@ export {
 export { OllamaClient } from "./ollama.js";
 export { recommendModels } from "./recommend.js";
 export { isTooSlow, MIN_CHAT_TOKENS_PER_SECOND, stepDownFits } from "./speed-check.js";
+export {
+  catalogModelFor,
+  MIN_UPGRADE_QUALITY_GAIN,
+  suggestionKey,
+  suggestModel,
+} from "./suggest.js";
 export type * from "./types.js";

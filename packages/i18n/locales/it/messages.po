@@ -445,6 +445,10 @@ msgstr "{count}h fa"
 msgid "{count}m ago"
 msgstr "{count}m fa"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
+msgstr "{currentLabel} è troppo grande perché questo computer lo esegua comodamente. {label} risponderà più velocemente."
+
 #: apps/mobile/app/paywall.tsx
 msgid "{days} days free"
 msgstr "{days} giorni gratis"
@@ -513,6 +517,10 @@ msgstr "{label} ha {accepted}"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "{label} is {accepted}"
 msgstr "{label} è {accepted}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
+msgstr "{label} è un modello più recente e potente che funziona bene su questo computer, quindi può sostituire {currentLabel}."
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -6754,6 +6762,10 @@ msgstr "Ignora errore"
 msgid "Dismiss request"
 msgstr "Ignora richiesta"
 
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Dismiss suggestion"
+msgstr "Ignora suggerimento"
+
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -6842,6 +6854,10 @@ msgstr "Scarica"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "Download {0}"
 msgstr "Scarica {0}"
+
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
+msgid "Download {label}"
+msgstr "Scarica {label}"
 
 #: apps/mobile/components/media/image-artifact-viewer.tsx
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -16008,6 +16024,7 @@ msgid "Use {hostLabel}"
 msgstr "Usa {hostLabel}"
 
 #: apps/mobile/components/models/voice-model-connection-actions.tsx
+#: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 #: apps/web/src/pages/settings/voice-model-connection-actions.tsx
 msgid "Use {label}"
 msgstr "Usa {label}"
