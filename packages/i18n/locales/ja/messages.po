@@ -15736,6 +15736,10 @@ msgstr "文字起こしリクエストがタイムアウトしました。"
 msgid "Transcription response is too large."
 msgstr "文字起こしのレスポンスが大きすぎます。"
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "文字起こしはこのコンピューターで行われます。"
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

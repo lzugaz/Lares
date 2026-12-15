@@ -15736,6 +15736,10 @@ msgstr "Er is een time-out opgetreden bij het transcriptieverzoek."
 msgid "Transcription response is too large."
 msgstr "Het transcriptieantwoord is te groot."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Transcriptie draait op deze computer."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

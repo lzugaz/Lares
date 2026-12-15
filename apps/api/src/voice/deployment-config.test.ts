@@ -11,9 +11,9 @@ import {
   loadDefaultVoiceCredential,
   loadVoiceCredential,
   synthesizeVoice,
-  transcribeInboundVoice,
   transcribeVoice,
 } from "../calls/voice.js";
+import { transcribeInboundVoice } from "../calls/voice-inbound.js";
 import { deploymentVoiceFromEnv } from "./deployment-config.js";
 
 vi.mock("@lares/db", async (original) => ({

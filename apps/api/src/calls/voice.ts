@@ -4,6 +4,7 @@ import {
   createVoiceProvider,
   isModelConnectionVoiceSecret,
   isSpeechModelId,
+  isTranscribeOnlyVoice,
   isVoiceProviderId,
   KOKORO_VOICE_PROVIDER_ID,
   MAX_SPEAK_CHARS,
@@ -114,7 +115,8 @@ export function toVoiceStatus(cred: { provider: string; voiceId: string } | null
   return {
     configured: Boolean(cred),
     ready: Boolean(cred?.voiceId),
-    transcribe: Boolean(entry?.transcribe && cred),
+    // The local Whisper server transcribes for any connection that cannot.
+    transcribe: Boolean(entry?.transcribe && cred) || builtinVoice("transcribe") !== undefined,
     provider: cred?.provider ?? null,
     voiceId: cred?.voiceId ?? "",
   };
@@ -285,7 +287,8 @@ export async function effectiveVoiceStatus(deps: VoiceDeps, actor: Actor, scope?
   return {
     ...status,
     ready: status.ready && included.synthesize,
-    transcribe: status.transcribe && included.transcribe,
+    transcribe:
+      (status.transcribe && included.transcribe) || builtinVoice("transcribe") !== undefined,
   };
 }
 
@@ -348,6 +351,33 @@ function voiceOutage(error: unknown): VoiceProviderUnavailableError | undefined 
 
 /** The connection and the bearer its provider takes, read from a model connection if linked. */
 export async function loadVoiceCredential(
+  deps: VoiceDeps,
+  actor: Pick<Actor, "userId" | "spaceId">,
+  provider?: string,
+  scope?: SettingsScope,
+  signal?: AbortSignal,
+  operation: "synthesize" | "transcribe" = "synthesize",
+) {
+  const loaded = await loadConnectedVoiceCredential(
+    deps,
+    actor,
+    provider,
+    scope,
+    signal,
+    operation,
+  );
+  // Nothing connected transcribes, so the Whisper server on this computer does. A connection
+  // that cannot load stays an error: it is never replaced silently.
+  if (
+    provider ||
+    operation !== "transcribe" ||
+    catalogEntry(loaded?.cred.provider ?? "")?.transcribe
+  )
+    return loaded;
+  return builtinVoice("transcribe") ?? loaded;
+}
+
+async function loadConnectedVoiceCredential(
   deps: VoiceDeps,
   actor: Pick<Actor, "userId" | "spaceId">,
   provider?: string,
@@ -446,7 +476,7 @@ export async function persistVoiceCredential(
     signal?: AbortSignal;
   },
 ): Promise<VoiceCredential> {
-  if (!isVoiceProviderId(input.provider)) {
+  if (!isVoiceProviderId(input.provider) || isTranscribeOnlyVoice(input.provider)) {
     throw new ORPCError("BAD_REQUEST", { message: "Unknown voice provider." });
   }
   const previous =
@@ -862,62 +892,6 @@ export async function transcribeVoice(
       ),
     ),
   );
-}
-
-/**
- * Transcribes inbound messaging audio (for example a Telegram voice note) with
- * the bot owner's default voice connection, as the app's dictation does. Null
- * when no provider can transcribe or the audio is too large; the caller treats
- * a throw the same way, so the file is delivered without a transcript.
- */
-export async function transcribeInboundVoice(
-  deps: VoiceDeps,
-  owner: Pick<Actor, "userId" | "spaceId">,
-  input: { audio: Uint8Array; mimeType: string; signal?: AbortSignal },
-): Promise<string | null> {
-  if (input.audio.byteLength > MAX_TRANSCRIBE_BYTES) return null;
-  const loaded = await loadDefaultVoiceCredential(
-    deps,
-    owner,
-    undefined,
-    input.signal,
-    "transcribe",
-  );
-  if (!loaded) return null;
-  if (loaded.deployment) {
-    const deployment = deps.env?.deploymentVoice;
-    if (
-      !deployment ||
-      !(await hasDeploymentVoiceConsent(deps.prisma, owner, deployment, {
-        synthesize: false,
-        transcribe: true,
-      }))
-    )
-      return null;
-  } else if (
-    !(await hasCredentialVoiceConsent(deps.prisma, owner, loaded.cred.provider, loaded.apiKey))
-  ) {
-    return null;
-  }
-  const provider = await voiceProviderFor(deps, loaded.cred.provider);
-  if (!provider.transcribe) return null;
-  const { text } = await withSpeechCost(deps, owner, loaded, TRANSCRIBE, () =>
-    withVoiceConnection(loaded.cred.provider, loaded.linked, () =>
-      provider.transcribe!(
-        {
-          audio: input.audio,
-          model: loaded.deployment
-            ? deps.env?.deploymentVoice?.pricing.transcribe.model
-            : undefined,
-          mimeType: input.mimeType,
-          apiKey: loaded.apiKey,
-          signal: input.signal,
-        },
-        voiceContext(owner, input.signal),
-      ),
-    ),
-  );
-  return text;
 }
 
 export function mountVoiceHttpRoutes(

@@ -15,7 +15,12 @@ import { STACK_ENV_TEMPLATE, STACK_WEB_URL_FILE } from "./local-stack.js";
 import { DownloadError } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
 import { SEARXNG_CONTAINER, SEARXNG_IMAGE, SEARXNG_SETTINGS } from "./native-search.js";
-import { KOKORO_CONTAINER, KOKORO_IMAGE } from "./native-speech.js";
+import {
+  KOKORO_CONTAINER,
+  KOKORO_IMAGE,
+  WHISPER_CONTAINER,
+  WHISPER_IMAGE,
+} from "./native-speech.js";
 import type { NativeStackDeps } from "./native-stack.js";
 import {
   DATABASE_CONTAINER,
@@ -26,8 +31,10 @@ import {
 import type { SpawnProcess } from "./native-stack-processes.js";
 import { restartDelay } from "./native-stack-processes.js";
 
-// Keeps the web search VM, which takes a port of its own, out of the tests that count ports.
+// Keeps the web search and transcription VMs, which take ports of their own, out of the tests
+// that count ports.
 const TEMPLATE = `WEB_PROVIDER=keyless
+LARES_LOCAL_TRANSCRIPTION_URL=http://127.0.0.1:9100/v1
 POSTGRES_USER=lares
 POSTGRES_PASSWORD=
 POSTGRES_DB=lares
@@ -91,6 +98,8 @@ const CLI = "/usr/local/bin/container";
 const isSpeechRun = (args: string[]) =>
   args.includes(KOKORO_IMAGE) ||
   args.includes(KOKORO_CONTAINER) ||
+  args.includes(WHISPER_IMAGE) ||
+  args.includes(WHISPER_CONTAINER) ||
   args.includes(SEARXNG_IMAGE) ||
   args.includes(SEARXNG_CONTAINER) ||
   isDecisionRun(args);
@@ -193,6 +202,8 @@ function harness(
       runtime.speech = Number(publish.split(":")[1]);
       return ok();
     }
+    if (command === `inspect ${WHISPER_CONTAINER}`)
+      return { code: 1, stdout: "", stderr: `Error: container not found: ${WHISPER_CONTAINER}` };
     if (command === `inspect ${LAYA_CONTAINER}`)
       return { code: 1, stdout: "", stderr: `Error: container not found: ${LAYA_CONTAINER}` };
     if (isDecisionRun(args) && args[0] !== "image") return ok();
@@ -461,6 +472,38 @@ describe("NativeStackController", () => {
     await controller.stop();
   });
 
+  it("runs Whisper on loopback after ready, and points the API at it", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await writeFile(
+      path.join(stackDir, ".env"),
+      TEMPLATE.replace("LARES_LOCAL_TRANSCRIPTION_URL=http://127.0.0.1:9100/v1\n", ""),
+    );
+    const { deps, runs, byName } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() => expect(byName(WHISPER_CONTAINER)).toHaveLength(1));
+    expect(byName("apps/api/dist/index.js")[0]?.env.LARES_LOCAL_TRANSCRIPTION_URL).toBe(
+      "http://127.0.0.1:40003/v1",
+    );
+    const create = runs.find(
+      (call) => call.args[0] === "create" && call.args.includes(WHISPER_IMAGE),
+    );
+    expect(create?.args).toContain("127.0.0.1:40003:8000");
+    expect(create?.args).toContain("WHISPER__TTL=-1");
+    await controller.stop();
+  });
+
+  it("leaves transcription to the server `.env` names", async () => {
+    const { deps, runs, byName } = harness();
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    expect(byName("apps/api/dist/index.js")[0]?.env.LARES_LOCAL_TRANSCRIPTION_URL).toBe(
+      "http://127.0.0.1:9100/v1",
+    );
+    expect(runs.some((call) => call.args.includes(WHISPER_IMAGE))).toBe(false);
+    await controller.stop();
+  });
+
   it("runs SearXNG in a 512 MB VM on loopback and points the API at it", async () => {
     await mkdir(stackDir, { recursive: true });
     await writeFile(path.join(stackDir, ".env"), TEMPLATE.replace("WEB_PROVIDER=keyless\n", ""));
@@ -563,7 +606,7 @@ describe("NativeStackController", () => {
     await mkdir(stackDir, { recursive: true });
     await writeFile(
       path.join(stackDir, ".env"),
-      "WEB_PROVIDER=keyless\nLARES_LOCAL_SPEECH_URL=http://127.0.0.1:9000/v1\n",
+      "WEB_PROVIDER=keyless\nLARES_LOCAL_TRANSCRIPTION_URL=http://127.0.0.1:9100/v1\nLARES_LOCAL_SPEECH_URL=http://127.0.0.1:9000/v1\n",
     );
     const { deps, runs, byName } = harness();
     const controller = new NativeStackController(deps);

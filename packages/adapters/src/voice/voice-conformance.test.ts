@@ -13,6 +13,7 @@ import {
   OpenAiCompatibleVoiceProvider,
   serializeOpenAiCompatibleVoiceSecret,
 } from "../providers/voice/openai-compatible/openai-compatible-voice.js";
+import { WhisperVoiceProvider } from "../providers/voice/openai-compatible/whisper-voice.js";
 import { OpenRouterVoiceProvider } from "../providers/voice/openrouter/openrouter-voice.js";
 import {
   SCRIPTED_TRANSCRIPT,
@@ -231,6 +232,17 @@ const fixtures: Record<VoiceProviderId, VoiceConformanceFixture> = {
       },
     },
   },
+  whisper: {
+    provider: (fetch) => new WhisperVoiceProvider({ baseUrl: SPEECH_SERVER, fetch }),
+    apiKey: "whisper",
+    routes: {
+      [`GET ${SPEECH_SERVER}/models`]: () => Response.json({ data: [] }),
+      [`POST ${SPEECH_SERVER}/audio/transcriptions`]: {
+        answer: transcript,
+        form: ["model", "file"],
+      },
+    },
+  },
   "openai-compatible": {
     provider: (fetch) => new OpenAiCompatibleVoiceProvider({ fetch, allowPrivateEndpoint: true }),
     apiKey: serializeOpenAiCompatibleVoiceSecret(
@@ -336,32 +348,35 @@ describe.each(kinds)("%s voice conformance", (kind) => {
     expect(VoiceCatalogEntrySchema.safeParse({ id: kind, ...definition.catalog }).success).toBe(
       true,
     );
-    // Every provider lists voices and speaks; the tests below call both.
-    expect(described.capabilities.catalog).toBe(true);
-    expect(described.capabilities.synthesize).toBe(true);
+    // Every provider lists voices and speaks, unless it only transcribes; the tests below call both.
+    expect(described.capabilities.catalog).toBe(!definition.transcribeOnly);
+    expect(described.capabilities.synthesize).toBe(!definition.transcribeOnly);
     expect(described.capabilities.transcribe).toBe(definition.catalog.transcribe);
     expect(typeof provider.transcribe === "function").toBe(definition.catalog.transcribe);
     expect(Boolean(described.capabilities.languages)).toBe(Boolean(definition.catalog.languages));
   });
 
-  it("verifies a key, lists voices and speaks with one of them", async () => {
-    const provider = setUp(kind);
-    expect(await provider.verify(apiKey, ctx)).toMatchObject({ ok: true });
-    const voices = await provider.listVoices(apiKey, ctx);
-    expect(voices.length).toBeGreaterThan(0);
-    expect(new Set(voices.map((voice) => voice.id)).size).toBe(voices.length);
-    for (const voice of voices) {
-      expect(voice.id).not.toBe("");
-      expect(voice.label).not.toBe("");
-    }
-    const clip = await provider.synthesize(
-      { apiKey, voiceId: voices[0]!.id, text: "Hello there." },
-      ctx,
-    );
-    expect(clip.bytes.byteLength).toBeGreaterThan(0);
-    expect(clip.mimeType).toMatch(/^audio\//);
-    expect(matchesSignature(clip.mimeType, clip.bytes)).toBe(true);
-  });
+  it.skipIf(definition.transcribeOnly)(
+    "verifies a key, lists voices and speaks with one of them",
+    async () => {
+      const provider = setUp(kind);
+      expect(await provider.verify(apiKey, ctx)).toMatchObject({ ok: true });
+      const voices = await provider.listVoices(apiKey, ctx);
+      expect(voices.length).toBeGreaterThan(0);
+      expect(new Set(voices.map((voice) => voice.id)).size).toBe(voices.length);
+      for (const voice of voices) {
+        expect(voice.id).not.toBe("");
+        expect(voice.label).not.toBe("");
+      }
+      const clip = await provider.synthesize(
+        { apiKey, voiceId: voices[0]!.id, text: "Hello there." },
+        ctx,
+      );
+      expect(clip.bytes.byteLength).toBeGreaterThan(0);
+      expect(clip.mimeType).toMatch(/^audio\//);
+      expect(matchesSignature(clip.mimeType, clip.bytes)).toBe(true);
+    },
+  );
 
   it.runIf(definition.catalog.transcribe)("transcribes a recording", async () => {
     const provider = setUp(kind);
@@ -372,7 +387,7 @@ describe.each(kinds)("%s voice conformance", (kind) => {
     expect(result.text).toBe(kind === "scripted" ? SCRIPTED_TRANSCRIPT : TRANSCRIPT);
   });
 
-  it.runIf(fixtures[kind].routes)(
+  it.runIf(fixtures[kind].routes && !definition.transcribeOnly)(
     "reports a rejected key from verify and fails speaking",
     async () => {
       const rejected = Object.fromEntries(

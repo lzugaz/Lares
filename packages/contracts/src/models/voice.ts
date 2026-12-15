@@ -11,6 +11,8 @@ export const VoiceCatalogEntrySchema = z.object({
   transcribe: z.boolean(),
   /** The connection accepts vocabulary hints for transcription. */
   transcriptionVocabulary: z.boolean().optional(),
+  /** This provider does not transcribe, and this server's own Whisper does instead. */
+  localTranscription: z.boolean().optional(),
   keyless: z.boolean().optional(),
   /** Runs on this server and speaks until another voice is connected. */
   builtin: z.boolean().optional(),

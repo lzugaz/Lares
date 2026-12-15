@@ -1,13 +1,21 @@
 import type { VoiceProvider, VoiceUsage } from "@lares/adapter-kit";
 import type { VoiceCatalogEntry } from "@lares/contracts";
+import { whisperTranscriptionUrl } from "../providers/voice/openai-compatible/whisper-voice.js";
 import type { VoiceConnectionFields, VoiceProviderOptions } from "./voice-provider-descriptor.js";
 import type { VoiceProviderId } from "./voice-providers.js";
 import { knownVoiceProvider, voiceProviders } from "./voice-providers.js";
 
 export function listVoiceCatalog(options: VoiceProviderOptions = {}): VoiceCatalogEntry[] {
+  const local = whisperTranscriptionUrl() !== undefined;
   return Object.entries(voiceProviders).flatMap(([id, provider]) =>
     (provider.available?.() ?? true) && (provider.listed?.(options) ?? true)
-      ? [{ id, ...provider.catalog }]
+      ? [
+          {
+            id,
+            ...provider.catalog,
+            ...(local && !provider.catalog.transcribe ? { localTranscription: true } : {}),
+          },
+        ]
       : [],
   );
 }
@@ -20,6 +28,11 @@ export function voiceCatalogEntry(id: string): VoiceCatalogEntry | undefined {
 export function isVoiceProviderId(value: string): value is VoiceProviderId {
   const provider = knownVoiceProvider(value);
   return !!provider && (provider.available?.() ?? true);
+}
+
+/** A provider that only transcribes: never a voice a member connects or picks. */
+export function isTranscribeOnlyVoice(id: string): boolean {
+  return knownVoiceProvider(id)?.transcribeOnly === true;
 }
 
 export function createVoiceProvider(

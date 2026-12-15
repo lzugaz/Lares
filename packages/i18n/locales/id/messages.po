@@ -15730,6 +15730,10 @@ msgstr "Permintaan transkripsi habis waktu."
 msgid "Transcription response is too large."
 msgstr "Respons transkripsi terlalu besar."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Transkripsi berjalan di komputer ini."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

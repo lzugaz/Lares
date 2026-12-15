@@ -15736,6 +15736,10 @@ msgstr "La demande de transcription a expiré."
 msgid "Transcription response is too large."
 msgstr "La réponse de transcription est trop volumineuse."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "La transcription s'effectue sur cet ordinateur."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

@@ -15730,6 +15730,10 @@ msgstr "คำขอถอดเสียงหมดเวลา"
 msgid "Transcription response is too large."
 msgstr "คำตอบของการถอดเสียงมีขนาดใหญ่เกินไป"
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "การถอดเสียงทำงานบนคอมพิวเตอร์เครื่องนี้"
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

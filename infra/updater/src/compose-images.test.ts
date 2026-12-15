@@ -74,6 +74,7 @@ describe("the images compose file", () => {
       "tailscale-ingress",
       "updater",
       "web",
+      "whisper",
       "worker",
     ]);
     for (const service of appServices) {
@@ -193,6 +194,29 @@ describe("the images compose file", () => {
     expect(compose.services.api?.environment?.LARES_LOCAL_SPEECH_URL).toContain(
       "http://kokoro:8880/v1",
     );
+  });
+
+  it("runs Whisper on a pinned image with no published port, reached only over the speech network", () => {
+    const whisper = compose.services.whisper;
+    expect(whisper?.image).toMatch(/speaches:[\d.]+-cpu@sha256:[0-9a-f]{64}/);
+    expect(whisper?.ports).toBeUndefined();
+    // The speech network has no route out; `models` is joined by Whisper alone, to fetch its model.
+    expect(whisper?.networks).toEqual(["speech", "models"]);
+    const sharing = Object.entries(compose.services)
+      .filter(([, service]) => service.networks?.includes("models"))
+      .map(([name]) => name);
+    expect(sharing).toEqual(["whisper"]);
+    expect(compose.services.api?.environment?.LARES_LOCAL_TRANSCRIPTION_URL).toContain(
+      "http://whisper:8000/v1",
+    );
+    // Kept loaded between requests, on the Mac too.
+    expect(whisper?.environment?.WHISPER__TTL).toBe("-1");
+    const mac = readFileSync(
+      path.join(repoRoot, "apps/desktop/src/main/this-computer/native-speech.ts"),
+      "utf8",
+    );
+    expect(mac).toContain(String(whisper?.image).replace(/^\$\{WHISPER_IMAGE:-|\}$/g, ""));
+    expect(mac).toContain('WHISPER__TTL: "-1"');
   });
 
   it("runs SearXNG on a pinned image that only the api and worker share a network with", () => {

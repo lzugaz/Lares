@@ -24,6 +24,34 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
+  whisper:
+    image: ${WHISPER_IMAGE:-ghcr.io/speaches-ai/speaches:0.8.3-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 200
+    mem_limit: ${WHISPER_MEMORY_LIMIT:-2g}
+    environment:
+      ENABLE_UI: "false"
+      WHISPER__TTL: "-1"
+      WHISPER__COMPUTE_TYPE: int8
+    volumes:
+      - whisper-cache:/home/ubuntu/.cache/huggingface/hub
+    networks:
+      - speech
+      - models
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - http://127.0.0.1:8000/health
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 300s
   searxng:
     image: ${SEARXNG_IMAGE:-searxng/searxng:2026.12.11-810901eb5@sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e}
     restart: unless-stopped
@@ -359,6 +387,7 @@ services:
       LARES_LOCAL_MODELS_API_KEY:
       LARES_LOOPBACK_HOST: host.docker.internal
       LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+      LARES_LOCAL_TRANSCRIPTION_URL: ${LARES_LOCAL_TRANSCRIPTION_URL:-http://whisper:8000/v1}
       LARES_LOCAL_VISION_MODELS:
       LARES_LOCAL_REASONING_MODELS:
       LARES_LOCAL_CONTEXT_WINDOW:
@@ -856,6 +885,7 @@ services:
       LARES_LOCAL_MODELS_API_KEY:
       LARES_LOOPBACK_HOST: host.docker.internal
       LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
+      LARES_LOCAL_TRANSCRIPTION_URL: ${LARES_LOCAL_TRANSCRIPTION_URL:-http://whisper:8000/v1}
       LARES_LOCAL_VISION_MODELS:
       LARES_LOCAL_REASONING_MODELS:
       LARES_LOCAL_CONTEXT_WINDOW:
@@ -1358,6 +1388,7 @@ volumes:
   tailscale-ingress-state:
   tailscale-state:
   laya-cache:
+  whisper-cache:
   pgdata:
   appdata:
   webassets:
@@ -1374,4 +1405,5 @@ networks:
     internal: true
   speech:
     internal: true
+  models:
   search:

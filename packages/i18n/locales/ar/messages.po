@@ -15736,6 +15736,10 @@ msgstr "انتهت مهلة طلب التفريغ النصي."
 msgid "Transcription response is too large."
 msgstr "استجابة التفريغ النصي كبيرة جدًا."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "يتم النسخ الصوتي على هذا الكمبيوتر."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

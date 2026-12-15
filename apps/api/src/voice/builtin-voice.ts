@@ -1,12 +1,28 @@
-import { KOKORO_DEFAULT_VOICE, KOKORO_VOICE_PROVIDER_ID, kokoroSpeechUrl } from "@lares/adapters";
+import {
+  KOKORO_DEFAULT_VOICE,
+  KOKORO_VOICE_PROVIDER_ID,
+  kokoroSpeechUrl,
+  WHISPER_VOICE_PROVIDER_ID,
+  whisperTranscriptionUrl,
+} from "@lares/adapters";
 
 /**
- * The voice an install speaks with when nothing is connected: Kokoro on this computer, with no
- * account or key. Only synthesis, since Kokoro does not transcribe. A deployment's own voice and
- * any connection a member made come first.
+ * What an install uses when nothing is connected, both running on this computer with no account
+ * or key: Kokoro speaks and Whisper transcribes. A deployment's own voice and any connection a
+ * member made come first, and Whisper also covers a connection that cannot transcribe.
  */
 export function builtinVoice(operation: "synthesize" | "transcribe" = "synthesize") {
-  if (operation !== "synthesize" || !kokoroSpeechUrl()) return undefined;
+  if (operation === "transcribe") {
+    return whisperTranscriptionUrl()
+      ? {
+          cred: { provider: WHISPER_VOICE_PROVIDER_ID, voiceId: "", speechModel: "" },
+          apiKey: WHISPER_VOICE_PROVIDER_ID,
+          linked: false,
+          deployment: false,
+        }
+      : undefined;
+  }
+  if (!kokoroSpeechUrl()) return undefined;
   return {
     cred: { provider: KOKORO_VOICE_PROVIDER_ID, voiceId: KOKORO_DEFAULT_VOICE, speechModel: "" },
     apiKey: KOKORO_VOICE_PROVIDER_ID,

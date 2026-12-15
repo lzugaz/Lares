@@ -24,6 +24,8 @@ export interface VoiceProviderDefinition {
   available?(): boolean;
   /** Whether Settings offers it, beyond being available. */
   listed?(options: VoiceProviderOptions): boolean;
+  /** Never offered as a voice: it only transcribes, when no connected provider does. */
+  transcribeOnly?: true;
   /** The connection can route synthesis and recognition to operator-specified servers. */
   customEndpoints?: boolean;
   /** Reuse dispatch credential validation before advertising a deployment connection. */

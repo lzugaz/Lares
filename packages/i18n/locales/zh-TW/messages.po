@@ -15737,6 +15737,10 @@ msgstr "轉錄請求逾時。"
 msgid "Transcription response is too large."
 msgstr "轉錄回應過大。"
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "轉錄在這台電腦上執行。"
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

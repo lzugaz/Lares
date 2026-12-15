@@ -15736,6 +15736,10 @@ msgstr "텍스트 변환 요청 시간이 초과되었습니다."
 msgid "Transcription response is too large."
 msgstr "텍스트 변환 응답이 너무 큽니다."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "음성 받아쓰기는 이 컴퓨터에서 실행됩니다."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

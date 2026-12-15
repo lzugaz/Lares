@@ -15736,6 +15736,10 @@ msgstr "Время ожидания распознавания речи исте
 msgid "Transcription response is too large."
 msgstr "Ответ распознавания речи слишком большой."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Расшифровка выполняется на этом компьютере."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

@@ -15736,6 +15736,10 @@ msgstr "Yêu cầu chuyển giọng nói thành chữ quá thời gian."
 msgid "Transcription response is too large."
 msgstr "Kết quả chuyển giọng nói thành chữ quá lớn."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Việc chuyển giọng nói thành văn bản chạy trên máy tính này."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

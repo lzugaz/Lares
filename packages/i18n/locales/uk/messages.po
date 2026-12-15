@@ -15731,6 +15731,10 @@ msgstr "Час очікування запиту транскрипції вич
 msgid "Transcription response is too large."
 msgstr "Відповідь транскрипції завелика."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Розшифрування виконується на цьому комп'ютері."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

@@ -1,3 +1,6 @@
+import type { Server } from "node:http";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { VoiceAccountError } from "@lares/adapter-kit";
 import * as adapters from "@lares/adapters";
 import { VoiceProviderRefusedError } from "@lares/adapters";
@@ -6,7 +9,7 @@ import type { PrismaClient } from "@lares/db";
 import * as db from "@lares/db";
 import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { Hono } from "hono";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { isVoiceProviderFailure } from "../voice/http-errors.js";
 import type { VoiceDeps } from "./voice.js";
 import {
@@ -23,12 +26,12 @@ import {
   synthesizeVoice,
   toVoiceCredential,
   toVoiceStatus,
-  transcribeInboundVoice,
   transcribeVoice,
   voiceChoicesChanged,
   voiceCredentialPlaintext,
   voiceCredentialServer,
 } from "./voice.js";
+import { transcribeInboundVoice } from "./voice-inbound.js";
 
 describe("toVoiceStatus", () => {
   it("treats a saved key without a voice as configured but not ready", () => {
@@ -1234,7 +1237,7 @@ describe("the built-in Kokoro voice", () => {
     });
     const loaded = await loadDefaultVoiceCredential(deps, actor);
     expect(loaded?.cred).toMatchObject({ provider: "kokoro", voiceId: "af_heart" });
-    // Kokoro only speaks, so recognition still has no default.
+    // Kokoro only speaks, so recognition has no default without a Whisper server.
     await expect(
       loadDefaultVoiceCredential(deps, actor, undefined, undefined, "transcribe"),
     ).resolves.toBeNull();
@@ -1255,5 +1258,104 @@ describe("the built-in Kokoro voice", () => {
     await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
       provider: "elevenlabs",
     });
+  });
+});
+
+describe("the built-in Whisper transcription", () => {
+  const deps = { prisma: {}, secrets: {} } as unknown as VoiceDeps;
+  const recording = { audio: new Uint8Array([1, 2, 3]), mimeType: "audio/webm" };
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  const seen: { url?: string; authorization?: string; body: string }[] = [];
+  let server: Server;
+
+  beforeAll(async () => {
+    server = createServer((request, response) => {
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        seen.push({
+          url: request.url,
+          authorization: request.headers.authorization,
+          body: Buffer.concat(chunks).toString("latin1"),
+        });
+        response.setHeader("content-type", "application/json");
+        response.end(JSON.stringify({ text: "from the local server" }));
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  });
+
+  afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
+
+  function localServer() {
+    seen.length = 0;
+    vi.stubEnv(
+      "LARES_LOCAL_TRANSCRIPTION_URL",
+      `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`,
+    );
+  }
+
+  it("transcribes with nothing connected, without a key or consent, on the local server", async () => {
+    localServer();
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({ transcribe: true });
+    await expect(transcribeVoice(deps, actor, recording)).resolves.toEqual({
+      text: "from the local server",
+    });
+    await expect(transcribeInboundVoice(deps, actor, recording)).resolves.toBe(
+      "from the local server",
+    );
+    expect(seen).toHaveLength(2);
+    expect(seen[0]?.url).toBe("/v1/audio/transcriptions");
+    expect(seen[0]?.authorization).toBeUndefined();
+    expect(seen[0]?.body).toContain("Systran/faster-whisper-small");
+  });
+
+  it("also transcribes for a connection that only speaks, such as Kokoro or Cartesia", async () => {
+    localServer();
+    const deps = {
+      prisma: { secret: { findFirst: vi.fn().mockResolvedValue({ id: "s", ciphertext: "c" }) } },
+      secrets: { load: vi.fn().mockResolvedValue("a-cartesia-key") },
+    } as unknown as VoiceDeps;
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue({
+      provider: "cartesia",
+      voiceId: "katie",
+    } as never);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({
+      provider: "cartesia",
+      transcribe: true,
+    });
+    const loaded = await loadDefaultVoiceCredential(
+      deps,
+      actor,
+      undefined,
+      undefined,
+      "transcribe",
+    );
+    expect(loaded?.cred.provider).toBe("whisper");
+    // Speaking stays with the connection.
+    const speaker = await loadDefaultVoiceCredential(deps, actor, undefined, undefined);
+    expect(speaker?.cred.provider).not.toBe("whisper");
+  });
+
+  it("is off without a server, so a connection that cannot transcribe still cannot", async () => {
+    vi.stubEnv("LARES_LOCAL_TRANSCRIPTION_URL", "");
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    await expect(effectiveVoiceStatus(deps, actor)).resolves.toMatchObject({ transcribe: false });
+    await expect(
+      loadDefaultVoiceCredential(deps, actor, undefined, undefined, "transcribe"),
+    ).resolves.toBeNull();
+  });
+
+  it("cannot be connected as a voice", async () => {
+    await expect(
+      persistVoiceCredential(deps, actor, { provider: "whisper", plaintext: "" } as never),
+    ).rejects.toThrow("Unknown voice provider.");
   });
 });

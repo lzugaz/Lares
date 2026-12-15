@@ -52,7 +52,8 @@ import {
 } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
 import { managesSearch, SEARXNG_VM } from "./native-search.js";
-import { KOKORO_VM } from "./native-speech.js";
+import { KOKORO_VM, WHISPER_VM } from "./native-speech.js";
+import { COMPOSE_ONLY, LOG_NAMES, WEB_ENV } from "./native-stack-env.js";
 import type { ServiceSpec, SpawnProcess } from "./native-stack-processes.js";
 import { defaultSleep, Service, spawnProcess } from "./native-stack-processes.js";
 import type { HelperVm } from "./native-vm.js";
@@ -90,6 +91,7 @@ const STOP_GRACE_MS = 10_000;
 interface NativePorts {
   postgres?: number;
   kokoro?: number;
+  whisper?: number;
   searxng?: number;
   laya?: number;
   api?: number;
@@ -143,21 +145,6 @@ export interface NativeStackDeps extends StackAliasDeps {
     ) => Promise<ContainerRuntime>;
   }>;
 }
-
-/** `.env` lines only Compose reads; the database owner login never reaches the API or worker. */
-const COMPOSE_ONLY =
-  /^(?:POSTGRES_\w+|DATABASE_MIGRATION_URL|SANDBOX_SUPERVISOR_TOKEN|LARES_(?:COMPUTER_)?IMAGE(?:_TAG)?|BUSYBOX_IMAGE|LARES_WEB_BIND)$/;
-/** What Compose hands the web service from `.env`. */
-const WEB_ENV = [
-  "LARES_HOST",
-  "LARES_ALLOWED_HOSTS",
-  "LARES_CSP_SCRIPT_SRC",
-  "LARES_CSP_CONNECT_SRC",
-  "LARES_THEME",
-  "CRISP_WEBSITE_ID",
-  "LOG_LEVEL",
-  "LOG_FORMAT",
-];
 
 class StartFailure extends Error {
   constructor(
@@ -468,12 +455,20 @@ export class NativeStackController extends StackLifecycle {
     ports.api = await choosePort(ports.api, portFree, allocate, [databasePort]);
     // Unless `.env` points voice at a server of its own, the stack runs Kokoro for it.
     const managesSpeech = !stackEnv.get("LARES_LOCAL_SPEECH_URL");
+    // The same for transcription: Whisper, unless `.env` names a server of its own.
+    const managesTranscription = !stackEnv.get("LARES_LOCAL_TRANSCRIPTION_URL");
     if (managesSpeech)
       ports.kokoro = await choosePort(ports.kokoro, portFree, allocate, [databasePort, ports.api]);
+    if (managesTranscription)
+      ports.whisper = await choosePort(ports.whisper, portFree, allocate, [
+        databasePort,
+        ports.api,
+        ports.kokoro ?? 0,
+      ]);
     const detectedDecision = await detectedDecisionEnv(this.deps.fetch, stackEnv);
     const memory = (this.deps.totalMemory ?? totalmem)();
     const managesDecision = managesDecisionEngine(stackEnv, detectedDecision, memory);
-    const taken = [databasePort, ports.api, ports.kokoro ?? 0];
+    const taken = [databasePort, ports.api, ports.kokoro ?? 0, ports.whisper ?? 0];
     const managesWeb = managesSearch(stackEnv);
     if (managesWeb) {
       ports.searxng = await choosePort(ports.searxng, portFree, allocate, taken);
@@ -498,6 +493,9 @@ export class NativeStackController extends StackLifecycle {
       ...phoneNet.apiEnv,
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { LARES_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
+      ...(managesTranscription
+        ? { LARES_LOCAL_TRANSCRIPTION_URL: `http://127.0.0.1:${ports.whisper}/v1` }
+        : {}),
       ...(managesWeb ? { WEB_SEARCH_URL: `http://127.0.0.1:${ports.searxng}/search` } : {}),
       ...detectedDecision,
       ...(managesDecision ? { LARES_DECISION_URL: `http://127.0.0.1:${ports.laya}` } : {}),
@@ -579,6 +577,8 @@ export class NativeStackController extends StackLifecycle {
         this.pullComputerImage(runtime.cli, computerImage);
         if (managesSpeech && ports.kokoro !== undefined)
           this.startVm(KOKORO_VM, runtime.cli, ports.kokoro);
+        if (managesTranscription && ports.whisper !== undefined)
+          this.startVm(WHISPER_VM, runtime.cli, ports.whisper);
         if (managesWeb && ports.searxng !== undefined)
           this.startVm(SEARXNG_VM, runtime.cli, ports.searxng);
         if (managesDecision && ports.laya !== undefined)
@@ -906,7 +906,7 @@ export class NativeStackController extends StackLifecycle {
   }
 
   private async rotateLogs() {
-    for (const name of ["postgres", "kokoro", "searxng", "laya", "api", "worker", "web"]) {
+    for (const name of LOG_NAMES) {
       await rename(this.dir("logs", `${name}.log`), this.dir("logs", `${name}.previous.log`)).catch(
         () => undefined,
       );

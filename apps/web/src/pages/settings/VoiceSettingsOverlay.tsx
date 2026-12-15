@@ -371,6 +371,7 @@ export function VoiceSettingsOverlay({
   // Connections are managed from the account; a Space can still connect one it lacks.
   const managesConnection = scope === "account" || !credential;
   const keyless = Boolean(selected?.keyless);
+  const localNote = selected?.localTranscription ? t`Transcription runs on this computer.` : null;
   const { linked, canConnect, modelConnections, modelSignIn } = voiceConnectionForm({
     entry: selected && { ...selected, serverEndpoint: selected.serverEndpoint ?? selfHosted },
     credential,
@@ -595,6 +596,7 @@ export function VoiceSettingsOverlay({
             <SettingsRow
               label={t`Provider`}
               labelFor={providerSelectId}
+              description={localNote}
               control={
                 <>
                   <OptionSelect

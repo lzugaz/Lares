@@ -15736,6 +15736,10 @@ msgstr "Transkripsiyon isteği zaman aşımına uğradı."
 msgid "Transcription response is too large."
 msgstr "Transkripsiyon yanıtı çok büyük."
 
+#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+msgid "Transcription runs on this computer."
+msgstr "Yazıya dökme bu bilgisayarda çalışır."
+
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Transcription server URL"

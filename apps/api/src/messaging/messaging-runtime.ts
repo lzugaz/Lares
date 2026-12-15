@@ -17,7 +17,7 @@ import type { PrismaClient, ThreadEvents } from "@lares/db";
 import { provisionMessagingIdentity, runAsSystem } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import type { Hono } from "hono";
-import { transcribeInboundVoice } from "../calls/voice.js";
+import { transcribeInboundVoice } from "../calls/voice-inbound.js";
 import { storeInboundAttachment } from "../content/artifacts.js";
 import type { AppEnv } from "../env.js";
 import type { InboundAttachmentStore } from "./inbound-attachments.js";
