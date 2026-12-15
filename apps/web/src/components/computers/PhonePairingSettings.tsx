@@ -52,16 +52,6 @@ function pairedPhonesQuery(userId: string | null, enabled: boolean) {
   });
 }
 
-export function useDesktopPhoneAccess() {
-  const userId = useQueryUserId();
-  const query = phoneAccessQuery(userId);
-  const read = useQuery(query);
-  return {
-    phoneAccess: read.data ?? null,
-    queryKey: query.queryKey,
-  };
-}
-
 export function PhonePairingSettings() {
   const { t } = useLingui();
   const queryClient = useQueryClient();
