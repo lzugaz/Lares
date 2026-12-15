@@ -75,7 +75,7 @@ import {
 import { useSpaceEpoch } from "./shell/space-switch";
 import { TimezonePrompt, withSavedTimezone } from "./shell/timezone-prompt";
 import { useActiveChat } from "./shell/use-active-chat";
-import { useBotCall } from "./shell/use-bot-call";
+import { inCallWith, useBotCall } from "./shell/use-bot-call";
 import { useBrowserNotifications } from "./shell/use-browser-notifications";
 import { usePaletteActions } from "./shell/use-palette-actions";
 import { useReportedUiLocale } from "./shell/use-reported-ui-locale";
@@ -758,7 +758,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
             phoneCallsEnabled={Boolean(bootstrapMe?.phoneCallsEnabled)}
             meetingsEnabled={Boolean(bootstrapMe?.meetingsEnabled)}
             voiceReady={Boolean(voiceStatus?.ready)}
-            inCall={Boolean(active) && call?.botId === active?.id}
+            inCall={inCallWith(call, inGroup ? { group: activeGroup } : { bot: active })}
             panelOpen={chatPanelOpen}
             onOpenNavigation={() => setMobileSidebarOpen(true)}
             onTogglePanel={toggleChatPanel}

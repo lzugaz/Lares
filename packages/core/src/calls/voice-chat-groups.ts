@@ -7,6 +7,7 @@ export type VoiceChatMessage = {
   id: string;
   role: string;
   runId?: string;
+  botId?: string;
   callId?: string;
   createdAt?: string;
   blocks: MessageBlock[];

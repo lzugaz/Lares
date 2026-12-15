@@ -1,7 +1,14 @@
-import type { BotAvatarSet, ProductEvent, ThreadMessage, ThreadSnapshot } from "@lares/contracts";
-import type { CallExchange } from "@lares/core";
+import type {
+  BotAvatarSet,
+  GroupMember,
+  ProductEvent,
+  ThreadMessage,
+  ThreadSnapshot,
+} from "@lares/contracts";
+import type { CallExchange, GroupCallReply } from "@lares/core";
 import {
   CALL_ECHO_GUARD_MS,
+  callChat,
   callClientNonce,
   callRunStatus,
   callTurn,
@@ -9,8 +16,10 @@ import {
   createCallReplySpeech,
   createCallSendTracker,
   createCallThreadGuard,
+  createGroupReplyQueue,
   createInterimBargeIn,
   errorStatus,
+  groupCallReplies,
   isActive,
   isApprovalAskBlock,
   isCallBargeIn,
@@ -25,6 +34,7 @@ import {
   progressMessageId,
   reduceThreadSnapshot,
   runThreadSubscription,
+  sameCallChat,
   speechFromBlocks,
   spokenMemory,
   withBotSpeech,
@@ -49,7 +59,10 @@ import { speaker } from "./tts.js";
 type CallPhase = "ringing" | "listening" | "thinking" | "speaking";
 
 export interface CallState {
+  /** Empty in a group call, whose bots are in `group`. */
   botId: string;
+  /** Set for a call in a group chat: the bots take turns on it, each in its own voice. */
+  group?: { id: string; members: GroupMember[] };
   botName: string;
   botColor: string;
   botAvatarSet?: BotAvatarSet;
@@ -132,8 +145,14 @@ const interim = createInterimBargeIn(() => {
   bargedIn = true;
   speaker.stop();
   sealStream();
+  dropGroupReplies();
   set({ phase: "listening", caption: "" });
 });
+/** A group call's replies to the caller's latest turn, said one bot at a time. */
+const groupSpeech = createGroupReplyQueue(sayGroupReply);
+/** The runs the latest turn woke in a group, and the ones the caller cut off. */
+let groupRunIds = new Set<string>();
+const droppedRunIds = new Set<string>();
 const watchers = new Set<() => void>();
 
 callAutoLanguage.subscribe(() => {
@@ -175,6 +194,7 @@ export function startCall(call: {
   botName: string;
   botColor?: string;
   botAvatarSet?: BotAvatarSet;
+  group?: CallState["group"];
   transcribe?: boolean;
   autoLanguage?: boolean;
   /** The bot called and the user picked up: no ringing, and the bot speaks first. */
@@ -208,8 +228,11 @@ export function startCall(call: {
   approvalRunId = null;
   awaitedRunId = null;
   finishedRunIds.clear();
+  dropGroupReplies();
+  droppedRunIds.clear();
   state = {
     botId: call.botId,
+    group: call.group,
     botName: call.botName,
     botColor: call.botColor ?? "",
     botAvatarSet: call.botAvatarSet,
@@ -234,7 +257,13 @@ export function startCall(call: {
       }
       // Only device recognition may listen while a reply is playing.
       void openMic();
-    } else if (speech.status === "idle" && state.phase !== "listening" && !bargedIn) {
+    } else if (
+      speech.status === "idle" &&
+      state.phase !== "listening" &&
+      !bargedIn &&
+      // Between two bots' replies the speaker is idle for a moment; the turn is not over.
+      !groupSpeech.busy
+    ) {
       set({ caption: "" });
       // Everything written so far was said, but the run is still writing: wait for the rest
       // with the microphone as it was while speaking.
@@ -259,7 +288,7 @@ export function startCall(call: {
       set({ caption: heard.error });
     }
   });
-  watchThread(call.botId);
+  watchThread(callChat(call));
   emit();
   const ringing = new AbortController();
   pickup = ringing;
@@ -296,7 +325,8 @@ export function prepareCallAudio(): void {
 export function endCall(): void {
   // A caller hang-up closes the call server-side, which files the marker and the wrap-up
   // run. The bot's own end_call already did that, so only tell the server when it did not.
-  if (state && ending.current.kind !== "bot_ended") {
+  // A group has no one bot to file the hang-up with, so its call just ends on this device.
+  if (state && !state.group && ending.current.kind !== "bot_ended") {
     const { botId, connectedAt } = state;
     const closingCallId = callId;
     const epoch = sessionEpoch;
@@ -333,6 +363,8 @@ function dropCall(): void {
   approvalRunId = null;
   awaitedRunId = null;
   finishedRunIds.clear();
+  dropGroupReplies();
+  droppedRunIds.clear();
   unsubSpeech?.();
   unsubDictation?.();
   unsubSpeech = null;
@@ -460,7 +492,7 @@ export function setCallMinimized(minimized: boolean): void {
 }
 
 /** Live feed for the bot on the call, independent of whichever thread is on screen. */
-function watchThread(botId: string) {
+function watchThread(chat: ReturnType<typeof callChat>) {
   const controller = new AbortController();
   const avatarSource = newLogoAvatarActivitySource();
   const feedCallId = callId;
@@ -470,11 +502,12 @@ function watchThread(botId: string) {
     feed?.controller === controller &&
     !controller.signal.aborted &&
     callId === feedCallId &&
-    state?.botId === botId;
+    state !== null &&
+    sameCallChat(chat, callChat(state));
   const load = async () => {
     if (!isCurrent()) return null;
     const request = ++requestEpoch;
-    const next = await rpc.threads.get({ botId }, { signal: controller.signal });
+    const next = await rpc.threads.get(chat, { signal: controller.signal });
     if (!isCurrent()) return null;
     if (request < acceptedEpoch) return thread;
     if (thread?.threadId === next.threadId && thread.cursor > next.cursor) return thread;
@@ -504,14 +537,13 @@ function watchThread(botId: string) {
   void runThreadSubscription({
     signal: controller.signal,
     loadInitial: loadOrEnd,
-    loadHead: () =>
-      rpc.threads.head({ botId }, { signal: controller.signal }).catch(endOnUnauthorized),
+    loadHead: () => rpc.threads.head(chat, { signal: controller.signal }).catch(endOnUnauthorized),
     refresh: loadOrEnd,
     currentSnapshot: () => thread,
     subscribe: async (cursor, signal) =>
       endOnUnauthorizedEvents(
         await openLogoAvatarActivityFeed(avatarSource, thread, cursor, signal, () =>
-          rpc.threads.subscribe({ botId, cursor }, { signal }),
+          rpc.threads.subscribe({ ...chat, cursor }, { signal }),
         ).catch(endOnUnauthorized),
       ),
     beforeEvent: (event) => webLogoAvatarActivity.apply(avatarSource, event),
@@ -663,6 +695,7 @@ async function handleTranscript(text: string) {
     bargedIn = true;
     speaker.stop();
     sealStream();
+    dropGroupReplies();
     set({ phase: "thinking", caption: "" });
   }
   dictation.stop("submit");
@@ -674,12 +707,18 @@ async function handleTranscript(text: string) {
   }
   // The caller's turn: a reply said as it was written ended with it.
   streamRunId = null;
-  const turn = callTurn(thread, text);
+  const decided = callTurn(thread, text);
+  // A group has no one bot to answer or steer: a spoken turn is a new message to the group.
+  const turn =
+    state.group && (decided.kind === "answer" || decided.kind === "follow_up")
+      ? ({ kind: "send" } as const)
+      : decided;
   if (turn.kind === "enter_code") {
     set({ heard: "", caption: t`Hang up, then enter the code on screen.` });
     return;
   }
   const { botId, exchanges } = state;
+  const chat = callChat(state);
   // Captured now: a call started while this is in flight must not re-attach the new feed
   // or commit this turn onto it. The same bot can be called again, so the bot id is not enough.
   const callFeed = feed;
@@ -716,15 +755,24 @@ async function handleTranscript(text: string) {
           })
         : turn.kind === "follow_up"
           ? rpc.threads.followUp({ botId, text, clientNonce, expectedThreadId })
-          : rpc.threads.send({ botId, clientNonce, text, expectedThreadId }),
+          : rpc.threads.send({ ...chat, clientNonce, text, expectedThreadId }),
     );
     releasePendingSend = callSends.track(turnCallId, sendRequest);
     const receipt = await sendRequest;
-    if (!state || state.botId !== botId || callId !== turnCallId) return;
-    if ("runId" in receipt) awaitedRunId = receipt.runId;
+    if (!state || !sameCallChat(chat, callChat(state)) || callId !== turnCallId) return;
+    if ("runId" in receipt) {
+      awaitedRunId = receipt.runId;
+      if (state.group) groupRunIds = new Set(receipt.runIds ?? [receipt.runId]);
+    }
   } catch (error) {
     // The call guard already ended a call whose chat moved.
-    if (!state || state.botId !== botId || callId !== turnCallId || isChatMovedError(error)) return;
+    if (
+      !state ||
+      !sameCallChat(chat, callChat(state)) ||
+      callId !== turnCallId ||
+      isChatMovedError(error)
+    )
+      return;
     awaitingReply = false;
     set({ caption: errorText(error, t`Could not send that`) });
     void listen();
@@ -732,11 +780,11 @@ async function handleTranscript(text: string) {
   } finally {
     releasePendingSend();
   }
-  if (!state || state.botId !== botId || callId !== turnCallId) return;
+  if (!state || !sameCallChat(chat, callChat(state)) || callId !== turnCallId) return;
   try {
     await callFeed?.load();
   } catch (error) {
-    if (!state || state.botId !== botId || callId !== turnCallId) return;
+    if (!state || !sameCallChat(chat, callChat(state)) || callId !== turnCallId) return;
     awaitingReply = false;
     set({ caption: errorText(error, t`Could not send that`) });
     void listen();
@@ -771,6 +819,10 @@ function reactToThread() {
   }
   // A turn sent back to listening mid-flight must not drop the reply it is waiting for.
   if (state.phase === "listening" && !awaitingReply) return;
+  if (state.group) {
+    reactToGroupThread(state.group.members);
+    return;
+  }
   const { botId } = state;
   const messages = thread?.messages ?? [];
   // Only what the bot wrote after the caller's latest turn answers it. A run that stopped on a
@@ -839,6 +891,47 @@ function reactToThread() {
     set({ caption: errorText(thread?.run?.id === replyRunId ? thread.run.error : undefined) });
     finishTurnWithoutReply();
   }
+}
+
+/** One bot after another says its finished reply; the turn ends once every run is done and said. */
+function reactToGroupThread(members: readonly GroupMember[]) {
+  const replies = groupCallReplies(
+    thread?.messages ?? [],
+    members,
+    { said: spokenMessageIds, droppedRunIds },
+    replyFinished,
+  );
+  for (const reply of replies) {
+    spokenMessageIds.add(reply.id);
+    spokenMemory.remember(reply.text);
+    groupSpeech.enqueue(reply, settleGroupTurn);
+  }
+  settleGroupTurn();
+}
+
+function settleGroupTurn() {
+  if (!state || !awaitingReply || groupSpeech.busy || bargedIn) return;
+  if ([...groupRunIds].some(runWorking)) {
+    if (state.phase === "speaking") set({ phase: "thinking", caption: "" });
+    return;
+  }
+  awaitingReply = false;
+  groupRunIds = new Set();
+  guardThenListen();
+}
+
+function sayGroupReply(reply: GroupCallReply) {
+  if (!state) return Promise.resolve();
+  const line = { role: "bot", name: reply.name, text: reply.text } as const;
+  set({ exchanges: [...state.exchanges, line], heard: "" });
+  return speaker.speak(reply.text, { botId: reply.botId, messageId: reply.id, callId });
+}
+
+/** The caller cut in: the replies still queued are never said, and later ones to that turn too. */
+function dropGroupReplies() {
+  groupSpeech.drop();
+  for (const runId of groupRunIds) droppedRunIds.add(runId);
+  groupRunIds = new Set();
 }
 
 function finishTurnWithoutReply() {

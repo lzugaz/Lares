@@ -1,5 +1,5 @@
 import { useNow } from "@lares/chat-ui/hooks";
-import { BotAvatar, Button, cn, defaultBotAvatarValue } from "@lares/ui-web";
+import { BotAvatar, Button, cn, defaultBotAvatarValue, GroupAvatar } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { Captions, ChevronDown, Mic, MicOff, PhoneOff, Settings } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -36,7 +36,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   const call = useCallSession();
   const elapsed = useCallElapsed(call);
   const navigate = useNavigate();
-  const { botId } = useParams();
+  const { botId, groupId } = useParams();
   const onCall = Boolean(call);
   const onKey = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -47,7 +47,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   };
   useEventListener(onCall ? window : null, "keydown", onKey);
   if (!call || call.minimized) return null;
-  const onBotScreen = botId === call.botId;
+  const onBotScreen = call.group ? groupId === call.group.id : botId === call.botId;
   const ringing = call.phase === "ringing";
   const activity =
     call.phase === "speaking"
@@ -103,7 +103,8 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
           type="button"
           aria-label={t`Open chat with ${call.botName}`}
           onClick={() => {
-            if (!onBotScreen) navigate(`/app/${call.botId}`);
+            if (!onBotScreen)
+              navigate(call.group ? `/app/g/${call.group.id}` : `/app/${call.botId}`);
           }}
           className="relative grid size-32 place-items-center md:size-24"
         >
@@ -114,12 +115,16 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
               style={{ borderColor: defaultBotAvatarValue(call.botColor) }}
             />
           ) : null}
-          <BotAvatar
-            avatarSet={call.botAvatarSet}
-            color={call.botColor}
-            identity={call.botId}
-            size={96}
-          />
+          {call.group ? (
+            <GroupAvatar members={call.group.members} size={96} />
+          ) : (
+            <BotAvatar
+              avatarSet={call.botAvatarSet}
+              color={call.botColor}
+              identity={call.botId}
+              size={96}
+            />
+          )}
         </button>
         <div className="flex flex-col items-center gap-1 text-center">
           <span className="text-heading1 font-semibold text-foreground md:text-heading2" dir="auto">
@@ -163,6 +168,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
               )}
               dir="auto"
             >
+              {exchange.name ? <span className="font-medium">{exchange.name} </span> : null}
               {exchange.text}
             </p>
           ))}

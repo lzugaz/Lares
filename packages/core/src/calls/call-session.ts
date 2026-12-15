@@ -4,8 +4,8 @@ import { isApprovalAskBlock, isSecretAskBlock } from "../runs/action-approval.js
 import { isRunWorking } from "../runs/run-state.js";
 import { spokenDecision } from "./speech-text.js";
 
-/** One line of a call's transcript. */
-export type CallExchange = { role: "user" | "bot"; text: string };
+/** One line of a call's transcript; `name` is the bot that spoke it in a group call. */
+export type CallExchange = { role: "user" | "bot"; text: string; name?: string };
 
 /**
  * The transcript with what the bot just said: a new line, or, while it says a reply as the run

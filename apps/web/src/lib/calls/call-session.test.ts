@@ -2343,3 +2343,113 @@ describe("session ends during a call", () => {
 });
 
 type Feed = Parameters<typeof runThreadSubscription>[0];
+
+describe("group call", () => {
+  const members = [
+    { botId: "bot-a", name: "Ada", color: "#111111" },
+    { botId: "bot-b", name: "Bo", color: "#222222" },
+  ];
+  const groupMessage = (id: string, botId: string, text: string): ThreadMessage => ({
+    ...botMessage(id, text),
+    botId,
+    runId: `run-${botId}`,
+  });
+  const groupSnapshot = (messages: ThreadMessage[]): ThreadSnapshot => ({
+    ...snapshot(messages),
+    botId: undefined,
+    groupId: "group-1",
+  });
+
+  beforeEach(() => {
+    endCall();
+    vi.clearAllMocks();
+    vi.useFakeTimers();
+    isSpeaking.mockReturnValue(false);
+    listen.mockResolvedValue(undefined);
+    getThread.mockResolvedValue(groupSnapshot([]) as never);
+    send.mockResolvedValue({
+      runId: "run-bot-a",
+      runIds: ["run-bot-a", "run-bot-b"],
+      taskId: "task-1",
+    } as never);
+  });
+
+  afterEach(() => {
+    endCall();
+    vi.useRealTimers();
+  });
+
+  async function groupCall() {
+    await answeredCall({
+      botId: "",
+      botName: "Team",
+      group: { id: "group-1", members },
+      transcribe: false,
+    });
+    getThread.mockResolvedValue(
+      groupSnapshot([
+        callerMessage("hello team"),
+        groupMessage("m-a", "bot-a", "Hi, Ada here."),
+        groupMessage("m-b", "bot-b", "Bo here too."),
+      ]) as never,
+    );
+  }
+
+  it("sends the turn to the group and says each bot's reply in its own voice, one at a time", async () => {
+    await groupCall();
+    const first = deferred();
+    speak.mockReturnValueOnce(first.promise as never);
+
+    await heard("hello team");
+    await flushMicrotasks();
+
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ groupId: "group-1" }));
+    expect(send.mock.calls[0]?.[0]).not.toHaveProperty("botId");
+    expect(speak).toHaveBeenCalledOnce();
+    expect(speak).toHaveBeenLastCalledWith(
+      "Hi, Ada here.",
+      expect.objectContaining({ botId: "bot-a", messageId: "m-a" }),
+    );
+
+    first.resolve();
+    await flushMicrotasks();
+    expect(speak).toHaveBeenCalledTimes(2);
+    expect(speak).toHaveBeenLastCalledWith(
+      "Bo here too.",
+      expect.objectContaining({ botId: "bot-b", messageId: "m-b" }),
+    );
+    expect(getSnapshot()?.exchanges).toEqual([
+      { role: "user", text: "hello team" },
+      { role: "bot", name: "Ada", text: "Hi, Ada here." },
+      { role: "bot", name: "Bo", text: "Bo here too." },
+    ]);
+    // The turn ends only after the last bot spoke.
+    await vi.advanceTimersByTimeAsync(CALL_ECHO_GUARD_MS);
+    expect(getSnapshot()?.phase).toBe("listening");
+  });
+
+  it("drops the replies still queued when the caller talks over the speaker", async () => {
+    await groupCall();
+    const first = deferred();
+    speak.mockReturnValueOnce(first.promise as never);
+    await heard("hello team");
+    await flushMicrotasks();
+    const speech = vi.mocked(speaker.subscribe).mock.calls.at(-1)?.[0];
+    speech?.({ status: "speaking", caption: "Hi, Ada here." });
+
+    interim("wait stop");
+    await vi.advanceTimersByTimeAsync(INTERIM_BARGE_IN_MS);
+    expect(speaker.stop).toHaveBeenCalled();
+    first.resolve();
+    await flushMicrotasks();
+
+    expect(speak).toHaveBeenCalledOnce();
+  });
+
+  it("ends on this device only, with no one bot to file the hang-up with", async () => {
+    await groupCall();
+    endCall();
+    expect(endCallRpc).not.toHaveBeenCalled();
+    expect(getSnapshot()).toBeNull();
+  });
+});

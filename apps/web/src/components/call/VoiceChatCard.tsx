@@ -16,10 +16,13 @@ export function VoiceChatCard({
   group,
   revealMessageId,
   onCallBack,
+  memberName,
 }: {
   group: VoiceChatGroup;
   revealMessageId?: string;
   onCallBack?: () => void;
+  /** In a group chat: which bot said a line. */
+  memberName?: (botId: string | undefined) => string | undefined;
 }) {
   const { t } = useLingui();
   const [open, setOpen] = useState(false);
@@ -72,6 +75,7 @@ export function VoiceChatCard({
     ...group.messages.map((message) => ({
       id: message.id,
       role: message.role,
+      name: message.role === "bot" ? memberName?.(message.botId) : undefined,
       // The request and the marker are the card's own lines, never transcript turns.
       text:
         message === group.marker || callRequestBlock(message.blocks)
@@ -156,6 +160,9 @@ export function VoiceChatCard({
                       : "rounded-md bg-muted/60 px-3 py-2 text-foreground",
                   )}
                 >
+                  {"name" in line && line.name ? (
+                    <span className="font-medium">{line.name} </span>
+                  ) : null}
                   {line.text}
                 </p>
               );

@@ -10,6 +10,7 @@ import { IconTooltip } from "../../../components/IconTooltip";
 import { InviteDialog } from "../../../components/spaces/InviteDialog";
 import { WindowChrome } from "../../../components/WindowChrome";
 import { desktopBridge, windowChromeKind } from "../../../lib/platform/desktop";
+import type { CallChat } from "../use-bot-call";
 import { MessagePinsMenu } from "./message-pins";
 
 const MeetingsDialog = lazy(() => import("../meetings/meetings-dialog"));
@@ -41,7 +42,7 @@ export function ChatHeader({
   panelOpen: boolean;
   onOpenNavigation: () => void;
   onTogglePanel: () => void;
-  onCall: (bot: Bot) => void;
+  onCall: (chat: CallChat) => void;
 }) {
   const { t } = useLingui();
   const referral = useBilling().status?.referral;
@@ -101,14 +102,14 @@ export function ChatHeader({
         <div />
       )}
       <div className="flex items-center justify-self-end gap-2">
-        {phoneCallsEnabled && !inGroup && active ? (
+        {phoneCallsEnabled && (inGroup ? activeGroup : active) ? (
           <IconTooltip label={inCall ? t`Open call` : t`Call`}>
             <Button
               variant="floating"
               size="icon-lg"
               data-testid="call-button"
               aria-label={inCall ? t`Open call` : t`Call`}
-              onClick={() => onCall(active)}
+              onClick={() => onCall(inGroup ? { group: activeGroup } : { bot: active })}
               data-active={inCall ? "" : undefined}
               data-voice-ready={voiceReady ? "" : undefined}
               className="app-no-drag"

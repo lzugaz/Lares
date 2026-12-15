@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { BillingStatus, Bot } from "@lares/contracts";
+import type { BillingStatus, Bot, Group } from "@lares/contracts";
 import { BOT_COLORS } from "@lares/contracts";
 import type * as UiWeb from "@lares/ui-web";
 import type { ComponentProps, ReactNode } from "react";
@@ -61,7 +61,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function renderHeader({ inGroup = false } = {}) {
+function renderHeader({ inGroup = false, calls = false } = {}) {
   act(() =>
     root.render(
       <ChatHeader
@@ -69,9 +69,11 @@ function renderHeader({ inGroup = false } = {}) {
         active={
           inGroup ? undefined : ({ id: "bot-1", name: "Helper", color: BOT_COLORS[0] } as Bot)
         }
-        activeGroup={undefined}
+        activeGroup={
+          inGroup ? ({ id: "group-1", name: "Team", members: [] } as unknown as Group) : undefined
+        }
         activeSnapshot={null}
-        phoneCallsEnabled={false}
+        phoneCallsEnabled={calls}
         voiceReady={false}
         inCall={false}
         panelOpen={false}
@@ -82,6 +84,15 @@ function renderHeader({ inGroup = false } = {}) {
     ),
   );
 }
+
+it("offers the call button in a group chat as well as a bot chat", () => {
+  renderHeader({ inGroup: true, calls: true });
+  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
+  renderHeader({ calls: true });
+  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
+  renderHeader({ inGroup: true });
+  expect(container.querySelector('[data-testid="call-button"]')).toBeNull();
+});
 
 const gift = () => container.querySelector<HTMLButtonElement>('[aria-label="Invite a friend"]');
 
