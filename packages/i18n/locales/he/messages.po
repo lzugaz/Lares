@@ -149,6 +149,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "טיפול של {0}"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "ל-{0} יש שינויים שלא נשמרו."
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3552,6 +3557,10 @@ msgstr "סוד לקוח (אופציונלי)"
 msgid "Close"
 msgstr "סגירה"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "סגור את {name}"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "סגירת תבניות הבוטים"
@@ -3629,6 +3638,10 @@ msgstr "סגירת הגדרות המשתמש"
 msgid "Close voice settings"
 msgstr "סגירת הגדרות הקול"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "לסגור בלי לשמור?"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3648,6 +3661,7 @@ msgstr "מחשב ענן"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "קוד"
 
@@ -3808,6 +3822,10 @@ msgstr "מקלדת המחשב"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "גודל המחשב"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "תצוגת המחשב"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4824,6 +4842,7 @@ msgstr "לא ניתן לצאת מהמרחב"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5131,6 +5150,7 @@ msgstr "לא ניתן לפתוח את המחשב"
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "לא ניתן לפתוח את הקובץ"
 
@@ -5158,6 +5178,10 @@ msgstr "לא ניתן היה לפתוח את דף ההתחברות. אפשר ל�
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "לא ניתן לפתוח את התמליל"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "לא ניתן לפתוח את הקובץ הזה."
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5249,6 +5273,10 @@ msgstr "לא ניתן לרענן את הלוח. {detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "לא ניתן לדחות את התוסף"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "לא ניתן לטעון מחדש את הקובץ"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5424,6 +5452,10 @@ msgstr "לא ניתן לשמור את ניתוב הדפדפן"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "לא ניתן לשמור את הגדרות המחשב"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "לא ניתן לשמור את הקובץ"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6660,6 +6692,10 @@ msgstr "הרוטינה \"{name}\" הושבתה"
 msgid "Discard"
 msgstr "ביטול"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "בטל שינויים"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "לבטל את השינויים?"
@@ -6882,6 +6918,7 @@ msgid "Downgrade at renewal"
 msgstr "שנמוך בחידוש"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7039,6 +7076,11 @@ msgstr "עריכת רוטינה"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "עריכת הצעה"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "עריכת {0}"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7529,6 +7571,10 @@ msgstr "שדות להשוואה (אופציונלי)"
 #: packages/i18n/src/search.ts
 msgid "File"
 msgstr "קובץ"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
+msgstr "קבצים"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Files or folders on the computer"
@@ -12187,6 +12233,7 @@ msgstr "נדחה"
 msgid "Rejecting…"
 msgstr "דוחה…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13243,6 +13290,10 @@ msgstr "משימות מתוזמנות"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "היקפים (אופציונלי)"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "מסך"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14415,6 +14466,10 @@ msgstr "להתחיל את התוכנית עכשיו"
 msgid "Start recording"
 msgstr "התחלת הקלטה"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "הפעל את המחשב כדי לערוך"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "יש להתחיל את החיבור מלקוח ה-MCP."
@@ -14701,6 +14756,10 @@ msgstr "טבלה"
 msgid "Take control"
 msgstr "השתלטות"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "קבל שליטה כדי לערוך"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "יש להקיש על הפעלה תוך 10 דקות, או לשלוח את {code} אל {address}."
@@ -14748,6 +14807,10 @@ msgstr "תבנית"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "תבניות"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "טרמינל"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15198,9 +15261,17 @@ msgstr "הייצוא הזה גדול מדי לייבוא."
 msgid "This file can't be read as CSV."
 msgstr "לא ניתן לקרוא את הקובץ הזה כ-CSV."
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "הקובץ הזה השתנה במחשב."
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "הקובץ אינו טקסט UTF-8 תקין."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "הקובץ הזה גדול מדי לעריכה כאן."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15219,6 +15290,10 @@ msgstr "ההזמנה הזו כבר לא בתוקף."
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "קישור ההזמנה הזה כבר לא בתוקף."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "זה לא קובץ טקסט."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15893,6 +15968,10 @@ msgstr "לא נקראה"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "לא נקראו"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "שינויים שלא נשמרו"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"

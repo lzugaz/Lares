@@ -1,11 +1,13 @@
 import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@lares/contracts";
 import { computerPreviewPlaceholder } from "@lares/i18n/computer-preview";
 import { computerLabel } from "@lares/i18n/computer-usage";
-import { BotAvatar, Button } from "@lares/ui-web";
+import { BotAvatar, Button, ToggleGroup, ToggleGroupItem } from "@lares/ui-web";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { useState } from "react";
+import { ComputerCode } from "../../../components/computers/code/ComputerCode";
 import { SaveScreenshotButton } from "../../../components/computers/SaveScreenshotButton";
 import { TeachCaptureOverlay } from "../../../components/teach/TeachCaptureOverlay";
 import { TeachComputerOverlayControl } from "../../../components/teach/TeachComputerOverlay";
@@ -77,6 +79,10 @@ export function ComputerOverlay({
 }: ComputerOverlayProps) {
   // The picture is taken on the server from the running computer, so it does not wait for the frame
   // to connect; a user's own machine has no screen here to take.
+  const [view, setView] = useState<"screen" | "code">("screen");
+  // A bot on the person's own computer works in their real home folder, which this view leaves alone.
+  const canShowCode = Boolean(computer) && !runsOnUserMachine(computer) && !recordingSkill;
+  const showingCode = canShowCode && view === "code";
   const canSaveScreenshot = !runsOnUserMachine(computer) && computer?.state === "running";
   return (
     <div className="fixed inset-0 z-30 bg-background">
@@ -168,7 +174,28 @@ export function ComputerOverlay({
                 onRefresh={onRefreshTeaching}
               />
             ) : null}
-            {canSaveScreenshot ? (
+            {canShowCode ? (
+              <ToggleGroup
+                variant="segmented"
+                size="sm"
+                spacing={1}
+                className="grid grid-cols-2"
+                aria-label={t`Computer view`}
+                value={[view]}
+                onValueChange={(values) => {
+                  const next = values[0];
+                  if (next === "screen" || next === "code") setView(next);
+                }}
+              >
+                <ToggleGroupItem value="screen">
+                  <Trans>Screen</Trans>
+                </ToggleGroupItem>
+                <ToggleGroupItem value="code">
+                  <Trans>Code</Trans>
+                </ToggleGroupItem>
+              </ToggleGroup>
+            ) : null}
+            {canSaveScreenshot && !showingCode ? (
               <SaveScreenshotButton key={`screenshot-${bot.id}`} botId={bot.id} />
             ) : null}
             <Button
@@ -191,7 +218,16 @@ export function ComputerOverlay({
             {sendError}
           </div>
         ) : null}
-        <div className="relative min-h-0 flex-1 bg-background">
+        {showingCode ? (
+          <div className="min-h-0 flex-1">
+            <ComputerCode
+              botId={bot.id}
+              running={computer?.state === "running"}
+              canEdit={computer?.state === "running" && hasControl}
+            />
+          </div>
+        ) : null}
+        <div className={`relative min-h-0 flex-1 bg-background${showingCode ? " hidden" : ""}`}>
           {runsOnUserMachine(computer) ? (
             <DesktopKindEmptyState className="grid h-full place-items-center px-8 text-center text-body text-muted-foreground/80" />
           ) : computer?.state === "running" && embeddedScreenUrl && !computerScreenError ? (

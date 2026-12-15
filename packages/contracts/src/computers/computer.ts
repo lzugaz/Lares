@@ -246,3 +246,9 @@ export const COMPUTER_SIZE_SPECS: Record<ComputerSize, { vcpus: number; memoryGb
   large: { vcpus: 8, memoryGb: 16 },
   xlarge: { vcpus: 16, memoryGb: 32 },
 };
+
+/** The largest text file the computer previews or the editor saves, in bytes. */
+export const COMPUTER_TEXT_FILE_MAX_BYTES = 2 * 1024 * 1024;
+
+/** The answer to a save when the file changed on the computer after it was opened. */
+export const COMPUTER_FILE_CHANGED_MESSAGE = "File changed on the computer.";

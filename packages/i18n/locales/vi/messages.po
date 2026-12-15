@@ -149,6 +149,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "Xử lý {0}"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "{0} có thay đổi chưa lưu."
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3552,6 +3557,10 @@ msgstr "Client secret (tuỳ chọn)"
 msgid "Close"
 msgstr "Đóng"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "Đóng {name}"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "Đóng mẫu trợ lý"
@@ -3629,6 +3638,10 @@ msgstr "Đóng cài đặt người dùng"
 msgid "Close voice settings"
 msgstr "Đóng cài đặt giọng nói"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "Đóng mà không lưu?"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3648,6 +3661,7 @@ msgstr "Máy tính đám mây"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "Mã"
 
@@ -3808,6 +3822,10 @@ msgstr "Bàn phím máy tính"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "Cỡ máy tính"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "Chế độ xem máy tính"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4824,6 +4842,7 @@ msgstr "Không rời được không gian"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5131,6 +5150,7 @@ msgstr "Không mở được máy tính"
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "Không mở được tệp"
 
@@ -5158,6 +5178,10 @@ msgstr "Không mở được trang đăng nhập. Thử lại."
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "Không mở được bản ghi"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "Không thể mở tệp này."
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5249,6 +5273,10 @@ msgstr "Không làm mới được bảng. {detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "Không từ chối được tiện ích mở rộng"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "Không thể tải lại tệp"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5424,6 +5452,10 @@ msgstr "Không lưu được định tuyến trình duyệt"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "Không lưu được cài đặt máy tính"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "Không thể lưu tệp"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6660,6 +6692,10 @@ msgstr "Đã tắt tác vụ định kỳ \"{name}\""
 msgid "Discard"
 msgstr "Huỷ bỏ"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "Bỏ thay đổi"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "Huỷ các thay đổi?"
@@ -6882,6 +6918,7 @@ msgid "Downgrade at renewal"
 msgstr "Hạ gói khi gia hạn"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7039,6 +7076,11 @@ msgstr "Sửa tác vụ định kỳ"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "Chỉnh sửa đề xuất"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "Đang chỉnh sửa {0}"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7528,6 +7570,10 @@ msgstr "Trường cần so sánh (tuỳ chọn)"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: packages/i18n/src/search.ts
 msgid "File"
+msgstr "Tệp"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
 msgstr "Tệp"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -12187,6 +12233,7 @@ msgstr "Đã từ chối"
 msgid "Rejecting…"
 msgstr "Đang từ chối…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13243,6 +13290,10 @@ msgstr "Tác vụ đã lên lịch"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "Phạm vi quyền (tuỳ chọn)"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "Màn hình"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14415,6 +14466,10 @@ msgstr "Bắt đầu gói ngay"
 msgid "Start recording"
 msgstr "Bắt đầu ghi"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "Khởi động máy tính để chỉnh sửa"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "Bắt đầu kết nối từ client MCP của bạn."
@@ -14701,6 +14756,10 @@ msgstr "Bảng"
 msgid "Take control"
 msgstr "Tiếp quản"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "Nhận quyền điều khiển để chỉnh sửa"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Nhấn Bắt đầu trong vòng 10 phút, hoặc gửi {code} đến {address}."
@@ -14748,6 +14807,10 @@ msgstr "Mẫu"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "Mẫu"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "Terminal"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15198,9 +15261,17 @@ msgstr "Bản xuất này quá lớn để nhập."
 msgid "This file can't be read as CSV."
 msgstr "Không đọc được tệp này dạng CSV."
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "Tệp này đã thay đổi trên máy tính."
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "Tệp này không phải văn bản UTF-8 hợp lệ."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "Tệp này quá lớn để chỉnh sửa tại đây."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15219,6 +15290,10 @@ msgstr "Lời mời này không còn hiệu lực."
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "Link mời này không còn hiệu lực."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "Đây không phải tệp văn bản."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15893,6 +15968,10 @@ msgstr "chưa đọc"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "Chưa đọc"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "Thay đổi chưa lưu"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"

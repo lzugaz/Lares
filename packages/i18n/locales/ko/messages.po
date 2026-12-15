@@ -149,6 +149,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "{0} 처리 방식"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "{0}에 저장하지 않은 변경 사항이 있습니다."
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3552,6 +3557,10 @@ msgstr "클라이언트 시크릿(선택 사항)"
 msgid "Close"
 msgstr "닫기"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "{name} 닫기"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "Bot 템플릿 닫기"
@@ -3629,6 +3638,10 @@ msgstr "계정 설정 닫기"
 msgid "Close voice settings"
 msgstr "음성 설정 닫기"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "저장하지 않고 닫을까요?"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3648,6 +3661,7 @@ msgstr "클라우드 컴퓨터"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "코드"
 
@@ -3808,6 +3822,10 @@ msgstr "컴퓨터 키보드"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "컴퓨터 크기"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "컴퓨터 보기"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4824,6 +4842,7 @@ msgstr "스페이스에서 나가지 못했습니다"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5131,6 +5150,7 @@ msgstr "컴퓨터를 열지 못했습니다"
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "파일을 열지 못했습니다"
 
@@ -5158,6 +5178,10 @@ msgstr "로그인 페이지를 열지 못했습니다. 다시 시도해 주세�
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "대화 기록을 열지 못했습니다"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "이 파일을 열 수 없습니다."
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5249,6 +5273,10 @@ msgstr "보드를 새로고침하지 못했습니다. {detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "플러그인을 거부하지 못했습니다"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "파일을 다시 불러올 수 없습니다"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5424,6 +5452,10 @@ msgstr "브라우저 경로를 저장하지 못했습니다"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "컴퓨터 설정을 저장하지 못했습니다"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "파일을 저장할 수 없습니다"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6660,6 +6692,10 @@ msgstr "\"{name}\" 자동 실행을 비활성화했습니다"
 msgid "Discard"
 msgstr "버리기"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "변경 사항 버리기"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "변경 사항을 버릴까요?"
@@ -6882,6 +6918,7 @@ msgid "Downgrade at renewal"
 msgstr "갱신 시 다운그레이드"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7039,6 +7076,11 @@ msgstr "자동 실행 편집"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "제안 편집"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "{0} 편집 중"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7528,6 +7570,10 @@ msgstr "비교할 필드(선택 사항)"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: packages/i18n/src/search.ts
 msgid "File"
+msgstr "파일"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
 msgstr "파일"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -12187,6 +12233,7 @@ msgstr "거부됨"
 msgid "Rejecting…"
 msgstr "거부하는 중…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13243,6 +13290,10 @@ msgstr "예약된 작업"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "범위 (선택 사항)"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "화면"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14415,6 +14466,10 @@ msgstr "지금 요금제 시작"
 msgid "Start recording"
 msgstr "작업 녹화 시작"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "편집하려면 컴퓨터를 시작하세요"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "MCP 클라이언트에서 연결을 시작하세요."
@@ -14701,6 +14756,10 @@ msgstr "표"
 msgid "Take control"
 msgstr "제어권 가져오기"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "편집하려면 제어권을 가져오세요"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10분 안에 시작을 탭하거나 {address}(으)로 {code}을(를) 보내세요."
@@ -14748,6 +14807,10 @@ msgstr "템플릿"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "템플릿"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "터미널"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15198,9 +15261,17 @@ msgstr "이 내보내기는 너무 커서 가져올 수 없습니다."
 msgid "This file can't be read as CSV."
 msgstr "이 파일을 CSV로 읽을 수 없습니다."
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "이 파일이 컴퓨터에서 변경되었습니다."
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "이 파일은 올바른 UTF-8 텍스트가 아닙니다."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "이 파일은 너무 커서 여기서 편집할 수 없습니다."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15219,6 +15290,10 @@ msgstr "이 초대는 더 이상 유효하지 않습니다."
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "이 초대 링크는 더 이상 유효하지 않습니다."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "텍스트 파일이 아닙니다."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15893,6 +15968,10 @@ msgstr "읽지 않음"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "읽지 않음"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "저장하지 않은 변경 사항"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -784,6 +785,63 @@ describe("computer terminal and file transfer", () => {
       { path: "bots/bot-1/notes.txt", content: Buffer.from("notes") },
       expect.anything(),
     );
+  });
+
+  describe("writeTextFile", () => {
+    const hashOf = (text: string) => createHash("sha256").update(text, "utf8").digest("hex");
+
+    it("saves UTF-8 text when the file still matches the opened version", async () => {
+      const { sandbox, call } = setup(controlled);
+      await expect(
+        call("writeTextFile", {
+          path: "notes.txt",
+          content: "héllo ✓",
+          expectedHash: hashOf("hello"),
+        }),
+      ).resolves.toMatchObject({ status: 200, body: { json: { hash: hashOf("héllo ✓") } } });
+      expect(sandbox.writeFile).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "sandbox-ref-1" }),
+        { path: "bots/bot-1/notes.txt", content: Buffer.from("héllo ✓", "utf8") },
+        expect.anything(),
+      );
+    });
+
+    it("refuses to overwrite a file that changed on the computer", async () => {
+      const { sandbox, call } = setup(controlled);
+      await expect(
+        call("writeTextFile", {
+          path: "notes.txt",
+          content: "mine",
+          expectedHash: hashOf("older"),
+        }),
+      ).resolves.toMatchObject({ status: 409, body: { json: { message: expect.any(String) } } });
+      expect(sandbox.writeFile).not.toHaveBeenCalled();
+    });
+
+    it("needs control of a running computer, like uploadFile", async () => {
+      const input = { path: "notes.txt", content: "x", expectedHash: hashOf("hello") };
+      const released = setup();
+      await expect(released.call("writeTextFile", input)).resolves.toMatchObject({ status: 403 });
+      const stopped = setup({ ...controlled, state: "stopped" });
+      await expect(stopped.call("writeTextFile", input)).resolves.toMatchObject({ status: 409 });
+      expect(released.sandbox.writeFile).not.toHaveBeenCalled();
+      expect(stopped.sandbox.writeFile).not.toHaveBeenCalled();
+    });
+
+    it("answers 400 for a path that leaves the workspace or a text over the limit", async () => {
+      const { sandbox, call } = setup(controlled);
+      await expect(
+        call("writeTextFile", { path: "../x", content: "x", expectedHash: hashOf("hello") }),
+      ).resolves.toMatchObject({ status: 400 });
+      await expect(
+        call("writeTextFile", {
+          path: "big.txt",
+          content: "x".repeat(2 * 1024 * 1024 + 1),
+          expectedHash: hashOf("hello"),
+        }),
+      ).resolves.toMatchObject({ status: 400 });
+      expect(sandbox.writeFile).not.toHaveBeenCalled();
+    });
   });
 
   it.each(["files", "readFile", "downloadFile"] as const)(

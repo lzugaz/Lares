@@ -149,6 +149,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "Tratamiento de {0}"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "{0} tiene cambios sin guardar."
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3552,6 +3557,10 @@ msgstr "Secreto de cliente (opcional)"
 msgid "Close"
 msgstr "Cerrar"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "Cerrar {name}"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "Cerrar plantillas de bots"
@@ -3629,6 +3638,10 @@ msgstr "Cerrar configuración de usuario"
 msgid "Close voice settings"
 msgstr "Cerrar configuración de voz"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "¿Cerrar sin guardar?"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3648,6 +3661,7 @@ msgstr "Computadora en la nube"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "Código"
 
@@ -3808,6 +3822,10 @@ msgstr "Teclado de la computadora"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "Tamaño de la computadora"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "Vista del ordenador"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4824,6 +4842,7 @@ msgstr "No se pudo salir del espacio"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5131,6 +5150,7 @@ msgstr "No se pudo abrir la computadora"
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "No se pudo abrir el archivo"
 
@@ -5158,6 +5178,10 @@ msgstr "No se pudo abrir la página de inicio de sesión. Inténtalo de nuevo."
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "No se pudo abrir la transcripción"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "No se pudo abrir este archivo."
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5249,6 +5273,10 @@ msgstr "No se pudo actualizar el tablero. {detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "No se pudo rechazar el plugin"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "No se pudo recargar el archivo"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5424,6 +5452,10 @@ msgstr "No se pudo guardar el enrutamiento del navegador"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "No se pudo guardar la configuración de la computadora"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "No se pudo guardar el archivo"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6660,6 +6692,10 @@ msgstr "Se desactivó la rutina \"{name}\""
 msgid "Discard"
 msgstr "Descartar"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "Descartar cambios"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "¿Descartar los cambios?"
@@ -6882,6 +6918,7 @@ msgid "Downgrade at renewal"
 msgstr "Reducir al renovar"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7039,6 +7076,11 @@ msgstr "Editar rutina"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "Editar sugerencia"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "Editando {0}"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7529,6 +7571,10 @@ msgstr "Campos para comparar (opcional)"
 #: packages/i18n/src/search.ts
 msgid "File"
 msgstr "Archivo"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
+msgstr "Archivos"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Files or folders on the computer"
@@ -12187,6 +12233,7 @@ msgstr "Rechazado"
 msgid "Rejecting…"
 msgstr "Rechazando…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13243,6 +13290,10 @@ msgstr "Tareas programadas"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "Ámbitos (opcional)"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "Pantalla"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14415,6 +14466,10 @@ msgstr "Iniciar el plan ahora"
 msgid "Start recording"
 msgstr "Iniciar grabación"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "Inicia el ordenador para editar"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "Inicia la conexión desde tu cliente MCP."
@@ -14701,6 +14756,10 @@ msgstr "Tabla"
 msgid "Take control"
 msgstr "Tomar el control"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "Toma el control para editar"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Toca Iniciar en los próximos 10 minutos o envía {code} a {address}."
@@ -14748,6 +14807,10 @@ msgstr "Plantilla"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "Plantillas"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "Terminal"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15198,9 +15261,17 @@ msgstr "Esta exportación es demasiado grande para importarla."
 msgid "This file can't be read as CSV."
 msgstr "Este archivo no se puede leer como CSV."
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "Este archivo cambió en el ordenador."
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "Este archivo no es texto UTF-8 válido."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "Este archivo es demasiado grande para editarlo aquí."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15219,6 +15290,10 @@ msgstr "Esta invitación ya no es válida."
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "Este enlace de invitación ya no es válido."
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "No es un archivo de texto."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15893,6 +15968,10 @@ msgstr "sin leer"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "No leídos"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"

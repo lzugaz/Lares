@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { AgentHomeStore, SandboxProvider } from "@lares/adapter-kit";
 import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@lares/adapter-kit";
 import {
@@ -33,6 +33,8 @@ import type { Actor } from "@lares/contracts";
 import {
   attachmentMaxBytes,
   attachmentSizeLabel,
+  COMPUTER_FILE_CHANGED_MESSAGE,
+  COMPUTER_TEXT_FILE_MAX_BYTES,
   ComputerCommandSchema,
   foldComputerCommands,
 } from "@lares/contracts";
@@ -81,7 +83,7 @@ import { scrollPoint } from "../computers/computer-input.js";
 import type { RouterContext } from "./context.js";
 import { computerContext } from "./shared.js";
 
-const MAX_COMPUTER_TEXT_FILE_BYTES = 2 * 1024 * 1024;
+const MAX_COMPUTER_TEXT_FILE_BYTES = COMPUTER_TEXT_FILE_MAX_BYTES;
 
 /** Each command writes a running and a done event, so this keeps about 100 commands. */
 const COMPUTER_COMMAND_HISTORY_EVENTS = 200;
@@ -99,6 +101,11 @@ function versionedHomeStore(
   if (!objectStore) return undefined;
   if (sandboxKindCapabilities(computer.kind).storedHomeIsBackup) return undefined;
   return objectStore;
+}
+
+/** The SHA-256 (hex) of a text, which the editor holds to tell a file changed under it. */
+function computerTextHash(text: string): string {
+  return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
 /** A path the caller typed that leaves the workspace is theirs to fix. */
@@ -134,6 +141,22 @@ export function computerRoutes(ctx: RouterContext) {
   // Routes that start or change the computer make a member's own on first use; reads do not.
   const computerBot = (actor: Actor, botId: string) =>
     getComputerBot(deps, actor, botId, { create: true });
+  /** A running computer this person holds control of: the rule for every write into it. */
+  const controlledRunningComputer = async (actor: Actor, botId: string) => {
+    let bot = await computerBot(actor, botId);
+    if (await expireStaleComputerControl(deps, bot.computer)) {
+      bot = await computerBot(actor, botId);
+    }
+    const computer = bot.computer;
+    if (!computer) throw new IsolationError();
+    if (computer.state !== "running" || !computer.providerRef) {
+      throw new ORPCError("CONFLICT", { message: "Start the computer first." });
+    }
+    if (!holdsComputerControl(computer, bot.id, actor)) {
+      throw new ORPCError("FORBIDDEN", { message: "Take control first." });
+    }
+    return { bot, computer };
+  };
   return {
     computer: {
       status: authed.computer.status.handler(async ({ context, input }) =>
@@ -518,6 +541,34 @@ export function computerRoutes(ctx: RouterContext) {
         scheduleComputerSleep(deps.jobs, computer.id);
         return { ok: true as const };
       }),
+      writeTextFile: authed.computer.writeTextFile.handler(async ({ context, input }) => {
+        const { bot, computer } = await controlledRunningComputer(context.actor, input.botId);
+        const content = Buffer.from(input.content, "utf8");
+        if (content.byteLength > MAX_COMPUTER_TEXT_FILE_BYTES) {
+          throw new ClientError("BAD_REQUEST", "file is too large to save");
+        }
+        await keepComputerAwake(deps, computer.id);
+        const computerMode = parseComputerMode(computer.scope);
+        const storedPath = callerWorkspacePath(() =>
+          resolveBotUploadPath(computerMode, bot.id, input.path),
+        );
+        const ref = await wakeableComputerRef(deps.prisma, computer);
+        const ctx = computerContext(context.actor, bot.id, "upload");
+        const current = await deps.sandbox
+          .readFile(ref, storedPath, ctx, { maxBytes: MAX_COMPUTER_TEXT_FILE_BYTES })
+          .catch((error: unknown) => {
+            if (error instanceof SandboxFileTooLargeError) {
+              throw new ClientError("BAD_REQUEST", "file is too large to save");
+            }
+            throw error;
+          });
+        // Same decoding as readFile, so the hash the editor holds is the one computed here.
+        if (computerTextHash(new TextDecoder().decode(current)) !== input.expectedHash) {
+          throw new ORPCError("CONFLICT", { message: COMPUTER_FILE_CHANGED_MESSAGE });
+        }
+        await deps.sandbox.writeFile(ref, { path: storedPath, content }, ctx);
+        return { hash: computerTextHash(input.content) };
+      }),
       files: authed.computer.files.handler(async ({ context, input }) => {
         const bot = await getComputerBot(deps, context.actor, input.botId);
         // A member's own computer that nothing has used yet has no files.
@@ -629,18 +680,7 @@ export function computerRoutes(ctx: RouterContext) {
         return { path: input.path, contentBase64: Buffer.from(bytes).toString("base64") };
       }),
       uploadFile: authed.computer.uploadFile.handler(async ({ context, input }) => {
-        let bot = await computerBot(context.actor, input.botId);
-        if (await expireStaleComputerControl(deps, bot.computer)) {
-          bot = await computerBot(context.actor, input.botId);
-        }
-        const computer = bot.computer;
-        if (!computer) throw new IsolationError();
-        if (computer.state !== "running" || !computer.providerRef) {
-          throw new ORPCError("CONFLICT", { message: "Start the computer first." });
-        }
-        if (!holdsComputerControl(computer, bot.id, context.actor)) {
-          throw new ORPCError("FORBIDDEN", { message: "Take control first." });
-        }
+        const { bot, computer } = await controlledRunningComputer(context.actor, input.botId);
         const maxBytes = transferMaxBytes(deps, computer.kind);
         if (input.contentBase64.length > Math.ceil(maxBytes / 3) * 4) {
           throw new ORPCError("BAD_REQUEST", {

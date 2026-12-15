@@ -117,6 +117,20 @@ export const computersRpc = {
         }),
       )
       .output(z.object({ ok: z.literal(true) })),
+    /**
+     * Saves text as UTF-8. `expectedHash` is the SHA-256 (hex) of the text the editor opened;
+     * a file that no longer matches is refused rather than overwritten. Answers the new hash.
+     */
+    writeTextFile: oc
+      .input(
+        z.object({
+          botId: Id,
+          path: z.string().min(1),
+          content: z.string(),
+          expectedHash: z.string().regex(/^[0-9a-f]{64}$/),
+        }),
+      )
+      .output(z.object({ hash: z.string() })),
     terminalUrl: oc.input(botId).output(z.object({ url: z.string().nullable() })),
     commands: oc
       .input(botId)

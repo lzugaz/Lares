@@ -143,6 +143,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "วิธีจัดการ {0}"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "{0} มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3546,6 +3551,10 @@ msgstr "Client secret (ไม่บังคับ)"
 msgid "Close"
 msgstr "ปิด"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "ปิด {name}"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "ปิดเทมเพลตบอท"
@@ -3623,6 +3632,10 @@ msgstr "ปิดการตั้งค่าผู้ใช้"
 msgid "Close voice settings"
 msgstr "ปิดการตั้งค่าเสียง"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "ปิดโดยไม่บันทึกหรือไม่"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3642,6 +3655,7 @@ msgstr "คอมพิวเตอร์คลาวด์"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "รหัส"
 
@@ -3802,6 +3816,10 @@ msgstr "คีย์บอร์ดคอมพิวเตอร์"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "ขนาดคอมพิวเตอร์"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "มุมมองคอมพิวเตอร์"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4818,6 +4836,7 @@ msgstr "ออกจากสเปซไม่สำเร็จ"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5125,6 +5144,7 @@ msgstr "เปิดคอมพิวเตอร์ไม่สำเร็จ
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "เปิดไฟล์ไม่สำเร็จ"
 
@@ -5152,6 +5172,10 @@ msgstr "เปิดหน้าเข้าสู่ระบบไม่สำ
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "เปิดบทถอดเสียงไม่สำเร็จ"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "เปิดไฟล์นี้ไม่ได้"
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5243,6 +5267,10 @@ msgstr "รีเฟรชบอร์ดไม่สำเร็จ {detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "ปฏิเสธปลั๊กอินไม่สำเร็จ"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "โหลดไฟล์ใหม่ไม่ได้"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5418,6 +5446,10 @@ msgstr "บันทึกเส้นทางเบราว์เซอร์
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "บันทึกการตั้งค่าคอมพิวเตอร์ไม่สำเร็จ"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "บันทึกไฟล์ไม่ได้"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6654,6 +6686,10 @@ msgstr "ปิดใช้รูทีน “{name}” แล้ว"
 msgid "Discard"
 msgstr "ละทิ้ง"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "ทิ้งการเปลี่ยนแปลง"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "ละทิ้งการเปลี่ยนแปลงไหม?"
@@ -6876,6 +6912,7 @@ msgid "Downgrade at renewal"
 msgstr "ดาวน์เกรดเมื่อต่ออายุ"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7033,6 +7070,11 @@ msgstr "แก้ไขรูทีน"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "แก้ไขคำแนะนำ"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "กำลังแก้ไข {0}"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7522,6 +7564,10 @@ msgstr "ฟิลด์ที่จะเปรียบเทียบ (ไม�
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: packages/i18n/src/search.ts
 msgid "File"
+msgstr "ไฟล์"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
 msgstr "ไฟล์"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -12181,6 +12227,7 @@ msgstr "ปฏิเสธแล้ว"
 msgid "Rejecting…"
 msgstr "กำลังปฏิเสธ…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13237,6 +13284,10 @@ msgstr "งานที่ตั้งเวลาไว้"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "ขอบเขต (ไม่บังคับ)"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "หน้าจอ"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14409,6 +14460,10 @@ msgstr "เริ่มใช้แผนตอนนี้"
 msgid "Start recording"
 msgstr "เริ่มบันทึก"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "เปิดคอมพิวเตอร์เพื่อแก้ไข"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "เริ่มการเชื่อมต่อจากไคลเอนต์ MCP ของคุณ"
@@ -14695,6 +14750,10 @@ msgstr "ตาราง"
 msgid "Take control"
 msgstr "เข้าควบคุม"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "รับการควบคุมเพื่อแก้ไข"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "แตะ เริ่ม ภายใน 10 นาที หรือส่ง {code} ไปยัง {address}"
@@ -14742,6 +14801,10 @@ msgstr "เทมเพลต"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "เทมเพลต"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "เทอร์มินัล"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15192,9 +15255,17 @@ msgstr "ไฟล์ส่งออกนี้มีขนาดใหญ่เ
 msgid "This file can't be read as CSV."
 msgstr "อ่านไฟล์นี้เป็น CSV ไม่ได้"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "ไฟล์นี้มีการเปลี่ยนแปลงบนคอมพิวเตอร์"
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "ไฟล์นี้ไม่ใช่ข้อความ UTF-8 ที่ถูกต้อง"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "ไฟล์นี้ใหญ่เกินกว่าจะแก้ไขที่นี่"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15213,6 +15284,10 @@ msgstr "คำเชิญนี้ไม่มีผลแล้ว"
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "ลิงก์เชิญนี้ไม่มีผลแล้ว"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "นี่ไม่ใช่ไฟล์ข้อความ"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15887,6 +15962,10 @@ msgstr "ยังไม่ได้อ่าน"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "ยังไม่ได้อ่าน"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "การเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"

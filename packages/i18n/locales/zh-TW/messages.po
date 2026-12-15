@@ -150,6 +150,11 @@ msgstr "{0} GB"
 msgid "{0} handling"
 msgstr "{0} 處理方式"
 
+#. placeholder {0}: fileName(closing)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "{0} has changes that are not saved."
+msgstr "{0} 有未儲存的變更。"
+
 #. placeholder {0}: formatBillingAmount(added, "USD", i18n.locale)
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "{0} in credits added"
@@ -3553,6 +3558,10 @@ msgstr "用戶端密鑰（選填）"
 msgid "Close"
 msgstr "關閉"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close {name}"
+msgstr "關閉 {name}"
+
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Close bot templates"
 msgstr "關閉機器人範本"
@@ -3630,6 +3639,10 @@ msgstr "關閉使用者設定"
 msgid "Close voice settings"
 msgstr "關閉語音設定"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Close without saving?"
+msgstr "不儲存就關閉？"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -3649,6 +3662,7 @@ msgstr "雲端電腦"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Code"
 msgstr "程式碼"
 
@@ -3809,6 +3823,10 @@ msgstr "電腦鍵盤"
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Computer size"
 msgstr "電腦規格"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Computer view"
+msgstr "電腦檢視"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -4825,6 +4843,7 @@ msgstr "無法退出空間"
 #: apps/mobile/lib/account/user-devices.ts
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/ComputerHomeVersions.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
@@ -5132,6 +5151,7 @@ msgstr "無法開啟電腦"
 
 #: apps/mobile/app/peer-chat.tsx
 #: apps/mobile/components/media/attachment-file.tsx
+#: apps/web/src/components/computers/code/use-code-files.ts
 msgid "Could not open file"
 msgstr "無法開啟檔案"
 
@@ -5159,6 +5179,10 @@ msgstr "無法開啟登入頁面。請再試一次。"
 #: apps/mobile/app/meeting-transcript.tsx
 msgid "Could not open the transcript"
 msgstr "無法開啟文字紀錄"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Could not open this file."
+msgstr "無法開啟此檔案。"
 
 #: apps/mobile/components/media/pdf-preview.tsx
 msgid "Could not open this PDF."
@@ -5250,6 +5274,10 @@ msgstr "無法重新整理看板。{detail}"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Could not reject plugin"
 msgstr "無法拒絕外掛"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not reload file"
+msgstr "無法重新載入檔案"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/lib/account/user-devices.ts
@@ -5425,6 +5453,10 @@ msgstr "無法儲存瀏覽器路由"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Could not save computer settings"
 msgstr "無法儲存電腦設定"
+
+#: apps/web/src/components/computers/code/use-code-files.ts
+msgid "Could not save file"
+msgstr "無法儲存檔案"
 
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -6661,6 +6693,10 @@ msgstr "已停用例行任務「{name}」"
 msgid "Discard"
 msgstr "捨棄"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Discard changes"
+msgstr "捨棄變更"
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Discard changes?"
 msgstr "要捨棄變更嗎？"
@@ -6883,6 +6919,7 @@ msgid "Downgrade at renewal"
 msgstr "下次續訂時降級"
 
 #: apps/mobile/app/artifact.tsx
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -7040,6 +7077,11 @@ msgstr "編輯例行任務"
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit suggestion"
 msgstr "編輯建議"
+
+#. placeholder {0}: fileName(file.path)
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Editing {0}"
+msgstr "正在編輯 {0}"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7529,6 +7571,10 @@ msgstr "要比較的欄位（選填）"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: packages/i18n/src/search.ts
 msgid "File"
+msgstr "檔案"
+
+#: apps/web/src/components/computers/code/CodeFileTree.tsx
+msgid "Files"
 msgstr "檔案"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -12188,6 +12234,7 @@ msgstr "已拒絕"
 msgid "Rejecting…"
 msgstr "正在拒絕…"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
 msgid "Reload"
@@ -13244,6 +13291,10 @@ msgstr "排程任務"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "範圍（選填）"
+
+#: apps/web/src/pages/shell/computers/computer-overlay.tsx
+msgid "Screen"
+msgstr "螢幕"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
@@ -14416,6 +14467,10 @@ msgstr "立即開始方案"
 msgid "Start recording"
 msgstr "開始錄製"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Start the computer to edit"
+msgstr "啟動電腦後才能編輯"
+
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Start the connection from your MCP client."
 msgstr "請從你的 MCP 用戶端發起連線。"
@@ -14702,6 +14757,10 @@ msgstr "表格"
 msgid "Take control"
 msgstr "接管控制權"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Take control to edit"
+msgstr "接管控制後才能編輯"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "請在 10 分鐘內點選「開始」，或將 {code} 傳送至 {address}。"
@@ -14749,6 +14808,10 @@ msgstr "範本"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Templates"
 msgstr "範本"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Terminal"
+msgstr "終端機"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Terms"
@@ -15199,9 +15262,17 @@ msgstr "此匯出內容太大，無法匯入。"
 msgid "This file can't be read as CSV."
 msgstr "無法將此檔案讀取為 CSV。"
 
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file changed on the computer."
+msgstr "此檔案已在電腦上變更。"
+
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "This file is not valid UTF-8 text."
 msgstr "此檔案不是有效的 UTF-8 文字。"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This file is too large to edit here."
+msgstr "此檔案太大，無法在此編輯。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15220,6 +15291,10 @@ msgstr "此邀請已失效。"
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "此邀請連結已失效。"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "This is not a text file."
+msgstr "這不是文字檔。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -15894,6 +15969,10 @@ msgstr "未讀"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Unread"
 msgstr "未讀"
+
+#: apps/web/src/components/computers/code/ComputerCode.tsx
+msgid "Unsaved changes"
+msgstr "未儲存的變更"
 
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
