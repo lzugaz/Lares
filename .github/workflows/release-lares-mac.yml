@@ -25,9 +25,8 @@ concurrency:
 jobs:
   build:
     name: Build the Mac app and server bundle
-    # Apple silicon with the Xcode 26 the app icon needs; macos-15 images also carry Xcode 26
-    # and have far more capacity than macos-26.
-    runs-on: macos-15
+    # Apple silicon with the Xcode 26 the app icon needs. Xcode 26's actool crashes on macos-15.
+    runs-on: macos-26
     timeout-minutes: 90
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -36,17 +35,6 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - name: Use Xcode 26 for the app icon
-        shell: bash
-        run: |
-          set -euo pipefail
-          xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
-          if [[ -z "$xcode" ]]; then
-            echo "::error::No Xcode 26 on this runner; the app icon needs it."
-            exit 1
-          fi
-          sudo xcode-select -s "$xcode/Contents/Developer"
-          xcodebuild -version
       - name: Read the version and check the tag names it
         id: version
         shell: bash
