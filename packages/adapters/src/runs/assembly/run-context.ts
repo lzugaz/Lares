@@ -384,6 +384,8 @@ export interface RunContext {
   /** Stops the model and its next tool calls; the run's own signal stays live to save and finish. */
   runtimeAbortController: AbortController;
   fleetRun: FleetRun;
+  /** The model this run's turn runs on. */
+  model: { provider: string; id: string };
   /** Every value redacted from what this run shows or stores. Grows during the run. */
   secrets: string[];
   source: RunSource;

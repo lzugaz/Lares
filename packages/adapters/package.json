@@ -67,6 +67,7 @@
     "@lares/contracts": "workspace:*",
     "@lares/core": "workspace:*",
     "@lares/db": "workspace:*",
+    "@lares/hardware": "workspace:*",
     "@lares/logging": "workspace:*",
     "@lares/page-kit": "workspace:*",
     "@stripe/link-sdk": "0.15.0",

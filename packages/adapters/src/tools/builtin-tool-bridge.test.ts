@@ -119,6 +119,18 @@ describe("built-in tool bridge", () => {
     });
   });
 
+  it("reaches list_models only through find_tool, for hosted and local models alike", async () => {
+    for (const tools of [ownerChat, compactToolListing(ownerChat)]) {
+      const { listed, deferred } = partitionTools(tools);
+      expect(listed.map((tool) => tool.name)).not.toContain("list_models");
+      expect(listed.find((tool) => tool.name === FIND_TOOL)!.description).toContain("list_models");
+      expect((await find(deferred, { names: ["list_models"] })).tools[0]).toMatchObject({
+        name: "list_models",
+        next: "use_tool",
+      });
+    }
+  });
+
   it("names only real built-ins as core", () => {
     for (const name of CORE_BUILTIN_TOOL_NAMES) expect(BUILTIN_AGENT_TOOL_NAMES).toContain(name);
   });

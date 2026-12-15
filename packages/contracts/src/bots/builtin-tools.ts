@@ -81,6 +81,7 @@ export const BUILTIN_TOOL_NAMES = [
   "complete_reminder",
   "phone_app_usage",
   "read_usage",
+  "list_models",
   "read_email",
   "delete_email",
   "claim_email_address",

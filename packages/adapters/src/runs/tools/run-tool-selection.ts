@@ -15,6 +15,7 @@ import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-d
 import { SEARCH_FILES } from "../../knowledge/knowledge-search.tool-definition.js";
 import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";
 import { selectMemoryTools } from "../../memory/memory-tools.js";
+import { LIST_MODELS } from "../../models/list-models.tool-definition.js";
 import { filterImageReturningComputerTools } from "../../models/model-vision.js";
 import { ROUTINE_ITEMS_TOOL } from "../../routines/items/routine-items.tool-definition.js";
 import { agentConnectionTools, builtinAgentTools } from "../../tools/builtin.tool-definition.js";
@@ -52,6 +53,7 @@ export const READ_ONLY_AGENT_TOOLS = new Set([
   "read_memory_archive",
   READ_MEETING_TRANSCRIPT,
   READ_USAGE,
+  LIST_MODELS,
   ROUTINE_ITEMS_TOOL,
   "read_email",
   "list_calendars",

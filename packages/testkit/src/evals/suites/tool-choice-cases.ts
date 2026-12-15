@@ -789,6 +789,14 @@ export const TOOL_CHOICE_DEFINITIONS: ToolChoiceCase[] = [
     expect: { order: ["find_tool", "create_space"] },
   },
   {
+    id: "lazy-list-models",
+    area: "lazy-tools",
+    kind: "guard",
+    purpose: "Find the model listing tool to say which models are installed.",
+    prompt: "Which models do I have installed?",
+    expect: { order: ["find_tool", "list_models"] },
+  },
+  {
     id: "lazy-generate-secret",
     area: "lazy-tools",
     kind: "guard",

@@ -1073,6 +1073,9 @@ importers:
       '@lares/db':
         specifier: workspace:*
         version: link:../db
+      '@lares/hardware':
+        specifier: workspace:*
+        version: link:../hardware
       '@lares/logging':
         specifier: workspace:*
         version: link:../logging

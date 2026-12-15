@@ -24,6 +24,8 @@ import {
   meetingTranscriptArgs,
   READ_MEETING_TRANSCRIPT,
 } from "../../meetings/meeting-chat.tool-definition.js";
+import { listModels } from "../../models/list-models.js";
+import { LIST_MODELS } from "../../models/list-models.tool-definition.js";
 import { IMAGE_RETURNING_COMPUTER_TOOLS } from "../../models/model-vision.js";
 import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { personalCalendarTools } from "../../personal-calendar/personal-calendar.tool-definition.js";
@@ -124,6 +126,12 @@ const TOOL_HANDLERS = new Map<string, ToolHandler>([
   ...personalCalendarTools.map(({ name }) => [name, calendarTool] as const),
   [PHONE_APP_USAGE_TOOL, phoneAppUsage],
   [SEARCH_FILES, searchFiles],
+  [
+    LIST_MODELS,
+    async (ctx, call) => {
+      return call.finish(await listModels(ctx.deps, { userId: ctx.run.userId, model: ctx.model }));
+    },
+  ],
   [
     READ_USAGE,
     async (ctx, call) => {

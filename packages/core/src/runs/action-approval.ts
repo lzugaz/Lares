@@ -41,6 +41,7 @@ const APPROVAL_EXEMPT_TOOLS = new Set([
   "schedule_update",
   "schedule_cancel",
   "list_fleet",
+  "list_models",
   "organize_bot",
   // The wallet owner approves every purchase in the wallet itself; a card here would ask twice.
   "request_purchase",
@@ -59,6 +60,7 @@ const OUTSIDE_RUN_SAFE_BUILTIN_TOOLS = new Set([
   "list_files",
   "user_computer_list",
   "list_fleet",
+  "list_models",
   "list_secrets",
   "message_user",
   "purchase_status",
@@ -327,6 +329,7 @@ const OWN_STATE_RESULT_TOOLS = new Set([
   // Only confirms the call was placed; what the other side said comes from read_phone_call.
   "place_call",
   "list_fleet",
+  "list_models",
   "list_secrets",
   "message_user",
   "read_history",

@@ -221,6 +221,7 @@ export async function createRunContext(
     abortController: runAbortController,
     runtimeAbortController: new AbortController(),
     fleetRun,
+    model: { provider: parts.model.runModelProvider, id: parts.model.runModelId },
     secrets: runSecrets,
     source: {
       ownerStartedRun,

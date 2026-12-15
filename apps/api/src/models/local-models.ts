@@ -1,5 +1,4 @@
-import { existsSync } from "node:fs";
-import { decisionEngineReachable, loopbackOnHost } from "@lares/adapters";
+import { decisionEngineReachable, loopbackOnHost, seesHostHardware } from "@lares/adapters";
 import type { LocalModelInstallEvent, LocalModelStatus } from "@lares/contracts";
 import {
   contextVariantName,
@@ -32,11 +31,6 @@ export async function mayManageLocalModels(deps: LocalModelDeps, userId: string)
 export function localOllamaUrl(source: { LARES_LOCAL_MODELS_URL?: string } = process.env): string {
   const configured = source.LARES_LOCAL_MODELS_URL?.trim();
   return (configured || DEFAULT_OLLAMA_URL).replace(/\/+$/, "").replace(/\/v1$/, "");
-}
-
-/** Inside a container the server sees the container's limits, not the machine's GPU. */
-function seesHostHardware(): boolean {
-  return !process.env.LARES_LOOPBACK_HOST?.trim() && !existsSync("/.dockerenv");
 }
 
 function ollamaClient(url: string): OllamaClient {
