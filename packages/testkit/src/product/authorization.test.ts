@@ -642,6 +642,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["computer/restoreHomeVersion", { botId: "missing-bot", versionId: "missing-version" }],
       ["computer/downloadFile"],
       ["computer/uploadFile"],
+      ["computer/writeTextFile"],
       ["computer/terminalUrl"],
       ["computer/commands"],
       ["computerProvider/get"],
