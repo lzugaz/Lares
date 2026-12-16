@@ -9,6 +9,8 @@ import type { RetrievalRow } from "../run/store.js";
 export type SignalPoint = {
   /** P(needed); abstained answers keep theirs. */
   p: number;
+  /** Position of the entry in the pool, 0 = best by the base ranking (BM25 or hybrid). */
+  baseRank: number;
   /** The entry carries gold evidence for the question. */
   relevant: boolean;
   route: string;
@@ -37,28 +39,171 @@ export function rocAuc(scores: readonly number[], relevant: readonly boolean[]):
   return (rankSum - (positives * (positives + 1)) / 2) / (positives * negatives);
 }
 
-/** AUC with a percentile bootstrap that resamples whole conversations. */
-export function bootstrapAuc(
-  points: readonly SignalPoint[],
+/** The base ranking as a score: higher is better, so the AUC reads the same way as for P(needed). */
+export const baseScore = (point: Pick<SignalPoint, "baseRank">) => -point.baseRank;
+
+/** AUC with a percentile bootstrap that resamples whole conversations. `score` defaults to P(needed). */
+export function bootstrapAuc<T extends Pick<SignalPoint, "relevant" | "group">>(
+  points: readonly T[],
   options: { iterations?: number; seed?: number; level?: number } = {},
+  score: (point: T) => number = (point) => (point as unknown as SignalPoint).p,
 ): Interval {
   const level = options.level ?? 0.95;
   const stats = bootstrap(
     points.length,
     (indices) =>
       rocAuc(
-        indices.map((i) => points[i]!.p),
+        indices.map((i) => score(points[i]!)),
         indices.map((i) => points[i]!.relevant),
       ),
     { ...options, clusters: points.map((point) => point.group) },
   );
   return {
     estimate: rocAuc(
-      points.map((point) => point.p),
+      points.map(score),
       points.map((point) => point.relevant),
     ),
     low: quantile(stats, (1 - level) / 2),
     high: quantile(stats, 1 - (1 - level) / 2),
+  };
+}
+
+const sigmoid = (z: number) => 1 / (1 + Math.exp(-z));
+const clip = (p: number) => Math.min(1 - 1e-3, Math.max(1e-3, p));
+
+/** Features of the combined model: the logit of P(needed) and minus the log of the base rank. */
+export const combinedFeatures = (point: Pick<SignalPoint, "p" | "baseRank">): number[] => [
+  1,
+  Math.log(clip(point.p) / (1 - clip(point.p))),
+  -Math.log(1 + point.baseRank),
+];
+
+/** Logistic regression by Newton steps with a small ridge on the slopes (not the intercept). */
+export function fitLogistic(x: readonly number[][], y: readonly boolean[], ridge = 1e-2): number[] {
+  const dim = x[0]?.length ?? 0;
+  const w = new Array<number>(dim).fill(0);
+  for (let step = 0; step < 25; step += 1) {
+    const grad = new Array<number>(dim).fill(0);
+    const hess = Array.from({ length: dim }, () => new Array<number>(dim).fill(0));
+    x.forEach((row, i) => {
+      const p = sigmoid(row.reduce((a, v, j) => a + v * w[j]!, 0));
+      for (let j = 0; j < dim; j += 1) {
+        grad[j]! += (p - (y[i] ? 1 : 0)) * row[j]!;
+        for (let k = 0; k < dim; k += 1) hess[j]![k]! += p * (1 - p) * row[j]! * row[k]!;
+      }
+    });
+    for (let j = 1; j < dim; j += 1) {
+      grad[j]! += ridge * w[j]!;
+      hess[j]![j]! += ridge;
+    }
+    const delta = solve(hess, grad);
+    if (!delta) break;
+    let size = 0;
+    for (let j = 0; j < dim; j += 1) {
+      w[j]! -= delta[j]!;
+      size = Math.max(size, Math.abs(delta[j]!));
+    }
+    if (size < 1e-8) break;
+  }
+  return w;
+}
+
+/** Gauss-Jordan elimination with partial pivoting; undefined when the matrix is singular. */
+function solve(a: number[][], b: number[]): number[] | undefined {
+  const n = b.length;
+  const m = a.map((row, i) => [...row, b[i]!]);
+  for (let col = 0; col < n; col += 1) {
+    let pivot = col;
+    for (let r = col + 1; r < n; r += 1)
+      if (Math.abs(m[r]![col]!) > Math.abs(m[pivot]![col]!)) pivot = r;
+    if (Math.abs(m[pivot]![col]!) < 1e-12) return undefined;
+    [m[col], m[pivot]] = [m[pivot]!, m[col]!];
+    for (let r = 0; r < n; r += 1) {
+      if (r === col) continue;
+      const factor = m[r]![col]! / m[col]![col]!;
+      for (let c = col; c <= n; c += 1) m[r]![c]! -= factor * m[col]![c]!;
+    }
+  }
+  return m.map((row, i) => row[n]! / row[i]!);
+}
+
+/**
+ * Out-of-fold scores of the logistic combination of P(needed) and the base rank: each
+ * conversation is scored by a model fitted on all the others, so no point is scored by a model
+ * that saw its conversation. Undefined with fewer than two conversations or a class missing.
+ */
+export function leaveOneConversationOut(
+  points: readonly SignalPoint[],
+): Array<SignalPoint & { oof: number }> | undefined {
+  const groups = [...new Set(points.map((point) => point.group))];
+  if (groups.length < 2) return undefined;
+  const out: Array<SignalPoint & { oof: number }> = [];
+  for (const group of groups) {
+    const train = points.filter((point) => point.group !== group);
+    if (!train.some((p) => p.relevant) || train.every((p) => p.relevant)) return undefined;
+    const w = fitLogistic(
+      train.map(combinedFeatures),
+      train.map((point) => point.relevant),
+    );
+    for (const point of points.filter((p) => p.group === group))
+      out.push({
+        ...point,
+        oof: combinedFeatures(point).reduce((a, v, j) => a + v * w[j]!, 0),
+      });
+  }
+  return out;
+}
+
+export type AddedInformation = {
+  base: Interval;
+  laya: Interval;
+  combined: Interval;
+  /** Combined (out of fold) minus base AUC, bootstrap over conversations. */
+  gain: Interval;
+};
+
+/**
+ * Does P(needed) carry information the base ranking lacks? The AUC of the base rank on the same
+ * pool, of P(needed), and of their logistic combination scored out of fold by conversation, with
+ * the gain of the combination over the base ranking.
+ */
+export function addedInformation(
+  points: readonly SignalPoint[],
+  options: { iterations?: number; seed?: number } = {},
+): AddedInformation | undefined {
+  if (!points.some((p) => p.relevant) || points.every((p) => p.relevant)) return undefined;
+  const folded = leaveOneConversationOut(points);
+  const base = bootstrapAuc(points, options, baseScore);
+  const laya = bootstrapAuc(points, options);
+  const nan = { estimate: Number.NaN, low: Number.NaN, high: Number.NaN };
+  if (!folded) return { base, laya, combined: nan, gain: nan };
+  const combined = bootstrapAuc(folded, options, (point) => point.oof);
+  const stats = bootstrap(
+    folded.length,
+    (indices) => {
+      const rel = indices.map((i) => folded[i]!.relevant);
+      return (
+        rocAuc(
+          indices.map((i) => folded[i]!.oof),
+          rel,
+        ) -
+        rocAuc(
+          indices.map((i) => baseScore(folded[i]!)),
+          rel,
+        )
+      );
+    },
+    { ...options, clusters: folded.map((point) => point.group) },
+  );
+  return {
+    base,
+    laya,
+    combined,
+    gain: {
+      estimate: combined.estimate - base.estimate,
+      low: quantile(stats, 0.025),
+      high: quantile(stats, 0.975),
+    },
   };
 }
 
@@ -150,6 +295,7 @@ export function collectSignal(condition: string, rows: readonly RetrievalRow[]):
         if (!sources || p === undefined) continue;
         out.points.push({
           p,
+          baseRank: Number(index),
           relevant: sources.some((source) => wanted.has(source)),
           route: answer.route,
           abstain: answer.abstain,
@@ -180,6 +326,11 @@ function aucOf(points: readonly SignalPoint[]): string {
   return `${fmt(interval.estimate)} [${fmt(interval.low)}, ${fmt(interval.high)}]`;
 }
 
+const interval = (value: Interval) =>
+  Number.isFinite(value.estimate)
+    ? `${fmt(value.estimate)} [${fmt(value.low)}, ${fmt(value.high)}]`
+    : "-";
+
 const aucCell = (points: readonly SignalPoint[]) =>
   `${aucOf(points)} (n=${points.length}, relevant=${points.filter((point) => point.relevant).length})`;
 
@@ -208,7 +359,31 @@ export function layaSignalSection(rows: readonly RetrievalRow[], conditions: str
     );
   const withPoints = signals.filter((signal) => signal.points.length);
   if (withPoints.length) {
+    const added = withPoints.map((signal) =>
+      addedInformation(signal.points, { iterations: SIGNAL_ITERATIONS }),
+    );
     lines.push(
+      "### Does Laya add information beyond the base ranking?",
+      "",
+      "On the same pool and the same answers: the AUC of the **base ranking** (BM25 or hybrid position in the pool, earlier is better), of P(needed), and of a logistic combination of the two (logit P(needed) and minus log base rank), scored out of fold by leaving one conversation out. **Gain** is the combined AUC minus the base AUC; an interval above 0 means Laya's probability carries information the base rank lacks. The combination is a diagnostic fitted only on the other conversations of the run, never a selector. Pools are 12 entries of which usually few are relevant, and the `-fuse` and `-prob` conditions share a base with their plain counterpart.",
+      "",
+      table(
+        [
+          "condition",
+          "AUC base rank [CI]",
+          "AUC P(needed) [CI]",
+          "AUC combined, out of fold [CI]",
+          "gain over base [CI]",
+        ],
+        withPoints.map((signal, i) => [
+          signal.condition,
+          added[i] ? interval(added[i]!.base) : "-",
+          added[i] ? interval(added[i]!.laya) : "-",
+          added[i] ? interval(added[i]!.combined) : "-",
+          added[i] ? interval(added[i]!.gain) : "-",
+        ]),
+      ),
+      "",
       "### AUC of P(needed) against gold relevance",
       "",
       table(

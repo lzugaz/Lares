@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { RetrievalRow } from "../run/store.js";
 import type { SignalPoint } from "./laya-signal.js";
 import {
+  addedInformation,
+  baseScore,
   bootstrapAuc,
   calibrationBins,
   collectSignal,
+  fitLogistic,
   layaSignalSection,
   rocAuc,
 } from "./laya-signal.js";
@@ -34,6 +37,7 @@ describe("rocAuc", () => {
 
 const point = (p: number, relevant: boolean, group: string): SignalPoint => ({
   p,
+  baseRank: 0,
   relevant,
   route: "review",
   abstain: false,
@@ -57,6 +61,63 @@ describe("bootstrapAuc", () => {
     expect(interval.estimate).toBe(0.5);
     expect(interval.low).toBeLessThan(0.5);
     expect(interval.high).toBeGreaterThan(0.5);
+  });
+});
+
+describe("base ranking AUC", () => {
+  it("scores the pool position, earlier is better, on the same points", () => {
+    // relevant entries at base ranks 0 and 1 of 4: a perfect base ranking
+    const perfect = [0, 1, 2, 3].map((r) => ({ ...point(0.5, r < 2, "a"), baseRank: r }));
+    expect(
+      rocAuc(
+        perfect.map(baseScore),
+        perfect.map((p) => p.relevant),
+      ),
+    ).toBe(1);
+    // relevant at ranks 2 and 3: reversed
+    const worst = [0, 1, 2, 3].map((r) => ({ ...point(0.5, r >= 2, "a"), baseRank: r }));
+    expect(
+      rocAuc(
+        worst.map(baseScore),
+        worst.map((p) => p.relevant),
+      ),
+    ).toBe(0);
+    expect(bootstrapAuc(perfect, { iterations: 50 }, baseScore).estimate).toBe(1);
+  });
+
+  it("shows Laya adding information when it finds relevant entries the base buries", () => {
+    // 4 conversations, 12-entry pools: the relevant entry sits at base rank 6 but Laya says 0.9
+    const points = ["a", "b", "c", "d"].flatMap((g, c) =>
+      Array.from({ length: 12 }, (_, rank) => ({
+        ...point(rank === 6 ? 0.9 : 0.1 + ((rank + c) % 5) * 0.01, rank === 6, g),
+        baseRank: rank,
+      })),
+    );
+    const info = addedInformation(points, { iterations: 100 })!;
+    expect(info.laya.estimate).toBe(1);
+    expect(info.base.estimate).toBeLessThan(0.6);
+    expect(info.combined.estimate).toBeGreaterThan(0.95);
+    expect(info.gain.estimate).toBeGreaterThan(0.35);
+  });
+
+  it("has no gain when Laya repeats the base ranking, and no answer without two conversations", () => {
+    const echo = ["a", "b", "c"].flatMap((g) =>
+      Array.from({ length: 6 }, (_, rank) => ({
+        ...point(0.9 - rank * 0.1, rank < 2 && g !== "c", g),
+        baseRank: rank,
+      })),
+    );
+    const info = addedInformation(echo, { iterations: 100 })!;
+    expect(Math.abs(info.gain.estimate)).toBeLessThan(0.1);
+    const one = echo.filter((p) => p.group === "a");
+    expect(addedInformation(one, { iterations: 20 })!.combined.estimate).toBeNaN();
+    expect(addedInformation(echo.map((p) => ({ ...p, relevant: false })))).toBeUndefined();
+  });
+
+  it("fits a logistic model that separates a clear signal", () => {
+    const x = [-2, -1, 1, 2].map((v) => [1, v]);
+    const w = fitLogistic(x, [false, false, true, true]);
+    expect(w[1]!).toBeGreaterThan(0.5);
   });
 });
 

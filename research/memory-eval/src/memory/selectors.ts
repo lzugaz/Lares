@@ -10,7 +10,13 @@ import { MODEL_SELECTION_FORMAT, modelSelectionPrompt } from "../prompts/selecti
 import type { BuiltCorpus } from "./corpus.js";
 import type { EmbeddingIndex } from "./embeddings.js";
 import { dot } from "./embeddings.js";
-import { decideProbabilities, pNeeded, rerankByProbability } from "./probabilities.js";
+import {
+  decideProbabilities,
+  fuseWithProbability,
+  pNeeded,
+  RRF_K,
+  rerankByProbability,
+} from "./probabilities.js";
 
 export const CONDITIONS = [
   "full",
@@ -24,6 +30,8 @@ export const CONDITIONS = [
   "bm25-laya-prob",
   "hybrid-laya",
   "hybrid-laya-prob",
+  "bm25-laya-fuse",
+  "hybrid-laya-fuse",
   "shipped",
   "shipped-laya",
 ] as const;
@@ -42,6 +50,8 @@ export const NEEDS: Record<Condition, Array<"embed" | "rerank" | "chat" | "decis
   "bm25-laya-prob": ["decisions"],
   "hybrid-laya": ["embed", "decisions"],
   "hybrid-laya-prob": ["embed", "decisions"],
+  "bm25-laya-fuse": ["decisions"],
+  "hybrid-laya-fuse": ["embed", "decisions"],
   shipped: [],
   "shipped-laya": ["decisions"],
 };
@@ -68,9 +78,6 @@ export type SelectorDeps = {
  */
 export type Ranked = { entries: MemoryEntry[]; final?: boolean; info?: Record<string, unknown> };
 type Scored = Array<{ entry: MemoryEntry; score: number }>;
-
-/** Reciprocal rank fusion constant (Cormack et al., 2009). */
-const RRF_K = 60;
 
 function bm25(corpus: BuiltCorpus, query: string): Scored {
   return rankMemoryEntries(corpus.entries, { text: query });
@@ -141,14 +148,16 @@ function poolInfo(weighed: Scored, corpus: BuiltCorpus) {
 }
 
 /**
- * The same pool, re-ranked by Laya's P(needed) whatever its route or abstain flag. The rest of
- * the base ranking follows the pool. A call that failed leaves the base order.
+ * The same pool, re-ranked by Laya's P(needed) whatever its route or abstain flag (`combine` is
+ * `rerankByProbability`, or `fuseWithProbability` for the `-fuse` conditions). The rest of the
+ * base ranking follows the pool. A call that failed leaves the base order.
  */
 async function withLayaProbabilities(
   ranked: Scored,
   corpus: BuiltCorpus,
   query: string,
   deps: SelectorDeps,
+  combine: typeof rerankByProbability = rerankByProbability,
 ): Promise<Ranked> {
   const weighed = pool(ranked, corpus);
   const answers = await decideProbabilities(
@@ -159,7 +168,7 @@ async function withLayaProbabilities(
     deps.decisionDeadlineMs,
   );
   const calls = deps.probe!.take();
-  const order = rerankByProbability(
+  const order = combine(
     weighed.map(({ entry }) => entry),
     answers?.map(pNeeded) ?? [],
   );
@@ -302,6 +311,16 @@ export async function runSelector(
       return withLaya(await hybrid(corpus, query, deps), corpus, query, deps);
     case "hybrid-laya-prob":
       return withLayaProbabilities(await hybrid(corpus, query, deps), corpus, query, deps);
+    case "bm25-laya-fuse":
+      return withLayaProbabilities(bm25(corpus, query), corpus, query, deps, fuseWithProbability);
+    case "hybrid-laya-fuse":
+      return withLayaProbabilities(
+        await hybrid(corpus, query, deps),
+        corpus,
+        query,
+        deps,
+        fuseWithProbability,
+      );
     case "shipped":
       return shipped(corpus, query, deps, false);
     case "shipped-laya":

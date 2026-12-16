@@ -34,7 +34,7 @@ export const PREREGISTERED = {
   ],
   /**
    * Exploratory, added after the first run (see PLAN.md, Deviations): the probability re-rank
-   * conditions, in a family of their own so the pre-registered H2 correction is unchanged.
+   * and fusion conditions, in a family of their own so the pre-registered H2 correction is unchanged.
    */
   h2prob: [
     ["hybrid-laya-prob", "hybrid"],
@@ -43,6 +43,13 @@ export const PREREGISTERED = {
     ["bm25-laya-prob", "bm25"],
     ["bm25-laya-prob", "hybrid-ce"],
     ["bm25-laya-prob", "hybrid-llm"],
+    // Added with the fusion conditions, after the smoke result (PLAN.md, Deviations).
+    ["hybrid-laya-fuse", "hybrid"],
+    ["hybrid-laya-fuse", "hybrid-ce"],
+    ["hybrid-laya-fuse", "hybrid-llm"],
+    ["bm25-laya-fuse", "bm25"],
+    ["bm25-laya-fuse", "hybrid-ce"],
+    ["bm25-laya-fuse", "hybrid-llm"],
   ],
   h4: [
     ["hybrid", "bm25"],

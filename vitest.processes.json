@@ -23,5 +23,6 @@
   "packages/testkit/src/infra/deploy-script.test.ts",
   "packages/testkit/src/infra/package-test-scripts.test.ts",
   "packages/testkit/src/performance/performance-stack.test.ts",
-  "packages/testkit/src/screenshots/playwright-artifact-publication.test.ts"
+  "packages/testkit/src/screenshots/playwright-artifact-publication.test.ts",
+  "research/memory-eval/src/run/main-script.test.ts"
 ]

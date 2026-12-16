@@ -39,7 +39,7 @@ LongMemEval's first download prints its sha256; put it in `src/datasets/sources.
 
 ## If your Mac froze (read this before running anything)
 
-The first version of `smoke.sh` ran Ollama, Laya, the reranker and the runner all at once. On Apple silicon they share unified memory, so a 16 GB Mac can run out and hang. The script now runs three stages, one heavy server at a time (A: Ollama only; B: reranker only; C: Laya only, with `bm25-laya`, `bm25-laya-prob`, `hybrid-laya`, `hybrid-laya-prob`, `shipped-laya`), unloads Ollama's models between stages, and checks first:
+The first version of `smoke.sh` ran Ollama, Laya, the reranker and the runner all at once. On Apple silicon they share unified memory, so a 16 GB Mac can run out and hang. The script now runs three stages, one heavy server at a time (A: Ollama only; B: reranker only; C: Laya only, with `bm25-laya`, `bm25-laya-prob`, `bm25-laya-fuse`, `hybrid-laya`, `hybrid-laya-prob`, `hybrid-laya-fuse`, `shipped-laya`), unloads Ollama's models between stages, and checks first:
 
 - It prints total RAM and available memory (free + inactive + speculative pages), refuses on under 16 GB (unless `--small`), and stops if the Lares app, a loaded Ollama model, LM Studio, a VM or a leftover server is running. Quit them and rerun.
 - It starts its own Ollama with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_NUM_PARALLEL=1`. If the Ollama app is already running those settings cannot apply: quit the app (menu bar > Quit) and rerun.
@@ -67,6 +67,17 @@ pnpm exec tsx research/memory-eval/src/cli.ts analyze --run smoke-safe   # then 
 
 Directly: `pnpm exec tsx research/memory-eval/src/cli.ts run --dataset synthetic --conditions bm25-laya-prob,hybrid-laya-prob --model qwen3:1.7b --num-ctx 8192 --decision-deadline-ms 10000 --run smoke-safe` (Ollama and Laya running).
 
+### Rerun the smoke test with the fusion conditions
+
+`bm25-laya-fuse` and `hybrid-laya-fuse` fuse the base rank with the rank by P(needed) instead of replacing it (reciprocal rank fusion, k = 60, equal weights, fixed in advance: PLAN.md, Deviations). Stage C counts as finished only for the conditions it ran, so the same command adds only the two missing conditions (Laya's answers for the other conditions are not asked again). Same run id as before, no `--fresh`:
+
+```sh
+SMOKE_DECISION_DEADLINE_MS=10000 bash research/memory-eval/smoke.sh
+pnpm exec tsx research/memory-eval/src/cli.ts analyze --run smoke-safe
+```
+
+Read `runs/smoke-safe/report.md`: the exploratory H2 table now has the `-fuse` rows, and the "Laya signal" section has a table, "Does Laya add information beyond the base ranking?", with the AUC of the base rank, of P(needed), and of their logistic combination scored out of fold (leaving one conversation out), plus the gain over the base. On the 20-question synthetic set there are only a few conversations, so the combined AUC may be blank; it is meant for LoCoMo.
+
 ### The probability conditions and the Laya signal
 
 `decideRelevant` trusts only answers with `route: "auto"`, and Laya returns almost none, so every `*-laya` condition selects what its base selects. `bm25-laya-prob` and `hybrid-laya-prob` ask the same question of the same 12 candidates but ignore route and abstain: they re-rank the pool by P(needed) (`probability` for `needed`, `1 - probability` for `not_needed`). Ties, and entries without an answer, keep the base order (unanswered after answered); a failed call leaves the base order. An abstained answer's probability is used as it is.
@@ -89,6 +100,40 @@ The first line is a header (dataset hash, split seed, the lists of train and tes
 
 `serve/rerank_server.py` takes `--device cpu|mps` (default cpu), `--batch-size` (default 8) and `--max-length` (default 384); it caps `PYTORCH_MPS_HIGH_WATERMARK_RATIO` at 0.5 for MPS and sets `OMP_NUM_THREADS` to at most 4. Smoke runs use their own run ids (`smoke-safe`, `smoke-small`) because their model and context settings differ from the defaults; a run directory refuses to mix settings.
 
+## The main LoCoMo run (`main.sh`)
+
+`main.sh` is the confirmatory retrieval run on LoCoMo observations, `--split test`, seed 1, no adversarial questions: **1,225 questions**, above the roughly 470 PLAN.md section 7 needs to detect a 5-point accuracy difference. It shares `lib.sh` with `smoke.sh`, so it has the same preflight (refuses under 16 GB unless `--small`, refuses while heavy apps or loaded models run), one heavy server at a time, the 1.5 GB-free watchdog (`runs/main-logs/memory.log`), resume state (`runs/<run>/main-stages`), `--fresh` and `--small`. It downloads LoCoMo if it is missing. The `-prob` and `-fuse` Laya calls use a 10 s deadline (`MAIN_DECISION_DEADLINE_MS`); the product conditions keep 1.5 s.
+
+```sh
+# Print the plan, the stage and condition lists and the time estimate; starts and writes nothing.
+bash research/memory-eval/main.sh --dry-run
+
+# Retrieval, stages A (Ollama), B (reranker), C (Laya, 7 conditions). Rerun the same command to resume.
+bash research/memory-eval/main.sh
+
+# Only some stages, or a documented subsample (the first N of the seeded order; a larger N later is a superset).
+bash research/memory-eval/main.sh --stages A,C
+bash research/memory-eval/main.sh --limit 600
+
+# Add the answer stage D (qwen3:1.7b, the nine conditions PLAN.md lists), from the stored selections.
+bash research/memory-eval/main.sh --answers        # or: --stages D after A to C are done
+
+# Report: tables, bootstrap CIs, exploratory H2 (with -fuse), the Laya signal section.
+pnpm exec tsx research/memory-eval/src/cli.ts analyze --run locomo-main
+```
+
+Estimated runtime on a 16 GB M-series Mac, from the smoke timings (Laya about 1.35 s per question and condition, reranker about 0.35 s, chat-model selector about 0.8 s, the other selectors under 0.05 s):
+
+| stage                           | per question | 1,225 questions                              |
+| ------------------------------- | ------------ | -------------------------------------------- |
+| A, Ollama only (7 conditions)   | about 1.1 s  | about 23 min, plus about 2 min to embed once |
+| B, reranker                     | about 0.35 s | about 8 min                                  |
+| C, Laya (7 conditions x 1.35 s) | about 9.5 s  | about 3 h 12 min                             |
+| A + B + C with server starts    |              | about 3 h 50 min                             |
+| D, answers (planning guess)     | about 26 s   | about 8 h 50 min, resumable, overnight       |
+
+The D figure is not measured: it scales README's answer times (full memory about 10 s with its warm repeat, eight selected-memory answers about 2 s each). `--dry-run` prints these for any `--limit`. Stage D answers only selections already stored, so run A to C first. The judge stage needs an external endpoint and is not in the script: continue with steps 3 to 5 under Run below, using `--run locomo-main` (and `--model` as the run used).
+
 ## Start the servers (each in its own terminal)
 
 For the full study runs only; use `smoke.sh` for the smoke test. Start one at a time on a 16 GB Mac, and add `--device cpu` (the default) to the reranker.
@@ -108,7 +153,7 @@ Check: `curl 127.0.0.1:8123/health` and `curl 127.0.0.1:8124/health`. Quit other
 All commands from the repo root; `E="pnpm exec tsx research/memory-eval/src/cli.ts"`. A run writes to `research/memory-eval/runs/<run>/`: `config.json` (settings that must not change within a run), `invocations/*.json` (git SHA, hardware, Ollama/model digests, Laya and reranker health, peak memory per invocation), and `retrieval.jsonl`, `answers.jsonl`, `judgments.jsonl` (one row per condition and question). Rerunning the same command resumes: finished rows are skipped, failed rows retried. A run refuses to mix settings; use a new `--run` for new settings.
 
 ```sh
-ALL=full,recency,bm25,embed,hybrid,hybrid-ce,hybrid-llm,bm25-laya,bm25-laya-prob,hybrid-laya,hybrid-laya-prob,shipped,shipped-laya
+ALL=full,recency,bm25,embed,hybrid,hybrid-ce,hybrid-llm,bm25-laya,bm25-laya-prob,hybrid-laya,hybrid-laya-prob,bm25-laya-fuse,hybrid-laya-fuse,shipped,shipped-laya
 
 # 0. Smoke test (a few minutes): the product's synthetic 191-entry set, retrieval only. Use the
 #    staged script, not all servers at once: bash research/memory-eval/smoke.sh
@@ -166,5 +211,6 @@ The harness was exercised end to end on a CPU-only Linux box with `qwen3:1.7b`, 
 - `src/clients/` Ollama, OpenAI-compatible judge, reranker, decision engine (real Laya adapter or the marked stub)
 - `src/prompts/` versioned answer, judge and chat-model-selection prompts
 - `src/run/` runner, resumable JSONL store, hardware and memory recording
+- `smoke.sh`, `main.sh` staged runners for a Mac, sharing `lib.sh` (preflight, watchdog, servers, resume state)
 - `src/analyze/` report, the Laya signal section (AUC, calibration) and statistics wiring; `src/metrics/` retrieval metrics and statistics (unit-tested: `npx vitest run --root . research/memory-eval`)
 - `serve/rerank_server.py` the cross-encoder endpoint

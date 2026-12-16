@@ -45,6 +45,35 @@ export function rerankByProbability<T>(
     .map(({ item }) => item);
 }
 
+/** Reciprocal rank fusion constant (Cormack et al., 2009), shared by `hybrid` and the `-fuse` conditions. */
+export const RRF_K = 60;
+
+/**
+ * Pre-registered fusion: reciprocal rank fusion (same RRF_K as `hybrid`) of the base rank (the
+ * pool order) and the rank by P(needed). Ranks start at 0. An entry with no answer takes its base
+ * rank for both lists, so a call that failed (every answer missing) leaves exactly the base order
+ * and a partly answered pool never ranks an unanswered entry on a guess. Ties in the fused score
+ * keep the base order. Weights are equal and fixed; nothing is fitted on evaluation questions.
+ */
+export function fuseWithProbability<T>(
+  pool: readonly T[],
+  probabilities: ReadonlyArray<number | undefined>,
+): T[] {
+  const byP = pool
+    .map((_, index) => index)
+    .filter((index) => probabilities[index] !== undefined)
+    .sort((a, b) => probabilities[b]! - probabilities[a]! || a - b);
+  const pRank = new Map(byP.map((index, rank) => [index, rank]));
+  return pool
+    .map((item, index) => ({
+      item,
+      index,
+      score: 1 / (RRF_K + index + 1) + 1 / (RRF_K + (pRank.get(index) ?? index) + 1),
+    }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map(({ item }) => item);
+}
+
 function wellFormedSlice(text: string, max: number): string {
   if (text.length <= max) return text;
   const last = text.charCodeAt(max - 1);

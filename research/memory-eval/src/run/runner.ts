@@ -106,7 +106,12 @@ export async function run(options: RunOptions): Promise<void> {
   }
 
   const ollama = new Ollama(options.ollamaUrl);
-  const needs = new Set(options.conditions.flatMap((condition) => NEEDS[condition]));
+  // Answers and judgments reuse the stored selections: only a retrieval stage needs the servers.
+  const needs = new Set(
+    options.stages.includes("retrieval")
+      ? options.conditions.flatMap((condition) => NEEDS[condition])
+      : [],
+  );
   const { items: all, sha256 } = await loadDataset(options.dataset, options);
   const items = sampleItems(all, options);
   log(
@@ -122,6 +127,11 @@ export async function run(options: RunOptions): Promise<void> {
       `No decision engine answers at ${options.decisions.url}/health. Start laya-serve, or pass --decisions stub for a plumbing check.`,
     );
 
+  const saved = existsSync(configFile)
+    ? (JSON.parse(readFileSync(configFile, "utf8")) as {
+        latest?: { versions?: Record<string, unknown> };
+      })
+    : undefined;
   const invocation = {
     startedAt: new Date().toISOString(),
     options: { ...options, root: undefined, runsDir: undefined, dataDir: undefined },
@@ -129,17 +139,23 @@ export async function run(options: RunOptions): Promise<void> {
     code: await codeVersion(options.root),
     hardware: await hardware(),
     versions: {
-      ...packageVersions(options.root),
-      ollama: await ollama.version(),
-      chatModel: await ollama.show(options.chatModel),
-      embedModel: needs.has("embed") ? await ollama.show(options.embedModel) : undefined,
-      decisionEngine: decisionHealth,
-      reranker:
-        needs.has("rerank") && options.rerankerUrl
-          ? await fetch(`${options.rerankerUrl.replace(/\/+$/, "")}/health`)
-              .then((r) => r.json())
-              .catch(() => undefined)
-          : undefined,
+      // A staged run starts one server at a time: keep the health an earlier invocation saw.
+      ...saved?.latest?.versions,
+      ...Object.fromEntries(
+        Object.entries({
+          ...packageVersions(options.root),
+          ollama: await ollama.version(),
+          chatModel: await ollama.show(options.chatModel),
+          embedModel: needs.has("embed") ? await ollama.show(options.embedModel) : undefined,
+          decisionEngine: decisionHealth,
+          reranker:
+            needs.has("rerank") && options.rerankerUrl
+              ? await fetch(`${options.rerankerUrl.replace(/\/+$/, "")}/health`)
+                  .then((r) => r.json())
+                  .catch(() => undefined)
+              : undefined,
+        }).filter(([, value]) => value !== undefined),
+      ),
     },
     judgeRubric: JUDGE_RUBRIC_VERSION,
   };
