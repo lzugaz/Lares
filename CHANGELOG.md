@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-16
+
+### Added
+
+- **Talk without an account.** Hold-to-talk, calls, voice notes and meetings are transcribed on this computer by a bundled Whisper server when no connected voice service transcribes. The first use downloads the speech model (about 500 MB).
+- **Group voice calls.** Call a group chat: the group's reply rules pick who answers, bots speak one at a time in their own voices, and talking over a bot stops it.
+- **Code editor.** Open a bot computer's files in **Code** next to **Screen**, edit and save them. Saving refuses to overwrite a file that changed meanwhile.
+- **Bots know your models.** Bots can list the models installed on this computer, which one they use and which fit your memory, and suggest one. Switching stays in settings.
+- **More apps.** Dropbox, Square and Intercom sign-in apps.
+
+### Changed
+
+- Phone pairing is hidden until there is a phone app.
+
 ## [0.1.4] - 2026-12-14
 
 ### Changed
