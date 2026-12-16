@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { AdapterContext } from "@lares/adapter-kit";
 import { estimateTextTokens } from "@lares/adapters/context-selection";
@@ -138,7 +138,12 @@ export async function run(options: RunOptions): Promise<void> {
     },
     judgeRubric: JUDGE_RUBRIC_VERSION,
   };
-  writeFileSync(configFile, JSON.stringify({ identity: wanted, latest: invocation }, null, 2));
+  // Atomic: a crash while writing must not leave a config.json that blocks the resume.
+  writeFileSync(
+    `${configFile}.tmp`,
+    JSON.stringify({ identity: wanted, latest: invocation }, null, 2),
+  );
+  renameSync(`${configFile}.tmp`, configFile);
   const invocationFile = path.join(
     dir,
     "invocations",

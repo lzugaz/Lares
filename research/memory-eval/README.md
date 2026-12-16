@@ -37,13 +37,34 @@ pnpm exec tsx research/memory-eval/src/cli.ts download --dataset longmemeval-s
 
 LongMemEval's first download prints its sha256; put it in `src/datasets/sources.ts` (it could not be checked when this was written) so later downloads are verified.
 
+## If your Mac froze (read this before running anything)
+
+The first version of `smoke.sh` ran Ollama, Laya, the reranker and the runner all at once. On Apple silicon they share unified memory, so a 16 GB Mac can run out and hang. The script now runs three stages, one heavy server at a time (A: Ollama only; B: reranker only; C: Laya only), unloads Ollama's models between stages, and checks first:
+
+- It prints total RAM and available memory (free + inactive + speculative pages), refuses on under 16 GB (unless `--small`), and stops if the Lares app, a loaded Ollama model, LM Studio, a VM or a leftover server is running. Quit them and rerun.
+- It starts its own Ollama with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_NUM_PARALLEL=1`. If the Ollama app is already running those settings cannot apply: quit the app (menu bar > Quit) and rerun.
+- A watchdog logs memory every 5 s to `runs/smoke-logs/memory.log` (time, stage, available MB, free %, top three processes). Under about 1.5 GB free it kills the server and the run and names the stage. If the Mac still crashes, the last lines of that file show the stage.
+- Every background process is killed on exit, Ctrl-C or kill.
+- Rerunning resumes: result rows are fsynced one at a time (a half-written last line is ignored), finished stages are skipped, and downloads are not repeated. `--fresh` moves the old run aside to `runs/<run>.old-<time>` and starts over.
+
+```sh
+bash research/memory-eval/smoke.sh              # 16 GB or more: stages A, B, C (qwen3:1.7b, num_ctx 8192, CPU reranker)
+bash research/memory-eval/smoke.sh --small      # smallest models (qwen3:0.6b, num_ctx 4096), stage A only
+bash research/memory-eval/smoke.sh --small --with-laya   # same models, plus stages B and C
+bash research/memory-eval/smoke.sh --fresh      # start over (old run kept)
+```
+
+`serve/rerank_server.py` takes `--device cpu|mps` (default cpu), `--batch-size` (default 8) and `--max-length` (default 384); it caps `PYTORCH_MPS_HIGH_WATERMARK_RATIO` at 0.5 for MPS and sets `OMP_NUM_THREADS` to at most 4. Smoke runs use their own run ids (`smoke-safe`, `smoke-small`) because their model and context settings differ from the defaults; a run directory refuses to mix settings.
+
 ## Start the servers (each in its own terminal)
+
+For the full study runs only; use `smoke.sh` for the smoke test. Start one at a time on a 16 GB Mac, and add `--device cpu` (the default) to the reranker.
 
 ```sh
 # Laya: weights (about 2 GB) download on the first request.
 LAYA_HOST=127.0.0.1 LAYA_PORT=8123 LAYA_VEGA_DEFAULT=1 research/memory-eval/.venv/bin/laya-serve
 
-# Cross-encoder baseline (uses MPS on Apple silicon).
+# Cross-encoder baseline (CPU by default; `--device mps` to use the GPU).
 research/memory-eval/.venv/bin/python research/memory-eval/serve/rerank_server.py --port 8124
 ```
 
@@ -56,8 +77,8 @@ All commands from the repo root; `E="pnpm exec tsx research/memory-eval/src/cli.
 ```sh
 ALL=full,recency,bm25,embed,hybrid,hybrid-ce,hybrid-llm,bm25-laya,hybrid-laya,shipped,shipped-laya
 
-# 0. Smoke test (2 minutes): the product's synthetic 191-entry set, retrieval only.
-$E run --dataset synthetic --conditions $ALL --reranker-url http://127.0.0.1:8124 --run smoke
+# 0. Smoke test (a few minutes): the product's synthetic 191-entry set, retrieval only. Use the
+#    staged script, not all servers at once: bash research/memory-eval/smoke.sh
 
 # 1. Stage 1, retrieval, confirmatory (H2, H4): every test question, all selectors.
 $E run --dataset locomo --split test --conditions $ALL --reranker-url http://127.0.0.1:8124 --run locomo-test

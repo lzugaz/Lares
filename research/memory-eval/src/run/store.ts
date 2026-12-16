@@ -1,4 +1,13 @@
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import {
+  closeSync,
+  existsSync,
+  fsyncSync,
+  openSync,
+  readFileSync,
+  readSync,
+  statSync,
+  writeSync,
+} from "node:fs";
 import path from "node:path";
 
 export type RetrievalRow = {
@@ -69,7 +78,12 @@ export class JsonlTable<T extends { condition: string; itemId: string; error?: s
     if (!existsSync(this.file)) return rows;
     for (const line of readFileSync(this.file, "utf8").split("\n")) {
       if (!line.trim()) continue;
-      const row = JSON.parse(line) as T;
+      let row: T;
+      try {
+        row = JSON.parse(line) as T;
+      } catch {
+        continue; // a last line cut off by a crash: ignored, and the item is simply redone
+      }
       rows.set(rowKey(row), row);
     }
     return rows;
@@ -80,7 +94,27 @@ export class JsonlTable<T extends { condition: string; itemId: string; error?: s
     return new Set([...this.all()].filter(([, row]) => !row.error).map(([key]) => key));
   }
 
+  /** Writes one row and fsyncs it, so a crash loses at most the row being written. */
   append(row: T): void {
-    appendFileSync(this.file, `${JSON.stringify(row)}\n`);
+    const fd = openSync(this.file, "a");
+    try {
+      let prefix = "";
+      const size = statSync(this.file).size;
+      if (size > 0) {
+        // A crash can leave a last line without its newline; end it so this row starts a fresh line.
+        const last = Buffer.alloc(1);
+        const reader = openSync(this.file, "r");
+        try {
+          readSync(reader, last, 0, 1, size - 1);
+        } finally {
+          closeSync(reader);
+        }
+        if (last[0] !== 0x0a) prefix = "\n";
+      }
+      writeSync(fd, `${prefix}${JSON.stringify(row)}\n`);
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
   }
 }
