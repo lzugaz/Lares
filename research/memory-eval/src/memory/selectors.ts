@@ -10,6 +10,7 @@ import { MODEL_SELECTION_FORMAT, modelSelectionPrompt } from "../prompts/selecti
 import type { BuiltCorpus } from "./corpus.js";
 import type { EmbeddingIndex } from "./embeddings.js";
 import { dot } from "./embeddings.js";
+import { decideProbabilities, pNeeded, rerankByProbability } from "./probabilities.js";
 
 export const CONDITIONS = [
   "full",
@@ -20,7 +21,9 @@ export const CONDITIONS = [
   "hybrid-ce",
   "hybrid-llm",
   "bm25-laya",
+  "bm25-laya-prob",
   "hybrid-laya",
+  "hybrid-laya-prob",
   "shipped",
   "shipped-laya",
 ] as const;
@@ -36,7 +39,9 @@ export const NEEDS: Record<Condition, Array<"embed" | "rerank" | "chat" | "decis
   "hybrid-ce": ["embed", "rerank"],
   "hybrid-llm": ["embed", "chat"],
   "bm25-laya": ["decisions"],
+  "bm25-laya-prob": ["decisions"],
   "hybrid-laya": ["embed", "decisions"],
+  "hybrid-laya-prob": ["embed", "decisions"],
   shipped: [],
   "shipped-laya": ["decisions"],
 };
@@ -46,6 +51,10 @@ export type SelectorDeps = {
   embeddings?: EmbeddingIndex;
   rerankerUrl?: string;
   decisions?: RecordingDecisions;
+  /** Decision calls of the `-prob` conditions: the study's own deadline, not the product's. */
+  probe?: RecordingDecisions;
+  /** Deadline of the `-prob` conditions' calls (the product's own is 1500 ms). */
+  decisionDeadlineMs: number;
   chatModel: string;
   numCtx: number;
   seed: number;
@@ -116,7 +125,57 @@ async function withLaya(
   const calls = deps.decisions!.take();
   return {
     entries: relevant ?? ranked.map(({ entry }) => entry),
-    info: { pool: weighed.length, fallback: relevant === undefined, decisionCalls: calls },
+    info: {
+      pool: weighed.length,
+      ...poolInfo(weighed, corpus),
+      fallback: relevant === undefined,
+      decisionCalls: calls,
+    },
+  };
+}
+
+/** The pool in the order the engine's questions `e0, e1, ...` were asked, so answers join exactly. */
+function poolInfo(weighed: Scored, corpus: BuiltCorpus) {
+  const items = weighed.map(({ entry }) => corpus.itemOf(entry));
+  return { poolIds: items.map((item) => item.id), poolSources: items.map((item) => item.sources) };
+}
+
+/**
+ * The same pool, re-ranked by Laya's P(needed) whatever its route or abstain flag. The rest of
+ * the base ranking follows the pool. A call that failed leaves the base order.
+ */
+async function withLayaProbabilities(
+  ranked: Scored,
+  corpus: BuiltCorpus,
+  query: string,
+  deps: SelectorDeps,
+): Promise<Ranked> {
+  const weighed = pool(ranked, corpus);
+  const answers = await decideProbabilities(
+    deps.probe!,
+    weighed,
+    { text: query },
+    deps.context,
+    deps.decisionDeadlineMs,
+  );
+  const calls = deps.probe!.take();
+  const order = rerankByProbability(
+    weighed.map(({ entry }) => entry),
+    answers?.map(pNeeded) ?? [],
+  );
+  const inPool = new Set(order.map(entryKey));
+  return {
+    entries: [
+      ...order,
+      ...ranked.map(({ entry }) => entry).filter((entry) => !inPool.has(entryKey(entry))),
+    ],
+    info: {
+      pool: weighed.length,
+      ...poolInfo(weighed, corpus),
+      fallback: answers === undefined,
+      deadlineMs: deps.decisionDeadlineMs,
+      decisionCalls: calls,
+    },
   };
 }
 
@@ -237,8 +296,12 @@ export async function runSelector(
       return withModel(await hybrid(corpus, query, deps), corpus, query, deps);
     case "bm25-laya":
       return withLaya(bm25(corpus, query), corpus, query, deps);
+    case "bm25-laya-prob":
+      return withLayaProbabilities(bm25(corpus, query), corpus, query, deps);
     case "hybrid-laya":
       return withLaya(await hybrid(corpus, query, deps), corpus, query, deps);
+    case "hybrid-laya-prob":
+      return withLayaProbabilities(await hybrid(corpus, query, deps), corpus, query, deps);
     case "shipped":
       return shipped(corpus, query, deps, false);
     case "shipped-laya":

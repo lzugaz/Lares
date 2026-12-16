@@ -17,6 +17,7 @@ import {
 import { JUDGE_RUBRIC_VERSION } from "../prompts/judge.prompt.js";
 import type { AnswerRow, JudgmentRow, RetrievalRow } from "../run/store.js";
 import { JsonlTable, rowKey } from "../run/store.js";
+import { layaSignalSection } from "./laya-signal.js";
 
 /** Pre-registered in PLAN.md; changing these after seeing results must be reported as such. */
 export const PREREGISTERED = {
@@ -30,6 +31,18 @@ export const PREREGISTERED = {
     ["hybrid-laya", "hybrid-ce"],
     ["hybrid-laya", "hybrid-llm"],
     ["bm25-laya", "bm25"],
+  ],
+  /**
+   * Exploratory, added after the first run (see PLAN.md, Deviations): the probability re-rank
+   * conditions, in a family of their own so the pre-registered H2 correction is unchanged.
+   */
+  h2prob: [
+    ["hybrid-laya-prob", "hybrid"],
+    ["hybrid-laya-prob", "hybrid-ce"],
+    ["hybrid-laya-prob", "hybrid-llm"],
+    ["bm25-laya-prob", "bm25"],
+    ["bm25-laya-prob", "hybrid-ce"],
+    ["bm25-laya-prob", "hybrid-llm"],
   ],
   h4: [
     ["hybrid", "bm25"],
@@ -240,6 +253,7 @@ export function analyze(runDir: string): string {
   };
   for (const [name, family] of [
     ["H2: Laya rerank vs other selectors", PREREGISTERED.h2],
+    ["H2 (exploratory): Laya probability rerank vs other selectors", PREREGISTERED.h2prob],
     ["H4: hybrid candidates vs lexical", PREREGISTERED.h4],
   ] as const) {
     const present = family.filter(([a, b]) => conditions.includes(a) && conditions.includes(b));
@@ -262,6 +276,8 @@ export function analyze(runDir: string): string {
       "",
     );
   }
+
+  lines.push(...layaSignalSection(ok, conditions));
 
   // Stage 2: end to end.
   const answered = [...answers.values()].filter((row) => !row.error);

@@ -62,7 +62,7 @@ function resamplingUnits(n: number, clusters?: readonly string[]): number[][] {
 }
 
 /** Percentile bootstrap of a statistic over (optionally clustered) resamples. */
-function bootstrap(
+export function bootstrap(
   n: number,
   statistic: (indices: number[]) => number,
   options: BootstrapOptions,

@@ -3,7 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { writeReport } from "./analyze/analyze.js";
+import { PRODUCT_DECISION_DEADLINE_MS } from "./clients/decisions.js";
 import { loadDataset } from "./datasets/load.js";
+import { exportRelevance } from "./datasets/relevance-export.js";
 import type { SourceName } from "./datasets/sources.js";
 import { download, SOURCES } from "./datasets/sources.js";
 import type { DatasetName } from "./datasets/types.js";
@@ -11,6 +13,7 @@ import { DATASETS } from "./datasets/types.js";
 import type { Condition } from "./memory/selectors.js";
 import { CONDITIONS } from "./memory/selectors.js";
 import { seededShuffle } from "./metrics/stats.js";
+import { positiveInt } from "./run/options.js";
 import { run } from "./run/runner.js";
 import type { AnswerRow } from "./run/store.js";
 import { JsonlTable } from "./run/store.js";
@@ -26,6 +29,8 @@ Commands:
   run --dataset <name> --conditions a,b,c ...  run (or resume) a study into runs/<run>/
   analyze --run <id>                           write runs/<run>/report.md
   judge-sample --run <id> [--n 100]            write a blind sample for hand labelling
+  export-relevance --dataset locomo --split train|test [--out <file>]
+                                               relevance pairs for training, split by conversation
 
 Datasets: ${DATASETS.join(", ")}
 Conditions: ${CONDITIONS.join(", ")}
@@ -39,6 +44,8 @@ Run options (defaults in brackets):
   --embed-model <ollama embedding model> [qwen3-embedding:0.6b]  --ollama-url [http://127.0.0.1:11434]
   --reranker-url <url>       rerank endpoint for hybrid-ce
   --decisions laya|stub [laya]  --laya-url [http://127.0.0.1:8123]
+  --decision-deadline-ms <n> [1500, the product's]  deadline of the -prob conditions' Laya calls; use
+                             10000 to measure quality without timeouts (the product conditions keep 1500)
   --judge-url <OpenAI-compatible base url> --judge-model <model> --judge-extra '<json>' --judge-placeholder
 `;
 
@@ -65,6 +72,8 @@ const { positionals, values } = parseArgs({
     "reranker-url": { type: "string" },
     decisions: { type: "string", default: "laya" },
     "laya-url": { type: "string", default: "http://127.0.0.1:8123" },
+    "decision-deadline-ms": { type: "string", default: String(PRODUCT_DECISION_DEADLINE_MS) },
+    out: { type: "string" },
     "judge-url": { type: "string" },
     "judge-model": { type: "string" },
     "judge-extra": { type: "string" },
@@ -152,6 +161,7 @@ async function main() {
       maxAnswerTokens: Number(values["max-answer-tokens"]),
       rerankerUrl: values["reranker-url"],
       decisions: { kind: values.decisions === "stub" ? "stub" : "laya", url: values["laya-url"] },
+      decisionDeadlineMs: positiveInt(values["decision-deadline-ms"], "--decision-deadline-ms"),
       judge,
     });
     return;
@@ -198,6 +208,25 @@ async function main() {
     process.stdout.write(
       `${out}\nSet "human" to true (correct) or false (wrong) on each line and "labeller" to who labelled it, then run analyze.\n`,
     );
+    return;
+  }
+  if (command === "export-relevance") {
+    const dataset = list(values.dataset, DATASETS, "dataset")[0];
+    if (!dataset) throw new Error("--dataset is required");
+    const split = list(
+      values.split === "all" ? "" : values.split,
+      ["train", "test"] as const,
+      "split",
+    )[0];
+    if (!split) throw new Error("--split train|test is required");
+    const out =
+      values.out ?? path.join(values["data-dir"], "relevance", `${dataset}-${split}.jsonl`);
+    const { items, sha256 } = await loadDataset(dataset, {
+      dataDir: values["data-dir"],
+      includeAdversarial: false,
+    });
+    const summary = exportRelevance(items, { split, out, datasetSha256: sha256 });
+    process.stdout.write(`${out}\n${JSON.stringify(summary)}\n`);
     return;
   }
   throw new Error(`Unknown command ${command}\n\n${USAGE}`);

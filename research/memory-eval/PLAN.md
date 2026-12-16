@@ -29,19 +29,20 @@ Each hypothesis has one primary test. Everything not listed as primary is explor
 
 All selectors run on the product's own entry parsing (`memoryEntries`) and BM25 (`rankMemoryEntries`), imported, not copied. The Laya conditions call the product's own `candidates` and `decideRelevant` (exported for this study; no behavior change). Every ranked selector's list is cut the same way: the first K = 5 entries, skipping any that would pass a 1,000-token memory budget (the product's `take`, in tokens instead of bytes). Candidate pools for every reranker are the same 12 entries the product weighs.
 
-| id             | what                                                                                                    | needs        |
-| -------------- | ------------------------------------------------------------------------------------------------------- | ------------ |
-| `full`         | all entries, no selection                                                                               | -            |
-| `recency`      | newest K                                                                                                | -            |
-| `bm25`         | shipped BM25 ranking                                                                                    | -            |
-| `embed`        | cosine similarity, Ollama embedding model (`qwen3-embedding:0.6b`)                                      | Ollama       |
-| `hybrid`       | reciprocal rank fusion (k = 60) of `bm25` and `embed`                                                   | Ollama       |
-| `hybrid-ce`    | `hybrid` top 12 reranked by a cross-encoder (`BAAI/bge-reranker-v2-m3`, Apache 2.0, runs on CPU)        | reranker     |
-| `hybrid-llm`   | `hybrid` top 12; the chat model lists the needed ones (structured JSON output)                          | Ollama       |
-| `bm25-laya`    | shipped candidates (BM25 top 12, topped up with newest) + Laya `needed` / `not_needed`                  | Laya         |
-| `hybrid-laya`  | `hybrid` top 12 + Laya                                                                                  | Ollama, Laya |
-| `shipped`      | `selectTurnMemory` exactly as shipped, no decision engine (core entries + 8 relevant, 4096-byte budget) | -            |
-| `shipped-laya` | `selectTurnMemory` exactly as shipped, with Laya                                                        | Laya         |
+| id                                    | what                                                                                                                                         | needs                        |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `full`                                | all entries, no selection                                                                                                                    | -                            |
+| `recency`                             | newest K                                                                                                                                     | -                            |
+| `bm25`                                | shipped BM25 ranking                                                                                                                         | -                            |
+| `embed`                               | cosine similarity, Ollama embedding model (`qwen3-embedding:0.6b`)                                                                           | Ollama                       |
+| `hybrid`                              | reciprocal rank fusion (k = 60) of `bm25` and `embed`                                                                                        | Ollama                       |
+| `hybrid-ce`                           | `hybrid` top 12 reranked by a cross-encoder (`BAAI/bge-reranker-v2-m3`, Apache 2.0, runs on CPU)                                             | reranker                     |
+| `hybrid-llm`                          | `hybrid` top 12; the chat model lists the needed ones (structured JSON output)                                                               | Ollama                       |
+| `bm25-laya`                           | shipped candidates (BM25 top 12, topped up with newest) + Laya `needed` / `not_needed`                                                       | Laya                         |
+| `hybrid-laya`                         | `hybrid` top 12 + Laya                                                                                                                       | Ollama, Laya                 |
+| `bm25-laya-prob` / `hybrid-laya-prob` | the same pool as `bm25-laya` / `hybrid-laya`, re-ranked by Laya's P(needed) whatever its route or abstain flag (exploratory, see Deviations) | Laya (and Ollama for hybrid) |
+| `shipped`                             | `selectTurnMemory` exactly as shipped, no decision engine (core entries + 8 relevant, 4096-byte budget)                                      | -                            |
+| `shipped-laya`                        | `selectTurnMemory` exactly as shipped, with Laya                                                                                             | Laya                         |
 
 Notes fixed in advance:
 
@@ -134,4 +135,4 @@ Partial outcomes are still reportable: e.g. "hybrid candidates fix meaning-only 
 
 ## 10. Deviations
 
-None yet.
+- **Added after the first smoke run (synthetic set, 20 questions).** Laya's answers were almost all `route: "review"` and about 65% abstained, so the `*-laya` conditions selected exactly what their base selected, and 10-30% of calls missed the 1.5 s deadline. Added, all exploratory: the conditions `bm25-laya-prob` and `hybrid-laya-prob` (the same 12 candidates re-ranked by P(needed), route and abstain ignored); the `--decision-deadline-ms` option for their calls (default 1500; the product conditions keep the product's deadline); a "Laya signal" report section (AUC of P(needed) against gold relevance, calibration, route/abstain mix, timeouts at the product deadline); and an exploratory H2 family comparing the `-prob` conditions with `hybrid`, `bm25`, `hybrid-ce` and `hybrid-llm`, Holm-corrected within itself so the pre-registered H2 family is untouched. No change to H1 to H4 as pre-registered. The `export-relevance` command only writes training data; no model is trained.

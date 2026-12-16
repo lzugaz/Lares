@@ -10,7 +10,8 @@
 #
 #   Stage A  Ollama only: full recency bm25 embed hybrid hybrid-llm shipped
 #   Stage B  reranker only: hybrid-ce
-#   Stage C  Laya only: bm25-laya hybrid-laya shipped-laya
+#   Stage C  Laya only: bm25-laya bm25-laya-prob hybrid-laya hybrid-laya-prob shipped-laya
+#            (a stage finished with an older list of conditions runs again, and only adds the missing rows)
 #
 # Options:
 #   --small       qwen3:0.6b chat model, num_ctx 4096, batch-size 4 reranker; skips B and C unless --with-laya
@@ -18,6 +19,8 @@
 #   --fresh       start over: move the old run aside (runs/<run>.old-<timestamp>, nothing is deleted)
 #   A rerun resumes: finished stages are skipped, finished rows are never redone, rows are fsynced one by one.
 #   Environment: SMOKE_MIN_FREE_MB (default 1500) is the watchdog's kill threshold.
+#                SMOKE_DECISION_DEADLINE_MS (default 1500, the product's) is the deadline of the -prob
+#                conditions' Laya calls; 10000 shows quality without timeouts. The product conditions keep 1500.
 # Needs bash 3.2 (the macOS default): no associative arrays, mapfile or ${var,,}.
 set -euo pipefail
 
@@ -27,6 +30,8 @@ logs="$here/runs/smoke-logs"
 state="$logs/.state"
 mem_log="$logs/memory.log"
 min_free_mb="${SMOKE_MIN_FREE_MB:-1500}"
+decision_deadline_ms="${SMOKE_DECISION_DEADLINE_MS:-1500}"
+laya_conds="bm25-laya,bm25-laya-prob,hybrid-laya,hybrid-laya-prob,shipped-laya"
 ollama_url="http://127.0.0.1:11434"
 cli="research/memory-eval/src/cli.ts"
 
@@ -38,7 +43,7 @@ for arg in "$@"; do
     --small) small=1 ;;
     --with-laya) with_laya=1 ;;
     --fresh) fresh=1 ;;
-    -h | --help) sed -n '2,24p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,28p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -291,10 +296,10 @@ run_stage() {
   track "$tp"
   if [[ -n "$url" ]]; then
     pnpm exec tsx "$cli" run --dataset synthetic --conditions "$conds" --model "$chat_model" \
-      --num-ctx "$num_ctx" --reranker-url "$url" --run "$run_id" >"$log" 2>&1 &
+      --num-ctx "$num_ctx" --decision-deadline-ms "$decision_deadline_ms" --reranker-url "$url" --run "$run_id" >"$log" 2>&1 &
   else
     pnpm exec tsx "$cli" run --dataset synthetic --conditions "$conds" --model "$chat_model" \
-      --num-ctx "$num_ctx" --run "$run_id" >"$log" 2>&1 &
+      --num-ctx "$num_ctx" --decision-deadline-ms "$decision_deadline_ms" --run "$run_id" >"$log" 2>&1 &
   fi
   rp=$!
   track "$rp"
@@ -319,11 +324,14 @@ mark_done() { # atomic: write a temp file, then mv it into place
   { [[ -f "$stage_file" ]] && cat "$stage_file"; echo "$1"; } >"$stage_file.tmp" || true
   mv "$stage_file.tmp" "$stage_file"
 }
-# Run one stage unless a previous run finished it. Usage: stage <letter>
+# Stage C is finished only for the conditions it ran, so new conditions rerun it (finished rows are skipped).
+c_key="C:$laya_conds"
+# Run one stage unless a previous run finished it.
 first_pending=""
 for s in A B C; do
   case "$s" in B) [[ $run_ce -eq 1 ]] || continue ;; C) [[ $run_laya -eq 1 ]] || continue ;; esac
-  if ! stage_done "$s"; then first_pending="$s"; break; fi
+  key="$s"; [[ "$s" == C ]] && key="$c_key"
+  if ! stage_done "$key"; then first_pending="$s"; break; fi
 done
 if [[ -z "$first_pending" ]]; then
   echo "All stages already finished in $run_dir. Use --fresh to start over."
@@ -356,9 +364,9 @@ elif [[ $run_ce -eq 1 ]]; then
   unload_ollama
 fi
 
-if [[ $run_laya -eq 1 ]] && stage_done C; then echo "Stage C already finished; skipping."
+if [[ $run_laya -eq 1 ]] && stage_done "$c_key"; then echo "Stage C already finished; skipping."
 elif [[ $run_laya -eq 1 ]]; then
-  step "Stage C: Laya only (bm25-laya hybrid-laya shipped-laya)"
+  step "Stage C: Laya only ($laya_conds), -prob deadline ${decision_deadline_ms} ms"
   set_stage "C-laya"
   unload_ollama
   OMP_NUM_THREADS="$threads" MKL_NUM_THREADS="$threads" PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.5 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.4 \
@@ -366,8 +374,8 @@ elif [[ $run_laya -eq 1 ]]; then
   server_pid=$!
   track "$server_pid"
   wait_health laya 8123 "$server_pid"
-  run_stage C "bm25-laya,hybrid-laya,shipped-laya"
-  mark_done C
+  run_stage C "$laya_conds"
+  mark_done "$c_key"
   stop_server "$server_pid"
   unload_ollama
 fi

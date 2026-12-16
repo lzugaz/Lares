@@ -6,6 +6,9 @@ import type {
 } from "@lares/adapter-kit";
 import { createLayaDecisionProvider } from "@lares/adapters/laya-config";
 
+/** The product's own deadline for one batched relevance call (`MEMORY_DECISION_DEADLINE_MS`). */
+export const PRODUCT_DECISION_DEADLINE_MS = 1_500;
+
 export type DecisionCall = {
   ms: number;
   questions: number;
@@ -81,13 +84,24 @@ export class StubDecisions implements FastDecisionProvider {
   }
 }
 
-/** The real engine through the product adapter, or the stub; `url` is the Laya server address. */
+/**
+ * The real engine through the product adapter, or the stub; `url` is the Laya server address.
+ * With `deadlineMs` the request is cut at that time instead of the adapter's own fixed 3 s, so a
+ * study call can wait longer than the product would (the adapter offers no option for it).
+ */
 export async function createDecisions(
   kind: "laya" | "stub",
   url: string,
+  options: { deadlineMs?: number } = {},
 ): Promise<FastDecisionProvider> {
   if (kind === "stub") return new StubDecisions();
-  const provider = await createLayaDecisionProvider({ LARES_DECISION_URL: url });
+  const { deadlineMs } = options;
+  const provider = await createLayaDecisionProvider(
+    { LARES_DECISION_URL: url },
+    deadlineMs === undefined
+      ? undefined
+      : (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(deadlineMs) }),
+  );
   if (!provider) throw new Error(`Not a usable decision engine address: ${url}`);
   return provider;
 }

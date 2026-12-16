@@ -39,7 +39,7 @@ LongMemEval's first download prints its sha256; put it in `src/datasets/sources.
 
 ## If your Mac froze (read this before running anything)
 
-The first version of `smoke.sh` ran Ollama, Laya, the reranker and the runner all at once. On Apple silicon they share unified memory, so a 16 GB Mac can run out and hang. The script now runs three stages, one heavy server at a time (A: Ollama only; B: reranker only; C: Laya only), unloads Ollama's models between stages, and checks first:
+The first version of `smoke.sh` ran Ollama, Laya, the reranker and the runner all at once. On Apple silicon they share unified memory, so a 16 GB Mac can run out and hang. The script now runs three stages, one heavy server at a time (A: Ollama only; B: reranker only; C: Laya only, with `bm25-laya`, `bm25-laya-prob`, `hybrid-laya`, `hybrid-laya-prob`, `shipped-laya`), unloads Ollama's models between stages, and checks first:
 
 - It prints total RAM and available memory (free + inactive + speculative pages), refuses on under 16 GB (unless `--small`), and stops if the Lares app, a loaded Ollama model, LM Studio, a VM or a leftover server is running. Quit them and rerun.
 - It starts its own Ollama with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_NUM_PARALLEL=1`. If the Ollama app is already running those settings cannot apply: quit the app (menu bar > Quit) and rerun.
@@ -53,6 +53,39 @@ bash research/memory-eval/smoke.sh --small      # smallest models (qwen3:0.6b, n
 bash research/memory-eval/smoke.sh --small --with-laya   # same models, plus stages B and C
 bash research/memory-eval/smoke.sh --fresh      # start over (old run kept)
 ```
+
+### Rerun the smoke test with the probability conditions
+
+Stage C counts as finished only for the conditions it ran, so after an older run the same command runs stage C again and adds only the missing rows (`bm25-laya-prob`, `hybrid-laya-prob`); stages A and B are skipped and no `--fresh` is needed. Use the same run id (`smoke-safe`, or `smoke-small` with `--small --with-laya`) so the rows join the earlier ones:
+
+```sh
+SMOKE_DECISION_DEADLINE_MS=10000 bash research/memory-eval/smoke.sh
+pnpm exec tsx research/memory-eval/src/cli.ts analyze --run smoke-safe   # then read the "Laya signal" section of runs/smoke-safe/report.md
+```
+
+`SMOKE_DECISION_DEADLINE_MS` (default 1500, the product's) is passed to the runner as `--decision-deadline-ms`. It sets the deadline of the `-prob` conditions' own Laya calls (the study cuts the request at that time instead of the adapter's fixed 3 s), so quality is measured without timeouts. The product conditions (`bm25-laya`, `hybrid-laya`, `shipped-laya`) call the product's `decideRelevant`, whose 1500 ms deadline is not configurable and stays in force; the report counts calls at the product deadline separately, so the latency story stays honest. Each `-prob` row records the deadline it used (`info.deadlineMs`). Rows made before this change recorded no pool, so the signal analysis lists them as skipped; the new `-prob` rows (and `-laya` rows rerun in a new run) are joined exactly.
+
+Directly: `pnpm exec tsx research/memory-eval/src/cli.ts run --dataset synthetic --conditions bm25-laya-prob,hybrid-laya-prob --model qwen3:1.7b --num-ctx 8192 --decision-deadline-ms 10000 --run smoke-safe` (Ollama and Laya running).
+
+### The probability conditions and the Laya signal
+
+`decideRelevant` trusts only answers with `route: "auto"`, and Laya returns almost none, so every `*-laya` condition selects what its base selects. `bm25-laya-prob` and `hybrid-laya-prob` ask the same question of the same 12 candidates but ignore route and abstain: they re-rank the pool by P(needed) (`probability` for `needed`, `1 - probability` for `not_needed`). Ties, and entries without an answer, keep the base order (unanswered after answered); a failed call leaves the base order. An abstained answer's probability is used as it is.
+
+The report's "Laya signal" section joins every answer `e<i>` to the pool entry it was about (the row records `info.poolIds` and `info.poolSources` in question order) and to whether that entry carries gold evidence, then gives per condition: ROC AUC of P(needed) against gold relevance with a 95% bootstrap CI over conversations, the AUC split by route and by abstain, the route/abstain mix, a calibration table in deciles, and timeouts at the product deadline. **Reading the AUC:** 0.5 is no signal (a coin flip); 1.0 is a perfect ranking. Signal exists when the CI's lower bound is above 0.5 (rough guide: 0.55 to 0.65 weak, 0.65 to 0.8 useful, above 0.8 strong). If the AUC is high while recall of `*-laya-prob` is not better than its base, the base ranking is already as good. A calibration table far off the diagonal means the probabilities rank but are not probabilities. The paired H2 comparisons of the `-prob` conditions are an exploratory family of their own with Holm correction (see PLAN.md, Deviations).
+
+### Training pairs for a later checkpoint
+
+Nothing is trained here. `export-relevance` writes the data a relevance fine-tune would need:
+
+```sh
+E="pnpm exec tsx research/memory-eval/src/cli.ts"
+$E export-relevance --dataset locomo --split train    # -> data/relevance/locomo-train.jsonl
+$E export-relevance --dataset locomo --split test     # -> data/relevance/locomo-test.jsonl
+```
+
+The first line is a header (dataset hash, split seed, the lists of train and test conversations, the label rule); every other line is one pair: `message` (the question), `earlier` (null: the question sets have no earlier turns), `entry` (the memory line as Laya is shown it), `label` (`needed` when the entry carries gold evidence for the question, else `not_needed`), `entryId`, `questionId`, `conversation`, `inPool`. Negatives are the other entries of the product's candidate pool (BM25 top 12 topped up with the newest), so training sees the hard cases Laya weighs; positives are all gold entries, whether or not the pool holds them. Questions with no reachable gold evidence are left out, and adversarial questions are excluded.
+
+**Contamination rule.** The split is by conversation, fixed by a seed recorded in the header (seed 20250601, 30% of conversations held out, so 3 of LoCoMo's 10), so train and test never share a conversation or its memory entries. Train only on `--split train`. Any model trained on it may be evaluated only on questions of the conversations listed under `conversations.test`: the study's own `--split test` is a question-level split inside all ten conversations, so a run over it would include conversations the model trained on. Report such a checkpoint on the held-out conversations only (filter by conversation), as a condition separate from the shipped Laya, and state the training data in the write-up (PLAN.md section 9, item 5).
 
 `serve/rerank_server.py` takes `--device cpu|mps` (default cpu), `--batch-size` (default 8) and `--max-length` (default 384); it caps `PYTORCH_MPS_HIGH_WATERMARK_RATIO` at 0.5 for MPS and sets `OMP_NUM_THREADS` to at most 4. Smoke runs use their own run ids (`smoke-safe`, `smoke-small`) because their model and context settings differ from the defaults; a run directory refuses to mix settings.
 
@@ -75,7 +108,7 @@ Check: `curl 127.0.0.1:8123/health` and `curl 127.0.0.1:8124/health`. Quit other
 All commands from the repo root; `E="pnpm exec tsx research/memory-eval/src/cli.ts"`. A run writes to `research/memory-eval/runs/<run>/`: `config.json` (settings that must not change within a run), `invocations/*.json` (git SHA, hardware, Ollama/model digests, Laya and reranker health, peak memory per invocation), and `retrieval.jsonl`, `answers.jsonl`, `judgments.jsonl` (one row per condition and question). Rerunning the same command resumes: finished rows are skipped, failed rows retried. A run refuses to mix settings; use a new `--run` for new settings.
 
 ```sh
-ALL=full,recency,bm25,embed,hybrid,hybrid-ce,hybrid-llm,bm25-laya,hybrid-laya,shipped,shipped-laya
+ALL=full,recency,bm25,embed,hybrid,hybrid-ce,hybrid-llm,bm25-laya,bm25-laya-prob,hybrid-laya,hybrid-laya-prob,shipped,shipped-laya
 
 # 0. Smoke test (a few minutes): the product's synthetic 191-entry set, retrieval only. Use the
 #    staged script, not all servers at once: bash research/memory-eval/smoke.sh
@@ -103,7 +136,7 @@ $E analyze --run locomo-test      # writes runs/locomo-test/report.md
 
 The `--model` and `--conditions` given at the retrieval stage define the run: `hybrid-llm` uses the chat model to select, so give the same `--model` in every stage of a run. For the secondary models, use one run per model (`--run locomo-test-1.7b`, ...). For tuning anything (K, budget, prompts), use `--split dev` only, and log the change under Deviations in PLAN.md.
 
-Useful options: `--limit 50` (a prefix of the seeded order, so it can be raised later), `--k`, `--budget-tokens`, `--num-ctx`, `--embed-model`, `--include-adversarial`, `--decisions stub` (plumbing only, never for results), `--judge-extra '{"reasoning_effort":"low"}'`.
+Useful options: `--limit 50` (a prefix of the seeded order, so it can be raised later), `--k`, `--budget-tokens`, `--num-ctx`, `--embed-model`, `--include-adversarial`, `--decision-deadline-ms` (deadline of the `-prob` conditions' Laya calls, default 1500; `10000` for quality without timeouts), `--decisions stub` (plumbing only, never for results), `--judge-extra '{"reasoning_effort":"low"}'`.
 
 ## Time estimates
 
@@ -133,5 +166,5 @@ The harness was exercised end to end on a CPU-only Linux box with `qwen3:1.7b`, 
 - `src/clients/` Ollama, OpenAI-compatible judge, reranker, decision engine (real Laya adapter or the marked stub)
 - `src/prompts/` versioned answer, judge and chat-model-selection prompts
 - `src/run/` runner, resumable JSONL store, hardware and memory recording
-- `src/analyze/` report and statistics wiring; `src/metrics/` retrieval metrics and statistics (unit-tested: `npx vitest run --root . research/memory-eval`)
+- `src/analyze/` report, the Laya signal section (AUC, calibration) and statistics wiring; `src/metrics/` retrieval metrics and statistics (unit-tested: `npx vitest run --root . research/memory-eval`)
 - `serve/rerank_server.py` the cross-encoder endpoint

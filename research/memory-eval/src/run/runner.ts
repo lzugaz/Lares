@@ -57,6 +57,11 @@ export type RunOptions = {
   maxAnswerTokens: number;
   rerankerUrl?: string;
   decisions: { kind: "laya" | "stub"; url: string };
+  /**
+   * Deadline of the `-prob` conditions' decision calls. Not part of the run's identity (it changes
+   * how long a call may take, not what is asked), so each row records the one it used.
+   */
+  decisionDeadlineMs: number;
   judge?: { url: string; model: string; extra?: Record<string, unknown>; placeholder: boolean };
 };
 
@@ -166,6 +171,14 @@ export async function run(options: RunOptions): Promise<void> {
     decisions: needs.has("decisions")
       ? new RecordingDecisions(await createDecisions(options.decisions.kind, options.decisions.url))
       : undefined,
+    probe: needs.has("decisions")
+      ? new RecordingDecisions(
+          await createDecisions(options.decisions.kind, options.decisions.url, {
+            deadlineMs: options.decisionDeadlineMs,
+          }),
+        )
+      : undefined,
+    decisionDeadlineMs: options.decisionDeadlineMs,
     chatModel: options.chatModel,
     numCtx: options.numCtx,
     seed: options.seed,
