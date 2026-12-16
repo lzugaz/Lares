@@ -25,6 +25,7 @@ class Layer {
   grooves = new Path2D(); // carved strokes
   cuts = new Path2D(); // carved fills
   inner = new Path2D(); // raised fills on top of cuts
+  fine = new Path2D(); // shallow carved strokes (scales)
 }
 
 function leaf(
@@ -221,47 +222,123 @@ function lararium(L: Layer, cx: number, bottom: number, w: number, h: number) {
   L.inner.closePath();
 }
 
-function serpent(
-  L: Layer,
-  x0: number,
-  y0: number,
-  len: number,
-  amp: number,
-  turns: number,
-  r0: number,
-) {
-  const steps = 160;
-  let last: Pt = [0, 0];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const x = x0 + Math.sin(t * Math.PI * 2 * turns) * amp * (0.55 + 0.45 * Math.sin(t * 3));
-    const y = y0 + t * len;
-    const r = r0 * (0.28 + 0.72 * Math.sin(Math.min(1, t * 1.05 + 0.02) * Math.PI * 0.95) ** 0.6);
-    L.raised.moveTo(x + r, y);
-    L.raised.arc(x, y, r, 0, Math.PI * 2);
-    if (i % 8 === 0 && i > 2) {
-      const dx = x - last[0];
-      const dy = y - last[1];
-      const a = Math.atan2(dy, dx) + Math.PI / 2;
-      L.grooves.moveTo(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.8);
-      L.grooves.quadraticCurveTo(
-        x + Math.cos(a + 0.2) * r * 0.1 + dx * 2,
-        y + dy * 2,
-        x - Math.cos(a) * r * 0.8,
-        y - Math.sin(a) * r * 0.8,
-      );
+// A lararium serpent: tapered body along a smooth spine, scales, crested head.
+function serpent(L: Layer, spine: Pt[], r0: number) {
+  // Catmull-Rom through the spine, then resample by arc length.
+  const dense: Pt[] = [];
+  for (let i = 0; i < spine.length - 1; i++) {
+    const p0 = spine[Math.max(0, i - 1)];
+    const p1 = spine[i];
+    const p2 = spine[i + 1];
+    const p3 = spine[Math.min(spine.length - 1, i + 2)];
+    for (let k = 0; k < 24; k++) {
+      const t = k / 24;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const f = (a: number, b: number, c: number, d: number) =>
+        0.5 *
+        (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      dense.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
     }
-    last = [x, y];
   }
-  // head
-  const hx = last[0];
-  const hy = last[1];
-  L.raised.moveTo(hx + r0 * 0.5, hy + r0 * 0.7);
-  L.raised.ellipse(hx, hy + r0 * 0.7, r0 * 0.5, r0 * 0.85, 0, 0, Math.PI * 2);
-  L.grooves.moveTo(hx - r0 * 0.15, hy + r0 * 0.5);
-  L.grooves.lineTo(hx - r0 * 0.15, hy + r0 * 0.7);
-  L.grooves.moveTo(hx + r0 * 0.15, hy + r0 * 0.5);
-  L.grooves.lineTo(hx + r0 * 0.15, hy + r0 * 0.7);
+  dense.push(spine[spine.length - 1]);
+  const acc = [0];
+  for (let i = 1; i < dense.length; i++) {
+    acc.push(acc[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]));
+  }
+  const total = acc[acc.length - 1];
+  const at = (s: number) => {
+    let i = 1;
+    while (i < acc.length - 1 && acc[i] < s) i++;
+    const k = (s - acc[i - 1]) / (acc[i] - acc[i - 1] || 1);
+    const a = dense[i - 1];
+    const b = dense[i];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return {
+      p: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] as Pt,
+      n: [-(b[1] - a[1]) / len, (b[0] - a[0]) / len] as Pt,
+      d: [(b[0] - a[0]) / len, (b[1] - a[1]) / len] as Pt,
+    };
+  };
+  // Thickness: needle tail, full through the middle, a slight neck before the head.
+  const width = (t: number) => {
+    const tail = Math.min(1, t / 0.42) ** 0.75;
+    const neck = 1 - 0.22 * Math.exp(-(((t - 0.95) / 0.04) ** 2));
+    return r0 * (0.06 + 0.94 * tail) * neck;
+  };
+  const N = 220;
+  const ribbon = (path: Path2D, scale: number, forward: boolean) => {
+    const left: Pt[] = [];
+    const right: Pt[] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const { p, n } = at(t * total);
+      const r = width(t) * scale;
+      left.push([p[0] + n[0] * r, p[1] + n[1] * r]);
+      right.push([p[0] - n[0] * r, p[1] - n[1] * r]);
+    }
+    const [a, b] = forward ? [left, right] : [right, left];
+    path.moveTo(...a[0]);
+    for (const q of a) path.lineTo(...q);
+    for (const q of b.reverse()) path.lineTo(...q);
+    path.closePath();
+  };
+  // Winding of the body must match the head's, or the overlap cancels into holes.
+  const endNormal = at(total).n;
+  const upIsLeft = endNormal[1] < 0;
+  ribbon(L.raised, 1, upIsLeft);
+  ribbon(L.inner, 0.42, true); // rounded back
+
+  // Scales: staggered rows of small arcs opening toward the tail, shallow.
+  const step = r0 * 0.5;
+  let row = 0;
+  for (let s = total * 0.06; s < total * 0.94; s += step, row++) {
+    const { p, n, d } = at(s);
+    const r = width(s / total);
+    const across = row % 2 ? [-0.5, 0, 0.5] : [-0.25, 0.25];
+    const sr = r * 0.26;
+    for (const v of across) {
+      const cx = p[0] + n[0] * v * r;
+      const cy = p[1] + n[1] * v * r;
+      const a = Math.atan2(d[1], d[0]);
+      L.fine.moveTo(cx + Math.cos(a - 1.3) * sr, cy + Math.sin(a - 1.3) * sr);
+      L.fine.arc(cx, cy, sr, a - 1.3, a + 1.3);
+    }
+  }
+
+  // Head, in profile along the last direction; "up" is the side facing the top of the page.
+  const end = at(total);
+  const [dx, dy] = end.d;
+  let [ux, uy] = end.n;
+  if (uy > 0) {
+    ux = -ux;
+    uy = -uy;
+  }
+  const [hx, hy] = end.p;
+  const hs = r0 * 1.12;
+  const h = (u: number, v: number): Pt => [
+    hx + dx * u * hs + ux * v * hs,
+    hy + dy * u * hs + uy * v * hs,
+  ];
+  const nr = (width(1) / hs) * 1.1;
+  const head = L.raised;
+  head.moveTo(...h(-0.9, nr));
+  head.bezierCurveTo(...h(0.3, 1.2), ...h(1.6, 1.0), ...h(2.35, 0.25));
+  head.bezierCurveTo(...h(2.55, 0.05), ...h(2.5, -0.35), ...h(2.2, -0.45));
+  head.bezierCurveTo(...h(1.5, -0.8), ...h(0.3, -1.0), ...h(-0.9, -nr));
+  head.closePath();
+  // low crest along the crown
+  L.raised.moveTo(...h(0.5, 0.95));
+  L.raised.bezierCurveTo(...h(0.7, 1.25), ...h(1.1, 1.25), ...h(1.3, 0.9));
+  L.raised.closePath();
+  // mouth and eye
+  L.grooves.moveTo(...h(2.45, -0.1));
+  L.grooves.bezierCurveTo(...h(1.9, -0.2), ...h(1.3, -0.25), ...h(1.0, -0.15));
+  const [ex, ey] = h(1.55, 0.35);
+  L.grooves.moveTo(ex + hs * 0.2, ey);
+  L.grooves.arc(ex, ey, hs * 0.2, 0, Math.PI * 2);
+  L.inner.moveTo(ex + hs * 0.09, ey);
+  L.inner.arc(ex, ey, hs * 0.09, 0, Math.PI * 2);
 }
 
 function wreath(L: Layer, cx: number, cy: number, R: number, leafLen: number, seed: number) {
@@ -350,7 +427,26 @@ function buildScenes(): Layer[] {
   {
     const L = mk();
     const y = sc(2);
-    serpent(L, 210, y - 330, 640, 120, 1.55, 34);
+    serpent(
+      L,
+      [
+        [335, y + 278],
+        [258, y + 240],
+        [168, y + 188],
+        [124, y + 120],
+        [156, y + 54],
+        [252, y + 10],
+        [334, y - 44],
+        [338, y - 108],
+        [276, y - 152],
+        [202, y - 168],
+        [160, y - 192],
+        [168, y - 222],
+        [206, y - 240],
+        [250, y - 252],
+      ],
+      29,
+    );
     branch(L, quad([1090, y + 310], [900, y + 250], [740, y + 90]), 9, 78, 24, 31, {});
   }
   // 3. Machine: laurel sweeps in from the left-top, olive along the bottom
@@ -469,5 +565,6 @@ export function drawHeightMap(canvas: HTMLCanvasElement, scale = 1) {
     // veins and flutes carved into the raised forms
     pass(ctx, L.grooves, "stroke", BLACK, 2, 0.55, 2.2);
     pass(ctx, L.grooves, "stroke", BLACK, 0.6, 0.5, 1.2);
+    pass(ctx, L.fine, "stroke", BLACK, 1, 0.3, 1.4);
   }
 }
