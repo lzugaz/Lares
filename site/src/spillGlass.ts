@@ -122,7 +122,10 @@ function puddlePath(h: Float64Array, minH: number) {
 }
 
 export type GlassSim = {
-  play: (hooks: { onPour: () => void; onLand: () => void; onDone?: () => void }) => void;
+  play: (
+    hooks: { onPour: () => void; onLand: () => void; onDone?: () => void },
+    opts?: { rate?: number },
+  ) => void;
   showFinal: () => void;
 };
 
@@ -142,7 +145,11 @@ export function createGlassSim(root: HTMLElement): GlassSim {
     root.classList.add("is-fallen");
   };
 
-  const play = (hooks: { onPour: () => void; onLand: () => void; onDone?: () => void }) => {
+  const play = (
+    hooks: { onPour: () => void; onLand: () => void; onDone?: () => void },
+    opts?: { rate?: number },
+  ) => {
+    const rate = opts?.rate ?? 1;
     const unit = body.offsetWidth / 100;
     root.classList.add("is-playing");
 
@@ -410,14 +417,14 @@ export function createGlassSim(root: HTMLElement): GlassSim {
         started = now;
       }
       // Clamp so a throttled or hidden tab resumes where it left off instead of jumping.
-      acc += Math.min(0.05, (now - last) / 1000);
+      acc += Math.min(0.05, (now - last) / 1000) * rate;
       last = now;
       while (acc >= FIXED) {
         step(FIXED);
         acc -= FIXED;
       }
       render();
-      if (calm > 0.35 || (now - started) / 1000 > 9) {
+      if (calm > 0.35 || (now - started) / 1000 > 9 / rate) {
         finish();
         return;
       }

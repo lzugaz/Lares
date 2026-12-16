@@ -382,7 +382,11 @@ export async function loadLiquid(root: HTMLElement): Promise<GlassSim> {
     paint(duration);
   };
 
-  const play = (hooks: { onPour: () => void; onLand: () => void; onDone?: () => void }) => {
+  const play = (
+    hooks: { onPour: () => void; onLand: () => void; onDone?: () => void },
+    opts?: { rate?: number },
+  ) => {
+    const rate = opts?.rate ?? 1;
     playing = true;
     root.classList.add("is-playing");
     canvas.style.display = "block";
@@ -393,7 +397,7 @@ export async function loadLiquid(root: HTMLElement): Promise<GlassSim> {
     let landed = false;
     const frame = (now: number) => {
       // Real time, but a hidden or throttled tab resumes instead of jumping ahead.
-      if (last) t += Math.min(0.05, (now - last) / 1000);
+      if (last) t += Math.min(0.05, (now - last) / 1000) * rate;
       last = now;
       if (!poured && t >= rec.pour) {
         poured = true;

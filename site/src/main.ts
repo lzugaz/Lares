@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { linkDownloads } from "./download";
 import { initCssLamp } from "./lamp";
 import type { Relief } from "./relief";
+import { createScrollHold } from "./scrollHold";
 import { initSpill } from "./spill";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -141,6 +142,18 @@ if (!reduced) {
 } else {
   addEventListener("scroll", () => onScroll(scrollY), { passive: true });
 }
+
+/* The first scroll holds the page at the top while the hero wine spills. */
+const scrollHold = createScrollHold({
+  stop: () => lenis?.stop(),
+  start: () => {
+    if (!menuOpen) lenis?.start();
+  },
+  toTop: () => {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    scrollTo(0, 0);
+  },
+});
 
 function goTo(hash: string) {
   const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
@@ -501,7 +514,7 @@ async function boot() {
     new Promise((r) => setTimeout(r, reduced ? 0 : 1500)),
   ]);
   measure();
-  const spill = initSpill();
+  const spill = initSpill({ hold: reduced ? null : scrollHold, fast: !reduced });
   setupScroll();
   onScroll(scrollY0 || scrollY);
   ScrollTrigger.refresh();

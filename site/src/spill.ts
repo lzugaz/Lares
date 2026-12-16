@@ -1,5 +1,6 @@
 /* The wine glass in the hero tips on the first scroll and leaves stains down the page. */
 
+import type { ScrollHold } from "./scrollHold";
 import type { GlassSim } from "./spillGlass";
 import { createGlassSim } from "./spillGlass";
 
@@ -159,7 +160,14 @@ function makeStain(r: Rng, radius: number) {
 
 export type Spill = { arm: () => void; load: () => Promise<void> };
 
-export function initSpill(): Spill {
+/** Real seconds the pour may keep the page held, whatever the renderer does. */
+const HOLD_CAP_MS = 2000;
+/** How much faster than the recording the tipping and pouring play. */
+const RATE = 1.25;
+/** Hold a beat past the landing so the wine is seen arriving. */
+const TAIL_MS = 250;
+
+export function initSpill(opts: { hold: ScrollHold | null; fast: boolean }): Spill {
   const glass = document.getElementById("heroGlass");
   const dripEnd = document.getElementById("dripEnd");
   if (!glass || !dripEnd) return { arm: () => {}, load: async () => {} };
@@ -480,16 +488,30 @@ export function initSpill(): Spill {
       return;
     }
     const events = ["wheel", "touchmove", "scroll"] as const;
-    const fire = () => {
+    const fire = (e: Event) => {
+      // Cancel the gesture that starts the spill, so touch scrolling never gets under way.
+      if (opts.hold && e.cancelable && e.type !== "scroll") e.preventDefault();
       for (const ev of events) removeEventListener(ev, fire);
       removeEventListener("keydown", onKey);
-      // Plays once, on the first scroll, while the page keeps scrolling freely.
-      sim.play({ onPour, onLand });
+      // Plays once, on the first scroll. The page is held at the top until the wine has landed.
+      const hold = opts.hold;
+      hold?.hold(HOLD_CAP_MS);
+      sim.play(
+        {
+          onPour,
+          onLand: () => {
+            onLand();
+            if (hold) setTimeout(hold.release, TAIL_MS);
+          },
+          onDone: hold?.release,
+        },
+        { rate: opts.fast ? RATE : 1 },
+      );
     };
     const onKey = (e: KeyboardEvent) => {
-      if (["ArrowDown", "PageDown", " ", "End", "ArrowUp", "PageUp"].includes(e.key)) fire();
+      if (["ArrowDown", "PageDown", " ", "End", "ArrowUp", "PageUp"].includes(e.key)) fire(e);
     };
-    for (const ev of events) addEventListener(ev, fire, { passive: true });
+    for (const ev of events) addEventListener(ev, fire, { passive: !opts.hold });
     addEventListener("keydown", onKey);
   };
   return { arm, load };
