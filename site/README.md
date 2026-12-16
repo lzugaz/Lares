@@ -37,7 +37,7 @@ npx wrangler pages deploy dist --project-name lares
 ```
 
 `public/_headers` sets security and cache headers. The canonical and Open Graph URLs in `index.html`,
-`public/robots.txt` and `public/sitemap.xml` assume `https://lares.pages.dev`; change them if you use another domain.
+`public/robots.txt` and `public/sitemap.xml` assume `https://uselares.dev`; change them if you use another domain.
 
 ## Notes
 
