@@ -52,8 +52,9 @@ b_conds="hybrid-ce"
 c_conds="bm25-laya,bm25-laya-prob,bm25-laya-fuse,hybrid-laya,hybrid-laya-prob,hybrid-laya-fuse,shipped-laya"
 d_conds="full,bm25,hybrid,hybrid-ce,hybrid-llm,bm25-laya,hybrid-laya,shipped,shipped-laya"
 # Seconds per question per condition, from the smoke run: Laya 1.35, reranker 0.35, chat-model
-# selector 0.8, every other selector under 0.05 (counted as 0.05).
-a_secs="1.1"; b_secs="0.35"; c_secs="9.45"
+# selector 0.8, every other selector under 0.05 (counted as 0.05). Stage C is 5 Laya call-sets: a
+# -prob/-fuse pair of one family shares one call (decision-cache.jsonl), so 5 x 1.35 = 6.75.
+a_secs="1.1"; b_secs="0.35"; c_secs="6.75"
 # Answers are a planning guess scaled from README.md's time table (not measured): full memory about
 # 10 s (cold prompt plus the warm repeat), each of the 8 selected-memory answers about 2 s.
 d_secs="26"
@@ -151,7 +152,7 @@ print_plan() {
   if has_stage C; then
     secs="$(est_secs "$c_secs")"; total=$((total + secs + 180))
     echo "  C  Laya only   $c_conds"
-    echo "     estimate about $(est "$c_secs") (7 conditions x 1.35 s per question) plus about 3 min server start"
+    echo "     estimate about $(est "$c_secs") (5 call-sets x 1.35 s per question: each -prob/-fuse pair shares one call) plus about 3 min server start"
   fi
   if has_stage D; then
     secs="$(est_secs "$d_secs")"; total=$((total + secs))

@@ -122,15 +122,15 @@ bash research/memory-eval/main.sh --answers        # or: --stages D after A to C
 pnpm exec tsx research/memory-eval/src/cli.ts analyze --run locomo-main
 ```
 
-Estimated runtime on a 16 GB M-series Mac, from the smoke timings (Laya about 1.35 s per question and condition, reranker about 0.35 s, chat-model selector about 0.8 s, the other selectors under 0.05 s):
+Estimated runtime on a 16 GB M-series Mac, from the smoke timings (Laya about 1.35 s per question and condition, reranker about 0.35 s, chat-model selector about 0.8 s, the other selectors under 0.05 s). Stage C has 7 conditions but 5 call-sets: the `-prob` and `-fuse` conditions of one family (`bm25`, `hybrid`) ask Laya the identical questions, so the second to run for an item reuses the first's call (`decision-cache.jsonl` in the run directory; the row records `info.decisionShared`). The product conditions never share their calls.
 
-| stage                           | per question | 1,225 questions                              |
-| ------------------------------- | ------------ | -------------------------------------------- |
-| A, Ollama only (7 conditions)   | about 1.1 s  | about 23 min, plus about 2 min to embed once |
-| B, reranker                     | about 0.35 s | about 8 min                                  |
-| C, Laya (7 conditions x 1.35 s) | about 9.5 s  | about 3 h 12 min                             |
-| A + B + C with server starts    |              | about 3 h 50 min                             |
-| D, answers (planning guess)     | about 26 s   | about 8 h 50 min, resumable, overnight       |
+| stage                          | per question | 1,225 questions                              |
+| ------------------------------ | ------------ | -------------------------------------------- |
+| A, Ollama only (7 conditions)  | about 1.1 s  | about 23 min, plus about 2 min to embed once |
+| B, reranker                    | about 0.35 s | about 8 min                                  |
+| C, Laya (5 call-sets x 1.35 s) | about 6.75 s | about 2 h 17 min                             |
+| A + B + C with server starts   |              | about 2 h 54 min                             |
+| D, answers (planning guess)    | about 26 s   | about 8 h 50 min, resumable, overnight       |
 
 The D figure is not measured: it scales README's answer times (full memory about 10 s with its warm repeat, eight selected-memory answers about 2 s each). `--dry-run` prints these for any `--limit`. Stage D answers only selections already stored, so run A to C first. The judge stage needs an external endpoint and is not in the script: continue with steps 3 to 5 under Run below, using `--run locomo-main` (and `--model` as the run used).
 

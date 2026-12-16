@@ -15,6 +15,7 @@ import { loadDataset, sampleItems } from "../datasets/load.js";
 import type { DatasetName, EvalItem } from "../datasets/types.js";
 import type { BuiltCorpus } from "../memory/corpus.js";
 import { buildCorpus } from "../memory/corpus.js";
+import { DecisionCache } from "../memory/decision-cache.js";
 import { EmbeddingIndex } from "../memory/embeddings.js";
 import type { Condition, SelectorDeps } from "../memory/selectors.js";
 import { NEEDS, pack, runSelector } from "../memory/selectors.js";
@@ -312,6 +313,8 @@ async function retrievalStage(
   table: JsonlTable<RetrievalRow>,
 ) {
   const done = table.done();
+  // Loaded once, so a resumed run reuses the calls an earlier invocation (or crash) left behind.
+  const cache = new DecisionCache(path.dirname(table.file));
   let count = 0;
   for (const item of items) {
     count += 1;
@@ -332,7 +335,10 @@ async function retrievalStage(
       try {
         const indexBefore = deps.embeddings?.indexMs ?? 0;
         const started = performance.now();
-        const ranked = await runSelector(condition, corpus, item.question, deps);
+        const ranked = await runSelector(condition, corpus, item.question, {
+          ...deps,
+          ...(cache && { shared: { cache, itemId: item.id } }),
+        });
         const latencyMs =
           performance.now() - started - ((deps.embeddings?.indexMs ?? 0) - indexBefore);
         const chosen = ranked.final

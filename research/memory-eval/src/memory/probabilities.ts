@@ -1,4 +1,4 @@
-import type { AdapterContext, FastDecisionProvider } from "@lares/adapter-kit";
+import type { AdapterContext, FastDecisionProvider, FastDecisionRequest } from "@lares/adapter-kit";
 import type { MemoryEntry } from "@lares/adapters/memory-index";
 import {
   MEMORY_RELEVANCE_VERSION,
@@ -80,6 +80,23 @@ function wellFormedSlice(text: string, max: number): string {
   return text.slice(0, last >= 0xd800 && last <= 0xdbff ? max - 1 : max);
 }
 
+/** The exact request of a probability call: message, earlier context and one question per entry. */
+export function relevanceRequest(
+  pool: ReadonlyArray<{ entry: MemoryEntry }>,
+  query: { text: string; context?: string },
+): FastDecisionRequest {
+  return {
+    state: {
+      rubricVersion: MEMORY_RELEVANCE_VERSION,
+      message: wellFormedSlice(query.text, DECISION_TEXT_CHARS),
+      ...(query.context && { earlier: wellFormedSlice(query.context, DECISION_TEXT_CHARS) }),
+    },
+    questions: Object.fromEntries(
+      pool.map(({ entry }, index) => [`e${index}`, memoryRelevanceQuestion(entry.text)]),
+    ),
+  };
+}
+
 /**
  * The product's relevance request (same state, same one question per candidate, same rubric
  * version) with a deadline the study chooses. One answer per pool entry, in pool order, or
@@ -96,19 +113,7 @@ export async function decideProbabilities(
 ): Promise<Array<RelevanceAnswer | undefined> | undefined> {
   if (!pool.length) return undefined;
   const signal = AbortSignal.any([context.signal, AbortSignal.timeout(deadlineMs)]);
-  const decision = provider.decide(
-    {
-      state: {
-        rubricVersion: MEMORY_RELEVANCE_VERSION,
-        message: wellFormedSlice(query.text, DECISION_TEXT_CHARS),
-        ...(query.context && { earlier: wellFormedSlice(query.context, DECISION_TEXT_CHARS) }),
-      },
-      questions: Object.fromEntries(
-        pool.map(({ entry }, index) => [`e${index}`, memoryRelevanceQuestion(entry.text)]),
-      ),
-    },
-    { ...context, signal },
-  );
+  const decision = provider.decide(relevanceRequest(pool, query), { ...context, signal });
   const expired = new Promise<never>((_, reject) =>
     signal.addEventListener("abort", () => reject(signal.reason), { once: true }),
   );

@@ -65,7 +65,7 @@ describe("main.sh dry run", () => {
 
   it("uses the full test split, and prints a per-stage estimate", () => {
     expect(plan).toContain("Questions: 1225");
-    expect(plan).toMatch(/estimate about 3h 1\dm \(7 conditions x 1\.35 s/);
+    expect(plan).toMatch(/estimate about 2h 1\dm \(5 call-sets x 1\.35 s/);
     expect(plan).toContain("Total estimate");
   });
 

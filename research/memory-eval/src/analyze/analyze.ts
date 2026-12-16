@@ -17,7 +17,7 @@ import {
 import { JUDGE_RUBRIC_VERSION } from "../prompts/judge.prompt.js";
 import type { AnswerRow, JudgmentRow, RetrievalRow } from "../run/store.js";
 import { JsonlTable, rowKey } from "../run/store.js";
-import { layaSignalSection } from "./laya-signal.js";
+import { layaSignalSection, standaloneLatencyMs } from "./laya-signal.js";
 
 /** Pre-registered in PLAN.md; changing these after seeing results must be reported as such. */
 export const PREREGISTERED = {
@@ -61,6 +61,7 @@ export const PREREGISTERED = {
 
 const FINAL = new Set(["full", "shipped", "shipped-laya"]);
 const ITERATIONS = 10_000;
+const selectionLatency = (row: RetrievalRow | undefined) => (row ? standaloneLatencyMs(row) : 0);
 
 type Config = {
   identity: {
@@ -202,17 +203,8 @@ export function analyze(runDir: string): string {
       FINAL.has(condition) ? "-" : fmt(m.reduce((a, x) => a + x.mrr, 0) / m.length),
       fmt(rows.reduce((a, row) => a + row.selected.length, 0) / rows.length, 1),
       fmt(rows.reduce((a, row) => a + row.memoryTokens, 0) / rows.length, 0),
-      `${fmt(
-        quantile(
-          rows.map((r) => r.latencyMs),
-          0.5,
-        ),
-        0,
-      )} / ${fmt(
-        quantile(
-          rows.map((r) => r.latencyMs),
-          0.95,
-        ),
+      `${fmt(quantile(rows.map(standaloneLatencyMs), 0.5), 0)} / ${fmt(
+        quantile(rows.map(standaloneLatencyMs), 0.95),
         0,
       )}`,
       fallbacks.length
@@ -312,7 +304,7 @@ export function analyze(runDir: string): string {
           const rows = answered.filter((row) => row.condition === condition);
           const judged = rows.filter((row) => typeof verdict(row) === "boolean");
           const total = rows.map(
-            (row) => row.totalMs + (selection.get(rowKey(row))?.latencyMs ?? 0),
+            (row) => row.totalMs + selectionLatency(selection.get(rowKey(row))),
           );
           return [
             condition,
@@ -408,13 +400,13 @@ export function analyze(runDir: string): string {
         );
         const mcnemar = mcnemarExact(b, c);
         const latency = pairedBootstrap(
-          pairs.map(([a]) => a.totalMs + (selection.get(rowKey(a))?.latencyMs ?? 0)),
+          pairs.map(([a]) => a.totalMs + selectionLatency(selection.get(rowKey(a)))),
           pairs.map(([, y]) => y.totalMs),
           { clusters, iterations: ITERATIONS },
         );
         const warmPairs = pairs.filter(([, y]) => y.warmTotalMs !== undefined);
         const warmLatency = pairedBootstrap(
-          warmPairs.map(([a]) => a.totalMs + (selection.get(rowKey(a))?.latencyMs ?? 0)),
+          warmPairs.map(([a]) => a.totalMs + selectionLatency(selection.get(rowKey(a)))),
           warmPairs.map(([, y]) => y.warmTotalMs!),
           { clusters: warmPairs.map(([a]) => group(a)), iterations: ITERATIONS },
         );

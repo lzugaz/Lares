@@ -251,15 +251,30 @@ export type ConditionSignal = {
   /** Questions with no reachable gold evidence: no relevance to score. */
   noGold: number;
   points: SignalPoint[];
+  /** Calls this condition made itself. Calls a sibling made and this row reused are not here. */
   calls: DecisionCall[];
+  /** Rows that reused a sibling condition's call (`info.decisionShared`); counted there, once. */
+  sharedRows: number;
   deadlines: number[];
 };
 
 type PoolInfo = {
   poolSources?: string[][];
   decisionCalls?: DecisionCall[];
+  decisionShared?: boolean;
   deadlineMs?: number;
 };
+
+/**
+ * Selection latency as if the condition had run alone: a row that reused a sibling's Laya call
+ * did not wait for it, so the call's time is added back. Used for latency tables; the call
+ * itself is still counted once in the timeout table.
+ */
+export function standaloneLatencyMs(row: Pick<RetrievalRow, "latencyMs" | "info">): number {
+  const info = (row.info ?? {}) as PoolInfo;
+  if (!info.decisionShared) return row.latencyMs;
+  return row.latencyMs + (info.decisionCalls ?? []).reduce((total, call) => total + call.ms, 0);
+}
 
 /** Joins each answer `e<i>` of a condition's calls to pool entry i and its gold relevance. */
 export function collectSignal(condition: string, rows: readonly RetrievalRow[]): ConditionSignal {
@@ -270,12 +285,16 @@ export function collectSignal(condition: string, rows: readonly RetrievalRow[]):
     noGold: 0,
     points: [],
     calls: [],
+    sharedRows: 0,
     deadlines: [],
   };
   for (const row of rows) {
     const info = (row.info ?? {}) as PoolInfo;
     if (!info.decisionCalls?.length) continue;
-    out.calls.push(...info.decisionCalls);
+    // A shared row carries a copy of the sibling's call (so its answers still join): count the
+    // call once, in the row that made it.
+    if (info.decisionShared) out.sharedRows += 1;
+    else out.calls.push(...info.decisionCalls);
     if (info.deadlineMs !== undefined) out.deadlines.push(info.deadlineMs);
     if (!info.poolSources) {
       out.skipped += 1;
@@ -343,7 +362,7 @@ export function layaSignalSection(rows: readonly RetrievalRow[], conditions: str
         rows.filter((row) => row.condition === condition),
       ),
     )
-    .filter((signal) => signal.calls.length);
+    .filter((signal) => signal.calls.length || signal.sharedRows);
   if (!signals.length) return [];
   const lines = [
     "## Laya signal",
@@ -450,12 +469,15 @@ export function layaSignalSection(rows: readonly RetrievalRow[], conditions: str
   lines.push(
     "### Timeouts at the product deadline",
     "",
+    `**Shared calls are counted once.** The \`-prob\` and \`-fuse\` conditions of a family ask Laya identical questions, so whichever ran first for an item made the call and the other reused it (\`info.decisionShared\`, answers copied so each condition's AUC still uses its own rows). A reused call is listed under the condition that made it and not again under the one that reused it; "reused" counts the rows that did. Calls counted per condition are therefore partial for those pairs, but the sum over conditions has no duplicates.`,
+    "",
     `A call counts as timed out when it errored or took longer than the product's ${PRODUCT_DECISION_DEADLINE_MS} ms, whatever deadline the study allowed it. The product conditions (without \`-prob\`) run with the product's own deadline and fall back when it is missed; the \`-prob\` conditions use the study's deadline (below), so their quality is measured without those timeouts.`,
     "",
     table(
       [
         "condition",
-        "calls",
+        "calls (own)",
+        "rows reusing a sibling's call",
         "errored",
         `errored or > ${PRODUCT_DECISION_DEADLINE_MS} ms`,
         "ms p50 / p95 / max (answered calls)",
@@ -470,8 +492,9 @@ export function layaSignalSection(rows: readonly RetrievalRow[], conditions: str
         return [
           signal.condition,
           String(signal.calls.length),
+          String(signal.sharedRows),
           String(signal.calls.filter((call) => !call.ok).length),
-          `${late} (${pct(late / signal.calls.length)})`,
+          signal.calls.length ? `${late} (${pct(late / signal.calls.length)})` : "-",
           answered.length
             ? `${fmt(quantile(answered, 0.5), 0)} / ${fmt(quantile(answered, 0.95), 0)} / ${fmt(Math.max(...answered), 0)}`
             : "-",

@@ -96,25 +96,30 @@ export class JsonlTable<T extends { condition: string; itemId: string; error?: s
 
   /** Writes one row and fsyncs it, so a crash loses at most the row being written. */
   append(row: T): void {
-    const fd = openSync(this.file, "a");
-    try {
-      let prefix = "";
-      const size = statSync(this.file).size;
-      if (size > 0) {
-        // A crash can leave a last line without its newline; end it so this row starts a fresh line.
-        const last = Buffer.alloc(1);
-        const reader = openSync(this.file, "r");
-        try {
-          readSync(reader, last, 0, 1, size - 1);
-        } finally {
-          closeSync(reader);
-        }
-        if (last[0] !== 0x0a) prefix = "\n";
+    appendJsonLine(this.file, row);
+  }
+}
+
+/** Appends one JSON line and fsyncs it; a torn last line from a crash is ended first. */
+export function appendJsonLine(file: string, value: unknown): void {
+  const fd = openSync(file, "a");
+  try {
+    let prefix = "";
+    const size = statSync(file).size;
+    if (size > 0) {
+      // A crash can leave a last line without its newline; end it so this row starts a fresh line.
+      const last = Buffer.alloc(1);
+      const reader = openSync(file, "r");
+      try {
+        readSync(reader, last, 0, 1, size - 1);
+      } finally {
+        closeSync(reader);
       }
-      writeSync(fd, `${prefix}${JSON.stringify(row)}\n`);
-      fsyncSync(fd);
-    } finally {
-      closeSync(fd);
+      if (last[0] !== 0x0a) prefix = "\n";
     }
+    writeSync(fd, `${prefix}${JSON.stringify(value)}\n`);
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
   }
 }

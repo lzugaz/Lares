@@ -3,18 +3,22 @@ import { estimateTextTokens } from "@lares/adapters/context-selection";
 import type { MemoryEntry } from "@lares/adapters/memory-index";
 import { entryKey, newerFirst, rankMemoryEntries } from "@lares/adapters/memory-index";
 import { candidates, decideRelevant, selectTurnMemory } from "@lares/adapters/memory-selection";
-import type { RecordingDecisions } from "../clients/decisions.js";
+import type { DecisionCall, RecordingDecisions } from "../clients/decisions.js";
 import type { Ollama } from "../clients/ollama.js";
 import { rerank } from "../clients/reranker.js";
 import { MODEL_SELECTION_FORMAT, modelSelectionPrompt } from "../prompts/selection.prompt.js";
 import type { BuiltCorpus } from "./corpus.js";
+import type { DecisionCache, DecisionFamily } from "./decision-cache.js";
+import { requestHash } from "./decision-cache.js";
 import type { EmbeddingIndex } from "./embeddings.js";
 import { dot } from "./embeddings.js";
+import type { RelevanceAnswer } from "./probabilities.js";
 import {
   decideProbabilities,
   fuseWithProbability,
   pNeeded,
   RRF_K,
+  relevanceRequest,
   rerankByProbability,
 } from "./probabilities.js";
 
@@ -65,6 +69,11 @@ export type SelectorDeps = {
   probe?: RecordingDecisions;
   /** Deadline of the `-prob` conditions' calls (the product's own is 1500 ms). */
   decisionDeadlineMs: number;
+  /**
+   * Shares one `-prob`/`-fuse` call per item and family (never the product conditions). Set with
+   * the cache and the id of the item being run; absent, every condition makes its own call.
+   */
+  shared?: { cache: DecisionCache; itemId: string };
   chatModel: string;
   numCtx: number;
   seed: number;
@@ -157,17 +166,33 @@ async function withLayaProbabilities(
   corpus: BuiltCorpus,
   query: string,
   deps: SelectorDeps,
+  family: DecisionFamily,
   combine: typeof rerankByProbability = rerankByProbability,
 ): Promise<Ranked> {
   const weighed = pool(ranked, corpus);
-  const answers = await decideProbabilities(
-    deps.probe!,
-    weighed,
-    { text: query },
-    deps.context,
-    deps.decisionDeadlineMs,
-  );
-  const calls = deps.probe!.take();
+  const { shared } = deps;
+  const hash =
+    shared && weighed.length
+      ? requestHash(relevanceRequest(weighed, { text: query }), deps.decisionDeadlineMs)
+      : undefined;
+  const hit = shared && hash ? shared.cache.get(shared.itemId, family, hash) : undefined;
+  let answers: Array<RelevanceAnswer | undefined> | undefined;
+  let calls: DecisionCall[];
+  if (hit) {
+    answers = hit.answers;
+    calls = hit.calls;
+  } else {
+    answers = await decideProbabilities(
+      deps.probe!,
+      weighed,
+      { text: query },
+      deps.context,
+      deps.decisionDeadlineMs,
+    );
+    calls = deps.probe!.take();
+    if (shared && hash && answers)
+      shared.cache.set(shared.itemId, family, hash, { answers, calls });
+  }
   const order = combine(
     weighed.map(({ entry }) => entry),
     answers?.map(pNeeded) ?? [],
@@ -184,6 +209,8 @@ async function withLayaProbabilities(
       fallback: answers === undefined,
       deadlineMs: deps.decisionDeadlineMs,
       decisionCalls: calls,
+      // The call was made by the sibling condition; the analysis counts it once (there).
+      ...(hit && { decisionShared: true }),
     },
   };
 }
@@ -306,19 +333,33 @@ export async function runSelector(
     case "bm25-laya":
       return withLaya(bm25(corpus, query), corpus, query, deps);
     case "bm25-laya-prob":
-      return withLayaProbabilities(bm25(corpus, query), corpus, query, deps);
+      return withLayaProbabilities(bm25(corpus, query), corpus, query, deps, "bm25");
     case "hybrid-laya":
       return withLaya(await hybrid(corpus, query, deps), corpus, query, deps);
     case "hybrid-laya-prob":
-      return withLayaProbabilities(await hybrid(corpus, query, deps), corpus, query, deps);
+      return withLayaProbabilities(
+        await hybrid(corpus, query, deps),
+        corpus,
+        query,
+        deps,
+        "hybrid",
+      );
     case "bm25-laya-fuse":
-      return withLayaProbabilities(bm25(corpus, query), corpus, query, deps, fuseWithProbability);
+      return withLayaProbabilities(
+        bm25(corpus, query),
+        corpus,
+        query,
+        deps,
+        "bm25",
+        fuseWithProbability,
+      );
     case "hybrid-laya-fuse":
       return withLayaProbabilities(
         await hybrid(corpus, query, deps),
         corpus,
         query,
         deps,
+        "hybrid",
         fuseWithProbability,
       );
     case "shipped":
