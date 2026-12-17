@@ -15,6 +15,10 @@ The Windows release is an x64 installer that runs "This computer" on Docker. It 
 - Local models: the app does not download or run Ollama on Windows (that is Mac only, `ollama-engine.ts` pins `ollama-darwin.tgz`). Install [Ollama for Windows](https://ollama.com/download/windows) yourself; the stack reaches it on `127.0.0.1:11434`. Ollama for Windows uses NVIDIA GPUs through CUDA and AMD GPUs through ROCm. The model picker (`packages/hardware`) reads NVIDIA through `nvidia-smi` and other adapters through Windows video controller queries.
 - An unsigned installer makes SmartScreen show "Windows protected your PC": click More info, then Run anyway. Signing (below) is what removes this.
 
+## Signing in
+
+Windows uses the same local-owner sign-in as the Mac app: the app keeps a private stack token in its data folder, passes it to the Compose stack as `LARES_DESKTOP_STACK_TOKEN`, and signs in as the owner with a key derived from it, in a request header, never in a URL. There is no login or sign-up screen and no sign-out. An existing email account made before this is kept as the owner. If a window's session ends, the app signs in again when the window is next focused.
+
 ## Sign the installer
 
 Signing is optional and the workflow picks the first route that is fully configured: SignPath, then Azure, then unsigned. Prices and screens change, so follow the current pages where they differ from this.

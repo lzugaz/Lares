@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **No sign-in on your own computer.** On Mac and Windows the desktop app signs you in as the owner by itself, with no login or sign-up screen. A window whose session ended (expiry, cleared cookies) signs in again when you return to it. Opening the stack in a browser shows no account form either, only a note to open the app. Plain self-hosted servers keep their sign-in.
+
 ## [0.1.5] - 2026-12-16
 
 ### Added

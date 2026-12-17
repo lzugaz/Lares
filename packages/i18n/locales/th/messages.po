@@ -8591,6 +8591,10 @@ msgstr "เปิดไม่สำเร็จ ลองอีกครั้�
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "อาจถูกลบไปแล้ว หรือเป็นของผู้อื่น"
 
+#: apps/web/src/pages/auth/Auth.tsx
+msgid "It opens without signing in. Restart the Lares app to open it."
+msgstr "เปิดได้โดยไม่ต้องลงชื่อเข้าใช้ รีสตาร์ทแอป Lares เพื่อเปิด"
+
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Item"
@@ -8783,6 +8787,10 @@ msgstr "Lares"
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Lares credits"
 msgstr "เครดิต Lares"
+
+#: apps/web/src/pages/auth/Auth.tsx
+msgid "Lares on this computer"
+msgstr "Lares บนคอมพิวเตอร์เครื่องนี้"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."

@@ -501,6 +501,18 @@ export function AuthPage({
     );
   }
 
+  // This stack's owner is signed in by the desktop app, never by a form; a page that cannot be
+  // signed in that way (a browser, or an app that must restart) has no account to offer.
+  if (reset?.localOwner === true) {
+    return (
+      <AuthFrame title={<Trans>Lares on this computer</Trans>} onSubmit={submit}>
+        <p className="text-center text-body text-muted-foreground">
+          <Trans>It opens without signing in. Restart the Lares app to open it.</Trans>
+        </p>
+      </AuthFrame>
+    );
+  }
+
   if (!sent && mode === "up" && reset?.registrationOpen === false) {
     return <Navigate to={`/sign-in${nextQuery}`} replace />;
   }

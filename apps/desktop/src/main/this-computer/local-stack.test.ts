@@ -1081,6 +1081,8 @@ describe("LocalStackController", () => {
           "C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Windows\\System32;C:\\custom-helpers",
         );
       }
+      // The Windows stack gets the same owner token as the Mac one, so the app can sign in.
+      expect(calls.at(-1)?.env.LARES_DESKTOP_STACK_TOKEN).toBe("ab".repeat(32));
       expect(calls.at(-1)?.args.slice(7)).toEqual([
         "up",
         "-d",

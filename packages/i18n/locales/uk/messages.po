@@ -8592,6 +8592,10 @@ msgstr "Не вдалося відкрити. Спробуйте ще раз і�
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Можливо, його видалено або він належить комусь іншому."
 
+#: apps/web/src/pages/auth/Auth.tsx
+msgid "It opens without signing in. Restart the Lares app to open it."
+msgstr "Він відкривається без входу. Перезапустіть застосунок Lares, щоб відкрити його."
+
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Item"
@@ -8784,6 +8788,10 @@ msgstr "Lares"
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Lares credits"
 msgstr "Кредити Lares"
+
+#: apps/web/src/pages/auth/Auth.tsx
+msgid "Lares on this computer"
+msgstr "Lares на цьому комп’ютері"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."

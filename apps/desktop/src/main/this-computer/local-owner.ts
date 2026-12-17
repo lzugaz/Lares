@@ -95,10 +95,33 @@ export async function signInLocalOwner(
   return true;
 }
 
-/** How long a window may stay signed in before its next focus renews the owner's session. */
-const RENEW_MS = 12 * 60 * 60 * 1000;
+/**
+ * Whether the window's own session still holds a signed-in owner. The cookie travels in the
+ * request, never the key; any failure reads as signed out so the caller signs in again.
+ */
+export async function hasLocalOwnerSession(
+  localWebUrl: string,
+  fetch: (input: string, init: RequestInit) => Promise<Response>,
+): Promise<boolean> {
+  const origin = new URL(localWebUrl).origin;
+  const response = await bestEffort(
+    "check the local owner session",
+    fetch(`${origin}/api/auth/get-session`, {
+      credentials: "include",
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(SIGN_IN_TIMEOUT_MS),
+    }),
+  );
+  if (!response?.ok) return false;
+  const body = await bestEffort("read the local owner session", response.json());
+  return Boolean((body as { user?: unknown } | null | undefined)?.user);
+}
 
-/** A long-open window renews the owner's session when it is next used, never sooner than needed. */
+/** How long a window may stay signed in before its next focus checks the owner's session. */
+const RENEW_MS = 30 * 60 * 1000;
+
+/** A long-open window checks the owner's session when it is next used, never sooner than needed. */
 export function renewLocalOwnerOnFocus(
   window: Pick<BrowserWindow, "on">,
   showsLocalStack: () => boolean,
@@ -115,4 +138,19 @@ export function renewLocalOwnerOnFocus(
       }),
     );
   });
+}
+
+/** A window whose session ended (expiry, cleared cookies) signs the owner in again and reloads. */
+export async function keepLocalOwnerSignedIn(
+  window: Pick<BrowserWindow, "isDestroyed" | "webContents">,
+  localWebUrl: string,
+  signIn: (session: Session) => Promise<boolean>,
+): Promise<boolean> {
+  const session = window.webContents.session;
+  if (await hasLocalOwnerSession(localWebUrl, (input, init) => session.fetch(input, init))) {
+    return true;
+  }
+  if (!(await signIn(session))) return false;
+  if (!window.isDestroyed()) window.webContents.reload();
+  return true;
 }

@@ -97,7 +97,7 @@ import {
   screenDriverInstaller,
   screenDriverRelease,
 } from "./this-computer/host-screen.js";
-import { renewLocalOwnerOnFocus, signInLocalOwner } from "./this-computer/local-owner.js";
+import * as own from "./this-computer/local-owner.js";
 import {
   createLocalComputerChoice,
   saveLocalComputerHost,
@@ -379,7 +379,7 @@ function configureHeaderSession(value: Session | undefined) {
 async function signInLocalOwnerIn(value: Session) {
   const token = await readStackToken(stackDir(app.getPath("userData")));
   if (token === null) return false;
-  return signInLocalOwner(value.cookies, desktop.localStack.webUrl(), token, {
+  return own.signInLocalOwner(value.cookies, desktop.localStack.webUrl(), token, {
     fetch: (input, init) => net.fetch(input, { ...init, bypassCustomProtocolHandlers: true }),
   });
 }
@@ -407,10 +407,10 @@ async function openAppOnce(targetUrl: string, switching: boolean) {
     win = created.win;
     const opened = created.win;
     if (managedLocal) {
-      renewLocalOwnerOnFocus(
+      own.renewLocalOwnerOnFocus(
         opened,
         () => appWindowTargets.get(opened) === desktop.localStack.webUrl(),
-        () => signInLocalOwnerIn(opened.webContents.session),
+        () => own.keepLocalOwnerSignedIn(opened, desktop.localStack.webUrl(), signInLocalOwnerIn),
       );
     }
     // Kept until the caller commits (after setup.json is written) or the switch is abandoned.

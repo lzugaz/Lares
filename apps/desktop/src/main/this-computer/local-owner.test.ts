@@ -1,6 +1,11 @@
 import { LOCAL_OWNER_KEY_HEADER, localOwnerKey } from "@lares/core/node/local-owner";
 import { describe, expect, it, vi } from "vitest";
-import { renewLocalOwnerOnFocus, signInLocalOwner } from "./local-owner.js";
+import {
+  hasLocalOwnerSession,
+  keepLocalOwnerSignedIn,
+  renewLocalOwnerOnFocus,
+  signInLocalOwner,
+} from "./local-owner.js";
 
 const stackToken = "ab".repeat(32);
 const webUrl = "http://127.0.0.1:45173";
@@ -70,7 +75,7 @@ describe("signInLocalOwner", () => {
 });
 
 describe("renewLocalOwnerOnFocus", () => {
-  it("signs in again on a focus after half a day, only for the local stack", async () => {
+  it("checks again on a focus after half an hour, only for the local stack", async () => {
     let focus = () => {};
     let clock = 0;
     let local = true;
@@ -86,10 +91,10 @@ describe("renewLocalOwnerOnFocus", () => {
       () => clock,
     );
     focus();
-    clock = 11 * 60 * 60 * 1000;
+    clock = 29 * 60 * 1000;
     focus();
     expect(signIn).not.toHaveBeenCalled();
-    clock = 13 * 60 * 60 * 1000;
+    clock = 31 * 60 * 1000;
     local = false;
     focus();
     expect(signIn).not.toHaveBeenCalled();
@@ -98,5 +103,48 @@ describe("renewLocalOwnerOnFocus", () => {
     await vi.waitFor(() => expect(signIn).toHaveBeenCalledTimes(1));
     focus();
     expect(signIn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("hasLocalOwnerSession", () => {
+  const json = (body: unknown) => async () => new Response(JSON.stringify(body));
+  it("is true only for a session that names a user, and sends no key", async () => {
+    const fetch = vi.fn(json({ user: { id: "u" }, session: {} }));
+    await expect(hasLocalOwnerSession(webUrl, fetch)).resolves.toBe(true);
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(`${webUrl}/api/auth/get-session`);
+    expect(JSON.stringify(init)).not.toContain("local-owner-key");
+    await expect(hasLocalOwnerSession(webUrl, json(null))).resolves.toBe(false);
+    await expect(hasLocalOwnerSession(webUrl, json({}))).resolves.toBe(false);
+    await expect(
+      hasLocalOwnerSession(webUrl, async () => {
+        throw new Error("down");
+      }),
+    ).resolves.toBe(false);
+  });
+});
+
+describe("keepLocalOwnerSignedIn", () => {
+  const windowWith = (body: unknown) => {
+    const reload = vi.fn();
+    const session = { fetch: async () => new Response(JSON.stringify(body)) };
+    return {
+      reload,
+      window: { isDestroyed: () => false, webContents: { session, reload } } as never,
+    };
+  };
+  it("leaves a signed-in window alone", async () => {
+    const { window, reload } = windowWith({ user: { id: "u" } });
+    const signIn = vi.fn(async () => true);
+    await expect(keepLocalOwnerSignedIn(window, webUrl, signIn)).resolves.toBe(true);
+    expect(signIn).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+  it("signs a signed-out window in again and reloads it, or reports failure", async () => {
+    const { window, reload } = windowWith(null);
+    await expect(keepLocalOwnerSignedIn(window, webUrl, async () => false)).resolves.toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+    await expect(keepLocalOwnerSignedIn(window, webUrl, async () => true)).resolves.toBe(true);
+    expect(reload).toHaveBeenCalledTimes(1);
   });
 });
