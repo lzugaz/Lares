@@ -182,9 +182,17 @@ export class Relief {
     }
   }
 
+  private lastW = 0;
+  private lastH = 0;
+
   private resize() {
     const w = innerWidth;
     const h = innerHeight;
+    // iOS fires resize every time the toolbar collapses; rebuilding the canvas each time causes
+    // jumps and memory churn, and the fixed canvas simply stretches the few pixels meanwhile.
+    if (this.touch && this.lastW === w && Math.abs(h - this.lastH) < this.lastH * 0.2) return;
+    this.lastW = w;
+    this.lastH = h;
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     const u = this.material.uniforms;

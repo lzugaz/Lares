@@ -1,0 +1,109 @@
+/* Phones and landscape phones: a solid header and download bar, safe areas, tamer decals. */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* A phone must never be able to pan or zoom out sideways: the stain layer and canvases are wider
+   than the screen, and overflow-x:hidden on body alone does not stop iOS from widening the layout. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* inline code wraps instead of running off the screen */
+p code,
+.cmd-inline code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --pad: max(clamp(1.25rem, 3.6vw, 3.25rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  /* header: a plaster bar, so copy and chips never show through it */
+  .chrome-top {
+    padding-top: calc(var(--safe-t) + 0.75rem);
+    padding-bottom: 0.75rem;
+    background: rgba(228, 224, 214, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  body::before {
+    display: none;
+  }
+  .menu-btn {
+    padding: 0.5rem 0;
+    min-height: 44px;
+  }
+
+  /* download bar: full width, solid, above the home indicator, with room for the round button */
+  body::after {
+    display: none;
+  }
+  .chrome-cta {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    border-radius: 0;
+    min-height: calc(3.4rem + var(--safe-b));
+    padding: 0.5rem calc(var(--pad) + 3.4rem) calc(0.5rem + var(--safe-b)) var(--pad);
+    background: rgba(228, 224, 214, 0.95);
+    border-top: 1px solid var(--line);
+  }
+  .progress {
+    right: max(var(--pad), 0.75rem);
+    bottom: calc(var(--safe-b) + 0.45rem);
+  }
+  /* last copy of a section must be able to clear the bar */
+  .footer {
+    padding-bottom: calc(var(--safe-b) + 1rem);
+  }
+
+  .hero {
+    padding-top: calc(var(--safe-t) + 7rem);
+  }
+  .menu {
+    padding-top: calc(var(--safe-t) + 6rem);
+    padding-bottom: calc(var(--safe-b) + 5rem);
+  }
+  .menu-foot {
+    bottom: calc(var(--safe-b) + 2.2rem);
+  }
+
+  /* the pinned manifesto needs less scroll on a phone, so no long stretch of half-lit text */
+  .manifesto {
+    height: 190svh;
+  }
+
+  /* wine decals sit quieter, so they never fight the reading text */
+  .stain.on {
+    opacity: calc(var(--o) * 0.7);
+  }
+}
+
+/* landscape phones are short: keep the chrome slim */
+@media (max-height: 500px) and (pointer: coarse) {
+  .chrome-top {
+    padding-top: calc(var(--safe-t) + 0.35rem);
+    padding-bottom: 0.35rem;
+  }
+  .chrome-cta {
+    min-height: calc(2.6rem + var(--safe-b));
+    padding-top: 0.3rem;
+    padding-bottom: calc(0.3rem + var(--safe-b));
+  }
+  .progress {
+    bottom: calc(var(--safe-b) + 0.2rem);
+    transform: scale(0.8);
+    transform-origin: bottom right;
+  }
+  .hero {
+    padding-top: calc(var(--safe-t) + 4.5rem);
+  }
+}

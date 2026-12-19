@@ -74,22 +74,30 @@ document.head.appendChild(sr);
 const splitters = new Map<HTMLElement, HTMLElement[]>();
 for (const el of $$(".split")) splitters.set(el, splitChars(el));
 
+/* Phones: no per-letter blur filter (hundreds of filtered layers stall iOS Safari and can freeze
+   half-blurred), and every reveal has a timer that forces the final state. */
+const phone = matchMedia("(max-width: 860px), (hover: none) and (pointer: coarse)").matches;
+
 function revealChars(chars: HTMLElement[], delay = 0) {
   if (reduced) return;
+  const each = Math.min(0.03, 0.9 / chars.length + 0.006);
+  const done = () => void gsap.set(chars, { clearProps: "filter,opacity,transform,willChange" });
   gsap.fromTo(
     chars,
-    { opacity: 0, filter: "blur(14px)", y: "0.12em" },
+    phone ? { opacity: 0, y: "0.12em" } : { opacity: 0, filter: "blur(14px)", y: "0.12em" },
     {
       opacity: 1,
-      filter: "blur(0px)",
+      ...(phone ? {} : { filter: "blur(0px)" }),
       y: 0,
-      duration: 1.2,
+      duration: phone ? 0.8 : 1.2,
       ease: "power2.out",
       delay,
-      stagger: { each: Math.min(0.03, 0.9 / chars.length + 0.006), from: "start" },
-      onComplete: () => void gsap.set(chars, { clearProps: "filter,opacity,transform,willChange" }),
+      stagger: { each, from: "start" },
+      onComplete: done,
     },
   );
+  // a throttled or backgrounded tab can leave letters half-revealed: finish them regardless
+  setTimeout(done, (delay + 1.2 + each * chars.length) * 1000 + 2500);
 }
 
 /* ---------- scene mapping for the relief wall ---------- */
@@ -426,13 +434,22 @@ function setupScroll() {
   mt.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
   const ws = $$(".w", mt);
   if (!reduced) {
-    gsap.set(ws, { opacity: 0.14, filter: "blur(4px)" });
+    // Phones: no blur, a lighter unlit word, and the last word is lit well before the text unpins.
+    gsap.set(ws, phone ? { opacity: 0.2 } : { opacity: 0.14, filter: "blur(4px)" });
     gsap.to(ws, {
       opacity: 1,
-      filter: "blur(0px)",
+      ...(phone ? {} : { filter: "blur(0px)" }),
       ease: "none",
       stagger: 0.5,
-      scrollTrigger: { trigger: ".manifesto", start: "top 20%", end: "bottom 85%", scrub: 0.6 },
+      scrollTrigger: phone
+        ? {
+            trigger: ".manifesto",
+            start: "top 30%",
+            end: "bottom 130%",
+            scrub: 0.3,
+            onLeave: () => void gsap.set(ws, { opacity: 1, clearProps: "filter" }),
+          }
+        : { trigger: ".manifesto", start: "top 20%", end: "bottom 85%", scrub: 0.6 },
     });
   }
 
