@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { JobPublisher, SandboxProvider } from "@lares/adapter-kit";
-import { LocalAgentHomeStore } from "@lares/adapters";
+import { EncryptedSecretStore, LocalAgentHomeStore } from "@lares/adapters";
 import type { AccountExportRecord, Actor } from "@lares/contracts";
 import {
   AccountExportManifestSchema,
@@ -299,6 +299,7 @@ describePostgres("account export (PostgreSQL)", () => {
     const app = new Hono();
     mountAccountExportRoute(app, {
       prisma,
+      secrets: new EncryptedSecretStore("account-export-test"),
       auth: {
         readAccountExportToken: async (token) => (token === "good" ? exporter : null),
         spendAccountExportToken: async (token) => (token === "good" ? exporter : null),
@@ -322,6 +323,7 @@ describePostgres("account export (PostgreSQL)", () => {
     const app = new Hono();
     mountAccountExportRoute(app, {
       prisma,
+      secrets: new EncryptedSecretStore("account-export-test"),
       auth: {
         readAccountExportToken: async (token) => (token === "good" ? exporter : null),
         spendAccountExportToken: async (token) => (token === "good" ? exporter : null),
@@ -483,6 +485,7 @@ describePostgres("account export (PostgreSQL)", () => {
     const exportApp = new Hono();
     mountAccountExportRoute(exportApp, {
       prisma,
+      secrets: new EncryptedSecretStore("account-export-test"),
       auth: {
         readAccountExportToken: async (token) => token,
         spendAccountExportToken: async (token) => token,
@@ -520,6 +523,8 @@ describePostgres("account export (PostgreSQL)", () => {
           sandbox: noop as SandboxProvider,
           jobs: noop as JobPublisher,
           memoryProviders: { resolve: async () => null },
+          secrets: new EncryptedSecretStore("account-export-test"),
+          allowPrivateEndpoint: false,
           dataDir: root,
           maxArtifactBytes: 1024 * 1024,
         },
@@ -713,6 +718,7 @@ describePostgres("account export (PostgreSQL)", () => {
     const exportApp = new Hono();
     mountAccountExportRoute(exportApp, {
       prisma,
+      secrets: new EncryptedSecretStore("account-export-test"),
       auth: {
         readAccountExportToken: async (token) => token,
         spendAccountExportToken: async (token) => token,
@@ -761,6 +767,8 @@ describePostgres("account export (PostgreSQL)", () => {
           sandbox: noop as SandboxProvider,
           jobs: noop as JobPublisher,
           memoryProviders: { resolve: async () => null },
+          secrets: new EncryptedSecretStore("account-export-test"),
+          allowPrivateEndpoint: false,
           dataDir: root,
           maxArtifactBytes: 1024 * 1024,
         },
@@ -818,7 +826,9 @@ describePostgres("account export (PostgreSQL)", () => {
           (row): row is Extract<AccountExportRecord, { type: "thread" }> =>
             row.type === "thread" && row.memberBotId === teamBot,
         )!;
-      const ownBotRecord = records.find((row) => row.type === "bot" && row.name === ownBot)!;
+      const ownBotRecord = records.find(
+        (row) => row.type === "bot" && row.name === ownBot,
+      ) as Extract<AccountExportRecord, { type: "bot" }>;
       await expect(
         importArchive(
           tampered((rows) => {
@@ -831,7 +841,7 @@ describePostgres("account export (PostgreSQL)", () => {
           tampered((rows) => {
             const chat = leftOutChat(rows);
             const message = rows.find((row) => row.type === "message" && row.threadId === chat.id)!;
-            message.id = chat.id;
+            (message as { id: string }).id = chat.id;
           }),
         ),
       ).rejects.toThrow();

@@ -12,6 +12,8 @@ import {
   reportJsonColumnOnce,
 } from "../database/json-column.js";
 import { runAsTenant } from "../database/row-security.js";
+import { pageVersionImages } from "../pages/page-images.js";
+import { collectionRecords, spaceChoiceRecords, tableRecords } from "./account-export-workspace.js";
 
 const PAGE = 200;
 
@@ -184,6 +186,7 @@ async function* spaceRecords(
       autoSpeak: bot.autoSpeak,
       modelProvider: bot.modelProvider,
       modelId: bot.modelId,
+      ...(bot.modelCredentialId ? { modelConnection: bot.modelCredentialId } : {}),
       thinkingLevel: bot.thinkingLevel,
       disabledBuiltinTools: bot.disabledBuiltinTools,
       teamChatAmbientEnabled: bot.teamChatAmbientEnabled,
@@ -191,6 +194,7 @@ async function* spaceRecords(
       crossSpaceCommunication: bot.crossSpaceCommunication,
       dailyCheckIns: bot.dailyCheckIns,
       fleetManagement: bot.fleetManagement,
+      avatarSetPinned: bot.avatarSetPinned,
       replyMode: bot.replyMode === "messages" ? "messages" : "chat",
       conversationMode: conversationModeOf(bot),
       createdAt: iso(bot.createdAt),
@@ -236,16 +240,50 @@ async function* spaceRecords(
         createdAt: iso(page.createdAt),
         updatedAt: iso(page.updatedAt),
       };
+      const imageIds = new Set<string>();
+      for (const image of await prisma.pageImage.findMany({
+        where: { pageId: page.id },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      })) {
+        imageIds.add(image.id);
+        written.artifacts.push({ id: image.id, storageKey: image.storageKey });
+        yield {
+          type: "page_image",
+          id: image.id,
+          pageId: page.id,
+          mimeType: image.mimeType,
+          width: image.width,
+          height: image.height,
+          createdAt: iso(image.createdAt),
+        };
+      }
       // A save landing after the page row was read stays out, so the archive matches its header.
       for (let version = 0; ; ) {
         const versions = await prisma.pageVersion.findMany({
           where: { pageId: page.id, version: { gt: version, lte: page.currentVersion } },
           orderBy: { version: "asc" },
           take: PAGE,
-          select: { id: true, version: true, title: true, source: true, createdAt: true },
+          select: {
+            id: true,
+            version: true,
+            title: true,
+            source: true,
+            images: true,
+            createdAt: true,
+          },
         });
-        for (const row of versions)
-          yield { type: "page_version", ...row, pageId: page.id, createdAt: iso(row.createdAt) };
+        for (const { images, ...row } of versions) {
+          const shown = Object.entries(pageVersionImages({ id: row.id, images })).filter(
+            ([, imageId]) => imageIds.has(imageId),
+          );
+          yield {
+            type: "page_version",
+            ...row,
+            ...(shown.length ? { images: Object.fromEntries(shown) } : {}),
+            pageId: page.id,
+            createdAt: iso(row.createdAt),
+          };
+        }
         if (versions.length < PAGE) break;
         version = versions.at(-1)!.version;
       }
@@ -549,6 +587,11 @@ async function* spaceRecords(
       files: json(skill.files),
       createdAt: iso(skill.createdAt),
     };
+
+  const scope = { spaceId, userId, owner, botIds };
+  yield* tableRecords(prisma, scope);
+  yield* collectionRecords(prisma, scope);
+  yield* spaceChoiceRecords(prisma, scope);
 
   if (!owner) return;
   const board = await prisma.board.findUnique({ where: { spaceId } });

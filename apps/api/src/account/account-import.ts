@@ -16,6 +16,7 @@ import {
 import type {
   AccountExportManifest,
   AccountExportRecord,
+  AccountExportSecrets,
   AccountImportResult,
   Actor,
 } from "@lares/contracts";
@@ -23,10 +24,15 @@ import {
   ACCOUNT_EXPORT_FORMAT,
   ACCOUNT_EXPORT_MANIFEST_PATH,
   ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES,
+  ACCOUNT_EXPORT_MAX_PASSPHRASE,
+  ACCOUNT_EXPORT_SECRETS_PATH,
   ACCOUNT_EXPORT_VERSION,
+  ACCOUNT_IMPORT_PASSPHRASE_HEADER,
+  ACCOUNT_IMPORT_SKIP_SECRETS_HEADER,
   AccountExportExecutablesSchema,
   AccountExportManifestSchema,
   AccountExportRecordSchema,
+  AccountExportSecretsSchema,
   attachmentSizeLabel,
   parseBotAvatarValue,
   resolveBotAvatarSet,
@@ -54,6 +60,10 @@ import type { SpaceDeletionDeps } from "../spaces/space-deletion.js";
 import { deleteSpaceWithContent } from "../spaces/space-deletion.js";
 import { isAccountHomePath } from "./account-home-path.js";
 import { inflateEntry, parseZipArchive, readExact, ZipFormatError } from "./account-zip-reader.js";
+import { WorkspaceImport } from "./move/import-workspace.js";
+import { openWithPassphrase } from "./move/passphrase-crypto.js";
+import type { ImportedIds, RestoreDeps } from "./move/restore-account.js";
+import { restoreAccount } from "./move/restore-account.js";
 
 export const ACCOUNT_IMPORT_LIMITS = {
   bodyBytes: 4 * 1024 ** 3,
@@ -62,6 +72,7 @@ export const ACCOUNT_IMPORT_LIMITS = {
   manifestBytes: 1024 * 1024,
   /** Room for about a million executable paths, more than a space's workspace files could hold. */
   executablesBytes: 64 * 1024 * 1024,
+  secretsBytes: 16 * 1024 * 1024,
   recordLineBytes: 64 * 1024 * 1024,
   homeFileBytes: ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES,
 };
@@ -79,6 +90,8 @@ export class AccountImportError extends Error {
   constructor(
     message: string,
     readonly status: 400 | 413 = 400,
+    /** Set when the person can answer it: by typing the passphrase, or again. */
+    readonly code?: "passphrase_required" | "passphrase_wrong",
   ) {
     super(message);
     this.name = "AccountImportError";
@@ -91,10 +104,18 @@ const outOfOrder = () => new AccountImportError("The export's files are out of o
 const missingRecord = () => new AccountImportError("The export refers to a missing record.");
 const tooLarge = () => new AccountImportError("The export is too large.", 413);
 
-export type AccountImportDeps = SpaceDeletionDeps & { maxArtifactBytes: number };
+export type AccountImportDeps = SpaceDeletionDeps &
+  Pick<RestoreDeps, "secrets" | "allowPrivateEndpoint"> & { maxArtifactBytes: number };
+
+export type AccountImportOptions = {
+  passphrase?: string;
+  /** Import everything but the passwords and keys. */
+  skipSecrets?: boolean;
+};
 
 export type ArchiveEntry =
   | { kind: "manifest" }
+  | { kind: "secrets" }
   | { kind: "records"; spaceId: string }
   | { kind: "artifact"; spaceId: string; artifactId: string }
   | { kind: "home"; spaceId: string; botId: string; path: string }
@@ -106,6 +127,7 @@ export function parseEntryName(name: string, index: number): ArchiveEntry {
     if (name !== ACCOUNT_EXPORT_MANIFEST_PATH) throw unreadable();
     return { kind: "manifest" };
   }
+  if (index === 1 && name === ACCOUNT_EXPORT_SECRETS_PATH) return { kind: "secrets" };
   if (name.includes("\0")) throw invalidEntry();
   const segments = name.split("/");
   if (segments.some((segment) => segment === "" || segment === "." || segment === ".."))
@@ -128,6 +150,8 @@ function entryLimit(entry: ArchiveEntry, limits: ArchiveLimits): number {
   switch (entry.kind) {
     case "manifest":
       return limits.manifestBytes;
+    case "secrets":
+      return limits.secretsBytes;
     case "executables":
       return limits.executablesBytes;
     case "records":
@@ -317,6 +341,21 @@ type PendingArtifact = {
   stored?: { storageKey: string; hash: string; size: number };
 };
 
+type PendingPageImage = {
+  record: RecordOf<"page_image">;
+  id: string;
+  stored?: PendingArtifact["stored"];
+};
+
+/** What the summary counts, over every Space. */
+type Counts = {
+  chats: number;
+  files: number;
+  pages: number;
+  routines: number;
+  tables: number;
+};
+
 /** One source space being written into a new space owned by the importer. */
 class SpaceImport {
   readonly ids = new Map<string, string>();
@@ -330,6 +369,9 @@ class SpaceImport {
   readonly pageVersions = new Map<string, number>();
   readonly seenPageVersions = new Set<string>();
   readonly artifacts = new Map<string, PendingArtifact>();
+  readonly pageImages = new Map<string, PendingPageImage>();
+  readonly botConnections: ImportedIds["botConnections"] = [];
+  workspace!: WorkspaceImport;
   readonly parentLinks: Array<{ botId: string; parentBotId: string }> = [];
   readonly privateBots: string[] = [];
   /** The exporter's private chats and memory with a bot someone else made, which stay behind. */
@@ -400,10 +442,18 @@ class AccountImporter implements ArchiveSink {
   private lineParts: string[] = [];
   private lineLength = 0;
   private readonly repos;
+  private secrets: AccountExportSecrets | null = null;
+  private readonly imported: ImportedIds = {
+    spaces: new Map(),
+    bots: new Map(),
+    botConnections: [],
+  };
+  private readonly counts: Counts = { chats: 0, files: 0, pages: 0, routines: 0, tables: 0 };
 
   constructor(
     private readonly deps: AccountImportDeps,
     private readonly actor: Actor,
+    private readonly options: AccountImportOptions,
   ) {
     this.repos = createRepos(deps.prisma);
   }
@@ -414,6 +464,10 @@ class AccountImporter implements ArchiveSink {
     if (entry.kind === "manifest") return;
     const manifest = this.manifest;
     if (!manifest) throw unreadable();
+    if (entry.kind === "secrets") {
+      if (!manifest.secrets) throw invalidEntry();
+      return;
+    }
     if (entry.kind === "records") {
       if (this.finished.has(entry.spaceId) || this.current?.sourceId === entry.spaceId)
         throw outOfOrder();
@@ -433,8 +487,8 @@ class AccountImporter implements ArchiveSink {
       return;
     }
     if (entry.kind === "artifact") {
-      if (!space.artifacts.has(entry.artifactId) || space.receivedArtifacts.has(entry.artifactId))
-        throw invalidEntry();
+      const known = space.artifacts.has(entry.artifactId) || space.pageImages.has(entry.artifactId);
+      if (!known || space.receivedArtifacts.has(entry.artifactId)) throw invalidEntry();
       space.receivedArtifacts.add(entry.artifactId);
       return;
     }
@@ -470,7 +524,16 @@ class AccountImporter implements ArchiveSink {
     switch (entry.kind) {
       case "manifest":
         this.manifest = parseManifest(bytes);
+        // Asked before anything is written, so answering it cannot leave a second copy behind.
+        if (this.manifest.secrets && !this.options.passphrase && !this.options.skipSecrets)
+          throw new AccountImportError(
+            "Enter the passphrase for this export.",
+            400,
+            "passphrase_required",
+          );
         return;
+      case "secrets":
+        return this.openSecrets(bytes);
       case "records":
         return this.closeRecords();
       case "artifact":
@@ -493,12 +556,35 @@ class AccountImporter implements ArchiveSink {
       await this.finishSpace();
     }
     const byId = new Map(this.created.map((space) => [space.sourceId, space]));
+    const spaces = manifest.spaces.flatMap((space) => {
+      const created = byId.get(space.id);
+      return created ? [{ id: created.id, name: created.name }] : [];
+    });
+    const restored = manifest.account
+      ? await restoreAccount(this.deps, this.actor, manifest.account, this.secrets, this.imported)
+      : null;
     return {
-      spaces: manifest.spaces.flatMap((space) => {
-        const created = byId.get(space.id);
-        return created ? [{ id: created.id, name: created.name }] : [];
-      }),
+      spaces,
+      summary: {
+        bots: this.imported.bots.size,
+        ...this.counts,
+        secrets: restored?.secretsRestored ?? 0,
+      },
+      ...(restored ? { actions: restored.actions } : {}),
     };
+  }
+
+  private async openSecrets(bytes: Uint8Array) {
+    if (this.options.skipSecrets || !this.options.passphrase) return;
+    const opened = await openWithPassphrase(
+      new TextDecoder().decode(bytes),
+      this.options.passphrase,
+    );
+    if (opened === null)
+      throw new AccountImportError("That passphrase is not right.", 400, "passphrase_wrong");
+    const parsed = AccountExportSecretsSchema.safeParse(JSON.parse(opened));
+    if (!parsed.success) throw unreadable();
+    this.secrets = parsed.data;
   }
 
   /** All or nothing: every space this import created goes, with its files. */
@@ -507,8 +593,9 @@ class AccountImporter implements ArchiveSink {
     this.current = null;
     if (space) {
       space.messages?.destroy();
+      space.workspace.destroy();
       await Promise.allSettled(
-        [...space.artifacts.values()].flatMap((artifact) =>
+        [...space.artifacts.values(), ...space.pageImages.values()].flatMap((artifact) =>
           artifact.stored
             ? [this.deps.artifacts.remove(artifact.stored.storageKey, space.context())]
             : [],
@@ -558,7 +645,22 @@ class AccountImporter implements ArchiveSink {
     });
     this.created.push({ ...created, sourceId: space.id });
     const tempDir = await mkdtemp(path.join(tmpdir(), "lares-account-import-"));
-    return new SpaceImport(space.id, { ...this.actor, spaceId: created.id }, tempDir);
+    this.imported.spaces.set(space.id, created.id);
+    const next = new SpaceImport(space.id, { ...this.actor, spaceId: created.id }, tempDir);
+    next.workspace = new WorkspaceImport(
+      prisma,
+      {
+        spaceId: created.id,
+        userId,
+        tempDir,
+        ids: next.ids,
+        taken: (id) => next.taken(id),
+        missing: missingRecord,
+        invalid: unreadable,
+      },
+      remapIds,
+    );
+    return next;
   }
 
   private async recordLine(line: string) {
@@ -582,6 +684,7 @@ class AccountImporter implements ArchiveSink {
     // A page without a version could never open.
     if ([...space.pageVersions.values()].includes(0)) throw missingRecord();
     await this.tenant(async () => {
+      await space.workspace.finish();
       await this.writeMessages(space);
       const { prisma } = this.deps;
       // The page opens on, and its next save follows, the newest version the archive holds.
@@ -616,7 +719,8 @@ class AccountImporter implements ArchiveSink {
     const { spaceId } = space;
     const userId = this.actor.userId;
     const newId = () => {
-      if (space.taken(record.id)) throw unreadable();
+      // Choices such as approval rules have no id and never ask for a new one.
+      if (!("id" in record) || space.taken(record.id)) throw unreadable();
       const id = randomUUID();
       space.ids.set(record.id, id);
       return id;
@@ -734,6 +838,7 @@ class AccountImporter implements ArchiveSink {
       case "page": {
         space.pageVersions.set(record.id, 0);
         const pageId = newId();
+        this.counts.pages++;
         const pinnedAt = date(record.pinnedAt);
         await prisma.page.create({
           data: {
@@ -780,6 +885,12 @@ class AccountImporter implements ArchiveSink {
         // The checker tightens over time and is not the security boundary (the viewer's sandbox
         // is), so a version an older release saved still imports and opens on its own error.
         const check = checkPageSource(record.source);
+        const images = Object.fromEntries(
+          Object.entries(record.images ?? {}).flatMap(([name, imageId]) => {
+            const image = space.pageImages.get(imageId);
+            return image && image.record.pageId === record.pageId ? [[name, image.id]] : [];
+          }),
+        );
         await prisma.pageVersion.create({
           data: {
             id: newId(),
@@ -789,6 +900,7 @@ class AccountImporter implements ArchiveSink {
             source: record.source,
             code: check.ok ? check.code : pageViewerCode(record.source),
             abilities: check.ok ? check.abilities : pageAbilities(record.source),
+            ...(Object.keys(images).length ? { images } : {}),
             createdAt: new Date(record.createdAt),
           },
         });
@@ -797,6 +909,21 @@ class AccountImporter implements ArchiveSink {
       case "artifact":
         space.artifacts.set(record.id, { record, id: newId() });
         if (record.rootArtifactId) space.mapped(record.rootArtifactId);
+        return;
+      case "page_image":
+        space.mapped(record.pageId);
+        // Only the picture types a page accepts: the type ends up inside a data URL.
+        if (!/^image\/(png|jpeg|gif|webp)$/.test(record.mimeType)) return;
+        space.pageImages.set(record.id, { record, id: newId() });
+        return;
+      case "data_table":
+      case "data_table_row":
+      case "collection":
+      case "collection_record":
+      case "approval_rule":
+      case "notification_preference":
+        await space.workspace.record(record);
+        if (record.type === "data_table") this.counts.tables++;
         return;
       case "memory_document": {
         const botId = record.botId === null ? null : space.mapped(record.botId);
@@ -876,6 +1003,7 @@ class AccountImporter implements ArchiveSink {
         return;
       }
       case "routine": {
+        this.counts.routines++;
         const botId = space.mapped(record.botId);
         await prisma.routine.create({
           data: {
@@ -1028,6 +1156,9 @@ class AccountImporter implements ArchiveSink {
             autoSpeak: record.autoSpeak,
             teamChatAmbientEnabled: record.teamChatAmbientEnabled,
             teamChatRules: record.teamChatRules,
+            ...(record.avatarSetPinned === undefined
+              ? {}
+              : { avatarSetPinned: record.avatarSetPinned }),
             crossSpaceCommunication: record.crossSpaceCommunication,
             dailyCheckIns: record.dailyCheckIns,
             replyMode: record.replyMode,
@@ -1045,6 +1176,9 @@ class AccountImporter implements ArchiveSink {
     });
     if (!computer || !thread) throw new Error("Imported bot is missing its computer or thread");
     space.ids.set(record.id, bot.id);
+    this.imported.bots.set(record.id, { id: bot.id, spaceId: space.spaceId });
+    if (record.modelConnection)
+      this.imported.botConnections.push({ botId: bot.id, connection: record.modelConnection });
     space.bots.set(record.id, {
       id: bot.id,
       threadId: thread.id,
@@ -1110,6 +1244,7 @@ class AccountImporter implements ArchiveSink {
     await rm(space.messagesPath, { force: true });
     for (const [threadId, lastSeq] of space.threadSeqs) {
       if (lastSeq < 0) continue;
+      this.counts.chats++;
       await this.deps.prisma.thread.update({
         where: { id: threadId },
         data: { nextMessageSeq: lastSeq + 1 },
@@ -1119,11 +1254,16 @@ class AccountImporter implements ArchiveSink {
 
   private async storeArtifact(sourceId: string, bytes: Uint8Array) {
     const space = this.current!;
-    const artifact = space.artifacts.get(sourceId)!;
-    const { record } = artifact;
-    const botId = space.optional(record.botId) ?? undefined;
+    const image = space.pageImages.get(sourceId);
+    const file = space.artifacts.get(sourceId);
+    const artifact = (image ?? file)!;
+    const botId = file ? (space.optional(file.record.botId) ?? undefined) : undefined;
     const stored = await this.deps.artifacts.put(
-      { name: record.name, mimeType: record.mimeType, bytes },
+      {
+        name: file?.record.name ?? "page-image",
+        mimeType: artifact.record.mimeType,
+        bytes,
+      },
       space.context(botId),
     );
     artifact.stored = {
@@ -1202,6 +1342,26 @@ class AccountImporter implements ArchiveSink {
         });
       }
       if (rows.length) await this.deps.prisma.artifact.createMany({ data: rows });
+      this.counts.files += rows.filter((row) => !row.rootArtifactId).length;
+      const images = [...space.pageImages.values()].flatMap(({ record, id, stored }) =>
+        stored
+          ? [
+              {
+                id,
+                pageId: space.mapped(record.pageId),
+                spaceId: space.spaceId,
+                hash: stored.hash,
+                mimeType: record.mimeType,
+                width: record.width,
+                height: record.height,
+                size: stored.size,
+                storageKey: stored.storageKey,
+                createdAt: new Date(record.createdAt),
+              },
+            ]
+          : [],
+      );
+      if (images.length) await this.deps.prisma.pageImage.createMany({ data: images });
     });
     for (const [homeKey, staging] of space.homes)
       await this.deps.home.commit(homeKey, staging, space.context());
@@ -1248,8 +1408,9 @@ export async function importAccount(
   deps: AccountImportDeps,
   actor: Actor,
   body: AsyncIterable<Uint8Array>,
+  options: AccountImportOptions = {},
 ): Promise<AccountImportResult> {
-  const importer = new AccountImporter(deps, actor);
+  const importer = new AccountImporter(deps, actor, options);
   try {
     await readArchive(
       body,
@@ -1307,6 +1468,7 @@ export function mountAccountImportRoute(
         deps,
         actor,
         boundedBody(request.body, ACCOUNT_IMPORT_LIMITS.bodyBytes),
+        importOptions(request.headers),
       );
       if (result.spaces.length) {
         void publishRosterChange(deps.realtime, { userIds: [actor.userId] });
@@ -1314,7 +1476,10 @@ export function mountAccountImportRoute(
       return c.json(result);
     } catch (error) {
       if (error instanceof AccountImportError)
-        return c.json({ error: error.message }, error.status);
+        return c.json(
+          { error: error.message, ...(error.code ? { code: error.code } : {}) },
+          error.status,
+        );
       // The store already logged its outage as a warning; the person can try again.
       if (error instanceof ObjectStorageUnavailableError) {
         markExpectedFailure();
@@ -1324,6 +1489,19 @@ export function mountAccountImportRoute(
       return c.json({ error: "The import failed." }, 500);
     }
   });
+}
+
+function importOptions(headers: Headers): AccountImportOptions {
+  if (headers.get(ACCOUNT_IMPORT_SKIP_SECRETS_HEADER)) return { skipSecrets: true };
+  const sent = headers.get(ACCOUNT_IMPORT_PASSPHRASE_HEADER);
+  if (!sent) return {};
+  let passphrase: string;
+  try {
+    passphrase = decodeURIComponent(sent);
+  } catch {
+    return {};
+  }
+  return passphrase.length <= ACCOUNT_EXPORT_MAX_PASSPHRASE ? { passphrase } : {};
 }
 
 function importedBotColor(record: { id: string; color: string; avatarSet?: string | null }) {

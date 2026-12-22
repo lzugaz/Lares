@@ -440,6 +440,7 @@ describe("GET /api/account/export", () => {
     mountAccountExportRoute(app, {
       ...stores(),
       prisma: {} as never,
+      secrets: {} as never,
       auth: { readAccountExportToken, spendAccountExportToken },
     });
     const response = await app.request("/api/account/export?token=used");
@@ -454,6 +455,7 @@ describe("GET /api/account/export", () => {
     const spendAccountExportToken = vi.fn(async () => "user-1");
     mountAccountExportRoute(app, {
       ...stores(),
+      secrets: {} as never,
       // The account is active, so the failure happens while the export source is read.
       prisma: {
         user: {

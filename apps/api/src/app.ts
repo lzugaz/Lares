@@ -445,7 +445,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   } = await createMeetingServices({ prisma, jobs, events, webOrigin: env.webOrigin });
   // Every Space deletion, from account deletion, the organization sweep or an import rollback,
   // tears down the same bots, computers, meetings and secrets.
-  const spaceDeletionDeps: SpaceDeletionDeps = {
+  const spaceDeletionDeps = {
     prisma,
     sandbox,
     home,
@@ -457,7 +457,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     secrets,
     meetings,
     meetingCalendar,
-  };
+  } satisfies SpaceDeletionDeps;
   const { userDeviceSecret, userDeviceHub, userDevices, deviceUpgrade } = await appUserDevices(
     prisma,
     env,
@@ -865,12 +865,17 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   if (messagingInstallations) mountSlackInstallCallback(app, env.webOrigin);
   mountRpcRoute(app, router, requestSession, env);
   await mountBotAccess(app, { ...routerDeps, router, encryptionKey: env.encryptionKey }, mcpAuth);
-  mountExportRoutes(app, { prisma, auth, artifacts, home, sessionActor, env });
+  mountExportRoutes(app, { prisma, secrets, auth, artifacts, home, sessionActor, env });
   mountArtifactHttpRoutes(app, routerDeps, sessionActor, env);
   mountVoiceHttpRoutes(app, { prisma, secrets, env }, (c) => sessionActor(c.req.raw), env);
   mountAccountImportRoute(
     app,
-    { ...spaceDeletionDeps, maxArtifactBytes: env.maxUploadSizeBytes, realtime },
+    {
+      ...spaceDeletionDeps,
+      allowPrivateEndpoint: env.mcpAllowPrivateEndpoint,
+      maxArtifactBytes: env.maxUploadSizeBytes,
+      realtime,
+    },
     sessionActor,
   );
   if (meetingProvider) mountMeetingWebhook(app, meetings);

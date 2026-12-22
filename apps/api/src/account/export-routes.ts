@@ -1,3 +1,4 @@
+import type { SecretStore } from "@lares/adapter-kit";
 import type { Auth } from "@lares/auth";
 import type { Actor } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
@@ -13,6 +14,7 @@ export function mountExportRoutes(
   app: Hono,
   deps: AccountExportStores & {
     prisma: PrismaClient;
+    secrets: SecretStore;
     auth: Pick<
       Auth,
       | "readAccountExportToken"

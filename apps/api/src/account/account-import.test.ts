@@ -45,6 +45,7 @@ const deps = {
   home: untouched,
   jobs: untouched,
   artifacts: untouched,
+  secrets: untouched,
   dataDir: "/nonexistent",
   maxArtifactBytes: 1024,
 } as unknown as AccountImportDeps;
@@ -160,7 +161,7 @@ describe("account import archive", () => {
 
   it("rejects a newer version", async () => {
     const bytes = buildArchive([
-      ["manifest.json", JSON.stringify({ ...manifestFor([]), version: 2 })],
+      ["manifest.json", JSON.stringify({ ...manifestFor([]), version: 3 })],
     ]);
     await expect(importBytes(bytes)).rejects.toThrow("newer version of Lares");
   });

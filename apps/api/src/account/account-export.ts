@@ -4,12 +4,16 @@ import type { Auth } from "@lares/auth";
 import type {
   AccountExportExecutables,
   AccountExportManifest,
+  AccountExportProfile,
   AccountExportRecord,
 } from "@lares/contracts";
 import {
   ACCOUNT_EXPORT_FORMAT,
   ACCOUNT_EXPORT_MANIFEST_PATH,
   ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES,
+  ACCOUNT_EXPORT_MAX_PASSPHRASE,
+  ACCOUNT_EXPORT_MIN_PASSPHRASE,
+  ACCOUNT_EXPORT_SECRETS_PATH,
   ACCOUNT_EXPORT_VERSION,
   accountExportPaths,
 } from "@lares/contracts";
@@ -25,12 +29,16 @@ import { getLogger } from "@lares/logging";
 import type { ZipInputFile } from "fflate";
 import { Zip, ZipDeflate, ZipPassThrough } from "fflate";
 import type { Hono } from "hono";
+import { requestBodyLimit } from "../http/request-body-limit.js";
 import { isAccountHomePath } from "./account-home-path.js";
 import {
   MAX_ARCHIVE_ENTRIES,
   MAX_CENTRAL_DIRECTORY_BYTES,
   withZip64EntryCount,
 } from "./account-zip-format.js";
+import { sealWithPassphrase } from "./move/passphrase-crypto.js";
+import type { AccountMoveDeps } from "./move/read-account-profile.js";
+import { readAccountProfile } from "./move/read-account-profile.js";
 
 export type AccountExportStores = {
   artifacts: Pick<ArtifactStore, "get">;
@@ -191,11 +199,20 @@ async function* jsonLines(records: AsyncIterable<AccountExportRecord>): AsyncGen
   if (batch) yield encoder.encode(batch);
 }
 
-/** manifest.json, then per space its records, artifact bytes and bot workspace files. */
+/**
+ * manifest.json, the sealed passwords and keys if asked for, then per space its records, artifact
+ * bytes and bot workspace files.
+ */
 export async function* accountArchiveFiles(
   source: AccountExportSource,
   stores: AccountExportStores,
-  options: { signal?: AbortSignal; now?: Date } = {},
+  options: {
+    signal?: AbortSignal;
+    now?: Date;
+    account?: AccountExportProfile;
+    /** Passwords and keys, already encrypted with the person's passphrase. */
+    sealedSecrets?: string;
+  } = {},
 ): AsyncGenerator<ArchiveFile> {
   const manifest: AccountExportManifest = {
     format: ACCOUNT_EXPORT_FORMAT,
@@ -203,8 +220,12 @@ export async function* accountArchiveFiles(
     exportedAt: (options.now ?? new Date()).toISOString(),
     user: source.user,
     spaces: source.spaces.map(({ id, name, createdAt }) => ({ id, name, createdAt })),
+    ...(options.account ? { account: options.account } : {}),
+    ...(options.sealedSecrets ? { secrets: true } : {}),
   };
   yield { path: ACCOUNT_EXPORT_MANIFEST_PATH, data: [encoder.encode(JSON.stringify(manifest))] };
+  if (options.sealedSecrets)
+    yield { path: ACCOUNT_EXPORT_SECRETS_PATH, data: [encoder.encode(options.sealedSecrets)] };
   for (const space of source.spaces) {
     options.signal?.throwIfAborted();
     const tenant = { spaceId: space.id, userId: source.userId };
@@ -287,29 +308,45 @@ export function accountExportFilename(now = new Date()): string {
 /**
  * `GET /api/account/export?token=`: a plain navigation, so the browser or Electron saves the
  * download itself. The one-time token from `export.accountToken` is the only credential.
+ * `POST` is the same download with passwords and keys: the token and the passphrase that
+ * encrypts them arrive as form fields, so the passphrase is never part of a URL.
  */
 export function mountAccountExportRoute(
   app: Hono,
-  deps: AccountExportStores & {
-    prisma: PrismaClient;
-    auth: Pick<Auth, "readAccountExportToken" | "spendAccountExportToken">;
-  },
+  deps: AccountExportStores &
+    AccountMoveDeps & {
+      auth: Pick<Auth, "readAccountExportToken" | "spendAccountExportToken">;
+    },
 ): void {
-  app.get("/api/account/export", async (c) => {
-    const token = c.req.query("token") ?? "";
+  async function download(token: string, passphrase: string | null, signal: AbortSignal) {
+    const expired = () =>
+      new Response("Export link expired", {
+        status: 410,
+        headers: { "cache-control": "no-store" },
+      });
     // Read the link before spending it, so a failure while the archive is built leaves the
     // download retryable instead of stranding a one-time link the user never got to use.
     const userId = await deps.auth.readAccountExportToken(token);
     // A link issued just before the account was deactivated no longer downloads it.
-    if (!userId || (await accountDeactivated(deps.prisma, userId)))
-      return c.text("Export link expired", 410, { "cache-control": "no-store" });
+    if (!userId || (await accountDeactivated(deps.prisma, userId))) return expired();
     const now = new Date();
     const source = await readAccountExport(deps.prisma, userId);
+    const { profile, secrets } = await readAccountProfile(deps, userId, passphrase !== null);
+    const sealedSecrets =
+      secrets && passphrase !== null
+        ? await sealWithPassphrase(JSON.stringify(secrets), passphrase)
+        : undefined;
     // Spend it once the archive can be produced; losing a race answers like an expired link.
-    if ((await deps.auth.spendAccountExportToken(token)) !== userId)
-      return c.text("Export link expired", 410, { "cache-control": "no-store" });
-    const signal = c.req.raw.signal;
-    const body = zipStream(accountArchiveFiles(source, deps, { signal, now }), { signal });
+    if ((await deps.auth.spendAccountExportToken(token)) !== userId) return expired();
+    const body = zipStream(
+      accountArchiveFiles(source, deps, {
+        signal,
+        now,
+        account: profile,
+        ...(sealedSecrets ? { sealedSecrets } : {}),
+      }),
+      { signal },
+    );
     return new Response(body, {
       headers: {
         "content-type": "application/zip",
@@ -317,5 +354,22 @@ export function mountAccountExportRoute(
         "cache-control": "no-store",
       },
     });
+  }
+
+  app.get("/api/account/export", (c) =>
+    download(c.req.query("token") ?? "", null, c.req.raw.signal),
+  );
+  app.post("/api/account/export", requestBodyLimit(16 * 1024), async (c) => {
+    const form = await c.req.parseBody();
+    const token = typeof form.token === "string" ? form.token : "";
+    const passphrase = typeof form.passphrase === "string" ? form.passphrase : "";
+    if (
+      passphrase.length < ACCOUNT_EXPORT_MIN_PASSPHRASE ||
+      passphrase.length > ACCOUNT_EXPORT_MAX_PASSPHRASE
+    )
+      return c.text("The passphrase is too short or too long", 400, {
+        "cache-control": "no-store",
+      });
+    return download(token, passphrase, c.req.raw.signal);
   });
 }

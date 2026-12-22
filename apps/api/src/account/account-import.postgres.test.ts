@@ -8,7 +8,7 @@ import type {
   JobPublisher,
   SandboxProvider,
 } from "@lares/adapter-kit";
-import { LocalAgentHomeStore } from "@lares/adapters";
+import { EncryptedSecretStore, LocalAgentHomeStore } from "@lares/adapters";
 import type { AccountExportRecord, Actor } from "@lares/contracts";
 import { PAGE_SOURCE_MAX_BYTES } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
@@ -378,6 +378,8 @@ describePostgres("account import (PostgreSQL)", () => {
         sandbox: noop as SandboxProvider,
         jobs: noop as JobPublisher,
         memoryProviders: { resolve: async () => null },
+        secrets: new EncryptedSecretStore("account-import-test"),
+        allowPrivateEndpoint: false,
         dataDir: root,
         maxArtifactBytes: 1024 * 1024,
       },

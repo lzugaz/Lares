@@ -5,6 +5,12 @@ import { BotAvatarSetSchema } from "../bots/bot-avatar.js";
 import { ConversationModeSchema, Id, IsoDate, ReplyModeSchema } from "../ids.js";
 import { RoutineEventFiltersSchema, RoutineSchema } from "../routines/routine.js";
 import { ReplyQuotesSchema, ThreadMessageSchema } from "../threads/thread-message.js";
+import {
+  AccountExportProfileSchema,
+  AccountImportActionsSchema,
+  AccountImportSummarySchema,
+  accountSpaceRecordSchemas,
+} from "./account-move.js";
 
 /**
  * A whole account as one zip, to move between Lares installs (Cloud to self-hosted and back).
@@ -20,8 +26,9 @@ import { ReplyQuotesSchema, ThreadMessageSchema } from "../threads/thread-messag
  *   (a streamed zip cannot carry file modes back out). Left out when none are.
  *
  * Content is decrypted. Ids are the source install's; an import gives every row a new id and
- * rewrites references, including ids inside message blocks. Credentials, integrations, runs,
- * billing, computers and page links are not exported: they belong to the source install.
+ * rewrites references, including ids inside message blocks. Integrations, runs, billing,
+ * computers and page links are not exported: they belong to the source install. Passwords and
+ * keys travel only when asked, encrypted with the person's passphrase (`secrets.json`).
  */
 /** A page version number, within the database's 32-bit column. */
 const PageVersionNumber = z.number().int().positive().max(2_147_483_647);
@@ -30,7 +37,8 @@ export const ACCOUNT_EXPORT_PAGE_PATH = "/account-data/export";
 export const ACCOUNT_IMPORT_PAGE_PATH = "/account-data/import";
 
 export const ACCOUNT_EXPORT_FORMAT = "lares-account-export";
-export const ACCOUNT_EXPORT_VERSION = 1;
+/** 2 added tables, collections, page pictures, account settings and optional secrets. */
+export const ACCOUNT_EXPORT_VERSION = 2;
 export const ACCOUNT_EXPORT_MANIFEST_PATH = "manifest.json";
 /** Larger workspace files stay behind, matching the workspace export limit elsewhere. */
 export const ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES = 8 * 1024 * 1024;
@@ -42,16 +50,22 @@ export const accountExportPaths = {
     `spaces/${spaceId}/homes/${botId}/${path}`,
   executables: (spaceId: string) => `spaces/${spaceId}/executables.json`,
 };
+/** Encrypted passwords and keys, right after the manifest; only when the person asked. */
+export const ACCOUNT_EXPORT_SECRETS_PATH = "secrets.json";
 
 export const AccountExportExecutablesSchema = z.array(z.object({ botId: Id, path: z.string() }));
 export type AccountExportExecutables = z.infer<typeof AccountExportExecutablesSchema>;
 
 export const AccountExportManifestSchema = z.object({
   format: z.literal(ACCOUNT_EXPORT_FORMAT),
-  version: z.literal(ACCOUNT_EXPORT_VERSION),
+  version: z.union([z.literal(1), z.literal(ACCOUNT_EXPORT_VERSION)]),
   exportedAt: IsoDate,
   user: z.object({ name: z.string(), email: z.string(), timezone: z.string().nullable() }),
   spaces: z.array(z.object({ id: Id, name: z.string(), createdAt: IsoDate })),
+  /** Absent from version 1 archives. */
+  account: AccountExportProfileSchema.optional(),
+  /** The archive holds `secrets.json`. */
+  secrets: z.boolean().optional(),
 });
 export type AccountExportManifest = z.infer<typeof AccountExportManifestSchema>;
 
@@ -84,6 +98,8 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     autoSpeak: z.boolean(),
     modelProvider: z.string().nullable(),
     modelId: z.string().nullable(),
+    /** The source id of the connection the bot's own model runs on. */
+    modelConnection: Id.optional(),
     thinkingLevel: z.string().nullable(),
     disabledBuiltinTools: z.array(z.string()),
     teamChatAmbientEnabled: z.boolean(),
@@ -91,6 +107,7 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     crossSpaceCommunication: z.boolean(),
     dailyCheckIns: z.boolean().default(true),
     fleetManagement: z.boolean(),
+    avatarSetPinned: z.boolean().optional(),
     replyMode: ReplyModeSchema.default("chat"),
     // Older archives have none: their bots were shared.
     conversationMode: ConversationModeSchema.optional(),
@@ -158,6 +175,8 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     version: PageVersionNumber,
     title: PageTitleSchema,
     source: PageSourceSchema,
+    /** The version's pictures by name, as `page_image` record ids. */
+    images: z.record(z.string(), Id).optional(),
     createdAt: IsoDate,
   }),
   z.object({
@@ -293,11 +312,15 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     body: z.string(),
     createdAt: IsoDate,
   }),
+  ...accountSpaceRecordSchemas,
 ]);
 export type AccountExportRecord = z.infer<typeof AccountExportRecordSchema>;
 
 export const AccountImportResultSchema = z.object({
   spaces: z.array(z.object({ id: Id, name: z.string() })),
+  /** Both absent from servers older than these fields. */
+  summary: AccountImportSummarySchema.optional(),
+  actions: AccountImportActionsSchema.optional(),
 });
 export type AccountImportResult = z.infer<typeof AccountImportResultSchema>;
 
