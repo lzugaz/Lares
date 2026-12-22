@@ -60,6 +60,7 @@ In **Auto** and **Ask**, these always show a card, and **Always allow** doesn't 
 - A routine that watches a command or a site.
 - A payment, and a saved login or card the bot fills in.
 - The first use of your own computer in a space, and of each app on it.
+- Sharing a table with another bot ([Tables](./tables.md)). Deleting table rows and changing a column ask too, but can be allowed.
 
 **Never ask** runs all of them. The one exception is accepting another owner's bot connection, which
 it refuses when someone else started the run or outside content entered it.

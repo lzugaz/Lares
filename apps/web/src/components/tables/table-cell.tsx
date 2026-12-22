@@ -42,7 +42,7 @@ function TextCell({
   return (
     <Input
       aria-label={column.name}
-      className="h-9 min-w-40 rounded-none border-0 bg-transparent px-3 shadow-none focus-visible:ring-1"
+      size="lg" className="min-w-40 rounded-none border-0 bg-transparent px-3 shadow-none focus-visible:ring-1"
       type={column.type === "date" ? "date" : "text"}
       inputMode={column.type === "number" ? "decimal" : undefined}
       value={column.type === "date" ? draft.slice(0, 10) : draft}
@@ -163,7 +163,7 @@ function LinkCell({
   return (
     <OptionSelect
       aria-label={column.name}
-      className="h-9 min-w-40 border-0 bg-transparent shadow-none"
+      size="lg" className="min-w-40 border-0 bg-transparent shadow-none"
       disabled={readOnly}
       value={typeof value === "string" ? value : ""}
       options={[
@@ -206,7 +206,7 @@ export function TableCell({
       return (
         <OptionSelect
           aria-label={column.name}
-          className="h-9 min-w-40 border-0 bg-transparent shadow-none"
+          size="lg" className="min-w-40 border-0 bg-transparent shadow-none"
           disabled={readOnly}
           value={typeof value === "string" ? value : ""}
           options={[

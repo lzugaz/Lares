@@ -48,7 +48,7 @@ export const DataTableColumnSchema = z.object({
 });
 export type DataTableColumn = z.infer<typeof DataTableColumnSchema>;
 
-export const NewDataTableColumnSchema = z.object({
+const NewDataTableColumnSchema = z.object({
   name: ColumnNameSchema,
   type: DataTableColumnTypeSchema,
   options: OptionsSchema.optional(),
@@ -56,7 +56,7 @@ export const NewDataTableColumnSchema = z.object({
 });
 export type NewDataTableColumn = z.infer<typeof NewDataTableColumnSchema>;
 
-export const DATA_TABLE_BOT_PERMISSIONS = ["read", "write"] as const;
+const DATA_TABLE_BOT_PERMISSIONS = ["read", "write"] as const;
 export const DataTableBotPermissionSchema = z.enum(DATA_TABLE_BOT_PERMISSIONS);
 export type DataTableBotPermission = z.infer<typeof DataTableBotPermissionSchema>;
 
@@ -88,7 +88,7 @@ export const DataTableRowSchema = z.object({
 });
 export type DataTableRow = z.infer<typeof DataTableRowSchema>;
 
-export const DATA_TABLE_FILTER_OPS = [
+const DATA_TABLE_FILTER_OPS = [
   "eq",
   "neq",
   "contains",
@@ -99,14 +99,14 @@ export const DATA_TABLE_FILTER_OPS = [
   "empty",
   "not_empty",
 ] as const;
-export const DataTableFilterSchema = z.object({
+const DataTableFilterSchema = z.object({
   columnId: z.string().min(1).max(40),
   op: z.enum(DATA_TABLE_FILTER_OPS),
   value: z.unknown().optional(),
 });
 export type DataTableFilter = z.infer<typeof DataTableFilterSchema>;
 
-export const DataTableSortSchema = z.object({
+const DataTableSortSchema = z.object({
   columnId: z.string().min(1).max(40),
   direction: z.enum(["asc", "desc"]).default("asc"),
 });

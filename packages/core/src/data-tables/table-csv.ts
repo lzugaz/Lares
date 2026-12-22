@@ -63,7 +63,7 @@ function cellFor(type: DataTableColumnType, raw: string): unknown {
   return type === "text" || type === "long_text" ? raw : value;
 }
 
-export interface CsvTable {
+interface CsvTable {
   columns: NewDataTableColumn[];
   /** One entry per record, keyed by column position as a string. */
   rows: DataTableValues[];

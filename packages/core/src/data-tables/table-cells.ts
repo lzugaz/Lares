@@ -126,11 +126,11 @@ function columnFor(columns: readonly DataTableColumn[], key: string): DataTableC
   return named.length === 1 ? named[0] : undefined;
 }
 
-export function rowBytes(values: DataTableValues): number {
+function rowBytes(values: DataTableValues): number {
   return new TextEncoder().encode(JSON.stringify(values)).length;
 }
 
-export type RowCheck = { ok: true; values: DataTableValues } | { ok: false; error: string };
+type RowCheck = { ok: true; values: DataTableValues } | { ok: false; error: string };
 
 /** Keys may be column ids or names. Returns only non-empty cells, keyed by column id. */
 export function validateRowValues(

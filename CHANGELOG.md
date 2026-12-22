@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Ask about my screen.** Turn on a global shortcut (Cmd+Shift+Space, Ctrl+Shift+Space elsewhere, changeable) in **Settings → Computers**. It opens a small box above your windows with a picture of the window in front, and the bot's answer streams into it. **Open in Lares** continues the chat; **Do it for me** uses your computer with the usual approvals.
 - **Share your screen in a call.** A **Share screen** button in voice and group calls sends a picture whenever your screen changes, at most every 2 seconds, and a **Sharing screen** indicator with **Stop** stays visible. Pictures are held in memory only, go only to a bot whose model takes images, and with privacy mode on only to local models.
+- **Tables.** Databases that you and your bots fill in, like a simple spreadsheet: typed columns, CSV import and export, sorting, filtering and live updates. Choose which bots can read or edit each table; bots can create tables and change rows, and ask before deleting rows, changing columns or sharing. Turn it on in Settings → Labs ([Tables](docs/tables.md)).
 
 ### Fixed
 
