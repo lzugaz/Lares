@@ -711,6 +711,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
               resolveModel: executor.resolveModel,
             }),
           },
+    resolveModel: executor.resolveModel,
     analytics,
     experiments,
     pluginRepoFetcher: withListedServers(prisma, pluginRepoFetcher ?? fetchGitHubRepo),

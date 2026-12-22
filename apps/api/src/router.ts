@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import type {
   AgentHomeStore,
+  AgentRunRequest,
   ArtifactStore,
   JobPublisher,
   MediaGenerationProvider,
@@ -193,6 +194,12 @@ export interface RouterDeps {
   email?: TransactionalEmailProvider;
   onEmailError?: (error: unknown) => void;
   speechSummary?: VoiceDeps["speechSummary"];
+  /** The model a bot answers with, which a screen share checks can see pictures. */
+  resolveModel?: (scope: {
+    userId: string;
+    spaceId: string;
+    botId: string;
+  }) => Promise<AgentRunRequest["model"]>;
   env: {
     deploymentVoice?: NonNullable<VoiceDeps["env"]>["deploymentVoice"];
     /** Domain of bots' email addresses; unset when this server receives no email. */

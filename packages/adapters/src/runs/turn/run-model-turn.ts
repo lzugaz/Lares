@@ -3,6 +3,7 @@ import { isModelImageBlock, modelRoleConnectionId } from "@lares/contracts";
 import { BACKGROUND_HELPER_TRIGGER, isAppConnectionFollowUp, redactSecrets } from "@lares/core";
 import { isDatabaseUnavailable, recordUsage } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
+import { screenShareTurn } from "../../calls/screen-share.js";
 import { buildAgentMemoryPrompt } from "../../memory/memory-context.prompt.js";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { personSpeaker } from "../../runtime/context/history-speakers.js";
@@ -172,6 +173,12 @@ function modelTurnRequest(
   const currentTurnDataInPrompt =
     !scripted &&
     (run.trigger === "user" || run.trigger === "follow_up" || turn.turnContext.memoryIndexed);
+  // A person sharing their screen adds its newest frames to their own turns, from memory.
+  const screenShare = screenShareTurn(
+    { userId: run.userId, threadId: thread.id },
+    mainRunModel,
+    turn.tools.privacyMode,
+  );
   // Each document is hidden whole before it is cut to fit; the rest covers headings.
   const memoryText = buildAgentMemoryPrompt(memoryDocuments, undefined, (content) =>
     redactSecrets(content, runSecrets),
@@ -203,7 +210,7 @@ function modelTurnRequest(
         operationId: runId,
       });
     },
-    prompt: turnData ? `${prompt}\n\n${turnData}` : prompt,
+    prompt: [prompt, turnData, screenShare?.note].filter(Boolean).join("\n\n"),
     ...(speakers &&
     (run.trigger === "user" || (run.trigger === "follow_up" && sourceMessage?.role === "user"))
       ? { promptSpeaker: personSpeaker(people, run.userId) }
@@ -275,7 +282,9 @@ function modelTurnRequest(
       .filter((instruction): instruction is string => Boolean(instruction))
       .join("\n\n"),
     history: runtimeHistory,
-    currentTurnImages,
+    currentTurnImages: screenShare
+      ? [...(currentTurnImages ?? []), ...screenShare.images]
+      : currentTurnImages,
     currentRunRequiresImageInput,
     currentTurnImageFileFallback: Boolean(
       currentTurnImages?.length &&

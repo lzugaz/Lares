@@ -21,6 +21,7 @@ import {
   UpdateExternalConversationPolicyInput,
 } from "./external-conversations.js";
 import { MessageReactionSchema } from "./reactions.js";
+import { SCREEN_SHARE_MAX_FRAME_BYTES } from "./screen-share.js";
 import { SEARCH_QUERY_MAX_LENGTH, SearchQueryOutputSchema } from "./search.js";
 import { ChatAlertSchema, ThreadMessagePageSchema, ThreadSnapshotSchema } from "./thread.js";
 import { PinnedMessageSchema } from "./thread-message.js";
@@ -174,6 +175,23 @@ export const threadsRpc = {
             .int()
             .nonnegative()
             .max(7 * 24 * 60 * 60)
+            .optional(),
+        }),
+      )
+      .output(z.object({ ok: z.literal(true) })),
+    /**
+     * Your own screen in a call or chat: `start` is refused when the model cannot take pictures
+     * or privacy mode forbids a hosted one, `frame` is one JPEG held in memory for the next
+     * turn, and `stop` forgets them. Nothing is stored.
+     */
+    shareScreen: oc
+      .input(
+        threadTarget.safeExtend({
+          state: z.enum(["start", "frame", "stop"]),
+          /** Base64 JPEG, present with `frame`. */
+          frame: z
+            .string()
+            .max(SCREEN_SHARE_MAX_FRAME_BYTES * 2)
             .optional(),
         }),
       )

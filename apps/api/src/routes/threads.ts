@@ -37,6 +37,7 @@ import { bestEffort } from "@lares/logging";
 import { ORPCError } from "@orpc/server";
 import { HANG_UP_PROMPT } from "../bots/hidden-turns.prompt.js";
 import { assertTeachingSendAllowed, teachingHoldsChat } from "../bots/taught-skills.js";
+import { endScreenShare, shareScreen } from "../calls/screen-share.js";
 import {
   createRoutineTestRun,
   routineTestRunNonce,
@@ -642,9 +643,14 @@ export function threadsRoutes(ctx: RouterContext) {
           throw new ORPCError("CONFLICT", { message: "This call is no longer ringing." });
         return { ok: true as const };
       }),
+      shareScreen: authed.threads.shareScreen.handler(async ({ context, input }) => {
+        await shareScreen(deps, context.actor, input);
+        return { ok: true as const };
+      }),
       endCall: callsEnabled.threads.endCall.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);
         if (target.kind !== "bot") throw new IsolationError();
+        endScreenShare(context.actor, target.threadId);
         await assertTeachingSendAllowed(deps.prisma, context.actor, target.botId);
         const { botId, threadId } = target;
         // The bot's own call: its card keeps how long the user stayed on.
