@@ -215,7 +215,7 @@ export interface RouterDeps {
     creditCodes?: Map<string, CreditCode>;
     /** Labs features this deployment turns on for every account. */
     deploymentLabs?: LabFeature[];
-    phoneCallsEnabled?: boolean;
+    botCallsAllowed?: boolean;
     phoneCallRingSeconds?: number;
     maxUploadSizeBytes?: number;
     maxAttachmentsPerMessage?: number;
@@ -298,7 +298,7 @@ export function routerEnv(env: AppEnv): RouterDeps["env"] {
     publishedInboundOrigin: env.publishedInboundOrigin,
     deploymentLabs: env.deploymentLabs,
     deploymentVoice: env.deploymentVoice,
-    phoneCallsEnabled: env.phoneCallsEnabled,
+    botCallsAllowed: env.botCallsAllowed,
     phoneCallRingSeconds: env.phoneCallRingSeconds,
     navLinks: env.navLinks,
     adminEmails: env.adminEmails,

@@ -124,12 +124,10 @@ describe("loadEnv", () => {
     expect(loadEnv(source).inboundEmail).toEqual({ domain: "bots.example.xn--p1ai", secret });
   });
 
-  it("keeps calls off unless explicitly enabled", () => {
-    expect(loadEnv(base).phoneCallsEnabled).toBe(false);
-    for (const value of ["false", "1", ""]) {
-      expect(loadEnv({ ...base, PHONE_CALLS_ENABLED: value }).phoneCallsEnabled).toBe(false);
-    }
-    expect(loadEnv({ ...base, PHONE_CALLS_ENABLED: "true" }).phoneCallsEnabled).toBe(true);
+  it("allows bot calls unless the operator turns them off", () => {
+    expect(loadEnv(base).botCallsAllowed).toBe(true);
+    expect(loadEnv({ ...base, PHONE_CALLS_ENABLED: "" }).botCallsAllowed).toBe(true);
+    expect(loadEnv({ ...base, PHONE_CALLS_ENABLED: "false" }).botCallsAllowed).toBe(false);
   });
   it("parses the call ring window and falls back for invalid values", () => {
     expect(loadEnv(base).phoneCallRingSeconds).toBe(45);

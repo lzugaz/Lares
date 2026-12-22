@@ -27,6 +27,7 @@ import { DisclosureRow } from "../../components/models/model-connection-fields";
 import { VoiceModelConnectionActions } from "../../components/models/voice-model-connection-actions";
 import { NativeActionButton } from "../../components/native/native-action-button";
 import { NativeSwitch } from "../../components/native/native-switch";
+import { BotCallsSetting } from "../../components/settings/bot-calls-setting";
 import { LoadFailure } from "../../components/ui/load-failure";
 import { MenuPicker } from "../../components/ui/menu-picker";
 import { errorText } from "../../lib/api/user-error";
@@ -928,6 +929,7 @@ export default function VoiceSettings() {
             onPress={() => void testVoice()}
           />
         ) : null}
+        {deviceSettings ? <BotCallsSetting /> : null}
         {deviceSettings ? (
           <View style={styles.group}>
             <View style={styles.groupRow}>

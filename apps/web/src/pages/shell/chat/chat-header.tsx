@@ -21,7 +21,6 @@ export function ChatHeader({
   active,
   activeGroup,
   activeSnapshot,
-  phoneCallsEnabled,
   meetingsEnabled,
   voiceReady,
   inCall,
@@ -34,7 +33,6 @@ export function ChatHeader({
   active: Bot | undefined;
   activeGroup: Group | undefined;
   activeSnapshot: ThreadSnapshot | null;
-  phoneCallsEnabled: boolean;
   meetingsEnabled?: boolean;
   /** False while the voice status loads or no voice is connected; the button then opens voice settings. */
   voiceReady: boolean;
@@ -102,7 +100,7 @@ export function ChatHeader({
         <div />
       )}
       <div className="flex items-center justify-self-end gap-2">
-        {phoneCallsEnabled && (inGroup ? activeGroup : active) ? (
+        {(inGroup ? activeGroup : active) ? (
           <IconTooltip label={inCall ? t`Open call` : t`Call`}>
             <Button
               variant="floating"

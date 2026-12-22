@@ -108,6 +108,8 @@ export const AccountExportProfileSchema = z.object({
     composerModelPicker: z.boolean().nullable(),
     streamReplies: z.boolean().nullable(),
     notificationSounds: z.boolean(),
+    /** Absent from files exported before the setting existed. */
+    botCalls: z.boolean().optional(),
     avatarStyle: z.string(),
     botAvatarSet: z.string(),
     privacyMode: z.boolean(),

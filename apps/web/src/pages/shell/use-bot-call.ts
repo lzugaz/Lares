@@ -15,18 +15,15 @@ export function inCallWith(call: CallState | null, chat: CallChat): boolean {
 
 /** The call in progress, and calling a bot or group from the chat. */
 export function useBotCall({
-  phoneCallsEnabled,
   voiceStatus,
   openVoiceSettings,
 }: {
-  phoneCallsEnabled: boolean;
   voiceStatus: VoiceStatus | null;
   openVoiceSettings: () => void;
 }) {
   const call = useCallSession();
   /** Calls a bot, or opens voice settings first when no voice is connected. */
   function callBot(bot: Bot) {
-    if (!phoneCallsEnabled) return;
     if (!voiceStatus?.ready) {
       openVoiceSettings();
       return;
@@ -42,7 +39,6 @@ export function useBotCall({
   }
   /** Calls every bot of a group chat: they answer one after another, each in its own voice. */
   function callGroup(group: Group) {
-    if (!phoneCallsEnabled) return;
     if (!voiceStatus?.ready) {
       openVoiceSettings();
       return;

@@ -28,6 +28,7 @@ import { getLogger } from "@lares/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import { publishMessage, runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
+import { hasCallVoice } from "../voice/call-voice.js";
 
 const REASON_MAX = 120;
 const OPENING_MAX = 240;
@@ -37,15 +38,16 @@ type CallRequestStatus = CallRequestBlock["status"];
 
 /** Why the bot may not ring the user right now, or null when it may. */
 export async function callRequestRefusal(
-  prisma: Pick<PrismaClient, "message" | "userVoiceCredential">,
+  prisma: Pick<PrismaClient, "message" | "user" | "userVoiceCredential">,
   input: { userId: string; groupChat: boolean; now?: number; phoneCallCooldownMinutes?: number },
 ): Promise<string | null> {
   if (input.groupChat) return "Calls work in a one-to-one chat only. Send a message instead.";
-  const voice = await prisma.userVoiceCredential.findFirst({
-    where: { userId: input.userId },
-    select: { id: true },
+  const user = await prisma.user.findUnique({
+    where: { id: input.userId },
+    select: { botCalls: true },
   });
-  if (!voice) {
+  if (!user?.botCalls) return "The user turned off calls from bots. Send a message instead.";
+  if (!(await hasCallVoice(prisma, input.userId))) {
     return "The user has not connected a voice provider, so they cannot take a call. Send a message instead.";
   }
   const minutes = input.phoneCallCooldownMinutes ?? phoneCallSettings().phoneCallCooldownMinutes;
@@ -239,7 +241,7 @@ export async function requestUserCall(
     prisma: PrismaClient;
     events: ThreadEvents;
     jobs: JobPublisher;
-    phoneCallsEnabled?: boolean;
+    botCallsAllowed?: boolean;
     phoneCallCooldownMinutes?: number;
     phoneCallRingSeconds?: number;
     runLease?: ExecutorDeps["runLease"];
@@ -248,7 +250,7 @@ export async function requestUserCall(
   run: { id: string; spaceId: string; userId: string; threadId: string; botId: string },
   input: { reason: string; opening: string },
 ) {
-  if (!deps.phoneCallsEnabled) return { error: "Calls are disabled." };
+  if (!deps.botCallsAllowed) return { error: "Calls are disabled." };
   const request = newCallRequest({ ...input, phoneCallRingSeconds: deps.phoneCallRingSeconds });
   if ("error" in request) return request;
   // The call cooldown is per person across all their Spaces; every other read and

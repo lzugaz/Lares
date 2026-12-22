@@ -61,7 +61,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function renderHeader({ inGroup = false, calls = false } = {}) {
+function renderHeader({ inGroup = false } = {}) {
   act(() =>
     root.render(
       <ChatHeader
@@ -73,7 +73,6 @@ function renderHeader({ inGroup = false, calls = false } = {}) {
           inGroup ? ({ id: "group-1", name: "Team", members: [] } as unknown as Group) : undefined
         }
         activeSnapshot={null}
-        phoneCallsEnabled={calls}
         voiceReady={false}
         inCall={false}
         panelOpen={false}
@@ -86,12 +85,10 @@ function renderHeader({ inGroup = false, calls = false } = {}) {
 }
 
 it("offers the call button in a group chat as well as a bot chat", () => {
-  renderHeader({ inGroup: true, calls: true });
-  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
-  renderHeader({ calls: true });
-  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
   renderHeader({ inGroup: true });
-  expect(container.querySelector('[data-testid="call-button"]')).toBeNull();
+  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
+  renderHeader();
+  expect(container.querySelector('[data-testid="call-button"]')).not.toBeNull();
 });
 
 const gift = () => container.querySelector<HTMLButtonElement>('[aria-label="Invite a friend"]');

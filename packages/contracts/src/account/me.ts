@@ -24,6 +24,7 @@ export const MeSchema = z.object({
   labsAvailable: z.array(LabFeatureSchema).default([]),
   /** Deprecated: whether `labs` includes "board", kept for apps that predate Labs. */
   ticketBoardEnabled: z.boolean(),
+  /** Deprecated: current servers send true; calls a person starts are always available. */
   phoneCallsEnabled: z.boolean().default(false),
   /** Operator-configured menu links. Absent from older servers. */
   navLinks: z.array(NavLinkSchema).default([]),

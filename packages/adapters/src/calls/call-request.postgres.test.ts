@@ -79,7 +79,7 @@ postgres("call isolation and cooldown (PostgreSQL)", () => {
         cancel: vi.fn(),
         close: vi.fn(),
       };
-      const deps = { prisma, events: createThreadEvents(prisma), jobs, phoneCallsEnabled: true };
+      const deps = { prisma, events: createThreadEvents(prisma), jobs, botCallsAllowed: true };
       const input = { reason: "Review", opening: "Ready?" };
       // Agent runs ring from the worker; the API answers inside the owner's request.
       const ring = (run: (typeof runs)[number]) =>
@@ -249,7 +249,7 @@ postgres("call isolation and cooldown (PostgreSQL)", () => {
         cancel: vi.fn(),
         close: vi.fn(),
       };
-      const deps = { prisma, events: createThreadEvents(prisma), jobs, phoneCallsEnabled: true };
+      const deps = { prisma, events: createThreadEvents(prisma), jobs, botCallsAllowed: true };
       const ring = async (threadId: string, userId: string) => {
         const target = await run(threadId, userId);
         return runAsSystem("agent run tool call", () =>

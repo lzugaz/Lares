@@ -252,7 +252,7 @@ function botHistory(bot: { instructionHistory?: unknown }) {
 
 export function createRepos(
   prisma: PrismaClient,
-  capabilities: { phoneCallsEnabled?: boolean; phoneCallRingSeconds?: number } = {},
+  capabilities: { botCallsAllowed?: boolean; phoneCallRingSeconds?: number } = {},
 ) {
   async function listBotSectionsForSpaces(
     spaceIds: string[],
@@ -357,7 +357,7 @@ export function createRepos(
       bots.some((bot) => bot.userId !== actor.userId) && (await isSpaceOwner(prisma, actor));
     const threadIds = bots.flatMap((bot) => (bot.thread ? [bot.thread.id] : []));
     const callMessages =
-      capabilities.phoneCallsEnabled && threadIds.length
+      capabilities.botCallsAllowed && threadIds.length
         ? await prisma.message.findMany({
             where: {
               threadId: { in: threadIds },

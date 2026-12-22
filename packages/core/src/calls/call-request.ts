@@ -1,14 +1,18 @@
 import type { MessageBlock } from "@lares/contracts";
 import { CALL_CLIENT_NONCE_PREFIX } from "./call-nonce.js";
 
-/** Server settings shared by the API and worker. Calls require an explicit opt-in. */
+/**
+ * Server settings shared by the API and worker. Each person decides whether bots ring them;
+ * `PHONE_CALLS_ENABLED=false` turns bot calls off for the whole deployment. Calls a person starts
+ * do not depend on it.
+ */
 export function phoneCallSettings(source: Record<string, string | undefined> = {}) {
   const positive = (value: string | undefined, fallback: number) => {
     const parsed = Number(value);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
   };
   return {
-    phoneCallsEnabled: source.PHONE_CALLS_ENABLED === "true",
+    botCallsAllowed: source.PHONE_CALLS_ENABLED !== "false",
     phoneCallCooldownMinutes: positive(source.PHONE_CALL_COOLDOWN_MINUTES, 2),
     phoneCallRingSeconds: positive(source.PHONE_CALL_RING_SECONDS, 45),
   };

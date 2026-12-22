@@ -104,7 +104,7 @@ function calendarDevice(
 }
 
 export function threadsRoutes(ctx: RouterContext) {
-  const { deps, authed, callsEnabled, codexCatalog, repos, agentSkills } = ctx;
+  const { deps, authed, codexCatalog, repos, agentSkills } = ctx;
   /** The bot a reaction can wake: the thread's bot, or in a group the bot that wrote the message. */
   const reactedBotId = async (target: ThreadTarget, messageId: string) =>
     target.kind === "bot"
@@ -580,7 +580,7 @@ export function threadsRoutes(ctx: RouterContext) {
         }
         return { ok: true as const };
       }),
-      answerCall: callsEnabled.threads.answerCall.handler(async ({ context, input }) => {
+      answerCall: authed.threads.answerCall.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);
         if (target.kind !== "bot") throw new IsolationError();
         const answered = await settleCallRequest(deps, {
@@ -599,37 +599,33 @@ export function threadsRoutes(ctx: RouterContext) {
           answerKey: answered.answerKey,
         };
       }),
-      confirmCallAnswer: callsEnabled.threads.confirmCallAnswer.handler(
-        async ({ context, input }) => {
-          const target = await resolveThreadTarget(deps.prisma, context.actor, input);
-          if (target.kind !== "bot") throw new IsolationError();
-          const confirmed = await settleCallRequest(deps, {
-            threadId: target.threadId,
-            callId: input.callId,
-            userId: context.actor.userId,
-            from: ["answered"],
-            confirmAnswerKey: input.answerKey,
-          });
-          if (!confirmed) throw new ORPCError("CONFLICT", { message: "This call has ended." });
-          return { ok: true as const };
-        },
-      ),
-      releaseCallAnswer: callsEnabled.threads.releaseCallAnswer.handler(
-        async ({ context, input }) => {
-          const target = await resolveThreadTarget(deps.prisma, context.actor, input);
-          if (target.kind !== "bot") throw new IsolationError();
-          await settleCallRequest(deps, {
-            threadId: target.threadId,
-            callId: input.callId,
-            userId: context.actor.userId,
-            from: ["answered"],
-            status: "missed",
-            releaseAnswerKey: input.answerKey,
-          });
-          return { ok: true as const };
-        },
-      ),
-      declineCall: callsEnabled.threads.declineCall.handler(async ({ context, input }) => {
+      confirmCallAnswer: authed.threads.confirmCallAnswer.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        if (target.kind !== "bot") throw new IsolationError();
+        const confirmed = await settleCallRequest(deps, {
+          threadId: target.threadId,
+          callId: input.callId,
+          userId: context.actor.userId,
+          from: ["answered"],
+          confirmAnswerKey: input.answerKey,
+        });
+        if (!confirmed) throw new ORPCError("CONFLICT", { message: "This call has ended." });
+        return { ok: true as const };
+      }),
+      releaseCallAnswer: authed.threads.releaseCallAnswer.handler(async ({ context, input }) => {
+        const target = await resolveThreadTarget(deps.prisma, context.actor, input);
+        if (target.kind !== "bot") throw new IsolationError();
+        await settleCallRequest(deps, {
+          threadId: target.threadId,
+          callId: input.callId,
+          userId: context.actor.userId,
+          from: ["answered"],
+          status: "missed",
+          releaseAnswerKey: input.answerKey,
+        });
+        return { ok: true as const };
+      }),
+      declineCall: authed.threads.declineCall.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);
         if (target.kind !== "bot") throw new IsolationError();
         const declined = await settleCallRequest(deps, {
@@ -647,7 +643,7 @@ export function threadsRoutes(ctx: RouterContext) {
         await shareScreen(deps, context.actor, input);
         return { ok: true as const };
       }),
-      endCall: callsEnabled.threads.endCall.handler(async ({ context, input }) => {
+      endCall: authed.threads.endCall.handler(async ({ context, input }) => {
         const target = await resolveThreadTarget(deps.prisma, context.actor, input);
         if (target.kind !== "bot") throw new IsolationError();
         endScreenShare(context.actor, target.threadId);

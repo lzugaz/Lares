@@ -69,7 +69,7 @@ async function collect(env: AppEnv, prisma: PrismaClient, pool: Pool): Promise<D
       mcpAllowPrivateEndpoint: env.mcpAllowPrivateEndpoint,
       deploymentLabs: env.deploymentLabs,
       userDevicesEnabled: env.userDevicesEnabled,
-      phoneCallsEnabled: env.phoneCallsEnabled,
+      botCallsAllowed: env.botCallsAllowed,
       secretStore: process.env.SECRET_STORE?.trim() || "encrypted",
     },
     nodeVersion: process.version,

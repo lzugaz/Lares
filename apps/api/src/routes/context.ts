@@ -126,7 +126,7 @@ export function createRouterContext(deps: RouterDeps) {
     stillAuthorized?: () => Promise<boolean>;
   }>();
   const repos = createRepos(deps.prisma, {
-    phoneCallsEnabled: deps.env?.phoneCallsEnabled,
+    botCallsAllowed: deps.env?.botCallsAllowed,
     phoneCallRingSeconds: deps.env?.phoneCallRingSeconds,
   });
   const onboardingDeps = {
@@ -700,11 +700,6 @@ export function createRouterContext(deps: RouterDeps) {
     return result;
   });
 
-  const callsEnabled = authed.use(async ({ next }) => {
-    if (!deps.env?.phoneCallsEnabled) throw new ORPCError("NOT_FOUND");
-    return next();
-  });
-
   const boardEnabled = authed.use(async ({ context, next }) => {
     if (deps.env?.deploymentLabs?.includes("board")) return next();
     const user = await deps.prisma.user.findUnique({
@@ -799,7 +794,6 @@ export function createRouterContext(deps: RouterDeps) {
     taughtSkills,
     agentSkills,
     authed,
-    callsEnabled,
     boardEnabled,
     calendarEnabled,
     collectionsEnabled,

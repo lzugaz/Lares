@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Share your screen in a call.** A **Share screen** button in voice and group calls sends a picture whenever your screen changes, at most every 2 seconds, and a **Sharing screen** indicator with **Stop** stays visible. Pictures are held in memory only, go only to a bot whose model takes images, and with privacy mode on only to local models.
 - **Tables.** Databases that you and your bots fill in, like a simple spreadsheet: typed columns, CSV import and export, sorting, filtering and live updates. Choose which bots can read or edit each table; bots can create tables and change rows, and ask before deleting rows, changing columns or sharing. Turn it on in Settings → Labs ([Tables](docs/tables.md)).
 
+### Changed
+
+- **Talking to your bots is always on.** Hold-to-talk, the **Call** button, group calls and screen sharing no longer need `PHONE_CALLS_ENABLED`. Whether bots may ring you is now your own choice, **Settings → Voice → Bots can call me**, on by default. Servers that set `PHONE_CALLS_ENABLED=false` keep bot calls off; if you copied that line from `.env.example` and want bot calls, remove it.
+
 ### Fixed
 
 - **Web search finds results again.** The built-in search now loads Wikipedia and OpenStreetMap, which needed a contact address, and also asks Mojeek, Yahoo and Startpage, so bots still get results when Google, Bing or DuckDuckGo challenge automated searches.
