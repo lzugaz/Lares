@@ -8015,10 +8015,6 @@ msgstr "Get permission to record and share the transcript with this Space."
 msgid "Get started"
 msgstr "Get started"
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Get the mobile app"
-msgstr "Get the mobile app"
-
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Getting ready"

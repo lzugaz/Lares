@@ -8016,10 +8016,6 @@ msgstr "請先取得同意，再錄製會議並與此空間共用文字紀錄。
 msgid "Get started"
 msgstr "開始使用"
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Get the mobile app"
-msgstr "下載手機應用程式"
-
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Getting ready"

@@ -8009,10 +8009,6 @@ msgstr "Ottieni l'autorizzazione per registrare e condividere la trascrizione co
 msgid "Get started"
 msgstr "Inizia"
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Get the mobile app"
-msgstr "Scarica l'app mobile"
-
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Getting ready"

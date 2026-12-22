@@ -491,7 +491,6 @@ function ShellSidebarFooter({
         initials={initials}
         image={user?.image}
         email={localOwner ? undefined : user?.email}
-        showMobileApp={!localOwner}
         open={menuOpen}
         onOpenChange={(open) => {
           setMenuOpen(open);

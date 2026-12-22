@@ -154,7 +154,7 @@ it("opens integrations and keeps the existing account actions and links", async 
     "Calendar",
     "Board",
     "CRM",
-    "Get the mobile app",
+    "Tables",
     "Docs",
     "Changelog",
     "Log out",
@@ -172,15 +172,6 @@ it("omits Board when unavailable", async () => {
   expect(document.querySelector('[data-slot="popover-content"]')?.textContent).not.toContain(
     "Board",
   );
-});
-
-it("offers Google Play on Android", async () => {
-  vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Android");
-  await render();
-  const mobile = [...document.querySelectorAll("a")].find(
-    (link) => link.textContent === "Get the mobile app",
-  )!;
-  expect(mobile.href).toBe("https://play.google.com/store/apps/details?id=com.lares.app");
 });
 
 it("falls back when app artwork fails and accepts replacement artwork", async () => {
@@ -464,7 +455,6 @@ it("offers no sign-out, account or mobile app link where the owner has no accoun
           onSkills={vi.fn()}
           onArtifacts={() => {}}
           onSettings={() => {}}
-          showMobileApp={false}
         />
       </DesktopUpdatesProvider>,
     ),

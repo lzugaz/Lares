@@ -8015,10 +8015,6 @@ msgstr "Xin phép ghi âm và chia sẻ bản ghi lời với không gian này."
 msgid "Get started"
 msgstr "Bắt đầu"
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Get the mobile app"
-msgstr "Tải ứng dụng di động"
-
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Getting ready"

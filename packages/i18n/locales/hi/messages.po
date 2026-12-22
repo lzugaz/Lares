@@ -8015,10 +8015,6 @@ msgstr "रिकॉर्ड करने और ट्रांसक्रि
 msgid "Get started"
 msgstr "शुरू करें"
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Get the mobile app"
-msgstr "मोबाइल ऐप पाएँ"
-
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Getting ready"

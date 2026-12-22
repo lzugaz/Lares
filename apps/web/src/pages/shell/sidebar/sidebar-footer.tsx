@@ -4,7 +4,7 @@ import type {
   WorkspaceAppDescriptor,
   WorkspaceAppId,
 } from "@lares/contracts";
-import { ANDROID_APP_STORE_URL, CHANGELOG_URL, IOS_APP_STORE_URL } from "@lares/contracts";
+import { CHANGELOG_URL } from "@lares/contracts";
 import { workspaceAppLabel } from "@lares/i18n/workspace-apps";
 import {
   AppMarkStack,
@@ -36,7 +36,6 @@ import {
   Server,
   Settings,
   Sheet,
-  Smartphone,
   SquareKanban,
   Table2,
   UserPlus,
@@ -72,7 +71,6 @@ type Props = {
   onUsage?: () => void;
   onInvite?: () => void;
   /** False where the app store listings are not this server's apps. */
-  showMobileApp?: boolean;
   /** Absent where there is nothing to sign out of. */
   onLogOut?: () => void;
   signingOut?: boolean;
@@ -119,7 +117,6 @@ export function SidebarFooter({
   usage,
   onUsage,
   onInvite,
-  showMobileApp = true,
   onLogOut,
   signingOut,
   logOutError,
@@ -311,19 +308,6 @@ export function SidebarFooter({
               </Button>
             ))}
             <div className="my-1 border-t border-border" />
-            {showMobileApp ? (
-              <a
-                className={`${buttonVariants({ variant: "ghost", size: "lg" })} w-full justify-start gap-2.5 font-normal`}
-                href={
-                  /Android/i.test(navigator.userAgent) ? ANDROID_APP_STORE_URL : IOS_APP_STORE_URL
-                }
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Smartphone className="text-muted-foreground" strokeWidth={1.75} />
-                <Trans>Get the mobile app</Trans>
-              </a>
-            ) : null}
             {onInvite ? (
               <Button
                 variant="ghost"
