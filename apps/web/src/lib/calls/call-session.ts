@@ -52,7 +52,9 @@ import { recheckSessionOnUnauthorized, rpc } from "../query/rpc.js";
 import { errorText } from "../query/user-error";
 import { callAutoLanguage } from "./call-language-preference.js";
 import { pickUp } from "./call-pickup.js";
+import { thenSay } from "./call-sentences.js";
 import { dictation, usesServerDictation } from "./dictation.js";
+import { noteScreenShareEvent, stopScreenShare } from "./screen-share.js";
 import { speaker } from "./tts.js";
 
 /** `ringing` until the call picks up; the rest describe the conversation. */
@@ -347,6 +349,7 @@ export function endCall(): void {
 
 /** Stops the call on this device only. */
 function dropCall(): void {
+  stopScreenShare();
   pickup?.abort();
   pickup = null;
   openingPending = false;
@@ -552,6 +555,7 @@ function watchThread(chat: ReturnType<typeof callChat>) {
       if (isThreadSnapshotEvent(event)) commit(reduceThreadSnapshot(thread, event));
     },
     onEvent: (event) => {
+      noteScreenShareEvent(event);
       // The bot hung up: speak the farewell it wrote and stop there — the rest of its
       // work lands in the thread as chat, which the caller is no longer listening to.
       if (event.type !== "thread.call.ended" || event.payload.callId !== callId) return;
@@ -992,9 +996,4 @@ function replyFinished(message: ThreadMessage) {
 
 function runActive(snapshot: ThreadSnapshot | null) {
   return isRunWorking(snapshot?.run?.status);
-}
-
-/** One sentence after another, with a full stop only where the first has no ending of its own. */
-function thenSay(first: string, next: string): string {
-  return /[.!?…]["'”’)\]]*\s*$/.test(first) ? `${first.trimEnd()} ${next}` : `${first}. ${next}`;
 }

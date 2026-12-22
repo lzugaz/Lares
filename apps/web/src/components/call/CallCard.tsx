@@ -11,8 +11,10 @@ import {
   toggleTranscript,
   useCallSession,
 } from "../../lib/calls/call-session";
+import { useScreenShare } from "../../lib/calls/screen-share";
 import { useEventListener } from "../../lib/use-event-listener";
 import { CallWindow } from "./CallWindow";
+import { ScreenShareButton, ScreenShareStatus } from "./ScreenShare";
 import { SpeechRateButton } from "./SpeechRateButton";
 
 const BARS = [9, 15, 21, 15, 9];
@@ -184,6 +186,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
         </p>
       ) : null}
 
+      <ScreenShareStatus className="mb-4" />
       <div className="flex items-center justify-center gap-3">
         <Button
           variant={call.muted ? "default" : "secondary"}
@@ -195,6 +198,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
         >
           {call.muted ? <MicOff className="size-5" /> : <Mic className="size-5" />}
         </Button>
+        {!ringing ? <ScreenShareButton call={call} /> : null}
         <Button
           variant="destructive"
           size="icon-lg"
@@ -214,6 +218,7 @@ export function CallReturnBar() {
   const { t } = useLingui();
   const call = useCallSession();
   const elapsed = useCallElapsed(call);
+  const sharing = useScreenShare().status === "sharing";
   if (!call?.minimized) return null;
   return (
     <button
@@ -226,6 +231,12 @@ export function CallReturnBar() {
       <span className="ms-1 tabular-nums">
         {call.phase === "ringing" ? t`Calling…` : callClock(elapsed)}
       </span>
+      {sharing ? (
+        <span className="ms-2 flex items-center gap-1.5 rounded-full bg-destructive px-2 text-destructive-foreground">
+          <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-current" />
+          {t`Sharing screen`}
+        </span>
+      ) : null}
     </button>
   );
 }
