@@ -765,7 +765,10 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["tables/update", { tableId: "missing-table", name: "Test" }],
       ["tables/remove", { tableId: "missing-table" }],
       ["tables/addColumn", { tableId: "missing-table", name: "Col", type: "text" }],
-      ["tables/updateColumn", { tableId: "missing-table", columnId: "missing-column", name: "Col" }],
+      [
+        "tables/updateColumn",
+        { tableId: "missing-table", columnId: "missing-column", name: "Col" },
+      ],
       ["tables/removeColumn", { tableId: "missing-table", columnId: "missing-column" }],
       ["tables/rows/query", { tableId: "missing-table" }],
       ["tables/rows/insert", { tableId: "missing-table", rows: [{}] }],
