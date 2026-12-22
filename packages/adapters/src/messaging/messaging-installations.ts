@@ -317,18 +317,8 @@ export class MessagingInstallations implements MessagingInstallationStore {
     });
   }
 
-  async removeForBot(bot: { id: string; spaceId: string; userId: string }): Promise<void> {
-    await runAsSystem("disconnect deleted bot messaging installations", async () => {
-      const installations = await this.prisma.messagingInstallation.findMany({
-        where: { spaceId: bot.spaceId, userId: bot.userId },
-      });
-      for (const installation of installations) {
-        if (installation.botId === bot.id) await this.removeOwned(installation);
-        // A channel answering as this bot in a workspace kept by another goes back to that
-        // workspace's bot, so its settings outlive the bot.
-        else await moveChannels(this.prisma, installation, bot.id, installation.botId);
-      }
-    });
+  removeForBot(bot: { id: string; spaceId: string; userId: string }): Promise<void> {
+    return removeBotInstallations(this.cleanup, bot);
   }
 
   async targets(): Promise<Array<{ id: string; botId: string; workspaceId: string }>> {
@@ -340,34 +330,8 @@ export class MessagingInstallations implements MessagingInstallationStore {
     );
   }
 
-  private async removeOwned(installation: {
-    id: string;
-    provider: string;
-    spaceId: string;
-    userId: string;
-    ciphertext: string;
-  }) {
-    const removed = credential(installation.id, installation.ciphertext);
-    await this.prisma.$transaction(async (tx) => {
-      await tx.messagingIdentity.deleteMany({
-        where: {
-          spaceId: installation.spaceId,
-          provider: installation.provider,
-          dmThreadId: { startsWith: `${installation.provider}~${installation.id}:` },
-        },
-      });
-      const result = await tx.messagingInstallation.deleteMany({
-        where: {
-          id: installation.id,
-          spaceId: installation.spaceId,
-          userId: installation.userId,
-          ciphertext: installation.ciphertext,
-        },
-      });
-      if (result.count !== 1) throw new Error("Workspace connection changed; try again");
-      await recordSecretCleanup(this.cleanup, tx, removed);
-    });
-    await finishSecretCleanup(this.cleanup, removed);
+  private removeOwned(installation: OwnedInstallation) {
+    return removeInstallation(this.cleanup, installation);
   }
 
   async isActive(id: string): Promise<boolean> {
@@ -421,6 +385,62 @@ export class MessagingInstallations implements MessagingInstallationStore {
     ]);
     return bot && member ? row : null;
   }
+}
+
+type OwnedInstallation = {
+  id: string;
+  provider: string;
+  spaceId: string;
+  userId: string;
+  ciphertext: string;
+};
+
+/** Disconnects an installation: its linked addresses, its row and its credential. */
+export async function removeInstallation(
+  cleanup: SecretCleanupDeps,
+  installation: OwnedInstallation,
+): Promise<void> {
+  const prisma = cleanup.prisma as PrismaClient;
+  const removed = credential(installation.id, installation.ciphertext);
+  await prisma.$transaction(async (tx) => {
+    await tx.messagingIdentity.deleteMany({
+      where: {
+        spaceId: installation.spaceId,
+        provider: installation.provider,
+        dmThreadId: { startsWith: `${installation.provider}~${installation.id}:` },
+      },
+    });
+    const result = await tx.messagingInstallation.deleteMany({
+      where: {
+        id: installation.id,
+        spaceId: installation.spaceId,
+        userId: installation.userId,
+        ciphertext: installation.ciphertext,
+      },
+    });
+    if (result.count !== 1) throw new Error("Workspace connection changed; try again");
+    await recordSecretCleanup(cleanup, tx, removed);
+  });
+  await finishSecretCleanup(cleanup, removed);
+}
+
+/** Disconnects the installations of a bot being deleted, on every chat app. */
+export async function removeBotInstallations(
+  cleanup: SecretCleanupDeps,
+  bot: { id: string; spaceId: string; userId: string },
+): Promise<void> {
+  const prisma = cleanup.prisma as PrismaClient;
+  await runAsSystem("disconnect deleted bot messaging installations", async () => {
+    const installations = await prisma.messagingInstallation.findMany({
+      where: { spaceId: bot.spaceId, userId: bot.userId },
+    });
+    for (const installation of installations) {
+      if (installation.botId === bot.id) await removeInstallation(cleanup, installation);
+      // A channel answering as this bot in a workspace kept by another goes back to that
+      // workspace's bot, so its settings outlive the bot.
+      else await moveChannels(prisma, installation, bot.id, installation.botId);
+    }
+  });
 }
 
 /** A workspace's channels answer as the bot it answers as, history and settings kept. */

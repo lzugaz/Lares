@@ -303,6 +303,13 @@ export const integrationsRpc = {
     status: oc
       .input(z.object({ includeLinkableBots: z.boolean().optional() }).optional())
       .output(MessagingStatusSchema),
+    telegram: {
+      /** Connects the caller's own Telegram bot, answering as their bot `botId`. */
+      connect: oc
+        .input(z.object({ botId: Id, token: z.string().min(1).max(200) }))
+        .output(z.object({ ok: z.literal(true) })),
+      disconnect: oc.output(z.object({ ok: z.literal(true) })),
+    },
     link: {
       /** Issue a short-lived code the user sends to the line from a chat app. */
       start: oc.input(z.object({ botId: Id })).output(

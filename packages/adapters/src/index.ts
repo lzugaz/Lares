@@ -178,6 +178,7 @@ export * from "./messaging/team-chat/team-chat.js";
 export * from "./messaging/team-chat/team-chat-judge.js";
 export { renderTeamChatEngagementPrompt } from "./messaging/team-chat/team-chat-judge.prompt.js";
 export * from "./messaging/team-chat/team-chat-messaging.js";
+export * from "./messaging/telegram-bots/telegram-bots.js";
 export { approvedModelCreditOffering, modelCreditOfferings } from "./model-credits/offerings.js";
 export {
   approvedModelCreditCatalogEntry,
@@ -270,6 +271,10 @@ export { SerenityMemoryProvider } from "./providers/memory/serenity/serenity-mem
 export { SupermemoryMemoryProvider } from "./providers/memory/supermemory/supermemory-memory-provider.js";
 export * from "./providers/messaging/sendblue/sendblue-emulator.js";
 export * from "./providers/messaging/slack/slack-install-provider.js";
+export {
+  TELEGRAM_SECRET_HEADER,
+  telegramOwnBot,
+} from "./providers/messaging/telegram/telegram-messaging.js";
 export * from "./providers/partner-program/dub/dub-partner-program.js";
 export * from "./providers/secret-store/infisical/infisical-secret-store.js";
 export * from "./providers/voice/cartesia/cartesia-voice.js";

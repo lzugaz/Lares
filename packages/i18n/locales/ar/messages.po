@@ -2033,6 +2033,10 @@ msgstr "حظر Android الإشعارات."
 msgid "Another agent"
 msgstr "وكيل آخر"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Another app is receiving this bot's messages."
+msgstr "يستقبل تطبيق آخر رسائل هذا البوت."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Another app uses this shortcut. Choose a different one."
 msgstr "يستخدم تطبيق آخر هذا الاختصار. اختر اختصارًا مختلفًا."
@@ -2721,6 +2725,7 @@ msgstr "بوت"
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -2787,6 +2792,10 @@ msgstr "أسلوب البوت"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Bot templates"
 msgstr "قوالب البوتات"
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Bot token"
+msgstr "رمز البوت"
 
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Bot's model"
@@ -3119,6 +3128,7 @@ msgstr "لا يمكن قراءة الصور"
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -4020,6 +4030,7 @@ msgstr "تأكيد الإزالة"
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Connect"
@@ -4034,6 +4045,7 @@ msgstr "ربط {0}"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Connect {app}"
 msgstr "ربط {app}"
 
@@ -6027,6 +6039,10 @@ msgstr "تعذّر التحقق من سطر الأوامر المحلي"
 msgid "Couldn't change the app icon"
 msgstr "تعذّر تغيير أيقونة التطبيق"
 
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Couldn't connect the Telegram bot"
+msgstr "تعذّر ربط بوت Telegram"
+
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t copy the draft"
 msgstr "تعذّر نسخ المسودة"
@@ -6194,6 +6210,10 @@ msgstr "إنشاء عميل OAuth لـ {name}"
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 msgid "Create a bot first to assign tickets."
 msgstr "أنشئ بوتًا أولًا لتعيين التذاكر."
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Create a bot with <0>@BotFather</0> and paste its token."
+msgstr "أنشئ بوتًا باستخدام <0>@BotFather</0> والصق رمزه."
 
 #: apps/mobile/app/collections/index.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -6949,6 +6969,10 @@ msgstr "قطع الاتصال بـ {name}"
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Disconnect {name}?"
 msgstr "قطع الاتصال بـ {name}؟"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Disconnect bot"
+msgstr "فصل البوت"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -9181,6 +9205,7 @@ msgstr "تقييد الأدوات"
 msgid "Line busy"
 msgstr "الخط مشغول"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: packages/i18n/src/search.ts
 msgid "Link"
 msgstr "رابط"
@@ -15230,6 +15255,10 @@ msgstr "حاسوب الفريق"
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "التفاصيل التقنية"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
+msgstr "لم يعد Telegram يقبل رمز هذا البوت. افصل البوت ثم اربطه من جديد."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"

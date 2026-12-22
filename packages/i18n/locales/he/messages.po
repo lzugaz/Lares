@@ -2033,6 +2033,10 @@ msgstr "Android חסם את ההתראות."
 msgid "Another agent"
 msgstr "סוכן אחר"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Another app is receiving this bot's messages."
+msgstr "אפליקציה אחרת מקבלת את ההודעות של הבוט הזה."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Another app uses this shortcut. Choose a different one."
 msgstr "אפליקציה אחרת משתמשת בקיצור הזה. בחרו קיצור אחר."
@@ -2721,6 +2725,7 @@ msgstr "בוט"
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -2787,6 +2792,10 @@ msgstr "סגנון בוט"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Bot templates"
 msgstr "תבניות בוטים"
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Bot token"
+msgstr "אסימון הבוט"
 
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Bot's model"
@@ -3119,6 +3128,7 @@ msgstr "לא ניתן לקרוא תמונות"
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -4020,6 +4030,7 @@ msgstr "אישור ההסרה"
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Connect"
@@ -4034,6 +4045,7 @@ msgstr "חיבור {0}"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Connect {app}"
 msgstr "חיבור {app}"
 
@@ -6027,6 +6039,10 @@ msgstr "לא ניתן לאמת את כלי שורת הפקודה המקומי"
 msgid "Couldn't change the app icon"
 msgstr "לא ניתן היה לשנות את סמל האפליקציה"
 
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Couldn't connect the Telegram bot"
+msgstr "לא ניתן לחבר את הבוט של Telegram"
+
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t copy the draft"
 msgstr "לא ניתן להעתיק את הטיוטה"
@@ -6194,6 +6210,10 @@ msgstr "יצירת לקוח OAuth של {name}"
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 msgid "Create a bot first to assign tickets."
 msgstr "יש ליצור בוט קודם כדי להקצות כרטיסים."
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Create a bot with <0>@BotFather</0> and paste its token."
+msgstr "צרו בוט עם <0>@BotFather</0> והדביקו את האסימון שלו."
 
 #: apps/mobile/app/collections/index.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -6949,6 +6969,10 @@ msgstr "ניתוק {name}"
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Disconnect {name}?"
 msgstr "לנתק את {name}?"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Disconnect bot"
+msgstr "ניתוק הבוט"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -9181,6 +9205,7 @@ msgstr "הגבלת כלים"
 msgid "Line busy"
 msgstr "הקו תפוס"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: packages/i18n/src/search.ts
 msgid "Link"
 msgstr "קישור"
@@ -15230,6 +15255,10 @@ msgstr "מחשב הצוות"
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "פרטים טכניים"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
+msgstr "Telegram כבר לא מקבל את האסימון של הבוט הזה. נתקו את הבוט וחברו אותו שוב."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"

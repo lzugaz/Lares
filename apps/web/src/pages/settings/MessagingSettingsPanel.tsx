@@ -17,6 +17,7 @@ import {
   messagingRequests,
 } from "@lares/core";
 import { fetchFresh, writeSaved } from "@lares/core/query";
+import { bestEffort } from "@lares/logging/best-effort";
 import {
   Button,
   buttonVariants,
@@ -47,6 +48,7 @@ import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { SpaceRpcProvider, useSpaceRpc } from "../../lib/query/space-rpc";
 import { useEventListener } from "../../lib/use-event-listener";
 import { ExternalConversationSettings } from "./ExternalConversationSettings";
+import { TelegramBotConnect } from "./TelegramBotConnect";
 
 const LINK_POLL_MS = 3_000;
 const NO_INSTALLATIONS: MessagingInstallationsStatus = { available: false, installations: [] };
@@ -320,7 +322,14 @@ export function MessagingSettingsPanel() {
   const hasRequests = invites.length > 0 || connectionRequests.length > 0;
   const hasConversations =
     joinedChannels.length > 0 || otherConnections.length > 0 || externalConversations.length > 0;
-  const hasChatApps = showSlack || linkProviders.length > 0 || otherIdentities.length > 0;
+  const ownTelegram = status?.telegramBot?.connected;
+  // Offered until the person has a bot; a server with its own Telegram bot never asks for one.
+  const offerTelegram =
+    Boolean(status?.telegramBot?.connectable) &&
+    !ownTelegram &&
+    !linkProviders.includes("telegram");
+  const hasChatApps =
+    showSlack || offerTelegram || linkProviders.length > 0 || otherIdentities.length > 0;
 
   async function startLink(row: string, provider: string, botId: string) {
     const request = linkGuard.begin();
@@ -611,36 +620,113 @@ export function MessagingSettingsPanel() {
    * A linked account. `movable` offers a code for another bot: sent from this account, it
    * moves the same link, chats and all.
    */
-  const identityRow = (identity: MessagingStatus["identities"][number], movable = false) => (
-    <SettingsRow
-      key={identity.id}
-      label={
-        <AppLabel
-          provider={identity.provider}
-          detail={`${identity.displayName ?? identity.address}, ${identity.botName}`}
-        />
-      }
-      control={rowMenu(
-        identity.provider,
-        movable && accountBots.length > 1 ? (
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger disabled={issuingLink}>
-              <Trans>Change bot</Trans>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              {botItems(`identity:${identity.id}`, identity.provider, identity.botId)}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        ) : null,
-        {
-          label: <Trans>Unlink</Trans>,
-          run: () => rpc.messaging.identities.unlink({ identityId: identity.id }),
-        },
-      )}
+  const changeBotSubmenu = (identity: MessagingStatus["identities"][number]) => (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger disabled={issuingLink}>
+        <Trans>Change bot</Trans>
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        {botItems(`identity:${identity.id}`, identity.provider, identity.botId)}
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  );
+
+  const identityRow = (identity: MessagingStatus["identities"][number], movable = false) => {
+    const change = movable && accountBots.length > 1 ? changeBotSubmenu(identity) : null;
+    const ownBot = identity.provider === "telegram" ? ownTelegram : undefined;
+    return (
+      <SettingsRow
+        key={identity.id}
+        label={
+          <AppLabel
+            provider={identity.provider}
+            detail={[ownBot?.username, identity.displayName ?? identity.address, identity.botName]
+              .filter(Boolean)
+              .join(", ")}
+          />
+        }
+        control={rowMenu(
+          identity.provider,
+          ownBot ? (
+            <>
+              {change}
+              {disconnectTelegramItem()}
+            </>
+          ) : (
+            change
+          ),
+          {
+            label: <Trans>Unlink</Trans>,
+            run: () => rpc.messaging.identities.unlink({ identityId: identity.id }),
+          },
+        )}
+      >
+        {ownBot ? telegramProblem() : null}
+        {linkCodeFor(`identity:${identity.id}`)}
+      </SettingsRow>
+    );
+  };
+
+  const disconnectTelegramItem = () => (
+    <DropdownMenuItem
+      variant="destructive"
+      onClick={() => void act(() => rpc.messaging.telegram.disconnect())}
     >
-      {linkCodeFor(`identity:${identity.id}`)}
+      <Trans>Disconnect bot</Trans>
+    </DropdownMenuItem>
+  );
+
+  function telegramProblem() {
+    if (!ownTelegram?.problem) return null;
+    return (
+      <Notice tone="warning">
+        {ownTelegram.problem === "revoked"
+          ? t`Telegram no longer accepts this bot's token. Disconnect the bot and connect it again.`
+          : t`Another app is receiving this bot's messages.`}
+      </Notice>
+    );
+  }
+
+  /** A person's own bot before anyone is linked to it: link, or disconnect the bot. */
+  const ownTelegramRow = (username: string) => (
+    <SettingsRow
+      key="telegram"
+      label={<AppLabel provider="telegram" detail={username} />}
+      control={
+        <>
+          {linkAction("app:telegram", "telegram", <Trans>Link</Trans>, connectLabel("telegram"))}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="text-muted-foreground"
+                  aria-label={optionsLabel("telegram")}
+                />
+              }
+            >
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-auto min-w-44">
+              {disconnectTelegramItem()}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </>
+      }
+    >
+      {telegramProblem()}
+      {linkCodeFor("app:telegram")}
     </SettingsRow>
   );
+
+  /** A new connection leads straight to linking the person's Telegram account. */
+  async function telegramConnected(botId: string) {
+    linkGuard.invalidate();
+    setLinkRequest(null);
+    await bestEffort("refresh messaging settings", refresh());
+    await startLink("app:telegram", "telegram", botId);
+  }
 
   const memberLinkRow = (
     <SettingsRow
@@ -740,6 +826,7 @@ export function MessagingSettingsPanel() {
           {linkProviders.map((provider) => {
             const linked = identitiesOf(provider);
             if (linked.length) return linked.map((identity) => identityRow(identity, true));
+            if (provider === "telegram" && ownTelegram) return ownTelegramRow(ownTelegram.username);
             return (
               <SettingsRow
                 key={provider}
@@ -755,6 +842,12 @@ export function MessagingSettingsPanel() {
               </SettingsRow>
             );
           })}
+          {offerTelegram ? (
+            <TelegramBotConnect
+              bots={accountBots.filter((bot) => !linkedBots.has(bot.id))}
+              onConnected={telegramConnected}
+            />
+          ) : null}
           {otherIdentities.map((identity) => identityRow(identity))}
         </SettingsGroup>
       ) : null}

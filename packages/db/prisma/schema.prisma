@@ -3896,6 +3896,11 @@ model MessagingInstallation {
   bot Bot @relation(fields: [botId], references: [id], onDelete: Cascade)
   ciphertext String
   ownerAddress String?
+  /// Long-polled chat apps only: the next update to ask for, and when it was saved.
+  pollOffset BigInt?
+  pollOffsetAt DateTime?
+  /// Why polling is stopped or failing: "revoked" or "conflict".
+  pollProblem String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([provider, workspaceId])

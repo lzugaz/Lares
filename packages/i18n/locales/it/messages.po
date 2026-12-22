@@ -2027,6 +2027,10 @@ msgstr "Android ha bloccato le notifiche."
 msgid "Another agent"
 msgstr "Un altro agente"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Another app is receiving this bot's messages."
+msgstr "Un'altra app sta ricevendo i messaggi di questo bot."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Another app uses this shortcut. Choose a different one."
 msgstr "Un’altra app usa questa scorciatoia. Scegline un’altra."
@@ -2715,6 +2719,7 @@ msgstr "bot"
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -2781,6 +2786,10 @@ msgstr "Stile del bot"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Bot templates"
 msgstr "Modelli di bot"
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Bot token"
+msgstr "Token del bot"
 
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Bot's model"
@@ -3113,6 +3122,7 @@ msgstr "Non può leggere le immagini"
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -4014,6 +4024,7 @@ msgstr "Conferma rimozione"
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Connect"
@@ -4028,6 +4039,7 @@ msgstr "Connetti {0}"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Connect {app}"
 msgstr "Connetti {app}"
 
@@ -6021,6 +6033,10 @@ msgstr "Impossibile verificare la CLI locale"
 msgid "Couldn't change the app icon"
 msgstr "Impossibile cambiare l'icona dell'app"
 
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Couldn't connect the Telegram bot"
+msgstr "Impossibile collegare il bot Telegram"
+
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t copy the draft"
 msgstr "Impossibile copiare la bozza"
@@ -6188,6 +6204,10 @@ msgstr "Crea client OAuth {name}"
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 msgid "Create a bot first to assign tickets."
 msgstr "Crea prima un bot per assegnare i ticket."
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Create a bot with <0>@BotFather</0> and paste its token."
+msgstr "Crea un bot con <0>@BotFather</0> e incolla il suo token."
 
 #: apps/mobile/app/collections/index.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -6943,6 +6963,10 @@ msgstr "Disconnetti {name}"
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Disconnect {name}?"
 msgstr "Disconnettere {name}?"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Disconnect bot"
+msgstr "Scollega bot"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -9175,6 +9199,7 @@ msgstr "Limita strumenti"
 msgid "Line busy"
 msgstr "Linea occupata"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: packages/i18n/src/search.ts
 msgid "Link"
 msgstr "Link"
@@ -15224,6 +15249,10 @@ msgstr "Computer del team"
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "Dettagli tecnici"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
+msgstr "Telegram non accetta più il token di questo bot. Scollega il bot e collegalo di nuovo."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"

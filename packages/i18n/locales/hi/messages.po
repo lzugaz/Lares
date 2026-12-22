@@ -2033,6 +2033,10 @@ msgstr "Android ने सूचनाएँ ब्लॉक कर दीं।
 msgid "Another agent"
 msgstr "दूसरा एजेंट"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Another app is receiving this bot's messages."
+msgstr "कोई दूसरा ऐप इस बॉट के संदेश ले रहा है।"
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Another app uses this shortcut. Choose a different one."
 msgstr "कोई दूसरा ऐप यह शॉर्टकट इस्तेमाल करता है। कोई और चुनें।"
@@ -2721,6 +2725,7 @@ msgstr "बॉट"
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -2787,6 +2792,10 @@ msgstr "बॉट शैली"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Bot templates"
 msgstr "बॉट टेम्पलेट"
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Bot token"
+msgstr "बॉट टोकन"
 
 #: apps/web/src/pages/routines/routine-editor/model-settings.tsx
 msgid "Bot's model"
@@ -3119,6 +3128,7 @@ msgstr "तस्वीरें नहीं पढ़ सकता"
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -4020,6 +4030,7 @@ msgstr "हटाने की पुष्टि करें"
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Connect"
@@ -4034,6 +4045,7 @@ msgstr "{0} कनेक्ट करें"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Connect {app}"
 msgstr "{app} कनेक्ट करें"
 
@@ -6027,6 +6039,10 @@ msgstr "स्थानीय CLI की पुष्टि नहीं हो 
 msgid "Couldn't change the app icon"
 msgstr "ऐप आइकन नहीं बदला जा सका"
 
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Couldn't connect the Telegram bot"
+msgstr "Telegram बॉट कनेक्ट नहीं हो सका"
+
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t copy the draft"
 msgstr "ड्राफ़्ट कॉपी नहीं हो सका"
@@ -6194,6 +6210,10 @@ msgstr "{name} OAuth क्लाइंट बनाएँ"
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 msgid "Create a bot first to assign tickets."
 msgstr "टिकट असाइन करने के लिए पहले एक बॉट बनाएँ।"
+
+#: apps/web/src/pages/settings/TelegramBotConnect.tsx
+msgid "Create a bot with <0>@BotFather</0> and paste its token."
+msgstr "<0>@BotFather</0> से एक बॉट बनाएँ और उसका टोकन पेस्ट करें।"
 
 #: apps/mobile/app/collections/index.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -6949,6 +6969,10 @@ msgstr "{name} को डिस्कनेक्ट करें"
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 msgid "Disconnect {name}?"
 msgstr "{name} डिस्कनेक्ट करें?"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Disconnect bot"
+msgstr "बॉट डिस्कनेक्ट करें"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -9181,6 +9205,7 @@ msgstr "टूल सीमित करें"
 msgid "Line busy"
 msgstr "लाइन व्यस्त है"
 
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 #: packages/i18n/src/search.ts
 msgid "Link"
 msgstr "लिंक"
@@ -15230,6 +15255,10 @@ msgstr "टीम कंप्यूटर"
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "तकनीकी विवरण"
+
+#: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
+msgstr "Telegram अब इस बॉट का टोकन स्वीकार नहीं करता। बॉट को डिस्कनेक्ट करके दोबारा कनेक्ट करें।"
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"

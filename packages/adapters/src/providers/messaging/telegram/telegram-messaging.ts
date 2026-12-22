@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { TelegramAdapter, TelegramFormatConverter } from "@chat-adapter/telegram";
-import type { MessagingOutbound } from "@lares/adapter-kit";
+import type { MessagingOutbound, MessagingSurface } from "@lares/adapter-kit";
 import { deadlineSignal, withAbort } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import type { AdapterPostableMessage, CardElement, Root } from "chat";
@@ -13,6 +13,7 @@ import {
   walkAst,
 } from "chat";
 import type { MessagingPlatform } from "../../../messaging/chat-sdk-surface.js";
+import { ChatSdkMessagingSurface } from "../../../messaging/chat-sdk-surface.js";
 import { splitMarkdown } from "../../../messaging/markdown-split.js";
 import type { MessagingMountContext } from "../../../messaging/messaging-platform-descriptor.js";
 import {
@@ -135,6 +136,35 @@ function telegramPlatform(
     ...withTelegramRedelivery(adapter),
     ...telegramGroupHooks(adapter),
     isPermanentSendError: isTelegramBlocked,
+  };
+}
+
+/** The header `telegramOwnBot` checks, filled in by the poller that hands it each update. */
+export const TELEGRAM_SECRET_HEADER = "x-telegram-bot-api-secret-token";
+
+/**
+ * A bot a person connected with their own token. The server receives its messages by long
+ * polling, so the mount never polls itself and accepts only updates carrying `secret`. Direct
+ * chats only: nobody but its owner can link, so it stays silent in groups.
+ */
+export function telegramOwnBot(secret: string): {
+  provider: "telegram";
+  capabilities: MessagingPlatform["capabilities"];
+  outbound: MessagingOutbound;
+  surface: (token: string) => MessagingSurface;
+} {
+  const capabilities = { direct: true, groups: false, receipt: null, files: true };
+  return {
+    provider: "telegram",
+    capabilities,
+    outbound: telegramOutbound,
+    surface: (token) =>
+      new ChatSdkMessagingSurface([
+        telegramPlatform("telegram", token, secret, {
+          groups: false,
+          pollInboundMessages: false,
+        }),
+      ]),
   };
 }
 

@@ -1,5 +1,7 @@
+import { randomBytes } from "node:crypto";
 import type {
   JobPublisher,
+  MessagingSurface,
   NotificationProvider,
   ProductAnalytics,
   RealtimeFanout,
@@ -41,14 +43,17 @@ import {
   registeredDeploymentMessagingCodecs,
 } from "../messaging/deployment-messaging-settings.js";
 import { DeploymentMessagingSurface } from "../messaging/deployment-messaging-surface.js";
+import { InstalledMessagingSurface } from "../messaging/installed-messaging-surface.js";
 import { installedMessaging } from "../messaging/messaging-composition.js";
 import type { MessagingEnvironmentValues } from "../messaging/messaging-platforms.js";
 import {
   isMessagingSurfaceEnabled,
   messagingPlatformsFromEnv,
 } from "../messaging/messaging-platforms.js";
+import { TelegramBots } from "../messaging/telegram-bots/telegram-bots.js";
 import { ExpoPushProvider } from "../notifications/expo-push.js";
 import { PrismaPushTokenStore } from "../notifications/push-token-store.js";
+import { telegramOwnBot } from "../providers/messaging/telegram/telegram-messaging.js";
 import { WorkActivities } from "../runs/lifecycle/work-activity.js";
 import { createRunSecretWriter } from "../secrets/run-secret.js";
 import { withSecretWriteAhead } from "../secrets/secret-cleanup.js";
@@ -216,7 +221,12 @@ export function configuredMessaging(input: {
   openSignup: boolean;
   pollInboundMessages: boolean;
   deploymentCodecs?: readonly DeploymentMessagingProviderCodec[];
+  /** A surface to use as is, in place of the configured one. */
+  override?: MessagingSurface;
 }) {
+  if (input.override) {
+    return { messaging: input.override, installations: undefined, telegram: undefined };
+  }
   const { env } = input;
   const platforms = messagingPlatformsFromEnv(env, {
     pollInboundMessages: input.pollInboundMessages,
@@ -242,7 +252,34 @@ export function configuredMessaging(input: {
         envSurface,
       )
     : envSurface;
-  return installedMessaging(input.prisma, input.secrets, env, surface, input.jobs);
+  // People's own Telegram bots, beside whatever the deployment runs. Never live under the test
+  // runner, like the deployment's surface.
+  const operatorTokens = [
+    env.telegramBotToken,
+    ...(env.telegramBots ?? []).map((bot) => bot.botToken),
+  ].filter((token): token is string => Boolean(token));
+  const telegramBots = isVitestRuntime()
+    ? undefined
+    : new TelegramBots({
+        prisma: input.prisma,
+        secrets: input.secrets,
+        jobs: input.jobs,
+        reservedTokens: operatorTokens,
+        operatorBot: Boolean(surface?.platforms().some((p) => p.provider === "telegram")),
+      });
+  const secret = randomBytes(32).toString("hex");
+  const telegramSurface = telegramBots
+    ? new InstalledMessagingSurface(telegramBots, telegramOwnBot(secret), surface, {
+        ownerOnly: true,
+      })
+    : undefined;
+  return {
+    ...installedMessaging(input.prisma, input.secrets, env, telegramSurface ?? surface, input.jobs),
+    telegram:
+      telegramBots && telegramSurface
+        ? { bots: telegramBots, surface: telegramSurface, secret }
+        : undefined,
+  };
 }
 
 /** The configured meeting and calendar providers and the services over them. */

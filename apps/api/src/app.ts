@@ -192,9 +192,8 @@ export interface AppHandles extends AppLifecycle {
   warmPluginMarketplace: () => Promise<void>;
 }
 
-// Startup and everything it schedules (pollers, team chat, the in-memory job
-// queue, retries) runs across tenants. Requests start without a context and get
-// one per route: tenant for signed-in procedures, system for auth and webhooks.
+// Startup and everything it schedules runs across tenants. Requests start without a
+// context and get one per route: tenant for signed-in procedures, system for auth and webhooks.
 export function createApp(overrides: CreateAppOverrides = {}): Promise<AppHandles> {
   return runAsSystem("api startup and background work", () => buildApp(overrides));
 }
@@ -347,18 +346,18 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   );
   const artifacts = createArtifactStore(env.dataDir, prisma);
   const memory = new MarkdownMemoryStore(prisma);
-  const { messaging, installations: messagingInstallations } = messagingOverride
-    ? { messaging: messagingOverride, installations: undefined }
-    : configuredMessaging({
-        prisma,
-        secrets,
-        jobs,
-        env,
-        deploymentModelConfigured: env.deploymentModelConfigured,
-        openSignup: env.messagingOpenSignup,
-        // This process registers the inbound sink, so it must hold Telegram's getUpdates connection.
-        pollInboundMessages: true,
-      });
+  const messagingSetup = configuredMessaging({
+    override: messagingOverride,
+    prisma,
+    secrets,
+    jobs,
+    env,
+    deploymentModelConfigured: env.deploymentModelConfigured,
+    openSignup: env.messagingOpenSignup,
+    // This process registers the inbound sink, so it must hold Telegram's getUpdates connection.
+    pollInboundMessages: true,
+  });
+  const { messaging, installations: messagingInstallations, telegram } = messagingSetup;
   const { email, localEmailEmulator, lifecycleEmailKinds, botEmail } = apiEmail(env, {
     override: emailOverride,
     singleProcess: Boolean(inMemoryJobs),
@@ -443,8 +442,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     meetings,
     calendar: meetingCalendar,
   } = await createMeetingServices({ prisma, jobs, events, webOrigin: env.webOrigin });
-  // Every Space deletion, from account deletion, the organization sweep or an import rollback,
-  // tears down the same bots, computers, meetings and secrets.
+  // Every Space deletion (account, organization sweep, import rollback) tears down the same things.
   const spaceDeletionDeps = {
     prisma,
     sandbox,
@@ -453,7 +451,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     memoryProviders,
     artifacts,
     dataDir: env.dataDir,
-    messagingInstallations,
+    messagingInstallations: messagingInstallations ?? telegram?.bots,
     secrets,
     meetings,
     meetingCalendar,
@@ -746,6 +744,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     dataDir: env.dataDir,
     billing,
     messagingInstallations,
+    telegramBots: telegram?.bots,
     messagingDelivery,
     messaging: messagingRouterStatus(messaging, env.messagingOpenSignup, env.teamChatBotId),
     env: routerEnv(env),
@@ -919,6 +918,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
           messagingInstallations,
           delivery: messagingDelivery,
           teamChat,
+          telegram,
         })
       : undefined;
 

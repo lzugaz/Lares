@@ -63,6 +63,21 @@ export const MessagingStatusSchema = z.object({
   channelBots: z.array(z.object({ botId: Id, provider: z.string() })).optional(),
   /** Chat apps reached only through workspace installations; a link made without one is retired. */
   workspaceProviders: z.array(z.string()).optional(),
+  /** The caller's own Telegram bot, where this server can connect one. */
+  telegramBot: z
+    .object({
+      /** The server has no Telegram bot of its own, so the caller can connect theirs. */
+      connectable: z.boolean(),
+      connected: z
+        .object({
+          /** "@name" */
+          username: z.string(),
+          botId: Id,
+          problem: z.enum(["revoked", "conflict"]).optional(),
+        })
+        .optional(),
+    })
+    .optional(),
 });
 export type MessagingStatus = z.infer<typeof MessagingStatusSchema>;
 

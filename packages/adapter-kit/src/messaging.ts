@@ -114,6 +114,8 @@ export interface MessagingInboundMessage {
   installationId?: string;
   installationSpaceId?: string;
   installationBotId?: string;
+  /** Set when only this account may link an address here (a person's own bot). */
+  installationOwnerId?: string;
   /** Stable conversation key within the workspace (channel id, DM key, …). */
   conversationKey?: string;
   /** How this message should engage the team-chat bot. */

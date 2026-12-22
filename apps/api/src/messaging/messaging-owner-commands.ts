@@ -43,7 +43,8 @@ export async function tryRedeemLinkCode(
       displayName: senderName(event),
       dmThreadId: event.threadId,
       inboundAt,
-      spaceId: event.installationSpaceId,
+      spaceId: event.installationOwnerId ? undefined : event.installationSpaceId,
+      ownerUserId: event.installationOwnerId,
       installationId: event.installationId,
     },
     async (tx, linked) => {

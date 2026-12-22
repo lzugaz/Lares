@@ -276,6 +276,11 @@ not establish eligibility. Proactive template reminders are not implemented.
 
 ### Telegram
 
+People can also [connect their own bot](./messaging-apps.md#connect-your-own-telegram-bot) with no
+server settings; the settings above are for one bot the whole server shares, and take its place in
+**Settings → Messaging**. The API process long-polls connected bots with `getUpdates`, one poller
+per bot across instances, so it needs outbound access to `api.telegram.org`.
+
 Telegram sends its webhook secret in `X-Telegram-Bot-Api-Secret-Token`. The receiving API
 uses automatic transport selection and can poll when no webhook is registered; workers never
 poll. Register the hosted webhook before starting multiple API instances. Linking destinations

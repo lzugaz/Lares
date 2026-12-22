@@ -91,7 +91,7 @@ async function deleteAccount(
       remoteDiskHome: home instanceof RemoteDiskAgentHomeStore ? home : undefined,
     });
     const events = createThreadEvents(prisma, realtime);
-    const { installations: messagingInstallations } = configuredMessaging({
+    const { installations: messagingInstallations, telegram } = configuredMessaging({
       prisma,
       secrets,
       jobs,
@@ -127,7 +127,7 @@ async function deleteAccount(
         home,
         artifacts: createArtifactStore(env.dataDir, prisma),
         memoryProviders: new SpaceMemoryProviderResolver(prisma, secrets),
-        messagingInstallations,
+        messagingInstallations: messagingInstallations ?? telegram?.bots,
         meetings,
         meetingCalendar,
         secrets,

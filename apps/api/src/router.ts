@@ -44,6 +44,7 @@ import type {
   ProviderCatalogCache,
   PushTokenStore,
   RemoteConnectorDependencies,
+  TelegramBots,
   TicketChangeNotifier,
   UserCloudAgents,
   UserDeviceGateway,
@@ -178,6 +179,8 @@ export interface RouterDeps {
   artifacts: ArtifactStore;
   dataDir: string;
   messagingInstallations?: MessagingInstallations;
+  /** People's own Telegram bots. */
+  telegramBots?: TelegramBots;
   /** Sends replies to the chat apps people message from; absent without one. */
   messagingDelivery?: MessagingDelivery;
   messaging?: {

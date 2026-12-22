@@ -351,6 +351,11 @@ export async function redeemMessagingLinkCode(
     inboundAt?: Date;
     spaceId?: string;
     installationId?: string;
+    /**
+     * The installation is this person's own bot: only their code links to it, for any bot of
+     * theirs, and the installation moves to that bot.
+     */
+    ownerUserId?: string;
   },
   confirm?: (tx: Prisma.TransactionClient, redeemed: RedeemedMessagingLink) => Promise<void>,
 ): Promise<RedeemedMessagingLink | "refused" | null> {
@@ -359,6 +364,7 @@ export async function redeemMessagingLinkCode(
     !row ||
     row.expiresAt.getTime() < Date.now() ||
     (request.spaceId && row.spaceId !== request.spaceId) ||
+    (request.ownerUserId && row.userId !== request.ownerUserId) ||
     (await spacePaused(prisma, row.spaceId))
   )
     return null;
@@ -370,6 +376,16 @@ export async function redeemMessagingLinkCode(
       // Single-use: the delete is the claim; a concurrent redemption loses.
       const { count } = await tx.messagingLinkCode.deleteMany({ where: { id: row.id } });
       if (count === 0) return null;
+      // A person's own bot answers one account of theirs: linking another replaces it.
+      if (request.ownerUserId) {
+        await tx.messagingIdentity.deleteMany({
+          where: {
+            installationId: request.installationId,
+            userId: request.ownerUserId,
+            address: { not: request.address },
+          },
+        });
+      }
       const existing = await tx.messagingIdentity.findUnique({
         where: { provider_address: { provider: request.provider, address: request.address } },
       });
@@ -405,6 +421,12 @@ export async function redeemMessagingLinkCode(
           },
         });
         identityId = identity.id;
+      }
+      if (request.ownerUserId) {
+        await tx.messagingInstallation.updateMany({
+          where: { id: request.installationId, userId: request.ownerUserId },
+          data: { botId: row.botId, spaceId: row.spaceId },
+        });
       }
       const redeemed = {
         identityId,

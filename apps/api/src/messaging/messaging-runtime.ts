@@ -7,14 +7,20 @@ import type {
   SandboxProvider,
   SecretStore,
 } from "@lares/adapter-kit";
-import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@lares/adapters";
+import type {
+  configuredMessaging,
+  MessagingDelivery,
+  MessagingInstallations,
+  TeamChat,
+} from "@lares/adapters";
 import {
   applyMessagingOutboundStatus,
   createMessagingTeamChatHistory,
   messagingAddresses,
+  TELEGRAM_SECRET_HEADER,
 } from "@lares/adapters";
 import type { PrismaClient, ThreadEvents } from "@lares/db";
-import { provisionMessagingIdentity, runAsSystem } from "@lares/db";
+import { accountPreferencesChangesScope, provisionMessagingIdentity, runAsSystem } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import type { Hono } from "hono";
 import { transcribeInboundVoice } from "../calls/voice-inbound.js";
@@ -106,6 +112,7 @@ export async function startMessagingRuntime({
   messagingInstallations,
   delivery,
   teamChat,
+  telegram,
 }: {
   app: Hono;
   prisma: PrismaClient;
@@ -119,6 +126,8 @@ export async function startMessagingRuntime({
   messagingInstallations: MessagingInstallations | undefined;
   delivery: MessagingDelivery;
   teamChat: TeamChat;
+  /** People's own Telegram bots, which this process long-polls. */
+  telegram?: ReturnType<typeof configuredMessaging>["telegram"];
 }): Promise<{ stopReceiving: () => Promise<void>; stop: () => Promise<void> }> {
   // Shared with stop so a shutdown during retry delays does not restart polling.
   let messagingStopped = false;
@@ -215,6 +224,17 @@ export async function startMessagingRuntime({
   };
   messaging.onInbound((event) => runAsSystem("messaging inbound", () => handleInbound(event)));
   mountMessagingWebhookRoutes(app, { messaging });
+  void telegram?.bots.startPolling({
+    deliver: async (installationId, update) => {
+      const response = await telegram.surface.deliver(
+        installationId,
+        telegramUpdateRequest(telegram.secret, update),
+      );
+      return Boolean(response?.ok);
+    },
+    changed: async (userId) =>
+      events.publishSpaceChange?.(accountPreferencesChangesScope(userId), "preferences"),
+  });
   // Start polling adapters now rather than on the first webhook or send; a second poller
   // elsewhere would fight this one for Telegram's single getUpdates slot. Bounded retries
   // cover transient startup failures, otherwise polling-only bots stay dark.
@@ -253,6 +273,7 @@ export async function startMessagingRuntime({
     const handOffPrepared = inbound.prepareHandOff();
     messagingStopped = true;
     clearMessagingRetryDelay?.();
+    await telegram?.bots.stopReceiving();
     await messagingInitTask.catch(() => undefined);
     await messaging.stopReceiving?.();
     await handOffPrepared;
@@ -267,6 +288,15 @@ export async function startMessagingRuntime({
       await messaging.shutdown?.();
     },
   };
+}
+
+/** A polled update in the shape its adapter reads a webhook. Never leaves this process. */
+function telegramUpdateRequest(secret: string, update: unknown): Request {
+  return new Request("http://lares.invalid/telegram", {
+    method: "POST",
+    headers: { "content-type": "application/json", [TELEGRAM_SECRET_HEADER]: secret },
+    body: JSON.stringify(update),
+  });
 }
 
 /**

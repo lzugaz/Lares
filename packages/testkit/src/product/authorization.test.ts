@@ -940,6 +940,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["messaging/installations/remove"],
       ["messaging/installations/setBot"],
       ["messaging/status"],
+      ["messaging/telegram/connect", { botId: "bot-1", token: "token" }],
+      ["messaging/telegram/disconnect"],
       ["messaging/link/start"],
       ["messaging/identities/setBot"],
       ["messaging/identities/unlink"],

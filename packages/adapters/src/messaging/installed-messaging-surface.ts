@@ -5,11 +5,19 @@ import type {
   MessagingInstallation,
   MessagingInstallationStore,
   MessagingInstallProvider,
+  MessagingPlatformDescriptor,
   MessagingSendRequest,
   MessagingSurface,
 } from "@lares/adapter-kit";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import { MessagingSendError, messagingAddresses } from "./chat-sdk-surface.js";
+
+/** An install provider; one the server fetches messages for itself takes no webhooks. */
+type InstalledProvider = Pick<
+  MessagingInstallProvider,
+  "provider" | "capabilities" | "outbound" | "surface"
+> &
+  Partial<Pick<MessagingInstallProvider, "parseWebhook">>;
 
 type CachedSurface = {
   /** As last loaded: inbound messages go to the bot it names now. */
@@ -28,9 +36,31 @@ export class InstalledMessagingSurface implements MessagingSurface {
   private sink: ((event: MessagingInboundEvent) => Promise<void>) | undefined;
   constructor(
     private readonly store: MessagingInstallationStore,
-    private readonly provider: MessagingInstallProvider,
+    private readonly provider: InstalledProvider,
     private readonly fallback?: MessagingSurface,
+    /**
+     * With `ownerOnly`, installations are people's own bots: each takes only its owner's link,
+     * and the deployment's own line for the same app keeps its unscoped threads and webhooks.
+     */
+    private readonly options: { ownerOnly?: boolean } = {},
   ) {}
+
+  private get own() {
+    const { provider, capabilities, outbound } = this.provider;
+    return { provider, capabilities, ...(outbound ? { outbound } : {}) };
+  }
+
+  /** The fallback's platforms with this provider's, which replaces the fallback's unless both serve. */
+  private merged(base: MessagingPlatformDescriptor[]): MessagingPlatformDescriptor[] {
+    const { provider } = this.provider;
+    if (this.options.ownerOnly && base.some((p) => p.provider === provider)) return base;
+    return [...base.filter((p) => p.provider !== provider), this.own];
+  }
+
+  /** Whether a send belongs to the deployment's own line rather than to an installation. */
+  private usesFallback(scoped: boolean): boolean {
+    return Boolean(this.options.ownerOnly) && !scoped;
+  }
 
   describe() {
     return {
@@ -41,24 +71,17 @@ export class InstalledMessagingSurface implements MessagingSurface {
     };
   }
   platforms() {
-    const { provider, capabilities, outbound } = this.provider;
-    return [
-      ...(this.fallback?.platforms().filter((p) => p.provider !== provider) ?? []),
-      { provider, capabilities, ...(outbound ? { outbound } : {}) },
-    ];
+    return this.merged([...(this.fallback?.platforms() ?? [])]);
   }
   async resolvePlatforms() {
-    const { provider, capabilities, outbound } = this.provider;
     const base = (await this.fallback?.resolvePlatforms?.()) ?? this.fallback?.platforms() ?? [];
-    return [
-      ...base.filter((p) => p.provider !== provider),
-      { provider, capabilities, ...(outbound ? { outbound } : {}) },
-    ];
+    return this.merged([...base]);
   }
   async describePlatform(provider: string) {
     if (provider === this.provider.provider) {
-      const { capabilities, outbound } = this.provider;
-      return { provider, capabilities, ...(outbound ? { outbound } : {}) };
+      return this.merged([...(this.fallback?.platforms() ?? [])]).find(
+        (p) => p.provider === provider,
+      );
     }
     if (this.fallback?.describePlatform) return await this.fallback.describePlatform(provider);
     const base = (await this.fallback?.resolvePlatforms?.()) ?? this.fallback?.platforms() ?? [];
@@ -72,6 +95,7 @@ export class InstalledMessagingSurface implements MessagingSurface {
     const addresses =
       (await this.fallback?.resolveAddresses?.(signal)) ??
       messagingAddresses(this.fallback?.platforms() ?? []);
+    if (this.options.ownerOnly) return addresses;
     return Object.fromEntries(
       Object.entries(addresses).filter(([provider]) => provider !== this.provider.provider),
     );
@@ -94,14 +118,25 @@ export class InstalledMessagingSurface implements MessagingSurface {
   }
 
   handleWebhook(provider: string, request: Request): Promise<Response> | null {
-    if (provider !== this.provider.provider)
+    if (provider !== this.provider.provider || this.options.ownerOnly)
       return this.fallback?.handleWebhook(provider, request) ?? null;
     return this.webhook(request);
+  }
+
+  /** Hands an installation a platform payload this server fetched itself. */
+  async deliver(installationId: string, request: Request): Promise<Response | null> {
+    const installation = await this.store.getById(installationId);
+    if (!installation) return null;
+    return this.withSurface(
+      installation,
+      async (surface) => (await surface.handleWebhook(this.provider.provider, request)) ?? null,
+    );
   }
 
   private async webhook(request: Request): Promise<Response> {
     let verified: Awaited<ReturnType<MessagingInstallProvider["parseWebhook"]>>;
     try {
+      if (!this.provider.parseWebhook) return new Response("Unknown provider", { status: 404 });
       verified = await this.provider.parseWebhook(request);
     } catch {
       return new Response("Invalid webhook", { status: 401 });
@@ -139,7 +174,7 @@ export class InstalledMessagingSurface implements MessagingSurface {
   }
 
   async openDirectThread(provider: string, address: string, context: AdapterContext) {
-    if (provider !== this.provider.provider) {
+    if (provider !== this.provider.provider || this.usesFallback(address.includes(":"))) {
       if (!this.fallback) throw new Error("Messaging provider unavailable");
       return this.fallback.openDirectThread(provider, address, context);
     }
@@ -185,6 +220,7 @@ export class InstalledMessagingSurface implements MessagingSurface {
   private async resolve(threadId: string, context: AdapterContext) {
     const prefix = `${this.provider.provider}~`;
     if (!threadId.startsWith(prefix)) {
+      if (this.options.ownerOnly) return null;
       // Never send an unscoped Slack thread through deployment credentials in OAuth mode.
       if (threadId.startsWith(`${this.provider.provider}:`))
         throw new Error("Workspace-scoped messaging thread required");
@@ -237,7 +273,12 @@ export class InstalledMessagingSurface implements MessagingSurface {
         retired: false,
       };
       surface.onInbound(async (event) => {
-        if (event.type === "message") await this.sink?.(scopeMessage(created.installation, event));
+        if (event.type !== "message") return;
+        const { userId } = created.installation;
+        await this.sink?.({
+          ...scopeMessage(created.installation, event),
+          ...(this.options.ownerOnly ? { installationOwnerId: userId } : {}),
+        });
       });
       entry = created;
       if (this.surfaces.size >= MAX_CACHED_SURFACES) {

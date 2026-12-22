@@ -3,8 +3,9 @@
 Message your bots from Microsoft Teams, Slack, Telegram, WhatsApp, iMessage, SMS, or Feishu/Lark.
 Replies return to the same chat app.
 
-**Settings → Messaging** shows the chat apps configured on your server. Self-hosted operators
-set them up using the [messaging setup guide](./self-host-integrations.md#messaging-apps).
+**Settings → Messaging** shows the chat apps you can connect. You can connect Telegram
+yourself with [your own bot](#connect-your-own-telegram-bot). Self-hosted operators set up the
+other apps using the [messaging setup guide](./self-host-integrations.md#messaging-apps).
 
 | Chat app         | Direct messages        | Groups and channels                             |
 | ---------------- | ---------------------- | ----------------------------------------------- |
@@ -33,6 +34,27 @@ Large files may take a moment to reach the bot.
 To move the app to another bot, choose **Change bot** and send the new code from the same
 account; its group chats keep working. A bot answers one chat app at a time. To stop, choose
 **Unlink**.
+
+## Connect your own Telegram bot
+
+Text your assistant from your phone, including when Lares runs on your own computer: it needs no
+public address.
+
+1. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts.
+   Use a new bot: Lares takes over its incoming messages.
+2. In **Settings → Messaging**, choose **Connect** next to Telegram, paste the bot's token and, with
+   more than one bot, pick which Lares bot answers.
+3. Open your Telegram bot with the link or QR code shown and tap **Start** within 10 minutes.
+
+Replies come back to the same Telegram chat. Only your linked Telegram account gets answers:
+messages from anyone else, and group messages, are ignored. Anyone who has the token controls the
+bot, so keep it private; Lares stores it encrypted.
+
+The computer running Lares must be on to answer. Telegram holds messages for up to 24 hours while
+it is off. To remove the bot, choose **Disconnect bot** in Telegram's menu; to replace a token,
+disconnect and connect again.
+
+A server whose operator already set up a Telegram bot offers that one instead.
 
 ## Microsoft Teams
 
@@ -71,7 +93,7 @@ A [routine](./routines.md) can also start from a **Slack message**.
 ## Telegram
 
 Choose **Open Telegram** in **Settings → Messaging** to open the bot directly in one tap, or open
-the Telegram bot supplied by your server operator and send the link code.
+your Telegram bot, or the one supplied by your server operator, and send the link code.
 If your server offers several Telegram bots, each can link to a different Lares bot.
 For groups, follow the privacy-mode instructions below.
 

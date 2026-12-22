@@ -2,6 +2,7 @@ import { MessagingInstallRefusedError } from "@lares/adapter-kit";
 import { ClientError, displayName } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import {
+  accountPreferencesChangesScope,
   crossSpaceCommunicationAllowed,
   formatMessagingLinkCode,
   isPrivateBot,
@@ -18,6 +19,8 @@ import type { RouterContext } from "./context.js";
 
 export function messagingRoutes(ctx: RouterContext) {
   const { deps, authed } = ctx;
+  const preferencesChanged = (userId: string) =>
+    deps.events.publishSpaceChange?.(accountPreferencesChangesScope(userId), "preferences");
   return {
     messaging: {
       installations: {
@@ -56,6 +59,20 @@ export function messagingRoutes(ctx: RouterContext) {
           return { ok: true as const };
         }),
       },
+      telegram: {
+        connect: authed.messaging.telegram.connect.handler(async ({ context, input }) => {
+          if (!deps.telegramBots) throw new ORPCError("BAD_REQUEST");
+          await deps.telegramBots.connect(context.actor, input);
+          await preferencesChanged(context.actor.userId);
+          return { ok: true as const };
+        }),
+        disconnect: authed.messaging.telegram.disconnect.handler(async ({ context }) => {
+          if (!deps.telegramBots) throw new ORPCError("BAD_REQUEST");
+          await deps.telegramBots.disconnect(context.actor);
+          await preferencesChanged(context.actor.userId);
+          return { ok: true as const };
+        }),
+      },
       status: authed.messaging.status.handler(async ({ context, input }) => {
         const userId = context.actor.userId;
         const identities = await acrossChatIdentities(() =>
@@ -80,8 +97,18 @@ export function messagingRoutes(ctx: RouterContext) {
             )
           : undefined;
         const linked = new Set(identities.map((identity) => identity.botId));
-        const providers =
-          (await deps.messaging?.resolveProviders?.()) ?? deps.messaging?.providers ?? [];
+        const telegramBots = deps.telegramBots;
+        const ownTelegram = await telegramBots?.connectionOf(userId);
+        // The mounted "telegram" serves people's own bots; without one of theirs or the
+        // server's, there is nothing to message.
+        const providers = (
+          (await deps.messaging?.resolveProviders?.()) ??
+          deps.messaging?.providers ??
+          []
+        ).filter(
+          (provider) =>
+            provider !== "telegram" || !telegramBots || telegramBots.operatorBot || ownTelegram,
+        );
         // Only a bot's creator starts its routines from chat, so only they learn it answers channels.
         const channelBot = deps.messaging?.channelBot;
         const ownsChannelBot =
@@ -137,15 +164,16 @@ export function messagingRoutes(ctx: RouterContext) {
           channelBots.set(`${botId}\0${provider}`, { botId, provider });
         }
         const enabled = deps.messaging?.resolveProviders
-          ? providers.length > 0 || Boolean(deps.messagingInstallations)
+          ? providers.length > 0 || Boolean(deps.messagingInstallations || telegramBots)
           : (deps.messaging?.enabled ?? false);
         return {
           enabled,
           providers,
-          addresses:
-            (await deps.messaging?.resolveAddresses?.(context.signal)) ??
-            deps.messaging?.addresses ??
-            {},
+          addresses: {
+            ...((await deps.messaging?.resolveAddresses?.(context.signal)) ??
+              deps.messaging?.addresses),
+            ...(ownTelegram && { telegram: ownTelegram.username }),
+          },
           openSignup: deps.messaging?.openSignup ?? false,
           identities: await Promise.all(
             identities.map((identity) => messagingIdentityDto(deps.prisma, identity)),
@@ -166,6 +194,18 @@ export function messagingRoutes(ctx: RouterContext) {
           }),
           ...(channelBots.size > 0 && { channelBots: [...channelBots.values()] }),
           ...(workspaceProvider && { workspaceProviders: [workspaceProvider] }),
+          ...(telegramBots && {
+            telegramBot: {
+              connectable: !telegramBots.operatorBot,
+              ...(ownTelegram && {
+                connected: {
+                  username: ownTelegram.username,
+                  botId: ownTelegram.botId,
+                  ...(ownTelegram.problem && { problem: ownTelegram.problem }),
+                },
+              }),
+            },
+          }),
         };
       }),
       link: {
@@ -226,7 +266,8 @@ export function messagingRoutes(ctx: RouterContext) {
           if (!identity) throw new ORPCError("NOT_FOUND");
           // A workspace install delivers DMs only into its own space, so moving
           // the link elsewhere would silently drop them.
-          if (identity.installationId && identity.spaceId !== context.actor.spaceId) {
+          const workspaceLink = identity.installationId && identity.provider !== "telegram";
+          if (workspaceLink && identity.spaceId !== context.actor.spaceId) {
             throw new ORPCError("BAD_REQUEST", {
               message: "Pick a bot in the space this Slack workspace is connected to.",
             });
@@ -249,6 +290,13 @@ export function messagingRoutes(ctx: RouterContext) {
                   userId: context.actor.userId,
                 };
                 if (!(await lockLinkableBot(tx, target))) throw new ORPCError("NOT_FOUND");
+                // A person's own Telegram bot follows the link to its Space.
+                if (identity.installationId && identity.provider === "telegram") {
+                  await tx.messagingInstallation.updateMany({
+                    where: { id: identity.installationId, userId: context.actor.userId },
+                    data: { botId: bot.id, spaceId: context.actor.spaceId },
+                  });
+                }
                 return tx.messagingIdentity.update({
                   where: { id: identity.id },
                   // The identity must live in the bot's space: runs resolve
@@ -558,7 +606,9 @@ async function messagingIdentityDto(
     ...(identity.displayName && { displayName: identity.displayName }),
     botId: identity.botId,
     botName: bot?.name ?? "",
-    ...(identity.installationId && { workspaceSpaceId: identity.spaceId }),
+    // A person's own Telegram bot is not a workspace.
+    ...(identity.installationId &&
+      identity.provider !== "telegram" && { workspaceSpaceId: identity.spaceId }),
   };
 }
 
