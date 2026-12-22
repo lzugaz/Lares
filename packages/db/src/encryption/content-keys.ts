@@ -170,6 +170,7 @@ export type SpaceSource =
   | "routine_items"
   | "page_reader_states"
   | "collection_records"
+  | "data_table_rows"
   | "tasks";
 
 export interface SpaceKeyStore {
@@ -209,6 +210,7 @@ export const ROW_OWNER: Record<SpaceSource, string> = {
   routine_items: "routineId",
   page_reader_states: "userId",
   collection_records: "collectionId",
+  data_table_rows: "tableId",
   tasks: "threadId",
 };
 
@@ -241,6 +243,7 @@ const ROW_CONTEXT: Record<SpaceSource, string> = {
   bot_email_messages: `SELECT "spaceId", "botId" AS owner FROM bot_email_messages WHERE id = $1`,
   page_reader_states: `SELECT "spaceId", "userId" AS owner FROM page_reader_states WHERE id = $1`,
   collection_records: `SELECT "spaceId", "collectionId" AS owner FROM collection_records WHERE id = $1`,
+  data_table_rows: `SELECT "spaceId", "tableId" AS owner FROM data_table_rows WHERE id = $1`,
   tasks: `SELECT "spaceId", "threadId" AS owner FROM tasks WHERE id = $1`,
 };
 

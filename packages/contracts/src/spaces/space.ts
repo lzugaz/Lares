@@ -154,6 +154,7 @@ export const SpaceChangeKind = z.enum([
   "pages",
   "pins",
   "collections",
+  "tables",
   "mail",
   "nativeCalendar",
   "preferences",

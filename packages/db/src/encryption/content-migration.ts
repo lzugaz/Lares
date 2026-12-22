@@ -29,6 +29,7 @@ interface TableSpec {
     | "routineItem"
     | "pageReaderState"
     | "collectionRecord"
+    | "dataTableRow"
     | "task";
   /** Scans return them in this order as `values`. */
   columns: string[];
@@ -96,6 +97,18 @@ const TABLES: TableSpec[] = [
     writePlaintext: (id, row) => Prisma.sql`
       UPDATE collection_records SET "values" = ${JSON.stringify(row.values)}::jsonb,
         "searchTokens" = ARRAY[]::INTEGER[] WHERE id = ${id}`,
+  },
+  {
+    model: "DataTableRow",
+    delegate: "dataTableRow",
+    columns: ["values"],
+    json: true,
+    updatedAt: true,
+    scan: (cursor, limit) => Prisma.sql`
+      SELECT id, jsonb_build_array("values") AS values, "spaceId", "tableId" AS owner
+      FROM data_table_rows WHERE id > ${cursor} ORDER BY id LIMIT ${limit}`,
+    writePlaintext: (id, row) => Prisma.sql`
+      UPDATE data_table_rows SET "values" = ${JSON.stringify(row.values)}::jsonb WHERE id = ${id}`,
   },
   {
     model: "MeetingSession",
@@ -544,6 +557,12 @@ export async function contentEncryptionStatus(
       WHEN 'array' THEN jsonb_array_length("values") = 0 OR jsonb_exists("values"->0, '$sealed')
       ELSE false END)
       FROM collection_records
+    UNION ALL
+    SELECT 'data_table_rows', count(*), count(*) FILTER (WHERE NOT CASE jsonb_typeof("values")
+      WHEN 'object' THEN jsonb_exists("values", '$sealed')
+      WHEN 'array' THEN jsonb_array_length("values") = 0 OR jsonb_exists("values"->0, '$sealed')
+      ELSE false END)
+      FROM data_table_rows
     UNION ALL
     SELECT 'phone_calls', count(*), count(*) FILTER (WHERE "toNumber" NOT LIKE 'rkz1:%'
       OR "toLabel" NOT LIKE 'rkz1:%' OR goal NOT LIKE 'rkz1:%' OR outcome NOT LIKE 'rkz1:%'

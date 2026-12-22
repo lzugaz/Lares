@@ -175,6 +175,13 @@ export const ENCRYPTED_MODELS: Record<string, ModelSpec> = {
     ownerRelation: "collection",
     searchTokens: "prefix",
   },
+  /** Cells of a user-made table; the table's schema stays plaintext like a collection's. */
+  DataTableRow: {
+    table: "data_table_rows",
+    fields: { values: { plainKeys: NO_PLAINTEXT_KEYS } },
+    space: { column: "spaceId" },
+    ownerRelation: "table",
+  },
   /** A bot's inbox. Recipients and file names stay plaintext; `key` and `messageId` are lookups. */
   BotEmailMessage: {
     table: "bot_email_messages",

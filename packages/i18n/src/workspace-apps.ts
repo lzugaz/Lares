@@ -12,5 +12,7 @@ export function workspaceAppLabel(id: WorkspaceAppId): string {
       return t`Board`;
     case "collections":
       return t`CRM`;
+    case "tables":
+      return t`Tables`;
   }
 }
