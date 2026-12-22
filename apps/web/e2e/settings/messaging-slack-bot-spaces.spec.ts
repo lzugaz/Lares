@@ -22,7 +22,7 @@ test("Slack Connect shows each bot's Space", async ({ page }, testInfo) => {
         available: true,
         installations: [],
         bots: [
-          { id: "bot-chief", name: "Chief", spaceName: "Personal" },
+          { id: "bot-chief", name: "Assistant", spaceName: "Personal" },
           { id: "bot-scout", name: "Scout", spaceName: "Work" },
         ],
         personalLinkAvailable: false,
@@ -45,7 +45,7 @@ test("Slack Connect shows each bot's Space", async ({ page }, testInfo) => {
     .click();
 
   await expect(
-    page.getByRole("menuitem", { name: /^Chief/ }).getByText("Personal", { exact: true }),
+    page.getByRole("menuitem", { name: /^Assistant/ }).getByText("Personal", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("menuitem", { name: /^Scout/ }).getByText("Work", { exact: true }),

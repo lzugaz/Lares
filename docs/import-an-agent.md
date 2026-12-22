@@ -128,4 +128,4 @@ imported** lists what was left out and why, such as files only the old runtime u
 
 The new bot opens with a checklist of anything that still needs you, such as a credential an MCP
 server needs or a paused routine. Each item links to where you finish it. Your other bots,
-including Chief, are not changed.
+including your assistant, are not changed.

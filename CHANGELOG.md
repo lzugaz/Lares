@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **A personal assistant from the start.** A new account's one bot is now **Assistant**. It asks what to call you and what you do, offers to connect email and calendar, and offers a morning brief and an inbox sweep. Existing bots are unchanged.
+- **Urgent finds reach you.** When a routine turns up something that cannot wait, the bot can text, call or notify you through the channel you set up under **Settings → Voice**, within the same hourly limit.
 - **Higgsfield.** Add it from Integrations and sign in with your Higgsfield account so bots can generate images and videos.
 - **fal for images and video.** Connect fal in **Settings → Models → Add provider** and bots can make images and short videos with it, as they already can with an OpenAI (images) or OpenRouter connection.
 - **Ask about my screen.** Turn on a global shortcut (Cmd+Shift+Space, Ctrl+Shift+Space elsewhere, changeable) in **Settings → Computers**. It opens a small box above your windows with a picture of the window in front, and the bot's answer streams into it. **Open in Lares** continues the chat; **Do it for me** uses your computer with the usual approvals.

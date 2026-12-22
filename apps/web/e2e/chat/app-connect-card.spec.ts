@@ -68,7 +68,7 @@ test("one group sign-in resolves both bots' requests", async ({ page }, testInfo
   await signup(page, `group-connect-${Date.now()}@lares.test`, "password12", "Sample");
   await completeOnboarding(page);
   const firstBotId = activeBotId(page);
-  const peerId = await createNamedBot(page, "Assistant");
+  const peerId = await createNamedBot(page, "Helper");
   const group = await rpc<{ id: string }>(page, "groups/create", {
     name: "Team",
     botIds: [firstBotId, peerId],

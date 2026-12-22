@@ -26,6 +26,8 @@ export function botIntroPrompt(input: {
   spaceName: string | null;
   disabledBuiltinTools: readonly string[];
   signupSurvey?: BotIntroSignupSurvey | null;
+  /** A new account's personal assistant, whose job is already set. */
+  firstBot?: boolean;
 }): string {
   const canAsk = !input.disabledBuiltinTools.includes("ask_user");
   const canUpdate = !input.disabledBuiltinTools.includes("update_bot");
@@ -34,15 +36,26 @@ export function botIntroPrompt(input: {
   const hasReason = Boolean(input.signupSurvey?.reason?.trim());
   const options =
     "two to four short, concrete task options grounded in what you know about them and anything your profile already says — avoid vague slogans or stock lists";
+  const context = [
+    "You were just created.",
+    input.userName ? `${input.userName} made you.` : undefined,
+    input.spaceName ? `Their team space is called "${input.spaceName}".` : undefined,
+    ...surveyLines,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  if (input.firstBot) {
+    const ask = `greets them${byName}, says you are their personal assistant, and asks what to call them and what they do`;
+    return [
+      context,
+      canAsk
+        ? `Call ask_user right away, with no text before it. Its question ${ask}, with two to four short likely answers about what they do, grounded in what you know about them. They can also type their own.`
+        : `Send one short message that ${ask}.`,
+      "Then follow your getting-started steps.",
+    ].join("\n");
+  }
   return [
-    [
-      "You were just created.",
-      input.userName ? `${input.userName} made you.` : undefined,
-      input.spaceName ? `Their team space is called "${input.spaceName}".` : undefined,
-      ...surveyLines,
-    ]
-      .filter(Boolean)
-      .join(" "),
+    context,
     // The greeting goes in the question itself, so the card stands on its own.
     canAsk
       ? `Call ask_user right away, with no text before it. Its question greets them${byName} in a few words and asks what they want you for, with ${options}. They can also type their own answer.`

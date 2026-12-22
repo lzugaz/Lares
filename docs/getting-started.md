@@ -6,10 +6,16 @@ routines, and computer, and you can reach it from the web, desktop, and mobile a
 ## Start with your first bot
 
 1. Run your own instance with the [self-hosting guide](./self-host.md), then sign in to it.
-2. When you set up a new account, Lares creates your first bot, **Chief**. On the web and
-   desktop, Chief's chat opens automatically. On mobile, tap **Chief** in the bot list. If
+2. When you set up a new account, Lares creates your personal assistant, **Assistant**. On the
+   web and desktop, its chat opens automatically. On mobile, tap **Assistant** in the bot list. If
    there isn't a bot in your current space, choose **New bot**.
-3. Tell the bot its job in plain words. It asks for anything else it needs.
+3. Tell it what to call you and what you do. It then offers to connect your email and calendar,
+   and to set up a **Morning brief** (today's calendar, important new email, anything waiting on
+   you) and an **Inbox sweep** (what needs you, with replies drafted for your approval). Nothing is
+   scheduled unless you say yes.
+
+To have it reach you when something urgent turns up, set up
+[notifications, texts or calls](./voice-and-calls.md#get-a-notification-text-or-call-when-a-bot-needs-you).
 
 More in [Bots and chats](./bots-and-chats.md).
 

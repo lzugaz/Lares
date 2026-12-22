@@ -50,6 +50,18 @@ describe("hidden turn prompts", () => {
     expect(noName).not.toContain("first name");
   });
 
+  it("asks a new account's assistant for a name and work, not for a job", () => {
+    const input = { userName: "Ada", spaceName: null, firstBot: true };
+    const prompt = botIntroPrompt({ ...input, disabledBuiltinTools: [] });
+    expect(prompt).toContain("asks what to call them and what they do");
+    expect(prompt).toContain("Call ask_user right away");
+    expect(prompt).not.toContain("what they want you for");
+    expect(prompt).not.toContain("update_bot");
+    expect(botIntroPrompt({ ...input, disabledBuiltinTools: ["ask_user"] })).not.toContain(
+      "ask_user",
+    );
+  });
+
   it("renders the hang-up and connected-server turns", () => {
     expect(HANG_UP_PROMPT).toMatchInlineSnapshot(
       `"The voice call just ended because the user hung up. First call end_call with a short title for the call (leave farewell empty). Then, if anything the user asked for during the call is still unfinished, complete it now as a normal chat reply with full formatting. If nothing is pending, reply with one short sentence."`,

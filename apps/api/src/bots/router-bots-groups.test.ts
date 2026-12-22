@@ -179,6 +179,7 @@ describe("bot intro run", () => {
         spaceName: null,
         disabledBuiltinTools: [],
         signupSurvey: survey,
+        firstBot: true,
       }),
     );
   });

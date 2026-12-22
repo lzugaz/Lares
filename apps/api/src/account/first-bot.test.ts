@@ -4,6 +4,7 @@ import { BotCreationLockedError } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import type { FirstBotDeps } from "./first-bot.js";
 import { ensureFirstBot } from "./first-bot.js";
+import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
 
 const actor: Actor = {
   userId: "user-1",
@@ -38,7 +39,7 @@ function fixture(
     },
     createBot: vi.fn(
       async (_actor: Actor, _input: { spawnKey?: string }) =>
-        ({ id: options.created ?? "chief-new" }) as Bot,
+        ({ id: options.created ?? "first-new" }) as Bot,
     ),
     introduce: vi.fn(async () => undefined),
     promptFocus: vi.fn(async () => undefined),
@@ -47,15 +48,16 @@ function fixture(
 }
 
 describe("ensureFirstBot", () => {
-  it("creates and greets Chief in a Space that never held a chat", async () => {
+  it("creates and greets the assistant in a Space that never held a chat", async () => {
     const { deps, run } = fixture();
-    await expect(run()).resolves.toEqual({ botId: "chief-new" });
+    await expect(run()).resolves.toEqual({ botId: "first-new" });
     expect(deps.createBot).toHaveBeenCalledWith(
       actor,
-      expect.objectContaining({ name: "Chief", spawnKey: FIRST_BOT_SPAWN_KEY }),
+      expect.objectContaining({ ...FIRST_BOT_PROFILE, spawnKey: FIRST_BOT_SPAWN_KEY }),
     );
-    expect(deps.introduce).toHaveBeenCalledWith(actor, { id: "chief-new" });
-    expect(deps.promptFocus).toHaveBeenCalledWith(actor, "chief-new");
+    expect(deps.createBot).toHaveBeenCalledOnce();
+    expect(deps.introduce).toHaveBeenCalledWith(actor, { id: "first-new" });
+    expect(deps.promptFocus).toHaveBeenCalledWith(actor, "first-new");
     // The card checks for the intro run, so the run is committed first.
     expect(deps.introduce.mock.invocationCallOrder[0]).toBeLessThan(
       deps.promptFocus.mock.invocationCallOrder[0]!,
@@ -71,7 +73,7 @@ describe("ensureFirstBot", () => {
     });
     await expect(run()).resolves.toEqual({ botId: "keyed" });
     expect(deps.createBot).not.toHaveBeenCalled();
-    // Whoever created it greets it, so a found Chief's thread is left alone.
+    // Whoever created it greets it, so a found bot's thread is left alone.
     expect(deps.introduce).not.toHaveBeenCalled();
     expect(deps.promptFocus).not.toHaveBeenCalled();
   });
@@ -95,7 +97,7 @@ describe("ensureFirstBot", () => {
     ["deleted bots", { deletion: { id: "gone" } }],
     ["other or archived bots", { bot: { id: "scout" } }],
     ["a group", { group: { id: "standup" } }],
-  ])("never brings Chief back to a Space with %s", async (_name, history) => {
+  ])("never brings the assistant back to a Space with %s", async (_name, history) => {
     const { deps, run } = fixture(history);
     await expect(run()).resolves.toEqual({ botId: null });
     expect(deps.createBot).not.toHaveBeenCalled();
@@ -133,27 +135,27 @@ describe("ensureFirstBot", () => {
     ).toBe(true);
   });
 
-  it("finds the Chief another call made between its two reads", async () => {
-    const { deps, run } = fixture({ bot: { id: "chief-other" } });
+  it("finds the bot another call made between its two reads", async () => {
+    const { deps, run } = fixture({ bot: { id: "first-other" } });
     deps.prisma.bot.findMany
       .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([{ id: "chief-other", spawnKey: FIRST_BOT_SPAWN_KEY }]);
-    await expect(run()).resolves.toEqual({ botId: "chief-other" });
+      .mockResolvedValueOnce([{ id: "first-other", spawnKey: FIRST_BOT_SPAWN_KEY }]);
+    await expect(run()).resolves.toEqual({ botId: "first-other" });
     expect(deps.createBot).not.toHaveBeenCalled();
     expect(deps.promptFocus).not.toHaveBeenCalled();
   });
 
-  it("opens the Space without Chief when its owner bars members from creating bots", async () => {
+  it("opens the Space without the assistant when its owner bars members from creating bots", async () => {
     const { deps, run } = fixture();
     deps.createBot.mockRejectedValueOnce(new BotCreationLockedError());
     await expect(run()).resolves.toEqual({ botId: null });
     expect(deps.introduce).not.toHaveBeenCalled();
   });
 
-  it("still opens Chief when greeting it fails", async () => {
+  it("still opens the assistant when greeting it fails", async () => {
     const { deps, run } = fixture();
     deps.introduce.mockRejectedValue(new Error("queue down"));
     deps.promptFocus.mockRejectedValue(new Error("db down"));
-    await expect(run()).resolves.toEqual({ botId: "chief-new" });
+    await expect(run()).resolves.toEqual({ botId: "first-new" });
   });
 });
