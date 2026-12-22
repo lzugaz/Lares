@@ -445,6 +445,7 @@ export async function buildTurnPrompt(
       ownerComputerRoutine ? undefined : routine?.name,
       parts.records.historyReach === "recent",
       routine ? routineEnded(routine) : false,
+      tools.some((tool) => tool.name === "contact_owner"),
     );
     if (routine && lateSince)
       lateRoutineNote = lateRoutineRunInstruction(lateSince, executionStartedAt, routine.timezone);

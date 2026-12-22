@@ -103,7 +103,7 @@ public addresses.
 3. Set **Call or text me when a bot needs me** to **Text** or **Call**.
 
 With that on, you are texted or called when a bot asks for your approval or an answer, and bots
-get a `contact_owner` tool for other times. The text only says that a bot needs you, never what it
+get a `contact_owner` tool for other times, including something urgent found during a routine. The text only says that a bot needs you, never what it
 wants to do. Bots can reach only your verified number, never one they choose, and each of you can
 be contacted at most six times an hour (Twilio charges per message and minute). Turn the setting
 **Off** or **Disconnect** to stop.
