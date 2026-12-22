@@ -329,7 +329,6 @@
   "packages/adapters/src/mcp/remote-mcp.ts:DEFAULT_MCP_SESSION_IDLE_MS",
   "packages/adapters/src/mcp/remote-mcp.ts:RemoteMcpTransportError",
   "packages/adapters/src/media/images-api.ts:ImagesApiUsage",
-  "packages/adapters/src/media/media-sources.ts:connectionMedia",
   "packages/adapters/src/media/media-sources.ts:mediaSourceSchema",
   "packages/adapters/src/media/media-video-poll.ts:MediaVideoDeps",
   "packages/adapters/src/media/media-video-poll.ts:nextMediaPollAt",

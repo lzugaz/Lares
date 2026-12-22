@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Id } from "../ids.js";
+import { ModelCatalogEntrySchema } from "./model-connections.js";
 
 /** Which media a chosen model makes; stored beside the model roles, one choice each. */
 export const MediaModelRoleSchema = z.enum(["image", "video"]);
@@ -32,5 +33,7 @@ export type MediaModelRoleView = z.infer<typeof MediaModelRoleViewSchema>;
 export const MediaModelsViewSchema = z.object({
   image: MediaModelRoleViewSchema,
   video: MediaModelRoleViewSchema,
+  /** Providers that only make media, which the model catalog does not list. */
+  connectable: z.array(ModelCatalogEntrySchema).optional(),
 });
 export type MediaModelsView = z.infer<typeof MediaModelsViewSchema>;

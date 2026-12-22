@@ -9,7 +9,11 @@ import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import type { RouterHandler } from "../router-test-support.js";
 import { appHandler, createRouter, handle } from "../router-test-support.js";
-import { createModelConnector, prepareModelReconnectSettings } from "./model-credentials.js";
+import {
+  createModelConnector,
+  prepareModelCredential,
+  prepareModelReconnectSettings,
+} from "./model-credentials.js";
 
 describe("model setup gate", () => {
   function modelGateDeps(options: {
@@ -1492,5 +1496,26 @@ describe("bot model auth on save", () => {
         message: "Settings changed; review the current settings first.",
       }),
     });
+  });
+});
+
+describe("media-only connections", () => {
+  it("never give a new connection a model to run bots on", async () => {
+    const deps = {
+      secrets: { put: vi.fn(async () => ({ id: "secret-1", ciphertext: "sealed" })) },
+      env: { defaultModel: "deployment-model" },
+    } as unknown as RouterDeps;
+    const prepared = await prepareModelCredential(
+      deps,
+      { userId: "user-1", spaceId: "space-1" } as Actor,
+      {
+        provider: "fal",
+        credentialId: null,
+        plaintext: JSON.stringify({ kind: "api_key", key: "fake-media-key" }),
+        modelId: "deployment-model",
+      },
+      { read: vi.fn() } as never,
+    );
+    expect(prepared.defaultModel).toBeNull();
   });
 });

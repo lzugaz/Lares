@@ -227,19 +227,28 @@ export default function Models() {
 
   const providerKey = (provider: ConnectableProvider) =>
     `connect:${provider.id}:${provider.baseUrl ?? ""}`;
+  // Media-only providers run no bot, so only Add provider offers them, not the model rows.
+  const addable: ConnectableProvider[] = [
+    ...allProviders,
+    ...(media?.connectable ?? []).map((entry) => ({
+      id: entry.provider,
+      name: entry.providerName ?? entry.provider,
+    })),
+  ];
+
   /** Adds a connection, even for a provider that has one, without touching any list. */
   function addProvider() {
     pushModelPicker({
       title: t`Add provider`,
       selectedKey: "",
-      choices: allProviders.map((provider) => ({
+      choices: addable.map((provider) => ({
         key: providerKey(provider),
         label: provider.name,
         modelLabel: provider.name,
       })),
       onSelect: () => undefined,
       continueTo: (choice) => {
-        const provider = allProviders.find((entry) => providerKey(entry) === choice.key);
+        const provider = addable.find((entry) => providerKey(entry) === choice.key);
         return provider
           ? connectionRoute({
               provider: provider.id,

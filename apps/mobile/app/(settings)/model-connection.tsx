@@ -28,6 +28,7 @@ import {
 import { localizeModelEntry } from "@lares/i18n/model-provider";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -67,6 +68,7 @@ import { useConfirmModelDisconnect } from "../../lib/models/model-disconnect";
 import { analyticsClient } from "../../lib/native/analytics-surface";
 import { native, useThemedStyles } from "../../lib/native/native";
 import { useScreenHeader } from "../../lib/navigation/screen-header";
+import { queryClient, rpcQuery } from "../../lib/query/query";
 import { ACCOUNT_SETTINGS, settingsRpc } from "../../lib/query/settings-target";
 
 type ModelSelection = {
@@ -224,7 +226,18 @@ export default function ModelConnection() {
     setCredentials((current) => [...current.filter((entry) => entry.id !== saved.id), saved]);
   }
 
-  const modelsForProvider = catalog.filter((entry) => entry.provider === provider);
+  // A media-only provider is not in the chat catalog; its form comes with the media models.
+  const mediaProviders = useQuery(
+    rpcQuery(
+      "models/media",
+      { scope: target.scope },
+      target.scope === "space" ? target.spaceId : undefined,
+    ),
+    queryClient,
+  ).data?.connectable;
+  const modelsForProvider = [...catalog, ...(mediaProviders ?? [])].filter(
+    (entry) => entry.provider === provider,
+  );
   const selected = modelsForProvider.find((entry) => entry.id === modelId) ?? modelsForProvider[0];
   const signInSetup = selected?.signInSetup;
   const {
@@ -766,7 +779,13 @@ export default function ModelConnection() {
                   editable={!busy}
                   importantForAutofill="no"
                   onChangeText={updateApiKey}
-                  placeholder={credential?.hasKey ? t`Paste a replacement key` : t`sk-…`}
+                  placeholder={
+                    credential?.hasKey
+                      ? t`Paste a replacement key`
+                      : selected.id
+                        ? t`sk-…`
+                        : undefined
+                  }
                   placeholderTextColor={native.tertiaryLabel}
                   secureTextEntry
                   style={styles.keyInput}
@@ -775,7 +794,7 @@ export default function ModelConnection() {
                 />
               </>
             ) : null}
-            {!credential && acceptsKey && modelsForProvider.length ? (
+            {!credential && acceptsKey && modelsForProvider.some((entry) => entry.id) ? (
               <MenuPicker
                 label={t`Model`}
                 choices={modelsForProvider.map((entry) => ({ key: entry.id, label: entry.label }))}

@@ -200,6 +200,7 @@ export * from "./models/model-credential-list.js";
 export * from "./models/model-credential-refresh.js";
 export * from "./models/model-privacy.js";
 export * from "./models/model-provider-allowlist.js";
+export { modelProviderDefinition } from "./models/model-provider-registry.js";
 export * from "./models/model-roles.js";
 export * from "./models/model-secret.js";
 export * from "./models/model-selection.js";

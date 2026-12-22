@@ -15,6 +15,7 @@ import {
   listPiCatalog,
   liveCatalogEntry,
   modelCredentialDto,
+  modelProviderDefinition,
   parseModelSecret,
   prepareAllowedThinkingLevels as prepareModelThinkingLevels,
   probeOpenAiCompatibleModelDetails,
@@ -176,10 +177,12 @@ export async function prepareModelCredential(
   ) {
     throw new ORPCError("BAD_REQUEST", { message: authError });
   }
-  const defaultModel =
-    resolvedCodexModelId ??
-    defaultCatalogModelId(input.provider, input.plaintext) ??
-    usableModelId(deps.env.defaultModel);
+  // A media-only connection has no chat model, so it can never become the main model.
+  const defaultModel = modelProviderDefinition(input.provider)?.mediaOnly
+    ? null
+    : (resolvedCodexModelId ??
+      defaultCatalogModelId(input.provider, input.plaintext) ??
+      usableModelId(deps.env.defaultModel));
   // A compatible connect may enable its new default, so judge it by the secret being saved.
   const allowedThinking = !defaultModel
     ? undefined

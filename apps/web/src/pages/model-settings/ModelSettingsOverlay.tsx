@@ -97,6 +97,7 @@ export function ModelSettingsOverlay({
     isOpenAiCompatible,
     loading,
     me,
+    mediaProviders,
     pending,
     provider,
     refresh,
@@ -553,7 +554,13 @@ export function ModelSettingsOverlay({
           {scope === "space" || firstConnection ? null : (
             <ProvidersSection
               credentials={credentials}
-              providers={allProviders}
+              providers={[
+                ...allProviders,
+                ...mediaProviders.map((entry) => ({
+                  id: entry.provider,
+                  name: entry.providerName ?? entry.provider,
+                })),
+              ]}
               name={connectionName}
               disabled={busy}
               onAdd={(next) => openConnection(next, null, null, "providers:add")}

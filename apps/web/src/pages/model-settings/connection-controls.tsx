@@ -219,7 +219,13 @@ export function ConnectionControls({
                 id="model-api-key"
                 value={apiKey}
                 onChange={(event) => updateApiKey(event.target.value)}
-                placeholder={credential?.hasKey ? t`Paste a replacement key` : "sk-…"}
+                placeholder={
+                  credential?.hasKey
+                    ? t`Paste a replacement key`
+                    : selected?.id
+                      ? "sk-…"
+                      : undefined
+                }
                 type="password"
                 autoComplete="new-password"
                 size="lg"
@@ -227,7 +233,7 @@ export function ConnectionControls({
               />
             </label>
           ) : null}
-          {!credential && acceptsKey && modelsForProvider.length ? (
+          {!credential && acceptsKey && modelsForProvider.some((entry) => entry.id) ? (
             <label
               className="mt-4 block text-body text-muted-foreground"
               htmlFor="connection-model"

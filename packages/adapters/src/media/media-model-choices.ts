@@ -3,15 +3,17 @@ import type {
   MediaModelRole,
   MediaModelRoleView,
   MediaModelsView,
+  ModelCatalogEntry,
 } from "@lares/contracts";
 import { ClientError } from "@lares/core";
 import type { ModelRoleTarget, ModelRoleWriteTarget, PrismaClient } from "@lares/db";
 import { getModelRole, updateModelRole } from "@lares/db";
 import { bestEffort } from "@lares/logging";
+import { modelProviderDefinition, modelProviders } from "../models/model-provider-registry.js";
 import { isMediaModelId } from "./images-api.js";
 import type { MediaModelOption } from "./media-models.js";
 import type { MediaConnection } from "./media-sources.js";
-import { mediaChoice, mediaConnections, ROLE_KIND } from "./media-sources.js";
+import { connectionMedia, mediaChoice, mediaConnections, ROLE_KIND } from "./media-sources.js";
 
 type ChoiceClient = Pick<
   PrismaClient,
@@ -104,7 +106,26 @@ export async function mediaModelsView(
     roleView("image", connections, image.primary),
     roleView("video", connections, video.primary),
   ]);
-  return { image: imageView, video: videoView };
+  return { image: imageView, video: videoView, connectable: mediaOnlyProviders() };
+}
+
+/** The media-only providers a member can connect, shaped as the connection forms read them. */
+function mediaOnlyProviders(): ModelCatalogEntry[] {
+  return Object.keys(modelProviders).flatMap((provider) => {
+    const definition = modelProviderDefinition(provider);
+    return definition?.mediaOnly && connectionMedia(provider)
+      ? [
+          {
+            provider,
+            providerName: definition.displayName ?? provider,
+            id: "",
+            label: "",
+            billing: "",
+            auth: "api-key" as const,
+          },
+        ]
+      : [];
+  });
 }
 
 /** Saves the member's model for one kind of media, which must be one its connection offers. */

@@ -12,6 +12,11 @@ import {
   chatGptPlanLimitsProvider,
   claudePlanLimitsProvider,
 } from "../billing/plan-limits-providers.js";
+import {
+  FAL_IMAGE_MODELS,
+  FAL_VIDEO_MODELS,
+  FalMediaGenerationProvider,
+} from "../media/media-generation-provider.js";
 import type { MediaModelList } from "../media/media-models.js";
 import { ANTIGRAVITY_SIGN_IN_COMMAND } from "../providers/agent-cli/antigravity/antigravity-agent.js";
 import {
@@ -104,6 +109,8 @@ export interface ModelProviderDefinition {
   routingFields?: ModelRoutingField[];
   /** A connection can ask that requests only reach endpoints that keep no prompts or replies. */
   dataRetentionControl?: true;
+  /** Makes images or video only: it has no chat models, so it never runs a bot. */
+  mediaOnly?: true;
   /** An API key connection can also generate media, which bots then use instead of the hosted provider. */
   media?: {
     images?: MediaModelList;
@@ -133,6 +140,15 @@ const openRouterImages: MediaModelList = {
 const openRouterVideo: MediaModelList = {
   defaultModel: { id: "google/veo-3.1-lite", label: "Google: Veo 3.1 Lite" },
   models: () => openRouterMediaModels("video"),
+};
+
+const falImages: MediaModelList = {
+  defaultModel: FAL_IMAGE_MODELS[0]!,
+  models: async () => FAL_IMAGE_MODELS,
+};
+const falVideo: MediaModelList = {
+  defaultModel: FAL_VIDEO_MODELS[0]!,
+  models: async () => FAL_VIDEO_MODELS,
 };
 
 const subscriptionNames = {
@@ -196,6 +212,20 @@ export const modelProviders = {
           zeroDataRetention,
           imageModel: imageModel ?? openRouterImages.defaultModel.id,
           videoModel: videoModel ?? openRouterVideo.defaultModel.id,
+        }),
+    },
+  },
+  fal: {
+    displayName: "fal",
+    mediaOnly: true,
+    media: {
+      images: falImages,
+      video: falVideo,
+      create: ({ apiKey, imageModel, videoModel }) =>
+        new FalMediaGenerationProvider({
+          apiKey,
+          imageModel: imageModel ?? falImages.defaultModel.id,
+          videoModel: videoModel ?? falVideo.defaultModel.id,
         }),
     },
   },

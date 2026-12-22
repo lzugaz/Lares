@@ -76,6 +76,15 @@ const fileResult = z.object({ url: z.string().url() });
  */
 export const UNKNOWN_MODEL_PRICES = { imageMicros: 200_000, videoMicros: 800_000 };
 
+/** The fal models a connection can choose; each has a listed price below. */
+export const FAL_IMAGE_MODELS = [
+  { id: "fal-ai/flux/schnell", label: "FLUX.1 [schnell]" },
+  { id: "fal-ai/flux/dev", label: "FLUX.1 [dev]" },
+];
+export const FAL_VIDEO_MODELS = [
+  { id: "fal-ai/wan/v2.2-a14b/text-to-video", label: "Wan 2.2 A14B" },
+];
+
 /** fal's prices at the defaults this adapter requests, in micro-dollars. */
 const FAL_IMAGE_MICROS = new Map([
   // Billed per megapixel, rounded up; the default 1024x768 is one.

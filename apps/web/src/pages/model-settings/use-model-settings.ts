@@ -70,6 +70,13 @@ export function useModelSettings(onClose: () => void, scope: SettingsScope) {
   const catalog = useQuery(catalogQuery).data ?? NO_CATALOG;
   const credentials = useQuery(credentialsQuery).data ?? NO_CREDENTIALS;
   const me: Me | null = useQuery(meQuery).data ?? null;
+  const mediaProviders =
+    useQuery({
+      queryKey: queries.models.media.queryKey({ input: { scope } }),
+      queryFn: () => rpc.models.media({ scope }),
+    }).data?.connectable ?? NO_CATALOG;
+  // Media-only providers need the connection form, but offer no chat models to the pickers.
+  const formCatalog = useMemo(() => [...catalog, ...mediaProviders], [catalog, mediaProviders]);
   // The connection the dialog edits; null connects a new one.
   const [credentialId, setCredentialIdState] = useState<string | null>(null);
   const credentialIdRef = useRef(credentialId);
@@ -80,7 +87,7 @@ export function useModelSettings(onClose: () => void, scope: SettingsScope) {
   const credential = credentialId
     ? credentials.find((entry) => entry.id === credentialId)
     : undefined;
-  const form = useModelConnectionForm({ rpc, catalog, credential });
+  const form = useModelConnectionForm({ rpc, catalog: formCatalog, credential });
   const {
     accountId,
     apiKey,
@@ -199,7 +206,7 @@ export function useModelSettings(onClose: () => void, scope: SettingsScope) {
     savedModelId?: string,
   ) {
     const nextProvider =
-      provider && nextCatalog.some((entry) => entry.provider === provider)
+      provider && [...nextCatalog, ...mediaProviders].some((entry) => entry.provider === provider)
         ? provider
         : (nextMe.defaultProvider ?? nextCatalog[0]?.provider ?? "");
     const nextCredential = credentialIdRef.current
@@ -501,6 +508,7 @@ export function useModelSettings(onClose: () => void, scope: SettingsScope) {
     hostCredentialSource,
     loading,
     me,
+    mediaProviders,
     oauth,
     oauthPending,
     openAiCompatibleReady,

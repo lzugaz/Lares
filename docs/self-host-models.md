@@ -484,8 +484,23 @@ reconciler to flag. Every call appears in Usage under the `services` provider.
 
 ## Image and video generation
 
-Bot media tools are disabled by default. Configure the worker (and API for inline
-execution) with a provider and its generic HTTP connection:
+In **Settings → Models**, choose **Add provider** and connect one of these with an API key:
+
+| Provider   | Makes            | Default models                                              |
+| ---------- | ---------------- | ----------------------------------------------------------- |
+| OpenRouter | Images and video | `openai/gpt-image-2`, `google/veo-3.1-lite`                 |
+| OpenAI     | Images           | `gpt-image-2`                                               |
+| fal        | Images and video | `fal-ai/flux/schnell`, `fal-ai/wan/v2.2-a14b/text-to-video` |
+
+Bots can then make images and video, and **Image model** and **Video model** appear on the same
+page. fal makes media only and never runs a bot. Its key is not checked when you save it, so a
+wrong one shows up on the first generation. An existing OpenAI or OpenRouter connection already
+counts. The provider bills your key. Privacy mode withholds both tools.
+
+### Server-wide default
+
+Self-hosters can give everyone without such a connection a provider by configuring the worker
+(and API for inline execution). A person's own connection wins over it.
 
 ```dotenv
 MEDIA_GENERATION_PROVIDER=fal
@@ -535,7 +550,7 @@ again with `jobId` to check progress. Use the existing per-bot tool switches and
 control access. Both tools require approval by default. Ticket board runs keep
 these chat-only media tools unavailable so ticket work stays on the board.
 
-Each run allows at most two submissions (including failures). Submissions are
+Each run allows at most eight image and two video submissions (including failures). Submissions are
 never retried automatically: a lost response can mean the provider accepted and
 charged for the request. Provider errors omit remote response bodies. Configure
 account budgets and rate limits with your provider; the run cap is not a currency

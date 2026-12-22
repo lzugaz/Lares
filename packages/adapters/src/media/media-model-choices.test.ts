@@ -57,6 +57,19 @@ describe("media model choices", () => {
     expect(view.video).toEqual({ options: [], selected: null });
   });
 
+  it("offers fal, which the model catalog does not list, and both media once connected", async () => {
+    const view = await mediaModelsView(
+      prisma([{ id: "key", label: "fal", provider: "fal" }]),
+      target,
+    );
+    expect(view.connectable?.map((entry) => entry.provider)).toEqual(["fal"]);
+    expect(view.image.selected).toEqual({ credentialId: "key", modelId: "fal-ai/flux/schnell" });
+    expect(view.video.selected).toEqual({
+      credentialId: "key",
+      modelId: "fal-ai/wan/v2.2-a14b/text-to-video",
+    });
+  });
+
   it("shows the chosen model as the one bots use", async () => {
     const view = await mediaModelsView(
       prisma([{ id: "key", label: "Work" }], { credentialId: "key", modelId: "gpt-image-1-mini" }),
