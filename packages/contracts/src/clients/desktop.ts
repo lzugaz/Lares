@@ -144,7 +144,7 @@ export interface DesktopAskScreenCapture {
   needsPermission: boolean;
 }
 
-export interface LaresDesktopAskScreen {
+interface LaresDesktopAskScreen {
   state: () => Promise<DesktopAskScreenState | null>;
   update: (settings: DesktopAskScreenSettings) => Promise<DesktopAskScreenState | null>;
   /** The box's own page only: the picture taken as the shortcut was pressed, once. */

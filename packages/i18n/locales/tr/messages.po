@@ -1797,6 +1797,11 @@ msgstr "Tüm sitelere izin ver"
 msgid "Allow in this space"
 msgstr "Bu alanda izin ver"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "Sistem Ayarları’nda Lares’in ekranınızı kaydetmesine izin verin, sonra yeniden deneyin."
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "Lares'nun Konuşma Tanıma ve mikrofonu kullanmasına Sistem Ayarları'ndan izin ver."
@@ -1970,6 +1975,10 @@ msgstr "Android bildirimleri engelledi."
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "Başka bir Agent"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "Bu kısayolu başka bir uygulama kullanıyor. Farklı bir tane seçin."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2149,6 +2158,10 @@ msgstr "Onayla"
 msgid "Approve claim"
 msgstr "Talebi onayla"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "Devam etmek için Lares’te onaylayın."
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "Bir kez onayla"
@@ -2256,6 +2269,18 @@ msgstr "Çıktılar"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "Sor"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "Ekranım hakkında sor"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "Bu pencere hakkında sor"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "Ekranınız hakkında sorun"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2624,6 +2649,7 @@ msgstr "bot"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4409,6 +4435,7 @@ msgstr "Davet iptal edilemedi"
 msgid "Could not cancel invites"
 msgstr "Davetler iptal edilemedi"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "Değiştirilemedi"
@@ -5596,6 +5623,7 @@ msgstr "Sıfırlama e-postası gönderilemedi"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "Gönderilemedi"
 
@@ -5625,6 +5653,10 @@ msgstr "Bu çıktı paylaşılamadı"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "Döküm paylaşılamadı"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "Ekranınız paylaşılamadı"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6851,6 +6883,14 @@ msgstr "Kapatıldı. MCP ayarlarından istediğin zaman yeniden bağlanabilirsin
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "Görünen ad"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "Bunu benim yerime yap"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "Bunu benim yerime yap."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10999,6 +11039,10 @@ msgstr "CRM'de aç"
 msgid "Open in full window"
 msgstr "Tam pencerede aç"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "Lares’te aç"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11700,6 +11744,10 @@ msgstr "Tercihler"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "Döküm hazırlanıyor…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "Tuşlara basın"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12435,6 +12483,10 @@ msgstr "Alıntıyı kaldır: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "Zamanlamayı kaldır"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "Ekran görüntüsünü kaldır"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13307,6 +13359,14 @@ msgstr "Ekran"
 msgid "Screen not connected"
 msgstr "Ekran bağlı değil"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "Ekran paylaşımı durdu"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "Ekran görüntüsü"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13514,6 +13574,7 @@ msgstr "Kendi sunucunda barındırma kılavuzu"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13803,6 +13864,10 @@ msgstr "Davet bağlantısını paylaş"
 msgid "Share link"
 msgstr "Bağlantıyı paylaş"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "Ekranı paylaş"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "Şuraya paylaş"
@@ -13851,10 +13916,19 @@ msgstr "Ortak hafıza"
 msgid "Shared with guests"
 msgstr "Misafirlerle paylaşıldı"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "Ekran paylaşılıyor"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "Kısa mesajlar"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "Kısayol"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14263,6 +14337,10 @@ msgstr "Bazı eklentiler yüklenemedi."
 msgid "Some settings are not imported"
 msgstr "Bazı ayarlar içe aktarılmaz"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "Biri ekranını paylaşıyor"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14543,6 +14621,7 @@ msgstr "Adımlar"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14562,6 +14641,10 @@ msgstr "Bu seriye katılmayı bırak"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "Sesli okumayı durdur"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "Ekran paylaşımını durdur"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17063,6 +17146,10 @@ msgstr "Özel belleğiniz"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "Sağlayıcın henüz eşleşmedi. Eşleştirme komutunu çalıştır, sonra tekrar dene."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "Sorunuz"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

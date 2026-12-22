@@ -11,6 +11,7 @@ import { rpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { Notice } from "../Notice";
 import { SettingsGroup, SettingsRow, SettingsSwitchRow } from "../settings/SettingsRows";
+import { AskScreenSettings } from "./AskScreenSettings";
 
 type ThisComputer = { allowed: boolean; setAllowed: (allowed: boolean) => Promise<unknown> };
 
@@ -125,6 +126,7 @@ export function ComputerDeviceSettings() {
           }
         />
       ) : null}
+      <AskScreenSettings />
       {devicesFailed ? (
         <div className="px-4 py-3">
           <Notice tone="error">

@@ -90,6 +90,9 @@ const OnboardingPage = lazyComponent(() =>
 const NotFoundPage = lazyComponent(() =>
   import("./pages/NotFound").then((module) => module.NotFoundPage),
 );
+const AskScreenPage = lazyComponent(() =>
+  import("./pages/ask-screen/AskScreenPage").then((module) => module.AskScreenPage),
+);
 const ArtifactsPage = lazyComponent(() =>
   import("./pages/space/Artifacts").then((module) => module.ArtifactsPage),
 );
@@ -521,6 +524,7 @@ function SessionApp() {
                   )
                 }
               >
+                <Route path="/app/ask-screen" element={<AskScreenPage />} />
                 <Route element={<AppRailLayout apps={workspaceApps} />}>
                   <Route path="/app" element={<ShellPage />} />
                   <Route path="/app/g/:groupId" element={<ShellPage />} />

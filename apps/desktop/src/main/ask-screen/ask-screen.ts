@@ -31,7 +31,7 @@ const BOX = { width: 440, height: 380 };
 const ASK_PATH = "/app/ask-screen";
 
 /** The shortcut and the floating box it opens, for the person who turned it on in Settings. */
-export function registerAskScreen(
+function registerAskScreen(
   reopen: (focusComposer: boolean, afterOpen?: (win: BrowserWindow) => void) => void,
   { platform = process.platform } = {},
 ) {

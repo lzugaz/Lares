@@ -1792,6 +1792,11 @@ msgstr "Дозволити всі сайти"
 msgid "Allow in this space"
 msgstr "Дозволити в цьому просторі"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "Дозвольте Lares записувати екран у Системних налаштуваннях і спробуйте знову."
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "Дозвольте Lares використовувати розпізнавання мовлення й мікрофон у Системних налаштуваннях."
@@ -1965,6 +1970,10 @@ msgstr "Android заблокував сповіщення."
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "Інший агент"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "Це скорочення вже використовує інший застосунок. Виберіть інше."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2144,6 +2153,10 @@ msgstr "Схвалити"
 msgid "Approve claim"
 msgstr "Схвалити заявку"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "Підтвердьте це в Lares, щоб продовжити."
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "Схвалити один раз"
@@ -2251,6 +2264,18 @@ msgstr "Артефакти"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "Запитати"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "Запитати про мій екран"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "Запитати про це вікно"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "Запитати про ваш екран"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2619,6 +2644,7 @@ msgstr "бот"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4404,6 +4430,7 @@ msgstr "Не вдалося скасувати запрошення"
 msgid "Could not cancel invites"
 msgstr "Не вдалося скасувати запрошення"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "Не вдалося змінити"
@@ -5591,6 +5618,7 @@ msgstr "Не вдалося надіслати лист для скидання"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "Не вдалося це надіслати"
 
@@ -5620,6 +5648,10 @@ msgstr "Не вдалося поділитися цим артефактом"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "Не вдалося поділитися транскриптом"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "Не вдалося показати екран"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6846,6 +6878,14 @@ msgstr "Відхилено. Під'єднатися знову можна буд
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "Показуване ім'я"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "Зроби це за мене"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "Зроби це за мене."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10994,6 +11034,10 @@ msgstr "Відкрити в CRM"
 msgid "Open in full window"
 msgstr "Відкрити в повному вікні"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "Відкрити в Lares"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11695,6 +11739,10 @@ msgstr "Налаштування"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "Готуємо транскрипт…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "Натисніть клавіші"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12430,6 +12478,10 @@ msgstr "Вилучити цитату: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "Вилучити розклад"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "Видалити знімок екрана"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13302,6 +13354,14 @@ msgstr "Екран"
 msgid "Screen not connected"
 msgstr "Екран не під'єднано"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "Показ екрана зупинено"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "Знімок екрана"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13509,6 +13569,7 @@ msgstr "Посібник із власного розміщення"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13798,6 +13859,10 @@ msgstr "Поділитися посиланням-запрошенням"
 msgid "Share link"
 msgstr "Поділитися посиланням"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "Показати екран"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "Поділитися в"
@@ -13846,10 +13911,19 @@ msgstr "Спільна пам'ять"
 msgid "Shared with guests"
 msgstr "Спільне з гостями"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "Триває показ екрана"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "Короткі повідомлення"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "Скорочення"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14258,6 +14332,10 @@ msgstr "Частину плагінів не вдалося завантажит
 msgid "Some settings are not imported"
 msgstr "Частину налаштувань не імпортовано"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "Хтось показує свій екран"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14538,6 +14616,7 @@ msgstr "Кроки"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14557,6 +14636,10 @@ msgstr "Більше не приєднуватися до цієї серії"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "Зупинити читання вголос"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "Зупинити показ екрана"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17058,6 +17141,10 @@ msgstr "Ваша приватна пам'ять"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "Ваш постачальник ще не сполучений. Виконайте команду сполучення й спробуйте ще раз."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "Ваше запитання"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

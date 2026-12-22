@@ -1797,6 +1797,11 @@ msgstr "允许所有网站"
 msgid "Allow in this space"
 msgstr "在此空间允许"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "请在“系统设置”中允许 Lares 录制屏幕，然后重试。"
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "请在系统设置中允许 Lares 使用语音识别和麦克风。"
@@ -1970,6 +1975,10 @@ msgstr "Android 已阻止通知。"
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "其他智能体"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "其他应用正在使用此快捷键。请换一个。"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2149,6 +2158,10 @@ msgstr "批准"
 msgid "Approve claim"
 msgstr "批准认领"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "请在 Lares 中批准后继续。"
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "批准一次"
@@ -2256,6 +2269,18 @@ msgstr "产物"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "询问"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "询问我的屏幕"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "询问此窗口"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "询问你的屏幕"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2624,6 +2649,7 @@ msgstr "Bot"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4409,6 +4435,7 @@ msgstr "无法取消邀请"
 msgid "Could not cancel invites"
 msgstr "无法取消邀请"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "无法更改"
@@ -5596,6 +5623,7 @@ msgstr "无法发送重置邮件"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "无法发送"
 
@@ -5625,6 +5653,10 @@ msgstr "无法分享此产物"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "无法共享文字记录"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "无法共享你的屏幕"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6851,6 +6883,14 @@ msgstr "已关闭，可随时在 MCP 设置中重新连接。"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "显示名称"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "帮我做"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "帮我做这件事。"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10999,6 +11039,10 @@ msgstr "在 CRM 中打开"
 msgid "Open in full window"
 msgstr "在完整窗口中打开"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "在 Lares 中打开"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11700,6 +11744,10 @@ msgstr "偏好设置"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "正在准备文字记录…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "请按下按键"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12435,6 +12483,10 @@ msgstr "移除引用：{excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "移除计划"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "移除截图"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13307,6 +13359,14 @@ msgstr "屏幕"
 msgid "Screen not connected"
 msgstr "屏幕未连接"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "已停止共享屏幕"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "截图"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13514,6 +13574,7 @@ msgstr "自托管指南"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13803,6 +13864,10 @@ msgstr "分享邀请链接"
 msgid "Share link"
 msgstr "分享链接"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "共享屏幕"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "分享到"
@@ -13851,10 +13916,19 @@ msgstr "共享记忆"
 msgid "Shared with guests"
 msgstr "已与访客共享"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "正在共享屏幕"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "简短消息"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "快捷键"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14263,6 +14337,10 @@ msgstr "部分插件无法加载。"
 msgid "Some settings are not imported"
 msgstr "部分设置不会导入"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "有人正在共享屏幕"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14543,6 +14621,7 @@ msgstr "步骤"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14562,6 +14641,10 @@ msgstr "停止加入此系列"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "停止朗读"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "停止共享屏幕"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17063,6 +17146,10 @@ msgstr "你的私有记忆"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "你的提供商尚未配对。请运行配对命令，然后重试。"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "你的问题"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

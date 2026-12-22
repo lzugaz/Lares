@@ -1791,6 +1791,11 @@ msgstr "อนุญาตทุกไซต์"
 msgid "Allow in this space"
 msgstr "อนุญาตในสเปซนี้"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "อนุญาตให้ Lares บันทึกหน้าจอของคุณในการตั้งค่าระบบ แล้วลองอีกครั้ง"
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "อนุญาตให้ Lares ใช้การจดจำเสียงพูดและไมโครโฟนในการตั้งค่าระบบ"
@@ -1964,6 +1969,10 @@ msgstr "Android บล็อกการแจ้งเตือน"
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "เอเจนต์อื่น"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "แอปอื่นใช้แป้นลัดนี้อยู่ เลือกแป้นลัดอื่น"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2143,6 +2152,10 @@ msgstr "อนุมัติ"
 msgid "Approve claim"
 msgstr "อนุมัติการอ้างสิทธิ์"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "อนุมัติใน Lares เพื่อดำเนินการต่อ"
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "อนุมัติครั้งเดียว"
@@ -2250,6 +2263,18 @@ msgstr "อาร์ติแฟกต์"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "ถามก่อน"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "ถามเกี่ยวกับหน้าจอของฉัน"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "ถามเกี่ยวกับหน้าต่างนี้"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "ถามเกี่ยวกับหน้าจอของคุณ"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2618,6 +2643,7 @@ msgstr "บอท"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4403,6 +4429,7 @@ msgstr "ยกเลิกคำเชิญไม่สำเร็จ"
 msgid "Could not cancel invites"
 msgstr "ยกเลิกคำเชิญไม่สำเร็จ"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "เปลี่ยนไม่สำเร็จ"
@@ -5590,6 +5617,7 @@ msgstr "ส่งอีเมลรีเซ็ตรหัสผ่านไม
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "ส่งไม่สำเร็จ"
 
@@ -5619,6 +5647,10 @@ msgstr "แชร์อาร์ติแฟกต์นี้ไม่สำเ
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "แชร์บทถอดเสียงไม่สำเร็จ"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "แชร์หน้าจอของคุณไม่ได้"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6845,6 +6877,14 @@ msgstr "ปิดแล้ว เชื่อมต่อใหม่ได้�
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "ชื่อที่แสดง"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "ทำให้หน่อย"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "ทำสิ่งนั้นให้หน่อย"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10993,6 +11033,10 @@ msgstr "เปิดใน CRM"
 msgid "Open in full window"
 msgstr "เปิดแบบเต็มหน้าต่าง"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "เปิดใน Lares"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11694,6 +11738,10 @@ msgstr "การตั้งค่า"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "กำลังเตรียมบทถอดความ…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "กดแป้น"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12429,6 +12477,10 @@ msgstr "ลบการอ้างถึง: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "นำตารางเวลาออก"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "ลบภาพหน้าจอ"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13301,6 +13353,14 @@ msgstr "หน้าจอ"
 msgid "Screen not connected"
 msgstr "ยังไม่ได้เชื่อมต่อหน้าจอ"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "หยุดแชร์หน้าจอแล้ว"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "ภาพหน้าจอ"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13508,6 +13568,7 @@ msgstr "คู่มือการโฮสต์เอง"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13797,6 +13858,10 @@ msgstr "แชร์ลิงก์เชิญ"
 msgid "Share link"
 msgstr "แชร์ลิงก์"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "แชร์หน้าจอ"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "แชร์ไปยัง"
@@ -13845,10 +13910,19 @@ msgstr "ความจำที่แชร์"
 msgid "Shared with guests"
 msgstr "แชร์กับผู้เยี่ยมชมอยู่"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "กำลังแชร์หน้าจอ"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "ข้อความสั้น"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "แป้นลัด"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14257,6 +14331,10 @@ msgstr "โหลดปลั๊กอินบางตัวไม่สำเ
 msgid "Some settings are not imported"
 msgstr "การตั้งค่าบางอย่างไม่ได้รับการนำเข้า"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "มีคนกำลังแชร์หน้าจอของเขา"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14537,6 +14615,7 @@ msgstr "ขั้นตอน"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14556,6 +14635,10 @@ msgstr "หยุดเข้าร่วมการประชุมชุด
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "หยุดอ่านออกเสียง"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "หยุดแชร์หน้าจอ"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17057,6 +17140,10 @@ msgstr "หน่วยความจำส่วนตัวของคุณ
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "ผู้ให้บริการของคุณยังไม่ได้จับคู่ ให้รันคำสั่งจับคู่ แล้วลองอีกครั้ง"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "คำถามของคุณ"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

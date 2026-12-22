@@ -1791,6 +1791,11 @@ msgstr "Izinkan semua situs"
 msgid "Allow in this space"
 msgstr "Izinkan di ruang ini"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "Izinkan Lares merekam layar Anda di Pengaturan Sistem, lalu coba lagi."
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "Izinkan Lares menggunakan Pengenalan Suara dan mikrofon di Pengaturan Sistem."
@@ -1964,6 +1969,10 @@ msgstr "Android memblokir notifikasi."
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "Agen lain"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "Aplikasi lain memakai pintasan ini. Pilih yang lain."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2143,6 +2152,10 @@ msgstr "Setujui"
 msgid "Approve claim"
 msgstr "Setujui klaim"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "Setujui di Lares untuk melanjutkan."
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "Setujui sekali"
@@ -2250,6 +2263,18 @@ msgstr "Artefak"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "Tanya"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "Tanya soal layar saya"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "Tanya soal jendela ini"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "Tanya soal layar Anda"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2618,6 +2643,7 @@ msgstr "bot"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4403,6 +4429,7 @@ msgstr "Tidak dapat membatalkan undangan"
 msgid "Could not cancel invites"
 msgstr "Tidak dapat membatalkan undangan"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "Tidak dapat mengubah"
@@ -5590,6 +5617,7 @@ msgstr "Tidak dapat mengirim email pengaturan ulang"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "Tidak dapat mengirimkannya"
 
@@ -5619,6 +5647,10 @@ msgstr "Tidak dapat membagikan artefak ini"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "Tidak dapat membagikan transkrip"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "Tidak bisa membagikan layar Anda"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6845,6 +6877,14 @@ msgstr "Diabaikan. Hubungkan kembali kapan saja dari pengaturan MCP."
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "Nama tampilan"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "Lakukan untuk saya"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "Lakukan itu untuk saya."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10993,6 +11033,10 @@ msgstr "Buka di CRM"
 msgid "Open in full window"
 msgstr "Buka di jendela penuh"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "Buka di Lares"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11694,6 +11738,10 @@ msgstr "Preferensi"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "Menyiapkan transkrip…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "Tekan tombolnya"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12429,6 +12477,10 @@ msgstr "Hapus kutipan: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "Hapus jadwal"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "Hapus tangkapan layar"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13301,6 +13353,14 @@ msgstr "Layar"
 msgid "Screen not connected"
 msgstr "Layar tidak terhubung"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "Berbagi layar dihentikan"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "Tangkapan layar"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13508,6 +13568,7 @@ msgstr "Panduan host mandiri"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13797,6 +13858,10 @@ msgstr "Bagikan tautan undangan"
 msgid "Share link"
 msgstr "Bagikan tautan"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "Bagikan layar"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "Bagikan ke"
@@ -13845,10 +13910,19 @@ msgstr "Memori bersama"
 msgid "Shared with guests"
 msgstr "Dibagikan dengan tamu"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "Membagikan layar"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "Pesan singkat"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "Pintasan"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14257,6 +14331,10 @@ msgstr "Beberapa plugin tidak dapat dimuat."
 msgid "Some settings are not imported"
 msgstr "Beberapa pengaturan tidak diimpor"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "Seseorang sedang membagikan layarnya"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14537,6 +14615,7 @@ msgstr "Langkah"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14556,6 +14635,10 @@ msgstr "Berhenti mengikuti seri ini"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "Berhenti membacakan"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "Hentikan berbagi layar"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17057,6 +17140,10 @@ msgstr "Memori pribadi Anda"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "Penyedia Anda belum dipasangkan. Jalankan perintah pemasangan, lalu coba lagi."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "Pertanyaan Anda"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

@@ -180,14 +180,14 @@ export const threadsRpc = {
       )
       .output(z.object({ ok: z.literal(true) })),
     /**
-     * Your own screen in a call or chat: `start` is refused when the model cannot take pictures
+     * Your own screen in a call or chat: `check` and `start` are refused when the model cannot take pictures
      * or privacy mode forbids a hosted one, `frame` is one JPEG held in memory for the next
      * turn, and `stop` forgets them. Nothing is stored.
      */
     shareScreen: oc
       .input(
         threadTarget.safeExtend({
-          state: z.enum(["start", "frame", "stop"]),
+          state: z.enum(["check", "start", "frame", "stop"]),
           /** Base64 JPEG, present with `frame`. */
           frame: z
             .string()

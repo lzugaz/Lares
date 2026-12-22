@@ -1797,6 +1797,11 @@ msgstr "すべてのサイトを許可"
 msgid "Allow in this space"
 msgstr "このスペースで許可"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "システム設定で Lares に画面収録を許可してから、もう一度お試しください。"
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "システム設定で、Laresに音声認識とマイクの使用を許可してください。"
@@ -1970,6 +1975,10 @@ msgstr "Androidで通知がブロックされています。"
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "別のエージェント"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "別のアプリがこのショートカットを使っています。別のものを選んでください。"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2149,6 +2158,10 @@ msgstr "承認"
 msgid "Approve claim"
 msgstr "所有権の申請を承認"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "続けるには Lares で承認してください。"
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "今回のみ承認"
@@ -2256,6 +2269,18 @@ msgstr "成果物"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "確認"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "画面について質問"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "このウインドウについて質問"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "画面について質問"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2624,6 +2649,7 @@ msgstr "ボット"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4409,6 +4435,7 @@ msgstr "招待を取り消せませんでした"
 msgid "Could not cancel invites"
 msgstr "招待をキャンセルできませんでした"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "変更できませんでした"
@@ -5596,6 +5623,7 @@ msgstr "リセット用メールを送信できませんでした"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "送信できませんでした"
 
@@ -5625,6 +5653,10 @@ msgstr "このアーティファクトを共有できませんでした"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "文字起こしを共有できませんでした"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "画面を共有できませんでした"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6851,6 +6883,14 @@ msgstr "閉じました。MCP設定からいつでも再接続できます。"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "表示名"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "代わりにやって"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "代わりにやって。"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10999,6 +11039,10 @@ msgstr "CRMで開く"
 msgid "Open in full window"
 msgstr "フルウィンドウで開く"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "Lares で開く"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11700,6 +11744,10 @@ msgstr "環境設定"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "文字起こしを準備中…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "キーを押してください"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12435,6 +12483,10 @@ msgstr "引用を削除: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "スケジュールを削除"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "スクリーンショットを削除"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13307,6 +13359,14 @@ msgstr "画面"
 msgid "Screen not connected"
 msgstr "画面が接続されていません"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "画面共有を停止しました"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13514,6 +13574,7 @@ msgstr "セルフホストガイド"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13803,6 +13864,10 @@ msgstr "招待リンクを共有"
 msgid "Share link"
 msgstr "リンクを共有"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "画面を共有"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "共有先"
@@ -13851,10 +13916,19 @@ msgstr "共有メモリ"
 msgid "Shared with guests"
 msgstr "ゲストと共有中"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "画面を共有中"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "短いメッセージ"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "ショートカット"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14263,6 +14337,10 @@ msgstr "一部のプラグインを読み込めませんでした。"
 msgid "Some settings are not imported"
 msgstr "一部の設定はインポートされません"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "誰かが画面を共有しています"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14543,6 +14621,7 @@ msgstr "手順"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14562,6 +14641,10 @@ msgstr "このシリーズへの参加をやめる"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "読み上げを停止"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "画面共有を停止"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17063,6 +17146,10 @@ msgstr "自分の非公開メモリ"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "プロバイダーがまだペアリングされていません。ペアリングコマンドを実行してから、もう一度お試しください。"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "質問"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

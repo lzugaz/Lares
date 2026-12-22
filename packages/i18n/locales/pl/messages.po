@@ -1797,6 +1797,11 @@ msgstr "Zezwól na każdą stronę"
 msgid "Allow in this space"
 msgstr "Zezwól w tej przestrzeni"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "Zezwól Lares na nagrywanie ekranu w Ustawieniach systemowych i spróbuj ponownie."
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "Zezwól Lares na rozpoznawanie mowy i dostęp do mikrofonu w Ustawieniach systemowych."
@@ -1970,6 +1975,10 @@ msgstr "Android zablokował powiadomienia."
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "Inny agent"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "Inna aplikacja używa tego skrótu. Wybierz inny."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2149,6 +2158,10 @@ msgstr "Zatwierdź"
 msgid "Approve claim"
 msgstr "Zatwierdź zgłoszenie"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "Zatwierdź to w Lares, aby kontynuować."
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "Zatwierdź raz"
@@ -2256,6 +2269,18 @@ msgstr "Artefakty"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "Zapytaj"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "Zapytaj o mój ekran"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "Zapytaj o to okno"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "Zapytaj o swój ekran"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2624,6 +2649,7 @@ msgstr "bot"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4409,6 +4435,7 @@ msgstr "Nie udało się anulować zaproszenia"
 msgid "Could not cancel invites"
 msgstr "Nie udało się anulować zaproszeń"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "Nie udało się zmienić"
@@ -5596,6 +5623,7 @@ msgstr "Nie udało się wysłać wiadomości do resetowania hasła"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "Nie udało się wysłać"
 
@@ -5625,6 +5653,10 @@ msgstr "Nie udało się udostępnić tego artefaktu"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "Nie udało się udostępnić transkrypcji"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "Nie udało się udostępnić ekranu"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6851,6 +6883,14 @@ msgstr "Odrzucono. Możesz połączyć się ponownie w ustawieniach MCP."
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "Wyświetlana nazwa"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "Zrób to za mnie"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "Zrób to za mnie."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10999,6 +11039,10 @@ msgstr "Otwórz w CRM"
 msgid "Open in full window"
 msgstr "Otwórz w pełnym oknie"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "Otwórz w Lares"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11700,6 +11744,10 @@ msgstr "Preferencje"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "Przygotowywanie transkrypcji…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "Naciśnij klawisze"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12435,6 +12483,10 @@ msgstr "Usuń cytat: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "Usuń harmonogram"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "Usuń zrzut ekranu"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13307,6 +13359,14 @@ msgstr "Ekran"
 msgid "Screen not connected"
 msgstr "Ekran nie jest połączony"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "Udostępnianie ekranu zatrzymane"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "Zrzut ekranu"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13514,6 +13574,7 @@ msgstr "Przewodnik po samodzielnym hostingu"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13803,6 +13864,10 @@ msgstr "Udostępnij link zaproszenia"
 msgid "Share link"
 msgstr "Udostępnij link"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "Udostępnij ekran"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "Udostępnij w"
@@ -13851,10 +13916,19 @@ msgstr "Pamięć współdzielona"
 msgid "Shared with guests"
 msgstr "Udostępnione gościom"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "Udostępnianie ekranu"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "Krótkie wiadomości"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "Skrót"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14263,6 +14337,10 @@ msgstr "Nie udało się wczytać części wtyczek."
 msgid "Some settings are not imported"
 msgstr "Część ustawień nie jest importowana"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "Ktoś udostępnia swój ekran"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14543,6 +14621,7 @@ msgstr "Kroki"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14562,6 +14641,10 @@ msgstr "Przestań dołączać do tej serii"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "Zatrzymaj odczytywanie na głos"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "Zatrzymaj udostępnianie ekranu"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17063,6 +17146,10 @@ msgstr "Twoja prywatna pamięć"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "Twój dostawca nie jest jeszcze sparowany. Uruchom polecenie parowania i spróbuj ponownie."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "Twoje pytanie"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

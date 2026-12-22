@@ -9,7 +9,7 @@ import { resolveThreadTarget } from "../threads/thread-target.js";
 
 type ModelScope = { userId: string; spaceId: string; botId: string };
 
-export interface ScreenShareDeps {
+interface ScreenShareDeps {
   prisma: PrismaClient;
   events: ThreadEvents;
   resolveModel?: (scope: ModelScope) => Promise<AgentRunRequest["model"]>;
@@ -25,7 +25,12 @@ const JPEG_START = [0xff, 0xd8, 0xff];
 export async function shareScreen(
   deps: ScreenShareDeps,
   actor: Actor,
-  input: { botId?: string; groupId?: string; state: "start" | "frame" | "stop"; frame?: string },
+  input: {
+    botId?: string;
+    groupId?: string;
+    state: "check" | "start" | "frame" | "stop";
+    frame?: string;
+  },
 ) {
   const target = await resolveThreadTarget(deps.prisma, actor, input);
   const key = screenShareKey(actor.userId, target.threadId);
@@ -56,7 +61,7 @@ export async function shareScreen(
     await mark(false);
     return;
   }
-  // Start: refuse here, in plain words, when no bot of the chat may see the screen.
+  // Check and start: refuse here, in plain words, when no bot of the chat may see the screen.
   if (!deps.resolveModel) throw new ClientError("SERVICE_UNAVAILABLE", "Screen sharing is off.");
   const privacyMode = await privacyModeOn(deps.prisma, actor.userId);
   let refusal: ReturnType<typeof screenShareRefusal>;
@@ -66,6 +71,7 @@ export async function shareScreen(
     if (!refusal) break;
   }
   if (refusal) throw new ScreenShareRefusedError(refusal);
+  if (input.state === "check") return;
   screenShareFrames.begin(key);
   await mark(true);
 }

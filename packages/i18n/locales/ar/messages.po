@@ -1797,6 +1797,11 @@ msgstr "السماح لكل المواقع"
 msgid "Allow in this space"
 msgstr "السماح في هذه المساحة"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Allow Lares to record your screen in System Settings, then try again."
+msgstr "اسمح لـ Lares بتسجيل شاشتك في إعدادات النظام، ثم حاول مرة أخرى."
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Lares to use Speech Recognition and the microphone in System Settings."
 msgstr "اسمح لـ Lares باستخدام التعرّف على الكلام والميكروفون من إعدادات النظام."
@@ -1970,6 +1975,10 @@ msgstr "حظر Android الإشعارات."
 #: packages/i18n/src/activity-preview.ts
 msgid "Another agent"
 msgstr "وكيل آخر"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Another app uses this shortcut. Choose a different one."
+msgstr "يستخدم تطبيق آخر هذا الاختصار. اختر اختصارًا مختلفًا."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2149,6 +2158,10 @@ msgstr "موافقة"
 msgid "Approve claim"
 msgstr "الموافقة على المطالبة"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Approve it in Lares to continue."
+msgstr "وافق عليه في Lares للمتابعة."
+
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
 msgstr "الموافقة مرة واحدة"
@@ -2256,6 +2269,18 @@ msgstr "المُخرَجات"
 #: apps/web/src/pages/plugins/tool-permissions.tsx
 msgid "Ask"
 msgstr "اسأل"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Ask about my screen"
+msgstr "اسأل عن شاشتي"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about this window"
+msgstr "اسأل عن هذه النافذة"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Ask about your screen"
+msgstr "اسأل عن شاشتك"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2624,6 +2649,7 @@ msgstr "بوت"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -4409,6 +4435,7 @@ msgstr "تعذّر إلغاء الدعوة"
 msgid "Could not cancel invites"
 msgstr "تعذّر إلغاء الدعوات"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Could not change"
 msgstr "تعذّر التغيير"
@@ -5596,6 +5623,7 @@ msgstr "تعذّر إرسال رسالة إعادة التعيين"
 
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Could not send that"
 msgstr "تعذّر إرسال ذلك"
 
@@ -5625,6 +5653,10 @@ msgstr "تعذّرت مشاركة هذا المُخرَج"
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Could not share transcript"
 msgstr "تعذّرت مشاركة النص المكتوب"
+
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Could not share your screen"
+msgstr "تعذّرت مشاركة شاشتك"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not show the credential"
@@ -6851,6 +6883,14 @@ msgstr "تم التجاهل. يمكنك إعادة الاتصال في أي وق
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Display name"
 msgstr "الاسم المعروض"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do it for me"
+msgstr "نفّذه عني"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Do that for me."
+msgstr "نفّذ ذلك عني."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -10999,6 +11039,10 @@ msgstr "فتح في CRM"
 msgid "Open in full window"
 msgstr "فتح في نافذة كاملة"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open in Lares"
+msgstr "افتح في Lares"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11700,6 +11744,10 @@ msgstr "التفضيلات"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "جارٍ تجهيز النص المكتوب…"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Press the keys"
+msgstr "اضغط على المفاتيح"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/skills.tsx
@@ -12435,6 +12483,10 @@ msgstr "إزالة الاقتباس: {excerpt}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "Remove schedule"
 msgstr "إزالة الجدول"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Remove screenshot"
+msgstr "إزالة لقطة الشاشة"
 
 #. placeholder {0}: selectedSkill.name
 #: apps/web/src/pages/shell/composer/composer.tsx
@@ -13307,6 +13359,14 @@ msgstr "الشاشة"
 msgid "Screen not connected"
 msgstr "الشاشة غير متصلة"
 
+#: apps/web/src/lib/calls/screen-share.ts
+msgid "Screen sharing stopped"
+msgstr "توقفت مشاركة الشاشة"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
@@ -13514,6 +13574,7 @@ msgstr "دليل الاستضافة الذاتية"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -13803,6 +13864,10 @@ msgstr "مشاركة رابط الدعوة"
 msgid "Share link"
 msgstr "مشاركة الرابط"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Share screen"
+msgstr "مشاركة الشاشة"
+
 #: apps/mobile/app/share.tsx
 msgid "Share to"
 msgstr "مشاركة إلى"
@@ -13851,10 +13916,19 @@ msgstr "الذاكرة المشتركة"
 msgid "Shared with guests"
 msgstr "مشترك مع الضيوف"
 
+#: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Sharing screen"
+msgstr "تتم مشاركة الشاشة"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Short texts"
 msgstr "رسائل قصيرة"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Shortcut"
+msgstr "الاختصار"
 
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
@@ -14263,6 +14337,10 @@ msgstr "تعذّر تحميل بعض الإضافات."
 msgid "Some settings are not imported"
 msgstr "لا يتم استيراد بعض الإعدادات"
 
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Someone is sharing their screen"
+msgstr "شخص ما يشارك شاشته"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Something else"
@@ -14543,6 +14621,7 @@ msgstr "الخطوات"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
@@ -14562,6 +14641,10 @@ msgstr "التوقف عن الانضمام إلى هذه السلسلة"
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
 msgstr "إيقاف القراءة بصوت عالٍ"
+
+#: apps/web/src/components/call/ScreenShare.tsx
+msgid "Stop sharing screen"
+msgstr "إيقاف مشاركة الشاشة"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
@@ -17063,6 +17146,10 @@ msgstr "ذاكرتك الخاصة"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "لم يكتمل إقران مزوّدك بعد. شغّل أمر الإقران، ثم حاول مرة أخرى."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Your question"
+msgstr "سؤالك"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."
