@@ -92,6 +92,13 @@ describe("mcpSourcePresetsFor", () => {
     expect(ids("https://lares.self-hosted.example")).toContain("linear");
   });
 
+  it("offers Higgsfield as a sign-in server found by name", () => {
+    const presets = mcpSourcePresetsFor("https://lares.self-hosted.example");
+    expect(browseMcpPresets(presets, "higgs")).toEqual([
+      expect.objectContaining({ url: "https://mcp.higgsfield.ai/mcp", signIn: true }),
+    ]);
+  });
+
   it("leaves out an aggregator the deployment already runs as its integration provider", () => {
     expect(ids("https://lares.self-hosted.example")).toContain("composio");
     expect(

@@ -109,6 +109,13 @@ const SIGN_IN_PRESETS: PresetRow[] = [
     "Run actions in thousands of apps",
   ],
   ["canva", "Canva", "https://mcp.canva.com/mcp", "https://canva.com", "Create and edit designs"],
+  [
+    "higgsfield",
+    "Higgsfield",
+    "https://mcp.higgsfield.ai/mcp",
+    "https://higgsfield.ai",
+    "Generate images and videos",
+  ],
   ["miro", "Miro", "https://mcp.miro.com", "https://miro.com", "Read and add to boards"],
   [
     "sentry",
