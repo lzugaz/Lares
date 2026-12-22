@@ -216,6 +216,11 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   collection_record_keys: bySpace,
   collection_record_relations: bySpace,
   collection_record_activities: bySpace,
+  data_tables: bySpace,
+  data_table_rows: bySpace,
+  data_table_bot_access: {
+    space: `"tableId" IN (SELECT dt.id FROM data_tables dt WHERE dt."spaceId" = ANY($1))`,
+  },
   page_versions: { space: `"pageId" IN (${SPACE_PAGES})` },
   page_images: { space: `"pageId" IN (${SPACE_PAGES})` },
   page_grants: { space: `"pageId" IN (${SPACE_PAGES})` },
