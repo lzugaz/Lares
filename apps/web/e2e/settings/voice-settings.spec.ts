@@ -102,9 +102,8 @@ test("read-aloud asks before sharing voice data and cancel sends no speech", asy
     if (new URL(request.url()).pathname === "/rpc/aiConsent/allow") grants += 1;
   });
   const message = page.locator("[data-message-id]").filter({ has: reply }).last();
-  const readAloud = page.getByRole("menuitem", { name: "Read aloud" });
+  const readAloud = message.getByRole("button", { name: "Read aloud" });
   await message.hover();
-  await message.getByRole("button", { name: "More" }).click();
   await expect(readAloud).toBeEnabled();
   await readAloud.click();
   const disclosure = page.getByRole("alertdialog");
@@ -121,7 +120,6 @@ test("read-aloud asks before sharing voice data and cancel sends no speech", asy
   await disclosure.getByRole("button", { name: "Cancel" }).click();
   await expect(disclosure).toBeHidden();
   await message.hover();
-  await message.getByRole("button", { name: "More" }).click();
   await expect(readAloud).toBeEnabled();
   expect(speechRequests).toBe(0);
   expect(grants).toBe(0);

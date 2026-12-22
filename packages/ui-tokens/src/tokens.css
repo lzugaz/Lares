@@ -16,7 +16,7 @@
   --primary-foreground: #fbf8f2;
   --secondary: #efebe314;
   --secondary-foreground: #efebe3;
-  --chat-user: #3a3530;
+  --chat-user: #322d28;
   --chat-user-foreground: #efebe3;
   --muted: #27231f;
   --muted-foreground: #efebe3b3;
@@ -72,8 +72,8 @@
   --primary-foreground: #fbf8f2;
   --secondary: #1b1a180f;
   --secondary-foreground: #1b1a18;
-  --chat-user: #2b2723;
-  --chat-user-foreground: #f7f4ee;
+  --chat-user: #e2dccf;
+  --chat-user-foreground: #1b1a18;
   --muted: #e5e0d4;
   --muted-foreground: #1b1a18b8;
   --faint-foreground: #1b1a1896;

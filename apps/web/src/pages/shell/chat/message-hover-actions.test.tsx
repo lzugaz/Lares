@@ -44,7 +44,7 @@ beforeEach(() => {
     root.render(
       <MessageHoverActions
         message={message}
-        side="start"
+        align="end"
         onReply={vi.fn()}
         onMarkUnread={vi.fn()}
         onReact={vi.fn<(message: ThreadMessage, reaction: MessageReaction) => Promise<void>>()}
@@ -59,7 +59,7 @@ afterEach(() => {
   Reflect.deleteProperty(document, "execCommand");
 });
 
-it("reports a copied message separately and keeps the same More button usable", async () => {
+it("reports a copied message separately from its Copy button", async () => {
   let copiedText = "";
   stubExecCommand((active) => {
     copiedText = active instanceof HTMLTextAreaElement ? active.value : "";
@@ -67,22 +67,15 @@ it("reports a copied message separately and keeps the same More button usable", 
   });
   expect(navigator.clipboard).toBeUndefined();
 
-  const trigger = document.querySelector<HTMLButtonElement>('button[aria-label="More"]');
+  const trigger = document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]');
   const status = container.querySelector('[role="status"]');
   await click(trigger);
-  await click(menuItem("Copy"));
 
   expect(copiedText).toBe("Answer text");
-  expect(trigger?.getAttribute("aria-expanded")).toBe("false");
-  expect(trigger?.getAttribute("aria-label")).toBe("More");
   expect(trigger?.querySelector(".lucide-check")).not.toBeNull();
   expect(container.querySelector('[role="status"]')).toBe(status);
   expect(status?.textContent).toBe("Copied");
   expect(trigger?.contains(status)).toBe(false);
-
-  await click(trigger);
-  expect(trigger?.getAttribute("aria-expanded")).toBe("true");
-  expect(menuItem("Copy")).toBeDefined();
 });
 
 it("copies the message id without showing it", async () => {
@@ -102,8 +95,7 @@ it("copies the message id without showing it", async () => {
 
 it("offers the message for manual copying when copying fails", async () => {
   stubExecCommand(() => false);
-  await click(document.querySelector<HTMLButtonElement>('button[aria-label="More"]'));
-  await click(menuItem("Copy"));
+  await click(document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]'));
   const field = document.querySelector<HTMLTextAreaElement>('[role="dialog"] textarea');
   expect(field?.value).toBe("Answer text");
   expect(container.querySelector('[role="status"]')?.textContent).toBe("");
@@ -122,15 +114,14 @@ it("offers the text from the click when the message changes before the failure",
     configurable: true,
   });
   stubExecCommand(() => false);
-  await click(document.querySelector<HTMLButtonElement>('button[aria-label="More"]'));
-  await click(menuItem("Copy"));
+  await click(document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]'));
 
   const changed: ThreadMessage = { ...message, blocks: [{ kind: "text", text: "Changed text" }] };
   act(() =>
     root.render(
       <MessageHoverActions
         message={changed}
-        side="start"
+        align="end"
         onReply={vi.fn()}
         onMarkUnread={vi.fn()}
         onReact={vi.fn<(message: ThreadMessage, reaction: MessageReaction) => Promise<void>>()}
@@ -146,10 +137,9 @@ it("offers the text from the click when the message changes before the failure",
 
 it("drops the copied confirmation when the message changes before it ends", async () => {
   stubExecCommand(() => true);
-  const trigger = document.querySelector<HTMLButtonElement>('button[aria-label="More"]');
+  const trigger = document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]');
   const status = container.querySelector('[role="status"]');
   await click(trigger);
-  await click(menuItem("Copy"));
   expect(status?.textContent).toBe("Copied");
 
   const changed: ThreadMessage = { ...message, blocks: [{ kind: "text", text: "Changed text" }] };
@@ -157,7 +147,7 @@ it("drops the copied confirmation when the message changes before it ends", asyn
     root.render(
       <MessageHoverActions
         message={changed}
-        side="start"
+        align="end"
         onReply={vi.fn()}
         onMarkUnread={vi.fn()}
         onReact={vi.fn<(message: ThreadMessage, reaction: MessageReaction) => Promise<void>>()}
@@ -165,7 +155,6 @@ it("drops the copied confirmation when the message changes before it ends", asyn
     ),
   );
 
-  expect(trigger?.getAttribute("aria-label")).toBe("More");
   expect(trigger?.querySelector(".lucide-check")).toBeNull();
   expect(container.querySelector('[role="status"]')).toBe(status);
   expect(status?.textContent).toBe("");
@@ -183,7 +172,7 @@ it("names the action group after the message so each message's buttons are told 
     otherRoot.render(
       <MessageHoverActions
         message={{ ...message, id: "m2", createdAt: "2020-01-02T15:04:00.000Z" }}
-        side="start"
+        align="end"
         speakerName="Ada"
         onReply={vi.fn()}
         onMarkUnread={vi.fn()}
@@ -203,7 +192,7 @@ it.each([undefined, "Ada"])("omits a missing time from the action label for %s",
     root.render(
       <MessageHoverActions
         message={{ ...message, createdAt: "invalid" }}
-        side="start"
+        align="end"
         speakerName={speakerName}
         onReply={vi.fn()}
         onMarkUnread={vi.fn()}

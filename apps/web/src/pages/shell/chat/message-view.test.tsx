@@ -291,7 +291,7 @@ it("names someone else's message and keeps it on the people side", () => {
   const { bubble, row } = renderAuthored(authored);
 
   expect(container.textContent).toBe("AnaBook the table");
-  expect(row.className).toContain("justify-end");
+  expect(row.className).toContain("items-end");
   expect(bubble.className).toContain("bg-muted");
   expect(bubble.className).not.toContain("bg-chat-user");
 });
@@ -319,7 +319,7 @@ it("keeps my own message unnamed on the right", () => {
   const { bubble, row } = renderAuthored(authored, ana.id);
 
   expect(container.textContent).toBe("Book the table");
-  expect(row.className).toContain("justify-end");
+  expect(row.className).toContain("items-end");
   expect(bubble.className).toContain("bg-chat-user");
 });
 
@@ -336,15 +336,8 @@ it("names the person a reply quotes instead of saying You", () => {
   );
 });
 
-function readAloudItem() {
-  return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-    (entry) => entry.textContent === "Read aloud",
-  );
-}
-
-async function openMore() {
-  const trigger = container.querySelector<HTMLButtonElement>('button[aria-label="More"]');
-  await act(async () => trigger?.click());
+function readAloudButton() {
+  return container.querySelector<HTMLButtonElement>('button[aria-label="Read aloud"]');
 }
 
 it.each<ThreadMessage["blocks"]>([
@@ -355,11 +348,10 @@ it.each<ThreadMessage["blocks"]>([
       items: [{ title: "Kettle", price: "$32", images: ["https://images.example.test/photo.png"] }],
     },
   ],
-])("reads the message aloud from its menu (%j)", async (...blocks) => {
+])("reads the message aloud from its actions (%j)", async (...blocks) => {
   const onSpeak = vi.fn();
   renderView("bot", blocks, { onSpeak, voiceReady: true });
-  await openMore();
-  await act(async () => readAloudItem()?.click());
+  await act(async () => readAloudButton()?.click());
   expect(onSpeak).toHaveBeenCalledTimes(1);
   expect(onSpeak.mock.calls[0]?.[0]).toMatchObject({ id: "message" });
 });
@@ -369,8 +361,7 @@ it("disables starting a read while a call holds the speaker, keeping stop availa
     voiceReady: true,
     callHoldsSpeaker: true,
   });
-  await openMore();
-  expect(readAloudItem()?.getAttribute("aria-disabled")).toBe("true");
+  expect(readAloudButton()?.disabled).toBe(true);
 
   const onSpeak = vi.fn();
   renderView("bot", [{ kind: "text", text: "Hello" }], {

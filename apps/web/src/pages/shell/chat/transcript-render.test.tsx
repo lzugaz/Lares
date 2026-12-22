@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { MessageBlock, ThreadMessage } from "@lares/contracts";
+import type { MessageBlock, MessageReaction, ThreadMessage } from "@lares/contracts";
 import { act, useCallback, useMemo, useRef } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
@@ -11,19 +11,26 @@ const messageRenders = vi.hoisted(() => new Map<string, number>());
 
 vi.mock("./message-view", async () => {
   const { createElement, memo } = await import("react");
+  const { MessageReactionChips } = await import("./message-reaction-chips");
   return {
     MessageView: memo(function MessageView({
       message,
       separateAnswers,
+      reactions,
     }: {
       message: { id: string };
       separateAnswers?: ReadonlySet<MessageBlock>;
+      reactions?: ReadonlyMap<MessageReaction, number>;
     }) {
       messageRenders.set(message.id, (messageRenders.get(message.id) ?? 0) + 1);
-      return createElement("div", {
-        "data-testid": `message-${message.id}`,
-        "data-separate-answer": separateAnswers ? "linked" : undefined,
-      });
+      return createElement(
+        "div",
+        {
+          "data-testid": `message-${message.id}`,
+          "data-separate-answer": separateAnswers ? "linked" : undefined,
+        },
+        createElement(MessageReactionChips, { reactions, align: "start" }),
+      );
     }),
   };
 });
@@ -211,7 +218,7 @@ it.each(["Build a plan", "👍"])(
 
 // jsdom has no layout, so this checks the card frame reserves the same room for
 // the hover actions as a text bubble rather than measuring where they land.
-it("reserves the hover actions' room beside a full-width question card", () => {
+it("fills the reading column with replies and caps question cards", () => {
   const bubble = message("bubble", "Hello");
   const card: ThreadMessage = {
     ...message("card", ""),
@@ -221,8 +228,8 @@ it("reserves the hover actions' room beside a full-width question card", () => {
   const [bubbleFrame, cardFrame] = container.querySelectorAll(
     '[data-testid="message-bubble-frame"]',
   );
-  expect(bubbleFrame?.className).toContain("calc(100%_-_8rem)");
-  expect(cardFrame?.className).toContain("calc(100%_-_8rem)");
+  expect(bubbleFrame?.className).toContain("w-full");
+  expect(cardFrame?.className).toContain("max-w-xl");
 });
 
 it("animates a reaction that lands while the chat is open, not the ones already there", () => {

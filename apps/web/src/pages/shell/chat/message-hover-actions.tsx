@@ -45,7 +45,8 @@ import { useMessagePins } from "./message-pins";
 
 type MessageHoverActionsProps = {
   message: ThreadMessage;
-  side: "start" | "end";
+  /** Which edge the message hugs: a bot's reply starts, your bubble ends. */
+  align: "start" | "end";
   /** Names whose message this is, when the chat names speakers. */
   speakerName?: string;
   onReply: (message: ThreadMessage) => void;
@@ -84,7 +85,7 @@ function MessageHoverActionsWithSkip({
 
 function MessageActions({
   message,
-  side,
+  align,
   speakerName,
   onReply,
   onMarkUnread,
@@ -109,10 +110,11 @@ function MessageActions({
   const [moreOpen, setMoreOpen] = useState(false);
   const [reactionsOpen, setReactionsOpen] = useState(false);
 
-  // Streaming progress bubbles keep hover free for selection / stop clicks.
-  if (message.id.startsWith("progress:")) return null;
-  // A send the server has not confirmed has no stored message to act on yet.
-  if (isPendingSendMessage(message)) return null;
+  // A streaming reply and an unconfirmed send have nothing to act on yet; holding the row's
+  // height keeps the transcript still when they do.
+  if (message.id.startsWith("progress:") || isPendingSendMessage(message)) {
+    return <div aria-hidden="true" className="mt-0.5 h-7 [@media(hover:none)]:h-11" />;
+  }
 
   const when = formatTimeSeparator(message.createdAt, i18n.locale || "en", {
     today: t`Today`,
@@ -122,11 +124,12 @@ function MessageActions({
   if (speakerName && when) groupLabel = t`Message actions, ${speakerName}, ${when}`;
   else if (speakerName) groupLabel = t`Message actions, ${speakerName}`;
   else if (when) groupLabel = t`Message actions, ${when}`;
-  const copied =
-    copiedNow && (copiedText === copyableMessageText(message) || copiedText === message.id);
+  const text = copyableMessageText(message);
+  const copiedMessage = copiedNow && copiedText === text;
+  const copiedId = copiedNow && copiedText === message.id;
+  const copied = copiedMessage || copiedId;
 
   function copyMessage() {
-    const text = copyableMessageText(message);
     if (!text) return;
     void copy(text).then((ok) => {
       if (ok) setCopiedText(text);
@@ -140,12 +143,12 @@ function MessageActions({
   }
 
   const iconButtonClass =
-    "grid h-11 w-11 place-items-center text-muted-foreground transition-colors hover:text-foreground [@media(hover:hover)_and_(pointer:fine)]:h-7 [@media(hover:hover)_and_(pointer:fine)]:w-7";
+    "grid h-11 w-11 place-items-center text-muted-foreground transition-colors rounded-md hover:bg-accent hover:text-foreground disabled:opacity-50 [@media(hover:hover)_and_(pointer:fine)]:h-7 [@media(hover:hover)_and_(pointer:fine)]:w-7";
 
   return (
     <MessageHoverMetadata
       pinned={moreOpen || reactionsOpen || copied || Boolean(speech?.speaking)}
-      side={side}
+      align={align}
     >
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling the rail does not want */}
       <div
@@ -154,13 +157,42 @@ function MessageActions({
         aria-label={groupLabel}
         className="flex items-center gap-0.5"
       >
+        {text ? (
+          <button
+            type="button"
+            aria-label={t`Copy`}
+            onClick={copyMessage}
+            className={iconButtonClass}
+          >
+            {copiedMessage ? (
+              <Check size={15} strokeWidth={1.7} />
+            ) : (
+              <Copy size={15} strokeWidth={1.7} />
+            )}
+          </button>
+        ) : null}
+        {speech ? (
+          <button
+            type="button"
+            aria-label={speech.speaking ? t`Stop reading aloud` : t`Read aloud`}
+            disabled={!speech.speaking && speech.disabled}
+            onClick={speech.onSpeak}
+            className={iconButtonClass}
+          >
+            {speech.speaking ? (
+              <Square size={13} strokeWidth={1.7} />
+            ) : (
+              <Volume2 size={15} strokeWidth={1.7} />
+            )}
+          </button>
+        ) : null}
         {canReactToThreadMessage(message) ? (
           <Popover open={reactionsOpen} onOpenChange={setReactionsOpen}>
             <PopoverTrigger aria-label={t`React`} className={iconButtonClass}>
               <Smile size={15} strokeWidth={1.7} />
             </PopoverTrigger>
             <PopoverContent
-              align={side === "end" ? "start" : "end"}
+              align={align}
               className="w-auto flex-row gap-0 rounded-2xl p-1.5"
               aria-label={t`Reactions`}
             >
@@ -181,16 +213,6 @@ function MessageActions({
             </PopoverContent>
           </Popover>
         ) : null}
-        {speech?.speaking ? (
-          <button
-            type="button"
-            aria-label={t`Stop reading aloud`}
-            onClick={speech.onSpeak}
-            className={iconButtonClass}
-          >
-            <Square size={13} strokeWidth={1.7} />
-          </button>
-        ) : null}
         <button
           type="button"
           aria-label={t`Reply`}
@@ -201,13 +223,13 @@ function MessageActions({
         </button>
         <DropdownMenu open={moreOpen} onOpenChange={setMoreOpen}>
           <DropdownMenuTrigger aria-label={t`More`} className={iconButtonClass}>
-            {copied ? (
+            {copiedId ? (
               <Check size={15} strokeWidth={1.7} />
             ) : (
               <MoreHorizontal size={15} strokeWidth={1.7} />
             )}
           </DropdownMenuTrigger>
-          <DropdownMenuContent align={side === "end" ? "start" : "end"} className="w-auto">
+          <DropdownMenuContent align={align} className="w-auto">
             {canMarkMessageUnread(message) && !markedUnread ? (
               <DropdownMenuItem
                 onClick={() => {
@@ -239,26 +261,10 @@ function MessageActions({
                   </DropdownMenuItem>
                 ))
               : null}
-            <DropdownMenuItem onClick={copyMessage}>
-              <Copy size={14} strokeWidth={1.7} />
-              <Trans>Copy</Trans>
-            </DropdownMenuItem>
             {canMarkMessageUnread(message) ? (
               <DropdownMenuItem onClick={copyMessageId}>
                 <Hash size={14} strokeWidth={1.7} />
                 <Trans>Copy id</Trans>
-              </DropdownMenuItem>
-            ) : null}
-            {speech && !speech.speaking ? (
-              <DropdownMenuItem
-                disabled={speech.disabled}
-                onClick={() => {
-                  setMoreOpen(false);
-                  speech.onSpeak();
-                }}
-              >
-                <Volume2 size={14} strokeWidth={1.7} />
-                <Trans>Read aloud</Trans>
               </DropdownMenuItem>
             ) : null}
           </DropdownMenuContent>

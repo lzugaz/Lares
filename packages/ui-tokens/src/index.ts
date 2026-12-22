@@ -27,8 +27,9 @@ export type ColorTokens = {
   primaryForeground: string;
   secondary: string;
   secondaryForeground: string;
+  /** The user bubble: a soft tinted surface on web, a solid fill on mobile. */
   chatUser: string;
-  /** White in both themes: the user bubble is a solid fill (light grey in dark, near-black in light). */
+  /** Mobile: white in both themes on its solid fill. Web: the page ink on the tint. */
   chatUserForeground: string;
   muted: string;
   mutedForeground: string;
@@ -206,7 +207,7 @@ export const webDarkOverrides = {
   primaryForeground: "#FBF8F2",
   secondary: "#EFEBE314",
   secondaryForeground: "#EFEBE3",
-  chatUser: "#3A3530",
+  chatUser: "#322D28",
   chatUserForeground: "#EFEBE3",
   muted: "#27231F",
   mutedForeground: "#EFEBE3B3",
@@ -258,8 +259,8 @@ export const webLightOverrides = {
   primaryForeground: "#FBF8F2",
   secondary: "#1B1A180F",
   secondaryForeground: "#1B1A18",
-  chatUser: "#2B2723",
-  chatUserForeground: "#F7F4EE",
+  chatUser: "#E2DCCF",
+  chatUserForeground: "#1B1A18",
   muted: "#E5E0D4",
   mutedForeground: "#1B1A18B8",
   faintForeground: "#1B1A1896",

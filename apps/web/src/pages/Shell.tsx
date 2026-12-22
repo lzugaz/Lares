@@ -808,7 +808,6 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
             showToolActivity={showToolActivity}
             unreadAfterSeq={read.unreadAfterSeq}
             loadingOlder={loadingOlder}
-            userBubble={userBubble}
             onCallBack={!inGroup && active ? () => callBot(active) : undefined}
             onLoadOlder={loadOlder}
             onOpenBot={openBot}

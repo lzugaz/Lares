@@ -28,12 +28,9 @@ test("asks before fetching a site the message did not name", async ({ page }, te
       const cardBox = await card.boundingBox();
       const railBox = await rail.boundingBox();
       if (!cardBox || !railBox) return null;
-      return {
-        gap: Math.round(railBox.x - cardBox.x - cardBox.width),
-        centered: Math.abs(railBox.y + railBox.height / 2 - cardBox.y - cardBox.height / 2) < 2,
-      };
+      return railBox.y >= cardBox.y + cardBox.height - 1;
     })
-    .toEqual({ gap: 4, centered: true });
+    .toBe(true);
   await captureScreenshot(page, testInfo, "fetch-approval-card");
   await rail.getByRole("button", { name: "React", exact: true }).click();
   await expect(page.getByRole("button", { name: "👍", exact: true })).toBeVisible();

@@ -60,14 +60,9 @@ test("an active call keeps a chat read-aloud from starting", async ({ page }, te
     .locator("[data-message-id]")
     .filter({ has: page.getByTestId("message-bot-bubble").filter({ hasText: replyText }) })
     .last();
-  const readAloud = page.getByRole("menuitem", { name: "Read aloud" });
-  const openMessageMenu = async () => {
-    await message.hover();
-    await message.getByRole("button", { name: "More" }).click();
-  };
-  await openMessageMenu();
+  const readAloud = message.getByRole("button", { name: "Read aloud" });
+  await message.hover();
   await expect(readAloud).toBeEnabled();
-  await page.keyboard.press("Escape");
 
   // The call owns the speaker: starting another read must stay unavailable for its length.
   await callButton.click();
@@ -78,16 +73,15 @@ test("an active call keeps a chat read-aloud from starting", async ({ page }, te
   const returnBar = page.getByTestId("call-return-bar");
   await expect(returnBar).toBeVisible();
   await expect(call).toBeHidden();
-  await openMessageMenu();
+  await message.hover();
   await expect(readAloud).toBeDisabled();
   await captureScreenshot(page, testInfo, "read-aloud-paused-during-call");
-  await page.keyboard.press("Escape");
 
   // Hanging up hands the speaker back to the chat.
   await returnBar.click();
   await expect(call).toBeVisible();
   await call.getByRole("button", { name: "Hang up" }).click();
   await expect(call).toBeHidden();
-  await openMessageMenu();
+  await message.hover();
   await expect(readAloud).toBeEnabled();
 });

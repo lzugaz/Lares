@@ -229,7 +229,7 @@ test("chat composer controls are vertically centered", async ({ page }, testInfo
   const bar = page.getByTestId("composer-bar");
   const composer = page.getByRole("combobox", { name: "Message Assistant" });
   const centers = await bar.evaluate((composerBar) =>
-    ["Attach file", "Message Assistant", "Hold to talk", "Send"].map((label) => {
+    ["Attach file", "Hold to talk", "Send"].map((label) => {
       const element = composerBar.querySelector<HTMLElement>(`[aria-label="${label}"]`);
       if (!element) throw new Error(`Missing composer control: ${label}`);
       const box = element.getBoundingClientRect();
@@ -239,6 +239,10 @@ test("chat composer controls are vertically centered", async ({ page }, testInfo
 
   expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(1);
 
+  // The field has its own row, above the controls.
+  const field = (await composer.boundingBox())!;
+  expect(field.y + field.height).toBeLessThan(centers[0]!);
+
   await composer.fill("Short note");
   await expect(bar).toHaveAttribute("data-expanded", "false");
   await captureScreenshot(page, testInfo, "composer-one-line");
@@ -247,7 +251,7 @@ test("chat composer controls are vertically centered", async ({ page }, testInfo
     "This draft is long enough to wrap onto its own row above the controls. ".repeat(16);
   await composer.fill(wrappedDraft);
   await expect(bar).toHaveAttribute("data-expanded", "true");
-  // The field moves up from the one-line slot; its box overlaps the controls until that finishes.
+  // The bar grows with the draft; measure once that finishes.
   await expect
     .poll(() =>
       bar.evaluate((composerBar) => {

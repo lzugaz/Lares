@@ -746,7 +746,7 @@ describe("Composer", () => {
     expect(container?.querySelector('[data-testid="mention-chip"]')?.textContent).toBe("@Alice");
   });
 
-  it("draws an idle Send button with the primary disabled tokens", () => {
+  it("draws an idle Send button neutral, without the accent", () => {
     renderComposer(vi.fn());
     const send = container?.querySelector<HTMLButtonElement>('button[aria-label="Send"]');
     expect(send?.disabled).toBe(true);
@@ -754,7 +754,7 @@ describe("Composer", () => {
       expect.arrayContaining([
         "bg-primary",
         "hover:bg-primary-hover",
-        "disabled:bg-primary-disabled",
+        "disabled:bg-secondary",
         "disabled:text-foreground/30",
         "disabled:opacity-100",
       ]),
@@ -2907,12 +2907,12 @@ describe("composer growth motion", () => {
     }
   });
 
-  it("eases the bar's corner radius in the same animation as its height", () => {
+  it("keeps the chat composer's corners while its height eases", () => {
     const animate = stubGrowth(false);
     const textarea = renderComposer(async () => true);
     type(textarea, "a second line of text");
     const [keyframes] = animate.mock.calls[0] as unknown as [Keyframe[]];
-    expect(keyframes.map((frame) => frame.borderRadius)).toEqual(["26px", "18px"]);
+    expect(keyframes.map((frame) => frame.borderRadius)).toEqual([undefined, undefined]);
   });
 
   it("jumps straight to the grown bar under reduced motion", () => {

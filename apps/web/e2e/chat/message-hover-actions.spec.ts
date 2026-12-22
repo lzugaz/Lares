@@ -33,7 +33,7 @@ async function revealHoverRail(row: Locator): Promise<Locator> {
   return rail;
 }
 
-/** Touch drops the side gutter, so the bubble cap stays wider than the row minus 8rem. */
+/** No gutter is held for actions, so a message may be wider than the row minus 8rem. */
 async function expectNoTouchSideGutter(frame: Locator) {
   const widths = await frame.evaluate((element) => {
     const parentWidth = element.parentElement?.getBoundingClientRect().width ?? 0;
@@ -57,6 +57,20 @@ async function expectNoTouchSideGutter(frame: Locator) {
   expect(widths.max, `max-width ${widths.maxWidth}`).toBeGreaterThan(
     widths.parentWidth - widths.gutter,
   );
+}
+
+/** The action row sits under the message, its icons lined up with the message's edge. */
+async function expectRailBelow(rail: Locator, message: Locator, edge: "start" | "end") {
+  await expect
+    .poll(async () => {
+      const railBox = await rail.boundingBox();
+      const box = await message.boundingBox();
+      if (!railBox || !box) return null;
+      const offset =
+        edge === "start" ? box.x - railBox.x : railBox.x + railBox.width - (box.x + box.width);
+      return { below: railBox.y >= box.y + box.height - 1, aligned: Math.round(offset) };
+    })
+    .toEqual({ below: true, aligned: 6 });
 }
 
 /** Park the pointer outside the message and blur focus so the rail returns to opacity-0. */
@@ -137,7 +151,7 @@ async function expectHeaderAboveHoveredRow(page: Page, testInfo: TestInfo, row: 
   }
 }
 
-test("message hover shows beside-bubble actions; reply links to parent", async ({
+test("message hover shows actions under the message; reply links to parent", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
@@ -166,23 +180,8 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
 
   await expect(botToolbar.getByRole("button", { name: "Reply" })).toBeVisible();
   await expect(botToolbar.getByRole("button", { name: "More" })).toBeVisible();
-  // Measure a unique visible bubble, so an oversized wrapper cannot hide a gap.
-  const botBubble = botRow.getByTestId("message-bot-bubble").first();
-  await expect
-    .poll(async () => {
-      const railBox = await botRail.boundingBox();
-      const bubbleBox = await botBubble.boundingBox();
-      if (!railBox || !bubbleBox) return null;
-      const railMid = railBox.y + railBox.height / 2;
-      const bubbleMid = bubbleBox.y + bubbleBox.height / 2;
-      return {
-        beside: railBox.x >= bubbleBox.x + bubbleBox.width - 2,
-        flush: railBox.x - (bubbleBox.x + bubbleBox.width) < 8,
-        centered: Math.abs(railMid - bubbleMid) <= 12,
-        notBelow: railBox.y + railBox.height <= bubbleBox.y + bubbleBox.height + 12,
-      };
-    })
-    .toEqual({ beside: true, flush: true, centered: true, notBelow: true });
+  // Measure a unique visible reply, so an oversized wrapper cannot hide a gap.
+  await expectRailBelow(botRail, botRow.getByTestId("message-bot-bubble").first(), "start");
   await captureScreenshot(page, testInfo, "message-bot-actions-desktop");
   await expectRailAtRest(page, botRow);
 
@@ -211,21 +210,7 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
     .toBe(true);
 
   const frame = parentRow.getByTestId("message-bubble-frame");
-  await expect
-    .poll(async () => {
-      const railBox = await rail.boundingBox();
-      const frameBox = await frame.boundingBox();
-      if (!railBox || !frameBox) return null;
-      const railMid = railBox.y + railBox.height / 2;
-      const frameMid = frameBox.y + frameBox.height / 2;
-      return {
-        beside: railBox.x + railBox.width <= frameBox.x + 2,
-        flush: frameBox.x - (railBox.x + railBox.width) < 8,
-        centered: Math.abs(railMid - frameMid) <= 12,
-        notBelow: railBox.y >= frameBox.y - 12,
-      };
-    })
-    .toEqual({ beside: true, flush: true, centered: true, notBelow: true });
+  await expectRailBelow(rail, parentRow.getByTestId("message-user-bubble"), "end");
 
   const userSurface = parentRow.getByTestId("message-user-bubble");
   await expect(userSurface).toBeVisible();
@@ -241,15 +226,7 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
     .first();
   await expect(longRow).toBeVisible({ timeout: 20_000 });
   const longRail = await revealHoverRail(longRow);
-  const longFrame = longRow.getByTestId("message-bubble-frame");
-  await expect
-    .poll(async () => {
-      const railBox = await longRail.boundingBox();
-      const frameBox = await longFrame.boundingBox();
-      if (!railBox || !frameBox) return null;
-      return Math.abs(frameBox.x - (railBox.x + railBox.width));
-    })
-    .toBeLessThan(8);
+  await expectRailBelow(longRail, longRow.getByTestId("message-user-bubble"), "end");
   await captureScreenshot(page, testInfo, "message-bubble-wide-desktop");
 
   await revealHoverRail(parentRow);
@@ -309,16 +286,13 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
   await expect(parentRow.getByTestId("message-reactions")).toContainText("👍");
 
   await parentRow.hover();
-  await toolbar.getByRole("button", { name: "More" }).click();
-  await page.getByRole("menuitem", { name: "Copy" }).click();
+  const copy = toolbar.getByRole("button", { name: "Copy", exact: true });
+  await copy.click();
   await expect
     .poll(async () => page.evaluate(() => navigator.clipboard.readText()))
     .toBe(parentText);
   await expect(toolbar.getByRole("status")).toHaveText("Copied");
-  const more = toolbar.getByRole("button", { name: "More", exact: true });
-  await expect(more).toBeVisible();
-  await expect(more).toBeFocused();
-  await expect(more).toHaveAttribute("aria-expanded", "false");
+  await expect(copy).toBeFocused();
   await captureScreenshot(page, testInfo, "message-copy-confirmation");
 
   await parentRow.hover();
@@ -335,17 +309,8 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
   const parentPreview = replyRow.getByTestId("reply-parent-preview");
   await expect(parentPreview).toBeVisible();
   await expect(parentPreview).toContainText(parentText);
-  // The reply line sits above the bubble; the rail centers on the bubble, not the pair.
   const replyRail = await revealHoverRail(replyRow);
-  const replyBubble = replyRow.getByTestId("message-user-bubble");
-  await expect
-    .poll(async () => {
-      const railBox = await replyRail.boundingBox();
-      const bubbleBox = await replyBubble.boundingBox();
-      if (!railBox || !bubbleBox) return null;
-      return Math.abs(railBox.y + railBox.height / 2 - (bubbleBox.y + bubbleBox.height / 2));
-    })
-    .toBeLessThan(2);
+  await expectRailBelow(replyRail, replyRow.getByTestId("message-user-bubble"), "end");
   await expect(transcript.getByTestId("time-separator").first()).toContainText(/Today/);
   await captureScreenshot(page, testInfo, "message-reply-thread");
 
@@ -365,7 +330,7 @@ test("message hover shows beside-bubble actions; reply links to parent", async (
   await expectHeaderAboveHoveredRow(page, testInfo, parentRow);
 });
 
-test("a message with an attachment centers hover actions on its text bubble", async ({
+test("a message with an attachment puts hover actions under the whole message", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
@@ -401,15 +366,7 @@ test("a message with an attachment centers hover actions on its text bubble", as
     })
     .toBeGreaterThanOrEqual(6);
   const rail = await revealHoverRail(row);
-  const bubble = row.getByTestId("message-user-bubble");
-  await expect
-    .poll(async () => {
-      const railBox = await rail.boundingBox();
-      const bubbleBox = await bubble.boundingBox();
-      if (!railBox || !bubbleBox) return null;
-      return Math.abs(railBox.y + railBox.height / 2 - (bubbleBox.y + bubbleBox.height / 2));
-    })
-    .toBeLessThan(2);
+  await expectRailBelow(rail, row.getByTestId("message-user-bubble"), "end");
   await captureScreenshot(page, testInfo, "message-attachment-actions-desktop");
 });
 
@@ -442,7 +399,7 @@ test.describe("touch message actions", () => {
     expect(bubbleBox).not.toBeNull();
     expect(railBox).not.toBeNull();
     expect(railBox!.y).toBeGreaterThanOrEqual(bubbleBox!.y + bubbleBox!.height - 1);
-    expect(railBox!.x - bubbleBox!.x).toBeLessThan(8);
+    expect(Math.abs(railBox!.x - bubbleBox!.x)).toBeLessThan(8);
     await expectNoTouchSideGutter(row.getByTestId("message-bubble-frame"));
     await captureScreenshot(page, testInfo, "message-actions-touch-row");
     await rail.getByRole("button", { name: "React", exact: true }).tap();
@@ -454,7 +411,6 @@ test.describe("touch message actions", () => {
     await page.getByRole("button", { name: "🎉", exact: true }).tap();
     await expect(row.getByTestId("message-reactions")).toHaveText("🎉 2");
     await rail.getByRole("button", { name: "More" }).tap();
-    await expect(page.getByRole("menuitem", { name: "Copy" })).toBeVisible();
     await expect(page.getByRole("menu")).toBeVisible();
     await expect(page.getByRole("menu").locator("time")).toHaveCount(0);
     await captureScreenshot(page, testInfo, "message-actions-touch-menu");

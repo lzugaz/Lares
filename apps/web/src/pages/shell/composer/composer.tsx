@@ -650,7 +650,7 @@ const ComposerBody = memo(function Composer({
     <fieldset
       ref={setFieldset}
       aria-label={t`Message composer`}
-      className={`@container/composer relative z-30 m-0 min-w-0 border-0 ${docked ? "p-0" : "px-3 pb-4 pt-0 md:px-[max(1.5rem,calc((100%_-_60rem)/2))] md:pb-6"} [&>*]:pointer-events-auto ${fileDragActive ? "pointer-events-auto" : "pointer-events-none"}`}
+      className={`@container/composer relative z-30 m-0 min-w-0 border-0 ${docked ? "p-0" : "px-3 pb-4 pt-0 md:px-[max(1.75rem,calc((100%_-_46rem)/2))] md:pb-5"} [&>*]:pointer-events-auto ${fileDragActive ? "pointer-events-auto" : "pointer-events-none"}`}
     >
       {fileDropOverlay}
       <div role="status" data-testid="composer-announcement" className="sr-only">
@@ -738,6 +738,7 @@ const ComposerBody = memo(function Composer({
         ref={composerBarRef}
         data-testid="composer-bar"
         data-expanded={expanded}
+        data-stacked={!docked}
         onMouseDown={(event) => {
           if (event.button !== 0 || disabled || talk.recording) return;
           // Only the layout surfaces redirect focus. The textarea handles caret placement.
@@ -751,8 +752,10 @@ const ComposerBody = memo(function Composer({
           event.preventDefault();
           textareaRef.current?.focus({ preventScroll: true });
         }}
-        className={`grid content-end items-center rounded-[26px] border border-border pe-2.5 ps-3 transition-colors data-[expanded=true]:rounded-[18px] focus-within:border-input [&_button:disabled]:pointer-events-auto ${
-          docked ? "bg-card" : "bg-background dark:bg-card"
+        className={`grid content-end items-center border border-border pe-2.5 ps-3 transition-colors focus-within:border-input [&_button:disabled]:pointer-events-auto ${
+          docked
+            ? "rounded-[26px] bg-card data-[expanded=true]:rounded-[18px]"
+            : "rounded-[20px] bg-popover shadow-sm"
         } ${grid.bar}`}
       >
         <input
@@ -770,7 +773,7 @@ const ComposerBody = memo(function Composer({
           aria-label={t`Attach file`}
           disabled={disabled}
           onClick={() => fileInputRef.current?.click()}
-          className={`col-start-1 shrink-0 rounded-full border border-border bg-muted text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${
+          className={`col-start-1 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${
             grid.secondRow
           }`}
         >
