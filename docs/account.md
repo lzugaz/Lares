@@ -59,12 +59,40 @@ in a bot chat and choose **Settings: Usage**.
 In **Settings → General**:
 
 - **Export data** downloads a zip of your account: every space's chats, files and bot workspaces,
-  including your private per-member chats and memory in shared spaces.
-- **Import data** loads an export, for example to move between two Lares servers
-  (private per-member chats are restored for bots you created).
+  including your private per-member chats and memory in shared spaces. See
+  [Move to another computer](#move-to-another-computer).
+- **Import data** loads an export (private per-member chats are restored for bots you created).
+  Each space arrives as a new space; nothing you already have is replaced.
 - **Import an agent** brings in an OpenClaw, Hermes, ChatGPT, Grok Bot or Lares `.zip` export. See
   [Import an agent](./import-an-agent.md).
 - **Delete account** emails you a code, then permanently deletes your account and data.
+
+## Move to another computer
+
+Choose **Export data** on the old computer and **Import data** on the new one.
+
+The export holds your spaces and groups, bots, chats and attachments, files, memory, routines,
+pages, collections, [tables](./tables.md), skills, the board, settings such as timezone, language
+and Labs, and the rules that make bots ask or refuse.
+
+**Include passwords and keys** adds your model and voice API keys and your
+[Vault](./bot-secrets.md). Choose a passphrase of at least 12 characters: they are encrypted with
+it (scrypt and AES-256-GCM), and there is no way to recover it. The rest of the zip is not
+encrypted, so keep the file private either way. When you import, enter the passphrase, or choose
+**Import without them**.
+
+After an import, Lares lists what is left to do:
+
+- **Sign in again** to integrations, MCP servers and model subscriptions. Those sign-ins only work
+  where they were made.
+- **Add these keys again**, if the export had no passwords and keys.
+- **Reconnect messaging** apps.
+- **Choose these folders again** for folders on the old computer that bots could read.
+- **Download these local models**. Models are too large to put in the export.
+
+Routines arrive paused. Rules that let bots act without asking are not carried over. Also left
+out: private chats, other people's private items, share links, devices and passkeys, billing and
+usage, activity history, computers and browser profiles, and files over 8 MB in a bot's workspace.
 
 ## Billing
 

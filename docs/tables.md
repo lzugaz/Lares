@@ -66,7 +66,8 @@ table holds at most 10,000 rows. Privacy mode is unchanged.
 - **Pages.** A page's live data reads connected-app tools as the viewer
   (`apps/api/src/content/page-source.ts`), and a built-in tool doesn't fit that path. Showing a
   table or a filtered view on a page needs its own source kind.
-- **Account export and import** don't include tables.
+- Activity on a table (who changed what) isn't part of an account export; the tables, rows and bot
+  access are.
 - Deleting a row leaves links to it in other tables empty rather than removing them.
 - On mobile tables are view-only.
 - Tables overlap with the CRM lab (`collections`): a later change could merge them.
