@@ -99,6 +99,37 @@ on a connected server before its first command there too, unless a Block rule re
 in this space** covers the rest of that space, in any chat. Bots use your apps only in chats you
 start with your own bots, never from routines or other people's messages.
 
+### Ask about your screen
+
+Turn on **Ask about my screen** next to **Let bots use this computer** in **Settings → Computers**.
+Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
+opens a small box above your other windows. It has taken a picture of the window in front, or of
+the whole screen when that window can't be captured, and shows it as a thumbnail you can remove
+with **×**. Pick a bot, ask your question, and the answer streams into the box. **Open in Lares**
+continues the chat in the full app. **Do it for me** asks the bot to do it on your computer, and
+the usual approvals apply: approve in the app. Choose another shortcut by clicking it in settings;
+it must include Command, Control or Alt.
+
+On a Mac, allow Lares under **Screen Recording** in System Settings the first time. Windows asks
+for nothing.
+
+### Share your screen in a call
+
+In a voice call, one to one or in a group, choose **Share screen** and pick a screen or window.
+While you share, **Sharing screen** with **Stop** stays on screen, even when the call is minimized,
+and other people in a group call see that you are sharing. Lares sends a picture only when the
+screen changed, at most every 2 seconds, scaled to 1280 pixels on its long edge. The bot's next
+spoken turn sees the latest pictures (up to three, for motion). Say "do that for me" and the bot
+uses your computer, with the usual approvals. Sharing stops when you hang up or close the window.
+
+Both only work with a bot whose model takes images. If it doesn't, Lares sends no picture and says
+so; pick a vision model, for example a local Qwen3-VL or Gemma 4 from the model list. With
+[privacy mode](./models.md) on, pictures go only to models on this computer or network.
+
+Pictures live in memory for the turn that uses them. They are never saved to disk, to logs or to
+the chat history; the transcript keeps no picture of a shared screen. A screenshot you attach in
+the box is an ordinary attachment you chose to send.
+
 > [!WARNING]
 > A bot with access to your computer can read your files and run programs as you. Only turn it on
 > for a computer you would let your bots use unattended.

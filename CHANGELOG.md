@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Ask about my screen.** Turn on a global shortcut (Cmd+Shift+Space, Ctrl+Shift+Space elsewhere, changeable) in **Settings → Computers**. It opens a small box above your windows with a picture of the window in front, and the bot's answer streams into it. **Open in Lares** continues the chat; **Do it for me** uses your computer with the usual approvals.
+- **Share your screen in a call.** A **Share screen** button in voice and group calls sends a picture whenever your screen changes, at most every 2 seconds, and a **Sharing screen** indicator with **Stop** stays visible. Pictures are held in memory only, go only to a bot whose model takes images, and with privacy mode on only to local models.
+
 ### Fixed
 
 - **No sign-in on your own computer.** On Mac and Windows the desktop app signs you in as the owner by itself, with no login or sign-up screen. A window whose session ended (expiry, cleared cookies) signs in again when you return to it. Opening the stack in a browser shows no account form either, only a note to open the app. Plain self-hosted servers keep their sign-in.

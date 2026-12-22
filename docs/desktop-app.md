@@ -116,3 +116,7 @@ you are.
 The dock icon shows a badge count of unread chats. The tray icon also shows unread chats and
 includes **Quick Ask** to bring Lares forward and focus the composer. On macOS, the menu bar lists
 up to five recently active bots and a **Settings…** (`⌘,`) item.
+
+**Ask about my screen** (off until you turn it on in **Settings → Computers**) adds a global
+shortcut that opens a floating box about the window in front; see
+[Use your own computer](./computer.md#ask-about-your-screen).

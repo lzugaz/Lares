@@ -59,6 +59,9 @@ when there's something to send. During a call you can
 **Mute**, open the **Transcript**, minimize the call and keep using the app, or **Hang up**. The
 transcript stays in the chat afterwards.
 
+**Share screen** shows the bot your screen during a call; see
+[Share your screen in a call](./computer.md#share-your-screen-in-a-call).
+
 To switch languages during a call, turn on **Detect call language automatically** in
 **Settings → Voice**. This setting applies on this device, to a call in progress from your next
 turn. It uses the transcription provider (Whisper on your computer unless one is connected) instead of
