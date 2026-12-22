@@ -750,6 +750,7 @@ export async function selectRunTools(
     ticketBoardEnabled,
     calendarEnabled,
     collectionsEnabled,
+    tablesEnabled,
     unknownChannelSourceId,
     ownerComputerRoutine,
     privateMemberUserId,
@@ -819,6 +820,7 @@ export async function selectRunTools(
       ticketBoardEnabled,
       calendarEnabled,
       collectionsEnabled,
+      tablesEnabled,
       ...(await phoneCallToolAccess(deps, run, parts)),
       // Only the bot's owner, in their own run: the number is theirs.
       ownerContactEnabled:

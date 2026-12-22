@@ -72,6 +72,8 @@ export const READ_ONLY_AGENT_TOOLS = new Set([
   "board_tickets",
   "ticket_get",
   "collections",
+  "tables",
+  "table_query",
   "skill_read",
   "web_search",
   "web_fetch",
@@ -100,6 +102,19 @@ const EMAIL_INBOX_TOOL_NAMES = new Set(["read_email", "delete_email"]);
 
 /** Offered only when the collections lab is enabled. */
 const COLLECTION_TOOL_NAMES = new Set(["collections", "save_collection"]);
+
+/** Offered only when the tables lab is enabled. */
+const TABLE_TOOL_NAMES = new Set([
+  "tables",
+  "table_query",
+  "table_insert",
+  "table_update",
+  "table_delete_rows",
+  "table_create",
+  "table_add_column",
+  "table_change_column",
+  "table_share",
+]);
 
 /** Offered only to a user who connected a wallet. */
 const PURCHASE_TOOL_NAMES = new Set(["request_purchase", "purchase_status", "paid_request"]);
@@ -176,6 +191,7 @@ export function selectBuiltinToolsForRun(options: {
   ticketBoardEnabled?: boolean;
   calendarEnabled?: boolean;
   collectionsEnabled?: boolean;
+  tablesEnabled?: boolean;
   phoneCallsEnabled?: boolean;
   /** place_call: the owner's own chat, with telephony and a realtime voice connection. */
   placeCallsEnabled?: boolean;
@@ -324,6 +340,7 @@ export function selectBuiltinToolsForRun(options: {
         (tool.name !== "board_tickets" && !tool.name.startsWith("ticket_"))) &&
       (options.calendarEnabled || tool.name !== "workspace_calendar") &&
       (options.collectionsEnabled || !COLLECTION_TOOL_NAMES.has(tool.name)) &&
+      (options.tablesEnabled || !TABLE_TOOL_NAMES.has(tool.name)) &&
       (!isBackgroundRunTrigger(options.trigger) || !BACKGROUND_DROPPED_TOOL_NAMES.has(tool.name)) &&
       (options.voiceCall || tool.name !== "end_call") &&
       (emailMailbox || !EMAIL_INBOX_TOOL_NAMES.has(tool.name)) &&

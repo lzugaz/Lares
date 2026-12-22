@@ -52,6 +52,8 @@ const APPROVAL_EXEMPT_TOOLS = new Set([
  * run. Anything else, new tools included, is gated there (see outsideRunToolRequiresApproval).
  */
 const OUTSIDE_RUN_SAFE_BUILTIN_TOOLS = new Set([
+  "tables",
+  "table_query",
   "ask_user",
   "attach_file",
   "browser_snapshot",
@@ -108,6 +110,9 @@ const APPROVAL_REQUIRED_BUILTIN_TOOLS = new Set([
   "send_email",
   "create_space",
   "set_child_bot_model",
+  // Rows are gone for good, a conversion empties cells and a removed column takes its data.
+  "table_delete_rows",
+  "table_change_column",
 ]);
 const EXPLICIT_APPROVAL_BUILTIN_TOOLS = new Set([
   // Permanent: the owner sees the exact address before it is theirs for good.
@@ -116,6 +121,8 @@ const EXPLICIT_APPROVAL_BUILTIN_TOOLS = new Set([
   "place_call",
   "respond_agent_connection",
   "set_child_instructions",
+  // Opens a table's contents to another bot, which the owner decides each time.
+  "table_share",
 ]);
 
 const READ_ONLY_CONNECTOR_PATTERN = /(^|[_-])(get|list|search|find|read)([_-]|$)/i;

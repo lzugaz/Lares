@@ -352,6 +352,7 @@ export async function loadRunRecords(
   const ticketBoardEnabled = hasLab(effectiveLabs, "board");
   const calendarEnabled = hasLab(effectiveLabs, "calendar");
   const collectionsEnabled = hasLab(effectiveLabs, "collections");
+  const tablesEnabled = hasLab(effectiveLabs, "tables");
   const historySearchBeforeSeq =
     contextStrategy !== "current" && conversationRun.sourceMessageId
       ? (messages.find((message) => message.id === conversationRun.sourceMessageId)?.seq ??
@@ -451,6 +452,7 @@ export async function loadRunRecords(
     ticketBoardEnabled,
     calendarEnabled,
     collectionsEnabled,
+    tablesEnabled,
     historySearchBeforeSeq,
     agentEnvironmentInstruction,
     shellProxyInstruction,

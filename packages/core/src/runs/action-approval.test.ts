@@ -29,6 +29,7 @@ import {
   resolveActionApprovalDetail,
   resolveActionApprovalForTools,
   savedContextWriteNeedsReview,
+  toolAllowsStandingApproval,
   toolRequiresApproval,
   toolRequiresExplicitApproval,
   toolResultTaintsRun,
@@ -45,6 +46,27 @@ it("groups MCP tools by the full name used by the approval gate", () => {
     approvalKey: "mcp__web-search__fetch_page",
   };
   expect(groupAppPermissionTools([tool]).reads).toEqual([tool]);
+});
+
+describe("table tools", () => {
+  it("ask before deleting rows, changing a column or sharing, and not for ordinary reads and writes", () => {
+    for (const name of ["table_delete_rows", "table_change_column", "table_share"])
+      expect(toolRequiresApproval(name, false)).toBe(true);
+    for (const name of [
+      "tables",
+      "table_query",
+      "table_insert",
+      "table_update",
+      "table_create",
+      "table_add_column",
+    ])
+      expect(toolRequiresApproval(name, false)).toBe(false);
+  });
+  it("never lets Always allow skip the card for sharing a table with another bot", () => {
+    expect(toolRequiresExplicitApproval("table_share")).toBe(true);
+    expect(toolAllowsStandingApproval("table_share")).toBe(false);
+    expect(toolAllowsStandingApproval("table_delete_rows")).toBe(true);
+  });
 });
 
 describe("toolRequiresApproval", () => {

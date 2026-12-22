@@ -216,6 +216,30 @@ describe("selectBuiltinToolsForRun", () => {
       messagingChannelRun: false,
     }).find((tool) => tool.name === "shell")?.description;
 
+  it("offers the table tools only when the tables lab is on", () => {
+    const names = (tablesEnabled: boolean) =>
+      selectBuiltinToolsForRun({
+        graphicalToolsAllowed: true,
+        groupId: null,
+        trigger: "user",
+        semanticMemoryEnabled: false,
+        messagingChannelRun: false,
+        tablesEnabled,
+      })
+        .map((tool) => tool.name)
+        .filter((name) => name === "tables" || name.startsWith("table_"));
+    expect(names(false)).toEqual([]);
+    expect(names(true)).toEqual(
+      expect.arrayContaining([
+        "tables",
+        "table_query",
+        "table_insert",
+        "table_delete_rows",
+        "table_share",
+      ]),
+    );
+  });
+
   it("points the shell at a screen tool the run was offered", () => {
     expect(shellFor(true, true)).toContain("call computer_observe to open it");
     expect(shellFor(false, true)).toContain("call browser_snapshot,");
