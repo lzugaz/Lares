@@ -1156,6 +1156,10 @@ msgstr "以看板管理機器人可處理的工單"
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "由模型核准例行操作，其餘的再詢問你。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "個人助理"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2289,6 +2293,7 @@ msgid "Ask"
 msgstr "詢問"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "詢問我的螢幕"
 
@@ -2846,6 +2851,10 @@ msgstr "錯誤回報已送出"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "內建"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "內建語音與轉錄現在可在 Windows 和 Linux 上使用。"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4040,6 +4049,10 @@ msgstr "連線 API 金鑰"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "連接應用程式"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "連接 fal 或 Higgsfield，讓你的機器人產生它們。"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7739,6 +7752,10 @@ msgstr "檔案或資料夾，每行一個"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "你的機器人建立的檔案，例如報告、文件和圖片，都會匯集在這裡。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "和機器人一起填寫簡單的試算表。"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8044,6 +8061,10 @@ msgstr "速度良好"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "知道了"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8441,6 +8462,7 @@ msgstr "圖片上傳區域"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "圖片和影片"
 
@@ -9066,6 +9088,10 @@ msgstr "正在離開…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "向左"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "通話時讓機器人看到你的畫面。"
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10201,6 +10227,10 @@ msgstr "從未使用"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "新增"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "新帳號會從 Assistant 開始，它是一個會逐漸了解你的機器人。"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14085,6 +14115,10 @@ msgstr "與機器人共用"
 msgid "Share with organization"
 msgstr "與組織共用"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "分享畫面"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "共用，任何擁有連結的人都能檢視"
@@ -15064,6 +15098,7 @@ msgstr "要連結的表格"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16201,6 +16236,10 @@ msgstr "關閉"
 msgid "Turn on"
 msgstr "開啟"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "開啟快速鍵，針對最前方的視窗提問。"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16830,6 +16869,10 @@ msgstr "語音通話"
 msgid "Voice data sharing was not allowed."
 msgstr "未允許分享語音資料。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "語音修正"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "語音請求逾時。"
@@ -16992,6 +17035,14 @@ msgstr "你的機器人對你的了解"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "你的機器人在聊天之間記住的內容。"
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "新功能"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "{version} 的新功能"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

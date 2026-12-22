@@ -1155,6 +1155,10 @@ msgstr "봇이 작업할 수 있는 티켓의 칸반 보드"
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "모델이 일상적인 작업은 승인하고 나머지는 사용자에게 묻습니다."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "개인 비서"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2288,6 +2292,7 @@ msgid "Ask"
 msgstr "묻기"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "내 화면에 대해 질문"
 
@@ -2845,6 +2850,10 @@ msgstr "버그 리포트를 보냈습니다"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "기본 제공"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "내장 음성과 받아쓰기가 이제 Windows와 Linux에서 작동합니다."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4039,6 +4048,10 @@ msgstr "API 키 연결"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "앱 연결"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "fal 또는 Higgsfield를 연결하면 봇이 만들 수 있습니다."
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7738,6 +7751,10 @@ msgstr "파일 또는 폴더, 한 줄에 하나씩"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "보고서, 문서, 이미지처럼 봇이 만든 파일이 여기에 모입니다."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "봇과 함께 간단한 스프레드시트를 채워 보세요."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8043,6 +8060,10 @@ msgstr "좋은 속도"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "확인"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8440,6 +8461,7 @@ msgstr "이미지 업로드 영역"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "이미지 및 동영상"
 
@@ -9065,6 +9087,10 @@ msgstr "나가는 중…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "왼쪽"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "통화 중에 봇에게 화면을 보여 주세요."
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10200,6 +10226,10 @@ msgstr "사용 안 함"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "새로 만들기"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "새 계정은 나를 알아가는 봇인 Assistant로 시작합니다."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14084,6 +14114,10 @@ msgstr "봇과 공유"
 msgid "Share with organization"
 msgstr "조직과 공유"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "화면 공유"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "공유, 링크가 있는 누구나 볼 수 있음"
@@ -15063,6 +15097,7 @@ msgstr "연결할 표"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16200,6 +16235,10 @@ msgstr "끄기"
 msgid "Turn on"
 msgstr "켜기"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "단축키를 켜고 맨 앞 창에 대해 물어보세요."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16829,6 +16868,10 @@ msgstr "음성 채팅"
 msgid "Voice data sharing was not allowed."
 msgstr "음성 데이터 공유가 허용되지 않았습니다."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "음성 수정"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "음성 요청 시간이 초과되었습니다."
@@ -16991,6 +17034,14 @@ msgstr "봇이 나에 대해 알고 있는 것"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "봇이 채팅 사이에 기억하는 내용."
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "새로운 기능"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "{version}의 새로운 기능"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

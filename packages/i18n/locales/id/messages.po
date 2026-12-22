@@ -1149,6 +1149,10 @@ msgstr "Papan kanban berisi tiket yang dapat dikerjakan oleh bot Anda"
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Model menyetujui tindakan rutin dan menanyakan sisanya kepada Anda."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "Asisten pribadi"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2282,6 +2286,7 @@ msgid "Ask"
 msgstr "Tanya"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Tanya soal layar saya"
 
@@ -2839,6 +2844,10 @@ msgstr "Laporan bug terkirim"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Bawaan"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "Suara dan transkripsi bawaan kini berfungsi di Windows dan Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4033,6 +4042,10 @@ msgstr "Hubungkan kunci API"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "Hubungkan aplikasi"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "Hubungkan fal atau Higgsfield agar bot Anda bisa membuatnya."
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7732,6 +7745,10 @@ msgstr "File atau folder, satu per baris"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "File yang dibuat bot Anda, seperti laporan, dokumen, dan gambar, dikumpulkan di sini."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "Isi spreadsheet sederhana bersama bot Anda."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8037,6 +8054,10 @@ msgstr "Kecepatan baik"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "Mengerti"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8434,6 +8455,7 @@ msgstr "Area unggah gambar"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "Gambar dan video"
 
@@ -9059,6 +9081,10 @@ msgstr "Keluar…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Kiri"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "Biarkan bot melihat layar Anda selama panggilan."
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10194,6 +10220,10 @@ msgstr "Belum pernah digunakan"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "Baru"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "Akun baru dimulai dengan Assistant, bot yang mengenal Anda."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14078,6 +14108,10 @@ msgstr "Bagikan dengan bot"
 msgid "Share with organization"
 msgstr "Bagikan dengan organisasi"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "Bagikan layar Anda"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "Bagikan, siapa saja yang memiliki tautan dapat melihat"
@@ -15057,6 +15091,7 @@ msgstr "Tabel tujuan tautan"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16194,6 +16229,10 @@ msgstr "Nonaktifkan"
 msgid "Turn on"
 msgstr "Aktifkan"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "Aktifkan pintasan untuk bertanya tentang jendela di depan."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16823,6 +16862,10 @@ msgstr "Obrolan suara"
 msgid "Voice data sharing was not allowed."
 msgstr "Berbagi data suara tidak diizinkan."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "Perbaikan suara"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "Permintaan suara habis waktu."
@@ -16985,6 +17028,14 @@ msgstr "Yang diketahui bot Anda tentang Anda"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Hal yang diingat bot Anda di antara obrolan."
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "Yang baru"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "Yang baru di {version}"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

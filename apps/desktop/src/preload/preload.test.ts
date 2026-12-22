@@ -75,6 +75,7 @@ describe("desktop preload bridge", () => {
       "server",
       "settings",
       "update",
+      "whatsNew",
       "window",
     ]);
     expect(Object.keys(bridge.window).sort()).toEqual([
@@ -119,6 +120,8 @@ describe("desktop preload bridge", () => {
     await bridge.update.download();
     await bridge.update.install();
     await bridge.server!.change();
+    await bridge.whatsNew!.pending();
+    await bridge.whatsNew!.seen();
     expect(invoke.mock.calls.map(([channel]) => channel)).toEqual([
       "desktop.appIcon.get",
       "desktop.appIcon.set",
@@ -141,6 +144,8 @@ describe("desktop preload bridge", () => {
       "desktop.update.download",
       "desktop.update.install",
       "desktop.server.change",
+      "desktop.whatsNew.pending",
+      "desktop.whatsNew.seen",
     ]);
   });
 

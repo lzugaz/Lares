@@ -1155,6 +1155,10 @@ msgstr "Bảng kanban các ticket để trợ lý của bạn xử lý"
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Một mô hình tự duyệt các hành động thường lệ và hỏi bạn phần còn lại."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "Trợ lý cá nhân"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2288,6 +2292,7 @@ msgid "Ask"
 msgstr "Hỏi"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Hỏi về màn hình của tôi"
 
@@ -2845,6 +2850,10 @@ msgstr "Đã gửi báo lỗi"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Tích hợp sẵn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "Giọng nói và chép lời tích hợp nay hoạt động trên Windows và Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4039,6 +4048,10 @@ msgstr "Kết nối khoá API"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "Kết nối ứng dụng"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "Kết nối fal hoặc Higgsfield để bot của bạn tạo được chúng."
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7738,6 +7751,10 @@ msgstr "Tệp hoặc thư mục, mỗi dòng một mục"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "Các tệp trợ lý của bạn tạo ra, như báo cáo, tài liệu và ảnh, được gom ở đây."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "Cùng bot điền các bảng tính đơn giản."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8043,6 +8060,10 @@ msgstr "Tốc độ tốt"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "Đã hiểu"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8440,6 +8461,7 @@ msgstr "Vùng tải ảnh lên"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "Ảnh và video"
 
@@ -9065,6 +9087,10 @@ msgstr "Đang rời…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Đã rời"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "Cho bot xem màn hình của bạn trong cuộc gọi."
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10200,6 +10226,10 @@ msgstr "Chưa dùng"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "Mới"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "Tài khoản mới bắt đầu với Assistant, một bot dần hiểu bạn."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14084,6 +14114,10 @@ msgstr "Chia sẻ với bot"
 msgid "Share with organization"
 msgstr "Chia sẻ với tổ chức"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "Chia sẻ màn hình"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "Chia sẻ, ai có link đều xem được"
@@ -15063,6 +15097,7 @@ msgstr "Bảng để liên kết"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16200,6 +16235,10 @@ msgstr "Tắt"
 msgid "Turn on"
 msgstr "Bật"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "Bật phím tắt để hỏi về cửa sổ phía trước."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16829,6 +16868,10 @@ msgstr "Trò chuyện bằng giọng nói"
 msgid "Voice data sharing was not allowed."
 msgstr "Không được phép chia sẻ dữ liệu giọng nói."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "Sửa lỗi giọng nói"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "Yêu cầu giọng nói quá thời gian."
@@ -16991,6 +17034,14 @@ msgstr "Những gì trợ lý của bạn biết về bạn"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Những gì trợ lý của bạn ghi nhớ giữa các hội thoại."
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "Có gì mới"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "Có gì mới trong {version}"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

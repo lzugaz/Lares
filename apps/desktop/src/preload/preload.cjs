@@ -148,6 +148,10 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     download: () => ipcRenderer.invoke("desktop.update.download"),
     install: () => ipcRenderer.invoke("desktop.update.install"),
   },
+  whatsNew: {
+    pending: () => ipcRenderer.invoke("desktop.whatsNew.pending"),
+    seen: () => ipcRenderer.invoke("desktop.whatsNew.seen"),
+  },
   oauth: {
     open: (url) => ipcRenderer.invoke("desktop.oauth.open", url),
     cancel: (url) => ipcRenderer.invoke("desktop.oauth.cancel", url),

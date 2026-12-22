@@ -1155,6 +1155,10 @@ msgstr "לוח קנבן של כרטיסים שהבוטים שלך יכולים �
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "מודל מאשר פעולות שגרתיות ושואל אותך לגבי השאר."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "עוזר אישי"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2288,6 +2292,7 @@ msgid "Ask"
 msgstr "לשאול"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "שאלה על המסך שלי"
 
@@ -2845,6 +2850,10 @@ msgstr "דיווח הבאג נשלח"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "מובנה"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "הקול והתמלול המובנים פועלים כעת ב-Windows וב-Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4039,6 +4048,10 @@ msgstr "חיבור מפתח API"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "חיבור אפליקציות"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "חברו את fal או Higgsfield כדי שהבוטים שלכם יוכלו ליצור אותם."
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7738,6 +7751,10 @@ msgstr "קבצים או תיקיות, אחד בכל שורה"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "קבצים שהבוטים שלך יוצרים, כמו דוחות, מסמכים ותמונות, נאספים כאן."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "מלאו גיליונות פשוטים יחד עם הבוטים שלכם."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8043,6 +8060,10 @@ msgstr "מהירות טובה"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "הבנתי"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8440,6 +8461,7 @@ msgstr "אזור העלאת תמונה"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "תמונות ווידאו"
 
@@ -9065,6 +9087,10 @@ msgstr "יוצא…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "שמאלה"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "אפשרו לבוט לראות את המסך שלכם במהלך שיחה."
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10200,6 +10226,10 @@ msgstr "לא נעשה שימוש"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "חדש"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "חשבונות חדשים מתחילים עם Assistant, בוט שלומד להכיר אתכם."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14084,6 +14114,10 @@ msgstr "שיתוף עם בוטים"
 msgid "Share with organization"
 msgstr "שיתוף עם הארגון"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "שיתוף המסך"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "שיתוף, כל מי שיש לו את הקישור יכול לצפות"
@@ -15063,6 +15097,7 @@ msgstr "טבלה לקישור"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16200,6 +16235,10 @@ msgstr "כיבוי"
 msgid "Turn on"
 msgstr "הפעלה"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "הפעילו קיצור דרך כדי לשאול על החלון שלפניכם."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16829,6 +16868,10 @@ msgstr "צ׳אט קולי"
 msgid "Voice data sharing was not allowed."
 msgstr "שיתוף נתוני הקול לא אושר."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "תיקוני קול"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "תם הזמן לבקשת הקול."
@@ -16991,6 +17034,14 @@ msgstr "מה שהבוטים שלך יודעים עליך"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "מה שהבוטים שלך זוכרים בין צ׳אטים."
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "מה חדש"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "מה חדש בגרסה {version}"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

@@ -6,6 +6,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { RefObject } from "react";
 import { useEffect } from "react";
 import { lazyOverlay } from "../../components/ErrorBoundary";
+import { WhatsNewOnUpdate } from "../../components/whats-new/WhatsNewDialog";
 import { authClient } from "../../lib/auth/auth";
 import { setLabs } from "../../lib/bootstrap";
 import { invalidateVoiceConsent } from "../../lib/calls/voice-consent";
@@ -87,6 +88,9 @@ export function AppOverlays({
   }, [queries, userId]);
   return (
     <>
+      <WhatsNewOnUpdate
+        onOpenSettings={(section) => setOverlay({ kind: "settings", section, spaceId: null })}
+      />
       {overlay?.kind === "integrations" ? (
         <PluginsOverlay
           onConnectedAppsChange={onConnectedAppsChange}

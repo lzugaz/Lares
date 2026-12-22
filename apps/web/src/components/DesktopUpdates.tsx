@@ -6,6 +6,9 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { desktopBridge } from "../lib/platform/desktop";
+import type { SettingsSection } from "../pages/shell/shell-overlay-url";
+import { whatsNewFor } from "./whats-new/catalog";
+import { WhatsNewDialog } from "./whats-new/WhatsNewDialog";
 
 function useDesktopUpdates() {
   const { t } = useLingui();
@@ -172,8 +175,13 @@ export function useSidebarUpdate() {
   };
 }
 
-export function DesktopUpdateSection() {
+export function DesktopUpdateSection({
+  onOpenSettings,
+}: {
+  onOpenSettings: (section: SettingsSection) => void;
+}) {
   const updates = useContext(UpdatesContext);
+  const [whatsNew, setWhatsNew] = useState(false);
   if (!updates?.state) return null;
   const { state, busy, error, act, confirmedCheck } = updates;
   const ready = state.phase === "ready";
@@ -198,6 +206,11 @@ export function DesktopUpdateSection() {
           >
             <Trans>Changelog</Trans>
           </a>
+          {whatsNewFor(state.currentVersion) ? (
+            <Button variant="link" className="h-auto p-0" onClick={() => setWhatsNew(true)}>
+              <Trans>What's new</Trans>
+            </Button>
+          ) : null}
         </div>
         <Button
           variant="outline"
@@ -228,6 +241,13 @@ export function DesktopUpdateSection() {
             <Trans>Up to date</Trans>
           ) : null)}
       </p>
+      {whatsNew ? (
+        <WhatsNewDialog
+          version={state.currentVersion}
+          onClose={() => setWhatsNew(false)}
+          onOpenSettings={onOpenSettings}
+        />
+      ) : null}
     </section>
   );
 }

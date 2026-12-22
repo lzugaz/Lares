@@ -1150,6 +1150,10 @@ msgstr "Канбан-дошка завдань, над якими можуть �
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Модель схвалює звичайні дії, а про решту питає вас."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "Особистий помічник"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2283,6 +2287,7 @@ msgid "Ask"
 msgstr "Запитати"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Запитати про мій екран"
 
@@ -2840,6 +2845,10 @@ msgstr "Звіт про помилку надіслано"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Вбудований"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "Вбудовані голос і транскрибування тепер працюють у Windows та Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4034,6 +4043,10 @@ msgstr "Під'єднати ключ API"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "Під'єднати застосунки"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "Підключіть fal або Higgsfield, щоб ваші боти могли їх створювати."
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7733,6 +7746,10 @@ msgstr "Файли або теки, по одному в рядку"
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "Файли, які створюють ваші боти (звіти, документи, зображення), збираються тут."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "Заповнюйте прості таблиці разом із ботами."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8038,6 +8055,10 @@ msgstr "Хороша швидкість"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "Зрозуміло"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8435,6 +8456,7 @@ msgstr "Область завантаження зображень"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "Зображення й відео"
 
@@ -9060,6 +9082,10 @@ msgstr "Виходимо…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Залишилось"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "Покажіть боту свій екран під час дзвінка."
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10195,6 +10221,10 @@ msgstr "Не використовувалося"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "Новий"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "Нові облікові записи починаються з Assistant — бота, який знайомиться з вами."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14079,6 +14109,10 @@ msgstr "Поділитися з ботами"
 msgid "Share with organization"
 msgstr "Поділитися з організацією"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "Поділіться екраном"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "Спільний доступ, переглядати може будь-хто з посиланням"
@@ -15058,6 +15092,7 @@ msgstr "Таблиця для посилання"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16195,6 +16230,10 @@ msgstr "Вимкнути"
 msgid "Turn on"
 msgstr "Увімкнути"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "Увімкніть комбінацію клавіш, щоб запитувати про вікно на передньому плані."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16824,6 +16863,10 @@ msgstr "Голосовий чат"
 msgid "Voice data sharing was not allowed."
 msgstr "Обмін голосовими даними не дозволено."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "Виправлення голосу"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "Час очікування голосового запиту вичерпано."
@@ -16986,6 +17029,14 @@ msgstr "Що ваші боти знають про вас"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Що ваші боти пам'ятають між чатами."
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "Що нового"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "Що нового у {version}"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

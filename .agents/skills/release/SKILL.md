@@ -29,6 +29,8 @@ Pick the version: patch for fixes, minor when users get new capability or self-h
 
 ## 3. Release PR
 
+Add the version's **What's new** highlights to `apps/web/src/components/whats-new/catalog.ts`: 3 to 6 things a desktop user would notice, one short line each. A version with no entry shows nothing.
+
 Bump `apps/desktop/package.json` to the new version in the same branch and open the PR titled `Release vX.Y.Z`. If `pnpm checks` then names compatibility shims that are due, remove them in the same PR. The maintainer reviews the changelog wording there. Right before it merges, rerun the gather against current `main` and add entries for anything merged since, because the tag covers everything up to the release PR's merge commit.
 
 ## 4. Tag

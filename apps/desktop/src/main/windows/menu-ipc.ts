@@ -3,7 +3,7 @@ import type { IpcCaller } from "../ipc/ipc.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { managedLocalOpenUrl } from "../setup/setup-config.js";
 import { quitAndStopBots, stackStopAvailable } from "../this-computer/stop-local-stack.js";
-import { downloadUpdate, stopBotsActions } from "./app-menu.js";
+import { downloadUpdate, installUpdate, stopBotsActions } from "./app-menu.js";
 import { registerServerIpc } from "./server-switch.js";
 
 /**
@@ -12,7 +12,11 @@ import { registerServerIpc } from "./server-switch.js";
  */
 export function registerMenuIpc(rebuildMenu: () => void) {
   registerServerIpc(rebuildMenu);
-  handleIpc("desktop.update.download", downloadUpdate, () => desktop.desktopUpdater.state());
+  const updateState = () => desktop.desktopUpdater.state();
+  handleIpc("desktop.update.state", updateState, updateState);
+  handleIpc("desktop.update.check", () => desktop.desktopUpdater.check(true), updateState);
+  handleIpc("desktop.update.download", downloadUpdate, updateState);
+  handleIpc("desktop.update.install", () => installUpdate(), updateState);
   // Only a page served by the local stack itself: a remote server's page, even the one a switch to
   // this computer is still replacing, must never stop this computer's bots.
   const offered = (event: IpcCaller) =>

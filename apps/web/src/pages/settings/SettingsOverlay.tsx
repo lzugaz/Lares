@@ -496,7 +496,9 @@ export function SettingsOverlay({
                   {section === "billing" && billingEnabled ? (
                     <BillingSettingsPanel client={shellRpc} />
                   ) : null}
-                  {section === "updates" && showUpdates ? <DesktopUpdateSection /> : null}
+                  {section === "updates" && showUpdates ? (
+                    <DesktopUpdateSection onOpenSettings={onSectionChange} />
+                  ) : null}
                   {section === "models" ? (
                     <ModelSettingsOverlay embedded scope="account" onClose={requestClose} />
                   ) : null}

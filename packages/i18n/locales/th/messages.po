@@ -1149,6 +1149,10 @@ msgstr "กระดาน kanban ของตั๋วที่บอททำ�
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "โมเดลอนุมัติการทำงานของรูทีนและถามคุณเรื่องส่วนที่เหลือ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "ผู้ช่วยส่วนตัว"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2282,6 +2286,7 @@ msgid "Ask"
 msgstr "ถามก่อน"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "ถามเกี่ยวกับหน้าจอของฉัน"
 
@@ -2839,6 +2844,10 @@ msgstr "ส่งรายงานข้อบกพร่องแล้ว"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "ในตัว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "ระบบเสียงและการถอดความในตัวใช้งานได้แล้วบน Windows และ Linux"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4033,6 +4042,10 @@ msgstr "เชื่อมต่อ API key"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "เชื่อมต่อแอป"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "เชื่อมต่อ fal หรือ Higgsfield เพื่อให้บอทของคุณสร้างได้"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7732,6 +7745,10 @@ msgstr "ไฟล์หรือโฟลเดอร์ บรรทัดล�
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "ไฟล์ที่บอทสร้าง เช่น รายงาน เอกสาร และรูปภาพ จะรวมอยู่ที่นี่"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "กรอกสเปรดชีตง่าย ๆ ร่วมกับบอทของคุณ"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8037,6 +8054,10 @@ msgstr "ความเร็วดี"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "เข้าใจแล้ว"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8434,6 +8455,7 @@ msgstr "พื้นที่อัปโหลดรูปภาพ"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "รูปภาพและวิดีโอ"
 
@@ -9059,6 +9081,10 @@ msgstr "กำลังออก…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "ซ้าย"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "ให้บอทเห็นหน้าจอของคุณระหว่างการโทร"
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10194,6 +10220,10 @@ msgstr "ไม่เคยใช้"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "ใหม่"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "บัญชีใหม่เริ่มต้นด้วย Assistant บอทที่ค่อย ๆ รู้จักคุณ"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14078,6 +14108,10 @@ msgstr "แชร์กับบอต"
 msgid "Share with organization"
 msgstr "แชร์กับองค์กร"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "แชร์หน้าจอของคุณ"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "แชร์: ทุกคนที่มีลิงก์สามารถดูได้"
@@ -15057,6 +15091,7 @@ msgstr "ตารางที่จะลิงก์ไป"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16194,6 +16229,10 @@ msgstr "ปิด"
 msgid "Turn on"
 msgstr "เปิด"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "เปิดใช้ปุ่มลัดเพื่อถามเกี่ยวกับหน้าต่างที่อยู่ด้านหน้า"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16823,6 +16862,10 @@ msgstr "แชทด้วยเสียง"
 msgid "Voice data sharing was not allowed."
 msgstr "ไม่ได้รับอนุญาตให้แชร์ข้อมูลเสียง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "การแก้ไขเรื่องเสียง"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "คำขอเสียงหมดเวลา"
@@ -16985,6 +17028,14 @@ msgstr "สิ่งที่บอทรู้เกี่ยวกับคุ
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "สิ่งที่บอทจดจำระหว่างแชท"
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "มีอะไรใหม่"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "มีอะไรใหม่ใน {version}"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

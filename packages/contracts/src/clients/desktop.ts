@@ -288,6 +288,12 @@ export interface LaresDesktop {
     state: () => Promise<{ minimized: boolean; maximized: boolean; fullScreen: boolean }>;
   };
   update: LaresDesktopUpdate;
+  /** Absent on older desktop releases. */
+  whatsNew?: {
+    /** The version just updated to whose What's new has not been dismissed, or null. */
+    pending: () => Promise<string | null>;
+    seen: () => Promise<void>;
+  };
   oauth: {
     /**
      * Open system-browser auth. A redirect_uri must be HTTP loopback with state;

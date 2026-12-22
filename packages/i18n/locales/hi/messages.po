@@ -1155,6 +1155,10 @@ msgstr "टिकटों का एक कानबान बोर्ड, ज
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "एक मॉडल सामान्य कार्यों को अनुमोदित करता है और बाकी के बारे में आपसे पूछता है।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A personal assistant"
+msgstr "एक निजी सहायक"
+
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "A reply can quote up to {MAX_REPLY_QUOTES} passages."
@@ -2288,6 +2292,7 @@ msgid "Ask"
 msgstr "पूछें"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "मेरी स्क्रीन के बारे में पूछें"
 
@@ -2845,6 +2850,10 @@ msgstr "बग रिपोर्ट भेजी गई"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "अंतर्निहित"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Built-in voice and transcription now work on Windows and Linux."
+msgstr "बिल्ट-इन वॉइस और ट्रांसक्रिप्शन अब Windows और Linux पर काम करते हैं।"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -4039,6 +4048,10 @@ msgstr "API कुंजी कनेक्ट करें"
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "Connect apps"
 msgstr "ऐप कनेक्ट करें"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Connect fal or Higgsfield so your bots can make them."
+msgstr "fal या Higgsfield कनेक्ट करें ताकि आपके बॉट इन्हें बना सकें।"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Connect it again"
@@ -7738,6 +7751,10 @@ msgstr "फ़ाइलें या फ़ोल्डर, हर पंक्�
 msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "आपके बॉट्स द्वारा बनाई गई फ़ाइलें, जैसे रिपोर्ट, दस्तावेज़ और छवियाँ, यहाँ इकट्ठा होती हैं।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fill in simple spreadsheets together with your bots."
+msgstr "अपने बॉट के साथ मिलकर आसान स्प्रेडशीट भरें।"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
@@ -8043,6 +8060,10 @@ msgstr "अच्छी गति"
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "Got it"
+msgstr "ठीक है"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "GPU memory"
@@ -8440,6 +8461,7 @@ msgstr "छवि अपलोड क्षेत्र"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "इमेज और वीडियो"
 
@@ -9065,6 +9087,10 @@ msgstr "छोड़ रहा है…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "बाएँ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Let a bot see your screen during a call."
+msgstr "कॉल के दौरान बॉट को अपनी स्क्रीन देखने दें।"
 
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Let bots read app usage"
@@ -10200,6 +10226,10 @@ msgstr "कभी उपयोग नहीं हुई"
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "New"
 msgstr "नया"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New accounts start with Assistant, a bot that gets to know you."
+msgstr "नए खाते Assistant के साथ शुरू होते हैं, एक बॉट जो आपको जानता-समझता जाता है।"
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
@@ -14084,6 +14114,10 @@ msgstr "बॉट के साथ साझा करें"
 msgid "Share with organization"
 msgstr "संगठन के साथ शेयर करें"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Share your screen"
+msgstr "अपनी स्क्रीन साझा करें"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Share, anyone with the link can view"
 msgstr "शेयर करें, लिंक वाला कोई भी देख सकता है"
@@ -15063,6 +15097,7 @@ msgstr "लिंक करने के लिए तालिका"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/tables.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16200,6 +16235,10 @@ msgstr "बंद करें"
 msgid "Turn on"
 msgstr "चालू करें"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turn on a shortcut to ask about the window in front."
+msgstr "सामने वाली विंडो के बारे में पूछने के लिए शॉर्टकट चालू करें।"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -16829,6 +16868,10 @@ msgstr "आवाज़ चैट"
 msgid "Voice data sharing was not allowed."
 msgstr "आवाज़ का डेटा साझा करने की अनुमति नहीं दी गई।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Voice fixes"
+msgstr "वॉइस सुधार"
+
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
 msgstr "आवाज़ अनुरोध का समय समाप्त हो गया।"
@@ -16991,6 +17034,14 @@ msgstr "आपके बॉट आपके बारे में क्या 
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "आपके बॉट चैट के बीच क्या याद रखते हैं।"
+
+#: apps/web/src/components/DesktopUpdates.tsx
+msgid "What's new"
+msgstr "नया क्या है"
+
+#: apps/web/src/components/whats-new/WhatsNewDialog.tsx
+msgid "What's new in {version}"
+msgstr "{version} में नया क्या है"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx

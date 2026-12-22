@@ -130,6 +130,8 @@ export const ipcChannels = {
   "desktop.update.download": appPageLive<Desktop["update"]["download"]>(),
   "desktop.update.install": appPageLive<Desktop["update"]["install"]>(),
   "desktop.update.state": appPageLive<Desktop["update"]["state"]>(),
+  "desktop.whatsNew.pending": appPage<Desktop["whatsNew"]["pending"]>(null),
+  "desktop.whatsNew.seen": appPage<Desktop["whatsNew"]["seen"]>(undefined),
   "desktop.window.close": ownWindow<Desktop["window"]["close"]>(undefined),
   "desktop.window.minimize": ownWindow<Desktop["window"]["minimize"]>(undefined),
   "desktop.window.state": ownWindow<Desktop["window"]["state"]>({

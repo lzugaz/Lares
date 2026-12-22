@@ -127,7 +127,8 @@ import { DesktopUpdateController } from "./updates/auto-update.js";
 import { installedBundleVersion } from "./updates/installed-version.js";
 import { verifyDownloadedLinuxUpdate } from "./updates/linux-update-signature.js";
 import { createUnsignedMacInstaller } from "./updates/unsigned-mac-installer.js";
-import { applicationMenuInstaller, followUpdateState, installUpdate } from "./windows/app-menu.js";
+import { registerWhatsNewIpc } from "./updates/whats-new.js";
+import { applicationMenuInstaller, followUpdateState } from "./windows/app-menu.js";
 import { createAppOpener } from "./windows/app-opener.js";
 import {
   createWindow,
@@ -899,10 +900,7 @@ app.whenReady().then(async () => {
   handleIpc("desktop.monitoring.enabled", () => reportsErrors);
   registerMenuIpc(() => installApplicationMenu());
   registerWindowControls();
-  const updateState = () => desktop.desktopUpdater.state();
-  handleIpc("desktop.update.state", updateState, updateState);
-  handleIpc("desktop.update.check", () => desktop.desktopUpdater.check(true), updateState);
-  handleIpc("desktop.update.install", () => installUpdate(), updateState);
+  await registerWhatsNewIpc(userDataDir, updaterEnvironment, desktop.currentSetup !== null);
   registerSetupIpc({
     userDataDir,
     appOpener,
