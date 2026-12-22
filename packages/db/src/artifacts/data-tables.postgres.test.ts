@@ -191,8 +191,10 @@ describePostgres("tables (PostgreSQL)", () => {
       }),
     );
     expect(unpaid.rows.map((row) => row.values[nameId])).toEqual(["Acme", "Zed Corp"]);
-    const [raw] = await prisma.$queryRaw<Array<{ values: unknown }>>`
+    // Read as the system: row-level security hides rows from a bare query.
+    const [raw] = await fixtures.$queryRaw<Array<{ values: unknown }>>`
       SELECT "values" FROM data_table_rows WHERE "tableId" = ${table.id} LIMIT 1`;
+    expect(raw).toBeDefined();
     expect(JSON.stringify(raw?.values)).not.toMatch(/Zed|Acme|Birch/);
     expect(JSON.stringify(raw?.values)).toContain("$sealed");
   });
