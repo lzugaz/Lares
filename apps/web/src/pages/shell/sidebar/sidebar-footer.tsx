@@ -35,6 +35,7 @@ import {
   ScrollText,
   Server,
   Settings,
+  Sheet,
   Smartphone,
   SquareKanban,
   Table2,
@@ -287,6 +288,8 @@ export function SidebarFooter({
                         <Calendar className="text-muted-foreground" strokeWidth={1.75} />
                       ) : id === "board" ? (
                         <SquareKanban className="text-muted-foreground" strokeWidth={1.75} />
+                      ) : id === "tables" ? (
+                        <Sheet className="text-muted-foreground" strokeWidth={1.75} />
                       ) : (
                         <Table2 className="text-muted-foreground" strokeWidth={1.75} />
                       )}

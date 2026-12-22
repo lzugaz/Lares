@@ -91,6 +91,10 @@ const READS: Record<ReadChangeKind, readonly Procedure[]> = {
     ["collections", "get"],
     ["calendar", "range"],
   ],
+  tables: [
+    ["tables", "list"],
+    ["tables", "get"],
+  ],
   mail: [
     ["mail", "mailboxes"],
     ["mail", "threads"],
@@ -126,6 +130,8 @@ export async function spaceChanged(kind: ReadChangeKind, client = queryClient): 
       if (kind === "collections" && (path[2] === "collections" || path[2] === "calendar")) {
         return true;
       }
+      // Rows, columns and sharing are procedures of the same router, so one signal covers them.
+      if (kind === "tables" && path[2] === "tables") return true;
       if (kind === "mail" && path[2] === "mail") {
         return true;
       }

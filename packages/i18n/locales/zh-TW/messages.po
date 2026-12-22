@@ -227,6 +227,12 @@ msgstr "{0}回覆"
 msgid "{0} rollup hours"
 msgstr "{0} 彙整時數"
 
+#. placeholder {0}: item.rowCount
+#. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/web/src/pages/space/Tables.tsx
+msgid "{0} rows"
+msgstr "{0} 列"
+
 #. placeholder {0}: folder.skipped
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 msgid "{0} skipped"
@@ -1460,6 +1466,11 @@ msgstr "要新增日曆活動嗎？"
 msgid "Add client"
 msgstr "新增用戶端"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Add column"
+msgstr "新增欄位"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Add credits"
@@ -1483,6 +1494,10 @@ msgstr "新增備援模型"
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 msgid "Add field"
 msgstr "新增欄位"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Add filter"
+msgstr "新增篩選條件"
 
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 msgid "Add folder"
@@ -1703,6 +1718,7 @@ msgstr "{price} 全數用於模型使用。"
 #: apps/mobile/app/artifacts.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/integrations/agent-access.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -2482,6 +2498,7 @@ msgstr "不在家"
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Back"
 msgstr "返回"
 
@@ -2532,6 +2549,10 @@ msgstr "返回會議"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Back to sign in"
 msgstr "返回登入"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Back to tables"
+msgstr "返回表格"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3034,6 +3055,7 @@ msgstr "無法讀取影像"
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -3052,6 +3074,7 @@ msgstr "無法讀取影像"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/Mail.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Cancel"
 msgstr "取消"
 
@@ -3319,6 +3342,14 @@ msgstr "請檢查網路連線後再試一次。"
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "Check your email"
 msgstr "請檢視電子信箱"
+
+#: apps/web/src/components/tables/table-labels.ts
+msgid "Checkbox"
+msgstr "核取方塊"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Checked"
+msgstr "已勾選"
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -3728,6 +3759,10 @@ msgstr "顏色 {color}"
 msgid "Color {number}"
 msgstr "顏色 {number}"
 
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Column"
+msgstr "欄位"
+
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "column {index}"
 msgstr "第 {index} 欄"
@@ -3876,6 +3911,10 @@ msgstr "電腦已可使用。請重新載入或開啟機器人以繼續。"
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Computers are off on this server."
 msgstr "此伺服器未開啟電腦。"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Condition"
+msgstr "條件"
 
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -4142,6 +4181,10 @@ msgstr "聯絡人"
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Contacts, Deals, Projects"
 msgstr "聯絡人、交易、專案"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "contains"
+msgstr "包含"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
@@ -4470,6 +4513,10 @@ msgstr "無法變更模型"
 msgid "Could not change where this is available"
 msgstr "無法變更可用範圍"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Could not change who can use this table"
+msgstr "無法變更誰可以使用此表格"
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
 msgid "Could not change who can view this page. Try again."
@@ -4653,6 +4700,10 @@ msgstr "無法建立空間"
 msgid "Could not create the bot"
 msgstr "無法建立機器人"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Could not create the table"
+msgstr "無法建立表格"
+
 #: apps/web/src/pages/shell/use-routine-editor.ts
 msgid "Could not create the webhook key"
 msgstr "無法建立 Webhook 金鑰"
@@ -4727,6 +4778,10 @@ msgstr "無法刪除空間"
 #: apps/mobile/app/pages.tsx
 msgid "Could not delete the page."
 msgstr "無法刪除頁面。"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Could not delete the table"
+msgstr "無法刪除表格"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/mobile/app/artifacts.tsx
@@ -4824,6 +4879,10 @@ msgstr "無法匯出聊天"
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not export the log."
 msgstr "無法匯出紀錄。"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Could not export the table"
+msgstr "無法匯出表格"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Could not finish sign-in"
@@ -5380,6 +5439,10 @@ msgstr "無法重新命名空間"
 msgid "Could not rename the page."
 msgstr "無法重新命名頁面。"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Could not rename the table"
+msgstr "無法重新命名表格"
+
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
 msgid "Could not rename this page. Try again."
@@ -5566,9 +5629,17 @@ msgstr "無法儲存該語音模型"
 msgid "Could not save that voice"
 msgstr "無法儲存該語音"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Could not save the change"
+msgstr "無法儲存變更"
+
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 msgid "Could not save the client"
 msgstr "無法儲存用戶端"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Could not save the column"
+msgstr "無法儲存欄位"
 
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/vault/VaultSettings.tsx
@@ -6036,6 +6107,7 @@ msgstr "國家/地區"
 #: apps/mobile/lib/inbox/use-inbox-header.ts
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 #: apps/web/src/components/spaces/CreateOrganizationDialog.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -6294,7 +6366,12 @@ msgstr "資料"
 msgid "Data"
 msgstr "資料"
 
+#: apps/web/src/pages/settings/LabsSettingsPanel.tsx
+msgid "Databases that you and your bots fill in, like a simple spreadsheet"
+msgstr "你和你的機器人共同填寫的資料庫，就像簡單的試算表"
+
 #: apps/mobile/lib/calendar/new-event-sheet.tsx
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/components/views/table-view.tsx
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Date"
@@ -6423,6 +6500,7 @@ msgstr "預設範圍"
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/Mail.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Delete"
 msgstr "刪除"
 
@@ -6455,6 +6533,7 @@ msgstr "刪除 {0}"
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Delete {0}?"
 msgstr "刪除 {0}？"
 
@@ -6493,6 +6572,10 @@ msgstr "刪除帳號"
 msgid "Delete calendar entry?"
 msgstr "要刪除這個行程嗎？"
 
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Delete column"
+msgstr "刪除欄位"
+
 #: apps/mobile/app/group-settings.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Delete group"
@@ -6527,6 +6610,10 @@ msgstr "刪除組織"
 msgid "Delete routine"
 msgstr "刪除例行任務"
 
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Delete row"
+msgstr "刪除列"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/inbox-render-item.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -6537,6 +6624,10 @@ msgstr "刪除分組"
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 msgid "Delete space"
 msgstr "刪除空間"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Delete table"
+msgstr "刪除表格"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
@@ -7061,6 +7152,7 @@ msgstr "較早版本"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
@@ -7074,6 +7166,10 @@ msgstr "較早版本"
 msgid "Edit"
 msgstr "編輯"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Edit {label}"
+msgstr "編輯 {label}"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Edit avatar"
 msgstr "編輯頭像"
@@ -7082,6 +7178,11 @@ msgstr "編輯頭像"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 msgid "Edit client for {0}"
 msgstr "編輯 {0} 的用戶端"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Edit column"
+msgstr "編輯欄位"
 
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Edit entry"
@@ -7131,6 +7232,7 @@ msgstr "正在編輯 {0}"
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
@@ -7521,6 +7623,10 @@ msgstr "匯出機器人"
 msgid "Export chat"
 msgstr "匯出聊天"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Export CSV"
+msgstr "匯出 CSV"
+
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "匯出資料"
@@ -7630,6 +7736,7 @@ msgid "Files your bots create, like reports, docs and images, collect here."
 msgstr "你的機器人建立的檔案，例如報告、文件和圖片，都會匯集在這裡。"
 
 #: apps/mobile/app/mail/index.tsx
+#: apps/web/src/components/tables/table-filters.tsx
 msgid "Filter"
 msgstr "篩選"
 
@@ -8343,6 +8450,10 @@ msgstr "匯入"
 msgid "Import ({pickedBotsCount})"
 msgstr "匯入（{pickedBotsCount}）"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Import a CSV file (optional)"
+msgstr "匯入 CSV 檔案（選填）"
+
 #: apps/web/src/pages/settings/AccountDataPage.tsx
 msgid "Import account data"
 msgstr "匯入帳號資料"
@@ -8617,6 +8728,22 @@ msgstr "已邀請"
 msgid "invoice, past due"
 msgstr "發票, 逾期"
 
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "is"
+msgstr "等於"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "is empty"
+msgstr "為空"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "is not"
+msgstr "不等於"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "is not empty"
+msgstr "不為空"
+
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Isolated"
 msgstr "隔離"
@@ -8680,6 +8807,10 @@ msgstr "其登入資訊將停止自動填入。另請執行供應商的取消配
 #: apps/web/src/components/pages/PagesList.tsx
 msgid "Its shared link stops working and its cards in chat show it as deleted. This can't be undone."
 msgstr "其共用連結將失效，聊天中的卡片會顯示為已刪除。此操作無法復原。"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Job applications"
+msgstr "求職申請"
 
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -8983,6 +9114,10 @@ msgstr "連結已複製"
 msgid "Link DMs"
 msgstr "連結私訊"
 
+#: apps/web/src/components/tables/table-labels.ts
+msgid "Link to a row"
+msgstr "連結到列"
+
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Linked records"
 msgstr "關聯記錄"
@@ -9011,6 +9146,10 @@ msgstr "聆聽中…"
 #: apps/web/src/pages/space/Board.tsx
 msgid "Live board updates are unavailable."
 msgstr "看板即時更新無法使用。"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Live table updates are unavailable."
+msgstr "表格即時更新無法使用。"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
@@ -9213,6 +9352,10 @@ msgstr "長按可置頂或移動到分組"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "長按可置頂、移動或靜音通知"
 
+#: apps/web/src/components/tables/table-labels.ts
+msgid "Long text"
+msgstr "長文字"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Looks like it contains a key"
@@ -9265,6 +9408,10 @@ msgstr "建立副本"
 #: packages/i18n/src/avatar-set-request.prompt.ts
 msgid "Make a matching set of profile pictures for every other bot in this space. Ask me what style I'd like first. Then make one picture per bot, all at once, and show me the set. Once I'm happy, set each one as that bot's picture. Keep them here so I can swap one later."
 msgstr "為這個空間裡的其他每個機器人製作一組風格一致的頭像。先問我想要什麼風格，接著一次為每個機器人產生一張圖片，並將整組結果展示給我。等我滿意後，再將每張圖片設為對應機器人的頭像，並保留在這裡方便我之後替換。"
+
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Make a table for job applications, expenses or anything your bots track."
+msgstr "為求職申請、開銷或機器人追蹤的任何內容建立表格。"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -9822,6 +9969,7 @@ msgstr "每月 1 日"
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "More"
 msgstr "更多"
 
@@ -9878,6 +10026,10 @@ msgstr "移至收件匣 (e)"
 msgid "Move up"
 msgstr "上移"
 
+#: apps/web/src/components/tables/table-labels.ts
+msgid "Multi-select"
+msgstr "多選"
+
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
 msgid "Mute"
@@ -9906,6 +10058,7 @@ msgstr "已靜音"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/spaces/CreateOrganizationDialog.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -9924,6 +10077,7 @@ msgstr "已靜音"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/Collections.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
+#: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/routine-approval.ts
 msgid "Name"
 msgstr "名稱"
@@ -10168,6 +10322,10 @@ msgstr "新增記錄"
 msgid "New routine"
 msgstr "新增例行任務"
 
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "New row"
+msgstr "新列"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
 #: apps/mobile/lib/inbox/use-inbox-chat-actions.ts
@@ -10185,6 +10343,11 @@ msgstr "新增技能"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "New space"
 msgstr "新增空間"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+#: apps/web/src/pages/space/Tables.tsx
+msgid "New table"
+msgstr "新增表格"
 
 #: apps/mobile/app/board.tsx
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
@@ -10518,6 +10681,10 @@ msgstr "沒有提交記錄"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "找不到支援的顯示卡，因此模型會在處理器上執行。"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "No tables yet"
+msgstr "還沒有表格"
+
 #: apps/web/src/pages/space/Board.tsx
 msgid "No tickets yet"
 msgstr "尚無工作項目"
@@ -10755,6 +10922,7 @@ msgstr "ntfy 伺服器（使用 ntfy.sh 請留空）"
 msgid "ntfy subscription QR code"
 msgstr "ntfy 訂閱 QR 碼"
 
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "號碼"
@@ -11130,6 +11298,10 @@ msgstr "選填標頭值"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Options for {app}"
 msgstr "{app} 選項"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Options, separated by commas"
+msgstr "選項，以逗號分隔"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Or connect an API key"
@@ -12450,6 +12622,10 @@ msgstr "移除電子郵件觸發條件"
 msgid "Remove end date"
 msgstr "移除結束日期"
 
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Remove filter"
+msgstr "移除篩選條件"
+
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/tool-source.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -12534,6 +12710,7 @@ msgstr "正在移除…"
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/components/pages/PageView.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Rename"
 msgstr "重新命名"
 
@@ -13163,6 +13340,7 @@ msgstr "週六"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -13181,6 +13359,7 @@ msgstr "週六"
 #: apps/web/src/pages/space/Collections.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Save"
 msgstr "儲存"
 
@@ -13451,6 +13630,10 @@ msgstr "在公開 MCP 目錄中搜尋「{term}」"
 msgid "Search records"
 msgstr "搜尋記錄"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Search rows"
+msgstr "搜尋列"
+
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
 msgid "Search runs"
 msgstr "搜尋執行紀錄"
@@ -13537,6 +13720,7 @@ msgid "See original post"
 msgstr "查看原始貼文"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Select"
 msgstr "選取"
@@ -13882,6 +14066,11 @@ msgstr "與空間共用文字紀錄"
 msgid "Share voice data with {name}?"
 msgstr "要與 {name} 分享語音資料嗎？"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+#: apps/web/src/pages/space/Tables.tsx
+msgid "Share with bots"
+msgstr "與機器人共用"
+
 #: apps/mobile/app/(settings)/skill.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Share with organization"
@@ -13993,6 +14182,7 @@ msgstr "顯示清單"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
+#: apps/web/src/pages/space/Tables.tsx
 msgid "Show more"
 msgstr "顯示更多"
 
@@ -14322,6 +14512,10 @@ msgstr "延後"
 msgid "Snoozed"
 msgstr "已延後"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Some cells did not fit the new type and were emptied"
+msgstr "部分儲存格不符合新類型，已被清空"
+
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Some logins may have been saved. Importing the file again skips them."
@@ -14391,6 +14585,10 @@ msgstr "剛剛新增了同名項目。請再試一次。"
 msgid "Something you chose cannot work here. Untick it and try again."
 msgstr "你選擇的某個項目無法在此使用。請取消勾選後再試一次。"
 
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Sort ascending"
+msgstr "遞增排序"
+
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Sort by {column}"
 msgstr "依 {column} 排序"
@@ -14398,6 +14596,10 @@ msgstr "依 {column} 排序"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Sort cleared"
 msgstr "已清除排序"
+
+#: apps/web/src/components/tables/table-grid.tsx
+msgid "Sort descending"
+msgstr "遞減排序"
 
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Sorted by {column}, ascending"
@@ -14842,6 +15044,16 @@ msgstr "Tab"
 msgid "Table"
 msgstr "表格"
 
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "Table to link to"
+msgstr "要連結的表格"
+
+#: apps/web/src/pages/settings/LabsSettingsPanel.tsx
+#: apps/web/src/pages/space/Tables.tsx
+#: packages/i18n/src/workspace-apps.ts
+msgid "Tables"
+msgstr "表格"
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -14913,6 +15125,7 @@ msgstr "條款"
 msgid "Test connection"
 msgstr "測試連線"
 
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Text"
 msgstr "簡訊"
@@ -15598,6 +15811,10 @@ msgstr "此空間有自己的保管庫。其中的機器人會在那裡儲存和
 msgid "This subscription sign-in is not available in Lares yet. Use a deployment credential or choose another provider."
 msgstr "此訂閱登入在 Lares 中尚不可用。請使用部署憑證或選擇其他供應商。"
 
+#: apps/web/src/pages/space/Tables.tsx
+msgid "This table was deleted or is not shared with you."
+msgstr "此表格已被刪除，或未與你共用。"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "此範本已無法使用。"
@@ -15973,6 +16190,7 @@ msgstr "開啟"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/web/src/components/tables/table-dialogs.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Type"
@@ -16004,6 +16222,10 @@ msgstr "未分配"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 msgid "Unavailable organization model"
 msgstr "無法使用的組織模型"
+
+#: apps/web/src/components/tables/table-filters.tsx
+msgid "Unchecked"
+msgstr "未勾選"
 
 #: apps/mobile/components/cards/change-undo.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -16096,6 +16318,7 @@ msgid "until {end}"
 msgstr "直到 {end}"
 
 #: apps/mobile/app/collections/index.tsx
+#: apps/web/src/components/tables/table-cell.tsx
 msgid "Untitled"
 msgstr "未命名"
 
@@ -16236,6 +16459,7 @@ msgstr "緊急"
 msgid "Urgent alert"
 msgstr "緊急提醒"
 
+#: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "URL"
 msgstr "網址"
@@ -16448,6 +16672,7 @@ msgstr "正在使用你的 API 金鑰。免費方案將於 {freeUntil} 結束。
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/web/src/components/tables/table-filters.tsx
 #: apps/web/src/components/vault/LoginFieldsInput.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -16525,6 +16750,14 @@ msgstr "透過 {0}"
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 msgid "Video model"
 msgstr "影片模型"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "View"
+msgstr "檢視"
+
+#: apps/web/src/components/tables/table-dialogs.tsx
+msgid "View {label}"
+msgstr "檢視 {label}"
 
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
