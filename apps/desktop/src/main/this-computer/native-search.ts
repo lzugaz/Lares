@@ -20,6 +20,9 @@ use_default_settings:
       - brave
       - wikipedia
       - openstreetmap
+      - mojeek
+      - yahoo
+      - startpage
 
 search:
   # The API (WEB_SEARCH_URL) asks for json.
@@ -36,12 +39,23 @@ outgoing:
   request_timeout: 5.0
   max_request_timeout: 10.0
 
+general:
+  # Wikipedia and OpenStreetMap refuse to load without a contact address for the software asking.
+  contact_url: https://github.com/lzugaz/lares
+
 engines:
   # Answers "near me" questions: place names and addresses.
   - name: openstreetmap
     categories:
       - general
       - map
+  # Off by default upstream; they keep answering when the big engines challenge automated searches.
+  - name: mojeek
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: startpage
+    disabled: false
 `;
 
 /** Unless `.env` names a search provider or server of its own, the stack runs SearXNG for it. */
