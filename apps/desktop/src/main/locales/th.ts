@@ -216,6 +216,14 @@ export const TH_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "ติดตั้ง Docker Engine แล้วเริ่มทำงาน",
   "Download Docker Desktop": "ดาวน์โหลด Docker Desktop",
   "Install Docker": "ติดตั้ง Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "บัญชี Windows ของคุณใช้ Docker ไม่ได้ เพิ่มบัญชีเข้าในกลุ่ม docker-users แล้วออกจากระบบและเข้าสู่ระบบใหม่",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop ยังไม่ทำงาน เปิดแอปและยอมรับข้อกำหนด หากแอปขอให้อัปเดต WSL ให้เรียกใช้ wsl --update ใน PowerShell หากแอปขอให้รีสตาร์ต ให้รีสตาร์ตคอมพิวเตอร์",
+  "Check again": "ตรวจสอบอีกครั้ง",
+  "Open Docker Desktop": "เปิด Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "หากตัวติดตั้งขอให้รีสตาร์ต ให้รีสตาร์ตคอมพิวเตอร์ แล้วเปิด Lares อีกครั้ง",
   "Docker is installed but not running. Open it to continue.":
     "ติดตั้ง Docker แล้วแต่ยังไม่ทำงาน ให้เปิด Docker เพื่อดำเนินการต่อ",
   "Starting {app}…": "กำลังเริ่ม {app}…",

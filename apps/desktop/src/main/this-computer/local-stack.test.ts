@@ -1205,6 +1205,78 @@ describe("LocalStackController", () => {
     );
   });
 
+  const WINDOWS_ENV = {
+    LOCALAPPDATA: "C:\\Users\\example\\AppData\\Local",
+    PATH: "C:\\Windows\\System32",
+  };
+  const PER_USER_DOCKER =
+    "C:\\Users\\example\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe";
+  const windows: Partial<LocalStackDeps> = {
+    platform: "win32",
+    env: WINDOWS_ENV,
+    exists: (file) => file === PER_USER_DOCKER,
+  };
+  const pipeMissing = {
+    code: 1,
+    stderr: "open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+  };
+
+  it("carries on once Docker Desktop is installed for this user on Windows", async () => {
+    let installed = false;
+    const stack = controller({
+      ...windows,
+      exists: (file) => installed && file === PER_USER_DOCKER,
+    });
+    expect((await stack.start()).phase).toBe("docker-missing");
+    installed = true;
+    expect((await stack.start()).phase).toBe("ready");
+  });
+
+  it("says what a fresh Windows install may be waiting on after the grace period", async () => {
+    let clock = 0;
+    const stack = controller(
+      { ...windows, launchDockerApp: async () => "Docker Desktop", now: () => clock },
+      (args) => (args[0] === "info" ? pipeMissing : ok(args)),
+    );
+    expect((await stack.start()).message).toBe("Starting Docker Desktop…");
+    clock = 90_000;
+    const state = await stack.start();
+    expect(state.phase).toBe("docker-not-running");
+    expect(state.message).toContain("accept its terms");
+    expect(state.message).toContain("wsl --update");
+    expect(state.message).toContain("restart your computer");
+  });
+
+  it("does not take an exit 0 without a server version for a running daemon", async () => {
+    const stack = controller(windows, (args) =>
+      args[0] === "info" ? { stdout: "\n", stderr: pipeMissing.stderr } : ok(args),
+    );
+    expect((await stack.start()).phase).toBe("docker-not-running");
+    expect(calls).toHaveLength(2);
+  });
+
+  it("waits for Docker Desktop on Windows before judging a missing Compose", async () => {
+    let daemonUp = false;
+    const stack = controller(windows, (args) => {
+      if (args[1] === "version") return { code: 1, stderr: "unknown command: docker compose" };
+      return args[0] === "info" && !daemonUp ? pipeMissing : ok(args);
+    });
+    expect((await stack.start()).phase).toBe("docker-not-running");
+    daemonUp = true;
+    const state = await stack.start();
+    expect(state.phase).toBe("failed");
+    expect(state.message).toContain("Docker Compose is missing");
+  });
+
+  it("names the Windows group when the pipe refuses the account", async () => {
+    const stack = controller(windows, (args) =>
+      args[0] === "info"
+        ? { code: 1, stderr: "open //./pipe/docker_engine: Access is denied." }
+        : ok(args),
+    );
+    expect((await stack.start()).message).toContain("docker-users group");
+  });
+
   it("explains the docker group when the socket is not accessible", async () => {
     const stack = controller({}, (args) =>
       args[0] === "info"

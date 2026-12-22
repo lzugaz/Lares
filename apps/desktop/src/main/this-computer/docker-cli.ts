@@ -4,7 +4,7 @@ import path from "node:path";
 import type { DesktopSetupLink } from "@lares/contracts";
 
 export function isDesktopSetupLink(value: unknown): value is DesktopSetupLink {
-  return value === "docker-download";
+  return value === "docker-download" || value === "docker-open";
 }
 
 /**
@@ -42,7 +42,8 @@ export function dockerAppFor(platform: string, binaryRealPath: string): DockerAp
     }
     return null;
   }
-  const suffix = path.win32.join("Docker", "Docker", "resources", "bin", "docker.exe");
+  // Per-user installs, all-users installs and a chosen folder all keep this layout.
+  const suffix = path.win32.join("\\", "resources", "bin", "docker.exe");
   if (platform === "win32" && binaryRealPath.toLowerCase().endsWith(suffix.toLowerCase())) {
     const installDir = path.win32.resolve(path.win32.dirname(binaryRealPath), "..", "..");
     return {
@@ -104,6 +105,13 @@ function dockerInstallDirectories(platform: string, env: NodeJS.ProcessEnv): str
   } else if (platform === "win32") {
     const programFiles = env.ProgramFiles ?? "C:\\Program Files";
     directories.push(path.win32.join(programFiles, "Docker", "Docker", "resources", "bin"));
+    // Docker's installer defaults to a per-user install, and an app that was already running
+    // does not see the PATH entry it adds.
+    if (env.LOCALAPPDATA) {
+      directories.push(
+        path.win32.join(env.LOCALAPPDATA, "Programs", "DockerDesktop", "resources", "bin"),
+      );
+    }
   } else {
     directories.push("/usr/bin", "/usr/local/bin");
   }
@@ -338,6 +346,9 @@ const DAEMON_DOWN = [
   "cannot connect to the docker daemon",
   "is the docker daemon running",
   "error during connect",
+  "failed to connect to the docker api",
+  // What Docker Desktop's pipe answers while its engine is starting or has crashed.
+  "request returned 500 internal server error for api route",
   "docker desktop is starting",
   "the system cannot find the file specified",
 ];
@@ -346,6 +357,7 @@ const SOCKET_PERMISSION = [
   "got permission denied",
   "connect: permission denied",
 ];
+const WINDOWS_PIPE_DENIED = /open \/\/\.\/pipe\/\S+: access is denied/;
 const COMPOSE_MISSING = ["'compose' is not a docker command", "unknown command: docker compose"];
 const IMAGE_NOT_FOUND = [
   "manifest unknown",
@@ -380,7 +392,7 @@ const PORT_IN_USE = [
 export function classifyDockerFailure(output: string): DockerFailureKind {
   const text = output.toLowerCase();
   const matches = (needles: string[]) => needles.some((needle) => text.includes(needle));
-  if (matches(SOCKET_PERMISSION)) return "socket-permission";
+  if (matches(SOCKET_PERMISSION) || WINDOWS_PIPE_DENIED.test(text)) return "socket-permission";
   if (matches(DAEMON_DOWN)) return "daemon-down";
   if (matches(COMPOSE_MISSING)) return "compose-missing";
   if (matches(PORT_IN_USE)) return "port-in-use";

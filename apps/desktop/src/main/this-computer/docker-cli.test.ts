@@ -15,8 +15,9 @@ import {
 } from "./docker-cli.js";
 
 describe("docker download", () => {
-  it("accepts only the one download link", () => {
+  it("accepts only the two Docker links", () => {
     expect(isDesktopSetupLink("docker-download")).toBe(true);
+    expect(isDesktopSetupLink("docker-open")).toBe(true);
     expect(isDesktopSetupLink("orbstack")).toBe(false);
     expect(isDesktopSetupLink("toString")).toBe(false);
     expect(isDesktopSetupLink("https://evil.example")).toBe(false);
@@ -131,6 +132,51 @@ describe("resolveDockerBinary", () => {
     );
     // A real docker on PATH must not be used when the override points nowhere.
     expect(resolveDockerBinary("linux", env, (file) => file === "/usr/bin/docker")).toBeNull();
+  });
+});
+
+describe("Docker Desktop installed while Lares is running", () => {
+  // The environment Lares started with: no Docker on PATH yet.
+  const env = {
+    ProgramFiles: "C:\\Program Files",
+    LOCALAPPDATA: "C:\\Users\\example\\AppData\\Local",
+    PATH: "C:\\Windows\\system32",
+  };
+  const perUser =
+    "C:\\Users\\example\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe";
+
+  it("finds a per-user install on the next look", () => {
+    let installed = false;
+    const exists = (file: string) => installed && file === perUser;
+    expect(resolveDockerBinary("win32", env, exists)).toBeNull();
+    installed = true;
+    expect(resolveDockerBinary("win32", env, exists)).toBe(perUser);
+  });
+
+  it.each([perUser, "D:\\Tools\\Docker\\resources\\bin\\docker.exe"])(
+    "can open the app behind %s",
+    (binary) => {
+      expect(dockerAppFor("win32", binary)?.command).toBe(
+        binary.replace("resources\\bin\\docker.exe", "Docker Desktop.exe"),
+      );
+    },
+  );
+});
+
+describe("Windows engine errors", () => {
+  it.each([
+    'error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.47/info": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.',
+    // A translated Windows gives the system's reason in its own language.
+    "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: Das System kann die angegebene Datei nicht finden.",
+    "request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/info, check if the server supports the requested API version",
+  ])("reads %s as a daemon that is not up", (output) => {
+    expect(classifyDockerFailure(output)).toBe("daemon-down");
+  });
+
+  it("tells a refused pipe apart from a stopped daemon", () => {
+    expect(
+      classifyDockerFailure("error during connect: open //./pipe/docker_engine: Access is denied."),
+    ).toBe("socket-permission");
   });
 });
 

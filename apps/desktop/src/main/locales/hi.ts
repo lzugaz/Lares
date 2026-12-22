@@ -224,6 +224,14 @@ export const HI_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Docker Engine इंस्टॉल करके शुरू करें।",
   "Download Docker Desktop": "Docker Desktop डाउनलोड करें",
   "Install Docker": "Docker इंस्टॉल करें",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "आपका Windows खाता Docker का उपयोग नहीं कर सकता। उसे docker-users समूह में जोड़ें, फिर साइन आउट करके दोबारा साइन इन करें।",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop अभी चल नहीं रहा है। उसे खोलें और उसकी शर्तें स्वीकार करें। अगर वह WSL अपडेट करने को कहे, तो PowerShell में wsl --update चलाएँ। अगर वह रीस्टार्ट करने को कहे, तो अपना कंप्यूटर रीस्टार्ट करें।",
+  "Check again": "फिर से जाँचें",
+  "Open Docker Desktop": "Docker Desktop खोलें",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "अगर इंस्टॉलर रीस्टार्ट करने को कहे, तो अपना कंप्यूटर रीस्टार्ट करें और फिर Lares दोबारा खोलें।",
   "Docker is installed but not running. Open it to continue.":
     "Docker इंस्टॉल है लेकिन चल नहीं रहा। जारी रखने के लिए इसे खोलें।",
   "Starting {app}…": "{app} शुरू हो रहा है…",

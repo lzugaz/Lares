@@ -228,6 +228,14 @@ export const KO_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Docker Engine을 설치하고 시작하세요.",
   "Download Docker Desktop": "Docker Desktop 다운로드",
   "Install Docker": "Docker 설치",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Windows 계정에서 Docker를 사용할 수 없습니다. 계정을 docker-users 그룹에 추가한 다음 로그아웃했다가 다시 로그인하세요.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop이 아직 실행되지 않았습니다. Docker Desktop을 열고 약관에 동의하세요. WSL 업데이트를 요청하면 PowerShell에서 wsl --update를 실행하세요. 다시 시작을 요청하면 컴퓨터를 다시 시작하세요.",
+  "Check again": "다시 확인",
+  "Open Docker Desktop": "Docker Desktop 열기",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "설치 프로그램이 다시 시작을 요청하면 컴퓨터를 다시 시작한 다음 Lares를 다시 여세요.",
   "Docker is installed but not running. Open it to continue.":
     "Docker가 설치되어 있지만 실행 중이 아닙니다. 계속하려면 여세요.",
   "Starting {app}…": "{app} 시작 중…",

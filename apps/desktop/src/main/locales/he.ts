@@ -225,6 +225,14 @@ export const HE_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "מתקינים את Docker Engine ומפעילים אותו.",
   "Download Docker Desktop": "הורדת Docker Desktop",
   "Install Docker": "התקנת Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "לחשבון Windows שלך אין גישה ל-Docker. הוסיפו אותו לקבוצה docker-users, ואז התנתקו והתחברו מחדש.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop עדיין לא פועל. פתחו אותו ואשרו את התנאים. אם הוא מבקש לעדכן את WSL, הריצו wsl --update ב-PowerShell. אם הוא מבקש להפעיל מחדש, הפעילו מחדש את המחשב.",
+  "Check again": "בדיקה חוזרת",
+  "Open Docker Desktop": "פתיחת Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "אם תוכנית ההתקנה מבקשת להפעיל מחדש, הפעילו מחדש את המחשב ואז פתחו שוב את Lares.",
   "Docker is installed but not running. Open it to continue.":
     "Docker מותקן אבל לא פועל. פותחים אותו כדי להמשיך.",
   "Starting {app}…": "{app} מופעל…",

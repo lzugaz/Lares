@@ -369,7 +369,7 @@ export interface DesktopLocalStackState {
 }
 
 /** The official Docker download for this platform (an installer, or Linux install docs). */
-export type DesktopSetupLink = "docker-download";
+export type DesktopSetupLink = "docker-download" | "docker-open";
 
 /**
  * Bridge exposed only to the first-run setup window. The app window keeps the

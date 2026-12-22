@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import type { DesktopReachability, DesktopSetup } from "@lares/contracts";
 import { parseServerHeaders } from "@lares/contracts";
@@ -7,7 +8,12 @@ import { app, BrowserWindow, screen, shell } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopDirection, desktopLocale, desktopMessages, t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
-import { dockerDownloadUrl, isDesktopSetupLink } from "../this-computer/docker-cli.js";
+import {
+  dockerDownloadUrl,
+  isDesktopSetupLink,
+  launchDockerApp,
+  resolveDockerBinary,
+} from "../this-computer/docker-cli.js";
 import type { LeftBehindStop } from "../this-computer/stop-local-stack.js";
 import type { createAppOpener } from "../windows/app-opener.js";
 import { markOnce, windowIcon } from "../windows/app-window.js";
@@ -331,6 +337,11 @@ export function registerSetupIpc({
   });
   handleIpc("desktop.setup.openLink", async (_event, link) => {
     if (!isDesktopSetupLink(link)) return;
+    if (link === "docker-open") {
+      const binary = resolveDockerBinary(process.platform, process.env, existsSync);
+      if (binary !== null) await launchDockerApp(process.platform, binary);
+      return;
+    }
     // An x64 build under Rosetta still needs the Apple silicon installer.
     const arch = app.runningUnderARM64Translation ? "arm64" : process.arch;
     await shell.openExternal(dockerDownloadUrl(process.platform, arch));

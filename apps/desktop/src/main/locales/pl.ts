@@ -246,6 +246,14 @@ export const PL_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Zainstaluj Docker Engine i uruchom go.",
   "Download Docker Desktop": "Pobierz Docker Desktop",
   "Install Docker": "Zainstaluj Dockera",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Twoje konto Windows nie może korzystać z Dockera. Dodaj je do grupy docker-users, a potem wyloguj się i zaloguj ponownie.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop jeszcze nie działa. Otwórz go i zaakceptuj warunki. Jeśli prosi o aktualizację WSL, uruchom wsl --update w PowerShell. Jeśli prosi o ponowne uruchomienie, uruchom komputer ponownie.",
+  "Check again": "Sprawdź ponownie",
+  "Open Docker Desktop": "Otwórz Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Jeśli instalator prosi o ponowne uruchomienie, uruchom komputer ponownie, a potem otwórz Lares jeszcze raz.",
   "Docker is installed but not running. Open it to continue.":
     "Docker jest zainstalowany, ale nie działa. Otwórz go, aby kontynuować.",
   "Starting {app}…": "Uruchamianie {app}…",

@@ -215,6 +215,14 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "安裝並啟動 Docker Engine。",
   "Download Docker Desktop": "下載 Docker Desktop",
   "Install Docker": "安裝 Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "你的 Windows 帳戶無法使用 Docker。請將它加入 docker-users 群組，然後登出再重新登入。",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop 尚未執行。請開啟它並接受條款。如果它要求更新 WSL，請在 PowerShell 中執行 wsl --update。如果它要求重新啟動，請重新啟動電腦。",
+  "Check again": "重新檢查",
+  "Open Docker Desktop": "開啟 Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "如果安裝程式要求重新啟動，請重新啟動電腦，然後再次開啟 Lares。",
   "Docker is installed but not running. Open it to continue.":
     "Docker 已安裝但未執行。開啟它即可繼續。",
   "Starting {app}…": "正在啟動 {app}…",

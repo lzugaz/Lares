@@ -185,6 +185,7 @@ async function bootMac(saved: DesktopSetup | null = null): Promise<Harness> {
 describe("setup", () => {
   afterEach(() => {
     vi.useRealTimers();
+    localStorage.clear();
     document.body.innerHTML = "";
     delete (window as { laresSetup?: LaresSetup }).laresSetup;
   });
@@ -520,7 +521,7 @@ describe("setup", () => {
 
     expect(element("stack-phase").textContent).toBe("Starting OrbStack…");
     expect(element("stack-hint").hidden).toBe(true);
-    expect(element("continue").hidden).toBe(true);
+    expect(element("continue").textContent).toBe("Check again");
   });
 
   it("offers the Docker Desktop download as a next step, not an error", async () => {
@@ -544,6 +545,75 @@ describe("setup", () => {
     await flush();
     expect(ui.links).toEqual(["docker-download"]);
     expect(ui.starts()).toBe(1);
+  });
+
+  it.each([
+    ["win32", "docker-missing", "Download Docker Desktop", true, ["docker-download"], 0],
+    ["win32", "docker-not-running", "Open Docker Desktop", true, ["docker-open"], 0],
+    ["linux", "docker-not-running", "Check again", false, [], 1],
+    ["linux", "docker-missing", "Install Docker", true, ["docker-download"], 0],
+  ] as const)(
+    "on %s in %s offers %j as the next step",
+    async (platform, phase, label, checkAgain, links, starts) => {
+      const ui = await boot(null, ENGLISH, platform);
+      submitForm();
+      ui.startResult.resolve(stackState(phase));
+      await flush();
+      ui.resolveStackState(stackState(phase));
+      await flush();
+      const before = ui.starts();
+
+      const button = element<HTMLButtonElement>("continue");
+      expect(button.textContent).toBe(label);
+      expect(button.hidden).toBe(false);
+      expect(button.disabled).toBe(false);
+      expect(element("recheck").hidden).toBe(!checkAgain);
+      submitForm();
+      await flush();
+      expect(ui.links).toEqual(links);
+      expect(ui.starts() - before).toBe(starts);
+    },
+  );
+
+  it("looks for Docker again when asked, and drops the button once it is found", async () => {
+    const ui = await boot(null, ENGLISH, "win32");
+    submitForm();
+    ui.startResult.resolve(stackState("docker-not-running"));
+    await flush();
+    ui.resolveStackState(stackState("docker-not-running"));
+    await flush();
+    const before = ui.starts();
+
+    element<HTMLButtonElement>("recheck").click();
+    await flush();
+    expect(ui.starts()).toBe(before + 1);
+    ui.resolveStackState(stackState("pulling"));
+    await flush();
+    expect(element("recheck").hidden).toBe(true);
+  });
+
+  it("carries on after a restart in the middle of setup", async () => {
+    const before = await boot(null, ENGLISH, "win32");
+    expect(before.starts()).toBe(0);
+    submitForm();
+
+    const after = mount(null, ENGLISH, "win32");
+    await flush();
+    after.resolveStackState(stackState("idle"));
+    await flush();
+    expect(after.starts()).toBe(1);
+  });
+
+  it("does not start by itself once the person chose a server instead", async () => {
+    await boot(null, ENGLISH, "win32");
+    submitForm();
+    selectMode("existing");
+
+    const after = mount(null, ENGLISH, "win32");
+    await flush();
+    after.resolveStackState(stackState("idle"));
+    await flush();
+    expect(after.starts()).toBe(0);
   });
 
   it("keeps looking for Docker in the background and moves on once it answers", async () => {

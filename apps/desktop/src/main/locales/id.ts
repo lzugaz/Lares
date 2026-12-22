@@ -241,6 +241,14 @@ export const ID_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Pasang Docker Engine lalu jalankan.",
   "Download Docker Desktop": "Unduh Docker Desktop",
   "Install Docker": "Pasang Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Akun Windows Anda tidak dapat menggunakan Docker. Tambahkan ke grup docker-users, lalu keluar dan masuk lagi.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop belum berjalan. Buka lalu setujui ketentuannya. Jika diminta memperbarui WSL, jalankan wsl --update di PowerShell. Jika diminta memulai ulang, mulai ulang komputer Anda.",
+  "Check again": "Periksa lagi",
+  "Open Docker Desktop": "Buka Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Jika penginstal meminta memulai ulang, mulai ulang komputer Anda, lalu buka Lares lagi.",
   "Docker is installed but not running. Open it to continue.":
     "Docker sudah terpasang tetapi tidak berjalan. Buka untuk melanjutkan.",
   "Starting {app}…": "Memulai {app}…",

@@ -228,6 +228,14 @@ export const TR_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Docker Engine'i yükleyip başlatın.",
   "Download Docker Desktop": "Docker Desktop'ı indir",
   "Install Docker": "Docker'ı yükle",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Windows hesabınız Docker’ı kullanamıyor. Hesabı docker-users grubuna ekleyin, ardından oturumu kapatıp yeniden açın.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop henüz çalışmıyor. Açın ve koşullarını kabul edin. WSL güncellemesi isterse PowerShell’de wsl --update komutunu çalıştırın. Yeniden başlatma isterse bilgisayarınızı yeniden başlatın.",
+  "Check again": "Yeniden denetle",
+  "Open Docker Desktop": "Docker Desktop’ı aç",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Yükleyici yeniden başlatma isterse bilgisayarınızı yeniden başlatın, ardından Lares’i tekrar açın.",
   "Docker is installed but not running. Open it to continue.":
     "Docker yüklü ama çalışmıyor. Devam etmek için açın.",
   "Starting {app}…": "{app} başlatılıyor…",

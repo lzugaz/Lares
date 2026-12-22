@@ -235,6 +235,14 @@ export const JA_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Docker Engineをインストールして起動してください。",
   "Download Docker Desktop": "Docker Desktopをダウンロード",
   "Install Docker": "Dockerをインストール",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "お使いのWindowsアカウントではDockerを使用できません。docker-usersグループに追加してから、サインアウトしてサインインし直してください。",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktopはまだ起動していません。開いて利用規約に同意してください。WSLの更新を求められたら、PowerShellでwsl --updateを実行してください。再起動を求められたら、コンピュータを再起動してください。",
+  "Check again": "もう一度確認",
+  "Open Docker Desktop": "Docker Desktopを開く",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "インストーラーに再起動を求められた場合は、コンピュータを再起動してから、Laresをもう一度開いてください。",
   "Docker is installed but not running. Open it to continue.":
     "Dockerはインストールされていますが、実行されていません。開くと続行します。",
   "Starting {app}…": "{app}を起動しています…",

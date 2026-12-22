@@ -329,10 +329,14 @@ export function reduceStackState(
 /** Where the engine on the computer running Docker is, seen from the containers. */
 const HOST_MODELS_URL = "http://host.docker.internal:11434/v1";
 
-const dockerGroupHint = () =>
-  t(
-    "This user cannot access Docker. Add it to the docker group (sudo usermod -aG docker $USER), then sign out and back in.",
-  );
+const dockerGroupHint = (platform: string) =>
+  platform === "win32"
+    ? t(
+        "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.",
+      )
+    : t(
+        "This user cannot access Docker. Add it to the docker group (sudo usermod -aG docker $USER), then sign out and back in.",
+      );
 export const startInterrupted = () => t("The start was interrupted. Retry to continue.");
 
 /** Docker output may contain paths and hostnames, so the person only ever sees these. */
@@ -340,6 +344,7 @@ export function stackFailureMessage(
   kind: DockerFailureKind,
   phase: "pulling" | "starting",
   imageTag: string,
+  platform = "linux",
 ): string {
   switch (kind) {
     case "image-not-found":
@@ -357,7 +362,7 @@ export function stackFailureMessage(
     case "daemon-down":
       return t("Docker stopped answering. Start Docker, then retry.");
     case "socket-permission":
-      return dockerGroupHint();
+      return dockerGroupHint(platform);
     case "compose-missing":
       return t(
         "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.",
@@ -690,15 +695,13 @@ export class LocalStackController extends StackLifecycle {
     );
     if (interrupted(signal, version))
       return this.push({ type: "failed", message: startInterrupted() });
-    if (version.code !== 0) {
-      if (failureKind(version) === "compose-missing") {
+    const composeMissing = version.code !== 0 && failureKind(version) === "compose-missing";
+    // A freshly installed Docker Desktop may not offer Compose until it has been opened once,
+    // so on Windows the daemon is checked first.
+    if (version.code !== 0 && !(composeMissing && this.deps.platform === "win32")) {
+      if (composeMissing) {
         // Docker itself is installed, so the Docker download would not help.
-        this.push({
-          type: "failed",
-          message: t(
-            "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.",
-          ),
-        });
+        this.push({ type: "failed", message: composeMissingMessage() });
       } else {
         this.push({
           type: "failed",
@@ -719,9 +722,10 @@ export class LocalStackController extends StackLifecycle {
     );
     if (interrupted(signal, info))
       return this.push({ type: "failed", message: startInterrupted() });
-    if (info.code !== 0) {
+    // Some docker CLI versions exit 0 with no server version when the daemon does not answer.
+    if (info.code !== 0 || info.stdout.trim() === "") {
       if (failureKind(info) === "socket-permission") {
-        this.push({ type: "docker-not-running", message: dockerGroupHint() });
+        this.push({ type: "docker-not-running", message: dockerGroupHint(this.deps.platform) });
         return;
       }
       const now = this.deps.now ?? Date.now;
@@ -744,6 +748,10 @@ export class LocalStackController extends StackLifecycle {
     }
     // Docker answered; if it is quit later, the next start may open it again.
     this.dockerAppLaunch = undefined;
+    if (composeMissing) {
+      this.push({ type: "failed", message: composeMissingMessage() });
+      return;
+    }
 
     this.push({ type: "prepare" });
     await copyFile(
@@ -773,7 +781,12 @@ export class LocalStackController extends StackLifecycle {
       if (pulled.code !== 0) {
         this.push({
           type: "failed",
-          message: stackFailureMessage(failureKind(pulled), "pulling", this.deps.imageTag),
+          message: stackFailureMessage(
+            failureKind(pulled),
+            "pulling",
+            this.deps.imageTag,
+            this.deps.platform,
+          ),
         });
         return;
       }
@@ -805,7 +818,12 @@ export class LocalStackController extends StackLifecycle {
       await this.compose(binary, ["logs", "--tail", "30", "--no-color"], LOGS_TIMEOUT_MS, signal);
       this.push({
         type: "failed",
-        message: stackFailureMessage(failureKind(up), "starting", this.deps.imageTag),
+        message: stackFailureMessage(
+          failureKind(up),
+          "starting",
+          this.deps.imageTag,
+          this.deps.platform,
+        ),
       });
       return;
     }
@@ -946,6 +964,11 @@ export class LocalStackController extends StackLifecycle {
   }
 }
 
+const composeMissingMessage = () =>
+  t(
+    "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.",
+  );
+
 /** Contexts Docker Desktop and OrbStack create for their own local daemon. */
 const LOCAL_DOCKER_CONTEXTS = new Set(["default", "desktop-linux", "orbstack"]);
 
@@ -957,7 +980,12 @@ function usesLocalDaemon(env: NodeJS.ProcessEnv): boolean {
 
 /** Linux runs Docker Engine as a service, which is started rather than opened. */
 function notRunningMessage(platform: string): string {
-  return platform === "linux"
-    ? t("Docker is installed but not running. Start the Docker service to continue.")
+  if (platform === "linux")
+    return t("Docker is installed but not running. Start the Docker service to continue.");
+  // A fresh install on Windows usually waits on one of these.
+  return platform === "win32"
+    ? t(
+        "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.",
+      )
     : t("Docker is installed but not running. Open it to continue.");
 }

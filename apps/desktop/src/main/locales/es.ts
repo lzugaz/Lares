@@ -248,6 +248,14 @@ export const ES_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Instala Docker Engine e inícialo.",
   "Download Docker Desktop": "Descargar Docker Desktop",
   "Install Docker": "Instalar Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Tu cuenta de Windows no puede usar Docker. Añádela al grupo docker-users, cierra la sesión y vuelve a iniciarla.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop todavía no se está ejecutando. Ábrelo y acepta sus condiciones. Si pide actualizar WSL, ejecuta wsl --update en PowerShell. Si pide reiniciar, reinicia la computadora.",
+  "Check again": "Comprobar de nuevo",
+  "Open Docker Desktop": "Abrir Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Si el instalador pide reiniciar, reinicia la computadora y vuelve a abrir Lares.",
   "Docker is installed but not running. Open it to continue.":
     "Docker está instalado pero no se está ejecutando. Ábrelo para continuar.",
   "Starting {app}…": "Iniciando {app}…",

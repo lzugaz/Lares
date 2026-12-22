@@ -235,6 +235,14 @@ export const NL_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Installeer Docker Engine en start het.",
   "Download Docker Desktop": "Docker Desktop downloaden",
   "Install Docker": "Docker installeren",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Je Windows-account kan Docker niet gebruiken. Voeg het toe aan de groep docker-users, meld je dan af en weer aan.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop draait nog niet. Open het en accepteer de voorwaarden. Vraagt het om WSL bij te werken, voer dan wsl --update uit in PowerShell. Vraagt het om opnieuw op te starten, start dan je computer opnieuw op.",
+  "Check again": "Opnieuw controleren",
+  "Open Docker Desktop": "Docker Desktop openen",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Vraagt het installatieprogramma om opnieuw op te starten, start dan je computer opnieuw op en open Lares daarna weer.",
   "Docker is installed but not running. Open it to continue.":
     "Docker is geïnstalleerd maar draait niet. Open het om door te gaan.",
   "Starting {app}…": "{app} wordt gestart…",

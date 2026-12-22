@@ -48,6 +48,7 @@
   const stackHint = document.getElementById("stack-hint");
   const status = document.getElementById("status");
   const checkButton = document.getElementById("check");
+  const recheckButton = document.getElementById("recheck");
   const continueButton = document.getElementById("continue");
   const quitButton = document.getElementById("quit");
   const subheading = document.getElementById("subheading");
@@ -61,6 +62,7 @@
   const DOCKER_RECHECK_MS = 3000;
   // Linux has Docker Engine and no single installer; macOS and Windows get Docker Desktop.
   const dockerDesktop = bridge?.platform !== "linux";
+  const windows = bridge?.platform === "win32";
   const PHASE_LABELS = {
     "checking-docker": t("Getting ready…"),
     preparing: t("Getting ready…"),
@@ -90,6 +92,8 @@
   /** Docker reports bytes pulled but never a total, so its pulls approach the next phase without reaching it. */
   const PULL_SCALE_BYTES = 1.2e9;
 
+  /** Kept across launches, so a restart for Docker's installer does not return to the start. */
+  const STARTED_KEY = "setup-started";
   const firstRunOnMac = bridge?.platform === "darwin";
   let defaultLocalUrl = "";
   /** Bumped on user edits, mode switches, and new async runs; a run left behind is stale. */
@@ -139,7 +143,8 @@
     panelNew.hidden = mode !== "new";
     panelExisting.hidden = mode !== "existing";
     checkButton.hidden = mode !== "existing";
-    // Only This computer can be waiting on Docker, where setup looks again on its own.
+    // Only This computer can be waiting on Docker.
+    recheckButton.hidden = true;
     continueButton.hidden = false;
     if (mode !== "new") continueButton.textContent = t("Continue");
     subheading.textContent =
@@ -250,7 +255,9 @@
     lastStack = stack;
     stackSection.hidden = phase === "idle";
     // Nothing to press while Lares sets itself up; the button returns for a step the person takes.
-    continueButton.hidden = phase === "docker-not-running" || phase in PHASE_PROGRESS;
+    continueButton.hidden = phase in PHASE_PROGRESS;
+    // Where the main button does something else, looking again has a button of its own.
+    recheckButton.hidden = !(phase === "docker-missing" || (windows && isDockerPhase(phase)));
     if (phase === "idle") {
       continueButton.textContent = t("Continue");
       return;
@@ -279,6 +286,8 @@
       continueButton.textContent = dockerDesktop
         ? t("Download Docker Desktop")
         : t("Install Docker");
+    else if (phase === "docker-not-running")
+      continueButton.textContent = windows ? t("Open Docker Desktop") : t("Check again");
     else if (phase === "failed") continueButton.textContent = t("Retry");
     else continueButton.textContent = t("Continue");
     setBusy(!TERMINAL_PHASES.has(phase));
@@ -292,6 +301,9 @@
           "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.",
         )
       : t("Install Docker Engine and start it.");
+    // Lares only sees an install in an unusual folder after it is opened again.
+    if (windows)
+      stackHint.textContent += ` ${t("If the installer asks you to restart, restart your computer, then open Lares again.")}`;
   }
 
   /** Looks for Docker again on a timer, so installing or opening it is all the person has to do. */
@@ -402,6 +414,7 @@
 
   async function runStack() {
     const generation = ++requestGeneration;
+    localStorage.setItem(STARTED_KEY, "1");
     setStatus("");
     setBusy(true);
     try {
@@ -466,6 +479,7 @@
   form.addEventListener("change", (event) => {
     if (event.target instanceof HTMLInputElement && event.target.name === "mode") {
       requestGeneration++;
+      if (selectedMode() === "existing") localStorage.removeItem(STARTED_KEY);
       // The interrupted check completes stale and stays silent, so retire its lock here.
       const interruptedCheck = activeCheck !== 0;
       activeCheck = 0;
@@ -497,6 +511,12 @@
     void check();
   });
 
+  recheckButton.addEventListener("click", () => {
+    // Asked for by the person, so this look shows that it is working.
+    dockerRechecking = false;
+    void runStack();
+  });
+
   stackDetails.addEventListener("click", () => {
     detailsOpen = !detailsOpen;
     detailsOpenedByFailure = false;
@@ -523,6 +543,9 @@
     // Without Docker the main button is the download; setup keeps looking for Docker meanwhile.
     if (mode === "new" && lastStack?.phase === "docker-missing")
       void bridge.openLink("docker-download");
+    else if (mode === "new" && windows && lastStack?.phase === "docker-not-running")
+      // The background look picks Docker up once it answers.
+      void bridge.openLink("docker-open");
     else if (mode === "new") void runStack();
     else {
       const headers = readHeaders();
@@ -584,8 +607,12 @@
         if (!TERMINAL_PHASES.has(stack.phase)) void followStack();
       } else if (selectedMode() === "existing") {
         serverUrl.focus();
-      } else if (firstRunOnMac && state.saved === null && !state.error) {
-        // A first launch on a Mac has no choice to make: set up on this computer straight away.
+      } else if (
+        (firstRunOnMac || localStorage.getItem(STARTED_KEY) !== null) &&
+        state.saved === null &&
+        !state.error
+      ) {
+        // A first launch on a Mac has no choice to make, and setup left partway carries on.
         void runStack();
       } else {
         continueButton.focus();

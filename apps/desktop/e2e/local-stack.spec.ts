@@ -322,10 +322,13 @@ test("a stopped Docker daemon is reported and setup keeps asking Docker on its o
   await expect(setup.locator("#stack-phase")).toHaveText(
     process.platform === "linux"
       ? "Docker is installed but not running. Start the Docker service to continue."
-      : "Docker is installed but not running. Open it to continue.",
+      : process.platform === "win32"
+        ? /^Docker Desktop is not running yet\./
+        : "Docker is installed but not running. Open it to continue.",
   );
-  // Setup looks again on its own, so there is no button to press.
-  await expect(setup.locator("#continue")).toBeHidden();
+  await expect(setup.locator("#continue")).toHaveText(
+    process.platform === "win32" ? "Open Docker Desktop" : "Check again",
+  );
   await setup.screenshot({
     path: path.join(import.meta.dirname, "screenshots", "07b-setup-docker-not-running.png"),
     animations: "disabled",

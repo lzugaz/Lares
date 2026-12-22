@@ -229,6 +229,14 @@ export const UK_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Встановіть Docker Engine і запустіть його.",
   "Download Docker Desktop": "Завантажити Docker Desktop",
   "Install Docker": "Встановити Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Ваш обліковий запис Windows не може користуватися Docker. Додайте його до групи docker-users, потім вийдіть із системи та увійдіть знову.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop ще не запущено. Відкрийте його та прийміть умови. Якщо він просить оновити WSL, виконайте wsl --update у PowerShell. Якщо він просить перезавантаження, перезавантажте комп’ютер.",
+  "Check again": "Перевірити ще раз",
+  "Open Docker Desktop": "Відкрити Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Якщо інсталятор просить перезавантаження, перезавантажте комп’ютер і знову відкрийте Lares.",
   "Docker is installed but not running. Open it to continue.":
     "Docker встановлено, але він не працює. Відкрийте його, щоб продовжити.",
   "Starting {app}…": "Запускаємо {app}…",

@@ -226,6 +226,14 @@ export const VI_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "Cài Docker Engine và khởi động nó.",
   "Download Docker Desktop": "Tải Docker Desktop",
   "Install Docker": "Cài Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "Tài khoản Windows của bạn không dùng được Docker. Thêm tài khoản vào nhóm docker-users, rồi đăng xuất và đăng nhập lại.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "Docker Desktop chưa chạy. Hãy mở ứng dụng và chấp nhận điều khoản. Nếu được yêu cầu cập nhật WSL, hãy chạy wsl --update trong PowerShell. Nếu được yêu cầu khởi động lại, hãy khởi động lại máy tính.",
+  "Check again": "Kiểm tra lại",
+  "Open Docker Desktop": "Mở Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "Nếu trình cài đặt yêu cầu khởi động lại, hãy khởi động lại máy tính rồi mở lại Lares.",
   "Docker is installed but not running. Open it to continue.":
     "Đã cài Docker nhưng chưa chạy. Mở Docker để tiếp tục.",
   "Starting {app}…": "Đang khởi động {app}…",

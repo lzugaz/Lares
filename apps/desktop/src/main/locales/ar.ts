@@ -231,6 +231,14 @@ export const AR_MESSAGES: Record<string, string> = {
   "Install Docker Engine and start it.": "ثبّت Docker Engine وشغّله.",
   "Download Docker Desktop": "تنزيل Docker Desktop",
   "Install Docker": "تثبيت Docker",
+  "Your Windows account cannot use Docker. Add it to the docker-users group, then sign out and back in.":
+    "لا يمكن لحسابك في Windows استخدام Docker. أضفه إلى مجموعة docker-users، ثم سجّل الخروج وادخل من جديد.",
+  "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.":
+    "لم يبدأ تشغيل Docker Desktop بعد. افتحه ووافق على شروطه. إذا طلب تحديث WSL، فشغّل wsl --update في PowerShell. وإذا طلب إعادة التشغيل، فأعد تشغيل حاسوبك.",
+  "Check again": "تحقق مرة أخرى",
+  "Open Docker Desktop": "فتح Docker Desktop",
+  "If the installer asks you to restart, restart your computer, then open Lares again.":
+    "إذا طلب المثبّت إعادة التشغيل، فأعد تشغيل حاسوبك ثم افتح Lares من جديد.",
   "Docker is installed but not running. Open it to continue.":
     "Docker مثبّت لكنه لا يعمل. افتحه للمتابعة.",
   "Starting {app}…": "جارٍ تشغيل {app}…",
