@@ -7,8 +7,6 @@
 [![App Store で iPhone 版をダウンロード](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/lares/id6801531099)
 [![Google Play で Android 版をダウンロード](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.lares.app)
 
-![Lares：本当に自分のものにできる AI チームメイト](./readme-hero.png)
-
 Lares は、オープンソースでセルフホスト可能な AI エージェントプラットフォームです。
 
 AI ボットごとに仕事を任せましょう。それぞれがメモリ、ルーティン、アプリ、コンピューターを持ちます。自分のマシンで、好きなモデルを使って動かせます。
@@ -37,16 +35,12 @@ AI ボットごとに仕事を任せましょう。それぞれがメモリ、�
 
 ブラウザー、ターミナル、ファイル、フルデスクトップ。作業を見守り、サインインが必要なときは操作を代わり、また任せられます。
 
-<img src="./docs/screenshots/readme/computer.png" alt="ブラウザーを開いたボットのチームコンピューター" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### 協力して働くボット
 
 ボットをグループに入れて @ メンション。作業を分担し、互いに確認して、結果を報告します。
-
-<img src="./docs/screenshots/readme/groups.png" alt="3 つのボットが一緒に依頼に応えるグループチャット" width="100%">
 
 </td>
 </tr>
@@ -57,16 +51,12 @@ AI ボットごとに仕事を任せましょう。それぞれがメモリ、�
 
 スケジュール、メール、Webhook でボットを実行し、すべての実行履歴を確認できます。
 
-<img src="./docs/screenshots/readme/routines.png" alt="平日のルーティンと実行履歴、横にボットとのチャット" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### ページ
 
 ボットがライブのダッシュボードやドキュメントを作成。全画面で開き、共有し、内容について質問できます。
-
-<img src="./docs/screenshots/readme/pages.png" alt="ボットが作成した全画面のグロースダッシュボード" width="100%">
 
 </td>
 </tr>
@@ -77,16 +67,12 @@ AI ボットごとに仕事を任せましょう。それぞれがメモリ、�
 
 Gmail、Slack、GitHub、Notion、Linear など数千のアプリに加え、自分の MCP サーバーや OpenAPI ツールも使えます。
 
-<img src="./docs/screenshots/readme/integrations.png" alt="アプリ連携のカタログ" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### すべてのデバイスで
 
 Web、デスクトップ、iPhone、iPad、Android が同じサーバーにつながります。
-
-<img src="./docs/screenshots/readme/mobile.png" alt="iPhone のボット一覧とチャット" width="100%">
 
 </td>
 </tr>

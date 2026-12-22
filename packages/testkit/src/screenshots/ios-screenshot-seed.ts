@@ -293,11 +293,11 @@ export async function seedIosScreenshotFixture(input: {
     Buffer.from([0x50, 0x4b, 0x05, 0x06, ...new Array(18).fill(0)]),
   );
 
-  // The product demo already in the repository, so the video viewer has something real to play.
+  // A short clip already in the repository, so the video viewer has something real to play.
   const video = await upload(
     "launch-demo.mp4",
     "video/mp4",
-    await readFile(new URL("../../../../docs/screenshots/demo.mp4", import.meta.url)),
+    await readFile(new URL("../../../../apps/web/e2e/fixtures/inline-video.mp4", import.meta.url)),
   );
 
   const spaces = await rpc<{ spaces: { id: string; name: string }[] }>(

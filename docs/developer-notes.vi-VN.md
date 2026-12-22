@@ -2,8 +2,6 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
 
-![Lares — AI teammates you actually own](./readme-hero.png)
-
 Lares là AI agent mã nguồn mở cho các trợ lý chạy liên tục, tự lưu trữ trên máy của bạn. Lares có trên web, ứng dụng desktop Electron và di động. Bạn có thể dùng mô hình và nhà cung cấp máy tính của riêng mình, hoặc chạy toàn bộ hệ thống trên máy cục bộ.
 
 Tài liệu này là bản dịch tiếng Việt của [README tiếng Anh](./developer-notes.md). Các tài liệu được liên kết hiện chỉ có tiếng Anh.

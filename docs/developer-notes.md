@@ -6,8 +6,6 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/lzugaz/Lares?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lzugaz/Lares/stargazers)
 
-![Lares — AI teammates you actually own](./readme-hero.png)
-
 Lares is an open source, self-hosted AI agent platform.
 
 Give each AI bot a job. Each one has its own memory, routines, apps, and computer. Run it on your
@@ -37,16 +35,12 @@ own machine, with the model you choose.
 
 A browser, terminal, files, and a full desktop. Watch it work, take control to sign in, and hand it back.
 
-<img src="./docs/screenshots/readme/computer.png" alt="A bot's Team Computer with a browser open" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### Bots that work together
 
 Put bots in a group and @mention them. They split the work, check each other, and report back.
-
-<img src="./docs/screenshots/readme/groups.png" alt="A group chat where three bots answer a request together" width="100%">
 
 </td>
 </tr>
@@ -57,16 +51,12 @@ Put bots in a group and @mention them. They split the work, check each other, an
 
 Run a bot on a schedule, from an email, or from a webhook, and see every run.
 
-<img src="./docs/screenshots/readme/routines.png" alt="An active weekday routine with its run history beside the bot's chat" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### Pages
 
 Bots build live dashboards and documents you can open full screen, share, and ask about.
-
-<img src="./docs/screenshots/readme/pages.png" alt="A full-screen growth dashboard a bot built" width="100%">
 
 </td>
 </tr>
@@ -77,16 +67,12 @@ Bots build live dashboards and documents you can open full screen, share, and as
 
 Gmail, Slack, GitHub, Notion, Linear and thousands more, plus your own MCP servers and OpenAPI tools.
 
-<img src="./docs/screenshots/readme/integrations.png" alt="The integrations catalog" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### On every device
 
 Web, desktop, iPhone, iPad, and Android, all talking to the same server.
-
-<img src="./docs/screenshots/readme/mobile.png" alt="The bot list and a chat on iPhone" width="100%">
 
 </td>
 </tr>

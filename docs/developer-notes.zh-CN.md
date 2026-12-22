@@ -7,8 +7,6 @@
 [![在 App Store 下载 iPhone 版](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/lares/id6801531099)
 [![在 Google Play 下载 Android 版](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.lares.app)
 
-![Lares：由你掌控的 AI 队友](./readme-hero.png)
-
 Lares 是开源、可自托管的 AI agent 平台。
 
 给每个 AI Bot 分配一份工作。每个 Bot 都有自己的记忆、例行任务、应用和计算机。在自己的机器上运行，模型随你选。
@@ -37,16 +35,12 @@ Lares 是开源、可自托管的 AI agent 平台。
 
 浏览器、终端、文件和完整桌面。看着它工作，需要登录时接管，再交还给它。
 
-<img src="./docs/screenshots/readme/computer.png" alt="机器人的团队计算机，打开着浏览器" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### 协同工作的机器人
 
 把机器人拉进群聊并 @ 它们。它们分工合作、互相检查，再向你汇报。
-
-<img src="./docs/screenshots/readme/groups.png" alt="三个机器人在群聊中一起回应请求" width="100%">
 
 </td>
 </tr>
@@ -57,16 +51,12 @@ Lares 是开源、可自托管的 AI agent 平台。
 
 按计划、收到邮件或 Webhook 时运行机器人，并查看每一次运行。
 
-<img src="./docs/screenshots/readme/routines.png" alt="工作日例行任务及其运行记录，旁边是机器人的聊天" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### 页面
 
 机器人构建实时仪表盘和文档，可全屏打开、分享，并就其提问。
-
-<img src="./docs/screenshots/readme/pages.png" alt="机器人构建的全屏增长仪表盘" width="100%">
 
 </td>
 </tr>
@@ -77,16 +67,12 @@ Lares 是开源、可自托管的 AI agent 平台。
 
 Gmail、Slack、GitHub、Notion、Linear 等数千个应用，以及你自己的 MCP 服务器和 OpenAPI 工具。
 
-<img src="./docs/screenshots/readme/integrations.png" alt="应用集成目录" width="100%">
-
 </td>
 <td width="50%" valign="top">
 
 ### 全平台可用
 
 网页、桌面端、iPhone、iPad 和 Android，连接同一台服务器。
-
-<img src="./docs/screenshots/readme/mobile.png" alt="iPhone 上的机器人列表和聊天" width="100%">
 
 </td>
 </tr>

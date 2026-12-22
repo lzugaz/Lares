@@ -203,7 +203,7 @@ test "A file larger than the signed-in server allows stays in the draft" on web
   tap "chat-b1"
   clock data
   tap "attach-button"
-  pick "attach" "../../../docs/screenshots/demo.mp4"
+  pick "attach" "../../../apps/exact/tests/fixtures/demo.mp4"
   tap "send"
   clock data
   expect text "send-error" == "demo.mp4 exceeds the attachment limit of 1 MiB."
@@ -220,7 +220,7 @@ test "A native upload can send a file larger than the inline request limit" on m
   tap "chat-b1"
   clock data
   tap "attach-button"
-  pick "attach" "../../../docs/screenshots/demo.mp4"
+  pick "attach" "../../../apps/exact/tests/fixtures/demo.mp4"
   expect text "attached-name-0" == "demo.mp4"
   tap "send"
   clock data
