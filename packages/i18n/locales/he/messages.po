@@ -14677,6 +14677,10 @@ msgstr "הקראת ההודעה"
 msgid "Speaking"
 msgstr "מדבר"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "הדיבור באמצעות {name}. התמלול מתבצע במחשב הזה."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "תם הזמן לבקשת התמלול."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "תשובת התמלול גדולה מדי."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "התמלול מתבצע במחשב הזה."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

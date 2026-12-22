@@ -14678,6 +14678,10 @@ msgstr "朗讀訊息"
 msgid "Speaking"
 msgstr "說話中"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "使用 {name} 朗讀。轉錄在這台電腦上執行。"
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16056,10 +16060,6 @@ msgstr "轉錄請求逾時。"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "轉錄回應過大。"
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "轉錄在這台電腦上執行。"
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

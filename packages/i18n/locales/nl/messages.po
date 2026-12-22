@@ -14677,6 +14677,10 @@ msgstr "Bericht voorlezen"
 msgid "Speaking"
 msgstr "Spreekt"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "Spreekt met {name}. Transcriptie draait op deze computer."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "Er is een time-out opgetreden bij het transcriptieverzoek."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "Het transcriptieantwoord is te groot."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "Transcriptie draait op deze computer."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

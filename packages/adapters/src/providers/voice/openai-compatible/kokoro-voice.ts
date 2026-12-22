@@ -9,6 +9,7 @@ import type {
   VoiceVerifyResult,
 } from "@lares/adapter-kit";
 import type { VoiceProviderDefinition } from "../../../voice/voice-provider-descriptor.js";
+import type { SpeechServerFailure } from "./openai-compatible-voice.js";
 import {
   OpenAiCompatibleVoiceProvider,
   serializeOpenAiCompatibleVoiceSecret,
@@ -27,6 +28,22 @@ export function kokoroSpeechUrl(source: { LARES_LOCAL_SPEECH_URL?: string } = pr
   return source.LARES_LOCAL_SPEECH_URL?.trim() || undefined;
 }
 
+/** The model is part of the server's image, so a failure is never a pending download. */
+const FAILURE_MESSAGES: Record<SpeechServerFailure, string> = {
+  unreachable: "The Kokoro voice service isn't running.",
+  starting: "The Kokoro voice service is still starting. Try again in a minute.",
+  error: "The Kokoro voice service returned an error.",
+};
+
+type KokoroEnv = { LARES_LOOPBACK_HOST?: string };
+
+/** Only the Docker stacks, desktop included, set the loopback host. */
+function recoveryHint(env: KokoroEnv): string {
+  return env.LARES_LOOPBACK_HOST
+    ? " If this keeps happening, restart Lares and check that Docker has enough memory."
+    : " If this keeps happening, restart Lares.";
+}
+
 /**
  * Kokoro-82M (Apache 2.0) served by Kokoro-FastAPI on this computer. It speaks through the
  * OpenAI-compatible client, which already knows Kokoro's voice ids and language codes; this
@@ -37,16 +54,22 @@ export class KokoroVoiceProvider implements VoiceProvider {
   private readonly inner: OpenAiCompatibleVoiceProvider;
   private readonly secret: string | undefined;
 
-  constructor(options: { baseUrl?: string; fetch?: typeof globalThis.fetch } = {}) {
+  private readonly env: KokoroEnv;
+
+  constructor(
+    options: { baseUrl?: string; fetch?: typeof globalThis.fetch; env?: KokoroEnv } = {},
+  ) {
+    this.env = options.env ?? process.env;
     this.inner = new OpenAiCompatibleVoiceProvider({
       fetch: options.fetch,
       allowPrivateEndpoint: true,
+      allowServiceName: true,
     });
     this.secret = options.baseUrl
       ? serializeOpenAiCompatibleVoiceSecret(
           { baseUrl: options.baseUrl, ttsModel: KOKORO_MODEL },
           undefined,
-          { allowPrivate: true },
+          { allowPrivate: true, allowServiceName: true },
         )
       : undefined;
   }
@@ -62,13 +85,10 @@ export class KokoroVoiceProvider implements VoiceProvider {
 
   async verify(_apiKey: string, context: AdapterContext): Promise<VoiceVerifyResult> {
     if (!this.secret) return { ok: false, message: "Kokoro is not set up on this server." };
-    const result = await this.inner.verify(this.secret, context);
-    return result.ok
-      ? result
-      : {
-          ok: false,
-          message: "Kokoro is not answering yet. It downloads on first use; try again shortly.",
-        };
+    const result = await this.inner.probe(this.secret, context);
+    if (result.ok) return { ok: true };
+    const message = FAILURE_MESSAGES[result.failure ?? "error"];
+    return { ok: false, message: `${message}${recoveryHint(this.env)}` };
   }
 
   async listVoices(_apiKey: string, context: AdapterContext): Promise<VoiceInfo[]> {

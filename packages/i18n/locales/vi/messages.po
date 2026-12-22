@@ -14677,6 +14677,10 @@ msgstr "Đọc tin nhắn"
 msgid "Speaking"
 msgstr "Đang nói"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "Nói bằng {name}. Việc chuyển giọng nói thành văn bản chạy trên máy tính này."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "Yêu cầu chuyển giọng nói thành chữ quá thời gian."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "Kết quả chuyển giọng nói thành chữ quá lớn."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "Việc chuyển giọng nói thành văn bản chạy trên máy tính này."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

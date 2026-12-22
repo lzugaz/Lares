@@ -1,5 +1,8 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, expect, it, vi } from "vitest";
 import { aiRecipient } from "../../../models/ai-consent.js";
+import { createOpenAiCompatibleFetch } from "../../../runtime/pi/models/pi-openai-compatible-provider.js";
 import { listVoiceCatalog } from "../../../voice/voice-factory.js";
 import { voiceProviders } from "../../../voice/voice-providers.js";
 import { KokoroVoiceProvider, kokoroSpeechUrl, kokoroVoice } from "./kokoro-voice.js";
@@ -54,6 +57,63 @@ describe("Kokoro voice", () => {
     const provider = new KokoroVoiceProvider({ baseUrl: "http://127.0.0.1:8880/v1" });
     expect(provider.describe().capabilities.transcribe).toBe(false);
     expect("transcribe" in provider).toBe(false);
+  });
+
+  it("reaches a Compose service by its bare name, only on a private address", async () => {
+    const server = createServer((_request, response) => response.end("{}"));
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+    const url = `http://kokoro:${(server.address() as AddressInfo).port}/v1/models`;
+    const fetchAs = (address: string, allowServiceName: boolean) =>
+      createOpenAiCompatibleFetch(undefined, async () => [{ address, family: 4 }], {
+        allowPrivate: true,
+        allowServiceName,
+      })(url);
+    try {
+      await expect(fetchAs("127.0.0.1", true).then((res) => res.status)).resolves.toBe(200);
+      await expect(fetchAs("127.0.0.1", false)).rejects.toThrow();
+      await expect(fetchAs("93.184.216.34", true)).rejects.toThrow();
+    } finally {
+      server.closeAllConnections();
+      await new Promise((done) => server.close(done));
+    }
+  });
+
+  it("says whether the service is down, starting or failing, without its address", async () => {
+    const failed = (code: string) =>
+      Object.assign(new TypeError("fetch failed"), {
+        cause: Object.assign(new Error(code), { code }),
+      });
+    const messageFor = async (answer: () => Promise<Response>, env = {}) => {
+      const provider = new KokoroVoiceProvider({
+        baseUrl: "http://kokoro:8880/v1",
+        fetch: answer as unknown as typeof fetch,
+        env,
+      });
+      const result = await provider.verify("", ctx);
+      expect(result.ok).toBe(false);
+      expect(result.message).not.toContain("kokoro:");
+      return result.message;
+    };
+    for (const code of ["ECONNREFUSED", "ENOTFOUND"]) {
+      await expect(messageFor(() => Promise.reject(failed(code)))).resolves.toBe(
+        "The Kokoro voice service isn't running. If this keeps happening, restart Lares.",
+      );
+    }
+    const starting = /still starting/;
+    await expect(
+      messageFor(() => Promise.reject(new DOMException("late", "TimeoutError"))),
+    ).resolves.toMatch(starting);
+    await expect(messageFor(async () => new Response(null, { status: 503 }))).resolves.toMatch(
+      starting,
+    );
+    await expect(messageFor(async () => new Response(null, { status: 500 }))).resolves.toBe(
+      "The Kokoro voice service returned an error. If this keeps happening, restart Lares.",
+    );
+    await expect(
+      messageFor(async () => new Response(null, { status: 500 }), {
+        LARES_LOOPBACK_HOST: "host.docker.internal",
+      }),
+    ).resolves.toMatch(/restart Lares and check that Docker has enough memory/);
   });
 
   it("is off, and refuses to speak, when the install runs no Kokoro server", async () => {

@@ -14677,6 +14677,10 @@ msgstr "Odczytaj wiadomość na głos"
 msgid "Speaking"
 msgstr "Mówienie"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "Mówi przy użyciu {name}. Transkrypcja działa na tym komputerze."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "Upłynął czas żądania transkrypcji."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "Odpowiedź transkrypcji jest zbyt duża."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "Transkrypcja działa na tym komputerze."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

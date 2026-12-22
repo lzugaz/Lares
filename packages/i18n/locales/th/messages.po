@@ -14671,6 +14671,10 @@ msgstr "อ่านข้อความออกเสียง"
 msgid "Speaking"
 msgstr "กำลังพูด"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "พูดด้วย {name} การถอดเสียงทำงานบนคอมพิวเตอร์เครื่องนี้"
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16049,10 +16053,6 @@ msgstr "คำขอถอดเสียงหมดเวลา"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "คำตอบของการถอดเสียงมีขนาดใหญ่เกินไป"
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "การถอดเสียงทำงานบนคอมพิวเตอร์เครื่องนี้"
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

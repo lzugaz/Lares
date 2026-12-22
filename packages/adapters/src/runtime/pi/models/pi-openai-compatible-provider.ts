@@ -36,7 +36,7 @@ import {
   assertAllowedOpenAiCompatibleRequestUrl,
   assertAllowedOpenAiCompatibleUrl,
   assertHttpsForKeyedOpenAiCompatibleUrl,
-  isPrivateOpenAiCompatibleHostname,
+  isPrivateEndpointHost,
   loopbackOnHost,
   normalizeOpenAiCompatibleBaseUrl,
   OPENAI_COMPATIBLE_PROVIDER_ID,
@@ -235,17 +235,17 @@ function openAiCompatibleProvider(
 export function createOpenAiCompatibleLookup(
   url: URL,
   resolve: ResolveHostname = resolveHostname,
-  opts?: { allowPrivate?: boolean },
+  opts?: OpenAiCompatibleUrlPolicy,
 ): LookupFunction {
   return createAddressCheckedLookup(resolve, openAiCompatibleAddressCheck(url, opts));
 }
 
 function openAiCompatibleAddressCheck(
   url: URL,
-  opts?: { allowPrivate?: boolean },
+  opts?: OpenAiCompatibleUrlPolicy,
 ): (addresses: ResolvedAddress[]) => void {
   const hostname = url.hostname.replace(/^\[|\]$/g, "");
-  const privateHostname = isPrivateOpenAiCompatibleHostname(hostname);
+  const privateHostname = isPrivateEndpointHost(hostname, opts);
   if (privateHostname && opts?.allowPrivate !== true) {
     throw new ConnectionSetupError(PRIVATE_MODEL_ENDPOINT_MESSAGE);
   }
@@ -320,7 +320,7 @@ export function createOpenAiCompatibleFetch(
     }
     const hostname = url.hostname.replace(/^\[|\]$/g, "");
     const responseTimeouts = opts?.modelStream ? MODEL_STREAM_AGENT_TIMEOUTS : undefined;
-    const direct = isPrivateOpenAiCompatibleHostname(hostname);
+    const direct = isPrivateEndpointHost(hostname, opts);
     const connectTimeout = modelConnectTimeoutMs();
     const transport = fetchPairedWithDispatcher(baseFetch);
     const send = async (dispatcher: Dispatcher) => {
@@ -381,7 +381,13 @@ export function createOpenAiCompatibleFetch(
         init?.signal === undefined && input instanceof Request ? input.signal : init?.signal;
       return withCompatibleTransport(
         resolve,
-        [url.origin, opts?.allowPrivate === true, opts?.modelStream === true, connectTimeout],
+        [
+          url.origin,
+          opts?.allowPrivate === true,
+          opts?.allowServiceName === true,
+          opts?.modelStream === true,
+          connectTimeout,
+        ],
         proxy,
         () => createDispatcher(tls),
         send,

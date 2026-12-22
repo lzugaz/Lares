@@ -91,6 +91,21 @@ export function isPrivateOpenAiCompatibleHostname(hostname: string): boolean {
 }
 
 /**
+ * A private hostname, or, for an address the install's own stack configures, a bare service
+ * name such as a Compose service. Both must resolve only to private addresses.
+ */
+export function isPrivateEndpointHost(hostname: string, opts?: OpenAiCompatibleUrlPolicy): boolean {
+  if (isPrivateOpenAiCompatibleHostname(hostname)) return true;
+  const normalized = normalizeHost(hostname);
+  return (
+    opts?.allowServiceName === true &&
+    !normalized.includes(".") &&
+    ipVersion(normalized) === 0 &&
+    !isCloudMetadataHost(normalized)
+  );
+}
+
+/**
  * Whether the model runs on a server on the operator's own machine or network, which processes
  * every prompt token on their hardware: the deployment's local provider, or a connection to a
  * private address.
@@ -125,7 +140,12 @@ function isBlockedHostname(hostname: string): boolean {
  * Who may reach which model endpoints. `allowPrivate` comes from
  * operator configuration; absent means deny.
  */
-export type OpenAiCompatibleUrlPolicy = { allowPublic?: boolean; allowPrivate?: boolean };
+export type OpenAiCompatibleUrlPolicy = {
+  allowPublic?: boolean;
+  allowPrivate?: boolean;
+  /** Only for addresses the stack sets, never ones a user typed. */
+  allowServiceName?: boolean;
+};
 
 export const PRIVATE_MODEL_ENDPOINT_MESSAGE =
   "Private model endpoints need MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker.";
@@ -180,7 +200,7 @@ export function assertAllowedOpenAiCompatibleRequestUrl(
     throw new ConnectionSetupError("Base URL targets a blocked metadata or link-local host");
   }
   const allowPublic = opts?.allowPublic ?? openAiCompatAllowPublicHosts();
-  if (isPrivateOpenAiCompatibleHostname(hostname)) {
+  if (isPrivateEndpointHost(hostname, opts)) {
     if (opts?.allowPrivate !== true) throw new ConnectionSetupError(PRIVATE_MODEL_ENDPOINT_MESSAGE);
     return url;
   }

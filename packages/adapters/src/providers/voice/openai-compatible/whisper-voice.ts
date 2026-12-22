@@ -88,12 +88,13 @@ export class WhisperVoiceProvider implements VoiceProvider {
     this.inner = new OpenAiCompatibleVoiceProvider({
       fetch: installingFetch(options.fetch ?? dispatcherFetch),
       allowPrivateEndpoint: true,
+      allowServiceName: true,
     });
     this.secret = options.baseUrl
       ? serializeOpenAiCompatibleVoiceSecret(
           { baseUrl: options.baseUrl, sttModel: WHISPER_MODEL },
           undefined,
-          { allowPrivate: true },
+          { allowPrivate: true, allowServiceName: true },
         )
       : undefined;
   }

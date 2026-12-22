@@ -14677,6 +14677,10 @@ msgstr "메시지 읽어 주기"
 msgid "Speaking"
 msgstr "말하는 중"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "{name}(으)로 말합니다. 음성 받아쓰기는 이 컴퓨터에서 실행됩니다."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "텍스트 변환 요청 시간이 초과되었습니다."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "텍스트 변환 응답이 너무 큽니다."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "음성 받아쓰기는 이 컴퓨터에서 실행됩니다."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

@@ -14671,6 +14671,10 @@ msgstr "Leggi messaggio"
 msgid "Speaking"
 msgstr "Lettura in corso"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "Parla con {name}. La trascrizione avviene su questo computer."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16049,10 +16053,6 @@ msgstr "Richiesta di trascrizione scaduta."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "La risposta della trascrizione è troppo grande."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "La trascrizione avviene su questo computer."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

@@ -14677,6 +14677,10 @@ msgstr "قراءة الرسالة بصوت عالٍ"
 msgid "Speaking"
 msgstr "يتحدث"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "يتحدث باستخدام {name}. يتم النسخ الصوتي على هذا الكمبيوتر."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16055,10 +16059,6 @@ msgstr "انتهت مهلة طلب التفريغ النصي."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "استجابة التفريغ النصي كبيرة جدًا."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "يتم النسخ الصوتي على هذا الكمبيوتر."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx

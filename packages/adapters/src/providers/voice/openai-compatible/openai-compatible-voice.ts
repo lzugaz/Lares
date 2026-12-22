@@ -110,7 +110,7 @@ export function serializeOpenAiCompatibleVoiceSecret(
     transcriptionVocabulary?: string;
   },
   previousPlaintext?: string,
-  policy?: { allowPrivate?: boolean },
+  policy?: { allowPrivate?: boolean; allowServiceName?: boolean },
 ): string {
   const url = assertAllowedOpenAiCompatibleUrl(input.baseUrl, policy);
   const baseUrl = normalizeOpenAiCompatibleBaseUrl(input.baseUrl);
@@ -418,6 +418,31 @@ function endpoint(secret: OpenAiCompatibleVoiceSecret, path: string, baseUrl = s
   return `${normalizeOpenAiCompatibleBaseUrl(baseUrl)}/${path}`;
 }
 
+export type SpeechServerFailure = "unreachable" | "starting" | "error";
+
+const TIMEOUT_CODES = new Set(["ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT"]);
+const UNREACHABLE_CODES = new Set([
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "UND_ERR_SOCKET",
+]);
+
+/** Fetch wraps the socket or DNS failure in one or more causes. */
+function thrownFailure(error: unknown): SpeechServerFailure {
+  for (let cause = error; cause instanceof Error; cause = cause.cause) {
+    if (isTimeoutError(cause)) return "starting";
+    const { code } = cause as { code?: unknown };
+    if (typeof code !== "string") continue;
+    if (TIMEOUT_CODES.has(code)) return "starting";
+    if (UNREACHABLE_CODES.has(code)) return "unreachable";
+  }
+  return "error";
+}
+
 /**
  * A self-hosted OpenAI-compatible speech server (mlx-audio, Kokoro-FastAPI, Speaches)
  * at a user-supplied base URL. The `apiKey` argument carries the serialized
@@ -426,9 +451,17 @@ function endpoint(secret: OpenAiCompatibleVoiceSecret, path: string, baseUrl = s
 export class OpenAiCompatibleVoiceProvider implements VoiceProvider {
   private readonly fetch: typeof globalThis.fetch;
 
-  constructor(options: { fetch?: typeof globalThis.fetch; allowPrivateEndpoint?: boolean } = {}) {
+  constructor(
+    options: {
+      fetch?: typeof globalThis.fetch;
+      allowPrivateEndpoint?: boolean;
+      /** The address comes from the stack, so a bare service name like `kokoro` is private. */
+      allowServiceName?: boolean;
+    } = {},
+  ) {
     this.fetch = createOpenAiCompatibleFetch(options.fetch, undefined, {
       allowPrivate: options.allowPrivateEndpoint,
+      allowServiceName: options.allowServiceName,
     });
   }
 
@@ -443,6 +476,15 @@ export class OpenAiCompatibleVoiceProvider implements VoiceProvider {
 
   /** GET /models proves reachability and the key; servers without it may still list voices. */
   async verify(apiKey: string, context: AdapterContext): Promise<VoiceVerifyResult> {
+    const { failure: _failure, ...result } = await this.probe(apiKey, context);
+    return result;
+  }
+
+  /** `verify`, also saying whether a server that did not answer is down or still starting. */
+  async probe(
+    apiKey: string,
+    context: AdapterContext,
+  ): Promise<VoiceVerifyResult & { failure?: SpeechServerFailure }> {
     let secret: OpenAiCompatibleVoiceSecret;
     try {
       secret = parseOpenAiCompatibleVoiceSecret(apiKey);
@@ -471,10 +513,15 @@ export class OpenAiCompatibleVoiceProvider implements VoiceProvider {
       return {
         ok: false,
         message: voiceHttpError(res.status, PROVIDER_NAME, "Checking the speech server", null),
+        failure: res.status === 503 ? "starting" : "error",
       };
     } catch (error) {
       if (context.signal.aborted) throw error;
-      return { ok: false, message: `Couldn't reach the speech server at ${origin}.` };
+      return {
+        ok: false,
+        message: `Couldn't reach the speech server at ${origin}.`,
+        failure: thrownFailure(error),
+      };
     }
   }
 

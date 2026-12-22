@@ -55,6 +55,7 @@ import { useBoundSpaceId, useSpaceRpc } from "../../lib/query/space-rpc";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { isComposingKey } from "../shell/shell-shortcuts";
+import { SpeechOnlyNote } from "./SpeechOnlyNote";
 import { VoiceModelConnectionActions } from "./voice-model-connection-actions";
 import { voiceProviderOptions } from "./voice-provider-options";
 
@@ -371,7 +372,6 @@ export function VoiceSettingsOverlay({
   // Connections are managed from the account; a Space can still connect one it lacks.
   const managesConnection = scope === "account" || !credential;
   const keyless = Boolean(selected?.keyless);
-  const localNote = selected?.localTranscription ? t`Transcription runs on this computer.` : null;
   const { linked, canConnect, modelConnections, modelSignIn } = voiceConnectionForm({
     entry: selected && { ...selected, serverEndpoint: selected.serverEndpoint ?? selfHosted },
     credential,
@@ -596,7 +596,7 @@ export function VoiceSettingsOverlay({
             <SettingsRow
               label={t`Provider`}
               labelFor={providerSelectId}
-              description={localNote}
+              description={selected?.localTranscription && <SpeechOnlyNote name={selected.name} />}
               control={
                 <>
                   <OptionSelect

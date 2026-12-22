@@ -14671,6 +14671,10 @@ msgstr "Bacakan pesan"
 msgid "Speaking"
 msgstr "Sedang membacakan"
 
+#: apps/web/src/pages/settings/SpeechOnlyNote.tsx
+msgid "Speaks with {name}. Transcription runs on this computer."
+msgstr "Berbicara dengan {name}. Transkripsi berjalan di komputer ini."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 #: packages/i18n/src/page-review.ts
@@ -16049,10 +16053,6 @@ msgstr "Permintaan transkripsi habis waktu."
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Transcription response is too large."
 msgstr "Respons transkripsi terlalu besar."
-
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
-msgid "Transcription runs on this computer."
-msgstr "Transkripsi berjalan di komputer ini."
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
