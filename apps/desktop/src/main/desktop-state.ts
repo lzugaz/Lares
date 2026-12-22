@@ -11,6 +11,7 @@ export const desktop = {
   replacedAppWindow: null,
   setupWindow: null,
   pageAppWindow: null,
+  askScreenWindow: null,
   currentSetup: null,
   savedServers: [] as DesktopSetup[],
   currentTargetUrl: null,
@@ -35,6 +36,8 @@ export const desktop = {
   setupWindow: BrowserWindow | null;
   /** In an installed page app, its one window. */
   pageAppWindow: BrowserWindow | null;
+  /** The floating box the Ask about my screen shortcut opens. */
+  askScreenWindow: BrowserWindow | null;
   currentSetup: DesktopSetup | null;
   /** Servers used before the current one, most recent first, for the app menu to switch back to. */
   savedServers: DesktopSetup[];
@@ -62,6 +65,11 @@ function appTarget(win: BrowserWindow | null): AppTarget | null {
 /** The app window and the server it was opened for. */
 export function permissionTarget(): AppTarget | null {
   return appTarget(desktop.mainWindow);
+}
+
+/** The floating Ask about my screen box and the server it was opened for. */
+export function askScreenTarget(): AppTarget | null {
+  return appTarget(desktop.askScreenWindow);
 }
 
 /** The window a server switch is replacing and the server it was opened for; null outside a switch. */

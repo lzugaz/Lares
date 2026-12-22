@@ -265,4 +265,6 @@ export const JA_MESSAGES: Record<string, string> = {
   "Use this computer instead": "代わりにこのコンピュータを使う",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Laresを動かすには、Docker Desktopという無料アプリが必要です。ダウンロードしてインストールし、一度開いてください。あとはLaresが自動で進めます。",
+  "Send the window in front to a bot when you press the shortcut?":
+    "ショートカットを押したときに、最前面のウインドウをボットに送信しますか？",
 };

@@ -246,4 +246,6 @@ export const TH_MESSAGES: Record<string, string> = {
   "Use this computer instead": "ใช้คอมพิวเตอร์เครื่องนี้แทน",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "คอมพิวเตอร์ของคุณต้องใช้แอปฟรีชื่อ Docker Desktop เพื่อเรียกใช้ Lares ดาวน์โหลด ติดตั้ง และเปิดใช้หนึ่งครั้ง แล้ว Lares จะทำต่อเอง",
+  "Send the window in front to a bot when you press the shortcut?":
+    "ส่งหน้าต่างด้านหน้าให้บอตเมื่อกดแป้นลัดหรือไม่",
 };

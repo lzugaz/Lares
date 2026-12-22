@@ -122,7 +122,43 @@ export interface DesktopRecentBot {
   icon?: string;
 }
 
+/** The global shortcut that opens a floating box to ask a bot about the front window. */
+export interface DesktopAskScreenSettings {
+  enabled: boolean;
+  /** An Electron accelerator such as `CommandOrControl+Shift+Space`. */
+  accelerator: string;
+}
+
+export interface DesktopAskScreenState extends DesktopAskScreenSettings {
+  /** False while on but the system or another app holds the shortcut. */
+  registered: boolean;
+  /** macOS asks before an app may read other windows; elsewhere it never does. */
+  screenAccess: "granted" | "needed" | "not-required";
+}
+
+/** What the box shows when it opens. The picture is a JPEG data URL held in memory only. */
+export interface DesktopAskScreenCapture {
+  image: string | null;
+  kind: "window" | "screen";
+  /** The picture is missing because macOS has not allowed screen recording. */
+  needsPermission: boolean;
+}
+
+export interface LaresDesktopAskScreen {
+  state: () => Promise<DesktopAskScreenState | null>;
+  update: (settings: DesktopAskScreenSettings) => Promise<DesktopAskScreenState | null>;
+  /** The box's own page only: the picture taken as the shortcut was pressed, once. */
+  take: () => Promise<DesktopAskScreenCapture | null>;
+  /** The box's own page only: fires each time the shortcut opens it. */
+  onShow: (listener: () => void) => () => void;
+  /** The box's own page only: shows that chat in the full app. */
+  openChat: (target: { botId: string } | { groupId: string }) => Promise<void>;
+  close: () => Promise<void>;
+}
+
 export interface LaresDesktop {
+  /** Absent on older desktop releases. */
+  askScreen?: LaresDesktopAskScreen;
   /** Optional for older desktop releases. Returns false when the native write is refused. */
   clipboard?: {
     writeText: (text: string) => Promise<boolean>;

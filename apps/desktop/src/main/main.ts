@@ -21,6 +21,7 @@ import {
   shell,
   systemPreferences,
 } from "electron";
+import { withAskScreen } from "./ask-screen/ask-screen.js";
 import { createBrowserAuthHandlers } from "./auth/browser-auth.js";
 import { chooseLinuxKeyring, deviceTokenCipher } from "./auth/device-token-cipher.js";
 import { associatedPasskeyRpIds } from "./auth/passkeys.js";
@@ -873,7 +874,7 @@ app.whenReady().then(async () => {
     "desktop.locale.set",
     createLocaleHandler((locale) => writeUiLocale(userDataDir, locale), installApplicationMenu),
   );
-  const startTray = registerDesktopTrayQuickAsk(reopenAppWindow);
+  const startTray = withAskScreen(registerDesktopTrayQuickAsk(reopenAppWindow), reopenAppWindow);
   if (process.platform === "darwin") {
     // Installed builds ship the helper as an extra resource; `pnpm build` compiles it for development.
     const helper = app.isPackaged

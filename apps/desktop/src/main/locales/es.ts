@@ -278,4 +278,6 @@ export const ES_MESSAGES: Record<string, string> = {
   "Use this computer instead": "Usar esta computadora en su lugar",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Tu computadora necesita una app gratuita llamada Docker Desktop para ejecutar Lares. Descárgala, instálala y ábrela una vez. Lares continuará solo.",
+  "Send the window in front to a bot when you press the shortcut?":
+    "¿Enviar la ventana en primer plano a un bot al pulsar el atajo?",
 };

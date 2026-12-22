@@ -47,6 +47,32 @@ export function installSessionPermissions(
     callback(permission === "notifications" || permission === "clipboard-sanitized-write");
   });
 
+  // "Share screen" in a call: the app's own page, from a click, may share a screen. macOS shows
+  // its own picker where it has one; otherwise the main screen is offered. No audio.
+  targetSession.setDisplayMediaRequestHandler(
+    (request, callback) => {
+      const app = currentApp();
+      if (
+        !app ||
+        request.frame !== app.webContents.mainFrame ||
+        httpOrigin(request.securityOrigin) !== app.origin ||
+        !request.videoRequested ||
+        request.audioRequested ||
+        !request.userGesture
+      ) {
+        callback({});
+        return;
+      }
+      void import("electron")
+        .then(({ desktopCapturer }) =>
+          desktopCapturer.getSources({ types: ["screen"], thumbnailSize: { width: 0, height: 0 } }),
+        )
+        .then(([screen]) => callback(screen ? { video: screen } : {}))
+        .catch(() => callback({}));
+    },
+    { useSystemPicker: true },
+  );
+
   targetSession.setPermissionCheckHandler((contents, permission, requestingOrigin, details) => {
     const app = currentApp();
     if (!app || httpOrigin(requestingOrigin) !== app.origin) return false;

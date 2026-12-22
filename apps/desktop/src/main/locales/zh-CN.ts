@@ -242,4 +242,6 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "Use this computer instead": "改用这台电脑",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "运行 Lares 需要一个名为 Docker Desktop 的免费应用。请下载、安装并打开一次，之后 Lares 会自动继续。",
+  "Send the window in front to a bot when you press the shortcut?":
+    "按下快捷键时，将最前面的窗口发送给机器人？",
 };

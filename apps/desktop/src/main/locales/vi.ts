@@ -255,4 +255,6 @@ export const VI_MESSAGES: Record<string, string> = {
   "Use this computer instead": "Dùng máy tính này thay thế",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Máy tính của bạn cần một ứng dụng miễn phí tên là Docker Desktop để chạy Lares. Hãy tải xuống, cài đặt và mở một lần. Lares sẽ tự làm tiếp.",
+  "Send the window in front to a bot when you press the shortcut?":
+    "Gửi cửa sổ phía trước cho bot khi bạn nhấn phím tắt?",
 };

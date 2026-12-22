@@ -7,7 +7,7 @@ import type { PageAppShell } from "../page-apps/app/page-app-shell.js";
  * takes the window a server switch is replacing: only for a channel whose handler acts on
  * the window that sent the call and on nothing else.
  */
-export type IpcWindow = "app" | "appOrReplaced" | "setup" | "pageApp";
+export type IpcWindow = "app" | "appOrReplaced" | "setup" | "pageApp" | "askScreen";
 
 type BridgeMethod = (...args: never[]) => unknown;
 
@@ -58,6 +58,11 @@ const ownWindow = <Method extends BridgeMethod>(refused: Refused<Method>): IpcCh
   from: "appOrReplaced",
   refused,
 });
+/** The floating Ask about my screen box, never the app window or any other page. */
+const askBox = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
+  from: "askScreen",
+  refused,
+});
 const setupPage = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
   from: "setup",
   refused,
@@ -86,6 +91,11 @@ type Desktop = { [Key in keyof LaresDesktop]-?: NonNullable<LaresDesktop[Key]> }
 export const ipcChannels = {
   "desktop.appIcon.get": appPageLive<Desktop["appIcon"]["get"]>(),
   "desktop.appIcon.set": appPage<Desktop["appIcon"]["set"]>(false),
+  "desktop.askScreen.close": askBox<Desktop["askScreen"]["close"]>(undefined),
+  "desktop.askScreen.openChat": askBox<Desktop["askScreen"]["openChat"]>(undefined),
+  "desktop.askScreen.state": appPage<Desktop["askScreen"]["state"]>(null),
+  "desktop.askScreen.take": askBox<Desktop["askScreen"]["take"]>(null),
+  "desktop.askScreen.update": appPage<Desktop["askScreen"]["update"]>(null),
   "desktop.badge.set": appPage<Desktop["badge"]["set"]>(false),
   "desktop.bots.quitAndStop": appPage<Desktop["bots"]["quitAndStop"]>(undefined),
   "desktop.bots.quitAndStopAvailable": appPage<Desktop["bots"]["quitAndStopAvailable"]>(false),

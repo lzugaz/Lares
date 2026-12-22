@@ -271,4 +271,6 @@ export const ID_MESSAGES: Record<string, string> = {
   "Use this computer instead": "Gunakan komputer ini saja",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Komputer Anda memerlukan aplikasi gratis bernama Docker Desktop untuk menjalankan Lares. Unduh, instal, dan buka sekali. Lares akan melanjutkan sendiri.",
+  "Send the window in front to a bot when you press the shortcut?":
+    "Kirim jendela di depan ke bot saat Anda menekan pintasan?",
 };

@@ -245,4 +245,6 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "Use this computer instead": "改用這部電腦",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "執行 Lares 需要一個名為 Docker Desktop 的免費 App。請下載、安裝並開啟一次，之後 Lares 會自動繼續。",
+  "Send the window in front to a bot when you press the shortcut?":
+    "按下快速鍵時，要將最前面的視窗傳送給機器人嗎？",
 };

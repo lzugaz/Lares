@@ -6,16 +6,21 @@ import { installSessionPermissions } from "./session-permissions.js";
 const appUrl = "https://app.example.test/chat";
 const providerUrl = "https://provider.example.test/authorize";
 type RequestHandler = NonNullable<Parameters<Session["setPermissionRequestHandler"]>[0]>;
+type DisplayHandler = NonNullable<Parameters<Session["setDisplayMediaRequestHandler"]>[0]>;
 type CheckHandler = NonNullable<Parameters<Session["setPermissionCheckHandler"]>[0]>;
 
 function policyFixture(url = appUrl) {
   const setPermissionRequestHandler = vi.fn<Session["setPermissionRequestHandler"]>();
   const setPermissionCheckHandler = vi.fn<Session["setPermissionCheckHandler"]>();
+  const setDisplayMediaRequestHandler = vi.fn<Session["setDisplayMediaRequestHandler"]>();
   const session = {
     setPermissionRequestHandler,
     setPermissionCheckHandler,
+    setDisplayMediaRequestHandler,
   } as unknown as Session;
+  const mainFrame = {};
   const contents = {
+    mainFrame,
     session,
     isDestroyed: vi.fn(() => false),
     getURL: vi.fn(() => url),
@@ -24,9 +29,26 @@ function policyFixture(url = appUrl) {
   installSessionPermissions(session, () => app);
   const requestHandler = setPermissionRequestHandler.mock.calls[0]?.[0] as RequestHandler;
   const checkHandler = setPermissionCheckHandler.mock.calls[0]?.[0] as CheckHandler;
+  const displayHandler = setDisplayMediaRequestHandler.mock.calls[0]?.[0] as DisplayHandler;
   return {
     contents,
     session,
+    mainFrame,
+    shareScreen(request: Record<string, unknown>) {
+      const callback = vi.fn();
+      displayHandler(
+        {
+          frame: mainFrame,
+          securityOrigin: new URL(url).origin,
+          videoRequested: true,
+          audioRequested: false,
+          userGesture: true,
+          ...request,
+        } as unknown as Parameters<DisplayHandler>[0],
+        callback,
+      );
+      return callback;
+    },
     setApp: (next: typeof app) => {
       app = next;
     },
@@ -261,5 +283,23 @@ describe("desktop session permissions", () => {
     expect(policy.request("media", {}, other.contents)).toBe(false);
     expect(policy.check("media", {}, other.contents)).toBe(false);
     expect(policy.check("notifications", { embeddingOrigin: appUrl }, null)).toBe(false);
+  });
+});
+
+describe("sharing a screen in a call", () => {
+  it.each([
+    ["from a subframe", { frame: {} }],
+    ["from another origin", { securityOrigin: "https://attacker.test" }],
+    ["with audio", { audioRequested: true }],
+    ["without video", { videoRequested: false }],
+    ["without a click", { userGesture: false }],
+  ])("refuses a request %s", (_name, request) => {
+    expect(policyFixture().shareScreen(request)).toHaveBeenCalledExactlyOnceWith({});
+  });
+
+  it("refuses when no app window is open", () => {
+    const fixture = policyFixture();
+    fixture.setApp(null);
+    expect(fixture.shareScreen({})).toHaveBeenCalledExactlyOnceWith({});
   });
 });

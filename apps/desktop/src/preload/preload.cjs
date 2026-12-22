@@ -43,6 +43,14 @@ contextBridge.exposeInMainWorld("laresDesktop", {
       },
     },
   }),
+  askScreen: {
+    state: () => ipcRenderer.invoke("desktop.askScreen.state"),
+    update: (settings) => ipcRenderer.invoke("desktop.askScreen.update", settings),
+    take: () => ipcRenderer.invoke("desktop.askScreen.take"),
+    onShow: subscribe("desktop.askScreen.show"),
+    openChat: (target) => ipcRenderer.invoke("desktop.askScreen.openChat", target),
+    close: () => ipcRenderer.invoke("desktop.askScreen.close"),
+  },
   bots: {
     quitAndStopAvailable: () => ipcRenderer.invoke("desktop.bots.quitAndStopAvailable"),
     quitAndStop: () => ipcRenderer.invoke("desktop.bots.quitAndStop"),

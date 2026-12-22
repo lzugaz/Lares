@@ -264,4 +264,6 @@ export const RU_MESSAGES: Record<string, string> = {
   "Use this computer instead": "Использовать этот компьютер",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Для работы Lares на вашем компьютере нужно бесплатное приложение Docker Desktop. Скачайте его, установите и один раз откройте. Дальше Lares продолжит сам.",
+  "Send the window in front to a bot when you press the shortcut?":
+    "Отправлять переднее окно боту при нажатии сочетания клавиш?",
 };

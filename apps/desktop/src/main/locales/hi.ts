@@ -254,4 +254,6 @@ export const HI_MESSAGES: Record<string, string> = {
   "Use this computer instead": "इसके बजाय इस कंप्यूटर का उपयोग करें",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Lares चलाने के लिए आपके कंप्यूटर को Docker Desktop नाम का एक मुफ़्त ऐप चाहिए। इसे डाउनलोड करें, इंस्टॉल करें और एक बार खोलें। Lares अपने आप आगे बढ़ जाएगा।",
+  "Send the window in front to a bot when you press the shortcut?":
+    "शॉर्टकट दबाने पर सामने वाली विंडो किसी बॉट को भेजें?",
 };
