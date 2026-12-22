@@ -177,6 +177,9 @@ test("MP4 attachments play inside the transcript", async ({ page }, testInfo) =>
     .toBeGreaterThan(0);
   await expect(page.getByRole("dialog", { name })).toHaveCount(0);
   await captureScreenshot(page, testInfo, "inline-video-player");
+  expect(await page.evaluate(() => document.fullscreenEnabled)).toBe(true);
+  await video.evaluate((element) => element.requestFullscreen());
+  await page.evaluate(() => document.exitFullscreen());
   const downloadPromise = page.waitForEvent("download");
   await transcript.getByRole("button", { name: `Download ${name}` }).click();
   expect((await downloadPromise).suggestedFilename()).toBe(name);

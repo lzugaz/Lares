@@ -44,7 +44,12 @@ export function installSessionPermissions(
       );
       return;
     }
-    callback(permission === "notifications" || permission === "clipboard-sanitized-write");
+    // Electron asks before any page element fills the screen, so a video cannot without this.
+    callback(
+      permission === "notifications" ||
+        permission === "clipboard-sanitized-write" ||
+        permission === "fullscreen",
+    );
   });
 
   // "Share screen" in a call: the app's own page, from a click, may share a screen. macOS shows

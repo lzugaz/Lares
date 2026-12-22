@@ -202,7 +202,6 @@ describe("desktop session permissions", () => {
     "clipboard-read",
     "display-capture",
     "geolocation",
-    "fullscreen",
     "fileSystem",
     "openExternal",
     "storage-access",
@@ -212,6 +211,14 @@ describe("desktop session permissions", () => {
     expect(policy.request(permission)).toBe(false);
     // Electron's request/check permission unions differ; unknown strings must also fail closed.
     expect(policy.check(permission as Parameters<CheckHandler>[1])).toBe(false);
+  });
+
+  it("lets only the app's own main frame fill the screen", () => {
+    const policy = policyFixture();
+    expect(policy.request("fullscreen")).toBe(true);
+    expect(policy.request("fullscreen", { isMainFrame: false })).toBe(false);
+    expect(policy.request("fullscreen", { requestingUrl: providerUrl })).toBe(false);
+    expect(policy.request("fullscreen", {}, {} as WebContents)).toBe(false);
   });
 
   it("handles origin-only notification checks without allowing other capabilities", () => {
