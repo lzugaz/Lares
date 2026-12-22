@@ -16,7 +16,7 @@ import { errorText } from "../query/user-error";
 
 type Chat = { botId: string } | { groupId: string };
 
-export interface ScreenShareState {
+interface ScreenShareState {
   status: "idle" | "starting" | "sharing";
   /** Why a share did not start or ended, in words for the person. */
   notice: string;

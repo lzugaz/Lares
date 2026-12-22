@@ -3,9 +3,9 @@ import { ClientError } from "../primitives/client-error.js";
 export type ScreenShareRefusal = "no_vision" | "privacy_hosted";
 
 /** Plain wording for a refusal; the apps translate it, the server sends it as is. */
-export const SCREEN_SHARE_REFUSALS: Record<ScreenShareRefusal, string> = {
+const SCREEN_SHARE_REFUSALS: Record<ScreenShareRefusal, string> = {
   no_vision:
-    "This bot's model can't see images, so your screen isn't sent. Pick a model that can, or run a local vision model such as Qwen2.5-VL or Gemma 3.",
+    "This bot's model can't see images, so your screen isn't sent. Pick a model that can, or run a local vision model such as Qwen3-VL or Gemma 4.",
   privacy_hosted:
     "Privacy mode is on, so your screen can only go to a model on this computer or network. Pick a local vision model, or turn privacy mode off.",
 };

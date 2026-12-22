@@ -116,7 +116,7 @@ import { createBillingService } from "./billing/billing.js";
 import { mountBillingRoutes } from "./billing/billing-webhook.js";
 import { mountBotAccess, prepareMcpAuthorization } from "./bot-access/public-api-routes.js";
 import { mountBotAvatarFiles } from "./bots/bot-avatar-file.js";
-import { createSpeechSummarizer } from "./calls/speech-summary.js";
+import { configuredSpeechSummary } from "./calls/speech-summary.js";
 import { mountVoiceHttpRoutes } from "./calls/voice.js";
 import { homeRetentionSweep } from "./computers/home-retention.js";
 import { mountLocalComputerHost } from "./computers/local-settings.js";
@@ -700,17 +700,11 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       offline: meetingProvider?.describe().capabilities.offline === true,
       billingEnabled: modelCreditsEnabled,
     }),
-    speechSummary:
-      env.voiceSummaryMinChars === undefined
-        ? undefined
-        : {
-            minChars: env.voiceSummaryMinChars,
-            summarize: createSpeechSummarizer({
-              prisma,
-              runtime,
-              resolveModel: executor.resolveModel,
-            }),
-          },
+    speechSummary: configuredSpeechSummary(env.voiceSummaryMinChars, {
+      prisma,
+      runtime,
+      resolveModel: executor.resolveModel,
+    }),
     resolveModel: executor.resolveModel,
     analytics,
     experiments,

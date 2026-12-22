@@ -21,7 +21,15 @@ export type SpeechSummarizer = (
 ) => Promise<string | null>;
 
 /** Summarizes a reply with the bot's own model connection. Null means read the reply in full. */
-export function createSpeechSummarizer(deps: {
+/** The spoken-reply summary a deployment configures, or nothing when it sets no threshold. */
+export function configuredSpeechSummary(
+  minChars: number | undefined,
+  deps: Parameters<typeof createSpeechSummarizer>[0],
+) {
+  return minChars === undefined ? undefined : { minChars, summarize: createSpeechSummarizer(deps) };
+}
+
+function createSpeechSummarizer(deps: {
   prisma: PrismaClient;
   runtime: AgentRuntime;
   resolveModel: (scope: {

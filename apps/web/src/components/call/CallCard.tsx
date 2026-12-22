@@ -232,8 +232,8 @@ export function CallReturnBar() {
         {call.phase === "ringing" ? t`Calling…` : callClock(elapsed)}
       </span>
       {sharing ? (
-        <span className="ms-2 flex items-center gap-1.5 rounded-full bg-destructive px-2 text-destructive-foreground">
-          <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-current" />
+        <span className="ms-2 flex items-center gap-1.5">
+          <span aria-hidden="true" className="size-2.5 animate-pulse rounded-full bg-destructive" />
           {t`Sharing screen`}
         </span>
       ) : null}

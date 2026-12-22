@@ -1,6 +1,6 @@
 import { SCREEN_SHARE_FRAME_TTL_MS, SCREEN_SHARE_FRAMES_HELD } from "./screen-share-frames.js";
 
-export interface HeldScreenFrame {
+interface HeldScreenFrame {
   data: Uint8Array;
   mimeType: "image/jpeg";
   at: number;

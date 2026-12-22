@@ -16,7 +16,7 @@ export function ScreenShareButton({ call }: { call: CallState }) {
     <Button
       variant={sharing ? "default" : "secondary"}
       size="icon-lg"
-      className="size-14 rounded-full md:size-12"
+      className="rounded-full"
       aria-label={sharing ? t`Stop sharing screen` : t`Share screen`}
       aria-pressed={sharing}
       disabled={share.status === "starting"}
@@ -38,11 +38,11 @@ export function ScreenShareStatus({ className }: { className?: string }) {
         role="status"
         data-testid="screen-share-indicator"
         className={cn(
-          "flex items-center justify-center gap-2 rounded-md border border-destructive px-3 py-1.5 text-body text-destructive",
+          "flex items-center justify-center gap-2 rounded-md border border-border px-3 py-1.5 text-body text-foreground",
           className,
         )}
       >
-        <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-destructive" />
+        <span aria-hidden="true" className="size-2.5 animate-pulse rounded-full bg-destructive" />
         <Trans>Sharing screen</Trans>
         <Button variant="ghost" size="xs" onClick={() => stopScreenShare()}>
           <Trans>Stop</Trans>

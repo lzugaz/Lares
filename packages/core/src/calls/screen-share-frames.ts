@@ -9,7 +9,7 @@ export const SCREEN_SHARE_FRAME_TTL_MS = 60_000;
 /** A signature is a grayscale thumbnail this many pixels on a side. */
 export const SCREEN_SHARE_SIGNATURE_SIDE = 24;
 /** Mean brightness change, 0 to 1, that counts as the screen having changed. */
-export const SCREEN_SHARE_CHANGE_THRESHOLD = 0.012;
+const SCREEN_SHARE_CHANGE_THRESHOLD = 0.012;
 
 /** Brightness of each cell of an RGBA picture, averaged down to a small grid. */
 export function frameSignature(
