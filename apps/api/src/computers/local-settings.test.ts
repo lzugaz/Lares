@@ -1,4 +1,10 @@
-import { LOCAL_COMPUTER_HOST_PATH, LOCAL_SETTINGS_TOKEN_HEADER } from "@lares/contracts";
+import { InMemoryRealtimeFanout } from "@lares/adapters";
+import {
+  LOCAL_ACTIVITY_PATH,
+  LOCAL_COMPUTER_HOST_PATH,
+  LOCAL_SETTINGS_TOKEN_HEADER,
+} from "@lares/contracts";
+import { RUN_ACTIVITY_TOPIC } from "@lares/db";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { mountLocalComputerHost, validLocalSettingsToken } from "./local-settings.js";
@@ -7,11 +13,14 @@ const token = "ab".repeat(32);
 function fixture(sandboxProvider = "docker") {
   const upsert = vi.fn(async () => ({}));
   const updateMany = vi.fn(async () => ({ count: 0 }));
+  const findFirst = vi.fn(async (): Promise<{ id: string } | null> => null);
+  const realtime = new InMemoryRealtimeFanout();
   const app = new Hono();
   mountLocalComputerHost(app, {
     token,
     sandboxProvider,
-    prisma: { deploymentSettings: { upsert, updateMany } } as never,
+    prisma: { deploymentSettings: { upsert, updateMany }, run: { findFirst } } as never,
+    realtime,
   });
   const request = (body = "{}", supplied: string | null = token) =>
     app.request(LOCAL_COMPUTER_HOST_PATH, {
@@ -22,7 +31,7 @@ function fixture(sandboxProvider = "docker") {
       },
       body,
     });
-  return { app, request, upsert, updateMany };
+  return { app, request, upsert, updateMany, findFirst, realtime };
 }
 
 describe("native computer host capability", () => {
@@ -72,6 +81,19 @@ describe("native computer host capability", () => {
     expect((await fixture("e2b").request('{"computerHost":"this-mac"}')).status).toBe(403);
     expect((await fixture("local-vm").request('{"computerHost":"this-mac"}')).status).toBe(200);
     expect(f.upsert).toHaveBeenCalledTimes(1);
+  });
+  it("streams whether a bot is working only to the holder of the native token", async () => {
+    const f = fixture();
+    expect((await f.app.request(LOCAL_ACTIVITY_PATH)).status).toBe(401);
+    const response = await f.app.request(LOCAL_ACTIVITY_PATH, {
+      headers: { [LOCAL_SETTINGS_TOKEN_HEADER]: token },
+    });
+    const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
+    expect((await reader.read()).value).toBe("data: 0\n\n");
+    f.findFirst.mockResolvedValue({ id: "run-1" });
+    await f.realtime.publish(RUN_ACTIVITY_TOPIC, "");
+    expect((await reader.read()).value).toBe("data: 1\n\n");
+    await reader.cancel();
   });
   it("clears a saved host choice only under a provider that cannot offer it", async () => {
     const unsupported = fixture("e2b");

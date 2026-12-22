@@ -4557,6 +4557,7 @@ msgstr "Não foi possível cancelar os convites"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "Não foi possível alterar"
 
@@ -9007,6 +9008,10 @@ msgstr "Manter no texto"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Manter memórias"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "Manter este computador ativo enquanto os bots trabalham"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

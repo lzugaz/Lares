@@ -4552,6 +4552,7 @@ msgstr "Не вдалося скасувати запрошення"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "Не вдалося змінити"
 
@@ -9002,6 +9003,10 @@ msgstr "Залишити в тексті"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Зберегти спогади"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "Не присипляти цей комп’ютер, поки боти працюють"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

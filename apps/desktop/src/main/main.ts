@@ -60,6 +60,7 @@ import {
   showSetupWindow,
 } from "./setup/setup-window.js";
 import { createClipboardHandler } from "./system/clipboard.js";
+import { registerKeepAwake } from "./system/keep-awake-ipc.js";
 import {
   configureDesktopMonitoring,
   desktopReportsErrors,
@@ -99,10 +100,7 @@ import {
   screenDriverRelease,
 } from "./this-computer/host-screen.js";
 import * as own from "./this-computer/local-owner.js";
-import {
-  createLocalComputerChoice,
-  saveLocalComputerHost,
-} from "./this-computer/local-settings.js";
+import { createLocalComputerChoice } from "./this-computer/local-settings.js";
 import {
   LocalStackController,
   readStackToken,
@@ -117,6 +115,7 @@ import { NativeStackController, prefetchForUpdate } from "./this-computer/native
 import { defaultSleep } from "./this-computer/native-stack-processes.js";
 import { OllamaEngine } from "./this-computer/ollama-engine.js";
 import { registerPhoneAccessIpc } from "./this-computer/phone-access.js";
+import { saveHostChoice } from "./this-computer/stack-capability.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
 import {
   StackStopMenuAvailability,
@@ -186,18 +185,6 @@ const passkeyRpIds = associatedPasskeyRpIds({
 });
 // Routes WebAuthn to the system passkey sheet (iCloud Keychain and other providers).
 if (passkeyRpIds.length > 0) app.configureWebAuthn({ platformPasskeys: true });
-async function saveHostChoice(computerHost: "docker" | "this-mac") {
-  const origin = new URL(desktop.localStack.webUrl()).origin;
-  const token = await readStackToken(stackDir(app.getPath("userData")));
-  if (!token || !(await desktop.localStack.matchesDesiredStack()))
-    throw new Error(t("Local server is unavailable"));
-  await saveLocalComputerHost({ origin, token }, computerHost, (input, init) =>
-    net.fetch(input instanceof URL ? input.href : input, {
-      ...init,
-      bypassCustomProtocolHandlers: true,
-    }),
-  );
-}
 const localComputerChoice = createLocalComputerChoice({
   save: saveHostChoice,
   revoke: () => desktop.hostComputer?.revoke(),
@@ -871,6 +858,7 @@ app.whenReady().then(async () => {
     if (isManagedComputerRequest(event)) await revokeLocalComputerAccess();
   });
   registerUserDeviceIpc();
+  registerKeepAwake(userDataDir);
   handleIpc(
     "desktop.locale.set",
     createLocaleHandler((locale) => writeUiLocale(userDataDir, locale), installApplicationMenu),

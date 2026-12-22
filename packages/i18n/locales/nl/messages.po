@@ -4557,6 +4557,7 @@ msgstr "Uitnodigingen annuleren mislukt"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "Wijzigen mislukt"
 
@@ -9007,6 +9008,10 @@ msgstr "In de tekst laten"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Herinneringen bewaren"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "Deze computer wakker houden terwijl bots werken"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

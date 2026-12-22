@@ -4557,6 +4557,7 @@ msgstr "Davetler iptal edilemedi"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "Değiştirilemedi"
 
@@ -9007,6 +9008,10 @@ msgstr "Metin olarak bırak"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Hafızayı koru"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "Botlar çalışırken bu bilgisayarı uyanık tut"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

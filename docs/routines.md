@@ -28,6 +28,11 @@ Under **Advanced** you can give a routine its own **Model** and **Thinking** lev
 cheaper model for a simple daily check, or turn on **Remember reported and skipped items** to track
 items over the past 30 days and avoid repeating them.
 
+> [!NOTE]
+> Routines run only while the server is awake. If that is your own computer, the desktop app can
+> [keep it awake while a bot is working](./desktop-app.md#keep-this-computer-awake); it does not wake
+> a sleeping computer at a scheduled time.
+
 ## Triggers
 
 ### On a schedule

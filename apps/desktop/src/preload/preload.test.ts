@@ -62,6 +62,7 @@ describe("desktop preload bridge", () => {
       "clipboard",
       "computer",
       "device",
+      "keepAwake",
       "knowledge",
       "locale",
       "mcpBrowser",

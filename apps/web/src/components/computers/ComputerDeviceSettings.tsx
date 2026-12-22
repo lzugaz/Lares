@@ -12,6 +12,7 @@ import { errorText } from "../../lib/query/user-error";
 import { Notice } from "../Notice";
 import { SettingsGroup, SettingsRow, SettingsSwitchRow } from "../settings/SettingsRows";
 import { AskScreenSettings } from "./AskScreenSettings";
+import { KeepAwakeSettings } from "./KeepAwakeSettings";
 
 type ThisComputer = { allowed: boolean; setAllowed: (allowed: boolean) => Promise<unknown> };
 
@@ -126,6 +127,7 @@ export function ComputerDeviceSettings() {
           }
         />
       ) : null}
+      <KeepAwakeSettings />
       <AskScreenSettings />
       {devicesFailed ? (
         <div className="px-4 py-3">

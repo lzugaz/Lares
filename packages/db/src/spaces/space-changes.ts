@@ -12,6 +12,8 @@ export const accountPreferencesChangesScope = (userId: string) => `preferences:$
 export const vaultChangesScope = (userId: string) => `vault:${userId}`;
 
 const spaceChangesTopic = (spaceId: string) => `space-changes:${spaceId}`;
+/** Told of every run change in any Space, for a follower of the whole server. */
+export const RUN_ACTIVITY_TOPIC = "run-activity";
 
 const PUBLISH_RETRY_MS = 15_000;
 
@@ -27,11 +29,17 @@ export function publishSpaceChange(
   options: { sleep?: (ms: number) => Promise<void> } = {},
 ): Promise<void> {
   if (realtime)
-    void retryWhileDatabaseUnavailable(() => realtime.publish(spaceChangesTopic(spaceId), kind), {
-      source: `${kind} signal`,
-      waitMs: PUBLISH_RETRY_MS,
-      ...options,
-    }).catch((error: unknown) => getLogger().warn("space change signal not published", { error }));
+    void retryWhileDatabaseUnavailable(
+      async () => {
+        await realtime.publish(spaceChangesTopic(spaceId), kind);
+        if (kind === "runs") await realtime.publish(RUN_ACTIVITY_TOPIC, "");
+      },
+      {
+        source: `${kind} signal`,
+        waitMs: PUBLISH_RETRY_MS,
+        ...options,
+      },
+    ).catch((error: unknown) => getLogger().warn("space change signal not published", { error }));
   return Promise.resolve();
 }
 

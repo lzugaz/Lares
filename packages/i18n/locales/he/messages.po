@@ -4557,6 +4557,7 @@ msgstr "לא ניתן לבטל את ההזמנות"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "לא ניתן לשנות"
 
@@ -9007,6 +9008,10 @@ msgstr "השארה בטקסט"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "שמירת הזיכרונות"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "להשאיר את המחשב הזה ער בזמן שהבוטים עובדים"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

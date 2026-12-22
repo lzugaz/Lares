@@ -159,6 +159,12 @@ interface LaresDesktopAskScreen {
 export interface LaresDesktop {
   /** Absent on older desktop releases. */
   askScreen?: LaresDesktopAskScreen;
+  /** Absent on older desktop releases. */
+  keepAwake?: {
+    /** Null unless Lares runs on this computer, where staying awake lets bots finish. */
+    state: () => Promise<{ enabled: boolean } | null>;
+    update: (enabled: boolean) => Promise<{ enabled: boolean } | null>;
+  };
   /** Optional for older desktop releases. Returns false when the native write is refused. */
   clipboard?: {
     writeText: (text: string) => Promise<boolean>;

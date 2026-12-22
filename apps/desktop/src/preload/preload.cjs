@@ -51,6 +51,10 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     openChat: (target) => ipcRenderer.invoke("desktop.askScreen.openChat", target),
     close: () => ipcRenderer.invoke("desktop.askScreen.close"),
   },
+  keepAwake: {
+    state: () => ipcRenderer.invoke("desktop.keepAwake.state"),
+    update: (enabled) => ipcRenderer.invoke("desktop.keepAwake.update", enabled),
+  },
   bots: {
     quitAndStopAvailable: () => ipcRenderer.invoke("desktop.bots.quitAndStopAvailable"),
     quitAndStop: () => ipcRenderer.invoke("desktop.bots.quitAndStop"),

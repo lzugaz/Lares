@@ -32,6 +32,18 @@ To switch later, pick a previously used server in the app menu or use **Change L
 > A local server keeps running after you quit the app, so routines still run. Choose
 > **Quit and Stop Bots** in the app menu to shut it down.
 
+## Keep this computer awake
+
+When Lares runs on **This computer**, the app stops the computer going to sleep on its own while a
+bot is working, including a routine run, and lets it sleep again when the work ends or is waiting on
+you. **Settings → Computers → Keep this computer awake while bots are working** turns this off.
+
+- The display can still turn off and lock.
+- Closing a laptop lid or choosing **Sleep** still puts the computer to sleep, and so can a low
+  battery. Some Linux desktops don't let apps delay sleep.
+- It only holds while the app is running. On Windows and Linux, closing the window quits the app.
+- It does not wake a sleeping computer for a scheduled routine.
+
 ## Let bots use this computer
 
 The desktop app can give bots access to the computer it runs on, to run commands and work with your

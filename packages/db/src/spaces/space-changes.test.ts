@@ -118,7 +118,8 @@ describe("publishSpaceChange", () => {
     await publishSpaceChange(fanout as never, "space-1", "runs", { sleep: async () => {} });
     expect(calls).toBe(1);
     await flush();
-    expect(calls).toBe(2);
+    // The failed send, then the Space's topic and the server-wide one.
+    expect(calls).toBe(3);
   });
 
   it("returns at once and gives up quietly on other failures", async () => {

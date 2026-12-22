@@ -4557,6 +4557,7 @@ msgstr "आमंत्रण रद्द नहीं हो सके"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "बदला नहीं जा सका"
 
@@ -9007,6 +9008,10 @@ msgstr "इनलाइन रखें"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "मेमोरी रखें"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "बॉट काम कर रहे हों तो इस कंप्यूटर को जगाए रखें"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

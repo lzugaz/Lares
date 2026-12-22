@@ -4557,6 +4557,7 @@ msgstr "Nie udało się anulować zaproszeń"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "Nie udało się zmienić"
 
@@ -9007,6 +9008,10 @@ msgstr "Zostaw w wiadomości"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Zachowaj wspomnienia"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "Nie usypiaj tego komputera, gdy boty pracują"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

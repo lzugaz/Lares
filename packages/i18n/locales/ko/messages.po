@@ -4557,6 +4557,7 @@ msgstr "초대를 취소하지 못했습니다"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Could not change"
 msgstr "변경하지 못했습니다"
 
@@ -9007,6 +9008,10 @@ msgstr "텍스트로 유지"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "기억은 유지"
+
+#: apps/web/src/components/computers/KeepAwakeSettings.tsx
+msgid "Keep this computer awake while bots are working"
+msgstr "봇이 작업하는 동안 이 컴퓨터를 깨어 있게 유지"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx

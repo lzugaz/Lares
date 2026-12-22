@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { InMemoryRealtimeFanout } from "@lares/adapters";
 import { LOCAL_COMPUTER_HOST_PATH, LOCAL_SETTINGS_TOKEN_HEADER } from "@lares/contracts";
 import { asSystem, bootstrapUserSpace, createDb, runAsSystem } from "@lares/db";
 import { Hono } from "hono";
@@ -31,7 +32,12 @@ it.skipIf(!databaseUrl)(
         data: { ownerUserId: userId },
       });
       const app = new Hono();
-      mountLocalComputerHost(app, { token, sandboxProvider: "docker", prisma: db.prisma });
+      mountLocalComputerHost(app, {
+        token,
+        sandboxProvider: "docker",
+        prisma: db.prisma,
+        realtime: new InMemoryRealtimeFanout(),
+      });
       for (const procedure of ["me", "models/list", "models/connect"]) {
         const denied = await app.request(`/api/desktop-settings/rpc/${procedure}`, {
           method: "POST",

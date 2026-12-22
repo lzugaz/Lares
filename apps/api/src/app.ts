@@ -842,6 +842,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     token: env.desktopStackToken,
     sandboxProvider: env.sandboxProvider,
     prisma,
+    realtime,
   });
   if (userDeviceHub && userDevices) {
     mountUserDeviceRoutes(app, {
@@ -964,8 +965,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     stop: (options = {}) => {
       if (!options.letRunsFinish) runDrain.end();
       stopped ??= (async () => {
-        // Abort boot waits before draining jobs, so stop() never waits out waitForComputerReady,
-        // and end run claims at once while ordinary requests still finish.
+        // Abort boot waits and run claims first; ordinary requests still finish.
         shutdown.abort();
         // Aborted runs and live phone calls hand themselves back while realtime is still open.
         const runsStopped = Promise.all([runs?.stop(), phoneCalls.drain()]);
