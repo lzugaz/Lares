@@ -19,13 +19,25 @@ msgstr " (непрочитане)"
 msgid "(No subject)"
 msgstr "(Без теми)"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, one {# бот} few {# боти} many {# ботів} other {# бота}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, one {# чат} few {# чати} many {# чатів} other {# чату}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, one {# конектор} few {# конектори} many {# конекторів} other {# конектора}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# файл} few {# файли} many {# файлів} other {# файла}}"
 
@@ -59,6 +71,21 @@ msgstr "{0, plural, one {# спогад} few {# спогади} many {# спог
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, one {ще #} few {ще #} many {ще #} other {ще #}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, one {# пароль або ключ} few {# паролі та ключі} many {# паролів і ключів} other {# пароля та ключа}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, one {# рутина} few {# рутини} many {# рутин} other {# рутини}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -71,6 +98,11 @@ msgstr "{0, plural, one {# навичка} few {# навички} many {# нав
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, one {# простір} few {# простори} many {# просторів} other {# простору}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, one {# таблиця} few {# таблиці} many {# таблиць} other {# таблиці}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1586,6 +1618,10 @@ msgstr "Додати навички"
 msgid "Add the OAuth client's authorization server."
 msgstr "Додайте сервер авторизації клієнта OAuth."
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "Додайте ці ключі знову"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "Додати до рутини"
@@ -2358,6 +2394,10 @@ msgstr "о {times} та {last}"
 msgid "at {timeSelect}"
 msgstr "о {timeSelect}"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "Щонайменше {minimum} символів. Вона потрібна для імпорту, і відновити її неможливо."
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "Прикріпити як файл"
@@ -2788,6 +2828,10 @@ msgstr "Боти в кожному просторі без власного по
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "Боти використовують облікові записи тих, хто їм пише"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "Боти знову питатимуть про дії, які були завжди дозволені."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3400,6 +3444,7 @@ msgstr "Виберіть форму й колір бота або заванта
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3483,6 +3528,10 @@ msgstr "Виберіть теку"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "Виберіть, як користуватися Lares"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "Виберіть ці теки знову"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7035,6 +7084,7 @@ msgstr "Готово"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7105,6 +7155,10 @@ msgstr "Перебіг завантаження"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "Завантажити таблицю"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "Завантажте ці локальні моделі"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7614,6 +7668,7 @@ msgstr "Термін дії"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7638,6 +7693,7 @@ msgstr "Експортувати чат"
 msgid "Export CSV"
 msgstr "Експортувати CSV"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "Експорт даних"
@@ -8457,6 +8513,7 @@ msgid "Images and video"
 msgstr "Зображення й відео"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8494,7 +8551,12 @@ msgstr "Імпортувати CSV"
 msgid "Import data"
 msgstr "Імпортувати дані"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "Імпортувати без них"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8568,6 +8630,10 @@ msgstr "Розбір вхідних"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "Включити ключі API"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "Включити паролі та ключі"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11594,6 +11660,11 @@ msgstr "Ключ доступу"
 msgid "Passkeys"
 msgstr "Ключі доступу"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "Парольна фраза"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12331,6 +12402,10 @@ msgstr "Рекомендовано"
 msgid "Reconnect"
 msgstr "Під'єднати знову"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "Підключіть месенджери знову"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "Під'єднати OAuth знову"
@@ -12779,6 +12854,10 @@ msgstr "Поновлюється {day}"
 msgid "Reopen"
 msgstr "Відкрити знову"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "Повторіть парольну фразу"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13204,6 +13283,10 @@ msgstr "Посилання на рутину неповне"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "Рутини"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "Рутини призупинено. Увімкніть потрібні."
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14307,6 +14390,7 @@ msgstr "Увійти"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15212,6 +15296,10 @@ msgstr "Це не експорт Grok Bot. Виберіть ZIP-архів аб�
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Це не експорт Grok Bot. Вставте всю відповідь бота."
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "Ця парольна фраза неправильна."
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "Цей URL не схожий на сервер Lares"
@@ -15316,6 +15404,10 @@ msgstr "Можливо, власник вимкнув посилання або 
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "Сторінку й вибраний коментар надіслано для підготовки виправлення."
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "Парольні фрази не збігаються."
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16292,6 +16384,10 @@ msgstr "Відв'язати"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "Модель поза списком"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "Розблокувати паролі та ключі"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

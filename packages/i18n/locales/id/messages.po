@@ -18,13 +18,25 @@ msgstr " (belum dibaca)"
 msgid "(No subject)"
 msgstr "(Tanpa subjek)"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, other {# bot}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, other {# obrolan}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, other {# konektor}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, other {# file}}"
 
@@ -58,6 +70,21 @@ msgstr "{0, plural, other {# memori}}"
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, other {# lainnya}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, other {# halaman}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, other {# kata sandi dan kunci}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, other {# rutinitas}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -70,6 +97,11 @@ msgstr "{0, plural, other {# skill}}"
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, other {# ruang}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, other {# tabel}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1585,6 +1617,10 @@ msgstr "Tambah keahlian"
 msgid "Add the OAuth client's authorization server."
 msgstr "Tambahkan server otorisasi klien OAuth."
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "Tambahkan lagi kunci ini"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "Tambahkan ke rutinitas"
@@ -2357,6 +2393,10 @@ msgstr "pukul {times} dan {last}"
 msgid "at {timeSelect}"
 msgstr "pukul {timeSelect}"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "Minimal {minimum} karakter. Anda memerlukannya untuk mengimpor, dan tidak dapat dipulihkan."
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "Lampirkan sebagai file"
@@ -2787,6 +2827,10 @@ msgstr "Bot di setiap Ruang tanpa penyedianya sendiri akan berhenti menggunakann
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "Bot menggunakan akun siapa pun yang mengiriminya pesan"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "Bot akan bertanya lagi untuk tindakan yang selalu Anda izinkan."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3399,6 +3443,7 @@ msgstr "Pilih bentuk bot, warna, atau unggah gambar"
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3482,6 +3527,10 @@ msgstr "Pilih folder"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "Pilih cara menggunakan Lares"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "Pilih lagi folder ini"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7034,6 +7083,7 @@ msgstr "Selesai"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7104,6 +7154,10 @@ msgstr "Kemajuan unduhan"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "Unduh tabel"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "Unduh model lokal ini"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7613,6 +7667,7 @@ msgstr "Masa berlaku"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7637,6 +7692,7 @@ msgstr "Ekspor obrolan"
 msgid "Export CSV"
 msgstr "Ekspor CSV"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "Ekspor data"
@@ -8456,6 +8512,7 @@ msgid "Images and video"
 msgstr "Gambar dan video"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8493,7 +8550,12 @@ msgstr "Impor CSV"
 msgid "Import data"
 msgstr "Impor data"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "Impor tanpa itu"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8567,6 +8629,10 @@ msgstr "Triase kotak masuk"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "Sertakan kunci API"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "Sertakan kata sandi dan kunci"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11593,6 +11659,11 @@ msgstr "Passkey"
 msgid "Passkeys"
 msgstr "Passkey"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "Frasa sandi"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12330,6 +12401,10 @@ msgstr "Direkomendasikan"
 msgid "Reconnect"
 msgstr "Hubungkan ulang"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "Hubungkan lagi pesan"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "Hubungkan ulang OAuth"
@@ -12778,6 +12853,10 @@ msgstr "Diperpanjang {day}"
 msgid "Reopen"
 msgstr "Buka kembali"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "Ulangi frasa sandi"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13203,6 +13282,10 @@ msgstr "Tautan rutinitas tidak lengkap"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "Rutinitas"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "Rutinitas dijeda. Aktifkan yang Anda inginkan."
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14306,6 +14389,7 @@ msgstr "Masuk"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15211,6 +15295,10 @@ msgstr "Ini bukan hasil ekspor Grok Bot. Pilih file .zip atau tempel seluruh bal
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Itu bukan ekspor Bot Grok. Tempel seluruh balasan Bot."
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "Frasa sandi itu salah."
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "URL tersebut tidak terlihat seperti server Lares"
@@ -15315,6 +15403,10 @@ msgstr "Pemiliknya mungkin telah menonaktifkan tautannya atau menghapusnya."
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "Halaman dan komentar yang dipilih dikirim untuk menyusun draf revisi."
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "Frasa sandi tidak cocok."
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16291,6 +16383,10 @@ msgstr "Putuskan tautan"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "Model tidak terdaftar"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "Buka kata sandi dan kunci"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

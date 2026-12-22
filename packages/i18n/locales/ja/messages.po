@@ -24,13 +24,25 @@ msgstr "（未読）"
 msgid "(No subject)"
 msgstr "（件名なし）"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, other {ボット#件}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, other {チャット#件}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, other {#個のコネクタ}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, other {#個のファイル}}"
 
@@ -64,6 +76,21 @@ msgstr "{0, plural, other {# 件のメモリ}}"
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, other {他#件}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, other {ページ#件}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, other {パスワードとキー#件}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, other {ルーティン#件}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -76,6 +103,11 @@ msgstr "{0, plural, other {#個のスキル}}"
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, other {#個のスペース}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, other {テーブル#件}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1591,6 +1623,10 @@ msgstr "スキルを追加"
 msgid "Add the OAuth client's authorization server."
 msgstr "OAuthクライアントの認証サーバーを追加してください。"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "これらのキーを追加し直す"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "ルーティンに追加"
@@ -2363,6 +2399,10 @@ msgstr "{times}と{last}に"
 msgid "at {timeSelect}"
 msgstr "{timeSelect}に"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "{minimum}文字以上。インポートに必要で、復元はできません。"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "ファイルとして添付"
@@ -2793,6 +2833,10 @@ msgstr "独自のプロバイダーがないすべてのスペースのボット
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "ボットはメッセージを送った人のアカウントを使用します"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "常に許可していた操作も、ボットは再び確認します。"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3405,6 +3449,7 @@ msgstr "ボットの形や色を選ぶか、画像をアップロード"
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3488,6 +3533,10 @@ msgstr "フォルダを選択"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "Laresの使い方を選択"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "これらのフォルダを選び直す"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7040,6 +7089,7 @@ msgstr "完了"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7110,6 +7160,10 @@ msgstr "ダウンロードの進行状況"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "表をダウンロード"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "これらのローカルモデルをダウンロード"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7619,6 +7673,7 @@ msgstr "有効期限"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7643,6 +7698,7 @@ msgstr "チャットをエクスポート"
 msgid "Export CSV"
 msgstr "CSV をエクスポート"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "データをエクスポート"
@@ -8462,6 +8518,7 @@ msgid "Images and video"
 msgstr "画像と動画"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8499,7 +8556,12 @@ msgstr "CSVをインポート"
 msgid "Import data"
 msgstr "データをインポート"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "含めずにインポート"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8573,6 +8635,10 @@ msgstr "受信トレイの仕分け"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "APIキーを含める"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "パスワードとキーを含める"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11599,6 +11665,11 @@ msgstr "パスキー"
 msgid "Passkeys"
 msgstr "パスキー"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12336,6 +12407,10 @@ msgstr "おすすめ"
 msgid "Reconnect"
 msgstr "再接続"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "メッセージ連携を再接続"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "OAuthを再接続"
@@ -12784,6 +12859,10 @@ msgstr "{day}に更新"
 msgid "Reopen"
 msgstr "再度開く"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "パスフレーズを再入力"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13209,6 +13288,10 @@ msgstr "ルーティンのリンクが不完全です"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "ルーティン"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "ルーティンは一時停止しています。必要なものをオンにしてください。"
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14312,6 +14395,7 @@ msgstr "ログイン"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15217,6 +15301,10 @@ msgstr "Grok Bot のエクスポートではありません。.zip ファイル�
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "これはGrok ボットのエクスポートではありません。ボットの返信全体を貼り付けてください。"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "パスフレーズが正しくありません。"
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "そのURLはLaresサーバーではないようです"
@@ -15321,6 +15409,10 @@ msgstr "所有者がリンクをオフにしたか、ページを削除した可
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "改訂版の下書きを作成するため、ページと選択したコメントが送信されます。"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "パスフレーズが一致しません。"
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16297,6 +16389,10 @@ msgstr "リンクを解除"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "未掲載のモデル"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "パスワードとキーのロックを解除"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

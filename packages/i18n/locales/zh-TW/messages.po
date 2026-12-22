@@ -25,13 +25,25 @@ msgstr "（未讀）"
 msgid "(No subject)"
 msgstr "（無主旨）"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, other {# 個機器人}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, other {# 個聊天}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, other {# 個連接器}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, other {# 個檔案}}"
 
@@ -65,6 +77,21 @@ msgstr "{0, plural, other {# 則記憶}}"
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, other {另有 # 項}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, other {# 個頁面}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, other {# 個密碼和金鑰}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, other {# 個例行任務}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -77,6 +104,11 @@ msgstr "{0, plural, other {# 項技能}}"
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, other {# 個空間}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, other {# 個表格}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1592,6 +1624,10 @@ msgstr "新增技能"
 msgid "Add the OAuth client's authorization server."
 msgstr "新增 OAuth 用戶端的授權伺服器。"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "重新新增這些金鑰"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "加入例行任務"
@@ -2364,6 +2400,10 @@ msgstr "{times}和{last}"
 msgid "at {timeSelect}"
 msgstr "{timeSelect}"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "至少 {minimum} 個字元。匯入時需要它，且無法找回。"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "以檔案附加"
@@ -2794,6 +2834,10 @@ msgstr "所有未設定自己供應商的空間中的機器人將停止使用它
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "機器人會使用傳訊者的帳號"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "對於以前一律允許的動作，機器人會再次詢問。"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3406,6 +3450,7 @@ msgstr "選擇機器人形狀和顏色，或上傳圖片"
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3489,6 +3534,10 @@ msgstr "選擇資料夾"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "選擇 Lares 的使用方式"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "重新選擇這些資料夾"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7041,6 +7090,7 @@ msgstr "已完成"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7111,6 +7161,10 @@ msgstr "下載進度"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "下載表格"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "下載這些本機模型"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7620,6 +7674,7 @@ msgstr "到期日"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7644,6 +7699,7 @@ msgstr "匯出聊天"
 msgid "Export CSV"
 msgstr "匯出 CSV"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "匯出資料"
@@ -8463,6 +8519,7 @@ msgid "Images and video"
 msgstr "圖片和影片"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8500,7 +8557,12 @@ msgstr "匯入 CSV"
 msgid "Import data"
 msgstr "匯入資料"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "不包含它們匯入"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8574,6 +8636,10 @@ msgstr "收件匣整理"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "包含 API 金鑰"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "包含密碼和金鑰"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11600,6 +11666,11 @@ msgstr "通行金鑰"
 msgid "Passkeys"
 msgstr "通行金鑰"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "通關密語"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12337,6 +12408,10 @@ msgstr "推薦"
 msgid "Reconnect"
 msgstr "重新連線"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "重新連接訊息應用程式"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "重新連線 OAuth"
@@ -12785,6 +12860,10 @@ msgstr "於 {day} 續訂"
 msgid "Reopen"
 msgstr "重新開啟"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "再次輸入通關密語"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13210,6 +13289,10 @@ msgstr "例行任務連結不完整"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "例行任務"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "例行任務已暫停。請開啟需要的任務。"
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14313,6 +14396,7 @@ msgstr "登入"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15218,6 +15302,10 @@ msgstr "這不是 Grok Bot 的匯出內容。請選擇 .zip 檔或貼上機器�
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "這不是 Grok Bot 的匯出內容。請貼上該 Bot 的完整回覆。"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "通關密語不正確。"
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "該地址看起來不是 Lares 伺服器"
@@ -15322,6 +15410,10 @@ msgstr "擁有者可能已關閉連結或刪除了它。"
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "將傳送頁面和所選留言，用於草擬修訂。"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "兩次輸入的通關密語不一致。"
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16298,6 +16390,10 @@ msgstr "取消關聯"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "未列出的模型"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "解鎖密碼和金鑰"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

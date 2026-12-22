@@ -16,6 +16,7 @@ test("exports the account shown on its own page after confirming identity", asyn
   await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();
   await captureScreenshot(page, testInfo, "account-data-export");
   await page.getByRole("button", { name: "Export data" }).click();
+  await page.getByTestId("account-export-confirm").click();
   const confirm = page.getByRole("dialog", { name: "Confirm it's you" });
   await confirm.getByLabel("Password", { exact: true }).fill(password);
   const [download] = await Promise.all([

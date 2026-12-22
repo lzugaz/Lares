@@ -24,13 +24,25 @@ msgstr " (غير مقروءة)"
 msgid "(No subject)"
 msgstr "(بلا موضوع)"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, zero {# بوت} one {بوت واحد} two {بوتان} few {# بوتات} many {# بوتًا} other {# بوت}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, zero {# محادثة} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, one {موصل واحد} two {موصلان} few {# موصلات} many {# موصلًا} other {# موصل}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}"
 
@@ -64,6 +76,21 @@ msgstr "{0, plural, one {ذاكرة واحدة} two {ذاكرتان} few {# ذا
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, one {وواحد آخر} two {واثنان آخران} few {و# أخرى} many {و# أخرى} other {و# أخرى}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, zero {# صفحة} one {صفحة واحدة} two {صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, zero {# كلمة مرور أو مفتاح} one {كلمة مرور أو مفتاح واحد} two {كلمتا مرور أو مفتاحان} few {# كلمات مرور ومفاتيح} many {# كلمة مرور ومفتاحًا} other {# كلمة مرور ومفتاح}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, zero {# روتين} one {روتين واحد} two {روتينان} few {# روتينات} many {# روتينًا} other {# روتين}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -76,6 +103,11 @@ msgstr "{0, plural, one {مهارة واحدة} two {مهارتان} few {# مه
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, one {مساحة واحدة} two {مساحتان} few {# مساحات} many {# مساحة} other {# مساحة}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, zero {# جدول} one {جدول واحد} two {جدولان} few {# جداول} many {# جدولًا} other {# جدول}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1591,6 +1623,10 @@ msgstr "إضافة مهارات"
 msgid "Add the OAuth client's authorization server."
 msgstr "أضف خادم التفويض الخاص بعميل OAuth."
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "أضف هذه المفاتيح مرة أخرى"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "إضافة إلى الروتين"
@@ -2363,6 +2399,10 @@ msgstr "في {times} و{last}"
 msgid "at {timeSelect}"
 msgstr "في {timeSelect}"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "{minimum} حرفًا على الأقل. ستحتاج إليها للاستيراد، ولا يمكن استعادتها."
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "إرفاق كملف"
@@ -2793,6 +2833,10 @@ msgstr "تتوقف البوتات في كل مساحة ليس لها مزوّد 
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "تستخدم البوتات حسابات من يراسلها"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "ستطلب البوتات الإذن مرة أخرى للإجراءات التي كنت تسمح بها دائمًا."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3405,6 +3449,7 @@ msgstr "اختر شكل البوت أو لونه، أو ارفع صورة"
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3488,6 +3533,10 @@ msgstr "اختيار مجلد"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "اختر طريقة استخدام Lares"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "اختر هذه المجلدات مرة أخرى"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7040,6 +7089,7 @@ msgstr "تم"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7110,6 +7160,10 @@ msgstr "تقدّم التنزيل"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "تنزيل الجدول"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "نزّل هذه النماذج المحلية"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7619,6 +7673,7 @@ msgstr "تاريخ انتهاء الصلاحية"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7643,6 +7698,7 @@ msgstr "تصدير المحادثة"
 msgid "Export CSV"
 msgstr "تصدير CSV"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "تصدير البيانات"
@@ -8462,6 +8518,7 @@ msgid "Images and video"
 msgstr "الصور والفيديو"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8499,7 +8556,12 @@ msgstr "استيراد CSV"
 msgid "Import data"
 msgstr "استيراد البيانات"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "الاستيراد من دونها"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8573,6 +8635,10 @@ msgstr "فرز صندوق الوارد"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "تضمين مفاتيح API"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "تضمين كلمات المرور والمفاتيح"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11599,6 +11665,11 @@ msgstr "مفتاح المرور"
 msgid "Passkeys"
 msgstr "مفاتيح المرور"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "عبارة المرور"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12336,6 +12407,10 @@ msgstr "موصى به"
 msgid "Reconnect"
 msgstr "إعادة الاتصال"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "أعد ربط المراسلة"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "إعادة اتصال OAuth"
@@ -12784,6 +12859,10 @@ msgstr "يتجدد في {day}"
 msgid "Reopen"
 msgstr "إعادة الفتح"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "كرّر عبارة المرور"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13209,6 +13288,10 @@ msgstr "رابط الروتين غير مكتمل"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "الروتينات"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "الروتينات متوقفة مؤقتًا. شغّل ما تريده منها."
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14312,6 +14395,7 @@ msgstr "تسجيل الدخول"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15217,6 +15301,10 @@ msgstr "هذا الملف ليس تصديرًا من Grok Bot. اختر ملف .
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "هذا ليس ملف تصدير Grok Bot. الصق رد البوت بالكامل."
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "عبارة المرور هذه غير صحيحة."
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "لا يبدو أن عنوان URL هذا لخادم Lares"
@@ -15321,6 +15409,10 @@ msgstr "ربما أوقف المالك رابطه أو حذفه."
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "تُرسل الصفحة والتعليق المحدد لصياغة مسودة مراجعة."
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "عبارتا المرور غير متطابقتين."
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16297,6 +16389,10 @@ msgstr "إلغاء الربط"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "نموذج غير مُدرج"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "فتح كلمات المرور والمفاتيح"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

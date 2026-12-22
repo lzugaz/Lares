@@ -18,13 +18,25 @@ msgstr " (ยังไม่อ่าน)"
 msgid "(No subject)"
 msgstr "(ไม่มีหัวเรื่อง)"
 
+#. placeholder {0}: summary.bots
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# bot} other {# bots}}"
+msgstr "{0, plural, other {บอท # ตัว}}"
+
+#. placeholder {0}: summary.chats
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# chat} other {# chats}}"
+msgstr "{0, plural, other {แชท # รายการ}}"
+
 #. placeholder {0}: servers.length
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "{0, plural, one {# connector} other {# connectors}}"
 msgstr "{0, plural, other {# คอนเนกเตอร์}}"
 
 #. placeholder {0}: skill.files.length
+#. placeholder {0}: summary.files
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, other {# ไฟล์}}"
 
@@ -58,6 +70,21 @@ msgstr "{0, plural, other {ความจำ # รายการ}}"
 msgid "{0, plural, one {# more} other {# more}}"
 msgstr "{0, plural, other {อีก #}}"
 
+#. placeholder {0}: summary.pages
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# page} other {# pages}}"
+msgstr "{0, plural, other {เพจ # หน้า}}"
+
+#. placeholder {0}: summary.secrets
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
+msgstr "{0, plural, other {รหัสผ่านและคีย์ # รายการ}}"
+
+#. placeholder {0}: summary.routines
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# routine} other {# routines}}"
+msgstr "{0, plural, other {รูทีน # รายการ}}"
+
 #. placeholder {0}: count ?? 0
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -70,6 +97,11 @@ msgstr "{0, plural, other {# สกิล}}"
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, other {# สเปซ}}"
+
+#. placeholder {0}: summary.tables
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "{0, plural, one {# table} other {# tables}}"
+msgstr "{0, plural, other {ตาราง # ตาราง}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -1585,6 +1617,10 @@ msgstr "เพิ่มสกิล"
 msgid "Add the OAuth client's authorization server."
 msgstr "เพิ่มเซิร์ฟเวอร์การให้สิทธิ์ของไคลเอนต์ OAuth"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Add these keys again"
+msgstr "เพิ่มคีย์เหล่านี้อีกครั้ง"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Add to routine"
 msgstr "เพิ่มในรูทีน"
@@ -2357,6 +2393,10 @@ msgstr "เวลา {times} และ {last}"
 msgid "at {timeSelect}"
 msgstr "เวลา {timeSelect}"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "At least {minimum} characters. You need it to import, and it can't be recovered."
+msgstr "อย่างน้อย {minimum} อักขระ ต้องใช้ในการนำเข้า และกู้คืนไม่ได้"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach as file"
 msgstr "แนบเป็นไฟล์"
@@ -2787,6 +2827,10 @@ msgstr "บอทในทุกสเปซที่ไม่มีผู้ใ
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "บอทจะใช้บัญชีของผู้ที่ส่งข้อความถึงบอท"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Bots will ask again for actions you had always allowed."
+msgstr "บอทจะถามอีกครั้งสำหรับการกระทำที่คุณเคยอนุญาตเสมอ"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bots with their own computer"
@@ -3399,6 +3443,7 @@ msgstr "เลือกรูปทรงหรือสีของบอท �
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/mobile/lib/composer/composer-model.ts
 #: apps/web/src/components/models/FoundModelPicker.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -3482,6 +3527,10 @@ msgstr "เลือกโฟลเดอร์"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Lares"
 msgstr "เลือกวิธีใช้งาน Lares"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Choose these folders again"
+msgstr "เลือกโฟลเดอร์เหล่านี้อีกครั้ง"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7034,6 +7083,7 @@ msgstr "เสร็จสิ้น"
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -7104,6 +7154,10 @@ msgstr "ความคืบหน้าการดาวน์โหลด"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Download table"
 msgstr "ดาวน์โหลดตาราง"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Download these local models"
+msgstr "ดาวน์โหลดโมเดลในเครื่องเหล่านี้"
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Download update"
@@ -7613,6 +7667,7 @@ msgstr "วันหมดอายุ"
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
@@ -7637,6 +7692,7 @@ msgstr "ส่งออกแชท"
 msgid "Export CSV"
 msgstr "ส่งออก CSV"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "ส่งออกข้อมูล"
@@ -8456,6 +8512,7 @@ msgid "Images and video"
 msgstr "รูปภาพและวิดีโอ"
 
 #: apps/mobile/app/(settings)/vault.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 msgid "Import"
@@ -8493,7 +8550,12 @@ msgstr "นำเข้า CSV"
 msgid "Import data"
 msgstr "นำเข้าข้อมูล"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Import without them"
+msgstr "นำเข้าโดยไม่รวม"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "Imported"
@@ -8567,6 +8629,10 @@ msgstr "คัดกรองกล่องจดหมาย"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Include API keys"
 msgstr "รวม API key ด้วย"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Include passwords and keys"
+msgstr "รวมรหัสผ่านและคีย์"
 
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Collections.tsx
@@ -11593,6 +11659,11 @@ msgstr "พาสคีย์"
 msgid "Passkeys"
 msgstr "พาสคีย์"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Passphrase"
+msgstr "วลีรหัสผ่าน"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
@@ -12330,6 +12401,10 @@ msgstr "แนะนำ"
 msgid "Reconnect"
 msgstr "เชื่อมต่อใหม่"
 
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Reconnect messaging"
+msgstr "เชื่อมต่อการรับส่งข้อความอีกครั้ง"
+
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Reconnect OAuth"
 msgstr "เชื่อมต่อ OAuth ใหม่"
@@ -12778,6 +12853,10 @@ msgstr "ต่ออายุวันที่ {day}"
 msgid "Reopen"
 msgstr "เปิดอีกครั้ง"
 
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "Repeat passphrase"
+msgstr "พิมพ์วลีรหัสผ่านอีกครั้ง"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Repeated in the file"
@@ -13203,6 +13282,10 @@ msgstr "ลิงก์รูทีนไม่สมบูรณ์"
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Routines"
 msgstr "รูทีน"
+
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
+msgid "Routines are paused. Turn on the ones you want."
+msgstr "รูทีนถูกหยุดชั่วคราว เปิดรายการที่ต้องการ"
 
 #: apps/mobile/app/paywall.tsx
 #: apps/web/src/pages/auth/Paywall.tsx
@@ -14306,6 +14389,7 @@ msgstr "เข้าสู่ระบบ"
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/lib/auth/passkeys.ts
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -15211,6 +15295,10 @@ msgstr "นี่ไม่ใช่ข้อมูลส่งออกของ
 msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "นี่ไม่ใช่ไฟล์ส่งออกของ Grok Bot ให้วางคำตอบทั้งหมดของบอท"
 
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "That passphrase is not right."
+msgstr "วลีรหัสผ่านไม่ถูกต้อง"
+
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Lares server"
 msgstr "URL นี้ดูเหมือนไม่ใช่เซิร์ฟเวอร์ Lares"
@@ -15315,6 +15403,10 @@ msgstr "เจ้าของอาจปิดลิงก์นี้หรื
 #: packages/i18n/src/page-review.ts
 msgid "The page and selected comment are sent to draft a revision."
 msgstr "เพจและความคิดเห็นที่เลือกจะถูกส่งเพื่อร่างฉบับแก้ไข"
+
+#: apps/web/src/components/settings/account-data/ExportDialog.tsx
+msgid "The passphrases don't match."
+msgstr "วลีรหัสผ่านไม่ตรงกัน"
 
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "The provider couldn't serve the model selected for this bot."
@@ -16291,6 +16383,10 @@ msgstr "ยกเลิกการเชื่อมโยง"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"
 msgstr "โมเดลที่ไม่อยู่ในรายการ"
+
+#: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
+msgid "Unlock passwords and keys"
+msgstr "ปลดล็อกรหัสผ่านและคีย์"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx

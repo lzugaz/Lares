@@ -47,6 +47,28 @@ vi.mock("../../lib/query/rpc", () => {
     recheckSessionOnUnauthorized: () => undefined,
   };
 });
+// The dialogs are plain forms; here they are stand-ins that answer at once.
+vi.mock("./account-data/ExportDialog", () => ({
+  ExportDialog: ({ onExport }: { onExport: (passphrase: string | null) => void }) => (
+    <>
+      <button type="button" data-testid="export-plain" onClick={() => onExport(null)} />
+      <button
+        type="button"
+        data-testid="export-sealed"
+        onClick={() => onExport("pass phrase 123")}
+      />
+    </>
+  ),
+}));
+vi.mock("./account-data/PassphraseDialog", () => ({
+  PassphraseDialog: ({ onSubmit }: { onSubmit: (passphrase: string | null) => void }) => (
+    <button type="button" data-testid="unlock" onClick={() => onSubmit("pass phrase é")} />
+  ),
+}));
+vi.mock("./account-data/ImportSummaryDialog", () => ({
+  needsAction: () => false,
+  ImportSummaryDialog: () => null,
+}));
 vi.mock("@lares/ui-web", () => ({
   Button: ({ variant: _variant, ...props }: ComponentProps<"button"> & { variant?: string }) => (
     <button type="button" {...props} />
@@ -92,6 +114,12 @@ function button(name: string) {
   return match;
 }
 
+async function press(testId: string) {
+  await act(async () => {
+    container.querySelector<HTMLButtonElement>(`[data-testid="${testId}"]`)!.click();
+  });
+}
+
 async function chooseFile(file: File) {
   const input = container.querySelector<HTMLInputElement>('[data-testid="account-import-file"]')!;
   Object.defineProperty(input, "files", { configurable: true, value: [file] });
@@ -115,6 +143,7 @@ it("confirms identity before minting the export token, then downloads it by link
   await render();
 
   await act(async () => button("Export").click());
+  await press("export-plain");
   expect(clicked).toHaveLength(0);
   await act(async () => {
     container.querySelector<HTMLButtonElement>('[data-testid="identity-confirm"]')!.click();
@@ -127,6 +156,53 @@ it("confirms identity before minting the export token, then downloads it by link
   expect(link.searchParams.get("token")).toBe("tok/en+1");
   expect(clicked[0]!.hasAttribute("download")).toBe(true);
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("sends the passphrase in a form body, never in the address", async () => {
+  const posted: Array<{ action: string; method: string; fields: Record<string, string> }> = [];
+  vi.spyOn(HTMLFormElement.prototype, "submit").mockImplementation(function (
+    this: HTMLFormElement,
+  ) {
+    posted.push({
+      action: this.getAttribute("action")!,
+      method: this.method,
+      fields: Object.fromEntries(new FormData(this)) as Record<string, string>,
+    });
+  });
+  accountToken.mockResolvedValue({ token: "tok" });
+  await render();
+
+  await act(async () => button("Export").click());
+  await press("export-sealed");
+
+  expect(posted).toEqual([
+    {
+      action: "/api/account/export",
+      method: "post",
+      fields: { token: "tok", passphrase: "pass phrase 123" },
+    },
+  ]);
+});
+
+it("asks for the passphrase and sends the file again with it", async () => {
+  fetchMock
+    .mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "Enter it", code: "passphrase_required" }), {
+        status: 400,
+      }),
+    )
+    .mockResolvedValueOnce(new Response(JSON.stringify({ spaces: [] }), { status: 200 }));
+  await render();
+
+  await chooseFile(new File(["zip"], "lares-export.zip"));
+  expect(toast.error).not.toHaveBeenCalled();
+  await press("unlock");
+
+  expect(fetchMock.mock.calls[1]![1].headers).toEqual({
+    "content-type": "application/zip",
+    "x-lares-passphrase": "pass%20phrase%20%C3%A9",
+  });
+  expect(toast.success).toHaveBeenCalledWith("Imported");
 });
 
 it("uploads the chosen archive and refreshes spaces", async () => {

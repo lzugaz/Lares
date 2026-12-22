@@ -17,6 +17,7 @@ test("restores an account ZIP into the account shown on the import page", async 
   expect(new URL(importUrl).pathname).toBe(ACCOUNT_IMPORT_PAGE_PATH);
   await page.goto(ACCOUNT_EXPORT_PAGE_PATH);
   await page.getByRole("button", { name: "Export data" }).click();
+  await page.getByTestId("account-export-confirm").click();
   const confirm = page.getByRole("dialog", { name: "Confirm it's you" });
   await confirm.getByLabel("Password", { exact: true }).fill(password);
   const [download] = await Promise.all([
