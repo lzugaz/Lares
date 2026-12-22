@@ -228,6 +228,7 @@ msgstr "{0} 的合并间隔（小时）"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} 行"
@@ -2549,6 +2550,7 @@ msgstr "返回会议"
 msgid "Back to sign in"
 msgstr "返回登录"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "返回表格"
@@ -3346,6 +3348,7 @@ msgstr "请查看邮箱"
 msgid "Checkbox"
 msgstr "复选框"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "已勾选"
@@ -6365,6 +6368,7 @@ msgstr "数据"
 msgid "Data"
 msgstr "数据"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "你和你的机器人共同填写的数据库，就像一个简单的电子表格"
@@ -10641,6 +10645,10 @@ msgstr "无行"
 msgid "No rows match"
 msgstr "没有匹配的行"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "还没有行"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "没有符合筛选的运行记录。"
@@ -10680,6 +10688,7 @@ msgstr "暂无提交"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "未找到受支持的显卡，因此模型将在处理器上运行。"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "还没有表格"
@@ -15047,6 +15056,9 @@ msgstr "表格"
 msgid "Table to link to"
 msgstr "要链接的表格"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "重试"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "未分配"
 msgid "Unavailable organization model"
 msgstr "不可用的组织模型"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "未勾选"

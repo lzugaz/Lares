@@ -228,6 +228,7 @@ msgstr "{0} 묶음 간격(시간)"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0}개 행"
@@ -2549,6 +2550,7 @@ msgstr "회의로 돌아가기"
 msgid "Back to sign in"
 msgstr "로그인으로 돌아가기"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "표 목록으로 돌아가기"
@@ -3346,6 +3348,7 @@ msgstr "이메일을 확인하세요"
 msgid "Checkbox"
 msgstr "체크박스"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "선택됨"
@@ -6365,6 +6368,7 @@ msgstr "데이터"
 msgid "Data"
 msgstr "데이터"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "나와 봇이 함께 채우는 간단한 스프레드시트 같은 데이터베이스"
@@ -10641,6 +10645,10 @@ msgstr "행 없음"
 msgid "No rows match"
 msgstr "일치하는 행 없음"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "아직 행이 없습니다"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "이 필터와 일치하는 실행이 없습니다."
@@ -10680,6 +10688,7 @@ msgstr "제출 없음"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "지원되는 그래픽 카드를 찾을 수 없어 모델이 프로세서에서 실행됩니다."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "아직 표가 없습니다"
@@ -15047,6 +15056,9 @@ msgstr "표"
 msgid "Table to link to"
 msgstr "연결할 표"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "다시 시도"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "섹션 없음"
 msgid "Unavailable organization model"
 msgstr "사용할 수 없는 조직 모델"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "선택 안 됨"

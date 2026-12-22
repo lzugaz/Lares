@@ -228,6 +228,7 @@ msgstr "{0} के समूहन घंटे"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} पंक्तियाँ"
@@ -2549,6 +2550,7 @@ msgstr "मीटिंग पर वापस जाएं"
 msgid "Back to sign in"
 msgstr "साइन इन पर वापस जाएँ"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "तालिकाओं पर वापस जाएँ"
@@ -3346,6 +3348,7 @@ msgstr "अपना ईमेल देखें"
 msgid "Checkbox"
 msgstr "चेकबॉक्स"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "चुना हुआ"
@@ -6365,6 +6368,7 @@ msgstr "डेटा"
 msgid "Data"
 msgstr "डेटा"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "डेटाबेस जिन्हें आप और आपके बॉट मिलकर भरते हैं, एक सरल स्प्रेडशीट की तरह"
@@ -10641,6 +10645,10 @@ msgstr "कोई पंक्ति नहीं"
 msgid "No rows match"
 msgstr "कोई पंक्ति मेल नहीं खाती"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "अभी कोई पंक्ति नहीं"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "इन फ़िल्टर से कोई रन मेल नहीं खाता।"
@@ -10680,6 +10688,7 @@ msgstr "कोई सबमिशन नहीं"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "कोई समर्थित ग्राफ़िक्स कार्ड नहीं मिला, इसलिए मॉडल प्रोसेसर पर चलते हैं।"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "अभी कोई तालिका नहीं"
@@ -15047,6 +15056,9 @@ msgstr "तालिका"
 msgid "Table to link to"
 msgstr "लिंक करने के लिए तालिका"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "फिर से कोशिश करें"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "असाइन नहीं किया गया"
 msgid "Unavailable organization model"
 msgstr "अनुपलब्ध संगठन मॉडल"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "चुना हुआ नहीं"

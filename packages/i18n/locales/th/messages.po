@@ -222,6 +222,7 @@ msgstr "รวมทุก {0} ชั่วโมง"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} แถว"
@@ -2543,6 +2544,7 @@ msgstr "กลับไปที่การประชุม"
 msgid "Back to sign in"
 msgstr "กลับไปเข้าสู่ระบบ"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "กลับไปที่ตาราง"
@@ -3340,6 +3342,7 @@ msgstr "ตรวจสอบอีเมล"
 msgid "Checkbox"
 msgstr "ช่องทำเครื่องหมาย"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "ทำเครื่องหมายแล้ว"
@@ -6359,6 +6362,7 @@ msgstr "ข้อมูล"
 msgid "Data"
 msgstr "ข้อมูล"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "ฐานข้อมูลที่คุณกับบอตช่วยกันกรอก เหมือนสเปรดชีตแบบง่าย ๆ"
@@ -10635,6 +10639,10 @@ msgstr "ไม่มีแถว"
 msgid "No rows match"
 msgstr "ไม่มีแถวที่ตรงกัน"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "ยังไม่มีแถว"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "ไม่มีการรันที่ตรงกับตัวกรองเหล่านี้"
@@ -10674,6 +10682,7 @@ msgstr "ไม่มีรายการที่ส่งมา"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "ไม่พบการ์ดจอที่รองรับ โมเดลจึงทำงานบนโปรเซสเซอร์"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "ยังไม่มีตาราง"
@@ -15041,6 +15050,9 @@ msgstr "ตาราง"
 msgid "Table to link to"
 msgstr "ตารางที่จะลิงก์ไป"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16134,6 +16146,7 @@ msgstr "ลองอีกครั้ง"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16216,6 +16229,7 @@ msgstr "ยังไม่ได้มอบหมาย"
 msgid "Unavailable organization model"
 msgstr "โมเดลขององค์กรที่ไม่พร้อมใช้งาน"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "ไม่ได้ทำเครื่องหมาย"

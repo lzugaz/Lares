@@ -228,6 +228,7 @@ msgstr "{0} giờ tổng hợp"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} hàng"
@@ -2549,6 +2550,7 @@ msgstr "Quay lại cuộc họp"
 msgid "Back to sign in"
 msgstr "Quay lại đăng nhập"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "Quay lại bảng"
@@ -3346,6 +3348,7 @@ msgstr "Kiểm tra email của bạn"
 msgid "Checkbox"
 msgstr "Hộp kiểm"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "Đã chọn"
@@ -6365,6 +6368,7 @@ msgstr "Dữ liệu"
 msgid "Data"
 msgstr "Dữ liệu"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "Cơ sở dữ liệu do bạn và bot cùng điền, như một bảng tính đơn giản"
@@ -10641,6 +10645,10 @@ msgstr "Không có dòng nào"
 msgid "No rows match"
 msgstr "Không có hàng nào khớp"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "Chưa có hàng nào"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "Không có lượt chạy nào khớp bộ lọc."
@@ -10680,6 +10688,7 @@ msgstr "Chưa có bài gửi"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "Không tìm thấy card đồ họa được hỗ trợ, nên các mô hình chạy trên bộ xử lý."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "Chưa có bảng nào"
@@ -15047,6 +15056,9 @@ msgstr "Bảng"
 msgid "Table to link to"
 msgstr "Bảng để liên kết"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "Thử lại"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "Chưa gán"
 msgid "Unavailable organization model"
 msgstr "Mô hình tổ chức không khả dụng"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "Chưa chọn"

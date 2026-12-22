@@ -228,6 +228,7 @@ msgstr "{0} rollup hours"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} rows"
@@ -2549,6 +2550,7 @@ msgstr "Back to meetings"
 msgid "Back to sign in"
 msgstr "Back to sign in"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "Back to tables"
@@ -3346,6 +3348,7 @@ msgstr "Check your email"
 msgid "Checkbox"
 msgstr "Checkbox"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "Checked"
@@ -6365,6 +6368,7 @@ msgstr "Data"
 msgid "Data"
 msgstr "Data"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "Databases that you and your bots fill in, like a simple spreadsheet"
@@ -10641,6 +10645,10 @@ msgstr "No rows"
 msgid "No rows match"
 msgstr "No rows match"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "No rows yet"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "No runs match these filters."
@@ -10680,6 +10688,7 @@ msgstr "No submissions"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "No supported graphics card found, so models run on the processor."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "No tables yet"
@@ -15047,6 +15056,9 @@ msgstr "Table"
 msgid "Table to link to"
 msgstr "Table to link to"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "Try again"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "Unassigned"
 msgid "Unavailable organization model"
 msgstr "Unavailable organization model"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "Unchecked"

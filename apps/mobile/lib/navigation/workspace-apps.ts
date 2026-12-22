@@ -27,4 +27,9 @@ export const WORKSPACE_APP_META: Record<WorkspaceAppId, WorkspaceAppMeta> = {
     ios: "tablecells",
     android: "grid-outline",
   },
+  tables: {
+    label: () => workspaceAppLabel("tables"),
+    ios: "tablecells",
+    android: "grid-outline",
+  },
 };

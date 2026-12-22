@@ -223,6 +223,7 @@ msgstr "годин зведень: {0}"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "Рядків: {0}"
@@ -2544,6 +2545,7 @@ msgstr "Повернутися до зустрічей"
 msgid "Back to sign in"
 msgstr "Повернутися до входу"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "Назад до таблиць"
@@ -3341,6 +3343,7 @@ msgstr "Перевірте пошту"
 msgid "Checkbox"
 msgstr "Прапорець"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "Позначено"
@@ -6360,6 +6363,7 @@ msgstr "Дані"
 msgid "Data"
 msgstr "Дані"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "Бази даних, які ви та ваші боти заповнюєте разом, як проста електронна таблиця"
@@ -10636,6 +10640,10 @@ msgstr "Немає рядків"
 msgid "No rows match"
 msgstr "Немає відповідних рядків"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "Рядків ще немає"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "Жоден запуск не відповідає цим фільтрам."
@@ -10675,6 +10683,7 @@ msgstr "Немає подань"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "Підтримувану відеокарту не знайдено, тож моделі працюють на процесорі."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "Таблиць ще немає"
@@ -15042,6 +15051,9 @@ msgstr "Таблиця"
 msgid "Table to link to"
 msgstr "Таблиця для посилання"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16135,6 +16147,7 @@ msgstr "Спробувати ще раз"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16217,6 +16230,7 @@ msgstr "Без призначення"
 msgid "Unavailable organization model"
 msgstr "Недоступна модель організації"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "Не позначено"

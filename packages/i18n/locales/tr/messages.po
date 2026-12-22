@@ -228,6 +228,7 @@ msgstr "{0} toplama saatleri"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "{0} satır"
@@ -2549,6 +2550,7 @@ msgstr "Toplantılara dön"
 msgid "Back to sign in"
 msgstr "Oturum açmaya geri dön"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "Tablolara dön"
@@ -3346,6 +3348,7 @@ msgstr "E-postanızı kontrol edin"
 msgid "Checkbox"
 msgstr "Onay kutusu"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "İşaretli"
@@ -6365,6 +6368,7 @@ msgstr "Veri"
 msgid "Data"
 msgstr "Veriler"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "Sizin ve botlarınızın birlikte doldurduğu, basit bir elektronik tablo gibi veritabanları"
@@ -10641,6 +10645,10 @@ msgstr "Satır yok"
 msgid "No rows match"
 msgstr "Eşleşen satır yok"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "Henüz satır yok"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "Bu filtrelerle eşleşen çalıştırma yok."
@@ -10680,6 +10688,7 @@ msgstr "Gönderim yok"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "Desteklenen bir ekran kartı bulunamadı, bu yüzden modeller işlemcide çalışır."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "Henüz tablo yok"
@@ -15047,6 +15056,9 @@ msgstr "Tablo"
 msgid "Table to link to"
 msgstr "Bağlanacak tablo"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "Tekrar dene"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "Atanmamış"
 msgid "Unavailable organization model"
 msgstr "Kullanılamayan kuruluş modeli"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "İşaretsiz"

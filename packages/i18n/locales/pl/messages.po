@@ -228,6 +228,7 @@ msgstr "Godziny podsumowań {0}"
 
 #. placeholder {0}: item.rowCount
 #. placeholder {0}: rowsQuery.data?.total ?? table.rowCount
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "{0} rows"
 msgstr "Wiersze: {0}"
@@ -2549,6 +2550,7 @@ msgstr "Wróć do spotkań"
 msgid "Back to sign in"
 msgstr "Wróć do logowania"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Back to tables"
 msgstr "Wróć do tabel"
@@ -3346,6 +3348,7 @@ msgstr "Sprawdź pocztę"
 msgid "Checkbox"
 msgstr "Pole wyboru"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "Zaznaczone"
@@ -6365,6 +6368,7 @@ msgstr "Dane"
 msgid "Data"
 msgstr "Dane"
 
+#: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Databases that you and your bots fill in, like a simple spreadsheet"
 msgstr "Bazy danych, które wypełniacie wspólnie z botami, jak prosty arkusz kalkulacyjny"
@@ -10641,6 +10645,10 @@ msgstr "Brak wierszy"
 msgid "No rows match"
 msgstr "Brak pasujących wierszy"
 
+#: apps/mobile/app/tables.tsx
+msgid "No rows yet"
+msgstr "Brak wierszy"
+
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "No runs match these filters."
 msgstr "Żadne uruchomienie nie pasuje do tych filtrów."
@@ -10680,6 +10688,7 @@ msgstr "Brak zgłoszeń"
 msgid "No supported graphics card found, so models run on the processor."
 msgstr "Nie znaleziono obsługiwanej karty graficznej, więc modele działają na procesorze."
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/space/Tables.tsx
 msgid "No tables yet"
 msgstr "Brak tabel"
@@ -15047,6 +15056,9 @@ msgstr "Tabela"
 msgid "Table to link to"
 msgstr "Tabela, do której prowadzi odnośnik"
 
+#: apps/mobile/app/_layout.tsx
+#: apps/mobile/app/(settings)/labs.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 #: apps/web/src/pages/space/Tables.tsx
 #: packages/i18n/src/workspace-apps.ts
@@ -16140,6 +16152,7 @@ msgstr "Spróbuj ponownie"
 #: apps/mobile/app/routines.tsx
 #: apps/mobile/app/search.tsx
 #: apps/mobile/app/space-members.tsx
+#: apps/mobile/app/tables.tsx
 #: apps/mobile/components/bots/bot-profile-menu.tsx
 #: apps/mobile/components/inbox/account-switching.ts
 #: apps/mobile/components/inbox/organization-menu.tsx
@@ -16222,6 +16235,7 @@ msgstr "Nieprzypisane"
 msgid "Unavailable organization model"
 msgstr "Niedostępny model organizacji"
 
+#: apps/mobile/app/tables.tsx
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Unchecked"
 msgstr "Niezaznaczone"

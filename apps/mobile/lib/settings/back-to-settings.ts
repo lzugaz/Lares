@@ -10,6 +10,7 @@ const SETTINGS_RETURN_PATHS = [
   "/mail",
   "/calendar",
   "/collections",
+  "/tables",
 ] as const;
 
 type SettingsReturnPath = (typeof SETTINGS_RETURN_PATHS)[number];
