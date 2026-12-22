@@ -81,6 +81,28 @@ import {
   PageVisibilitySchema,
 } from "./pages.js";
 import { SidebarPinSchema, SidebarPinTargetInput } from "./sidebar-pins.js";
+import {
+  AddTableColumnInput,
+  CreateTableInput,
+  DataTableRowSchema,
+  DataTableSchema,
+  DeleteTableRowsInput,
+  ImportTableCsvInput,
+  InsertTableRowsInput,
+  QueryTableRowsInput,
+  QueryTableRowsOutput,
+  RemoveTableColumnInput,
+  SetTableBotAccessInput,
+  TableBotAccessSchema,
+  UpdateTableColumnInput,
+  UpdateTableInput,
+  UpdateTableRowInput,
+} from "./tables.js";
+
+const TableColumnChange = z.object({
+  table: DataTableSchema,
+  lost: z.number().int().nonnegative(),
+});
 
 export const artifactsRpc = {
   boards: {
@@ -96,6 +118,26 @@ export const artifactsRpc = {
     move: oc.input(MoveTicketInput).output(TicketSchema),
     comment: oc.input(CommentTicketInput).output(TicketCommentSchema),
     comments: oc.input(z.object({ ticketId: Id })).output(z.array(TicketCommentSchema)),
+  },
+  tables: {
+    list: oc.output(z.array(DataTableSchema)),
+    get: oc.input(z.object({ tableId: Id })).output(DataTableSchema),
+    create: oc.input(CreateTableInput).output(DataTableSchema),
+    importCsv: oc.input(ImportTableCsvInput).output(DataTableSchema),
+    exportCsv: oc.input(z.object({ tableId: Id })).output(z.object({ csv: z.string() })),
+    update: oc.input(UpdateTableInput).output(DataTableSchema),
+    remove: oc.input(z.object({ tableId: Id })).output(z.object({ ok: z.literal(true) })),
+    addColumn: oc.input(AddTableColumnInput).output(TableColumnChange),
+    updateColumn: oc.input(UpdateTableColumnInput).output(TableColumnChange),
+    removeColumn: oc.input(RemoveTableColumnInput).output(TableColumnChange),
+    rows: {
+      query: oc.input(QueryTableRowsInput).output(QueryTableRowsOutput),
+      insert: oc.input(InsertTableRowsInput).output(z.array(DataTableRowSchema)),
+      update: oc.input(UpdateTableRowInput).output(DataTableRowSchema),
+      remove: oc.input(DeleteTableRowsInput).output(z.object({ removed: z.number().int() })),
+    },
+    botAccess: oc.input(z.object({ tableId: Id })).output(TableBotAccessSchema),
+    setBotAccess: oc.input(SetTableBotAccessInput).output(TableBotAccessSchema),
   },
   artifacts: {
     list: oc.input(botId).output(z.array(ArtifactSchema)),

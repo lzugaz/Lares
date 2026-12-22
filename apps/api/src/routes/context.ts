@@ -739,6 +739,18 @@ export function createRouterContext(deps: RouterDeps) {
     return next();
   });
 
+  const tablesEnabled = authed.use(async ({ context, next }) => {
+    if (deps.env?.deploymentLabs?.includes("tables")) return next();
+    const user = await deps.prisma.user.findUnique({
+      where: { id: context.actor.userId },
+      select: { labs: true },
+    });
+    if (!hasLab(user?.labs, "tables")) {
+      throw new ClientError("FORBIDDEN", "Tables is not enabled for this account");
+    }
+    return next();
+  });
+
   const mailEnabled = authed.use(async ({ context, next }) => {
     if (deps.env?.deploymentLabs?.includes("mail")) return next();
     const user = await deps.prisma.user.findUnique({
@@ -791,6 +803,7 @@ export function createRouterContext(deps: RouterDeps) {
     boardEnabled,
     calendarEnabled,
     collectionsEnabled,
+    tablesEnabled,
     mailEnabled,
     ticketDeps,
   };
