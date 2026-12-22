@@ -48,6 +48,13 @@ describe("frame throttle", () => {
     expect(throttle.shouldSend(picture(106), 6_000)).toBe(true);
   });
 
+  it("sends a still screen again now and then so the server's copy stays fresh", () => {
+    const throttle = createFrameThrottle();
+    expect(throttle.shouldSend(picture(10), 0)).toBe(true);
+    expect(throttle.shouldSend(picture(10), 29_000)).toBe(false);
+    expect(throttle.shouldSend(picture(10), 30_000)).toBe(true);
+  });
+
   it("starts over after a reset", () => {
     const throttle = createFrameThrottle();
     throttle.shouldSend(picture(10), 0);

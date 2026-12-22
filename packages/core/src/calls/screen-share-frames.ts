@@ -6,6 +6,8 @@ export const SCREEN_SHARE_JPEG_QUALITY = 0.6;
 export const SCREEN_SHARE_FRAMES_HELD = 3;
 /** A frame this old is not what the screen shows now. */
 export const SCREEN_SHARE_FRAME_TTL_MS = 60_000;
+/** A still screen is sent again this often, so the server's copy never ages out. */
+const SCREEN_SHARE_KEEPALIVE_MS = SCREEN_SHARE_FRAME_TTL_MS / 2;
 /** A signature is a grayscale thumbnail this many pixels on a side. */
 export const SCREEN_SHARE_SIGNATURE_SIDE = 24;
 /** Mean brightness change, 0 to 1, that counts as the screen having changed. */
@@ -58,7 +60,12 @@ export function createFrameThrottle(options: { minIntervalMs?: number; threshold
   return {
     shouldSend(signature: Uint8Array, now: number): boolean {
       if (now - sentAt < minIntervalMs) return false;
-      if (sent && signatureChange(sent, signature) < threshold) return false;
+      if (
+        sent &&
+        signatureChange(sent, signature) < threshold &&
+        now - sentAt < SCREEN_SHARE_KEEPALIVE_MS
+      )
+        return false;
       sent = signature;
       sentAt = now;
       return true;
