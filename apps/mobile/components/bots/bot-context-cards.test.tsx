@@ -131,7 +131,8 @@ describe("bot context cards", () => {
       called === "scratchpad/list" ? work : memory,
     );
     await render("bot-a", section);
-    expect(rpc.mock.calls.map(([called]) => called)).toEqual([method]);
+    // Memory reads the bot's documents and the Space's shared ones.
+    expect([...new Set(rpc.mock.calls.map(([called]) => called))]).toEqual([method]);
     expect(container.textContent).toContain(heading);
     expect(container.textContent).toContain(item);
     expect(container.textContent).not.toContain(other);
@@ -170,17 +171,20 @@ describe("bot context cards", () => {
   it.each(["work", "memory"] as const)("shows a failed %s load", async (section) => {
     rpc.mockRejectedValue(new Error("Request failed"));
     await render("bot-a", section);
-    expect(container.textContent).toBe("Request failed");
+    // About you is a link, so it stays when the reads fail.
+    expect(container.textContent).toBe(
+      section === "memory" ? "About youRequest failed" : "Request failed",
+    );
   });
 
-  it("hides empty work and placeholder-only memory", async () => {
+  it("hides empty work and lists untouched memory so it can be opened", async () => {
     rpc.mockImplementation(async (method: string) =>
       method === "scratchpad/list" ? [] : [{ id: "memory-a", path: "MEMORY.md", content: "" }],
     );
     await render("bot-a", "work");
     expect(container.textContent).toBe("");
     await render("bot-a", "memory");
-    expect(container.textContent).toBe("");
+    expect(container.textContent).toContain("MEMORY.md");
   });
 
   it("ignores results from the previous bot", async () => {
