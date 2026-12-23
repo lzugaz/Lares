@@ -1178,6 +1178,10 @@ msgstr "ボットがアプリ内で電話をかけてくることがあります
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "チャットのように短いメッセージを数回に分けて返信し、作業の過程はチャットに表示しないボット設定"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "落ち着いたチャット"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "コマンドの出力"
@@ -1191,10 +1195,6 @@ msgstr "ボットが取り組めるチケットのかんばんボード"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "モデルが日常的な操作を承認し、それ以外はあなたに確認します。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "パーソナルアシスタント"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "バグレポートを送信しました"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "組み込み"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "内蔵の音声と文字起こしが Windows と Linux で使えるようになりました。"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "未使用"
 msgid "New"
 msgstr "新規"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "新しいアカウントは、あなたのことを覚えていくボット「Assistant」から始まります。"
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "新しいAPIキー"
@@ -12949,6 +12941,10 @@ msgstr "{site} に保存されたログインを置き換えます"
 msgid "Replies and completed work"
 msgstr "返信と完了した作業"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "返信がページのように読みやすくなり、入力欄も広くなりました。"
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "操作を引き継ぐ"
 msgid "Take control to edit"
 msgstr "編集するには操作権を取得してください"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "いつでも話せる"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10分以内に「開始」をタップするか、{code}を{address}に送信してください。"
@@ -15422,6 +15422,10 @@ msgstr "グループ「{names}」も、メッセージ、ファイル、ペー�
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "グループ{names}も、それぞれのメッセージ、ファイル、ページとともに削除されます。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "マイクと通話ボタンが常に表示され、内蔵の音声が Windows でも使えます。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "音声チャット"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "音声データの共有が許可されませんでした。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "音声の修正"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

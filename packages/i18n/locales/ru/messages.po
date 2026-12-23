@@ -1178,6 +1178,10 @@ msgstr "Бот может позвонить вам в приложении."
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "Настройка бота: отвечать несколькими короткими сообщениями, как в переписке, не показывая ход работы в чате"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "Более спокойный чат"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "Вывод команды"
@@ -1191,10 +1195,6 @@ msgstr "Канбан-доска с тикетами, над которыми м�
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Модель одобряет обычные действия и спрашивает вас об остальных."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "Личный помощник"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "Отчёт об ошибке отправлен"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Встроенный"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "Встроенные голос и расшифровка теперь работают в Windows и Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "Не использовался"
 msgid "New"
 msgstr "Новые"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "Новые аккаунты начинаются с Assistant — бота, который узнаёт вас."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "Новый API-ключ"
@@ -12949,6 +12941,10 @@ msgstr "Заменяет сохранённый вход для {site}"
 msgid "Replies and completed work"
 msgstr "Ответы и выполненная работа"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "Ответы читаются как страница, а поле сообщения стало просторнее."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "Взять управление"
 msgid "Take control to edit"
 msgstr "Возьмите управление, чтобы редактировать"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "Говорите в любой момент"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Нажмите «Запустить» в течение 10 минут или отправьте {code} на {address}."
@@ -15422,6 +15422,10 @@ msgstr "Группа {names} тоже будет удалена вместе с 
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "Группы {names} тоже будут удалены вместе с их сообщениями, файлами и страницами."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "Микрофон и кнопка звонка всегда на месте, а встроенный голос работает в Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "Голосовой чат"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "Передача голосовых данных не разрешена."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "Исправления голоса"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

@@ -1178,6 +1178,10 @@ msgstr "कोई बॉट आपको ऐप में कॉल कर स�
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "बॉट सेटिंग जो टेक्स्ट मैसेज की तरह कुछ छोटे संदेशों में जवाब देती है, और उसका काम चैट से बाहर रखती है"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "ज़्यादा शांत चैट"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "कमांड का आउटपुट"
@@ -1191,10 +1195,6 @@ msgstr "टिकटों का एक कानबान बोर्ड, ज
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "एक मॉडल सामान्य कार्यों को अनुमोदित करता है और बाकी के बारे में आपसे पूछता है।"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "एक निजी सहायक"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "बग रिपोर्ट भेजी गई"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "अंतर्निहित"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "बिल्ट-इन वॉइस और ट्रांसक्रिप्शन अब Windows और Linux पर काम करते हैं।"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "कभी उपयोग नहीं हुई"
 msgid "New"
 msgstr "नया"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "नए खाते Assistant के साथ शुरू होते हैं, एक बॉट जो आपको जानता-समझता जाता है।"
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "नई API कुंजी"
@@ -12949,6 +12941,10 @@ msgstr "{site} के लिए सहेजे गए लॉगिन को �
 msgid "Replies and completed work"
 msgstr "जवाब और पूरा हुआ काम"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "जवाब एक पेज की तरह पढ़े जाते हैं, और संदेश बॉक्स ज़्यादा बड़ा है।"
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "नियंत्रण लें"
 msgid "Take control to edit"
 msgstr "संपादित करने के लिए नियंत्रण लें"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "कभी भी बात करें"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10 मिनट के भीतर शुरू करें पर टैप करें, या {address} पर {code} भेजें।"
@@ -15422,6 +15422,10 @@ msgstr "समूह {names} भी अपने संदेशों, फ़�
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "समूह {names} भी अपने संदेशों, फ़ाइलों और पेजों समेत डिलीट हो जाएँगे।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "माइक और कॉल बटन हमेशा मौजूद हैं, और बिल्ट-इन आवाज़ Windows पर काम करती है।"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "आवाज़ चैट"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "आवाज़ का डेटा साझा करने की अनुमति नहीं दी गई।"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "वॉइस सुधार"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

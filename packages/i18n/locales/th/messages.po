@@ -1172,6 +1172,10 @@ msgstr "บอทสามารถโทรหาคุณในแอปได
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "การตั้งค่าบอทให้ตอบเป็นข้อความสั้น ๆ ไม่กี่ข้อความเหมือนส่งข้อความหากัน โดยไม่แสดงขั้นตอนการทำงานในแชท"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "แชตที่สบายตาขึ้น"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "ผลลัพธ์ของคำสั่ง"
@@ -1185,10 +1189,6 @@ msgstr "กระดาน kanban ของตั๋วที่บอททำ�
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "โมเดลอนุมัติการทำงานของรูทีนและถามคุณเรื่องส่วนที่เหลือ"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "ผู้ช่วยส่วนตัว"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2907,10 +2907,6 @@ msgstr "ส่งรายงานข้อบกพร่องแล้ว"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "ในตัว"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "ระบบเสียงและการถอดความในตัวใช้งานได้แล้วบน Windows และ Linux"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10325,10 +10321,6 @@ msgstr "ไม่เคยใช้"
 msgid "New"
 msgstr "ใหม่"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "บัญชีใหม่เริ่มต้นด้วย Assistant บอทที่ค่อย ๆ รู้จักคุณ"
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "API key ใหม่"
@@ -12943,6 +12935,10 @@ msgstr "แทนที่ข้อมูลเข้าสู่ระบบท
 msgid "Replies and completed work"
 msgstr "การตอบกลับและงานที่เสร็จสิ้น"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "คำตอบอ่านง่ายเหมือนหน้าเอกสาร และช่องพิมพ์ข้อความกว้างขึ้น"
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15230,6 +15226,10 @@ msgstr "เข้าควบคุม"
 msgid "Take control to edit"
 msgstr "รับการควบคุมเพื่อแก้ไข"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "คุยได้ทุกเมื่อ"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "แตะ เริ่ม ภายใน 10 นาที หรือส่ง {code} ไปยัง {address}"
@@ -15416,6 +15416,10 @@ msgstr "กลุ่ม {names} จะถูกลบไปด้วย รว�
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "กลุ่ม {names} จะถูกลบไปด้วย รวมถึงข้อความ ไฟล์ และเพจของแต่ละกลุ่ม"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "ไมค์และปุ่มโทรมีให้ใช้เสมอ และเสียงในตัวใช้งานได้บน Windows"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -16999,10 +17003,6 @@ msgstr "แชทด้วยเสียง"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "ไม่ได้รับอนุญาตให้แชร์ข้อมูลเสียง"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "การแก้ไขเรื่องเสียง"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

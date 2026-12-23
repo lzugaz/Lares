@@ -1178,6 +1178,10 @@ msgstr "Bot có thể gọi cho bạn trong ứng dụng."
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "Thiết lập trợ lý trả lời bằng vài tin nhắn ngắn như nhắn tin, không hiện quá trình làm việc trong hội thoại"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "Trò chuyện nhẹ nhàng hơn"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "Kết quả đầu ra của một lệnh"
@@ -1191,10 +1195,6 @@ msgstr "Bảng kanban các ticket để trợ lý của bạn xử lý"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Một mô hình tự duyệt các hành động thường lệ và hỏi bạn phần còn lại."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "Trợ lý cá nhân"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "Đã gửi báo lỗi"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Tích hợp sẵn"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "Giọng nói và chép lời tích hợp nay hoạt động trên Windows và Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "Chưa dùng"
 msgid "New"
 msgstr "Mới"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "Tài khoản mới bắt đầu với Assistant, một bot dần hiểu bạn."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "API key mới"
@@ -12949,6 +12941,10 @@ msgstr "Thay thông tin đăng nhập đã lưu cho {site}"
 msgid "Replies and completed work"
 msgstr "Câu trả lời và việc đã xong"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "Câu trả lời đọc như một trang, với ô nhập tin nhắn rộng rãi hơn."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "Tiếp quản"
 msgid "Take control to edit"
 msgstr "Nhận quyền điều khiển để chỉnh sửa"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "Nói chuyện bất cứ lúc nào"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Nhấn Bắt đầu trong vòng 10 phút, hoặc gửi {code} đến {address}."
@@ -15422,6 +15422,10 @@ msgstr "Nhóm {names} cũng sẽ bị xoá, kèm tin nhắn, tệp và trang c�
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "Các nhóm {names} cũng sẽ bị xoá, kèm tin nhắn, tệp và trang của chúng."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "Micrô và nút Gọi luôn có sẵn, và giọng nói tích hợp hoạt động trên Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "Trò chuyện bằng giọng nói"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "Không được phép chia sẻ dữ liệu giọng nói."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "Sửa lỗi giọng nói"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

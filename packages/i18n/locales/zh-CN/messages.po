@@ -1178,6 +1178,10 @@ msgstr "机器人可以在应用内给你打电话。"
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "一项 Bot 设置：像发短信一样分几条简短消息回复，处理过程不显示在聊天中"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "更清爽的聊天"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "命令的输出"
@@ -1191,10 +1195,6 @@ msgstr "以看板形式管理 Bot 可处理的工单"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "由模型批准常规操作，其余操作会询问你。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "个人助理"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "错误报告已发送"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "内置"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "内置语音和转写现已可在 Windows 和 Linux 上使用。"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "从未使用"
 msgid "New"
 msgstr "新消息"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "新账户会从 Assistant 开始，它是一个会逐渐了解你的机器人。"
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "新建 API 密钥"
@@ -12949,6 +12941,10 @@ msgstr "替换为 {site} 保存的登录信息"
 msgid "Replies and completed work"
 msgstr "回复和已完成的工作"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "回复读起来像一页文档，输入框也更宽敞。"
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "接管控制权"
 msgid "Take control to edit"
 msgstr "接管控制后才能编辑"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "随时开口"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "请在 10 分钟内点按“开始”，或将 {code} 发送到 {address}。"
@@ -15422,6 +15422,10 @@ msgstr "群组 {names} 也会被删除，包括其中的消息、文件和页面
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "群组 {names} 也会被删除，包括其中的消息、文件和页面。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "麦克风和通话按钮始终可用，内置语音也能在 Windows 上使用。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "语音通话"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "未允许共享语音数据。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "语音修复"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

@@ -1178,6 +1178,10 @@ msgstr "Een bot kan je in de app bellen."
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "Een botinstelling om in een paar korte berichten te antwoorden, zoals bij sms'en, zonder tussenstappen in de chat"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "Een rustigere chat"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "De uitvoer van een commando"
@@ -1191,10 +1195,6 @@ msgstr "Een kanbanbord met tickets waar je bots aan kunnen werken"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Een model keurt routinematige acties goed en vraagt jou om toestemming voor de rest."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "Een persoonlijke assistent"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "Bugrapport verzonden"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Ingebouwd"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "Ingebouwde spraak en transcriptie werken nu op Windows en Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "Nooit gebruikt"
 msgid "New"
 msgstr "Nieuw"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "Nieuwe accounts beginnen met Assistant, een bot die je leert kennen."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "Nieuwe API-sleutel"
@@ -12949,6 +12941,10 @@ msgstr "Vervangt de opgeslagen login voor {site}"
 msgid "Replies and completed work"
 msgstr "Antwoorden en afgerond werk"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "Antwoorden lezen als een pagina, met een ruimer berichtvak."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "Controle overnemen"
 msgid "Take control to edit"
 msgstr "Neem de besturing over om te bewerken"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "Altijd praten"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Tik binnen 10 minuten op Starten, of stuur {code} naar {address}."
@@ -15422,6 +15422,10 @@ msgstr "De groep {names} wordt ook verwijderd, inclusief de berichten, bestanden
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "De groepen {names} worden ook verwijderd, inclusief hun berichten, bestanden en pagina's."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "De microfoon en de belknop zijn er altijd, en de ingebouwde stem werkt op Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "Stemchat"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "Het delen van spraakgegevens is niet toegestaan."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "Spraakverbeteringen"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

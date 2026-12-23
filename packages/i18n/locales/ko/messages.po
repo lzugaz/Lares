@@ -1178,6 +1178,10 @@ msgstr "봇이 앱에서 전화를 걸 수 있습니다."
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "문자를 주고받듯 짧은 메시지 몇 개로 답장하고, 작업 과정은 채팅에 표시하지 않는 봇 설정"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "더 차분한 채팅"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "명령 출력"
@@ -1191,10 +1195,6 @@ msgstr "봇이 작업할 수 있는 티켓의 칸반 보드"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "모델이 일상적인 작업은 승인하고 나머지는 사용자에게 묻습니다."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "개인 비서"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2913,10 +2913,6 @@ msgstr "버그 리포트를 보냈습니다"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "기본 제공"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "내장 음성과 받아쓰기가 이제 Windows와 Linux에서 작동합니다."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -10331,10 +10327,6 @@ msgstr "사용 안 함"
 msgid "New"
 msgstr "새로 만들기"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "새 계정은 나를 알아가는 봇인 Assistant로 시작합니다."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "새 API 키"
@@ -12949,6 +12941,10 @@ msgstr "{site}에 저장된 로그인 정보를 대체합니다"
 msgid "Replies and completed work"
 msgstr "답장과 완료된 작업"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "답장이 페이지처럼 읽히고, 메시지 입력란이 더 넓어졌어요."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15236,6 +15232,10 @@ msgstr "제어권 가져오기"
 msgid "Take control to edit"
 msgstr "편집하려면 제어권을 가져오세요"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "언제든 대화하기"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10분 안에 시작을 탭하거나 {address}(으)로 {code}을(를) 보내세요."
@@ -15422,6 +15422,10 @@ msgstr "{names} 그룹도 메시지, 파일, 페이지와 함께 삭제됩니다
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "{names} 그룹도 각 그룹의 메시지, 파일, 페이지와 함께 삭제됩니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "마이크와 통화 버튼이 항상 표시되고, 기본 음성이 Windows에서도 작동해요."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17005,10 +17009,6 @@ msgstr "음성 채팅"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "음성 데이터 공유가 허용되지 않았습니다."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "음성 수정"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."
