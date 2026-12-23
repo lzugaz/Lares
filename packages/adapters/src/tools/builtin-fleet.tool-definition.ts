@@ -60,7 +60,7 @@ export const fleetTools: ConnectorTool[] = [
   {
     name: "skill_create",
     description:
-      "Create a skill: a reusable, generic how-to recipe. Use when a multi-step task is worth repeating or the user asks to save a skill. Do not include account names, channels, or inboxes — those belong in a routine. Only a skill saved with this tool is in the user's Skills list; a SKILL.md file written on the computer is not.",
+      "Create a skill: a reusable, generic how-to recipe. Use when a multi-step task is worth repeating or the user asks to save a skill. Do not include account names, channels, or inboxes — those belong in a routine. Only a skill saved with this tool is in the user's Skills list; a file written on the computer is not.",
     inputSchema: {
       type: "object",
       properties: {
