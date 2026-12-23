@@ -1,4 +1,5 @@
-import { modelRoleConnectionId } from "@lares/contracts";
+import type { ModelRoleChoice } from "@lares/contracts";
+import { modelRoleConnectionId, storedPiProviderIds } from "@lares/contracts";
 import { personalOrOrganizationItemIn } from "@lares/db";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import type { RunHold } from "../lifecycle/run-attempt.js";
@@ -24,21 +25,73 @@ async function verbatimMcpServersForRun(
   return { ids: servers.map((server) => server.id), slugs: servers.map((server) => server.slug) };
 }
 
+/**
+ * The user's other accounts with the running model's provider, so a used-up account hands over
+ * to the next without being listed as a backup. Only for a run on a personal account that nothing
+ * fixed: a chosen, locked or organization connection never switches on its own.
+ */
+export async function otherAccountChoices(
+  prisma: ExecutorDeps["prisma"],
+  run: { userId: string },
+  model: {
+    provider: string;
+    modelId: string;
+    credentialId: string | undefined;
+    thinkingLevel: ModelRoleChoice["thinkingLevel"] | null;
+  },
+): Promise<ModelRoleChoice[]> {
+  if (!model.credentialId || !prisma.userModelCredential?.findMany) return [];
+  const accounts = await prisma.userModelCredential.findMany({
+    where: {
+      userId: run.userId,
+      provider: { in: storedPiProviderIds(model.provider) },
+      id: { not: model.credentialId },
+    },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    select: { id: true },
+  });
+  return accounts.map((account) => ({
+    provider: model.provider,
+    modelId: model.modelId,
+    credentialId: account.id,
+    ...(model.thinkingLevel ? { thinkingLevel: model.thinkingLevel } : {}),
+  }));
+}
+
 export async function loadModelFallbacks(
   hold: RunHold,
   parts: { records: RunRecords; model: StartedTurnModel; capabilities: RunCapabilities },
 ) {
   const { deps, run } = hold;
   const { bot } = parts.records;
-  const { backups, runModelId, runModelProvider } = parts.model;
+  const { backups, runModelId, runModelProvider, credential, thinkingLevel } = parts.model;
   const { mainRunModel } = parts.capabilities;
   const verbatimMcpServers = await verbatimMcpServersForRun(deps.prisma, {
     botId: bot.id,
     spaceId: run.spaceId,
     userId: run.userId,
   });
+  const accounts = backups.switchesAccounts
+    ? await otherAccountChoices(deps.prisma, run, {
+        provider: runModelProvider,
+        modelId: runModelId,
+        credentialId: credential?.id,
+        thinkingLevel,
+      })
+    : [];
+  const accountIds = new Set(accounts.map((choice) => choice.credentialId));
+  // Another account of the same model comes before a different model.
+  const listed = (await backups.load()).filter(
+    (choice) =>
+      !(
+        choice.provider === runModelProvider &&
+        choice.modelId === runModelId &&
+        choice.credentialId &&
+        accountIds.has(choice.credentialId)
+      ),
+  );
   // The running model is not its own backup, unless another account serves it.
-  const fallbackModels = (await backups.load()).filter(
+  const fallbackModels = [...accounts, ...listed].filter(
     (candidate) =>
       !backups.unavailable.has(candidate) &&
       (candidate.provider !== runModelProvider ||

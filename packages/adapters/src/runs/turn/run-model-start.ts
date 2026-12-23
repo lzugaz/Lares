@@ -88,7 +88,12 @@ export function runModelBackups(
     }
     return undefined;
   };
-  return { load, unavailable, startOnBackup };
+  return {
+    load,
+    unavailable,
+    startOnBackup,
+    switchesAccounts: !scripted && !fixedPrimaryConnection,
+  };
 }
 
 /**

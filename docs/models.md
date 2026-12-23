@@ -37,6 +37,10 @@ for connection options, separate API billing, and provider restrictions.
 backup models; if the main model fails or hits a limit, the bot moves to the next one. **Move up**
 and **Move down** set the order.
 
+If you connect more than one account for a provider, you do not need to list them. When one hits a
+limit or its sign-in is refused, the bot carries on with the same model on your next account, before
+it tries a backup model. An account you chose for a particular bot is never swapped.
+
 Each model has a **Thinking** level, from **Minimal** to **Max**. Higher thinking is slower and
 costs more, and helps on hard, multi-step work.
 

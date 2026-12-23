@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
+
 ### Fixed
 
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
