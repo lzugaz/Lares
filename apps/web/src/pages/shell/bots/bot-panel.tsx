@@ -60,6 +60,10 @@ const KnowledgeSection = lazyComponent(() =>
   import("../../space/KnowledgeSection").then((module) => module.KnowledgeSection),
 );
 
+const BotSkillsSection = lazyComponent(() =>
+  import("../../space/KnowledgeSection").then((module) => module.BotSkillsSection),
+);
+
 /** The fields saved together as soon as one changes, in the order their saved snapshot keeps them. */
 function advancedValues(bot: Bot) {
   return [
@@ -844,6 +848,8 @@ export function BotSettings({
                   }
                   onOpenAboutYou={onOpenAboutYou}
                 />
+                {/* Read only once the settings are open, as most visits never look. */}
+                {settingsOpen ? <BotSkillsSection botId={bot.id} /> : null}
               </Suspense>
             </ErrorBoundary>
             <DescriptionGroup

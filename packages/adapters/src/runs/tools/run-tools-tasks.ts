@@ -1,5 +1,6 @@
 import { redactSecrets, textEditsGiven } from "@lares/core";
 import { isPrivateBot, routineVisibleWhere } from "@lares/db";
+import { bestEffort } from "@lares/logging";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../../approvals/approval-ask.js";
 import { mcpEventToolError } from "../../mcp/events/event-client.js";
@@ -46,7 +47,7 @@ import {
   skillUpdateFromTool,
 } from "../../tools/skill-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
-import type { ToolHandlers } from "./run-tool-gate.js";
+import type { ToolCall, ToolHandlers } from "./run-tool-gate.js";
 
 /** A command watch may not run what the desktop guard keeps the bot from running itself. */
 function commandWatchGuardError(ctx: RunContext, watch: unknown): string | undefined {
@@ -323,7 +324,9 @@ export const taskTools: ToolHandlers = {
   async skill_create(ctx, call) {
     const { deps, run } = ctx;
     const { args } = call;
-    return call.finish(
+    return finishSkillChange(
+      ctx,
+      call,
       await skillCreateFromTool(
         deps.prisma,
         {
@@ -342,7 +345,9 @@ export const taskTools: ToolHandlers = {
   async skill_update(ctx, call) {
     const { deps, run } = ctx;
     const { args } = call;
-    return call.finish(
+    return finishSkillChange(
+      ctx,
+      call,
       await skillUpdateFromTool(
         deps.prisma,
         {
@@ -364,7 +369,9 @@ export const taskTools: ToolHandlers = {
   async skill_delete(ctx, call) {
     const { deps, run } = ctx;
     const { args } = call;
-    return call.finish(
+    return finishSkillChange(
+      ctx,
+      call,
       await skillDeleteFromTool(
         deps.prisma,
         {
@@ -379,6 +386,17 @@ export const taskTools: ToolHandlers = {
     );
   },
 };
+
+/** Apps cache the skill list, so a bot's change tells them to read it again. */
+async function finishSkillChange(ctx: RunContext, call: ToolCall, result: Record<string, unknown>) {
+  if (result.ok) {
+    await bestEffort(
+      "signal a skill change",
+      ctx.deps.events.publishSpaceChange?.(ctx.run.spaceId, "capabilities"),
+    );
+  }
+  return call.finish(result);
+}
 
 function routinesTarget(ctx: RunContext, name: string, args: Record<string, unknown>) {
   const { deps, fleetRun, bot, thread } = ctx;

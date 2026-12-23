@@ -166,6 +166,7 @@ vi.mock("./memory-suggestions-section", () => ({
 vi.mock("../../space/ScratchpadSection", () => ({ ScratchpadSection: () => <h3>Open work</h3> }));
 vi.mock("../../space/KnowledgeSection", () => ({
   KnowledgeSection: () => <h3>Memory and skills</h3>,
+  BotSkillsSection: () => null,
 }));
 
 import { spaceQueries } from "../../../lib/query/query";

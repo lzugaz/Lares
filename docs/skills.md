@@ -30,7 +30,7 @@ skills in one action.
 
 After a multi-step task, ask the bot to "save that as a skill". It writes the skill so it, and your
 other bots, can repeat the task next time. A skill a bot saves stays in the [space](./spaces.md) it
-was made in.
+was made in. A bot's **Settings** list the skills it can use.
 
 ## Teach a task by showing it
 

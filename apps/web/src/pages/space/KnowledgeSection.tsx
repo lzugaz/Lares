@@ -11,6 +11,7 @@ import {
   Badge,
   Button,
   Checkbox,
+  Disclosure,
   Field,
   FieldLabel,
   FormActions,
@@ -329,8 +330,67 @@ description: What this skill does and when the agent should use it.
 Steps the agent should follow.
 `;
 
-/** Your own skills in this space, plus the built-in ones; plugin skills are listed by plugin. */
-export function AgentSkills({ onCreateWithChat }: { onCreateWithChat?: () => void } = {}) {
+const SKILL_SOURCE_ORDER = { user: 0, plugin: 1, builtin: 2 } as const;
+
+/** What a bot can use: the person's skills and plugins' here, and what this bot was taught. */
+export function BotSkillsSection({ botId }: { botId: string }) {
+  return (
+    <section className="mt-6">
+      <SectionHeading variant="label" className="mb-2">
+        <Trans>Skills</Trans>
+      </SectionHeading>
+      <div className="rounded-xl bg-muted/50 px-4 py-2">
+        <TaughtSkills botId={botId} />
+        <AgentSkills inBotSettings />
+      </div>
+    </section>
+  );
+}
+
+function TaughtSkills({ botId }: { botId: string }) {
+  const queries = useSpaceQueries();
+  const taught = useQuery({
+    ...queries.skills.list.queryOptions({ input: { botId } }),
+    refetchOnMount: "always",
+  }).data?.filter((skill) => skill.status === "saved");
+  return taught?.map((skill) => (
+    <div key={skill.id} className="py-2.5 text-body">
+      <Disclosure
+        summary={
+          <span className="flex w-full items-center justify-between gap-3">
+            <span className="min-w-0 truncate" dir="auto">
+              {skill.name || skill.goal}
+            </span>
+            <span className="shrink-0 text-body-sm text-muted-foreground">
+              <Trans>Taught</Trans>
+            </span>
+          </span>
+        }
+      >
+        <p className="text-body-sm text-muted-foreground" dir="auto">
+          {skill.playbook.whenToUse || skill.goal}
+        </p>
+        <ol className="mt-2 list-decimal ps-5 text-body-sm" dir="auto">
+          {skill.playbook.steps.map((step, index) => (
+            <li key={index}>{step}</li>
+          ))}
+        </ol>
+      </Disclosure>
+    </div>
+  ));
+}
+
+/**
+ * The Skills library lists the person's own and built-in skills, with plugin skills under their
+ * plugin. A bot's settings list every skill it can use, the person's own first.
+ */
+export function AgentSkills({
+  onCreateWithChat,
+  inBotSettings = false,
+}: {
+  onCreateWithChat?: () => void;
+  inBotSettings?: boolean;
+} = {}) {
   const organizationList = useOrganizations();
   const canShare = canShareWithOrganization(activeOrganizationForSpace(organizationList));
   const organizationScopeId = useId();
@@ -343,7 +403,12 @@ export function AgentSkills({ onCreateWithChat }: { onCreateWithChat?: () => voi
   // The same list the composer offers as skill mentions, so a change here shows there at once.
   const list = queries.agentSkills.list.queryOptions();
   const listQuery = useQuery({ ...list, refetchOnMount: "always" });
-  const skills = (listQuery.data ?? NO_SKILLS).filter((skill) => skill.source !== "plugin");
+  const listed = listQuery.data ?? NO_SKILLS;
+  const skills = inBotSettings
+    ? listed.toSorted((a, b) => SKILL_SOURCE_ORDER[a.source] - SKILL_SOURCE_ORDER[b.source])
+    : listed.filter((skill) => skill.source !== "plugin");
+  const [showAll, setShowAll] = useState(false);
+  const shown = inBotSettings && !showAll ? skills.slice(0, 5) : skills;
   const loading = listQuery.isPending;
   const [open, setOpen] = useState<AgentSkill | null>(null);
   const [creating, setCreating] = useState(false);
@@ -450,7 +515,7 @@ export function AgentSkills({ onCreateWithChat }: { onCreateWithChat?: () => voi
         </div>
       ) : null}
       {!editorOpen
-        ? skills.map((entry) => (
+        ? shown.map((entry) => (
             <Button
               variant="ghost"
               key={entry.id}
@@ -593,6 +658,17 @@ export function AgentSkills({ onCreateWithChat }: { onCreateWithChat?: () => voi
             ) : null}
           </FormActions>
         </div>
+      ) : inBotSettings ? (
+        skills.length > shown.length ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full text-muted-foreground"
+            onClick={() => setShowAll(true)}
+          >
+            <Trans>Show more</Trans>
+          </Button>
+        ) : null
       ) : (
         <Button
           variant="ghost"

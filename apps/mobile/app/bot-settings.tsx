@@ -29,6 +29,7 @@ import { Alert, Modal, Pressable, ScrollView, Share, StyleSheet, Text, View } fr
 import { BotAvatar } from "../components/bots/bot-avatar";
 import { BotContextCards } from "../components/bots/bot-context-cards";
 import { BotLookPicker } from "../components/bots/bot-look-picker";
+import { BotSkills } from "../components/bots/bot-skills";
 import { MemorySuggestions } from "../components/bots/memory-suggestions";
 import { ProfileEditDialog } from "../components/bots/profile-edit-dialog";
 import { useComputerHomeVersionRows } from "../components/computers/computer-home-versions";
@@ -619,6 +620,7 @@ function BotSettings() {
                 canEditBotMemory={bot?.canChangeConversationMode ?? true}
               />
             ) : null}
+            {botId ? <BotSkills key={`${botId}-skills`} botId={botId} /> : null}
             <SettingsGroup label={t`Model`} footer={modelMetaError ?? undefined}>
               {lockedModelLabel ? (
                 // The Space runs every bot on this model.

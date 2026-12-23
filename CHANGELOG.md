@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Keep typing while a bot replies.** Send a follow-up at any time, in a chat or a group: it shows in the chat at once and the bot takes it up in its current reply or right after. **Stop** stays beside **Send**.
 
 - **A bot's instruction files in its settings.** Next to **Instructions**, a bot's **Settings** now always list its memory, the shared memory every bot in the space reads, and a way to **About you**, so you can open and edit what shapes how it behaves.
+- **A bot's skills in its settings.** A bot's **Settings** now list the skills it can use, including ones it was taught.
 - **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
 
 ### Changed
@@ -28,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Talk over the bot.** Speaking now stops it on desktop and with the built-in voice too, not only with browser speech recognition. The call shows when it is listening, thinking or speaking.
 - **One card per call.** A call is a single entry in the chat with its length and transcript, counting while you are on it, in bot and group chats.
 - **Calls that stalled or talked to themselves.** Quiet microphones and noisy rooms are handled, a failed turn starts listening again, the first words of a turn are no longer clipped, and a long reply is no longer mistaken for something you said.
+- **Skills a bot saves show up right away.** A skill a bot writes during a chat now appears in **Skills** and the **/** menu without reloading.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
 - **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap ([Live mode](docs/computer.md#live-mode)).

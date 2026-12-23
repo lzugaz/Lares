@@ -288,3 +288,30 @@ describe("routine tools on a bot this bot manages", () => {
     expect(deleteMany).not.toHaveBeenCalled();
   });
 });
+
+it("tells apps to read the skill list again once a bot saves a skill", async () => {
+  const publishSpaceChange = vi.fn(async () => undefined);
+  const ctx = {
+    deps: {
+      prisma: {
+        agentSkill: {
+          findMany: async () => [],
+          create: async ({ data }: { data: object }) => ({ id: "skill-1", ...data }),
+        },
+      },
+      events: { publishSpaceChange },
+    },
+    run: { spaceId: "s", userId: "u" },
+  } as unknown as RunContext;
+  const call = {
+    args: { name: "Expenses", description: "File expenses." },
+    finish: async (result: unknown) => result,
+  } as unknown as ToolCall;
+
+  await taskTools.skill_create?.(ctx, call);
+  expect(publishSpaceChange).toHaveBeenCalledWith("s", "capabilities");
+
+  publishSpaceChange.mockClear();
+  await taskTools.skill_create?.(ctx, { ...call, args: {} });
+  expect(publishSpaceChange).not.toHaveBeenCalled();
+});
