@@ -15,6 +15,7 @@ function makePrisma(options: {
   billingStatus?: string;
   firstMessage?: boolean;
   connectedApp?: boolean;
+  addedServer?: boolean;
   routine?: boolean;
   extraBot?: boolean;
   existingSources?: string[];
@@ -72,6 +73,7 @@ function makePrisma(options: {
     },
     message: { findFirst: vi.fn(async () => (options.firstMessage ? { id: "m1" } : null)) },
     connection: { findFirst: vi.fn(async () => (options.connectedApp ? { id: "c1" } : null)) },
+    mcpServer: { findFirst: vi.fn(async () => (options.addedServer ? { id: "s1" } : null)) },
     routine: { findFirst: vi.fn(async () => (options.routine ? { id: "r1" } : null)) },
     bot: { count: vi.fn(async () => (options.extraBot ? 2 : 1)) },
     modelCreditEntry: {
@@ -157,5 +159,15 @@ describe("getOnboardingChecklist", () => {
     expect(result.totalRewardCents).toBe(0);
     expect(result.earnedRewardCents).toBe(0);
     expect(createdEntries).toEqual([]);
+  });
+
+  it("counts an app added from the integrations list as a connected app", async () => {
+    const now = new Date("2026-12-09T12:00:00Z");
+    const { prisma } = makePrisma({
+      createdAt: new Date("2026-12-08T00:00:00Z"),
+      addedServer: true,
+    });
+    const result = await getOnboardingChecklist({ prisma, billingEnabled: false }, actor, now);
+    expect(result.steps.find((step) => step.id === "connect_app")?.completed).toBe(true);
   });
 });

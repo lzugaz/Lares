@@ -1,9 +1,9 @@
 import type { OnboardingChecklistStepId } from "@lares/contracts";
 import { Button, cn } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
+import { matchQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronUp, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 
 const DISMISSED_PREFIX = "lares:onboarding-checklist-dismissed:";
@@ -59,6 +59,18 @@ export function OnboardingChecklist({
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,
   });
+  const queryClient = useQueryClient();
+  // Connecting an app refreshes the app lists in this window; recheck the steps when they change.
+  useEffect(() => {
+    if (dismissed) return;
+    const watched = [queries.connections.key(), queries.mcp.key()];
+    const checklistKey = queries.onboarding.checklist.queryKey();
+    return queryClient.getQueryCache().subscribe((event) => {
+      if (event.type !== "updated" || event.action.type !== "success") return;
+      if (!watched.some((queryKey) => matchQuery({ queryKey }, event.query))) return;
+      void queryClient.invalidateQueries({ queryKey: checklistKey });
+    });
+  }, [dismissed, queries, queryClient]);
 
   const data = checklist.data;
   if (dismissed || !data?.eligible || !data.steps.length) return null;

@@ -2,6 +2,7 @@ import type { Actor, OnboardingChecklist, OnboardingChecklistStepId } from "@lar
 import { ONBOARDING_CHECKLIST_REWARD_CENTS, ONBOARDING_CHECKLIST_STEP_IDS } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 import {
+  availableInSpace,
   grantOnboardingReward,
   isOnboardingRewardBillingEligible,
   onboardingRewardSource,
@@ -55,13 +56,18 @@ export async function getOnboardingChecklist(
     };
   }
 
-  const [firstMessage, connectedApp, routine, botCount] = await Promise.all([
+  const [firstMessage, connectedApp, addedServer, routine, botCount] = await Promise.all([
     deps.prisma.message.findFirst({
       where: { role: "user", authorUserId: actor.userId, thread: { spaceId: actor.spaceId } },
       select: { id: true },
     }),
     deps.prisma.connection.findFirst({
       where: { spaceId: actor.spaceId, userId: actor.userId, status: "connected" },
+      select: { id: true },
+    }),
+    // Apps added from the integrations list as tool servers count as connected apps too.
+    deps.prisma.mcpServer.findFirst({
+      where: { ...availableInSpace(actor), enabled: true },
       select: { id: true },
     }),
     deps.prisma.routine.findFirst({
@@ -98,7 +104,7 @@ export async function getOnboardingChecklist(
       Boolean(firstMessage) ||
       alreadyCredited.has(onboardingRewardSource(actor.userId, "first_message")),
     connect_app:
-      Boolean(connectedApp) ||
+      Boolean(connectedApp || addedServer) ||
       alreadyCredited.has(onboardingRewardSource(actor.userId, "connect_app")),
     create_routine:
       Boolean(routine) ||
