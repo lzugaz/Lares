@@ -3,8 +3,10 @@ import { Button } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { X } from "lucide-react";
 import type { ComponentProps, Dispatch, ReactNode, SetStateAction } from "react";
+import { useEffect, useRef } from "react";
 import { PagesList } from "../../components/pages/PagesList";
 import type { createSpaceRpc } from "../../lib/query/rpc";
+import { useSideView } from "../../lib/side-view/side-view";
 import { RoutineEditor } from "../routines/RoutineEditor";
 import type { RoutineList } from "../routines/RoutineList";
 import { CreateGroupForm, GroupSettings } from "../space/GroupPanel";
@@ -13,6 +15,7 @@ import { PanelHeader } from "./panel-header";
 import { ResizableSidePanel } from "./resizable-side-panel";
 import type { Panel } from "./right-panel-state";
 import { panelClosesOnEscape } from "./right-panel-state";
+import { SideViewContent } from "./side-view-content";
 import { firstThreadRoute } from "./use-shell-navigation";
 
 /** The panel beside the chat: a bot, a routine, a group, or an import. */
@@ -65,7 +68,17 @@ export function ShellSidePanel({
   onOverlays: (overlays: boolean) => void;
 }) {
   const { t } = useLingui();
-  const open = Boolean(panel && (active || activeGroup));
+  const sideView = useSideView();
+  const view = sideView?.view ?? null;
+  const panelOpen = Boolean(panel && (active || activeGroup));
+  const open = Boolean(view) || panelOpen;
+  // Choosing another panel, from the chat header say, replaces what was open beside the chat.
+  const shownPanel = useRef(panel);
+  useEffect(() => {
+    if (shownPanel.current === panel) return;
+    shownPanel.current = panel;
+    sideView?.close();
+  }, [panel, sideView]);
   const botView = panel === "routines" || panel === "pages" || panel === "settings" ? panel : null;
 
   async function createGroup(input: { name: string; botIds: string[] }) {
@@ -81,13 +94,25 @@ export function ShellSidePanel({
   return (
     <ResizableSidePanel
       open={open}
-      panel={panel ?? "closed"}
+      panel={view ? "side-view" : (panel ?? "closed")}
+      expanded={sideView?.expanded}
       onCoversChat={onCoversChat}
       onOverlays={onOverlays}
-      onEscape={panelClosesOnEscape(panel, computerOpen) ? () => setPanel(null) : undefined}
+      onEscape={
+        view
+          ? sideView?.close
+          : panelClosesOnEscape(panel, computerOpen)
+            ? () => setPanel(null)
+            : undefined
+      }
     >
-      {open ? (
-        <div className="rk-scroll h-full w-full scroll-pt-15.5 overflow-y-auto px-5 pb-[17px]">
+      {view ? <SideViewContent view={view} /> : null}
+      {panelOpen ? (
+        // Kept mounted under a side view, so a form left half filled is still there after it closes.
+        <div
+          hidden={Boolean(view)}
+          className="rk-scroll h-full w-full scroll-pt-15.5 overflow-y-auto px-5 pb-[17px]"
+        >
           {!(botView && active) &&
           panel !== "routine" &&
           panel !== "create-group" &&

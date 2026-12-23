@@ -15,7 +15,7 @@ import { i18n } from "@lingui/core";
 import { ph, t as translate } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { Check, Code2, Copy, Download, FileText, Play, X } from "lucide-react";
-import type { RefObject } from "react";
+import type { ReactNode } from "react";
 import { useContext, useEffect, useEffectEvent, useRef, useState } from "react";
 import { speechRate } from "../../lib/calls/speech-rate-preference";
 import { useCopyText } from "../../lib/copy-text";
@@ -29,6 +29,7 @@ import {
 import { AttachmentPlaybackPausedContext } from "../../lib/pages/attachment-playback-context";
 import { selectFilePreviewContents } from "../../lib/pages/file-preview-selection";
 import { errorText } from "../../lib/query/user-error";
+import { useSideView } from "../../lib/side-view/side-view";
 import { useNearViewport } from "../../lib/use-near-viewport";
 import { BuiCard } from "../ai/primitives";
 import { SpeechRateButton } from "../call/SpeechRateButton";
@@ -57,6 +58,7 @@ function isPreviewable(mimeType: string) {
 export function ArtifactFileCard(props: ArtifactFileCardProps) {
   const { t } = useLingui();
   const previewable = isPreviewable(props.mimeType);
+  const sideView = useSideView();
   const previewButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -125,7 +127,9 @@ export function ArtifactFileCard(props: ArtifactFileCardProps) {
             ref={previewButton}
             type="button"
             aria-label={t`Preview ${props.name}`}
-            onClick={() => setPreviewOpen(true)}
+            onClick={() =>
+              sideView ? sideView.open({ kind: "file", ...props }) : setPreviewOpen(true)
+            }
             className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start hover:bg-accent"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-muted text-foreground">
@@ -170,7 +174,26 @@ export function ArtifactFileCard(props: ArtifactFileCardProps) {
         >
           <FilePreview
             {...props}
-            closeButtonRef={closeButton}
+            title={
+              <DialogTitle className="min-w-0 flex-1 truncate text-body font-medium text-foreground">
+                {props.name}
+              </DialogTitle>
+            }
+            controls={
+              <DialogClose
+                ref={closeButton}
+                aria-label={t`Close preview`}
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon-lg"
+                    className="rounded-full text-muted-foreground"
+                  />
+                }
+              >
+                <X />
+              </DialogClose>
+            }
             onClose={() => setPreviewOpen(false)}
           />
         </DialogContent>
@@ -179,15 +202,18 @@ export function ArtifactFileCard(props: ArtifactFileCardProps) {
   );
 }
 
-function FilePreview({
+export function FilePreview({
   target,
   artifactId,
   name,
   mimeType,
-  closeButtonRef,
+  title,
+  controls,
   onClose,
 }: ArtifactFileCardProps & {
-  closeButtonRef: RefObject<HTMLButtonElement | null>;
+  title: ReactNode;
+  /** What closes or resizes the surface the preview is shown on. */
+  controls: ReactNode;
   onClose: () => void;
 }) {
   const { t } = useLingui();
@@ -235,9 +261,7 @@ function FilePreview({
   return (
     <>
       <header className="flex h-14 shrink-0 items-center gap-1 border-b border-border px-5">
-        <DialogTitle className="min-w-0 flex-1 truncate text-body font-medium text-foreground">
-          {name}
-        </DialogTitle>
+        {title}
         {state.status === "ready" &&
         state.text !== undefined &&
         (kind === "markdown" || kind === "text") ? (
@@ -280,15 +304,7 @@ function FilePreview({
             <Download />
           </Button>
         </IconTooltip>
-        <DialogClose
-          ref={closeButtonRef}
-          aria-label={t`Close preview`}
-          render={
-            <Button variant="ghost" size="icon-lg" className="rounded-full text-muted-foreground" />
-          }
-        >
-          <X />
-        </DialogClose>
+        {controls}
       </header>
       {downloadError ? (
         <div className="shrink-0 px-5 pt-4">

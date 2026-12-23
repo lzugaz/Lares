@@ -25,9 +25,11 @@ import {
 } from "@lares/ui-web";
 import { cn } from "@lares/ui-web/lib/utils";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ArrowDown, ArrowUp, Check, Copy, Download } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Copy, Download, PanelRight } from "lucide-react";
 import { Fragment, useMemo, useRef, useState } from "react";
+import { IconTooltip } from "../../../components/IconTooltip";
 import { downloadArtifactBytes } from "../../../lib/pages/artifact-open";
+import { useSideView } from "../../../lib/side-view/side-view";
 
 /** Rows drawn at first; "Show more" adds the same again so a long table stays quick. */
 const PAGE_ROWS = 100;
@@ -83,7 +85,15 @@ function Cell({
 }
 
 /** A table the bot sent: sortable, filterable, and copyable into a spreadsheet. */
-export function TableBlockView({ block }: { block: TableBlock }) {
+export function TableBlockView({
+  block,
+  fill = false,
+}: {
+  block: TableBlock;
+  /** Shown in the panel beside the chat: the whole height, under the panel's own title. */
+  fill?: boolean;
+}) {
+  const sideView = useSideView();
   const { t, i18n } = useLingui();
   const locale = i18n.locale;
   const container = useRef<HTMLDivElement>(null);
@@ -109,7 +119,7 @@ export function TableBlockView({ block }: { block: TableBlock }) {
   const head = (
     <div className="flex min-h-9 items-center gap-2 px-3 pt-2">
       <div className="min-w-0 flex-1 truncate text-label font-medium text-foreground">
-        {block.title}
+        {fill ? null : block.title}
       </div>
       {filterable ? (
         <Input
@@ -124,6 +134,19 @@ export function TableBlockView({ block }: { block: TableBlock }) {
           aria-label={t`Filter rows`}
           className="w-32 min-w-0 sm:w-40"
         />
+      ) : null}
+      {sideView && !fill ? (
+        <IconTooltip label={t`Open beside chat`}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="text-muted-foreground"
+            aria-label={t`Open beside chat`}
+            onClick={() => sideView.open({ kind: "block", block })}
+          >
+            <PanelRight />
+          </Button>
+        </IconTooltip>
       ) : null}
       <Button
         variant="ghost"
@@ -174,7 +197,10 @@ export function TableBlockView({ block }: { block: TableBlock }) {
     <div
       ref={container}
       data-testid="table-block"
-      className="w-full min-w-0 max-w-[720px] overflow-hidden rounded-2xl border border-border bg-card"
+      className={cn(
+        "w-full min-w-0 overflow-hidden border-border bg-card",
+        fill ? "flex min-h-0 flex-1 flex-col" : "max-w-[720px] rounded-2xl border",
+      )}
     >
       {linkDialog}
       <CopyTextFallback
@@ -184,7 +210,13 @@ export function TableBlockView({ block }: { block: TableBlock }) {
         label={t`Copy table`}
       />
       {block.title || filterable || block.rows.length > 0 ? head : null}
-      <div className={cn("max-h-[26rem] overflow-auto px-1 pt-1", !totals && "pb-1")}>
+      <div
+        className={cn(
+          "overflow-auto px-1 pt-1",
+          fill ? "min-h-0 flex-1" : "max-h-[26rem]",
+          !totals && "pb-1",
+        )}
+      >
         <table className="w-full min-w-max border-separate border-spacing-0 text-body-sm">
           <thead>
             <tr>

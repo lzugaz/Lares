@@ -26,6 +26,7 @@ import {
 import { Trans, useLingui } from "@lingui/react/macro";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, MoreHorizontal, Plus, Share2, Sheet } from "lucide-react";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
@@ -44,11 +45,17 @@ import { useAppRail } from "../shell/app-rail";
 
 const PAGE_SIZE = 200;
 
-export function TablesPage() {
+export function TablesPage({
+  beside,
+}: {
+  /** One table shown beside a chat, with the panel's own controls in place of navigation. */
+  beside?: { tableId: string; controls: ReactNode; onClose: () => void };
+} = {}) {
   const { t } = useLingui();
   const rail = useAppRail();
   const navigate = useNavigate();
-  const { tableId } = useParams<{ tableId?: string }>();
+  const params = useParams<{ tableId?: string }>();
+  const tableId = beside ? beside.tableId : params.tableId;
   const queries = useSpaceQueries();
   const queryClient = useQueryClient();
   const [dialog, setDialog] = useState<
@@ -118,7 +125,8 @@ export function TablesPage() {
     failed: t`Could not delete the table`,
     onSaved: () => {
       setDialog(null);
-      navigate("/app/tables");
+      if (beside) beside.onClose();
+      else navigate("/app/tables");
     },
   });
 
@@ -142,22 +150,28 @@ export function TablesPage() {
 
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden bg-background text-foreground">
-      <header className="app-drag flex flex-wrap items-center gap-2 border-b px-3 py-3 sm:gap-3 sm:px-4">
-        {desktopBridge() ? <WindowChrome className={rail ? "md:hidden" : undefined} /> : null}
-        <div className="flex min-w-fit flex-1 items-center gap-1">
-          <IconTooltip label={table ? t`Back to tables` : t`Back`}>
-            <Link
-              to={table ? "/app/tables" : "/app"}
-              aria-label={table ? t`Back to tables` : t`Back`}
-              className={buttonVariants({
-                variant: "ghost",
-                size: "icon",
-                className: `app-no-drag text-muted-foreground ${table || !rail ? "" : "md:hidden"}`,
-              })}
-            >
-              <ChevronLeft />
-            </Link>
-          </IconTooltip>
+      <header
+        className={`flex flex-wrap items-center gap-2 border-b px-3 py-3 ${beside ? "" : "app-drag sm:gap-3 sm:px-4"}`}
+      >
+        {desktopBridge() && !beside ? (
+          <WindowChrome className={rail ? "md:hidden" : undefined} />
+        ) : null}
+        <div className="flex min-w-0 flex-1 items-center gap-1">
+          {beside ? null : (
+            <IconTooltip label={table ? t`Back to tables` : t`Back`}>
+              <Link
+                to={table ? "/app/tables" : "/app"}
+                aria-label={table ? t`Back to tables` : t`Back`}
+                className={buttonVariants({
+                  variant: "ghost",
+                  size: "icon",
+                  className: `app-no-drag text-muted-foreground ${table || !rail ? "" : "md:hidden"}`,
+                })}
+              >
+                <ChevronLeft />
+              </Link>
+            </IconTooltip>
+          )}
           <SectionHeading as="h2" variant="title" className="truncate">
             {table ? table.name : <Trans>Tables</Trans>}
           </SectionHeading>
@@ -197,16 +211,17 @@ export function TablesPage() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : (
+          ) : beside ? null : (
             <Button size="sm" onClick={() => setDialog("new")}>
               <Plus data-icon="inline-start" aria-hidden="true" />
               <Trans>New table</Trans>
             </Button>
           )}
+          {beside?.controls}
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+      <main className={`min-h-0 flex-1 overflow-y-auto ${beside ? "p-3" : "p-4 sm:p-6"}`}>
         {listQuery.error || (table && rowsQuery.error) ? (
           <Notice tone="error">{errorText(listQuery.error ?? rowsQuery.error)}</Notice>
         ) : liveUnavailable ? (

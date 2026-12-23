@@ -38,7 +38,10 @@ export function ResizableSidePanel({
   onCoversChat,
   onOverlays,
   onEscape,
+  expanded = false,
 }: {
+  /** Fills the area beside the sidebar instead of sitting next to the chat. */
+  expanded?: boolean;
   open: boolean;
   panel: string;
   /** Tells the shell when the open panel covers nearly all of the chat, so it can make the chat inert. */
@@ -100,7 +103,8 @@ export function ResizableSidePanel({
     event.preventDefault();
     onEscape();
   });
-  const covering = open && overlay && chatWidth - panelWidth < MAX_VISIBLE_CHAT_WIDTH;
+  const full = open && expanded;
+  const covering = full || (open && overlay && chatWidth - panelWidth < MAX_VISIBLE_CHAT_WIDTH);
   useEffect(() => {
     if (!covering) return;
     const focused = document.activeElement;
@@ -138,9 +142,9 @@ export function ResizableSidePanel({
       data-panel={panel}
       data-overlay={overlay || undefined}
       style={{ "--panel-width": `${width}px` } as CSSProperties}
-      className={`absolute inset-y-0 end-0 z-20 flex min-h-0 shrink-0 flex-col overflow-hidden bg-background focus:outline-none ${overlay ? "md:absolute" : "md:relative"} ${dragging ? "" : "transition-[width] duration-150 ease-out motion-reduce:transition-none"} ${open ? "w-full max-w-[384px] border-s border-sidebar-border md:w-(--panel-width) md:max-w-none" : "pointer-events-none w-0"}`}
+      className={`absolute inset-y-0 end-0 flex min-h-0 shrink-0 flex-col overflow-hidden bg-background focus:outline-none ${full ? "z-40 w-full" : `z-20 ${overlay ? "md:absolute" : "md:relative"} ${open ? "w-full max-w-[384px] border-s border-sidebar-border md:w-(--panel-width) md:max-w-none" : "pointer-events-none w-0"}`} ${dragging ? "" : "transition-[width] duration-150 ease-out motion-reduce:transition-none"}`}
     >
-      {open ? (
+      {open && !full ? (
         <hr
           tabIndex={0}
           aria-label={t`Resize panel`}
