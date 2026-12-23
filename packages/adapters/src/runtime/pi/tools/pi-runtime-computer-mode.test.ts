@@ -225,12 +225,14 @@ it.each([false, true])(
       input.computerModel!.provider,
       input.computerModel!.id,
       true,
+      expect.objectContaining({ id: input.computerModel!.id }),
     );
     expect(input.onModelChange).toHaveBeenNthCalledWith(
       2,
       input.model.provider,
       input.model.id,
       false,
+      expect.objectContaining({ id: input.model.id }),
     );
     expect(input.executeTool).toHaveBeenCalledTimes(1);
   },

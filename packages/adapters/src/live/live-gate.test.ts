@@ -10,6 +10,7 @@ import {
 import type { UserDeviceGateway } from "../computers/host/user-device-protocol.js";
 import { liveGate } from "./live-gate.js";
 import { rememberLiveObservation } from "./live-observations.js";
+import { followLiveModel } from "./live-run.js";
 
 function setup(options: { judge?: string; session?: Record<string, unknown> } = {}) {
   const row = {
@@ -78,6 +79,13 @@ const click = { app: "Notes", actions: [{ kind: "click", element: 1 }] };
 const look = () => rememberLiveObservation("run", { app: "Notes", tree: "[1] AXButton New note" });
 
 describe("the Live grant", () => {
+  it("judges with the account now serving the turn", () => {
+    const live = { sessionId: "session", deviceId: "mac", acceptsImages: false };
+    const run = { ...live, model: { provider: "openai", id: "m", apiKey: "used-up" } };
+    followLiveModel(run, { provider: "openai", id: "m", apiKey: "next" });
+    expect(run.model.apiKey).toBe("next");
+  });
+
   it("covers only its own person, bot, chat and computer", async () => {
     const { gate } = setup();
     expect(await gate(USER_COMPUTER_OBSERVE_TOOL, { app: "Notes" })).toBe("allow");

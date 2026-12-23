@@ -152,7 +152,7 @@ export function acpAgentRuntime(
         backup.id,
         backup.connectionId,
       );
-      await request.onModelChange?.(model.provider, model.id);
+      await request.onModelChange?.(model.provider, model.id, false, model);
       yield* runtime.run({ ...request, model, fallbackModels: rest }, context);
     },
   };

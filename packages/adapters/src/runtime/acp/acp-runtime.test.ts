@@ -567,7 +567,10 @@ describe("acpAgentRuntime", () => {
 
     expect(error).toBeUndefined();
     expect(text).toBe("from the fallback");
-    expect(onModelChange).toHaveBeenCalledWith("openrouter", "some/backup");
+    expect(onModelChange).toHaveBeenCalledWith("openrouter", "some/backup", false, {
+      provider: "openrouter",
+      id: "some/backup",
+    });
   });
 
   it("answers with the run's fallback text when the agent ends without a reply", async () => {

@@ -1519,7 +1519,13 @@ describe("Pi runtime ordered model fallback", () => {
 
     const events = await run(input);
 
-    expect(input.onModelChange).toHaveBeenCalledExactlyOnceWith(backupA.provider, backupA.id);
+    // The whole model, so later calls of the run's own use the account that now serves it.
+    expect(input.onModelChange).toHaveBeenCalledExactlyOnceWith(
+      backupA.provider,
+      backupA.id,
+      false,
+      expect.objectContaining({ apiKey: "backup-key" }),
+    );
     expect(events.filter((event) => event.type === "progress")).toEqual([]);
   });
 

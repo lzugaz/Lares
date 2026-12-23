@@ -32,6 +32,12 @@ export async function loadLiveRun(
   };
 }
 
+/** The judge follows the turn to the model and account now serving it. */
+export function followLiveModel(live: LiveRun, model: AgentRunRequest["model"]): void {
+  live.model = model;
+  live.acceptsImages = modelAcceptsImageInput(model.provider, model.id, model.acceptsImages);
+}
+
 /** `liveGate` with what a run knows about itself. */
 export async function liveGateForRun(
   ctx: RunContext,

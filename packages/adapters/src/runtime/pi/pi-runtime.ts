@@ -595,7 +595,12 @@ export class PiAgentRuntime implements AgentRuntime {
             };
           },
           onSwitch: async (target) => {
-            await request.onModelChange?.(target.config.provider, target.config.id);
+            await request.onModelChange?.(
+              target.config.provider,
+              target.config.id,
+              false,
+              target.config,
+            );
             activeStreamTarget = target;
             contextPolicy = contextPolicyFor(target);
             host.activeModel = target;
@@ -647,6 +652,7 @@ export class PiAgentRuntime implements AgentRuntime {
                 next.config.provider,
                 next.config.id,
                 next === computer,
+                next.config,
               );
               signal.throwIfAborted();
               if (mode === "main") {
@@ -702,6 +708,7 @@ export class PiAgentRuntime implements AgentRuntime {
               activeStreamTarget.config.provider,
               activeStreamTarget.config.id,
               mode === "computer",
+              activeStreamTarget.config,
             );
         }
         const toolCallIds = runToolCallIds(history as Message[], host.providerToolCallIds);

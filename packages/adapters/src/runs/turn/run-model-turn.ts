@@ -4,6 +4,7 @@ import { BACKGROUND_HELPER_TRIGGER, isAppConnectionFollowUp, redactSecrets } fro
 import { isDatabaseUnavailable, recordUsage } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { screenShareTurn } from "../../calls/screen-share.js";
+import { followLiveModel } from "../../live/live-run.js";
 import { buildAgentMemoryPrompt } from "../../memory/memory-context.prompt.js";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { personSpeaker } from "../../runtime/context/history-speakers.js";
@@ -332,7 +333,7 @@ function modelTurnRequest(
             );
           }
         : undefined,
-    onModelChange: async (provider, modelId, computerMode) => {
+    onModelChange: async (provider, modelId, computerMode, model) => {
       const roleModel =
         [mainRunModel, computerModel].some(
           (model) => model?.provider === provider && model.id === modelId,
@@ -357,6 +358,8 @@ function modelTurnRequest(
       }
       activeModel["model.provider"] = provider;
       activeModel["model.id"] = modelId;
+      // The used-up account must not keep judging what the bot may do.
+      if (turn.ctx.live && model) followLiveModel(turn.ctx.live, model);
     },
     resumeFromCheckpoint: takeoverResume?.checkpoint,
     turnCheckpoint,
