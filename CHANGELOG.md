@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Scrolling wide tables sideways.** On the Tables page the sideways scrollbar now stays at the bottom of the screen instead of under the last row, and tables in chat fit short windows.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
 
