@@ -1,7 +1,7 @@
 import type { McpSourcePreset } from "@lares/contracts";
 import { mcpAppLogo } from "./mcp-app-logos.js";
 
-type SourcePreset = McpSourcePreset & {
+export type SourcePreset = McpSourcePreset & {
   /** Web origins the service accepts sign-in from, besides this machine. Omitted: any. */
   signInOrigins?: readonly string[];
   /** Integration provider that already offers this service when the deployment configures it. */

@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Bots find your integrations.** Asking a bot to handle email, your calendar, tasks, payments and other needs now offers the matching app from **Integrations** (Gmail, Google Calendar, Asana, Stripe and the rest) with an **Add** card in the chat, instead of saying Lares has no connection.
 - **Web search finds results again.** The built-in search now loads Wikipedia and OpenStreetMap, which needed a contact address, and also asks Mojeek, Yahoo and Startpage, so bots still get results when Google, Bing or DuckDuckGo challenge automated searches.
 - **Built-in voice and transcription under Docker.** Kokoro and Whisper now connect in Docker installs, including the Windows and Linux desktop app, where their service addresses were refused. When Kokoro does not answer, Settings → Voice says whether it is down, still starting or failing.
 - **No sign-in on your own computer.** On Mac and Windows the desktop app signs you in as the owner by itself, with no login or sign-up screen. A window whose session ended (expiry, cleared cookies) signs in again when you return to it. Opening the stack in a browser shows no account form either, only a note to open the app. Plain self-hosted servers keep their sign-in.
