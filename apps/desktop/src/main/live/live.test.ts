@@ -53,28 +53,70 @@ describe("taking the computer back in Live", () => {
     expect(controls).toEqual(["paused", "stop"]);
   });
 
-  it("stops the bot's next action once they have taken over", () => {
+  /** A batch of three steps in the driver's hands; `step` asks to run the next one. */
+  function batch() {
+    const { subject, controls, wait } = takeover();
+    let running: typeof subject | null = subject;
     let scope: HostScreenScope | undefined;
     const inner = {
-      act: async (given: HostScreenScope) => {
+      act: (given: HostScreenScope) => {
         scope = given;
-        return { completed: 0 };
+        return new Promise(() => undefined);
       },
     } as unknown as HostScreen;
-    let paused = false;
     const screen = liveHostScreen(
       inner,
-      {
-        paused: () => paused,
-        during: (action) => action(),
-        pressingEscape: (action) => action(),
-      },
+      { current: () => running, pressingEscape: (action) => action() },
       async () => undefined,
     );
     void screen.act({ botId: "bot", signal: new AbortController().signal }, "Notes", []);
-    expect(() => scope?.guard?.({ kind: "wait", ms: 1 })).not.toThrow();
-    paused = true;
-    expect(() => scope?.guard?.({ kind: "wait", ms: 1 })).toThrow(/took back/);
+    return {
+      subject,
+      controls,
+      wait,
+      step: () => scope?.guard?.({ kind: "wait", ms: 1 }),
+      stop: () => (running = null),
+    };
+  }
+
+  it("stops the bot's next action once they have taken over", () => {
+    const { subject, step } = batch();
+    expect(step).not.toThrow();
+    subject.escape();
+    expect(step).toThrow(/took back/);
+  });
+
+  it("runs nothing more of a batch once Live has stopped", () => {
+    const { step, stop } = batch();
+    stop();
+    expect(step).toThrow(/took back/);
+  });
+
+  it("does not resume a batch they interrupted when the next request starts", () => {
+    const { subject, step } = batch();
+    subject.escape();
+    subject.setWorking(true);
+    expect(step).toThrow(/took back/);
+  });
+
+  it("stays paused while the bar only stops watching", () => {
+    const { subject, step } = batch();
+    subject.escape();
+    subject.setWorking(false);
+    expect(step).toThrow(/took back/);
+  });
+
+  it("reads a key pressed on their keyboard as theirs while the bot acts", async () => {
+    const { subject, wait } = takeover();
+    subject.setWorking(true);
+    // Pressed to make the request, before the bot could act on it.
+    subject.sample({ ...still, keyIdleSeconds: 0 });
+    wait(LIVE_INPUT_GRACE_MS);
+    await subject.during(async () => subject.sample({ ...still, idleSeconds: 0 }));
+    expect(subject.paused()).toBe(false);
+    wait(100);
+    await subject.during(async () => subject.sample({ ...still, keyIdleSeconds: 0 }));
+    expect(subject.paused()).toBe(true);
   });
 
   it("draws a bot's label as text, never as markup", () => {

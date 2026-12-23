@@ -1,12 +1,13 @@
 import type { HostScreen, HostScreenPoint } from "@lares/adapters/host-screen";
 import { HostScreenError } from "@lares/adapters/host-screen";
+import type { Takeover } from "./live-takeover.js";
 
 const LIVE_TAKEN_OVER_MESSAGE =
   "The user took back the mouse and keyboard, so nothing more was done. Stop, and wait for them to say what next.";
 
 interface LiveControls {
-  paused(): boolean;
-  during<T>(action: () => Promise<T>): Promise<T>;
+  /** Watches over the running Live session; null while Live is off. */
+  current(): Takeover | null;
   /** Called around a batch that presses Escape, which would otherwise end Live. */
   pressingEscape<T>(action: () => Promise<T>): Promise<T>;
 }
@@ -23,13 +24,22 @@ export function liveHostScreen(
   return {
     observe: (scope, app, options) => screen.observe(scope, app, options),
     act(scope, app, actions) {
+      const takeover = controls.current();
+      const before = takeover?.takeovers();
+      const during = <T>(action: () => Promise<T>) =>
+        takeover ? takeover.during(action) : action();
       const run = () =>
-        controls.during(() =>
+        during(() =>
           screen.act(
             {
               ...scope,
               guard: () => {
-                if (controls.paused()) throw new HostScreenError(LIVE_TAKEN_OVER_MESSAGE);
+                const current = controls.current();
+                // Live stopping, or a takeover since the batch began, ends the batch for good.
+                const interrupted =
+                  takeover && (current !== takeover || takeover.takeovers() !== before);
+                if (interrupted || current?.paused())
+                  throw new HostScreenError(LIVE_TAKEN_OVER_MESSAGE);
               },
             },
             app,

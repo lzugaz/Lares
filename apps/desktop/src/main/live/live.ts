@@ -20,6 +20,7 @@ import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { remoteServerOrigin } from "../windows/app-window.js";
 import { startLiveCapture } from "./live-capture.js";
+import { keyboardIdleSeconds } from "./live-keyboard.js";
 import { liveOverlayUrl } from "./live-overlay.js";
 import { liveHostScreen } from "./live-screen.js";
 import { readLiveSettings, writeLiveSettings } from "./live-settings.js";
@@ -57,6 +58,7 @@ export function createLive(deps: {
   const platform = deps.platform ?? process.platform;
   const supported = platform === "darwin" || platform === "win32";
   const userData = app.getPath("userData");
+  const keyIdleSeconds = keyboardIdleSeconds(platform, () => powerMonitor.getSystemIdleTime());
   let settings: DesktopLiveSettings | undefined;
   let registered = false;
   let bar: BrowserWindow | null = null;
@@ -108,6 +110,7 @@ export function createLive(deps: {
         takeover.sample({
           cursor: screen.getCursorScreenPoint(),
           idleSeconds: powerMonitor.getSystemIdleTime(),
+          keyIdleSeconds: keyIdleSeconds?.(),
         });
       }, SAMPLE_MS),
     };
@@ -318,8 +321,7 @@ export function createLive(deps: {
       liveHostScreen(
         inner,
         {
-          paused: () => running?.takeover.paused() ?? false,
-          during: (action) => (running ? running.takeover.during(action) : action()),
+          current: () => running?.takeover ?? null,
           async pressingEscape(action) {
             if (!running) return action();
             globalShortcut.unregister("Escape");

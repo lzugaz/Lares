@@ -11,12 +11,17 @@ interface InputSample {
   cursor: { x: number; y: number };
   /** Whole seconds since the system last saw input. */
   idleSeconds: number;
+  /**
+   * Seconds since a key press that cannot have been the bot's, which shows typing even while it
+   * acts. Undefined where the system cannot tell the two apart.
+   */
+  keyIdleSeconds?: number;
 }
 
 /**
  * Decides when the person has taken their computer back. The screen driver leaves the pointer
- * alone, so any real pointer movement is theirs; typing shows only as system input while the
- * bot is not acting.
+ * alone, so any real pointer movement is theirs, as is a key pressed on their keyboard. Other
+ * system input counts only while the bot is not acting.
  */
 export function createTakeover(options: {
   now?: () => number;
@@ -27,32 +32,42 @@ export function createTakeover(options: {
   let paused = false;
   let baseline: InputSample["cursor"] | undefined;
   let graceUntil = 0;
+  let tapGraceUntil = 0;
+  let takeovers = 0;
   let acting = 0;
   let escapedAt = Number.NEGATIVE_INFINITY;
 
   function pause() {
     if (paused) return;
     paused = true;
+    takeovers += 1;
     options.onControl("paused");
   }
 
   return {
     paused: () => paused,
-    /** A new request or an approval: the bot may act again, from where the pointer is now. */
+    /** How often they have taken over, so work begun before the last time never resumes. */
+    takeovers: () => takeovers,
+    /** A new request or an approval lets the bot act again, from where the pointer is now. */
     setWorking(active: boolean) {
       working = active;
-      paused = false;
+      if (active) paused = false;
       baseline = undefined;
-      graceUntil = now() + LIVE_INPUT_GRACE_MS;
+      graceUntil = tapGraceUntil = now() + LIVE_INPUT_GRACE_MS;
     },
-    sample({ cursor, idleSeconds }: InputSample) {
+    sample({ cursor, idleSeconds, keyIdleSeconds }: InputSample) {
       if (!working || paused) return;
       const moved =
         baseline !== undefined &&
         Math.hypot(cursor.x - baseline.x, cursor.y - baseline.y) > MOVED_POINTS;
       baseline ??= cursor;
-      const typed = idleSeconds === 0 && acting === 0 && now() >= graceUntil;
-      if (moved || typed) pause();
+      const at = now();
+      const keyed =
+        keyIdleSeconds !== undefined &&
+        keyIdleSeconds < 1 &&
+        at - keyIdleSeconds * 1000 >= tapGraceUntil;
+      const typed = idleSeconds === 0 && acting === 0 && at >= graceUntil;
+      if (moved || keyed || typed) pause();
     },
     /** Wraps the bot's own input, so it is not mistaken for the person's. */
     async during<T>(action: () => Promise<T>): Promise<T> {
@@ -68,6 +83,7 @@ export function createTakeover(options: {
       const at = now();
       if (at - escapedAt <= DOUBLE_ESCAPE_MS) {
         paused = true;
+        takeovers += 1;
         options.onControl("stop");
       } else {
         pause();
