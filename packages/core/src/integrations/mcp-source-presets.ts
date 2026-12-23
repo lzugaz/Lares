@@ -6,7 +6,36 @@ type SourcePreset = McpSourcePreset & {
   signInOrigins?: readonly string[];
   /** Integration provider that already offers this service when the deployment configures it. */
   replacedBy?: string;
+  /** Needs this service meets, so a bot can ask for "email" or "tasks" without naming it. */
+  capabilities?: readonly AppCapability[];
 };
+
+export type AppCapability =
+  | "analytics"
+  | "calendar"
+  | "chat"
+  | "code"
+  | "crm"
+  | "databases"
+  | "design"
+  | "documents"
+  | "email"
+  | "files"
+  | "finance"
+  | "forms"
+  | "images"
+  | "issues"
+  | "marketing"
+  | "meetings"
+  | "notes"
+  | "payments"
+  | "presentations"
+  | "scheduling"
+  | "spreadsheets"
+  | "support"
+  | "tasks"
+  | "video"
+  | "websites";
 
 const svgLogo = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
@@ -385,8 +414,61 @@ const google = (id: string, name: string, app: string, description: string): Sou
   };
 };
 
+const CAPABILITIES: Record<string, readonly AppCapability[]> = {
+  atlassian: ["tasks", "issues", "code", "documents"],
+  asana: ["tasks"],
+  hubspot: ["crm"],
+  stripe: ["payments"],
+  dropbox: ["files"],
+  square: ["payments"],
+  intercom: ["support"],
+  monday: ["tasks"],
+  clickup: ["tasks"],
+  airtable: ["spreadsheets", "databases"],
+  todoist: ["tasks"],
+  canva: ["design"],
+  higgsfield: ["video", "images"],
+  miro: ["design"],
+  sentry: ["issues"],
+  supabase: ["databases"],
+  posthog: ["analytics"],
+  paypal: ["payments"],
+  attio: ["crm"],
+  close: ["crm"],
+  granola: ["meetings"],
+  fireflies: ["meetings"],
+  otter: ["meetings"],
+  calendly: ["scheduling"],
+  cal: ["scheduling"],
+  basecamp: ["tasks"],
+  webflow: ["websites"],
+  wix: ["websites"],
+  jotform: ["forms"],
+  klaviyo: ["marketing"],
+  ramp: ["finance"],
+  mercury: ["finance"],
+  amplitude: ["analytics"],
+  mixpanel: ["analytics"],
+  neon: ["databases"],
+  prisma: ["databases"],
+  netlify: ["websites"],
+  buildkite: ["code"],
+  socket: ["code"],
+  jam: ["issues"],
+  gmail: ["email"],
+  "google-calendar": ["calendar"],
+  "google-drive": ["files"],
+  "google-docs": ["documents"],
+  "google-sheets": ["spreadsheets"],
+  "google-slides": ["presentations"],
+  slack: ["chat"],
+  github: ["code", "issues"],
+  linear: ["tasks", "issues", "code"],
+  notion: ["notes", "documents"],
+};
+
 /** MCP services offered as one-step sources. A preset with a URL always connects there. */
-export const MCP_SOURCE_PRESETS: SourcePreset[] = [
+const PRESETS: SourcePreset[] = [
   { ...google("gmail", "Gmail", "gmail", "Read, draft, and send email"), featured: true },
   {
     ...google("google-calendar", "Google Calendar", "calendar", "Read and schedule events"),
@@ -480,3 +562,8 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     signIn: true,
   },
 ];
+
+export const MCP_SOURCE_PRESETS: SourcePreset[] = PRESETS.map((preset) => ({
+  ...preset,
+  capabilities: CAPABILITIES[preset.id],
+}));

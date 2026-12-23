@@ -386,7 +386,7 @@ export const computerTools: ConnectorTool[] = [
   {
     name: "connect_app",
     description:
-      "Show an inline card to connect an app in this chat when you need an unconnected app or the user asks to connect one. Then wait for the user.",
+      "Show an inline card to connect an app in this chat when one is needed or asked for, instead of saying it is missing. Then wait for the user.",
     inputSchema: {
       type: "object",
       properties: {
@@ -394,7 +394,7 @@ export const computerTools: ConnectorTool[] = [
           type: "string",
           minLength: 1,
           maxLength: 100,
-          description: "App, or need (email, calendar).",
+          description: "App, or need (email, calendar, files, tasks, ...).",
         },
       },
       required: ["app"],

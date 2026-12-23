@@ -20,7 +20,7 @@ const MAX_EVENTS = 100;
 
 export class CalendarAccountConnector extends AccountConnector<CalendarAccount> {
   readonly kind: AccountKind = "calendar";
-  protected readonly appName = "Calendar account";
+  protected readonly appName = "Other calendar account";
   protected readonly appDescription = "Search events and schedule meetings.";
   protected readonly tools = CALENDAR_ACCOUNT_TOOLS;
 

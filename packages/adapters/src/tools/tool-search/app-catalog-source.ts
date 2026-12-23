@@ -4,6 +4,7 @@ import type {
   ManagedConnectorProvider,
   ToolSearchHit,
 } from "@lares/adapter-kit";
+import { appCapability, featuredConnectorProvidersMatch, MCP_SOURCE_PRESETS } from "@lares/core";
 import { bestEffort } from "@lares/logging";
 import type { ToolSearchSource } from "./tool-search.js";
 
@@ -17,14 +18,19 @@ const words = (text: string) =>
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
 
+const PRESETS = MCP_SOURCE_PRESETS.filter((preset) => preset.url);
+
 /**
- * The apps people can connect, from every app catalog this deployment has: those the request names,
- * or whose name starts with one of its words. connect_app takes a hit's id.
+ * The apps people can connect, from every app catalog this deployment has and the built-in
+ * presets: those the request names, whose name starts with one of its words, or that meet a need it
+ * names. connect_app takes a hit's id.
  */
 export function appCatalogSource(
   providers: readonly ManagedConnectorProvider[],
   context: AdapterContext,
   connectable: (slug: string) => boolean = () => true,
+  /** Offer the built-in presets too; the set holds those the bot can already use. */
+  connectedPresets?: ReadonlySet<string>,
 ): ToolSearchSource {
   const catalog = async () => {
     const results = await Promise.all(
@@ -44,7 +50,15 @@ export function appCatalogSource(
           ? { ...entry, connected: true }
           : entry,
       );
-    return { entries, incomplete: results.includes(undefined) };
+    const presets = (connectedPresets ? PRESETS : []).map((preset) => ({
+      connectorId: "mcp",
+      slug: preset.id,
+      name: preset.name,
+      logo: preset.logo ?? null,
+      connected: connectedPresets?.has(preset.url ?? "") === true,
+      noAuth: preset.noAuth === true,
+    }));
+    return { entries: [...entries, ...presets], incomplete: results.includes(undefined) };
   };
   return {
     label: "apps",
@@ -85,6 +99,10 @@ export function appCatalogSource(
  */
 function appRank(entry: ConnectorCatalogItem, named: Set<string>, queryWords: string[]): number {
   if ([squash(entry.name), squash(entry.slug)].some((name) => named.has(name))) return 3;
+  if ([...named].some((name) => featuredConnectorProvidersMatch(entry.slug, name))) return 3;
+  const preset = PRESETS.find((item) => item.id === entry.slug);
+  const needs = queryWords.map(appCapability);
+  if (preset?.capabilities?.some((capability) => needs.includes(capability))) return 2;
   const longWords = queryWords.filter((word) => word.length >= MIN_PREFIX_LENGTH);
   const nameWords = words(`${entry.name} ${entry.slug}`);
   if (longWords.some((word) => nameWords.includes(word))) return 2;

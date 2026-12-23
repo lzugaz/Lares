@@ -1,4 +1,5 @@
 import type { ImapFlow, ImapFlowOptions } from "imapflow";
+import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import type { AccountHost } from "../../../integrations/accounts/account-host.js";
 
@@ -51,7 +52,6 @@ export const mailTransports: MailTransports = {
     return client;
   },
   async smtp(options) {
-    const { default: nodemailer } = await import("nodemailer");
     return nodemailer.createTransport(options);
   },
 };

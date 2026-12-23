@@ -20,7 +20,7 @@ export function mcpSourcePresetsFor(
   configuredProviders: readonly string[] = [],
 ): McpSourcePreset[] {
   const { origin, hostname } = new URL(webOrigin);
-  return MCP_SOURCE_PRESETS.flatMap(({ signInOrigins, replacedBy, ...preset }) =>
+  return MCP_SOURCE_PRESETS.flatMap(({ signInOrigins, replacedBy, capabilities, ...preset }) =>
     (!signInOrigins || signInOrigins.includes(origin) || isLoopbackHost(hostname)) &&
     !(replacedBy && configuredProviders.includes(replacedBy))
       ? [preset]

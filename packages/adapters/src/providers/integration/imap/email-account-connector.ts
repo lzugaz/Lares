@@ -1,6 +1,7 @@
 import type { AccountKind, ConnectAccountInput } from "@lares/contracts";
 import { ConnectionSetupError, OTHER_ACCOUNT_PRESET } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
+import nodemailer from "nodemailer";
 import type { AccountConnectorDeps } from "../../../integrations/accounts/account-connector.js";
 import {
   AccountConnector,
@@ -35,7 +36,7 @@ const FILES_SENT_MAIL = new Set(["smtp.gmail.com"]);
 
 export class EmailAccountConnector extends AccountConnector<EmailAccount> {
   readonly kind: AccountKind = "email";
-  protected readonly appName = "Email account";
+  protected readonly appName = "Other email account";
   protected readonly appDescription = "Search, read, draft, and send email.";
   protected readonly tools = EMAIL_ACCOUNT_TOOLS;
 
@@ -171,7 +172,6 @@ function outgoingMessage(account: EmailAccount, args: Record<string, unknown>) {
 }
 
 async function composeMime(account: EmailAccount, args: Record<string, unknown>): Promise<Buffer> {
-  const { default: nodemailer } = await import("nodemailer");
   const composer = nodemailer.createTransport({ streamTransport: true, buffer: true });
   const { message } = await composer.sendMail(outgoingMessage(account, args));
   return message as Buffer;

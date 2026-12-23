@@ -2,6 +2,8 @@ import type { Connection, ConnectionCatalogItem, MessageBlock } from "@lares/con
 import { sliceWellFormed } from "../primitives/utf8.js";
 import { connectionLabelFrom } from "./connection-catalog.js";
 import { featuredConnectorProvidersMatch } from "./featured-connectors.js";
+import type { AppCapability } from "./mcp-source-presets.js";
+import { MCP_SOURCE_PRESETS } from "./mcp-source-presets.js";
 
 export type AppConnectBlock = Extract<MessageBlock, { kind: "app_connect" }>;
 
@@ -14,35 +16,98 @@ const APP_DESCRIPTIONS: Record<string, string> = {
   hackernews: "Search stories and discussions.",
 };
 
-const EMAIL_ACCOUNT = "Email account";
-const CALENDAR_ACCOUNT = "Calendar account";
+const EMAIL_ACCOUNT = "Other email account";
+const CALENDAR_ACCOUNT = "Other calendar account";
 
-/** What a bot may ask for instead of an app name, and the apps that provide it. */
-const APP_CAPABILITIES: Record<string, readonly string[]> = {
-  email: ["Gmail", "Outlook", EMAIL_ACCOUNT],
-  mail: ["Gmail", "Outlook", EMAIL_ACCOUNT],
-  inbox: ["Gmail", "Outlook", EMAIL_ACCOUNT],
-  // Providers an app password reaches, for when no catalog app has them.
-  gmail: ["Gmail", EMAIL_ACCOUNT],
+/** Apps only a catalog has, and the password accounts for providers with no preset. */
+const EXTRA_APPS: Partial<Record<AppCapability, readonly string[]>> = {
+  email: ["Outlook", EMAIL_ACCOUNT],
+  calendar: ["Outlook Calendar", CALENDAR_ACCOUNT],
+  files: ["OneDrive"],
+};
+
+/** Other words a bot may use for a capability. */
+const CAPABILITY_WORDS: Record<string, AppCapability> = {
+  mail: "email",
+  inbox: "email",
+  drive: "files",
+  storage: "files",
+  docs: "documents",
+  spreadsheet: "spreadsheets",
+  slides: "presentations",
+  messaging: "chat",
+  projects: "tasks",
+  "project management": "tasks",
+  todos: "tasks",
+  "to-do": "tasks",
+  billing: "payments",
+  invoices: "payments",
+  repositories: "code",
+  repos: "code",
+  image: "images",
+  videos: "video",
+  "meeting notes": "meetings",
+  transcripts: "meetings",
+  bookings: "scheduling",
+  appointments: "scheduling",
+  database: "databases",
+  website: "websites",
+  hosting: "websites",
+  "customer support": "support",
+  helpdesk: "support",
+  banking: "finance",
+  expenses: "finance",
+};
+
+/** Providers only an app password reaches. */
+const ACCOUNT_ONLY_APPS: Record<string, readonly string[]> = {
   "icloud mail": [EMAIL_ACCOUNT],
   "yahoo mail": [EMAIL_ACCOUNT],
   fastmail: [EMAIL_ACCOUNT],
-  calendar: ["Google Calendar", "Outlook Calendar", CALENDAR_ACCOUNT],
   "icloud calendar": [CALENDAR_ACCOUNT],
   "apple calendar": [CALENDAR_ACCOUNT],
-  files: ["Google Drive", "OneDrive", "Dropbox"],
-  drive: ["Google Drive", "OneDrive", "Dropbox"],
-  documents: ["Google Docs"],
-  spreadsheet: ["Google Sheets"],
-  chat: ["Slack"],
-  messaging: ["Slack"],
-  notes: ["Notion"],
-  design: ["Canva"],
-  support: ["Intercom"],
 };
 
+const plain = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+export function appCapability(term: string): AppCapability | null {
+  const word = term.trim().toLowerCase();
+  if (Object.hasOwn(CAPABILITY_WORDS, word)) return CAPABILITY_WORDS[word]!;
+  return MCP_SOURCE_PRESETS.some((preset) => preset.capabilities?.includes(word as AppCapability))
+    ? (word as AppCapability)
+    : null;
+}
+
+/** A built-in preset by its id, name or a known alias such as "google mail". */
+export function findSourcePreset(term: string) {
+  const query = plain(term);
+  return MCP_SOURCE_PRESETS.find(
+    (preset) =>
+      plain(preset.id) === query ||
+      plain(preset.name) === query ||
+      featuredConnectorProvidersMatch(preset.id, term),
+  );
+}
+
+/** The presets that meet a capability; empty for an app name. */
+export function capabilityPresets(term: string) {
+  const capability = appCapability(term);
+  if (!capability) return [];
+  return MCP_SOURCE_PRESETS.filter(
+    (preset) => preset.url && preset.capabilities?.includes(capability),
+  );
+}
+
+/** Names of the apps that meet a capability, preset or not; empty for an app name. */
 export function appCapabilityApps(app: string): readonly string[] {
-  return APP_CAPABILITIES[app.trim().toLowerCase()] ?? [];
+  const account = ACCOUNT_ONLY_APPS[app.trim().toLowerCase()];
+  if (account) return account;
+  const capability = appCapability(app);
+  if (!capability) return [];
+  return [
+    ...capabilityPresets(app).map((preset) => preset.name),
+    ...(EXTRA_APPS[capability] ?? []),
+  ];
 }
 
 /** The catalog's apps that provide a capability such as email; empty for an app name. */

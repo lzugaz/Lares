@@ -3,6 +3,7 @@ import { spaceToolKey } from "@lares/contracts";
 import {
   appCapabilityApps,
   appConnectCard,
+  capabilityPresets,
   matchAppCapability,
   matchAppCatalog,
   matchesAppConnection,
@@ -17,9 +18,13 @@ import {
   ToolNotAllowedError,
 } from "@lares/db";
 import { bestEffort } from "@lares/logging";
-import { CONNECT_APP_CAPABILITY_NEXT_STEP } from "./connect-app.prompt.js";
+import {
+  CONNECT_APP_CAPABILITY_NEXT_STEP,
+  CONNECT_APP_READY_MESSAGE,
+} from "./connect-app.prompt.js";
 import { loadOrganizationReconnectCheck } from "./connection-context.js";
 import { DEFAULT_CONNECTOR_ID } from "./connector-registry.js";
+import { addedPresetServers } from "./preset-connections.js";
 
 const RECENT_MESSAGES = 50;
 
@@ -65,9 +70,37 @@ export async function connectApp(
   if (!matchAppCatalog(catalog, app) && appCapabilityApps(app).length) {
     catalog = (await Promise.all(appCapabilityApps(app).map(load))).flat();
     capable = matchAppCapability(catalog, app);
+    // A catalog app stands in for the preset of the same name.
+    const presets = capabilityPresets(app).filter(
+      (preset) => !matchAppCatalog(capable, preset.name),
+    );
+    const added = presets.length
+      ? await addedPresetServers(
+          deps.prisma,
+          context,
+          target.botId,
+          presets.flatMap((preset) => preset.url ?? []),
+        )
+      : new Map<string, string>();
     // Already connected through one of them: nothing to ask.
     const connected = capable.find((item) => item.connected);
     if (connected) capable = [connected];
+    else if (presets.some((preset) => added.get(preset.url ?? "") === "ready"))
+      return { status: "connected" as const, message: CONNECT_APP_READY_MESSAGE };
+    else if (presets.length) {
+      const names = [
+        ...capable.filter((item) => !item.accountKind).map((item) => item.name),
+        ...presets.map((preset) => preset.name),
+        ...capable.filter((item) => item.accountKind).map((item) => item.name),
+      ];
+      if (names.length > 1)
+        return {
+          status: "choices" as const,
+          apps: names,
+          next_step: CONNECT_APP_CAPABILITY_NEXT_STEP,
+        };
+      return { status: "not_in_catalog" as const, app: names[0] };
+    }
   }
   if (capable.length > 1)
     return {
@@ -118,7 +151,7 @@ export async function connectApp(
   if (entry.connected && !reconnect)
     return {
       status: "connected",
-      message: "This app is already connected and its tools are available.",
+      message: CONNECT_APP_READY_MESSAGE,
     };
   const block = {
     ...appConnectCard({ ...entry, connected: false }),

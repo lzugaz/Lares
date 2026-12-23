@@ -1,5 +1,6 @@
 import type { AdapterContext, ManagedConnectorProvider } from "@lares/adapter-kit";
 import type { ConnectionCatalogItem, MessageBlock } from "@lares/contracts";
+import { MCP_SOURCE_PRESETS } from "@lares/core";
 import type * as db from "@lares/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { connectApp } from "./connect-app.js";
@@ -23,7 +24,7 @@ const entry: ConnectionCatalogItem = {
   connected: false,
   noAuth: false,
 };
-function fixture(items = [entry]) {
+function fixture(items = [entry], servers: object[] = []) {
   const tx = {
     spacePolicy: { findUnique: async () => null },
     $executeRaw: vi.fn(),
@@ -39,6 +40,7 @@ function fixture(items = [entry]) {
   };
   const deps = {
     prisma: {
+      mcpServer: { findMany: async () => servers },
       spacePolicy: { findUnique: async () => null },
       $transaction: vi.fn(async (fn) => fn(tx)),
     },
@@ -212,5 +214,39 @@ describe("connected apps that need reconnecting", () => {
     });
     expect(stored).toHaveLength(1);
     expect(stored[0]?.blocks[0]).toMatchObject({ status: "pending" });
+  });
+});
+
+describe("connect_app with no app catalog", () => {
+  const account: ConnectionCatalogItem = {
+    connectorId: "email_account",
+    slug: "email_account",
+    name: "Other email account",
+    logo: null,
+    connected: false,
+    noAuth: false,
+    accountKind: "email",
+  };
+
+  it("offers the built-in preset beside the password account for a need", async () => {
+    const f = fixture([account]);
+    expect(await f.call("email")).toMatchObject({
+      status: "choices",
+      apps: ["Gmail", "Other email account"],
+    });
+  });
+
+  it("hands a named preset to the add-server path", async () => {
+    for (const name of ["gmail", "Google Mail", "googlemail"])
+      expect(await fixture([account]).call(name)).toEqual({ status: "not_in_catalog" });
+  });
+
+  it("uses what is already added instead of asking again", async () => {
+    const gmail = MCP_SOURCE_PRESETS.find((preset) => preset.id === "gmail")!;
+    const f = fixture(
+      [account],
+      [{ endpoint: gmail.url, enabled: true, healthStatus: "ok", allBots: true, assignments: [] }],
+    );
+    expect(await f.call("email")).toMatchObject({ status: "connected" });
   });
 });

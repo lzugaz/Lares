@@ -221,8 +221,7 @@ export const integrationTools: ToolHandlers = {
       effectId,
     );
     if (!("status" in result) || result.status !== "not_in_catalog") return call.finish(result);
-    return call.finish(
-      await connectAppViaMcp(deps, run, bot.id, String(args.app).trim(), effectId),
-    );
+    const wanted = ("app" in result && result.app) || String(args.app).trim();
+    return call.finish(await connectAppViaMcp(deps, run, bot.id, wanted, effectId));
   },
 };

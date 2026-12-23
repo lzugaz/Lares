@@ -1,11 +1,13 @@
 # Email and calendar accounts
 
 Connect your mail and calendar with an app password, so bots can work with them. These use the open
-standards IMAP, SMTP and CalDAV and need no app catalog.
+standards IMAP, SMTP and CalDAV and need no app catalog. **Gmail** and **Google Calendar** are
+also listed on their own in **Integrations**, where you sign in with Google; a self-hosted server or
+the desktop app first needs a [Google OAuth client](./self-host-integrations.md).
 
 ## Connect
 
-Ask your bot to connect your email or calendar, or add **Email account** or **Calendar account** in
+Ask your bot to connect your email or calendar, or add **Other email account** or **Other calendar account** in
 **Integrations**. Enter your address and check the **Provider**; it is chosen for you when Lares
 knows the address. Choose **Other** to type your server's addresses.
 

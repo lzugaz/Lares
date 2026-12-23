@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Connect your email and calendar without an app catalog.** Add **Email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
+- **Connect your email and calendar without an app catalog.** Add **Other email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Other calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
 - **A personal assistant from the start.** A new account's one bot is now **Assistant**. It asks what to call you and what you do, offers to connect email and calendar, and offers a morning brief and an inbox sweep. Existing bots are unchanged.
 - **Urgent finds reach you.** When a routine turns up something that cannot wait, the bot can text, call or notify you through the channel you set up under **Settings → Voice**, within the same hourly limit.
 - **Move to another computer.** An account export now carries tables, collections, page pictures, settings and approval rules that ask or refuse. **Include passwords and keys** adds API keys and the Vault, encrypted with a passphrase you choose. After importing, Lares lists what to sign in to or download again ([Your data](docs/account.md#move-to-another-computer)).
@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Bots offer to connect what they are missing.** Asking for email, a calendar, files, tasks and more now shows a connect card for the built-in apps even when no app catalog is configured, instead of saying there is no connection.
 - **Web search finds results again.** The built-in search now loads Wikipedia and OpenStreetMap, which needed a contact address, and also asks Mojeek, Yahoo and Startpage, so bots still get results when Google, Bing or DuckDuckGo challenge automated searches.
 - **Built-in voice and transcription under Docker.** Kokoro and Whisper now connect in Docker installs, including the Windows and Linux desktop app, where their service addresses were refused. When Kokoro does not answer, Settings → Voice says whether it is down, still starting or failing.
 - **No sign-in on your own computer.** On Mac and Windows the desktop app signs you in as the owner by itself, with no login or sign-up screen. A window whose session ended (expiry, cleared cookies) signs in again when you return to it. Opening the stack in a browser shows no account form either, only a note to open the app. Plain self-hosted servers keep their sign-in.

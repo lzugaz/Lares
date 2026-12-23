@@ -74,7 +74,7 @@ describe("password accounts", () => {
   const account: ConnectionCatalogItem = {
     connectorId: "email_account",
     slug: "email_account",
-    name: "Email account",
+    name: "Other email account",
     logo: null,
     connected: false,
     noAuth: false,
@@ -83,7 +83,7 @@ describe("password accounts", () => {
   const gmail: ConnectionCatalogItem = { ...entry, slug: "gmail", name: "Gmail" };
 
   it("offers the account when no catalog app has the capability", () => {
-    for (const query of ["email", "Gmail", "iCloud Mail"])
+    for (const query of ["email", "mail", "iCloud Mail"])
       expect(matchAppCapability([account], query)).toEqual([account]);
     expect(appConnectCard(account).accountKind).toBe("email");
   });

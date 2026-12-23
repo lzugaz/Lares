@@ -343,3 +343,12 @@ describe("connector catalog source", () => {
     expect(result.unavailableSources).toEqual(["connected tools"]);
   });
 });
+
+it("offers the built-in presets by name, alias or need when no catalog has the app", async () => {
+  const apps = appCatalogSource([], {} as AdapterContext, () => true, new Set());
+  for (const query of ["connect gmail", "google mail", "read my email"])
+    expect((await apps.search(query, 5)).hits.map((hit) => hit.id)).toContain("gmail");
+  expect((await apps.find(["google-calendar"])).hits.map((hit) => hit.name)).toEqual([
+    "Google Calendar",
+  ]);
+});

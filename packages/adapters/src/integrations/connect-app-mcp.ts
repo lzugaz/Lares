@@ -1,12 +1,13 @@
-import { MCP_SOURCE_PRESETS } from "@lares/core";
+import { findSourcePreset } from "@lares/core";
 import { addMcpServerFromTool } from "../mcp/mcp-server-tool.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import {
   CONNECT_APP_NOT_FOUND_MESSAGE,
+  CONNECT_APP_READY_MESSAGE,
   CONNECT_APP_TOKEN_NEXT_STEP,
+  CONNECT_APP_UNFINISHED_NEXT_STEP,
 } from "./connect-app.prompt.js";
-
-const plain = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+import { addedPresetServers } from "./preset-connections.js";
 
 /**
  * An app outside the connector catalog: a built-in MCP preset gets the usual approval card. Nothing
@@ -19,10 +20,18 @@ export async function connectAppViaMcp(
   app: string,
   executionId: string,
 ) {
-  const query = plain(app);
-  const preset = MCP_SOURCE_PRESETS.find(
-    (item) => plain(item.id) === query || plain(item.name) === query,
-  );
+  const preset = findSourcePreset(app);
+  if (preset?.url) {
+    const added = await addedPresetServers(deps.prisma, run, botId, [preset.url]);
+    if (added.get(preset.url) === "ready")
+      return { status: "connected", message: CONNECT_APP_READY_MESSAGE };
+    if (added.has(preset.url))
+      return {
+        status: "needs_sign_in",
+        app: preset.name,
+        next_step: CONNECT_APP_UNFINISHED_NEXT_STEP,
+      };
+  }
   if (preset?.url && (preset.signIn || preset.noAuth)) {
     return addMcpServerFromTool(
       deps,

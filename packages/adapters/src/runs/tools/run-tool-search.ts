@@ -1,5 +1,7 @@
 import type { ToolSearchRequest, ToolSearchResult } from "@lares/adapter-kit";
+import { MCP_SOURCE_PRESETS } from "@lares/core";
 import { connectableApps, withAllowedConnections } from "../../integrations/connection-context.js";
+import { addedPresetServers } from "../../integrations/preset-connections.js";
 import { PAID_SERVICE_SEARCH_LIMIT } from "../../payments/paid-service-tools.js";
 import { appCatalogSource } from "../../tools/tool-search/app-catalog-source.js";
 import { connectorCatalogSource } from "../../tools/tool-search/connector-catalog-source.js";
@@ -55,8 +57,22 @@ async function runSearchSources(
       connectorCatalogSource(deps.connector, context, ctx.tools.offered, `find-tool:${runId}`),
     );
   const apps = deps.connectors?.managedProviders?.() ?? [];
-  if (apps.length && offered("connect_app"))
-    sources.push(appCatalogSource(apps, context, await connectableApps(deps.prisma, context)));
+  if (offered("connect_app")) {
+    const added = await addedPresetServers(
+      deps.prisma,
+      context,
+      ctx.bot.id,
+      MCP_SOURCE_PRESETS.flatMap((preset) => preset.url ?? []),
+    );
+    sources.push(
+      appCatalogSource(
+        apps,
+        context,
+        await connectableApps(deps.prisma, context),
+        new Set([...added].flatMap(([url, state]) => (state === "ready" ? [url] : []))),
+      ),
+    );
+  }
   if (paidSource) sources.push(paidSource);
   return sources;
 }

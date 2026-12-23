@@ -7,3 +7,9 @@ export const CONNECT_APP_NOT_FOUND_MESSAGE =
 
 export const CONNECT_APP_CAPABILITY_NEXT_STEP =
   "Several apps provide this. Call ask_user with these apps as the options, then call connect_app with the one the user picks.";
+
+export const CONNECT_APP_READY_MESSAGE =
+  "This app is already connected and its tools are available.";
+
+export const CONNECT_APP_UNFINISHED_NEXT_STEP =
+  "This app is added but not ready for you. Say so plainly and ask the user to sign in to it, or turn it on for you, under Settings > Integrations.";
