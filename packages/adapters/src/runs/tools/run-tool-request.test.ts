@@ -955,6 +955,7 @@ describe("a schedule_update that needs an approval preview", () => {
         prisma: {
           routine: {
             findFirst: vi.fn(async () => stored()),
+            findMany: vi.fn(async () => []),
             updateMany: vi.fn(async () => ({ count: 1 })),
           },
           bot: { findFirst: vi.fn(async () => ({ id: "bot-1", userId: owner })) },

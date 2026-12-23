@@ -2134,6 +2134,8 @@ model Routine {
   /// Off because failing runs paused it. A database trigger clears it when the routine is turned on.
   failurePaused  Boolean   @default(false)
   resumeOnRestore Boolean  @default(false)
+  /// The routine whose run made this one; switching that routine off switches this one off too.
+  createdByRoutineId String?
   /// Set on routines made in a member's private chat: they run there and only that member sees them.
   memberUserId   String?
   createdAt      DateTime  @default(now())
@@ -2144,6 +2146,7 @@ model Routine {
   @@index([active, nextRunAt])
   @@index([spaceId, botId])
   @@index([spaceId, botId, memberUserId])
+  @@index([createdByRoutineId])
   // routines_ends_at_idx (routines with an end) is raw SQL: Prisma cannot express partial indexes.
   @@map("routines")
 }

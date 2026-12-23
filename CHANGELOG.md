@@ -27,7 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- **Off means off.** Turning a routine off or deleting it now also stops its runs that are queued, running or waiting for you, and the background helpers they started. A bot no longer creates a replacement for a routine you turned off.
+- **Off means off.** Turning a routine off or deleting it now also stops its runs that are queued, running or waiting for you, the work they handed to helpers or other bots, and the follow-ups they set up. A bot no longer creates a replacement for a routine you turned off, and a routine run or check-in can set only a one-time follow-up, not a new repeating routine.
 - **Turning off daily check-ins.** The switch now always shows in the bot's **Settings**, and turning it off also stops check-ins already under way and the one-time follow-ups the bot set for itself.
 - **Records go into tables.** With Tables on, a bot keeps ongoing records in a table rather than sometimes writing a CSV file; it makes a file when you ask for one.
 - **Scrolling wide tables sideways.** On the Tables page the sideways scrollbar now stays at the bottom of the screen instead of under the last row, and tables in chat fit short windows.

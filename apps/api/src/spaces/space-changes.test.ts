@@ -150,6 +150,7 @@ describe("space change procedures", () => {
         prisma: {
           space: unpausedSpace,
           routine: {
+            findMany: vi.fn(async () => []),
             findFirst: vi.fn(async () => ({ id: "routine-1" })),
             updateMany: vi.fn(async () => ({ count: 1 })),
             delete: vi.fn(async () => ({})),

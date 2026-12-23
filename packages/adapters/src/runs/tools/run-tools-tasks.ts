@@ -73,6 +73,7 @@ export async function scheduleCreateRefusal(
       userId: run.userId,
       threadId: thread.id,
       memberUserId: ctx.privateMemberUserId,
+      runId: run.id,
       ...scheduleCreateFields(args),
     }));
   return error ? { error } : undefined;
@@ -261,6 +262,7 @@ export const taskTools: ToolHandlers = {
       userId: run.userId,
       threadId: thread.id,
       memberUserId: ctx.privateMemberUserId,
+      runId: run.id,
       ...scheduleCreateFields(args),
     });
     return call.finish(created);
