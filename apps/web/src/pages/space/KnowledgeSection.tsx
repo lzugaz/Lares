@@ -4,11 +4,7 @@ import type {
   MemoryDocument,
   MemoryScope,
 } from "@lares/contracts";
-import {
-  isDeletableMemoryDocument,
-  isEmptyBotMemory,
-  omittedMemoryKilobytes,
-} from "@lares/contracts/bot-memory";
+import { isDeletableMemoryDocument, omittedMemoryKilobytes } from "@lares/contracts/bot-memory";
 import { activeOrganizationForSpace, canShareWithOrganization } from "@lares/core";
 import { fetchFresh } from "@lares/core/query";
 import {
@@ -50,17 +46,19 @@ function rowClass(open: boolean): string {
 }
 
 /**
- * Bot memory. Skills belong to the person in a space, not to one bot, so they live in
- * the Skills dialog; memory shared across bots lives in the Memory settings overlay.
+ * The memory documents that shape how a bot behaves: its own, the ones every bot in the Space
+ * reads, and a way to what bots know about the signed-in person.
  */
 export function KnowledgeSection({
   botId,
   privateChats = false,
   canEditBotMemory = true,
+  onOpenAboutYou,
 }: {
   botId: string;
   privateChats?: boolean;
   canEditBotMemory?: boolean;
+  onOpenAboutYou?: () => void;
 }) {
   return (
     <>
@@ -70,17 +68,35 @@ export function KnowledgeSection({
           input={{ botId, scope: "member" }}
           testId="bot-member-memory"
           label={<Trans>Your private memory</Trans>}
-          compact
         />
       ) : null}
       <MemoryDocumentList
         key={botId}
         input={{ botId, scope: "bot" }}
         testId="bot-knowledge-memory"
-        label={privateChats ? <Trans>Bot memory</Trans> : undefined}
+        label={privateChats ? <Trans>Bot memory</Trans> : <Trans>Memory</Trans>}
         readOnly={!canEditBotMemory}
-        compact
       />
+      <MemoryDocumentList
+        key={`${botId}-shared`}
+        input={{ scope: "user" }}
+        testId="bot-shared-memory"
+        label={<Trans>Shared memory</Trans>}
+      />
+      {onOpenAboutYou ? (
+        <Button
+          variant="ghost"
+          type="button"
+          onClick={onOpenAboutYou}
+          className="mt-6 h-auto min-h-11 w-full justify-between rounded-xl bg-muted/50 px-4 text-body font-normal text-foreground"
+        >
+          <Trans>About you</Trans>
+          <ChevronRight
+            aria-hidden="true"
+            className="size-4 text-muted-foreground rtl:rotate-180"
+          />
+        </Button>
+      ) : null}
     </>
   );
 }
@@ -89,13 +105,11 @@ function MemoryDocumentList({
   input,
   testId,
   label,
-  compact = false,
   readOnly = false,
 }: {
   input: { botId?: string; scope: MemoryScope };
   testId: string;
-  label?: ReactNode;
-  compact?: boolean;
+  label: ReactNode;
   readOnly?: boolean;
 }) {
   const { t } = useLingui();
@@ -104,7 +118,6 @@ function MemoryDocumentList({
   // Bots write memory as they run, so every open refreshes behind the cached list.
   const listQuery = useQuery({ ...list, refetchOnMount: "always" });
   const docs = listQuery.data ?? NO_DOCS;
-  const loading = listQuery.isPending;
   const budgetInput = input.scope === "bot" && input.botId ? { botId: input.botId } : null;
   const budgetOptions = budgetInput
     ? queries.memory.budget.queryOptions({ input: budgetInput })
@@ -115,10 +128,6 @@ function MemoryDocumentList({
   const budget = budgetInput && budgetQuery.data ? budgetQuery.data : null;
   const kb = budget ? omittedMemoryKilobytes(budget) : 0;
   const [showAll, setShowAll] = useState(false);
-  // Once shown, memory stays visible while the panel is open, even if emptied.
-  const [memoryShown, setMemoryShown] = useState(false);
-  const memoryVisible = memoryShown || docs.some((doc) => !isEmptyBotMemory(doc));
-  if (memoryVisible && !memoryShown) setMemoryShown(true);
   const [openId, setOpenId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [loadedRevision, setLoadedRevision] = useState<number | undefined>();
@@ -156,14 +165,12 @@ function MemoryDocumentList({
     else setConfirmingDelete(true);
   }
 
-  if (compact && !memoryVisible && !error) return null;
+  if (docs.length === 0 && !error) return null;
   return (
-    <section className={compact ? "mt-6" : undefined}>
-      {compact ? (
-        <SectionHeading variant="label" className="mb-2">
-          {label ?? <Trans>Memory</Trans>}
-        </SectionHeading>
-      ) : null}
+    <section className="mt-6">
+      <SectionHeading variant="label" className="mb-2">
+        {label}
+      </SectionHeading>
       <div data-testid={testId} className="overflow-hidden rounded-xl bg-muted/50">
         {error ? <div className="px-4 pt-3 pb-1 text-body-sm text-destructive">{error}</div> : null}
         {kb > 0 ? (
@@ -179,18 +186,8 @@ function MemoryDocumentList({
             <Trans>Document changed. Reopen to edit the latest version.</Trans>
           </div>
         ) : null}
-        {loading ? (
-          <div className="p-4">
-            <Skeleton className="h-9 w-full" />
-          </div>
-        ) : null}
-        {!compact && !loading && docs.length === 0 && !error ? (
-          <div className="px-4 py-3 text-body-sm text-muted-foreground">
-            <Trans>Nothing remembered yet</Trans>
-          </div>
-        ) : null}
         <div>
-          {(compact && !showAll ? docs.slice(0, 5) : docs).map((doc) => {
+          {(showAll ? docs : docs.slice(0, 5)).map((doc) => {
             const isOpen = openId === doc.id;
             const title = memoryDocumentLabel(
               doc.path,
@@ -295,7 +292,7 @@ function MemoryDocumentList({
             );
           })}
         </div>
-        {compact && docs.length > 5 && !showAll ? (
+        {docs.length > 5 && !showAll ? (
           <div className="px-2 py-1">
             <Button
               variant="ghost"

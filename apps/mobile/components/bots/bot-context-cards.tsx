@@ -1,5 +1,4 @@
 import type { ConversationMode } from "@lares/contracts";
-import { isEmptyBotMemory } from "@lares/contracts";
 import { shownOpenWork } from "@lares/core";
 import { writeSaved } from "@lares/core/query";
 import { useLingui } from "@lingui/react/macro";
@@ -44,6 +43,10 @@ export function BotContextCards({
     enabled: section === "memory",
     onForeground: false,
   });
+  const sharedDocsQuery = useScreenQuery(rpcQuery("memory/list", { scope: "user" }), {
+    enabled: section === "memory",
+    onForeground: false,
+  });
   const work = (section === "work" && workQuery.data) || [];
   // Parked work waits behind Show more, so what is still open leads the list.
   const shownWork = shownOpenWork(work, allWork);
@@ -52,10 +55,11 @@ export function BotContextCards({
     [section, isPrivate, memberDocsQuery.data],
   );
   const docs = useMemo(
-    () =>
-      (section === "memory" ? (docsQuery.data ?? []) : []).filter((doc) => !isEmptyBotMemory(doc)),
+    () => (section === "memory" ? (docsQuery.data ?? []) : []),
     [section, docsQuery.data],
   );
+  const sharedDocs = (section === "memory" && sharedDocsQuery.data) || [];
+  const router = useRouter();
   const change = useSave({
     save: async (
       action:
@@ -91,7 +95,9 @@ export function BotContextCards({
   useFocusEffect(useCallback(() => reset(), [reset]));
   const busy = change.pending;
   const readError =
-    section === "work" ? workQuery.error : (memberDocsQuery.error ?? docsQuery.error);
+    section === "work"
+      ? workQuery.error
+      : (memberDocsQuery.error ?? docsQuery.error ?? sharedDocsQuery.error);
   const failure = change.error ?? readError;
   const error = failure ? errorText(failure) : null;
   const addWork = useTextEditDialog(t`Add open work`, 200);
@@ -219,6 +225,21 @@ export function BotContextCards({
           ...(isPrivate && !canEditBotMemory ? { readOnly: "1" } : {}),
         }}
       />
+      {section === "memory" ? (
+        <>
+          <MemoryGroup label={t`Shared memory`} docs={sharedDocs} first={false} params={{}} />
+          <View style={{ marginTop: 24 }}>
+            <SettingsGroup>
+              <SettingsRow
+                accessibilityRole="button"
+                title={t`About you`}
+                chevron="right"
+                onPress={() => router.push("/memory")}
+              />
+            </SettingsGroup>
+          </View>
+        </>
+      ) : null}
       {error ? <Text style={{ color: tokens.destructive, marginTop: 16 }}>{error}</Text> : null}
     </>
   );
