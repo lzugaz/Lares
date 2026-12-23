@@ -499,6 +499,10 @@ msgstr "{count}j lalu"
 msgid "{count}m ago"
 msgstr "{count}m lalu"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "{current} of {total}"
+msgstr "{current} dari {total}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} terlalu besar untuk dijalankan dengan nyaman di komputer ini. {label} akan merespons lebih cepat."
@@ -1390,6 +1394,10 @@ msgstr "Tambah {label}"
 msgid "Add {name}"
 msgstr "Tambah {name}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Add a bot or group"
+msgstr "Tambah bot atau grup"
+
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Add a command to run"
 msgstr "Tambahkan perintah untuk dijalankan"
@@ -2168,6 +2176,10 @@ msgstr "URL API"
 msgid "App icon"
 msgstr "Ikon aplikasi"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "App tour"
+msgstr "Tur aplikasi"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -2533,6 +2545,7 @@ msgstr "Di luar rumah"
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 #: apps/web/src/pages/auth/AdminPage.tsx
@@ -2739,6 +2752,7 @@ msgstr "bot"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2790,6 +2804,10 @@ msgstr "Layar bot"
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Bot screen preview"
 msgstr "Pratinjau layar bot"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Bot settings"
+msgstr "Pengaturan bot"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
@@ -3651,6 +3669,10 @@ msgstr "Hapus filter"
 msgid "Clearing…"
 msgstr "Membersihkan…"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Click the bot's name to change how it works."
+msgstr "Klik nama bot untuk mengubah cara kerjanya."
+
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
@@ -4100,6 +4122,7 @@ msgid "Connect a voice provider that transcribes, or turn off automatic language
 msgstr "Hubungkan penyedia suara yang mendukung transkripsi, atau matikan deteksi bahasa otomatis di Pengaturan suara."
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Connect an app"
 msgstr "Hubungkan aplikasi"
 
@@ -6238,6 +6261,7 @@ msgid "Create a personal access token"
 msgstr "Buat token akses pribadi"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Create a routine"
 msgstr "Buat rutinitas"
 
@@ -7127,6 +7151,7 @@ msgstr "Selesai"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -8263,6 +8288,10 @@ msgstr "Keyboard fisik"
 msgid "Has attachments"
 msgstr "Memiliki lampiran"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Have a bot do something on a schedule."
+msgstr "Minta bot mengerjakan sesuatu sesuai jadwal."
+
 #: apps/mobile/components/integrations/mcp-header-group.tsx
 #: apps/web/src/pages/integrations/McpServerAccountForm.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -9202,6 +9231,10 @@ msgstr "Izinkan bot membaca penggunaan aplikasi"
 msgid "Let bots use this computer"
 msgstr "Izinkan bot menggunakan komputer ini"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Let bots use your email, calendar and more."
+msgstr "Izinkan bot memakai email, kalender, dan lainnya."
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -9564,6 +9597,10 @@ msgstr "Buat tabel untuk lamaran kerja, pengeluaran, atau apa pun yang dicatat b
 msgid "Make admin"
 msgstr "Jadikan admin"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Make another bot, or put several in one chat."
+msgstr "Buat bot lain, atau gabungkan beberapa dalam satu obrolan."
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make chats private?"
@@ -9871,6 +9908,10 @@ msgstr "Kirim pesan ke {activeName}"
 #: apps/mobile/components/thread/thread-screen.tsx
 msgid "Message {name}"
 msgstr "Kirim pesan ke {name}"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Message a bot"
+msgstr "Kirim pesan ke bot"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Message actions"
@@ -10510,6 +10551,7 @@ msgid "Newest comments"
 msgstr "Komentar terbaru"
 
 #: apps/mobile/app/new-group.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Next"
 msgstr "Berikutnya"
@@ -11306,6 +11348,10 @@ msgstr "Buka {name}"
 msgid "Open {title}"
 msgstr "Buka {title}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open a bot, click its name, then choose Routines."
+msgstr "Buka bot, klik namanya, lalu pilih Rutinitas."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "Buka aplikasi"
@@ -11392,6 +11438,10 @@ msgstr "Buka pengaturan"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Open the setup link from your server."
 msgstr "Buka tautan penyiapan dari server Anda."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open this menu, then choose Connect apps."
+msgstr "Buka menu ini, lalu pilih Hubungkan aplikasi."
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12961,6 +13011,10 @@ msgstr "Mengganti info masuk yang disimpan untuk {0}"
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Replaces the login saved for {site}"
 msgstr "Mengganti info masuk yang disimpan untuk {site}"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Replay"
+msgstr "Putar ulang"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Replies and completed work"
@@ -14642,6 +14696,7 @@ msgstr "Keahlian"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
@@ -17390,6 +17445,10 @@ msgstr "Tulis pesan"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Tulis apa yang harus dilakukan rutinitas ini."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Write what you need. It answers in this chat."
+msgstr "Tulis yang Anda butuhkan. Jawabannya muncul di obrolan ini."
 
 #: packages/i18n/src/billing.ts
 msgid "year"

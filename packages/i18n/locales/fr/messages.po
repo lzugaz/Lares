@@ -505,6 +505,10 @@ msgstr "il y a {count} h"
 msgid "{count}m ago"
 msgstr "il y a {count} min"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "{current} of {total}"
+msgstr "{current} sur {total}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} est trop gros pour que cet ordinateur l'exécute confortablement. {label} répondra plus vite."
@@ -1396,6 +1400,10 @@ msgstr "Ajouter {label}"
 msgid "Add {name}"
 msgstr "Ajouter {name}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Add a bot or group"
+msgstr "Ajouter un bot ou un groupe"
+
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Add a command to run"
 msgstr "Ajoutez une commande à exécuter"
@@ -2174,6 +2182,10 @@ msgstr "URL de l'API"
 msgid "App icon"
 msgstr "Icône de l'app"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "App tour"
+msgstr "Visite de l'application"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -2539,6 +2551,7 @@ msgstr "Hors de chez vous"
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 #: apps/web/src/pages/auth/AdminPage.tsx
@@ -2745,6 +2758,7 @@ msgstr "bot"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2796,6 +2810,10 @@ msgstr "Écran du bot"
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Bot screen preview"
 msgstr "Aperçu de l’écran du bot"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Bot settings"
+msgstr "Réglages du bot"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
@@ -3657,6 +3675,10 @@ msgstr "Effacer les filtres"
 msgid "Clearing…"
 msgstr "Effacement en cours…"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Click the bot's name to change how it works."
+msgstr "Cliquez sur le nom du bot pour changer sa façon de travailler."
+
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
@@ -4106,6 +4128,7 @@ msgid "Connect a voice provider that transcribes, or turn off automatic language
 msgstr "Connectez un fournisseur vocal qui transcrit, ou désactivez la détection automatique de la langue dans les paramètres Voix."
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Connect an app"
 msgstr "Connecter une application"
 
@@ -6244,6 +6267,7 @@ msgid "Create a personal access token"
 msgstr "Créer un jeton d'accès personnel"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Create a routine"
 msgstr "Créer une routine"
 
@@ -7133,6 +7157,7 @@ msgstr "Terminé"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -8269,6 +8294,10 @@ msgstr "Clavier physique"
 msgid "Has attachments"
 msgstr "Avec pièces jointes"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Have a bot do something on a schedule."
+msgstr "Faites faire quelque chose à un bot selon un horaire."
+
 #: apps/mobile/components/integrations/mcp-header-group.tsx
 #: apps/web/src/pages/integrations/McpServerAccountForm.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -9208,6 +9237,10 @@ msgstr "Autoriser les bots à lire l'utilisation des apps"
 msgid "Let bots use this computer"
 msgstr "Autoriser les bots à utiliser cet ordinateur"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Let bots use your email, calendar and more."
+msgstr "Laissez les bots utiliser vos e-mails, votre agenda et plus encore."
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -9570,6 +9603,10 @@ msgstr "Créez une table pour des candidatures, des dépenses ou tout ce que sui
 msgid "Make admin"
 msgstr "Nommer administrateur"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Make another bot, or put several in one chat."
+msgstr "Créez un autre bot ou réunissez-en plusieurs dans une discussion."
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make chats private?"
@@ -9877,6 +9914,10 @@ msgstr "Message à {activeName}"
 #: apps/mobile/components/thread/thread-screen.tsx
 msgid "Message {name}"
 msgstr "Écrire à {name}"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Message a bot"
+msgstr "Écrire à un bot"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Message actions"
@@ -10516,6 +10557,7 @@ msgid "Newest comments"
 msgstr "Commentaires récents"
 
 #: apps/mobile/app/new-group.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Next"
 msgstr "Suivant"
@@ -11312,6 +11354,10 @@ msgstr "Ouvrir {name}"
 msgid "Open {title}"
 msgstr "Ouvrir {title}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open a bot, click its name, then choose Routines."
+msgstr "Ouvrez un bot, cliquez sur son nom, puis choisissez Routines."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "Ouvrir l’application"
@@ -11398,6 +11444,10 @@ msgstr "Ouvrir les paramètres"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Open the setup link from your server."
 msgstr "Ouvrez le lien de configuration fourni par votre serveur."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open this menu, then choose Connect apps."
+msgstr "Ouvrez ce menu, puis choisissez Connecter des applications."
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12967,6 +13017,10 @@ msgstr "Remplace l'identifiant enregistré pour {0}"
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Replaces the login saved for {site}"
 msgstr "Remplace l'identifiant enregistré pour {site}"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Replay"
+msgstr "Revoir"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Replies and completed work"
@@ -14648,6 +14702,7 @@ msgstr "Compétences"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
@@ -17396,6 +17451,10 @@ msgstr "Écrire un message"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Décrivez ce que cette routine doit faire."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Write what you need. It answers in this chat."
+msgstr "Écrivez ce qu'il vous faut. La réponse arrive dans cette discussion."
 
 #: packages/i18n/src/billing.ts
 msgid "year"

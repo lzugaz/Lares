@@ -11,6 +11,7 @@ import { IncomingCall } from "../components/call/IncomingCall";
 import { ComputerUpdateProgress } from "../components/computers/ComputerUpdateProgress";
 import { PageLoading } from "../components/PageLoading";
 import { PageViewHost } from "../components/pages/PageViewHost";
+import { FirstRunTour } from "../components/tour/FirstRunTour";
 import { authClient } from "../lib/auth/auth";
 import { toolActivityPreference } from "../lib/chat/tool-activity-preference";
 import { composerEnterToSendPreference } from "../lib/composer/composer-enter-to-send-pref";
@@ -949,6 +950,8 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
           onOpenBot={openAndRefreshBot}
         />
       </Suspense>
+
+      <FirstRunTour bot={shellReady && !inGroup && !!active} panel={panel} setPanel={setPanel} />
 
       <KeyboardShortcutsDialog
         open={shortcutsOpen}

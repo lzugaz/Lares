@@ -165,6 +165,7 @@ export function SidebarFooter({
       <Popover open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger
           data-testid="user-menu-trigger"
+          data-tour="account-menu"
           aria-label={t`Account menu for ${name}`}
           className="grid size-9.5 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-body font-semibold text-secondary-foreground outline-none hover:ring-2 hover:ring-foreground/15 focus-visible:ring-2 focus-visible:ring-ring"
         >
@@ -376,6 +377,7 @@ export function SidebarFooter({
         <Button
           variant="secondary"
           ref={pillRef}
+          data-tour="connect-apps"
           onClick={onIntegrations}
           size="lg"
           className="min-w-0 flex-1 justify-between"

@@ -677,6 +677,7 @@ export function BotSettings({
                     variant="ghost"
                     size="icon-xs"
                     data-testid="routine-create-button"
+                    data-tour="create-routine"
                     aria-label={t`Create routine`}
                     onClick={routines.onCreate}
                   >

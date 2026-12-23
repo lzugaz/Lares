@@ -5,6 +5,7 @@ import { matchQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronUp, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
+import { useTourStep } from "../../lib/tour/tour-state";
 
 const DISMISSED_PREFIX = "lares:onboarding-checklist-dismissed:";
 const COLLAPSED_PREFIX = "lares:onboarding-checklist-collapsed:";
@@ -72,8 +73,10 @@ export function OnboardingChecklist({
     });
   }, [dismissed, queries, queryClient]);
 
+  // The tour walks through the same steps, so only one of the two is on screen.
+  const touring = useTourStep() !== null;
   const data = checklist.data;
-  if (dismissed || !data?.eligible || !data.steps.length) return null;
+  if (touring || dismissed || !data?.eligible || !data.steps.length) return null;
 
   const completedCount = data.steps.filter((step) => step.completed).length;
   const totalCount = data.steps.length;
