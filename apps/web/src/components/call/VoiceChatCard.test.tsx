@@ -7,6 +7,11 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { VoiceChatCard } from "./VoiceChatCard";
 
+let connectedAt: number | null = null;
+vi.mock("../../lib/calls/call-session", () => ({
+  useCallConnectedAt: () => connectedAt,
+}));
+
 const marker = {
   id: "marker-1",
   role: "bot",
@@ -34,6 +39,7 @@ describe("VoiceChatCard", () => {
     container?.remove();
     root = undefined;
     container = undefined;
+    connectedAt = null;
     vi.useRealTimers();
   });
 
@@ -141,6 +147,16 @@ describe("VoiceChatCard", () => {
     act(() => container?.querySelector<HTMLButtonElement>("button[aria-expanded]")?.click());
     expect(container.textContent).toContain("Hi, it's about the report.");
     expect(container.textContent).toContain("On it");
+  });
+
+  it("counts the call in progress on its card", () => {
+    vi.useFakeTimers();
+    connectedAt = Date.now();
+    const card = renderCard({ ...group, marker: undefined, messages: group.messages.slice(0, 2) });
+    act(() => vi.advanceTimersByTime(65_000));
+
+    expect(card.textContent).toContain("On a call");
+    expect(card.textContent).toContain("1:05");
   });
 
   function ringingGroup(status: "ringing" | "answered"): VoiceChatGroup {

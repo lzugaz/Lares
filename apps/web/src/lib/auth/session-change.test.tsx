@@ -35,7 +35,12 @@ vi.mock("@lares/core", async (importOriginal) => ({
 }));
 vi.mock("../calls/call-pickup.js", () => ({ pickUp: vi.fn(async () => undefined) }));
 vi.mock("../calls/dictation.js", () => ({
-  dictation: { listen: mocks.listen, stop: mocks.stop, subscribe: () => () => undefined },
+  dictation: {
+    listen: mocks.listen,
+    stop: mocks.stop,
+    release: vi.fn(),
+    subscribe: () => () => undefined,
+  },
   usesServerDictation: () => false,
 }));
 vi.mock("../calls/tts.js", () => ({
@@ -51,6 +56,7 @@ vi.mock("../query/rpc", () => ({
   clearSpaceSelection: vi.fn(),
   recheckSessionOnUnauthorized: vi.fn(),
   rpc: {
+    voice: { warm: async () => ({ ok: true }) },
     threads: { answerCall: mocks.answerCall, endCall: mocks.endCall, send: mocks.send },
   },
   selectedSpaceId: () => "space-1",

@@ -89,7 +89,7 @@ export async function voiceProviderFor(deps: VoiceDeps, provider: string) {
   });
 }
 
-const SPEAK_TIMEOUT_MS = 60_000;
+export const SPEAK_TIMEOUT_MS = 60_000;
 export const MAX_SPEAK_REQUEST_BYTES = 16 * 1024;
 export const MAX_TRANSCRIBE_REQUEST_BYTES = 4 * Math.ceil(MAX_TRANSCRIBE_BYTES / 3) + 1024;
 
@@ -112,11 +112,14 @@ export function catalogEntry(provider: string) {
 
 export function toVoiceStatus(cred: { provider: string; voiceId: string } | null): VoiceStatus {
   const entry = cred ? catalogEntry(cred.provider) : undefined;
+  // The local Whisper server transcribes for any connection that cannot.
+  const transcriber =
+    cred && entry?.transcribe ? cred.provider : builtinVoice("transcribe")?.cred.provider;
   return {
     configured: Boolean(cred),
     ready: Boolean(cred?.voiceId),
-    // The local Whisper server transcribes for any connection that cannot.
-    transcribe: Boolean(entry?.transcribe && cred) || builtinVoice("transcribe") !== undefined,
+    transcribe: transcriber !== undefined,
+    ...(transcriber && catalogEntry(transcriber)?.keyless ? { liveTranscription: true } : {}),
     provider: cred?.provider ?? null,
     voiceId: cred?.voiceId ?? "",
   };
@@ -289,6 +292,8 @@ export async function effectiveVoiceStatus(deps: VoiceDeps, actor: Actor, scope?
     ready: status.ready && included.synthesize,
     transcribe:
       (status.transcribe && included.transcribe) || builtinVoice("transcribe") !== undefined,
+    // A deployment's own transcription is billed per request.
+    ...(included.transcribe ? { liveTranscription: false } : {}),
   };
 }
 

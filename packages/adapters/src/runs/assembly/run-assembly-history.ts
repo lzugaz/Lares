@@ -260,6 +260,8 @@ export async function loadTurnContext(
     allowSilentPeerMessage ||
     messagingChannelRun ||
     runAllowsSilentEmpty(run.trigger) ||
+    // After a hang-up there is often nothing left to do, and the call card says the rest.
+    run.trigger === "call_end" ||
     (Boolean(parts.records.conversationThread.groupId) && run.trigger === "follow_up");
   const emptyResponseText = peerMessage
     ? peerMessage.intent === "result" ||

@@ -1,6 +1,6 @@
 import { speechWords } from "./speech-words.js";
 
-/** A heard line longer than this is a real turn, however much it overlaps the reply. */
+/** A heard line longer than this is matched by its word pairs, not its words. */
 const MAX_ECHO_WORDS = 12;
 /** Fewer matched words than this is coincidence, not the speaker leaking into the mic. */
 const MIN_ECHO_WORDS = 3;
@@ -32,6 +32,9 @@ function words(text: string): string[] {
  * `threshold` is the share of heard words that must match; lower it while audio is
  * still playing, when far more of what the mic picks up is the speaker.
  *
+ * A long line is an echo only when most of its adjacent word pairs were spoken: a whole reply
+ * heard back keeps them, and a real turn that reuses some of its words does not.
+ *
  * ponytail: in-order word overlap, no acoustics. It can still drop a short genuine
  * turn that quotes the reply back; move to an energy/echo-cancellation signal from
  * the audio graph if that shows up in practice.
@@ -43,7 +46,12 @@ export function isEchoOfSpeech(
 ): boolean {
   const heardWords = words(heard);
   const spokenWords = words(spoken);
-  if (heardWords.length > MAX_ECHO_WORDS || !spokenWords.length) return false;
+  if (!spokenWords.length) return false;
+  if (heardWords.length > MAX_ECHO_WORDS) {
+    const pairs = new Set(spokenWords.slice(1).map((word, i) => `${spokenWords[i]} ${word}`));
+    const heardPairs = heardWords.slice(1).map((word, i) => `${heardWords[i]} ${word}`);
+    return heardPairs.filter((pair) => pairs.has(pair)).length / heardPairs.length >= 0.7;
+  }
   if (heardWords.length === 2) {
     return spokenWords.some(
       (word, i) => word === heardWords[0] && spokenWords[i + 1] === heardWords[1],

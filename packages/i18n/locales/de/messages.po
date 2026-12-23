@@ -2736,6 +2736,7 @@ msgstr "Bot"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -11120,6 +11121,10 @@ msgstr "Ältere Kommentare"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "Ollama muss auf dem Rechner des Servers installiert sein und laufen, damit Modelle darauf ausgeführt werden können."
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "Im Gespräch"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "Im Gespräch mit {name}"
@@ -11158,6 +11163,10 @@ msgstr "Auf dem Prozessor"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "Auf diesem Computer"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "Einen Moment."
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

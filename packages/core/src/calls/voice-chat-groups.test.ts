@@ -1,6 +1,7 @@
 import type { ThreadMessage } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import {
+  callTranscript,
   groupVoiceChats,
   latestSpokenCallReply,
   voiceChatDuration,
@@ -69,12 +70,14 @@ describe("groupVoiceChats", () => {
       const wrapUp = message({ role: "bot", runId: "run-1" });
       const page = [...(typedBreak ? [opening, typed] : []), marker, wrapUp];
       const items = groupVoiceChats(page);
-      const group = items.at(-2);
+      const group = items[0];
 
       expect(items.map((item) => item.kind)).toEqual(
-        typedBreak ? ["voiceChat", "message", "voiceChat", "message"] : ["voiceChat", "message"],
+        typedBreak ? ["voiceChat", "message", "message"] : ["voiceChat", "message"],
       );
-      expect(group?.kind === "voiceChat" && group.messages).toEqual([marker]);
+      expect(group?.kind === "voiceChat" && group.messages).toEqual(
+        typedBreak ? [opening, marker] : [marker],
+      );
       expect(group?.kind === "voiceChat" && group.marker).toBe(marker);
       expect(items.at(-1)).toEqual({ kind: "message", message: wrapUp });
       expect(latestSpokenCallReply(page, "call-1")).toBeUndefined();
@@ -114,7 +117,7 @@ describe("groupVoiceChats", () => {
       const spokenReply = message({ role: "bot", runId: "voice-run" });
       expect(
         groupVoiceChats([request, reply, spoken, spokenReply]).map((item) => item.kind),
-      ).toEqual(["voiceChat", "message", "voiceChat"]);
+      ).toEqual(["voiceChat", "message"]);
     },
   );
 
@@ -131,14 +134,15 @@ describe("groupVoiceChats", () => {
     ]);
   });
 
-  it("breaks a group when a typed message lands between call turns", () => {
+  it("keeps one entry per call when a typed message lands between call turns", () => {
     const items = groupVoiceChats([
       message({ role: "user", callId: "call-1" }),
       message({ role: "user" }),
       message({ role: "user", callId: "call-1" }),
     ]);
 
-    expect(items.map((item) => item.kind)).toEqual(["voiceChat", "message", "voiceChat"]);
+    expect(items.map((item) => item.kind)).toEqual(["voiceChat", "message"]);
+    expect(items[0]?.kind === "voiceChat" && items[0].messages).toHaveLength(2);
   });
 
   it("does not speak a typed concurrent reply into the call", () => {
@@ -175,20 +179,31 @@ describe("groupVoiceChats", () => {
     expect(latestSpokenCallReply([callTurn, callReply, marker, wrapUp], "call-1")).toBeUndefined();
   });
 
-  it("numbers the segments a typed message split a call into, and keeps them across pages", () => {
-    const opening = message({ role: "user", callId: "call-1" });
-    const resumed = message({ role: "user", callId: "call-1" });
-    const page = [opening, message({ role: "user" }), resumed];
+  it("keeps one key per call across pages", () => {
+    const page = [
+      message({ role: "user", callId: "call-1" }),
+      message({ role: "user" }),
+      message({ role: "user", callId: "call-1" }),
+    ];
+    const keys = (messages: ThreadMessage[]) =>
+      groupVoiceChats(messages).flatMap((item) => (item.kind === "voiceChat" ? [item.key] : []));
 
-    expect(
-      groupVoiceChats(page).flatMap((item) => (item.kind === "voiceChat" ? [item.key] : [])),
-    ).toEqual(["call:call-1", "call:call-1:2"]);
+    expect(keys(page)).toEqual(["call:call-1"]);
+    expect(keys([message({ role: "bot", callId: "call-1" }), ...page])).toEqual(["call:call-1"]);
+  });
 
-    // An older page lands in front and extends the first segment: the keys hold.
-    const older = [message({ role: "bot", callId: "call-1" }), ...page];
-    expect(
-      groupVoiceChats(older).flatMap((item) => (item.kind === "voiceChat" ? [item.key] : [])),
-    ).toEqual(["call:call-1", "call:call-1:2"]);
+  it("keeps a reply that lands after the hang-up in chat", () => {
+    const items = groupVoiceChats([
+      message({ role: "user", callId: "call-1", runId: "run-1" }),
+      message({
+        role: "bot",
+        callId: "call-1",
+        blocks: [{ kind: "voice_call", callId: "call-1", title: "Done", farewell: "" }],
+      }),
+      message({ role: "bot", callId: "call-1", runId: "run-1" }),
+    ]);
+
+    expect(items.map((item) => item.kind)).toEqual(["voiceChat", "message"]);
   });
 
   it("joins the bot reply to the call by runId", () => {
@@ -237,6 +252,39 @@ describe("groupVoiceChats", () => {
     expect(group?.kind === "voiceChat" && group.marker?.id).toBe(
       group?.kind === "voiceChat" ? group.messages[2]?.id : undefined,
     );
+  });
+});
+
+describe("callTranscript", () => {
+  it("reads one speaker's messages in a row as one turn, without tool activity", () => {
+    const user = message({ role: "user", callId: "call-1", runId: "run-1" });
+    const first = message({
+      role: "bot",
+      runId: "run-1",
+      blocks: [{ kind: "text", text: "Let me check." }],
+    });
+    const working = message({
+      role: "bot",
+      runId: "run-1",
+      blocks: [{ kind: "progress", text: "Searching the web", activity: true }],
+    });
+    const answer = message({
+      role: "bot",
+      runId: "run-1",
+      blocks: [{ kind: "text", text: "It is at three." }],
+    });
+    const [group] = groupVoiceChats([user, first, working, answer]);
+
+    expect(group?.kind === "voiceChat" && callTranscript(group)).toEqual([
+      { id: user.id, messageIds: [user.id], role: "user", botId: undefined, text: "Hello" },
+      {
+        id: first.id,
+        messageIds: [first.id, working.id, answer.id],
+        role: "bot",
+        botId: undefined,
+        text: "Let me check. It is at three.",
+      },
+    ]);
   });
 });
 

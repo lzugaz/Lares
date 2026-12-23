@@ -2727,7 +2727,7 @@ describe("mobile call session on a timer", () => {
     it("says the end of text the run posts as a message before a step", async () => {
       const fake = fakes({ onDevice: true });
       await callWaitingOnRun(fake);
-      fake.thread(writing("Your flight leaves at nine. I will book the taxi now."));
+      fake.thread(writing("Your flight leaves at nine. I will book the taxi"));
       await tick();
       expect(fake.spoken).toEqual(["Your flight leaves at nine."]);
       // The server posts the text as a message, which replaces the live one; the step follows.

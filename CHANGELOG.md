@@ -10,8 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
 
+### Changed
+
+- **Calls feel like talking.** The bot answers sooner after you stop, starts speaking at its first sentence while still writing, keeps replies short, and says "One moment." before a slow step.
+- **Talk over the bot.** Speaking now stops it on desktop and with the built-in voice too, not only with browser speech recognition. The call shows when it is listening, thinking or speaking.
+- **One card per call.** A call is a single entry in the chat with its length and transcript, counting while you are on it, in bot and group chats.
+
 ### Fixed
 
+- **Calls that stalled or talked to themselves.** Quiet microphones and noisy rooms are handled, a failed turn starts listening again, the first words of a turn are no longer clipped, and a long reply is no longer mistaken for something you said.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
 

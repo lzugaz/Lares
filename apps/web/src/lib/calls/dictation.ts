@@ -1,6 +1,8 @@
 import {
   cancelResponseBody,
   combineTranscript,
+  createVoiceActivity,
+  endOfTurnSilenceMs,
   isAbortError,
   MAX_TRANSCRIPTION_RESPONSE_BYTES,
   normalizedTranscript,
@@ -24,6 +26,8 @@ export type DictationSnapshot = {
   status: "idle" | "listening" | "transcribing";
   transcript: string;
   error?: string;
+  /** This attempt was lost, not the microphone: listening again is worth it. */
+  retryable?: boolean;
 };
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
@@ -42,13 +46,20 @@ interface SpeechRecognitionLike {
 
 const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
 /**
- * Quiet gap that ends an utterance, measured on the page. Chrome's own end-of-speech
- * fires on any pause, which cuts a caller off mid-sentence; a natural breath is well
- * under this, a finished turn is well over it.
+ * Chrome reports interim words late and finalises a phrase at a breath, so its quiet gap stays
+ * long unless the words end like a finished sentence.
  */
-const ENDPOINT_SILENCE_MS = 1200;
+const WEB_SPEECH_SILENCE_MS = 1_200;
+const WEB_SPEECH_FINISHED_MS = 800;
 const ENDPOINT_TICK_MS = 80;
-const SILENCE_RMS = 0.035;
+/** Silence that starts transcribing a finished-sounding turn before it has formally ended. */
+const EARLY_TRANSCRIBE_MS = 320;
+/** How much new speech a running caption waits for before it is transcribed again. */
+const PARTIAL_EVERY_MS = 1_500;
+/** A transcriber slower than this would only queue captions ahead of the turn itself. */
+const PARTIAL_BUDGET_MS = 1_500;
+/** How often a recording nobody has spoken into starts over, so it does not fill with silence. */
+const UNHEARD_RESTART_MS = 2_000;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
 /** Web Speech codes that mean the cloud recognizer cannot be used. */
 const WEB_SPEECH_SERVICE_ERRORS = new Set([
@@ -172,6 +183,19 @@ export class Dictation {
   private onFinal: ((text: string) => void) | null = null;
   /** Mode of the running session: an endpoint turn reports back even without words. */
   private mode: DictationMode | null = null;
+  /** The call's open microphone, kept across turns so no word is lost while it reopens. */
+  private held: { callId: string; stream: MediaStream } | null = null;
+  /** Set while listening over a reply: only a voice that stands calls it and starts the turn. */
+  private interrupt: (() => void) | null = null;
+  /** Whether this recording may be transcribed before it ends. */
+  private partials = false;
+  /** Words carried into this recording from the recognizer that handed over to it. */
+  private prefix = "";
+  /** The turn transcribed ahead of its end; stale once the caller speaks again. */
+  private early: { voiced: number; text: Promise<string | null> } | null = null;
+  private partialAbort: AbortController | null = null;
+  /** Readings holding a voice in this recording. */
+  private voiced = 0;
 
   subscribe(fn: (s: DictationSnapshot) => void): () => void {
     this.watchers.add(fn);
@@ -192,6 +216,18 @@ export class Dictation {
   /** A recorder still acquiring its track or capturing, not flushing its last audio. */
   get recordingOrStarting(): boolean {
     return this.recording || (!this.media && this.snapshot.status === "listening");
+  }
+
+  /** The reply stopped on its own: keep listening, now to anyone who speaks. */
+  playbackEnded(): void {
+    this.interrupt = null;
+  }
+
+  /** The call is over: let go of its microphone. */
+  release(): void {
+    this.stop("cancel");
+    for (const track of this.held?.stream.getTracks() ?? []) track.stop();
+    this.held = null;
   }
 
   private set(next: DictationSnapshot) {
@@ -236,6 +272,13 @@ export class Dictation {
     this.endpointArmed = false;
     this.onFinal = null;
     this.mode = null;
+    this.interrupt = null;
+    this.partials = false;
+    this.prefix = "";
+    this.early = null;
+    this.partialAbort?.abort();
+    this.partialAbort = null;
+    this.voiced = 0;
     if (this.snapshot.status !== "idle" || this.snapshot.error) this.set(IDLE);
   }
 
@@ -244,7 +287,12 @@ export class Dictation {
     callId?: string;
     transcribe?: boolean;
     autoLanguage?: boolean;
+    /** A fixed quiet gap; without one it follows how finished the turn sounds. */
     endpointMs?: number;
+    /** Listen over a playing reply, and call this once the caller clearly speaks. */
+    onVoice?: () => void;
+    /** Transcribe as the caller speaks; only for a transcriber that costs nothing to repeat. */
+    partials?: boolean;
     onFinal: (text: string) => void;
   }): Promise<void> {
     this.stop("replace");
@@ -260,29 +308,19 @@ export class Dictation {
     }
     this.onFinal = opts.onFinal;
     this.mode = opts.mode;
+    this.interrupt = opts.onVoice ?? null;
+    this.partials = Boolean(opts.partials);
     this.set({ status: "listening", transcript: "" });
     const transcribe = Boolean(opts.transcribe);
     // Desktop system speech is a fallback for an unconfigured transcription provider.
     // An unknown capability is not a refusal: a device whose browser cannot hold the
     // microphone open goes to the server even before the voice status has loaded.
     if (opts.autoLanguage || usesServerDictation(opts.transcribe)) {
-      await this.listenRecorder(
-        mine,
-        opts.mode,
-        opts.endpointMs ?? ENDPOINT_SILENCE_MS,
-        spaceId,
-        opts.autoLanguage,
-      );
+      await this.listenRecorder(mine, opts.mode, opts.endpointMs, spaceId, opts.autoLanguage);
       return;
     }
     if (webSpeechAvailable()) {
-      this.listenWebSpeech(
-        opts.mode,
-        opts.endpointMs ?? ENDPOINT_SILENCE_MS,
-        mine,
-        transcribe,
-        spaceId,
-      );
+      this.listenWebSpeech(opts.mode, opts.endpointMs, mine, transcribe, spaceId);
       return;
     }
     this.set({
@@ -293,7 +331,7 @@ export class Dictation {
 
   private listenWebSpeech(
     mode: DictationMode,
-    endpointMs: number,
+    endpointMs: number | undefined,
     mine: number,
     transcribe: boolean,
     spaceId: string | null,
@@ -330,10 +368,14 @@ export class Dictation {
       // expires before Chrome opens its first interim for the rest of the sentence.
       if (!transcript) return;
       clearTimeout(this.silenceTimer);
-      this.silenceTimer = setTimeout(() => {
-        if (!live || this.token !== mine) return;
-        this.finish(this.snapshot.transcript, mine);
-      }, endpointMs);
+      this.silenceTimer = setTimeout(
+        () => {
+          if (!live || this.token !== mine) return;
+          this.finish(this.snapshot.transcript, mine);
+        },
+        endpointMs ??
+          (/[.!?。！？]$/u.test(transcript) ? WEB_SPEECH_FINISHED_MS : WEB_SPEECH_SILENCE_MS),
+      );
     };
     rec.onerror = (event) => {
       if (!live || this.token !== mine) return;
@@ -382,7 +424,7 @@ export class Dictation {
         this.failListening(
           mine,
           t`The browser keeps dropping the microphone. Start dictation again to retry.`,
-          true,
+          { showError: true },
         );
         return;
       }
@@ -423,7 +465,7 @@ export class Dictation {
     rec: SpeechRecognitionLike,
     mine: number,
     mode: DictationMode,
-    endpointMs: number,
+    endpointMs: number | undefined,
     spaceId: string | null,
   ) {
     const recognized = normalizedTranscript(this.snapshot.transcript);
@@ -447,67 +489,111 @@ export class Dictation {
     }
   }
 
+  /** Not `async`: a fresh grant must not arrive a tick later than the browser gives it. */
+  private openStream(callId: string | undefined): Promise<MediaStream> {
+    const held = this.held;
+    if (held && held.callId === callId && held.stream.active !== false) {
+      return Promise.resolve(held.stream);
+    }
+    for (const track of held?.stream.getTracks() ?? []) track.stop();
+    this.held = null;
+    return navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true },
+    });
+  }
+
   private async listenRecorder(
     mine: number,
     mode: DictationMode,
-    endpointMs: number,
+    endpointMs: number | undefined,
     spaceId: string | null,
     autoLanguage = false,
   ) {
+    const endpoint = mode === "endpoint";
+    // Only a call's turns keep the microphone open between them.
+    const callId = endpoint ? this.requestCallId : undefined;
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
-      });
+      stream = await this.openStream(callId);
     } catch (error) {
       this.failListening(mine, errorText(error, t`Microphone failed`));
       return;
     }
-    if (this.token !== mine) {
+    const closeStream = () => {
+      if (this.held?.stream === stream) return;
       for (const track of stream.getTracks()) track.stop();
+    };
+    if (this.token !== mine) {
+      closeStream();
       return;
     }
+    if (callId !== undefined) this.held = { callId, stream };
+    // Without echo cancellation a playing reply would interrupt itself.
+    const cancelsEcho = stream.getAudioTracks?.()[0]?.getSettings?.().echoCancellation !== false;
     // Prior text may end the turn on a quiet gap. It is not energy in this recording:
     // a silent fallback must not be uploaded on top of the Web Speech prefix.
-    const keptSpeech = this.snapshot.transcript.trim().length > 0;
+    this.prefix = normalizedTranscript(this.snapshot.transcript);
     this.speechSamples = 0;
     this.heardSpeech = false;
-    this.endpointArmed = keptSpeech;
-    const endpoint = mode === "endpoint";
-    const monitoring = this.monitorInput(stream, mine, endpoint ? endpointMs : undefined);
+    this.endpointArmed = this.prefix.length > 0;
+    const context = { mine, spaceId, autoLanguage };
+    const transcribeWhenStopped = () => {
+      if (this.token === mine) this.sampleInput?.();
+      closeStream();
+      if (this.token !== mine) return;
+      this.stopVad();
+      void this.transcribeChunks(mine, spaceId, autoLanguage);
+    };
+    const record = () => {
+      const recorder = new MediaRecorder(stream);
+      this.media = recorder;
+      this.chunks = [];
+      recorder.ondataavailable = (event) => {
+        if (this.token !== mine || this.media !== recorder) return;
+        if (event.data.size) this.chunks.push(event.data);
+      };
+      recorder.onstop = transcribeWhenStopped;
+      recorder.start(endpoint ? 250 : undefined);
+    };
+    const restart = () => {
+      const unheard = this.media;
+      record();
+      // Dropped with its audio: nobody spoke into it.
+      if (unheard) {
+        unheard.ondataavailable = null;
+        unheard.onstop = null;
+      }
+      try {
+        unheard?.stop();
+      } catch {
+        // already stopped
+      }
+    };
+    const monitoring = this.monitorInput(stream, context, {
+      endpoint,
+      endpointMs,
+      cancelsEcho,
+      restart,
+    });
     if (endpoint && !monitoring) {
-      for (const track of stream.getTracks()) track.stop();
+      closeStream();
       this.failListening(
         mine,
         t`This browser can't detect when you stop talking. Use Chrome, the desktop app, or hold-to-talk in the composer.`,
       );
       return;
     }
-    let media: MediaRecorder | undefined;
     try {
-      media = new MediaRecorder(stream);
-      this.media = media;
-      this.chunks = [];
-      media.ondataavailable = (event) => {
-        if (this.token !== mine) return;
-        if (event.data.size) this.chunks.push(event.data);
-      };
-      media.onstop = () => {
-        if (this.token === mine) this.sampleInput?.();
-        for (const track of stream.getTracks()) track.stop();
-        if (this.token !== mine) return;
-        this.stopVad();
-        void this.transcribeChunks(mine, spaceId, autoLanguage);
-      };
-      media.start(mode === "endpoint" ? 250 : undefined);
+      record();
       this.set({ ...this.snapshot });
     } catch (error) {
+      const media = this.media;
       if (media) {
         media.ondataavailable = null;
         media.onstop = null;
       }
-      for (const track of stream.getTracks()) track.stop();
-      if (this.media === media) this.media = null;
+      this.media = null;
+      closeStream();
       if (this.token !== mine) return;
       this.stopVad();
       this.failListening(mine, errorText(error, t`Dictation failed.`));
@@ -515,14 +601,24 @@ export class Dictation {
   }
 
   /**
-   * Watches the microphone level so a recording that never rose above the speech
-   * threshold is not sent to a transcription model, which invents text for silence.
-   * Endpoint mode also uses it to end the turn after a quiet gap; `endpointMs` is
-   * undefined in hold mode, where the caller's release ends the turn.
+   * Watches the microphone level so a recording that never held a voice is not sent to a
+   * transcription model, which invents text for silence. Endpoint mode also uses it to end the
+   * turn after a quiet gap and to hear the caller over a playing reply; in hold mode the
+   * caller's release ends the turn.
    */
-  private monitorInput(stream: MediaStream, mine: number, endpointMs: number | undefined): boolean {
+  private monitorInput(
+    stream: MediaStream,
+    request: { mine: number; spaceId: string | null; autoLanguage: boolean },
+    turn: {
+      endpoint: boolean;
+      endpointMs: number | undefined;
+      cancelsEcho: boolean;
+      restart: () => void;
+    },
+  ): boolean {
     const Ctor = audioContextCtor();
     if (!Ctor) return false;
+    const { mine } = request;
     try {
       const ctx = new Ctor();
       const source = ctx.createMediaStreamSource(stream);
@@ -532,6 +628,8 @@ export class Dictation {
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
       const data = new Uint8Array(analyser.fftSize);
+      const activity = createVoiceActivity();
+      let interrupts = false;
       this.sampleInput = () => {
         if (this.token !== mine || ctx.state !== "running") return false;
         analyser.getByteTimeDomainData(data);
@@ -541,7 +639,11 @@ export class Dictation {
           sum += n * n;
         }
         this.speechSamples += 1;
-        const speech = Math.sqrt(sum / data.length) > SILENCE_RMS;
+        const playing = this.interrupt !== null;
+        const heard = activity.hear(Math.sqrt(sum / data.length), playing);
+        interrupts = heard.interrupts && turn.cancelsEcho;
+        // Over a reply a voice counts only once it has stood long enough to cut it off.
+        const speech = playing ? interrupts : heard.speaking;
         if (speech) {
           this.heardSpeech = true;
           this.endpointArmed = true;
@@ -549,25 +651,71 @@ export class Dictation {
         return speech;
       };
       let silentFor = 0;
-      const startedAt = Date.now();
+      let unheardFor = 0;
+      let sinceCaption = 0;
+      let captionMs = 0;
+      let restarted = false;
+      let startedAt = Date.now();
       this.vadTimer = setInterval(() => {
         const media = this.media;
         if (this.token !== mine || !media || media.state === "inactive") return;
+        const armed = this.endpointArmed;
         const speaking = this.sampleInput?.();
+        const playing = this.interrupt;
+        if (playing && speaking) {
+          this.interrupt = null;
+          playing();
+          if (this.token !== mine) return;
+        }
+        // The recording limit counts from when the caller started, not from the silence before.
+        if (speaking && !armed && restarted) startedAt = Date.now();
         const full =
-          endpointMs !== undefined && Date.now() - startedAt >= MAX_ENDPOINT_RECORDING_MS;
+          turn.endpoint &&
+          this.interrupt === null &&
+          Date.now() - startedAt >= MAX_ENDPOINT_RECORDING_MS;
         if (full && !this.endpointArmed) {
           this.finish(this.snapshot.transcript, mine);
+          return;
+        }
+        if (turn.endpoint && !this.endpointArmed) {
+          unheardFor += ENDPOINT_TICK_MS;
+          if (unheardFor >= UNHEARD_RESTART_MS) {
+            unheardFor = 0;
+            restarted = true;
+            turn.restart();
+          }
           return;
         }
         if (!full) {
           if (speaking) {
             silentFor = 0;
+            this.voiced += 1;
+            this.early = null;
+            sinceCaption += ENDPOINT_TICK_MS;
+            if (this.partials && sinceCaption >= PARTIAL_EVERY_MS && !this.partialAbort) {
+              sinceCaption = 0;
+              if (captionMs < PARTIAL_BUDGET_MS) {
+                const from = Date.now();
+                void this.caption(request).then(() => {
+                  captionMs = Date.now() - from;
+                });
+              }
+            }
             return;
           }
-          if (endpointMs === undefined || !this.endpointArmed) return;
+          if (!turn.endpoint || !this.endpointArmed) return;
           silentFor += ENDPOINT_TICK_MS;
-          if (silentFor < endpointMs) return;
+          if (this.partials && silentFor >= EARLY_TRANSCRIBE_MS && !this.early) {
+            this.partialAbort?.abort();
+            this.early = { voiced: this.voiced, text: this.transcribeSoFar(request) };
+          }
+          const gap =
+            turn.endpointMs ??
+            endOfTurnSilenceMs({
+              text: this.snapshot.transcript,
+              voicedMs: this.voiced * ENDPOINT_TICK_MS,
+            });
+          if (silentFor < gap) return;
         }
         this.stopVad();
         try {
@@ -592,43 +740,56 @@ export class Dictation {
     if (ctx) void ctx.close().catch(() => undefined);
   }
 
-  private async transcribeChunks(mine: number, spaceId: string | null, autoLanguage: boolean) {
-    const requestCallId = this.requestCallId;
-    if (this.token !== mine) return;
-    // Whisper-style models invent text for silence, so a recording that never rose above
-    // the speech threshold is not sent. Require multiple running-context readings so
-    // a quick release with only a final sample still gets transcribed.
-    if (this.speechSamples >= 2 && !this.heardSpeech) {
-      this.chunks = [];
-      this.media = null;
-      // `heardSpeech` is energy in this recording only. Deliver a Web Speech prefix
-      // without asking a model to invent text for the silent fallback.
-      const prefix = normalizedTranscript(this.snapshot.transcript);
-      if (prefix) {
-        this.finish(prefix, mine);
-        return;
-      }
-      this.set({ ...IDLE, error: t`Didn't catch that.` });
-      return;
-    }
-    const blob = new Blob(this.chunks, { type: this.chunks[0]?.type || "audio/webm" });
-    this.chunks = [];
-    if (!blob.size) {
-      this.finish(normalizedTranscript(this.snapshot.transcript), mine);
-      return;
-    }
-    this.set({ status: "transcribing", transcript: this.snapshot.transcript });
+  /** Shows what has been said so far while the caller is still speaking. */
+  private async caption(request: { mine: number; spaceId: string | null; autoLanguage: boolean }) {
+    const text = await this.transcribeSoFar(request);
+    // A later quiet gap has its own transcription under way; this one is behind it.
+    if (!text || this.token !== request.mine || this.snapshot.status !== "listening") return;
+    if (this.early) return;
+    this.set({ status: "listening", transcript: this.withPrefix(text) });
+  }
+
+  /** The recording so far as text, or null: the finished recording reports any failure. */
+  private async transcribeSoFar(request: {
+    mine: number;
+    spaceId: string | null;
+    autoLanguage: boolean;
+  }): Promise<string | null> {
+    if (!this.chunks.length) return null;
+    this.partialAbort?.abort();
     const abort = new AbortController();
-    this.transcribeAbort = abort;
-    const timedOutMessage = t`Transcription request timed out.`;
-    const couldNotTranscribe = t`Could not transcribe that recording.`;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    this.partialAbort = abort;
+    const blob = new Blob(this.chunks, { type: this.chunks[0]?.type || "audio/webm" });
     try {
-      await ensureVoiceConsent(spaceId, undefined, abort.signal);
-      if (this.token !== mine) return;
-      timer = setTimeout(() => abort.abort(new Error(timedOutMessage)), VOICE_RESPONSE_TIMEOUT_MS);
+      const result = await this.requestTranscript(blob, request, abort);
+      if (this.token !== request.mine || !result?.res.ok) return null;
+      return result.body.text ?? "";
+    } catch {
+      return null;
+    } finally {
+      if (this.partialAbort === abort) this.partialAbort = null;
+    }
+  }
+
+  private async requestTranscript(
+    blob: Blob,
+    {
+      mine,
+      spaceId,
+      autoLanguage,
+    }: { mine: number; spaceId: string | null; autoLanguage: boolean },
+    abort: AbortController,
+  ) {
+    const callId = this.requestCallId;
+    await ensureVoiceConsent(spaceId, undefined, abort.signal);
+    if (this.token !== mine) return null;
+    const timer = setTimeout(
+      () => abort.abort(new Error(t`Transcription request timed out.`)),
+      VOICE_RESPONSE_TIMEOUT_MS,
+    );
+    try {
       const audioBase64 = await blobToBase64(blob);
-      if (this.token !== mine) return;
+      if (this.token !== mine) return null;
       const res = await withAbort(
         fetch("/api/voice/transcribe", {
           method: "POST",
@@ -638,7 +799,7 @@ export class Dictation {
             audioBase64,
             mimeType: blob.type,
             language: autoLanguage ? undefined : transcriptionLanguage(),
-            callId: requestCallId,
+            callId,
           }),
           signal: abort.signal,
         }),
@@ -646,34 +807,80 @@ export class Dictation {
       );
       if (this.token !== mine) {
         cancelResponseBody(res);
+        return null;
+      }
+      return { res, body: await readTranscriptionBody(res, abort.signal) };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private withPrefix(text: string): string {
+    // The recorder captures fresh audio, so matching words are intentional repetitions.
+    return this.prefix ? [this.prefix, normalizedTranscript(text)].filter(Boolean).join(" ") : text;
+  }
+
+  private async transcribeChunks(mine: number, spaceId: string | null, autoLanguage: boolean) {
+    if (this.token !== mine) return;
+    // Whisper-style models invent text for silence, so a recording that never rose above
+    // the speech threshold is not sent. Require multiple running-context readings so
+    // a quick release with only a final sample still gets transcribed.
+    if (this.speechSamples >= 2 && !this.heardSpeech) {
+      this.chunks = [];
+      this.media = null;
+      // `heardSpeech` is energy in this recording only. Deliver a Web Speech prefix
+      // without asking a model to invent text for the silent fallback.
+      if (this.prefix) {
+        this.finish(this.prefix, mine);
         return;
       }
-      const body = await readTranscriptionBody(res, abort.signal);
+      this.set({ ...IDLE, error: t`Didn't catch that.`, retryable: true });
+      return;
+    }
+    const blob = new Blob(this.chunks, { type: this.chunks[0]?.type || "audio/webm" });
+    this.chunks = [];
+    if (!blob.size) {
+      this.finish(this.prefix, mine);
+      return;
+    }
+    this.set({ status: "transcribing", transcript: this.snapshot.transcript });
+    const early = this.early && this.early.voiced === this.voiced ? this.early.text : null;
+    this.early = null;
+    const abort = new AbortController();
+    this.transcribeAbort = abort;
+    const timedOutMessage = t`Transcription request timed out.`;
+    const couldNotTranscribe = t`Could not transcribe that recording.`;
+    try {
+      // Started in the quiet gap, so it is often done already.
+      const ahead = early ? await early : null;
+      if (this.token !== mine) return;
+      if (ahead !== null) {
+        this.finish(this.withPrefix(ahead), mine);
+        return;
+      }
+      this.partialAbort?.abort();
+      const result = await this.requestTranscript(blob, { mine, spaceId, autoLanguage }, abort);
+      if (!result) return;
+      const { res, body } = result;
       if (this.token !== mine) return;
       if (!res.ok) {
         if (body.code === "AI_CONSENT_REQUIRED") invalidateVoiceConsent();
-        this.failListening(mine, voiceAccountErrorText(body) ?? body.error ?? couldNotTranscribe);
+        const message = voiceAccountErrorText(body) ?? body.error ?? couldNotTranscribe;
+        this.failListening(mine, message, { retryable: true });
         return;
       }
-      // The recorder captures fresh audio, so matching words are intentional repetitions.
-      const prefix = normalizedTranscript(this.snapshot.transcript);
-      const text = body.text ?? "";
-      this.finish(
-        prefix ? [prefix, normalizedTranscript(text)].filter(Boolean).join(" ") : text,
-        mine,
-      );
+      this.finish(this.withPrefix(body.text ?? ""), mine);
     } catch (error) {
       // User cancel bumps token in stop() before aborting, so a matching token
       // means the deadline timer fired. Browsers may reject fetch as AbortError
       // instead of signal.reason; surface the timeout either way.
       if (this.token !== mine) return;
       if (abort.signal.aborted || isAbortError(error)) {
-        this.failListening(mine, timedOutMessage);
+        this.failListening(mine, timedOutMessage, { retryable: true });
         return;
       }
-      this.failListening(mine, errorText(error, couldNotTranscribe));
+      this.failListening(mine, errorText(error, couldNotTranscribe), { retryable: true });
     } finally {
-      clearTimeout(timer);
       if (this.transcribeAbort === abort) this.transcribeAbort = null;
     }
   }
@@ -686,14 +893,18 @@ export class Dictation {
     this.finish(this.snapshot.transcript, this.token);
   }
 
-  private failListening(mine: number, message: string, showError = false) {
+  private failListening(
+    mine: number,
+    message: string,
+    { showError = false, retryable = false } = {},
+  ) {
     if (this.token !== mine) return;
     const prefix = normalizedTranscript(this.snapshot.transcript);
     if (prefix) {
       this.finish(prefix, mine, showError ? message : undefined);
       return;
     }
-    this.set({ ...IDLE, error: message });
+    this.set({ ...IDLE, error: message, ...(retryable ? { retryable } : {}) });
   }
 
   private finish(text: string, mine: number, error?: string) {

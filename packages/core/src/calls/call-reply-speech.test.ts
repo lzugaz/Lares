@@ -63,8 +63,11 @@ describe("createCallReplySpeech", () => {
     const reply = call();
     expect(reply.hear(shownText("Booked for Fri"))).toBe("");
     expect(reply.hear(shownDelta("day. The ho"))).toBe("Booked for Friday.");
-    expect(reply.hear(shownDelta("tel is near the station. "))).toBe("");
-    expect(reply.hear(shownDelta("Any"))).toBe("The hotel is near the station.");
+    // A sentence that has ended is said at once, without waiting for the next to start.
+    expect(reply.hear(shownDelta("tel is near the station. "))).toBe(
+      "The hotel is near the station.",
+    );
+    expect(reply.hear(shownDelta("Any"))).toBe("");
     // Taking again without new text says nothing.
     expect(reply.hear()).toBe("");
     expect(reply.speech.take(reply.messages, "run-1")).toBe("");
@@ -89,6 +92,11 @@ describe("createCallReplySpeech", () => {
     expect(
       reply.hear(progress({ text: "Searching the web. Reading a page.", activity: true })),
     ).toBe("");
+  });
+
+  it("says a one-sentence reply as soon as it ends, not a number cut at its decimal point", () => {
+    expect(call().hear(shownText("It is at three."))).toBe("It is at three.");
+    expect(call().hear(shownText("The total is 3."))).toBe("");
   });
 
   it("says a sentence the reply repeats", () => {
@@ -117,10 +125,10 @@ describe("createCallReplySpeech", () => {
       ).toBe("Your flight leaves at nine. I will book the taxi now.");
       expect(
         reply.hear(shownText("The taxi is booked. It arrives at"), shownDelta(" eight.")),
-      ).toBe("The taxi is booked.");
+      ).toBe("The taxi is booked. It arrives at eight.");
       expect(
         reply.speech.finish("run-1", "The taxi is booked. It arrives at eight.", "message-1"),
-      ).toBe("It arrives at eight.");
+      ).toBe("");
     });
 
     it("says its last sentence on the note path too", () => {

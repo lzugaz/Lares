@@ -59,6 +59,13 @@ when there's something to send. During a call you can
 **Mute**, open the **Transcript**, minimize the call and keep using the app, or **Hang up**. The
 transcript stays in the chat afterwards.
 
+Talk the way you would to a person. The bot answers once you pause, and speaking over it stops it.
+On web and desktop, talking over a reply needs a microphone with echo cancellation, which browsers
+turn on by default; with headphones it is at its most reliable. Approvals are never
+given by voice: answer them on screen.
+
+Each call is one card in the chat, with its length and transcript. It counts while you are on it.
+
 Calls you start, hold-to-talk and read-aloud are always available once a voice works; there is
 nothing to turn on.
 

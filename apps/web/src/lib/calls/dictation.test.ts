@@ -646,7 +646,8 @@ describe("Dictation recorder fallback", () => {
     expect(dictation.state.status).toBe("listening");
     await vi.advanceTimersByTimeAsync(80);
     level.current = 0;
-    await vi.advanceTimersByTimeAsync((endpointMs ?? 1_200) - 80);
+    // Only one reading of voice so far, so the gap is the longer one for a very short turn.
+    await vi.advanceTimersByTimeAsync((endpointMs ?? 960) - 80);
     expect(stopped).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(onFinal).not.toHaveBeenCalled();
@@ -2282,5 +2283,101 @@ describe("transcriptionLanguage", () => {
   it("hints the provider with the language the caller picked", () => {
     vi.stubGlobal("navigator", { language: "es-ES" });
     expect(transcriptionLanguage()).toBe("es");
+  });
+});
+
+describe("Dictation on a call", () => {
+  function stubCallMic(transcript = "hello") {
+    const level = { current: 0 };
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "running";
+        createMediaStreamSource() {
+          return { connect() {} };
+        }
+        createAnalyser() {
+          return {
+            fftSize: 2048,
+            getByteTimeDomainData: (data: Uint8Array) =>
+              data.fill(Math.round(128 + level.current * 127)),
+          };
+        }
+        close() {
+          return Promise.resolve();
+        }
+      },
+    );
+    const fetchMock = vi.fn(async () => Response.json({ text: transcript }));
+    stubRecorderFallback(fetchMock);
+    // Unlike the plain stub, this one hands over audio while it records, as a browser does.
+    vi.stubGlobal(
+      "MediaRecorder",
+      class {
+        state = "inactive";
+        ondataavailable: ((event: { data: Blob }) => void) | null = null;
+        onstop: (() => void) | null = null;
+        private slices: ReturnType<typeof setInterval> | undefined;
+        start(timeslice?: number) {
+          this.state = "recording";
+          this.slices = setInterval(
+            () => this.ondataavailable?.({ data: new Blob(["audio"], { type: "audio/webm" }) }),
+            timeslice,
+          );
+        }
+        stop() {
+          clearInterval(this.slices);
+          this.state = "inactive";
+          this.onstop?.();
+        }
+      },
+    );
+    return { level, fetchMock };
+  }
+
+  it("reports a voice over the reply once, without transcribing it", async () => {
+    vi.useFakeTimers();
+    const { level, fetchMock } = stubCallMic();
+    const onVoice = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({ mode: "endpoint", transcribe: true, onVoice, onFinal: vi.fn() });
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(onVoice).not.toHaveBeenCalled();
+
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(1_000);
+
+    expect(onVoice).toHaveBeenCalledOnce();
+    expect(fetchMock).not.toHaveBeenCalled();
+    dictation.stop("cancel");
+    dictation.release();
+  });
+
+  it("keeps the microphone open between a call's turns and starts on the pause early", async () => {
+    vi.useFakeTimers();
+    const { level, fetchMock } = stubCallMic();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    for (let turn = 1; turn <= 2; turn += 1) {
+      const call = {
+        mode: "endpoint",
+        callId: "call-1",
+        transcribe: true,
+        partials: true,
+      } as const;
+      await dictation.listen({ ...call, onFinal });
+      level.current = 0.3;
+      await vi.advanceTimersByTimeAsync(1_000);
+      level.current = 0;
+      // The transcription is asked for during the pause, before the turn is called over.
+      await vi.advanceTimersByTimeAsync(480);
+      expect(fetchMock).toHaveBeenCalledTimes(turn);
+      expect(onFinal).toHaveBeenCalledTimes(turn - 1);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(onFinal).toHaveBeenCalledTimes(turn);
+      expect(fetchMock).toHaveBeenCalledTimes(turn);
+    }
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledOnce();
+    dictation.release();
   });
 });

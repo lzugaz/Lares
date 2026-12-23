@@ -243,9 +243,24 @@ export async function publishOrReplaceRunBlock(
   });
 }
 
+async function sourceCallId(tx: Prisma.TransactionClient, sourceMessageId?: string | null) {
+  if (!sourceMessageId) return undefined;
+  const source = await tx.message.findUnique({
+    where: { id: sourceMessageId },
+    select: { clientNonce: true },
+  });
+  return callIdFromClientNonce(source?.clientNonce);
+}
+
 export async function persistMessageInTransaction(
   tx: Prisma.TransactionClient,
-  run: { id: string; spaceId: string; threadId: string; botId: string },
+  run: {
+    id: string;
+    spaceId: string;
+    threadId: string;
+    botId: string;
+    sourceMessageId?: string | null;
+  },
   role: "user" | "bot" | "system",
   blocks: MessageBlock[],
   markUnread?: boolean,
@@ -280,7 +295,10 @@ export async function persistMessageInTransaction(
       messageId: message.id,
       role,
       blocks,
-      callId: callIdFromClientNonce(clientNonce),
+      // A reply to a spoken turn belongs on that call's card as soon as it shows.
+      callId:
+        callIdFromClientNonce(clientNonce) ??
+        (role === "bot" ? await sourceCallId(tx, run.sourceMessageId) : undefined),
     },
   });
   return {

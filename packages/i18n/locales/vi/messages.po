@@ -2736,6 +2736,7 @@ msgstr "trợ lý"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -11120,6 +11121,10 @@ msgstr "Bình luận cũ hơn"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "Cần cài đặt và chạy Ollama trên máy của máy chủ để chạy các mô hình trên đó."
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "Đang trong cuộc gọi"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "Đang gọi với {name}"
@@ -11158,6 +11163,10 @@ msgstr "Trên bộ xử lý"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "Trên máy tính này"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "Đợi một chút."
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

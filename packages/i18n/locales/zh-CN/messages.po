@@ -2736,6 +2736,7 @@ msgstr "Bot"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -11120,6 +11121,10 @@ msgstr "较早评论"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "需要在服务器所在的机器上安装并运行 Ollama，才能在其上运行模型。"
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "通话中"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "正在与 {name} 通话"
@@ -11158,6 +11163,10 @@ msgstr "在处理器上"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "在此电脑上"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "稍等。"
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

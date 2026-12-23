@@ -2730,6 +2730,7 @@ msgstr "บอท"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -11114,6 +11115,10 @@ msgstr "ความคิดเห็นก่อนหน้า"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "ต้องติดตั้งและเปิดใช้ Ollama บนเครื่องของเซิร์ฟเวอร์จึงจะรันโมเดลบนเครื่องนั้นได้"
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "กำลังคุยสาย"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "กำลังโทรคุยกับ {name}"
@@ -11152,6 +11157,10 @@ msgstr "บนโปรเซสเซอร์"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "ในคอมพิวเตอร์เครื่องนี้"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "สักครู่"
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

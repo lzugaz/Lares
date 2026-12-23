@@ -203,6 +203,17 @@ export function splitSentences(input: string): string[] {
     .filter(Boolean);
 }
 
+const ENDS_STREAMED =
+  /(?:(?<!\b(?:e\.g|i\.e|etc|vs|Dr|Mr|Mrs|Ms|No|approx))(?<![.\d])\.|[!?。！？｡])["'”’」』）】)\]*]*\s*$/u;
+
+/**
+ * Text still being written that stops at the end of a sentence, so a call can say it without
+ * waiting for the next one to start. A dot after a digit may be a decimal point and does not count.
+ */
+export function endsSpokenSentence(text: string): boolean {
+  return ENDS_STREAMED.test(text);
+}
+
 /** What a sentence says, ignoring case, markup and punctuation: `**Done.` matches `Done.` */
 export function sentenceKey(sentence: string): string {
   return sentence.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
