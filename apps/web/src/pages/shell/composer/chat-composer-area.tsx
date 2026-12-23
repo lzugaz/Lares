@@ -15,6 +15,8 @@ import type { Panel } from "../right-panel-state";
 import type { SettingsSection } from "../shell-overlay-url";
 import { Composer } from "./composer";
 import { ComposerModelPicker } from "./composer-model-picker";
+import type { ModelBot } from "./group-model-bot";
+import { GroupModelMember } from "./group-model-bot";
 import type { useComposerActions } from "./use-composer-actions";
 
 type ComposerProps = ComponentProps<typeof Composer>;
@@ -34,6 +36,7 @@ export function ChatComposerArea({
   enterToSend,
   sendColors,
   modelPicker,
+  modelBot,
   onBotSaved,
   dictationTranscribe,
   artifactTarget,
@@ -62,6 +65,7 @@ export function ChatComposerArea({
     ComponentProps<typeof ComposerModelPicker>,
     "bot" | "disabled" | "onSaved" | "onConnect"
   > | null;
+  modelBot: ModelBot;
   onBotSaved: (bot: Bot) => void;
   dictationTranscribe: boolean | undefined;
   artifactTarget: ArtifactTarget;
@@ -107,14 +111,18 @@ export function ChatComposerArea({
         enterToSend={enterToSend}
         sendColors={sendColors}
         modelPicker={
-          modelPicker && active && !inGroup ? (
-            <ComposerModelPicker
-              bot={active}
-              disabled={recordingSkill}
-              {...modelPicker}
-              onConnect={() => openSettings("models")}
-              onSaved={onBotSaved}
-            />
+          modelPicker && modelBot.bot ? (
+            <>
+              {inGroup ? <GroupModelMember {...modelBot} bot={modelBot.bot} /> : null}
+              <ComposerModelPicker
+                key={modelBot.bot.id}
+                bot={modelBot.bot}
+                disabled={recordingSkill}
+                {...modelPicker}
+                onConnect={() => openSettings("models")}
+                onSaved={onBotSaved}
+              />
+            </>
           ) : undefined
         }
         activeName={inGroup ? (activeGroup?.name ?? activeSnapshot?.groupName) : active?.name}
