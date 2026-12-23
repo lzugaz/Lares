@@ -528,6 +528,8 @@ function BotSettings() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t`Edit avatar`}
+              disabled={bot.isAssistant}
+              accessible={!bot.isAssistant}
               onPress={() => setAvatarOpen(true)}
               style={{ padding: 4 }}
             >
@@ -538,18 +540,20 @@ function BotSettings() {
                 size={64}
                 status={bot.status}
               />
-              <View
-                style={{
-                  position: "absolute",
-                  right: 0,
-                  bottom: 0,
-                  padding: 4,
-                  borderRadius: 12,
-                  backgroundColor: tokens.card,
-                }}
-              >
-                <NativeSymbol ios="pencil" android="pencil" size={12} color={tokens.foreground} />
-              </View>
+              {bot.isAssistant ? null : (
+                <View
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    bottom: 0,
+                    padding: 4,
+                    borderRadius: 12,
+                    backgroundColor: tokens.card,
+                  }}
+                >
+                  <NativeSymbol ios="pencil" android="pencil" size={12} color={tokens.foreground} />
+                </View>
+              )}
             </Pressable>
           </View>
         ) : null}

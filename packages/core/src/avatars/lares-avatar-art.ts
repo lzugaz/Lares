@@ -565,6 +565,49 @@ const STYLES: Record<LaresAvatarStyle, LaresStyleSource> = {
     ],
     eyes: { cx: [48, 80], cy: 41, width: 12, height: 24, tilt: 0 },
   },
+  // The personal assistant alone: a little household spirit holding a flame.
+  lar: {
+    name: "Lar",
+    tinted: true,
+    motion: 5,
+    under: [
+      // The arm raised to carry the flame.
+      { d: "M78 70C86 74 94 72 98 62L112 66C108 84 94 92 78 88Z", fill: "body" },
+      { d: "M32 116C32 111 48 111 48 116C48 123 32 123 32 116Z", fill: "deep" },
+      { d: "M62 116C62 111 78 111 78 116C78 123 62 123 62 116Z", fill: "deep" },
+      // The short flared tunic of a dancing Lar.
+      {
+        d: "M32 82C28 96 20 104 12 110C20 119 32 117 40 111C46 119 64 119 70 111C78 117 90 119 98 110C90 104 82 96 78 82Z",
+        fill: "light",
+        stroke: "deep",
+      },
+      {
+        d: "M55 24C80 24 92 40 92 60C92 84 77 94 55 94C33 94 18 84 18 60C18 40 30 24 55 24Z",
+        fill: "body",
+      },
+      { d: "M31 87C46 95 64 95 79 87L81 96C65 105 45 105 29 96Z", fill: "#F5BA38" },
+      { d: "M97 61C97 54 113 54 113 61C113 70 97 70 97 61Z", fill: "light", stroke: "deep" },
+      { d: "M92 47H118C117 55 112 59 105 59C98 59 93 55 92 47Z", fill: "#E5A93C" },
+      {
+        d: "M105 3C104 15 92 21 93 33C94 42 99 46 105 46C113 46 119 41 119 32C119 26 116 22 115 17C113 21 112 23 109 24C112 15 110 8 105 3Z",
+        fill: "#FF6D00",
+      },
+      {
+        d: "M106 22C104 30 100 32 101 38C101 43 103 45 106 45C110 45 112 42 112 37C112 31 108 29 106 22Z",
+        fill: "#FFC700",
+        stroke: "none",
+      },
+    ],
+    over: [
+      leaf(53, 27, 192),
+      leaf(42, 31, 210),
+      leaf(57, 27, -12),
+      leaf(68, 31, 30),
+      { d: "M55 22A5 5 0 1 1 54.99 22Z", fill: "#F5BA38", width: 2 },
+      glint("M27 58C28 49 31 43 36 39"),
+    ],
+    eyes: { cx: [43, 67], cy: 62, width: 11, height: 23, tilt: 0 },
+  },
   bean: {
     name: "Lamp",
     tinted: true,

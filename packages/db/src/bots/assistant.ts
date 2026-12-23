@@ -1,3 +1,5 @@
+import { ASSISTANT_AVATAR, isAssistantAvatar } from "@lares/contracts";
+import { ClientError } from "@lares/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 
 type AssistantClient = Pick<PrismaClient | Prisma.TransactionClient, "accountAssistant">;
@@ -11,9 +13,38 @@ export async function assistantBotId(db: AssistantClient, userId: string): Promi
   return row?.botId ?? null;
 }
 
-/** Makes `botId` the account's assistant unless it was ever given one. */
-export async function claimAssistant(db: AssistantClient, userId: string, botId: string) {
-  await db.accountAssistant.createMany({ data: [{ userId, botId }], skipDuplicates: true });
+/**
+ * Makes `botId` the account's assistant, in the assistant's look, unless the account was ever
+ * given one.
+ */
+export async function claimAssistant(prisma: PrismaClient, userId: string, botId: string) {
+  await prisma.$transaction(async (tx) => {
+    const { count } = await tx.accountAssistant.createMany({
+      data: [{ userId, botId }],
+      skipDuplicates: true,
+    });
+    if (count) await tx.bot.update({ where: { id: botId }, data: { color: ASSISTANT_AVATAR } });
+  });
+}
+
+/**
+ * Refuses a change of the assistant's look, and the assistant's character on any other bot. The
+ * stored look says which bot is which, so a teammate's write is judged without reading the
+ * owner's private assistant row.
+ */
+export async function assertAvatarChange(
+  db: Pick<PrismaClient | Prisma.TransactionClient, "bot">,
+  botId: string,
+  next: string,
+) {
+  const bot = await db.bot.findUnique({ where: { id: botId }, select: { color: true } });
+  if (!bot || bot.color === next) return;
+  if (isAssistantAvatar(bot.color)) {
+    throw new ClientError("BAD_REQUEST", "Your assistant's look can't be changed.");
+  }
+  if (isAssistantAvatar(next)) {
+    throw new ClientError("BAD_REQUEST", "That character belongs to the personal assistant.");
+  }
 }
 
 /** The assistant leads the pinned bots if it is pinned, else the rest; other order is kept. */

@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import type { Actor } from "@lares/contracts";
-import { FIRST_BOT_SPAWN_KEY } from "@lares/contracts";
+import { ASSISTANT_AVATAR, FIRST_BOT_SPAWN_KEY } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 import { asSystem, createDb, createRepos, createThreadEvents, runAsSystem } from "@lares/db";
 import { createRouterClient } from "@orpc/server";
@@ -131,6 +131,7 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     expect(bots[1]).toMatchObject({
       name: FIRST_BOT_PROFILE.name,
       instructions: FIRST_BOT_PROFILE.instructions,
+      color: ASSISTANT_AVATAR,
     });
     expect(await assistantOf(actor)).toBe(bots[1]!.id);
     const where = { userId: actor.userId };
@@ -170,6 +171,29 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
 
     expect(await botsOf(actor)).toHaveLength(1);
     expect(await assistantOf(actor)).toBe(bot.id);
+    expect((await botsOf(actor))[0]!.color).toBe(ASSISTANT_AVATAR);
+  });
+
+  it("keeps its character to itself and unchanged", async () => {
+    const actor = await account("look");
+    const other = await makeBot(actor, "Scout");
+    await sweep();
+    const assistantId = (await assistantOf(actor))!;
+    const api = client(actor);
+
+    await expect(api.bots.update({ botId: assistantId, color: "#000000" })).rejects.toThrow(
+      "look can't be changed",
+    );
+    await expect(api.bots.update({ botId: other.id, color: ASSISTANT_AVATAR })).rejects.toThrow(
+      "belongs to the personal assistant",
+    );
+    await api.bots.update({ botId: assistantId, name: "Jeeves", color: ASSISTANT_AVATAR });
+    const imported = await api.bots.create({ name: "Copy", color: ASSISTANT_AVATAR });
+
+    expect(imported.color).not.toBe(ASSISTANT_AVATAR);
+    const colors = Object.fromEntries((await botsOf(actor)).map((bot) => [bot.id, bot.color]));
+    expect(colors[assistantId]).toBe(ASSISTANT_AVATAR);
+    expect(colors[other.id]).not.toBe(ASSISTANT_AVATAR);
   });
 
   it("does not make another after the assistant is deleted", async () => {

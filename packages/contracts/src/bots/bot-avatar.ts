@@ -125,10 +125,15 @@ export const LARES_AVATAR_STYLES = [
   "aquila",
   "bean",
 ] as const;
-export type LaresAvatarStyle = (typeof LARES_AVATAR_STYLES)[number];
+/**
+ * The personal assistant's own character. It is not in the list above, so nothing that offers or
+ * picks a character can give it to another bot, and the server refuses it from a caller.
+ */
+const ASSISTANT_AVATAR_STYLE = "lar";
+export type LaresAvatarStyle = (typeof LARES_AVATAR_STYLES)[number] | typeof ASSISTANT_AVATAR_STYLE;
 
 function isLaresAvatarStyle(value: string): value is LaresAvatarStyle {
-  return (LARES_AVATAR_STYLES as readonly string[]).includes(value);
+  return [...LARES_AVATAR_STYLES, ASSISTANT_AVATAR_STYLE].some((style) => style === value);
 }
 
 /**
@@ -154,7 +159,7 @@ export const BOT_AVATAR_VALUE_MAX_LENGTH = 200_000;
 
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const STYLE_SUFFIX = new RegExp(
-  `^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})::(?:lares_(?:${LARES_AVATAR_STYLES.join("|")})|shape_\\d+)$`,
+  `^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})::(?:lares_(?:${[...LARES_AVATAR_STYLES, ASSISTANT_AVATAR_STYLE].join("|")})|shape_\\d+)$`,
 );
 const DATA_IMAGE = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/;
 
@@ -194,6 +199,14 @@ export function parseBotAvatarValue(value: string | undefined): ParsedBotAvatar 
   }
   if (HEX_COLOR.test(raw)) return { kind: "color", color: raw };
   return { kind: "other", raw };
+}
+
+/** The one look of every personal assistant, stored on its bot. */
+export const ASSISTANT_AVATAR = `${LARES_BOT_COLOR}::lares_${ASSISTANT_AVATAR_STYLE}`;
+
+export function isAssistantAvatar(value: string | undefined): boolean {
+  const parsed = parseBotAvatarValue(value);
+  return parsed.kind === "lares" && parsed.style === ASSISTANT_AVATAR_STYLE;
 }
 
 /** True for values we persist on `bots.color` (hex, a hex with a Lares style, or data image). */

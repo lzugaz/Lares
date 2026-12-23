@@ -5,14 +5,14 @@ import type { PrismaClient } from "@lares/db";
 import { BotCreationLockedError, claimAssistant, createRepos, isUniqueViolation } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import { startHourlySweep } from "../http/hourly-sweep.js";
-import { assistantBot } from "./first-bot.js";
+import { ASSISTANT_BOT } from "./first-bot.js";
 import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
 
 const BATCH = 100;
 
 type AssistantBackfillDeps = {
   prisma: PrismaClient;
-  createBot: (actor: Actor, input: ReturnType<typeof assistantBot>) => Promise<Bot>;
+  createBot: (actor: Actor, input: typeof ASSISTANT_BOT) => Promise<Bot>;
 };
 
 /** At startup and hourly, so accounts the previous release made during a deploy are served too. */
@@ -89,7 +89,7 @@ async function giveAssistant(
     try {
       await deps.createBot(
         { userId: user.id, spaceId, email: user.email, isDeploymentOwner: false },
-        assistantBot(user.id),
+        ASSISTANT_BOT,
       );
       return;
     } catch (error) {
