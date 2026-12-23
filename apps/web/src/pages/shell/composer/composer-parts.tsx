@@ -246,7 +246,7 @@ export function SlashPicker({
   );
 }
 
-/** Hold-to-talk and Send, or while a reply runs, only Stop. */
+/** Hold-to-talk and Send, and Stop beside them while a reply runs. */
 export function ComposerActions({
   actionsRef,
   secondRow,
@@ -295,17 +295,6 @@ export function ComposerActions({
       {talk.recording?.locked ? null : modelPicker}
       {talk.recording?.locked ? (
         <HoldToTalkControls talk={talk} />
-      ) : running ? (
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label={t`Stop`}
-          disabled={stopDisabled}
-          onClick={onStop}
-          className="rounded-full border border-border bg-muted text-foreground/80 shadow-sm transition-colors hover:bg-accent hover:text-foreground"
-        >
-          <Square size={11} strokeWidth={0} fill="currentColor" />
-        </Button>
       ) : (
         <>
           {showTalk ? <HoldToTalkControls talk={talk} disabled={talkDisabled} /> : null}
@@ -319,6 +308,18 @@ export function ComposerActions({
           >
             <ArrowUp size={16} strokeWidth={2.2} />
           </Button>
+          {running ? (
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={t`Stop`}
+              disabled={stopDisabled}
+              onClick={onStop}
+              className="shrink-0 rounded-full border border-border bg-muted text-foreground/80 shadow-sm transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Square size={11} strokeWidth={0} fill="currentColor" />
+            </Button>
+          ) : null}
         </>
       )}
     </div>

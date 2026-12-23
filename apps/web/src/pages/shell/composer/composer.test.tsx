@@ -762,14 +762,17 @@ describe("Composer", () => {
     expect(send?.className).not.toContain("disabled:opacity-50");
   });
 
-  it("only offers Stop while a reply runs, and Enter does not send", () => {
+  it("sends while a reply runs and keeps Stop beside Send", async () => {
     const onSend = vi.fn().mockResolvedValue(true);
     const textarea = renderComposer(onSend, { running: true });
-    expect(container?.querySelector('button[aria-label="Send"]')).toBeNull();
-    expect(container?.querySelector('button[aria-label="Stop"]')).not.toBeNull();
     type(textarea, "hello");
+    expect(container?.querySelector<HTMLButtonElement>('button[aria-label="Send"]')?.disabled).toBe(
+      false,
+    );
+    expect(container?.querySelector('button[aria-label="Stop"]')).not.toBeNull();
     pressEnter(textarea);
-    expect(onSend).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(onSend).toHaveBeenCalledWith("hello", [], expect.any(String));
   });
 
   it("clears the draft once the message is sent", async () => {
