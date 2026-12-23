@@ -1,5 +1,6 @@
-import { LIVE_TTL_MS, liveSessionActive } from "@lares/core";
+import { LIVE_TTL_MS, liveSessionActive, WORKING_RUN_STATUSES } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
+import { liveRunsWhere } from "@lares/db";
 
 export interface LiveGrantScope {
   sessionId: string;
@@ -52,7 +53,10 @@ export async function activeLiveSession(prisma: PrismaClient, scope: LiveGrantSc
   return session && liveSessionActive(session) ? session : null;
 }
 
-/** Extends the session while the app is running. False once the session is over, for good. */
+/**
+ * Extends the session while the app is running. False once the session is over, for good. A bot
+ * working on a spoken request also keeps it from idling out.
+ */
 export async function renewLiveSession(
   prisma: PrismaClient,
   owner: { userId: string; spaceId: string },
@@ -61,9 +65,20 @@ export async function renewLiveSession(
   const where = { id: sessionId, userId: owner.userId, spaceId: owner.spaceId };
   const session = await prisma.liveSession.findFirst({ where });
   if (!session || !liveSessionActive(session)) return false;
+  const working = await prisma.run.findFirst({
+    where: {
+      threadId: session.threadId,
+      status: { in: [...WORKING_RUN_STATUSES] },
+      ...liveRunsWhere(sessionId),
+    },
+    select: { id: true },
+  });
   const renewed = await prisma.liveSession.updateMany({
     where: { ...where, endedAt: null },
-    data: { expiresAt: new Date(Date.now() + LIVE_TTL_MS) },
+    data: {
+      expiresAt: new Date(Date.now() + LIVE_TTL_MS),
+      ...(working ? { lastActiveAt: new Date() } : {}),
+    },
   });
   return renewed.count === 1;
 }

@@ -7,8 +7,12 @@ import {
   cancelRunsInTransaction,
   clearEndedRunState,
   conversationRunsWhere,
+  createPendingSteeringRun,
   createThreadMessageInTransaction,
+  discardAnsweredSteering,
   expireComputerExecutionLeases,
+  liveMessagesWhere,
+  liveRunsWhere,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   transientRunEventsWhere,
 } from "@lares/db";
@@ -29,11 +33,11 @@ export function stoppedRoutineNote(routineName: string) {
 }
 
 /**
- * A helper card's message, or these runs: the one selected in the routines list, or the work a
- * switched-off routine or check-in still has going. With a routine, a run of the chat itself
- * must be that routine's.
+ * A helper card's message; these runs: the one selected in the routines list, or the work a
+ * switched-off routine or check-in still has going (with a routine, a run of the chat itself
+ * must be that routine's); or the work a Live session's spoken requests started.
  */
-type StopScope = string | { routineId?: string; runIds: string[] };
+type StopScope = string | { routineId?: string; runIds: string[] } | { liveSessionId: string };
 
 type StopTarget =
   | { kind: "bot"; botId: string; threadId: string }
@@ -67,13 +71,15 @@ export async function stopThreadRuns(
     THREAD_LOCK_TRANSACTION_OPTIONS,
   );
   await finishThreadStop(deps, actor, target, stop);
+  return stop;
 }
 
 /**
  * Stop's database half, run in the caller's transaction: cancels the thread's active runs, and
  * the background helpers it started, and clears its pending steering under the thread lock.
  * `note` says so in the chat when anything was cancelled. A scope limits Stop to the named
- * helper or routine run. Call finishThreadStop after commit.
+ * helper, routine run or Live session; wake the continuations a Live scope returns. Call
+ * finishThreadStop after commit.
  */
 export function cancelThreadRuns(
   actor: Pick<Actor, "spaceId">,
@@ -87,7 +93,10 @@ export function cancelThreadRuns(
     sourceMessage: { threadId: target.threadId },
   };
   const helperMessageId = typeof scope === "string" ? scope : undefined;
-  const selected = typeof scope === "object" ? scope : undefined;
+  const selected = typeof scope === "object" && "runIds" in scope ? scope : undefined;
+  const liveSessionId =
+    typeof scope === "object" && "liveSessionId" in scope ? scope.liveSessionId : undefined;
+  const botIds = target.kind === "bot" ? [target.botId] : target.memberBotIds;
   const work = helperMessageId
     ? { ...helpers, sourceMessageId: helperMessageId }
     : selected
@@ -105,7 +114,29 @@ export function cancelThreadRuns(
       : conversationRunsWhere(target.threadId);
   return async (tx: Prisma.TransactionClient) => {
     await tx.$queryRaw`SELECT id FROM threads WHERE id = ${target.threadId} FOR UPDATE`;
-    const where = { ...work, status: runStatusSources("cancelled") };
+    // Helpers and delegations a spoken request started are its work too.
+    const live = liveSessionId
+      ? {
+          OR: [
+            liveRunsWhere(liveSessionId),
+            {
+              delegatedFromRunId: {
+                in: (
+                  await tx.run.findMany({
+                    where: { threadId: target.threadId, ...liveRunsWhere(liveSessionId) },
+                    select: { id: true },
+                  })
+                ).map((run) => run.id),
+              },
+            },
+          ],
+        }
+      : undefined;
+    const where = {
+      ...work,
+      status: runStatusSources("cancelled"),
+      ...(live ? { AND: [live] } : {}),
+    };
     const stoppedAt = new Date();
     const cancelled = selected
       ? await cancelRunsInTransaction(
@@ -123,9 +154,25 @@ export function cancelThreadRuns(
     if (!scope) {
       await tx.steeringMessage.deleteMany({
         where: {
-          botId: { in: target.kind === "bot" ? [target.botId] : target.memberBotIds },
+          botId: { in: botIds },
           message: { threadId: target.threadId },
         },
+      });
+    }
+    if (liveSessionId) {
+      // Spoken words still queued end with the session.
+      await tx.steeringMessage.deleteMany({
+        where: {
+          botId: { in: botIds },
+          message: { threadId: target.threadId, ...liveMessagesWhere(liveSessionId) },
+        },
+      });
+      // Anything typed that had joined a cancelled run goes on in a run of its own.
+      for (const runId of ids)
+        await discardAnsweredSteering(tx, { threadId: target.threadId, runId });
+      await tx.steeringMessage.updateMany({
+        where: { runId: { in: ids } },
+        data: { runId: null, claimedAt: null },
       });
     }
     // Snapshot teardown coordinates before commit. Once cancellation becomes
@@ -197,6 +244,17 @@ export function cancelThreadRuns(
       });
       eventSeq = event.seq;
     }
+    const continuationRunIds: string[] = [];
+    if (liveSessionId) {
+      for (const botId of botIds) {
+        const runId = await createPendingSteeringRun(tx, {
+          spaceId: actor.spaceId,
+          threadId: target.threadId,
+          botId,
+        });
+        if (runId) continuationRunIds.push(runId);
+      }
+    }
     if (ids.length) {
       await tx.event.deleteMany({
         where: {
@@ -206,6 +264,7 @@ export function cancelThreadRuns(
       });
     }
     return {
+      continuationRunIds,
       runIds: ids,
       computers,
       leases,
@@ -230,7 +289,7 @@ export async function finishThreadStop(
     leases,
     eventSeq,
     stoppedHelpers,
-  }: Awaited<ReturnType<ReturnType<typeof cancelThreadRuns>>>,
+  }: Omit<Awaited<ReturnType<ReturnType<typeof cancelThreadRuns>>>, "continuationRunIds">,
 ) {
   if (eventSeq !== null) {
     // The events are durable; subscribers refetch from their persisted cursor.

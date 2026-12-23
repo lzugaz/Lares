@@ -1,4 +1,4 @@
-import { BACKGROUND_HELPER_TRIGGER, runStatusSources } from "@lares/core";
+import { BACKGROUND_HELPER_TRIGGER, liveClientNonce, runStatusSources } from "@lares/core";
 import type { Prisma } from "../database/client.js";
 import { clearEndedRunState } from "./run-secrets.js";
 
@@ -51,4 +51,14 @@ export function conversationRunsWhere(threadId: string): Prisma.RunWhereInput {
   return {
     OR: [{ threadId }, { trigger: BACKGROUND_HELPER_TRIGGER, sourceMessage: { threadId } }],
   };
+}
+
+/** The messages a person spoke during a Live session. */
+export function liveMessagesWhere(sessionId: string): Prisma.MessageWhereInput {
+  return { clientNonce: { startsWith: liveClientNonce(sessionId, "") } };
+}
+
+/** The runs a Live session's spoken requests started. */
+export function liveRunsWhere(sessionId: string): Prisma.RunWhereInput {
+  return { sourceMessage: liveMessagesWhere(sessionId) };
 }
