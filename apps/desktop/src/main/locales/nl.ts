@@ -275,4 +275,6 @@ export const NL_MESSAGES: Record<string, string> = {
     "Je computer heeft een gratis app genaamd Docker Desktop nodig om Lares te draaien. Download en installeer de app en open hem één keer. Lares gaat dan zelf verder.",
   "Send the window in front to a bot when you press the shortcut?":
     "Het voorste venster naar een bot sturen als je op de sneltoets drukt?",
+  "Let {bot} use this computer until you stop?":
+    "{bot} deze computer laten gebruiken tot je stopt?",
 };

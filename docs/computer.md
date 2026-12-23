@@ -130,6 +130,48 @@ Pictures live in memory for the turn that uses them. They are never saved to dis
 the chat history; the transcript keeps no picture of a shared screen. A screenshot you attach in
 the box is an ordinary attachment you chose to send.
 
+### Live mode
+
+Live is a spoken session: you talk, and one of your own bots sees your screen and works your
+computer as you go. It needs the desktop app on a Mac or Windows, a bot whose model takes images,
+and a way to hear you: the Mac's own speech recognition, or a voice provider that transcribes.
+
+**Start it** with **Live** in the Ask about my screen box, or turn on **Live** in **Settings →
+Computers** and press its shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once:
+**Let _bot_ use this computer until you stop?** A small bar then stays on top, showing whether the
+bot is listening or working, with **Stop**. The bot is the one picked in the box, or the last one
+you used there.
+
+**What it sees.** The display under your pointer, scaled to 1280 pixels on its long edge and sent
+when it changes, a few times a second at most. The bot's next turn gets the latest picture. The
+same rules as screen sharing apply: pictures are held in memory only, and with privacy mode on go
+only to a model on this computer or network. The bar is left out of the picture where the system
+allows it.
+
+**Talking.** Where the recognizer reports words as you speak (the Mac's), the bot starts on a
+request as soon as it holds still for a moment, and gets the rest when you finish. Talking over the
+bot stops its voice, and a new request stops the work in hand. With a transcription provider, each
+request is heard when you pause.
+
+**What runs without asking.** Under the one confirmation, the bot can look at apps, scroll, move
+around with navigation keys, and take steps that only open, select, search or draft. Before any
+other click, keystroke or typing runs, the bot's own model checks it against the window; anything
+that would send, post, pay, order, delete, submit a form, change settings or enter a secret, every
+terminal command, and anything the check cannot clearly pass, waits for **Approve** or **Skip** on
+the bar. Speech never answers these. The check is a model's judgment and can be wrong, so watch
+what the bot does on anything that matters.
+
+**Taking over.** While the bot works, move the mouse or type and its actions stop at once; say what
+you want next to go on. **Esc** pauses it, **Esc** twice ends Live, as do **Stop** and saying
+"stop". Live holds the Esc key while it runs, so other apps don't see it.
+
+The bot can also **point**: it draws a ring or arrow with a short label over your screen, which
+clicks pass through.
+
+**The grant** is kept by the server for one session, one bot, its chat and this computer. It ends
+when you stop Live, about a minute after the app quits or loses the server, or after 10 minutes in
+which you say nothing and the bot does nothing. Starting Live again ends any earlier session.
+
 > [!WARNING]
 > A bot with access to your computer can read your files and run programs as you. Only turn it on
 > for a computer you would let your bots use unattended.

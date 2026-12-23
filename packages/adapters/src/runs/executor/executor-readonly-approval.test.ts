@@ -5420,6 +5420,8 @@ describe("user_computer_shell", () => {
         createdAt: { gte: new Date(0) },
         run: { userId: "user-1" },
         kind: "user_computer_shell",
+        // A tap made during Live covers that step only.
+        liveSessionId: null,
       },
       select: { id: true },
     });

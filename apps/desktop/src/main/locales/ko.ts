@@ -268,4 +268,6 @@ export const KO_MESSAGES: Record<string, string> = {
     "Lares를 실행하려면 Docker Desktop이라는 무료 앱이 필요합니다. 다운로드해 설치한 뒤 한 번 열어 주세요. 이후에는 Lares가 알아서 진행합니다.",
   "Send the window in front to a bot when you press the shortcut?":
     "단축키를 누르면 맨 앞 창을 봇에 보낼까요?",
+  "Let {bot} use this computer until you stop?":
+    "중지할 때까지 {bot}이(가) 이 컴퓨터를 사용하도록 허용할까요?",
 };

@@ -178,6 +178,7 @@ function modelTurnRequest(
     { userId: run.userId, threadId: thread.id },
     mainRunModel,
     turn.tools.privacyMode,
+    Boolean(turn.ctx.live),
   );
   // Each document is hidden whole before it is cut to fit; the rest covers headings.
   const memoryText = buildAgentMemoryPrompt(memoryDocuments, undefined, (content) =>

@@ -80,6 +80,7 @@ import { createRouterContext } from "./routes/context.js";
 import { credentialProviderRoutes } from "./routes/credential-providers.js";
 import { devicesRoutes } from "./routes/devices.js";
 import { knowledgeFolderRoutes } from "./routes/knowledge-folders.js";
+import { liveRoutes } from "./routes/live.js";
 import { mailRoutes } from "./routes/mail.js";
 import { mcpRoutes } from "./routes/mcp.js";
 import { memoryRoutes } from "./routes/memory.js";
@@ -123,6 +124,8 @@ export interface RouterDeps {
   /** The computers people paired, never this server's own screen; absent when none can be. */
   userDevices?: Pick<UserDeviceGateway, "pairedSince">;
   browserEgressEnabled?: boolean;
+  /** Every computer a bot may reach, this server's own screen included: what Live can use. */
+  liveDevices?: Pick<UserDeviceGateway, "connected">;
   prisma: PrismaClient;
   events: ThreadEvents;
   boardEvents: BoardEvents;
@@ -279,6 +282,7 @@ export function createRouter(deps: RouterDeps) {
     ...contentRoutes(ctx),
     ...pagesRoutes(ctx),
     ...pinsRoutes(ctx),
+    ...liveRoutes(ctx),
     ...collectionsRoutes(ctx),
     ...tablesRoutes(ctx),
     ...calendarRoutes(ctx),

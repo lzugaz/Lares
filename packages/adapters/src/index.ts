@@ -66,6 +66,7 @@ export * from "./computers/computer-update.js";
 export * from "./computers/computer-wake.js";
 export * from "./computers/computer-workspace.js";
 export * from "./computers/host/host-computer-device.js";
+export { hasScreenControl } from "./computers/host/user-computer-tools.js";
 export * from "./computers/host/user-device-emulator.js";
 export * from "./computers/host/user-device-gateway.js";
 export * from "./computers/host/user-device-protocol.js";
@@ -126,6 +127,12 @@ export {
   knowledgeFoldersEnabled,
 } from "./knowledge/knowledge-files.js";
 export { knowledgeStatus } from "./knowledge/knowledge-index.js";
+export {
+  endLiveSession,
+  renewLiveSession,
+  startLiveSession,
+  touchLiveSession,
+} from "./live/live-grant.js";
 export * from "./locks/advisory-lock.js";
 export * from "./mcp/events/event-client.js";
 export * from "./mcp/mcp-connector.js";

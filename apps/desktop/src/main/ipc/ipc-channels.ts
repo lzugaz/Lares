@@ -7,7 +7,14 @@ import type { PageAppShell } from "../page-apps/app/page-app-shell.js";
  * takes the window a server switch is replacing: only for a channel whose handler acts on
  * the window that sent the call and on nothing else.
  */
-export type IpcWindow = "app" | "appOrReplaced" | "setup" | "pageApp" | "askScreen";
+export type IpcWindow =
+  | "app"
+  | "appOrReplaced"
+  | "appOrLive"
+  | "setup"
+  | "pageApp"
+  | "askScreen"
+  | "liveBar";
 
 type BridgeMethod = (...args: never[]) => unknown;
 
@@ -63,6 +70,16 @@ const askBox = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChann
   from: "askScreen",
   refused,
 });
+/** The floating Live bar. */
+const liveBar = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
+  from: "liveBar",
+  refused,
+});
+/** Listening, which the app window and the Live bar both do. */
+const appOrLive = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
+  from: "appOrLive",
+  refused,
+});
 const setupPage = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
   from: "setup",
   refused,
@@ -109,6 +126,12 @@ export const ipcChannels = {
   "desktop.keepAwake.state": appPage<Desktop["keepAwake"]["state"]>(null),
   "desktop.keepAwake.update": appPage<Desktop["keepAwake"]["update"]>(null),
   "desktop.knowledge.chooseFolder": appPage<Desktop["knowledge"]["chooseFolder"]>(null),
+  "desktop.live.begin": liveBar<Desktop["live"]["begin"]>(null),
+  "desktop.live.close": liveBar<Desktop["live"]["close"]>(undefined),
+  "desktop.live.open": askBox<Desktop["live"]["open"]>(undefined),
+  "desktop.live.state": appPage<Desktop["live"]["state"]>(null),
+  "desktop.live.update": appPage<Desktop["live"]["update"]>(null),
+  "desktop.live.working": liveBar<Desktop["live"]["working"]>(undefined),
   "desktop.locale.set": appPage<Desktop["locale"]["set"]>(undefined),
   "desktop.mcpBrowser.clear": appPage<Desktop["mcpBrowser"]["clear"]>(REJECTS),
   "desktop.monitoring.enabled": appPage<Desktop["monitoring"]["enabled"]>(false),
@@ -124,9 +147,9 @@ export const ipcChannels = {
   "desktop.server.change": appPage<Desktop["server"]["change"]>(undefined),
   "desktop.server.saved": appPage<NonNullable<Desktop["server"]["saved"]>>([]),
   "desktop.server.switch": appPage<NonNullable<Desktop["server"]["switch"]>>(undefined),
-  "desktop.speech.abort": appPage<Desktop["speech"]["abort"]>(undefined),
-  "desktop.speech.start": appPage<Desktop["speech"]["start"]>(false),
-  "desktop.speech.stop": appPage<Desktop["speech"]["stop"]>(undefined),
+  "desktop.speech.abort": appOrLive<Desktop["speech"]["abort"]>(undefined),
+  "desktop.speech.start": appOrLive<Desktop["speech"]["start"]>(false),
+  "desktop.speech.stop": appOrLive<Desktop["speech"]["stop"]>(undefined),
   "desktop.tray.setRecentBots": appPage<Desktop["tray"]["setRecentBots"]>(undefined),
   "desktop.update.check": appPageLive<Desktop["update"]["check"]>(),
   "desktop.update.download": appPageLive<Desktop["update"]["download"]>(),

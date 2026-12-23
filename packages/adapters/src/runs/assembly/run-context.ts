@@ -1,5 +1,6 @@
 import type {
   AdapterContext,
+  AgentRunRequest,
   AgentToolCompletion,
   BrowserProvider,
   ComputerRef,
@@ -312,6 +313,14 @@ export interface RunComputerContext {
   heldForTakeover: boolean;
 }
 
+export interface LiveRun {
+  sessionId: string;
+  deviceId: string;
+  /** This turn's model, which also judges what an action would do. */
+  model: AgentRunRequest["model"];
+  acceptsImages: boolean;
+}
+
 export interface RunSource {
   ownerStartedRun: boolean;
   meetingChat: boolean;
@@ -386,6 +395,8 @@ export interface RunContext {
   fleetRun: FleetRun;
   /** The model this run's turn runs on. */
   model: { provider: string; id: string };
+  /** Set when this run was said in a Live session that was on as it started. */
+  live?: LiveRun;
   /** Every value redacted from what this run shows or stores. Grows during the run. */
   secrets: string[];
   source: RunSource;

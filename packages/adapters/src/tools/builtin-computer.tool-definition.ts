@@ -351,6 +351,21 @@ export const computerTools: ConnectorTool[] = [
     },
   },
   {
+    name: "user_computer_point",
+    description:
+      "During Live, point at something on the user's screen with a short label, to show them where it is. x and y are thousandths of the width and height of the shared screen picture, from its top left.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        x: { type: "integer", minimum: 0, maximum: 1000 },
+        y: { type: "integer", minimum: 0, maximum: 1000 },
+        label: { type: "string", minLength: 1, maxLength: 60 },
+        shape: { type: "string", enum: ["ring", "arrow"] },
+      },
+      required: ["x", "y", "label"],
+    },
+  },
+  {
     name: "open_path",
     description:
       "Open a workspace file or an http(s) URL in its default graphical application on this bot's computer and return the resulting screen.",

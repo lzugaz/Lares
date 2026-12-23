@@ -28,6 +28,13 @@ export interface ScreenPermissionApi {
   requestScreenCapture(): Promise<unknown>;
 }
 
+export function hasScreenPermissions(api: ScreenPermissionApi, platform = process.platform) {
+  return (
+    platform !== "darwin" ||
+    (api.isTrustedAccessibilityClient(false) && api.getMediaAccessStatus("screen") === "granted")
+  );
+}
+
 /**
  * Asks macOS for both permissions, attributed to this app, before the driver starts. Each
  * prompt appears only while its permission is missing, so it never repeats once granted.

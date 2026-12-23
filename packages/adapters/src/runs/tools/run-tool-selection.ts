@@ -264,6 +264,8 @@ export function selectBuiltinToolsForRun(options: {
   emailSend?: boolean;
   /** Privacy mode: nothing that leaves this computer is offered. */
   privacyMode?: boolean;
+  /** The run was said in a Live session. */
+  live?: boolean;
 }) {
   const disabled = disabledBuiltinToolSet(options.disabledBuiltinTools);
   const ownerStartedRun = isOwnerStartedRun(
@@ -349,6 +351,7 @@ export function selectBuiltinToolsForRun(options: {
       (options.userComputer || tool.name !== "user_computer_shell") &&
       (options.userComputer || options.userComputerScreen || tool.name !== "user_computer_list") &&
       (options.userComputerScreen || !USER_COMPUTER_SCREEN_TOOLS.has(tool.name)) &&
+      ((options.live && options.userComputerScreen) || tool.name !== "user_computer_point") &&
       (options.phoneAppUsage || tool.name !== PHONE_APP_USAGE_TOOL) &&
       (options.routineItemsEnabled || tool.name !== ROUTINE_ITEMS_TOOL) &&
       (options.knowledgeFolders || tool.name !== SEARCH_FILES) &&

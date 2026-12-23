@@ -10,9 +10,15 @@ type AppPermissionTarget = {
 export function installSessionPermissions(
   targetSession: Session,
   getApp: () => AppPermissionTarget | null,
+  /** The Live bar, which may use the microphone and nothing else. */
+  getLive: () => AppPermissionTarget | null = () => null,
 ) {
-  function currentApp() {
-    const app = getApp();
+  function liveBar(contents: WebContents | null) {
+    const live = getLive();
+    return live !== null && live.webContents === contents;
+  }
+  function currentApp(contents?: WebContents | null) {
+    const app = contents && liveBar(contents) ? getLive() : getApp();
     if (!app || app.webContents.isDestroyed() || app.webContents.session !== targetSession) {
       return null;
     }
@@ -22,7 +28,7 @@ export function installSessionPermissions(
   }
 
   targetSession.setPermissionRequestHandler((contents, permission, callback, details) => {
-    const app = currentApp();
+    const app = currentApp(contents);
     if (
       !app ||
       contents !== app.webContents ||
@@ -44,6 +50,7 @@ export function installSessionPermissions(
       );
       return;
     }
+    if (liveBar(contents)) return callback(false);
     // Electron asks before any page element fills the screen, so a video cannot without this.
     callback(
       permission === "notifications" ||
@@ -79,7 +86,7 @@ export function installSessionPermissions(
   );
 
   targetSession.setPermissionCheckHandler((contents, permission, requestingOrigin, details) => {
-    const app = currentApp();
+    const app = currentApp(contents);
     if (!app || httpOrigin(requestingOrigin) !== app.origin) return false;
     if (
       (details.embeddingOrigin !== undefined &&
@@ -103,6 +110,7 @@ export function installSessionPermissions(
     }
 
     if (permission === "media") return details.mediaType === "audio";
+    if (liveBar(contents)) return false;
     return permission === "notifications" || permission === "clipboard-sanitized-write";
   });
 }

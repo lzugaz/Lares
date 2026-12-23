@@ -255,4 +255,5 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "執行 Lares 需要一個名為 Docker Desktop 的免費 App。請下載、安裝並開啟一次，之後 Lares 會自動繼續。",
   "Send the window in front to a bot when you press the shortcut?":
     "按下快速鍵時，要將最前面的視窗傳送給機器人嗎？",
+  "Let {bot} use this computer until you stop?": "允許 {bot} 使用這台電腦，直到你停止嗎？",
 };

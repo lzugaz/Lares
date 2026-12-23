@@ -48,6 +48,7 @@ function AskScreenBox({
   ask: NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 }) {
   const { t } = useLingui();
+  const live = desktopBridge()?.live?.open;
   const userId = useQueryUserId();
   const bots = useQuery({
     queryKey: [`user:${userId ?? ""}`, "askScreenBots"],
@@ -188,6 +189,16 @@ function AskScreenBox({
         ) : null}
       </div>
       <div className="flex items-center justify-end gap-2">
+        {live && botId ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="me-auto"
+            onClick={() => void live(botId)}
+          >
+            {t`Live`}
+          </Button>
+        ) : null}
         {runId && !answer.working ? (
           <Button
             variant="secondary"

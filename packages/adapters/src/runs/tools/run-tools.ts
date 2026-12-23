@@ -81,6 +81,7 @@ import {
   userComputerAct,
   userComputerList,
   userComputerObserve,
+  userComputerPoint,
   userComputerShell,
 } from "./run-tools-user-computer.js";
 
@@ -121,6 +122,7 @@ const TOOL_HANDLERS = new Map<string, ToolHandler>([
   [USER_COMPUTER_SHELL_TOOL, userComputerShell],
   [USER_COMPUTER_OBSERVE_TOOL, userComputerObserve],
   [USER_COMPUTER_ACT_TOOL, userComputerAct],
+  ["user_computer_point", userComputerPoint],
   ...Object.entries(purchaseTools),
   ...Object.entries(preferenceTools),
   ...Object.entries(feedbackTools),

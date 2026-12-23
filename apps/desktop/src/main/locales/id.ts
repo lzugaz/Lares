@@ -281,4 +281,6 @@ export const ID_MESSAGES: Record<string, string> = {
     "Komputer Anda memerlukan aplikasi gratis bernama Docker Desktop untuk menjalankan Lares. Unduh, instal, dan buka sekali. Lares akan melanjutkan sendiri.",
   "Send the window in front to a bot when you press the shortcut?":
     "Kirim jendela di depan ke bot saat Anda menekan pintasan?",
+  "Let {bot} use this computer until you stop?":
+    "Izinkan {bot} menggunakan komputer ini sampai Anda menghentikannya?",
 };

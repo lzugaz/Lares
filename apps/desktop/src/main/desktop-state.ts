@@ -12,6 +12,7 @@ export const desktop = {
   setupWindow: null,
   pageAppWindow: null,
   askScreenWindow: null,
+  liveWindow: null,
   currentSetup: null,
   savedServers: [] as DesktopSetup[],
   currentTargetUrl: null,
@@ -38,6 +39,8 @@ export const desktop = {
   pageAppWindow: BrowserWindow | null;
   /** The floating box the Ask about my screen shortcut opens. */
   askScreenWindow: BrowserWindow | null;
+  /** The floating Live bar, while it is open. */
+  liveWindow: BrowserWindow | null;
   currentSetup: DesktopSetup | null;
   /** Servers used before the current one, most recent first, for the app menu to switch back to. */
   savedServers: DesktopSetup[];
@@ -70,6 +73,11 @@ export function permissionTarget(): AppTarget | null {
 /** The floating Ask about my screen box and the server it was opened for. */
 export function askScreenTarget(): AppTarget | null {
   return appTarget(desktop.askScreenWindow);
+}
+
+/** The floating Live bar and the server it was opened for. */
+export function liveTarget(): AppTarget | null {
+  return appTarget(desktop.liveWindow);
 }
 
 /** The window a server switch is replacing and the server it was opened for; null outside a switch. */
