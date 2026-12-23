@@ -15,6 +15,13 @@ npm run preview    # serves dist on http://localhost:4173
 
 Node 22 or newer.
 
+## Docs and Updates
+
+`/docs/` and `/updates/` are plain HTML with no script, rendered by `tools/docs.mjs` from `../docs` and
+`../CHANGELOG.md` (released versions only), so edit the Markdown there. A guide is published only when
+it is listed in `GUIDES` in that file; links to anything else go to GitHub. A broken link or anchor in a
+published guide fails the build. The build needs the whole repository checked out, not only `site/`.
+
 ## Deploy to Cloudflare Pages
 
 Dashboard route:
@@ -37,7 +44,7 @@ npx wrangler pages deploy dist --project-name lares
 ```
 
 `public/_headers` sets security and cache headers. The canonical and Open Graph URLs in `index.html`,
-`public/robots.txt` and `public/sitemap.xml` assume `https://uselares.dev`; change them if you use another domain.
+`public/robots.txt` and `tools/docs.mjs` (which writes `sitemap.xml`) assume `https://uselares.dev`; change them if you use another domain.
 
 ## Notes
 

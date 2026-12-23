@@ -164,7 +164,8 @@ html.cta-covered .chrome-cta {
   align-items: baseline;
   gap: 1.4rem;
   text-decoration: none;
-  font: 300 clamp(2.6rem, 7.5vw, 6.5rem) / 1.08 var(--serif);
+  /* seven entries must also fit a short window */
+  font: 300 clamp(2rem, min(7.5vw, 8vh), 6.5rem) / 1.08 var(--serif);
   letter-spacing: -0.02em;
   padding: 0.05em 0;
   transition:
