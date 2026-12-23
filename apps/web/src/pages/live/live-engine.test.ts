@@ -1,4 +1,5 @@
 import type { DesktopLiveControl, ThreadSnapshot } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { LiveDeps } from "./live-engine";
 import { createLiveEngine } from "./live-engine";
@@ -8,7 +9,7 @@ afterEach(() => vi.useRealTimers());
 
 const flush = () => vi.waitFor(() => undefined).then(() => new Promise(setImmediate));
 
-function setup() {
+function setup(options: { stopRun?: () => Promise<void> } = {}) {
   const calls: string[] = [];
   let say: (text: string) => void = () => undefined;
   let control: (next: DesktopLiveControl) => void = () => undefined;
@@ -31,7 +32,10 @@ function setup() {
         return { runId: "run" };
       },
       followUp: (text) => note(`followUp ${text}`),
-      stop: () => note("stopRun"),
+      stop: async () => {
+        await options.stopRun?.();
+        calls.push("stopRun");
+      },
       answer: (_approval, answer) => note(`answer ${answer}`),
     },
     ears: {
@@ -44,7 +48,7 @@ function setup() {
     },
     voice: { ready: false, speaking: () => false, say: () => undefined, stop: () => undefined },
     desktop: {
-      working: () => undefined,
+      working: (active) => calls.push(`working ${active}`),
       close: () => calls.push("close"),
       onFrame: () => () => undefined,
       onControl: (listener) => {
@@ -91,7 +95,10 @@ describe("a Live session in the bar", () => {
     expect(engine.state().approval?.messageId).toBe("m1");
     say("yes approve it");
     await flush();
-    expect(calls).toEqual(["share", "send send the note to Sam true"]);
+    expect(calls.filter((call) => !call.startsWith("working"))).toEqual([
+      "share",
+      "send send the note to Sam true",
+    ]);
     await engine.answer("allow");
     expect(calls.at(-1)).toBe("answer allow");
   });
@@ -126,6 +133,29 @@ describe("a Live session in the bar", () => {
     control()("stop");
     await flush();
     expect(calls).toContain("end s1");
+  });
+
+  it("stops the run they took over from before the next request lets the bot act", async () => {
+    const stopped = deferred<void>();
+    const { engine, calls, say, control } = setup({ stopRun: () => stopped.promise });
+    await engine.start();
+    say("tidy my notes");
+    await flush();
+    control()("paused");
+    calls.length = 0;
+
+    say("open my calendar");
+    await flush();
+    // The computer stays theirs until the old run is gone.
+    expect(calls).toEqual([]);
+    // The chat drops the old run before the new one exists.
+    engine.onThread({ run: { id: "run", status: "running" }, messages: [] } as never);
+    engine.onThread({ run: null, messages: [] } as never);
+    stopped.resolve();
+    await flush();
+
+    expect(calls).toEqual(["stopRun", "working true", "send open my calendar true"]);
+    expect(engine.state().phase).toBe("working");
   });
 
   it("starts on a request that holds still and sends the rest after", () => {

@@ -109,6 +109,9 @@ export function createLiveEngine(deps: LiveDeps) {
   let sessionId: string | null = null;
   let ended = false;
   let spoke = false;
+  /** A request made here may still have a run, working or paused under the person's takeover. */
+  let inHand = false;
+  let sending = 0;
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   let thread: ThreadSnapshot | null = null;
   const runIds = new Set<string>();
@@ -144,8 +147,9 @@ export function createLiveEngine(deps: LiveDeps) {
     deps.desktop.close();
   }
 
-  function setWorking(active: boolean) {
-    deps.desktop.working(active);
+  function setWorking(active: boolean, desktop = true) {
+    inHand = active;
+    if (desktop) deps.desktop.working(active);
     set({ phase: active ? "working" : "listening", ...(active ? {} : { tool: null }) });
   }
 
@@ -155,15 +159,22 @@ export function createLiveEngine(deps: LiveDeps) {
     // A waiting action is settled by a tap; speech never answers it, nor throws it away.
     if (state.approval) return;
     const session = sessionId;
-    const busy = state.phase === "working";
+    const busy = inHand;
     const interrupting = kind === "start" && busy;
     spoke = true;
     deps.voice.stop();
     set({ heard: text, reply: "", problem: "", waitingElsewhere: false });
-    setWorking(true);
+    // The computer stays theirs until the run being replaced is gone.
+    setWorking(true, !interrupting);
+    sending += 1;
     void queue(async () => {
+      let replacing = interrupting;
       try {
-        if (interrupting) await deps.thread.stop();
+        if (replacing) {
+          await deps.thread.stop();
+          replacing = false;
+          deps.desktop.working(true);
+        }
         const nonce = liveClientNonce(session, newClientId());
         // The rest of a request joins the run working on it; once that ended it is its own.
         if (kind === "more" && busy) await deps.thread.followUp(text, nonce);
@@ -171,11 +182,14 @@ export function createLiveEngine(deps: LiveDeps) {
           const { runId } = await deps.thread.send(text, nonce);
           if (runId) runIds.add(runId);
         }
-        react();
       } catch (error) {
         fail(error);
-        setWorking(false);
+        // A run that could not be stopped is still the one in hand.
+        if (!replacing) setWorking(false);
+      } finally {
+        sending -= 1;
       }
+      react();
     });
   }
 
@@ -215,7 +229,8 @@ export function createLiveEngine(deps: LiveDeps) {
   /** Reads the chat for what became of the requests made here. */
   function react() {
     const runId = [...runIds].at(-1);
-    if (ended || !thread || !runId) return;
+    // Until a request has its run, the chat only tells of the one before it.
+    if (ended || sending || !thread || !runId) return;
     const run = [thread.run, ...(thread.activeRuns ?? [])].find(
       (candidate) => candidate?.id === runId,
     );
@@ -262,7 +277,9 @@ export function createLiveEngine(deps: LiveDeps) {
       waitingElsewhere: waiting && !approval,
     });
     if (run?.status === "failed" && run.error) set({ problem: run.error });
-    if (state.phase === "working" && !working && !waiting) setWorking(false);
+    if (working || waiting) return;
+    if (state.phase === "working") setWorking(false);
+    else inHand = false;
   }
 
   async function sendFrames() {
