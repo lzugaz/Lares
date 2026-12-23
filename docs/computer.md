@@ -124,7 +124,7 @@ uses your computer, with the usual approvals. Sharing stops when you hang up or 
 
 Both only work with a bot whose model takes images. If it doesn't, Lares sends no picture and says
 so; pick a vision model, for example a local Qwen3-VL or Gemma 4 from the model list. With
-[privacy mode](./models.md) on, pictures go only to models on this computer or network.
+[privacy mode](./account.md#privacy-mode) on, pictures go only to models on this computer or network.
 
 Pictures live in memory for the turn that uses them. They are never saved to disk, to logs or to
 the chat history; the transcript keeps no picture of a shared screen. A screenshot you attach in

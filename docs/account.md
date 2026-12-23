@@ -19,6 +19,12 @@ Under **Advanced**:
 When you open an outside link from a chat, Lares asks first. Choose **Always open** for a site you
 trust; those sites are listed under **Trusted sites**, where you can remove them.
 
+## Privacy mode
+
+Turn on **Keep everything on this computer** in **Settings → General → Privacy** to block hosted
+models, web access, online apps, outgoing email and messages, cloud computers and telemetry. A lock
+in the sidebar shows it is on. Chats need a [model](./models.md) that runs on your computer.
+
 ## Sign-in and security
 
 Under **Security** you can **Change password** and **Add passkey** to sign in with your device

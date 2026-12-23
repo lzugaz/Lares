@@ -22,7 +22,6 @@ import they are the values found in it.
 
 ## Limits
 
-One place defines them (`DATA_TABLE_LIMITS` in `packages/contracts/src/artifacts/tables.ts`):
 50 columns per table, 10,000 rows per table, 100 KB per row, 500 rows per query, 100 rows per bot
 batch, 10 MB per CSV import. A write over a limit is refused with a plain message.
 
@@ -63,11 +62,7 @@ table holds at most 10,000 rows. Privacy mode is unchanged.
 
 ## Not covered yet
 
-- **Pages.** A page's live data reads connected-app tools as the viewer
-  (`apps/api/src/content/page-source.ts`), and a built-in tool doesn't fit that path. Showing a
-  table or a filtered view on a page needs its own source kind.
-- Activity on a table (who changed what) isn't part of an account export; the tables, rows and bot
-  access are.
+- [Pages](./pages.md) can't show a table's live data yet.
+- Account exports include tables, rows and bot access, but not who changed what.
 - Deleting a row leaves links to it in other tables empty rather than removing them.
 - On mobile tables are view-only.
-- Tables overlap with the CRM lab (`collections`): a later change could merge them.
