@@ -187,6 +187,8 @@ interface LaresDesktopLive {
   begin: (botName: string) => Promise<DesktopLiveStart | null>;
   /** The bar's own page only: while true, the person's mouse or keyboard pauses the bot. */
   working: (active: boolean) => Promise<void>;
+  /** The bar's own page only: room for text and buttons; otherwise it is a small pill. */
+  expand: (expanded: boolean) => Promise<void>;
   /** The bar's own page only: ends capture and closes the bar. */
   close: () => Promise<void>;
   /** The bar's own page only: the screen as a base64 JPEG, held in memory only. */

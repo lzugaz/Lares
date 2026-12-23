@@ -133,9 +133,11 @@ and a way to hear you: the Mac's own speech recognition, or a voice provider tha
 
 **Start it** with **Live** in the Ask about my screen box, or turn on **Live** in **Settings →
 Computers** and press its shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once:
-**Let _bot_ use this computer until you stop?** A small bar then stays on top, showing whether the
-bot is listening or working, with **Stop**. The bot is the one picked in the box, or the last one
-you used there.
+**Let _bot_ use this computer until you stop?** A small pill then stays on top of your other windows, showing the bot, whether it is listening or
+working, and **Stop**. It grows only when there is something to read or tap, and you can drag it.
+It doesn't take focus, so you stay in the window you were using; using your mouse or keyboard while
+the bot is working pauses it (see **Taking over**). The bot is the one picked in the box, or the
+last one you used there.
 
 **What it sees.** The display under your pointer, scaled to 1280 pixels on its long edge and sent
 when it changes, a few times a second at most. The bot's next turn gets the latest picture. The

@@ -26,7 +26,9 @@ import { readLiveSettings, writeLiveSettings } from "./live-settings.js";
 import type { Takeover } from "./live-takeover.js";
 import { createTakeover } from "./live-takeover.js";
 
-const BAR = { width: 400, height: 260 };
+/** A small "Live is on" pill, and the larger bar for when there is something to read or tap. */
+const PILL = { width: 280, height: 60 };
+const PANEL = { width: 400, height: 260 };
 const LIVE_PATH = "/app/live";
 const SAMPLE_MS = 100;
 const POINT_SHOWN_MS = 4_000;
@@ -154,8 +156,10 @@ export function createLive(deps: {
 
   function createBar(origin: string, session: Session, botId: string | null) {
     const win = new Window({
-      ...BAR,
+      ...PILL,
       show: false,
+      // Stop works on the first click while another app is in front.
+      acceptFirstMouse: true,
       frame: false,
       resizable: false,
       maximizable: false,
@@ -179,8 +183,8 @@ export function createLive(deps: {
     win.setContentProtection(true);
     const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
     win.setPosition(
-      Math.round(workArea.x + (workArea.width - BAR.width) / 2),
-      Math.round(workArea.y + workArea.height - BAR.height - 24),
+      Math.round(workArea.x + (workArea.width - PILL.width) / 2),
+      Math.round(workArea.y + workArea.height - PILL.height - 24),
     );
     appWindowTargets.set(win, origin);
     win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
@@ -195,13 +199,26 @@ export function createLive(deps: {
     barOrigin = origin;
     desktop.liveWindow = win;
     void win.loadURL(`${origin}${LIVE_PATH}${botId ? `?bot=${encodeURIComponent(botId)}` : ""}`);
-    win.once("ready-to-show", () => win.show());
+    // Shown without taking focus, so the person stays in the window they were using.
+    win.once("ready-to-show", () => win.showInactive());
+  }
+
+  /** Grows upwards and back around the same spot, wherever the person dragged it. */
+  function expand(expanded: boolean) {
+    if (!bar || bar.isDestroyed()) return;
+    const size = expanded ? PANEL : PILL;
+    const { x, y, width, height } = bar.getBounds();
+    bar.setBounds({
+      x: Math.round(x + (width - size.width) / 2),
+      y: y + height - size.height,
+      ...size,
+    });
   }
 
   function open(botId: string | null = null) {
     if (!supported || desktop.quitting || desktop.setupWindow) return;
     if (bar && !bar.isDestroyed()) {
-      bar.show();
+      bar.showInactive();
       return;
     }
     const show = (main: BrowserWindow) => {
@@ -289,6 +306,9 @@ export function createLive(deps: {
   );
   handleIpc("desktop.live.working", (_event, active) => {
     if (typeof active === "boolean") running?.takeover.setWorking(active);
+  });
+  handleIpc("desktop.live.expand", (_event, expanded) => {
+    if (typeof expanded === "boolean") expand(expanded);
   });
   handleIpc("desktop.live.close", () => close());
 
