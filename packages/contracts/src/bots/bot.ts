@@ -51,6 +51,8 @@ export const BotSchema = z.object({
   defaultAvatarSet: BotAvatarSetSchema.optional(),
   notifyOnFinish: z.boolean(),
   pinned: z.boolean(),
+  /** The viewer's personal assistant, which leads their list. Absent from older servers. */
+  isAssistant: z.boolean().optional(),
   sectionId: Id.nullable(),
   archivedAt: z.string().nullable(),
   unread: z.boolean(),

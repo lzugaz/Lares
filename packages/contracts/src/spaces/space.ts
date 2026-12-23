@@ -20,6 +20,7 @@ export const SpaceBotSchema = ListedBotSchema.pick({
   avatarSet: true,
   notifyOnFinish: true,
   pinned: true,
+  isAssistant: true,
   sectionId: true,
   unread: true,
   snoozedUntil: true,

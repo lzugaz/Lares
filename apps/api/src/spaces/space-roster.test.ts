@@ -73,6 +73,7 @@ function spaceWithPhotoAvatars(pausedAt: Date | null = null) {
           .mockResolvedValue([]),
         groupBy: async () => [{ spaceId: actor.spaceId, _count: { _all: 1 } }],
       },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany,
         groupBy: async () => [{ spaceId: actor.spaceId, _count: { _all: bots.length } }],

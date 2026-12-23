@@ -23,10 +23,14 @@ function fixture(
     deletion?: Row;
     created?: string;
     madeSpaces?: string[];
+    assistant?: string;
   } = {},
 ) {
   const deps = {
     prisma: {
+      accountAssistant: {
+        findUnique: vi.fn(async () => (options.assistant ? { botId: options.assistant } : null)),
+      },
       bot: {
         findMany: vi.fn(async () => options.candidates ?? []),
         findFirst: vi.fn(async () => options.bot ?? null),
@@ -91,6 +95,14 @@ describe("ensureFirstBot", () => {
         },
       }),
     );
+  });
+
+  it("opens the account's assistant, and never makes a second one", async () => {
+    const found = fixture({ assistant: "mine", candidates: [{ id: "mine", spawnKey: null }] });
+    await expect(found.run()).resolves.toEqual({ botId: "mine" });
+    const gone = fixture({ assistant: "mine" });
+    await expect(gone.run()).resolves.toEqual({ botId: null });
+    expect(gone.deps.createBot).not.toHaveBeenCalled();
   });
 
   it.each([

@@ -63,6 +63,7 @@ describe("rosterChangeFor", () => {
 describe("roster change signals", () => {
   function clientWith(publishRosterChange: () => Promise<void>, failing = false) {
     const tx = {
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: async () => (failing ? [] : [{ id: "bot-1" }]),
         update: async () => ({}),

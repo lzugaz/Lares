@@ -8,7 +8,7 @@ export type BotListSection<T> = {
 };
 
 type Section = { id: string; name: string };
-type SectionedBot = { pinned: boolean; sectionId: string | null };
+type SectionedBot = { pinned: boolean; sectionId: string | null; isAssistant?: boolean };
 
 export function groupBotsForSidebar<T extends SectionedBot>(
   bots: readonly T[],
@@ -20,6 +20,9 @@ export function groupBotsForSidebar<T extends SectionedBot>(
   const sectionMembers = new Map<string, T[]>();
   const unassigned: T[] = [];
   const grouped: BotListSection<T>[] = [];
+  // Without sections the server's order already leads with the assistant. With them it gets a
+  // group of its own above them, unless the person filed or pinned it.
+  let assistant: T | undefined;
 
   for (const bot of bots) {
     if (bot.pinned) {
@@ -28,6 +31,8 @@ export function groupBotsForSidebar<T extends SectionedBot>(
       const members = sectionMembers.get(bot.sectionId) ?? [];
       members.push(bot);
       sectionMembers.set(bot.sectionId, members);
+    } else if (bot.isAssistant && sections.length > 0) {
+      assistant = bot;
     } else {
       unassigned.push(bot);
     }
@@ -36,6 +41,7 @@ export function groupBotsForSidebar<T extends SectionedBot>(
   if (pinned.length > 0) {
     grouped.push({ key: "pinned", title: options.labels?.pinned ?? "Pinned", bots: pinned });
   }
+  if (assistant) grouped.push({ key: "assistant", title: null, bots: [assistant] });
   for (const section of sections) {
     const members = sectionMembers.get(section.id) ?? [];
     if (members.length > 0 || options.includeEmptySections) {

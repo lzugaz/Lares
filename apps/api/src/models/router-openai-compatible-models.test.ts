@@ -713,6 +713,7 @@ describe("openai-compatible enabled models", () => {
       $queryRaw: vi.fn(async (sql: TemplateStringsArray) =>
         sql[0]?.includes("FROM bots") ? [{ userId: bot.userId, conversationMode: "shared" }] : [],
       ),
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findFirst: vi.fn(async () => bot),
         findUnique: vi.fn(async () => bot),

@@ -5,7 +5,7 @@ work on.
 
 ## Create a bot
 
-Your first bot, a personal assistant called **Assistant**, is created when you sign up. To add another, choose **Create** (the **+** at
+Your first bot, a personal assistant called **Assistant**, is created when you sign up. Each account has one, listed first; you can rename or delete it, and copies of it are ordinary bots. To add another, choose **Create** (the **+** at
 the top of the sidebar), then **New bot**. Give it a name and choose **Create**.
 
 Then tell it its job in the chat, in plain words. It asks for anything else it needs, such as a
