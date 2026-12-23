@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Talk over the bot.** Speaking now stops it on desktop and with the built-in voice too, not only with browser speech recognition. The call shows when it is listening, thinking or speaking.
 - **One card per call.** A call is a single entry in the chat with its length and transcript, counting while you are on it, in bot and group chats.
 - **Calls that stalled or talked to themselves.** Quiet microphones and noisy rooms are handled, a failed turn starts listening again, the first words of a turn are no longer clipped, and a long reply is no longer mistaken for something you said.
+- **"Always" and "from now on" stick.** Ask a bot to behave a certain way for good and it adds the rule to its instructions; ask it to keep doing something and it sets up a routine with no end date. It says which it did and where to turn it off.
 - **Skills a bot saves show up right away.** A skill a bot writes during a chat now appears in **Skills** and the **/** menu without reloading.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
