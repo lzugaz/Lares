@@ -1005,6 +1005,10 @@ msgstr "{toolCount, plural, one {# 個工具} other {# 個工具}}"
 msgid "{variable} is reserved. Choose another name."
 msgstr "{variable} 已被保留。請選擇其他名稱。"
 
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU，{memoryGb} GB"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "{vcpus} vCPU, {memoryGb} GB, {hours} computer hours a month"
 msgstr "{vcpus} vCPU、{memoryGb} GB、每月 {hours} 小時電腦時數"
@@ -1237,7 +1241,9 @@ msgstr "約 {kb} KB 的記憶不再提供給機器人。"
 msgid "About {label}"
 msgstr "關於 {label}"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "About you"
 msgstr "關於你"
 
@@ -2411,6 +2417,7 @@ msgstr "只在購物及首次使用你的電腦前詢問。僅套用封鎖規則
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/lib/computers/computer.ts
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Asleep"
 msgstr "休眠中"
 
@@ -2786,6 +2793,8 @@ msgstr "機器人"
 msgid "Bot actions"
 msgstr "機器人操作"
 
+#: apps/mobile/components/computers/bot-computers.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 msgid "Bot computers"
 msgstr "機器人電腦"
@@ -3117,6 +3126,7 @@ msgstr "無法讀取影像"
 #: apps/mobile/components/bots/profile-edit-dialog.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/computers/computer-home-versions.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -3333,6 +3343,7 @@ msgstr "頻道"
 msgid "Chart failed to render: {error}"
 msgstr "圖表渲染失敗：{error}"
 
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Chat"
 msgstr "聊天"
@@ -5950,7 +5961,9 @@ msgstr "無法開始教學"
 msgid "Could not start the call"
 msgstr "無法開始通話"
 
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Could not stop"
 msgstr "無法停止"
 
@@ -7105,6 +7118,10 @@ msgstr "正在中斷日曆連線…"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnecting…"
 msgstr "正在中斷…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "磁碟已使用 {percent}%"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/computer.tsx
@@ -11092,6 +11109,10 @@ msgstr "暫不"
 msgid "Not on an HTTPS site"
 msgstr "不是 HTTPS 網站"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "沒有回應"
+
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Lares. Only add it if you trust this address."
 msgstr "未經 Lares 審核。僅在你信任此網址時新增。"
@@ -11158,7 +11179,6 @@ msgstr "這裡沒有等待你處理的請求。"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
-#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Nothing remembered yet"
 msgstr "尚無記憶"
 
@@ -11411,6 +11431,7 @@ msgstr "只有你看得到。可以隨意編輯或刪除。"
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -11470,7 +11491,9 @@ msgid "Open call"
 msgstr "開啟通話"
 
 #. placeholder {0}: call.botName
+#. placeholder {0}: target.botNames[0]
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Open chat with {0}"
 msgstr "開啟與 {0} 的對話"
 
@@ -13615,15 +13638,16 @@ msgstr "執行時間必須是將來的時間。"
 msgid "running"
 msgstr "執行中"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
-msgid "Running"
-msgstr "執行中"
-
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Running"
+msgstr "執行中"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Running"
 msgstr "執行中"
 
@@ -13643,6 +13667,18 @@ msgstr "正在執行指令"
 #: packages/i18n/src/live-activity.ts
 msgid "Running a command on your computer"
 msgstr "正在你的電腦上執行指令"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "已執行 {days} 天 {hours} 小時"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "已執行 {hours} 小時 {minutes} 分鐘"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "已執行 {minutes} 分鐘"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -14521,7 +14557,9 @@ msgstr "所有機器人共用"
 msgid "Shared logins"
 msgstr "共用登入資訊"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Shared memory"
 msgstr "共用記憶"
 
@@ -14597,6 +14635,7 @@ msgstr "顯示清單"
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/app/shared-pages.tsx
 #: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
@@ -14866,11 +14905,13 @@ msgstr "技能 {position}"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Skills"
 msgstr "技能"
 
@@ -15219,14 +15260,15 @@ msgstr "延遲 {count} 小時開始"
 msgid "Started {count}m late"
 msgstr "延遲 {count} 分鐘開始"
 
+#: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Starting"
+msgstr "正在啟動"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-status.ts
 msgid "Starting"
 msgstr "啟動中"
-
-#: apps/web/src/pages/live/LivePage.tsx
-msgid "Starting"
-msgstr "正在啟動"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
@@ -15263,8 +15305,10 @@ msgid "Steps"
 msgstr "步驟"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/call/ScreenShare.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/live/live-deps.ts
 #: apps/web/src/pages/live/LivePage.tsx
@@ -15273,6 +15317,10 @@ msgstr "步驟"
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "停止"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "停止{label}"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -15530,6 +15578,10 @@ msgstr "點按開啟"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
 msgstr "目標"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "示範技能"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Teach a task"
@@ -17837,6 +17889,10 @@ msgstr "你的變更尚未儲存。請檢查網路連線。"
 msgid "Your city or area"
 msgstr "你所在的城市或地區"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "你的電腦"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."
 msgstr "你的電腦已連上區域網路。重新啟動本機伺服器即可允許手機連線。"
@@ -18008,39 +18064,3 @@ msgstr "零資料保留"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵遞區號"
-
-#: packages/i18n/src/computer-list.ts
-msgid "{vcpus} vCPU, {memoryGb} GB"
-msgstr "{vcpus} vCPU，{memoryGb} GB"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Disk {percent}% full"
-msgstr "磁碟已使用 {percent}%"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Not responding"
-msgstr "沒有回應"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {days} d {hours} h"
-msgstr "已執行 {days} 天 {hours} 小時"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {hours} h {minutes} min"
-msgstr "已執行 {hours} 小時 {minutes} 分鐘"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {minutes} min"
-msgstr "已執行 {minutes} 分鐘"
-
-#: apps/web/src/components/computers/BotComputers.tsx
-msgid "Stop {label}"
-msgstr "停止{label}"
-
-#: apps/web/src/pages/space/KnowledgeSection.tsx
-msgid "Taught"
-msgstr "示範技能"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Your computer"
-msgstr "你的電腦"

@@ -1004,6 +1004,10 @@ msgstr "{toolCount, plural, one {# टूल} other {# टूल}}"
 msgid "{variable} is reserved. Choose another name."
 msgstr "{variable} आरक्षित है। कोई दूसरा नाम चुनें।"
 
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "{vcpus} vCPU, {memoryGb} GB, {hours} computer hours a month"
 msgstr "{vcpus} vCPU, {memoryGb} GB, हर महीने {hours} कंप्यूटर घंटे"
@@ -1236,7 +1240,9 @@ msgstr "लगभग {kb} KB मेमोरी अब बॉट तक नह�
 msgid "About {label}"
 msgstr "{label} के बारे में"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "About you"
 msgstr "आपके बारे में"
 
@@ -2410,6 +2416,7 @@ msgstr "केवल खरीदारी और आपके कंप्य�
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/lib/computers/computer.ts
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Asleep"
 msgstr "स्लीप में"
 
@@ -2785,6 +2792,8 @@ msgstr "बॉट"
 msgid "Bot actions"
 msgstr "बॉट क्रियाएँ"
 
+#: apps/mobile/components/computers/bot-computers.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 msgid "Bot computers"
 msgstr "बॉट कंप्यूटर"
@@ -3116,6 +3125,7 @@ msgstr "तस्वीरें नहीं पढ़ सकता"
 #: apps/mobile/components/bots/profile-edit-dialog.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/computers/computer-home-versions.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -3332,6 +3342,7 @@ msgstr "चैनल"
 msgid "Chart failed to render: {error}"
 msgstr "चार्ट रेंडर नहीं हो सका: {error}"
 
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Chat"
 msgstr "चैट"
@@ -5949,7 +5960,9 @@ msgstr "सिखाना शुरू नहीं हो सका"
 msgid "Could not start the call"
 msgstr "कॉल शुरू नहीं हो सकी"
 
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Could not stop"
 msgstr "रोका नहीं जा सका"
 
@@ -7104,6 +7117,10 @@ msgstr "कैलेंडर डिस्कनेक्ट हो रहा �
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnecting…"
 msgstr "डिस्कनेक्ट हो रहा है…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "डिस्क {percent}% भरी है"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/computer.tsx
@@ -11091,6 +11108,10 @@ msgstr "अभी नहीं"
 msgid "Not on an HTTPS site"
 msgstr "HTTPS साइट पर नहीं"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "जवाब नहीं दे रहा"
+
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Lares. Only add it if you trust this address."
 msgstr "Lares द्वारा समीक्षा नहीं की गई। इसे तभी जोड़ें जब आपको इस पते पर भरोसा हो।"
@@ -11157,7 +11178,6 @@ msgstr "यहाँ आपकी प्रतीक्षा में कु�
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
-#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Nothing remembered yet"
 msgstr "अभी तक कुछ याद नहीं किया गया"
 
@@ -11410,6 +11430,7 @@ msgstr "इसे सिर्फ़ आप देखते हैं। कु�
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -11469,7 +11490,9 @@ msgid "Open call"
 msgstr "कॉल खोलें"
 
 #. placeholder {0}: call.botName
+#. placeholder {0}: target.botNames[0]
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Open chat with {0}"
 msgstr "{0} के साथ चैट खोलें"
 
@@ -13614,15 +13637,16 @@ msgstr "चलाने का समय भविष्य में होन�
 msgid "running"
 msgstr "चल रहा है"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
-msgid "Running"
-msgstr "चल रहा है"
-
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Running"
+msgstr "चल रहा है"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Running"
 msgstr "चल रहा है"
 
@@ -13642,6 +13666,18 @@ msgstr "कमांड चला रहा है"
 #: packages/i18n/src/live-activity.ts
 msgid "Running a command on your computer"
 msgstr "आपके कंप्यूटर पर कमांड चला रहा है"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "{days} दिन {hours} घं से चालू"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "{hours} घं {minutes} मि से चालू"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "{minutes} मि से चालू"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -14520,7 +14556,9 @@ msgstr "आपके सभी बॉट के साथ साझा"
 msgid "Shared logins"
 msgstr "साझा लॉगिन"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Shared memory"
 msgstr "साझा मेमोरी"
 
@@ -14596,6 +14634,7 @@ msgstr "सूची दिखाएँ"
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/app/shared-pages.tsx
 #: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
@@ -14865,11 +14904,13 @@ msgstr "स्किल {position}"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Skills"
 msgstr "स्किल्स"
 
@@ -15218,12 +15259,13 @@ msgstr "{count} घंटे देर से शुरू हुआ"
 msgid "Started {count}m late"
 msgstr "{count} मिनट देर से शुरू हुआ"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
+#: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Starting"
 msgstr "शुरू हो रहा है"
 
-#: apps/web/src/pages/live/LivePage.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Starting"
 msgstr "शुरू हो रहा है"
 
@@ -15262,8 +15304,10 @@ msgid "Steps"
 msgstr "चरण"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/call/ScreenShare.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/live/live-deps.ts
 #: apps/web/src/pages/live/LivePage.tsx
@@ -15272,6 +15316,10 @@ msgstr "चरण"
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "रोकें"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "{label} रोकें"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -15529,6 +15577,10 @@ msgstr "खोलने के लिए टैप करें"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
 msgstr "लक्ष्य"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "सिखाया गया"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Teach a task"
@@ -17836,6 +17888,10 @@ msgstr "आपके बदलाव सहेजे नहीं गए। अ�
 msgid "Your city or area"
 msgstr "आपका शहर या क्षेत्र"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "आपका कंप्यूटर"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."
 msgstr "आपका कंप्यूटर स्थानीय नेटवर्क से जुड़ गया है। फ़ोन को कनेक्ट होने देने के लिए स्थानीय सर्वर रीस्टार्ट करें।"
@@ -18007,39 +18063,3 @@ msgstr "ज़ीरो डेटा रिटेंशन"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "ZIP या पिन कोड"
-
-#: packages/i18n/src/computer-list.ts
-msgid "{vcpus} vCPU, {memoryGb} GB"
-msgstr "{vcpus} vCPU, {memoryGb} GB"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Disk {percent}% full"
-msgstr "डिस्क {percent}% भरी है"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Not responding"
-msgstr "जवाब नहीं दे रहा"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {days} d {hours} h"
-msgstr "{days} दिन {hours} घं से चालू"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {hours} h {minutes} min"
-msgstr "{hours} घं {minutes} मि से चालू"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {minutes} min"
-msgstr "{minutes} मि से चालू"
-
-#: apps/web/src/components/computers/BotComputers.tsx
-msgid "Stop {label}"
-msgstr "{label} रोकें"
-
-#: apps/web/src/pages/space/KnowledgeSection.tsx
-msgid "Taught"
-msgstr "सिखाया गया"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Your computer"
-msgstr "आपका कंप्यूटर"

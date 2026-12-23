@@ -1004,6 +1004,10 @@ msgstr "{toolCount, plural, one {# כלי} other {# כלים}}"
 msgid "{variable} is reserved. Choose another name."
 msgstr "{variable} שמור. יש לבחור שם אחר."
 
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "{vcpus} vCPU, {memoryGb} GB, {hours} computer hours a month"
 msgstr "{vcpus} vCPU, {memoryGb} GB, {hours} שעות מחשב בחודש"
@@ -1236,7 +1240,9 @@ msgstr "כ-{kb} KB של זיכרון כבר לא מגיעים לבוט."
 msgid "About {label}"
 msgstr "על {label}"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "About you"
 msgstr "עליך"
 
@@ -2410,6 +2416,7 @@ msgstr "שואל רק לפני רכישות ולפני השימוש הראשון
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/lib/computers/computer.ts
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Asleep"
 msgstr "במצב שינה"
 
@@ -2785,6 +2792,8 @@ msgstr "בוט"
 msgid "Bot actions"
 msgstr "פעולות בוט"
 
+#: apps/mobile/components/computers/bot-computers.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 msgid "Bot computers"
 msgstr "מחשבי בוטים"
@@ -3116,6 +3125,7 @@ msgstr "לא ניתן לקרוא תמונות"
 #: apps/mobile/components/bots/profile-edit-dialog.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/computers/computer-home-versions.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -3332,6 +3342,7 @@ msgstr "ערוץ"
 msgid "Chart failed to render: {error}"
 msgstr "לא ניתן להציג את התרשים: {error}"
 
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Chat"
 msgstr "צ׳אט"
@@ -5949,7 +5960,9 @@ msgstr "לא ניתן להתחיל לימוד"
 msgid "Could not start the call"
 msgstr "לא ניתן להתחיל את השיחה"
 
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Could not stop"
 msgstr "לא ניתן לעצור"
 
@@ -7104,6 +7117,10 @@ msgstr "מנתק את היומן…"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnecting…"
 msgstr "מנתק…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "הדיסק מלא ב-{percent}%"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/computer.tsx
@@ -11091,6 +11108,10 @@ msgstr "לא עכשיו"
 msgid "Not on an HTTPS site"
 msgstr "לא באתר HTTPS"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "לא מגיב"
+
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Lares. Only add it if you trust this address."
 msgstr "לא נבדק על ידי Lares. יש להוסיף רק אם הכתובת הזו מהימנה."
@@ -11157,7 +11178,6 @@ msgstr "אין כאן שום דבר שממתין לך."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
-#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Nothing remembered yet"
 msgstr "עדיין אין זיכרונות"
 
@@ -11410,6 +11430,7 @@ msgstr "רק אתה רואה את זה. אפשר לערוך או למחוק הכ
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -11469,7 +11490,9 @@ msgid "Open call"
 msgstr "פתיחת השיחה"
 
 #. placeholder {0}: call.botName
+#. placeholder {0}: target.botNames[0]
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Open chat with {0}"
 msgstr "פתיחת הצ׳אט עם {0}"
 
@@ -13614,15 +13637,16 @@ msgstr "זמן ההרצה חייב להיות בעתיד."
 msgid "running"
 msgstr "פועל"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
-msgid "Running"
-msgstr "פועל"
-
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Running"
+msgstr "פועל"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Running"
 msgstr "פועל"
 
@@ -13642,6 +13666,18 @@ msgstr "מריץ פקודה"
 #: packages/i18n/src/live-activity.ts
 msgid "Running a command on your computer"
 msgstr "מריץ פקודה במחשב שלך"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "פועל כבר {days} ימים {hours} שע׳"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "פועל כבר {hours} שע׳ {minutes} דק׳"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "פועל כבר {minutes} דק׳"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -14520,7 +14556,9 @@ msgstr "משותף לכל הבוטים שלך"
 msgid "Shared logins"
 msgstr "פרטי התחברות משותפים"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Shared memory"
 msgstr "זיכרון משותף"
 
@@ -14596,6 +14634,7 @@ msgstr "הצגת רשימה"
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/app/shared-pages.tsx
 #: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
@@ -14865,11 +14904,13 @@ msgstr "מיומנות {position}"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Skills"
 msgstr "מיומנויות"
 
@@ -15218,12 +15259,13 @@ msgstr "התחיל באיחור של {count} שע׳"
 msgid "Started {count}m late"
 msgstr "התחיל באיחור של {count} דק׳"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
+#: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Starting"
 msgstr "מתחיל"
 
-#: apps/web/src/pages/live/LivePage.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Starting"
 msgstr "מתחיל"
 
@@ -15262,8 +15304,10 @@ msgid "Steps"
 msgstr "שלבים"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/call/ScreenShare.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/live/live-deps.ts
 #: apps/web/src/pages/live/LivePage.tsx
@@ -15272,6 +15316,10 @@ msgstr "שלבים"
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "עצירה"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "עצירת {label}"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -15529,6 +15577,10 @@ msgstr "הקשה לפתיחה"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
 msgstr "יעד"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "נלמדה"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Teach a task"
@@ -17836,6 +17888,10 @@ msgstr "השינויים לא נשמרו. בדקו את החיבור."
 msgid "Your city or area"
 msgstr "העיר או האזור שלך"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "המחשב שלך"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."
 msgstr "המחשב שלך התחבר לרשת מקומית. יש להפעיל מחדש את השרת המקומי כדי לאפשר חיבור מטלפונים."
@@ -18007,39 +18063,3 @@ msgstr "ללא שמירת נתונים"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "מיקוד"
-
-#: packages/i18n/src/computer-list.ts
-msgid "{vcpus} vCPU, {memoryGb} GB"
-msgstr "{vcpus} vCPU, {memoryGb} GB"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Disk {percent}% full"
-msgstr "הדיסק מלא ב-{percent}%"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Not responding"
-msgstr "לא מגיב"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {days} d {hours} h"
-msgstr "פועל כבר {days} ימים {hours} שע׳"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {hours} h {minutes} min"
-msgstr "פועל כבר {hours} שע׳ {minutes} דק׳"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {minutes} min"
-msgstr "פועל כבר {minutes} דק׳"
-
-#: apps/web/src/components/computers/BotComputers.tsx
-msgid "Stop {label}"
-msgstr "עצירת {label}"
-
-#: apps/web/src/pages/space/KnowledgeSection.tsx
-msgid "Taught"
-msgstr "נלמדה"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Your computer"
-msgstr "המחשב שלך"

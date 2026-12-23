@@ -1004,6 +1004,10 @@ msgstr "{toolCount, plural, one {# инструмент} few {# инструме
 msgid "{variable} is reserved. Choose another name."
 msgstr "{variable} зарезервировано. Выберите другое имя."
 
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} ГБ"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "{vcpus} vCPU, {memoryGb} GB, {hours} computer hours a month"
 msgstr "{vcpus} vCPU, {memoryGb} ГБ, {hours} часов компьютера в месяц"
@@ -1236,7 +1240,9 @@ msgstr "Около {kb} КБ памяти больше не доходит до 
 msgid "About {label}"
 msgstr "О настройке «{label}»"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "About you"
 msgstr "О вас"
 
@@ -2410,6 +2416,7 @@ msgstr "Спрашивает только перед покупками и пе�
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/lib/computers/computer.ts
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Asleep"
 msgstr "Спит"
 
@@ -2785,6 +2792,8 @@ msgstr "Бот"
 msgid "Bot actions"
 msgstr "Действия бота"
 
+#: apps/mobile/components/computers/bot-computers.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 msgid "Bot computers"
 msgstr "Компьютеры ботов"
@@ -3116,6 +3125,7 @@ msgstr "Не может читать изображения"
 #: apps/mobile/components/bots/profile-edit-dialog.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/computers/computer-home-versions.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -3332,6 +3342,7 @@ msgstr "канал"
 msgid "Chart failed to render: {error}"
 msgstr "Не удалось отобразить диаграмму: {error}."
 
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Chat"
 msgstr "Чат"
@@ -5949,7 +5960,9 @@ msgstr "Не удалось начать обучение"
 msgid "Could not start the call"
 msgstr "Не удалось начать звонок"
 
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Could not stop"
 msgstr "Не удалось остановить"
 
@@ -7104,6 +7117,10 @@ msgstr "Отключение календаря…"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnecting…"
 msgstr "Отключение…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "Диск заполнен на {percent}%"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/computer.tsx
@@ -11091,6 +11108,10 @@ msgstr "Не сейчас"
 msgid "Not on an HTTPS site"
 msgstr "Сайт не на HTTPS"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "Не отвечает"
+
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Lares. Only add it if you trust this address."
 msgstr "Не проверено Lares. Добавляйте, только если доверяете этому адресу."
@@ -11157,7 +11178,6 @@ msgstr "Здесь ничего не ждёт вашего ответа."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
-#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Nothing remembered yet"
 msgstr "Пока ничего не запомнено"
 
@@ -11410,6 +11430,7 @@ msgstr "Это видите только вы. Можно изменить ил�
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -11469,7 +11490,9 @@ msgid "Open call"
 msgstr "Открыть звонок"
 
 #. placeholder {0}: call.botName
+#. placeholder {0}: target.botNames[0]
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Open chat with {0}"
 msgstr "Открыть чат с {0}"
 
@@ -13614,15 +13637,16 @@ msgstr "Время выполнения должно быть в будущем.
 msgid "running"
 msgstr "выполняется"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
-msgid "Running"
-msgstr "Выполняется"
-
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Running"
+msgstr "Выполняется"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Running"
 msgstr "Выполняется"
 
@@ -13642,6 +13666,18 @@ msgstr "Выполняет команду"
 #: packages/i18n/src/live-activity.ts
 msgid "Running a command on your computer"
 msgstr "Выполняет команду на вашем компьютере"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "Работает {days} д {hours} ч"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "Работает {hours} ч {minutes} мин"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "Работает {minutes} мин"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -14520,7 +14556,9 @@ msgstr "Общее для всех ваших ботов"
 msgid "Shared logins"
 msgstr "Общие логины"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Shared memory"
 msgstr "Общая память"
 
@@ -14596,6 +14634,7 @@ msgstr "Показать список"
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/app/shared-pages.tsx
 #: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
@@ -14865,11 +14904,13 @@ msgstr "Навык {position}"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Skills"
 msgstr "Навыки"
 
@@ -15218,12 +15259,13 @@ msgstr "Запущено с опозданием на {count} ч"
 msgid "Started {count}m late"
 msgstr "Запущено с опозданием на {count} мин"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
+#: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Starting"
 msgstr "Запуск"
 
-#: apps/web/src/pages/live/LivePage.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Starting"
 msgstr "Запуск"
 
@@ -15262,8 +15304,10 @@ msgid "Steps"
 msgstr "Шаги"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/call/ScreenShare.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/live/live-deps.ts
 #: apps/web/src/pages/live/LivePage.tsx
@@ -15272,6 +15316,10 @@ msgstr "Шаги"
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "Остановить"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "Остановить: {label}"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -15529,6 +15577,10 @@ msgstr "Нажмите, чтобы открыть"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
 msgstr "Цель"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "Обученный"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Teach a task"
@@ -17836,6 +17888,10 @@ msgstr "Изменения не сохранены. Проверьте подк�
 msgid "Your city or area"
 msgstr "Ваш город или район"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "Ваш компьютер"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."
 msgstr "Компьютер подключился к локальной сети. Перезапустите локальный сервер, чтобы разрешить подключение телефонов."
@@ -18007,39 +18063,3 @@ msgstr "Без хранения данных"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Почтовый индекс"
-
-#: packages/i18n/src/computer-list.ts
-msgid "{vcpus} vCPU, {memoryGb} GB"
-msgstr "{vcpus} vCPU, {memoryGb} ГБ"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Disk {percent}% full"
-msgstr "Диск заполнен на {percent}%"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Not responding"
-msgstr "Не отвечает"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {days} d {hours} h"
-msgstr "Работает {days} д {hours} ч"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {hours} h {minutes} min"
-msgstr "Работает {hours} ч {minutes} мин"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Running for {minutes} min"
-msgstr "Работает {minutes} мин"
-
-#: apps/web/src/components/computers/BotComputers.tsx
-msgid "Stop {label}"
-msgstr "Остановить: {label}"
-
-#: apps/web/src/pages/space/KnowledgeSection.tsx
-msgid "Taught"
-msgstr "Обученный"
-
-#: packages/i18n/src/computer-list.ts
-msgid "Your computer"
-msgstr "Ваш компьютер"
