@@ -2372,6 +2372,10 @@ msgstr "אפשר לבקש מהבוט הזה בצ׳אט להגדיר רוטינה
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "אפשר לבקש עזרה ממנהל השרת, או להגדיר ספק אימייל בשרת כדי לאפשר איפוס סיסמה."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "שואל בוט אחר"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2420,6 +2424,14 @@ msgstr "צירוף כקובץ"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "צירוף קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "מצרף את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "מצרף קובץ"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3435,9 +3447,25 @@ msgstr "בודק חיבור…"
 msgid "Checking local CLI…"
 msgstr "בודק את כלי שורת הפקודה המקומי…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "בודק בזיכרון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "בודק שגרות"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "בודק את המחשב הזה…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "בודק את הבוטים שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "בודק את הדפים שלך"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4193,6 +4221,10 @@ msgstr "מחובר מ-{0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "מחובר."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "מחבר אפליקציה"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6306,6 +6338,18 @@ msgstr "נוצר"
 msgid "Created routine \"{name}\""
 msgstr "הרוטינה \"{name}\" נוצרה"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "יוצר טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "יוצר סרטון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "יוצר תמונה"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7900,6 +7944,10 @@ msgstr "חיפוש דף"
 msgid "Find in chat"
 msgstr "חיפוש בצ׳אט"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "מחפש את הכלי המתאים"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8067,6 +8115,10 @@ msgstr "Gateway token"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "Gateway URL"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "אוסף מוצרים"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8243,6 +8295,14 @@ msgstr "קבוצות שנשארות עם פחות משני בוטים פעילי
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "החזרת השליטה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "מעביר עבודה אל {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "מעביר עבודה לעוזר"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9495,6 +9555,18 @@ msgstr "לחיצה ארוכה להצמדה, להעברה או להשתקת הת�
 msgid "Long text"
 msgstr "טקסט ארוך"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Looking at the screen"
+msgstr "מסתכל על המסך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "עובר על הצ'אט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "עובר על קבצים"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Looks like it contains a key"
@@ -9585,6 +9657,14 @@ msgstr "הפיכה לפרטי"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "הפיכה למשותף"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "מכין תרשים"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "מכין טבלה"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11423,6 +11503,18 @@ msgstr "כתובת URL של שרת תואם OpenAI"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "פותח את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "פותח קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "פותח דף אינטרנט"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "פותח את חלון ההדפסה של הדפדפן. בחר/י „שמירה כ-PDF” כיעד."
@@ -11501,6 +11593,10 @@ msgstr "אפשרויות הארגון"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "הגדרות הארגון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "מסדר את הבוטים שלך"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -11973,6 +12069,10 @@ msgstr "מוצמדים"
 msgid "Pinned messages"
 msgstr "הודעות מוצמדות"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "מתקשר"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP רגיל לא מצמיד את המחשב הזה. יש להשתמש ב-HTTPS או בשרת loopback."
@@ -12065,6 +12165,10 @@ msgstr "סוקר PR"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "העדפות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "מכין לך שאלה"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12368,6 +12472,34 @@ msgstr "הקראת תשובות בקול"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "קריאת שיחות הדוא״ל של הבוטים שלך, מענה עליהן ואישור שלהן"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "קורא את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "קורא קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "קורא מיומנות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "קורא טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "קורא דף אינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "קורא אימייל"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "קורא את היומן שלך"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13413,6 +13545,14 @@ msgstr "מריץ את {name}…"
 msgid "Running {workingRoutine}…"
 msgstr "מריץ את {workingRoutine}…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command"
+msgstr "מריץ פקודה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "מריץ פקודה במחשב שלך"
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
 msgstr "מריץ…"
@@ -13628,6 +13768,10 @@ msgstr "נשמר, אבל השרת הזה ממלא פרטי התחברות רק �
 msgid "Saved."
 msgstr "נשמר."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "שומר הערה בזיכרון"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13835,6 +13979,14 @@ msgstr "חיפוש בכספת"
 msgid "Search: {0}"
 msgstr "חיפוש: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "מחפש באינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "מחפש באינטרנט: {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14010,6 +14162,10 @@ msgstr "שליחה ב-Enter"
 msgid "sender"
 msgstr "שולח"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "שולח אימייל"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14107,6 +14263,10 @@ msgstr "הגדרת Lares"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "הגדרת התראות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "מגדיר בוט"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14972,6 +15132,7 @@ msgstr "מתחיל"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "מתחיל…"
 
@@ -15615,8 +15776,7 @@ msgstr "חשיבה: {0}"
 msgid "Thinking: {level}"
 msgstr "חשיבה: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "חושב…"
 
@@ -16635,10 +16795,30 @@ msgstr "מעדכן את המחשב של {0}"
 msgid "Updating {name}’s Computer"
 msgstr "מעדכן את המחשב של {name}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "מעדכן שגרה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "מעדכן מיומנות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "מעדכן טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "מעדכן אימייל"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "מעדכן את מחשב הצוות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "מעדכן את היומן שלך"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16870,6 +17050,26 @@ msgstr "משתמש בפרטי הגישה של {hostCredentialSource} של השר
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "משתמש בפרטי הגישה של {source} בשרת הזה כדי לגשת אל {provider}."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "משתמש ב-{subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "משתמש באפליקציה מחוברת"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "משתמש בכלי"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "משתמש בדף אינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "משתמש במחשב"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "נעשה שימוש במפתח ה-API שלך"
@@ -16877,6 +17077,10 @@ msgstr "נעשה שימוש במפתח ה-API שלך"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "נעשה שימוש במפתח ה-API שלך. התוכנית החינמית מסתיימת ב-{freeUntil}."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using your computer"
+msgstr "משתמש במחשב שלך"
 
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -17045,6 +17249,18 @@ msgstr "ממתין להתחברות שלך"
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "ממתין להתחברות שלך. תוקף הקוד יפוג בעוד כ-{minutes} דקות."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "מחכה שתשתלט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "מחכה לתשובה שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your approval"
+msgstr "מחכה לאישור שלך"
 
 #: apps/mobile/lib/vault/credential-providers.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
@@ -17315,7 +17531,6 @@ msgstr "הוראות עבודה"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17356,6 +17571,22 @@ msgstr "כתיבת הודעה"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "יש לכתוב מה הרוטינה הזו צריכה לעשות."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "כותב את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "כותב קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "כותב דף"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "כותב לך"
 
 #: packages/i18n/src/billing.ts
 msgid "year"

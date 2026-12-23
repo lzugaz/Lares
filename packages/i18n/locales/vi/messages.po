@@ -2372,6 +2372,10 @@ msgstr "Nhờ Trợ lý này trong hội thoại để thiết lập một tác 
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Hãy nhờ quản trị viên máy chủ hỗ trợ, hoặc cấu hình nhà cung cấp email trên máy chủ để bật tính năng đặt lại mật khẩu."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Đang hỏi một bot khác"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2420,6 +2424,14 @@ msgstr "Đính kèm dạng tệp"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "Đính kèm tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Đang đính kèm {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Đang đính kèm tệp"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3435,9 +3447,25 @@ msgstr "Đang kiểm tra kết nối…"
 msgid "Checking local CLI…"
 msgstr "Đang kiểm tra CLI cục bộ…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Đang xem bộ nhớ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Đang xem các thói quen"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "Đang kiểm tra máy tính này…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Đang xem các bot của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Đang xem các trang của bạn"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4193,6 +4221,10 @@ msgstr "Kết nối từ {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "Đã kết nối."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Đang kết nối ứng dụng"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6306,6 +6338,18 @@ msgstr "Đã tạo"
 msgid "Created routine \"{name}\""
 msgstr "Đã tạo tác vụ định kỳ \"{name}\""
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Đang tạo bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Đang tạo video"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Đang tạo hình ảnh"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7900,6 +7944,10 @@ msgstr "Tìm trang"
 msgid "Find in chat"
 msgstr "Tìm trong hội thoại"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Đang tìm công cụ phù hợp"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8067,6 +8115,10 @@ msgstr "Token cổng"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "URL cổng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Đang thu thập sản phẩm"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8243,6 +8295,14 @@ msgstr "Các nhóm còn lại ít hơn hai trợ lý đang hoạt động cũng 
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "Trả lại quyền điều khiển"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Đang giao việc cho {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Đang giao việc cho trợ lý"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9495,6 +9555,18 @@ msgstr "Nhấn giữ để ghim, di chuyển hoặc tắt thông báo"
 msgid "Long text"
 msgstr "Văn bản dài"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Looking at the screen"
+msgstr "Đang xem màn hình"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Đang xem lại cuộc trò chuyện"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Đang xem các tệp"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Looks like it contains a key"
@@ -9585,6 +9657,14 @@ msgstr "Đặt thành riêng tư"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "Đặt thành dùng chung"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Đang vẽ biểu đồ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Đang lập bảng"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11423,6 +11503,18 @@ msgstr "URL máy chủ tương thích OpenAI"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Đang mở {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Đang mở tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Đang mở trang web"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "Mở hộp thoại in của trình duyệt. Chọn Lưu dạng PDF làm đích."
@@ -11501,6 +11593,10 @@ msgstr "Tuỳ chọn tổ chức"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Cài đặt tổ chức"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Đang sắp xếp các bot của bạn"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -11973,6 +12069,10 @@ msgstr "Đã ghim"
 msgid "Pinned messages"
 msgstr "Tin nhắn đã ghim"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Đang gọi điện"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP thường không ghép nối được máy tính này. Dùng HTTPS hoặc máy chủ loopback."
@@ -12065,6 +12165,10 @@ msgstr "Người duyệt PR"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "Tuỳ chỉnh"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Đang chuẩn bị câu hỏi cho bạn"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12368,6 +12472,34 @@ msgstr "Đọc to câu trả lời"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "Đọc, trả lời và phê duyệt các cuộc trò chuyện qua email của trợ lý"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Đang đọc {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Đang đọc tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Đang đọc kỹ năng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Đang đọc bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Đang đọc trang web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Đang đọc email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Đang đọc lịch của bạn"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13413,6 +13545,14 @@ msgstr "Đang chạy {name}…"
 msgid "Running {workingRoutine}…"
 msgstr "Đang chạy {workingRoutine}…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command"
+msgstr "Đang chạy lệnh"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Đang chạy lệnh trên máy tính của bạn"
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
 msgstr "Đang chạy…"
@@ -13628,6 +13768,10 @@ msgstr "Đã lưu, nhưng máy chủ này chỉ điền thông tin đăng nhập
 msgid "Saved."
 msgstr "Đã lưu."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Đang lưu ghi chú vào bộ nhớ"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13835,6 +13979,14 @@ msgstr "Tìm trong Quản lý khoá"
 msgid "Search: {0}"
 msgstr "Tìm: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Đang tìm trên web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Đang tìm trên web: {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14010,6 +14162,10 @@ msgstr "Gửi bằng Enter"
 msgid "sender"
 msgstr "người gửi"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Đang gửi email"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14107,6 +14263,10 @@ msgstr "Thiết lập Lares"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "Thiết lập thông báo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Đang thiết lập bot"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14972,6 +15132,7 @@ msgstr "Đang khởi động"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "Đang khởi động…"
 
@@ -15615,8 +15776,7 @@ msgstr "Suy luận: {0}"
 msgid "Thinking: {level}"
 msgstr "Suy luận: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "Đang suy luận…"
 
@@ -16635,10 +16795,30 @@ msgstr "Đang cập nhật máy tính của {0}"
 msgid "Updating {name}’s Computer"
 msgstr "Đang cập nhật máy tính của {name}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Đang cập nhật thói quen"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Đang cập nhật kỹ năng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Đang cập nhật bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Đang cập nhật email"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "Đang cập nhật máy tính nhóm"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Đang cập nhật lịch của bạn"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16870,6 +17050,26 @@ msgstr "Dùng thông tin đăng nhập {hostCredentialSource} của chính máy 
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "Dùng thông tin đăng nhập {source} của chính máy chủ này để truy cập {provider}."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Đang dùng {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Đang dùng ứng dụng đã kết nối"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Đang dùng công cụ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Đang thao tác trên trang web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Đang dùng máy tính"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "Đang dùng API key của bạn"
@@ -16877,6 +17077,10 @@ msgstr "Đang dùng API key của bạn"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "Đang dùng API key của bạn. Gói miễn phí kết thúc {freeUntil}."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using your computer"
+msgstr "Đang dùng máy tính của bạn"
 
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -17045,6 +17249,18 @@ msgstr "Đang chờ bạn đăng nhập"
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "Đang chờ bạn đăng nhập. Mã hết hạn sau khoảng {minutes} phút."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Đang chờ bạn tiếp quản"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Đang chờ bạn trả lời"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your approval"
+msgstr "Đang chờ bạn phê duyệt"
 
 #: apps/mobile/lib/vault/credential-providers.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
@@ -17315,7 +17531,6 @@ msgstr "Chỉ dẫn làm việc"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17356,6 +17571,22 @@ msgstr "Viết tin nhắn"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Viết việc tác vụ định kỳ này cần làm."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Đang viết {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Đang viết tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Đang viết trang"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Đang viết cho bạn"
 
 #: packages/i18n/src/billing.ts
 msgid "year"

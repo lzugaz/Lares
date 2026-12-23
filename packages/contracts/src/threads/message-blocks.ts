@@ -139,6 +139,68 @@ const RoutineUpdateApproval = z.object({
 });
 export type RoutineUpdateApproval = z.infer<typeof RoutineUpdateApproval>;
 
+export const ACTIVITY_ACTIONS = [
+  "command",
+  "your_command",
+  "your_computer",
+  "read_file",
+  "write_file",
+  "attach_file",
+  "open_file",
+  "list_files",
+  "web_search",
+  "read_page",
+  "open_page",
+  "use_page",
+  "look_screen",
+  "use_computer",
+  "read_calendar",
+  "update_calendar",
+  "read_email",
+  "send_email",
+  "update_email",
+  "read_table",
+  "create_table",
+  "update_table",
+  "make_table",
+  "make_chart",
+  "show_products",
+  "make_image",
+  "make_video",
+  "write_page",
+  "read_pages",
+  "save_memory",
+  "read_memory",
+  "read_history",
+  "ask_teammate",
+  "delegate",
+  "schedule",
+  "read_schedule",
+  "read_bots",
+  "update_bot",
+  "organize",
+  "connect_app",
+  "read_skill",
+  "update_skill",
+  "find_tool",
+  "ask_you",
+  "message_you",
+  "call",
+  /** `subject` is the server's own label for the call. */
+  "named",
+  /** `subject` lists the actions a batch runs. */
+  "using",
+  "app",
+  "tool",
+] as const;
+
+/** What a bot is doing right now. `subject` is a file name, search, site or label; never a secret. */
+export const ActivityStep = z.object({
+  action: z.enum(ACTIVITY_ACTIONS).catch("tool"),
+  subject: z.string().max(200).optional(),
+});
+export type ActivityStep = z.infer<typeof ActivityStep>;
+
 export const MessageBlock = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("text"),
@@ -325,6 +387,8 @@ export const MessageBlock = z.discriminatedUnion("kind", [
     /** The person sees this text as the reply while it is written, so a call can say it then. */
     shown: z.literal(true).optional(),
     pendingToolNames: z.array(z.string()).optional(),
+    /** On an activity line, what it says as data, so each app words it in the reader's language. */
+    step: ActivityStep.optional(),
   }),
   z.object({
     kind: z.literal("steps"),

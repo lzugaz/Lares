@@ -6,6 +6,7 @@ import {
   foldPeerReplies,
   isActive,
   isRunWorking,
+  waitingOnYou,
   workingRoutineName,
 } from "@lares/core";
 import type { GroupAvatarMember } from "@lares/ui-web";
@@ -103,6 +104,7 @@ export function useTranscriptView({
       answerableAskIds,
       dismissableAskIds,
       running: workingRuns.length > 0,
+      waiting: waitingOnYou(activeSnapshot, meId),
       workingBots,
       workingRoutine: workingRoutineName(workingRuns),
       memberName: resolveMemberName,

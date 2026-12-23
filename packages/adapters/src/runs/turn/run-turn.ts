@@ -1,4 +1,5 @@
 import type { AgentRuntimeEvent } from "@lares/adapter-kit";
+import type { ActivityStep } from "@lares/contracts";
 import { isBackgroundRunTrigger, redactSecrets, redactSecretsAfter } from "@lares/core";
 import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@lares/db";
 import { bestEffort } from "@lares/logging";
@@ -380,6 +381,7 @@ async function streamProgress(ctx: RunContext, event: RuntimeEvent<"progress">) 
     payload: {
       text: redactSecrets(event.text, ctx.secrets),
       ...(event.activity ? { activity: true } : {}),
+      ...(event.step ? { step: redactStep(event.step, ctx.secrets) } : {}),
     },
   });
 }
@@ -519,4 +521,8 @@ async function publishSubagent(ctx: RunContext, event: RuntimeEvent<"subagent">)
       subagentMarksUnread(run.trigger, event.status, repliesToRequest),
     );
   }
+}
+
+function redactStep(step: ActivityStep, secrets: string[]): ActivityStep {
+  return step.subject ? { ...step, subject: redactSecrets(step.subject, secrets) } : step;
 }

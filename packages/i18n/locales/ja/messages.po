@@ -2372,6 +2372,10 @@ msgstr "チャットでこのBotにルーティンの設定を頼んでくださ
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "サーバー管理者に問い合わせるか、サーバーでメールプロバイダーを設定してパスワードのリセットを有効にしてください。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "別のボットに確認しています"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2420,6 +2424,14 @@ msgstr "ファイルとして添付"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "ファイルを添付"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} を添付しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "ファイルを添付しています"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3435,9 +3447,25 @@ msgstr "接続を確認中…"
 msgid "Checking local CLI…"
 msgstr "ローカル CLI を確認中…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "メモリを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "ルーティンを確認しています"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "このコンピューターを確認しています…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "ボットを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "ページを確認しています"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4193,6 +4221,10 @@ msgstr "接続元: {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "接続しました。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "アプリを接続しています"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6306,6 +6338,18 @@ msgstr "作成済み"
 msgid "Created routine \"{name}\""
 msgstr "ルーティン「{name}」を作成しました"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "表を作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "動画を作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "画像を作成しています"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7900,6 +7944,10 @@ msgstr "ページを検索"
 msgid "Find in chat"
 msgstr "チャット内を検索"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "最適なツールを探しています"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8067,6 +8115,10 @@ msgstr "ゲートウェイトークン"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "ゲートウェイURL"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "商品を集めています"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8243,6 +8295,14 @@ msgstr "アクティブなボットが2体未満になったグループも、�
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "操作を返す"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "{subject} に作業を任せています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "ヘルパーに作業を任せています"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9495,6 +9555,18 @@ msgstr "長押しでピン留め、移動、または通知をミュート"
 msgid "Long text"
 msgstr "長いテキスト"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Looking at the screen"
+msgstr "画面を確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "チャットを振り返っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "ファイルを調べています"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Looks like it contains a key"
@@ -9585,6 +9657,14 @@ msgstr "非公開にする"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "共有にする"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "グラフを作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "表にまとめています"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11423,6 +11503,18 @@ msgstr "OpenAI互換サーバーのURL"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} を開いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "ファイルを開いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "ウェブページを開いています"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "ブラウザの印刷ダイアログを開きます。送信先に「PDF に保存」を選んでください。"
@@ -11501,6 +11593,10 @@ msgstr "組織のオプション"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "組織の設定"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "ボットを整理しています"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -11973,6 +12069,10 @@ msgstr "ピン留め済み"
 msgid "Pinned messages"
 msgstr "ピン留めしたメッセージ"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "電話をかけています"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "通常のHTTPではこのコンピューターをペアリングできません。HTTPSまたはループバックサーバーを使用してください。"
@@ -12065,6 +12165,10 @@ msgstr "PRレビュアー"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "環境設定"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "質問を準備しています"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12368,6 +12472,34 @@ msgstr "返信を読み上げる"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "ボットのメールを読み、返信や承認を行えます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} を読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "ファイルを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "スキルを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "表を読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "ウェブページを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "メールを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "カレンダーを確認しています"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13413,6 +13545,14 @@ msgstr "{name} を実行中…"
 msgid "Running {workingRoutine}…"
 msgstr "{workingRoutine} を実行中…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command"
+msgstr "コマンドを実行しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "お使いのパソコンでコマンドを実行しています"
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
 msgstr "実行中…"
@@ -13628,6 +13768,10 @@ msgstr "保存しましたが、このサーバーはログインを本来のサ
 msgid "Saved."
 msgstr "保存しました。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "メモリにメモを保存しています"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13835,6 +13979,14 @@ msgstr "保管庫を検索"
 msgid "Search: {0}"
 msgstr "検索: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "ウェブを検索しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "ウェブで {subject} を検索しています"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14010,6 +14162,10 @@ msgstr "Enterで送信"
 msgid "sender"
 msgstr "送信者"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "メールを送信しています"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14107,6 +14263,10 @@ msgstr "Laresをセットアップ"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "通知を設定"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "ボットを設定しています"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14972,6 +15132,7 @@ msgstr "開始中"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "開始中…"
 
@@ -15615,8 +15776,7 @@ msgstr "思考: {0}"
 msgid "Thinking: {level}"
 msgstr "思考: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "思考中…"
 
@@ -16635,10 +16795,30 @@ msgstr "{0}のコンピューターを更新中"
 msgid "Updating {name}’s Computer"
 msgstr "{name}のコンピューターを更新中"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "ルーティンを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "スキルを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "表を更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "メールを更新しています"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "チームのコンピューターを更新中"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "カレンダーを更新しています"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16870,6 +17050,26 @@ msgstr "このサーバー自身の{hostCredentialSource}認証情報を使用�
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "このサーバー自身の{source}認証情報を使って{provider}にアクセスします。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} を使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "接続済みアプリを使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "ツールを使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "ウェブページを操作しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "コンピュータを操作しています"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "APIキーを使用中"
@@ -16877,6 +17077,10 @@ msgstr "APIキーを使用中"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "自分の API キーを使用中。無料プランは{freeUntil}に終了します。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using your computer"
+msgstr "お使いのパソコンを操作しています"
 
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -17045,6 +17249,18 @@ msgstr "ログインを待っています"
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "ログインを待っています。コードの有効期限は約{minutes}分です。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "操作の引き継ぎを待っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "回答を待っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your approval"
+msgstr "承認を待っています"
 
 #: apps/mobile/lib/vault/credential-providers.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
@@ -17315,7 +17531,6 @@ msgstr "作業の指示"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17356,6 +17571,22 @@ msgstr "メッセージを書く"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "このルーティンで行うことを書いてください。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} を書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "ファイルを書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "ページを書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "メッセージを書いています"
 
 #: packages/i18n/src/billing.ts
 msgid "year"

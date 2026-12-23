@@ -2372,6 +2372,10 @@ msgstr "Попросите этого бота в чате настроить з
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Обратитесь за помощью к администратору сервера или настройте почтового провайдера на сервере, чтобы включить сброс пароля."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Спрашивает другого бота"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2420,6 +2424,14 @@ msgstr "Прикрепить как файл"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "Прикрепить файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Прикрепляет {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Прикрепляет файл"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3435,9 +3447,25 @@ msgstr "Проверка подключения…"
 msgid "Checking local CLI…"
 msgstr "Проверка локального CLI…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Проверяет память"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Проверяет сценарии"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "Проверка этого компьютера…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Проверяет ваших ботов"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Проверяет ваши страницы"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4193,6 +4221,10 @@ msgstr "Подключение с {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "Подключено."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Подключает приложение"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6306,6 +6338,18 @@ msgstr "Создано"
 msgid "Created routine \"{name}\""
 msgstr "Создана задача «{name}»"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Создаёт таблицу"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Создаёт видео"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Создаёт изображение"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7900,6 +7944,10 @@ msgstr "Найти страницу"
 msgid "Find in chat"
 msgstr "Найти в чате"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Ищет подходящий инструмент"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8067,6 +8115,10 @@ msgstr "Токен шлюза"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "URL шлюза"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Подбирает товары"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8243,6 +8295,14 @@ msgstr "Группы, в которых останется меньше двух
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "Вернуть управление"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Передаёт работу: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Передаёт работу помощнику"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9495,6 +9555,18 @@ msgstr "Длительное нажатие, чтобы закрепить, пе
 msgid "Long text"
 msgstr "Длинный текст"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Looking at the screen"
+msgstr "Смотрит на экран"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Просматривает переписку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Просматривает файлы"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Looks like it contains a key"
@@ -9585,6 +9657,14 @@ msgstr "Сделать личным"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "Сделать общим"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Строит диаграмму"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Составляет таблицу"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11423,6 +11503,18 @@ msgstr "URL-адрес сервера, совместимого с OpenAI"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Открывает {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Открывает файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Открывает веб-страницу"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "Открывает окно печати браузера. Выберите «Сохранить как PDF»."
@@ -11501,6 +11593,10 @@ msgstr "Параметры организации"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Настройки организации"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Упорядочивает ваших ботов"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -11973,6 +12069,10 @@ msgstr "Закреплённые"
 msgid "Pinned messages"
 msgstr "Закреплённые сообщения"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Звонит"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "По обычному HTTP этот компьютер не привязать. Используйте HTTPS или локальный (loopback) сервер."
@@ -12065,6 +12165,10 @@ msgstr "Ревьюер PR"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "Предпочтения"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Готовит вопрос для вас"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12368,6 +12472,34 @@ msgstr "Читать ответы вслух"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "Читайте почтовую переписку ботов, отвечайте на письма и подтверждайте отправку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Читает {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Читает файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Читает навык"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Читает таблицу"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Читает веб-страницу"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Читает почту"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Читает ваш календарь"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13413,6 +13545,14 @@ msgstr "Выполняется {name}…"
 msgid "Running {workingRoutine}…"
 msgstr "Выполняется {workingRoutine}…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command"
+msgstr "Выполняет команду"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Выполняет команду на вашем компьютере"
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
 msgstr "Выполняется…"
@@ -13628,6 +13768,10 @@ msgstr "Сохранено, но этот сервер подставляет л
 msgid "Saved."
 msgstr "Сохранено."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Сохраняет заметку в память"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13835,6 +13979,14 @@ msgstr "Поиск в хранилище"
 msgid "Search: {0}"
 msgstr "Поиск: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Ищет в интернете"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Ищет в интернете: {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14010,6 +14162,10 @@ msgstr "Отправлять по Enter"
 msgid "sender"
 msgstr "отправитель"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Отправляет письмо"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14107,6 +14263,10 @@ msgstr "Настройка Lares"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "Настроить уведомления"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Настраивает бота"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14972,6 +15132,7 @@ msgstr "Запуск"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "Запуск…"
 
@@ -15615,8 +15776,7 @@ msgstr "Размышление: {0}"
 msgid "Thinking: {level}"
 msgstr "Рассуждение: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "Размышление…"
 
@@ -16635,10 +16795,30 @@ msgstr "Обновление компьютера {0}"
 msgid "Updating {name}’s Computer"
 msgstr "Обновление компьютера {name}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Обновляет сценарий"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Обновляет навык"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Обновляет таблицу"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Обновляет почту"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "Обновление компьютера команды"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Обновляет ваш календарь"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16870,6 +17050,26 @@ msgstr "Использует собственные учётные данные 
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "Использует собственные учётные данные {source} этого сервера для доступа к {provider}."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Использует {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Использует подключённое приложение"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Использует инструмент"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Работает с веб-страницей"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Работает на компьютере"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "Используется ваш API-ключ"
@@ -16877,6 +17077,10 @@ msgstr "Используется ваш API-ключ"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "Используется ваш API-ключ. Бесплатный тариф закончится {freeUntil}."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using your computer"
+msgstr "Работает на вашем компьютере"
 
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -17045,6 +17249,18 @@ msgstr "Ожидаем вашего входа"
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "Ожидаем вашего входа. Код истечёт примерно через {minutes} мин."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Ждёт, когда вы возьмёте управление"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Ждёт вашего ответа"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your approval"
+msgstr "Ждёт вашего одобрения"
 
 #: apps/mobile/lib/vault/credential-providers.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
@@ -17315,7 +17531,6 @@ msgstr "Рабочие инструкции"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17356,6 +17571,22 @@ msgstr "Напишите сообщение"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Опишите, что должна делать эта задача."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Пишет {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Пишет файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Пишет страницу"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Пишет вам"
 
 #: packages/i18n/src/billing.ts
 msgid "year"

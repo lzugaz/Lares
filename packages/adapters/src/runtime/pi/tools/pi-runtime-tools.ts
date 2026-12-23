@@ -9,6 +9,7 @@ import type {
   ConnectorTool,
   ModelCallObserver,
 } from "@lares/adapter-kit";
+import type { ActivityStep } from "@lares/contracts";
 import { FLEET_TOOL_NAMES } from "@lares/contracts";
 import { batchActions, humanizeToolName, redactSecrets } from "@lares/core";
 import { MAX_APPROVAL_DETAIL_LENGTH } from "../../../approvals/approval-ask.js";
@@ -48,6 +49,7 @@ import { sanitizeSensitiveText } from "../pi-runtime-errors.js";
 import { clipToolResultText } from "../pi-runtime-limits.js";
 import type { RuntimeModelTarget } from "../pi-runtime-models.js";
 import { recordPiTelemetryContent, withPiTelemetrySpan } from "../usage/pi-telemetry.js";
+import { activityStep } from "./pi-activity-step.js";
 import { COMPUTER_MODE_TOOLS } from "./pi-runtime-computer-mode.js";
 import { parametersFor, prepareFleetArguments } from "./pi-runtime-tool-parameters.js";
 import { boundAgentToolResult, serializeToolResult } from "./pi-runtime-tool-result.js";
@@ -215,6 +217,19 @@ function batchStepActions(tool: ConnectorTool | undefined, args: unknown): strin
   if (!complete || actions.length > MAX_STEP_ACTIONS) return [];
   if (!actions.every((action) => STEP_ACTION_NAME.test(action))) return [];
   return actions.map(humanizeToolName);
+}
+
+/** The live line's data form: the action and the one safe thing it is about. */
+export function toolActivityStep(
+  toolName: string,
+  args: unknown,
+  findTool?: (name: string) => ConnectorTool | undefined,
+): ActivityStep {
+  const record = args && typeof args === "object" ? (args as Record<string, unknown>) : {};
+  if (toolName === USE_TOOL)
+    return toolActivityStep(String(record.name), record.arguments, findTool);
+  const tool = findTool?.(toolName);
+  return activityStep(toolName, args, tool, batchStepActions(tool, args));
 }
 
 /** One human-readable line describing a tool call, shown live in the thread. */

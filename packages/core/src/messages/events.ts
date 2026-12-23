@@ -5,6 +5,7 @@ import type {
   ToolHistory,
   ToolStepCall,
 } from "@lares/contracts";
+import { ActivityStep } from "@lares/contracts";
 import { preserveIdentitySource } from "../bots/identity-source.js";
 import { cloudAgentBlockFromPayload } from "../integrations/cloud-agent.js";
 import { sliceWellFormed } from "../primitives/slice-well-formed.js";
@@ -376,6 +377,12 @@ export function reduceLiveMessageBlocks(
     update.type === "progress"
       ? update.payload?.activity === true
       : tail?.kind === "progress" && tail.activity === true;
+  const step =
+    update.type === "progress"
+      ? activityStepFrom(update.payload?.step)
+      : tail?.kind === "progress"
+        ? tail.step
+        : undefined;
   const shown =
     update.type === "progress"
       ? update.payload?.shown === true
@@ -393,6 +400,7 @@ export function reduceLiveMessageBlocks(
       kind: "progress",
       text: tailText,
       ...(activity ? { activity: true as const } : {}),
+      ...(activity && step ? { step } : {}),
       ...(shown ? { shown: true as const } : {}),
       ...(pendingToolNames.length > 0 ? { pendingToolNames } : {}),
     },
@@ -418,6 +426,20 @@ export function liveMessageComposing(blocks: readonly MessageBlock[]): boolean {
     !tail.pendingToolNames?.length &&
     tail.text.trim().length > 0
   );
+}
+
+function activityStepFrom(value: unknown): ActivityStep | undefined {
+  if (value === undefined) return undefined;
+  const parsed = ActivityStep.safeParse(value);
+  return parsed.success ? parsed.data : undefined;
+}
+
+/** What the newest live message's status line says, as data, when the runtime sent it so. */
+export function liveActivityStep(
+  messages: readonly { id: string; blocks: readonly MessageBlock[] }[],
+): ActivityStep | undefined {
+  const tail = messages.findLast((message) => message.id.startsWith("progress:"))?.blocks.at(-1);
+  return tail?.kind === "progress" && tail.activity ? tail.step : undefined;
 }
 
 /** The tool status line the newest live message is showing ("Searching the web: …"), if any. */
