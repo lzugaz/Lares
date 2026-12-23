@@ -64,11 +64,11 @@ interface TableRecord {
   botAccess: Array<{ botId: string; permission: string }>;
 }
 
-const ACCESS = { include: { botAccess: true } } as const;
+export const ACCESS = { include: { botAccess: true } } as const;
 const toJson = (value: unknown) => value as Prisma.InputJsonValue;
 const notFound = () => new ClientError("NOT_FOUND", "Table not found");
 
-function readTableColumns(id: string, raw: unknown): DataTableColumn[] {
+export function readTableColumns(id: string, raw: unknown): DataTableColumn[] {
   return readJsonColumn(ColumnsSchema, raw, { table: "data_tables", column: "columns", id }, { fallback: [] });
 }
 
@@ -105,7 +105,7 @@ function toRowDto(row: { id: string; tableId: string; values: unknown; createdAt
 }
 
 /** The one door to a table: a table the actor cannot read does not exist for it. */
-async function requireTable(
+export async function requireTable(
   db: Db,
   actor: TableActor,
   tableId: string,
@@ -274,7 +274,7 @@ export async function deleteTable(
 }
 
 /** Takes the table's row lock so concurrent writers see one another's changes. */
-async function lockTable(tx: Prisma.TransactionClient, tableId: string) {
+export async function lockTable(tx: Prisma.TransactionClient, tableId: string) {
   await tx.dataTable.update({ where: { id: tableId }, data: { updatedAt: new Date() } });
 }
 
@@ -533,7 +533,13 @@ export async function getTableBotAccess(
 ): Promise<DataTableBotAccessList> {
   if (actor.botId) throw new ClientError("FORBIDDEN", "Only a person can see who a table is shared with.");
   const { table } = await requireTable(prisma, actor, tableId, "read");
+  const links = await prisma.dataTableBotLink.findMany({
+    where: { tableId },
+    orderBy: [{ createdAt: "asc" }, { botId: "asc" }],
+    select: { botId: true },
+  });
   return {
+    linkedBotIds: links.map((link) => link.botId),
     defaultAccess: table.defaultBotAccess === "read" || table.defaultBotAccess === "write" ? table.defaultBotAccess : null,
     bots: table.botAccess.flatMap((entry) =>
       entry.permission === "read" || entry.permission === "write" || entry.permission === "none"
@@ -553,7 +559,21 @@ export async function setTableBotAccess(
   input: SetTableBotAccessInput,
   events?: Events,
 ): Promise<DataTableBotAccessList> {
-  await requireTable(prisma, actor, input.tableId, "write");
+  await prisma.$transaction(async (db) => {
+    await lockTable(db, input.tableId);
+    await requireTable(db, actor, input.tableId, "write");
+    await changeTableBotAccess(db, actor, input);
+    await dropLinksWithoutWriteAccess(db, input.tableId);
+  });
+  await events?.publishSpaceChange?.(actor.spaceId, "tables");
+  return getTableBotAccess(prisma, { spaceId: actor.spaceId, userId: actor.userId }, input.tableId);
+}
+
+async function changeTableBotAccess(
+  prisma: Prisma.TransactionClient,
+  actor: TableActor,
+  input: SetTableBotAccessInput,
+) {
   if (input.defaultAccess !== undefined) {
     if (actor.botId) throw new ClientError("FORBIDDEN", "Only a person can change who a table is shared with.");
     await prisma.dataTable.update({ where: { id: input.tableId }, data: { defaultBotAccess: input.defaultAccess } });
@@ -569,6 +589,16 @@ export async function setTableBotAccess(
       update: { permission: input.permission },
     });
   }
-  await events?.publishSpaceChange?.(actor.spaceId, "tables");
-  return getTableBotAccess(prisma, { spaceId: actor.spaceId, userId: actor.userId }, input.tableId);
+}
+
+/** A link is only a default for writing, so it goes when the bot can no longer write. */
+async function dropLinksWithoutWriteAccess(db: Prisma.TransactionClient, tableId: string) {
+  const table = await db.dataTable.findUniqueOrThrow({
+    where: { id: tableId },
+    include: { botAccess: true, botLinks: true },
+  });
+  const lost = table.botLinks
+    .filter((link) => botTablePermission(table.defaultBotAccess, table.botAccess, link.botId) !== "write")
+    .map((link) => link.botId);
+  if (lost.length) await db.dataTableBotLink.deleteMany({ where: { tableId, botId: { in: lost } } });
 }

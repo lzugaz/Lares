@@ -22,7 +22,7 @@ import they are the values found in it.
 
 ## Limits
 
-50 columns per table, 10,000 rows per table, 100 KB per row, 500 rows per query, 100 rows per bot
+50 columns per table, 10,000 rows per table, 10 linked tables per bot, 100 KB per row, 500 rows per query, 100 rows per bot
 batch, 10 MB per CSV import. A write over a limit is refused with a plain message.
 
 ## Who can use a table
@@ -43,11 +43,31 @@ doesn't exist.
   no separate group entry.
 - Only people can delete a table or change who can use it. Bots can't delete tables.
 
+## Linked tables
+
+A linked table is where a bot records that kind of thing by default, in every chat and routine.
+When you ask it to track or log something, it adds rows there instead of making a new table or a
+file, and asks if more than one table could be meant. It makes a CSV file only when you ask for a
+file or an export. Rows you add or change by hand are the same rows the bot reads.
+
+Link or unlink a table in one of three ways:
+
+- On the table, select **Link a bot** (it then shows the linked bots' names) and check the bots.
+- In a bot's **Settings**, under **Linked tables**, add a table with **+** or remove one.
+- Tell the bot, for example "put my expenses in the Expenses table".
+
+A link gives no access. A bot can be linked only to a table it can already edit, and the link is
+removed if it can no longer edit it. A bot can link only itself, and only in your own chats and
+routines, not when a webhook, another bot or someone else in a messaging channel started the run.
+A bot can have up to 10 linked tables. In messaging chats with other people, the bot is not told
+which tables are linked to it.
+
 ## Bot tools
 
 Bots can list tables and read a schema (`tables`), query rows with filters and sorting
-(`table_query`), insert, update and delete rows, create a table, add or change columns, and share
-a table (`table_share`). They may use a column's name or its id.
+(`table_query`), insert, update and delete rows, create a table, add or change columns, link a
+table to themselves (`table_link`), and share a table (`table_share`). They may use a column's
+name or its id. A bot can't create a table with the same name as one it can already see.
 
 Deleting rows (`table_delete_rows`), changing or removing a column (`table_change_column`) and
 sharing (`table_share`) go through the [approvals](./approvals.md) flow. Reading and inserting

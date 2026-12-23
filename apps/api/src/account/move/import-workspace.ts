@@ -99,6 +99,11 @@ export class WorkspaceImport {
           permission: entry.permission,
         }));
         if (access.length) await this.prisma.dataTableBotAccess.createMany({ data: access });
+        const links = record.linkedBotIds.map((botId) => ({
+          tableId: id,
+          botId: this.mapped(botId),
+        }));
+        if (links.length) await this.prisma.dataTableBotLink.createMany({ data: links });
         this.pendingTables.push({ id, record });
         this.tables++;
         return;

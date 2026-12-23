@@ -2,6 +2,7 @@ import { FLEET_WRITE_TOOL_NAMES } from "@lares/contracts";
 import { runReadsThreadHistory, toolRequiresExplicitApproval } from "@lares/core";
 import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { SCHEDULE_TOOL_NAMES } from "../../tools/schedule-tools.js";
+import { recordKeepingInstruction } from "../tools/linked-tables.prompt.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
 import { DESKTOP_HELD_FOR_TAKEOVER_MESSAGE } from "../turn/takeover-resume.prompt.js";
 import { replyGuidanceForOfferedTools } from "./run-replies.prompt.js";
@@ -474,6 +475,8 @@ export function userTurnInstructions(parts: {
   /** True when the bot has archived memory entries and read_memory_archive is offered. */
   memoryArchiveOffered?: boolean;
   userComputer?: UserComputerState;
+  /** The run can add table rows; `link` when it can also link a table. */
+  recordTables?: { link: boolean };
 }): (string | undefined)[] {
   return [
     LARES_PLATFORM_INSTRUCTION,
@@ -492,6 +495,7 @@ export function userTurnInstructions(parts: {
       : undefined,
     parts.taskCatalogInstruction,
     parts.workspaceInstruction,
+    parts.recordTables ? recordKeepingInstruction(parts.recordTables.link) : undefined,
     parts.agentEnvironmentInstruction,
     "A bot and a subagent are different. Never use both for the same request.",
     offeredBuiltinClause(

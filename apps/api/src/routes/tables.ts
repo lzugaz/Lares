@@ -9,10 +9,12 @@ import {
   getTableBotAccess,
   importTableCsv,
   insertTableRows,
+  listBotTables,
   listTables,
   queryTableRowsFor,
   removeTableColumn,
   setTableBotAccess,
+  setTableLink,
   updateTable,
   updateTableColumn,
   updateTableRow,
@@ -91,6 +93,13 @@ export function tablesRoutes(ctx: RouterContext) {
       setBotAccess: tables.setBotAccess.handler(async ({ context, input }) =>
         setTableBotAccess(deps.prisma, await personIn(context.actor), input, deps.events),
       ),
+      forBot: tables.forBot.handler(async ({ context, input }) =>
+        listBotTables(deps.prisma, await personIn(context.actor), input.botId),
+      ),
+      setLink: tables.setLink.handler(async ({ context, input }) => {
+        await setTableLink(deps.prisma, await personIn(context.actor), input, deps.events);
+        return { ok: true as const };
+      }),
     },
   };
 }

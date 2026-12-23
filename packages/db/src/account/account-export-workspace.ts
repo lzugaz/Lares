@@ -46,7 +46,10 @@ export async function* tableRecords(
   const tables = await prisma.dataTable.findMany({
     where: { spaceId: scope.spaceId, ...madeByExporter(scope) },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-    include: { botAccess: { orderBy: { botId: "asc" } } },
+    include: {
+      botAccess: { orderBy: { botId: "asc" } },
+      botLinks: { orderBy: { botId: "asc" } },
+    },
   });
   for (const table of tables) {
     const permission = (value: string | null) =>
@@ -67,6 +70,7 @@ export async function* tableRecords(
         const granted = permission(value);
         return granted && scope.botIds.has(botId) ? [{ botId, permission: granted }] : [];
       }),
+      linkedBotIds: table.botLinks.flatMap(({ botId }) => (scope.botIds.has(botId) ? [botId] : [])),
       ...creator(scope, table),
       createdAt: iso(table.createdAt),
       updatedAt: iso(table.updatedAt),

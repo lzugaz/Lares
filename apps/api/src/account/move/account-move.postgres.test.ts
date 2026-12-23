@@ -187,6 +187,8 @@ describePostgres("moving an account to a new computer (PostgreSQL)", () => {
         data: { tableId: people.id, botId: bot, permission: "read" },
       });
 
+      await prisma.dataTableBotLink.create({ data: { tableId: deals.id, botId: bot } });
+
       const collection = await prisma.collection.create({
         data: { spaceId: sourceSpace, name: "CRM", fields: [], views: [], createdByUserId: source },
       });
@@ -342,7 +344,7 @@ describePostgres("moving an account to a new computer (PostgreSQL)", () => {
       const moved = await prisma.bot.findFirstOrThrow({ where: { spaceId: space } });
       const tables = await prisma.dataTable.findMany({
         where: { spaceId: space },
-        include: { rows: true, botAccess: true },
+        include: { rows: true, botAccess: true, botLinks: true },
       });
       const people = tables.find((table) => table.name === "People")!;
       const deals = tables.find((table) => table.name === "Deals")!;
@@ -351,6 +353,7 @@ describePostgres("moving an account to a new computer (PostgreSQL)", () => {
       ]);
       expect(people.defaultBotAccess).toBeNull();
       expect(people.botAccess).toMatchObject([{ botId: moved.id, permission: "read" }]);
+      expect(deals.botLinks).toMatchObject([{ botId: moved.id }]);
       expect(deals.columns).toMatchObject([{ type: "link", linkTableId: people.id }]);
       expect(Object.values(deals.rows[0]!.values as object)).toEqual([people.rows[0]!.id]);
 

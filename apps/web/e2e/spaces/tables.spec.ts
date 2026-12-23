@@ -3,6 +3,7 @@ import {
   captureScreenshot,
   completeOnboarding,
   createNamedBot,
+  openBotSettings,
   openUserSettings,
   signup,
 } from "../helpers/helpers";
@@ -16,6 +17,7 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await signup(page, email, "password12", "Tables QA");
   await completeOnboarding(page);
   await createNamedBot(page, "Planner");
+  const botUrl = page.url();
 
   await page.getByTestId("user-menu-trigger").click();
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -75,6 +77,14 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.getByRole("button", { name: "Remove filter" }).click();
   await page.keyboard.press("Escape");
 
+  // Link the table to a bot from the table, then see and remove it in the bot's settings.
+  const linkedBots = page.getByRole("button", { name: "Linked bots" });
+  await linkedBots.click();
+  await page.getByRole("menuitemcheckbox", { name: "Planner" }).click();
+  await expect(linkedBots).toContainText("Planner");
+  await page.keyboard.press("Escape");
+  await captureScreenshot(page, testInfo, "tables-linked");
+
   await page.getByRole("button", { name: "Share with bots" }).click();
   const share = page.getByRole("dialog", { name: "Share with bots" });
   await expect(share.getByRole("checkbox", { name: "Edit Planner" })).toBeChecked();
@@ -86,6 +96,24 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.getByRole("link", { name: "Back to tables" }).click();
   await expect(page.getByRole("link", { name: /Job applications/ })).toContainText("4 rows");
   await captureScreenshot(page, testInfo, "tables-list");
+
+  // The bot's settings list the link made above; unlinking there offers the table again.
+  // Planner lost view access above, which dropped the link, so link it afresh.
+  await page.getByRole("link", { name: /Job applications/ }).click();
+  await page.getByRole("button", { name: "Share with bots" }).click();
+  await share.getByRole("checkbox", { name: "Edit Planner" }).click();
+  await expect(share.getByRole("checkbox", { name: "Edit Planner" })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await page.goto(botUrl);
+  await openBotSettings(page);
+  await page.getByRole("button", { name: "Link a table" }).click();
+  await page.getByRole("menuitem", { name: "Job applications" }).click();
+  const unlink = page.getByRole("button", { name: "Unlink Job applications" });
+  await expect(unlink).toBeVisible();
+  await captureScreenshot(page, testInfo, "tables-bot-settings");
+  await unlink.click();
+  await expect(unlink).toHaveCount(0);
+  await page.goto(new URL("/app/tables", botUrl).toString());
 
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(

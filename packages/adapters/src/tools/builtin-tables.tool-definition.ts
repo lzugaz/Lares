@@ -29,7 +29,7 @@ export const tableToolDefinitions: ConnectorTool[] = [
   {
     name: "tables",
     description:
-      "List the tables you can use (a table is a small database the user and their bots share), or pass table_id to see one table's columns and row count. Check here before creating a new table.",
+      "List the tables you can use (a table is a small database the user and their bots share), or pass table_id to see one table's columns and row count. Records the user keeps adding to live here, not in files. Check here before creating a new table.",
     inputSchema: {
       type: "object",
       properties: { table_id: { type: "string", description: "Describe this table." } },
@@ -127,7 +127,7 @@ export const tableToolDefinitions: ConnectorTool[] = [
   },
   {
     name: "table_create",
-    description: `Create a table, for example for job applications or expenses. It starts shared with you only; the user can share it with other bots. At most ${DATA_TABLE_LIMITS.maxColumns} columns and ${DATA_TABLE_LIMITS.maxRows} rows.`,
+    description: `Create a table for records that keep growing, such as job applications or expenses, when no existing table fits (check tables first). It starts shared with you only; the user can share it with other bots. At most ${DATA_TABLE_LIMITS.maxColumns} columns and ${DATA_TABLE_LIMITS.maxRows} rows.`,
     inputSchema: {
       type: "object",
       properties: {
@@ -136,6 +136,19 @@ export const tableToolDefinitions: ConnectorTool[] = [
         columns: { type: "array", items: columnSpec },
       },
       required: ["name", "columns"],
+    },
+  },
+  {
+    name: "table_link",
+    description:
+      "Link a table to yourself as your default place for that kind of record, in every chat and routine, or unlink it. Use when the user says where something should be recorded. You must be able to edit the table; this changes no one's access.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        table_id: tableId,
+        linked: { type: "boolean", description: "False to unlink. Default true." },
+      },
+      required: ["table_id"],
     },
   },
   {

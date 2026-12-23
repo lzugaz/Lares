@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Link tables to a bot.** Choose where a bot records things, from the table (**Link a bot**), from the bot's **Settings** (**Linked tables**), or by telling it ("put my expenses in the Expenses table"). It then adds to that table in every chat and routine instead of starting a new table or a file ([Tables](docs/tables.md#linked-tables)).
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
 - **Open things beside the chat.** A table a bot sends, a file preview and a link to one of your Tables now open in the panel next to the chat, with **Full view** and close.
@@ -25,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Records go into tables.** With Tables on, a bot keeps ongoing records in a table rather than sometimes writing a CSV file; it makes a file when you ask for one.
 - **Scrolling wide tables sideways.** On the Tables page the sideways scrollbar now stays at the bottom of the screen instead of under the last row, and tables in chat fit short windows.
 - **Calls feel like talking.** The bot answers sooner after you stop, starts speaking at its first sentence while still writing, keeps replies short, and says "One moment." before a slow step.
 - **Talk over the bot.** Speaking now stops it on desktop and with the built-in voice too, not only with browser speech recognition. The call shows when it is listening, thinking or speaking.

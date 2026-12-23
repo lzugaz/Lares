@@ -2897,6 +2897,10 @@ msgstr "Boty mogą korzystać z każdego zaimportowanego loginu, dopóki nie zmi
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Boty we wszystkich przestrzeniach bez własnego dostawcy przestaną z niego korzystać."
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Bots that save records here"
+msgstr "Boty zapisujące tu dane"
+
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "Boty korzystają z kont osoby, która do nich pisze"
@@ -3076,6 +3080,10 @@ msgstr "Aparat"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Można przeglądać bez logowania"
+
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Can't edit"
+msgstr "Nie może edytować"
 
 #: apps/web/src/App.tsx
 msgid "Can't reach the server."
@@ -4661,6 +4669,11 @@ msgstr "Nie udało się zmienić hasła"
 #: apps/mobile/app/(settings)/organization/members.tsx
 msgid "Could not change role"
 msgstr "Nie udało się zmienić roli"
+
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Could not change the link"
+msgstr "Nie udało się zmienić powiązania"
 
 #: apps/mobile/app/chat-model.tsx
 #: apps/web/src/pages/shell/composer/composer-model-picker.tsx
@@ -9361,6 +9374,14 @@ msgstr "Połącz {0}"
 msgid "Link {providerName}"
 msgstr "Połącz {providerName}"
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Link a bot"
+msgstr "Powiąż bota"
+
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Link a table"
+msgstr "Powiąż tabelę"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Link copied"
@@ -9375,9 +9396,17 @@ msgstr "Połącz wiadomości prywatne"
 msgid "Link to a row"
 msgstr "Odnośnik do wiersza"
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Linked bots"
+msgstr "Powiązane boty"
+
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Linked records"
 msgstr "Powiązane rekordy"
+
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Linked tables"
+msgstr "Powiązane tabele"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Linked to {linkedApp}"
@@ -16764,6 +16793,11 @@ msgstr "Jednostka"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Unlink"
 msgstr "Odłącz"
+
+#. placeholder {0}: table.name
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Unlink {0}"
+msgstr "Usuń powiązanie z {0}"
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"

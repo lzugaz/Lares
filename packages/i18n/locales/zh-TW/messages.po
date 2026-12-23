@@ -2898,6 +2898,10 @@ msgstr "在你變更每筆匯入登入資訊的機器人設定之前，機器人
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "所有未設定自己供應商的空間中的機器人將停止使用它。"
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Bots that save records here"
+msgstr "在此儲存記錄的機器人"
+
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Bots use the accounts of whoever messages them"
 msgstr "機器人會使用傳訊者的帳號"
@@ -3077,6 +3081,10 @@ msgstr "相機"
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "無需登入即可檢視"
+
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Can't edit"
+msgstr "無法編輯"
 
 #: apps/web/src/App.tsx
 msgid "Can't reach the server."
@@ -4662,6 +4670,11 @@ msgstr "無法修改密碼"
 #: apps/mobile/app/(settings)/organization/members.tsx
 msgid "Could not change role"
 msgstr "無法變更角色"
+
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Could not change the link"
+msgstr "無法變更連結"
 
 #: apps/mobile/app/chat-model.tsx
 #: apps/web/src/pages/shell/composer/composer-model-picker.tsx
@@ -9362,6 +9375,14 @@ msgstr "連結 {0}"
 msgid "Link {providerName}"
 msgstr "連結 {providerName}"
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Link a bot"
+msgstr "連結機器人"
+
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Link a table"
+msgstr "連結表格"
+
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Link copied"
@@ -9376,9 +9397,17 @@ msgstr "連結私訊"
 msgid "Link to a row"
 msgstr "連結到列"
 
+#: apps/web/src/components/tables/linked-bots-menu.tsx
+msgid "Linked bots"
+msgstr "已連結的機器人"
+
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Linked records"
 msgstr "關聯記錄"
+
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Linked tables"
+msgstr "已連結的表格"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Linked to {linkedApp}"
@@ -16765,6 +16794,11 @@ msgstr "單位"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Unlink"
 msgstr "取消關聯"
+
+#. placeholder {0}: table.name
+#: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
+msgid "Unlink {0}"
+msgstr "取消連結 {0}"
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Unlisted model"

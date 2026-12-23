@@ -53,6 +53,13 @@ export const CORE_BUILTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
   "run_subagent",
   "message_bot",
   "skill_read",
+  // Listed like the file tools, or a file is the easier place to keep records.
+  "tables",
+  "table_query",
+  "table_insert",
+  "table_update",
+  "table_create",
+  "table_link",
   "update_bot",
   "update_preferences",
   "remember",
