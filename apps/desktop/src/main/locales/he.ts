@@ -265,4 +265,5 @@ export const HE_MESSAGES: Record<string, string> = {
     "המחשב שלך צריך אפליקציה חינמית בשם Docker Desktop כדי להפעיל את Lares. הורד אותה, התקן אותה ופתח אותה פעם אחת. Lares ימשיך מעצמו.",
   "Send the window in front to a bot when you press the shortcut?":
     "לשלוח את החלון הקדמי לבוט כשלוחצים על הקיצור?",
+  "Let {bot} use this computer until you stop?": "לאפשר ל-{bot} להשתמש במחשב הזה עד לעצירה?",
 };

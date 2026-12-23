@@ -1,0 +1,47 @@
+import type { HostScreen, HostScreenPoint } from "@lares/adapters/host-screen";
+import { HostScreenError } from "@lares/adapters/host-screen";
+
+const LIVE_TAKEN_OVER_MESSAGE =
+  "The user took back the mouse and keyboard, so nothing more was done. Stop, and wait for them to say what next.";
+
+interface LiveControls {
+  paused(): boolean;
+  during<T>(action: () => Promise<T>): Promise<T>;
+  /** Called around a batch that presses Escape, which would otherwise end Live. */
+  pressingEscape<T>(action: () => Promise<T>): Promise<T>;
+}
+
+/**
+ * The computer's screen as bots reach it, with Live's say on top: no action runs once the person
+ * has taken over, and pointing draws on their screen.
+ */
+export function liveHostScreen(
+  screen: HostScreen,
+  controls: LiveControls,
+  point: (mark: HostScreenPoint) => Promise<void>,
+): HostScreen {
+  return {
+    observe: (scope, app, options) => screen.observe(scope, app, options),
+    act(scope, app, actions) {
+      const run = () =>
+        controls.during(() =>
+          screen.act(
+            {
+              ...scope,
+              guard: () => {
+                if (controls.paused()) throw new HostScreenError(LIVE_TAKEN_OVER_MESSAGE);
+              },
+            },
+            app,
+            actions,
+          ),
+        );
+      const escapes = actions.some(
+        (action) => action.kind === "key" && /^esc(ape)?$/i.test(action.key),
+      );
+      return escapes ? controls.pressingEscape(run) : run();
+    },
+    point,
+    close: () => screen.close(),
+  };
+}

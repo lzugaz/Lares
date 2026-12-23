@@ -25,6 +25,7 @@ export const COMPUTER_MODE_TOOLS = new Set([
   "request_takeover",
   "user_computer_observe",
   "user_computer_act",
+  "user_computer_point",
 ]);
 
 export function turnModelSelection(config: AgentRunModel): TurnModelSelection {

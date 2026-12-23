@@ -656,7 +656,6 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
           onRetentionError,
         )
       : undefined;
-
   const stopOrganizationDeletions = startHourlySweep(
     finishStalledOrganizationDeletions({
       ...spaceDeletionDeps,
@@ -686,6 +685,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     organizationLoginBrowser: await organizationLoginBrowser(env.encryptionKey),
     // The server's own screen is independent of a routine's paired-computer approval.
     userDevices: userDevicesOverride ?? userDevices,
+    liveDevices: botUserDevices,
     browserEgressEnabled,
     mediaGeneration,
     pageRevisions,

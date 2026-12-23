@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap ([Live mode](docs/computer.md#live-mode)).
+
 ## [0.1.6] - 2026-12-23
 
 ### Added

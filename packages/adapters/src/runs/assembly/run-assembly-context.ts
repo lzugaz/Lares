@@ -11,6 +11,7 @@ import { readRoutineItems } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
+import { loadLiveRun } from "../../live/live-run.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
 import { shownRecalledMemory } from "../../memory/recalled-memory.js";
 import { loadUserProfileBlock } from "../../memory/user-profile.js";
@@ -198,6 +199,14 @@ export async function createRunContext(
     runId,
   };
 
+  const live = await loadLiveRun(deps.prisma, {
+    clientNonce: parts.capabilities.sourceMessage?.clientNonce,
+    userId: run.userId,
+    botId: bot.id,
+    threadId: thread.id,
+    model: parts.capabilities.mainRunModel,
+  });
+
   const ctx: RunContext = {
     deps,
     providers: {
@@ -224,6 +233,7 @@ export async function createRunContext(
     fleetRun,
     model: { provider: parts.model.runModelProvider, id: parts.model.runModelId },
     secrets: runSecrets,
+    ...(live ? { live } : {}),
     source: {
       ownerStartedRun,
       meetingChat: parts.meetingChat,

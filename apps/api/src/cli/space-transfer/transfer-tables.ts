@@ -305,6 +305,7 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   work_activity_tokens: { skip: DEVICE, count: OWN },
   work_activity_start_tokens: { skip: DEVICE, count: OWN },
   user_devices: { skip: DEVICE, count: OWN },
+  live_sessions: { skip: DEVICE, count: OWN },
   user_device_connections: { skip: DEVICE },
   device_grants: { skip: DEVICE },
   device_invocations: { skip: QUEUED, ...leftWith(IN_SPACES) },

@@ -156,7 +156,48 @@ interface LaresDesktopAskScreen {
   close: () => Promise<void>;
 }
 
+/** The global shortcut that starts Live: talk, while a bot sees and works this computer. */
+export interface DesktopLiveSettings {
+  enabled: boolean;
+  /** An Electron accelerator such as `CommandOrControl+Shift+L`. */
+  accelerator: string;
+}
+
+export interface DesktopLiveState extends DesktopLiveSettings {
+  /** False while on but the system or another app holds the shortcut. */
+  registered: boolean;
+}
+
+export interface DesktopLiveStart {
+  /** Why Live did not start. */
+  problem: "declined" | "permissions" | "unavailable" | null;
+  /** The paired device a remote server drives; null for the server on this computer. */
+  deviceId: string | null;
+}
+
+/** `paused`: the person took the mouse or keyboard back. `stop`: Esc was pressed twice. */
+export type DesktopLiveControl = "paused" | "stop";
+
+interface LaresDesktopLive {
+  state: () => Promise<DesktopLiveState | null>;
+  update: (settings: DesktopLiveSettings) => Promise<DesktopLiveState | null>;
+  /** The Ask about my screen box only: opens the Live bar for that bot. */
+  open: (botId: string) => Promise<void>;
+  /** The bar's own page only: asks the person, with a native prompt, then starts watching. */
+  begin: (botName: string) => Promise<DesktopLiveStart | null>;
+  /** The bar's own page only: while true, the person's mouse or keyboard pauses the bot. */
+  working: (active: boolean) => Promise<void>;
+  /** The bar's own page only: ends capture and closes the bar. */
+  close: () => Promise<void>;
+  /** The bar's own page only: the screen as a base64 JPEG, held in memory only. */
+  onFrame: (listener: (frame: string) => void) => () => void;
+  /** The bar's own page only. */
+  onControl: (listener: (control: DesktopLiveControl) => void) => () => void;
+}
+
 export interface LaresDesktop {
+  /** Absent on older desktop releases and where the screen cannot be worked. */
+  live?: LaresDesktopLive;
   /** Absent on older desktop releases. */
   askScreen?: LaresDesktopAskScreen;
   /** Absent on older desktop releases. */

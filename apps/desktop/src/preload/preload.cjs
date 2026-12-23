@@ -51,6 +51,27 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     openChat: (target) => ipcRenderer.invoke("desktop.askScreen.openChat", target),
     close: () => ipcRenderer.invoke("desktop.askScreen.close"),
   },
+  // Working the screen is a macOS and Windows feature.
+  ...(process.platform !== "linux" && {
+    live: {
+      state: () => ipcRenderer.invoke("desktop.live.state"),
+      update: (settings) => ipcRenderer.invoke("desktop.live.update", settings),
+      open: (botId) => ipcRenderer.invoke("desktop.live.open", botId),
+      begin: (botName) => ipcRenderer.invoke("desktop.live.begin", botName),
+      working: (active) => ipcRenderer.invoke("desktop.live.working", active),
+      close: () => ipcRenderer.invoke("desktop.live.close"),
+      onFrame: (listener) => {
+        const handler = (_event, frame) => listener(frame);
+        ipcRenderer.on("desktop.live.frame", handler);
+        return () => ipcRenderer.off("desktop.live.frame", handler);
+      },
+      onControl: (listener) => {
+        const handler = (_event, control) => listener(control);
+        ipcRenderer.on("desktop.live.control", handler);
+        return () => ipcRenderer.off("desktop.live.control", handler);
+      },
+    },
+  }),
   keepAwake: {
     state: () => ipcRenderer.invoke("desktop.keepAwake.state"),
     update: (enabled) => ipcRenderer.invoke("desktop.keepAwake.update", enabled),

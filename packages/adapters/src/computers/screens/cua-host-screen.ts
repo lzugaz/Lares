@@ -361,6 +361,7 @@ export function createCuaHostScreen(options: CuaHostScreenOptions): HostScreen {
         actions,
         async (action) => perform(await target(app, scope.signal), action, scope.signal),
         async () => observeTarget(await target(app, scope.signal), scope.signal),
+        scope.guard,
       );
     },
     async close() {

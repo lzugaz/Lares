@@ -583,6 +583,13 @@ export async function gateToolCall(
               : []),
         );
 
+  // Marked so it never counts as standing approval once the Live session is over.
+  if (ctx.live && applied && !applied.duplicate && USER_COMPUTER_TOOLS.has(name))
+    await deps.prisma.externalEffect.update({
+      where: { id: applied.effect.id },
+      data: { liveSessionId: ctx.live.sessionId },
+    });
+
   if (
     approvalScope?.connectionRevision !== undefined &&
     applied?.duplicate &&
@@ -718,7 +725,11 @@ export async function gateToolCall(
     summary: request.fleetSummary,
     batch: connectorTool?.batch,
     // A standing rule from this card would allow attachments without changing screen permissions.
-    onceOnly: asksEveryTime || explicitApproval || attachesScreenshot,
+    onceOnly:
+      asksEveryTime ||
+      explicitApproval ||
+      attachesScreenshot ||
+      (Boolean(ctx.live) && USER_COMPUTER_TOOLS.has(name)),
     outgoingDraft: connectorTool?.outgoingDraft,
     allowOutgoingDraft:
       Boolean(connectorTool?.outgoingDraft || connectorTool?.batch?.outgoingDrafts) &&

@@ -48,7 +48,15 @@ export const hostScreenAction = z.discriminatedUnion("kind", [
 ]);
 export type HostScreenAction = z.infer<typeof hostScreenAction>;
 
+const pointCoordinate = z.number().int().min(0).max(1_000);
+
 export const hostScreenMethods = {
+  screenPoint: {
+    x: pointCoordinate,
+    y: pointCoordinate,
+    label: z.string().trim().min(1).max(60),
+    shape: z.enum(["ring", "arrow"]).optional(),
+  },
   screenObserve: { app, query: z.string().trim().min(1).max(200).optional() },
   screenAct: { app, actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS) },
 };
@@ -70,7 +78,20 @@ export interface HostScreenActResult {
   observation?: HostScreenObservation;
 }
 
-export type HostScreenScope = { botId: string; signal: AbortSignal };
+export type HostScreenScope = {
+  botId: string;
+  signal: AbortSignal;
+  /** Called before each action; throws a HostScreenError once the person has taken over. */
+  guard?: (action: HostScreenAction) => void;
+};
+
+/** A mark drawn over the person's screen, in thousandths of the display's width and height. */
+export interface HostScreenPoint {
+  x: number;
+  y: number;
+  label: string;
+  shape?: "ring" | "arrow";
+}
 
 /**
  * Drives apps on the person's own computer without taking their pointer, keyboard focus, or
@@ -87,6 +108,8 @@ export interface HostScreen {
     app: string,
     actions: readonly HostScreenAction[],
   ): Promise<HostScreenActResult>;
+  /** Absent where nothing can be drawn over the screen. */
+  point?(point: HostScreenPoint): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -118,11 +141,13 @@ export async function actThenObserve(
   actions: readonly HostScreenAction[],
   perform: (action: HostScreenAction) => Promise<void>,
   observe: () => Promise<HostScreenObservation>,
+  guard?: HostScreenScope["guard"],
 ): Promise<HostScreenActResult> {
   let completed = 0;
   let error: string | undefined;
   for (const action of actions) {
     try {
+      guard?.(action);
       await perform(action);
     } catch (caught) {
       if (!(caught instanceof HostScreenError)) throw caught;

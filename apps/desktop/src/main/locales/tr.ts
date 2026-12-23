@@ -268,4 +268,6 @@ export const TR_MESSAGES: Record<string, string> = {
     "Lares'i çalıştırmak için bilgisayarınızın Docker Desktop adlı ücretsiz bir uygulamaya ihtiyacı var. İndirin, kurun ve bir kez açın. Lares gerisini kendisi halleder.",
   "Send the window in front to a bot when you press the shortcut?":
     "Kısayola bastığınızda öndeki pencere bir bota gönderilsin mi?",
+  "Let {bot} use this computer until you stop?":
+    "Siz durdurana kadar {bot} bu bilgisayarı kullansın mı?",
 };

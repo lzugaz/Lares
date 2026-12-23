@@ -288,4 +288,6 @@ export const ES_MESSAGES: Record<string, string> = {
     "Tu computadora necesita una app gratuita llamada Docker Desktop para ejecutar Lares. Descárgala, instálala y ábrela una vez. Lares continuará solo.",
   "Send the window in front to a bot when you press the shortcut?":
     "¿Enviar la ventana en primer plano a un bot al pulsar el atajo?",
+  "Let {bot} use this computer until you stop?":
+    "¿Permitir que {bot} use este ordenador hasta que lo detengas?",
 };

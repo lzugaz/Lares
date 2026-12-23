@@ -102,6 +102,14 @@ export function createHostComputerRunner(options: {
       case "screenAct":
         yield await screen().act(scope, input.app, input.actions);
         break;
+      case "screenPoint": {
+        const { x, y, label, shape } = input;
+        const point = screen().point;
+        if (!point) throw new HostScreenError("This computer can't point at its screen.");
+        await point({ x, y, label, shape });
+        yield { shown: true };
+        return;
+      }
       case "environment":
         yield await provider.environment();
         break;

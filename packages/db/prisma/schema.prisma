@@ -166,6 +166,7 @@ model User {
   @@map("user")
   messagingInstallations MessagingInstallation[]
   messagingInstallSessions MessagingInstallSession[]
+  liveSessions             LiveSession[]
 }
 
 /// A row with no answers means the user skipped the survey.
@@ -272,6 +273,27 @@ model EmailSend {
 
   @@id([userId, kind])
   @@map("email_sends")
+}
+
+/// One Live conversation: the grant that lets a bot use a computer until it ends.
+model LiveSession {
+  id           String    @id @default(cuid())
+  spaceId      String
+  space        Space     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  botId        String
+  bot          Bot       @relation(fields: [botId], references: [id], onDelete: Cascade)
+  threadId     String
+  thread       Thread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  deviceId     String
+  expiresAt   DateTime
+  lastActiveAt DateTime  @default(now())
+  endedAt      DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, endedAt])
+  @@map("live_sessions")
 }
 
 model UserDevice {
@@ -1069,6 +1091,7 @@ model Space {
   @@map("spaces")
   messagingInstallations MessagingInstallation[]
   messagingInstallSessions MessagingInstallSession[]
+  liveSessions             LiveSession[]
 }
 
 /// Limits a Space's owners set for everyone in it. No row means none apply.
@@ -1449,6 +1472,7 @@ model Bot {
   @@map("bots")
   messagingInstallations MessagingInstallation[]
   messagingInstallSessions MessagingInstallSession[]
+  liveSessions             LiveSession[]
 }
 
 model BotSection {
@@ -1550,6 +1574,7 @@ model Thread {
   runs                        Run[]
   routines                    Routine[]
   phoneCalls                  PhoneCall[]
+  liveSessions                LiveSession[]
 
   @@index([spaceId])
   @@index([spaceId, userId])
@@ -2040,6 +2065,8 @@ model ExternalEffect {
   reviewDecision String?
   reviewReason   String?
   reviewModel    String?
+  /// Set for a call made during a Live session. It never counts as standing approval.
+  liveSessionId  String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 

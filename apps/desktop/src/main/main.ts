@@ -26,11 +26,12 @@ import { createBrowserAuthHandlers } from "./auth/browser-auth.js";
 import { chooseLinuxKeyring, deviceTokenCipher } from "./auth/device-token-cipher.js";
 import { associatedPasskeyRpIds } from "./auth/passkeys.js";
 import { installSessionPermissions } from "./auth/session-permissions.js";
-import { appWindowTargets, desktop, permissionTarget } from "./desktop-state.js";
+import { appWindowTargets, desktop, liveTarget, permissionTarget } from "./desktop-state.js";
 import { createUserDeviceAccess, deviceName } from "./devices/user-device.js";
 import { confirmBrowserEgress, registerUserDeviceIpc } from "./devices/user-device-ipc.js";
 import { createLocaleHandler, errorDetail, startDesktopLocale, t, withDetail } from "./i18n.js";
 import { handleIpc } from "./ipc/ipc.js";
+import { createLive } from "./live/live.js";
 import { registerPageApps } from "./page-apps/page-apps-ipc.js";
 import { installServerHeaders } from "./setup/server-request-headers.js";
 import {
@@ -96,6 +97,7 @@ import { prepareHostComputer } from "./this-computer/host-computer.js";
 import type { ScreenPermissionApi } from "./this-computer/host-screen.js";
 import {
   createDesktopHostScreen,
+  hasScreenPermissions,
   screenDriverInstaller,
   screenDriverRelease,
 } from "./this-computer/host-screen.js";
@@ -176,7 +178,9 @@ if (PERFORMANCE_USER_DATA) {
 app.once("will-finish-launching", () => markOnce("rk:main:will-finish-launching"));
 app.once("ready", () => markOnce("rk:main:ready"));
 // Includes fresh partitions and popup-created sessions, before they load remote content.
-app.on("session-created", (value) => installSessionPermissions(value, permissionTarget));
+app.on("session-created", (value) =>
+  installSessionPermissions(value, permissionTarget, liveTarget),
+);
 const passkeyRpIds = associatedPasskeyRpIds({
   platform: process.platform,
   packaged: app.isPackaged,
@@ -565,7 +569,7 @@ if (!hasSingleInstanceLock) app.quit();
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) return;
   if (app.isPackaged) registerDeepLinkSchemes(app);
-  installSessionPermissions(session.defaultSession, permissionTarget);
+  installSessionPermissions(session.defaultSession, permissionTarget, liveTarget);
   const userDataDir = app.getPath("userData");
   startDesktopLocale(
     await readUiLocale(userDataDir),
@@ -634,7 +638,12 @@ app.whenReady().then(async () => {
       app.quit();
     },
   });
-  hostScreen =
+  const live = createLive({
+    reopen: reopenAppWindow,
+    prepareAccess: () =>
+      prepareComputerAccess().then(() => hasScreenPermissions(screenPermissions)),
+  });
+  const driven =
     screenDriver &&
     createDesktopHostScreen({
       platform: process.platform,
@@ -656,6 +665,7 @@ app.whenReady().then(async () => {
         return { png: fitted.toPNG(), ...fitted.getSize() };
       },
     });
+  hostScreen = driven && live.screen(driven);
   desktop.userDevices = createUserDeviceAccess({
     userDataDir,
     cipher: deviceTokenCipher(),
@@ -863,7 +873,9 @@ app.whenReady().then(async () => {
     "desktop.locale.set",
     createLocaleHandler((locale) => writeUiLocale(userDataDir, locale), installApplicationMenu),
   );
-  const startTray = withAskScreen(registerDesktopTrayQuickAsk(reopenAppWindow), reopenAppWindow);
+  const startTray = live.withShortcut(
+    withAskScreen(registerDesktopTrayQuickAsk(reopenAppWindow), reopenAppWindow),
+  );
   if (process.platform === "darwin") {
     // Installed builds ship the helper as an extra resource; `pnpm build` compiles it for development.
     const helper = app.isPackaged

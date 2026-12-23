@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { AgentToolExecutionResult, ProcessEvent } from "@lares/adapter-kit";
 import type { ApprovalMode } from "@lares/core";
-import { redactSecrets } from "@lares/core";
+import { LIVE_POINT_SCALE, redactSecrets } from "@lares/core";
 import { sandboxCommandTimeoutMs } from "@lares/core/node/sandbox-command";
 import { bestEffort, getLogger } from "@lares/logging";
 import { z } from "zod";
@@ -28,7 +28,14 @@ import type {
   HostScreenActResult,
   HostScreenObservation,
 } from "../../computers/screens/host-screen.js";
-import { HOST_SCREEN_MAX_ACTIONS, hostScreenAction } from "../../computers/screens/host-screen.js";
+import {
+  HOST_SCREEN_MAX_ACTIONS,
+  hostScreenAction,
+  hostScreenMethods,
+} from "../../computers/screens/host-screen.js";
+import { activeLiveSession } from "../../live/live-grant.js";
+import { rememberLiveObservation } from "../../live/live-observations.js";
+import { liveGateForRun } from "../../live/live-run.js";
 import { USE_TOOL } from "../../tools/builtin.tool-definition.js";
 import type { RunContext } from "../assembly/run-context.js";
 import { isRunTaintedBeyondOwnComputer } from "../assembly/run-context.js";
@@ -88,6 +95,11 @@ export async function userComputerGate(
   mode: ApprovalMode,
 ): Promise<"deny" | "allow" | "ask"> {
   if (blocked) return "deny";
+  // A Live grant answers for its own device; consequential calls ask whatever was allowed before.
+  if (ctx.live) {
+    const granted = await liveGateForRun(ctx, name, args);
+    if (granted) return granted;
+  }
   if (ctx.run.trigger === "routine" && (await isRunTaintedBeyondOwnComputer(ctx))) return "ask";
   // Pairing the desktop was the owner's consent; Never ask does not ask again.
   if (mode === "never") return "allow";
@@ -99,6 +111,8 @@ export async function userComputerGate(
     status: { in: ["approved", "executing", "completed", "uncertain"] },
     createdAt: { gte: pairedSince },
     run: { userId: run.userId },
+    // What ran during a Live session was allowed for that session only.
+    liveSessionId: null,
   };
   if (!USER_COMPUTER_SCREEN_TOOLS.has(name)) {
     const allowed = await deps.prisma.externalEffect.findFirst({
@@ -198,6 +212,8 @@ export async function userComputerCallRefusal(
     ? userComputerMismatch(name, connected.device)
     : undefined;
 }
+
+const POINT_NEEDS_LIVE = "Pointing works only while the user is in a Live session.";
 
 const LOOKUP_FAILED = "Could not reach the user's computer just now. Try again shortly.";
 
@@ -359,6 +375,40 @@ export function userComputerAct(ctx: RunContext, call: ToolCall) {
   });
 }
 
+const pointArgs = z.object(hostScreenMethods.screenPoint);
+
+/** Draws a mark on the person's screen. Nothing on it is read or changed. */
+export async function userComputerPoint(ctx: RunContext, call: ToolCall) {
+  const { live } = ctx;
+  const owner = ctx.source.userComputerOwner;
+  const devices = ctx.deps.userDevices;
+  if (!live || !owner || !devices) return call.finish({ error: POINT_NEEDS_LIVE });
+  const session = await activeLiveSession(ctx.deps.prisma, {
+    sessionId: live.sessionId,
+    userId: owner,
+    botId: ctx.bot.id,
+    threadId: ctx.thread.id,
+  });
+  if (!session) return call.finish({ error: POINT_NEEDS_LIVE });
+  const point = pointArgs.safeParse(call.args);
+  if (!point.success)
+    return call.finish({ error: `x and y must be from 0 to ${LIVE_POINT_SCALE}, with a label.` });
+  try {
+    await lastValue(
+      devices.request(
+        owner,
+        { method: "screenPoint", botId: ctx.bot.id, runId: ctx.runId, ...point.data },
+        ctx.context.signal,
+        live.deviceId,
+      ),
+    );
+    return call.finish({ shown: true });
+  } catch (error) {
+    if (ctx.context.signal.aborted) throw error;
+    return call.finish({ error: "That computer could not show a mark." });
+  }
+}
+
 type ScreenRequest =
   | { method: "screenObserve"; app: string; query?: string }
   | { method: "screenAct"; app: string; actions: HostScreenAction[] };
@@ -368,7 +418,8 @@ async function userComputerScreen(ctx: RunContext, call: ToolCall, request: Scre
   if (!request.app) return call.finish({ error: "app must name an app on the user's computer." });
   const target = requestedComputer(call.args);
   if (target.error) return call.finish({ error: target.error });
-  const connected = await connectedUserComputer(ctx, target.computerId);
+  // A Live run works on the computer its session was started on, the one its grant names.
+  const connected = await connectedUserComputer(ctx, target.computerId ?? ctx.live?.deviceId);
   if (!connected)
     return call.finish({
       error: target.computerId ? TARGET_UNAVAILABLE : USER_COMPUTER_UNAVAILABLE,
@@ -388,6 +439,14 @@ async function userComputerScreen(ctx: RunContext, call: ToolCall, request: Scre
         deviceId,
       ),
     );
+    if (ctx.live) {
+      const seen =
+        request.method === "screenObserve"
+          ? (value as HostScreenObservation)
+          : (value as HostScreenActResult).observation;
+      // Under the name the call used, which is how the next call asks for it.
+      if (seen) rememberLiveObservation(ctx.runId, { ...seen, app: request.app });
+    }
     if (request.method === "screenObserve")
       return call.finish(screenToolResult(ctx, value as HostScreenObservation, "observed"));
     const acted = value as HostScreenActResult;

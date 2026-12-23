@@ -271,4 +271,6 @@ export const AR_MESSAGES: Record<string, string> = {
     "يحتاج جهازك إلى تطبيق مجاني اسمه Docker Desktop لتشغيل Lares. نزّله وثبّته وافتحه مرة واحدة، وسيتابع Lares بنفسه.",
   "Send the window in front to a bot when you press the shortcut?":
     "هل تريد إرسال النافذة الأمامية إلى بوت عند الضغط على الاختصار؟",
+  "Let {bot} use this computer until you stop?":
+    "هل تريد السماح لـ {bot} باستخدام هذا الكمبيوتر إلى أن توقفه؟",
 };
