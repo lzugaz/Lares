@@ -1,6 +1,6 @@
 import type { Actor, Bot } from "@lares/contracts";
-import { BOT_COLOR_LIST, FIRST_BOT_SPAWN_KEY } from "@lares/contracts";
-import type { Prisma, PrismaClient } from "@lares/db";
+import { FIRST_BOT_SPAWN_KEY } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { assistantBotId, BotCreationLockedError, isUniqueViolation, runAsSystem } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
@@ -13,9 +13,8 @@ type BotCreate = {
   description: string;
   instructions: string;
   notifyOnFinish: boolean;
-  color?: string;
   spawnKey?: string;
-  seed?: (tx: Prisma.TransactionClient, botId: string) => Promise<void>;
+  assistant?: boolean;
 };
 
 export type FirstBotDeps = {
@@ -29,17 +28,7 @@ export type FirstBotDeps = {
 };
 
 /** How the personal assistant is set up, for a new account and an existing one alike. */
-export function assistantBot(userId: string): BotCreate {
-  return {
-    ...FIRST_BOT_PROFILE,
-    notifyOnFinish: true,
-    color: BOT_COLOR_LIST.find((color) => color.id === "wine")?.hex,
-    // In the bot's own transaction: a second assistant for the account rolls its bot back.
-    seed: async (tx, botId) => {
-      await tx.accountAssistant.create({ data: { userId, botId } });
-    },
-  };
-}
+export const ASSISTANT_BOT = { ...FIRST_BOT_PROFILE, notifyOnFinish: true, assistant: true };
 
 /**
  * The actor's Space's first-run bot. Reuses the one already there; otherwise creates one only for
@@ -89,7 +78,7 @@ async function createFirstBot(deps: FirstBotDeps, actor: Actor): Promise<string 
   let bot: Bot;
   try {
     bot = await deps.createBot(actor, {
-      ...assistantBot(actor.userId),
+      ...ASSISTANT_BOT,
       spawnKey: FIRST_BOT_SPAWN_KEY,
     });
   } catch (error) {

@@ -9,11 +9,13 @@ import type {
   SpaceBot,
 } from "@lares/contracts";
 import {
+  ASSISTANT_AVATAR,
   canonicalPiProviderId,
   DEFAULT_NEW_BOT_AVATAR_SET,
   disabledBuiltinToolSet,
   InstructionVersionSchema,
   initialBotMemory,
+  isAssistantAvatar,
   resolveBotAvatarSet,
 } from "@lares/contracts";
 import { ClientError, displayName, phoneCallSettings, ringingCall } from "@lares/core";
@@ -601,6 +603,8 @@ export function createRepos(
         parentBotId?: string | null;
         computerMode?: ComputerMode;
         spawnKey?: string;
+        /** The account's personal assistant: its fixed look, recorded in the same transaction. */
+        assistant?: boolean;
         modelProvider?: string | null;
         modelId?: string | null;
         modelCredentialId?: string | null;
@@ -676,12 +680,18 @@ export function createRepos(
             ? resolveBotAvatarSet(owner.botAvatarSet)
             : DEFAULT_NEW_BOT_AVATAR_SET;
           const avatarSet = input.avatarSet ?? defaultSet;
+          // A copied or imported assistant look is dropped, and a new one picked.
+          const color = input.assistant
+            ? ASSISTANT_AVATAR
+            : isAssistantAvatar(input.color)
+              ? undefined
+              : input.color;
           const avatar = chooseBotAvatar(
             await tx.bot.findMany({
               where: { spaceId: actor.spaceId, archivedAt: null },
               select: { id: true, color: true },
             }),
-            input.color,
+            color,
             { id: input.id },
           );
           const computer = await ensureComputerRecord(
@@ -763,6 +773,12 @@ export function createRepos(
               content: initialBotMemory(input.name),
             },
           });
+          // A second assistant for the account fails here and takes its bot with it.
+          if (input.assistant) {
+            await tx.accountAssistant.create({
+              data: { userId: actor.userId, botId: created.id },
+            });
+          }
           await input.seed?.(tx, created.id);
           return tx.bot.findFirstOrThrow({
             where: { id: created.id },

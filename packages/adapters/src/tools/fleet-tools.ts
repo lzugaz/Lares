@@ -23,6 +23,7 @@ import {
 } from "@lares/core";
 import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
+  assertAvatarChange,
   assertCanChangeBot,
   commitBotUpdate,
   createGroupRepos,
@@ -1456,6 +1457,14 @@ export async function updateOwnBotFromTool(
       error:
         "Provide at least one of name, description, notifyOnFinish, color, artifact_id, or use_attached_image.",
     };
+  }
+  if (patch.color !== undefined) {
+    try {
+      await assertAvatarChange(deps.prisma, bot.id, patch.color);
+    } catch (error) {
+      if (error instanceof ClientError) return { error: error.message };
+      throw error;
+    }
   }
   const updated = await deps.prisma.bot.update({
     where: { id: bot.id },

@@ -5,6 +5,7 @@ import type { Bot, Prisma, PrismaClient } from "../database/client.js";
 import { currentDbContext, runAsSystemInTransaction } from "../database/row-security.js";
 import { refuseLockedModelChange } from "../spaces/space-policy.js";
 import { appendEventInTransaction, THREAD_LOCK_TRANSACTION_OPTIONS } from "../threads/events.js";
+import { assertAvatarChange } from "./assistant.js";
 import { writeBotInstructions } from "./bot-instructions.js";
 import { assertBotIdleForModeSwitch, assertCanChangeLockedBot } from "./member-threads.js";
 
@@ -82,6 +83,9 @@ export async function commitBotUpdate(
       ...options,
       data: { ...options.data, name: displayName(options.data.name, "") },
     };
+  }
+  if (typeof options.data.color === "string") {
+    await assertAvatarChange(options.prisma, options.botId, options.data.color);
   }
   const where: Prisma.BotWhereUniqueInput = {
     id: options.botId,

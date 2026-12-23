@@ -11,6 +11,7 @@ import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@la
 import { botModelKey, botModelState, composerDraftKey } from "@lares/core";
 import { localizeModelEntry } from "@lares/i18n/model-provider";
 import {
+  BotAvatar,
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -618,22 +619,26 @@ export function BotSettings({
           className="flex flex-col items-center pb-5 text-center"
         >
           <div className="flex justify-center pb-4">
-            <AvatarStudioPopover
-              value={color}
-              identity={bot.id}
-              status={bot.status}
-              size={76}
-              onGenerate={canGenerateAvatar ? askForPictures : undefined}
-              avatarSet={avatarSet}
-              onChange={(newColor, nextAvatarSet) => {
-                setColor(newColor);
-                if (nextAvatarSet !== undefined) setAvatarSet(nextAvatarSet);
-                void enqueueSave({
-                  color: newColor,
-                  ...(nextAvatarSet !== undefined ? { avatarSet: nextAvatarSet } : {}),
-                });
-              }}
-            />
+            {bot.isAssistant ? (
+              <BotAvatar color={color} identity={bot.id} status={bot.status} size={76} />
+            ) : (
+              <AvatarStudioPopover
+                value={color}
+                identity={bot.id}
+                status={bot.status}
+                size={76}
+                onGenerate={canGenerateAvatar ? askForPictures : undefined}
+                avatarSet={avatarSet}
+                onChange={(newColor, nextAvatarSet) => {
+                  setColor(newColor);
+                  if (nextAvatarSet !== undefined) setAvatarSet(nextAvatarSet);
+                  void enqueueSave({
+                    color: newColor,
+                    ...(nextAvatarSet !== undefined ? { avatarSet: nextAvatarSet } : {}),
+                  });
+                }}
+              />
+            )}
           </div>
           <InlineProfileField
             label={t`Name`}
