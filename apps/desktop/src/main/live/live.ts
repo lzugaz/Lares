@@ -313,6 +313,7 @@ export function createLive(deps: {
   handleIpc("desktop.live.expand", (_event, expanded) => {
     if (typeof expanded === "boolean") expand(expanded);
   });
+  handleIpc("desktop.live.release", () => stop());
   handleIpc("desktop.live.close", () => close());
 
   return {

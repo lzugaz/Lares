@@ -68,6 +68,7 @@ export function liveDeps(
     },
     desktop: {
       working: (active) => void live.working(active),
+      release: () => void live.release(),
       close: () => void live.close(),
       onFrame: (listener) => live.onFrame(listener),
       onControl: (listener) => live.onControl(listener),

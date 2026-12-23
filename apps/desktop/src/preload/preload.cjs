@@ -60,6 +60,7 @@ contextBridge.exposeInMainWorld("laresDesktop", {
       begin: (botName) => ipcRenderer.invoke("desktop.live.begin", botName),
       working: (active) => ipcRenderer.invoke("desktop.live.working", active),
       expand: (expanded) => ipcRenderer.invoke("desktop.live.expand", expanded),
+      release: () => ipcRenderer.invoke("desktop.live.release"),
       close: () => ipcRenderer.invoke("desktop.live.close"),
       onFrame: (listener) => {
         const handler = (_event, frame) => listener(frame);

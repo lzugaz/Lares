@@ -189,6 +189,8 @@ interface LaresDesktopLive {
   working: (active: boolean) => Promise<void>;
   /** The bar's own page only: room for text and buttons; otherwise it is a small pill. */
   expand: (expanded: boolean) => Promise<void>;
+  /** The bar's own page only: ends capture and lets go of Esc, leaving the bar open. */
+  release: () => Promise<void>;
   /** The bar's own page only: ends capture and closes the bar. */
   close: () => Promise<void>;
   /** The bar's own page only: the screen as a base64 JPEG, held in memory only. */

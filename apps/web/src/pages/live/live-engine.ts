@@ -75,6 +75,8 @@ export interface LiveDeps {
   };
   desktop: {
     working(active: boolean): void;
+    /** Ends capture and lets go of Esc, leaving the bar open. */
+    release(): void;
     close(): void;
     onFrame(listener: (frame: string) => void): () => void;
     onControl(listener: (control: DesktopLiveControl) => void): () => void;
@@ -132,18 +134,25 @@ export function createLiveEngine(deps: LiveDeps) {
     if (!ended) set({ problem: deps.errorText(error) });
   };
 
+  /** Lets go of everything the session holds, here and on the server. */
+  async function teardown() {
+    clearInterval(heartbeat);
+    utterance.reset();
+    for (const off of unsubscribe.splice(0)) off();
+    deps.ears.stop();
+    deps.voice.stop();
+    const session = sessionId;
+    sessionId = null;
+    if (session) await bestEffort("end Live", deps.session.end(session));
+    await bestEffort("stop sharing the screen", deps.share.stop());
+  }
+
   async function end() {
     if (ended) return;
     ended = true;
-    clearInterval(heartbeat);
-    utterance.reset();
-    for (const off of unsubscribe) off();
-    deps.ears.stop();
-    deps.voice.stop();
     set({ phase: "ended", approval: null });
     // Revoke before the window goes.
-    if (sessionId) await bestEffort("end Live", deps.session.end(sessionId));
-    await bestEffort("stop sharing the screen", deps.share.stop());
+    await teardown();
     deps.desktop.close();
   }
 
@@ -340,7 +349,11 @@ export function createLiveEngine(deps: LiveDeps) {
         set({ phase: "listening" });
         listen();
       } catch (error) {
+        if (ended) return;
+        // A half-started session holds nothing; the bar stays to say why.
         fail(error);
+        deps.desktop.release();
+        await teardown();
       }
     },
     onThread(next: ThreadSnapshot | null) {

@@ -130,6 +130,7 @@ export const ipcChannels = {
   "desktop.live.close": liveBar<Desktop["live"]["close"]>(undefined),
   "desktop.live.expand": liveBar<Desktop["live"]["expand"]>(undefined),
   "desktop.live.open": askBox<Desktop["live"]["open"]>(undefined),
+  "desktop.live.release": liveBar<Desktop["live"]["release"]>(undefined),
   "desktop.live.state": appPage<Desktop["live"]["state"]>(null),
   "desktop.live.update": appPage<Desktop["live"]["update"]>(null),
   "desktop.live.working": liveBar<Desktop["live"]["working"]>(undefined),

@@ -9,7 +9,7 @@ afterEach(() => vi.useRealTimers());
 
 const flush = () => vi.waitFor(() => undefined).then(() => new Promise(setImmediate));
 
-function setup(options: { stopRun?: () => Promise<void> } = {}) {
+function setup(options: { stopRun?: () => Promise<void>; startFails?: boolean } = {}) {
   const calls: string[] = [];
   let say: (text: string) => void = () => undefined;
   let control: (next: DesktopLiveControl) => void = () => undefined;
@@ -22,7 +22,10 @@ function setup(options: { stopRun?: () => Promise<void> } = {}) {
     begin: async () => ({ deviceId: null }),
     share: { start: () => note("share"), frame: () => note("frame"), stop: () => note("unshare") },
     session: {
-      start: async () => ({ sessionId: "s1" }),
+      start: async () => {
+        if (options.startFails) throw new Error("No session");
+        return { sessionId: "s1" };
+      },
       renew: async () => ({ active: true }),
       end: (id) => note(`end ${id}`),
     },
@@ -49,6 +52,7 @@ function setup(options: { stopRun?: () => Promise<void> } = {}) {
     voice: { ready: false, speaking: () => false, say: () => undefined, stop: () => undefined },
     desktop: {
       working: (active) => calls.push(`working ${active}`),
+      release: () => calls.push("release"),
       close: () => calls.push("close"),
       onFrame: () => () => undefined,
       onControl: (listener) => {
@@ -156,6 +160,16 @@ describe("a Live session in the bar", () => {
 
     expect(calls).toEqual(["stopRun", "working true", "send open my calendar true"]);
     expect(engine.state().phase).toBe("working");
+  });
+
+  it("lets go of the screen and Esc when the session cannot start", async () => {
+    const { engine, calls } = setup({ startFails: true });
+    await engine.start();
+    expect(calls).toEqual(["share", "release", "unshare"]);
+    // The bar stays to say why, until the person closes it.
+    expect(engine.state().problem).toBe("Error: No session");
+    await engine.end();
+    expect(calls.at(-1)).toBe("close");
   });
 
   it("starts on a request that holds still and sends the rest after", () => {
