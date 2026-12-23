@@ -3772,6 +3772,7 @@ msgstr "Tutup halaman"
 
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/side-panel.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Close panel"
 msgstr "Tutup panel"
@@ -7674,6 +7675,10 @@ msgstr "exact-model-id"
 msgid "Excel"
 msgstr "Excel"
 
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Exit full view"
+msgstr "Keluar dari tampilan penuh"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "Luaskan"
@@ -8067,6 +8072,10 @@ msgstr "Akses penuh, tanpa biaya"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Full name"
 msgstr "Nama lengkap"
+
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Full view"
+msgstr "Tampilan penuh"
 
 #: apps/web/src/components/WindowChrome.tsx
 msgid "Fullscreen"
@@ -11355,6 +11364,10 @@ msgstr "Buka bot, klik namanya, lalu pilih Rutinitas."
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "Buka aplikasi"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Open beside chat"
+msgstr "Buka di samping obrolan"
 
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Open bot"
@@ -15298,6 +15311,7 @@ msgid "Tab"
 msgstr "Tab"
 
 #: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/Board.tsx
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Table"

@@ -52,6 +52,7 @@ import { lazyComponent } from "./lib/platform/preload-recovery";
 import { remoteImagesPreference } from "./lib/preferences/remote-images-preference";
 import { QueryUserProvider, setQueryUser } from "./lib/query/query";
 import { rpc } from "./lib/query/rpc";
+import { SideViewProvider } from "./lib/side-view/side-view";
 import { useWorkspaceApps } from "./lib/use-lab";
 import { IntegrationCallbackPage } from "./pages/integrations/IntegrationCallback";
 import { IntegrationSetupPage } from "./pages/integrations/IntegrationSetup";
@@ -534,9 +535,17 @@ function SessionApp() {
                 <Route path="/app/ask-screen" element={<AskScreenPage />} />
                 <Route path="/app/live" element={<LivePage />} />
                 <Route element={<AppRailLayout apps={workspaceApps} />}>
-                  <Route path="/app" element={<ShellPage />} />
-                  <Route path="/app/g/:groupId" element={<ShellPage />} />
-                  <Route path="/app/:botId" element={<ShellPage />} />
+                  <Route
+                    element={
+                      <SideViewProvider>
+                        <Outlet />
+                      </SideViewProvider>
+                    }
+                  >
+                    <Route path="/app" element={<ShellPage />} />
+                    <Route path="/app/g/:groupId" element={<ShellPage />} />
+                    <Route path="/app/:botId" element={<ShellPage />} />
+                  </Route>
                   {mailEnabled ? (
                     <Route element={<CallLayout />}>
                       <Route path="/app/mail" element={<MailPage />} />

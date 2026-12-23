@@ -3778,6 +3778,7 @@ msgstr "Pagina sluiten"
 
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/side-panel.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Close panel"
 msgstr "Paneel sluiten"
@@ -7680,6 +7681,10 @@ msgstr "exact-model-id"
 msgid "Excel"
 msgstr "Excel"
 
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Exit full view"
+msgstr "Volledige weergave sluiten"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "Uitklappen"
@@ -8073,6 +8078,10 @@ msgstr "Volledige toegang, niets te betalen"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Full name"
 msgstr "Volledige naam"
+
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Full view"
+msgstr "Volledige weergave"
 
 #: apps/web/src/components/WindowChrome.tsx
 msgid "Fullscreen"
@@ -11361,6 +11370,10 @@ msgstr "Open een bot, klik op de naam en kies Routines."
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "App openen"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Open beside chat"
+msgstr "Naast de chat openen"
 
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Open bot"
@@ -15304,6 +15317,7 @@ msgid "Tab"
 msgstr "Tab"
 
 #: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/Board.tsx
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Table"

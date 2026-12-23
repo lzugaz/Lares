@@ -3778,6 +3778,7 @@ msgstr "पेज बंद करें"
 
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 #: apps/web/src/pages/shell/side-panel.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Close panel"
 msgstr "पैनल बंद करें"
@@ -7680,6 +7681,10 @@ msgstr "exact-model-id"
 msgid "Excel"
 msgstr "Excel"
 
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Exit full view"
+msgstr "पूर्ण दृश्य से बाहर निकलें"
+
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Expand"
 msgstr "विस्तृत करें"
@@ -8073,6 +8078,10 @@ msgstr "पूरा एक्सेस, कुछ भी भुगतान न
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Full name"
 msgstr "पूरा नाम"
+
+#: apps/web/src/pages/shell/side-view-content.tsx
+msgid "Full view"
+msgstr "पूर्ण दृश्य"
 
 #: apps/web/src/components/WindowChrome.tsx
 msgid "Fullscreen"
@@ -11361,6 +11370,10 @@ msgstr "कोई बॉट खोलें, उसके नाम पर क�
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "ऐप खोलें"
+
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Open beside chat"
+msgstr "चैट के बगल में खोलें"
 
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Open bot"
@@ -15304,6 +15317,7 @@ msgid "Tab"
 msgstr "Tab"
 
 #: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/side-view-content.tsx
 #: apps/web/src/pages/space/Board.tsx
 #: apps/web/src/pages/space/Collections.tsx
 msgid "Table"
