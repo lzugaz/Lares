@@ -6,8 +6,12 @@ const responseSchema = z.object({
   results: z.array(searchResultSource.extend({ highlights: z.array(z.string()).nullish() })),
 });
 
-export const exaSearch: JsonWebSearch = async (query, maxResults, request) => {
-  const key = process.env.WEB_SEARCH_API_KEY?.trim();
+export const exaSearch: JsonWebSearch = async (
+  query,
+  maxResults,
+  request,
+  key = process.env.WEB_SEARCH_API_KEY?.trim(),
+) => {
   if (!key) throw new Error("Exa web search needs WEB_SEARCH_API_KEY");
   const result = responseSchema.safeParse(
     await request("https://api.exa.ai/search", {

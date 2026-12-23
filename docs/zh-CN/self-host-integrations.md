@@ -6,7 +6,17 @@
 
 ## 网页搜索与网页读取
 
-内置 `web_search` 和 `web_fetch` 默认使用 DuckDuckGo HTML 搜索和本地 Readability 提取。选择其他提供商时，请在 API 和 worker 中设置 `WEB_PROVIDER`，然后重启这两个服务。
+内置 `web_search` 和 `web_fetch` 默认使用内置 SearXNG 搜索（其后备为 DuckDuckGo HTML 搜索；没有 SearXNG 时仅用 DuckDuckGo）和本地 Readability 提取。
+
+### 连接搜索密钥
+
+免费搜索引擎经常拦截自动搜索。在 **Settings → Models** 中选择 **Add provider**，选取 Brave Search、Exa Search、Octen Search、Parallel Search 或 Keenable Search，并粘贴 API 密钥。无需配置服务器，桌面应用同样可用。保存时会执行一次小型搜索，并拒绝提供商判定无效的密钥；如果提供商无法访问或繁忙，密钥会在未经验证的情况下保存。密钥与模型密钥一样加密存储，包含密码和密钥的账户导出也会带上它，费用由提供商向该密钥收取。
+
+之后，该用户的运行按以下顺序搜索：先是其连接的搜索提供商（最新的优先），然后是服务器的搜索（已设置的 `WEB_PROVIDER`，否则是内置 SearXNG 加 DuckDuckGo 后备，否则是 DuckDuckGo）。遇到速率限制、服务不可用、超时或无结果时会转向下一个；其他错误（例如密钥在保存后被吊销）会直接结束搜索。页面读取方式不变。隐私模式会停用 `web_search` 和 `web_fetch`，无论连接了哪个提供商；保存密钥时仍会发送测试搜索。如果设置了 `LARES_MODEL_PROVIDER_ALLOWLIST`，其中必须包含 `brave`、`exa`、`octen`、`parallel` 或 `keenable`，对应提供商才会出现。
+
+### 服务器默认设置
+
+如需为没有连接密钥的所有用户选择其他提供商，请在 API 和 worker 中设置 `WEB_PROVIDER`，然后重启这两个服务。
 
 - `parallel` 使用新版 [Parallel MCP](https://docs.parallel.ai/integrations/mcp/quickstart) 的 Fast 模式进行搜索和页面提取。匿名访问的速率限制较低，可设置 `PARALLEL_API_KEY` 使用账户额度。
 - `keenable` 使用 [Keenable MCP](https://docs.keenable.ai) 进行搜索和页面提取。可设置 `KEENABLE_API_KEY` 提高速率限制。

@@ -109,8 +109,13 @@ export interface ModelProviderDefinition {
   routingFields?: ModelRoutingField[];
   /** A connection can ask that requests only reach endpoints that keep no prompts or replies. */
   dataRetentionControl?: true;
-  /** Makes images or video only: it has no chat models, so it never runs a bot. */
-  mediaOnly?: true;
+  /** Makes media or searches only: it has no chat models, so it never runs a bot. */
+  chatless?: true;
+  /** An API key connection searches the web: its owner's bots use it before the server's search. */
+  webSearch?: {
+    /** Whether this answer to a search rejects the key, where 401 and 403 do not cover it. */
+    rejectsKey?(response: Response): Promise<boolean>;
+  };
   /** An API key connection can also generate media, which bots then use instead of the hosted provider. */
   media?: {
     images?: MediaModelList;
@@ -217,7 +222,7 @@ export const modelProviders = {
   },
   fal: {
     displayName: "fal",
-    mediaOnly: true,
+    chatless: true,
     media: {
       images: falImages,
       video: falVideo,
@@ -229,6 +234,20 @@ export const modelProviders = {
         }),
     },
   },
+  // Web search backends, in the order they are offered.
+  brave: {
+    displayName: "Brave Search",
+    chatless: true,
+    // Brave answers an unknown token with 422, which it also uses for invalid parameters.
+    webSearch: {
+      rejectsKey: async (response) =>
+        response.status === 422 && (await response.text()).includes("SUBSCRIPTION_TOKEN_INVALID"),
+    },
+  },
+  exa: { displayName: "Exa Search", chatless: true, webSearch: {} },
+  octen: { displayName: "Octen Search", chatless: true, webSearch: {} },
+  parallel: { displayName: "Parallel Search", chatless: true, webSearch: {} },
+  keenable: { displayName: "Keenable Search", chatless: true, webSearch: {} },
   anthropic: {
     recommendedModel: "claude-haiku-5-5",
     reviewModel: "claude-haiku-5-5",

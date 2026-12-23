@@ -62,11 +62,11 @@ function catalogHosts(provider: string) {
 describe.each(entries)("%s model provider", (id, definition) => {
   it("is a provider the model registry lists, or one Lares runs itself", () => {
     expect(
-      catalogIds(id).length > 0 || outsideCatalog.includes(id) || definition.mediaOnly === true,
+      catalogIds(id).length > 0 || outsideCatalog.includes(id) || definition.chatless === true,
     ).toBe(true);
   });
 
-  if (definition.displayName && !definition.mediaOnly) {
+  if (definition.displayName && !definition.chatless) {
     it("keeps its display name in the catalog", () => {
       const names = new Set(
         catalog.filter((entry) => entry.provider === id).map((entry) => entry.providerName),

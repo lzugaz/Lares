@@ -8,6 +8,7 @@ import { webWithJsonSearch } from "./json-web-search.js";
 import { webWithFetchFallback, webWithProviderFallbacks } from "./web-fetch-fallback.js";
 
 type WebProviderOptions = ConstructorParameters<typeof KeylessHttpWebProvider>[0];
+type KeyedWebProviderOptions = WebProviderOptions & { apiKey?: string };
 
 type WebProviderSelection = {
   provider: WebProvider;
@@ -19,7 +20,8 @@ type WebProviderSelection = {
 /**
  * Pi 0.84 exposes no provider-neutral native-search API, so core runs with no hosted search
  * vendor: keyless HTTP, or the SearXNG instance a bundled stack points WEB_SEARCH_URL at, with
- * keyless HTTP behind it.
+ * keyless HTTP behind it. This is the server's search; an account's own search connections go
+ * in front of it (account-web-search.ts).
  */
 export function resolveWebProviderKind(source: NodeJS.ProcessEnv = process.env): string {
   const raw = source.WEB_PROVIDER?.trim().toLowerCase();
@@ -63,10 +65,20 @@ export function createWebProvider(
   );
 }
 
+/** One backend on a connection's own key, never the server's. */
+export function createKeyedWebProvider(
+  kind: string,
+  apiKey: string,
+  options?: WebProviderOptions,
+): WebProvider {
+  const direct = new KeylessHttpWebProvider(options);
+  return singleWebProvider(kind, direct, { ...options, apiKey }).provider;
+}
+
 function singleWebProvider(
   kind: string,
   direct: WebProvider,
-  options: WebProviderOptions,
+  options: KeyedWebProviderOptions | undefined,
 ): WebProviderSelection {
   const ownReader = (provider: WebProvider, directFallback = false): WebProviderSelection => ({
     provider,

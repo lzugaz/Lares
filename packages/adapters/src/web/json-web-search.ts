@@ -16,6 +16,8 @@ export type JsonWebSearch = (
   query: string,
   maxResults: number,
   request: (url: string | URL, init?: RequestInit) => Promise<unknown>,
+  /** A connection's own key, used instead of the server's. */
+  apiKey?: string,
 ) => Promise<Array<{ url: string; title?: string | null; snippet?: string | null }>>;
 
 export const searchResultSource = z.object({
@@ -28,7 +30,7 @@ export function webWithJsonSearch(
   descriptor: { id: string; keyless: boolean },
   local: WebProvider,
   load: () => Promise<JsonWebSearch>,
-  options?: { fetch?: typeof fetch; searchTimeoutMs?: number },
+  options?: { fetch?: typeof fetch; searchTimeoutMs?: number; apiKey?: string },
 ): WebProvider {
   let backend: Promise<JsonWebSearch> | undefined;
   return {
@@ -52,7 +54,7 @@ export function webWithJsonSearch(
       signal.throwIfAborted();
       backend ??= load();
       const search = await backend;
-      const hits = await search(query, maxResults, async (url, init) => {
+      const send = async (url: string | URL, init?: RequestInit): Promise<unknown> => {
         const response = await (options?.fetch ?? fetch)(url, {
           ...init,
           signal,
@@ -76,7 +78,8 @@ export function webWithJsonSearch(
         } catch {
           throw new Error("Invalid web search response");
         }
-      });
+      };
+      const hits = await search(query, maxResults, send, options?.apiKey);
       return hits
         .flatMap((hit) => {
           const url = URL.parse(hit.url);
