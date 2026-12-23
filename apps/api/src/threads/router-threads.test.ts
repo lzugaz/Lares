@@ -586,7 +586,7 @@ describe("threads.answerCall and threads.declineCall", () => {
         }),
       },
       jobs: { enqueue },
-      env: { sandboxProvider: "fake", phoneCallsEnabled: true },
+      env: { sandboxProvider: "fake" },
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "space-1",
@@ -704,7 +704,7 @@ describe("threads.endCall", () => {
       prisma,
       events: { notify: vi.fn().mockResolvedValue(undefined) },
       jobs: { enqueue },
-      env: { sandboxProvider: "fake", phoneCallsEnabled: true },
+      env: { sandboxProvider: "fake" },
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "space-1",

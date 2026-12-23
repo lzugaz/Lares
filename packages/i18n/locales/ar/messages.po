@@ -1173,10 +1173,19 @@ msgstr "7 أيام"
 msgid "A bit of everything"
 msgstr "قليل من كل شيء"
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "A bot can ring you in the app."
+msgstr "يمكن لأي روبوت الاتصال بك داخل التطبيق."
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "إعداد للبوت ليرد في بضع رسائل قصيرة، كما في الرسائل النصية، مع إبقاء خطوات عمله خارج المحادثة"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "دردشة أهدأ"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
@@ -1191,10 +1200,6 @@ msgstr "لوحة كانبان بتذاكر يمكن لبوتاتك العمل ع
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "يوافق نموذج على الإجراءات الروتينية ويسألك عن الباقي."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "مساعد شخصي"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2840,6 +2845,11 @@ msgstr "قد تتوقف البوتات والروتينات التي تعتمد 
 msgid "Bots and their own chats stay."
 msgstr "تبقى البوتات ومحادثاتها الخاصة."
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "Bots can call me"
+msgstr "يمكن للروبوتات الاتصال بي"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
@@ -2913,10 +2923,6 @@ msgstr "تم إرسال تقرير الخطأ"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "مدمج"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "أصبح الصوت والنسخ المدمجان يعملان الآن على Windows وLinux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -5604,12 +5610,14 @@ msgstr "تعذّر تشغيل الروتين"
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
+#: apps/mobile/components/settings/bot-calls-setting.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -10364,10 +10372,6 @@ msgstr "لم يُستخدم قط"
 msgid "New"
 msgstr "جديد"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "تبدأ الحسابات الجديدة مع Assistant، وهو بوت يتعرّف عليك."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "مفتاح API جديد"
@@ -12996,6 +13000,10 @@ msgstr "يستبدل بيانات تسجيل الدخول المحفوظة لـ 
 msgid "Replies and completed work"
 msgstr "الردود والأعمال المكتملة"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "تُقرأ الردود كصفحة، مع مربع رسائل أوسع."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15288,6 +15296,10 @@ msgstr "التحكم"
 msgid "Take control to edit"
 msgstr "تولَّ التحكم للتحرير"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "تحدّث في أي وقت"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "اضغط على «ابدأ» خلال 10 دقائق، أو أرسل {code} إلى {address}."
@@ -15474,6 +15486,10 @@ msgstr "ستُحذف المجموعة {names} أيضًا، بما في ذلك ر
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "ستُحذف المجموعات {names} أيضًا، بما في ذلك رسائلها وملفاتها وصفحاتها."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "الميكروفون وزر الاتصال متاحان دائمًا، والصوت المدمج يعمل على Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17057,10 +17073,6 @@ msgstr "محادثة صوتية"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "لم يُسمح بمشاركة البيانات الصوتية."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "إصلاحات الصوت"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

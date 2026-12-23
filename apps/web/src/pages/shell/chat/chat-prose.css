@@ -1,0 +1,38 @@
+/* A bot's reply reads as unboxed prose: looser lines and paragraphs than a card or a table cell. */
+.chat-prose {
+  line-height: 1.65;
+}
+
+.chat-prose .rk-chat-markdown :is(p, blockquote, ul, ol, table) {
+  margin-block: 0.9em;
+}
+
+.chat-prose .rk-chat-markdown :is(pre, .rk-chat-markdown-pre-wrap) {
+  margin-block: 1em;
+}
+
+.chat-prose .rk-chat-markdown .rk-chat-markdown-pre-wrap pre {
+  margin: 0;
+}
+
+.chat-prose .rk-chat-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.4em 0.5em;
+}
+
+.chat-prose .rk-chat-markdown li + li {
+  margin-top: 0.4em;
+}
+
+.chat-prose .rk-chat-markdown li > :is(p, ul, ol) {
+  margin-block: 0.3em;
+}
+
+.chat-prose .rk-chat-markdown > :first-child,
+.chat-prose .rk-chat-markdown > :first-child > :first-child {
+  margin-top: 0;
+}
+
+.chat-prose .rk-chat-markdown > :last-child,
+.chat-prose .rk-chat-markdown > :last-child > :last-child {
+  margin-bottom: 0;
+}

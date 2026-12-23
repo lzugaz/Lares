@@ -119,7 +119,7 @@ export interface AppEnv extends MessagingEnvironmentValues {
   adminEmails: string[];
   /** Codes an account owner redeems once for free credits (CREDIT_CODES), keyed by code. */
   creditCodes: Map<string, CreditCode>;
-  phoneCallsEnabled: boolean;
+  botCallsAllowed: boolean;
   phoneCallRingSeconds: number;
   phoneCallCooldownMinutes: number;
   maxUploadSizeBytes: number;

@@ -1174,10 +1174,19 @@ msgstr "7 天"
 msgid "A bit of everything"
 msgstr "什麼都做一點"
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "A bot can ring you in the app."
+msgstr "機器人可以在應用程式中打給你。"
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "機器人設定：像傳簡訊一樣用幾則簡短訊息回覆，處理過程不顯示在聊天中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "更清爽的聊天"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
@@ -1192,10 +1201,6 @@ msgstr "以看板管理機器人可處理的工單"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "由模型核准例行操作，其餘的再詢問你。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "個人助理"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2841,6 +2846,11 @@ msgstr "依賴此連線的機器人和例行任務可能會停止。"
 msgid "Bots and their own chats stay."
 msgstr "機器人和它們自己的聊天會保留。"
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "Bots can call me"
+msgstr "允許機器人打給我"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
@@ -2914,10 +2924,6 @@ msgstr "錯誤回報已送出"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "內建"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "內建語音與轉錄現在可在 Windows 和 Linux 上使用。"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -5605,12 +5611,14 @@ msgstr "無法執行例行任務"
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
+#: apps/mobile/components/settings/bot-calls-setting.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -10365,10 +10373,6 @@ msgstr "從未使用"
 msgid "New"
 msgstr "新增"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "新帳號會從 Assistant 開始，它是一個會逐漸了解你的機器人。"
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "新增 API 金鑰"
@@ -12997,6 +13001,10 @@ msgstr "取代為 {site} 儲存的登入資訊"
 msgid "Replies and completed work"
 msgstr "回覆和已完成的工作"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "回覆讀起來像一頁文件，輸入框也更寬敞。"
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15289,6 +15297,10 @@ msgstr "接管控制權"
 msgid "Take control to edit"
 msgstr "接管控制後才能編輯"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "隨時開口"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "請在 10 分鐘內點選「開始」，或將 {code} 傳送至 {address}。"
@@ -15475,6 +15487,10 @@ msgstr "群組 {names} 也會被刪除，包括其中的訊息、檔案和頁面
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "群組 {names} 也會被刪除，包括其中的訊息、檔案和頁面。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "麥克風和通話按鈕一直都在，內建語音也能在 Windows 上使用。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17058,10 +17074,6 @@ msgstr "語音通話"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "未允許分享語音資料。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "語音修正"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

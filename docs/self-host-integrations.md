@@ -7,10 +7,36 @@ messaging, cloud coding agents and payments.
 
 Builtin `web_search` and `web_fetch` use local Readability extraction. Search uses the
 bundled SearXNG service (Docker and the Mac app) with DuckDuckGo HTML search behind it, or
-DuckDuckGo alone where there is no SearXNG. The bundled service asks Google, Bing, DuckDuckGo,
+DuckDuckGo alone where there is no SearXNG. Free engines often challenge automated searches, so a
+person can [connect a search provider](#connect-a-search-key) of their own. The bundled service asks Google, Bing, DuckDuckGo,
 Brave, Wikipedia and OpenStreetMap, needs no key, and is reachable only by the API and worker; its
-settings are `infra/searxng/settings.yml`. To opt into another provider, configure the API and
-worker and restart both.
+settings are `infra/searxng/settings.yml`.
+
+### Connect a search key
+
+In **Settings → Models**, choose **Add provider**, pick Brave Search, Exa Search, Octen Search,
+Parallel Search or Keenable Search, and paste an API key. It needs no server setup, so it also works
+in the desktop app. Saving runs one small search and refuses a key the provider rejects; if the
+provider cannot be reached or is busy, the key is saved unchecked. The key is stored encrypted like
+a model key, moves with an account export that includes passwords and keys, and the provider bills
+it.
+
+That person's runs then search in this order:
+
+1. Their connected search providers, newest first.
+2. The server's search: `WEB_PROVIDER` below if set, otherwise the bundled SearXNG with DuckDuckGo
+   behind it, otherwise DuckDuckGo.
+
+A provider that is rate limited, unavailable, timed out or finds nothing is followed by the next
+one. Any other error, such as a key revoked after it was saved, ends the search with that error.
+Page reading is unchanged. Privacy mode withholds `web_search` and `web_fetch`, whichever provider
+is connected; saving a key still sends the test search. `LARES_MODEL_PROVIDER_ALLOWLIST`, if set,
+must list `brave`, `exa`, `octen`, `parallel` or `keenable` for it to be offered.
+
+### Server-wide default
+
+To give everyone without a connection another provider, configure the API and worker and restart
+both.
 
 | `WEB_PROVIDER` | Search configuration                                                                                                                                                                 | Page reading      |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
@@ -30,7 +56,8 @@ as a final fallback. Brave uses local Readability for page reading. Each list ca
 one of Brave, Exa, or Octen because those providers use the same key setting.
 
 Each attempted search service receives the query. Each attempted remote page reader receives
-the URL. A successful empty result ends the search, as do cancellation and permanent errors.
+the URL. Within `WEB_PROVIDER`'s list, a successful empty result ends the search, as do
+cancellation and permanent errors.
 Bots keep their disabled-tool settings. Remove `WEB_PROVIDER` to restore the default. Setting
 `WEB_PROVIDER` (or, on the Mac, `WEB_PROVIDER` or `WEB_SEARCH_URL` in `.env`) turns the bundled
 SearXNG choice off.

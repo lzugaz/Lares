@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-23
+
 ### Added
 
 - **Connect your email and calendar without an app catalog.** Add **Other email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Other calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
@@ -16,9 +18,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Stays awake while bots work.** When Lares runs on your computer, the desktop app keeps it from sleeping on its own while a bot or routine is working. The display can still turn off, and closing the lid still sleeps it. Turn it off in **Settings → Computers**.
 - **Higgsfield.** Add it from Integrations and sign in with your Higgsfield account so bots can generate images and videos.
 - **fal for images and video.** Connect fal in **Settings → Models → Add provider** and bots can make images and short videos with it, as they already can with an OpenAI (images) or OpenRouter connection.
+- **Your own web search key.** Connect Brave, Exa, Octen, Parallel or Keenable in **Settings → Models → Add provider** and your bots search with it, falling back to the built-in search when it is busy or finds nothing ([web search](docs/self-host-integrations.md#connect-a-search-key)).
 - **Ask about my screen.** Turn on a global shortcut (Cmd+Shift+Space, Ctrl+Shift+Space elsewhere, changeable) in **Settings → Computers**. It opens a small box above your windows with a picture of the window in front, and the bot's answer streams into it. **Open in Lares** continues the chat; **Do it for me** uses your computer with the usual approvals.
 - **Share your screen in a call.** A **Share screen** button in voice and group calls sends a picture whenever your screen changes, at most every 2 seconds, and a **Sharing screen** indicator with **Stop** stays visible. Pictures are held in memory only, go only to a bot whose model takes images, and with privacy mode on only to local models.
 - **Tables.** Databases that you and your bots fill in, like a simple spreadsheet: typed columns, CSV import and export, sorting, filtering and live updates. Choose which bots can read or edit each table; bots can create tables and change rows, and ask before deleting rows, changing columns or sharing. Turn it on in Settings → Labs ([Tables](docs/tables.md)).
+
+### Changed
+
+- **Talking to your bots is always on.** Hold-to-talk, the **Call** button, group calls and screen sharing no longer need `PHONE_CALLS_ENABLED`. Whether bots may ring you is now your own choice, **Settings → Voice → Bots can call me**, on by default. Servers that set `PHONE_CALLS_ENABLED=false` keep bot calls off; if you copied that line from `.env.example` and want bot calls, remove it.
 
 ### Fixed
 

@@ -1173,10 +1173,19 @@ msgstr "7 days"
 msgid "A bit of everything"
 msgstr "A bit of everything"
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "A bot can ring you in the app."
+msgstr "A bot can ring you in the app."
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "A calmer chat"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
@@ -1191,10 +1200,6 @@ msgstr "A kanban board of tickets your bots can work on"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "A model approves routine actions and asks you about the rest."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "A personal assistant"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2840,6 +2845,11 @@ msgstr "Bots and routines that rely on this connection may stop."
 msgid "Bots and their own chats stay."
 msgstr "Bots and their own chats stay."
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "Bots can call me"
+msgstr "Bots can call me"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
@@ -2913,10 +2923,6 @@ msgstr "Bug report sent"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Built-in"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "Built-in voice and transcription now work on Windows and Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -5604,12 +5610,14 @@ msgstr "Could not run routine"
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
+#: apps/mobile/components/settings/bot-calls-setting.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -10364,10 +10372,6 @@ msgstr "Never used"
 msgid "New"
 msgstr "New"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "New accounts start with Assistant, a bot that gets to know you."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "New API key"
@@ -12996,6 +13000,10 @@ msgstr "Replaces the login saved for {site}"
 msgid "Replies and completed work"
 msgstr "Replies and completed work"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "Replies read like a page, with a roomier message box."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15288,6 +15296,10 @@ msgstr "Take control"
 msgid "Take control to edit"
 msgstr "Take control to edit"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "Talk anytime"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Tap Start within 10 minutes, or send {code} to {address}."
@@ -15474,6 +15486,10 @@ msgstr "The group {names} will be deleted too, including its messages, files, an
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "The groups {names} will be deleted too, including their messages, files, and pages."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "The mic and Call button are always there, and the built-in voice works on Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17057,10 +17073,6 @@ msgstr "Voice chat"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "Voice data sharing was not allowed."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "Voice fixes"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

@@ -625,7 +625,7 @@ export function accountRoutes(ctx: RouterContext) {
       }),
       subscribeCalls: authed.notifications.subscribeCalls.handler(async function* ({ context }) {
         const { followIncomingCalls } = deps.events;
-        if (!deps.env?.phoneCallsEnabled || !followIncomingCalls) throw new ORPCError("NOT_FOUND");
+        if (!followIncomingCalls) throw new ORPCError("NOT_FOUND");
         const { userId } = context.actor;
         const signals = withHeartbeats(context, (signal) => followIncomingCalls(userId, signal));
         for await (const next of signals) {
@@ -639,7 +639,6 @@ export function accountRoutes(ctx: RouterContext) {
       }),
       declineIncomingCall: authed.notifications.declineIncomingCall.handler(
         async ({ context, input }) => {
-          if (!deps.env?.phoneCallsEnabled) throw new ORPCError("NOT_FOUND");
           // A locked device has only the call id, and may be viewing a different Space.
           const settled = await runAsSystem(
             "decline the signed-in call owner's incoming call",

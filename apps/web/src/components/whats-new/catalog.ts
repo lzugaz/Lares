@@ -13,8 +13,8 @@ export interface Highlight {
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
   "0.1.6": [
     {
-      title: msg`A personal assistant`,
-      line: msg`New accounts start with Assistant, a bot that gets to know you.`,
+      title: msg`A calmer chat`,
+      line: msg`Replies read like a page, with a roomier message box.`,
     },
     {
       title: msg`Ask about my screen`,
@@ -36,8 +36,9 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       opens: "models",
     },
     {
-      title: msg`Voice fixes`,
-      line: msg`Built-in voice and transcription now work on Windows and Linux.`,
+      title: msg`Talk anytime`,
+      line: msg`The mic and Call button are always there, and the built-in voice works on Windows.`,
+      opens: "voice",
     },
   ],
 };

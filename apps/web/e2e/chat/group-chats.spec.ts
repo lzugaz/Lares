@@ -186,12 +186,11 @@ test("create group from + and see two bots in one transcript", async ({ page }, 
     .filter({ has: page.getByTestId("message-bot-bubble") })
     .first();
   await researcherMessage.hover();
-  await researcherMessage.getByRole("button", { name: "More" }).click();
   const [speechRequest] = await Promise.all([
     page.waitForRequest(
       (request) => request.url().includes("/api/voice/speak") && request.method() === "POST",
     ),
-    page.getByRole("menuitem", { name: "Read aloud" }).click(),
+    researcherMessage.getByRole("button", { name: "Read aloud" }).click(),
   ]);
   expect(speechRequest.postDataJSON()).toMatchObject({ botId: researcherId });
   await captureScreenshot(page, testInfo, "group-transcript");

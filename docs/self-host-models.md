@@ -580,8 +580,10 @@ the API and worker.
 
 ### Calls
 
-Bots can call a user in the app, and users can hold to talk, when `PHONE_CALLS_ENABLED=true` is set on
-the API and worker. `PHONE_CALL_COOLDOWN_MINUTES` (default `2`) is the minimum time between a bot's
+Hold-to-talk and calls a user starts are always available. Bots can also call a user in the app; each
+user controls that with **Bots can call me** in **Settings → Voice** (on by default). To turn bot
+calls off for everyone, set `PHONE_CALLS_ENABLED=false` on the API and worker.
+`PHONE_CALL_COOLDOWN_MINUTES` (default `2`) is the minimum time between a bot's
 calls to the same person, and `PHONE_CALL_RING_SECONDS` (default `45`) how long an unanswered call
 rings.
 

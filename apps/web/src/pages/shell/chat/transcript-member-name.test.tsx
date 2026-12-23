@@ -122,7 +122,7 @@ function renderTranscript(messages: ThreadMessage[], roster: Roster) {
 
 function header(messageId: string): string | null {
   const row = container.querySelector(`[data-message-id="${messageId}"]`);
-  const name = row?.querySelector(".font-semibold.tracking-tight");
+  const name = row?.querySelector('[data-testid="message-sender"]');
   const text = name?.textContent?.replace(/\s+/g, " ").trim();
   return text || null;
 }

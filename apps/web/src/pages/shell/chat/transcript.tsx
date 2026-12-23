@@ -27,7 +27,7 @@ import { Button, Spinner } from "@lares/ui-web";
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/react/macro";
 import { ArrowDown } from "lucide-react";
-import type { CSSProperties, RefObject } from "react";
+import type { RefObject } from "react";
 import {
   Fragment,
   memo,
@@ -62,16 +62,13 @@ import { isEditableTarget } from "../shell-shortcuts";
 import { TimeSeparator, UnreadDivider } from "./chat-context";
 import type { GalleryImage } from "./image-gallery";
 import { galleryImageKey, ImageGalleryProvider } from "./image-gallery";
-import { MessageReactionChips } from "./message-reaction-chips";
 import { MessageView } from "./message-view";
 import { QuoteSelectionButton } from "./quote-selection-button";
 import { useReplyAnnouncement } from "./use-reply-announcement";
 
-/** Bubbles stop at a readable line length instead of stretching with wide windows. */
-export function bubbleFrameWidth(role: ThreadMessage["role"]) {
-  return role === "user"
-    ? "max-w-[min(84%,calc(100%_-_8rem),39rem)] [@media(hover:none)]:max-w-[min(84%,39rem)]"
-    : "max-w-[min(88%,calc(100%_-_8rem),39rem)] [@media(hover:none)]:max-w-[min(88%,39rem)]";
+/** Your bubble hugs its text; a bot's reply fills the reading column. */
+export function messageFrameWidth(role: ThreadMessage["role"]) {
+  return role === "user" ? "w-fit max-w-[85%] md:max-w-[75%]" : "w-full";
 }
 
 /** Rows drawn in the frame a chat opens; the rest mount right after without blocking input. */
@@ -95,7 +92,6 @@ export const Transcript = memo(function Transcript({
   running,
   workingBots,
   workingRoutine,
-  userBubble,
   onCallBack,
   onLoadOlder,
   onOpenBot,
@@ -142,8 +138,6 @@ export const Transcript = memo(function Transcript({
   running: boolean;
   workingBots: GroupAvatarMember[];
   workingRoutine?: string;
-  /** Your bubbles take the bot's color in its own chat. */
-  userBubble?: { background: string; foreground: string };
   /** Calls the bot back from a missed call in the transcript. */
   onCallBack?: () => void;
   onLoadOlder: () => void | Promise<void>;
@@ -681,14 +675,6 @@ export const Transcript = memo(function Transcript({
             }
           }}
           className={`rk-scroll isolate flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto scroll-pt-(--chat-top-clearance) scroll-pb-7 pt-(--chat-top-clearance) pb-12 md:pb-13 ${TRANSCRIPT_CONTENT_PADDING}`}
-          style={
-            userBubble
-              ? ({
-                  "--chat-user": userBubble.background,
-                  "--chat-user-foreground": userBubble.foreground,
-                } as CSSProperties)
-              : undefined
-          }
         >
           {olderCursor != null && !showTail ? (
             <Button
@@ -742,7 +728,12 @@ export const Transcript = memo(function Transcript({
                 ) : null}
                 <div
                   data-message-id={message.id}
-                  className={peerReceipt ? "relative" : "group/message relative hover:z-[1]"}
+                  // Messages from one sender sit closer than a change of speaker.
+                  className={
+                    peerReceipt
+                      ? "relative"
+                      : `group/message relative hover:z-[1] ${continuedSenderIds.has(message.id) ? "-mt-4" : "mt-1"}`
+                  }
                 >
                   <div
                     className={
@@ -762,23 +753,11 @@ export const Transcript = memo(function Transcript({
                                   block.kind === "mcp_approval" ||
                                   block.kind === "tool_question",
                               )
-                            ? "relative w-full min-w-0 max-w-[min(calc(100%_-_8rem),36rem)] [@media(hover:none)]:max-w-xl"
-                            : // Product cards scroll across the transcript, wider than a bubble, but
-                              // still leave room for the actions beside them.
+                            ? "relative w-full min-w-0 max-w-xl"
+                            : // Product cards scroll across the whole column.
                               message.blocks.some((block) => block.kind === "products")
-                              ? "relative w-full min-w-0 max-w-[calc(100%_-_8rem)] [@media(hover:none)]:max-w-none"
-                              : `relative ${
-                                  message.blocks.some(
-                                    (block) =>
-                                      block.kind === "app_connect" ||
-                                      block.kind === "page" ||
-                                      block.kind === "computer" ||
-                                      block.kind === "phone_call" ||
-                                      block.kind === "routine_event",
-                                  ) || pageView.pages.has(message.id)
-                                    ? "w-full"
-                                    : "w-fit"
-                                } min-w-0 ${bubbleFrameWidth(message.role)}`
+                              ? "relative w-full min-w-0"
+                              : `relative min-w-0 ${messageFrameWidth(message.role)}`
                       }
                     >
                       <MessageView
@@ -829,15 +808,10 @@ export const Transcript = memo(function Transcript({
                         onReply={onReply}
                         onMarkUnread={onMarkUnread}
                         onReact={onReact}
+                        reactions={messageReactions}
                       />
                     </div>
                   </div>
-                  {!peerReceipt ? (
-                    <MessageReactionChips
-                      reactions={messageReactions}
-                      align={message.role === "user" ? "end" : "start"}
-                    />
-                  ) : null}
                 </div>
               </Fragment>
             );

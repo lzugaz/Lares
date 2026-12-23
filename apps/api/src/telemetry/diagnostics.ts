@@ -66,7 +66,7 @@ export type DiagnosticsInput = {
     | "mcpAllowPrivateEndpoint"
     | "deploymentLabs"
     | "userDevicesEnabled"
-    | "phoneCallsEnabled"
+    | "botCallsAllowed"
   > & { secretStore: string };
   nodeVersion: string;
   database:
@@ -108,7 +108,7 @@ export function renderDiagnostics(input: DiagnosticsInput): string {
     `- MCP_ALLOW_PRIVATE_ENDPOINT: ${onOff(env.mcpAllowPrivateEndpoint)}`,
     `- Ticket board for everyone: ${onOff(env.deploymentLabs.includes("board"))}`,
     `- User devices: ${onOff(env.userDevicesEnabled)}`,
-    `- Phone calls: ${onOff(env.phoneCallsEnabled)}`,
+    `- Bot calls: ${onOff(env.botCallsAllowed)}`,
     "",
     "### Database",
     "",

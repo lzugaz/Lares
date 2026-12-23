@@ -1167,10 +1167,19 @@ msgstr "7 hari"
 msgid "A bit of everything"
 msgstr "Sedikit dari semuanya"
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "A bot can ring you in the app."
+msgstr "Bot dapat menelepon Anda di aplikasi."
+
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A bot setting to reply in a few short messages, like texting, with its working kept out of the chat"
 msgstr "Pengaturan bot untuk membalas dalam beberapa pesan singkat, seperti berkirim SMS, tanpa menampilkan proses kerjanya di obrolan"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A calmer chat"
+msgstr "Chat yang lebih tenang"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
@@ -1185,10 +1194,6 @@ msgstr "Papan kanban berisi tiket yang dapat dikerjakan oleh bot Anda"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Model menyetujui tindakan rutin dan menanyakan sisanya kepada Anda."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "A personal assistant"
-msgstr "Asisten pribadi"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2834,6 +2839,11 @@ msgstr "Bot dan rutinitas yang bergantung pada koneksi ini mungkin berhenti."
 msgid "Bots and their own chats stay."
 msgstr "Bot dan obrolannya masing-masing tetap ada."
 
+#: apps/mobile/components/settings/bot-calls-setting.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
+msgid "Bots can call me"
+msgstr "Bot boleh menelepon saya"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
@@ -2907,10 +2917,6 @@ msgstr "Laporan bug terkirim"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Built-in"
 msgstr "Bawaan"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Built-in voice and transcription now work on Windows and Linux."
-msgstr "Suara dan transkripsi bawaan kini berfungsi di Windows dan Linux."
 
 #: apps/mobile/components/cards/ask-receipt.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -5598,12 +5604,14 @@ msgstr "Tidak dapat menjalankan rutinitas"
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/app/(settings)/this-phone.tsx
+#: apps/mobile/components/settings/bot-calls-setting.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/settings/BotCallsSetting.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/KnowledgeFoldersSettings.tsx
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
@@ -10358,10 +10366,6 @@ msgstr "Belum pernah digunakan"
 msgid "New"
 msgstr "Baru"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "New accounts start with Assistant, a bot that gets to know you."
-msgstr "Akun baru dimulai dengan Assistant, bot yang mengenal Anda."
-
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New API key"
 msgstr "Kunci API baru"
@@ -12990,6 +12994,10 @@ msgstr "Mengganti info masuk yang disimpan untuk {site}"
 msgid "Replies and completed work"
 msgstr "Balasan dan pekerjaan yang selesai"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Replies read like a page, with a roomier message box."
+msgstr "Balasan terbaca seperti halaman, dengan kotak pesan yang lebih lega."
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -15282,6 +15290,10 @@ msgstr "Ambil kendali"
 msgid "Take control to edit"
 msgstr "Ambil kendali untuk mengedit"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk anytime"
+msgstr "Bicara kapan saja"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Ketuk Mulai dalam 10 menit, atau kirim {code} ke {address}."
@@ -15468,6 +15480,10 @@ msgstr "Grup {names} juga akan dihapus, termasuk pesan, file, dan halamannya."
 #: packages/i18n/src/bot-removal.ts
 msgid "The groups {names} will be deleted too, including their messages, files, and pages."
 msgstr "Grup {names} juga akan dihapus, termasuk pesan, file, dan halamannya."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "The mic and Call button are always there, and the built-in voice works on Windows."
+msgstr "Mikrofon dan tombol Panggil selalu ada, dan suara bawaan berfungsi di Windows."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -17051,10 +17067,6 @@ msgstr "Obrolan suara"
 #: apps/web/src/lib/calls/voice-consent.ts
 msgid "Voice data sharing was not allowed."
 msgstr "Berbagi data suara tidak diizinkan."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Voice fixes"
-msgstr "Perbaikan suara"
 
 #: apps/web/src/lib/calls/tts.ts
 msgid "Voice request timed out."

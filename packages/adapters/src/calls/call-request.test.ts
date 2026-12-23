@@ -11,6 +11,7 @@ import {
 
 function prismaWith(options: {
   voice?: boolean;
+  botCalls?: boolean;
   recent?: boolean;
   status?: string;
   updated?: number;
@@ -37,6 +38,7 @@ function prismaWith(options: {
   const tx = {
     $executeRaw: vi.fn(async () => 0),
     $queryRaw: vi.fn(async () => []),
+    user: { findUnique: vi.fn(async () => ({ botCalls: options.botCalls !== false })) },
     thread: { update: vi.fn(async () => ({ nextEventSeq: 1 })) },
     event: { create: vi.fn(async () => ({ seq: 0 })) },
     userVoiceCredential: {
@@ -71,6 +73,9 @@ describe("call_user", () => {
     ).resolves.toMatch(/one-to-one/);
     await expect(callRequestRefusal(prismaWith({ voice: false }), input)).resolves.toMatch(
       /voice provider/,
+    );
+    await expect(callRequestRefusal(prismaWith({ botCalls: false }), input)).resolves.toMatch(
+      /turned off/,
     );
     await expect(callRequestRefusal(prismaWith({ recent: true }), input)).resolves.toMatch(
       /last 2 minutes/,
@@ -410,6 +415,7 @@ describe("requestUserCall security", () => {
         findUnique: vi.fn(async () => ({ status: "running" })),
         updateMany: vi.fn(async () => ({ count: 1 })),
       },
+      user: { findUnique: vi.fn(async () => ({ botCalls: true })) },
       userVoiceCredential: { findFirst: vi.fn(async () => ({ id: "voice-1" })) },
       message: {
         findFirst: vi.fn(async () => saved),
@@ -444,7 +450,7 @@ describe("requestUserCall security", () => {
     } as unknown as PrismaClient;
     const deps = {
       prisma,
-      phoneCallsEnabled: true,
+      botCallsAllowed: true,
       events: { append: vi.fn(), notify: vi.fn(async () => undefined) } as unknown as ThreadEvents,
       jobs: {
         enqueue: vi.fn(async () => undefined),
@@ -535,7 +541,7 @@ describe("requestUserCall security", () => {
 
   it("does no work while disabled", async () => {
     const { deps } = fixture();
-    expect(await requestUserCall({ ...deps, phoneCallsEnabled: false }, run, input)).toHaveProperty(
+    expect(await requestUserCall({ ...deps, botCallsAllowed: false }, run, input)).toHaveProperty(
       "error",
     );
     expect(deps.prisma.$transaction).not.toHaveBeenCalled();

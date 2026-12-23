@@ -149,11 +149,14 @@ export function useComposerLayout(draft: string, hasChips: boolean) {
     composerLayoutRef.current = resting;
     // Grow from the fixed bottom edge so the controls stay put.
     const timing = COMPOSER_GROW_TIMING;
+    // A stacked bar keeps its corners; only the docked pill squares off as it wraps.
+    const corner = (on: boolean) =>
+      bar.dataset.stacked === "true" ? {} : { borderRadius: radius(on) };
     composerAnimationsRef.current = [
       bar.animate(
         [
-          { height: `${start.barHeight}px`, overflow: "hidden", borderRadius: radius(!expanded) },
-          { height: `${resting.barHeight}px`, overflow: "hidden", borderRadius: radius(expanded) },
+          { height: `${start.barHeight}px`, overflow: "hidden", ...corner(!expanded) },
+          { height: `${resting.barHeight}px`, overflow: "hidden", ...corner(expanded) },
         ],
         timing,
       ),

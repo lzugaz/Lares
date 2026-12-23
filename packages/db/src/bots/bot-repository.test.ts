@@ -646,7 +646,7 @@ it("finds incoming calls independently of the sidebar message window", async () 
   } as unknown as PrismaClient;
   const now = Date.now();
   const bots = await createRepos(prisma, {
-    phoneCallsEnabled: true,
+    botCallsAllowed: true,
     phoneCallRingSeconds: 90,
   }).listBots(actor);
   expect(bots[0]?.incomingCall?.callId).toBe("call-1");

@@ -202,6 +202,7 @@ async function read(deps: AccountMoveDeps, userId: string, includeSecrets: boole
       composerModelPicker: user.composerModelPicker,
       streamReplies: user.streamReplies,
       notificationSounds: user.notificationSounds,
+      botCalls: user.botCalls,
       avatarStyle: user.avatarStyle,
       botAvatarSet: user.botAvatarSet,
       privacyMode: user.privacyMode,

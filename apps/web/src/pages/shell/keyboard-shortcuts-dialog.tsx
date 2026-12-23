@@ -9,14 +9,11 @@ export function KeyboardShortcutsDialog({
   open,
   onOpenChange,
   host,
-  dictation,
   modelPicker,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   host: ShortcutHost;
-  /** Whether the composer offers the microphone, which Cmd/Ctrl+D starts. */
-  dictation: boolean;
   /** Whether the composer shows the model, which Cmd/Ctrl+Shift+M opens and Cmd/Ctrl+Shift+E steps the thinking of. */
   modelPicker: boolean;
 }) {
@@ -34,7 +31,7 @@ export function KeyboardShortcutsDialog({
     { label: t`Toggle sidebar`, keys: [[mod, "B"]] },
     { label: t`Focus message`, keys: [[mod, "I"]] },
     { label: t`Quote selection`, keys: [quoteShortcutKeys(host)] },
-    dictation && { label: t`Dictate`, keys: [[mod, "D"]] },
+    { label: t`Dictate`, keys: [[mod, "D"]] },
     modelPicker && { label: t`Switch model`, keys: [[mod, shift, "M"]] },
     modelPicker && { label: t`Next thinking level`, keys: [[mod, shift, "E"]] },
     { label: t`Chat details`, keys: [[mod, shift, ","]] },

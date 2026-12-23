@@ -18,9 +18,8 @@ test("the chat shows a submitted feedback receipt and can copy its reference", a
   await page
     .locator("[data-message-id]")
     .filter({ has: receipt })
-    .getByRole("button", { name: "More" })
+    .getByRole("button", { name: "Copy", exact: true })
     .click();
-  await page.getByRole("menuitem", { name: "Copy", exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe("The preview stayed blank after I opened a file.\nReceipt example-report-1");

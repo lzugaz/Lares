@@ -16,10 +16,13 @@ export type ChatPreferencesPatch = z.infer<typeof ChatPreferencesPatchSchema>;
 export const AccountChatPreferencesSchema = ChatPreferencesSchema.extend({
   // Older servers omit this field, so clients can hide the unsupported switch.
   notificationSounds: z.boolean().optional(),
+  /** Whether bots may ring the person. Omitted when the server does not offer bot calls. */
+  botCalls: z.boolean().optional(),
 });
 
 export const AccountChatPreferencesPatchSchema = ChatPreferencesPatchSchema.extend({
   notificationSounds: z.boolean().optional(),
+  botCalls: z.boolean().optional(),
 });
 export type AccountChatPreferencesPatch = z.infer<typeof AccountChatPreferencesPatchSchema>;
 

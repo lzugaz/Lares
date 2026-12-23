@@ -11,19 +11,19 @@ import type { useHoldToTalk } from "./hold-to-talk";
 import { HoldToTalkControls } from "./hold-to-talk";
 
 /**
- * Grid placement for the composer bar. Expanded, the field takes the top row; one line, it sits
- * between attach and the actions. A narrow pane (container `composer`) can't fit the model picker
- * beside the field, so with a picker it takes the two-row layout too.
+ * Grid placement for the composer bar. In the chat, and once a draft wraps, the field takes the top
+ * row and the controls sit under it. Docked over a page, one line sits between attach and the
+ * actions; a narrow pane (container `composer`) can't fit the model picker there.
  */
 export function composerGrid(expanded: boolean, docked: boolean, hasModelPicker: boolean) {
-  if (expanded)
+  if (expanded || !docked)
     return {
       bar: "grid-cols-[auto_minmax(0,1fr)_minmax(0,max-content)] gap-2 pb-[9px] pt-3",
       secondRow: "row-start-2",
       field: "col-span-3 row-start-1 px-1.5",
     };
-  const padding = docked ? "gap-x-3 py-[5px] ps-2 pe-2" : "gap-x-3.5 py-[9px]";
-  const bar = `grid-cols-[auto_minmax(min(8rem,25%),1fr)_minmax(0,max-content)] ${padding}`;
+  const bar =
+    "grid-cols-[auto_minmax(min(8rem,25%),1fr)_minmax(0,max-content)] gap-x-3 py-[5px] ps-2 pe-2";
   if (!hasModelPicker) return { bar, secondRow: "", field: "col-start-2" };
   return {
     bar: `${bar} @max-[22rem]/composer:grid-cols-[auto_minmax(0,1fr)_minmax(0,max-content)] @max-[22rem]/composer:gap-x-2 @max-[22rem]/composer:gap-y-2 @max-[22rem]/composer:pt-3`,
@@ -271,14 +271,14 @@ export function ComposerActions({
   talkDisabled: boolean;
   sendDisabled: boolean | undefined;
   stopDisabled: boolean;
-  /** The bot's color, as your messages to it wear it; the send button matches them. */
+  /** The bot's color, which the send button wears once it can send. */
   sendColors?: { background: string; foreground: string };
   modelPicker?: ReactNode;
   onSend: () => void;
   onStop: () => void;
 }) {
   const { t } = useLingui();
-  // The same chat-user colors your bubbles in this chat wear (set the same way in the transcript).
+  // The bot's color, scoped to this button.
   const sendStyle = sendColors
     ? ({
         "--chat-user": sendColors.background,
@@ -286,7 +286,7 @@ export function ComposerActions({
       } as CSSProperties)
     : undefined;
   // An empty draft keeps the quiet disabled look either way; the bot's color shows once it can go.
-  const sendClassName = `shrink-0 rounded-full transition-transform active:scale-95 disabled:bg-primary-disabled disabled:text-foreground/30 disabled:opacity-100 ${sendColors ? "bg-chat-user text-chat-user-foreground hover:bg-chat-user/90" : ""}`;
+  const sendClassName = `shrink-0 rounded-full transition-transform active:scale-95 disabled:bg-secondary disabled:text-foreground/30 disabled:opacity-100 ${sendColors ? "bg-chat-user text-chat-user-foreground hover:bg-chat-user/90" : ""}`;
   return (
     <div
       ref={actionsRef}

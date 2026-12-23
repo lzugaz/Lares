@@ -110,6 +110,7 @@ vi.mock("../../components/ui/menu-picker", () => ({
     </div>
   ),
 }));
+vi.mock("../../components/settings/bot-calls-setting", () => ({ BotCallsSetting: () => null }));
 vi.mock("../../components/native/native-switch", () => ({
   NativeSwitch: (props: {
     accessibilityLabel: string;

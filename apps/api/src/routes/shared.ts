@@ -50,6 +50,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         botAvatarSet: true,
         ...chatPreferencesSelect,
         notificationSounds: true,
+        botCalls: true,
         labs: true,
         privacyMode: true,
         signupSurvey: { select: { userId: true } },
@@ -71,7 +72,8 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     ticketBoardEnabled: labs.includes("board"),
     meetingsEnabled,
     inboundOrigin: deps.env.publishedInboundOrigin,
-    phoneCallsEnabled: deps.env.phoneCallsEnabled === true,
+    // Deprecated: calls a person starts are always available. Older apps gate them on this.
+    phoneCallsEnabled: true,
     navLinks: deps.env.navLinks ?? [],
     maxUploadSizeBytes: attachmentMaxBytes(deps.env),
     maxAttachmentsPerMessage: attachmentMaxCount(deps.env),
@@ -108,7 +110,10 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
       }),
     avatarStyle: "organic",
     botAvatarSet: resolveBotAvatarSet(user.botAvatarSet),
-    chatPreferences: AccountChatPreferencesSchema.parse(user),
+    // No switch to offer where the operator turned bot calls off.
+    chatPreferences: AccountChatPreferencesSchema.parse(
+      deps.env.botCallsAllowed === false ? { ...user, botCalls: undefined } : user,
+    ),
     timezone: user.timezone ?? null,
     location: user.location ?? null,
     locale: user.locale ?? null,

@@ -14,41 +14,9 @@ const actor: Actor = {
 };
 
 describe("call route gates", () => {
-  it.each([undefined, false])(
-    "rejects all call RPCs when disabled (%s)",
-    async (phoneCallsEnabled) => {
-      const query = vi.fn(() => {
-        throw new Error("Unexpected database access");
-      });
-      const client = createRouterClient(
-        createRouter({
-          // Only the paused-Space check reads before the feature gate.
-          prisma: new Proxy(
-            {},
-            { get: (_target, table) => (table === "space" ? unpausedSpace : query) },
-          ),
-          env: { phoneCallsEnabled },
-        } as unknown as RouterDeps),
-        { context: { actor } },
-      );
-      const input = { botId: "bot-1", callId: "call-1" };
-      for (const call of [
-        () => client.threads.answerCall(input),
-        () => client.threads.declineCall({ ...input, outcome: "declined" }),
-        () => client.threads.endCall(input),
-      ]) {
-        await expect(call()).rejects.toMatchObject({ code: "NOT_FOUND" });
-      }
-      expect(query).not.toHaveBeenCalled();
-    },
-  );
-
-  it("requires authentication even when enabled", async () => {
+  it("requires authentication", async () => {
     const client = createRouterClient(
-      createRouter({
-        env: { phoneCallsEnabled: true },
-        prisma: { space: unpausedSpace },
-      } as unknown as RouterDeps),
+      createRouter({ env: {}, prisma: { space: unpausedSpace } } as unknown as RouterDeps),
       { context: { actor: null } },
     );
     const input = { botId: "bot-1", callId: "call-1" };
@@ -122,7 +90,7 @@ describe("locked-device declines", () => {
           space: unpausedSpace,
           $transaction: async (fn: (value: typeof tx) => unknown) => fn(tx),
         },
-        env: { phoneCallsEnabled: true },
+        env: {},
         events: { notify: vi.fn(async () => {}) },
         notifications: { incomingCall },
       } as unknown as RouterDeps),
@@ -204,7 +172,7 @@ describe("incoming-call account stream", () => {
     try {
       const client = createRouterClient(
         createRouter({
-          env: { phoneCallsEnabled: true },
+          env: {},
           prisma: { message: { findMany }, space: unpausedSpace },
           events: { followIncomingCalls },
         } as unknown as RouterDeps),

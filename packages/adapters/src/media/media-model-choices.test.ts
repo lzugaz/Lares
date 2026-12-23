@@ -62,7 +62,14 @@ describe("media model choices", () => {
       prisma([{ id: "key", label: "fal", provider: "fal" }]),
       target,
     );
-    expect(view.connectable?.map((entry) => entry.provider)).toEqual(["fal"]);
+    expect(view.connectable?.map((entry) => entry.provider)).toEqual([
+      "fal",
+      "brave",
+      "exa",
+      "octen",
+      "parallel",
+      "keenable",
+    ]);
     expect(view.image.selected).toEqual({ credentialId: "key", modelId: "fal-ai/flux/schnell" });
     expect(view.video.selected).toEqual({
       credentialId: "key",

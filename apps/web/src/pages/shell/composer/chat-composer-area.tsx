@@ -35,7 +35,6 @@ export function ChatComposerArea({
   sendColors,
   modelPicker,
   onBotSaved,
-  phoneCallsEnabled,
   dictationTranscribe,
   artifactTarget,
   mentionTargets,
@@ -64,7 +63,6 @@ export function ChatComposerArea({
     "bot" | "disabled" | "onSaved" | "onConnect"
   > | null;
   onBotSaved: (bot: Bot) => void;
-  phoneCallsEnabled: boolean;
   dictationTranscribe: boolean | undefined;
   artifactTarget: ArtifactTarget;
   mentionTargets: ComposerProps["mentionTargets"];
@@ -93,6 +91,11 @@ export function ChatComposerArea({
   return (
     // Let messages continue behind the composer's rounded top corners.
     <div className="pointer-events-none relative z-30 -mt-7">
+      {/* Fades the transcript out above the composer; the inset leaves the scrollbar clear. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-3 bottom-full h-6 bg-gradient-to-t from-background to-transparent print:hidden"
+      />
       {recordingSkill ? (
         <div className="pointer-events-auto bg-background px-6 pb-2 text-center text-body-sm text-destructive">
           <Trans>Teaching in progress. Stop teaching before sending a new message.</Trans>
@@ -147,7 +150,6 @@ export function ChatComposerArea({
         onRemoveAttachment={composer.removeAttachment}
         onSend={composer.sendMessage}
         onStop={composer.stopRun}
-        phoneCallsEnabled={phoneCallsEnabled}
         dictationTranscribe={dictationTranscribe}
         artifactTarget={artifactTarget}
         replyTarget={replyTarget}

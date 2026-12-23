@@ -2,17 +2,18 @@ import { isBackgroundRunTrigger } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { findDefaultVoiceCredential } from "@lares/db";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
+import { hasCallVoice } from "../voice/call-voice.js";
 import { createVoiceProvider, isVoiceProviderId } from "../voice/voice-factory.js";
 
 /**
  * Which phone call tools a run is offered. Calls belong to the owner's own app chat, never a
  * group or a channel; reading one is also offered in the wake after it ends, and placing one
  * needs a run the owner started and a voice connection that can hold a live conversation.
- * Calling the person in the app also reaches a member in their private chat, once they set up
- * a voice provider; other members of a shared Space reach the bot by message.
+ * Calling the person in the app also reaches a member in their private chat, unless they turned
+ * bot calls off; other members of a shared Space reach the bot by message.
  */
 export async function phoneCallToolAccess(
-  deps: Pick<ExecutorDeps, "phoneCalls" | "phoneCallsEnabled" | "prisma">,
+  deps: Pick<ExecutorDeps, "botCallsAllowed" | "phoneCalls" | "prisma">,
   run: { userId: string; spaceId: string; trigger: string },
   parts: {
     records: {
@@ -38,15 +39,16 @@ export async function phoneCallToolAccess(
     !isBackgroundRunTrigger(run.trigger);
   return {
     phoneCallsEnabled:
-      Boolean(deps.phoneCallsEnabled) &&
+      Boolean(deps.botCallsAllowed) &&
       (run.userId === bot.userId || privateMemberUserId === run.userId) &&
       !thread.externalConversationId &&
-      Boolean(
-        await deps.prisma.userVoiceCredential.findFirst({
-          where: { userId: run.userId },
-          select: { id: true },
-        }),
-      ),
+      (
+        await deps.prisma.user.findUnique({
+          where: { id: run.userId },
+          select: { botCalls: true },
+        })
+      )?.botCalls === true &&
+      (await hasCallVoice(deps.prisma, run.userId)),
     readPhoneCallsEnabled,
     placeCallsEnabled:
       readPhoneCallsEnabled &&

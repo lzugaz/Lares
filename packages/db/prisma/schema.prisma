@@ -76,6 +76,8 @@ model User {
   composerModelPicker          Boolean?
   streamReplies                Boolean?
   notificationSounds           Boolean                       @default(false)
+  /// Whether bots may ring this person in the app.
+  botCalls                     Boolean                       @default(true)
   /// IANA timezone such as "Pacific/Auckland". Null until set; bots then get UTC only.
   timezone                    String?
   /// The city or area the owner gave, such as "Austin, TX". Null until set; sent only to the

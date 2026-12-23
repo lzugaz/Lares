@@ -16,11 +16,10 @@ export function CallLayout() {
   useDesktopMenu();
   const queries = useSpaceQueries();
   const me = useQuery(queries.me.queryOptions()).data;
-  const callsEnabled = me?.phoneCallsEnabled === true;
-  const calls = useIncomingCalls(callsEnabled ? me.spaceId : undefined);
+  const calls = useIncomingCalls(me?.spaceId);
   const voiceStatus = useQuery({
     ...queries.voice.status.queryOptions(),
-    enabled: callsEnabled,
+    enabled: Boolean(me),
   }).data;
   return (
     <div className="flex h-full flex-col">

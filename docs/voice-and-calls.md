@@ -59,6 +59,9 @@ when there's something to send. During a call you can
 **Mute**, open the **Transcript**, minimize the call and keep using the app, or **Hang up**. The
 transcript stays in the chat afterwards.
 
+Calls you start, hold-to-talk and read-aloud are always available once a voice works; there is
+nothing to turn on.
+
 **Share screen** shows the bot your screen during a call; see
 [Share your screen in a call](./computer.md#share-your-screen-in-a-call).
 
@@ -70,6 +73,10 @@ the device or browser recognizer, and asks before sharing audio. Supported langu
 Bots can call you too: ask "call me at 5 to go over the day", or a bot may call when you've missed
 the same reminder several times. You'll see that the bot is calling you; answer or **Decline**. A
 missed call shows **Call back** in the chat.
+
+To stop bots from ringing you, turn off **Bots can call me** in **Settings → Voice**. It is on by
+default. You can still call them. A server operator can turn bot calls off for everyone with
+`PHONE_CALLS_ENABLED=false`, which hides the switch.
 
 ## Get a notification, text or call when a bot needs you
 
@@ -109,7 +116,7 @@ be contacted at most six times an hour (Twilio charges per message and minute). 
 **Off** or **Disconnect** to stop.
 
 Calls that ring the app itself (a bot's **Call** card, with a native call screen) are separate:
-they need `PHONE_CALLS_ENABLED=true`, a voice provider, and the mobile app. Pushes to the app go
+they follow **Bots can call me**, and ringing a phone needs the mobile app. Pushes to the app go
 through Expo's push service, so a self-built app needs its own push credentials (see
 [Mobile push notifications](./self-host-clients.md)). Texting and calling your phone number does
 not depend on the app.

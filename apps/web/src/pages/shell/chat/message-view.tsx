@@ -21,6 +21,7 @@ import { BotAvatar, cn, resolvePersonaColorDef } from "@lares/ui-web";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { UserRound } from "lucide-react";
+import type { ComponentProps } from "react";
 import { memo, useCallback, useMemo } from "react";
 import { CollaborationMarker } from "../../../components/ai/CollaborationMarker";
 import { BuiCard } from "../../../components/ai/primitives";
@@ -55,6 +56,7 @@ import { useOpenPage } from "../../../lib/pages/pages";
 import type { createSpaceRpc } from "../../../lib/query/rpc";
 import type { ImportSetupTarget } from "../bots/import-setup-card";
 import { ImportSetupCard } from "../bots/import-setup-card";
+import "./chat-prose.css";
 import { QuoteWells, ReplyLine } from "./chat-context";
 import { FALLBACK_BOT_COLOR, previewMessageText } from "./chat-shared";
 import type { GalleryImage } from "./image-gallery";
@@ -67,6 +69,7 @@ import {
   McpApprovalCard,
 } from "./message-cards";
 import { MessageHoverActions } from "./message-hover-actions";
+import { MessageReactionChips } from "./message-reaction-chips";
 import { ProductsBlockView } from "./products-block";
 import { RoutineEventRow } from "./routine-event-row";
 import { TableBlockView } from "./table-block";
@@ -109,6 +112,7 @@ export const MessageView = memo(function MessageView({
   onMarkUnread,
   markedUnread = false,
   onReact,
+  reactions,
 }: {
   artifactTarget: ArtifactTarget;
   canAnswer: boolean;
@@ -167,6 +171,7 @@ export const MessageView = memo(function MessageView({
   onMarkUnread: (message: ThreadMessage) => void;
   markedUnread?: boolean;
   onReact: (message: ThreadMessage, reaction: MessageReaction) => Promise<void>;
+  reactions?: ComponentProps<typeof MessageReactionChips>["reactions"];
 }) {
   const { t } = useLingui();
   const isNarration =
@@ -227,51 +232,53 @@ export const MessageView = memo(function MessageView({
     () => resolvePersonaColorDef(message.botId ?? "bot", speakerBot?.color),
     [message.botId, speakerBot?.color],
   );
-  // Anchored below the speaker and reply line so the rail centers on the bubble itself.
-  // A message with text and attachments anchors it on its first text bubble.
-  const textAnchorIndex = firstTextIndex;
   const canReadAloud =
-    textAnchorIndex !== -1 ||
+    firstTextIndex !== -1 ||
     message.blocks.some((block) => block.kind === "feedback_receipt" || block.kind === "products");
-  const hoverAnchorIndex =
-    textAnchorIndex === -1 ? blocks.findIndex((block) => block.kind === "ask") : textAnchorIndex;
   const peerReceipt = isPeerReceiptBlocks(message.blocks);
-  const hoverActions = peerReceipt ? null : (
-    <MessageHoverActions
-      message={message}
-      side={message.role === "user" ? "start" : "end"}
-      speakerName={speakerName ?? author?.name}
-      onReply={onReply}
-      onMarkUnread={onMarkUnread}
-      markedUnread={markedUnread}
-      skipImageTarget={meId && message.author?.id === meId ? artifactTarget : undefined}
-      onReact={onReact}
-      speech={
-        voiceReady && !isLive && canReadAloud && message.role !== "user"
-          ? { speaking, disabled: callHoldsSpeaker && !speaking, onSpeak: () => onSpeak(message) }
-          : undefined
-      }
-    />
+  const align = message.role === "user" ? "end" : "start";
+  const footer = peerReceipt ? null : (
+    <>
+      <MessageReactionChips reactions={reactions} align={align} />
+      <MessageHoverActions
+        message={message}
+        align={align}
+        speakerName={speakerName ?? author?.name}
+        onReply={onReply}
+        onMarkUnread={onMarkUnread}
+        markedUnread={markedUnread}
+        skipImageTarget={meId && message.author?.id === meId ? artifactTarget : undefined}
+        onReact={onReact}
+        speech={
+          voiceReady && !isLive && canReadAloud && message.role !== "user"
+            ? { speaking, disabled: callHoldsSpeaker && !speaking, onSpeak: () => onSpeak(message) }
+            : undefined
+        }
+      />
+    </>
   );
   const messageContext = (
     <>
       {hideSenderLabel ? null : speakerName ? (
         <div
-          className="mb-1.5 flex items-center gap-2 text-body-sm font-semibold tracking-tight"
+          data-testid="message-sender"
+          className="mb-1.5 flex items-center gap-2 text-body-sm font-medium"
           dir="auto"
-          style={{ color: speakerColorDef.hex }}
+          // Mixed with the ink so a pale bot color stays readable.
+          style={{ color: `color-mix(in oklab, ${speakerColorDef.hex} 50%, var(--foreground))` }}
         >
           <BotAvatar
             color={speakerBot?.color ?? FALLBACK_BOT_COLOR}
             avatarSet={speakerBot?.avatarSet}
             identity={message.botId}
-            size={22}
+            size={20}
           />
           {speakerName}
         </div>
       ) : author ? (
         <div
-          className="mb-1.5 text-end text-body-sm font-semibold tracking-tight text-muted-foreground"
+          data-testid="message-sender"
+          className="mb-1.5 text-end text-body-sm font-medium text-muted-foreground"
           dir="auto"
         >
           {author.name}
@@ -279,17 +286,14 @@ export const MessageView = memo(function MessageView({
       ) : null}
       {quotesOnly ? (
         <div className="flex justify-end">
-          <div className="relative flex w-fit max-w-full justify-end [@media(hover:none)]:w-full [@media(hover:none)]:flex-wrap">
-            <div
-              data-testid="message-user-bubble"
-              className={cn(
-                "max-w-full rounded-2xl p-2 text-body-lg",
-                author ? "bg-muted text-foreground/90" : "bg-chat-user text-chat-user-foreground",
-              )}
-            >
-              {quoteWells}
-            </div>
-            {hoverActions}
+          <div
+            data-testid="message-user-bubble"
+            className={cn(
+              "max-w-full rounded-xl p-2 text-body-lg forced-colors:border",
+              author ? "bg-muted text-foreground/90" : "bg-chat-user text-chat-user-foreground",
+            )}
+          >
+            {quoteWells}
           </div>
         </div>
       ) : null}
@@ -317,63 +321,57 @@ export const MessageView = memo(function MessageView({
       return (
         <>
           {messageContext}
-          <div className="relative">
-            <ToolOnlyNarration blocks={visibleNarrationBlocks} live={isLive} />
-            {hoverActions}
-          </div>
+          <ToolOnlyNarration blocks={visibleNarrationBlocks} live={isLive} />
+          {footer}
         </>
       );
     }
     return (
       <>
         {messageContext}
-        <div className="relative w-fit max-w-full [@media(hover:none)]:w-full">
-          <div className="flex w-fit max-w-full justify-start [@media(hover:none)]:w-full">
-            <div
-              data-testid="message-bot-bubble"
-              className="max-w-full space-y-2.5 rounded-2xl bg-muted px-4 py-2.5 text-body-lg text-foreground"
-              dir="auto"
-            >
-              {visibleNarrationBlocks.map((block, i) => {
-                if (block.kind === "steps") {
-                  return (
-                    <ToolActivityDisclosure
-                      key={i}
-                      live={isLive}
-                      stepCount={toolStepCount(block.steps)}
-                      durationMs={block.durationMs}
-                    >
-                      <ToolSteps
-                        steps={block.steps}
-                        currentIndex={isLive ? block.steps.length - 1 : undefined}
-                        limit={isLive ? LIVE_TOOL_STEP_WINDOW : undefined}
-                      />
-                    </ToolActivityDisclosure>
-                  );
-                }
-                if (block.kind === "text" || block.kind === "progress") {
-                  return (
-                    <div
-                      key={i}
-                      data-quote-message-id={block.kind === "text" ? quoteMessageId : undefined}
-                    >
-                      <ChatMarkdown
-                        streaming={block.kind === "progress"}
-                        renderMention={renderMention}
-                        onOpenPage={openPage}
-                      >
-                        {block.text}
-                      </ChatMarkdown>
-                    </div>
-                  );
-                }
-                return null;
-              })}
-            </div>
-          </div>
-          {hoverActions}
+        <div
+          data-testid="message-bot-bubble"
+          className="chat-prose space-y-3.5 text-body-lg text-foreground"
+          dir="auto"
+        >
+          {visibleNarrationBlocks.map((block, i) => {
+            if (block.kind === "steps") {
+              return (
+                <ToolActivityDisclosure
+                  key={i}
+                  live={isLive}
+                  stepCount={toolStepCount(block.steps)}
+                  durationMs={block.durationMs}
+                >
+                  <ToolSteps
+                    steps={block.steps}
+                    currentIndex={isLive ? block.steps.length - 1 : undefined}
+                    limit={isLive ? LIVE_TOOL_STEP_WINDOW : undefined}
+                  />
+                </ToolActivityDisclosure>
+              );
+            }
+            if (block.kind === "text" || block.kind === "progress") {
+              return (
+                <div
+                  key={i}
+                  data-quote-message-id={block.kind === "text" ? quoteMessageId : undefined}
+                >
+                  <ChatMarkdown
+                    streaming={block.kind === "progress"}
+                    renderMention={renderMention}
+                    onOpenPage={openPage}
+                  >
+                    {block.text}
+                  </ChatMarkdown>
+                </div>
+              );
+            }
+            return null;
+          })}
         </div>
         {pageCards}
+        {footer}
       </>
     );
   }
@@ -477,17 +475,13 @@ export const MessageView = memo(function MessageView({
             return (
               <div
                 key={i}
-                className="flex w-fit max-w-full justify-start [@media(hover:none)]:w-full"
+                data-testid="message-bot-bubble"
+                className="chat-prose text-body-lg text-foreground"
+                dir="auto"
               >
-                <div
-                  data-testid="message-bot-bubble"
-                  className="max-w-full rounded-2xl bg-muted px-4 py-2.5 text-body-lg text-foreground"
-                  dir="auto"
-                >
-                  <ChatMarkdown streaming renderMention={renderMention} onOpenPage={openPage}>
-                    {block.text}
-                  </ChatMarkdown>
-                </div>
+                <ChatMarkdown streaming renderMention={renderMention} onOpenPage={openPage}>
+                  {block.text}
+                </ChatMarkdown>
               </div>
             );
           }
@@ -689,23 +683,16 @@ export const MessageView = memo(function MessageView({
             return (
               <div
                 key={i}
-                className="relative flex w-fit max-w-full justify-end [@media(hover:none)]:w-full [@media(hover:none)]:flex-wrap"
+                data-testid="message-user-bubble"
+                data-quote-message-id={quoteMessageId}
+                className={cn(
+                  "max-w-full whitespace-pre-wrap wrap-anywhere rounded-xl px-4 py-2.5 text-body-lg forced-colors:border",
+                  author ? "bg-muted text-foreground/90" : "bg-chat-user text-chat-user-foreground",
+                )}
+                dir="auto"
               >
-                <div
-                  data-testid="message-user-bubble"
-                  data-quote-message-id={quoteMessageId}
-                  className={cn(
-                    "max-w-full whitespace-pre-wrap wrap-anywhere rounded-2xl px-4 py-2.5 text-body-lg",
-                    author
-                      ? "bg-muted text-foreground/90"
-                      : "bg-chat-user text-chat-user-foreground",
-                  )}
-                  dir="auto"
-                >
-                  {i === firstTextIndex ? quoteWells : null}
-                  <LinkifiedText onOpenPage={openPage}>{block.text}</LinkifiedText>
-                </div>
-                {i === hoverAnchorIndex ? hoverActions : null}
+                {i === firstTextIndex ? quoteWells : null}
+                <LinkifiedText onOpenPage={openPage}>{block.text}</LinkifiedText>
               </div>
             );
           }
@@ -713,27 +700,22 @@ export const MessageView = memo(function MessageView({
             return (
               <div
                 key={i}
-                className="relative flex w-fit max-w-full justify-start [@media(hover:none)]:w-full [@media(hover:none)]:flex-wrap"
+                data-testid="message-bot-bubble"
+                className="chat-prose text-body-lg text-foreground"
+                dir="auto"
               >
-                <div
-                  data-testid="message-bot-bubble"
-                  className="max-w-full rounded-2xl bg-muted px-4 py-2.5 text-body-lg text-foreground"
-                  dir="auto"
-                >
-                  <div data-quote-message-id={quoteMessageId}>
-                    <ChatMarkdown renderMention={renderMention} onOpenPage={openPage}>
-                      {block.text}
-                    </ChatMarkdown>
-                  </div>
+                <div data-quote-message-id={quoteMessageId}>
+                  <ChatMarkdown renderMention={renderMention} onOpenPage={openPage}>
+                    {block.text}
+                  </ChatMarkdown>
                 </div>
-                {i === hoverAnchorIndex ? hoverActions : null}
               </div>
             );
           }
           if (block.kind === "card") {
             return (
               <div key={i} className="flex justify-start">
-                <div className="flex flex-col gap-2 rounded-2xl bg-muted px-5 py-4">
+                <div className="flex flex-col gap-2 rounded-xl border border-border bg-muted px-5 py-4">
                   {block.lines.map((line) => (
                     <div key={line.k} className="flex items-baseline gap-2.5 text-body-lg">
                       <span className="text-success">✓</span>
@@ -771,7 +753,6 @@ export const MessageView = memo(function MessageView({
                     onOpenApprovalSettings={onOpenApprovalSettings}
                   />
                 )}
-                {i === hoverAnchorIndex ? hoverActions : null}
               </div>
             );
           }
@@ -799,9 +780,9 @@ export const MessageView = memo(function MessageView({
           }
           return null;
         })}
-        {hoverAnchorIndex === -1 && !quotesOnly ? hoverActions : null}
       </div>
       {pageCards}
+      {footer}
     </>
   );
 });

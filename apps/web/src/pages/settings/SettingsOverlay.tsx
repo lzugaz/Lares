@@ -39,6 +39,7 @@ import type { SettingsSpace } from "../shell/create-delete-dialogs";
 import type { SettingsSection } from "../shell/shell-overlay-url";
 import { ComputerSettingsPanel, GeneralSettingsPanels } from "./AccountSettingsOverlay";
 import { BillingSettingsPanel } from "./BillingSettingsPanel";
+import { BotCallsSetting } from "./BotCallsSetting";
 import { LabsSettingsPanel } from "./LabsSettingsPanel";
 import { MemorySettingsOverlay } from "./MemorySettingsOverlay";
 import { MessagingSettingsPanel } from "./MessagingSettingsPanel";
@@ -513,6 +514,7 @@ export function SettingsOverlay({
                         onClose={requestClose}
                         onBusyChange={setVoiceBusy}
                       />
+                      <BotCallsSetting />
                       <OwnerPhoneSettings />
                     </div>
                   ) : null}

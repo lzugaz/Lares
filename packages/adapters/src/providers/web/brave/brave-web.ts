@@ -8,8 +8,12 @@ const responseSchema = z.object({
   }),
 });
 
-export const braveSearch: JsonWebSearch = async (query, maxResults, request) => {
-  const key = process.env.WEB_SEARCH_API_KEY?.trim();
+export const braveSearch: JsonWebSearch = async (
+  query,
+  maxResults,
+  request,
+  key = process.env.WEB_SEARCH_API_KEY?.trim(),
+) => {
   if (!key) throw new Error("Brave web search needs WEB_SEARCH_API_KEY");
   const result = responseSchema.safeParse(
     await request("https://api.search.brave.com/res/v1/llm/context", {

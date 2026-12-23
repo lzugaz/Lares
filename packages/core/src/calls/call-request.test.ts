@@ -74,24 +74,24 @@ describe("call requests", () => {
 });
 
 describe("phone call server settings", () => {
-  it("defaults to disabled, a two minute cooldown, and a 45 second ring", () => {
+  it("leaves bot calls to each person, with a two minute cooldown and a 45 second ring", () => {
     expect(phoneCallSettings()).toEqual({
-      phoneCallsEnabled: false,
+      botCallsAllowed: true,
       phoneCallCooldownMinutes: 2,
       phoneCallRingSeconds: 45,
     });
   });
 
-  it("reads the worker settings with explicit opt-in", () => {
+  it("turns bot calls off only for an explicit false, and reads the worker settings", () => {
     expect(
       phoneCallSettings({
-        PHONE_CALLS_ENABLED: "true",
+        PHONE_CALLS_ENABLED: "false",
         PHONE_CALL_COOLDOWN_MINUTES: "1",
         PHONE_CALL_RING_SECONDS: "90",
       }),
-    ).toEqual({ phoneCallsEnabled: true, phoneCallCooldownMinutes: 1, phoneCallRingSeconds: 90 });
-    for (const value of ["TRUE", "1", "false", ""]) {
-      expect(phoneCallSettings({ PHONE_CALLS_ENABLED: value }).phoneCallsEnabled).toBe(false);
+    ).toEqual({ botCallsAllowed: false, phoneCallCooldownMinutes: 1, phoneCallRingSeconds: 90 });
+    for (const value of ["true", ""]) {
+      expect(phoneCallSettings({ PHONE_CALLS_ENABLED: value }).botCallsAllowed).toBe(true);
     }
   });
 

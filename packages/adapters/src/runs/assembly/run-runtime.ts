@@ -118,7 +118,7 @@ export interface RunRuntimeEnv extends PipedreamEnvironmentValues, DigitalOceanE
   /** Clients registered for every user, keyed by authorization server (MCP_OAUTH_DEFAULT_CLIENTS). */
   mcpOAuthDefaultClients: McpOAuthDefaultClients;
   deploymentLabs: LabFeature[];
-  phoneCallsEnabled: boolean;
+  botCallsAllowed: boolean;
   phoneCallRingSeconds: number;
   phoneCallCooldownMinutes: number;
   maxUploadSizeBytes: number;
@@ -298,7 +298,7 @@ type SetByRunRuntime =
   | "deploymentModelConfigured"
   | "dataDir"
   | "deploymentLabs"
-  | "phoneCallsEnabled"
+  | "botCallsAllowed"
   | "phoneCallRingSeconds"
   | "phoneCallCooldownMinutes"
   | "inboundEmailDomain"
@@ -396,7 +396,7 @@ export function createRunRuntime(
     deploymentModelConfigured: env.deploymentModelConfigured,
     dataDir: env.dataDir,
     deploymentLabs: env.deploymentLabs,
-    phoneCallsEnabled: env.phoneCallsEnabled,
+    botCallsAllowed: env.botCallsAllowed,
     phoneCallRingSeconds: env.phoneCallRingSeconds,
     phoneCallCooldownMinutes: env.phoneCallCooldownMinutes,
     inboundEmailDomain: env.inboundEmailDomain,
