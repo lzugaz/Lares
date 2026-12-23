@@ -3512,8 +3512,13 @@ describe("HTTP watch creation approval", () => {
         },
       ]);
       await f.run();
-      expect(isApprovalPausedResult(f.results[1])).toBe(true);
       expect(reviewMock).not.toHaveBeenCalled();
+      // With nobody there to ask, a routine run is refused outright.
+      if (trigger === "routine") {
+        expect(f.results[1]).toEqual({ error: expect.stringContaining("Nobody is here") });
+        return;
+      }
+      expect(isApprovalPausedResult(f.results[1])).toBe(true);
       expect(pausedActionIds(f)).toEqual(["allow", "deny"]);
     },
   );
@@ -4473,7 +4478,7 @@ describe("Auto Review of new sites", () => {
       expect(isApprovalPausedResult(f.results[1])).toBe(true);
     });
 
-    it("asks before writing a routine on the first call of an MCP event run", async () => {
+    it("refuses a new repeating routine on the first call of an MCP event run", async () => {
       const note = routineMcpEventNote({
         events: [
           {
@@ -4487,7 +4492,7 @@ describe("Auto Review of new sites", () => {
       const f = fixture({ builtin: true, trigger: "routine", prompt: `Summarize events.${note}` });
       f.setCalls([schedule("Every day summarize the news")]);
       await f.run();
-      expect(isApprovalPausedResult(f.results[0])).toBe(true);
+      expect(f.results[0]).toEqual({ error: expect.stringContaining("Nobody is here") });
     });
 
     it("saves it in Never ask, where the bot can already fetch any site", async () => {
