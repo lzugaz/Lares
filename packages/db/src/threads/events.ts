@@ -75,6 +75,7 @@ import {
   loadMessageAuthor,
   partialReplyClientNonce,
   RunHistoryWriteError,
+  sourceCallId,
 } from "./messages.js";
 import type { AnswerRunInput, PauseRunForInput, RunSecretWriter } from "./thread-ask.js";
 import { answerRunInput, pauseRunForInput } from "./thread-ask.js";
@@ -878,7 +879,9 @@ async function finalizeRunOnce(
   return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     const itemScope = routineItems ? await lockRoutineItemScope(tx, input.runId) : undefined;
     await tx.$queryRaw`SELECT id FROM threads WHERE id = ${input.threadId} FOR UPDATE`;
-    let writableRun: { startedAt: Date | null; userId: string } | undefined;
+    let writableRun:
+      | { startedAt: Date | null; userId: string; sourceMessageId: string | null }
+      | undefined;
     try {
       writableRun = await assertRunCanWriteHistory(tx, input.runId);
     } catch (error) {
@@ -971,7 +974,13 @@ async function finalizeRunOnce(
         botId: input.botId,
         type: "thread.message.created",
         runId: input.runId,
-        payload: { messageId: message.id, role: "bot", blocks: replyBlocks },
+        payload: {
+          messageId: message.id,
+          role: "bot",
+          blocks: replyBlocks,
+          // Every bot answering a spoken turn joins that call's card as soon as it shows.
+          callId: await sourceCallId(tx, writableRun?.sourceMessageId),
+        },
       });
       firstResponse = response.firstResponse;
     }

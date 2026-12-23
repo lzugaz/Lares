@@ -11,6 +11,7 @@ import {
   assertRunCanWriteHistory,
   changeMessageBlocks,
   createThreadMessageInTransaction,
+  sourceCallId,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withTransactionRetry,
 } from "@lares/db";
@@ -241,15 +242,6 @@ export async function publishOrReplaceRunBlock(
       lease,
     );
   });
-}
-
-async function sourceCallId(tx: Prisma.TransactionClient, sourceMessageId?: string | null) {
-  if (!sourceMessageId) return undefined;
-  const source = await tx.message.findUnique({
-    where: { id: sourceMessageId },
-    select: { clientNonce: true },
-  });
-  return callIdFromClientNonce(source?.clientNonce);
 }
 
 export async function persistMessageInTransaction(

@@ -1,5 +1,7 @@
 import type { ThreadMessage } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
+import type { LiveThreadSnapshot } from "../threads/thread-snapshot-events.js";
+import { reduceThreadSnapshot } from "../threads/thread-snapshot-events.js";
 import {
   callTranscript,
   groupVoiceChats,
@@ -132,6 +134,40 @@ describe("groupVoiceChats", () => {
       "call-1",
       "call-2",
     ]);
+  });
+
+  it("shows one entry while a call with several turns and several bots streams in", () => {
+    let snapshot: LiveThreadSnapshot = {
+      threadId: "thread-1",
+      cursor: 0,
+      messages: [],
+      olderCursor: null,
+      run: null,
+    };
+    let at = 0;
+    const say = (messageId: string, role: "user" | "bot", runId: string, callId?: string) => {
+      at += 1;
+      snapshot = reduceThreadSnapshot(snapshot, {
+        type: "thread.message.created",
+        seq: at,
+        threadId: "thread-1",
+        runId,
+        botId: "bot-1",
+        createdAt: new Date(Date.UTC(2026, 7, 16, 0, 0, at)).toISOString(),
+        payload: { messageId, role, callId, blocks: [{ kind: "text", text: "Hi" }] },
+      })!;
+      const cards = groupVoiceChats(snapshot.messages as ThreadMessage[]).filter(
+        (item) => item.kind === "voiceChat",
+      );
+      expect(cards).toHaveLength(1);
+    };
+
+    for (const turn of ["a", "b", "c"]) {
+      say(`said-${turn}`, "user", `run-1-${turn}`, "call-1");
+      say(`first-${turn}`, "bot", `run-1-${turn}`, "call-1");
+      // A reply on a run no spoken turn is tagged with, published without its call.
+      say(`second-${turn}`, "bot", `run-2-${turn}`);
+    }
   });
 
   it("keeps one entry per call when a typed message lands between call turns", () => {
