@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **"Always" and "from now on" stick.** Ask a bot to behave a certain way for good and it adds the rule to its instructions; ask it to keep doing something and it sets up a routine with no end date. It says which it did and where to turn it off.
 - **Skills a bot saves show up right away.** A skill a bot writes during a chat now appears in **Skills** and the **/** menu without reloading.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
