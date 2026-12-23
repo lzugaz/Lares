@@ -207,7 +207,7 @@ function CatalogActions({
       disabled={connecting}
       onClick={(event) => {
         event.stopPropagation();
-        if (context.organizationName) onOpenDetail(item);
+        if (context.organizationName && !item.accountKind) onOpenDetail(item);
         else connections.connect(item);
       }}
     >

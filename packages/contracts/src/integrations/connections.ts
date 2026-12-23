@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { Id } from "../ids.js";
+import { AccountKindSchema } from "./accounts.js";
 
 export const ConnectionSchema = z.object({
   id: Id,
@@ -26,6 +27,8 @@ export const ConnectionCatalogItemSchema = z.object({
   noAuth: z.boolean(),
   /** Also a chat app people can message their bots from on this deployment. */
   chatApp: z.boolean().optional(),
+  /** Connected by typing an address and app password instead of a browser sign-in. */
+  accountKind: AccountKindSchema.optional(),
 });
 export type ConnectionCatalogItem = z.infer<typeof ConnectionCatalogItemSchema>;
 

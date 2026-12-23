@@ -3,6 +3,7 @@ import * as z from "zod";
 import { hasNoNulByte, Id, NO_NUL_MESSAGE } from "../ids.js";
 import { botId } from "../rpc/inputs.js";
 import { settingsScopeInput } from "../settings-scope.js";
+import { AccountFormSchema, AccountKindSchema, ConnectAccountInputSchema } from "./accounts.js";
 import {
   ActionApprovalRuleSchema,
   ActionAutoReviewSettingsSchema,
@@ -268,6 +269,10 @@ export const integrationsRpc = {
       .output(z.array(ConnectionCatalogItemSchema)),
     list: oc.output(z.array(ConnectionSchema)),
     begin: oc.input(ConnectionBeginInput).output(ConnectionBeginOutput),
+    /** What to ask for when connecting an email or calendar account by password. */
+    accountForm: oc.input(z.object({ kind: AccountKindSchema })).output(AccountFormSchema),
+    /** Signs in to check the details, then saves them; the same address again replaces them. */
+    connectAccount: oc.input(ConnectAccountInputSchema).output(ConnectionSchema),
     beginForOrganization: oc.input(ConnectionBeginInput).output(ConnectionBeginOutput),
     reconnectOrganization: oc.input(z.object({ connectionId: Id })).output(ConnectionBeginOutput),
     complete: oc

@@ -28,6 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BotTemplateIcon } from "../../components/bots/bot-template-icon";
+import { AccountConnectSheet } from "../../components/integrations/account-connect-sheet";
 import { AddCustomForm, AddCustomMenu } from "../../components/integrations/add-custom-integration";
 import {
   ConnectedApps,
@@ -174,6 +175,9 @@ export default function Integrations() {
   }
 
   const {
+    accountItem,
+    closeAccountForm,
+    accountConnected,
     connect,
     revokeAccount,
     renameAccount,
@@ -364,7 +368,7 @@ export default function Integrations() {
         disabled={connecting}
         fill={false}
         label={connecting ? t`Working…` : t`Connect`}
-        onPress={() => (organizationName ? openDetail(item) : connect(item))}
+        onPress={() => (organizationName && !item.accountKind ? openDetail(item) : connect(item))}
         prominence="secondary"
       />
     );
@@ -729,6 +733,14 @@ export default function Integrations() {
           </>
         )}
       </ScrollView>
+      {accountItem?.accountKind ? (
+        <AccountConnectSheet
+          kind={accountItem.accountKind}
+          title={accountItem.name}
+          onClose={closeAccountForm}
+          onConnected={() => accountConnected(accountItem)}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

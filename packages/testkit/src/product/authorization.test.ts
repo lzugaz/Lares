@@ -716,6 +716,11 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["connections/list"],
       ["connections/begin", connectionInput("Unauthenticated")],
       ["connections/beginForOrganization", connectionInput("Unauthenticated")],
+      ["connections/accountForm", { kind: "email" }],
+      [
+        "connections/connectAccount",
+        { kind: "email", preset: "gmail", email: "intruder@example.com", password: "placeholder" },
+      ],
       ["connections/reconnectOrganization", { connectionId: "missing-connection" }],
       ["connections/complete", { connectionId: "missing-connection" }],
       ["connections/revoke", { connectionId: "missing-connection" }],

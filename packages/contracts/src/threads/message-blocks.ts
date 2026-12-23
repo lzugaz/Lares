@@ -7,6 +7,7 @@ import {
 } from "../bots/bot-secrets.js";
 import { FEEDBACK_KINDS } from "../bots/builtin-tools.js";
 import { Id, ThinkingLevelSchema } from "../ids.js";
+import { AccountKindSchema } from "../integrations/accounts.js";
 import { AgentImportSetupItemSchema } from "../integrations/agent-import-setup.js";
 import { McpTransportSchema } from "../integrations/mcp.js";
 import { McpAppCspSchema } from "../integrations/mcp-app.js";
@@ -228,6 +229,8 @@ export const MessageBlock = z.discriminatedUnion("kind", [
     organizationConnectionId: z.string().optional(),
     /** Absent on cards stored before connector ids; the server reads those as its default. */
     connectorId: z.string().optional(),
+    /** The card opens an address and app password form instead of a browser sign-in. */
+    accountKind: AccountKindSchema.optional(),
     provider: z.string(),
     name: z.string(),
     description: z.string(),

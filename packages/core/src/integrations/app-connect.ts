@@ -14,12 +14,22 @@ const APP_DESCRIPTIONS: Record<string, string> = {
   hackernews: "Search stories and discussions.",
 };
 
+const EMAIL_ACCOUNT = "Email account";
+const CALENDAR_ACCOUNT = "Calendar account";
+
 /** What a bot may ask for instead of an app name, and the apps that provide it. */
 const APP_CAPABILITIES: Record<string, readonly string[]> = {
-  email: ["Gmail", "Outlook"],
-  mail: ["Gmail", "Outlook"],
-  inbox: ["Gmail", "Outlook"],
-  calendar: ["Google Calendar", "Outlook Calendar"],
+  email: ["Gmail", "Outlook", EMAIL_ACCOUNT],
+  mail: ["Gmail", "Outlook", EMAIL_ACCOUNT],
+  inbox: ["Gmail", "Outlook", EMAIL_ACCOUNT],
+  // Providers an app password reaches, for when no catalog app has them.
+  gmail: ["Gmail", EMAIL_ACCOUNT],
+  "icloud mail": [EMAIL_ACCOUNT],
+  "yahoo mail": [EMAIL_ACCOUNT],
+  fastmail: [EMAIL_ACCOUNT],
+  calendar: ["Google Calendar", "Outlook Calendar", CALENDAR_ACCOUNT],
+  "icloud calendar": [CALENDAR_ACCOUNT],
+  "apple calendar": [CALENDAR_ACCOUNT],
   files: ["Google Drive", "OneDrive", "Dropbox"],
   drive: ["Google Drive", "OneDrive", "Dropbox"],
   documents: ["Google Docs"],
@@ -42,7 +52,18 @@ export function matchAppCapability(catalog: ConnectionCatalogItem[], app: string
     const entry = matchAppCatalog(catalog, name);
     if (entry) found.set(`${entry.connectorId}:${entry.slug}`, entry);
   }
-  return [...found.values()];
+  return preferCatalogApps([...found.values()]);
+}
+
+/**
+ * The password accounts are the way in when no catalog app is: a connected app of either sort
+ * wins, and otherwise a catalog app's own sign-in is offered over typing a password.
+ */
+function preferCatalogApps(apps: ConnectionCatalogItem[]) {
+  const connected = apps.filter((entry) => entry.connected);
+  if (connected.length) return connected;
+  const catalogApps = apps.filter((entry) => !entry.accountKind);
+  return catalogApps.length ? catalogApps : apps;
 }
 
 export function matchAppCatalog(catalog: ConnectionCatalogItem[], app: string) {
@@ -82,6 +103,7 @@ export function appConnectCard(entry: ConnectionCatalogItem): AppConnectBlock {
     name: entry.name,
     description,
     logo: entry.logo ?? null,
+    ...(entry.accountKind ? { accountKind: entry.accountKind } : {}),
     status: entry.connected ? "connected" : "pending",
   };
 }

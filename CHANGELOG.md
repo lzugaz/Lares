@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Connect your email and calendar without an app catalog.** Add **Email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
 - **A personal assistant from the start.** A new account's one bot is now **Assistant**. It asks what to call you and what you do, offers to connect email and calendar, and offers a morning brief and an inbox sweep. Existing bots are unchanged.
 - **Urgent finds reach you.** When a routine turns up something that cannot wait, the bot can text, call or notify you through the channel you set up under **Settings → Voice**, within the same hourly limit.
 - **Move to another computer.** An account export now carries tables, collections, page pictures, settings and approval rules that ask or refuse. **Include passwords and keys** adds API keys and the Vault, encrypted with a passphrase you choose. After importing, Lares lists what to sign in to or download again ([Your data](docs/account.md#move-to-another-computer)).
