@@ -342,6 +342,7 @@ describe("routines.update", () => {
       },
       run: { findMany: vi.fn(async () => []) },
       routine: {
+        findMany: vi.fn(async () => []),
         findFirst: vi.fn(async (args: { where: { bot?: { archivedAt: null } } }) =>
           botArchived && args.where.bot?.archivedAt === null ? null : savedRoutine,
         ),
@@ -739,6 +740,7 @@ describe("routines.remove", () => {
     const router = createRouter({
       prisma: {
         routine: {
+          findMany: vi.fn(async () => []),
           findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) =>
             Object.entries(where).every(
               ([key, value]) =>

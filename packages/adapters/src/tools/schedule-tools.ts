@@ -38,7 +38,7 @@ import {
   routineEdited,
   routineNoticeTarget,
 } from "../routines/routine-notice.js";
-import { stopRoutineRuns } from "../routines/routine-stop.js";
+import { scheduleCreator, stopRoutineRuns } from "../routines/routine-stop.js";
 import type { RoutineEvents } from "../routines/routine-triggers.js";
 import {
   hasRoutineEvents,
@@ -671,6 +671,18 @@ async function activeRoutineConflict(
   return undefined;
 }
 
+const UNATTENDED_REPEAT_REFUSAL =
+  "Nobody is here to ask for a new repeating routine. A routine run or check-in can set only a one-time follow-up. Tell the user what you would schedule and let them ask for it.";
+
+/** A single future run: no interval, cron, change watch or event trigger. */
+function isOneTime(input: { schedule: Record<string, unknown>; on?: unknown }): boolean {
+  return (
+    input.on === undefined &&
+    input.schedule.watch === undefined &&
+    ONE_SHOT_FIELDS.some((field) => isScheduleValueProvided(input.schedule[field]))
+  );
+}
+
 /** Persist and enqueue a bot routine that wakes in the originating thread. */
 export async function createScheduleFromTool(
   deps: ScheduleToolDeps,
@@ -691,6 +703,8 @@ export async function createScheduleFromTool(
     on?: unknown;
     endAt?: string;
     endTimezone?: string;
+    /** The run asking, so a schedule an unattended run makes stays tied to its routine. */
+    runId?: string;
   },
 ) {
   const routineBotId = input.target?.botId ?? input.botId;
@@ -698,6 +712,9 @@ export async function createScheduleFromTool(
   const name = input.name.trim();
   const prompt = input.prompt.trim();
   if (!name) return { error: "name is required." };
+  const creator = input.runId ? await scheduleCreator(deps.prisma, input.runId) : null;
+  if (creator?.unattended && !isOneTime(input)) return { error: UNATTENDED_REPEAT_REFUSAL };
+  const createdBy = creator?.routineId ? { createdByRoutineId: creator.routineId } : {};
   if (!prompt) return { error: "prompt is required." };
 
   const conflict = await activeRoutineConflict(deps.prisma, {
@@ -781,6 +798,7 @@ export async function createScheduleFromTool(
         // A private routine finds its member's chat when it runs, rather than pinning one.
         threadId: input.memberUserId ? null : routineThreadId,
         memberUserId: input.memberUserId ?? null,
+        ...createdBy,
         name,
         prompt,
         crons: eventsOnly ? [] : [resolved.cron],
@@ -875,9 +893,14 @@ export async function scheduleCreateError(
     userId: string;
     threadId: string;
     memberUserId?: string | null;
+    runId?: string;
   } & ReturnType<typeof scheduleCreateFields>,
 ): Promise<string | undefined> {
   const { prisma } = deps;
+  if (input.runId && !isOneTime(input)) {
+    const creator = await scheduleCreator(prisma, input.runId);
+    if (creator.unattended) return UNATTENDED_REPEAT_REFUSAL;
+  }
   const name = input.name.trim();
   if (!name) return "name is required.";
   if (!input.prompt.trim()) return "prompt is required.";

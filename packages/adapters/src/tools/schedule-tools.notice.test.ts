@@ -81,6 +81,7 @@ describe("routine rows from the schedule tools", () => {
     const deps = {
       prisma: {
         routine: {
+          findMany: vi.fn(async () => []),
           findFirst: vi.fn(async () => existing),
           updateMany: vi.fn(async () => ({ count: 1 })),
         },
@@ -116,6 +117,7 @@ describe("routine rows from the schedule tools", () => {
     const deps = {
       prisma: {
         routine: {
+          findMany: vi.fn(async () => []),
           count: vi.fn(async () => 1),
           findFirst: vi.fn(async () => ({ id: "routine-1", name: "Daily", threadId: "thread" })),
           updateMany: vi.fn(async () => ({ count: 1 })),

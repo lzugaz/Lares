@@ -115,4 +115,86 @@ describePostgres("switching a routine off (PostgreSQL)", () => {
     });
     expect(result).toHaveProperty("error", expect.stringContaining("switched off"));
   });
+
+  it("stops an hourly routine's run, what it handed on and what it set up", async () => {
+    const made = (await createScheduleFromTool(deps(), {
+      ...scope(),
+      userId: identity.userId,
+      threadId: identity.threadId,
+      name: `Hourly ${randomUUID()}`,
+      prompt: "Spend ten minutes checking the queue.",
+      schedule: { every: 1, unit: "hours" },
+    })) as { routineId: string };
+    const run = async (data: {
+      routineId?: string;
+      delegatedFromRunId?: string;
+      trigger: string;
+      status: "completed" | "running" | "queued";
+    }) => {
+      const task = await system.task.create({
+        data: { ...identity, prompt: "fixture", status: "queued" },
+      });
+      return system.run.create({ data: { ...identity, taskId: task.id, ...data } });
+    };
+    const going = await run({ routineId: made.routineId, trigger: "routine", status: "running" });
+    const helper = await run({
+      delegatedFromRunId: going.id,
+      trigger: "background_helper",
+      status: "completed",
+    });
+    const helperResult = await run({
+      delegatedFromRunId: helper.id,
+      trigger: "helper_result",
+      status: "queued",
+    });
+    const fromRun = {
+      ...scope(),
+      userId: identity.userId,
+      threadId: identity.threadId,
+      runId: going.id,
+    };
+    await expect(
+      createScheduleFromTool(deps(), {
+        ...fromRun,
+        name: "Another hourly one",
+        prompt: "Keep checking the queue.",
+        schedule: { every: 1, unit: "hours" },
+      }),
+    ).resolves.toHaveProperty("error", expect.stringContaining("one-time follow-up"));
+    const followUp = (await createScheduleFromTool(deps(), {
+      ...fromRun,
+      name: "Look again",
+      prompt: "Look at the queue again.",
+      schedule: { delayMinutes: 10 },
+    })) as { routineId: string };
+    const queuedFollowUp = await run({
+      routineId: followUp.routineId,
+      trigger: "routine",
+      status: "queued",
+    });
+
+    const stop = deps();
+    await updateScheduleFromTool(stop, {
+      ...scope(),
+      userId: identity.userId,
+      threadId: identity.threadId,
+      routineId: made.routineId,
+      active: false,
+      schedule: {},
+    });
+
+    const statuses = await system.run.findMany({
+      where: { id: { in: [going.id, helperResult.id, queuedFollowUp.id] } },
+      select: { status: true },
+    });
+    expect(statuses.map((row) => row.status)).toEqual(["cancelled", "cancelled", "cancelled"]);
+    const rows = await system.routine.findMany({
+      where: { id: { in: [made.routineId, followUp.routineId] } },
+      select: { active: true, nextRunAt: true },
+    });
+    expect(rows).toEqual([
+      { active: false, nextRunAt: null },
+      { active: false, nextRunAt: null },
+    ]);
+  });
 });

@@ -1260,6 +1260,7 @@ describe("cancelScheduleFromTool", () => {
     const deps = {
       prisma: {
         routine: {
+          findMany: vi.fn(async () => []),
           count: vi.fn(async () => 1),
           findFirst,
           updateMany: vi.fn(async () => ({ count: 1 })),
@@ -1418,7 +1419,12 @@ describe("updateScheduleFromTool", () => {
     const deps = {
       mcpEvents,
       prisma: {
-        routine: { findFirst, updateMany, count: vi.fn(async () => 0) },
+        routine: {
+          findFirst,
+          updateMany,
+          findMany: vi.fn(async () => []),
+          count: vi.fn(async () => 0),
+        },
         run: { updateManyAndReturn: vi.fn(async () => []), findMany: vi.fn(async () => []) },
       },
       events: { append },
@@ -2687,7 +2693,7 @@ describe("schedule tools with events", () => {
       ...deps,
       prisma: {
         ...deps.prisma,
-        routine: { findFirst: vi.fn(async () => row), updateMany },
+        routine: { findFirst: vi.fn(async () => row), updateMany, findMany: vi.fn(async () => []) },
         run: { findMany: vi.fn(async () => []) },
       },
       jobs: { enqueue: vi.fn(), cancel: vi.fn() },
