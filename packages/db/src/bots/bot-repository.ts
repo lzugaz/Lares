@@ -47,6 +47,7 @@ import {
   withLatestBotRuns,
 } from "../threads/thread-listing.js";
 import { readStateFor, snoozedUntilFor, unreadFor } from "../threads/thread-reads.js";
+import { assistantBotId, assistantFirst } from "./assistant.js";
 import { chooseBotAvatar } from "./bot-avatar-choice.js";
 import { botThreadPreviews } from "./bot-previews.js";
 import {
@@ -299,7 +300,11 @@ export function createRepos(
         },
         orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
       });
-    const rows = (await readWithViewerThreads(prisma, where, userId, read)).map(withViewerThread);
+    const assistantId = await assistantBotId(prisma, userId);
+    const rows = assistantFirst(
+      await readWithViewerThreads(prisma, where, userId, read),
+      assistantId,
+    ).map(withViewerThread);
     const bots = await withNewestThreadMessages(prisma, await withLatestBotRuns(prisma, rows), 1);
     return bots.map((bot) => {
       if (!bot.thread) throw new IsolationError("Bot is missing its thread");
@@ -313,6 +318,7 @@ export function createRepos(
         avatarSet: resolveBotAvatarSet(bot.avatarSet),
         notifyOnFinish: bot.notifyOnFinish,
         pinned: bot.pinned,
+        isAssistant: bot.id === assistantId,
         sectionId: bot.sectionId,
         unread: unreadFor(bot.thread),
         snoozedUntil: snoozedUntilFor(bot.thread),
@@ -351,7 +357,11 @@ export function createRepos(
         },
         orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
       });
-    const rows = await readWithViewerThreads(prisma, where, actor.userId, read);
+    const assistantId = await assistantBotId(prisma, actor.userId);
+    const rows = assistantFirst(
+      await readWithViewerThreads(prisma, where, actor.userId, read),
+      assistantId,
+    );
     const bots = await withLatestBotRuns(prisma, rows.map(withViewerThread));
     const spaceOwner =
       bots.some((bot) => bot.userId !== actor.userId) && (await isSpaceOwner(prisma, actor));
@@ -400,6 +410,7 @@ export function createRepos(
       );
       return {
         ...mapped,
+        isAssistant: bot.id === assistantId,
         threadStatus: threadRunStatus(bot.runs, mapped.threadId),
         canChangeConversationMode: bot.userId === actor.userId || spaceOwner,
         ...(options.botId !== undefined && {
@@ -810,11 +821,15 @@ export function createRepos(
       await withTransactionRetry(() =>
         prisma.$transaction(
           async (tx) => {
-            const bots = await tx.bot.findMany({
-              where: { spaceId: actor.spaceId, archivedAt: null },
-              orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
-              select: { id: true },
-            });
+            // The order clients were shown, which the expected ids are compared against.
+            const bots = assistantFirst(
+              await tx.bot.findMany({
+                where: { spaceId: actor.spaceId, archivedAt: null },
+                orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
+                select: { id: true, pinned: true },
+              }),
+              await assistantBotId(tx, actor.userId),
+            );
             if (
               expectedBotIds &&
               (expectedBotIds.length !== bots.length ||
@@ -868,7 +883,11 @@ export function createRepos(
         }),
       );
       if (isPrivateBot(updated)) return viewerBot(actor, updated.id);
-      return { ...mapBot(updated), ...botHistory(updated) };
+      return {
+        ...mapBot(updated),
+        ...botHistory(updated),
+        isAssistant: updated.id === (await assistantBotId(prisma, actor.userId)),
+      };
     },
   };
 }

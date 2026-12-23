@@ -36,6 +36,7 @@ model AiDataDecline {
 }
 
 model User {
+  assistant AccountAssistant?
   knowledgeFolders UserKnowledgeFolder[]
   ownerContact UserOwnerContact?
   profile UserProfile?
@@ -1491,6 +1492,16 @@ model BotSection {
   @@unique([spaceId, userId, name])
   @@index([spaceId, userId, position, createdAt])
   @@map("bot_sections")
+}
+
+/// The account's personal assistant. The row stays after the bot is deleted, so it is made once.
+model AccountAssistant {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  botId     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("account_assistants")
 }
 
 model BotDeletion {

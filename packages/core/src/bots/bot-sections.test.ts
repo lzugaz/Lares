@@ -83,3 +83,21 @@ describe("reorderBotTo", () => {
     expect(reorderBotTo(bots, "a", "a")).toBe(bots);
   });
 });
+
+describe("the personal assistant", () => {
+  const bot = (id: string, isAssistant = false) => ({
+    id,
+    pinned: false,
+    sectionId: null as string | null,
+    isAssistant,
+  });
+
+  it("sits above the sections unless the person filed it", () => {
+    const sections = [{ id: "work", name: "Work" }];
+    const filed = { ...bot("scout"), sectionId: "work" };
+    const keys = (bots: ReturnType<typeof bot>[]) =>
+      groupBotsForSidebar(bots, sections).map((group) => group.key);
+    expect(keys([filed, bot("mine", true)])).toEqual(["assistant", "section:work"]);
+    expect(keys([filed, { ...bot("mine", true), sectionId: "work" }])).toEqual(["section:work"]);
+  });
+});

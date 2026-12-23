@@ -1,6 +1,9 @@
-import type { TransactionalEmailProvider } from "@lares/adapter-kit";
-import type { RemoteDiskAgentHomeStore } from "@lares/adapters";
-import { sandboxKindsWhere } from "@lares/adapters";
+import type { AgentHomeStore, TransactionalEmailProvider } from "@lares/adapter-kit";
+import {
+  RemoteDiskAgentHomeStore,
+  sandboxKindsWhere,
+  unwrapObjectAgentHomeStore,
+} from "@lares/adapters";
 import type { HomeDeletionReason } from "@lares/auth";
 import { emailLocale, homeDeletionEmail } from "@lares/auth";
 import type { PrismaClient } from "@lares/db";
@@ -14,6 +17,9 @@ import {
   withLease,
 } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
+import type { BillingService } from "../billing/billing.js";
+import { emailErrorLogger } from "../email/email.js";
+import { startHourlySweep } from "../http/hourly-sweep.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PLAN_ENDED_DAYS = 30;
@@ -454,4 +460,29 @@ function addDays(date: Date, days: number) {
 
 function latest(a: Date, b: Date) {
   return a > b ? a : b;
+}
+
+/** Self-hosted deployments without billing keep every saved home. */
+export function startHomeRetention(deps: {
+  prisma: PrismaClient;
+  email?: TransactionalEmailProvider;
+  billing?: Pick<BillingService, "sync">;
+  home: AgentHomeStore;
+  env: { webOrigin: string };
+}) {
+  const { prisma, email, billing, home, env } = deps;
+  const remoteDiskHome = home instanceof RemoteDiskAgentHomeStore ? home : undefined;
+  if (!email || !billing || !(remoteDiskHome || unwrapObjectAgentHomeStore(home))) return undefined;
+  const onError = emailErrorLogger("saved home retention failed");
+  return startHourlySweep(
+    homeRetentionSweep({
+      prisma,
+      email,
+      appUrl: new URL("/app", env.webOrigin).href,
+      syncBilling: (customerId) => billing.sync(customerId),
+      remoteDiskHome,
+      onError,
+    }),
+    onError,
+  );
 }

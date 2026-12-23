@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account, and it leads your bot list. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again.
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
 - **Open things beside the chat.** A table a bot sends, a file preview and a link to one of your Tables now open in the panel next to the chat, with **Full view** and close.

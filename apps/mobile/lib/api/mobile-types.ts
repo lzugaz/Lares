@@ -24,6 +24,7 @@ export type MobileBot = Pick<
   | "notifyOnFinish"
   | "threadId"
   | "pinned"
+  | "isAssistant"
   | "status"
   | "threadStatus"
   | "sectionId"

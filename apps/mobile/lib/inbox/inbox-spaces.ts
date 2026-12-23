@@ -128,6 +128,7 @@ export function spaceInboxItems(
         bot: chat,
         id: chat.id,
         pinned: chat.pinned,
+        isAssistant: chat.isAssistant,
         sectionId: chat.sectionId,
       })),
       ...space.groups.map((chat) => ({

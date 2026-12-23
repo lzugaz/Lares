@@ -37,6 +37,7 @@ const baseBot = {
 function reposFor(memoryScope: string | null) {
   const prisma = {
     spacePolicy: { findUnique: async () => null },
+    accountAssistant: { findUnique: async () => null },
     bot: {
       findMany: vi.fn(async () => [{ ...baseBot, memoryScope }]),
     },
@@ -57,6 +58,7 @@ describe("createRepos.listBots", () => {
       );
       const prisma = {
         spacePolicy: { findUnique: async () => null },
+        accountAssistant: { findUnique: async () => null },
         bot: { findMany: vi.fn(async () => rows) },
         run: { findMany: vi.fn(async () => []) },
         $queryRaw: vi.fn(async () => []),
@@ -75,6 +77,7 @@ describe("createRepos.listBots", () => {
     const queryRaw = vi.fn(async () => [] as unknown[]);
     queryRaw.mockResolvedValueOnce([{ id: "run-failed", threadId: "thread-1", status: "failed" }]);
     const repos = createRepos({
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany },
       $queryRaw: queryRaw,
     } as unknown as PrismaClient);
@@ -90,6 +93,7 @@ describe("createRepos.listBots", () => {
   it("classifies initial preview runs once across bots, including non-peer results", async () => {
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: vi.fn(async () =>
           ["one", "two"].map((id) => ({
@@ -123,6 +127,7 @@ describe("createRepos.listBots", () => {
   it("classifies unseen runs in older pages and retains negative results between pages", async () => {
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: vi.fn(async () => [
           {
@@ -197,6 +202,7 @@ describe("createRepos.listBots", () => {
     ]);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany,
       },
@@ -243,6 +249,7 @@ describe("createRepos.listBots", () => {
   it("skips a peer-run preview tail when the receipt is outside the window", async () => {
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: vi.fn(async () => [
           {
@@ -286,6 +293,7 @@ describe("createRepos.listBots", () => {
     ]);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany: vi.fn(async () => [baseBot]) },
       run: { findMany: vi.fn(async () => [{ id: "run-peer", trigger: "bot_message" }]) },
       $queryRaw: vi.fn(async () => [
@@ -355,6 +363,7 @@ describe("createRepos.listBots", () => {
       ]);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany: vi.fn(async () => [baseBot]) },
       run: { findMany: vi.fn(async () => [{ id: "run-peer" }]) },
       $queryRaw: queryRaw,
@@ -387,6 +396,7 @@ describe("createRepos.listBots", () => {
     ]);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany: vi.fn(async () => [baseBot]) },
       run: { findMany: vi.fn(async () => [{ id: "run-peer" }]) },
       $queryRaw: queryRaw,
@@ -419,6 +429,7 @@ describe("createRepos.listBots", () => {
       ]);
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany: vi.fn(async () => [baseBot]) },
       run: { findMany: vi.fn(async () => []) },
       $queryRaw: vi
@@ -446,6 +457,7 @@ describe("createRepos.listBots", () => {
   it("dates the row by its newest message, not the bot's last settings write", async () => {
     const prisma = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: vi.fn(async () => [
           {
@@ -495,6 +507,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
         avatarSet: "organic",
         notifyOnFinish: false,
         pinned: true,
+        isAssistant: false,
         sectionId: null,
         updatedAt: new Date("2026-08-20T00:00:00.000Z"),
         parentBotId: null,
@@ -507,6 +520,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
       },
     ]);
     const repos = createRepos({
+      accountAssistant: { findUnique: async () => null },
       bot: { findMany },
       $queryRaw: vi
         .fn()
@@ -538,6 +552,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
         avatarSet: "organic",
         notifyOnFinish: false,
         pinned: true,
+        isAssistant: false,
         sectionId: null,
         unread: true,
         snoozedUntil: "2026-08-21T09:00:00.000Z",
@@ -570,6 +585,7 @@ describe("createRepos.reorderBots", () => {
     const update = vi.fn().mockResolvedValue({});
     const tx = {
       spacePolicy: { findUnique: async () => null },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         findMany: vi.fn().mockResolvedValue(ids.map((id) => ({ id }))),
         update,
@@ -635,6 +651,7 @@ it("finds incoming calls independently of the sidebar message window", async () 
   const messageQuery = vi.fn(async () => [{ threadId: "thread-1", role: "bot", blocks }]);
   const prisma = {
     spacePolicy: { findUnique: async () => null },
+    accountAssistant: { findUnique: async () => null },
     bot: {
       findMany: vi.fn(async () => [
         baseBot,
@@ -684,6 +701,7 @@ describe("createRepos.createBot computer", () => {
         findUnique: vi.fn(async () => ({ organizationId: "org-1", space: { deletingAt: null } })),
         findFirst: vi.fn(async () => ({ userId: "owner-1" })),
       },
+      accountAssistant: { findUnique: async () => null },
       bot: {
         aggregate: vi.fn(async () => ({ _max: { position: null } })),
         findMany: vi.fn(async () => []),

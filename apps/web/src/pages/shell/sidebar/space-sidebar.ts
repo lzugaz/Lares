@@ -5,6 +5,7 @@ type SidebarChat = {
   name: string;
   preview?: string | null;
   pinned: boolean;
+  isAssistant?: boolean;
   sectionId: string | null;
   snoozedUntil?: string | null;
 };
@@ -55,6 +56,7 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
         ...item,
         id: item.chat.id,
         pinned: item.chat.pinned,
+        isAssistant: item.chat.isAssistant,
         sectionId: item.chat.sectionId,
         woke: chatWoke(item.chat, now),
       })),
@@ -75,6 +77,7 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
       }
       const order = [
         "pinned",
+        "assistant",
         ...space.botSections.map((section) => `section:${section.id}`),
         "unassigned",
       ];

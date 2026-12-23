@@ -66,7 +66,6 @@ import {
   startServerFoundation,
   stripeBillingConfigFromEnv,
   UserDevices,
-  unwrapObjectAgentHomeStore,
   verifyModelServesAgents,
   withHostComputerScreen,
 } from "@lares/adapters";
@@ -98,6 +97,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { finishStalledOrganizationDeletions } from "./account/account-deletion.js";
 import { mountAccountImportRoute } from "./account/account-import.js";
+import { startAccountAssistantBackfill } from "./account/assistant-backfill.js";
 import { mountExportRoutes } from "./account/export-routes.js";
 import { mountAuthCapabilities } from "./auth/auth-capabilities.js";
 import {
@@ -118,7 +118,7 @@ import { mountBotAccess, prepareMcpAuthorization } from "./bot-access/public-api
 import { mountBotAvatarFiles } from "./bots/bot-avatar-file.js";
 import { configuredSpeechSummary } from "./calls/speech-summary.js";
 import { mountVoiceHttpRoutes } from "./calls/voice.js";
-import { homeRetentionSweep } from "./computers/home-retention.js";
+import { startHomeRetention } from "./computers/home-retention.js";
 import { mountLocalComputerHost } from "./computers/local-settings.js";
 import { mountScreenTarget } from "./computers/screen-proxy.js";
 import { mountArtifactHttpRoutes } from "./content/artifact-routes.js";
@@ -638,24 +638,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
         )
       : undefined;
 
-  // Self-hosted deployments without billing keep every saved home.
-  const onRetentionError = emailErrorLogger("saved home retention failed");
-  const stopHomeRetention =
-    email &&
-    billing &&
-    (unwrapObjectAgentHomeStore(home) || home instanceof RemoteDiskAgentHomeStore)
-      ? startHourlySweep(
-          homeRetentionSweep({
-            prisma,
-            email,
-            appUrl: new URL("/app", env.webOrigin).href,
-            syncBilling: (customerId) => billing.sync(customerId),
-            remoteDiskHome: home instanceof RemoteDiskAgentHomeStore ? home : undefined,
-            onError: onRetentionError,
-          }),
-          onRetentionError,
-        )
-      : undefined;
+  const stopHomeRetention = startHomeRetention({ prisma, email, billing, home, env });
   const stopOrganizationDeletions = startHourlySweep(
     finishStalledOrganizationDeletions({
       ...spaceDeletionDeps,
@@ -664,6 +647,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     }),
     (error) => getLogger().error("stalled organization deletion failed", error),
   );
+  const stopAssistantBackfill = startAccountAssistantBackfill(prisma);
   const meetingRuntime = new PiAgentRuntime();
   const meetingMedia =
     meetingMediaConfig &&
@@ -980,6 +964,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
         await stopReferralEmails?.();
         await stopHomeRetention?.();
         await stopOrganizationDeletions();
+        await stopAssistantBackfill();
         await reconciler?.stop();
         await oauthTokenUpgrade;
         await mcpArgsMove;
