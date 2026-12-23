@@ -285,3 +285,23 @@ section,
 .meter-model i {
   background: var(--ink);
 }
+
+.trusted {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+.trusted span {
+  opacity: 0.65;
+}
+.trusted ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
