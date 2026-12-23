@@ -166,3 +166,9 @@ body,
     transform: scale(1.12);
   }
 }
+
+/* The control the first-run tour is pointing at. */
+[data-tour-active] {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

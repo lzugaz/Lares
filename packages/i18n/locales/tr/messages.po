@@ -505,6 +505,10 @@ msgstr "{count} sa önce"
 msgid "{count}m ago"
 msgstr "{count} dk önce"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "{current} of {total}"
+msgstr "{current}/{total}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} bu bilgisayarın rahatça çalıştırması için çok büyük. {label} daha hızlı yanıt verir."
@@ -1396,6 +1400,10 @@ msgstr "{label} ekle"
 msgid "Add {name}"
 msgstr "{name} ekle"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Add a bot or group"
+msgstr "Bot veya grup ekle"
+
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Add a command to run"
 msgstr "Çalıştırılacak bir komut ekleyin"
@@ -2166,6 +2174,10 @@ msgstr "API URL'si"
 msgid "App icon"
 msgstr "Uygulama simgesi"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "App tour"
+msgstr "Uygulama turu"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -2530,6 +2542,7 @@ msgstr "Ev dışından"
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 #: apps/web/src/pages/auth/AdminPage.tsx
@@ -2736,6 +2749,7 @@ msgstr "bot"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2787,6 +2801,10 @@ msgstr "Bot ekranı"
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Bot screen preview"
 msgstr "Bot ekranı önizlemesi"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Bot settings"
+msgstr "Bot ayarları"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
@@ -3648,6 +3666,10 @@ msgstr "Filtreleri temizle"
 msgid "Clearing…"
 msgstr "Temizleniyor…"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Click the bot's name to change how it works."
+msgstr "Çalışma şeklini değiştirmek için botun adına tıklayın."
+
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
@@ -4097,6 +4119,7 @@ msgid "Connect a voice provider that transcribes, or turn off automatic language
 msgstr "Yazıya döken bir ses sağlayıcısı bağla veya Ses ayarlarından otomatik dil algılamayı kapat."
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Connect an app"
 msgstr "Bir uygulama bağla"
 
@@ -6235,6 +6258,7 @@ msgid "Create a personal access token"
 msgstr "Kişisel erişim token'ı oluştur"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Create a routine"
 msgstr "Bir rutin oluştur"
 
@@ -7124,6 +7148,7 @@ msgstr "Bitti"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -8260,6 +8285,10 @@ msgstr "Donanım klavyesi"
 msgid "Has attachments"
 msgstr "Ek var"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Have a bot do something on a schedule."
+msgstr "Bir botun bir işi zamanlamaya göre yapmasını sağlayın."
+
 #: apps/mobile/components/integrations/mcp-header-group.tsx
 #: apps/web/src/pages/integrations/McpServerAccountForm.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -9199,6 +9228,10 @@ msgstr "Botların uygulama kullanımını okumasına izin ver"
 msgid "Let bots use this computer"
 msgstr "Botların bu bilgisayarı kullanmasına izin ver"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Let bots use your email, calendar and more."
+msgstr "Botların e-postanızı, takviminizi ve daha fazlasını kullanmasına izin verin."
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -9547,6 +9580,10 @@ msgstr "İş başvuruları, harcamalar veya botlarınızın takip ettiği her ş
 msgid "Make admin"
 msgstr "Yönetici yap"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Make another bot, or put several in one chat."
+msgstr "Başka bir bot oluşturun veya birkaçını tek sohbette toplayın."
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make chats private?"
@@ -9854,6 +9891,10 @@ msgstr "{activeName} sohbetine yaz"
 #: apps/mobile/components/thread/thread-screen.tsx
 msgid "Message {name}"
 msgstr "{name} için mesaj"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Message a bot"
+msgstr "Bir bota mesaj gönderin"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Message actions"
@@ -10493,6 +10534,7 @@ msgid "Newest comments"
 msgstr "En yeni yorumlar"
 
 #: apps/mobile/app/new-group.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Next"
 msgstr "İleri"
@@ -11289,6 +11331,10 @@ msgstr "{name} öğesini aç"
 msgid "Open {title}"
 msgstr "{title} aç"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open a bot, click its name, then choose Routines."
+msgstr "Bir botu açın, adına tıklayın ve Rutinler'i seçin."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "Uygulamayı aç"
@@ -11375,6 +11421,10 @@ msgstr "Ayarları aç"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Open the setup link from your server."
 msgstr "Sunucundaki kurulum bağlantısını aç."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open this menu, then choose Connect apps."
+msgstr "Bu menüyü açın ve Uygulamaları bağla'yı seçin."
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12936,6 +12986,10 @@ msgstr "{0} için kayıtlı girişin yerini alır"
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Replaces the login saved for {site}"
 msgstr "{site} için kayıtlı girişin yerine geçer"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Replay"
+msgstr "Tekrar oynat"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Replies and completed work"
@@ -14613,6 +14667,7 @@ msgstr "Beceriler"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
 msgstr "Atla"
@@ -17341,6 +17396,10 @@ msgstr "Bir mesaj yaz"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Bu rutinin ne yapması gerektiğini yaz."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Write what you need. It answers in this chat."
+msgstr "İhtiyacınızı yazın. Yanıt bu sohbette gelir."
 
 #: packages/i18n/src/billing.ts
 msgid "year"

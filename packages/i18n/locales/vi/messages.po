@@ -505,6 +505,10 @@ msgstr "{count} giờ trước"
 msgid "{count}m ago"
 msgstr "{count} phút trước"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "{current} of {total}"
+msgstr "{current}/{total}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} quá lớn để máy tính này chạy mượt. {label} sẽ phản hồi nhanh hơn."
@@ -1396,6 +1400,10 @@ msgstr "Thêm {label}"
 msgid "Add {name}"
 msgstr "Thêm {name}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Add a bot or group"
+msgstr "Thêm bot hoặc nhóm"
+
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Add a command to run"
 msgstr "Thêm một lệnh để chạy"
@@ -2166,6 +2174,10 @@ msgstr "URL API"
 msgid "App icon"
 msgstr "Biểu tượng ứng dụng"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "App tour"
+msgstr "Tham quan ứng dụng"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -2530,6 +2542,7 @@ msgstr "Khi ở xa nhà"
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 #: apps/web/src/pages/auth/AdminPage.tsx
@@ -2736,6 +2749,7 @@ msgstr "trợ lý"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2787,6 +2801,10 @@ msgstr "Màn hình trợ lý"
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Bot screen preview"
 msgstr "Xem trước màn hình trợ lý"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Bot settings"
+msgstr "Cài đặt bot"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
@@ -3648,6 +3666,10 @@ msgstr "Xoá bộ lọc"
 msgid "Clearing…"
 msgstr "Đang xoá…"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Click the bot's name to change how it works."
+msgstr "Nhấp vào tên bot để thay đổi cách bot hoạt động."
+
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
@@ -4097,6 +4119,7 @@ msgid "Connect a voice provider that transcribes, or turn off automatic language
 msgstr "Kết nối một nhà cung cấp giọng nói có phiên âm, hoặc tắt tự động nhận diện ngôn ngữ trong Cài đặt giọng nói."
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Connect an app"
 msgstr "Kết nối một ứng dụng"
 
@@ -6235,6 +6258,7 @@ msgid "Create a personal access token"
 msgstr "Tạo personal access token"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Create a routine"
 msgstr "Tạo một tác vụ định kỳ"
 
@@ -7124,6 +7148,7 @@ msgstr "Xong"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -8260,6 +8285,10 @@ msgstr "Bàn phím vật lý"
 msgid "Has attachments"
 msgstr "Có tệp đính kèm"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Have a bot do something on a schedule."
+msgstr "Giao cho bot làm việc theo lịch."
+
 #: apps/mobile/components/integrations/mcp-header-group.tsx
 #: apps/web/src/pages/integrations/McpServerAccountForm.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -9199,6 +9228,10 @@ msgstr "Cho phép trợ lý đọc mức sử dụng ứng dụng"
 msgid "Let bots use this computer"
 msgstr "Cho trợ lý dùng máy tính này"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Let bots use your email, calendar and more."
+msgstr "Cho phép bot dùng email, lịch của bạn và hơn thế nữa."
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -9547,6 +9580,10 @@ msgstr "Tạo bảng cho đơn ứng tuyển, chi tiêu hoặc bất cứ thứ 
 msgid "Make admin"
 msgstr "Đặt làm quản trị"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Make another bot, or put several in one chat."
+msgstr "Tạo thêm bot, hoặc đưa nhiều bot vào một cuộc trò chuyện."
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make chats private?"
@@ -9854,6 +9891,10 @@ msgstr "Nhắn tin cho {activeName}"
 #: apps/mobile/components/thread/thread-screen.tsx
 msgid "Message {name}"
 msgstr "Nhắn tin cho {name}"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Message a bot"
+msgstr "Nhắn tin cho bot"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Message actions"
@@ -10493,6 +10534,7 @@ msgid "Newest comments"
 msgstr "Bình luận mới nhất"
 
 #: apps/mobile/app/new-group.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Next"
 msgstr "Tiếp"
@@ -11289,6 +11331,10 @@ msgstr "Mở {name}"
 msgid "Open {title}"
 msgstr "Mở {title}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open a bot, click its name, then choose Routines."
+msgstr "Mở một bot, nhấp vào tên rồi chọn Tác vụ định kỳ."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "Mở ứng dụng"
@@ -11375,6 +11421,10 @@ msgstr "Mở cài đặt"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Open the setup link from your server."
 msgstr "Mở liên kết thiết lập từ máy chủ của bạn."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open this menu, then choose Connect apps."
+msgstr "Mở menu này rồi chọn Kết nối ứng dụng."
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12936,6 +12986,10 @@ msgstr "Thay thông tin đăng nhập đã lưu cho {0}"
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Replaces the login saved for {site}"
 msgstr "Thay thông tin đăng nhập đã lưu cho {site}"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Replay"
+msgstr "Xem lại"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Replies and completed work"
@@ -14613,6 +14667,7 @@ msgstr "Kỹ năng"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
 msgstr "Bỏ qua"
@@ -17341,6 +17396,10 @@ msgstr "Viết tin nhắn"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Viết việc tác vụ định kỳ này cần làm."
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Write what you need. It answers in this chat."
+msgstr "Viết điều bạn cần. Bot sẽ trả lời ngay trong cuộc trò chuyện này."
 
 #: packages/i18n/src/billing.ts
 msgid "year"

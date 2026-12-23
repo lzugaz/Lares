@@ -33,6 +33,7 @@ import { useQueryUserId } from "../../lib/query/query";
 import type { RpcClient } from "../../lib/query/rpc";
 import { selectedSpaceId } from "../../lib/query/rpc";
 import { SpaceRpcProvider } from "../../lib/query/space-rpc";
+import { setTourStep } from "../../lib/tour/tour-state";
 import { useEventListener } from "../../lib/use-event-listener";
 import { ModelSettingsOverlay } from "../model-settings/ModelSettingsOverlay";
 import type { SettingsSpace } from "../shell/create-delete-dialogs";
@@ -420,6 +421,12 @@ export function SettingsOverlay({
                       onImportAgent={onImportAgent}
                       onOpenBot={onOpenBot}
                       onOpenModels={() => onSectionChange("models")}
+                      onShowTour={() =>
+                        leaveSettings(() => {
+                          onClose();
+                          setTourStep(0);
+                        })
+                      }
                     />
                   ) : null}
                   {section === "spaces" ? (

@@ -499,6 +499,10 @@ msgstr "{count} ชั่วโมงก่อน"
 msgid "{count}m ago"
 msgstr "{count} นาทีก่อน"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "{current} of {total}"
+msgstr "{current} จาก {total}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} ใหญ่เกินกว่าที่คอมพิวเตอร์เครื่องนี้จะรันได้อย่างสบาย {label} จะตอบสนองเร็วกว่า"
@@ -1390,6 +1394,10 @@ msgstr "เพิ่ม {label}"
 msgid "Add {name}"
 msgstr "เพิ่ม {name}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Add a bot or group"
+msgstr "เพิ่มบอตหรือกลุ่ม"
+
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Add a command to run"
 msgstr "เพิ่มคำสั่งที่จะรัน"
@@ -2160,6 +2168,10 @@ msgstr "API URL"
 msgid "App icon"
 msgstr "ไอคอนแอป"
 
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "App tour"
+msgstr "ทัวร์แนะนำแอป"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
@@ -2524,6 +2536,7 @@ msgstr "นอกบ้าน"
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 #: apps/web/src/pages/auth/AdminPage.tsx
@@ -2730,6 +2743,7 @@ msgstr "บอท"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2781,6 +2795,10 @@ msgstr "หน้าจอของบอท"
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Bot screen preview"
 msgstr "ตัวอย่างหน้าจอของบอท"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Bot settings"
+msgstr "การตั้งค่าบอต"
 
 #: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
 msgid "Bot style"
@@ -3642,6 +3660,10 @@ msgstr "ล้างตัวกรอง"
 msgid "Clearing…"
 msgstr "กำลังล้าง…"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Click the bot's name to change how it works."
+msgstr "คลิกชื่อบอตเพื่อเปลี่ยนวิธีการทำงาน"
+
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
@@ -4091,6 +4113,7 @@ msgid "Connect a voice provider that transcribes, or turn off automatic language
 msgstr "เชื่อมต่อผู้ให้บริการเสียงที่ถอดเสียงเป็นข้อความได้ หรือปิดการตรวจจับภาษาอัตโนมัติในการตั้งค่าเสียง"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Connect an app"
 msgstr "เชื่อมต่อแอป"
 
@@ -6229,6 +6252,7 @@ msgid "Create a personal access token"
 msgstr "สร้าง personal access token"
 
 #: apps/web/src/components/account/OnboardingChecklist.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Create a routine"
 msgstr "สร้างรูทีน"
 
@@ -7118,6 +7142,7 @@ msgstr "เสร็จสิ้น"
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -8254,6 +8279,10 @@ msgstr "คีย์บอร์ดภายนอก"
 msgid "Has attachments"
 msgstr "มีไฟล์แนบ"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Have a bot do something on a schedule."
+msgstr "ให้บอตทำงานตามกำหนดเวลา"
+
 #: apps/mobile/components/integrations/mcp-header-group.tsx
 #: apps/web/src/pages/integrations/McpServerAccountForm.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -9193,6 +9222,10 @@ msgstr "อนุญาตให้บอทอ่านข้อมูลกา
 msgid "Let bots use this computer"
 msgstr "อนุญาตให้บอทใช้คอมพิวเตอร์เครื่องนี้"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Let bots use your email, calendar and more."
+msgstr "ให้บอตใช้อีเมล ปฏิทิน และอื่น ๆ ของคุณ"
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -9541,6 +9574,10 @@ msgstr "สร้างตารางสำหรับใบสมัครง
 msgid "Make admin"
 msgstr "ตั้งเป็นผู้ดูแล"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Make another bot, or put several in one chat."
+msgstr "สร้างบอตอีกตัว หรือรวมหลายตัวไว้ในแชทเดียว"
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make chats private?"
@@ -9848,6 +9885,10 @@ msgstr "ส่งข้อความถึง {activeName}"
 #: apps/mobile/components/thread/thread-screen.tsx
 msgid "Message {name}"
 msgstr "ส่งข้อความถึง {name}"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Message a bot"
+msgstr "ส่งข้อความถึงบอต"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Message actions"
@@ -10487,6 +10528,7 @@ msgid "Newest comments"
 msgstr "ความคิดเห็นล่าสุด"
 
 #: apps/mobile/app/new-group.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Next"
 msgstr "ถัดไป"
@@ -11283,6 +11325,10 @@ msgstr "เปิด {name}"
 msgid "Open {title}"
 msgstr "เปิด {title}"
 
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open a bot, click its name, then choose Routines."
+msgstr "เปิดบอต คลิกชื่อ แล้วเลือกรูทีน"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Open app"
 msgstr "เปิดแอป"
@@ -11369,6 +11415,10 @@ msgstr "เปิดการตั้งค่า"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Open the setup link from your server."
 msgstr "เปิดลิงก์ตั้งค่าจากเซิร์ฟเวอร์ของคุณ"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Open this menu, then choose Connect apps."
+msgstr "เปิดเมนูนี้ แล้วเลือกเชื่อมต่อแอป"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12930,6 +12980,10 @@ msgstr "แทนที่ข้อมูลเข้าสู่ระบบท
 #: apps/mobile/components/thread/ask-block.tsx
 msgid "Replaces the login saved for {site}"
 msgstr "แทนที่ข้อมูลเข้าสู่ระบบที่บันทึกไว้สำหรับ {site}"
+
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Replay"
+msgstr "เล่นอีกครั้ง"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Replies and completed work"
@@ -14607,6 +14661,7 @@ msgstr "สกิล"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
 msgstr "ข้าม"
@@ -17335,6 +17390,10 @@ msgstr "เขียนข้อความ"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "เขียนว่ารูทีนนี้ควรทำอะไร"
+
+#: apps/web/src/components/tour/FirstRunTour.tsx
+msgid "Write what you need. It answers in this chat."
+msgstr "พิมพ์สิ่งที่คุณต้องการ บอตจะตอบในแชทนี้"
 
 #: packages/i18n/src/billing.ts
 msgid "year"

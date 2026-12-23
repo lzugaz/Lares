@@ -138,6 +138,7 @@ export function SidebarHeader({
               }
               aria-label={t`Create`}
               data-testid="create-menu-trigger"
+              data-tour="create"
             >
               <Plus className={ICON} strokeWidth={STROKE} aria-hidden="true" />
             </PopoverTrigger>

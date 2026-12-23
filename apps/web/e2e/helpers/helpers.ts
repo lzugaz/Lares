@@ -75,6 +75,18 @@ export async function completeOnboarding(page: Page, testInfo?: TestInfo) {
 }
 
 /**
+ * Marks the first-run tour as already shown, so its card stays out of other tests' way.
+ * Takes the sign-up response body, which names the account.
+ */
+async function skipTour(page: Page, signedUp: { user?: { id?: string } }) {
+  const userId = signedUp.user?.id;
+  if (!userId) throw new Error("sign-up named no user");
+  await page.addInitScript((id) => {
+    window.localStorage.setItem(`lares:first-run-tour-seen:${id}`, "1");
+  }, userId);
+}
+
+/**
  * Creates the account through the auth API, as the sign-up form does, and opens
  * the page the form would land on. Passing testInfo goes through the form to
  * capture it; tests of the form itself use signupThroughForm.
@@ -85,6 +97,7 @@ export async function signup(
   password: string,
   name: string,
   testInfo?: TestInfo,
+  options?: { tour: boolean },
 ) {
   if (testInfo) return signupThroughForm(page, email, password, name, testInfo);
   const baseURL = test.info().project.use.baseURL;
@@ -95,7 +108,9 @@ export async function signup(
     headers: { origin: new URL(baseURL).origin },
   });
   if (!response.ok()) throw new Error(`sign-up ${response.status()}: ${await response.text()}`);
-  const verify = signupRequiresEmailVerification(await response.json());
+  const signedUp = await response.json();
+  if (options?.tour !== true) await skipTour(page, signedUp);
+  const verify = signupRequiresEmailVerification(signedUp);
   await page.goto(verify ? "/sign-up?verify=email" : "/onboarding");
 }
 
@@ -122,7 +137,12 @@ export async function signupThroughForm(
   await page.getByPlaceholder("Your name").fill(name);
   await page.getByPlaceholder("Your email address").fill(email);
   await page.getByPlaceholder("Password").fill(password);
+  const signedUp = page.waitForResponse((response) =>
+    response.url().endsWith("/api/auth/sign-up/email"),
+  );
   await page.getByRole("button", { name: "Create account" }).click();
+  const response = await signedUp;
+  if (response.ok()) await skipTour(page, await response.json());
 }
 
 /**

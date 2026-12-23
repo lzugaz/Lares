@@ -70,6 +70,7 @@ export function ChatHeader({
         <Button
           variant="floating"
           data-testid="bot-settings-trigger"
+          data-tour="chat-name"
           aria-expanded={panelOpen}
           onClick={onTogglePanel}
           className="app-no-drag h-auto min-w-0 gap-2 py-1 ps-1 pe-3.5"

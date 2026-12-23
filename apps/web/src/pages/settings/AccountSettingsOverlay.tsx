@@ -85,6 +85,8 @@ export type SettingsGeneralProps = {
   onOpenBot?: (bot: Bot) => void;
   /** Opens the Models section, where a local model can be chosen. */
   onOpenModels?: () => void;
+  /** Closes Settings and replays the first-run tour. */
+  onShowTour?: () => void;
 };
 
 export function GeneralSettingsPanels({
@@ -97,6 +99,7 @@ export function GeneralSettingsPanels({
   onImportAgent,
   onOpenBot,
   onOpenModels,
+  onShowTour,
 }: SettingsGeneralProps) {
   const { t } = useLingui();
   // The owner of a stack on this computer has no sign-in: no email, password, passkey or
@@ -324,6 +327,19 @@ export function GeneralSettingsPanels({
 
       <SettingsGroup title={<Trans>Preferences</Trans>}>
         <SettingsRow label={<Trans>Appearance</Trans>} control={<AppearancePicker />} />
+        {onShowTour ? (
+          // The tour needs the sidebar, which narrow screens keep in a drawer.
+          <div className="max-md:hidden">
+            <SettingsRow
+              label={<Trans>App tour</Trans>}
+              control={
+                <Button variant="secondary" size="sm" onClick={onShowTour}>
+                  <Trans>Replay</Trans>
+                </Button>
+              }
+            />
+          </div>
+        ) : null}
         {onOpenBot ? <CustomAvatarsOption onOpenBot={onOpenBot} /> : null}
         <SettingsRow
           label={

@@ -737,6 +737,7 @@ const ComposerBody = memo(function Composer({
       <div
         ref={composerBarRef}
         data-testid="composer-bar"
+        data-tour="composer"
         data-expanded={expanded}
         data-stacked={!docked}
         onMouseDown={(event) => {

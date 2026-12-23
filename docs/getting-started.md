@@ -19,6 +19,9 @@ To have it reach you when something urgent turns up, set up
 
 More in [Bots and chats](./bots-and-chats.md).
 
+On web and desktop, a short tour points at the main controls the first time. Replay it from
+**Settings → General → App tour**.
+
 ## Connect your apps
 
 Bots work in the apps you already use: Gmail, Slack, Notion, GitHub, and
