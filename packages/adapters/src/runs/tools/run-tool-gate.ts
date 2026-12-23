@@ -581,14 +581,9 @@ export async function gateToolCall(
                     : action,
                 )
               : []),
+          // Marked as recorded, so it never counts as standing approval once Live is over.
+          ctx.live && USER_COMPUTER_TOOLS.has(name) ? ctx.live.sessionId : undefined,
         );
-
-  // Marked so it never counts as standing approval once the Live session is over.
-  if (ctx.live && applied && !applied.duplicate && USER_COMPUTER_TOOLS.has(name))
-    await deps.prisma.externalEffect.update({
-      where: { id: applied.effect.id },
-      data: { liveSessionId: ctx.live.sessionId },
-    });
 
   if (
     approvalScope?.connectionRevision !== undefined &&

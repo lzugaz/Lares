@@ -39,7 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Skills a bot saves show up right away.** A skill a bot writes during a chat now appears in **Skills** and the **/** menu without reloading.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
-- **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap ([Live mode](docs/computer.md#live-mode)).
+- **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap. Stopping it ends a run of steps at once and leaves typed tasks and routines running ([Live mode](docs/computer.md#live-mode)).
 
 ## [0.1.6] - 2026-12-23
 

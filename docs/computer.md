@@ -167,7 +167,8 @@ clicks pass through.
 
 **The grant** is kept by the server for one session, one bot, its chat and this computer. It ends
 when you stop Live, about a minute after the app quits or loses the server, or after 10 minutes in
-which you say nothing and the bot does nothing. Starting Live again ends any earlier session.
+which you say nothing and the bot does nothing. Ending it stops only the work you asked for by
+voice; typed tasks and routines carry on. Starting Live again ends any earlier session.
 
 > [!WARNING]
 > A bot with access to your computer can read your files and run programs as you. Only turn it on

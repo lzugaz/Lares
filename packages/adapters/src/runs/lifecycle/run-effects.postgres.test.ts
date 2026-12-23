@@ -127,4 +127,40 @@ postgres("tool effects under the run lease (PostgreSQL)", () => {
     await sendTool(attempt("worker-2", 2), `${id}-takeover`);
     expect(send).toHaveBeenCalledWith(`${id}-takeover`);
   });
+
+  it("keeps a Live call out of the previous release's standing approvals", async () => {
+    const recorded = await runAsSystem("agent run tool call", () =>
+      recordEffect(
+        attempt("worker-2", 2),
+        run,
+        "user_computer_shell",
+        `${id}-live`,
+        { command: "ls" },
+        undefined,
+        undefined,
+        undefined,
+        "live-session",
+      ),
+    );
+    await fixture(() =>
+      prisma.externalEffect.update({
+        where: { id: recorded.effect.id },
+        data: { status: "completed" },
+      }),
+    );
+    // v0.1.6 asked this, knowing nothing of Live, before running a command without asking.
+    const standing = await fixture(() =>
+      prisma.externalEffect.findFirst({
+        where: {
+          spaceId,
+          status: { in: ["approved", "executing", "completed", "uncertain"] },
+          createdAt: { gte: new Date("2025-01-01") },
+          run: { userId: `${id}-user` },
+          kind: "user_computer_shell",
+        },
+        select: { id: true },
+      }),
+    );
+    expect(standing).toBeNull();
+  });
 });

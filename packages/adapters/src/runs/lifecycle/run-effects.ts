@@ -161,6 +161,7 @@ export async function recordEffect(
   legacyIdempotencyKey?: string,
   consumedIds?: Set<string>,
   batchActions?: (string | ScopedBatchAction)[],
+  liveSessionId?: string,
 ) {
   if (kind === RUN_TURN_CHECKPOINT_KIND) throw new Error("Unsupported tool effect kind");
   const existing = await deps.prisma.externalEffect.findUnique({
@@ -296,11 +297,23 @@ export async function recordEffect(
         status: "intended",
         request: request as never,
         ...(batchActions ? { batchActions } : {}),
+        ...(liveSessionId ? liveEffectFields(liveSessionId) : {}),
       },
     }),
   );
   consumedIds?.add(effect.id);
   return { duplicate: false, effect };
+}
+
+const LIVE_EFFECT_BACKDATE_MS = 100 * 365 * 24 * 60 * 60_000;
+
+/**
+ * Marks a call made during a Live session, which never counts as standing approval. The previous
+ * release does not read the mark, but only counts calls made since the computer was paired, so
+ * the row is dated a century back. That keeps Live calls in their order among themselves.
+ */
+function liveEffectFields(liveSessionId: string) {
+  return { liveSessionId, createdAt: new Date(Date.now() - LIVE_EFFECT_BACKDATE_MS) };
 }
 
 /** Move an effect to executing. A superseded attempt is refused before its tool runs. */

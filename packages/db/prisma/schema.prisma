@@ -2077,7 +2077,8 @@ model ExternalEffect {
   reviewDecision String?
   reviewReason   String?
   reviewModel    String?
-  /// Set for a call made during a Live session. It never counts as standing approval.
+  /// Set for a call made during a Live session. It never counts as standing approval, and its
+  /// createdAt is a century back so the previous release, which ignores this, skips it too.
   liveSessionId  String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
