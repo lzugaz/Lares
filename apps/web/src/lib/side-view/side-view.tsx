@@ -18,7 +18,7 @@ export type SideView =
       size: number;
     };
 
-export type SideViewState = {
+type SideViewState = {
   view: SideView | null;
   expanded: boolean;
   open: (view: SideView) => void;

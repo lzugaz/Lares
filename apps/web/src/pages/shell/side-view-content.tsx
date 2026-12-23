@@ -1,4 +1,4 @@
-import { Button } from "@lares/ui-web";
+import { Button, SectionHeading } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Maximize2, Minimize2, X } from "lucide-react";
 import { IconTooltip } from "../../components/IconTooltip";
@@ -45,7 +45,9 @@ function Controls() {
 
 function Title({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="min-w-0 flex-1 truncate text-body font-medium text-foreground">{children}</h2>
+    <SectionHeading as="h2" className="min-w-0 flex-1 truncate">
+      {children}
+    </SectionHeading>
   );
 }
 
