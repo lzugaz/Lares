@@ -18008,3 +18008,39 @@ msgstr "零資料保留"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵遞區號"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU，{memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "磁碟已使用 {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "沒有回應"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "已執行 {days} 天 {hours} 小時"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "已執行 {hours} 小時 {minutes} 分鐘"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "已執行 {minutes} 分鐘"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "停止{label}"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "示範技能"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "你的電腦"

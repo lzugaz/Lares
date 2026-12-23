@@ -18001,3 +18001,39 @@ msgstr "Tanpa retensi data"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Kode ZIP atau kode pos"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "Disk terisi {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "Tidak merespons"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "Berjalan selama {days} hr {hours} j"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "Berjalan selama {hours} j {minutes} mnt"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "Berjalan selama {minutes} mnt"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "Hentikan {label}"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "Diajarkan"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "Komputer Anda"

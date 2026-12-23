@@ -18007,3 +18007,39 @@ msgstr "Sıfır veri saklama"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Posta kodu"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "Disk %{percent} dolu"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "{days} g {hours} sa süredir çalışıyor"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk süredir çalışıyor"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "{minutes} dk süredir çalışıyor"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "{label}: durdur"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "Öğretilen"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "Bilgisayarınız"

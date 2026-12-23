@@ -18007,3 +18007,39 @@ msgstr "データ保持なし"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵便番号"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU、{memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "ディスク使用率 {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "応答なし"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "稼働時間 {days}日{hours}時間"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "稼働時間 {hours}時間{minutes}分"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "稼働時間 {minutes}分"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "{label}を停止"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "学習済み"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "あなたのコンピューター"

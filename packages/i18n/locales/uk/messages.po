@@ -18002,3 +18002,39 @@ msgstr "Без збереження даних"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Поштовий індекс"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} ГБ"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "Диск заповнений на {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "Не відповідає"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "Працює {days} дн {hours} год"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "Працює {hours} год {minutes} хв"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "Працює {minutes} хв"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "Зупинити: {label}"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "Навчена"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "Ваш комп’ютер"

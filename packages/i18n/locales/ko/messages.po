@@ -18007,3 +18007,39 @@ msgstr "데이터 보존 안 함"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "우편번호"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "디스크 {percent}% 사용 중"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "응답 없음"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "{days}일 {hours}시간째 실행 중"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분째 실행 중"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "{minutes}분째 실행 중"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "{label} 중지"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "가르친 스킬"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "내 컴퓨터"

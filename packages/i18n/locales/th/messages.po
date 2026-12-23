@@ -18001,3 +18001,39 @@ msgstr "ไม่เก็บข้อมูล"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "รหัสไปรษณีย์"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "ดิสก์เต็ม {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "ไม่ตอบสนอง"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "ทำงานมาแล้ว {days} วัน {hours} ชม."
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "ทำงานมาแล้ว {hours} ชม. {minutes} นาที"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "ทำงานมาแล้ว {minutes} นาที"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "หยุด {label}"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "สอนแล้ว"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "คอมพิวเตอร์ของคุณ"

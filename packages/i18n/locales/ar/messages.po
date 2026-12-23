@@ -18007,3 +18007,39 @@ msgstr "عدم الاحتفاظ بالبيانات"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "الرمز البريدي"
+
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU، {memoryGb} غيغابايت"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "القرص ممتلئ بنسبة {percent}%"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "لا يستجيب"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "يعمل منذ {days} ي {hours} س"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "يعمل منذ {hours} س {minutes} د"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "يعمل منذ {minutes} د"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "إيقاف {label}"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "مُعلَّمة"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "حاسوبك"

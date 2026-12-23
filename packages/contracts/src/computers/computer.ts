@@ -68,6 +68,11 @@ export const ComputerStatusSchema = z.object({
   screenWidth: z.number().int().positive(),
   screenHeight: z.number().int().positive(),
   homeRevision: z.string().nullable(),
+  /** When the running machine started. */
+  runningSince: IsoDate.optional(),
+  /** The size it runs at, on providers that have sizes. */
+  runningSize: ComputerSizeSchema.optional(),
+  diskUsedPercent: z.number().int().min(0).max(100).optional(),
   busyBotName: z.string().nullable(),
   canUpdate: z.boolean(),
   terminalAvailable: z.boolean(),
