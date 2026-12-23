@@ -128,6 +128,7 @@ export const ipcChannels = {
   "desktop.knowledge.chooseFolder": appPage<Desktop["knowledge"]["chooseFolder"]>(null),
   "desktop.live.begin": liveBar<Desktop["live"]["begin"]>(null),
   "desktop.live.close": liveBar<Desktop["live"]["close"]>(undefined),
+  "desktop.live.expand": liveBar<Desktop["live"]["expand"]>(undefined),
   "desktop.live.open": askBox<Desktop["live"]["open"]>(undefined),
   "desktop.live.state": appPage<Desktop["live"]["state"]>(null),
   "desktop.live.update": appPage<Desktop["live"]["update"]>(null),

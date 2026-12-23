@@ -7,6 +7,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
+import { pendingVoiceConsent, subscribeVoiceConsent } from "../../lib/calls/voice-consent";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
@@ -59,7 +60,13 @@ function LiveBar({ live }: { live: LiveBridge }) {
   return (
     <>
       {engine && botName ? (
-        <LiveControls engine={engine} botId={botId ?? null} botName={botName} />
+        <LiveControls
+          engine={engine}
+          botId={botId ?? null}
+          botName={botName}
+          spoken={ready}
+          onExpand={live.expand}
+        />
       ) : null}
       <AiDataConsentPrompt />
     </>
@@ -70,15 +77,29 @@ function LiveControls({
   engine,
   botId,
   botName,
+  spoken,
+  onExpand,
 }: {
   engine: LiveEngine;
   botId: string | null;
   botName: string;
+  spoken: boolean;
+  onExpand: LiveBridge["expand"];
 }) {
   const { t } = useLingui();
   const state = useSyncExternalStore(engine.subscribe, engine.state);
   const thread = useAskThread(botId);
   useEffect(() => engine.onThread(thread), [engine, thread]);
+  const consent = useSyncExternalStore(subscribeVoiceConsent, pendingVoiceConsent);
+  // Small unless there is something to read or tap: a reply nobody can say is read here.
+  const expanded = Boolean(
+    state.approval ||
+      state.problem ||
+      state.waitingElsewhere ||
+      consent ||
+      (!spoken && state.reply),
+  );
+  useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const level = useMicLevel(state.phase !== "starting" && state.phase !== "ended");
   const doing = state.approval
     ? t`Waiting for your approval`
@@ -99,7 +120,7 @@ function LiveControls({
   }
 
   return (
-    <main className="flex h-screen flex-col gap-2 overflow-hidden bg-background p-3 text-foreground">
+    <main className="flex h-screen flex-col justify-center gap-2 overflow-hidden bg-background px-3 py-2 text-foreground">
       <div className="flex items-center gap-3 [app-region:drag]">
         <span
           aria-hidden
@@ -122,20 +143,22 @@ function LiveControls({
         </Button>
       </div>
       {state.problem ? <Notice tone="error">{state.problem}</Notice> : null}
-      <div className="min-h-0 flex-1 overflow-y-auto text-body-sm" dir="auto">
-        {state.approval ? (
-          <>
-            <p className="font-medium">{state.approval.text}</p>
-            <p className="whitespace-pre-wrap break-words text-muted-foreground">
-              {state.approval.detail}
-            </p>
-          </>
-        ) : state.waitingElsewhere ? (
-          <p>{t`Answer it in Lares to continue.`}</p>
-        ) : (
-          <p className="text-muted-foreground">{state.reply || state.heard}</p>
-        )}
-      </div>
+      {expanded ? (
+        <div className="min-h-0 flex-1 overflow-y-auto text-body-sm" dir="auto">
+          {state.approval ? (
+            <>
+              <p className="font-medium">{state.approval.text}</p>
+              <p className="whitespace-pre-wrap break-words text-muted-foreground">
+                {state.approval.detail}
+              </p>
+            </>
+          ) : state.waitingElsewhere ? (
+            <p>{t`Answer it in Lares to continue.`}</p>
+          ) : (
+            <p className="text-muted-foreground">{state.reply}</p>
+          )}
+        </div>
+      ) : null}
       {state.approval ? (
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="sm" onClick={() => void engine.answer("deny")}>
