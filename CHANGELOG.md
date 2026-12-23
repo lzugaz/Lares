@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-23
+
 ### Added
 
 - **A personal assistant from the start.** A new account's one bot is now **Assistant**. It asks what to call you and what you do, offers to connect email and calendar, and offers a morning brief and an inbox sweep. Existing bots are unchanged.
