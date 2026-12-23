@@ -1,5 +1,5 @@
 import type { Actor, Bot } from "@lares/contracts";
-import { FIRST_BOT_SPAWN_KEY, initialBotMemory } from "@lares/contracts";
+import { FIRST_BOT_SPAWN_KEY, initialBotMemory, parseBotAvatarValue } from "@lares/contracts";
 import { MESSAGING_EMAIL_SUFFIX } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { BotCreationLockedError, claimAssistant, createRepos, isUniqueViolation } from "@lares/db";
@@ -102,7 +102,8 @@ async function giveAssistant(
 /**
  * The Assistant this account started with, renamed or not. The first bot of earlier releases was
  * a blank Chief with the same key, so the key alone is not enough: any trace of the assistant's
- * profile counts.
+ * profile counts. One wearing a picture its person uploaded stays theirs: the assistant's look
+ * is fixed, and taking it would overwrite the picture.
  */
 async function startingAssistantId(
   prisma: PrismaClient,
@@ -114,6 +115,7 @@ async function startingAssistantId(
     select: {
       id: true,
       name: true,
+      color: true,
       description: true,
       instructions: true,
       memoryDocuments: { where: { scope: "bot", path: "MEMORY.md" }, select: { content: true } },
@@ -123,10 +125,11 @@ async function startingAssistantId(
   const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
   const found = bots.find(
     (bot) =>
-      bot.name === FIRST_BOT_PROFILE.name ||
-      bot.description === FIRST_BOT_PROFILE.description ||
-      bot.instructions === FIRST_BOT_PROFILE.instructions ||
-      bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed),
+      parseBotAvatarValue(bot.color).kind !== "image" &&
+      (bot.name === FIRST_BOT_PROFILE.name ||
+        bot.description === FIRST_BOT_PROFILE.description ||
+        bot.instructions === FIRST_BOT_PROFILE.instructions ||
+        bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
   );
   return found?.id ?? null;
 }

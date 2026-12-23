@@ -174,6 +174,28 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     expect((await botsOf(actor))[0]!.color).toBe(ASSISTANT_AVATAR);
   });
 
+  it("leaves a first bot with an uploaded picture as it is, and makes an assistant", async () => {
+    const actor = await account("picture");
+    const picture = "data:image/png;base64,AAAA";
+    const bot = await runAsSystem("test fixture", () =>
+      createRepos(db).createBot(actor, {
+        ...FIRST_BOT_PROFILE,
+        notifyOnFinish: true,
+        spawnKey: FIRST_BOT_SPAWN_KEY,
+      }),
+    );
+    await system.bot.update({ where: { id: bot.id }, data: { color: picture } });
+
+    await sweep();
+    await sweep();
+
+    const bots = await botsOf(actor);
+    expect(bots).toHaveLength(2);
+    expect(bots[0]).toMatchObject({ id: bot.id, color: picture });
+    expect(bots[1]).toMatchObject({ color: ASSISTANT_AVATAR });
+    expect(await assistantOf(actor)).toBe(bots[1]!.id);
+  });
+
   it("keeps its character to itself and unchanged", async () => {
     const actor = await account("look");
     const other = await makeBot(actor, "Scout");
