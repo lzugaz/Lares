@@ -1,6 +1,7 @@
 import type { ModelRoleChoice } from "@lares/contracts";
 import { modelRoleConnectionId, storedPiProviderIds } from "@lares/contracts";
 import { personalOrOrganizationItemIn } from "@lares/db";
+import { withoutDeclinedModels } from "../../models/model-ai-recipient.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import type { RunHold } from "../lifecycle/run-attempt.js";
 import type { RunCapabilities, StartedTurnModel } from "./run-assembly-capabilities.js";
@@ -31,8 +32,8 @@ async function verbatimMcpServersForRun(
  * fixed: a chosen, locked or organization connection never switches on its own.
  */
 export async function otherAccountChoices(
-  prisma: ExecutorDeps["prisma"],
-  run: { userId: string },
+  deps: Pick<ExecutorDeps, "prisma" | "secretStore">,
+  run: { userId: string; spaceId: string },
   model: {
     provider: string;
     modelId: string;
@@ -40,6 +41,7 @@ export async function otherAccountChoices(
     thinkingLevel: ModelRoleChoice["thinkingLevel"] | null;
   },
 ): Promise<ModelRoleChoice[]> {
+  const { prisma } = deps;
   if (!model.credentialId || !prisma.userModelCredential?.findMany) return [];
   const accounts = await prisma.userModelCredential.findMany({
     where: {
@@ -50,12 +52,14 @@ export async function otherAccountChoices(
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     select: { id: true },
   });
-  return accounts.map((account) => ({
+  const choices = accounts.map((account) => ({
     provider: model.provider,
     modelId: model.modelId,
     credentialId: account.id,
     ...(model.thinkingLevel ? { thinkingLevel: model.thinkingLevel } : {}),
   }));
+  // The same rule as a listed backup: a declined recipient never gets the conversation.
+  return withoutDeclinedModels(deps, run, choices);
 }
 
 export async function loadModelFallbacks(
@@ -72,7 +76,7 @@ export async function loadModelFallbacks(
     userId: run.userId,
   });
   const accounts = backups.switchesAccounts
-    ? await otherAccountChoices(deps.prisma, run, {
+    ? await otherAccountChoices(deps, run, {
         provider: runModelProvider,
         modelId: runModelId,
         credentialId: credential?.id,
