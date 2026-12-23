@@ -257,6 +257,69 @@ describe("finalizeRun", () => {
     );
   });
 
+  it("files a run's final reply under the call its message was spoken on", async () => {
+    const createEvent = vi.fn(async (_args: { data: { type: string; payload?: unknown } }) => ({
+      threadId: "thread-1",
+      seq: 0,
+    }));
+    const tx = {
+      space: { findUnique: vi.fn(async () => null) },
+      externalEffect: { deleteMany: vi.fn(async () => ({ count: 0 })) },
+      $queryRaw: vi.fn(async () => []),
+      $executeRaw: vi.fn(async () => 0),
+      run: {
+        findUnique: vi.fn(async () => ({
+          status: "running",
+          startedAt: null,
+          sourceMessageId: "spoken",
+        })),
+        findUniqueOrThrow: vi.fn(async () => ({ sourceMessage: null })),
+        findFirst: vi.fn(async () => null),
+        updateMany: vi.fn(async () => ({ count: 1 })),
+      },
+      attempt: { updateMany: vi.fn(async () => ({ count: 1 })) },
+      task: { updateMany: vi.fn(async () => ({ count: 1 })) },
+      thread: { update: vi.fn(async () => ({ nextEventSeq: 1 })) },
+      secret: { deleteMany: vi.fn(async () => ({ count: 0 })) },
+      event: { create: createEvent, deleteMany: vi.fn(async () => ({ count: 0 })) },
+      steeringMessage: {
+        findMany: vi.fn(async () => []),
+        updateMany: vi.fn(async () => ({ count: 0 })),
+      },
+      message: {
+        findUnique: vi.fn(async () => ({ clientNonce: "call:call-1:a" })),
+        findFirst: vi.fn(async () => null),
+        create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => ({
+          ...data,
+          id: "reply",
+        })),
+      },
+      bot: { update: vi.fn(async () => ({})) },
+    };
+    const prisma = {
+      $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
+    } as unknown as PrismaClient;
+
+    await finalizeRun(prisma, {
+      spaceId: "space-1",
+      threadId: "thread-1",
+      botId: "bot-1",
+      runId: "run-1",
+      taskId: "task-1",
+      attemptId: "attempt-1",
+      leaseOwner: "worker-1",
+      leaseFence: 1,
+      outcome: "failed",
+      error: "terminated",
+      partialReply: [{ kind: "text", text: "Booked." }],
+    });
+
+    const reply = createEvent.mock.calls.find(
+      ([{ data }]) => data.type === "thread.message.created",
+    );
+    expect(reply?.[0].data.payload).toMatchObject({ callId: "call-1" });
+  });
+
   it("saves no message for a failure without a partial reply", async () => {
     const create = vi.fn();
     const tx = {

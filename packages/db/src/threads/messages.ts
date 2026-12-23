@@ -1,6 +1,6 @@
 import type { MessageAuthor, MessageBlock, ReplyQuote, ToolHistory } from "@lares/contracts";
 import { CHAT_MOVED_ERROR_CODE, ReplyQuotesSchema } from "@lares/contracts";
-import { ClientError, splitToolHistory } from "@lares/core";
+import { ClientError, callIdFromClientNonce, splitToolHistory } from "@lares/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { readJsonColumn } from "../database/json-column.js";
@@ -500,6 +500,7 @@ export async function assertRunCanWriteHistory(
       firstResponseAt: Date | null;
       userId: string;
       leaseOwner: string | null;
+      sourceMessageId: string | null;
     }
   | undefined
 > {
@@ -515,6 +516,7 @@ export async function assertRunCanWriteHistory(
       userId: true,
       leaseOwner: true,
       leaseFence: true,
+      sourceMessageId: true,
     },
   });
   if (!run || (run.status === "cancelled" && !options?.allowCancelled)) {
@@ -547,4 +549,17 @@ export async function assertRunIsCancelled(
   if (run?.status !== "cancelled") {
     throw new RunHistoryWriteError();
   }
+}
+
+/** The call a run's replies belong to: the one the message that started it was spoken on. */
+export async function sourceCallId(
+  tx: Prisma.TransactionClient,
+  sourceMessageId: string | null | undefined,
+): Promise<string | undefined> {
+  if (!sourceMessageId) return undefined;
+  const source = await tx.message.findUnique({
+    where: { id: sourceMessageId },
+    select: { clientNonce: true },
+  });
+  return callIdFromClientNonce(source?.clientNonce);
 }
