@@ -33,7 +33,12 @@ vi.mock("@lares/core", async (importOriginal) => ({
 }));
 vi.mock("./lib/calls/call-pickup.js", () => ({ pickUp: () => new Promise(() => undefined) }));
 vi.mock("./lib/calls/dictation.js", () => ({
-  dictation: { listen: vi.fn(), stop: vi.fn(), subscribe: () => () => undefined },
+  dictation: {
+    listen: vi.fn(),
+    stop: vi.fn(),
+    release: vi.fn(),
+    subscribe: () => () => undefined,
+  },
   usesServerDictation: () => false,
 }));
 vi.mock("./lib/calls/tts.js", () => ({
@@ -71,6 +76,7 @@ vi.mock("./lib/query/rpc", () => {
     rpc: {
       ...client,
       analytics: { screen: vi.fn(async () => ({ ok: true })) },
+      voice: { warm: vi.fn(async () => ({ ok: true })) },
       threads: { endCall: mocks.endCall },
       notifications: {
         declineIncomingCall: mocks.declineIncomingCall,

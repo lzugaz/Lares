@@ -25,6 +25,17 @@ describe("isEchoOfSpeech", () => {
     ).toBe(false);
   });
 
+  it("catches a whole reply heard back, however long", () => {
+    const reply =
+      "Your first meeting tomorrow is at nine with the design team, and after that you are free until three.";
+    expect(
+      isEchoOfSpeech(
+        "first meeting tomorrow is at nine with the design team and after that you are free",
+        reply,
+      ),
+    ).toBe(true);
+  });
+
   it("drops a looser overlap only at the playback threshold", () => {
     expect(isEchoOfSpeech("I am here what about that", SPOKEN)).toBe(false);
     expect(isEchoOfSpeech("I am here what about that", SPOKEN, 0.4)).toBe(true);

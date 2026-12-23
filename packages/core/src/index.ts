@@ -64,6 +64,7 @@ export * from "./calls/speech-locale.js";
 export * from "./calls/speech-rate.js";
 export * from "./calls/speech-text.js";
 export * from "./calls/transcript-merge.js";
+export * from "./calls/turn-detection.js";
 export * from "./calls/voice-chat-groups.js";
 export * from "./calls/voice-response.js";
 export * from "./composer/composer-draft-key.js";

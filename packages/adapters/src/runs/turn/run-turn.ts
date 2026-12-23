@@ -1,6 +1,12 @@
 import type { AgentRuntimeEvent } from "@lares/adapter-kit";
 import type { ActivityStep } from "@lares/contracts";
-import { isBackgroundRunTrigger, redactSecrets, redactSecretsAfter } from "@lares/core";
+import {
+  endsSpokenSentence,
+  isBackgroundRunTrigger,
+  isCallClientNonce,
+  redactSecrets,
+  redactSecretsAfter,
+} from "@lares/core";
 import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
@@ -345,7 +351,10 @@ async function streamText(ctx: RunContext, event: RuntimeEvent<"text">, held: He
     reply.pendingProgress += reply.redactor.push(event.text);
   }
   const now = Date.now();
-  if (!ctx.scripted && reply.pendingProgress && now - reply.lastProgressAt >= 250) {
+  // A call speaks each sentence as it ends, so that end does not wait for the next batch.
+  const spoken =
+    isCallClientNonce(ctx.source.callClientNonce) && endsSpokenSentence(reply.pendingProgress);
+  if (!ctx.scripted && reply.pendingProgress && (spoken || now - reply.lastProgressAt >= 250)) {
     await flushProgress(ctx);
   }
 }

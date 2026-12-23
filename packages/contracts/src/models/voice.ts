@@ -81,6 +81,8 @@ export const VoiceStatusSchema = z.object({
   configured: z.boolean(),
   ready: z.boolean(),
   transcribe: z.boolean(),
+  /** The transcriber costs nothing to repeat, so a call may transcribe while the caller speaks. */
+  liveTranscription: z.boolean().optional(),
   provider: z.string().nullable(),
   voiceId: z.string(),
 });

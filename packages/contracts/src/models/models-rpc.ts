@@ -233,6 +233,8 @@ export const modelsRpc = {
     },
   },
   voice: {
+    /** Loads the speech models that run on the server, before a call needs them. */
+    warm: oc.output(z.object({ ok: z.literal(true) })),
     catalog: oc.output(z.array(VoiceCatalogEntrySchema)),
     status: oc.input(settingsScopeInput.optional()).output(VoiceStatusSchema),
     credentials: oc.input(settingsScopeInput.optional()).output(z.array(VoiceCredentialSchema)),

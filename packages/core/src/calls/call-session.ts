@@ -28,6 +28,9 @@ export function withBotSpeech(
  */
 export const CALL_ECHO_GUARD_MS = 600;
 
+/** The shorter gap where the microphone cancels the speaker's echo itself. */
+export const CALL_DUPLEX_GUARD_MS = 200;
+
 /** Longest a sign-out or server switch waits for pending hang-ups before it continues anyway. */
 export const CALL_HANG_UP_WAIT_MS = 3_000;
 

@@ -11271,6 +11271,10 @@ msgstr "Более ранние комментарии"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "Чтобы запускать модели, Ollama должна быть установлена и запущена на машине сервера."
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "Идёт звонок"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "Звонок с {name}"
@@ -11309,6 +11313,10 @@ msgstr "На процессоре"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "На этом компьютере"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "Секунду."
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

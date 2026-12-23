@@ -1,6 +1,6 @@
 import type { MessageBlock } from "@lares/contracts";
 import { progressMessageId } from "../messages/events.js";
-import { sentenceKey, splitSentences } from "./speech-text.js";
+import { endsSpokenSentence, sentenceKey, splitSentences } from "./speech-text.js";
 
 /**
  * How much of a reply a call says while the run still writes it. Call replies are a few short
@@ -239,7 +239,7 @@ function textSentences(blocks: readonly MessageBlock[]): string[] {
 
 /**
  * The live message as sentences: text that ended before a step, then the shown text still
- * streaming, whose last sentence may still grow unless the whole of it is wanted.
+ * streaming, whose last sentence may still grow unless it has ended or the whole of it is wanted.
  */
 function liveSentences(blocks: readonly MessageBlock[], whole: boolean): string[] {
   const sentences: string[] = [];
@@ -247,7 +247,8 @@ function liveSentences(blocks: readonly MessageBlock[], whole: boolean): string[
     if (block.kind === "text") sentences.push(...sentencesOf(block.text));
     else if (block.kind === "progress" && block.shown) {
       const streaming = sentencesOf(block.text);
-      sentences.push(...(whole ? streaming : streaming.slice(0, -1)));
+      const settled = whole || endsSpokenSentence(block.text);
+      sentences.push(...(settled ? streaming : streaming.slice(0, -1)));
     }
   }
   return sentences;

@@ -1,15 +1,11 @@
-import { useTimeout } from "@lares/chat-ui/hooks";
+import { useNow, useTimeout } from "@lares/chat-ui/hooks";
 import type { VoiceChatGroup } from "@lares/core";
-import {
-  callRequestBlock,
-  speechFromBlocks,
-  voiceChatDuration,
-  voiceChatSummary,
-} from "@lares/core";
+import { callRequestBlock, callTranscript, voiceChatDuration, voiceChatSummary } from "@lares/core";
 import { Button, buttonVariants, Collapsible, CollapsibleContent, cn } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { ChevronDown, Phone, PhoneIncoming, PhoneMissed } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useCallConnectedAt } from "../../lib/calls/call-session";
 import { BuiCard } from "../ai/primitives";
 
 export function VoiceChatCard({
@@ -33,7 +29,13 @@ export function VoiceChatCard({
   if (revealed && !open) setOpen(true);
   /** Present when the bot placed this call; the card then follows the call's outcome. */
   const request = callRequestBlock(group.messages[0]?.blocks);
-  const seconds = voiceChatDuration(group);
+  // While this is the call in progress, the card counts it from when it connected.
+  const connectedAt = useCallConnectedAt(group.callId);
+  const live = connectedAt !== null && !group.marker;
+  const clock = useNow(live ? 1000 : null);
+  const seconds = live
+    ? Math.max(0, Math.floor((clock - connectedAt) / 1000))
+    : voiceChatDuration(group);
   const duration = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   // Re-render at the ring's end so the card turns missed without waiting for the server.
   const [now, setNow] = useState(() => Date.now());
@@ -50,37 +52,34 @@ export function VoiceChatCard({
     request?.status === "declined" ||
     request?.status === "missed" ||
     (request?.status === "ringing" && !ringing);
-  const title = !request
-    ? t`Phone call`
-    : ringing
-      ? t`Calling you…`
-      : missed
-        ? t`Missed call`
-        : t`Incoming call`;
-  const detail = !request
-    ? duration
-    : ringing
-      ? ""
-      : request.status === "declined"
-        ? t`You declined`
+  const title = live
+    ? t`On a call`
+    : !request
+      ? t`Phone call`
+      : ringing
+        ? t`Calling you…`
         : missed
-          ? ""
-          : duration;
+          ? t`Missed call`
+          : t`Incoming call`;
+  const detail =
+    live || !request
+      ? duration
+      : ringing
+        ? ""
+        : request.status === "declined"
+          ? t`You declined`
+          : missed
+            ? ""
+            : duration;
   const summary = missed || ringing ? (request?.reason ?? "") : voiceChatSummary(group);
   // The opening was spoken, not posted: show it as the call's first bot turn.
   const transcript = [
     ...(request && !missed && !ringing && request.opening
-      ? [{ id: `${group.key}:opening`, role: "bot", text: request.opening }]
+      ? [{ id: `${group.key}:opening`, messageIds: [], role: "bot", text: request.opening }]
       : []),
-    ...group.messages.map((message) => ({
-      id: message.id,
-      role: message.role,
-      name: message.role === "bot" ? memberName?.(message.botId) : undefined,
-      // The request and the marker are the card's own lines, never transcript turns.
-      text:
-        message === group.marker || callRequestBlock(message.blocks)
-          ? ""
-          : speechFromBlocks(message.blocks).trim(),
+    ...callTranscript(group).map((line) => ({
+      ...line,
+      name: line.role === "bot" ? memberName?.(line.botId) : undefined,
     })),
   ];
   const expandable = transcript.some((line) => line.text);
@@ -106,7 +105,11 @@ export function VoiceChatCard({
           <Icon
             className={cn(
               "size-4 shrink-0",
-              missed ? "text-destructive" : ringing ? "text-success" : "text-muted-foreground",
+              missed
+                ? "text-destructive"
+                : ringing || live
+                  ? "text-success"
+                  : "text-muted-foreground",
             )}
             aria-hidden="true"
           />
@@ -146,8 +149,16 @@ export function VoiceChatCard({
         <CollapsibleContent className="flex flex-col">
           <div className="space-y-1.5 px-3 pb-3 text-body">
             {transcript.map((line) => {
+              // A jump to any message folded into this line has to find a row.
+              const folded = line.messageIds
+                .filter((id) => id !== line.id)
+                .map((id) => <span key={id} data-message-id={id} className="sr-only" />);
               if (!line.text) {
-                return <span key={line.id} data-message-id={line.id} className="sr-only" />;
+                return (
+                  <span key={line.id} data-message-id={line.id} className="sr-only">
+                    {folded}
+                  </span>
+                );
               }
               return (
                 <p
@@ -164,6 +175,7 @@ export function VoiceChatCard({
                     <span className="font-medium">{line.name} </span>
                   ) : null}
                   {line.text}
+                  {folded}
                 </p>
               );
             })}

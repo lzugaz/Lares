@@ -86,6 +86,44 @@ describe("thread message pages", () => {
     ]);
   });
 
+  it("files every bot's answer to a spoken turn under that call", async () => {
+    const row = (id: string, seq: number, role: string, clientNonce: string | null) => ({
+      id,
+      threadId: "thread-1",
+      seq,
+      role,
+      blocks: [{ kind: "text", text: id }],
+      botId: role === "bot" ? id : null,
+      authorUserId: null,
+      replyToMessageId: null,
+      replyQuote: null,
+      replyTo: null,
+      clientNonce,
+      runId: role === "bot" ? `run-${id}` : null,
+      createdAt: new Date("2026-10-22T00:00:00.000Z"),
+    });
+    const prisma = {
+      message: {
+        findMany: vi.fn(async () => [
+          row("second", 3, "bot", null),
+          row("first", 2, "bot", null),
+          row("spoken", 1, "user", "call:call-1:a"),
+        ]),
+      },
+      run: {
+        findMany: vi.fn(async () => [
+          { id: "run-second", sourceMessage: { clientNonce: "call:call-1:a" } },
+          { id: "run-first", sourceMessage: { clientNonce: "call:call-1:a" } },
+        ]),
+      },
+      user: { findMany: vi.fn(async () => []) },
+    } as unknown as PrismaClient;
+
+    const page = await loadMessagePage(prisma, "thread-1", undefined, 3);
+
+    expect(page.messages.map((message) => message.callId)).toEqual(["call-1", "call-1", "call-1"]);
+  });
+
   it("forwards peer waiting, ask, and text events on an open thread", () => {
     expect(shouldForwardPeerThreadEvent({ type: "run.waiting_input", payload: {} })).toBe(true);
     expect(shouldForwardPeerThreadEvent({ type: "computer.takeover.requested", payload: {} })).toBe(

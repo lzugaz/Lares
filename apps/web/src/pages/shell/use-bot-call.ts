@@ -34,6 +34,7 @@ export function useBotCall({
       botColor: bot.color,
       botAvatarSet: bot.avatarSet,
       transcribe: voiceStatus ? Boolean(voiceStatus.transcribe) : undefined,
+      partials: voiceStatus?.liveTranscription,
       threadId: bot.threadId,
     });
   }
@@ -48,6 +49,7 @@ export function useBotCall({
       botName: group.name,
       group: { id: group.id, members: group.members },
       transcribe: voiceStatus ? Boolean(voiceStatus.transcribe) : undefined,
+      partials: voiceStatus?.liveTranscription,
       threadId: group.threadId,
     });
   }

@@ -11265,6 +11265,10 @@ msgstr "Komentar lama"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "Ollama harus terpasang dan berjalan di mesin server untuk menjalankan model di sana."
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "Sedang dalam panggilan"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "Dalam panggilan dengan {name}"
@@ -11303,6 +11307,10 @@ msgstr "Di prosesor"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "Di komputer ini"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "Sebentar."
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

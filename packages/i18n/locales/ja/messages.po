@@ -11271,6 +11271,10 @@ msgstr "以前のコメント"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "モデルを実行するには、サーバーのマシンに Ollama をインストールして起動しておく必要があります。"
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "通話中"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "{name}と通話中"
@@ -11309,6 +11313,10 @@ msgstr "プロセッサー上"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "このコンピューター上"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "少々お待ちください。"
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

@@ -609,7 +609,11 @@ export async function resolveRunCapabilities(
   const graphicalToolsAllowed = graphical && acceptsImages && !heldForTakeover;
   const pageBrowserAllowed = graphical && browser.describe().capabilities.page && !heldForTakeover;
   const disabledBuiltinTools = disabledBuiltinToolSet(bot.disabledBuiltinTools);
-  const replyMode = runReplyMode(run.trigger, bot.replyMode, disabledBuiltinTools);
+  // A live call says the reply as it is written, which needs chat mode's visible text.
+  const replyMode =
+    voiceCall && !callEndRun
+      ? "chat"
+      : runReplyMode(run.trigger, bot.replyMode, disabledBuiltinTools);
   const emailName = deps.inboundEmailDomain
     ? await deps.prisma.botEmailAddress.findUnique({
         where: { botId: bot.id },

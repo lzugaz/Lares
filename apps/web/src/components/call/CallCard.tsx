@@ -51,10 +51,11 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   if (!call || call.minimized) return null;
   const onBotScreen = call.group ? groupId === call.group.id : botId === call.botId;
   const ringing = call.phase === "ringing";
+  const thinking = call.phase !== "speaking" && (call.phase === "thinking" || call.transcribing);
   const activity =
     call.phase === "speaking"
       ? t`Speaking`
-      : call.phase === "thinking"
+      : call.phase === "thinking" || call.transcribing
         ? t`Thinking`
         : call.muted
           ? t`Muted`
@@ -137,7 +138,17 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
             <span aria-live="polite">{ringing ? t`Calling…` : activity}</span>
           </span>
         </div>
-        {!ringing ? (
+        {thinking ? (
+          <div className="flex h-7 items-center gap-1.5" aria-hidden="true">
+            {[0, 1, 2].map((index) => (
+              <span
+                key={index}
+                className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 motion-reduce:animate-none"
+                style={{ animationDelay: `${index * 120}ms` }}
+              />
+            ))}
+          </div>
+        ) : !ringing ? (
           <div className="flex h-7 items-center gap-[4px]" aria-hidden="true">
             {BARS.map((height, index) => (
               <span

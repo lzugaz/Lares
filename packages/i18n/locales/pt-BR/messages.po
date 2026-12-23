@@ -11271,6 +11271,10 @@ msgstr "Comentários anteriores"
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
 msgstr "O Ollama precisa estar instalado e em execução na máquina do servidor para rodar modelos nela."
 
+#: apps/web/src/components/call/VoiceChatCard.tsx
+msgid "On a call"
+msgstr "Em uma ligação"
+
 #: apps/mobile/components/calls/CallCard.tsx
 msgid "On a call with {name}"
 msgstr "Em chamada com {name}"
@@ -11309,6 +11313,10 @@ msgstr "No processador"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "On this computer"
 msgstr "Neste computador"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "One moment."
+msgstr "Um momento."
 
 #: packages/i18n/src/cron.ts
 msgid "One-time"

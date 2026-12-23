@@ -3,6 +3,7 @@ import { MessageBlock as MessageBlockSchema } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   BACKGROUND_RUN_TRIGGERS,
+  CALL_CLIENT_NONCE_PREFIX,
   callIdFromClientNonce,
   isBackgroundInputBlock,
   isBackgroundRunTrigger,
@@ -303,7 +304,36 @@ async function toThreadMessages(prisma: MessageDb, rows: MessageRow[]): Promise<
     prisma,
     rows.flatMap((row) => [row.authorUserId, row.replyTo?.authorUserId]),
   );
-  return rows.map((row) => toThreadMessage(row, authors));
+  const calls = await replyCallIds(prisma, rows);
+  return rows.map((row) => {
+    const message = toThreadMessage(row, authors);
+    const callId = row.runId ? calls.get(row.runId) : undefined;
+    return callId && !message.callId && message.role === "bot" ? { ...message, callId } : message;
+  });
+}
+
+/**
+ * The call each bot reply answers, by run: in a group call several bots answer one spoken turn,
+ * and only the message that started a run says which call it was. Read only for a page that
+ * holds a call.
+ */
+async function replyCallIds(prisma: MessageDb, rows: MessageRow[]) {
+  const calls = new Map<string, string>();
+  if (!rows.some((row) => callIdFromClientNonce(row.clientNonce))) return calls;
+  const runIds = rows.flatMap((row) => (row.role === "bot" && row.runId ? [row.runId] : []));
+  if (runIds.length === 0) return calls;
+  const runs = await prisma.run.findMany({
+    where: {
+      id: { in: [...new Set(runIds)] },
+      sourceMessage: { clientNonce: { startsWith: CALL_CLIENT_NONCE_PREFIX } },
+    },
+    select: { id: true, sourceMessage: { select: { clientNonce: true } } },
+  });
+  for (const run of runs) {
+    const callId = callIdFromClientNonce(run.sourceMessage?.clientNonce);
+    if (callId) calls.set(run.id, callId);
+  }
+  return calls;
 }
 
 function toThreadMessage(row: MessageRow, authors: Map<string, MessageAuthor>): ThreadMessage {

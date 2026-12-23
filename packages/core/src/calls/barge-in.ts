@@ -24,6 +24,16 @@ const INTERRUPT_WORDS = new Set([
 ]);
 /** Short acknowledgements in scripts written without spaces; never a reason to cut a reply short. */
 const BACKCHANNELS = new Set([
+  "uhhuh",
+  "mmhmm",
+  "mhmm",
+  "yeahyeah",
+  "okok",
+  "okayokay",
+  "ohokay",
+  "ohok",
+  "isee",
+  "gotit",
   "嗯",
   "嗯嗯",
   "哦",

@@ -84,6 +84,7 @@ import {
   withVoiceConnection,
 } from "../calls/voice.js";
 import { accountVoiceCatalog, voiceCredentialLink } from "../calls/voice-model-connection.js";
+import { warmVoice } from "../calls/voice-warm.js";
 import {
   recordCreditsChoice,
   recordSignInStep,
@@ -735,6 +736,11 @@ export function accountRoutes(ctx: RouterContext) {
       ),
     },
     voice: {
+      warm: authed.voice.warm.handler(async ({ context }) => {
+        // Not awaited: a first load can take minutes, and the call does not wait on it.
+        void bestEffort("warm the local speech models", warmVoice(deps, context.actor));
+        return { ok: true as const };
+      }),
       catalog: authed.voice.catalog.handler(async ({ context }) =>
         accountVoiceCatalog(deps, context.actor),
       ),

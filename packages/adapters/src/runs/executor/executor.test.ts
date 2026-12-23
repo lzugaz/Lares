@@ -2119,7 +2119,7 @@ describe("dockerComputerToolInstruction", () => {
 describe("voiceCallInstruction", () => {
   it("preserves live-call guidance when end_call is offered", () => {
     expect(voiceCallInstruction()).toBe(
-      "You are on a live voice call. Reply in one to three short spoken sentences. No markdown, lists, links, or option cards; do not use ask_user unless you truly cannot proceed. Answer directly from what you already know when you can; use tools or subagents only when the answer requires them. If the user asks to end the call or hang up, or the conversation is finished, call end_call with a short title and a one-sentence farewell instead of saying goodbye in text, then do any remaining work as a normal chat reply.",
+      "You are on a live voice call. Reply in one to three short spoken sentences, the way a person talks: answer first, in plain words, and let them ask for more. Before a tool call that will take more than a moment, first say in a few words what you are about to do. No markdown, lists, links, or option cards; do not use ask_user unless you truly cannot proceed. Answer directly from what you already know when you can; use tools or subagents only when the answer requires them. If the user asks to end the call or hang up, or the conversation is finished, call end_call with a short title and a one-sentence farewell instead of saying goodbye in text, then do any remaining work as a normal chat reply.",
     );
     expect(voiceCallInstruction(new Set())).toBe(VOICE_CALL_INSTRUCTION);
     expect(voiceCallInstruction(new Set(["shell"]))).toBe(VOICE_CALL_INSTRUCTION);
@@ -2127,7 +2127,7 @@ describe("voiceCallInstruction", () => {
 
   it("keeps spoken guidance without prescribing an unavailable hang-up tool", () => {
     const instruction = voiceCallInstruction(new Set(["end_call"]));
-    expect(instruction).toContain("Reply in one to three short spoken sentences.");
+    expect(instruction).toContain("Reply in one to three short spoken sentences");
     expect(instruction).not.toContain("end_call");
   });
 });
