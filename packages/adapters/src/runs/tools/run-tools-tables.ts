@@ -11,6 +11,7 @@ import {
   queryTableRowsFor,
   removeTableColumn,
   setTableBotAccess,
+  setTableLink,
   updateTableColumn,
   updateTableRow,
 } from "@lares/db";
@@ -53,6 +54,7 @@ const ARGS = {
     description: z.string().optional(),
     columns: z.array(ColumnArg),
   }),
+  table_link: z.object({ table_id: Id, linked: z.boolean().optional() }),
   table_add_column: ColumnArg.extend({ table_id: Id }),
   table_change_column: z.object({
     table_id: Id,
@@ -147,13 +149,34 @@ const HANDLERS: Handlers = {
     return { removed };
   },
   async table_create(ctx, args) {
+    const actor = actorOf(ctx);
+    // Only tables this bot can see count, so the refusal never reveals a hidden one.
+    const wanted = args.name.trim().toLowerCase();
+    const same = (await listTables(ctx.deps.prisma, actor)).find(
+      (table) => table.name.toLowerCase() === wanted,
+    );
+    if (same)
+      throw new ClientError(
+        "BAD_REQUEST",
+        `A table named "${same.name}" already exists (id ${same.id}). Add to it, or choose another name.`,
+      );
     const table = await createTable(
       ctx.deps.prisma,
-      actorOf(ctx),
+      actor,
       { name: args.name, description: args.description, columns: args.columns.map(asColumn) },
       ctx.deps.events,
     );
     return { table };
+  },
+  async table_link(ctx, args) {
+    const linked = args.linked ?? true;
+    await setTableLink(
+      ctx.deps.prisma,
+      actorOf(ctx),
+      { tableId: args.table_id, botId: ctx.bot.id, linked },
+      ctx.deps.events,
+    );
+    return { linked };
   },
   async table_add_column(ctx, { table_id, ...spec }) {
     const { table } = await addTableColumn(

@@ -7,7 +7,7 @@ import {
   redactSecrets,
   renderBotDirectory,
 } from "@lares/core";
-import { readRoutineItems } from "@lares/db";
+import { listLinkedTables, readRoutineItems } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
@@ -32,6 +32,7 @@ import { webWithAccountSearch } from "../../web/account-web-search.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
 import { buildApprovalContinuation } from "../lifecycle/run-effects.js";
 import { createReplyState } from "../lifecycle/run-progress.js";
+import { linkedTablesPrompt } from "../tools/linked-tables.prompt.js";
 import { offlineUserComputerCalls } from "../tools/run-tools-user-computer.js";
 import { withLatestStepScreenshot, withRecentTurnImages } from "../turn/run-turn-images.js";
 import { missingTurnImagesInstruction } from "../turn/run-turn-images.prompt.js";
@@ -480,6 +481,14 @@ export async function buildTurnPrompt(
       ownerStartedRun,
     }),
   );
+  // Per-turn: links and columns change between runs. Someone else's chat is not told of them.
+  const linkedTables =
+    !nonOwnerChatRun && tools.some((tool) => tool.name === "table_insert")
+      ? await bestEffort(
+          "load the bot's linked tables",
+          listLinkedTables(deps.prisma, run.spaceId, run.botId),
+        )
+      : undefined;
   const ownerInTheChat = ownerStartedRun && run.trigger !== "routine" && run.trigger !== "helper";
   const prompt = [
     replyContext,
@@ -508,6 +517,7 @@ export async function buildTurnPrompt(
     userComputerConnected === undefined
       ? undefined
       : `<user_computer>\n${userComputerTurnInstruction(userComputerConnected)}\n</user_computer>`,
+    linkedTables?.length ? redactSecrets(linkedTablesPrompt(linkedTables), runSecrets) : undefined,
     lateRoutineNote,
     sharedSpaceNote,
     parts.ctx.tools.routineItems

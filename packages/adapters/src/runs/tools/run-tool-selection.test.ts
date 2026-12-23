@@ -240,6 +240,20 @@ describe("selectBuiltinToolsForRun", () => {
     );
   });
 
+  it("lets only the user's own turns link a table", () => {
+    const offers = (trigger: string) =>
+      selectBuiltinToolsForRun({
+        graphicalToolsAllowed: true,
+        groupId: null,
+        trigger,
+        semanticMemoryEnabled: false,
+        messagingChannelRun: false,
+        tablesEnabled: true,
+      }).some((tool) => tool.name === "table_link");
+    expect(offers("user")).toBe(true);
+    expect(offers("webhook")).toBe(false);
+  });
+
   it("points the shell at a screen tool the run was offered", () => {
     expect(shellFor(true, true)).toContain("call computer_observe to open it");
     expect(shellFor(false, true)).toContain("call browser_snapshot,");

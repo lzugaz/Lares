@@ -31,6 +31,7 @@ const PLAIN_ACTIONS: Record<string, ActivityStep["action"]> = {
   table_add_column: "update_table",
   table_change_column: "update_table",
   table_share: "update_table",
+  table_link: "update_table",
   show_table: "make_table",
   render_plot: "make_chart",
   make_chart: "make_chart",

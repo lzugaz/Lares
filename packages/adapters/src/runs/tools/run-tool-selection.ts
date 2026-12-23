@@ -111,6 +111,7 @@ const TABLE_TOOL_NAMES = new Set([
   "table_update",
   "table_delete_rows",
   "table_create",
+  "table_link",
   "table_add_column",
   "table_change_column",
   "table_share",
@@ -323,6 +324,8 @@ export function selectBuiltinToolsForRun(options: {
         (Boolean(options.fleetManagement) &&
           (ownerStartedRun || approvalCardExpires(options.trigger)))) &&
       (ownerStartedRun || (tool.name !== "update_preferences" && tool.name !== "feedback")) &&
+      // A link outlasts the run, so only the user's own turns set one.
+      (ownerStartedRun || tool.name !== "table_link") &&
       (options.createBotsAllowed !== false || tool.name !== "spawn_bot") &&
       (options.paymentWalletEnabled || !PURCHASE_TOOL_NAMES.has(tool.name)) &&
       (options.mediaImagesEnabled || tool.name !== "generate_image") &&

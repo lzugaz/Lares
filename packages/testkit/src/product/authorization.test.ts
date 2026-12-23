@@ -779,6 +779,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["tables/rows/remove", { tableId: "missing-table", rowIds: ["missing-row"] }],
       ["tables/botAccess", { tableId: "missing-table" }],
       ["tables/setBotAccess", { tableId: "missing-table", defaultAccess: null }],
+      ["tables/forBot", { botId: "missing-bot" }],
+      ["tables/setLink", { tableId: "missing-table", botId: "missing-bot", linked: true }],
       ["collections/list", {}],
       ["collections/get", { collectionId: "missing-collection" }],
       [

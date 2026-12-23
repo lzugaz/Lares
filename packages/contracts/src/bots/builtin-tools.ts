@@ -111,6 +111,7 @@ export const BUILTIN_TOOL_NAMES = [
   "table_update",
   "table_delete_rows",
   "table_create",
+  "table_link",
   "table_add_column",
   "table_change_column",
   "table_share",

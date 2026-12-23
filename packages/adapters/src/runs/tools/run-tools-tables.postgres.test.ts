@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { createDb, runAsSystem, runAsTenant } from "@lares/db";
+import { createDb, listLinkedTables, runAsSystem, runAsTenant, setTableBotAccess } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import { tableTools } from "./run-tools-tables.js";
@@ -118,5 +118,46 @@ postgres("table tools (PostgreSQL)", () => {
       remove: true,
     });
     expect(removed.table.columns).toEqual([]);
+  });
+
+  const linkedIds = async (botId: string) =>
+    (await runAsTenant({ spaceId, userId }, () => listLinkedTables(prisma, spaceId, botId))).map(
+      (table) => table.id,
+    );
+
+  it("links a table only for a bot that can edit it, and drops the link with that access", async () => {
+    const { table } = await call(ada, "table_create", {
+      name: "Expenses",
+      columns: [{ name: "Item", type: "text" }],
+    });
+    expect((await call(bo, "table_link", { table_id: table.id })).error).toBe("Table not found");
+    await call(ada, "table_share", { table_id: table.id, bot_id: bo, permission: "read" });
+    expect((await call(bo, "table_link", { table_id: table.id })).error).toMatch(/cannot edit/);
+    expect(await linkedIds(bo)).toEqual([]);
+
+    expect(await call(ada, "table_link", { table_id: table.id })).toEqual({ linked: true });
+    expect(await linkedIds(ada)).toEqual([table.id]);
+    const owner = { spaceId, userId };
+    await runAsTenant(owner, () =>
+      setTableBotAccess(prisma, owner, { tableId: table.id, botId: ada, permission: "read" }),
+    );
+    await runAsTenant(owner, () =>
+      setTableBotAccess(prisma, owner, { tableId: table.id, botId: ada, permission: "write" }),
+    );
+    expect(await linkedIds(ada)).toEqual([]);
+
+    await call(ada, "table_link", { table_id: table.id });
+    await call(ada, "table_link", { table_id: table.id, linked: false });
+    expect(await linkedIds(ada)).toEqual([]);
+  });
+
+  it("refuses a second table with a name the bot already sees", async () => {
+    const columns = [{ name: "Item", type: "text" }];
+    await call(ada, "table_create", { name: "Habits", columns });
+    expect((await call(ada, "table_create", { name: " habits ", columns })).error).toMatch(
+      /already exists/,
+    );
+    // Bo cannot see Ada's table, so the refusal must not reveal it.
+    expect((await call(bo, "table_create", { name: "Habits", columns })).table).toBeDefined();
   });
 });

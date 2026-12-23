@@ -32,6 +32,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { IconTooltip } from "../../components/IconTooltip";
 import { Notice } from "../../components/Notice";
+import { LinkedBotsMenu } from "../../components/tables/linked-bots-menu";
 import { ColumnDialog, NewTableDialog, ShareDialog } from "../../components/tables/table-dialogs";
 import type { FilterDraft } from "../../components/tables/table-filters";
 import { TableFilters, toFilters } from "../../components/tables/table-filters";
@@ -179,6 +180,7 @@ export function TablesPage({
         <div className="app-no-drag flex items-center gap-2">
           {table ? (
             <>
+              <LinkedBotsMenu table={table} />
               {table.permission === "write" ? (
                 <IconTooltip label={t`Share with bots`}>
                   <Button

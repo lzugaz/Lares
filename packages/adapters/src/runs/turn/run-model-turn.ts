@@ -279,6 +279,9 @@ function modelTurnRequest(
       }),
       memoryArchiveOffered: tools.some((tool) => tool.name === "read_memory_archive"),
       userComputer,
+      recordTables: tools.some((tool) => tool.name === "table_insert")
+        ? { link: tools.some((tool) => tool.name === "table_link") }
+        : undefined,
     })
       .filter((instruction): instruction is string => Boolean(instruction))
       .join("\n\n"),

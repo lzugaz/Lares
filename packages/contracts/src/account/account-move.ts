@@ -25,6 +25,8 @@ export const accountSpaceRecordSchemas = [
     columns: z.array(DataTableColumnSchema),
     defaultBotAccess: DataTableBotPermissionSchema.nullable(),
     botAccess: z.array(z.object({ botId: Id, permission: DataTableBotPermissionSchema })),
+    /** Absent from archives made before tables could be linked. */
+    linkedBotIds: z.array(Id).default([]),
     createdByBotId: Id.nullable(),
     createdByExporter: z.boolean(),
     createdAt: IsoDate,

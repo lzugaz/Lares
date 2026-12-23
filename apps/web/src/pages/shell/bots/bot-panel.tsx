@@ -39,6 +39,7 @@ import { useLab } from "../../../lib/use-lab";
 import { ROUTINE_PREVIEW_COUNT, RoutineList } from "../../routines/RoutineList";
 import { PanelHeader } from "../panel-header";
 import { AvatarStudioPopover } from "./avatar-studio-popover";
+import { BotLinkedTables } from "./bot-linked-tables";
 import {
   ConversationModeRow,
   DescriptionGroup,
@@ -170,6 +171,7 @@ export function BotSettings({
   const [fleetManagement, setFleetManagement] = useState(bot.fleetManagement);
   useEffect(() => setFleetManagement(bot.fleetManagement), [bot.fleetManagement]);
   const briefUpdatesLab = useLab("brief_updates");
+  const tablesLab = useLab("tables");
   const [replyMode, setReplyMode] = useState(bot.replyMode);
   useEffect(() => setReplyMode(bot.replyMode), [bot.replyMode]);
   const [conversationMode, setConversationMode] = useState(bot.conversationMode);
@@ -843,6 +845,9 @@ export function BotSettings({
               ) : null}
             </SettingsCard>
             <InstructionSettings key={bot.id} bot={bot} />
+            {tablesLab && settingsOpen ? (
+              <BotLinkedTables key={`tables-${bot.id}`} botId={bot.id} />
+            ) : null}
             <ErrorBoundary fallback={<SectionLoadFailed />}>
               <Suspense fallback={null}>
                 <KnowledgeSection

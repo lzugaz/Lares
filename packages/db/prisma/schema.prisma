@@ -1455,6 +1455,7 @@ model Bot {
   ticketComments    TicketComment[]   @relation("TicketCommentAuthorBot")
   createdDataTables DataTable[]       @relation("DataTableCreatedByBot")
   dataTableAccess   DataTableBotAccess[]
+  dataTableLinks    DataTableBotLink[]
   createdCollections Collection[]     @relation("CollectionCreatedByBot")
   createdCollectionRecords CollectionRecord[] @relation("CollectionRecordCreatedByBot")
 
@@ -3675,6 +3676,7 @@ model DataTable {
   updatedAt        DateTime @updatedAt
   rows             DataTableRow[]
   botAccess        DataTableBotAccess[]
+  botLinks         DataTableBotLink[]
 
   @@index([spaceId, updatedAt])
   @@map("data_tables")
@@ -3707,6 +3709,19 @@ model DataTableBotAccess {
   @@id([tableId, botId])
   @@index([botId])
   @@map("data_table_bot_access")
+}
+
+/// A table a bot records that kind of data in. A preference only: it grants no access.
+model DataTableBotLink {
+  tableId   String
+  table     DataTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  botId     String
+  bot       Bot       @relation(fields: [botId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@id([tableId, botId])
+  @@index([botId])
+  @@map("data_table_bot_links")
 }
 
 /// Wallet projection; financial deltas live in the append-only billing journal.

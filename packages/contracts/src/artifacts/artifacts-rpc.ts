@@ -83,6 +83,7 @@ import {
 import { SidebarPinSchema, SidebarPinTargetInput } from "./sidebar-pins.js";
 import {
   AddTableColumnInput,
+  BotTableSchema,
   CreateTableInput,
   DataTableRowSchema,
   DataTableSchema,
@@ -93,6 +94,7 @@ import {
   QueryTableRowsOutput,
   RemoveTableColumnInput,
   SetTableBotAccessInput,
+  SetTableLinkInput,
   TableBotAccessSchema,
   UpdateTableColumnInput,
   UpdateTableInput,
@@ -138,6 +140,8 @@ export const artifactsRpc = {
     },
     botAccess: oc.input(z.object({ tableId: Id })).output(TableBotAccessSchema),
     setBotAccess: oc.input(SetTableBotAccessInput).output(TableBotAccessSchema),
+    forBot: oc.input(z.object({ botId: Id })).output(z.array(BotTableSchema)),
+    setLink: oc.input(SetTableLinkInput).output(z.object({ ok: z.literal(true) })),
   },
   artifacts: {
     list: oc.input(botId).output(z.array(ArtifactSchema)),

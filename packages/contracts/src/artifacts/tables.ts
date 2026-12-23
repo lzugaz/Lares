@@ -13,6 +13,7 @@ export const DATA_TABLE_LIMITS = {
   maxOptionLength: 80,
   maxQueryRows: 500,
   maxBatchRows: 100,
+  maxLinkedTablesPerBot: 10,
   maxCsvBytes: 10 * 1024 * 1024,
 } as const;
 
@@ -193,6 +194,8 @@ export const TableBotAccessSchema = z.object({
   bots: z.array(
     z.object({ botId: Id, permission: DataTableBotPermissionSchema.or(z.literal("none")) }),
   ),
+  /** Bots that record that kind of data in this table by default. */
+  linkedBotIds: z.array(Id),
 });
 export type DataTableBotAccessList = z.infer<typeof TableBotAccessSchema>;
 
@@ -203,3 +206,10 @@ export const SetTableBotAccessInput = z.object({
   permission: DataTableBotPermissionSchema.or(z.literal("none")).optional(),
 });
 export type SetTableBotAccessInput = z.infer<typeof SetTableBotAccessInput>;
+
+export const SetTableLinkInput = z.object({ tableId: Id, botId: Id, linked: z.boolean() });
+export type SetTableLinkInput = z.infer<typeof SetTableLinkInput>;
+
+/** A table one bot can edit, so it can be linked to it. */
+export const BotTableSchema = z.object({ id: Id, name: z.string(), linked: z.boolean() });
+export type BotTable = z.infer<typeof BotTableSchema>;
