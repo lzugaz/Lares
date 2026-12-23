@@ -12,6 +12,8 @@ import { afterEach, expect, it, vi } from "vitest";
 
 const api = vi.hoisted(() => ({ list: vi.fn(), create: vi.fn(), get: vi.fn() }));
 const organization = vi.hoisted(() => ({ id: "org-1", role: "member" }));
+// Every bot's panel also lists shared memory; counted apart from the bot's own.
+const sharedList = vi.hoisted(() => vi.fn(async (): Promise<unknown[]> => []));
 const memoryApi = vi.hoisted(() => ({
   list: vi.fn(async () => []),
   remove: vi.fn(),
@@ -32,7 +34,14 @@ vi.mock("../../components/integrations/space-availability", () => ({
 }));
 
 vi.mock("../../lib/query/rpc", () => {
-  const client = { agentSkills: api, memory: memoryApi };
+  const memory = {
+    ...memoryApi,
+    list: (input: { scope?: string }, options?: object) =>
+      input.scope === "user"
+        ? sharedList()
+        : (memoryApi.list as (...args: unknown[]) => unknown)(input, options),
+  };
+  const client = { agentSkills: api, memory };
   return {
     rpc: client,
     rpcForSpace: () => client,
@@ -353,7 +362,7 @@ it("downloads only each row’s saved markdown with its own filename", async () 
   }
 });
 
-it("hides empty bot memory and limits long lists to five documents", async () => {
+it("hides a list with no documents and limits long lists to five documents", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const host = document.createElement("div");
   const root = createRoot(host);
@@ -386,15 +395,18 @@ it("hides empty bot memory and limits long lists to five documents", async () =>
   }
 });
 
-it.each([" \n", "# Fixture\n\n"])("hides empty memory: %j", async (content) => {
+it("lists a bot's untouched memory so it can be opened and edited", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  memoryApi.list.mockResolvedValueOnce([{ id: "empty", path: "MEMORY.md", content }] as never);
+  memoryApi.list
+    .mockReset()
+    .mockResolvedValueOnce([{ id: "empty", path: "MEMORY.md", content: "# Fixture\n\n" }] as never);
   const host = document.createElement("div");
   const root = createRoot(host);
   try {
-    await show(root, <KnowledgeSection botId="fixture" />);
-    expect(host.textContent).not.toContain("Memory");
-    expect(host.textContent).not.toContain("MEMORY.md");
+    await show(root, <KnowledgeSection botId="fixture" onOpenAboutYou={() => {}} />);
+    expect(host.textContent).toContain("Main memory");
+    expect(host.textContent).toContain("About you");
+    expect(sharedList).toHaveBeenCalled();
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();

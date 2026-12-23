@@ -185,6 +185,7 @@ export function ShellSidePanel({
               computer={computerPanel}
               routines={routineList}
               focusModel={modelFocusRequest}
+              onOpenAboutYou={() => navigate("?settings=memory")}
               onSave={async ({ computerMode, ...patch }) => {
                 if (computerMode !== undefined && computerMode !== active.computerMode) {
                   await rpc.bots.setComputer({

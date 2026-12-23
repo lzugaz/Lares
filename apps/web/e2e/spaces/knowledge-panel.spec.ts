@@ -304,7 +304,7 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   );
 });
 
-test("a new bot hides its untouched memory index", async ({ page }, testInfo) => {
+test("a new bot lists its untouched memory index", async ({ page }, testInfo) => {
   await signup(page, `empty-memory-${Date.now()}@example.test`, "password12", "Sample");
   await completeOnboarding(page);
   const botId = await createNamedBot(page, "Researcher");
@@ -325,6 +325,8 @@ test("a new bot hides its untouched memory index", async ({ page }, testInfo) =>
   );
   const settings = page.getByTestId("bot-settings");
   await expect(settings.getByRole("button", { name: "Edit name" })).toHaveText("Researcher");
-  await expect(settings.getByTestId("bot-knowledge-memory")).toHaveCount(0);
+  await expect(
+    settings.getByTestId("bot-knowledge-memory").getByRole("button", { name: /Main memory/ }),
+  ).toBeVisible();
   await captureScreenshot(page, testInfo, "bot-settings-empty-memory");
 });

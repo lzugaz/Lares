@@ -89,6 +89,7 @@ export function BotSettings({
   onExport,
   onClear,
   focusModel = 0,
+  onOpenAboutYou,
 }: {
   bot: Bot;
   view?: BotPanelView;
@@ -97,6 +98,7 @@ export function BotSettings({
   computer?: ReactNode;
   routines?: Omit<ComponentProps<typeof RoutineList>, "preview">;
   focusModel?: number;
+  onOpenAboutYou?: () => void;
   onSave: (patch: {
     name?: string;
     description?: string;
@@ -840,6 +842,7 @@ export function BotSettings({
                   canEditBotMemory={
                     Boolean(bot.canChangeConversationMode) || bot.conversationMode !== "private"
                   }
+                  onOpenAboutYou={onOpenAboutYou}
                 />
               </Suspense>
             </ErrorBoundary>
