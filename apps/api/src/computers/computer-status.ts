@@ -5,6 +5,7 @@ import {
   sandboxKindCapabilities,
 } from "@lares/adapters";
 import type { ComputerStatus } from "@lares/contracts";
+import { ComputerSizeSchema } from "@lares/contracts";
 import { ACTIVE_RUN_STATUSES } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { runsOnComputer } from "@lares/db";
@@ -73,6 +74,8 @@ export function toComputerStatus(
     controlUserId?: string | null;
     controlLeaseId?: string | null;
     userId?: string | null;
+    runningSince?: Date | null;
+    runningSize?: string | null;
   } | null,
   work: ComputerWork = { busyBotName: null, takeoverRequested: false },
   shared = false,
@@ -112,8 +115,17 @@ export function toComputerStatus(
     diskPercent !== null &&
     diskPercent >= DISK_WARNING_PERCENT &&
     diskPercent > (computer?.diskDismissedPercent ?? 0);
+  const size =
+    state === "running" && capabilities.sizedUsage
+      ? ComputerSizeSchema.safeParse(computer?.runningSize).data
+      : undefined;
   return {
     botId,
+    ...(state === "running" && computer?.runningSince
+      ? { runningSince: computer.runningSince.toISOString() }
+      : {}),
+    ...(size ? { runningSize: size } : {}),
+    ...(diskPercent !== null ? { diskUsedPercent: diskPercent } : {}),
     ...(computer?.id ? { computerId: computer.id } : {}),
     ...(shared ? { shared } : {}),
     ...(controlledByOther ? { controlledByOther } : {}),

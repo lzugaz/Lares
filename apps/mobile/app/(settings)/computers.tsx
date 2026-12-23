@@ -10,6 +10,7 @@ import {
   Text,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { BotComputers } from "../../components/computers/bot-computers";
 import { ComputerSizeRow, computerSizeRead } from "../../components/computers/computer-size-row";
 import { NativeActionButton } from "../../components/native/native-action-button";
 import { SettingsGroup, SettingsRow } from "../../components/settings/settings-group";
@@ -55,7 +56,13 @@ export default function ComputersSettings() {
   async function refresh() {
     setRefreshing(true);
     removal.reset();
-    await Promise.all([devicesQuery.refetch(), cloudQuery.refetch()]);
+    await Promise.all([
+      devicesQuery.refetch(),
+      cloudQuery.refetch(),
+      queryClient.refetchQueries({
+        predicate: (query) => query.queryKey.includes("computer/status"),
+      }),
+    ]);
     setRefreshing(false);
   }
 
@@ -82,6 +89,7 @@ export default function ComputersSettings() {
         {!devices && !error ? (
           <ActivityIndicator color={native.secondaryLabel} accessibilityLabel={t`Loading…`} />
         ) : null}
+        <BotComputers />
         {cloud ? (
           <SettingsGroup>
             <ComputerSizeRow target={ACCOUNT_SETTINGS} setting={cloud} />

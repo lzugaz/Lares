@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - **A bot's instruction files in its settings.** Next to **Instructions**, a bot's **Settings** now always list its memory, the shared memory every bot in the space reads, and a way to **About you**, so you can open and edit what shapes how it behaves.
+- **See your bots' computers.** **Settings → Computers** lists the Team Computer and each bot's own, with whether it is running and for how long, its size and disk use where known, and buttons to go to the bot or stop it.
 - **A bot's skills in its settings.** A bot's **Settings** now list the skills it can use, including ones it was taught.
 - **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
 

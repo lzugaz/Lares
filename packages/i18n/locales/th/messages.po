@@ -994,6 +994,10 @@ msgstr "{toolCount, plural, other {# เครื่องมือ}}"
 msgid "{variable} is reserved. Choose another name."
 msgstr "{variable} เป็นชื่อที่สงวนไว้ เลือกชื่ออื่น"
 
+#: packages/i18n/src/computer-list.ts
+msgid "{vcpus} vCPU, {memoryGb} GB"
+msgstr "{vcpus} vCPU, {memoryGb} GB"
+
 #: packages/i18n/src/computer-usage.ts
 msgid "{vcpus} vCPU, {memoryGb} GB, {hours} computer hours a month"
 msgstr "{vcpus} vCPU, {memoryGb} GB, คอมพิวเตอร์ {hours} ชั่วโมงต่อเดือน"
@@ -1226,7 +1230,9 @@ msgstr "ความจำประมาณ {kb} KB ไม่ถึงบอท
 msgid "About {label}"
 msgstr "เกี่ยวกับ {label}"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "About you"
 msgstr "เกี่ยวกับคุณ"
 
@@ -2379,6 +2385,7 @@ msgstr "ถามเฉพาะก่อนการซื้อและกา
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/lib/computers/computer.ts
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
+#: packages/i18n/src/computer-list.ts
 msgid "Asleep"
 msgstr "กำลังพักเครื่อง"
 
@@ -2730,6 +2737,7 @@ msgstr "บอท"
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/chat/transcript.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
+#: apps/web/src/pages/shell/composer/group-model-bot.tsx
 #: packages/i18n/src/identity-display.ts
 #: packages/i18n/src/search.ts
 msgid "Bot"
@@ -2744,6 +2752,8 @@ msgstr "บอท"
 msgid "Bot actions"
 msgstr "การทำงานของบอท"
 
+#: apps/mobile/components/computers/bot-computers.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
 msgid "Bot computers"
 msgstr "คอมพิวเตอร์ของบอท"
@@ -3071,6 +3081,7 @@ msgstr "อ่านรูปภาพไม่ได้"
 #: apps/mobile/components/bots/profile-edit-dialog.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/computers/computer-home-versions.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -3287,6 +3298,7 @@ msgstr "แชนแนล"
 msgid "Chart failed to render: {error}"
 msgstr "แสดงกราฟไม่สำเร็จ: {error}"
 
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Chat"
 msgstr "แชท"
@@ -5878,7 +5890,9 @@ msgstr "เริ่มการสอนไม่สำเร็จ"
 msgid "Could not start the call"
 msgstr "เริ่มการโทรไม่สำเร็จ"
 
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Could not stop"
 msgstr "หยุดไม่สำเร็จ"
 
@@ -7020,6 +7034,10 @@ msgstr "กำลังยกเลิกการเชื่อมต่อป
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnecting…"
 msgstr "กำลังตัดการเชื่อมต่อ…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Disk {percent}% full"
+msgstr "ดิสก์เต็ม {percent}%"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/computer.tsx
@@ -10934,6 +10952,10 @@ msgstr "ไม่ใช่ตอนนี้"
 msgid "Not on an HTTPS site"
 msgstr "ไม่ใช่ไซต์ HTTPS"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Not responding"
+msgstr "ไม่ตอบสนอง"
+
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Lares. Only add it if you trust this address."
 msgstr "Lares ยังไม่ได้ตรวจสอบ เพิ่มเฉพาะเมื่อคุณเชื่อถือที่อยู่นี้"
@@ -11000,7 +11022,6 @@ msgstr "ไม่มีรายการที่รอคุณอยู่ต
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
-#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Nothing remembered yet"
 msgstr "ยังไม่มีความจำ"
 
@@ -11245,6 +11266,7 @@ msgstr "มีแค่คุณที่เห็นสิ่งนี้ แ�
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -11296,7 +11318,9 @@ msgid "Open call"
 msgstr "เปิดการโทร"
 
 #. placeholder {0}: call.botName
+#. placeholder {0}: target.botNames[0]
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 msgid "Open chat with {0}"
 msgstr "เปิดแชทกับ {0}"
 
@@ -13373,15 +13397,16 @@ msgstr "เวลารันต้องอยู่ในอนาคต"
 msgid "running"
 msgstr "กำลังรัน"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/run-status.ts
-msgid "Running"
-msgstr "กำลังรัน"
-
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: packages/i18n/src/computer-list.ts
+msgid "Running"
+msgstr "กำลังรัน"
+
+#. js-lingui-explicit-id
+#: packages/i18n/src/run-status.ts
 msgid "Running"
 msgstr "กำลังรัน"
 
@@ -13392,6 +13417,18 @@ msgstr "กำลังรัน {name}…"
 #: apps/web/src/pages/shell/chat/transcript.tsx
 msgid "Running {workingRoutine}…"
 msgstr "กำลังรัน {workingRoutine}…"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {days} d {hours} h"
+msgstr "ทำงานมาแล้ว {days} วัน {hours} ชม."
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {hours} h {minutes} min"
+msgstr "ทำงานมาแล้ว {hours} ชม. {minutes} นาที"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Running for {minutes} min"
+msgstr "ทำงานมาแล้ว {minutes} นาที"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -14250,7 +14287,9 @@ msgstr "ใช้ร่วมกันในบอททุกตัวของ
 msgid "Shared logins"
 msgstr "ล็อกอินที่แชร์"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Shared memory"
 msgstr "ความจำที่แชร์"
 
@@ -14326,6 +14365,7 @@ msgstr "แสดงรายการ"
 #: apps/mobile/app/pages.tsx
 #: apps/mobile/app/shared-pages.tsx
 #: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/models/model-picker-list.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
@@ -14595,11 +14635,13 @@ msgstr "สกิล {position}"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
+#: apps/mobile/components/bots/bot-skills.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
+#: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Skills"
 msgstr "สกิล"
 
@@ -14942,6 +14984,10 @@ msgstr "เริ่มล่าช้า {count} ชั่วโมง"
 msgid "Started {count}m late"
 msgstr "เริ่มล่าช้า {count} นาที"
 
+#: packages/i18n/src/computer-list.ts
+msgid "Starting"
+msgstr "กำลังเริ่ม"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-status.ts
 msgid "Starting"
@@ -14981,14 +15027,20 @@ msgid "Steps"
 msgstr "ขั้นตอน"
 
 #: apps/mobile/components/calls/voice-player-bar.tsx
+#: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/call/ScreenShare.tsx
+#: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "หยุด"
+
+#: apps/web/src/components/computers/BotComputers.tsx
+msgid "Stop {label}"
+msgstr "หยุด {label}"
 
 #: apps/mobile/components/composer/dictation-bar.tsx
 msgid "Stop dictating"
@@ -15245,6 +15297,10 @@ msgstr "แตะเพื่อเปิด"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
 msgstr "เป้าหมาย"
+
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Taught"
+msgstr "สอนแล้ว"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Teach a task"
@@ -17474,6 +17530,10 @@ msgstr "การเปลี่ยนแปลงของคุณยังไ
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Your city or area"
 msgstr "เมืองหรือพื้นที่ของคุณ"
+
+#: packages/i18n/src/computer-list.ts
+msgid "Your computer"
+msgstr "คอมพิวเตอร์ของคุณ"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."

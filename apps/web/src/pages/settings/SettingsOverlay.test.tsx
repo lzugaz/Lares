@@ -122,6 +122,7 @@ const { cloudComputerSize, pairedPhones } = vi.hoisted(() => ({
   cloudComputerSize: { current: false },
   pairedPhones: { current: [] as { deviceId: string; name: string }[] },
 }));
+vi.mock("../../components/computers/BotComputers", () => ({ BotComputers: () => null }));
 vi.mock("../../components/computers/CloudComputerSizes", () => ({
   CloudComputerSizes: () => <div data-testid="cloud-computers" />,
   useCloudComputers: () => ({

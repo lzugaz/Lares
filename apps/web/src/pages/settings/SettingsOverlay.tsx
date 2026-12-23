@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, XIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PlanUsage } from "../../components/billing/PlanUsage";
+import { BotComputers } from "../../components/computers/BotComputers";
 import {
   CloudComputerSizes,
   useCloudComputers,
@@ -144,6 +145,8 @@ export function SettingsOverlay({
   const showComputer =
     computerSettingsEnabled ||
     showComputerSetup ||
+    // A server that runs bot computers lists them here.
+    Boolean(sandboxProvider && !computersAreUnavailable(sandboxProvider)) ||
     Boolean(cloud.data) ||
     cloud.isError ||
     (devices.data?.devices.length ?? 0) > 0 ||
@@ -484,6 +487,7 @@ export function SettingsOverlay({
                           onUpgrade={billingEnabled ? () => onSectionChange("billing") : undefined}
                         />
                       </ComputerSettingsPanel>
+                      <BotComputers />
                       <ComputerDeviceSettings />
                     </div>
                   ) : null}
