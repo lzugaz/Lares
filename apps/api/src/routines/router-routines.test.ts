@@ -340,6 +340,7 @@ describe("routines.update", () => {
           },
         ]),
       },
+      run: { findMany: vi.fn(async () => []) },
       routine: {
         findFirst: vi.fn(async (args: { where: { bot?: { archivedAt: null } } }) =>
           botArchived && args.where.bot?.archivedAt === null ? null : savedRoutine,
@@ -747,8 +748,10 @@ describe("routines.remove", () => {
               ? routine
               : null,
           ),
+          updateMany: vi.fn(async () => ({ count: 1 })),
           delete: remove,
         },
+        run: { findMany: vi.fn(async () => []) },
       },
       env: { sandboxProvider: "fake" },
       jobs: { cancel },

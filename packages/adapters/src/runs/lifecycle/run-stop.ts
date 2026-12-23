@@ -1,10 +1,4 @@
 import type { SandboxProvider } from "@lares/adapter-kit";
-import {
-  cancelComputerRunWork,
-  returnHelperOutcome,
-  screenLeaseIdForRun,
-  toComputerRef,
-} from "@lares/adapters";
 import type { Actor, MessageBlock } from "@lares/contracts";
 import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@lares/core";
 import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
@@ -19,7 +13,9 @@ import {
   transientRunEventsWhere,
 } from "@lares/db";
 import { getLogger } from "@lares/logging";
-import type { ThreadTarget } from "./thread-target.js";
+import { cancelComputerRunWork } from "../../computers/computer-idle.js";
+import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
+import { toComputerRef } from "../../computers/screens/computer-support.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */
 export function isStopMessage(input: { text?: string; artifactIds?: string[] }) {
@@ -32,8 +28,16 @@ export function stoppedRoutineNote(routineName: string) {
   return `Stopped the routine "${routineName}".`;
 }
 
-/** A helper card's message, or the specific run selected in the routines list. */
-type StopScope = string | { routineId: string; runId: string };
+/**
+ * A helper card's message, or these runs: the one selected in the routines list, or the work a
+ * switched-off routine or check-in still has going. With a routine, a run of the chat itself
+ * must be that routine's.
+ */
+type StopScope = string | { routineId?: string; runIds: string[] };
+
+type StopTarget =
+  | { kind: "bot"; botId: string; threadId: string }
+  | { kind: "group"; memberBotIds: string[]; threadId: string };
 
 const stopRunSelect = {
   id: true,
@@ -51,11 +55,11 @@ const stopRunSelect = {
 export async function stopThreadRuns(
   deps: {
     prisma: PrismaClient;
-    sandbox: SandboxProvider;
-    events: ThreadEvents;
+    sandbox?: SandboxProvider;
+    events: Pick<ThreadEvents, "notify" | "publishSpaceChange">;
   },
-  actor: Actor,
-  target: ThreadTarget,
+  actor: Pick<Actor, "spaceId" | "userId">,
+  target: StopTarget,
   scope?: StopScope,
 ) {
   const stop = await deps.prisma.$transaction(
@@ -73,9 +77,7 @@ export async function stopThreadRuns(
  */
 export function cancelThreadRuns(
   actor: Pick<Actor, "spaceId">,
-  target:
-    | { kind: "bot"; botId: string; threadId: string }
-    | { kind: "group"; memberBotIds: string[]; threadId: string },
+  target: StopTarget,
   note?: { botId: string },
   scope?: StopScope,
 ) {
@@ -85,22 +87,27 @@ export function cancelThreadRuns(
     sourceMessage: { threadId: target.threadId },
   };
   const helperMessageId = typeof scope === "string" ? scope : undefined;
-  const routineRun = typeof scope === "object" ? scope : undefined;
+  const selected = typeof scope === "object" ? scope : undefined;
   const work = helperMessageId
     ? { ...helpers, sourceMessageId: helperMessageId }
-    : routineRun
+    : selected
       ? {
           spaceId: actor.spaceId,
-          threadId: target.threadId,
-          id: routineRun.runId,
-          routineId: routineRun.routineId,
+          id: { in: selected.runIds },
+          OR: [
+            {
+              threadId: target.threadId,
+              ...(selected.routineId ? { routineId: selected.routineId } : {}),
+            },
+            helpers,
+          ],
         }
       : conversationRunsWhere(target.threadId);
   return async (tx: Prisma.TransactionClient) => {
     await tx.$queryRaw`SELECT id FROM threads WHERE id = ${target.threadId} FOR UPDATE`;
     const where = { ...work, status: runStatusSources("cancelled") };
     const stoppedAt = new Date();
-    const cancelled = routineRun
+    const cancelled = selected
       ? await cancelRunsInTransaction(
           tx,
           await tx.run.findMany({ where, select: stopRunSelect }),
@@ -112,7 +119,7 @@ export function cancelThreadRuns(
           select: stopRunSelect,
         });
     const ids = cancelled.map((run) => run.id);
-    if (!routineRun) await clearEndedRunState(tx, ids);
+    if (!selected) await clearEndedRunState(tx, ids);
     if (!scope) {
       await tx.steeringMessage.deleteMany({
         where: {
@@ -212,7 +219,7 @@ export function cancelThreadRuns(
 export async function finishThreadStop(
   deps: {
     prisma: PrismaClient;
-    sandbox: SandboxProvider;
+    sandbox?: SandboxProvider;
     events: Pick<ThreadEvents, "notify" | "publishSpaceChange">;
   },
   actor: Pick<Actor, "spaceId" | "userId">,
@@ -231,6 +238,8 @@ export async function finishThreadStop(
   }
   if (runIds.length > 0) await deps.events.publishSpaceChange?.(actor.spaceId, "runs");
   for (const helper of stoppedHelpers) {
+    // Imported late: the module reaches the tool definitions, which reach this one.
+    const { returnHelperOutcome } = await import("../../tasks/background-helpers.js");
     await returnHelperOutcome(deps, helper, { status: "stopped", text: "" }).catch((error) => {
       getLogger().error("stopped helper card", error);
     });
@@ -258,9 +267,10 @@ export async function finishThreadStop(
       lease,
     });
   }
+  const { sandbox } = deps;
   await Promise.all(
     teardownTargets.map(async ({ computer, botId, runId, lease }) => {
-      if (!computer.providerRef) return;
+      if (!sandbox || !computer.providerRef) return;
       const context = {
         operationId: "stop",
         traceId: "stop",
@@ -273,8 +283,8 @@ export async function finishThreadStop(
         signal: new AbortController().signal,
       };
       const ref = toComputerRef(computer);
-      await cancelComputerRunWork(deps.sandbox, ref, computer.id, runId, context);
-      await deps.sandbox.releaseScreen?.(ref, context).catch(() => undefined);
+      await cancelComputerRunWork(sandbox, ref, computer.id, runId, context);
+      await sandbox.releaseScreen?.(ref, context).catch(() => undefined);
     }),
   );
   await expireComputerExecutionLeases(deps.prisma, { runId: { in: runIds } });

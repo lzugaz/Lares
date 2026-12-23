@@ -1156,6 +1156,8 @@ describe("bot model auth on save", () => {
         update: botUpdate,
       },
       userModelPreference: { findFirst: preferenceFindFirst },
+      routine: { findMany: vi.fn(async () => []) },
+      run: { findMany: vi.fn(async () => []) },
       userModelCredential: { findFirst: credentialFindFirst },
       secret: { findFirst: secretFindFirst },
       $transaction: vi.fn(async (fn: (client: typeof tx) => unknown) => fn(tx)),

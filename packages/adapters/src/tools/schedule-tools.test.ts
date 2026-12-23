@@ -472,8 +472,18 @@ describe("schedule tool persistence", () => {
         'An active routine named "Morning joke" (routine-1) is already scheduled. Do not create it again; update or cancel it to change it.',
     });
     expect(findMany).toHaveBeenCalledWith({
-      where: { spaceId: "ws-1", botId: "bot-1", active: true },
-      select: { id: true, name: true, threadId: true, memberUserId: true },
+      where: { spaceId: "ws-1", botId: "bot-1" },
+      select: {
+        id: true,
+        name: true,
+        prompt: true,
+        threadId: true,
+        memberUserId: true,
+        active: true,
+        crons: true,
+        lastRunAt: true,
+        nextRunAt: true,
+      },
     });
     expect(create).not.toHaveBeenCalled();
 
@@ -1248,7 +1258,15 @@ describe("cancelScheduleFromTool", () => {
     const deleteMany = vi.fn(async () => ({ count: 1 }));
     const cancel = vi.fn(async () => undefined);
     const deps = {
-      prisma: { routine: { count: vi.fn(async () => 1), findFirst, deleteMany } },
+      prisma: {
+        routine: {
+          count: vi.fn(async () => 1),
+          findFirst,
+          updateMany: vi.fn(async () => ({ count: 1 })),
+          deleteMany,
+        },
+        run: { findMany: vi.fn(async () => []) },
+      },
       events: { append: vi.fn(async () => undefined) },
       jobs: { enqueue: vi.fn(async () => undefined), cancel },
     } as unknown as Parameters<typeof cancelScheduleFromTool>[0];
@@ -1401,7 +1419,7 @@ describe("updateScheduleFromTool", () => {
       mcpEvents,
       prisma: {
         routine: { findFirst, updateMany, count: vi.fn(async () => 0) },
-        run: { updateManyAndReturn: vi.fn(async () => []) },
+        run: { updateManyAndReturn: vi.fn(async () => []), findMany: vi.fn(async () => []) },
       },
       events: { append },
       jobs: { enqueue, cancel },
@@ -1467,7 +1485,7 @@ describe("updateScheduleFromTool", () => {
     await expect(update({ userId: "user-2", active: false })).resolves.toMatchObject({ ok: true });
     expect(updateMany).toHaveBeenCalledWith({
       where: expect.objectContaining({ userId: "user-1", id: "routine-1" }),
-      data: { active: false, crons: ["0 10 * * 1"], timezone: "Europe/Berlin", nextRunAt: null },
+      data: { active: false, nextRunAt: null, resumeOnRestore: false },
     });
   });
 
@@ -2670,6 +2688,7 @@ describe("schedule tools with events", () => {
       prisma: {
         ...deps.prisma,
         routine: { findFirst: vi.fn(async () => row), updateMany },
+        run: { findMany: vi.fn(async () => []) },
       },
       jobs: { enqueue: vi.fn(), cancel: vi.fn() },
     } as unknown as Parameters<typeof updateScheduleFromTool>[0];

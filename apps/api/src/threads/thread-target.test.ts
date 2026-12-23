@@ -1,4 +1,5 @@
 import type { SandboxProvider } from "@lares/adapter-kit";
+import { cancelThreadRuns, stopThreadRuns } from "@lares/adapters";
 import type { Actor, MessageBlock } from "@lares/contracts";
 import { callClientNonce } from "@lares/core";
 import type * as MessageQuoteModule from "@lares/core/message-quote";
@@ -7,7 +8,6 @@ import type { PrismaClient } from "@lares/db";
 import { describe, expect, it, vi } from "vitest";
 import { reactToThreadMessage } from "./thread-reactions.js";
 import { threadSnapshot } from "./thread-snapshot.js";
-import { cancelThreadRuns, stopThreadRuns } from "./thread-stop.js";
 import type { ThreadTarget } from "./thread-target.js";
 import {
   cancelSupersededQueuedRuns,
@@ -4726,16 +4726,15 @@ describe("stopThreadRuns", () => {
       { spaceId: "space-1" },
       { kind: "bot", botId: "bot-1", threadId: "thread-1" },
       undefined,
-      { routineId: "routine-1", runId: "run-1" },
+      { routineId: "routine-1", runIds: ["run-1"] },
     )(tx);
 
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
           spaceId: "space-1",
-          threadId: "thread-1",
-          id: "run-1",
-          routineId: "routine-1",
+          id: { in: ["run-1"] },
+          OR: expect.arrayContaining([{ threadId: "thread-1", routineId: "routine-1" }]),
           status: { in: expect.arrayContaining(["running"]) },
         },
       }),

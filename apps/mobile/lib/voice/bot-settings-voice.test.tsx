@@ -398,18 +398,19 @@ describe("bot settings device voice menu", () => {
   };
   const menu = () => container.querySelector('[data-menu="Device voice"]');
 
-  it("hides read aloud and permission switches for a bot on the defaults", async () => {
+  it("hides the other switches on the defaults, but not daily check-ins", async () => {
     mocks.crossSpaceCommunication = true;
     mocks.fleetManagement = true;
     await render();
     for (const label of [
       "Read replies aloud",
-      "Daily check-ins on unfinished work",
       "Allow cross-space bot communication",
       "Manage other bots",
     ])
       expect(container.querySelector(`[aria-label="${label}"]`)).toBeNull();
-    expect(container.textContent).not.toContain("Permissions");
+    expect(
+      container.querySelector('[aria-label="Daily check-ins on unfinished work"]'),
+    ).not.toBeNull();
     expect(menu()).not.toBeNull();
   });
 

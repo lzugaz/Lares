@@ -201,21 +201,17 @@ async function renderSettings(onSave: (patch: SavePatch) => Promise<void>, curre
 }
 
 describe("BotSettings rarely changed settings", () => {
-  const rows = [
-    "-auto-speak",
-    "-daily-check-ins",
-    "-cross-space",
-    "-fleet-management",
-    "-brief-updates",
-  ];
+  const rows = ["-auto-speak", "-cross-space", "-fleet-management", "-brief-updates"];
 
-  it("hides them while the bot keeps the defaults", async () => {
+  it("hides them while the bot keeps the defaults, except the daily check-in switch", async () => {
     await renderSettings(
       vi.fn(async () => undefined),
       { ...bot, disabledBuiltinTools: [] },
     );
     for (const row of rows) expect(container.querySelector(`[id$="${row}"]`)).toBeNull();
     expect(container.querySelector('[data-testid="bot-settings-tools"]')).toBeNull();
+    // Unasked work must always have an off switch.
+    expect(container.querySelector('[id$="-daily-check-ins"]')).not.toBeNull();
   });
 
   it("shows each one the bot has changed, and keeps it after it is put back", async () => {

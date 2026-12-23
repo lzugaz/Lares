@@ -180,7 +180,6 @@ export function BotSettings({
   // default, so it can be put back. Decided once, so the row stays to undo a change.
   const changedNow = {
     readAloud: bot.autoSpeak || Boolean(bot.voiceId),
-    dailyCheckIns: bot.dailyCheckIns === false,
     crossSpaceCommunication: bot.crossSpaceCommunication === false,
     fleetManagement: !bot.fleetManagement,
     tools: (bot.disabledBuiltinTools ?? []).length > 0,
@@ -190,7 +189,6 @@ export function BotSettings({
   const [changedBefore, setChangedBefore] = useState(changedNow);
   const changed = {
     readAloud: changedBefore.readAloud || changedNow.readAloud,
-    dailyCheckIns: changedBefore.dailyCheckIns || changedNow.dailyCheckIns,
     crossSpaceCommunication:
       changedBefore.crossSpaceCommunication || changedNow.crossSpaceCommunication,
     fleetManagement: changedBefore.fleetManagement || changedNow.fleetManagement,
@@ -782,18 +780,17 @@ export function BotSettings({
                   onVoiceIdChange={setVoiceId}
                 />
               ) : null}
-              {changed.dailyCheckIns ? (
-                <SwitchRow
-                  id={`${ids}-daily-check-ins`}
-                  label={<Trans>Daily check-ins on unfinished work</Trans>}
-                  checked={dailyCheckIns}
-                  disabled={saving}
-                  onChange={(checked) => {
-                    setDailyCheckIns(checked);
-                    void enqueueSave({ dailyCheckIns: checked });
-                  }}
-                />
-              ) : null}
+              {/* The bot does this unasked, so its off switch is always offered. */}
+              <SwitchRow
+                id={`${ids}-daily-check-ins`}
+                label={<Trans>Daily check-ins on unfinished work</Trans>}
+                checked={dailyCheckIns}
+                disabled={saving}
+                onChange={(checked) => {
+                  setDailyCheckIns(checked);
+                  void enqueueSave({ dailyCheckIns: checked });
+                }}
+              />
               {changed.crossSpaceCommunication ? (
                 <SwitchRow
                   id={`${ids}-cross-space`}
