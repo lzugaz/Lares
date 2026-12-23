@@ -2393,6 +2393,10 @@ msgstr "在聊天中让此 Bot 设置一个例行任务。"
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "请向服务器管理员寻求帮助，或在服务器上配置电子邮件服务商以启用密码重置。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "正在询问另一个机器人"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2441,6 +2445,14 @@ msgstr "作为文件附加"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "附加文件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "正在附加 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "正在附加文件"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3461,9 +3473,25 @@ msgstr "正在检查连接…"
 msgid "Checking local CLI…"
 msgstr "正在检查本地 CLI…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "正在查看记忆"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "正在查看例程"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "正在检查这台电脑…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "正在查看你的机器人"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "正在查看你的页面"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4224,6 +4252,10 @@ msgstr "连接来自 {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "已连接。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "正在连接应用"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6338,6 +6370,18 @@ msgstr "已创建"
 msgid "Created routine \"{name}\""
 msgstr "已创建例行任务“{name}”"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "正在创建表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "正在生成视频"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "正在生成图片"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7933,6 +7977,10 @@ msgstr "查找页面"
 msgid "Find in chat"
 msgstr "在聊天中查找"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "正在寻找合适的工具"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8100,6 +8148,10 @@ msgstr "网关令牌"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "网关 URL"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "正在收集商品"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8276,6 +8328,14 @@ msgstr "剩余活跃 Bot 少于两个的群组也会被一并删除，包括其�
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "交还控制权"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "正在把工作交给 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "正在把工作交给助手"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9547,8 +9607,17 @@ msgid "Long text"
 msgstr "长文本"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Looking at the screen"
 msgstr "正在查看屏幕"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "正在回顾聊天记录"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "正在查看文件"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
@@ -9644,6 +9713,14 @@ msgstr "设为私有"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "设为共享"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "正在制作图表"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "正在整理成表格"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11495,6 +11572,18 @@ msgstr "OpenAI 兼容服务器 URL"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "正在打开 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "正在打开文件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "正在打开网页"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "打开浏览器的打印对话框。目标请选择“另存为 PDF”。"
@@ -11573,6 +11662,10 @@ msgstr "组织选项"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "组织设置"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "正在整理你的机器人"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -12049,6 +12142,10 @@ msgstr "置顶"
 msgid "Pinned messages"
 msgstr "置顶消息"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "正在拨打电话"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "普通 HTTP 无法配对此电脑。请使用 HTTPS 或本地回环服务器。"
@@ -12145,6 +12242,10 @@ msgstr "PR 审查员"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "偏好设置"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "正在准备向你提问"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12448,6 +12549,34 @@ msgstr "朗读回复"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "阅读、回复和审批你的 Bot 的邮件会话"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "正在读取 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "正在读取文件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "正在读取技能"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "正在读取表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "正在阅读网页"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "正在读取邮件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "正在读取你的日历"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13498,8 +13627,13 @@ msgid "Running {workingRoutine}…"
 msgstr "正在运行 {workingRoutine}…"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Running a command"
 msgstr "正在运行命令"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "正在你的电脑上运行命令"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -13716,6 +13850,10 @@ msgstr "已保存，但此服务器只会在登录信息所属的网站上自动
 msgid "Saved."
 msgstr "已保存。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "正在把笔记存入记忆"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13923,6 +14061,14 @@ msgstr "搜索保管库"
 msgid "Search: {0}"
 msgstr "搜索：{0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "正在搜索网页"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "正在网上搜索 {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14098,6 +14244,10 @@ msgstr "按 Enter 发送"
 msgid "sender"
 msgstr "发送者"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "正在发送邮件"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14195,6 +14345,10 @@ msgstr "设置 Lares"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "设置通知"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "正在设置机器人"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -15070,6 +15224,7 @@ msgstr "正在启动"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "正在开始…"
 
@@ -15715,8 +15870,7 @@ msgstr "思考：{0}"
 msgid "Thinking: {level}"
 msgstr "思考：{level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "思考中…"
 
@@ -16735,10 +16889,30 @@ msgstr "正在更新 {0} 的电脑"
 msgid "Updating {name}’s Computer"
 msgstr "正在更新 {name} 的电脑"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "正在更新例程"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "正在更新技能"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "正在更新表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "正在更新邮件"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "正在更新团队电脑"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "正在更新你的日历"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16970,6 +17144,26 @@ msgstr "使用此服务器自己的 {hostCredentialSource} 凭据访问 {selecte
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "使用此服务器自己的 {source} 凭据访问 {provider}。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "正在使用 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "正在使用已连接的应用"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "正在使用工具"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "正在操作网页"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "正在使用电脑"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "使用你的 API 密钥"
@@ -16979,6 +17173,7 @@ msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "正在使用你的 API 密钥。免费方案将于 {freeUntil} 结束。"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Using your computer"
 msgstr "正在使用你的电脑"
 
@@ -17150,7 +17345,16 @@ msgstr "等待你登录"
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "等待你登录。验证码约 {minutes} 分钟后过期。"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "等待你接管"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "等待你的回复"
+
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Waiting for your approval"
 msgstr "等待你批准"
 
@@ -17424,7 +17628,6 @@ msgstr "工作指令"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17469,6 +17672,22 @@ msgstr "写下此例行任务要做的事。"
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "写下你的需求，它会在这个聊天中回复。"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "正在写入 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "正在写入文件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "正在撰写页面"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "正在给你写消息"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -17780,219 +17999,3 @@ msgstr "零数据保留"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "邮政编码"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Asking another bot"
-msgstr "正在询问另一个机器人"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching {subject}"
-msgstr "正在附加 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching a file"
-msgstr "正在附加文件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking memory"
-msgstr "正在查看记忆"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking routines"
-msgstr "正在查看例程"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your bots"
-msgstr "正在查看你的机器人"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your pages"
-msgstr "正在查看你的页面"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Connecting an app"
-msgstr "正在连接应用"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a table"
-msgstr "正在创建表格"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a video"
-msgstr "正在生成视频"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating an image"
-msgstr "正在生成图片"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Finding the right tool"
-msgstr "正在寻找合适的工具"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Gathering products"
-msgstr "正在收集商品"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to {subject}"
-msgstr "正在把工作交给 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to a helper"
-msgstr "正在把工作交给助手"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking back through the chat"
-msgstr "正在回顾聊天记录"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking through files"
-msgstr "正在查看文件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a chart"
-msgstr "正在制作图表"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a table"
-msgstr "正在整理成表格"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening {subject}"
-msgstr "正在打开 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a file"
-msgstr "正在打开文件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a web page"
-msgstr "正在打开网页"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Organizing your bots"
-msgstr "正在整理你的机器人"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Placing a call"
-msgstr "正在拨打电话"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Preparing a question for you"
-msgstr "正在准备向你提问"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading {subject}"
-msgstr "正在读取 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a file"
-msgstr "正在读取文件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a skill"
-msgstr "正在读取技能"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a table"
-msgstr "正在读取表格"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a web page"
-msgstr "正在阅读网页"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading email"
-msgstr "正在读取邮件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading your calendar"
-msgstr "正在读取你的日历"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Running a command on your computer"
-msgstr "正在你的电脑上运行命令"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Saving a note to memory"
-msgstr "正在把笔记存入记忆"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web"
-msgstr "正在搜索网页"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web for {subject}"
-msgstr "正在网上搜索 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Sending an email"
-msgstr "正在发送邮件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Setting up a bot"
-msgstr "正在设置机器人"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a routine"
-msgstr "正在更新例程"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a skill"
-msgstr "正在更新技能"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a table"
-msgstr "正在更新表格"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating email"
-msgstr "正在更新邮件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating your calendar"
-msgstr "正在更新你的日历"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using {subject}"
-msgstr "正在使用 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a connected app"
-msgstr "正在使用已连接的应用"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a tool"
-msgstr "正在使用工具"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a web page"
-msgstr "正在操作网页"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using the computer"
-msgstr "正在使用电脑"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for you to take over"
-msgstr "等待你接管"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for your answer"
-msgstr "等待你的回复"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing {subject}"
-msgstr "正在写入 {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a file"
-msgstr "正在写入文件"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a page"
-msgstr "正在撰写页面"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing to you"
-msgstr "正在给你写消息"

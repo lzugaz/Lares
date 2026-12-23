@@ -2387,6 +2387,10 @@ msgstr "ขอให้บอทนี้ตั้งค่ารูทีนใ
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "ขอความช่วยเหลือจากผู้ดูแลเซิร์ฟเวอร์ หรือตั้งค่าผู้ให้บริการอีเมลบนเซิร์ฟเวอร์เพื่อเปิดใช้การรีเซ็ตรหัสผ่าน"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "กำลังถามบอทตัวอื่น"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2435,6 +2439,14 @@ msgstr "แนบเป็นไฟล์"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "แนบไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "กำลังแนบ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "กำลังแนบไฟล์"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3455,9 +3467,25 @@ msgstr "กำลังตรวจสอบการเชื่อมต่อ
 msgid "Checking local CLI…"
 msgstr "กำลังตรวจสอบ CLI ในเครื่อง…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "กำลังตรวจความจำ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "กำลังตรวจกิจวัตร"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "กำลังตรวจสอบคอมพิวเตอร์เครื่องนี้…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "กำลังตรวจบอทของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "กำลังตรวจหน้าของคุณ"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4218,6 +4246,10 @@ msgstr "เชื่อมต่อจาก {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "เชื่อมต่อแล้ว"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "กำลังเชื่อมต่อแอป"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6332,6 +6364,18 @@ msgstr "สร้างแล้ว"
 msgid "Created routine \"{name}\""
 msgstr "สร้างรูทีน “{name}” แล้ว"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "กำลังสร้างตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "กำลังสร้างวิดีโอ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "กำลังสร้างรูปภาพ"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7927,6 +7971,10 @@ msgstr "ค้นหาหน้า"
 msgid "Find in chat"
 msgstr "ค้นหาในแชท"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "กำลังหาเครื่องมือที่เหมาะสม"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8094,6 +8142,10 @@ msgstr "token เกตเวย์"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "URL เกตเวย์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "กำลังรวบรวมสินค้า"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8270,6 +8322,14 @@ msgstr "กลุ่มที่เหลือบอทที่ใช้งา
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "คืนการควบคุม"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "กำลังส่งงานให้ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "กำลังส่งงานให้ผู้ช่วย"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9541,8 +9601,17 @@ msgid "Long text"
 msgstr "ข้อความยาว"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Looking at the screen"
 msgstr "กำลังดูหน้าจอ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "กำลังย้อนดูแชท"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "กำลังดูไฟล์"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
@@ -9638,6 +9707,14 @@ msgstr "ตั้งเป็นส่วนตัว"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "ตั้งเป็นแชร์ร่วมกัน"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "กำลังทำแผนภูมิ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "กำลังจัดทำตาราง"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11489,6 +11566,18 @@ msgstr "URL ของเซิร์ฟเวอร์ที่เข้าก�
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "กำลังเปิด {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "กำลังเปิดไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "กำลังเปิดหน้าเว็บ"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "เปิดกล่องโต้ตอบการพิมพ์ของเบราว์เซอร์ ที่ปลายทาง ให้เลือกบันทึกเป็น PDF"
@@ -11567,6 +11656,10 @@ msgstr "ตัวเลือกองค์กร"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "การตั้งค่าองค์กร"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "กำลังจัดระเบียบบอทของคุณ"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -12043,6 +12136,10 @@ msgstr "ปักหมุดแล้ว"
 msgid "Pinned messages"
 msgstr "ข้อความที่ปักหมุด"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "กำลังโทร"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP ปกติจับคู่คอมพิวเตอร์นี้ไม่ได้ ใช้ HTTPS หรือเซิร์ฟเวอร์ลูปแบ็ก"
@@ -12139,6 +12236,10 @@ msgstr "ผู้รีวิว PR"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "การตั้งค่า"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "กำลังเตรียมคำถามถึงคุณ"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12442,6 +12543,34 @@ msgstr "อ่านข้อความตอบกลับออกเสี
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "อ่าน ตอบกลับ และอนุมัติการสนทนาทางอีเมลของบอท"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "กำลังอ่าน {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "กำลังอ่านไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "กำลังอ่านทักษะ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "กำลังอ่านตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "กำลังอ่านหน้าเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "กำลังอ่านอีเมล"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "กำลังอ่านปฏิทินของคุณ"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13492,8 +13621,13 @@ msgid "Running {workingRoutine}…"
 msgstr "กำลังรัน {workingRoutine}…"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Running a command"
 msgstr "กำลังเรียกใช้คำสั่ง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "กำลังรันคำสั่งบนคอมพิวเตอร์ของคุณ"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -13710,6 +13844,10 @@ msgstr "บันทึกแล้ว แต่เซิร์ฟเวอร�
 msgid "Saved."
 msgstr "บันทึกแล้ว"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "กำลังบันทึกโน้ตลงความจำ"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13917,6 +14055,14 @@ msgstr "ค้นหาห้องนิรภัย"
 msgid "Search: {0}"
 msgstr "ค้นหา: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "กำลังค้นหาเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "กำลังค้นหาเว็บเรื่อง {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14092,6 +14238,10 @@ msgstr "ส่งด้วย Enter"
 msgid "sender"
 msgstr "ผู้ส่ง"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "กำลังส่งอีเมล"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14189,6 +14339,10 @@ msgstr "ตั้งค่า Lares"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "ตั้งค่าการแจ้งเตือน"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "กำลังตั้งค่าบอท"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -15064,6 +15218,7 @@ msgstr "กำลังเริ่ม"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "กำลังเริ่ม…"
 
@@ -15709,8 +15864,7 @@ msgstr "การคิด: {0}"
 msgid "Thinking: {level}"
 msgstr "การคิด: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "กำลังคิด…"
 
@@ -16729,10 +16883,30 @@ msgstr "กำลังอัปเดตคอมพิวเตอร์ขอ
 msgid "Updating {name}’s Computer"
 msgstr "กำลังอัปเดตคอมพิวเตอร์ของ {name}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "กำลังอัปเดตกิจวัตร"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "กำลังอัปเดตทักษะ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "กำลังอัปเดตตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "กำลังอัปเดตอีเมล"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "กำลังอัปเดตคอมพิวเตอร์ของทีม"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "กำลังอัปเดตปฏิทินของคุณ"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16964,6 +17138,26 @@ msgstr "ใช้ข้อมูลรับรอง {hostCredentialSource} ข
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "ใช้ข้อมูลรับรอง {source} ของเซิร์ฟเวอร์นี้เองเพื่อเข้าถึง {provider}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "กำลังใช้ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "กำลังใช้แอปที่เชื่อมต่อ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "กำลังใช้เครื่องมือ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "กำลังใช้งานหน้าเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "กำลังใช้คอมพิวเตอร์"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "กำลังใช้ API key ของคุณ"
@@ -16973,6 +17167,7 @@ msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "กำลังใช้ API key ของคุณ แผนฟรีสิ้นสุดวันที่ {freeUntil}"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Using your computer"
 msgstr "กำลังใช้คอมพิวเตอร์ของคุณ"
 
@@ -17144,7 +17339,16 @@ msgstr "กำลังรอให้คุณเข้าสู่ระบบ
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "กำลังรอให้คุณเข้าสู่ระบบ รหัสจะหมดอายุในอีกประมาณ {minutes} นาที"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "กำลังรอให้คุณเข้าควบคุม"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "กำลังรอคำตอบของคุณ"
+
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Waiting for your approval"
 msgstr "รอการอนุมัติจากคุณ"
 
@@ -17418,7 +17622,6 @@ msgstr "คำสั่งการทำงาน"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17463,6 +17666,22 @@ msgstr "เขียนว่ารูทีนนี้ควรทำอะไ
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "พิมพ์สิ่งที่คุณต้องการ บอตจะตอบในแชทนี้"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "กำลังเขียน {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "กำลังเขียนไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "กำลังเขียนหน้า"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "กำลังเขียนถึงคุณ"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -17774,219 +17993,3 @@ msgstr "ไม่เก็บข้อมูล"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "รหัสไปรษณีย์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Asking another bot"
-msgstr "กำลังถามบอทตัวอื่น"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching {subject}"
-msgstr "กำลังแนบ {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching a file"
-msgstr "กำลังแนบไฟล์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking memory"
-msgstr "กำลังตรวจความจำ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking routines"
-msgstr "กำลังตรวจกิจวัตร"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your bots"
-msgstr "กำลังตรวจบอทของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your pages"
-msgstr "กำลังตรวจหน้าของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Connecting an app"
-msgstr "กำลังเชื่อมต่อแอป"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a table"
-msgstr "กำลังสร้างตาราง"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a video"
-msgstr "กำลังสร้างวิดีโอ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating an image"
-msgstr "กำลังสร้างรูปภาพ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Finding the right tool"
-msgstr "กำลังหาเครื่องมือที่เหมาะสม"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Gathering products"
-msgstr "กำลังรวบรวมสินค้า"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to {subject}"
-msgstr "กำลังส่งงานให้ {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to a helper"
-msgstr "กำลังส่งงานให้ผู้ช่วย"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking back through the chat"
-msgstr "กำลังย้อนดูแชท"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking through files"
-msgstr "กำลังดูไฟล์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a chart"
-msgstr "กำลังทำแผนภูมิ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a table"
-msgstr "กำลังจัดทำตาราง"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening {subject}"
-msgstr "กำลังเปิด {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a file"
-msgstr "กำลังเปิดไฟล์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a web page"
-msgstr "กำลังเปิดหน้าเว็บ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Organizing your bots"
-msgstr "กำลังจัดระเบียบบอทของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Placing a call"
-msgstr "กำลังโทร"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Preparing a question for you"
-msgstr "กำลังเตรียมคำถามถึงคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading {subject}"
-msgstr "กำลังอ่าน {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a file"
-msgstr "กำลังอ่านไฟล์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a skill"
-msgstr "กำลังอ่านทักษะ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a table"
-msgstr "กำลังอ่านตาราง"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a web page"
-msgstr "กำลังอ่านหน้าเว็บ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading email"
-msgstr "กำลังอ่านอีเมล"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading your calendar"
-msgstr "กำลังอ่านปฏิทินของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Running a command on your computer"
-msgstr "กำลังรันคำสั่งบนคอมพิวเตอร์ของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Saving a note to memory"
-msgstr "กำลังบันทึกโน้ตลงความจำ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web"
-msgstr "กำลังค้นหาเว็บ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web for {subject}"
-msgstr "กำลังค้นหาเว็บเรื่อง {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Sending an email"
-msgstr "กำลังส่งอีเมล"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Setting up a bot"
-msgstr "กำลังตั้งค่าบอท"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a routine"
-msgstr "กำลังอัปเดตกิจวัตร"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a skill"
-msgstr "กำลังอัปเดตทักษะ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a table"
-msgstr "กำลังอัปเดตตาราง"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating email"
-msgstr "กำลังอัปเดตอีเมล"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating your calendar"
-msgstr "กำลังอัปเดตปฏิทินของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using {subject}"
-msgstr "กำลังใช้ {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a connected app"
-msgstr "กำลังใช้แอปที่เชื่อมต่อ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a tool"
-msgstr "กำลังใช้เครื่องมือ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a web page"
-msgstr "กำลังใช้งานหน้าเว็บ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using the computer"
-msgstr "กำลังใช้คอมพิวเตอร์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for you to take over"
-msgstr "กำลังรอให้คุณเข้าควบคุม"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for your answer"
-msgstr "กำลังรอคำตอบของคุณ"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing {subject}"
-msgstr "กำลังเขียน {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a file"
-msgstr "กำลังเขียนไฟล์"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a page"
-msgstr "กำลังเขียนหน้า"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing to you"
-msgstr "กำลังเขียนถึงคุณ"

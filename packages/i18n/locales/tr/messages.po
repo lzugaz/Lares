@@ -2393,6 +2393,10 @@ msgstr "Rutin kurmak için sohbette bu bota sor."
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Yardım için sunucu yöneticine başvur veya parola sıfırlamayı etkinleştirmek için sunucuda bir e-posta sağlayıcısı yapılandır."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Başka bir bota soruyor"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Asks before sending, spending or changing anything in your apps."
@@ -2441,6 +2445,14 @@ msgstr "Dosya olarak ekle"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Attach file"
 msgstr "Dosya ekle"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} ekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Dosya ekleniyor"
 
 #: apps/mobile/components/composer/composer-reply-preview.tsx
 #: apps/mobile/components/thread/reply-line.tsx
@@ -3461,9 +3473,25 @@ msgstr "Bağlantı kontrol ediliyor…"
 msgid "Checking local CLI…"
 msgstr "Yerel CLI denetleniyor…"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Hafıza kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Rutinler kontrol ediliyor"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Checking this computer…"
 msgstr "Bu bilgisayar denetleniyor…"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Botlarınız kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Sayfalarınız kontrol ediliyor"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/app/server.tsx
@@ -4224,6 +4252,10 @@ msgstr "Bağlantı kaynağı: {0}"
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
 msgstr "Bağlandı."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Uygulama bağlanıyor"
 
 #: apps/mobile/app/meeting-calendar.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
@@ -6338,6 +6370,18 @@ msgstr "Oluşturuldu"
 msgid "Created routine \"{name}\""
 msgstr "\"{name}\" rutini oluşturuldu"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Tablo oluşturuluyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Video oluşturuluyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Görsel oluşturuluyor"
+
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/new-group.tsx
@@ -7933,6 +7977,10 @@ msgstr "Sayfa bul"
 msgid "Find in chat"
 msgstr "Sohbette bul"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Doğru araç aranıyor"
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -8100,6 +8148,10 @@ msgstr "Ağ geçidi belirteci"
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Gateway URL"
 msgstr "Ağ geçidi URL'si"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Ürünler toplanıyor"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -8276,6 +8328,14 @@ msgstr "İkiden az etkin botu kalan gruplar da mesajları, dosyaları ve sayfala
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Hand back control"
 msgstr "Kontrolü geri ver"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "İş {subject} adlı yardımcıya devrediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "İş bir yardımcıya devrediliyor"
 
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
@@ -9547,8 +9607,17 @@ msgid "Long text"
 msgstr "Uzun metin"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Looking at the screen"
 msgstr "Ekrana bakıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Sohbet geçmişine bakılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Dosyalara bakılıyor"
 
 #: apps/mobile/app/(settings)/agent-import.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
@@ -9644,6 +9713,14 @@ msgstr "Özel yap"
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Make shared"
 msgstr "Paylaşımlı yap"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Grafik hazırlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Tablo hazırlanıyor"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -11495,6 +11572,18 @@ msgstr "OpenAI uyumlu sunucu URL'si"
 msgid "OpenAPI JSON"
 msgstr "OpenAPI JSON"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} açılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Dosya açılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Web sayfası açılıyor"
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Opens your browser's print dialog. Choose Save as PDF as the destination."
 msgstr "Tarayıcınızın yazdırma penceresini açar. Hedef olarak PDF olarak kaydet'i seçin."
@@ -11573,6 +11662,10 @@ msgstr "Kuruluş seçenekleri"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Kuruluş ayarları"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Botlarınız düzenleniyor"
 
 #: packages/i18n/src/app-icon.ts
 msgid "Original"
@@ -12049,6 +12142,10 @@ msgstr "Sabitlenenler"
 msgid "Pinned messages"
 msgstr "Sabitlenmiş mesajlar"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Arama yapılıyor"
+
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "Düz HTTP bu bilgisayarı eşleştirmez. HTTPS veya bir loopback sunucusu kullan."
@@ -12145,6 +12242,10 @@ msgstr "PR inceleyici"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Preferences"
 msgstr "Tercihler"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Size bir soru hazırlanıyor"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -12448,6 +12549,34 @@ msgstr "Yanıtları sesli oku"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Read, reply to, and approve your bots' email conversations"
 msgstr "Botlarınızın e-posta konuşmalarını okuyun, yanıtlayın ve onaylayın"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Dosya okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Beceri okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Tablo okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Web sayfası okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "E-posta okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Takviminiz okunuyor"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -13498,8 +13627,13 @@ msgid "Running {workingRoutine}…"
 msgstr "{workingRoutine} çalışıyor…"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Running a command"
 msgstr "Komut çalıştırıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Bilgisayarınızda komut çalıştırılıyor"
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Running…"
@@ -13716,6 +13850,10 @@ msgstr "Kaydedildi, ancak bu sunucu girişleri yalnızca kendi sitelerinde doldu
 msgid "Saved."
 msgstr "Kaydedildi."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Hafızaya not kaydediliyor"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Saving your workspace"
@@ -13923,6 +14061,14 @@ msgstr "Kasada ara"
 msgid "Search: {0}"
 msgstr "Ara: {0}"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Web'de aranıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Web'de aranıyor: {subject}"
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/mobile/app/search.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -14098,6 +14244,10 @@ msgstr "Enter ile gönder"
 msgid "sender"
 msgstr "gönderen"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "E-posta gönderiliyor"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
@@ -14195,6 +14345,10 @@ msgstr "Lares'yu kur"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Set up notifications"
 msgstr "Bildirimleri kur"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Bot ayarlanıyor"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -15070,6 +15224,7 @@ msgstr "Başlatılıyor"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Starting…"
 msgstr "Başlatılıyor…"
 
@@ -15715,8 +15870,7 @@ msgstr "Düşünme: {0}"
 msgid "Thinking: {level}"
 msgstr "Düşünme: {level}"
 
-#: apps/mobile/components/thread/thread-screen.tsx
-#: apps/web/src/pages/shell/chat/transcript.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Thinking…"
 msgstr "Düşünüyor…"
 
@@ -16735,10 +16889,30 @@ msgstr "{0} adlı botun bilgisayarı güncelleniyor"
 msgid "Updating {name}’s Computer"
 msgstr "{name} adlı kişinin bilgisayarı güncelleniyor"
 
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Rutin güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Beceri güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Tablo güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "E-posta güncelleniyor"
+
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
 msgid "Updating Team Computer"
 msgstr "Takım Bilgisayarı güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Takviminiz güncelleniyor"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/computers/computer-size-row.tsx
@@ -16970,6 +17144,26 @@ msgstr "{selectedProviderName} erişimi için bu sunucunun kendi {hostCredential
 msgid "Uses this server's own {source} credentials to access {provider}."
 msgstr "{provider} erişimi için bu sunucunun kendi {source} kimlik bilgilerini kullanır."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Bağlı bir uygulama kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Araç kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Web sayfası kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Bilgisayar kullanılıyor"
+
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Using your API key"
 msgstr "API anahtarını kullanarak"
@@ -16979,6 +17173,7 @@ msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "Kendi API anahtarın kullanılıyor. Ücretsiz plan {freeUntil} tarihinde bitiyor."
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Using your computer"
 msgstr "Bilgisayarınızı kullanıyor"
 
@@ -17150,7 +17345,16 @@ msgstr "Oturum açman bekleniyor"
 msgid "Waiting for you to sign in. The code expires in about {minutes} minutes."
 msgstr "Oturum açman bekleniyor. Kodun süresi yaklaşık {minutes} dakika içinde dolacak."
 
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Kontrolü devralmanız bekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Yanıtınız bekleniyor"
+
 #: apps/web/src/pages/live/LivePage.tsx
+#: packages/i18n/src/live-activity.ts
 msgid "Waiting for your approval"
 msgstr "Onayınız bekleniyor"
 
@@ -17424,7 +17628,6 @@ msgstr "Çalışma talimatları"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/inbox/inbox-rows.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
-#: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/lib/chat/roster-status.ts
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Working…"
@@ -17469,6 +17672,22 @@ msgstr "Bu rutinin ne yapması gerektiğini yaz."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "İhtiyacınızı yazın. Yanıt bu sohbette gelir."
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Dosya yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Sayfa yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Size yazılıyor"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -17780,219 +17999,3 @@ msgstr "Sıfır veri saklama"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Posta kodu"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Asking another bot"
-msgstr "Başka bir bota soruyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching {subject}"
-msgstr "{subject} ekleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Attaching a file"
-msgstr "Dosya ekleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking memory"
-msgstr "Hafıza kontrol ediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking routines"
-msgstr "Rutinler kontrol ediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your bots"
-msgstr "Botlarınız kontrol ediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Checking your pages"
-msgstr "Sayfalarınız kontrol ediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Connecting an app"
-msgstr "Uygulama bağlanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a table"
-msgstr "Tablo oluşturuluyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating a video"
-msgstr "Video oluşturuluyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Creating an image"
-msgstr "Görsel oluşturuluyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Finding the right tool"
-msgstr "Doğru araç aranıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Gathering products"
-msgstr "Ürünler toplanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to {subject}"
-msgstr "İş {subject} adlı yardımcıya devrediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Handing work to a helper"
-msgstr "İş bir yardımcıya devrediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking back through the chat"
-msgstr "Sohbet geçmişine bakılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Looking through files"
-msgstr "Dosyalara bakılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a chart"
-msgstr "Grafik hazırlanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Making a table"
-msgstr "Tablo hazırlanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening {subject}"
-msgstr "{subject} açılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a file"
-msgstr "Dosya açılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Opening a web page"
-msgstr "Web sayfası açılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Organizing your bots"
-msgstr "Botlarınız düzenleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Placing a call"
-msgstr "Arama yapılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Preparing a question for you"
-msgstr "Size bir soru hazırlanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading {subject}"
-msgstr "{subject} okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a file"
-msgstr "Dosya okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a skill"
-msgstr "Beceri okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a table"
-msgstr "Tablo okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading a web page"
-msgstr "Web sayfası okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading email"
-msgstr "E-posta okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Reading your calendar"
-msgstr "Takviminiz okunuyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Running a command on your computer"
-msgstr "Bilgisayarınızda komut çalıştırılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Saving a note to memory"
-msgstr "Hafızaya not kaydediliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web"
-msgstr "Web'de aranıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Searching the web for {subject}"
-msgstr "Web'de aranıyor: {subject}"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Sending an email"
-msgstr "E-posta gönderiliyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Setting up a bot"
-msgstr "Bot ayarlanıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a routine"
-msgstr "Rutin güncelleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a skill"
-msgstr "Beceri güncelleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating a table"
-msgstr "Tablo güncelleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating email"
-msgstr "E-posta güncelleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Updating your calendar"
-msgstr "Takviminiz güncelleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using {subject}"
-msgstr "{subject} kullanılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a connected app"
-msgstr "Bağlı bir uygulama kullanılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a tool"
-msgstr "Araç kullanılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using a web page"
-msgstr "Web sayfası kullanılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Using the computer"
-msgstr "Bilgisayar kullanılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for you to take over"
-msgstr "Kontrolü devralmanız bekleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Waiting for your answer"
-msgstr "Yanıtınız bekleniyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing {subject}"
-msgstr "{subject} yazılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a file"
-msgstr "Dosya yazılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing a page"
-msgstr "Sayfa yazılıyor"
-
-#: packages/i18n/src/live-activity.ts
-msgid "Writing to you"
-msgstr "Size yazılıyor"
