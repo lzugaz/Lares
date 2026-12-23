@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Scrolling wide tables sideways.** On the Tables page the sideways scrollbar now stays at the bottom of the screen instead of under the last row, and tables in chat fit short windows.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
 - **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap ([Live mode](docs/computer.md#live-mode)).

@@ -46,7 +46,8 @@
 
 .rk-table-scroll {
   overflow: auto;
-  max-height: 20em;
+  /* Short enough to fit a small window, so the sideways scrollbar stays in view. */
+  max-height: min(20em, 55dvh);
 }
 
 .rk-table td {

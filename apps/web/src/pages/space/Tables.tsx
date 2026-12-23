@@ -234,7 +234,8 @@ export function TablesPage({
             <Spinner />
           </div>
         ) : table ? (
-          <div className="flex flex-col gap-3">
+          // As tall as the view at most, so the grid's scrollbars stay on screen.
+          <div className="flex h-full min-h-72 flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <div className="w-full max-w-xs">
                 <ListSearchInput
@@ -281,7 +282,7 @@ export function TablesPage({
               <Button
                 variant="secondary"
                 size="sm"
-                className="self-center"
+                className="shrink-0 self-center"
                 onClick={() => setLimit((current) => current + PAGE_SIZE)}
               >
                 <Trans>Show more</Trans>

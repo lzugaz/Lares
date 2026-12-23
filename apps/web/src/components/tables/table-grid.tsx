@@ -36,7 +36,7 @@ export function TableGrid({
   const { t } = useLingui();
   const readOnly = table.permission !== "write";
   return (
-    <div className="overflow-auto rounded-xl border border-border bg-card">
+    <div className="min-h-0 overflow-auto rounded-xl border border-border bg-card">
       <table className="w-full border-collapse text-body">
         <thead className="sticky top-0 z-10 bg-card">
           <tr className="border-b border-border text-label text-muted-foreground">
@@ -141,7 +141,7 @@ export function TableGrid({
         <button
           type="button"
           onClick={onAddRow}
-          className="flex h-9 w-full items-center gap-2 border-t border-border px-3 text-muted-foreground hover:bg-accent/50"
+          className="sticky start-0 flex h-9 w-full items-center gap-2 border-t border-border px-3 text-muted-foreground hover:bg-accent/50"
         >
           <Plus size={14} aria-hidden="true" />
           <Trans>New row</Trans>

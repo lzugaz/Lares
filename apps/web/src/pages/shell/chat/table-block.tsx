@@ -213,7 +213,7 @@ export function TableBlockView({
       <div
         className={cn(
           "overflow-auto px-1 pt-1",
-          fill ? "min-h-0 flex-1" : "max-h-[26rem]",
+          fill ? "min-h-0 flex-1" : "max-h-[min(26rem,55dvh)]",
           !totals && "pb-1",
         )}
       >
