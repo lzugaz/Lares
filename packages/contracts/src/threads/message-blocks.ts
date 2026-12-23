@@ -139,7 +139,7 @@ const RoutineUpdateApproval = z.object({
 });
 export type RoutineUpdateApproval = z.infer<typeof RoutineUpdateApproval>;
 
-export const ACTIVITY_ACTIONS = [
+const ACTIVITY_ACTIONS = [
   "command",
   "your_command",
   "your_computer",
