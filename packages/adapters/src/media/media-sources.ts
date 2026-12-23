@@ -8,15 +8,14 @@ import {
   readJsonColumn,
   reportJsonColumnOnce,
 } from "@lares/db";
-import { getLogger } from "@lares/logging";
 import { z } from "zod";
+import { loadConnectionApiKey } from "../models/connection-secret.js";
 import {
   modelProviderAllowed,
   modelProviderAllowlist,
 } from "../models/model-provider-allowlist.js";
 import type { ModelProviderDefinition } from "../models/model-provider-registry.js";
 import { modelProviderDefinition, modelProviders } from "../models/model-provider-registry.js";
-import { parseModelSecret } from "../models/model-secret.js";
 import type { MediaKind } from "./media-models.js";
 
 /**
@@ -82,7 +81,7 @@ export interface MediaSourceDeps {
 
 type ConnectionMedia = NonNullable<ModelProviderDefinition["media"]>;
 
-export function connectionMedia(provider: string): ConnectionMedia | undefined {
+function connectionMedia(provider: string): ConnectionMedia | undefined {
   if (!modelProviderAllowed(modelProviderAllowlist(), provider)) return undefined;
   return modelProviderDefinition(provider)?.media;
 }
@@ -138,20 +137,11 @@ async function connectionProvider(
   });
   const media = connection && connectionMedia(connection.provider);
   if (!media) return undefined;
-  const row = await deps.prisma.secret.findFirst({
-    where: { id: connection.secretId, userId, spaceId: null },
+  const secret = await loadConnectionApiKey(deps, userId, {
+    id: connectionId,
+    secretId: connection.secretId,
   });
-  if (!row) return undefined;
-  const plaintext = await deps.secretStore.load(row.ciphertext, row.id);
-  let secret: ReturnType<typeof parseModelSecret>;
-  try {
-    secret = parseModelSecret(plaintext);
-  } catch {
-    // A secret that decrypts but does not parse is as unusable as a removed connection.
-    getLogger().warn("media.connection_secret_unreadable", { "media.connection_id": connectionId });
-    return undefined;
-  }
-  return secret.kind === "api_key"
+  return secret
     ? media.create({ apiKey: secret.key, zeroDataRetention: secret.zeroDataRetention, ...models })
     : undefined;
 }

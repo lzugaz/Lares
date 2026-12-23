@@ -37,13 +37,17 @@ const responseSchema = z.object({
 export type ParallelWebOptions = RemoteTransportDependencies & {
   searchTimeoutMs?: number;
   fetchTimeoutMs?: number;
+  /** A connection's own key, used instead of the server's. */
+  apiKey?: string;
 };
 
 /** Optional MCP backend for the existing builtin web tools; keyless unless PARALLEL_API_KEY is set. */
 export class ParallelWebProvider implements WebProvider {
-  private readonly apiKey = process.env.PARALLEL_API_KEY?.trim();
+  private readonly apiKey: string | undefined;
 
-  constructor(private readonly options: ParallelWebOptions = {}) {}
+  constructor(private readonly options: ParallelWebOptions = {}) {
+    this.apiKey = options.apiKey ?? process.env.PARALLEL_API_KEY?.trim();
+  }
 
   describe() {
     return {

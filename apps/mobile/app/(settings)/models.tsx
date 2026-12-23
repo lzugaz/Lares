@@ -370,7 +370,7 @@ export default function Models() {
             {/* Connections are the account's in every Space, so a Space's override lists only its models. */}
             {target.scope === "account" && !firstConnection ? (
               <ModelProviders
-                catalog={catalog}
+                catalog={[...catalog, ...(media?.connectable ?? [])]}
                 credentials={credentials}
                 onManage={manage}
                 onAdd={addProvider}

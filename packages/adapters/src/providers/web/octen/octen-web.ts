@@ -9,8 +9,12 @@ const responseSchema = z.object({
   }),
 });
 
-export const octenSearch: JsonWebSearch = async (query, maxResults, request) => {
-  const key = process.env.WEB_SEARCH_API_KEY?.trim();
+export const octenSearch: JsonWebSearch = async (
+  query,
+  maxResults,
+  request,
+  key = process.env.WEB_SEARCH_API_KEY?.trim(),
+) => {
   if (!key) throw new Error("Octen web search needs WEB_SEARCH_API_KEY");
   const result = responseSchema.safeParse(
     await request("https://api.octen.ai/search", {

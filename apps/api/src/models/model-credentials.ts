@@ -177,8 +177,8 @@ export async function prepareModelCredential(
   ) {
     throw new ORPCError("BAD_REQUEST", { message: authError });
   }
-  // A media-only connection has no chat model, so it can never become the main model.
-  const defaultModel = modelProviderDefinition(input.provider)?.mediaOnly
+  // A connection without chat models can never become the main model.
+  const defaultModel = modelProviderDefinition(input.provider)?.chatless
     ? null
     : (resolvedCodexModelId ??
       defaultCatalogModelId(input.provider, input.plaintext) ??

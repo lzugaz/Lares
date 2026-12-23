@@ -167,10 +167,10 @@ export function ModelSettingsOverlay({
   );
   const connectionName = (entry: ModelCredential) => {
     const group = groups.find((item) => item.id === entry.provider);
-    return modelConnectionNames(
-      localizeModelEntry(group?.entries[0] ?? { provider: entry.provider }),
-      entry,
-    ).connectionName;
+    const known =
+      group?.entries[0] ?? mediaProviders.find((item) => item.provider === entry.provider);
+    return modelConnectionNames(localizeModelEntry(known ?? { provider: entry.provider }), entry)
+      .connectionName;
   };
   const providerLabel = (id: string) =>
     credentialByProvider.get(id)?.endpointName ??

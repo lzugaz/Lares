@@ -13,6 +13,7 @@ import {
   ConnectionSetupError,
   canonicalPiProviderId,
   DEFAULT_MODEL_CONTEXT_WINDOW,
+  MODEL_KEY_REJECTED_ERROR,
   trimEndChars,
 } from "@lares/contracts";
 import {
@@ -29,6 +30,7 @@ import {
   modelProviderAllowlist,
 } from "../../../models/model-provider-allowlist.js";
 import { modelProviderDefinition } from "../../../models/model-provider-registry.js";
+import { verifyWebSearchKey } from "../../../web/web-key-check.js";
 import { MODEL_CONNECT_TIMEOUT_MS } from "../pi-runtime-limits.js";
 import { maximumModelCallCost } from "../usage/pi-usage.js";
 import { LOCAL_PROVIDER_ID, registerLocalProvider } from "./pi-local-provider.js";
@@ -150,12 +152,26 @@ export async function verifyCatalogProviderApiKey(
   assertHeaderSafeApiKey(input.apiKey.trim());
   const provider = canonicalPiProviderId(input.provider);
   // Public catalogs cannot establish key validity, so only a provider's own check can.
-  const check = modelProviderDefinition(provider)?.keyCheck;
-  if (!check) return;
+  const definition = modelProviderDefinition(provider);
+  const check = definition?.keyCheck;
+  if (!check && !definition?.webSearch) return;
   const requestSignal = AbortSignal.any([
     AbortSignal.timeout(MODEL_CONNECT_TIMEOUT_MS),
     ...(signal ? [signal] : []),
   ]);
+  // A search provider has no read-only key endpoint, so one small search stands in.
+  if (!check) {
+    const rejected = await verifyWebSearchKey(
+      provider,
+      input.apiKey.trim(),
+      definition?.webSearch?.rejectsKey,
+      fetchImpl,
+      requestSignal,
+    );
+    if (signal?.aborted) throw new ConnectionSetupError(KEY_CHECK_CANCELLED);
+    if (rejected) throw new ConnectionSetupError(MODEL_KEY_REJECTED_ERROR);
+    return;
+  }
   let response: Response;
   try {
     response = await fetchImpl(check.url, {

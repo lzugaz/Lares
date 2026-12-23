@@ -27,6 +27,7 @@ import { inferScript } from "../../runtime/scripted-runtime.js";
 import { partitionTools } from "../../tools/builtin-tool-bridge.js";
 import type { FleetRun } from "../../tools/fleet-tools.js";
 import { builtinAgentSkillRecords } from "../../tools/skill-tools.js";
+import { webWithAccountSearch } from "../../web/account-web-search.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
 import { buildApprovalContinuation } from "../lifecycle/run-effects.js";
 import { createReplyState } from "../lifecycle/run-progress.js";
@@ -200,7 +201,7 @@ export async function createRunContext(
   const ctx: RunContext = {
     deps,
     providers: {
-      web,
+      web: webWithAccountSearch(deps, run.userId, web),
       mediaGeneration,
       media: parts.media,
       paidServices,

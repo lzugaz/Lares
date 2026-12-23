@@ -50,13 +50,17 @@ const envelopeSchema = z.object({
 export type KeenableWebOptions = RemoteTransportDependencies & {
   searchTimeoutMs?: number;
   fetchTimeoutMs?: number;
+  /** A connection's own key, used instead of the server's. */
+  apiKey?: string;
 };
 
 /** Optional MCP backend for the existing builtin web tools; keyless unless KEENABLE_API_KEY is set. */
 export class KeenableWebProvider implements WebProvider {
-  private readonly apiKey = process.env.KEENABLE_API_KEY?.trim();
+  private readonly apiKey: string | undefined;
 
-  constructor(private readonly options: KeenableWebOptions = {}) {}
+  constructor(private readonly options: KeenableWebOptions = {}) {
+    this.apiKey = options.apiKey ?? process.env.KEENABLE_API_KEY?.trim();
+  }
 
   describe() {
     return {
