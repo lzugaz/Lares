@@ -6,7 +6,7 @@ have.
 
 Open **Settings → General** and choose **Import an agent**, then pick where the agent comes from.
 Your first bot's opening question also offers **Move from another assistant**, which opens it.
-Import is available in the web app, the desktop app, and for Grok Bot `.zip` exports on iOS and Android.
+Import is available in the web app and the desktop app.
 
 ## From OpenClaw or Hermes
 

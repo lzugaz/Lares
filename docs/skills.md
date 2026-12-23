@@ -48,4 +48,4 @@ The bot posts a **Draft skill** card with the steps it learned, when to use them
 when to ask you first. Edit anything that's off, then choose **Save**. **Test** runs it once, and
 **Add to routine** puts it on a schedule.
 
-Teach a task is available on the web and desktop apps, not on mobile.
+Teach a task is available on the web and desktop apps.

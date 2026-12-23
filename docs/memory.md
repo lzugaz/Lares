@@ -18,8 +18,7 @@ notes in `MEMORY.md` (a self-hosted server can raise this with `LARES_BOT_MEMORY
 or removing notes to make room. You can still add more by hand.
 
 To see what a bot remembers, click its name at the top of the chat and open **Memory**. Each note can
-be edited, downloaded or deleted. In the mobile app, the notes are in the bot's chat settings, where
-you can edit or delete them.
+be edited, downloaded or deleted.
 
 ## Shared memory
 
@@ -27,7 +26,7 @@ Some things every bot should know, such as your name, your company, or how you l
 written. Those go in **Shared memory**: every bot in the [space](./spaces.md) reads these notes and
 keeps them up to date.
 
-Find it in **Settings → Memory**, on the web, desktop and mobile apps.
+Find it in **Settings → Memory**, on web and desktop.
 
 ## Memory providers
 

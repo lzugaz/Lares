@@ -50,8 +50,7 @@ without sending it again.
 For shopping questions, bots can show up to ten products in the chat, each with at least one photo
 and with prices, ratings, stores and links when available. Products appear as cards that scroll
 sideways, and if a product's photos fail to load, its card shows the store's letter instead. On the
-web, you can flip through up to five photos on each card. The mobile app shows the first photo that
-loads. Photos follow **Load web images automatically**: while it is off, cards show the store's
+web, you can flip through up to five photos on each card. Photos follow **Load web images automatically**: while it is off, cards show the store's
 letter and a **Show photos** button loads the photos that are waiting.
 
 When something is left open until a known time ("I'll send the contract on Friday"), the bot may
@@ -63,8 +62,7 @@ can answer later.
 
 ## Bot settings
 
-On web and desktop, click the bot's name at the top of the chat to open its settings. On mobile,
-tap the bot's name to open its profile, then tap **Edit** to open **Chat settings**.
+On web and desktop, click the bot's name at the top of the chat to open its settings.
 
 - **Name** and avatar: pick a shape and color, or upload an image.
 - **Notifications**: **When it finishes or needs input**.
@@ -94,8 +92,7 @@ Under **Advanced**:
 
 Right-click a bot in the sidebar to **Pin** it, **Move to** a section, **Mark as Unread**,
 **Duplicate**, **Archive** or **Delete** it. Archived bots can be restored later. **Export chat**
-downloads a bot or group conversation as a Markdown file (from the sidebar menu on web and desktop,
-or from the bot profile and group settings on mobile).
+downloads a bot or group conversation as a Markdown file (from the sidebar menu on web and desktop).
 
 ## Find things
 

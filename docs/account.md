@@ -31,8 +31,7 @@ Under **Security** you can **Change password** and **Add passkey** to sign in wi
 instead of a password. Some actions, such as exporting data, ask you to confirm it's you first.
 
 You can stay signed in to multiple accounts at once (up to 10 on web and desktop) and switch
-between accounts and saved servers from the account menu on web and desktop, or from the inbox
-title menu and Settings on mobile.
+between accounts and saved servers from the account menu on web and desktop.
 
 ## Credentials
 
@@ -43,12 +42,10 @@ You can add one, replace its value, or remove it. See [Reusable credentials](./b
 ## Organizations
 
 Keep work and personal use apart, each with its own bots and billing. The account menu names the
-organization you're in; open it to switch to another or choose **New organization** (on mobile, the
-**Organization** row under **Account**). Rename or delete the current one in
+organization you're in; open it to switch to another or choose **New organization** . Rename or delete the current one in
 **Settings → Organization**; deleting one cancels its plan and removes its bots and data.
 
-To bring your team in, open **Members** there (on mobile, the **Organization** row under
-**Account**, then **Organization settings**), enter an email and choose **Invite**. Each person
+To bring your team in, open **Members** there enter an email and choose **Invite**. Each person
 gets a private space of their own; [share a space](./spaces.md#share-a-space) to work together.
 The owner and admins invite people, change roles and remove members.
 
@@ -56,8 +53,7 @@ The owner and admins invite people, change roles and remove members.
 
 On web and desktop, **Settings → Usage** shows runs, tokens and cost by model, along with
 remaining allowance and reset times for connected ChatGPT and Claude subscriptions (with a refresh
-button per connection). On mobile, **Settings** shows a **Usage** summary and subscription
-allowances under **Account**. For a breakdown by model, type `/` at the start of a draft
+button per connection). For a breakdown by model, type `/` at the start of a draft
 in a bot chat and choose **Settings: Usage**.
 
 ## Your data

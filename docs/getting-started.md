@@ -1,13 +1,13 @@
 # Getting started
 
 Lares gives you AI bots that each do a job for you. Each one has its own conversations, memory,
-routines, and computer, and you can reach it from the web, desktop, and mobile apps.
+routines, and computer, and you can reach it from the desktop app or a browser.
 
 ## Start with your first bot
 
 1. Run your own instance with the [self-hosting guide](./self-host.md), then sign in to it.
 2. When you set up a new account, Lares creates your personal assistant, **Assistant**. On the
-   web and desktop, its chat opens automatically. On mobile, tap **Assistant** in the bot list. If
+   web and desktop, its chat opens automatically. If
    there isn't a bot in your current space, choose **New bot**.
 3. Tell it what to call you and what you do. It then offers to connect your email and calendar,
    and to set up a **Morning brief** (today's calendar, important new email, anything waiting on

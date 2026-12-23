@@ -1,6 +1,6 @@
 # Reusable credentials
 
-Ask a bot to connect an API using a key or password. It calls `request_secret` with a reference name and an HTTPS service origin. The protected card shows that origin before you save. Web, Electron and mobile use the same backend; the value is cleared from the input when submission starts and is omitted from messages, events and model input.
+Ask a bot to connect an API using a key or password. It calls `request_secret` with a reference name and an HTTPS service origin. The protected card shows that origin before you save. The value is cleared from the input when submission starts and is omitted from messages, events and model input.
 
 For example, the bot can request:
 
@@ -153,8 +153,7 @@ A contact is a name, address, phone or email, the user's own or someone else's, 
 
 ## Managing the vault
 
-Owners can manage what is saved without asking the bot. Open **Settings → Vault** on web, the
-desktop app or mobile. It lists every item by its title, which the owner can change (a card without
+Owners can manage what is saved without asking the bot. Open **Settings → Vault** on web or the desktop app. It lists every item by its title, which the owner can change (a card without
 one shows as "Visa ·· 4242", a login as its site), with a line from the item: a login's username, a
 card's expiry, a contact's name and city. New adds a login, card, contact, API key or variable.
 Opening an item shows its fields; protected values show only after you confirm it's you. From

@@ -8,9 +8,6 @@ and one for home.
 On web and desktop, choose **Create** (the **+** at the top of the sidebar), then
 **New private space**. You switch to it from the sidebar.
 
-On iOS and Android, tap **Create** (the **+** at the top of the chat list), then
-**New private space**. Enter a name and tap **Create space**.
-
 Each space has its own bots, groups and sections. Most people only need one. Add a space when
 work must stay apart: a client, a side project, or personal life.
 
@@ -40,7 +37,7 @@ Open the space's **Settings** and choose **Invite** next to **Members**. People 
 [organization](./account.md#organizations) are listed there to add at once. For anyone else,
 choose **Invite by email** or **Copy invite link**. A link works once and expires after 7 days. To
 stop links you sent but nobody has used, choose **⋯** next to **Invite**, then
-**Cancel open invites** (on iOS and Android it is a row under the members list).
+**Cancel open invites** .
 
 Someone outside your organization sees what sharing means and chooses **Join**. They join that
 space only: it shows up in their space list next to their own spaces, and your other spaces stay

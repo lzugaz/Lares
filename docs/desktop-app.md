@@ -19,9 +19,6 @@ The first time it opens, the app asks which server to use:
   owner by itself (no login, sign-up or sign-out screen, on Mac and Windows), nobody else can create
   accounts on it, and only this computer can reach it by default. A browser pointed at it shows no
   form either; open the app instead. A plain self-hosted server keeps its own sign-in.
-  To connect a phone on an always-on host, turn on **Phone access** in **Settings → Computers**
-  and scan the pairing QR code from the mobile app
-  ([details](./self-host-clients.md#desktop-this-computer-servers)).
 - **Existing instance**: connect to a Lares server you or your team already run. Enter its
   **Server address** and choose **Check connection**.
 

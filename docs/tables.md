@@ -6,7 +6,7 @@
 
 A table is a small database that you and your bots fill in, like a simple spreadsheet. Choose
 **Tables** in the navigation rail on web and desktop (or from the account menu on a narrow
-screen). The iOS and Android apps show tables and their rows but don't edit them.
+screen).
 
 Select **New table**, name it, and optionally pick a CSV file to import. Types are guessed from
 the data. In the grid you can edit a cell by typing in it, add and delete rows and columns, rename
@@ -65,4 +65,3 @@ table holds at most 10,000 rows. Privacy mode is unchanged.
 - [Pages](./pages.md) can't show a table's live data yet.
 - Account exports include tables, rows and bot access, but not who changed what.
 - Deleting a row leaves links to it in other tables empty rather than removing them.
-- On mobile tables are view-only.

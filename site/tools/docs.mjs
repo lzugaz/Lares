@@ -12,7 +12,7 @@ const REPO = "https://github.com/lzugaz/Lares";
 
 /** An allowlist: only the guides named here are published, so a new file in docs/ stays off the site. */
 const GUIDES = [
-  ["Start here", ["getting-started", "desktop-app", "mobile-app"]],
+  ["Start here", ["getting-started", "desktop-app"]],
   [
     "Bots",
     ["bots-and-chats", "groups", "routines", "memory", "skills", "approvals", "pages", "tables"],

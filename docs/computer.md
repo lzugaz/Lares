@@ -11,12 +11,10 @@ full-window view, or **Wake** if the computer is asleep. The computer also start
 it and goes to sleep when idle. In the full-window view, choose **Save screenshot** to download a
 picture of what the screen shows right now, such as a code or an error you want to keep.
 
-On mobile, tap the bot's name at the top of its chat to open its profile, then tap **Computer**.
-
 ## Take control
 
 Choose **Take control** to use the screen yourself, for example to sign in to a site. The header
-shows **You have control** until you choose **Release control** (**Release** on mobile). You can
+shows **You have control** until you choose **Release control** . You can
 copy and paste text to and from the remote desktop directly in the built-in viewer.
 
 When the bot hits something only you can do, such as a CAPTCHA or a code texted to your phone, it
@@ -65,7 +63,7 @@ has sent is also under **Artifacts** in the account menu.
 
 Ask a bot to attach a screenshot of its own graphical computer to a Lares chat, or include the
 request in a routine. The bot takes a fresh screenshot when it calls `attach_file` with
-`screenshot: true`. The image appears as an ordinary attachment on web, desktop, and mobile,
+`screenshot: true`. The image appears as an ordinary attachment on web and desktop,
 subject to the same access, approvals, and size limits. Anyone who can access the attachment can
 see everything visible in the screenshot, including sensitive information on the screen.
 If a run starts from an outside request or reads outside content, sharing a screenshot goes
@@ -78,9 +76,6 @@ To have a bot react to files changing, use a [routine](./routines.md) that watch
 On web and desktop, open the bot's computer. If the screen cannot connect, try **Reconnect**. If the computer failed to start, try
 **Restart computer**.
 If a repair is available, its button appears with the error.
-
-On mobile, open the bot's profile and choose **Edit**, then **Advanced**. A repair action appears
-when the computer is in an error state.
 
 **Restore last save** puts the computer back to its last saved workspace, rebuilding its system
 where it can. Unsaved work is lost.

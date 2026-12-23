@@ -51,8 +51,7 @@ inexpensive model works well here. See [Approvals](./approvals.md).
 
 ## Per bot and per routine
 
-To give one bot a different model, open its settings, expand **Settings** (**Advanced** on
-mobile), and choose its **Model** and **Thinking**. A [routine](./routines.md) can also have its own
+To give one bot a different model, open its settings, expand **Settings** and choose its **Model** and **Thinking**. A [routine](./routines.md) can also have its own
 model, for example a cheaper one for a simple daily check.
 
 > [!TIP]
@@ -63,8 +62,7 @@ model, for example a cheaper one for a simple daily check.
 
 On web and desktop, **Settings → Usage** shows runs, tokens and cost by model, plus remaining
 allowance and reset times for connected ChatGPT and Claude subscriptions (with a refresh button per
-connection). On mobile, **Settings** shows a **Usage** summary and subscription allowances under
-**Account**. For a breakdown by model, type `/` at the start of a draft
+connection). For a breakdown by model, type `/` at the start of a draft
 in a bot chat and choose **Settings: Usage**.
 
 ## Compatible server wire protocol
