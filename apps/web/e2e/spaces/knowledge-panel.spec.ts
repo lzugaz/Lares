@@ -191,8 +191,10 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   await expect(botDocEditor).toHaveValue(new RegExp(botMarker));
   await botMemory.getByRole("button", { name: "Cancel", exact: true }).click();
 
-  // Skills belong to the person in this space, so they open from the account menu, not bot settings.
-  await expect(settings.getByTestId("bot-knowledge-skills")).toHaveCount(0);
+  // Bot settings list the skills the bot can use; new ones are written in the Skills library.
+  const botSkills = settings.getByTestId("bot-knowledge-skills");
+  await expect(botSkills).toBeVisible();
+  await expect(botSkills.getByRole("button", { name: "New skill", exact: true })).toHaveCount(0);
   const openSkills = async () => {
     await page.getByTestId("user-menu-trigger").click();
     await page.getByRole("button", { name: "Skills", exact: true }).click();
