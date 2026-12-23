@@ -958,6 +958,7 @@ describe("a schedule_update that needs an approval preview", () => {
             updateMany: vi.fn(async () => ({ count: 1 })),
           },
           bot: { findFirst: vi.fn(async () => ({ id: "bot-1", userId: owner })) },
+          run: { findMany: vi.fn(async () => []) },
           steeringMessage: { findFirst: vi.fn(async () => null) },
         },
         jobs: { enqueue: vi.fn(async () => undefined), cancel: vi.fn(async () => undefined) },

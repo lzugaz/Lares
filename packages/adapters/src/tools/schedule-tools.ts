@@ -1,4 +1,9 @@
-import type { ConnectorProvider, JobPublisher, SecretStore } from "@lares/adapter-kit";
+import type {
+  ConnectorProvider,
+  JobPublisher,
+  SandboxProvider,
+  SecretStore,
+} from "@lares/adapter-kit";
 import { routineJobKey, routineWakeupJob } from "@lares/adapter-kit";
 import type { ChatPreferencesPatch, RoutineWatch } from "@lares/contracts";
 import { ROUTINE_NAME_MAX_LENGTH, RoutineWatchSchema, TimeZoneSchema } from "@lares/contracts";
@@ -33,6 +38,7 @@ import {
   routineEdited,
   routineNoticeTarget,
 } from "../routines/routine-notice.js";
+import { stopRoutineRuns } from "../routines/routine-stop.js";
 import type { RoutineEvents } from "../routines/routine-triggers.js";
 import {
   hasRoutineEvents,
@@ -325,6 +331,8 @@ export interface ScheduleToolDeps {
   prisma: PrismaClient;
   events: ThreadEvents;
   jobs: JobPublisher;
+  /** Lets switching a routine off also kill what its stopped runs left going. */
+  sandbox?: SandboxProvider;
   /** Where this server receives mail, if it does; an email trigger needs it. */
   inboundEmailDomain?: string;
   /** Holds the bot's webhook key, made when a routine first needs one. */
@@ -615,23 +623,47 @@ async function activeRoutineConflict(
     threadId: string;
     memberUserId?: string | null;
     name: string;
+    prompt: string;
   },
 ): Promise<string | undefined> {
   // The limit is the bot's, so members' private routines count though the caller can't see them.
-  const active = await runAsSystem("bot active routine limit", () =>
+  const routines = await runAsSystem("bot active routine limit", () =>
     prisma.routine.findMany({
-      where: { spaceId: input.spaceId, botId: input.botId, active: true },
-      select: { id: true, name: true, threadId: true, memberUserId: true },
+      where: { spaceId: input.spaceId, botId: input.botId },
+      select: {
+        id: true,
+        name: true,
+        prompt: true,
+        threadId: true,
+        memberUserId: true,
+        active: true,
+        crons: true,
+        lastRunAt: true,
+        nextRunAt: true,
+      },
     }),
   );
-  const sameName = active.find((row) => {
-    const sameScope = input.memberUserId
+  const inScope = routines.filter((row) =>
+    input.memberUserId
       ? row.memberUserId === input.memberUserId
-      : row.memberUserId === null && row.threadId === input.threadId;
-    return sameScope && row.name.trim().toLowerCase() === input.name.toLowerCase();
-  });
+      : row.memberUserId === null && row.threadId === input.threadId,
+  );
+  const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const active = routines.filter((row) => row.active !== false);
+  const sameName = inScope.find((row) => row.active !== false && sameText(row.name, input.name));
   if (sameName) {
     return `An active routine named "${sameName.name}" (${sameName.id}) is already scheduled. Do not create it again; update or cancel it to change it.`;
+  }
+  // Off is the person's answer, so the same work is not made again around it. A one-time
+  // schedule that already ran is finished, not switched off.
+  const switchedOff = inScope.find(
+    (row) =>
+      row.active === false &&
+      !(isOneShotRoutineCrons(row.crons) && row.lastRunAt && !row.nextRunAt) &&
+      (sameText(row.name, input.name) || sameText(row.prompt, input.prompt)),
+  );
+  if (switchedOff) {
+    return `"${switchedOff.name}" (${switchedOff.id}) is switched off. Do not create a replacement. Only if the user asks for it again, turn it back on with schedule_update active true.`;
   }
   if (active.length >= MAX_ACTIVE_ROUTINES_PER_BOT) {
     return `This bot already has ${MAX_ACTIVE_ROUTINES_PER_BOT} active routines. Cancel one before adding another.`;
@@ -674,6 +706,7 @@ export async function createScheduleFromTool(
     threadId: routineThreadId,
     memberUserId: input.memberUserId,
     name,
+    prompt,
   });
   if (conflict) return { error: conflict };
 
@@ -1118,6 +1151,8 @@ export async function updateScheduleFromTool(
     /** Only the routines this run's viewer may see. */
     visible?: Prisma.RoutineWhereInput;
     routineId: string;
+    /** The calling run, which switching its own routine off leaves to finish. */
+    runId?: string;
     name?: string;
     prompt?: string;
     /** Changes to the stored prompt, in place of a whole new one. */
@@ -1420,6 +1455,14 @@ export async function updateScheduleFromTool(
     nextRunAt?.getTime() !== existing.nextRunAt?.getTime();
 
   const expectedPrompt = editsPrompt ? existing.prompt : input.expected?.prompt;
+  // A bare pause depends on nothing that was read, so a run firing meanwhile cannot refuse it.
+  const onlyOff =
+    input.active === false &&
+    !retime &&
+    !watchChanged &&
+    !edit.filters &&
+    input.on === undefined &&
+    input.endAt === undefined;
 
   // The owner is part of the write, so a routine that changed hands since the read is left alone.
   // A name or prompt edit writes only those fields, so a run claimed meanwhile keeps its advance;
@@ -1430,7 +1473,9 @@ export async function updateScheduleFromTool(
       userId: existing.userId,
       id: existing.id,
       bot: { archivedAt: null },
-      ...(timingChanged ? { active: existing.active, nextRunAt: existing.nextRunAt } : {}),
+      ...(timingChanged && !onlyOff
+        ? { active: existing.active, nextRunAt: existing.nextRunAt }
+        : {}),
       // A watch added since the read keeps its routine alongside the chat; a new interval applies
       // only to the watch it was read with.
       ...(inChat ? { watch: { equals: Prisma.DbNull } } : {}),
@@ -1447,7 +1492,10 @@ export async function updateScheduleFromTool(
       ...(name === undefined ? {} : { name }),
       ...(prompt === undefined ? {} : { prompt }),
       ...(inChat === undefined ? {} : { inChat }),
-      ...(timingChanged ? { crons, timezone, active, nextRunAt } : {}),
+      ...(timingChanged && !onlyOff ? { crons, timezone, active, nextRunAt } : {}),
+      // An explicit on or off is the user's own choice, so restoring a bot must not undo it.
+      ...(input.active === undefined ? {} : { resumeOnRestore: false }),
+      ...(onlyOff ? { active: false, nextRunAt: null } : {}),
       ...(watchChanged && watch ? { watch: watch as Prisma.InputJsonValue } : {}),
       ...(edit.eventChanged ? { watchState: Prisma.DbNull } : {}),
       ...(eventsChanged ? events : {}),
@@ -1467,6 +1515,13 @@ export async function updateScheduleFromTool(
   if (timingChanged) {
     if (active && nextRunAt) await deps.jobs.enqueue(routineWakeupJob(existing.id, nextRunAt));
     else if (existing.active) await deps.jobs.cancel(routineJobKey(existing.id));
+  }
+  if (input.active === false) {
+    await stopRoutineRuns(
+      deps,
+      { id: existing.id, spaceId: input.spaceId },
+      { keepRunId: input.runId },
+    );
   }
   try {
     await deps.events.append({
@@ -1512,6 +1567,8 @@ export async function cancelScheduleFromTool(
     visible?: Prisma.RoutineWhereInput;
     routineId?: string;
     name?: string;
+    /** The calling run, which deleting its own routine leaves to finish. */
+    runId?: string;
   },
 ) {
   const routineId = input.routineId?.trim();
@@ -1542,6 +1599,16 @@ export async function cancelScheduleFromTool(
       : { error: "Schedule not found." };
   }
 
+  // Off first, so nothing new is claimed while its runs stop; a delete would unlink them.
+  await deps.prisma.routine.updateMany({
+    where: { ...scope, id: existing.id },
+    data: { active: false, nextRunAt: null },
+  });
+  await stopRoutineRuns(
+    deps,
+    { id: existing.id, spaceId: input.spaceId },
+    { keepRunId: input.runId },
+  );
   // The scope is part of the delete, so the routine cannot change hands between the read and it.
   const { count } = await deps.prisma.routine.deleteMany({ where: { ...scope, id: existing.id } });
   if (count === 0) return { error: "Schedule not found." };

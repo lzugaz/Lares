@@ -21,6 +21,8 @@ import {
   routineNoticeTarget,
   runBeforeEnd,
   stableStringify,
+  stopRoutineRuns,
+  stopThreadRuns,
   validateMcpRoutineEvent,
   validateRoutineWatch,
   wakeRun,
@@ -65,7 +67,6 @@ import {
   routineView,
   routineViews,
 } from "../routines/routines.js";
-import { stopThreadRuns } from "../threads/thread-stop.js";
 import type { RouterContext } from "./context.js";
 
 /** A watch the caller wrote that cannot be checked is theirs to fix; anything else is a fault. */
@@ -247,8 +248,8 @@ export function routinesRoutes(ctx: RouterContext) {
           await stopThreadRuns(
             deps,
             actor,
-            { kind: "bot", botId: bot.id, threadId: run.threadId, bot },
-            input,
+            { kind: "bot", botId: bot.id, threadId: run.threadId },
+            { routineId: input.routineId, runIds: [input.runId] },
           );
         }
         return { ok: true as const };
@@ -525,7 +526,14 @@ export function routinesRoutes(ctx: RouterContext) {
                   ),
                 })
               : null;
-        const writesSchedule = nextRunAt?.getTime() !== existing.nextRunAt?.getTime();
+        // Switching off depends on nothing that was read, so it is not fenced: a routine that
+        // fires every minute must not be able to refuse its own off switch.
+        const onlyOff =
+          input.active === false &&
+          Object.entries(input).every(
+            ([key, value]) => key === "routineId" || key === "active" || value === undefined,
+          );
+        const writesSchedule = onlyOff || nextRunAt?.getTime() !== existing.nextRunAt?.getTime();
         // An explicit on/off must not undo an enable, a disable or a finished one-shot that landed
         // after the read; neither may a schedule change computed from the old on/off state.
         const writesActive =
@@ -541,7 +549,7 @@ export function routinesRoutes(ctx: RouterContext) {
               // Optimistic fence: every write must match the snapshot it was
               // computed from, so concurrent edits never silently overwrite
               // each other's prompt/name/notify/any other field.
-              updatedAt: existing.updatedAt,
+              ...(onlyOff ? {} : { updatedAt: existing.updatedAt }),
               ...(touchesModel
                 ? {
                     modelProvider: existing.modelProvider,
@@ -549,8 +557,8 @@ export function routinesRoutes(ctx: RouterContext) {
                     thinkingLevel: existing.thinkingLevel,
                   }
                 : {}),
-              ...(writesSchedule ? { nextRunAt: existing.nextRunAt } : {}),
-              ...(writesActive ? { active: existing.active } : {}),
+              ...(writesSchedule && !onlyOff ? { nextRunAt: existing.nextRunAt } : {}),
+              ...(writesActive && !onlyOff ? { active: existing.active } : {}),
             },
             data: {
               name: input.name,
@@ -635,6 +643,10 @@ export function routinesRoutes(ctx: RouterContext) {
             await deps.jobs.cancel(routineJobKey(row.id));
           }
         }
+        // Off means off: whatever it already queued or started stops too.
+        if (input.active === false && (existing.active || onlyOff)) {
+          await stopRoutineRuns(deps, row);
+        }
         if (routineEdited(existing, row)) {
           await postRoutineNotice(deps, {
             ...routineNoticeTarget(existing),
@@ -655,8 +667,14 @@ export function routinesRoutes(ctx: RouterContext) {
           },
         });
         if (!existing) throw new IsolationError();
-        await deps.prisma.routine.delete({ where: { id: existing.id } });
+        // Off first, so nothing new is claimed while its runs stop; a delete would unlink them.
+        await deps.prisma.routine.updateMany({
+          where: { id: existing.id },
+          data: { active: false, nextRunAt: null },
+        });
         await deps.jobs.cancel(routineJobKey(existing.id));
+        await stopRoutineRuns(deps, existing);
+        await deps.prisma.routine.delete({ where: { id: existing.id } });
         await postRoutineNotice(deps, {
           ...routineNoticeTarget(existing),
           change: "deleted",

@@ -1,5 +1,5 @@
+import { stopThreadRuns } from "@lares/adapters";
 import { endLive, renewLive, startLive } from "../live/live-sessions.js";
-import { stopThreadRuns } from "../threads/thread-stop.js";
 import { resolveThreadTarget } from "../threads/thread-target.js";
 import type { RouterContext } from "./context.js";
 

@@ -84,6 +84,7 @@ describe("routine rows from the schedule tools", () => {
           findFirst: vi.fn(async () => existing),
           updateMany: vi.fn(async () => ({ count: 1 })),
         },
+        run: { findMany: vi.fn(async () => []) },
       },
       events: { append: vi.fn(async () => undefined) },
       jobs: jobs(),
@@ -117,8 +118,10 @@ describe("routine rows from the schedule tools", () => {
         routine: {
           count: vi.fn(async () => 1),
           findFirst: vi.fn(async () => ({ id: "routine-1", name: "Daily", threadId: "thread" })),
+          updateMany: vi.fn(async () => ({ count: 1 })),
           deleteMany: vi.fn(async () => ({ count: 1 })),
         },
+        run: { findMany: vi.fn(async () => []) },
       },
       events: { append: vi.fn() },
       jobs: jobs(),

@@ -124,7 +124,9 @@ runs only on items or events it can confirm match.
 ## Test, pause and review
 
 - **Test run** runs a saved routine now.
-- Turn off **Active** to pause a routine without deleting it.
+- Turn off **Active** to pause a routine without deleting it. A run of that routine that is queued,
+  running or waiting for you stops too, and so does deleting the routine. A run that a message or
+  event already started can be stopped in the chat where it runs.
 - **Run history** shows each past run and its result.
 - A running routine shows **Running** in the list, with **Stop**.
 

@@ -302,6 +302,7 @@ export const taskTools: ToolHandlers = {
       ...(target.groupThreadId ? { threadId: target.groupThreadId } : {}),
       routineId: args.routineId ? String(args.routineId) : undefined,
       name: args.name ? String(args.name) : undefined,
+      runId: run.id,
     });
     return call.finish(cancelled);
   },
@@ -453,6 +454,7 @@ async function onScheduleUpdateCall<T>(
     botId: target.botId,
     visible: await routineVisibilityFor(ctx, target.botId),
     userId: run.userId,
+    runId: run.id,
     threadId: target.threadId,
     ...(target.groupThreadId ? { scopeThreadId: target.groupThreadId } : {}),
     ...scheduleUpdateInput(args),

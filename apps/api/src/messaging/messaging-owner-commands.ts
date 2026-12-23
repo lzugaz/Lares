@@ -1,5 +1,11 @@
 import type { MessagingInboundMessage } from "@lares/adapter-kit";
-import { linkedChatThread, ownerStopKey } from "@lares/adapters";
+import {
+  cancelThreadRuns,
+  finishThreadStop,
+  linkedChatThread,
+  ownerStopKey,
+  STOPPED_BY_MESSAGE_NOTE,
+} from "@lares/adapters";
 import type { MessagingCommand } from "@lares/core";
 import type { Prisma } from "@lares/db";
 import {
@@ -10,11 +16,6 @@ import {
   sharedBotMessagingIdentity,
   THREAD_LOCK_TRANSACTION_OPTIONS,
 } from "@lares/db";
-import {
-  cancelThreadRuns,
-  finishThreadStop,
-  STOPPED_BY_MESSAGE_NOTE,
-} from "../threads/thread-stop.js";
 import type { IdentityRow, MessagingInboundDeps } from "./messaging-inbound.js";
 import { senderName } from "./messaging-routine-wakes.js";
 

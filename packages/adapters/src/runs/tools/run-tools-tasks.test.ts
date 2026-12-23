@@ -88,6 +88,7 @@ function groupRun() {
     deps: {
       prisma: {
         routine: { count, findMany, findFirst, deleteMany, updateMany },
+        run: { findMany: vi.fn(async () => []) },
         bot: {
           findMany: findBots,
           findFirst: vi.fn(

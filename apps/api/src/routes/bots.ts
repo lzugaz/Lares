@@ -18,6 +18,7 @@ import {
   relabelVaultItem,
   revealBotSecret,
   SpaceVaultNotInUseError,
+  stopBotCheckIns,
   stopCancelledGroupRuns,
   storeBotSecret,
   storeBotWebhookKey,
@@ -512,6 +513,9 @@ export function botsRoutes(ctx: RouterContext) {
           throw error;
         });
         if (!updated) throw new ClientError("CONFLICT", "Avatar changed. Open the editor again.");
+        if (input.dailyCheckIns === false) {
+          await stopBotCheckIns(deps, { id: input.botId, spaceId: context.actor.spaceId });
+        }
         for (const setting of changedBotSettings(existing, input)) {
           deps.analytics?.capture(context.actor.userId, { name: "bot_setting_changed", setting });
         }

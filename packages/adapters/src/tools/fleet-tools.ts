@@ -48,6 +48,7 @@ import { resolveModelChoice } from "../models/model-choice.js";
 import type { BotModelChangeDeps } from "../models/model-selection.js";
 import { validateBotModelChange } from "../models/model-selection.js";
 import { routineEndInZone } from "../routines/routine-end.js";
+import { stopBotCheckIns } from "../routines/routine-stop.js";
 import {
   hasRoutineEvents,
   NO_ROUTINE_EVENTS,
@@ -1478,6 +1479,14 @@ export async function updateOwnBotFromTool(
       dailyCheckIns: true,
     },
   });
+  if (patch.dailyCheckIns === false) {
+    await stopBotCheckIns(
+      deps,
+      { id: bot.id, spaceId: run.spaceId },
+      // A check-in or follow-up run switching them off still says so.
+      { keepRunId: run.id },
+    );
+  }
   try {
     await deps.events.append({
       spaceId: run.spaceId,

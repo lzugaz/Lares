@@ -151,8 +151,10 @@ describe("space change procedures", () => {
           space: unpausedSpace,
           routine: {
             findFirst: vi.fn(async () => ({ id: "routine-1" })),
+            updateMany: vi.fn(async () => ({ count: 1 })),
             delete: vi.fn(async () => ({})),
           },
+          run: { findMany: vi.fn(async () => []) },
         },
         jobs: { cancel: vi.fn(async () => {}) },
         events: { publishSpaceChange },

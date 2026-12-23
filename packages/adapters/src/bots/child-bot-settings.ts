@@ -8,6 +8,7 @@ import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import type { BotComputerSwitchDeps } from "../computers/bot-computer-switch.js";
 import { switchBotComputer } from "../computers/bot-computer-switch.js";
+import { stopBotCheckIns } from "../routines/routine-stop.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import type { FleetDeps, FleetPrepareDeps, FleetRun } from "../tools/fleet-tools.js";
 import {
@@ -215,9 +216,12 @@ export async function prepareChildBotUpdate(
  */
 export async function updateChildBot(
   deps: Pick<FleetDeps, "prisma"> &
-    Pick<ExecutorDeps, "artifacts"> &
+    Pick<ExecutorDeps, "artifacts" | "jobs"> &
     Pick<BotComputerSwitchDeps, "home" | "sandbox"> & {
-      events: Pick<ThreadEvents, "append" | "notify" | "draftRecordingsOfLease">;
+      events: Pick<
+        ThreadEvents,
+        "append" | "notify" | "draftRecordingsOfLease" | "publishSpaceChange"
+      >;
       runSecrets: readonly string[];
     },
   run: FleetRun,
@@ -305,6 +309,9 @@ export async function updateChildBot(
       if (error instanceof ClientError) return { error: error.message };
       throw error;
     }
+  }
+  if (patch.dailyCheckIns === false) {
+    await stopBotCheckIns(deps, { id: child.id, spaceId: run.spaceId });
   }
   return { ok: true };
 }
