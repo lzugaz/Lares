@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
+- **Keep typing while a bot replies.** Send a follow-up at any time, in a chat or a group: it shows in the chat at once and the bot takes it up in its current reply or right after. **Stop** stays beside **Send**.
+
 - **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
 
 ### Fixed
