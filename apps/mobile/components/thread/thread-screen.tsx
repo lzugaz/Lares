@@ -5,6 +5,7 @@ import {
   isRunWaitingOnUser,
   isRunWorking,
   liveActivityLine,
+  liveActivityStep,
   liveMessageComposing,
   messageAuthorName,
   newClientId,
@@ -15,6 +16,7 @@ import {
 } from "@lares/core";
 import { cronLabels } from "@lares/i18n/cron";
 import { imageSkipFailedLabel } from "@lares/i18n/image-skip";
+import { activityStepLabel, idleActivityLabel } from "@lares/i18n/live-activity";
 import { bestEffort } from "@lares/logging/best-effort";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -318,6 +320,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     (message) => message.id.startsWith("progress:") && liveMessageComposing(message.blocks),
   );
   const activityLine = liveActivityLine(snap?.messages ?? []);
+  const activityStep = liveActivityStep(snap?.messages ?? []);
   const workingRoutine = workingRoutineName(snap?.activeRuns ?? (snap?.run ? [snap.run] : []));
   const userBubble = useMemo(
     () => (!inGroup && titleBot ? chatUserBubbleColors(titleBot.color, titleBot.id) : undefined),
@@ -617,8 +620,12 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
       }))}
       atBottom={!scroll.state.detached}
       label={
-        activityLine ??
-        (workingRoutine ? t`Running ${ph({ name: workingRoutine })}…` : t`Thinking…`)
+        activityStep
+          ? activityStepLabel(activityStep)
+          : (activityLine ??
+            (workingRoutine
+              ? t`Running ${ph({ name: workingRoutine })}…`
+              : idleActivityLabel(workingBots.map((bot) => bot.status ?? ""))))
       }
     />
   );

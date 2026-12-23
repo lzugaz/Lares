@@ -17780,3 +17780,219 @@ msgstr "Retenção zero de dados"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "CEP ou código postal"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Perguntando a outro bot"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Anexando {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Anexando um arquivo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Consultando a memória"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Verificando as rotinas"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Verificando seus bots"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Verificando suas páginas"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Conectando um app"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Criando uma tabela"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Criando um vídeo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Criando uma imagem"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Procurando a ferramenta certa"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Reunindo produtos"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Passando o trabalho para {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Passando o trabalho para um ajudante"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Revendo a conversa"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Procurando nos arquivos"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Fazendo um gráfico"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Montando uma tabela"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Abrindo {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Abrindo um arquivo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Abrindo uma página da web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Organizando seus bots"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Fazendo uma ligação"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Preparando uma pergunta para você"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Lendo {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Lendo um arquivo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Lendo uma habilidade"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Lendo uma tabela"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Lendo uma página da web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Lendo e-mails"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Lendo sua agenda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Executando um comando no seu computador"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Salvando uma nota na memória"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Pesquisando na web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Pesquisando na web por {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Enviando um e-mail"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Configurando um bot"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Atualizando uma rotina"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Atualizando uma habilidade"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Atualizando uma tabela"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Atualizando e-mails"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Atualizando sua agenda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Usando {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Usando um app conectado"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Usando uma ferramenta"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Usando uma página da web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Usando o computador"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Esperando você assumir"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Esperando sua resposta"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Escrevendo {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Escrevendo um arquivo"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Escrevendo uma página"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Escrevendo para você"

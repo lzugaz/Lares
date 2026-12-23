@@ -17775,3 +17775,219 @@ msgstr "Без збереження даних"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Поштовий індекс"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Запитує іншого бота"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Долучає {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Долучає файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Перевіряє пам’ять"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Перевіряє сценарії"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Перевіряє ваших ботів"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Перевіряє ваші сторінки"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Підключає застосунок"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Створює таблицю"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Створює відео"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Створює зображення"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Шукає відповідний інструмент"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Добирає товари"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Передає роботу: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Передає роботу помічнику"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Переглядає листування"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Переглядає файли"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Будує діаграму"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Складає таблицю"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Відкриває {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Відкриває файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Відкриває вебсторінку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Впорядковує ваших ботів"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Телефонує"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Готує запитання для вас"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Читає {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Читає файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Читає навичку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Читає таблицю"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Читає вебсторінку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Читає пошту"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Читає ваш календар"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Виконує команду на вашому комп’ютері"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Зберігає нотатку в пам’ять"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Шукає в інтернеті"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Шукає в інтернеті: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Надсилає листа"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Налаштовує бота"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Оновлює сценарій"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Оновлює навичку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Оновлює таблицю"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Оновлює пошту"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Оновлює ваш календар"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Використовує {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Використовує підключений застосунок"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Використовує інструмент"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Працює з вебсторінкою"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Працює на комп’ютері"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Чекає, поки ви візьмете керування"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Чекає на вашу відповідь"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Пише {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Пише файл"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Пише сторінку"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Пише вам"

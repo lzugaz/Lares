@@ -13,6 +13,7 @@ import {
   groupVoiceChats,
   isPeerReceiptBlocks,
   liveActivityLine,
+  liveActivityStep,
   liveMessageComposing,
   peerExchangeLines,
   projectBotMentions,
@@ -22,6 +23,7 @@ import {
   unreadDividerMessageId,
   voiceChatHoldsMessage,
 } from "@lares/core";
+import { activityStepLabel, idleActivityLabel, waitingOnYouLabel } from "@lares/i18n/live-activity";
 import type { GroupAvatarMember } from "@lares/ui-web";
 import { Button, Spinner } from "@lares/ui-web";
 import { i18n } from "@lingui/core";
@@ -90,6 +92,7 @@ export const Transcript = memo(function Transcript({
   answerableAskIds,
   dismissableAskIds,
   running,
+  waiting,
   workingBots,
   workingRoutine,
   onCallBack,
@@ -136,6 +139,8 @@ export const Transcript = memo(function Transcript({
   answerableAskIds: Set<string>;
   dismissableAskIds: Set<string>;
   running: boolean;
+  /** What a paused run is waiting for this person to do. */
+  waiting?: "approval" | "answer" | "takeover" | null;
   workingBots: GroupAvatarMember[];
   workingRoutine?: string;
   /** Calls the bot back from a missed call in the transcript. */
@@ -309,8 +314,13 @@ export const Transcript = memo(function Transcript({
   );
   const shownItems = showTail ? items.slice(-FIRST_FRAME_ROWS) : items;
   const continuedSenderIds = continuedSenderMessageIds(shownItems, separatorIds, unreadDividerId);
-  const workingLabel =
-    liveActivityLine(messages) ?? (workingRoutine ? t`Running ${workingRoutine}…` : t`Thinking…`);
+  const step = liveActivityStep(messages);
+  const workingLabel = step
+    ? activityStepLabel(step)
+    : (liveActivityLine(messages) ??
+      (workingRoutine
+        ? t`Running ${workingRoutine}…`
+        : idleActivityLabel(workingBots.map((bot) => bot.status ?? ""))));
   const [quoteDraft, setQuoteDraft] = useState<{
     message: ThreadMessage;
     text: string;
@@ -821,6 +831,11 @@ export const Transcript = memo(function Transcript({
             (message) => message.id.startsWith("progress:") && liveMessageComposing(message.blocks),
           ) ? (
             <ActiveBotGlyph bots={workingBots} label={workingLabel} />
+          ) : null}
+          {!running && waiting ? (
+            <p role="status" className="px-1 text-body-sm text-muted-foreground">
+              {waitingOnYouLabel(waiting)}
+            </p>
           ) : null}
         </div>
       </ImageGalleryProvider>

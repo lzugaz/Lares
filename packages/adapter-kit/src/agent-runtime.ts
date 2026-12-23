@@ -1,4 +1,5 @@
 import type {
+  ActivityStep,
   CacheCapabilities as ConnectionCacheCapabilities,
   HistoryToolStep,
   ModelApiProtocol,
@@ -414,6 +415,8 @@ export type AgentRuntimeEvent =
       text: string;
       /** Provider-generated tool status rather than assistant-authored narration. */
       activity?: true;
+      /** The status as data, for apps to word; see `ActivityStep`. */
+      step?: ActivityStep;
     }
   | {
       type: "tool";

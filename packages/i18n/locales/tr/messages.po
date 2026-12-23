@@ -17780,3 +17780,219 @@ msgstr "Sıfır veri saklama"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Posta kodu"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Başka bir bota soruyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} ekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Dosya ekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Hafıza kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Rutinler kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Botlarınız kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Sayfalarınız kontrol ediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Uygulama bağlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Tablo oluşturuluyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Video oluşturuluyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Görsel oluşturuluyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Doğru araç aranıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Ürünler toplanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "İş {subject} adlı yardımcıya devrediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "İş bir yardımcıya devrediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Sohbet geçmişine bakılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Dosyalara bakılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Grafik hazırlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Tablo hazırlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} açılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Dosya açılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Web sayfası açılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Botlarınız düzenleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Arama yapılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Size bir soru hazırlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Dosya okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Beceri okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Tablo okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Web sayfası okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "E-posta okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Takviminiz okunuyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Bilgisayarınızda komut çalıştırılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Hafızaya not kaydediliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Web'de aranıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Web'de aranıyor: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "E-posta gönderiliyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Bot ayarlanıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Rutin güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Beceri güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Tablo güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "E-posta güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Takviminiz güncelleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Bağlı bir uygulama kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Araç kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Web sayfası kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Bilgisayar kullanılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Kontrolü devralmanız bekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Yanıtınız bekleniyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Dosya yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Sayfa yazılıyor"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Size yazılıyor"

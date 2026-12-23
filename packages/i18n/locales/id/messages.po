@@ -17774,3 +17774,219 @@ msgstr "Tanpa retensi data"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Kode ZIP atau kode pos"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Bertanya ke bot lain"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Melampirkan {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Melampirkan file"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Memeriksa memori"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Memeriksa rutinitas"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Memeriksa bot Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Memeriksa halaman Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Menghubungkan aplikasi"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Membuat tabel"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Membuat video"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Membuat gambar"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Mencari alat yang tepat"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Mengumpulkan produk"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Menyerahkan tugas ke {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Menyerahkan tugas ke asisten"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Meninjau kembali chat"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Melihat-lihat file"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Membuat grafik"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Menyusun tabel"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Membuka {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Membuka file"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Membuka halaman web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Menata bot Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Melakukan panggilan"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Menyiapkan pertanyaan untuk Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Membaca {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Membaca file"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Membaca keahlian"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Membaca tabel"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Membaca halaman web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Membaca email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Membaca kalender Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Menjalankan perintah di komputer Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Menyimpan catatan ke memori"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Menelusuri web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Menelusuri web untuk {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Mengirim email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Menyiapkan bot"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Memperbarui rutinitas"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Memperbarui keahlian"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Memperbarui tabel"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Memperbarui email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Memperbarui kalender Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Menggunakan {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Menggunakan aplikasi terhubung"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Menggunakan alat"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Menggunakan halaman web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Menggunakan komputer"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Menunggu Anda mengambil alih"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Menunggu jawaban Anda"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Menulis {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Menulis file"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Menulis halaman"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Menulis untuk Anda"

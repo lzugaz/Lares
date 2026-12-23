@@ -17780,3 +17780,219 @@ msgstr "ללא שמירת נתונים"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "מיקוד"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "שואל בוט אחר"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "מצרף את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "מצרף קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "בודק בזיכרון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "בודק שגרות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "בודק את הבוטים שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "בודק את הדפים שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "מחבר אפליקציה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "יוצר טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "יוצר סרטון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "יוצר תמונה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "מחפש את הכלי המתאים"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "אוסף מוצרים"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "מעביר עבודה אל {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "מעביר עבודה לעוזר"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "עובר על הצ'אט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "עובר על קבצים"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "מכין תרשים"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "מכין טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "פותח את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "פותח קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "פותח דף אינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "מסדר את הבוטים שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "מתקשר"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "מכין לך שאלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "קורא את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "קורא קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "קורא מיומנות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "קורא טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "קורא דף אינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "קורא אימייל"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "קורא את היומן שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "מריץ פקודה במחשב שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "שומר הערה בזיכרון"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "מחפש באינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "מחפש באינטרנט: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "שולח אימייל"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "מגדיר בוט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "מעדכן שגרה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "מעדכן מיומנות"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "מעדכן טבלה"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "מעדכן אימייל"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "מעדכן את היומן שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "משתמש ב-{subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "משתמש באפליקציה מחוברת"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "משתמש בכלי"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "משתמש בדף אינטרנט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "משתמש במחשב"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "מחכה שתשתלט"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "מחכה לתשובה שלך"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "כותב את {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "כותב קובץ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "כותב דף"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "כותב לך"

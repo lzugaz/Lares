@@ -17780,3 +17780,219 @@ msgstr "ज़ीरो डेटा रिटेंशन"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "ZIP या पिन कोड"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "दूसरे बॉट से पूछ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} अटैच कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "फ़ाइल अटैच कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "मेमोरी देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "रूटीन देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "आपके बॉट देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "आपके पेज देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "ऐप कनेक्ट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "टेबल बना रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "वीडियो बना रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "इमेज बना रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "सही टूल खोज रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "उत्पाद जुटा रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "{subject} को काम सौंप रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "सहायक को काम सौंप रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "चैट में पीछे देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "फ़ाइलें देख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "चार्ट बना रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "टेबल तैयार कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} खोल रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "फ़ाइल खोल रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "वेब पेज खोल रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "आपके बॉट व्यवस्थित कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "कॉल लगा रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "आपके लिए सवाल तैयार कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "फ़ाइल पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "स्किल पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "टेबल पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "वेब पेज पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "ईमेल पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "आपका कैलेंडर पढ़ रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "आपके कंप्यूटर पर कमांड चला रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "मेमोरी में नोट सहेज रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "वेब पर खोज रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "वेब पर {subject} खोज रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "ईमेल भेज रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "बॉट सेट अप कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "रूटीन अपडेट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "स्किल अपडेट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "टेबल अपडेट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "ईमेल अपडेट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "आपका कैलेंडर अपडेट कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} का उपयोग कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "कनेक्ट किए गए ऐप का उपयोग कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "टूल का उपयोग कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "वेब पेज का उपयोग कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "कंप्यूटर का उपयोग कर रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "आपके नियंत्रण लेने की प्रतीक्षा में"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "आपके जवाब की प्रतीक्षा में"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} लिख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "फ़ाइल लिख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "पेज लिख रहा है"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "आपको लिख रहा है"

@@ -17780,3 +17780,219 @@ msgstr "عدم الاحتفاظ بالبيانات"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "الرمز البريدي"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "يسأل بوتًا آخر"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "يُرفق {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "يُرفق ملفًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "يراجع الذاكرة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "يراجع الإجراءات المتكررة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "يراجع بوتاتك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "يراجع صفحاتك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "يربط تطبيقًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "ينشئ جدولًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "ينشئ فيديو"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "ينشئ صورة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "يبحث عن الأداة المناسبة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "يجمع المنتجات"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "يسلّم العمل إلى {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "يسلّم العمل إلى مساعد"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "يراجع المحادثة السابقة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "يتصفح الملفات"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "يرسم مخططًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "يعدّ جدولًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "يفتح {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "يفتح ملفًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "يفتح صفحة ويب"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "ينظّم بوتاتك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "يجري مكالمة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "يجهّز سؤالًا لك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "يقرأ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "يقرأ ملفًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "يقرأ مهارة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "يقرأ جدولًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "يقرأ صفحة ويب"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "يقرأ البريد"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "يقرأ تقويمك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "ينفّذ أمرًا على حاسوبك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "يحفظ ملاحظة في الذاكرة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "يبحث في الويب"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "يبحث في الويب عن {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "يرسل رسالة بريد"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "يُعدّ بوتًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "يحدّث إجراءً متكررًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "يحدّث مهارة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "يحدّث جدولًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "يحدّث البريد"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "يحدّث تقويمك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "يستخدم {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "يستخدم تطبيقًا مرتبطًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "يستخدم أداة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "يستخدم صفحة ويب"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "يستخدم الحاسوب"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "في انتظار أن تتولى التحكم"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "في انتظار ردك"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "يكتب {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "يكتب ملفًا"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "يكتب صفحة"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "يكتب إليك"

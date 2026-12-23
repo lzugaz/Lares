@@ -17780,3 +17780,219 @@ msgstr "데이터 보존 안 함"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "우편번호"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "다른 봇에게 묻는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} 첨부 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "파일 첨부 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "기억 확인 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "루틴 확인 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "봇 확인 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "페이지 확인 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "앱 연결 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "표 만드는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "동영상 만드는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "이미지 만드는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "알맞은 도구 찾는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "상품 모으는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "{subject}에게 작업 넘기는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "도우미에게 작업 넘기는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "지난 대화 살펴보는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "파일 살펴보는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "차트 만드는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "표 작성 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} 여는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "파일 여는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "웹페이지 여는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "봇 정리 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "전화 거는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "질문 준비 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "파일 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "스킬 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "표 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "웹페이지 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "이메일 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "캘린더 읽는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "내 컴퓨터에서 명령 실행 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "기억에 메모 저장 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "웹 검색 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "웹에서 {subject} 검색 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "이메일 보내는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "봇 설정 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "루틴 업데이트 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "스킬 업데이트 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "표 업데이트 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "이메일 업데이트 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "캘린더 업데이트 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} 사용 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "연결된 앱 사용 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "도구 사용 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "웹페이지 조작 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "컴퓨터 사용 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "직접 조작하기를 기다리는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "답변을 기다리는 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} 작성 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "파일 작성 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "페이지 작성 중"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "메시지 작성 중"

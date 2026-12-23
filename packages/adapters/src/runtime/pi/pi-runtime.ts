@@ -12,6 +12,7 @@ import type {
   ModelCallObserver,
 } from "@lares/adapter-kit";
 import { ModelAccountError, ModelOutputError, TransientModelError } from "@lares/adapter-kit";
+import type { ActivityStep } from "@lares/contracts";
 import {
   MISSING_TOOL_FINAL_RESPONSE_ERROR,
   MODEL_IMAGE_INPUT_ERROR,
@@ -119,6 +120,7 @@ import {
   redactAskUserDetailInMessage,
   releaseToolCallBudget,
   toAgentTools,
+  toolActivityStep,
   toolCallBudgetExceededMessage,
   toolCallBudgetFor,
   toolCallBudgetWarningFor,
@@ -922,7 +924,7 @@ export class PiAgentRuntime implements AgentRuntime {
         let currentMessageStreamed = "";
         let toolCalls = 0;
         let toolActivityShowing = false;
-        const runningToolSteps = new Map<string, string>();
+        const runningToolSteps = new Map<string, { text: string; step: ActivityStep }>();
         let silentToolContinuations = 0;
         // A reply cut off by a dropped connection continues in the same bubble: no turn break,
         // and a continuation that starts by repeating the end of the cut text loses that repeat.
@@ -968,9 +970,9 @@ export class PiAgentRuntime implements AgentRuntime {
             const shown = [...runningToolSteps.keys()].at(-1) === event.toolCallId;
             runningToolSteps.delete(event.toolCallId);
             if (shown && toolActivityShowing) {
-              const next = [...runningToolSteps.values()].at(-1) ?? "";
+              const next = [...runningToolSteps.values()].at(-1);
               toolActivityShowing = Boolean(next);
-              queue.push({ type: "progress", text: next, activity: true });
+              queue.push({ type: "progress", text: "", ...next, activity: true });
             }
           }
           if (event.type === "message_end") {
@@ -990,15 +992,17 @@ export class PiAgentRuntime implements AgentRuntime {
             // A call past the limit is refused, not run.
             if (budget.limit > 0 && budget.count >= budget.limit) return;
             toolCalls += 1;
-            const step = describeToolActivity(event.toolName, event.args, (name) =>
-              toolsByAgentName.get(name),
-            );
+            const findTool = (name: string) => toolsByAgentName.get(name);
+            const shownStep = {
+              text: describeToolActivity(event.toolName, event.args, findTool),
+              step: toolActivityStep(event.toolName, event.args, findTool),
+            };
             runningToolSteps.delete(event.toolCallId);
-            runningToolSteps.set(event.toolCallId, step);
+            runningToolSteps.set(event.toolCallId, shownStep);
             // Live activity feedback: without this the thread shows a bare
             // "working…" for the whole tool call with nothing actionable.
             toolActivityShowing = true;
-            queue.push({ type: "progress", text: step, activity: true });
+            queue.push({ type: "progress", ...shownStep, activity: true });
           }
           if (event.type === "message_start" && event.message.role === "assistant") {
             host.modelResponses = (host.modelResponses ?? 0) + 1;

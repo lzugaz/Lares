@@ -17780,3 +17780,219 @@ msgstr "データ保持なし"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵便番号"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "別のボットに確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "{subject} を添付しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "ファイルを添付しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "メモリを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "ルーティンを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "ボットを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "ページを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "アプリを接続しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "表を作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "動画を作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "画像を作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "最適なツールを探しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "商品を集めています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "{subject} に作業を任せています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "ヘルパーに作業を任せています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "チャットを振り返っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "ファイルを調べています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "グラフを作成しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "表にまとめています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "{subject} を開いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "ファイルを開いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "ウェブページを開いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "ボットを整理しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "電話をかけています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "質問を準備しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "{subject} を読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "ファイルを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "スキルを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "表を読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "ウェブページを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "メールを読んでいます"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "カレンダーを確認しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "お使いのパソコンでコマンドを実行しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "メモリにメモを保存しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "ウェブを検索しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "ウェブで {subject} を検索しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "メールを送信しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "ボットを設定しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "ルーティンを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "スキルを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "表を更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "メールを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "カレンダーを更新しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "{subject} を使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "接続済みアプリを使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "ツールを使っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "ウェブページを操作しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "コンピュータを操作しています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "操作の引き継ぎを待っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "回答を待っています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "{subject} を書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "ファイルを書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "ページを書いています"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "メッセージを書いています"

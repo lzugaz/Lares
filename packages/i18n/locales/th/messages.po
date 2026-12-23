@@ -17774,3 +17774,219 @@ msgstr "ไม่เก็บข้อมูล"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "รหัสไปรษณีย์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "กำลังถามบอทตัวอื่น"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "กำลังแนบ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "กำลังแนบไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "กำลังตรวจความจำ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "กำลังตรวจกิจวัตร"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "กำลังตรวจบอทของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "กำลังตรวจหน้าของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "กำลังเชื่อมต่อแอป"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "กำลังสร้างตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "กำลังสร้างวิดีโอ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "กำลังสร้างรูปภาพ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "กำลังหาเครื่องมือที่เหมาะสม"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "กำลังรวบรวมสินค้า"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "กำลังส่งงานให้ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "กำลังส่งงานให้ผู้ช่วย"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "กำลังย้อนดูแชท"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "กำลังดูไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "กำลังทำแผนภูมิ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "กำลังจัดทำตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "กำลังเปิด {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "กำลังเปิดไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "กำลังเปิดหน้าเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "กำลังจัดระเบียบบอทของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "กำลังโทร"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "กำลังเตรียมคำถามถึงคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "กำลังอ่าน {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "กำลังอ่านไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "กำลังอ่านทักษะ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "กำลังอ่านตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "กำลังอ่านหน้าเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "กำลังอ่านอีเมล"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "กำลังอ่านปฏิทินของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "กำลังรันคำสั่งบนคอมพิวเตอร์ของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "กำลังบันทึกโน้ตลงความจำ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "กำลังค้นหาเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "กำลังค้นหาเว็บเรื่อง {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "กำลังส่งอีเมล"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "กำลังตั้งค่าบอท"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "กำลังอัปเดตกิจวัตร"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "กำลังอัปเดตทักษะ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "กำลังอัปเดตตาราง"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "กำลังอัปเดตอีเมล"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "กำลังอัปเดตปฏิทินของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "กำลังใช้ {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "กำลังใช้แอปที่เชื่อมต่อ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "กำลังใช้เครื่องมือ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "กำลังใช้งานหน้าเว็บ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "กำลังใช้คอมพิวเตอร์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "กำลังรอให้คุณเข้าควบคุม"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "กำลังรอคำตอบของคุณ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "กำลังเขียน {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "กำลังเขียนไฟล์"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "กำลังเขียนหน้า"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "กำลังเขียนถึงคุณ"

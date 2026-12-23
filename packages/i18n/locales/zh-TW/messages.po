@@ -17781,3 +17781,219 @@ msgstr "零資料保留"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵遞區號"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "正在詢問另一個機器人"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "正在附加 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "正在附加檔案"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "正在查看記憶"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "正在查看例行工作"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "正在查看你的機器人"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "正在查看你的頁面"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "正在連接應用程式"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "正在建立表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "正在產生影片"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "正在產生圖片"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "正在尋找合適的工具"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "正在蒐集商品"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "正在把工作交給 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "正在把工作交給助手"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "正在回顧聊天紀錄"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "正在查看檔案"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "正在製作圖表"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "正在整理成表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "正在開啟 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "正在開啟檔案"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "正在開啟網頁"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "正在整理你的機器人"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "正在撥打電話"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "正在準備向你提問"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "正在讀取 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "正在讀取檔案"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "正在讀取技能"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "正在讀取表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "正在閱讀網頁"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "正在讀取郵件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "正在讀取你的行事曆"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "正在你的電腦上執行指令"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "正在把筆記存入記憶"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "正在搜尋網頁"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "正在網路上搜尋 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "正在傳送郵件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "正在設定機器人"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "正在更新例行工作"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "正在更新技能"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "正在更新表格"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "正在更新郵件"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "正在更新你的行事曆"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "正在使用 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "正在使用已連接的應用程式"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "正在使用工具"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "正在操作網頁"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "正在使用電腦"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "等待你接手"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "等待你的回覆"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "正在寫入 {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "正在寫入檔案"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "正在撰寫頁面"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "正在傳訊息給你"

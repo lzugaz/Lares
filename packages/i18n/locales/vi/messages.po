@@ -17780,3 +17780,219 @@ msgstr "Không lưu giữ dữ liệu"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "Mã bưu chính"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Asking another bot"
+msgstr "Đang hỏi một bot khác"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching {subject}"
+msgstr "Đang đính kèm {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Attaching a file"
+msgstr "Đang đính kèm tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking memory"
+msgstr "Đang xem bộ nhớ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking routines"
+msgstr "Đang xem các thói quen"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your bots"
+msgstr "Đang xem các bot của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Checking your pages"
+msgstr "Đang xem các trang của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Connecting an app"
+msgstr "Đang kết nối ứng dụng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a table"
+msgstr "Đang tạo bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating a video"
+msgstr "Đang tạo video"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Creating an image"
+msgstr "Đang tạo hình ảnh"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Finding the right tool"
+msgstr "Đang tìm công cụ phù hợp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Gathering products"
+msgstr "Đang thu thập sản phẩm"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to {subject}"
+msgstr "Đang giao việc cho {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Handing work to a helper"
+msgstr "Đang giao việc cho trợ lý"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking back through the chat"
+msgstr "Đang xem lại cuộc trò chuyện"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Looking through files"
+msgstr "Đang xem các tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a chart"
+msgstr "Đang vẽ biểu đồ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Making a table"
+msgstr "Đang lập bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening {subject}"
+msgstr "Đang mở {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a file"
+msgstr "Đang mở tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Opening a web page"
+msgstr "Đang mở trang web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Organizing your bots"
+msgstr "Đang sắp xếp các bot của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Placing a call"
+msgstr "Đang gọi điện"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Preparing a question for you"
+msgstr "Đang chuẩn bị câu hỏi cho bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading {subject}"
+msgstr "Đang đọc {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a file"
+msgstr "Đang đọc tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a skill"
+msgstr "Đang đọc kỹ năng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a table"
+msgstr "Đang đọc bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading a web page"
+msgstr "Đang đọc trang web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading email"
+msgstr "Đang đọc email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Reading your calendar"
+msgstr "Đang đọc lịch của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Running a command on your computer"
+msgstr "Đang chạy lệnh trên máy tính của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Saving a note to memory"
+msgstr "Đang lưu ghi chú vào bộ nhớ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web"
+msgstr "Đang tìm trên web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Searching the web for {subject}"
+msgstr "Đang tìm trên web: {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Sending an email"
+msgstr "Đang gửi email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Setting up a bot"
+msgstr "Đang thiết lập bot"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a routine"
+msgstr "Đang cập nhật thói quen"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a skill"
+msgstr "Đang cập nhật kỹ năng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating a table"
+msgstr "Đang cập nhật bảng"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating email"
+msgstr "Đang cập nhật email"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Updating your calendar"
+msgstr "Đang cập nhật lịch của bạn"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using {subject}"
+msgstr "Đang dùng {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a connected app"
+msgstr "Đang dùng ứng dụng đã kết nối"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a tool"
+msgstr "Đang dùng công cụ"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using a web page"
+msgstr "Đang thao tác trên trang web"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Using the computer"
+msgstr "Đang dùng máy tính"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for you to take over"
+msgstr "Đang chờ bạn tiếp quản"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Waiting for your answer"
+msgstr "Đang chờ bạn trả lời"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing {subject}"
+msgstr "Đang viết {subject}"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a file"
+msgstr "Đang viết tệp"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing a page"
+msgstr "Đang viết trang"
+
+#: packages/i18n/src/live-activity.ts
+msgid "Writing to you"
+msgstr "Đang viết cho bạn"

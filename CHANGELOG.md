@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Switch accounts when one runs out.** With more than one account connected for a model provider, a bot that hits a usage limit or a refused sign-in carries on with the same model on your next account. An account you picked for a bot is never swapped.
 
+### Changed
+
+- **See what a bot is doing**: the live line says it plainly, such as "Reading report.md", "Searching the web for …" or "Waiting for your approval", instead of "Thinking…".
+
 ### Fixed
 
 - **Scrolling wide tables sideways.** On the Tables page the sideways scrollbar now stays at the bottom of the screen instead of under the last row, and tables in chat fit short windows.
