@@ -849,6 +849,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["export/accountPage"],
       ["export/accountToken"],
       ["notifications/subscribe"],
+      ["waiting/list"],
       ["notifications/subscribeCalls"],
       ["notifications/declineIncomingCall", { callId: "00000000-0000-4000-8000-000000000001" }],
       [

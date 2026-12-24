@@ -3,6 +3,10 @@ import type { ServerResponse } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { AgentRunRequest } from "@lares/adapter-kit";
+import { REPLY_WAITING_INSTRUCTIONS } from "@lares/adapters";
+
+/** The first line of its instructions, which no other request carries. */
+const REPLY_CHECK_OPENING = REPLY_WAITING_INSTRUCTIONS.split("\n")[0] as string;
 
 export interface ModelEmulatorRequest {
   model: string;
@@ -104,6 +108,15 @@ export async function startModelEmulator(options: {
         chunks.push(Buffer.from(chunk));
       }
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as ModelEmulatorRequest;
+      // The check for a question left in a finished reply is not one of a script's turns.
+      if (JSON.stringify(body.messages).includes(REPLY_CHECK_OPENING)) {
+        response.writeHead(200, { "content-type": "text/event-stream" });
+        const choice = { index: 0, delta: { role: "assistant", content: "DONE" } };
+        response.end(
+          `data: ${JSON.stringify({ id: "reply-check", choices: [{ ...choice, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`,
+        );
+        return;
+      }
       requests.push(body);
       assert.equal(body.model, modelId, "Model routing changed");
       assert.equal(body.stream, true, "Expected streaming model request");

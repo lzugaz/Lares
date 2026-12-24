@@ -16,6 +16,7 @@ const READS: Record<ReadChangeKind, readonly Procedure[]> = {
   deploymentModel: [],
   capabilities: [],
   integrations: [
+    ["waiting", "list"],
     ["connections", "catalog"],
     ["connections", "list"],
     ["connections", "tools"],
@@ -45,6 +46,7 @@ const READS: Record<ReadChangeKind, readonly Procedure[]> = {
     ["messaging", "status"],
   ],
   runs: [
+    ["waiting", "list"],
     ["runs", "list"],
     ["routines", "history"],
     ["usage", "breakdown"],

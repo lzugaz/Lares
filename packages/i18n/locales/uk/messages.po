@@ -4178,6 +4178,10 @@ msgstr "Під'єднати {0}"
 msgid "Connect {app}"
 msgstr "Під'єднати {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "Підключити {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7967,6 +7971,7 @@ msgstr "Помилка"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Помилка"
 
@@ -8490,6 +8495,10 @@ msgstr "Тактильний відгук"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "Апаратна клавіатура"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "Має запитання"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10583,6 +10592,10 @@ msgstr "Назвіть свого бота"
 msgid "Names and terms (optional)"
 msgstr "Назви й терміни (необов'язково)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "Потрібне підключення"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "Потрібна відповідь"
@@ -10643,6 +10656,18 @@ msgstr "Потрібне втручання"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "Потрібні ви"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "Потрібно, щоб ви ввійшли"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "Потрібно, щоб ви взяли керування"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "Потрібне ваше схвалення"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17715,9 +17740,17 @@ msgstr "Чекає на ваше схвалення"
 msgid "Waiting for your provider"
 msgstr "Очікуємо вашого постачальника"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "Чекає на вашу відповідь"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "Стоїмо в черзі…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "Чекає на вас"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

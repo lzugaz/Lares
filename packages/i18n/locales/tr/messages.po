@@ -4183,6 +4183,10 @@ msgstr "{0} bağla"
 msgid "Connect {app}"
 msgstr "{app} bağla"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "{detail} bağla"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7972,6 +7976,7 @@ msgstr "Başarısız"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Başarısız"
 
@@ -8495,6 +8500,10 @@ msgstr "Dokunsal geri bildirim"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "Donanım klavyesi"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "Bir sorusu var"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10588,6 +10597,10 @@ msgstr "Botuna isim ver"
 msgid "Names and terms (optional)"
 msgstr "Adlar ve terimler (isteğe bağlı)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "Bağlantı gerekiyor"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "Yanıt bekliyor"
@@ -10648,6 +10661,18 @@ msgstr "Devralma bekliyor"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "Seni bekliyor"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "Oturum açmanız gerekiyor"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "Kontrolü devralmanız gerekiyor"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "Onayınız gerekiyor"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17720,9 +17745,17 @@ msgstr "Onayınız bekleniyor"
 msgid "Waiting for your provider"
 msgstr "Sağlayıcın bekleniyor"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "Yanıtınız bekleniyor"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "Sırada bekleniyor…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "Sizi bekleyenler"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

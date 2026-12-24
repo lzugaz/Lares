@@ -168,6 +168,7 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   events: bySpace,
   tasks: bySpace,
   task_callbacks: bySpace,
+  waiting_items: { skip: TRANSIENT },
   runs: bySpace,
   attempts: { space: `"runId" IN (SELECT r.id FROM runs r WHERE r."spaceId" = ANY($1))` },
   steering_messages: {

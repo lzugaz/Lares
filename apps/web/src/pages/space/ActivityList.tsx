@@ -376,7 +376,7 @@ function FilterChip({ label, onClear }: { label: string; onClear: () => void }) 
   );
 }
 
-function ActivitySection({
+export function ActivitySection({
   title,
   count,
   open,

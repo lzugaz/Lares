@@ -73,6 +73,8 @@ export interface ExecutorDeps {
   deploymentModelConfigured?: boolean;
   dataDir?: string;
   notifications?: NotificationProvider;
+  /** Where the app is served, for the link a text or push opens. */
+  webOrigin?: string;
   /** Overrides the deployment's decision engine, for tests. */
   fastDecisions?: FastDecisionProvider;
   jobs: JobPublisher;

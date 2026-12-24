@@ -16,6 +16,10 @@ export const ChatAlertSchema = z.object({
   groupId: Id.optional(),
   /** Set when the thread is a team-chat conversation's, which opens on its own page. */
   externalConversationId: Id.optional(),
+  /** A follow-up on something still unanswered, which alerts again. */
+  reminder: z.boolean().optional(),
+  /** The message that answers it, to open the chat at. */
+  messageId: Id.optional(),
 });
 export type ChatAlert = z.infer<typeof ChatAlertSchema>;
 

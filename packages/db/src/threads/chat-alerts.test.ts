@@ -37,11 +37,28 @@ describe("createChatAlerts", () => {
     const pending = iterator.next();
     await flush();
     await alerts.publish("user-2", { ...alert, body: "Not yours" });
-    await alerts.publish("user-1", { ...alert, spaceId: "space-2", body: "Other space" });
+    await alerts.publish("user-1", {
+      ...alert,
+      kind: "completion",
+      spaceId: "space-2",
+      body: "Other space",
+    });
     await fanout.publish("chat-alerts:user-1", "{");
     await fanout.publish("chat-alerts:user-1", JSON.stringify({ kind: "help" }));
     await alerts.publish("user-1", alert);
     expect((await pending).value).toEqual(alert);
+    await iterator.return(undefined);
+  });
+
+  it("delivers another Space's alert when a bot needs the person there", async () => {
+    const fanout = fakeFanout();
+    const alerts = createChatAlerts(fanout as never);
+    const iterator = alerts.follow("user-1", "space-1");
+    const pending = iterator.next();
+    await flush();
+    await alerts.publish("user-1", { ...alert, kind: "completion", spaceId: "space-2" });
+    await alerts.publish("user-1", { ...alert, spaceId: "space-2" });
+    expect((await pending).value).toEqual({ ...alert, spaceId: "space-2" });
     await iterator.return(undefined);
   });
 

@@ -49,6 +49,7 @@ import type { RunComputerUseState, RunLeaseState } from "../assembly/run-context
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import type { TakeoverResumeCheckpoint } from "../turn/takeover-resume.js";
 import { continueRunClaimFence, TAKEOVER_RESUME_CHECKPOINTS } from "../turn/takeover-resume.js";
+import { openFailureWait } from "../waiting/waiting-notices.js";
 import { wakeRun } from "../wakeups/wake-run.js";
 import {
   claimWaitsForChat,
@@ -160,6 +161,7 @@ export async function failRunBeforeTurn(
       botId: run.botId,
       threadId: run.threadId,
     });
+    await openFailureWait(deps, run);
   }
   return true;
 }

@@ -8,6 +8,7 @@ import {
 import { draftRecordingsOfLeaseInTransaction } from "../bots/teaching-recordings.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { THREAD_LOCK_TRANSACTION_OPTIONS } from "../database/transaction-retry.js";
+import { openWaitingItem } from "../runs/waiting-items.js";
 import { publishSpaceChange } from "../spaces/space-changes.js";
 import { notifyRealtime } from "./event-stream.js";
 import { appendEventInTransaction, transientRunEventsWhere } from "./events.js";
@@ -144,6 +145,17 @@ export async function pauseRunForTakeover(
       runId: input.runId,
       payload: { reason: input.reason, takeoverRequested: true, retainedControl: true },
     });
+    if (run?.userId && !pendingSteering) {
+      await openWaitingItem(tx, {
+        spaceId: input.spaceId,
+        userId: run.userId,
+        botId: input.botId,
+        threadId: input.threadId,
+        kind: "run",
+        subjectId: input.runId,
+        takeover: true,
+      });
+    }
     await tx.event.deleteMany({
       where: { runId: input.runId, ...transientRunEventsWhere() },
     });

@@ -99,6 +99,7 @@ import { spacesRoutes } from "./routes/spaces.js";
 import { spendingLimitRoutes } from "./routes/spending-limit.js";
 import { tablesRoutes } from "./routes/tables.js";
 import { threadsRoutes } from "./routes/threads.js";
+import { waitingRoutes } from "./routes/waiting.js";
 
 export { botIntroPrompt } from "./bots/hidden-turns.prompt.js";
 export { nextConnectionLabel } from "./models/model-credentials.js";
@@ -295,6 +296,7 @@ export function createRouter(deps: RouterDeps) {
     ...paymentWalletRoutes(ctx),
     ...knowledgeFolderRoutes(ctx),
     ...ownerContactRoutes(ctx),
+    ...waitingRoutes(ctx),
     ...spendingLimitRoutes(ctx),
     ...credentialProviderRoutes(ctx),
   });

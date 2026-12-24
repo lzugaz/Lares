@@ -81,13 +81,26 @@ export function useShellNavigation() {
 }
 
 /** Where an alert opens: a team-chat conversation's own page, a group, or the bot's chat. */
-export function chatAlertRoute(
+function chatAlertRoute(
   alert: Pick<ChatAlert, "botId" | "groupId"> &
-    Partial<Pick<ChatAlert, "spaceId" | "externalConversationId">>,
+    Partial<Pick<ChatAlert, "spaceId" | "externalConversationId" | "messageId">>,
 ): string {
   if (alert.externalConversationId && alert.spaceId)
     return externalConversationAsksPath(alert.externalConversationId, alert.spaceId);
-  return alert.groupId ? `/app/g/${alert.groupId}` : `/app/${alert.botId}`;
+  const chat = alert.groupId ? `/app/g/${alert.groupId}` : `/app/${alert.botId}`;
+  return alert.messageId ? `${chat}?m=${encodeURIComponent(alert.messageId)}` : chat;
+}
+
+/** Opens an alert's chat, switching Space first when it is in another one. */
+export function openChatAlert(
+  alert: Parameters<typeof chatAlertRoute>[0],
+  navigate: (path: string) => void,
+  openSpaceChat: (spaceId: string, path: string) => void,
+): void {
+  const route = chatAlertRoute(alert);
+  // A team chat's page names its own Space.
+  if (alert.spaceId && !alert.externalConversationId) openSpaceChat(alert.spaceId, route);
+  else navigate(route);
 }
 
 /** The chat to land on: the first one in the list, so not a snoozed one while any other is listed. */

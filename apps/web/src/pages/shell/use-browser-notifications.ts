@@ -33,7 +33,7 @@ type ChatAlertOptions = {
   activeGroupId: RefObject<string | undefined>;
   openChat: (
     chat: Pick<ChatAlert, "botId" | "groupId"> &
-      Partial<Pick<ChatAlert, "spaceId" | "externalConversationId">>,
+      Partial<Pick<ChatAlert, "spaceId" | "externalConversationId" | "messageId">>,
   ) => void;
   /** The signed-in person, whose own messages never notify them. */
   meId: string | undefined;
@@ -124,17 +124,19 @@ export function useBrowserNotifications(
           : !activeGroupId.current && alert.botId === activeBotId.current);
       const desktop = Boolean(desktopBridge());
       const playSound = desktop && soundEnabled.current && chatAlertNeedsAttention(alert.kind);
-      // Leave the open chat to its thread stream, except for takeovers and opted-in sounds
-      // while the window is in the background. Only the server alert can request a sound.
+      // Leave the open chat to its thread stream, except for takeovers, reminders and opted-in
+      // sounds while the window is in the background. Only the server alert can request a sound.
       if (
         isOpen &&
-        (!(alert.kind === "takeover" || playSound) ||
+        (!(alert.kind === "takeover" || alert.reminder || playSound) ||
           (document.visibilityState === "visible" && document.hasFocus()))
       )
         return;
       // Reuse the thread stream's tag where both paths show this alert.
-      const tag =
-        isOpen && playSound && alert.kind === "failure"
+      // A reminder pops again; the minute keeps several open windows from repeating it.
+      const tag = alert.reminder
+        ? `${alert.threadId}:reminder:${Math.floor(Date.now() / 60_000)}`
+        : isOpen && playSound && alert.kind === "failure"
           ? alert.threadId
           : `${alert.threadId}:${isOpen && playSound && alert.kind === "help" ? "ask" : alert.kind}`;
       try {
@@ -165,7 +167,13 @@ export function useBrowserNotifications(
           void spaceChanged("capabilities");
         } else if (frame.type === "computerUpdates") computerUpdates.signalled();
         else if (isReadChangeKind(frame.type)) void spaceChanged(frame.type);
-        else if (frame.alert) show(frame.alert);
+        else if (frame.alert) {
+          // It may come from another Space, whose changes this stream does not signal.
+          if (frame.alert.reminder || chatAlertNeedsAttention(frame.alert.kind)) {
+            void spaceChanged("runs");
+          }
+          show(frame.alert);
+        }
       },
     );
     return () => {

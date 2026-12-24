@@ -4183,6 +4183,10 @@ msgstr "Kết nối {0}"
 msgid "Connect {app}"
 msgstr "Kết nối {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "Kết nối {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7972,6 +7976,7 @@ msgstr "Thất bại"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Thất bại"
 
@@ -8495,6 +8500,10 @@ msgstr "Rung phản hồi"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "Bàn phím vật lý"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "Có câu hỏi"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10588,6 +10597,10 @@ msgstr "Đặt tên trợ lý"
 msgid "Names and terms (optional)"
 msgstr "Tên riêng và thuật ngữ (tuỳ chọn)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "Cần kết nối"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "Cần trả lời"
@@ -10648,6 +10661,18 @@ msgstr "Cần tiếp quản"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "Cần bạn"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "Cần bạn đăng nhập"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "Cần bạn tiếp quản"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "Cần bạn phê duyệt"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17720,9 +17745,17 @@ msgstr "Đang chờ bạn phê duyệt"
 msgid "Waiting for your provider"
 msgstr "Đang chờ nhà cung cấp của bạn"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "Đang chờ bạn trả lời"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "Đang xếp hàng…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "Đang chờ bạn"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

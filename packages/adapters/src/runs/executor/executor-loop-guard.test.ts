@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isLoopGuardStopText, MAX_CONSECUTIVE_OVER_LIMIT_ACTION_CALLS } from "../turn/tool-loop.js";
+import { REPLY_WAITING_INSTRUCTIONS } from "../waiting/reply-judge.prompt.js";
 import { fakePrisma } from "./executor.test-support.js";
 
 const provisionComputer = vi.hoisted(() => vi.fn());
@@ -53,6 +54,8 @@ function toolResultTexts(messages: Array<Record<string, unknown>>): string[] {
     );
 }
 
+const REPLY_JUDGE_MARK = REPLY_WAITING_INSTRUCTIONS.split("\n")[0]!;
+
 type Answer = { text?: string; calls?: Array<{ name: string; args: object }> };
 
 /**
@@ -72,11 +75,18 @@ async function runLoop(
     void (async () => {
       const chunks: Buffer[] = [];
       for await (const chunk of request) chunks.push(Buffer.from(chunk));
-      requests.push(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+      const body = Buffer.concat(chunks).toString("utf8");
+      // The check for a question left in the final reply is not one of the turn's requests.
+      const judge = body.includes(REPLY_JUDGE_MARK);
+      if (!judge) requests.push(JSON.parse(body));
       const n = requests.length;
       const chunk = (delta: object, finish: string | null = null) =>
         `data: ${JSON.stringify({ id: `fixture-${n}`, choices: [{ index: 0, delta, finish_reason: finish }] })}\n\n`;
-      const { text, calls = [] } = n > REQUEST_CAP ? { text: "Cap reached" } : answer(n);
+      const { text, calls = [] }: Answer = judge
+        ? { text: "DONE" }
+        : n > REQUEST_CAP
+          ? { text: "Cap reached" }
+          : answer(n);
       response.writeHead(200, { "content-type": "text/event-stream" });
       if (calls.length === 0) {
         response.end(

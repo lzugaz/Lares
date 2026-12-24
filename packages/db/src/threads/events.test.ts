@@ -1365,6 +1365,7 @@ describe("pauseRunForInput", () => {
           ),
           updateMany: vi.fn().mockResolvedValue({ count: 1 }),
         },
+        waitingItem: { upsert: vi.fn() },
         attempt: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
         thread: {
           update: vi
@@ -1484,6 +1485,7 @@ describe("pauseRunForInput", () => {
         findMany: vi.fn().mockResolvedValue([]),
         updateMany: vi.fn().mockResolvedValue({ count: 0 }),
       },
+      waitingItem: { upsert: vi.fn() },
       attempt: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
       thread: {
         update: vi
@@ -1568,6 +1570,7 @@ describe("pauseRunForTakeover", () => {
         findUnique: vi.fn().mockResolvedValue({ status: "waiting_takeover", userId: "user-1" }),
       },
       steeringMessage: { findFirst: vi.fn().mockResolvedValue(null) },
+      waitingItem: { upsert: vi.fn() },
       attempt: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
       computer: { findFirst: vi.fn(), updateMany: vi.fn() },
       thread: { update: vi.fn().mockResolvedValue({ nextEventSeq: 8 }) },
@@ -1676,6 +1679,7 @@ describe("pauseRunForTakeover", () => {
           },
         ]),
       },
+      waitingItem: { upsert: vi.fn() },
       attempt: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
       thread: { update: vi.fn().mockResolvedValue({ nextEventSeq: 8 }) },
       event: {
@@ -1753,6 +1757,7 @@ describe("pauseRunForTakeover", () => {
       },
       // Query filters on originTrigger: "messaging" and matching channelId, excluding private rows.
       steeringMessage: { findMany: vi.fn().mockResolvedValue([]) },
+      waitingItem: { upsert: vi.fn() },
       attempt: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
       thread: { update: vi.fn().mockResolvedValue({ nextEventSeq: 8 }) },
       event: {

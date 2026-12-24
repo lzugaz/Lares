@@ -43,6 +43,7 @@ import {
 import { listAgentSkillRecords } from "../../tools/skill-tools.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { notifyRun } from "../lifecycle/run-notifications.js";
+import { openFailureWait } from "../waiting/waiting-notices.js";
 import { wakeRun } from "../wakeups/wake-run.js";
 
 /** A routine run stopped by a transient model error gets one more try this much later. */
@@ -113,7 +114,7 @@ export async function scheduleRoutineRetry(
 
 async function notifyFailedRoutineRun(
   deps: ExecutorDeps,
-  failed: Parameters<typeof notifyRun>[1] & { error: string | null },
+  failed: Parameters<typeof notifyRun>[1] & { id: string; error: string | null },
   options: { retryOnFailure?: boolean } = {},
 ) {
   const bot = await deps.prisma.bot.findUniqueOrThrow({
@@ -132,6 +133,7 @@ async function notifyFailedRoutineRun(
     },
     options,
   );
+  await openFailureWait(deps, failed);
 }
 
 /** The occurrence after `scheduledAt` for a timed routine; null once a one-time one has fired. */

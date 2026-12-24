@@ -4183,6 +4183,10 @@ msgstr "ربط {0}"
 msgid "Connect {app}"
 msgstr "ربط {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "ربط {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7972,6 +7976,7 @@ msgstr "فشل"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "فشل"
 
@@ -8495,6 +8500,10 @@ msgstr "الاهتزاز اللمسي"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "لوحة المفاتيح الفعلية"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "لديه سؤال"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10588,6 +10597,10 @@ msgstr "سمِّ بوتك"
 msgid "Names and terms (optional)"
 msgstr "الأسماء والمصطلحات (اختياري)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "يحتاج إلى اتصال"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "بحاجة إلى إجابة"
@@ -10648,6 +10661,18 @@ msgstr "بحاجة إلى التحكم"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "بحاجة إليك"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "يحتاج إلى تسجيل دخولك"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "يحتاج إلى أن تتولّى التحكم"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "يحتاج إلى موافقتك"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17720,9 +17745,17 @@ msgstr "بانتظار موافقتك"
 msgid "Waiting for your provider"
 msgstr "في انتظار مزوّدك"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "في انتظار ردك"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "في قائمة الانتظار…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "بانتظارك"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"
