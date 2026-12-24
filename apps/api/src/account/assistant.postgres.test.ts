@@ -218,6 +218,51 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     expect(colors[other.id]).not.toBe(ASSISTANT_AVATAR);
   });
 
+  it("gives the role to the person's own Assistant instead of making a second one", async () => {
+    const actor = await account("own");
+    await makeBot(actor, "Scout");
+    const own = await makeBot(actor, "Assistant");
+
+    await sweep();
+
+    expect(await botsOf(actor)).toHaveLength(2);
+    expect(await assistantOf(actor)).toBe(own.id);
+  });
+
+  // What 0.1.6 left behind after deleting the Assistant it started with, renamed or not.
+  it.each([
+    { label: "as-made", name: "Assistant", memoriesPreserved: false },
+    { label: "renamed-kept-memory", name: "Jeeves", memoriesPreserved: true },
+  ])("does not bring back a starter deleted before the upgrade ($label)", async (deleted) => {
+    const actor = await account(deleted.label);
+    await makeBot(actor, "Scout");
+    const starter = await makeBot(actor, "Assistant", FIRST_BOT_SPAWN_KEY);
+    if (deleted.memoriesPreserved) {
+      await system.memoryDocument.updateMany({
+        where: { botId: starter.id },
+        data: {
+          botId: null,
+          scope: "user",
+          path: `Archived bots/${deleted.name} (${starter.id})/MEMORY.md`,
+        },
+      });
+    }
+    await system.botDeletion.create({
+      data: {
+        id: starter.id,
+        spaceId: actor.spaceId,
+        name: deleted.name,
+        deletedByUserId: actor.userId,
+        memoriesPreserved: deleted.memoriesPreserved,
+      },
+    });
+    await system.bot.delete({ where: { id: starter.id } });
+
+    await sweep();
+
+    expect((await botsOf(actor)).map((bot) => bot.name)).toEqual(["Scout"]);
+  });
+
   it("does not make another after the assistant is deleted", async () => {
     const actor = await account("deleted");
     const { botId } = await firstLoad(actor);
