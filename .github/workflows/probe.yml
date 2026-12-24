@@ -1,0 +1,23 @@
+name: probe
+on: { push: { branches: ["claude/win-apps-probe"] } }
+permissions: { contents: read }
+jobs:
+  windows:
+    name: Windows desktop
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+        with:
+          electron: "true"
+          filter: "@lares/desktop..."
+      - run: pnpm db:generate
+      - run: pnpm --filter @lares/desktop build
+      - name: Click and type on a real Windows desktop
+        run: pnpm exec vitest run apps/desktop/src/main/this-computer/host-screen.windows.test.ts
+      - name: Live mode in the real desktop app
+        run: pnpm --filter @lares/desktop exec playwright test --config e2e/playwright.config.ts live
+
