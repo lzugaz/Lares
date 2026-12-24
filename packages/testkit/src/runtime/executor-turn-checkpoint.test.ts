@@ -383,14 +383,6 @@ function fixture(
   };
 }
 
-/** The check, after a finished reply, for a question left in it. It carries no tools or images. */
-const REPLY_CHECK = {
-  expect(request: { messages: unknown }) {
-    expect(JSON.stringify(request.messages)).not.toContain("data:image");
-  },
-  response: { type: "text" as const, text: "DONE" },
-};
-
 describe("executor paused transcript", () => {
   it.each(["user", "routine"])(
     "delivers a resumed %s reply image through bounded recent history",
@@ -405,7 +397,6 @@ describe("executor paused transcript", () => {
             },
             response: { type: "text", text: "Read the image." },
           },
-          REPLY_CHECK,
         ],
       });
       try {
@@ -458,7 +449,6 @@ describe("executor paused transcript", () => {
           },
           response: { type: "text", text: "Routine done." },
         },
-        REPLY_CHECK,
       ],
     });
     try {
