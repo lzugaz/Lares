@@ -7,6 +7,10 @@ import type { RunContext } from "../assembly/run-context.js";
 import { replyWaitsOnPerson } from "./reply-judge.js";
 import { openCardName } from "./waiting-state.js";
 
+/** A reply this soon after someone wrote reaches them in the chat, so nothing needs judging. */
+const ATTENDED_REPLY_MS = 60_000;
+const PERSON_TRIGGERS = new Set(["user", "follow_up", "messaging"]);
+
 type WaitingRun = {
   id: string;
   spaceId: string;
@@ -69,7 +73,9 @@ export async function openCompletionWait(
   }
   const last = messages.at(0);
   const model = ctx.state.servingModel;
-  if (!input.reply || !last || !model) return null;
+  const attended =
+    PERSON_TRIGGERS.has(run.trigger) && Date.now() - run.createdAt.getTime() < ATTENDED_REPLY_MS;
+  if (!input.reply || !last || !model || attended) return null;
   const waits = await replyWaitsOnPerson(
     {
       runtime: deps.runtime,
