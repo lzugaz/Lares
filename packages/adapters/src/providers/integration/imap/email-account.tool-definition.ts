@@ -32,7 +32,7 @@ export const EMAIL_ACCOUNT_TOOLS: readonly ConnectorTool[] = [
     {
       folder,
       query: { type: "string", description: "Words anywhere in the message." },
-      from: { type: "string" },
+      from: { type: "string", description: "Sender; several separated by commas match any." },
       subject: { type: "string" },
       since: { type: "string", description: "ISO date, inclusive." },
       before: { type: "string", description: "ISO date, exclusive." },

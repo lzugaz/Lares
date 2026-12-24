@@ -56,12 +56,15 @@ import {
   ROUTINE_WEBHOOK_SETUP_NOTE,
 } from "../routines/routine-triggers.prompt.js";
 import {
+  firstToolReading,
   firstWatchCheck,
+  nextRoutineWatchAt,
   parseRoutineWatch,
   parseRoutineWatchState,
   validateRoutineWatch,
   watchWithInterval,
 } from "../routines/routine-watch.js";
+import { watchCreatedNote } from "../routines/routine-watch.prompt.js";
 import { stableStringify } from "../routines/routine-watch-reading.js";
 import { localDateTime } from "../runs/assembly/current-time.prompt.js";
 import type { ScheduleUnit } from "./schedule-intervals.js";
@@ -974,7 +977,28 @@ async function createWatchFromTool(
     if (parsed.data.kind === "mcp") return { error: mcpEventToolError(error) };
     return { error: error instanceof Error ? error.message : "Invalid change trigger." };
   }
-  const nextRunAt = firstWatchCheck();
+  let first: Awaited<ReturnType<typeof firstToolReading>> | undefined;
+  if (parsed.data.kind === "tool" && deps.connector) {
+    const now = new Date();
+    try {
+      first = await firstToolReading(
+        deps,
+        {
+          ...input,
+          id: "first-reading",
+          watch: parsed.data,
+          watchState: null,
+          eventFilters: parsed.filter ? { watch: parsed.filter } : {},
+        },
+        now,
+      );
+    } catch (error) {
+      return {
+        error: `The first check failed, so nothing was created: ${error instanceof Error ? error.message : String(error)}`,
+      };
+    }
+  }
+  const nextRunAt = first ? nextRoutineWatchAt(parsed.data, new Date()) : firstWatchCheck();
   if ((input.events.webhookEnabled || input.events.githubEnabled) && input.endAt) {
     const zone = input.timezone ?? (await userTimeZone(deps.prisma, input.userId));
     const end = toolRoutineEnd(input.endAt, zone, {
@@ -1011,6 +1035,7 @@ async function createWatchFromTool(
         notify: true,
         active: true,
         watch: parsed.data as Prisma.InputJsonValue,
+        ...(first ? { watchState: first.state } : {}),
         ...input.events,
         eventFilters: {
           ...input.events.eventFilters,
@@ -1061,7 +1086,8 @@ async function createWatchFromTool(
     name: row.name,
     watch: { ...parsed.data, ...parsed.filter },
     ...(row.endsAt ? { endAt: describeRoutineTiming(row).endAt } : {}),
-    note: `Takes a first reading now, then checks every ${parsed.data.everyMinutes} minutes and runs only when it changes.`,
+    ...(first?.alreadyThere === undefined ? {} : { alreadyThere: first.alreadyThere }),
+    note: watchCreatedNote(parsed.data, first),
     ...eventsResult(input.events),
   };
 }

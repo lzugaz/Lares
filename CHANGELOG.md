@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Talking over a bot stops it,** also with a quiet microphone.
 - **Bots start now.** Asked to look something up, a bot is told to do it right away instead of scheduling it for later, unless you ask for later.
 - **Hearing a sample in Voice settings.** The built-in voice's sample is prepared when you open the page, so it plays sooner.
+- **"Let me know when they reply" works.** A new watch says so at once when the reply is already there, tells the bot right away if its check cannot work, matches any of several senders in **Other email account**, and checks every 5 minutes instead of 15.
 - **Real icons on Connect apps.** The sidebar button shows app logos, or a mail and calendar icon for accounts added by address, instead of bare letters.
 - **Usage always shows a total cost.** One model without a known price no longer blanks the whole **Cost** total: it adds up every known price, with a **+** when some calls had none.
 

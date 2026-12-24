@@ -77,6 +77,7 @@ import type { Reading } from "./routine-watch-reading.js";
 import {
   compareReading,
   MAX_TRACKED_ENTRIES,
+  matchingItems,
   readItems,
   readJsonItems,
   sha256,
@@ -216,6 +217,26 @@ export async function checkRoutineWatch(
         ? await readTool(deps, routine, watch, now)
         : await readComputer(deps, routine, watch);
   return compareReading(previous, reading, now, filter);
+}
+
+/**
+ * An integration watch's first reading, taken while the bot creates it. What is there already is
+ * where the watch starts from and never starts the routine, so the bot is told how much that is;
+ * a check that cannot work fails here rather than after two silent intervals.
+ */
+export async function firstToolReading(
+  deps: Pick<RoutineWatchDeps, "prisma" | "connector">,
+  routine: RoutineWatchTarget,
+  now: Date,
+): Promise<{ state: RoutineWatchState; alreadyThere?: number }> {
+  const watch = parseRoutineWatch(routine.watch);
+  if (watch?.kind !== "tool") throw new RoutineWatchError("This is not an integration watch.");
+  const filter = watchFilter(routine);
+  const reading = await readTool(deps, routine, watch, now);
+  return {
+    state: compareReading(null, reading, now, filter).state,
+    alreadyThere: matchingItems(reading, filter),
+  };
 }
 
 /** The watch's condition; one that cannot be read pauses the routine rather than being skipped. */
@@ -572,7 +593,7 @@ async function run(
 }
 
 async function readTool(
-  deps: RoutineWatchDeps,
+  deps: Pick<RoutineWatchDeps, "prisma" | "connector">,
   routine: RoutineWatchTarget,
   watch: RoutineWatch,
   now: Date,

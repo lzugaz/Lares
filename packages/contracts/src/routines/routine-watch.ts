@@ -24,6 +24,8 @@ import { Id } from "../ids.js";
  */
 export const ROUTINE_WATCH_KINDS = ["files", "command", "tool", "http", "mcp"] as const;
 export const ROUTINE_WATCH_DEFAULT_MINUTES = 15;
+/** A bot's integration watch is often someone waiting for a reply, and a quiet check is free. */
+export const ROUTINE_TOOL_WATCH_DEFAULT_MINUTES = 5;
 /** Keep unattended checks from hammering computers or connected services. */
 export const ROUTINE_WATCH_MIN_MINUTES = 5;
 

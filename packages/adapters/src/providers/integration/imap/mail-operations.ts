@@ -67,8 +67,13 @@ export async function searchMail(client: ImapClient, args: Record<string, unknow
   const query: SearchObject = {};
   const words = text(args, "query");
   if (words) query.text = words;
-  const from = text(args, "from");
-  if (from) query.from = from;
+  // IMAP matches the whole text, so several senders in one value would never match any of them.
+  const senders = (text(args, "from") ?? "")
+    .split(/[,;\n]|\s+or\s+/i)
+    .map((sender) => sender.trim().replace(/^from:/i, ""))
+    .filter(Boolean);
+  if (senders.length === 1) query.from = senders[0];
+  else if (senders.length > 1) query.or = senders.map((from) => ({ from }));
   const subject = text(args, "subject");
   if (subject) query.subject = subject;
   const since = dateOf(args, "since");

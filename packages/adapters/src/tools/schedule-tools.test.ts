@@ -1138,7 +1138,7 @@ describe("schedule_create with a watch", () => {
       data: expect.objectContaining({
         crons: [],
         active: true,
-        watch: expect.objectContaining({ kind: "tool", everyMinutes: 15, loud: false }),
+        watch: expect.objectContaining({ kind: "tool", everyMinutes: 5, loud: false }),
       }),
     });
     expect(enqueue).toHaveBeenCalledTimes(1);

@@ -6,6 +6,7 @@ import {
   accountDeps,
   PUBLIC_RESOLVE,
 } from "../../../integrations/accounts/account-test-support.js";
+import { checkRoutineWatch, firstToolReading } from "../../../routines/routine-watch.js";
 import { EmailAccountConnector } from "./email-account-connector.js";
 import type { ImapClient, MailTransports } from "./mail-session.js";
 
@@ -181,5 +182,63 @@ describe("EmailAccountConnector", () => {
     await expect(
       connector.prepare({ ...gmail, preset: "outlook", password: "x" }, signal),
     ).rejects.toThrow("Outlook");
+  });
+
+  it("matches any of several senders instead of their joined text", async () => {
+    const { run, imap } = setup();
+    for (const from of ["bo@example.com, bo@work.example", "bo@example.com OR bo@work.example"]) {
+      await run("email_account_search_email", { from });
+      expect(imap.search).toHaveBeenLastCalledWith(
+        { or: [{ from: "bo@example.com" }, { from: "bo@work.example" }] },
+        { uid: true },
+      );
+    }
+    await run("email_account_search_email", { from: "bo@example.com" });
+    expect(imap.search).toHaveBeenLastCalledWith({ from: "bo@example.com" }, { uid: true });
+  });
+
+  it("tells a new watch about a reply already there, then starts on the next one", async () => {
+    const { connector, context, imap } = setup();
+    imap.search.mockResolvedValue([7]);
+    const prisma = {
+      connection: {
+        findMany: vi.fn(async () => [
+          {
+            id: "connection",
+            connectorId: "email_account",
+            provider: "email_account",
+            displayName: "ada@example.com",
+            providerRef: "secret",
+            status: "connected",
+          },
+        ]),
+      },
+      actionApprovalRule: { findMany: vi.fn(async () => []) },
+      userActionApprovalRule: { findMany: vi.fn(async () => []) },
+      spaceSettingOverride: { findUnique: vi.fn(async () => null) },
+      spacePolicy: { findUnique: vi.fn(async () => null) },
+      space: { findFirst: vi.fn(async () => null) },
+    } as never;
+    const [tool] = (await connector.discoverTools(context)).filter(
+      (entry) => entry.route?.toolName === "email_account_search_email",
+    );
+    const routine = {
+      id: "r",
+      spaceId: context.spaceId,
+      userId: context.userId,
+      botId: context.botId!,
+      watch: { kind: "tool", tool: tool!.name, args: { from: "bo@example.com" }, track: ["uid"] },
+      watchState: null as unknown,
+    };
+    const deps = { prisma, connector } as unknown as Parameters<typeof checkRoutineWatch>[0];
+    const first = await firstToolReading(deps, routine, new Date());
+    expect(first.alreadyThere).toBe(1);
+    routine.watchState = first.state;
+    await expect(checkRoutineWatch(deps, routine)).resolves.toMatchObject({ changed: false });
+    imap.search.mockResolvedValue([7, 9]);
+    await expect(checkRoutineWatch(deps, routine)).resolves.toMatchObject({
+      changed: true,
+      state: { detail: "New: m9" },
+    });
   });
 });

@@ -1,5 +1,9 @@
 import type { RoutineEventFilter, RoutineWatch } from "@lares/contracts";
-import { ROUTINE_WATCH_MIN_MINUTES, RoutineWatchSchema } from "@lares/contracts";
+import {
+  ROUTINE_TOOL_WATCH_DEFAULT_MINUTES,
+  ROUTINE_WATCH_MIN_MINUTES,
+  RoutineWatchSchema,
+} from "@lares/contracts";
 import { toolWatchFilter } from "../routines/routine-triggers.js";
 import { stableStringify } from "../routines/routine-watch-reading.js";
 
@@ -39,7 +43,11 @@ export function scheduleWatch(schedule: Record<string, unknown>):
   }
   const condition = toolWatchFilter(raw, parsed.data);
   if ("error" in condition) return { success: false, error: condition.error };
-  return { success: true, data: parsed.data, ...condition, raw: raw as Partial<RoutineWatch> };
+  const data =
+    parsed.data.kind === "tool" && (raw as Partial<RoutineWatch>).everyMinutes === undefined
+      ? { ...parsed.data, everyMinutes: ROUTINE_TOOL_WATCH_DEFAULT_MINUTES }
+      : parsed.data;
+  return { success: true, data, ...condition, raw: raw as Partial<RoutineWatch> };
 }
 
 export function mcpWatchEdit(

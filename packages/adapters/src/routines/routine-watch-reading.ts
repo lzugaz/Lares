@@ -86,6 +86,16 @@ export function compareReading(
   return { changed: true, state: { ...base, outcome: "changed", detail } };
 }
 
+/** How many items a reading holds now, or pass the condition; undefined when it lists none. */
+export function matchingItems(reading: Reading, filter?: RoutineEventFilter): number | undefined {
+  if (!reading.items) return undefined;
+  const items = Object.values(reading.items);
+  if (!filter) return items.length;
+  return items.filter((records) =>
+    records.some(({ record }) => eventPassesFilter(filter, jsonRoutineEvent(record))),
+  ).length;
+}
+
 /**
  * The records sharing an id whose tracked fields the last reading did not have, so an unchanged
  * duplicate of a changed item is never what passes a condition.
