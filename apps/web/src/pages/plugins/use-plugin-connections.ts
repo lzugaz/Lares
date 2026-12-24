@@ -63,6 +63,8 @@ export function usePluginConnections({
   const [labelDrafts, setLabelDrafts] = useState<Record<string, string>>({});
   const [sourcePending, setPending] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // The app whose address and password form is open; it has no sign-in page to send people to.
+  const [accountItem, setAccountItem] = useState<ConnectionCatalogItem | null>(null);
   const connectionAttempt = useRef<AbortController | null>(null);
   const queries = useSpaceQueries();
   const spaceRpc = useSpaceRpc();
@@ -277,7 +279,19 @@ export function usePluginConnections({
   }
   function connect(item: ConnectionCatalogItem, target: CatalogConnectionTarget = "me") {
     setCatalogError(null);
-    connectSave.run({ item, target });
+    if (item.accountKind) setAccountItem(item);
+    else connectSave.run({ item, target });
+  }
+  function accountConnected(item: ConnectionCatalogItem) {
+    if (!activeBotId) return;
+    void bestEffort(
+      "tell onboarding an app was connected",
+      spaceRpc.onboarding.appConnected({
+        botId: activeBotId,
+        provider: item.slug,
+        connectorId: item.connectorId,
+      }),
+    );
   }
   function revokeAccount(row: Connection) {
     setCatalogError(null);
@@ -329,6 +343,9 @@ export function usePluginConnections({
     setCatalogError,
     itemConnected,
     connect,
+    accountItem,
+    closeAccountForm: () => setAccountItem(null),
+    accountConnected,
     revokeAccount,
     uninstall,
     renameAccount,

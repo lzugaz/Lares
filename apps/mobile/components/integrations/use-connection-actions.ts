@@ -10,7 +10,7 @@ import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Alert, Linking } from "react-native";
 import { rpc } from "../../lib/api/api";
 import { errorText } from "../../lib/api/user-error";
@@ -57,6 +57,8 @@ export function useConnectionActions({
 }) {
   const { t } = useLingui();
   const connectionAttempt = useRef<AbortController | null>(null);
+  // The app whose address and password form is open; it has no sign-in page to send people to.
+  const [accountItem, setAccountItem] = useState<ConnectionCatalogItem | null>(null);
   // Another app tapped while a connection is still waiting on the browser starts once that one
   // stops, if the screen still shows the Space and session it was tapped in.
   const nextConnect = useRef<{ input: ConnectInput; isCurrent: () => boolean } | null>(null);
@@ -245,6 +247,7 @@ export function useConnectionActions({
 
   return {
     connect(item: ConnectionCatalogItem, target: CatalogConnectionTarget = "me") {
+      if (item.accountKind) return setAccountItem(item);
       const input = { item, target };
       if (!connect.pending) {
         resetFailures();
@@ -253,6 +256,11 @@ export function useConnectionActions({
       if (connect.input && catalogItemKey(connect.input.item) === catalogItemKey(item)) return;
       nextConnect.current = { input, isCurrent: captureSessionScope() };
       connectionAttempt.current?.abort();
+    },
+    accountItem,
+    closeAccountForm: () => setAccountItem(null),
+    accountConnected(item: ConnectionCatalogItem) {
+      void notifyAppConnected(item, captureFocus());
     },
     revokeAccount(row: Connection) {
       resetFailures();

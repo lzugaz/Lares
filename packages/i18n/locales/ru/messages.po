@@ -586,6 +586,11 @@ msgstr "{label}: {accepted}"
 msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
 msgstr "{label} — более новая и сильная модель, которая хорошо работает на этом компьютере и может заменить {currentLabel}."
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "{label} port"
+msgstr "Порт: {label}"
+
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "{label} with {words}"
@@ -2188,6 +2193,11 @@ msgstr "URL API"
 msgid "App icon"
 msgstr "Иконка приложения"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "App password"
+msgstr "Пароль приложения"
+
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "App tour"
 msgstr "Тур по приложению"
@@ -2979,6 +2989,11 @@ msgstr "Кнопка «{button}» · прочитано со страницы, �
 msgid "Cached"
 msgstr "Из кеша"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "CalDAV address"
+msgstr "Адрес CalDAV"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/calendar/index.tsx
@@ -3177,6 +3192,7 @@ msgstr "Не может читать изображения"
 #: apps/web/src/components/ConfirmDialog.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3565,6 +3581,8 @@ msgid "Choose a plan"
 msgstr "Выбрать тариф"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 msgid "Choose a provider"
 msgstr "Выберите провайдера"
@@ -4106,6 +4124,7 @@ msgstr "Подтвердить удаление"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/pair.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/connected-apps.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
@@ -4115,6 +4134,7 @@ msgstr "Подтвердить удаление"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/mobile/lib/cards/app-connect.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4302,6 +4322,7 @@ msgstr "Подключение к экрану…"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4751,8 +4772,10 @@ msgstr "Не удалось завершить обновление. Попро�
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -7473,7 +7496,9 @@ msgid "Email"
 msgstr "Почта"
 
 #: apps/mobile/components/bots/bot-email.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Email address"
 msgstr "Адрес почты"
 
@@ -8292,6 +8317,11 @@ msgstr "Перейти к боту"
 msgid "Good speed"
 msgstr "Хорошая скорость"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Google Calendar doesn't accept app passwords, so it can't connect here."
+msgstr "Google Календарь не принимает пароли приложений, поэтому его нельзя подключить здесь."
+
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
@@ -8621,6 +8651,11 @@ msgstr "Как часто"
 msgid "How other bots see it"
 msgstr "Как его видят другие боты"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "How to create an app password"
+msgstr "Как создать пароль приложения"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "How to know it worked"
 msgstr "Как понять, что получилось"
@@ -8711,6 +8746,11 @@ msgstr "Область загрузки изображения"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "Изображения и видео"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "IMAP server"
+msgstr "Сервер IMAP"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
@@ -10156,6 +10196,11 @@ msgstr "Обмен сообщениями"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Microphone failed"
 msgstr "Ошибка микрофона"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Microsoft no longer accepts app passwords for Outlook mail."
+msgstr "Microsoft больше не принимает пароли приложений для почты Outlook."
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Minimal"
@@ -11778,6 +11823,11 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Other"
+msgstr "Другое"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
@@ -11806,6 +11856,11 @@ msgstr "Другая модель…"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Other models that fit"
 msgstr "Другие подходящие модели"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Outlook calendars don't support CalDAV, so they can't connect here."
+msgstr "Календари Outlook не поддерживают CalDAV, поэтому их нельзя подключить здесь."
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Output"
@@ -11979,11 +12034,13 @@ msgstr "Парольная фраза"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -12510,7 +12567,9 @@ msgstr "Протокол"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/model-settings/deployment-model-settings.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
@@ -15034,6 +15093,11 @@ msgstr "Проведите вверх, чтобы закрепить"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Slow"
 msgstr "Медленно"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "SMTP server"
+msgstr "Сервер SMTP"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx

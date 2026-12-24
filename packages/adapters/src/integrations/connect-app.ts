@@ -18,6 +18,7 @@ import {
 } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import { CONNECT_APP_CAPABILITY_NEXT_STEP } from "./connect-app.prompt.js";
+import { mcpPresetsFor } from "./connect-app-mcp.js";
 import { loadOrganizationReconnectCheck } from "./connection-context.js";
 import { DEFAULT_CONNECTOR_ID } from "./connector-registry.js";
 
@@ -68,6 +69,16 @@ export async function connectApp(
     // Already connected through one of them: nothing to ask.
     const connected = capable.find((item) => item.connected);
     if (connected) capable = [connected];
+    // A password account must not hide the built-in services that meet the same need.
+    else if (capable.length && capable.every((item) => item.accountKind)) {
+      const presets = mcpPresetsFor(app);
+      if (presets.length)
+        return {
+          status: "choices" as const,
+          apps: [...presets, ...capable].map((item) => item.name),
+          next_step: CONNECT_APP_CAPABILITY_NEXT_STEP,
+        };
+    }
   }
   if (capable.length > 1)
     return {

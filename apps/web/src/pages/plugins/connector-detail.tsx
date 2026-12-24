@@ -156,7 +156,7 @@ export function ConnectorDetail({
             ) : null}
           </div>
         ))}
-        {organizationName ? (
+        {organizationName && !item.accountKind ? (
           <FieldGroup className="px-2">
             <ConnectionOwnerPicker
               organizationName={organizationName}
@@ -171,7 +171,7 @@ export function ConnectorDetail({
           className="px-2 text-body text-muted-foreground"
           size="lg"
           disabled={connecting || uninstalling}
-          onClick={() => connect(item, organizationName ? owner : "me")}
+          onClick={() => connect(item, organizationName && !item.accountKind ? owner : "me")}
         >
           <Plus />
           {connecting ? (

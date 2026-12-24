@@ -214,3 +214,26 @@ describe("connected apps that need reconnecting", () => {
     expect(stored[0]?.blocks[0]).toMatchObject({ status: "pending" });
   });
 });
+
+describe("connect_app with only password accounts in the catalog", () => {
+  const account: ConnectionCatalogItem = {
+    connectorId: "email_account",
+    slug: "email_account",
+    name: "Other email account",
+    logo: null,
+    connected: false,
+    noAuth: false,
+    accountKind: "email",
+  };
+
+  it("offers the built-in service beside the password account for a need", async () => {
+    expect(await fixture([account]).call("email")).toMatchObject({
+      status: "choices",
+      apps: ["Gmail", "Other email account"],
+    });
+  });
+
+  it("leaves a named service to the built-in connection", async () => {
+    expect(await fixture([account]).call("gmail")).toEqual({ status: "not_in_catalog" });
+  });
+});

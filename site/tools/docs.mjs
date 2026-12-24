@@ -18,7 +18,7 @@ const GUIDES = [
     ["bots-and-chats", "groups", "routines", "memory", "skills", "approvals", "pages", "tables"],
   ],
   ["Models and voice", ["models", "model-subscriptions", "voice-and-calls", "meetings"]],
-  ["Computer and apps", ["computer", "integrations", "messaging-apps"]],
+  ["Computer and apps", ["computer", "integrations", "email-and-calendar", "messaging-apps"]],
   ["Privacy and data", ["account", "spaces", "bot-secrets", "import-an-agent"]],
 ];
 const SLUGS = GUIDES.flatMap(([, slugs]) => slugs);

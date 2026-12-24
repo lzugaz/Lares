@@ -36,6 +36,7 @@ import {
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { AccountConnectDialog } from "../../components/integrations/account-connect-dialog";
 import { IntegrationSetup } from "../../components/integrations/IntegrationSetup";
 import type {
   ManagedAppLink,
@@ -225,7 +226,7 @@ export function PluginsOverlay({
       connected: itemConnected(item),
       connecting: pending === catalogItemKey(item),
       onConnect: () => {
-        if (organizationName) {
+        if (organizationName && !item.accountKind) {
           setPlugin(null);
           openDetail(item);
         } else connect(item);
@@ -710,6 +711,14 @@ export function PluginsOverlay({
           )}
         </div>
       </DialogContent>
+      {state.accountItem?.accountKind ? (
+        <AccountConnectDialog
+          kind={state.accountItem.accountKind}
+          title={state.accountItem.name}
+          onClose={state.closeAccountForm}
+          onConnected={() => state.accountItem && state.accountConnected(state.accountItem)}
+        />
+      ) : null}
     </Dialog>
   );
 }

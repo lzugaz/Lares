@@ -7,6 +7,11 @@ Connect Gmail, Slack, Notion, GitHub and other apps so bots can read and act in 
 The easiest way is to ask: "connect my Google Calendar". The bot posts a card in the chat; choose
 **Connect** or **Sign in** and finish signing in with the app.
 
+## Email and calendar without a catalog
+
+**Other email account** and **Other calendar account** are built in and work on any server, with an app
+password. See [Email and calendar accounts](./email-and-calendar.md).
+
 ## Connect from Integrations
 
 On web and desktop, choose **Connect apps** at the bottom of the sidebar to open **Integrations**.

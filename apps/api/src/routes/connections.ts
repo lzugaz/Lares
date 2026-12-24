@@ -1,5 +1,6 @@
 import type { AdapterContext, ConnectorCatalogItem } from "@lares/adapter-kit";
 import {
+  accountForm,
   connectedContext,
   isLazyCatalogControlRoute,
   loadOrganizationReconnectCheck,
@@ -28,6 +29,7 @@ import {
 } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
+import { connectAccount } from "../integrations/account-connect.js";
 import {
   completeConnection,
   reconnectOrganizationConnection,
@@ -305,6 +307,12 @@ export function connectionsRoutes(ctx: RouterContext) {
       }),
       begin: authed.connections.begin.handler(({ context, input }) =>
         beginConnection(deps, context, input),
+      ),
+      accountForm: authed.connections.accountForm.handler(async ({ input }) =>
+        accountForm(input.kind),
+      ),
+      connectAccount: authed.connections.connectAccount.handler(({ context, input }) =>
+        connectAccount(deps, context, input),
       ),
       beginForOrganization: authed.connections.beginForOrganization.handler(
         async ({ context, input }) => {

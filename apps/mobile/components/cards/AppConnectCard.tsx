@@ -1,5 +1,6 @@
 import type { MessageBlock } from "@lares/contracts";
 import { appConnectedInput, appConnectRequest, appConnectState, waitForSignIn } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { fontWeight, typeScale } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -13,6 +14,7 @@ import { native, useMobileTokens } from "../../lib/native/native";
 import { refreshRpcQueries, rpcQuery } from "../../lib/query/query";
 import { useScreenQuery } from "../../lib/query/screen-query";
 import { useThreadReadOnly } from "../../lib/thread/thread-read-only";
+import { AccountConnectSheet } from "../integrations/account-connect-sheet";
 import { ConnectorIcon } from "../integrations/connector-icon";
 import { NativeActionButton } from "../native/native-action-button";
 
@@ -37,6 +39,7 @@ export function AppConnectCard({
   const [busy, setBusy] = useState(false);
   const [localStatus, setLocalStatus] = useState<"pending" | "connected">(block.status);
   const [error, setError] = useState<string | null>(null);
+  const [accountForm, setAccountForm] = useState(false);
   const connectionAttempt = useRef<AbortController | null>(null);
   const connections = useScreenQuery(rpcQuery("connections/list"), {
     enabled: Boolean(block.organizationConnectionId),
@@ -46,8 +49,14 @@ export function AppConnectCard({
 
   useEffect(() => () => connectionAttempt.current?.abort(), []);
 
+  async function reportConnected() {
+    if (!threadId) return;
+    await rpc("onboarding/appConnected", appConnectedInput(botId, threadId, block, messageId));
+  }
+
   async function authorize() {
     if (readOnly || !threadId || !canAuthorize) return;
+    if (block.accountKind) return setAccountForm(true);
     connectionAttempt.current?.abort();
     const controller = new AbortController();
     connectionAttempt.current = controller;
@@ -76,7 +85,7 @@ export function AppConnectCard({
         // The sidebar shows connected apps; it reads them again now rather than on its next visit,
         // keeping what it shows until the new answer arrives.
         void refreshRpcQueries("connections/list");
-        await rpc("onboarding/appConnected", appConnectedInput(botId, threadId, block, messageId));
+        await reportConnected();
         if (controller.signal.aborted) return;
         setLocalStatus("connected");
       }
@@ -141,6 +150,17 @@ export function AppConnectCard({
           >{t`Needs sign-in`}</Text>
         ) : null}
       </View>
+      {accountForm && block.accountKind && threadId ? (
+        <AccountConnectSheet
+          kind={block.accountKind}
+          title={block.name}
+          onClose={() => setAccountForm(false)}
+          onConnected={async () => {
+            setLocalStatus("connected");
+            await bestEffort("tell onboarding an app was connected", reportConnected());
+          }}
+        />
+      ) : null}
       {error ? (
         <Text style={{ color: tokens.destructive, ...typeScale.caption }}>{error}</Text>
       ) : null}
