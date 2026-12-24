@@ -1,6 +1,7 @@
-import { ASSISTANT_AVATAR, isAssistantAvatar } from "@lares/contracts";
+import { ASSISTANT_AVATAR, isAssistantAvatar, parseBotAvatarValue } from "@lares/contracts";
 import { ClientError } from "@lares/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
+import { chooseBotAvatar } from "./bot-avatar-choice.js";
 
 type AssistantClient = Pick<PrismaClient | Prisma.TransactionClient, "accountAssistant">;
 
@@ -14,8 +15,8 @@ export async function assistantBotId(db: AssistantClient, userId: string): Promi
 }
 
 /**
- * Makes `botId` the account's assistant, in the assistant's look, unless the account was ever
- * given one.
+ * Makes `botId` the account's assistant, unless the account was ever given one. It takes the
+ * assistant's look, except over a picture its person uploaded.
  */
 export async function claimAssistant(prisma: PrismaClient, userId: string, botId: string) {
   await prisma.$transaction(async (tx) => {
@@ -23,8 +24,41 @@ export async function claimAssistant(prisma: PrismaClient, userId: string, botId
       data: [{ userId, botId }],
       skipDuplicates: true,
     });
-    if (count) await tx.bot.update({ where: { id: botId }, data: { color: ASSISTANT_AVATAR } });
+    if (count) await wearAssistantLook(tx, botId);
   });
+}
+
+/**
+ * Passes the role from one of the person's bots to another. The one that had it gives the
+ * assistant's look back; the new one takes it, except over a picture its person uploaded.
+ */
+export async function moveAssistant(
+  prisma: PrismaClient,
+  userId: string,
+  fromBotId: string,
+  toBotId: string,
+) {
+  await prisma.$transaction(async (tx) => {
+    const { count } = await tx.accountAssistant.updateMany({
+      where: { userId, botId: fromBotId },
+      data: { botId: toBotId },
+    });
+    if (!count) return;
+    await tx.bot.updateMany({
+      where: { id: fromBotId, color: ASSISTANT_AVATAR },
+      data: { color: chooseBotAvatar([], undefined).color },
+    });
+    await wearAssistantLook(tx, toBotId);
+  });
+}
+
+async function wearAssistantLook(tx: Prisma.TransactionClient, botId: string) {
+  const { color } = await tx.bot.findUniqueOrThrow({
+    where: { id: botId },
+    select: { color: true },
+  });
+  if (parseBotAvatarValue(color).kind === "image") return;
+  await tx.bot.update({ where: { id: botId }, data: { color: ASSISTANT_AVATAR } });
 }
 
 /**

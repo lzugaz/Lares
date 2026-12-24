@@ -62,7 +62,11 @@ export function groupBotsForSidebar<T extends SectionedBot>(
   return grouped;
 }
 
-export function reorderBotTo<T extends { id: string }>(
+/**
+ * The list with one bot moved next to another, or the same list when that changes nothing. The
+ * server keeps the assistant ahead of the rest, so it is never moved or passed.
+ */
+export function reorderBotTo<T extends { id: string; isAssistant?: boolean }>(
   bots: readonly T[],
   sourceId: string,
   targetId: string,
@@ -75,6 +79,9 @@ export function reorderBotTo<T extends { id: string }>(
     ? targetIndex + Number(side === "after") - Number(sourceIndex < targetIndex)
     : targetIndex;
   if (sourceIndex === insertAt) return bots;
+  if (bots[sourceIndex]?.isAssistant || (bots[targetIndex]?.isAssistant && side !== "after")) {
+    return bots;
+  }
   const reordered = [...bots];
   const [source] = reordered.splice(sourceIndex, 1);
   if (!source) return bots;

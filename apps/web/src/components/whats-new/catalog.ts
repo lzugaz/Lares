@@ -11,6 +11,30 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.7": [
+    {
+      title: msg`Live mode`,
+      line: msg`Talk while a bot works your computer.`,
+    },
+    {
+      title: msg`Better calls`,
+      line: msg`Quicker replies, and you can talk over the bot.`,
+      opens: "voice",
+    },
+    {
+      title: msg`Your assistant`,
+      line: msg`Every account has one, with its own look.`,
+    },
+    {
+      title: msg`Linked tables`,
+      line: msg`Choose where a bot records things.`,
+      opens: "labs",
+    },
+    {
+      title: msg`Off means off`,
+      line: msg`Turning a routine off also stops what it was doing.`,
+    },
+  ],
   "0.1.6": [
     {
       title: msg`A calmer chat`,

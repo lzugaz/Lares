@@ -2694,6 +2694,10 @@ msgstr "Bearer token (ไม่บังคับ)"
 msgid "Best quality"
 msgstr "คุณภาพดีที่สุด"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "การโทรที่ดีขึ้น"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3636,6 +3640,10 @@ msgstr "เลือกวิธีใช้งาน Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "เลือกโฟลเดอร์เหล่านี้อีกครั้ง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "เลือกว่าให้บอตบันทึกข้อมูลไว้ที่ใด"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7708,6 +7716,10 @@ msgstr "ทุก {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "ทุก {n} ชั่วโมง เวลา :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "ทุกบัญชีมีหนึ่งตัว พร้อมหน้าตาเฉพาะ"
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "บอททุกตัวในสเปซจะอ่านความจำของสเปซและอัปเดตให้เป็นปัจจุบันอยู่เสมอ"
@@ -9421,6 +9433,7 @@ msgstr "บอทที่เชื่อมโยง"
 msgid "Linked records"
 msgstr "ระเบียนที่เชื่อมโยง"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "ตารางที่เชื่อมโยง"
@@ -9459,6 +9472,10 @@ msgstr "ไม่สามารถอัปเดตบอร์ดแบบส
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "เริ่ม Live บนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "โหมดสด"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11319,6 +11336,10 @@ msgstr "การเชื่อมต่อ OAuth ล้มเหลว"
 msgid "Off"
 msgstr "ปิด"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "ปิดคือปิด"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12574,6 +12595,10 @@ msgstr "คำถาม, การอนุมัติ, การเข้า�
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "อยู่ในคิว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "ตอบเร็วขึ้น และคุณพูดแทรกบอตได้"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15624,6 +15649,10 @@ msgstr "รับการควบคุมเพื่อแก้ไข"
 msgid "Talk anytime"
 msgstr "คุยได้ทุกเมื่อ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "พูดคุยได้ขณะที่บอตทำงานบนคอมพิวเตอร์ของคุณ"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "แตะ เริ่ม ภายใน 10 นาที หรือส่ง {code} ไปยัง {address}"
@@ -16778,6 +16807,10 @@ msgstr "เปิด"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "เปิดใช้ปุ่มลัดเพื่อถามเกี่ยวกับหน้าต่างที่อยู่ด้านหน้า"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "การปิดกิจวัตรจะหยุดงานที่กำลังทำอยู่ด้วย"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17928,6 +17961,10 @@ msgstr "Anthropic ของคุณ"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "แอปของคุณ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "ผู้ช่วยของคุณ"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

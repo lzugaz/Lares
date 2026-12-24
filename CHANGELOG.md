@@ -8,16 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Your Assistant helps with shopping.** It can find and compare products, set up price watches, tell you your spending limits and what counts against them, prepare a purchase up to your approval, and follow orders and returns using the apps you connected and the browser. It cannot change a limit or skip an approval.
 - **Price watches.** Ask a bot to track a product's price, or press **Watch price** on a product card, with an optional target price. It checks at most every six hours and tells you when the price drops or reaches the target. The bot's **Routines** show the current and previous price, and the switch turns the watch off ([price watches](docs/routines.md#a-products-price)).
-- **A limit per purchase.** Beside the total spending limit, **Settings → Approvals** can cap what one purchase may cost. ([spending limit](docs/approvals.md#spending-limit)).
-- **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account, and it leads your bot list, with its own character: a little Lar holding a flame. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again. A first bot you gave your own picture keeps it, and you get a new Assistant beside it.
+- **A limit per purchase.** Beside the total spending limit, **Settings → Approvals** can cap what one purchase may cost ([spending limit](docs/approvals.md#spending-limit)).
+
+### Changed
+
+- **Paying always asks.** A click that pays now waits for your approval under **Never ask** too, so an unattended purchase waits for you instead of going through.
+
+## [0.1.7] - 2026-12-24
+
+### Added
+
+- **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap. Stopping it ends a run of steps at once and leaves typed tasks and routines running ([Live mode](docs/computer.md#live-mode)).
+- **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account (a bot you already call Assistant takes that place instead), and it leads your bot list, with its own character: a little Lar holding a flame. If you already have an Assistant, its look changes to that character, replacing any colour or character you chose, and can no longer be changed. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again. A picture you uploaded is kept. An archived Assistant stays archived, and you get a new one. When you move to another computer, your imported assistant takes the role back from the new one you have not used yet, which is archived.
 - **Link tables to a bot.** Choose where a bot records things, from the table (**Link a bot**), from the bot's **Settings** (**Linked tables**), or by telling it ("put my expenses in the Expenses table"). It then adds to that table in every chat and routine instead of starting a new table or a file ([Tables](docs/tables.md#linked-tables)).
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
 - **Open things beside the chat.** A table a bot sends, a file preview and a link to one of your Tables now open in the panel next to the chat, with **Full view** and close.
-
 - **Keep typing while a bot replies.** Send a follow-up at any time, in a chat or a group: it shows in the chat at once and the bot takes it up in its current reply or right after. **Stop** stays beside **Send**.
-
 - **A bot's instruction files in its settings.** Next to **Instructions**, a bot's **Settings** now always list its memory, the shared memory every bot in the space reads, and a way to **About you**, so you can open and edit what shapes how it behaves.
 - **See your bots' computers.** **Settings → Computers** lists the Team Computer and each bot's own, with whether it is running and for how long, its size and disk use where known, and buttons to go to the bot or stop it.
 - **A bot's skills in its settings.** A bot's **Settings** now list the skills it can use, including ones it was taught.
@@ -25,7 +34,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **Paying always asks.** A click that pays now waits for your approval under **Never ask** too, so an unattended purchase waits for you instead of going through.
 - **See what a bot is doing**: the live line says it plainly, such as "Reading report.md", "Searching the web for …" or "Waiting for your approval", instead of "Thinking…".
 
 ### Fixed
@@ -42,7 +50,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Skills a bot saves show up right away.** A skill a bot writes during a chat now appears in **Skills** and the **/** menu without reloading.
 - **Model button in group chats.** With the model button turned on, a group now shows it too: pick a member, then their model.
 - **Get started checklist.** Connecting an app now checks off **Connect an app**, including apps added from the integrations list, right away.
-- **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap. Stopping it ends a run of steps at once and leaves typed tasks and routines running ([Live mode](docs/computer.md#live-mode)).
 
 ## [0.1.6] - 2026-12-23
 

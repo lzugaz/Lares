@@ -2700,6 +2700,10 @@ msgstr "Bearer token（可选）"
 msgid "Best quality"
 msgstr "最佳质量"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "通话更好用"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3642,6 +3646,10 @@ msgstr "选择如何使用 Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "重新选择这些文件夹"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "选择机器人把内容记到哪里。"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7714,6 +7722,10 @@ msgstr "每{n}{unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "每{n}小时{minute}分"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "每个账户都有一个，拥有专属形象。"
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "空间中的每个 Bot 都会读取其记忆并保持更新。"
@@ -9427,6 +9439,7 @@ msgstr "已关联的机器人"
 msgid "Linked records"
 msgstr "关联记录"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "已关联的表格"
@@ -9465,6 +9478,10 @@ msgstr "看板实时更新不可用。"
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "无法在这台电脑上启动 Live。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "实时模式"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11325,6 +11342,10 @@ msgstr "OAuth 连接失败"
 msgid "Off"
 msgstr "关闭"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "关闭就是关闭"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12580,6 +12601,10 @@ msgstr "提问、审批和接管"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "排队中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "回复更快，还可以打断机器人。"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15630,6 +15655,10 @@ msgstr "接管控制后才能编辑"
 msgid "Talk anytime"
 msgstr "随时开口"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "机器人操作电脑时，你可以直接对它说话。"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "请在 10 分钟内点按“开始”，或将 {code} 发送到 {address}。"
@@ -16784,6 +16813,10 @@ msgstr "开启"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "开启快捷键，就最前面的窗口提问。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "关闭例行任务时，正在进行的工作也会停止。"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17934,6 +17967,10 @@ msgstr "你的 Anthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "你的应用"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "你的助手"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

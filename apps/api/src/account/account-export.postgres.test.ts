@@ -320,6 +320,9 @@ describePostgres("account export (PostgreSQL)", () => {
   });
 
   it("downloads only the exporter's content, decrypted", async () => {
+    await runAsSystem("test fixture", () =>
+      prisma.accountAssistant.create({ data: { userId: exporter, botId: `mine-${suffix}` } }),
+    );
     const app = new Hono();
     mountAccountExportRoute(app, {
       prisma,
@@ -351,6 +354,7 @@ describePostgres("account export (PostgreSQL)", () => {
         .map((line) => AccountExportRecordSchema.parse(JSON.parse(line)));
 
     const owned = records(ownedSpace);
+    expect(owned[0]).toMatchObject({ type: "bot", assistant: true });
     expect(owned.map((record) => record.type)).toEqual([
       "bot",
       "page",

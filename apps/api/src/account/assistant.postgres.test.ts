@@ -174,7 +174,7 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     expect((await botsOf(actor))[0]!.color).toBe(ASSISTANT_AVATAR);
   });
 
-  it("leaves a first bot with an uploaded picture as it is, and makes an assistant", async () => {
+  it("makes an uploaded-picture Assistant the assistant without touching the picture", async () => {
     const actor = await account("picture");
     const picture = "data:image/png;base64,AAAA";
     const bot = await runAsSystem("test fixture", () =>
@@ -190,9 +190,25 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     await sweep();
 
     const bots = await botsOf(actor);
-    expect(bots).toHaveLength(2);
+    expect(bots).toHaveLength(1);
     expect(bots[0]).toMatchObject({ id: bot.id, color: picture });
-    expect(bots[1]).toMatchObject({ color: ASSISTANT_AVATAR });
+    expect(await assistantOf(actor)).toBe(bot.id);
+  });
+
+  it("does not give the role to an archived Assistant, which would leave none in sight", async () => {
+    const actor = await account("archived");
+    const old = await makeBot(actor, "Assistant", FIRST_BOT_SPAWN_KEY);
+    const archived = await system.bot.update({
+      where: { id: old.id },
+      data: { archivedAt: new Date() },
+    });
+
+    await sweep();
+
+    const bots = await botsOf(actor);
+    expect(bots).toHaveLength(2);
+    expect(bots[0]).toEqual(archived);
+    expect(bots[1]).toMatchObject({ color: ASSISTANT_AVATAR, archivedAt: null });
     expect(await assistantOf(actor)).toBe(bots[1]!.id);
   });
 
@@ -216,6 +232,51 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     const colors = Object.fromEntries((await botsOf(actor)).map((bot) => [bot.id, bot.color]));
     expect(colors[assistantId]).toBe(ASSISTANT_AVATAR);
     expect(colors[other.id]).not.toBe(ASSISTANT_AVATAR);
+  });
+
+  it("gives the role to the person's own Assistant instead of making a second one", async () => {
+    const actor = await account("own");
+    await makeBot(actor, "Scout");
+    const own = await makeBot(actor, "Assistant");
+
+    await sweep();
+
+    expect(await botsOf(actor)).toHaveLength(2);
+    expect(await assistantOf(actor)).toBe(own.id);
+  });
+
+  // What 0.1.6 left behind after deleting the Assistant it started with, renamed or not.
+  it.each([
+    { label: "as-made", name: "Assistant", memoriesPreserved: false },
+    { label: "renamed-kept-memory", name: "Jeeves", memoriesPreserved: true },
+  ])("does not bring back a starter deleted before the upgrade ($label)", async (deleted) => {
+    const actor = await account(deleted.label);
+    await makeBot(actor, "Scout");
+    const starter = await makeBot(actor, "Assistant", FIRST_BOT_SPAWN_KEY);
+    if (deleted.memoriesPreserved) {
+      await system.memoryDocument.updateMany({
+        where: { botId: starter.id },
+        data: {
+          botId: null,
+          scope: "user",
+          path: `Archived bots/${deleted.name} (${starter.id})/MEMORY.md`,
+        },
+      });
+    }
+    await system.botDeletion.create({
+      data: {
+        id: starter.id,
+        spaceId: actor.spaceId,
+        name: deleted.name,
+        deletedByUserId: actor.userId,
+        memoriesPreserved: deleted.memoriesPreserved,
+      },
+    });
+    await system.bot.delete({ where: { id: starter.id } });
+
+    await sweep();
+
+    expect((await botsOf(actor)).map((bot) => bot.name)).toEqual(["Scout"]);
   });
 
   it("does not make another after the assistant is deleted", async () => {
