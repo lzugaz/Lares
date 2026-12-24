@@ -1,6 +1,7 @@
 import type { ConnectorTool } from "@lares/adapter-kit";
 import { FLEET_TOOL_NAMES } from "@lares/contracts";
 import { readUsageTool } from "../billing/read-usage.tool-definition.js";
+import { shoppingStatusTool } from "../billing/shopping-status.tool-definition.js";
 import { connectCredentialProxyTool } from "../credential-proxy/credential-proxy.tool-definition.js";
 import { phoneAppUsageTool } from "../devices/tools/phone-app-usage.tool-definition.js";
 import { searchFilesTool } from "../knowledge/knowledge-search.tool-definition.js";
@@ -40,6 +41,7 @@ export const builtinAgentTools: ConnectorTool[] = [
   ...personalCalendarTools,
   phoneAppUsageTool,
   readUsageTool,
+  shoppingStatusTool,
   listModelsTool,
   searchFilesTool,
   ...fleetTools,

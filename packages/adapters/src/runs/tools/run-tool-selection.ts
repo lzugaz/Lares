@@ -6,6 +6,7 @@ import {
   isOwnerStartedRun,
 } from "@lares/core";
 import { READ_USAGE } from "../../billing/read-usage.tool-definition.js";
+import { SHOPPING_STATUS } from "../../billing/shopping-status.tool-definition.js";
 import { selectCloudAgentTools } from "../../cloud-agents/cloud-agent-tools-select.js";
 import {
   CONNECT_CREDENTIAL_PROXY,
@@ -53,6 +54,7 @@ export const READ_ONLY_AGENT_TOOLS = new Set([
   "read_memory_archive",
   READ_MEETING_TRANSCRIPT,
   READ_USAGE,
+  SHOPPING_STATUS,
   LIST_MODELS,
   ROUTINE_ITEMS_TOOL,
   "read_email",
@@ -267,6 +269,8 @@ export function selectBuiltinToolsForRun(options: {
   privacyMode?: boolean;
   /** The run was said in a Live session. */
   live?: boolean;
+  /** The bot is the personal assistant of the member running it. */
+  personalAssistant?: boolean;
 }) {
   const disabled = disabledBuiltinToolSet(options.disabledBuiltinTools);
   const ownerStartedRun = isOwnerStartedRun(
@@ -315,6 +319,7 @@ export function selectBuiltinToolsForRun(options: {
   ).filter(
     (tool) =>
       !disabled.has(tool.name) &&
+      (options.personalAssistant || tool.name !== SHOPPING_STATUS) &&
       (!options.privacyMode || !isOnlineTool(tool.name)) &&
       (options.computerAvailable !== false || !COMPUTER_TOOL_NAMES.has(tool.name)) &&
       (options.trigger !== "created" || CREATED_RUN_TOOL_NAMES.has(tool.name)) &&

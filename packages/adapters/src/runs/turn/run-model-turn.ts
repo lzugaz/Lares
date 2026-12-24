@@ -3,6 +3,7 @@ import { isModelImageBlock, modelRoleConnectionId } from "@lares/contracts";
 import { BACKGROUND_HELPER_TRIGGER, isAppConnectionFollowUp, redactSecrets } from "@lares/core";
 import { isDatabaseUnavailable, recordUsage } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
+import { SHOPPING_STATUS } from "../../billing/shopping-status.tool-definition.js";
 import { screenShareTurn } from "../../calls/screen-share.js";
 import { followLiveModel } from "../../live/live-run.js";
 import { buildAgentMemoryPrompt } from "../../memory/memory-context.prompt.js";
@@ -280,6 +281,7 @@ function modelTurnRequest(
       }),
       memoryArchiveOffered: tools.some((tool) => tool.name === "read_memory_archive"),
       userComputer,
+      shopping: tools.some((tool) => tool.name === SHOPPING_STATUS),
       recordTables: tools.some((tool) => tool.name === "table_insert")
         ? { link: tools.some((tool) => tool.name === "table_link") }
         : undefined,
