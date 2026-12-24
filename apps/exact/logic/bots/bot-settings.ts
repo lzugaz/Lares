@@ -87,6 +87,7 @@ export const botSettingsSources: Pick<
     const details: Result<"botSettings"> = {
       id: bot.id,
       spaceId: bot.spaceId ?? "",
+      isAssistant: bot.isAssistant === true,
       avatarValue: bot.color ?? "",
       avatarSet: bot.avatarSet ?? "",
       keepsMatchingDefault:

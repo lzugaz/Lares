@@ -736,3 +736,16 @@ test "Short texts appears in bot settings after enabling its Lab"
   tap "bot-brief-updates"
   clock data
   expect tree missing "bot-switch-error"
+
+test "the Assistant's settings offer no look to change"
+  answer fetch "https://lares.test/rpc/bots/get" with 200 {"json":{"id":"b1","name":"Assistant","instructions":"","color":"#3EC5A8","isAssistant":true}}
+  type "server" "lares.test"
+  type "email" "ada@lares.test"
+  type "password" "correct-password"
+  tap "sign-in-submit"
+  clock data
+  type "home" "/bot/b1"
+  clock data
+  clock settle
+  expect tree has "bot-name"
+  expect tree missing "bot-appearance-open"
