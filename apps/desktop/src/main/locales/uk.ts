@@ -262,6 +262,10 @@ export const UK_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} видалено.",
   "Move to Trash": "Перемістити в кошик",
   "Setting up Lares…": "Налаштування Lares…",
+  "Welcome back": "З поверненням",
+  "Updating Lares": "Оновлення Lares",
+  "Your chats and settings stay as they are.": "Ваші чати й налаштування залишаться без змін.",
+  "Downloading the update…": "Завантаження оновлення…",
   "Connect to a server instead": "Натомість підключитися до сервера",
   "Use this computer instead": "Натомість використовувати цей комп’ютер",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

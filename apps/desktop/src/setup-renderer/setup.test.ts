@@ -459,6 +459,30 @@ describe("setup", () => {
     expect(element<HTMLButtonElement>("continue").disabled).toBe(false);
   });
 
+  it("says it is updating, not setting up, when Lares already ran on this computer", async () => {
+    const ui = mount({ mode: "new", serverUrl: DEFAULT_LOCAL_URL }, ENGLISH, "win32");
+    ui.resolveAppState({ mode: "new", serverUrl: DEFAULT_LOCAL_URL });
+    await flush();
+    ui.resolveStackState(stackState("checking-docker"));
+    await flush();
+    expect(element("heading").textContent).toBe("Welcome back");
+    expect(element("subheading").textContent).toBe("Starting Lares…");
+    expect(element("switch-mode").hidden).toBe(true);
+
+    ui.resolveStackState(stackState("pulling"));
+    await flush();
+    ui.pushStackState(stackState("pulling"));
+    await flush();
+    expect(element("heading").textContent).toBe("Updating Lares");
+    expect(element("subheading").textContent).toBe("Your chats and settings stay as they are.");
+    expect(element("stack-phase").textContent).toBe("Downloading the update…");
+
+    ui.resolveStackState({ ...stackState("failed"), message: "No internet." });
+    await flush();
+    expect(element("heading").textContent).toBe("Updating Lares");
+    expect(element("switch-mode").hidden).toBe(false);
+  });
+
   it("offers no hosted service and no choice screen", async () => {
     await boot(null);
     expect(document.querySelector('input[value="cloud"]')).toBeNull();

@@ -258,6 +258,10 @@ export const HI_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} हटा दिया गया।",
   "Move to Trash": "ट्रैश में ले जाएँ",
   "Setting up Lares…": "Lares सेट अप हो रहा है…",
+  "Welcome back": "फिर से स्वागत है",
+  "Updating Lares": "Lares अपडेट हो रहा है",
+  "Your chats and settings stay as they are.": "आपकी चैट और सेटिंग्स वैसी ही रहेंगी।",
+  "Downloading the update…": "अपडेट डाउनलोड हो रहा है…",
   "Connect to a server instead": "इसके बजाय किसी सर्वर से कनेक्ट करें",
   "Use this computer instead": "इसके बजाय इस कंप्यूटर का उपयोग करें",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

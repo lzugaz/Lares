@@ -51,6 +51,7 @@
   const recheckButton = document.getElementById("recheck");
   const continueButton = document.getElementById("continue");
   const quitButton = document.getElementById("quit");
+  const heading = document.getElementById("heading");
   const subheading = document.getElementById("subheading");
   const switchMode = document.getElementById("switch-mode");
   /** Snap installs cannot run the local stack, so there the server address is the only way in. */
@@ -103,6 +104,10 @@
   let showingCheckStatus = false;
   let stackPolling = false;
   let lastStack = null;
+  /** Lares already ran on this computer, so this is a start or an update and not a first setup. */
+  let returning = false;
+  /** Set once a returning start downloads something, and kept until the next attempt. */
+  let updating = false;
   let lastProgress = 0;
   let detailsOpen = false;
   /** Set when a failure opened the output; a retry closes it again, a person's own click does not. */
@@ -147,14 +152,27 @@
     recheckButton.hidden = true;
     continueButton.hidden = false;
     if (mode !== "new") continueButton.textContent = t("Continue");
-    subheading.textContent =
-      mode === "new"
-        ? t("Setting up Lares…")
-        : t("Connect to a server you or your team already run.");
+    renderHeading();
     switchMode.hidden = !thisComputerAvailable;
     switchMode.textContent =
       mode === "new" ? t("Connect to a server instead") : t("Use this computer instead");
     setStatus("");
+  }
+
+  function renderHeading() {
+    if (selectedMode() !== "new") {
+      heading.textContent = t("Welcome to Lares");
+      subheading.textContent = t("Connect to a server you or your team already run.");
+    } else if (!returning) {
+      heading.textContent = t("Welcome to Lares");
+      subheading.textContent = t("Setting up Lares…");
+    } else if (updating) {
+      heading.textContent = t("Updating Lares");
+      subheading.textContent = t("Your chats and settings stay as they are.");
+    } else {
+      heading.textContent = t("Welcome back");
+      subheading.textContent = t("Starting Lares…");
+    }
   }
 
   function isDockerPhase(phase) {
@@ -253,6 +271,11 @@
     if (phase === "checking-docker" && dockerRechecking) return;
     dockerRechecking = false;
     lastStack = stack;
+    if (phase === "checking-docker") updating = false;
+    if (phase === "pulling" && returning) updating = true;
+    renderHeading();
+    // Moving to another server is not a choice to offer halfway through a start or an update.
+    if (thisComputerAvailable) switchMode.hidden = returning && phase in PHASE_PROGRESS;
     stackSection.hidden = phase === "idle";
     // Nothing to press while Lares sets itself up; the button returns for a step the person takes.
     continueButton.hidden = phase in PHASE_PROGRESS;
@@ -272,7 +295,9 @@
         ? stack.message
         : engineDownloading
           ? t("Downloading the model engine…")
-          : PHASE_LABELS[phase]) ?? "";
+          : phase === "pulling" && updating
+            ? t("Downloading the update…")
+            : PHASE_LABELS[phase]) ?? "";
     // Waiting for Docker is a step the person takes, not an error.
     if (phase === "failed") stackPhase.setAttribute("data-tone", "error");
     else if (phase === "ready") stackPhase.setAttribute("data-tone", "ok");
@@ -582,6 +607,7 @@
       const state = await bridge.state();
       if (state === null) throw new Error("Setup is not active");
       defaultLocalUrl = state.defaultLocalUrl;
+      returning = state.saved?.mode === "new";
       if (state.saved !== null) {
         const mode = state.saved.mode;
         const modeInput = document.querySelector(`input[name="mode"][value="${mode}"]`);

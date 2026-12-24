@@ -259,6 +259,11 @@ export const VI_MESSAGES: Record<string, string> = {
   "{name} was removed.": "Đã gỡ {name}.",
   "Move to Trash": "Chuyển vào Thùng rác",
   "Setting up Lares…": "Đang thiết lập Lares…",
+  "Welcome back": "Chào mừng bạn trở lại",
+  "Updating Lares": "Đang cập nhật Lares",
+  "Your chats and settings stay as they are.":
+    "Các cuộc trò chuyện và cài đặt của bạn vẫn giữ nguyên.",
+  "Downloading the update…": "Đang tải bản cập nhật…",
   "Connect to a server instead": "Kết nối với máy chủ thay thế",
   "Use this computer instead": "Dùng máy tính này thay thế",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

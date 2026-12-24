@@ -265,6 +265,10 @@ export const AR_MESSAGES: Record<string, string> = {
   "{name} was removed.": "تمت إزالة {name}.",
   "Move to Trash": "نقل إلى سلة المهملات",
   "Setting up Lares…": "جارٍ إعداد Lares…",
+  "Welcome back": "مرحبًا بعودتك",
+  "Updating Lares": "جارٍ تحديث Lares",
+  "Your chats and settings stay as they are.": "تبقى محادثاتك وإعداداتك كما هي.",
+  "Downloading the update…": "جارٍ تنزيل التحديث…",
   "Connect to a server instead": "الاتصال بخادم بدلًا من ذلك",
   "Use this computer instead": "استخدام هذا الكمبيوتر بدلًا من ذلك",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

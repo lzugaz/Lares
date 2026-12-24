@@ -259,6 +259,10 @@ export const HE_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} הוסר.",
   "Move to Trash": "העבר לפח",
   "Setting up Lares…": "מגדיר את Lares…",
+  "Welcome back": "ברוך שובך",
+  "Updating Lares": "Lares מתעדכן",
+  "Your chats and settings stay as they are.": "הצ'אטים וההגדרות שלך נשארים כפי שהם.",
+  "Downloading the update…": "העדכון יורד…",
   "Connect to a server instead": "להתחבר לשרת במקום זאת",
   "Use this computer instead": "להשתמש במחשב הזה במקום זאת",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

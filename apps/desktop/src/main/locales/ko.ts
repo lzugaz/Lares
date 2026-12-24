@@ -262,6 +262,10 @@ export const KO_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name}이(가) 제거되었습니다.",
   "Move to Trash": "휴지통으로 이동",
   "Setting up Lares…": "Lares를 설정하는 중…",
+  "Welcome back": "다시 오신 것을 환영합니다",
+  "Updating Lares": "Lares 업데이트 중",
+  "Your chats and settings stay as they are.": "채팅과 설정은 그대로 유지됩니다.",
+  "Downloading the update…": "업데이트 다운로드 중…",
   "Connect to a server instead": "대신 서버에 연결",
   "Use this computer instead": "대신 이 컴퓨터 사용",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

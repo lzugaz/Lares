@@ -250,6 +250,10 @@ export const TH_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} ถูกลบแล้ว",
   "Move to Trash": "ย้ายไปที่ถังขยะ",
   "Setting up Lares…": "กำลังตั้งค่า Lares…",
+  "Welcome back": "ยินดีต้อนรับกลับมา",
+  "Updating Lares": "กำลังอัปเดต Lares",
+  "Your chats and settings stay as they are.": "แชทและการตั้งค่าของคุณจะคงเดิม",
+  "Downloading the update…": "กำลังดาวน์โหลดอัปเดต…",
   "Connect to a server instead": "เชื่อมต่อกับเซิร์ฟเวอร์แทน",
   "Use this computer instead": "ใช้คอมพิวเตอร์เครื่องนี้แทน",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

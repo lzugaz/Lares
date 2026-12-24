@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Updates say they are updates.** After the desktop app updates, its start screen now says "Updating Lares" and that your chats and settings stay as they are, instead of welcoming you as if you were installing it for the first time.
+
 ## [0.1.7] - 2026-12-24
 
 ### Added

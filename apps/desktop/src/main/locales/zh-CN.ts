@@ -246,6 +246,10 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "{name} was removed.": "“{name}”已被移除。",
   "Move to Trash": "移到废纸篓",
   "Setting up Lares…": "正在设置 Lares…",
+  "Welcome back": "欢迎回来",
+  "Updating Lares": "正在更新 Lares",
+  "Your chats and settings stay as they are.": "你的聊天和设置会保持不变。",
+  "Downloading the update…": "正在下载更新…",
   "Connect to a server instead": "改为连接服务器",
   "Use this computer instead": "改用这台电脑",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

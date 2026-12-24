@@ -268,6 +268,10 @@ export const RU_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} удалено.",
   "Move to Trash": "Переместить в Корзину",
   "Setting up Lares…": "Настройка Lares…",
+  "Welcome back": "С возвращением",
+  "Updating Lares": "Обновление Lares",
+  "Your chats and settings stay as they are.": "Ваши чаты и настройки останутся без изменений.",
+  "Downloading the update…": "Загрузка обновления…",
   "Connect to a server instead": "Подключиться к серверу",
   "Use this computer instead": "Использовать этот компьютер",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

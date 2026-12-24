@@ -269,6 +269,10 @@ export const NL_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} is verwijderd.",
   "Move to Trash": "Verplaats naar prullenmand",
   "Setting up Lares…": "Lares wordt ingesteld…",
+  "Welcome back": "Welkom terug",
+  "Updating Lares": "Lares wordt bijgewerkt",
+  "Your chats and settings stay as they are.": "Je chats en instellingen blijven zoals ze zijn.",
+  "Downloading the update…": "Update downloaden…",
   "Connect to a server instead": "In plaats daarvan verbinden met een server",
   "Use this computer instead": "In plaats daarvan deze computer gebruiken",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

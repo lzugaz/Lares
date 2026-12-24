@@ -269,6 +269,10 @@ export const JA_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name}は削除されました。",
   "Move to Trash": "ゴミ箱に入れる",
   "Setting up Lares…": "Laresをセットアップしています…",
+  "Welcome back": "おかえりなさい",
+  "Updating Lares": "Lares を更新しています",
+  "Your chats and settings stay as they are.": "チャットと設定はそのまま残ります。",
+  "Downloading the update…": "更新をダウンロードしています…",
   "Connect to a server instead": "代わりにサーバーに接続",
   "Use this computer instead": "代わりにこのコンピュータを使う",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

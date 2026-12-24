@@ -275,6 +275,10 @@ export const ID_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} telah dihapus.",
   "Move to Trash": "Pindahkan ke Sampah",
   "Setting up Lares…": "Menyiapkan Lares…",
+  "Welcome back": "Selamat datang kembali",
+  "Updating Lares": "Memperbarui Lares",
+  "Your chats and settings stay as they are.": "Chat dan pengaturan Anda tetap seperti semula.",
+  "Downloading the update…": "Mengunduh pembaruan…",
   "Connect to a server instead": "Hubungkan ke server saja",
   "Use this computer instead": "Gunakan komputer ini saja",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":

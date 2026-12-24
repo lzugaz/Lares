@@ -262,6 +262,10 @@ export const TR_MESSAGES: Record<string, string> = {
   "{name} was removed.": "{name} kaldırıldı.",
   "Move to Trash": "Çöp Sepetine Taşı",
   "Setting up Lares…": "Lares kuruluyor…",
+  "Welcome back": "Tekrar hoş geldiniz",
+  "Updating Lares": "Lares güncelleniyor",
+  "Your chats and settings stay as they are.": "Sohbetleriniz ve ayarlarınız olduğu gibi kalır.",
+  "Downloading the update…": "Güncelleme indiriliyor…",
   "Connect to a server instead": "Bunun yerine bir sunucuya bağlan",
   "Use this computer instead": "Bunun yerine bu bilgisayarı kullan",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
