@@ -2683,6 +2683,10 @@ msgstr "Token Bearer (opsional)"
 msgid "Best quality"
 msgstr "Kualitas terbaik"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "Panggilan lebih baik"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3621,6 +3625,10 @@ msgstr "Pilih cara menggunakan Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "Pilih lagi folder ini"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "Pilih tempat bot mencatat."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7685,6 +7693,10 @@ msgstr "setiap {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Setiap {n} jam pada :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "Setiap akun punya satu, dengan tampilan sendiri."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "Setiap bot di ruang membaca memori ruang tersebut dan terus memperbaruinya."
@@ -9398,6 +9410,7 @@ msgstr "Bot tertaut"
 msgid "Linked records"
 msgstr "Rekaman tertaut"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "Tabel tertaut"
@@ -9436,6 +9449,10 @@ msgstr "Pembaruan papan langsung tidak tersedia."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live tidak dapat dimulai di komputer ini."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "Mode Live"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11296,6 +11313,10 @@ msgstr "Koneksi OAuth gagal"
 msgid "Off"
 msgstr "Nonaktif"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "Mati berarti mati"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12535,6 +12556,10 @@ msgstr "Pertanyaan, persetujuan, pengambilalihan"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "Dalam antrean"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "Balasan lebih cepat, dan Anda bisa menyela bot."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15585,6 +15610,10 @@ msgstr "Ambil kendali untuk mengedit"
 msgid "Talk anytime"
 msgstr "Bicara kapan saja"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "Bicaralah sementara bot mengerjakan komputer Anda."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Ketuk Mulai dalam 10 menit, atau kirim {code} ke {address}."
@@ -16729,6 +16758,10 @@ msgstr "Aktifkan"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Aktifkan pintasan untuk bertanya tentang jendela di depan."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "Mematikan rutinitas juga menghentikan yang sedang dikerjakannya."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17867,6 +17900,10 @@ msgstr "Anthropic Anda"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "Aplikasi Anda"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "Asisten Anda"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

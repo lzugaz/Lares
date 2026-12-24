@@ -2689,6 +2689,10 @@ msgstr "Bearer token (isteğe bağlı)"
 msgid "Best quality"
 msgstr "En iyi kalite"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "Daha iyi aramalar"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3627,6 +3631,10 @@ msgstr "Lares'yu nasıl kullanacağını seç"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "Bu klasörleri yeniden seçin"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "Botun nereye kayıt yapacağını seçin."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7691,6 +7699,10 @@ msgstr "her {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Her {n} saatte bir :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "Her hesapta kendine özgü görünümü olan bir tane var."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "Bir alandaki her bot o alanın hafızasını okur ve güncel tutar."
@@ -9404,6 +9416,7 @@ msgstr "Bağlı botlar"
 msgid "Linked records"
 msgstr "Bağlantılı kayıtlar"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "Bağlı tablolar"
@@ -9442,6 +9455,10 @@ msgstr "Canlı pano güncellemeleri kullanılamıyor."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live bu bilgisayarda başlatılamadı."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "Canlı mod"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11302,6 +11319,10 @@ msgstr "OAuth bağlantısı başarısız"
 msgid "Off"
 msgstr "Kapalı"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "Kapalı demek kapalı"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12541,6 +12562,10 @@ msgstr "Sorular, onaylar, kontrolü devralma"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "Sırada"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "Daha hızlı yanıtlar; botun sözünü kesebilirsiniz."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15591,6 +15616,10 @@ msgstr "Düzenlemek için kontrolü devralın"
 msgid "Talk anytime"
 msgstr "İstediğin zaman konuş"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "Bot bilgisayarınızda çalışırken konuşun."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10 dakika içinde Başlat'a dokun veya {address} adresine {code} gönder."
@@ -16735,6 +16764,10 @@ msgstr "Aç"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Öndeki pencere hakkında soru sormak için bir kısayol açın."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "Bir rutini kapatmak, yapmakta olduğu işi de durdurur."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17873,6 +17906,10 @@ msgstr "Anthropic sağlayıcınız"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "Uygulamaların"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "Asistanınız"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

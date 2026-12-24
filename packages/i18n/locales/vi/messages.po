@@ -2689,6 +2689,10 @@ msgstr "Bearer token (không bắt buộc)"
 msgid "Best quality"
 msgstr "Chất lượng tốt nhất"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "Cuộc gọi tốt hơn"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3627,6 +3631,10 @@ msgstr "Chọn cách dùng Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "Chọn lại các thư mục này"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "Chọn nơi bot ghi chép."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7691,6 +7699,10 @@ msgstr "mỗi {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Mỗi {n} giờ vào phút :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "Mỗi tài khoản có một trợ lý với diện mạo riêng."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "Mọi trợ lý trong một không gian đều đọc bộ nhớ của không gian đó và luôn cập nhật nó."
@@ -9404,6 +9416,7 @@ msgstr "Bot đã liên kết"
 msgid "Linked records"
 msgstr "Bản ghi liên kết"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "Bảng đã liên kết"
@@ -9442,6 +9455,10 @@ msgstr "Không có cập nhật trực tiếp cho bảng."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Không thể khởi động Live trên máy tính này."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "Chế độ trực tiếp"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11302,6 +11319,10 @@ msgstr "Kết nối OAuth thất bại"
 msgid "Off"
 msgstr "Tắt"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "Tắt là tắt"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12541,6 +12562,10 @@ msgstr "Câu hỏi, phê duyệt, tiếp quản"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "Đang xếp hàng"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "Trả lời nhanh hơn, và bạn có thể nói chen vào."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15591,6 +15616,10 @@ msgstr "Nhận quyền điều khiển để chỉnh sửa"
 msgid "Talk anytime"
 msgstr "Nói chuyện bất cứ lúc nào"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "Nói chuyện trong khi bot thao tác trên máy tính của bạn."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Nhấn Bắt đầu trong vòng 10 phút, hoặc gửi {code} đến {address}."
@@ -16735,6 +16764,10 @@ msgstr "Bật"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Bật phím tắt để hỏi về cửa sổ phía trước."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "Tắt một thói quen cũng dừng việc nó đang làm."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17873,6 +17906,10 @@ msgstr "Anthropic của bạn"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "Ứng dụng của bạn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "Trợ lý của bạn"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
