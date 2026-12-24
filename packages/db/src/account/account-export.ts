@@ -4,6 +4,7 @@ import {
   ReplyQuotesSchema,
   RoutineEventFiltersSchema,
 } from "@lares/contracts";
+import { assistantBotId } from "../bots/assistant.js";
 import { conversationModeOf } from "../bots/member-threads.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import {
@@ -166,6 +167,7 @@ async function* spaceRecords(
   const botIds = new Set(bots.map((bot) => bot.id));
   written.botIds.push(...botIds);
   const ownBot = (id: string | null) => (id && botIds.has(id) ? id : null);
+  const assistantId = await assistantBotId(prisma, userId);
   for (const bot of bots)
     yield {
       type: "bot",
@@ -197,6 +199,7 @@ async function* spaceRecords(
       avatarSetPinned: bot.avatarSetPinned,
       replyMode: bot.replyMode === "messages" ? "messages" : "chat",
       conversationMode: conversationModeOf(bot),
+      ...(bot.id === assistantId ? { assistant: true } : {}),
       createdAt: iso(bot.createdAt),
     };
 

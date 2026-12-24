@@ -111,6 +111,8 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     replyMode: ReplyModeSchema.default("chat"),
     // Older archives have none: their bots were shared.
     conversationMode: ConversationModeSchema.optional(),
+    /** The exporter's personal assistant. Absent from older archives. */
+    assistant: z.boolean().optional(),
     createdAt: IsoDate,
   }),
   z.object({
