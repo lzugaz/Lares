@@ -31,7 +31,6 @@ import {
   userMentionTargets,
 } from "../../lib/messages/message-mentions";
 import {
-  askOptions,
   hasMessageSenderContent,
   messagePresentationSegments,
   splitMessageBlocks,
@@ -53,6 +52,7 @@ import { FeedbackReceiptCard } from "../cards/feedback-receipt-card";
 import { ImportSetupCard } from "../cards/ImportSetupCard";
 import { McpApprovalCard } from "../cards/McpApprovalCard";
 import { OutgoingDraftCard } from "../cards/OutgoingDraftCard";
+import { QuestionActions } from "../cards/QuestionActions";
 import { RoutineApprovalDetail } from "../cards/routine-approval-detail";
 import { ToolQuestionCard } from "../cards/ToolQuestionCard";
 import { AttachmentFile } from "../media/attachment-file";
@@ -535,11 +535,9 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
                 </Text>
               ) : null}
               {question && (answered || canAnswer) ? (
-                <AskActions
-                  actions={askOptions(askBlock)}
-                  approval={false}
+                <QuestionActions
+                  block={askBlock}
                   disabled={answered}
-                  selectedAnswer={answered ? askBlock.answer : undefined}
                   answerIsSeparate={separateAnswers?.has(askBlock)}
                   accessibilityActions={actionProps.accessibilityActions}
                   onAccessibilityAction={actionProps.onAccessibilityAction}

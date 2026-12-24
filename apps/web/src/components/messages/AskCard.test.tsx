@@ -1196,3 +1196,43 @@ it("leaves plain questions to the composer and dims the question after answering
   ).toBe(true);
   expect(container.textContent).not.toContain("Paris");
 });
+
+it("sends the answers of a card with several questions together, and shows each one after", async () => {
+  const block: AskBlock = {
+    kind: "ask",
+    text: "Who is it for?",
+    status: "pending",
+    actions: [
+      { id: "choice-1", label: "My partner" },
+      { id: "choice-2", label: "A friend" },
+    ],
+    moreQuestions: [
+      { text: "What budget?", options: ["Under $50", "Under $100"] },
+      { text: "By when?", options: ["This week", "No rush"] },
+    ],
+  };
+  const onAnswer = vi.fn(async () => undefined);
+  await render(block, undefined, onAnswer);
+  const pick = (name: string) =>
+    act(async () =>
+      [...container.querySelectorAll("button")]
+        .find((item) => item.textContent?.endsWith(name))!
+        .click(),
+    );
+  expect(button("Send")!.disabled).toBe(true);
+  await pick("My partner");
+  await pick("A friend");
+  await pick("Under $100");
+  expect(onAnswer).not.toHaveBeenCalled();
+  await act(async () =>
+    button("Send")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })),
+  );
+  const answer = "Who is it for? A friend\nWhat budget? Under $100";
+  expect(onAnswer).toHaveBeenCalledExactlyOnceWith(answer);
+
+  await render({ ...block, status: "answered", answer });
+  expect(
+    [...container.querySelectorAll("button[aria-pressed='true']")].map((item) => item.textContent),
+  ).toEqual(["BA friend", "BUnder $100"]);
+  expect(button("Send")).toBeUndefined();
+});

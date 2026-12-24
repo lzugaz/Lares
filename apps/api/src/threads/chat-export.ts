@@ -67,7 +67,12 @@ function askLines(block: Block<"ask">): string[] {
     const options = (actions ?? []).map((action, index) =>
       option(askOptionLetter(index), action.label, action.id === chosen?.id),
     );
-    return [text, options.join("\n"), typed];
+    const more = (block.moreQuestions ?? []).map(({ text, options }) =>
+      [text, ...options.map((label, index) => option(askOptionLetter(index), label, false))].join(
+        "\n",
+      ),
+    );
+    return [text, options.join("\n"), ...more, typed];
   }
   if (!chosen) return [text];
   return [text, `${chosen.id === "deny" ? "✕" : "✓"} ${oneLine(chosen.label)}`];

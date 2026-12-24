@@ -317,7 +317,12 @@ function blockHistoryText(block: MessageBlock): string {
             (action, index) => `\n${askOptionLetter(index)}. ${action.label.replace(/\s+/g, " ")}`,
           )
       : [];
-    const question = `${block.text}${options.join("")}${detail}`;
+    const more = (block.moreQuestions ?? []).map(({ text, options: choices }) =>
+      [text, ...choices.map((choice, index) => `${askOptionLetter(index)}. ${choice}`)]
+        .map((line) => `\n${line.replace(/\s+/g, " ")}`)
+        .join(""),
+    );
+    const question = `${block.text}${options.join("")}${more.join("")}${detail}`;
     if (block.status !== "answered" || !block.answer) return question;
     const choice = block.actions?.find((action) => action.id === block.answer);
     return `${question}\nAnswer: ${choice?.label ?? block.answer}`;

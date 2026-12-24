@@ -50,6 +50,7 @@ import { clipToolResultText } from "../pi-runtime-limits.js";
 import type { RuntimeModelTarget } from "../pi-runtime-models.js";
 import { recordPiTelemetryContent, withPiTelemetrySpan } from "../usage/pi-telemetry.js";
 import { activityStep } from "./pi-activity-step.js";
+import { askUserMoreQuestions, askUserOptions } from "./pi-ask-user.js";
 import { COMPUTER_MODE_TOOLS } from "./pi-runtime-computer-mode.js";
 import { parametersFor, prepareFleetArguments } from "./pi-runtime-tool-parameters.js";
 import { boundAgentToolResult, serializeToolResult } from "./pi-runtime-tool-result.js";
@@ -445,6 +446,7 @@ function toAgentTool(
           // Keep a missing/invalid options value as-is so schema minItems can reject it;
           // coercing to [] would look like a valid empty list upstream.
           options,
+          ...(Array.isArray(raw.more) && raw.more.length ? { more: raw.more } : {}),
         };
       }
       if (tool.name === "request_secret") {
@@ -604,17 +606,7 @@ function toAgentTool(
                 };
               }
               if (tool.name === "ask_user") {
-                const options = Array.isArray(args.options)
-                  ? args.options.map((option) => String(option).trim())
-                  : [];
-                if (
-                  options.length < 2 ||
-                  options.length > 4 ||
-                  options.some((option) => option.length === 0 || option.length > 80) ||
-                  new Set(options).size !== options.length
-                ) {
-                  throw new Error("ask_user requires two to four unique, non-empty options");
-                }
+                const options = askUserOptions(args.options);
                 if (typeof args.question !== "string" || args.question.trim().length === 0) {
                   // A blank question is a card nobody can answer, not a way to end quietly.
                   throw new Error(
@@ -631,6 +623,7 @@ function toAgentTool(
                     "ask_user needs the actual question and choices for the person. If you do not need to ask, continue without it.",
                   );
                 }
+                const moreQuestions = askUserMoreQuestions(args.more);
                 host.pausePending = true;
                 host.queue.push({
                   type: "ask",
@@ -643,6 +636,7 @@ function toAgentTool(
                     id: `choice-${index + 1}`,
                     label,
                   })),
+                  ...(moreQuestions.length ? { moreQuestions } : {}),
                 });
                 return {
                   content: [{ type: "text", text: "Waiting for the user's choice." }],

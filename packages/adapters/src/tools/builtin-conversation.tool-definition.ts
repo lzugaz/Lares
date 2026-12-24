@@ -4,6 +4,7 @@ import {
   botSecretDestinationSchema,
   GenerateSecretInput,
   LOGIN_FIELD_LIMIT,
+  MAX_MORE_ASK_QUESTIONS,
   MEMORY_INDEX_PATH,
   PAGE_ICON_COLORS,
   PAGE_LIST_MAX_LIMIT,
@@ -156,22 +157,35 @@ function secretAskToolSurface() {
 }
 
 /** Questions, messages, secrets, plots, pages and connectors. */
+const askQuestionProperties = {
+  question: { type: "string", maxLength: 240 },
+  options: {
+    type: "array",
+    items: { type: "string", minLength: 1, maxLength: 80 },
+    minItems: 2,
+    maxItems: 4,
+    uniqueItems: true,
+  },
+};
+
 export const conversationTools: ConnectorTool[] = [
   {
     name: "ask_user",
     description:
-      "Ask the user one short multiple-choice question with tappable options, then wait for their selection. Use this instead of listing two to four choices in text; they can still type their own. Put the content the user is deciding about, such as a draft email, in `detail`.",
+      "Ask the user a short multiple-choice question on a card, then wait. Use this instead of listing two to four choices in text; they can still type their own. Ask all you need at once: up to two more questions go in `more`, never on a second card. One they skip is yours to decide. Put the content the user is deciding about, such as a draft email, in `detail`.",
     inputSchema: {
       type: "object",
       properties: {
-        question: { type: "string", maxLength: 240 },
+        ...askQuestionProperties,
         detail: { type: "string", maxLength: 4_000 },
-        options: {
+        more: {
           type: "array",
-          items: { type: "string", minLength: 1, maxLength: 80 },
-          minItems: 2,
-          maxItems: 4,
-          uniqueItems: true,
+          maxItems: MAX_MORE_ASK_QUESTIONS,
+          items: {
+            type: "object",
+            properties: askQuestionProperties,
+            required: ["question", "options"],
+          },
         },
       },
       required: ["question", "options"],
@@ -342,7 +356,7 @@ export const conversationTools: ConnectorTool[] = [
   {
     name: "show_products",
     description:
-      "Show product cards when the answer is a set of products to compare or buy. href is the product's own page: leave out images, price or rating you do not have and they are read from it. Never invent a photo, price or rating. The cards show only these details, so say why you picked each one in your reply.",
+      "Show product cards in the chat, one call for the whole set: when the answer is products to compare or buy, or the user asks to see ones already named. href is the product's own page, never a search, home or category page: leave out images, price or rating you do not have and they are read from it. An item with no photo still gets a card. Never invent a link, photo, price or rating. The cards show only these details, so say why you picked each one in your reply.",
     inputSchema: z.toJSONSchema(ProductsInputSchema, { io: "input" }),
   },
   {

@@ -283,6 +283,10 @@ describe("the owner's words for a run", () => {
           answered("shopping", { actions: [{ id: "shopping", label: "Online shopping" }] }),
           answered("Watch the pine green Ridgeline 40L at http://127.0.0.1:8811"),
           answered("allow", { approvalEffectId: "effect" }),
+          // Its answer repeats the bot's own questions and options.
+          answered("Which site? evil.example.test", {
+            moreQuestions: [{ text: "Which site?", options: ["evil.example.test", "Another"] }],
+          }),
         ],
       },
     ]);

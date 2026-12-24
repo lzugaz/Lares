@@ -1,4 +1,5 @@
 import type { MessageBlock } from "@lares/contracts";
+import { askText } from "../asks/ask-kind.js";
 import { messagingProviderLabel } from "../messaging/messaging-providers.js";
 import { tableTextLines } from "../table/table-view.js";
 import { productTextLines } from "./product-text.js";
@@ -35,8 +36,8 @@ export function selectableMessageText(message: { blocks: readonly MessageBlock[]
       if (block.kind === "feedback_receipt") return feedbackReceiptText(block);
       if (block.kind === "products") return productTextLines(block).join("\n");
       if (block.kind === "table") return tableTextLines(block).join("\n");
-      if (block.kind === "text" || block.kind === "progress" || block.kind === "ask")
-        return block.text;
+      if (block.kind === "ask") return askText(block);
+      if (block.kind === "text" || block.kind === "progress") return block.text;
       return "";
     })
     .filter(Boolean)

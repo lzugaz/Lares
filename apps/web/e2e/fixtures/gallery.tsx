@@ -131,6 +131,34 @@ const stale = bot([
     ],
   },
 ]);
+const giftQuestions = {
+  kind: "ask" as const,
+  text: "Who is the gift for?",
+  actions: [
+    { id: "choice-1", label: "My partner" },
+    { id: "choice-2", label: "A friend" },
+    { id: "choice-3", label: "A colleague" },
+  ],
+  moreQuestions: [
+    { text: "How much do you want to spend?", options: ["Under $50", "$50 to $100", "Over $100"] },
+    { text: "When do you need it?", options: ["This week", "No rush"] },
+  ],
+};
+const severalQuestions: Scenario = {
+  id: "several-questions",
+  label: "Several questions",
+  messages: [
+    user("Help me find a gift"),
+    bot([{ ...giftQuestions, status: "pending" }]),
+    bot([
+      {
+        ...giftQuestions,
+        status: "answered",
+        answer: "Who is the gift for? A friend\nHow much do you want to spend? About $70",
+      },
+    ]),
+  ],
+};
 const questions: Scenario = {
   id: "questions",
   label: "Questions",
@@ -831,6 +859,7 @@ const SCENARIOS: Scenario[] = [
   conversation,
   textStyles,
   questions,
+  severalQuestions,
   approvals,
   postDraft,
   batchedAppAction,

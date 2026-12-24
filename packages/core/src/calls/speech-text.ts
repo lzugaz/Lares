@@ -1,4 +1,5 @@
 import type { MessageBlock } from "@lares/contracts";
+import { askText } from "../asks/ask-kind.js";
 import { feedbackReceiptText } from "../messages/message-text.js";
 import { productTextLines } from "../messages/product-text.js";
 import { isToolActivityBlock } from "../runs/tool-activity.js";
@@ -374,7 +375,7 @@ export function speechFromBlocks(blocks: MessageBlock[]): string {
       if (isToolActivityBlock(block)) return "";
       if (block.kind === "text" || block.kind === "progress" || block.kind === "meta")
         return block.text;
-      if (block.kind === "ask") return block.text;
+      if (block.kind === "ask") return askText(block);
       if (block.kind === "feedback_receipt") return feedbackReceiptText(block);
       if (block.kind === "products") return productTextLines(block, { links: false }).join("\n");
       if (block.kind === "cloud_agent")

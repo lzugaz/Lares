@@ -18,6 +18,10 @@ export function chatAppAskText(block: MessageBlock, appUrl?: string): string | u
     ? [
         block.detail?.trim(),
         ...(block.actions ?? []).map((action, index) => `${index + 1}. ${action.label}`),
+        ...(block.moreQuestions ?? []).flatMap(({ text, options }) => [
+          text.trim(),
+          ...options.map((option, index) => `${index + 1}. ${option}`),
+        ]),
       ]
     : [];
   const note = appUrl ? `Answer in the app: ${appUrl}` : CHAT_APP_ASK_NOTE;

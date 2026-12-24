@@ -2,6 +2,7 @@ import type { ConnectorTool } from "@lares/adapter-kit";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   ComputerModeSchema,
+  MAX_MORE_ASK_QUESTIONS,
   MemoryScopeSchema,
   ReplyModeSchema,
   ThinkingLevelSchema,
@@ -74,14 +75,19 @@ function builtinParameters(tool: ConnectorTool) {
     return Type.Object({ reason: Type.String() });
   }
   if (tool.name === "ask_user") {
+    const question = Type.String({ maxLength: 240 });
+    const options = Type.Array(Type.String({ minLength: 1, maxLength: 80 }), {
+      minItems: 2,
+      maxItems: 4,
+      uniqueItems: true,
+    });
     return Type.Object({
-      question: Type.String({ maxLength: 240 }),
+      question,
       detail: Type.Optional(Type.String({ maxLength: MAX_APPROVAL_DETAIL_LENGTH })),
-      options: Type.Array(Type.String({ minLength: 1, maxLength: 80 }), {
-        minItems: 2,
-        maxItems: 4,
-        uniqueItems: true,
-      }),
+      options,
+      more: Type.Optional(
+        Type.Array(Type.Object({ question, options }), { maxItems: MAX_MORE_ASK_QUESTIONS }),
+      ),
     });
   }
   if (tool.name === "shell" || tool.name === "user_computer_shell") {

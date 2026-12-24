@@ -442,6 +442,8 @@ export type AgentRuntimeEvent =
       text: string;
       detail?: string;
       actions?: Array<{ id: string; label: string }>;
+      /** Asked on the same card, and covered by the same answer. */
+      moreQuestions?: Array<{ text: string; options: string[] }>;
     }
   | { type: "takeover"; reason: string; executionId?: string }
   | ({

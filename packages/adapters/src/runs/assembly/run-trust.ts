@@ -160,7 +160,8 @@ export function createRunTrustLoaders(
     return "";
   };
   // What the owner typed into this run's own question cards, which only the run's user can
-  // answer. A picked option is the bot's wording, so only typed answers count.
+  // answer. A picked option is the bot's wording, so only typed answers count. A card with several
+  // questions answers with those questions and options in it, so only a message sent instead counts.
   const ownerTypedAnswers = async () => {
     if (!run.threadId) return [];
     const messages = await deps.prisma.message.findMany({
@@ -176,6 +177,7 @@ export function createRunTrustLoaders(
         !block.dismissed &&
         !block.expired &&
         block.answer?.trim() &&
+        (!block.moreQuestions?.length || block.answerMessageId) &&
         !resolveAskChoice(block.answer, block.actions)
           ? [block.answer]
           : [],

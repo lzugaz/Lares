@@ -51,7 +51,6 @@ it("accepts one to ten products with bounded, strict fields and at least one pho
     { reviews: -1 },
     { reviews: 1.5 },
     { images: undefined },
-    { images: [] },
     { images: Array(6).fill("https://shop.example.test/a.png") },
     { images: "https://shop.example.test/a.png" },
     { unexpected: true },

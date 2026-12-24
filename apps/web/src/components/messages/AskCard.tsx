@@ -8,10 +8,12 @@ import {
 import {
   approvalMenuAnswers,
   askOptionLetter,
+  askQuestions,
   inlineCustomAskAnswer,
   isApprovalAskBlock,
   isQuestionAskBlock,
   isSecretAskBlock,
+  readAskQuestionsAnswer,
   receiptItems,
   resolveAskChoice,
   selectedAskActionLabel,
@@ -36,6 +38,7 @@ import type { RpcClient } from "../../lib/query/rpc";
 import { rpc as selectedSpaceRpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { BuiCard } from "../ai/primitives";
+import { AskQuestions } from "./AskQuestions";
 import { OptionRow } from "./OptionRow";
 import { RoutineApprovalDetail } from "./RoutineApprovalDetail";
 import { SecretAskCard } from "./SecretAskCard";
@@ -208,6 +211,7 @@ function PromptAskCard({
       ? inlineCustomAskAnswer(displayedAnswer, askActions, answerIsSeparate)
       : undefined;
   const optionsClosed = answered || !canAnswer;
+  const questions = askQuestions(block);
   // An answered question keeps only the chosen option (or inline custom answer); one closed without
   // a choice (answered in the chat, expired, no longer answerable) keeps every option, dimmed.
   const shownOptions = chosenOption
@@ -406,6 +410,18 @@ function PromptAskCard({
             <Trans>Cancel</Trans>
           </Button>
         </form>
+      ) : questions.length ? (
+        <AskQuestions
+          questions={questions}
+          answers={
+            answered && !answerIsSeparate
+              ? readAskQuestionsAnswer(questions, displayedAnswer)
+              : undefined
+          }
+          closed={optionsClosed}
+          submitting={submitting}
+          onSubmit={(value) => void submitAnswer(value)}
+        />
       ) : optionQuestion ? (
         <div className="mt-2.5 space-y-0.5">
           {shownOptions?.map((action) => (

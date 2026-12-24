@@ -54,7 +54,8 @@ const ChartBlock = z
 export const ProductItemSchema = z.strictObject({
   title: z.string().trim().min(1).max(200),
   href: z.string().max(2_048).optional(),
-  images: z.array(z.string().max(2_048)).min(1).max(5),
+  /** Empty when no photo was found; the card then shows the store instead. */
+  images: z.array(z.string().max(2_048)).max(5),
   price: z.string().max(80).optional(),
   badge: z.string().max(80).optional(),
   store: z.string().max(120).optional(),
@@ -62,10 +63,15 @@ export const ProductItemSchema = z.strictObject({
   reviews: z.number().int().nonnegative().optional(),
 });
 
+/** How many questions a card can ask beside its first. */
+export const MAX_MORE_ASK_QUESTIONS = 2;
+export const AskQuestion = z.object({ text: z.string(), options: z.array(z.string()) });
+export type AskQuestion = z.infer<typeof AskQuestion>;
+
 const MAX_PRODUCTS = 10;
 /** What a bot gives for a card: photos it leaves out are read from the product's page. */
 const ProductInputSchema = ProductItemSchema.extend({
-  images: z.array(z.string().max(2_048)).max(5).optional(),
+  images: ProductItemSchema.shape.images.optional(),
 });
 export type ProductInput = z.infer<typeof ProductInputSchema>;
 export const ProductsInputSchema = z.strictObject({
@@ -283,6 +289,8 @@ export const MessageBlock = z.discriminatedUnion("kind", [
         }),
       )
       .optional(),
+    /** On a question card, what else it asks. One answer covers the whole card. */
+    moreQuestions: z.array(AskQuestion).max(MAX_MORE_ASK_QUESTIONS).optional(),
   }),
   z.object({
     kind: z.literal("choice"),

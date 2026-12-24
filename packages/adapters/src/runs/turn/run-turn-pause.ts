@@ -34,6 +34,10 @@ export async function pauseForAnswer(ctx: RunContext, event: RuntimeEvent<"ask">
     id: action.id,
     label: redactSecrets(action.label, ctx.secrets),
   }));
+  const moreQuestions = event.moreQuestions?.map(({ text, options }) => ({
+    text: redactSecrets(text, ctx.secrets),
+    options: options.map((option) => redactSecrets(option, ctx.secrets)),
+  }));
   await ctx.computer.checkpoint.flush();
   await persistTurnCheckpoint(ctx, event.executionId);
   await ctx.settleRunningHelpers();
@@ -57,6 +61,7 @@ export async function pauseForAnswer(ctx: RunContext, event: RuntimeEvent<"ask">
         actions: (await isFirstBotOpening(ctx))
           ? [...(safeActions ?? []), IMPORT_ACTION]
           : safeActions,
+        ...(moreQuestions?.length ? { moreQuestions } : {}),
       },
     ],
     // Keep unredacted labels on the run for resume; message blocks stay redacted.

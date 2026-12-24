@@ -1,7 +1,13 @@
 import type { MessageBlock } from "@lares/contracts";
 import { isQuestionAskBlock } from "./ask-kind.js";
 
-export { askOptionLetter, isQuestionAskBlock } from "./ask-kind.js";
+export {
+  askOptionLetter,
+  askQuestions,
+  askQuestionsAnswer,
+  isQuestionAskBlock,
+  readAskQuestionsAnswer,
+} from "./ask-kind.js";
 
 import { resolveAskChoice } from "./answerable-ask.js";
 

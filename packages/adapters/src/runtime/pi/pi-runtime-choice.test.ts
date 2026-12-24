@@ -5,6 +5,7 @@ const fakeAgentState = vi.hoisted(() => ({
   question: "Which city should I use?" as string,
   options: ["Berlin", "Seoul", "Toronto"],
   detail: undefined as string | undefined,
+  more: undefined as Array<{ question: string; options: string[] }> | undefined,
   tools: [] as Array<{
     name: string;
     prepareArguments?: (args: unknown) => Record<string, unknown>;
@@ -32,6 +33,7 @@ vi.mock("@earendil-works/pi-agent-core", () => ({
         question: fakeAgentState.question,
         options: fakeAgentState.options,
         ...(fakeAgentState.detail === undefined ? {} : { detail: fakeAgentState.detail }),
+        ...(fakeAgentState.more === undefined ? {} : { more: fakeAgentState.more }),
       };
       const args = askUser.prepareArguments?.(raw) ?? raw;
       await askUser.execute("call-choice-1", args);
@@ -102,6 +104,7 @@ describe("Pi choice asks", () => {
     fakeAgentState.tools = [];
     fakeAgentState.options = ["Berlin", "Seoul", "Toronto"];
     fakeAgentState.detail = undefined;
+    fakeAgentState.more = undefined;
     fakeAgentState.question = "Which city should I use?";
   });
 
@@ -142,6 +145,22 @@ describe("Pi choice asks", () => {
         { id: "choice-3", label: "Toronto" },
       ],
     });
+  });
+
+  it("asks several questions on one card, and refuses one nobody could answer", async () => {
+    const ask = async () => {
+      const events: AgentRuntimeEvent[] = [];
+      for await (const event of new PiAgentRuntime().run(runRequest, runContext))
+        events.push(event);
+      return events.find((event) => event.type === "ask");
+    };
+    fakeAgentState.more = [{ question: " What budget? ", options: ["Under $50", "Under $100"] }];
+    expect(await ask()).toMatchObject({
+      text: "Which city should I use?",
+      moreQuestions: [{ text: "What budget?", options: ["Under $50", "Under $100"] }],
+    });
+    fakeAgentState.more = [{ question: "What budget?", options: ["Under $50"] }];
+    await expect(ask()).rejects.toThrow("two to four unique");
   });
 
   it("rejects a blank question instead of posting a card nobody can answer", async () => {
