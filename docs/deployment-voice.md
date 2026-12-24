@@ -136,5 +136,5 @@ In Docker the `whisper` service listens only on the internal `speech` network an
 port. It also joins the `models` network, which only it uses, to download its model from Hugging
 Face on first use (the API asks the server to fetch it) into the `whisper-cache` volume; block that network's egress after the first
 download if you need to. The Mac app downloads the same image (about 1 GB) in the background after
-the first launch. `WHISPER_MEMORY_LIMIT` (default 2 GB) caps its memory; the loaded small model uses about 0.5 GB. Privacy mode does
+the first launch. `KOKORO_MEMORY_LIMIT` (default 3 GB) caps the voice server, which uses about 2 GB. `WHISPER_MEMORY_LIMIT` (default 2 GB) caps its memory; the loaded small model uses about 0.5 GB. Privacy mode does
 not gate voice, so voice works in it, with local or online providers alike.

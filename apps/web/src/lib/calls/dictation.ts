@@ -184,6 +184,8 @@ export class Dictation {
   /** Mode of the running session: an endpoint turn reports back even without words. */
   private mode: DictationMode | null = null;
   /** The call's open microphone, kept across turns so no word is lost while it reopens. */
+  /** How loud the caller has been this call, once they have spoken. */
+  private callerLevel: number | undefined;
   private held: { callId: string; stream: MediaStream } | null = null;
   /** Set while listening over a reply: only a voice that stands calls it and starts the turn. */
   private interrupt: (() => void) | null = null;
@@ -226,6 +228,7 @@ export class Dictation {
   /** The call is over: let go of its microphone. */
   release(): void {
     this.stop("cancel");
+    this.callerLevel = undefined;
     for (const track of this.held?.stream.getTracks() ?? []) track.stop();
     this.held = null;
   }
@@ -628,7 +631,7 @@ export class Dictation {
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
       const data = new Uint8Array(analyser.fftSize);
-      const activity = createVoiceActivity();
+      const activity = createVoiceActivity(this.callerLevel);
       let interrupts = false;
       this.sampleInput = () => {
         if (this.token !== mine || ctx.state !== "running") return false;
@@ -640,7 +643,10 @@ export class Dictation {
         }
         this.speechSamples += 1;
         const playing = this.interrupt !== null;
-        const heard = activity.hear(Math.sqrt(sum / data.length), playing);
+        const level = Math.sqrt(sum / data.length);
+        const heard = activity.hear(level, playing);
+        if (heard.speaking && !playing)
+          this.callerLevel = (this.callerLevel ?? level) * 0.9 + level * 0.1;
         interrupts = heard.interrupts && turn.cancelsEcho;
         // Over a reply a voice counts only once it has stood long enough to cut it off.
         const speech = playing ? interrupts : heard.speaking;

@@ -29,6 +29,15 @@ describe("createVoiceActivity", () => {
     const heard = Array.from({ length: 4 }, () => activity.hear(0.2, true).interrupts);
     expect(heard).toEqual([false, false, false, true]);
   });
+
+  it("lets a caller with a quiet microphone cut in once their level is known", () => {
+    const cutsIn = (callerLevel?: number) => {
+      const activity = createVoiceActivity(callerLevel);
+      return Array.from({ length: 4 }, () => activity.hear(0.04, true).interrupts).at(-1);
+    };
+    expect(cutsIn()).toBe(false);
+    expect(cutsIn(0.05)).toBe(true);
+  });
 });
 
 describe("endOfTurnSilenceMs", () => {

@@ -5,14 +5,26 @@ const MAX_THRESHOLD = 0.05;
 /** While a reply plays, only a voice clearly over what echo cancellation leaves behind counts. */
 const INTERRUPT_MIN_THRESHOLD = 0.045;
 const INTERRUPT_MAX_THRESHOLD = 0.09;
+/** For a caller whose microphone is known to be quiet, the bar may come down this far. */
+const INTERRUPT_QUIET_THRESHOLD = 0.03;
+/** How much of the caller's usual level counts as them speaking over a reply. */
+const INTERRUPT_VOICE_SHARE = 0.6;
 /** Voice must stand this many readings in a row to cut a reply off; a click or cough does not. */
 const INTERRUPT_READINGS = 4;
 
 /**
  * Tells speech from room noise on a microphone's level (RMS, 0 to 1), following the room's noise
  * floor so a quiet microphone is still heard and a loud room does not hold a turn open.
+ * `callerLevel` is how loud the caller was in earlier turns, so a quiet one can still cut in.
  */
-export function createVoiceActivity() {
+export function createVoiceActivity(callerLevel?: number) {
+  const interruptFloor =
+    callerLevel === undefined
+      ? INTERRUPT_MIN_THRESHOLD
+      : Math.min(
+          INTERRUPT_MIN_THRESHOLD,
+          Math.max(INTERRUPT_QUIET_THRESHOLD, callerLevel * INTERRUPT_VOICE_SHARE),
+        );
   let floor = MIN_THRESHOLD / 3;
   let loud = 0;
   return {
@@ -22,7 +34,7 @@ export function createVoiceActivity() {
      */
     hear(level: number, playing = false): { speaking: boolean; interrupts: boolean } {
       const threshold = playing
-        ? Math.min(INTERRUPT_MAX_THRESHOLD, Math.max(INTERRUPT_MIN_THRESHOLD, floor * 4))
+        ? Math.min(INTERRUPT_MAX_THRESHOLD, Math.max(interruptFloor, floor * 4))
         : Math.min(MAX_THRESHOLD, Math.max(MIN_THRESHOLD, floor * 3));
       const speaking = level > threshold;
       loud = speaking ? loud + 1 : 0;

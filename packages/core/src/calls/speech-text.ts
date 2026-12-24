@@ -255,6 +255,28 @@ export function toUtterances(input: string, { minChars = 12, maxChars = 320 } = 
   return out;
 }
 
+/** A first clause this long is worth saying alone; a longer one is not found soon enough. */
+const OPENING_MIN_CHARS = 14;
+const OPENING_MAX_CHARS = 90;
+
+/**
+ * The same utterances with a long first sentence cut at its first pause. Rendering takes as long
+ * as the text is, so a call starts talking after a clause instead of a whole sentence.
+ */
+export function openSooner(utterances: readonly string[]): string[] {
+  const [first, ...rest] = utterances;
+  if (first === undefined) return [];
+  for (const pause of first.matchAll(/[,;:，；：、]\s+|\s[–—]\s|[，；：、]/gu)) {
+    const cut = pause.index + pause[0].length;
+    if (cut > OPENING_MAX_CHARS) break;
+    const opening = first.slice(0, cut).trim();
+    const remainder = first.slice(cut).trim();
+    if (opening.length >= OPENING_MIN_CHARS && remainder.length >= OPENING_MIN_CHARS)
+      return [opening, remainder, ...rest];
+  }
+  return [...utterances];
+}
+
 function splitLong(text: string, maxChars: number): string[] {
   const out: string[] = [];
   const segmenter =

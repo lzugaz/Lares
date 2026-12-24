@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **A cleaner window on Windows.** The app runs to the top edge, with the minimize, maximize and close buttons in the app's own colors instead of a white title bar.
+- **Calls answer sooner.** Bots reply on a call without a long think first, and start speaking after the first few words instead of a whole sentence.
+
+### Fixed
+
+- **Calls are never silent.** If the connected voice fails or takes more than five seconds, your computer's own voice speaks instead. While it does, tap to interrupt instead of talking over it.
+- **Talking over a bot stops it,** also with a quiet microphone.
+- **Bots start now.** Asked to look something up, a bot is told to do it right away instead of scheduling it for later, unless you ask for later.
+- **Hearing a sample in Voice settings.** The built-in voice's sample is prepared when you open the page, so it plays sooner.
+
 ## [0.1.8] - 2026-12-24
 
 ### Added

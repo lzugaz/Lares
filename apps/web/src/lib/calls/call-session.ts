@@ -256,14 +256,15 @@ export function startCall(call: {
       if (speech.caption) spokenMemory.remember(speech.caption);
       if (
         micOpen &&
-        !interrupting &&
+        (!interrupting || speech.device) &&
         (autoLanguage ? dictation.recordingOrStarting : dictation.recording)
       ) {
         dictation.stop("cancel");
         micOpen = false;
       }
       // Device recognition hears the words over a reply; a recorder only listens for a voice.
-      void openMic();
+      // Neither can tell the computer's own voice from the caller's.
+      if (!speech.device) void openMic();
     } else if (
       speech.status === "idle" &&
       state.phase !== "listening" &&

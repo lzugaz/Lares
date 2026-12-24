@@ -3,6 +3,7 @@ import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import {
   narrateTool,
+  openSooner,
   sentenceKey,
   speakable,
   speechFromBlocks,
@@ -486,5 +487,17 @@ describe("spokenDecision", () => {
     expect(spokenDecision("sino revisa el deploy")).toBeNull();
     expect(spokenDecision("¿Sí? ¿Cuáles?")).toBeNull();
     expect(spokenDecision("dale los permisos de admin")).toBeNull();
+  });
+});
+
+describe("openSooner", () => {
+  it("cuts only a long first sentence, at its first pause", () => {
+    expect(openSooner(["Sure, I moved the dentist, and told Sam about it.", "Done, all of it."])).toEqual([
+      "Sure, I moved the dentist,",
+      "and told Sam about it.",
+      "Done, all of it.",
+    ]);
+    expect(openSooner(["No pause in here at all."])).toEqual(["No pause in here at all."]);
+    expect(openSooner([])).toEqual([]);
   });
 });

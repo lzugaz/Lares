@@ -13,7 +13,8 @@ export const KOKORO_VM: HelperVm = {
   container: KOKORO_CONTAINER,
   image: KOKORO_IMAGE,
   containerPort: 8880,
-  memory: "2g",
+  // Long sentences take it past 2 GB.
+  memory: "3g",
   download: "Downloading the Kokoro voice (about 1 GB, once).",
   failure: "The Kokoro voice could not be started",
 };

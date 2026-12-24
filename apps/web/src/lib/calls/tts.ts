@@ -2,6 +2,7 @@ import type { SettingsScope } from "@lares/contracts";
 import type { SpeechFeed } from "@lares/core";
 import {
   createSpeechFeed,
+  openSooner,
   readVoiceAudio,
   readVoiceError,
   requestDeadline,
@@ -11,8 +12,8 @@ import {
 import { t } from "@lingui/core/macro";
 import { rpc, selectedSpaceId, withSpaceHeaders } from "../query/rpc.js";
 import { errorText, voiceAccountErrorText } from "../query/user-error.js";
+import { deviceVoiceReady, sayWithDevice } from "./device-voice.js";
 import { speechRate } from "./speech-rate-preference.js";
-
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
 export type SpeechStatus = "idle" | "preparing" | "speaking";
@@ -22,10 +23,14 @@ export interface SpeechSnapshot {
   botId?: string;
   messageId?: string;
   caption?: string;
+  /** The computer's own voice is speaking, which echo cancellation does not know about. */
+  device?: true;
   error?: string;
 }
 
 interface SpeakOptions {
+  /** Identifies the voice a prepared sample was rendered with. */
+  sampleKey?: string;
   callId?: string;
   spaceId?: string | null;
   /** Which copy of the voice settings to use; omitted means whichever applies in the space. */
@@ -34,6 +39,11 @@ interface SpeakOptions {
   botId?: string;
   messageId?: string;
 }
+
+/** How long a call waits in silence for the connected voice before the computer's own speaks. */
+export const CALL_VOICE_WAIT_MS = 5_000;
+/** A clip the computer's own voice says instead of the connected one. */
+const DEVICE_CLIP = "device";
 
 const IDLE: SpeechSnapshot = { status: "idle" };
 
@@ -65,6 +75,12 @@ export class Speaker {
   private queued = 0;
   /** The message the speech under way reads, for the thread to show and stop it. */
   private messageId: string | undefined;
+  /** A call whose connected voice failed, or was too slow twice: one voice says the rest of it. */
+  private deviceCallId: string | undefined;
+  /** The call whose connected voice was too slow once. */
+  private slowCallId: string | undefined;
+  /** The voice sample settings may play next, rendered before it is asked for. */
+  private sample: { key: string; clip: Promise<Blob> } | null = null;
 
   subscribe(fn: (s: SpeechSnapshot) => void): () => void {
     this.watchers.add(fn);
@@ -103,6 +119,7 @@ export class Speaker {
   }
 
   unlock() {
+    deviceVoiceReady();
     if (this.settlePlayback) return;
     const audio = this.element();
     audio.src = SILENT_CLIP;
@@ -190,17 +207,23 @@ export class Speaker {
 
   private newFeed(opts: SpeakOptions): SpeechFeed {
     const spaceId = opts.spaceId ?? selectedSpaceId();
-    return createSpeechFeed<Blob>({
+    return createSpeechFeed<Blob | typeof DEVICE_CLIP>({
       prepare: (text, signal) => withAbort(this.prepare(text, opts, signal, spaceId), signal),
-      render: (utterance, signal) => this.render(utterance, opts, signal, spaceId),
-      play: async (blob, utterance, signal) => {
+      render: (utterance, signal) =>
+        opts.callId
+          ? this.renderForCall(utterance, { ...opts, callId: opts.callId }, signal, spaceId)
+          : this.renderSample(utterance, opts, signal, spaceId),
+      play: async (clip, utterance, signal) => {
+        const device = clip === DEVICE_CLIP;
         this.set({
           status: "speaking",
           botId: opts.botId,
           messageId: this.messageId,
           caption: utterance,
+          ...(device ? { device } : {}),
         });
-        const end = await this.play(blob, signal);
+        if (device) return sayWithDevice(utterance, speechRate.get(), signal);
+        const end = await this.play(clip, signal);
         if (end === "failed" || end === "blocked") throw new PlaybackError(end === "blocked");
       },
     });
@@ -221,7 +244,64 @@ export class Speaker {
     if (!body.ready) {
       throw new Error(voiceNotReadyText());
     }
-    return body.utterances ?? [];
+    const utterances = body.utterances ?? [];
+    // Nothing is playing yet, so the caller hears silence until the first clip is ready.
+    return opts.callId && this.snapshot.status === "preparing"
+      ? openSooner(utterances)
+      : utterances;
+  }
+
+  /** Renders a sample of the chosen voice ahead of time, so playing it starts at once. */
+  prepareSample(text: string, opts: SpeakOptions & { sampleKey: string }): void {
+    const key = `${opts.sampleKey}:${text}`;
+    if (this.sample?.key === key) return;
+    const spaceId = opts.spaceId ?? selectedSpaceId();
+    const clip = this.render(text, opts, new AbortController().signal, spaceId);
+    this.sample = { key, clip };
+    clip.catch(() => {
+      if (this.sample?.clip === clip) this.sample = null;
+    });
+  }
+
+  private async renderSample(
+    text: string,
+    opts: SpeakOptions,
+    signal: AbortSignal,
+    spaceId: string | null,
+  ): Promise<Blob> {
+    if (opts.sampleKey && this.sample?.key === `${opts.sampleKey}:${text}`)
+      return withAbort(this.sample.clip, signal);
+    return this.render(text, opts, signal, spaceId);
+  }
+
+  /** A call is never left silent: the computer speaks when the connected voice cannot in time. */
+  private async renderForCall(
+    text: string,
+    opts: SpeakOptions & { callId: string },
+    signal: AbortSignal,
+    spaceId: string | null,
+  ): Promise<Blob | typeof DEVICE_CLIP> {
+    if (this.deviceCallId === opts.callId) return DEVICE_CLIP;
+    const attempt = new AbortController();
+    const slowBefore = this.slowCallId === opts.callId;
+    let late: ReturnType<typeof setTimeout>;
+    const giveUp = () => {
+      // The caller is hearing something, so this clip still has time.
+      if (this.snapshot.status === "speaking") late = setTimeout(giveUp, 1_000);
+      else if (deviceVoiceReady()) attempt.abort();
+    };
+    late = setTimeout(giveUp, CALL_VOICE_WAIT_MS);
+    try {
+      return await this.render(text, opts, AbortSignal.any([signal, attempt.signal]), spaceId);
+    } catch (error) {
+      if (signal.aborted || !deviceVoiceReady()) throw error;
+      // One slow clip may be the voice still loading; it gets a second chance.
+      if (!attempt.signal.aborted || slowBefore) this.deviceCallId = opts.callId;
+      this.slowCallId = opts.callId;
+      return DEVICE_CLIP;
+    } finally {
+      clearTimeout(late);
+    }
   }
 
   private async render(

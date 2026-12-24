@@ -552,13 +552,24 @@ export function VoiceSettingsOverlay({
     if (selected.speechModels) await showSavedSpeechModelVoices(selected.id);
   }
 
+  const sampleText = t`Hi, this is how I'll sound when I read replies out loud.`;
+  const sampleKey = `${scope}:${status?.provider}:${status?.voiceId}`;
+  // The voice that runs on this computer takes a few seconds, and rendering ahead costs nothing.
+  const rendersAhead =
+    call === null &&
+    Boolean(status?.ready && catalog.find((entry) => entry.id === status.provider)?.builtin);
+  useEffect(() => {
+    if (rendersAhead) speaker.prepareSample(sampleText, { sampleKey, spaceId, scope });
+  }, [rendersAhead, sampleText, sampleKey, spaceId, scope]);
+
   async function testVoice() {
     // The sample uses the call's speaker, so it would cut off the reply.
     if (call) return;
     setError(null);
     markPending("test");
     try {
-      await speaker.speak(t`Hi, this is how I'll sound when I read replies out loud.`, {
+      await speaker.speak(sampleText, {
+        sampleKey,
         spaceId,
         scope,
       });

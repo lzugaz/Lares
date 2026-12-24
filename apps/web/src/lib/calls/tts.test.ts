@@ -3,7 +3,7 @@ import type { Deferred } from "@lares/core/test-async";
 import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { speechRate } from "./speech-rate-preference.js";
-import { Speaker } from "./tts.js";
+import { CALL_VOICE_WAIT_MS, Speaker } from "./tts.js";
 import { invalidateVoiceConsent } from "./voice-consent.js";
 
 vi.mock("./voice-consent.js", () => ({
@@ -66,6 +66,66 @@ function stubAudio(play: (audio: { onended: (() => void) | null }) => Promise<vo
 }
 
 describe("Speaker", () => {
+  it("says a call's reply in the computer's own voice when the connected voice hangs", async () => {
+    vi.useFakeTimers();
+    stubAudio(() => Promise.resolve());
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => undefined)),
+    );
+    const said: string[] = [];
+    vi.stubGlobal(
+      "SpeechSynthesisUtterance",
+      class {
+        onend: (() => void) | null = null;
+        constructor(readonly text: string) {}
+      },
+    );
+    vi.stubGlobal("speechSynthesis", {
+      getVoices: () => [{ localService: true, lang: "en-US", default: true }],
+      speak: (utterance: { text: string; onend: (() => void) | null }) => {
+        said.push(utterance.text);
+        utterance.onend?.();
+      },
+      cancel: () => undefined,
+    });
+    const speaker = new Speaker();
+    vi.spyOn(
+      speaker as unknown as { prepare: (text: string) => Promise<string[]> },
+      "prepare",
+    ).mockImplementation(async (text) => [text]);
+
+    const first = speaker.speak("Booked.", { callId: "call-1" });
+    await vi.advanceTimersByTimeAsync(CALL_VOICE_WAIT_MS);
+    await expect(first).resolves.toBeUndefined();
+    // It gets a second chance, then the rest of the call keeps the computer's voice.
+    const second = speaker.speak("Anything else?", { callId: "call-1" });
+    await vi.advanceTimersByTimeAsync(CALL_VOICE_WAIT_MS);
+    await expect(second).resolves.toBeUndefined();
+    const third = speaker.speak("Goodbye.", { callId: "call-1" });
+    await vi.advanceTimersByTimeAsync(0);
+    await expect(third).resolves.toBeUndefined();
+    expect(said).toEqual(["Booked.", "Anything else?", "Goodbye."]);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("plays a prepared sample without rendering it again", async () => {
+    stubAudio((audio) => {
+      queueMicrotask(() => audio.onended?.());
+      return Promise.resolve();
+    });
+    const speaker = new Speaker();
+    vi.spyOn(
+      speaker as unknown as { prepare: (text: string) => Promise<string[]> },
+      "prepare",
+    ).mockImplementation(async (text) => [text]);
+    speaker.prepareSample("Hi.", { sampleKey: "kokoro:af_heart" });
+    await speaker.speak("Hi.", { sampleKey: "kokoro:af_heart" });
+    expect(fetch).toHaveBeenCalledOnce();
+    await speaker.speak("Hi.", { sampleKey: "kokoro:af_bella" });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it("says queued text after what is playing, rendering it meanwhile, without a gap", async () => {
     let finish: () => void = () => undefined;
     stubAudio((audio) => {
