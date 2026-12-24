@@ -99,7 +99,14 @@ export function ResizableSidePanel({
   useEventListener(open && onEscape ? document : null, "keydown", (event) => {
     if (!onEscape || shouldIgnoreDismissEscape(event)) return;
     const focused = document.activeElement;
-    if (focused && focused !== document.body && !panelRef.current?.contains(focused)) return;
+    // The control that opened the panel keeps focus, and Escape there closes it too.
+    if (
+      focused &&
+      focused !== document.body &&
+      focused !== opener.current &&
+      !panelRef.current?.contains(focused)
+    )
+      return;
     event.preventDefault();
     onEscape();
   });

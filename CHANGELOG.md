@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **The newest reply stays in view** when a side panel opens beside the chat, and **Esc** closes the panel.
 - **Stop keeps your follow-up.** Stopping a bot no longer drops a message you sent that it had not read yet: it is answered next.
 
 ## [0.1.7] - 2026-12-24

@@ -661,3 +661,26 @@ it("announces the first reply in a thread that opened empty", () => {
   render(baseProps([{ ...textMessage("m1", "bot", "Hello there"), botId: "bot" }]));
   expect(liveRegion()).toBe("Atlas: Hello there");
 });
+
+it("stays at the newest message when the chat narrows beside a panel", () => {
+  const resizes: Array<() => void> = [];
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        resizes.push(callback);
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  act(() => root.render(<Transcript {...baseProps(history())} />));
+  const scrollTo = vi.mocked(HTMLElement.prototype.scrollTo);
+  scrollTo.mockClear();
+
+  act(() => {
+    for (const resize of resizes) resize();
+  });
+
+  expect(scrollTo).toHaveBeenCalled();
+});
