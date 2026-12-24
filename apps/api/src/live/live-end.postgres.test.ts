@@ -95,6 +95,9 @@ async function setup(prisma: ReturnType<typeof createDb>["prisma"], actor: Actor
       events: createThreadEvents(prisma),
       jobs: { enqueue: async () => undefined },
       connectors: { managedProviders: () => [] },
+      liveDevices: {
+        connected: async (_userId: string, deviceId: string) => ({ deviceId, platform: "win32" }),
+      },
     } as unknown as RouterDeps),
     { context: { actor } },
   );
@@ -102,6 +105,19 @@ async function setup(prisma: ReturnType<typeof createDb>["prisma"], actor: Actor
     (await prisma.run.findUniqueOrThrow({ where: { id } })).status;
   return { prisma, client, session, threadId, botId: bot.id, actor, message, spoken, run, status };
 }
+
+describe.skipIf(!enabled)("starting Live (PostgreSQL)", () => {
+  it("starts from the caller's own request, and ends the session before it", () =>
+    withLive(async (live) => {
+      const { sessionId } = await live.client.live.start({ botId: live.botId, deviceId: null });
+
+      const sessions = await live.prisma.liveSession.findMany({
+        where: { userId: live.actor.userId, endedAt: null },
+      });
+      expect(sessions.map((session) => session.id)).toEqual([sessionId]);
+      expect(sessions[0]?.deviceId).toBe("this-computer");
+    }));
+});
 
 describe.skipIf(!enabled)("ending Live (PostgreSQL)", () => {
   it("stops only the work Live's own requests started", () =>

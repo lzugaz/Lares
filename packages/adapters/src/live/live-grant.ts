@@ -24,20 +24,20 @@ export async function startLiveSession(
   },
 ) {
   const now = new Date();
-  const [, session] = await prisma.$transaction([
-    prisma.liveSession.updateMany({
+  // Interactive: a batch transaction cannot carry the caller's database context.
+  return prisma.$transaction(async (tx) => {
+    await tx.liveSession.updateMany({
       where: { userId: input.userId, endedAt: null },
       data: { endedAt: now },
-    }),
-    prisma.liveSession.create({
+    });
+    return tx.liveSession.create({
       data: {
         ...input,
         lastActiveAt: now,
         expiresAt: new Date(now.getTime() + LIVE_TTL_MS),
       },
-    }),
-  ]);
-  return session;
+    });
+  });
 }
 
 /** The session when it still grants anything to exactly this person, bot and chat. */

@@ -12,6 +12,14 @@ export function decodeArtifactBase64(contentBase64: string): Uint8Array {
   return bytes;
 }
 
+/** The picture in a base64 `data:` URL. The page's security policy blocks fetching one. */
+export function dataUrlBlob(dataUrl: string): Blob {
+  const [head = "", body = ""] = dataUrl.split(",", 2);
+  const type = /^data:([^;,]+);base64$/.exec(head)?.[1];
+  if (!type) throw new Error("That is not a base64 data URL.");
+  return new Blob([decodeArtifactBase64(body) as Uint8Array<ArrayBuffer>], { type });
+}
+
 /** Sends the file's bytes as the request body, so a large file is never held as base64. */
 export async function uploadArtifactFile(
   target: ArtifactTarget,

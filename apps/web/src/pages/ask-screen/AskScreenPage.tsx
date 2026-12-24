@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { Notice } from "../../components/Notice";
-import { uploadArtifactFile } from "../../lib/pages/artifact-open";
+import { dataUrlBlob, uploadArtifactFile } from "../../lib/pages/artifact-open";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
@@ -98,10 +98,9 @@ function AskScreenBox({
       const clientNonce = newClientId();
       const artifactIds: string[] = [];
       if (image) {
-        const file = await (await fetch(image)).blob();
         const artifact = await uploadArtifactFile(
           { botId },
-          file,
+          dataUrlBlob(image),
           { name: "screen.jpg", mimeType: "image/jpeg", clientNonce: `ask-screen:${clientNonce}` },
           null,
         );
