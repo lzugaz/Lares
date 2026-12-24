@@ -129,7 +129,7 @@ export const AUDITED_PROCEDURES: Record<string, AuditedProcedure> = {
   "spendingLimit.set": {
     type: "approval.policy.changed",
     kind: "spending_limit",
-    fields: ["limit.currency", "limit.period"],
+    fields: ["limit.currency", "limit.period", "perPurchase.currency"],
   },
   "spaceSettings.setOverride": {
     type: "approval.policy.changed",

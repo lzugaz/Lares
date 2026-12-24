@@ -509,6 +509,10 @@ msgstr "לפני {count} דק׳"
 msgid "{current} of {total}"
 msgstr "{current} מתוך {total}"
 
+#: apps/web/src/lib/routines/price-watch.ts
+msgid "{current}, was {before}"
+msgstr "{current}, היה {before}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} גדול מדי להרצה נוחה במחשב הזה. {label} יגיב מהר יותר."
@@ -940,6 +944,10 @@ msgid "{shown} in total"
 msgstr "{shown} בסך הכול"
 
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "{shown} per purchase"
+msgstr "{shown} לרכישה"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "{shown} spent"
 msgstr "{shown} הוצאו"
 
@@ -1203,6 +1211,10 @@ msgstr "לוח קנבן של כרטיסים שהבוטים שלך יכולים �
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "מודל מאשר פעולות שגרתיות ושואל אותך לגבי השאר."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "A product's price"
+msgstr "מחיר של מוצר"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2014,7 +2026,6 @@ msgid "AMD"
 msgstr "AMD"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "סכום"
 
@@ -3479,6 +3490,10 @@ msgstr "תיבת סימון"
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "מסומן"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Checked against the total the page shows. A shop can charge something else."
+msgstr "הבדיקה היא מול הסכום שהדף מציג. החנות יכולה לחייב סכום אחר."
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -5973,6 +5988,10 @@ msgstr "לא ניתן להתחיל לימוד"
 msgid "Could not start the call"
 msgstr "לא ניתן להתחיל את השיחה"
 
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Could not start the price watch"
+msgstr "לא ניתן להתחיל לעקוב אחר המחיר"
+
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
@@ -7556,6 +7575,10 @@ msgstr "יש להזין סיסמה"
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Enter a server URL"
 msgstr "יש להזין כתובת שרת"
+
+#: apps/web/src/lib/routines/routine-draft.ts
+msgid "Enter a target price above zero"
+msgstr "יש להזין מחיר יעד גדול מאפס"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a valid email"
@@ -12067,6 +12090,10 @@ msgstr "התשלום נכשל"
 msgid "Pending"
 msgstr "בהמתנה"
 
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Per purchase"
+msgstr "לרכישה"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Permissions"
 msgstr "הרשאות"
@@ -12386,6 +12413,14 @@ msgstr "מקטעי ההגדרות הקודמים"
 msgid "Previously: {value}"
 msgstr "קודם: {value}"
 
+#: apps/web/src/pages/routines/RoutineList.tsx
+msgid "Price watch"
+msgstr "מעקב מחיר"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Price: {product}"
+msgstr "מחיר: {product}"
+
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 #: apps/web/src/pages/space/board-views.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12432,6 +12467,10 @@ msgstr "פרטי לכל חבר"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
 msgstr "סביבת עבודה פרטית עם בוטים וקבוצות משלה."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "Product page URL"
+msgstr "כתובת דף המוצר"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -15607,6 +15646,11 @@ msgstr "הקשה לפתיחה"
 msgid "Target"
 msgstr "יעד"
 
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Target price (optional)"
+msgstr "מחיר יעד (לא חובה)"
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Taught"
 msgstr "נלמדה"
@@ -15635,6 +15679,10 @@ msgstr "פרטים טכניים"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
 msgstr "Telegram כבר לא מקבל את האסימון של הבוט הזה. נתקו את הבוט וחברו אותו שוב."
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Tell me the new price and link the product page."
+msgstr "עדכנו אותי במחיר החדש וצרפו קישור לדף המוצר."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
@@ -16541,6 +16589,7 @@ msgid "Topic watch"
 msgstr "מעקב נושאים"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
@@ -17479,6 +17528,18 @@ msgstr "הער"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Wallet"
 msgstr "ארנק"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch"
+msgstr "מעקב"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch price"
+msgstr "מעקב אחר המחיר"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watching price"
+msgstr "המחיר במעקב"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

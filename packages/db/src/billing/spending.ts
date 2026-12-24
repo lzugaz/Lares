@@ -1,6 +1,12 @@
-import type { SpendingLimit, SpendingPayment, SpendingStatus } from "@lares/contracts";
+import type {
+  PurchaseLimit,
+  SpendingLimit,
+  SpendingPayment,
+  SpendingStatus,
+} from "@lares/contracts";
 import {
   MAX_SPENDING_LIMIT,
+  PurchaseLimitSchema,
   SPENDING_CURRENCIES,
   SpendingLimitSchema,
   SpendingPeriodSchema,
@@ -11,13 +17,9 @@ import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { runAsSystem } from "../database/row-security.js";
 
-type SpendingClient = Pick<
-  PrismaClient,
-  "spendingLimit" | "payment" | "user" | "vaultCredential" | "paymentWallet" | "$transaction"
->;
 type SpendingTx = Pick<
   Prisma.TransactionClient,
-  "spendingLimit" | "payment" | "user" | "$queryRaw"
+  "spendingLimit" | "purchaseLimit" | "payment" | "user" | "$queryRaw"
 >;
 
 export type StoredSpendingLimit = SpendingLimit & { startsAt: Date };
@@ -37,13 +39,11 @@ export type PaymentInput = {
 
 /**
  * Why a payment may not go through. `unchecked`: a limit is set and the amount could not be read,
- * or is in another currency, so it cannot be counted against it.
+ * or is in another currency, so it cannot be held to it.
  */
-export type PaymentRefusal = {
-  refused: "over_limit" | "unchecked";
-  limit: SpendingLimit;
-  spent: number;
-};
+export type PaymentRefusal =
+  | { refused: "over_purchase_limit" | "unchecked"; limit: PurchaseLimit }
+  | { refused: "over_limit" | "unchecked"; limit: SpendingLimit; spent: number };
 
 export async function loadSpendingLimit(
   prisma: Pick<PrismaClient, "spendingLimit"> | Pick<Prisma.TransactionClient, "spendingLimit">,
@@ -83,12 +83,36 @@ async function spentIn(
   return _sum.amount ?? 0;
 }
 
-function judge(
-  limit: StoredSpendingLimit | null,
-  spent: number,
+async function loadPurchaseLimit(
+  prisma: Pick<PrismaClient, "purchaseLimit"> | Pick<Prisma.TransactionClient, "purchaseLimit">,
+  userId: string,
+): Promise<PurchaseLimit | null> {
+  const row = await prisma.purchaseLimit.findUnique({ where: { userId } });
+  if (!row) return null;
+  const limit = PurchaseLimitSchema.safeParse({ amount: row.amount, currency: row.currency });
+  if (limit.success) return limit.data;
+  getLogger().warn("stored purchase limit is invalid; enforcing the strictest reading");
+  return {
+    amount: Math.min(Math.max(Math.trunc(row.amount) || 1, 1), MAX_SPENDING_LIMIT),
+    currency: SPENDING_CURRENCIES.find((currency) => currency === row.currency) ?? "usd",
+  };
+}
+
+async function judge(
+  prisma: Pick<SpendingTx, "spendingLimit" | "purchaseLimit" | "payment" | "user">,
+  userId: string,
   input: Pick<PaymentInput, "amount" | "currency">,
-): PaymentRefusal | null {
+  now: Date,
+): Promise<PaymentRefusal | null> {
+  const each = await loadPurchaseLimit(prisma, userId);
+  if (each) {
+    if (input.amount === null || input.currency !== each.currency)
+      return { refused: "unchecked", limit: each };
+    if (input.amount > each.amount) return { refused: "over_purchase_limit", limit: each };
+  }
+  const limit = await loadSpendingLimit(prisma, userId);
   if (!limit) return null;
+  const spent = await spentIn(prisma, userId, limit, now);
   const { amount, period, currency } = limit;
   const shown = { amount, period, currency };
   if (input.amount === null || input.currency !== limit.currency)
@@ -100,12 +124,11 @@ function judge(
 
 /** Whether a payment would be refused now. Nothing is recorded: `recordPayment` decides for good. */
 export async function checkPayment(
-  prisma: Pick<SpendingClient, "spendingLimit" | "payment" | "user">,
+  prisma: Pick<PrismaClient, "spendingLimit" | "purchaseLimit" | "payment" | "user">,
   input: Pick<PaymentInput, "userId" | "amount" | "currency">,
   now = new Date(),
 ): Promise<PaymentRefusal | null> {
-  const limit = await loadSpendingLimit(prisma, input.userId);
-  return judge(limit, limit ? await spentIn(prisma, input.userId, limit, now) : 0, input);
+  return judge(prisma, input.userId, input, now);
 }
 
 /**
@@ -114,7 +137,7 @@ export async function checkPayment(
  * operation is counted once. Without a limit, a payment whose amount could not be read is not recorded.
  */
 export async function recordPayment(
-  prisma: Pick<SpendingClient, "$transaction">,
+  prisma: Pick<PrismaClient, "$transaction">,
   input: PaymentInput,
   at?: Date,
 ): Promise<PaymentRefusal | null> {
@@ -127,8 +150,7 @@ export async function recordPayment(
       select: { releasedAt: true },
     });
     if (existing && !existing.releasedAt) return null;
-    const limit = await loadSpendingLimit(tx, input.userId);
-    const refusal = judge(limit, limit ? await spentIn(tx, input.userId, limit, now) : 0, input);
+    const refusal = await judge(tx, input.userId, input, now);
     if (refusal || input.amount === null || input.currency === null) return refusal;
     const data = {
       userId: input.userId,
@@ -183,26 +205,30 @@ export async function releasePendingSpacePayments(
 /** The limit and what counts against it now, for Settings. */
 export async function spendingStatus(
   prisma: Pick<
-    SpendingClient,
-    "spendingLimit" | "payment" | "user" | "vaultCredential" | "paymentWallet"
+    PrismaClient,
+    "spendingLimit" | "purchaseLimit" | "payment" | "user" | "vaultCredential" | "paymentWallet"
   >,
   userId: string,
   now = new Date(),
 ): Promise<SpendingStatus> {
-  const stored = await loadSpendingLimit(prisma, userId);
+  const [stored, perPurchase] = await Promise.all([
+    loadSpendingLimit(prisma, userId),
+    loadPurchaseLimit(prisma, userId),
+  ]);
   const limit = stored
     ? { amount: stored.amount, currency: stored.currency, period: stored.period }
     : null;
   return {
     limit,
+    perPurchase,
     spent: stored ? await spentIn(prisma, userId, stored, now) : 0,
-    shown: Boolean(stored) || (await canPay(prisma, userId)),
+    shown: Boolean(stored || perPurchase) || (await canPay(prisma, userId)),
   };
 }
 
 // The limit matters once a bot has a way to pay, a saved card or a connected wallet, or has paid.
 async function canPay(
-  prisma: Pick<SpendingClient, "vaultCredential" | "paymentWallet" | "payment">,
+  prisma: Pick<PrismaClient, "vaultCredential" | "paymentWallet" | "payment">,
   userId: string,
 ): Promise<boolean> {
   const [card, wallet, paid] = await Promise.all([
@@ -252,18 +278,26 @@ export async function recentPayments(
 }
 
 /**
- * Set or remove the limit. Changing the amount keeps what was spent; a limit that never resets
+ * Set or remove the limits; an omitted per-purchase one stays. Changing the amount keeps what was spent; a limit that never resets
  * starts counting again when it is set, or switched to from one that resets.
  */
 export async function saveSpendingLimit(
   prisma: Pick<PrismaClient, "$transaction">,
   userId: string,
   limit: SpendingLimit | null,
+  perPurchase?: PurchaseLimit | null,
 ): Promise<void> {
   // Under the payments' lock, so a payment checked against the old limit is recorded before the new
   // one is saved, and every later payment sees the new one.
   await prisma.$transaction(async (tx) => {
     await lockSpending(tx, userId);
+    if (perPurchase === null) await tx.purchaseLimit.deleteMany({ where: { userId } });
+    else if (perPurchase)
+      await tx.purchaseLimit.upsert({
+        where: { userId },
+        create: { userId, ...perPurchase },
+        update: perPurchase,
+      });
     if (!limit) {
       await tx.spendingLimit.deleteMany({ where: { userId } });
       return;

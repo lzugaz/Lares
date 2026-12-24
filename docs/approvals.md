@@ -16,8 +16,8 @@ Open **Settings → Approvals** and pick a **Mode**:
   data out: commands, typing into a page or app, and opening a site you didn't name. It never
   treats that text as your request, and asks when an action would send your data somewhere you
   didn't point to.
-- **Never ask**: every action runs without waiting. Only Block rules and your spending limit stop
-  one.
+- **Never ask**: actions run without waiting, except a click that pays, which always asks. Block
+  rules and your spending limit still stop one.
 
 The mode works the same in a routine and in a chat app you linked as in the app itself.
 
@@ -62,24 +62,36 @@ In **Auto** and **Ask**, these always show a card, and **Always allow** doesn't 
 - The first use of your own computer in a space, and of each app on it.
 - Sharing a table with another bot ([Tables](./tables.md)). Deleting table rows and changing a column ask too, but can be allowed.
 
-**Never ask** runs all of them. The one exception is accepting another owner's bot connection, which
-it refuses when someone else started the run or outside content entered it.
+**Never ask** runs all of them, with two exceptions: a click that pays still asks, and it refuses
+accepting another owner's bot connection when someone else started the run or outside content entered
+it.
 
 ## Spending limit
 
 Once a bot can pay, with a card in the Vault or a connected wallet, **Settings → Approvals** also
-shows a **Spending limit**: an amount, in US dollars, euros, pounds or shekels, that resets every
-day, week or month, or never. Days and months follow your timezone; weeks start on Monday. It
-covers every bot and space on your account, and only you can change it.
+shows a **Spending limit**, off until you set it: an amount **per purchase**, a **total** that resets
+every day, week or month, or never, or both. Amounts are in US dollars, euros, pounds or shekels.
+Days and months follow your timezone; weeks start on Monday. It covers every bot and space on your
+account. Bots have no tool that reads or changes it.
 
-Every payment counts against it, in every mode: a checkout's pay button at the total the page shows,
-or the amount the button names if that is more, and a wallet purchase at its exact amount. A pay button counts when the bot's page browser recognizes
-it as paying, the same presses that ask in **Ask** and **Auto**; on a computer without the page browser, nothing is
-recognized, so only wallet purchases count. A payment that would go over the limit is refused before
-anyone is asked, and the bot tells you. While a limit is set, a checkout whose total can't be read, or
-is in another currency, is refused too. A wallet purchase that is denied, expires or fails stops
-counting, and so does a press the page refused because it changed. A press that went through still
-counts if the shop later declines it.
+The server checks each payment before asking you and again just before the press: a checkout's pay
+button at the total the page shows, or the amount the button names if that is more, and a wallet
+purchase at its exact amount. A payment over either limit is refused without a card, and so is a
+checkout whose amount can't be read or is in another currency. Every other pay click still asks you,
+in every mode. A wallet purchase that is denied, expires or fails stops counting, and so
+does a press the page refused because it changed. A press that went through still counts if the shop
+later declines it.
+
+What the limit can and cannot guarantee:
+
+- It holds the amount the page **shows** to the limit, not what the shop charges. A page can show one
+  total and charge a saved card another, or add a subscription that bills later. Only a wallet's
+  single-use card holds the shop to the approved amount.
+- A pay button counts when the bot's page browser recognizes it as paying. On a computer without the
+  page browser, or for a purchase made any other way (an API call, a command, a bot using your own
+  computer), nothing is recognized, so only wallet purchases are checked.
+- A bot that can use your own computer or browser, with your approval or under **Never ask**, can
+  reach whatever you are signed in to there, including Lares settings.
 
 Choosing a payment method on a tab or radio option does not ask. A button that submits a form or
 says **Place order** still asks, even when it is marked as a tab or radio option.
@@ -89,8 +101,7 @@ when and how much, whether or not a limit is set.
 
 A page in another dollar or pound currency is counted as if it were in US dollars or pounds. That
 is more than it costs for nearly all of them; a Cayman Islands dollar is worth a little more than a US
-dollar, so a price in it counts a little less. A saved card pays whatever the shop charges, so the limit relies on
-the total the page shows; only a wallet's single-use card holds the shop to the approved amount.
+dollar, so a price in it counts a little less.
 
 ## Per space
 

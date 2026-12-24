@@ -509,6 +509,10 @@ msgstr "{count} dk önce"
 msgid "{current} of {total}"
 msgstr "{current}/{total}"
 
+#: apps/web/src/lib/routines/price-watch.ts
+msgid "{current}, was {before}"
+msgstr "{current}, önceki {before}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} bu bilgisayarın rahatça çalıştırması için çok büyük. {label} daha hızlı yanıt verir."
@@ -940,6 +944,10 @@ msgid "{shown} in total"
 msgstr "Toplam {shown}"
 
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "{shown} per purchase"
+msgstr "Alışveriş başına {shown}"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "{shown} spent"
 msgstr "{shown} harcandı"
 
@@ -1203,6 +1211,10 @@ msgstr "Botlarının üzerinde çalışabileceği taleplerden oluşan bir kanban
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Bir model rutin işlemleri onaylar, geri kalanını sana sorar."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "A product's price"
+msgstr "Bir ürünün fiyatı"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2014,7 +2026,6 @@ msgid "AMD"
 msgstr "AMD"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "Tutar"
 
@@ -3479,6 +3490,10 @@ msgstr "Onay kutusu"
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "İşaretli"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Checked against the total the page shows. A shop can charge something else."
+msgstr "Sayfanın gösterdiği toplamla denetlenir. Mağaza başka bir tutar çekebilir."
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -5973,6 +5988,10 @@ msgstr "Öğretme başlatılamadı"
 msgid "Could not start the call"
 msgstr "Arama başlatılamadı"
 
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Could not start the price watch"
+msgstr "Fiyat takibi başlatılamadı"
+
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
@@ -7556,6 +7575,10 @@ msgstr "Bir parola girin"
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Enter a server URL"
 msgstr "Bir sunucu URL'si gir"
+
+#: apps/web/src/lib/routines/routine-draft.ts
+msgid "Enter a target price above zero"
+msgstr "Sıfırdan büyük bir hedef fiyat girin"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a valid email"
@@ -12067,6 +12090,10 @@ msgstr "Ödeme başarısız"
 msgid "Pending"
 msgstr "Beklemede"
 
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Per purchase"
+msgstr "Alışveriş başına"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Permissions"
 msgstr "İzinler"
@@ -12386,6 +12413,14 @@ msgstr "Önceki ayar bölümleri"
 msgid "Previously: {value}"
 msgstr "Önceki: {value}"
 
+#: apps/web/src/pages/routines/RoutineList.tsx
+msgid "Price watch"
+msgstr "Fiyat takibi"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Price: {product}"
+msgstr "Fiyat: {product}"
+
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 #: apps/web/src/pages/space/board-views.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12432,6 +12467,10 @@ msgstr "Üye başına özel"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
 msgstr "Kendi botları ve grupları olan özel çalışma alanı."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "Product page URL"
+msgstr "Ürün sayfasının URL'si"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -15607,6 +15646,11 @@ msgstr "Açmak için dokun"
 msgid "Target"
 msgstr "Hedef"
 
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Target price (optional)"
+msgstr "Hedef fiyat (isteğe bağlı)"
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Taught"
 msgstr "Öğretilen"
@@ -15635,6 +15679,10 @@ msgstr "Teknik ayrıntılar"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
 msgstr "Telegram artık bu botun belirtecini kabul etmiyor. Botun bağlantısını kesip yeniden bağlayın."
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Tell me the new price and link the product page."
+msgstr "Bana yeni fiyatı söyle ve ürün sayfasının bağlantısını ekle."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
@@ -16541,6 +16589,7 @@ msgid "Topic watch"
 msgstr "Konu takibi"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
@@ -17479,6 +17528,18 @@ msgstr "Uyandır"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Wallet"
 msgstr "Cüzdan"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch"
+msgstr "Takip et"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch price"
+msgstr "Fiyatı takip et"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watching price"
+msgstr "Fiyat takipte"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

@@ -13,6 +13,7 @@ import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { LucideIcon } from "lucide-react";
 import { Clock, Eye, GitBranch, Globe, Mail, MessageSquare, Plus, Repeat } from "lucide-react";
+import { priceWatchText } from "../../lib/routines/price-watch";
 import { OwnerLabel } from "./routine-editor/access-note";
 
 export function routineTriggerSummary(
@@ -20,7 +21,10 @@ export function routineTriggerSummary(
   labels: CronLabels = ENGLISH_CRON_LABELS,
   locale = "en",
 ): string {
-  if (!routine.active) return t`Paused`;
+  const price = routine.watch?.kind === "price" ? routine.watchState?.price : undefined;
+  const priceText = price ? priceWatchText(price, locale) : "";
+  // A paused price watch still shows the last price it read.
+  if (!routine.active) return [t`Paused`, priceText].filter(Boolean).join(", ");
   // Schedules first: they say when it runs, so they matter most when the line is cut off.
   const parts: string[] = routine.crons.map((cron) => formatCron(cron, labels));
   // Each event trigger says what narrows it, so two conditions never read as one.
@@ -28,7 +32,8 @@ export function routineTriggerSummary(
     const words = routineEventFilterText(trigger, routine.eventFilters[trigger], locale);
     parts.push(words ? t`${label} with ${words}` : label);
   };
-  if (routine.watch) event(t`When something changes`, "watch");
+  if (routine.watch?.kind === "price") parts.push(priceText || t`Price watch`);
+  else if (routine.watch) event(t`When something changes`, "watch");
   if (routine.endsAt) {
     const end = formatRoutineEnd(routine.endsAt, routine.timezone, locale);
     parts.push(t`until ${end}`);

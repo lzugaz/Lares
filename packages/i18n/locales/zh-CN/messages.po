@@ -509,6 +509,10 @@ msgstr "{count} 分钟前"
 msgid "{current} of {total}"
 msgstr "第 {current} 步，共 {total} 步"
 
+#: apps/web/src/lib/routines/price-watch.ts
+msgid "{current}, was {before}"
+msgstr "{current}，原价 {before}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} 对这台电脑来说太大，运行不流畅。{label} 响应更快。"
@@ -940,6 +944,10 @@ msgid "{shown} in total"
 msgstr "总计 {shown}"
 
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "{shown} per purchase"
+msgstr "每笔购买 {shown}"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "{shown} spent"
 msgstr "已花费 {shown}"
 
@@ -1203,6 +1211,10 @@ msgstr "以看板形式管理 Bot 可处理的工单"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "由模型批准常规操作，其余操作会询问你。"
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "A product's price"
+msgstr "商品价格"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2014,7 +2026,6 @@ msgid "AMD"
 msgstr "AMD"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "金额"
 
@@ -3479,6 +3490,10 @@ msgstr "复选框"
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "已勾选"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Checked against the total the page shows. A shop can charge something else."
+msgstr "按页面显示的总额核对。商家实际扣款可能不同。"
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -5973,6 +5988,10 @@ msgstr "无法开始教学"
 msgid "Could not start the call"
 msgstr "无法发起通话"
 
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Could not start the price watch"
+msgstr "无法开始关注价格"
+
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
@@ -7556,6 +7575,10 @@ msgstr "请输入密码"
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Enter a server URL"
 msgstr "请输入服务器地址"
+
+#: apps/web/src/lib/routines/routine-draft.ts
+msgid "Enter a target price above zero"
+msgstr "请输入大于零的目标价"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a valid email"
@@ -12067,6 +12090,10 @@ msgstr "付款失败"
 msgid "Pending"
 msgstr "待处理"
 
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Per purchase"
+msgstr "每笔购买"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Permissions"
 msgstr "权限"
@@ -12386,6 +12413,14 @@ msgstr "上一组设置项"
 msgid "Previously: {value}"
 msgstr "之前：{value}"
 
+#: apps/web/src/pages/routines/RoutineList.tsx
+msgid "Price watch"
+msgstr "价格关注"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Price: {product}"
+msgstr "价格：{product}"
+
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 #: apps/web/src/pages/space/board-views.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12432,6 +12467,10 @@ msgstr "按成员私有"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
 msgstr "独立的空间，有自己的 Bot 和群组。"
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "Product page URL"
+msgstr "商品页面网址"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -15607,6 +15646,11 @@ msgstr "点按打开"
 msgid "Target"
 msgstr "目标"
 
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Target price (optional)"
+msgstr "目标价（可选）"
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Taught"
 msgstr "示教技能"
@@ -15635,6 +15679,10 @@ msgstr "技术详情"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
 msgstr "Telegram 不再接受此机器人的令牌。请断开该机器人后重新连接。"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Tell me the new price and link the product page."
+msgstr "告诉我新价格，并附上商品页面链接。"
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
@@ -16541,6 +16589,7 @@ msgid "Topic watch"
 msgstr "话题追踪"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
@@ -17479,6 +17528,18 @@ msgstr "唤醒"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Wallet"
 msgstr "钱包"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch"
+msgstr "关注"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch price"
+msgstr "关注价格"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watching price"
+msgstr "正在关注价格"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

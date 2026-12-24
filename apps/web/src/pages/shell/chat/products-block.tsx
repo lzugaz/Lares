@@ -14,11 +14,19 @@ import { useLingui } from "@lingui/react/macro";
 import { ChevronLeftIcon, ChevronRightIcon, ImageIcon } from "lucide-react";
 import type { ReactNode, RefObject, UIEvent } from "react";
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { WatchPriceButton } from "./watch-price-button";
 
 /** Whether the row can scroll toward each side, and which way its start faces. */
 type RowEdges = { start: boolean; end: boolean; rtl: boolean };
 
-export function ProductsBlockView({ items }: { items: readonly ProductItem[] }) {
+export function ProductsBlockView({
+  items,
+  botId,
+}: {
+  items: readonly ProductItem[];
+  /** The bot whose card this is; with it, a product's price can be watched. */
+  botId?: string;
+}) {
   const { t } = useLingui();
   const container = useRef<HTMLDivElement>(null);
   const dialog = useLinkPrompt(container);
@@ -79,7 +87,7 @@ export function ProductsBlockView({ items }: { items: readonly ProductItem[] }) 
           className="flex list-none snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]"
         >
           {items.map((item, index) => (
-            <ProductCard key={`${item.title}-${index}`} item={item} loads={loads} />
+            <ProductCard key={`${item.title}-${index}`} item={item} loads={loads} botId={botId} />
           ))}
         </ul>
         {edges.start && (
@@ -148,8 +156,17 @@ function ArrowButton({
   );
 }
 
-function ProductCard({ item, loads }: { item: ProductItem; loads: (src: string) => boolean }) {
+function ProductCard({
+  item,
+  loads,
+  botId,
+}: {
+  item: ProductItem;
+  loads: (src: string) => boolean;
+  botId?: string;
+}) {
   const { t } = useLingui();
+  const link = productLinkHref(item.href);
   const track = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   const [active, setActive] = useState(0);
@@ -172,7 +189,7 @@ function ProductCard({ item, loads }: { item: ProductItem; loads: (src: string) 
       // The outline keeps white photos apart from a light page.
       className="relative flex w-56 shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-card outline outline-border -outline-offset-1"
     >
-      <ProductLink href={productLinkHref(item.href)} className="flex flex-1 flex-col">
+      <ProductLink href={link} className="flex flex-1 flex-col">
         {photos.length > 0 ? (
           <div
             ref={track}
@@ -223,6 +240,9 @@ function ProductCard({ item, loads }: { item: ProductItem; loads: (src: string) 
           )}
         </div>
       </ProductLink>
+      {botId && link?.startsWith("https:") && (
+        <WatchPriceButton botId={botId} url={link} title={item.title} />
+      )}
       {item.badge && (
         <Badge
           // A dark pill in both themes, over the photo's white.

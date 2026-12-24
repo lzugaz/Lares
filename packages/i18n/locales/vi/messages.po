@@ -509,6 +509,10 @@ msgstr "{count} phút trước"
 msgid "{current} of {total}"
 msgstr "{current}/{total}"
 
+#: apps/web/src/lib/routines/price-watch.ts
+msgid "{current}, was {before}"
+msgstr "{current}, trước đó {before}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} quá lớn để máy tính này chạy mượt. {label} sẽ phản hồi nhanh hơn."
@@ -940,6 +944,10 @@ msgid "{shown} in total"
 msgstr "{shown} tổng cộng"
 
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "{shown} per purchase"
+msgstr "{shown} mỗi lần mua"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "{shown} spent"
 msgstr "Đã chi {shown}"
 
@@ -1203,6 +1211,10 @@ msgstr "Bảng kanban các ticket để trợ lý của bạn xử lý"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "Một mô hình tự duyệt các hành động thường lệ và hỏi bạn phần còn lại."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "A product's price"
+msgstr "Giá của một sản phẩm"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2014,7 +2026,6 @@ msgid "AMD"
 msgstr "AMD"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "Số tiền"
 
@@ -3479,6 +3490,10 @@ msgstr "Hộp kiểm"
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "Đã chọn"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Checked against the total the page shows. A shop can charge something else."
+msgstr "Được kiểm tra theo tổng tiền trang hiển thị. Cửa hàng có thể thu số tiền khác."
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -5973,6 +5988,10 @@ msgstr "Không bắt đầu được huấn luyện"
 msgid "Could not start the call"
 msgstr "Không bắt đầu được cuộc gọi"
 
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Could not start the price watch"
+msgstr "Không thể bắt đầu theo dõi giá"
+
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
@@ -7556,6 +7575,10 @@ msgstr "Nhập mật khẩu"
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Enter a server URL"
 msgstr "Nhập URL máy chủ"
+
+#: apps/web/src/lib/routines/routine-draft.ts
+msgid "Enter a target price above zero"
+msgstr "Nhập giá mục tiêu lớn hơn 0"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a valid email"
@@ -12067,6 +12090,10 @@ msgstr "Thanh toán thất bại"
 msgid "Pending"
 msgstr "Đang chờ"
 
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Per purchase"
+msgstr "Mỗi lần mua"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Permissions"
 msgstr "Quyền"
@@ -12386,6 +12413,14 @@ msgstr "Các mục cài đặt trước"
 msgid "Previously: {value}"
 msgstr "Trước đây: {value}"
 
+#: apps/web/src/pages/routines/RoutineList.tsx
+msgid "Price watch"
+msgstr "Theo dõi giá"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Price: {product}"
+msgstr "Giá: {product}"
+
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 #: apps/web/src/pages/space/board-views.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12432,6 +12467,10 @@ msgstr "Riêng tư cho từng thành viên"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
 msgstr "Không gian làm việc riêng với trợ lý và nhóm riêng."
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "Product page URL"
+msgstr "URL trang sản phẩm"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -15607,6 +15646,11 @@ msgstr "Chạm để mở"
 msgid "Target"
 msgstr "Đích"
 
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Target price (optional)"
+msgstr "Giá mục tiêu (không bắt buộc)"
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Taught"
 msgstr "Đã dạy"
@@ -15635,6 +15679,10 @@ msgstr "Chi tiết kỹ thuật"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
 msgstr "Telegram không còn chấp nhận token của bot này. Hãy ngắt kết nối bot rồi kết nối lại."
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Tell me the new price and link the product page."
+msgstr "Cho tôi biết giá mới và gửi liên kết trang sản phẩm."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
@@ -16541,6 +16589,7 @@ msgid "Topic watch"
 msgstr "Theo dõi chủ đề"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
@@ -17479,6 +17528,18 @@ msgstr "Đánh thức"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Wallet"
 msgstr "Ví"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch"
+msgstr "Theo dõi"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch price"
+msgstr "Theo dõi giá"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watching price"
+msgstr "Đang theo dõi giá"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

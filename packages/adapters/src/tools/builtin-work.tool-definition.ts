@@ -69,20 +69,21 @@ const scheduleTimingSpecs = {
   watch: {
     type: "object",
     description:
-      'Run on change. Quiet checks use no model. everyMinutes: 5–1440, default 15. No cron/every/startAt. files: computer paths. command: repeat a shell command in your folder without per-run approval. tool: read-only tool with args ({{today}} and {{today+2d}} work). http: public HTTPS GET without headers or redirects. mcp: use find_tool for schedule_events to discover event inputs. Watch one resource. For JSON lists, track names the identity then changed fields, e.g. ["id","modifiedTime"]. contains/where as for on, by item. Prefer tool/http for network checks.',
+      'Run on change. Quiet checks use no model. everyMinutes: 5–1440, default 15. No cron/every/startAt. files: computer paths. command: repeat a shell command in your folder without per-run approval. tool: read-only tool with args ({{today}} and {{today+2d}} work). http: public HTTPS GET without headers or redirects. price: product url, target?; runs on a drop, 6h+. mcp: use find_tool for schedule_events to discover event inputs. For JSON lists, track names the identity then changed fields, e.g. ["id","modifiedTime"]. contains/where as for on, by item.',
     properties: {
-      kind: { type: "string", enum: ["files", "command", "tool", "http", "mcp"] },
+      kind: { type: "string", enum: ["files", "command", "tool", "http", "price", "mcp"] },
       paths: { type: "array", items: { type: "string" } },
       command: { type: "string" },
       url: { type: "string" },
       tool: { type: "string" },
       args: { type: "object" },
       mcpEvent: mcpEventSpec,
+      target: { type: "number" },
       track: {
         type: "array",
         items: { type: "string" },
         description:
-          "For JSON: identity field, then fields whose changes count. Other fields are ignored. HTTP watches detect changes only; other kinds can name changed items.",
+          "For JSON: identity field, then fields whose changes count. HTTP watches detect changes only; other kinds can name changed items.",
       },
       everyMinutes: { type: "number" },
       loud: {

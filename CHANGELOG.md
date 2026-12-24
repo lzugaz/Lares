@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Price watches.** Ask a bot to track a product's price, or press **Watch price** on a product card, with an optional target price. It checks at most every six hours and tells you when the price drops or reaches the target. The bot's **Routines** show the current and previous price, and the switch turns the watch off ([price watches](docs/routines.md#a-products-price)).
+- **A limit per purchase.** Beside the total spending limit, **Settings → Approvals** can cap what one purchase may cost. ([spending limit](docs/approvals.md#spending-limit)).
 - **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account, and it leads your bot list, with its own character: a little Lar holding a flame. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again. A first bot you gave your own picture keeps it, and you get a new Assistant beside it.
 - **Link tables to a bot.** Choose where a bot records things, from the table (**Link a bot**), from the bot's **Settings** (**Linked tables**), or by telling it ("put my expenses in the Expenses table"). It then adds to that table in every chat and routine instead of starting a new table or a file ([Tables](docs/tables.md#linked-tables)).
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
@@ -23,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Paying always asks.** A click that pays now waits for your approval under **Never ask** too, so an unattended purchase waits for you instead of going through.
 - **See what a bot is doing**: the live line says it plainly, such as "Reading report.md", "Searching the web for …" or "Waiting for your approval", instead of "Thinking…".
 
 ### Fixed

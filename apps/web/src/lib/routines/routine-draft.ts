@@ -8,6 +8,7 @@ import type {
 } from "@lares/contracts";
 import {
   McpRoutineEventSchema,
+  PRICE_WATCH_MIN_MINUTES,
   ROUTINE_EVENT_CONTAINS_MAX,
   ROUTINE_EVENT_PHRASE_MAX_LENGTH,
   ROUTINE_WATCH_DEFAULT_MINUTES,
@@ -130,6 +131,8 @@ export type RoutineWatchDraft = {
   paths: string;
   command: string;
   url: string;
+  /** price: the price to be told about, empty for any drop. */
+  target: string;
   tool: string;
   mcpServerId: string;
   mcpEventName: string;
@@ -147,6 +150,7 @@ export function emptyWatchDraft(): RoutineWatchDraft {
     paths: "",
     command: "",
     url: "",
+    target: "",
     tool: "",
     mcpServerId: "",
     mcpEventName: "",
@@ -164,6 +168,7 @@ function watchDraftFromRoutine(watch: RoutineWatch | null): RoutineWatchDraft | 
     paths: (watch.paths ?? []).join("\n"),
     command: watch.command ?? "",
     url: watch.url ?? "",
+    target: watch.target?.toString() ?? "",
     tool: watch.tool ?? "",
     mcpServerId: watch.mcpEvent?.serverId ?? "",
     mcpEventName: watch.mcpEvent?.name ?? "",
@@ -200,6 +205,21 @@ export function watchFromDraft(
     const parsed = RoutineWatchSchema.safeParse({ kind: "http", url: draft.url.trim() });
     if (!parsed.success) return { error: t`Enter an HTTPS URL` };
     return { watch: { ...base, url: parsed.data.url, ...track } };
+  }
+  if (draft.kind === "price") {
+    const text = draft.target.trim().replace(",", ".");
+    const target = text ? Number(text) : undefined;
+    const parsed = RoutineWatchSchema.safeParse({ kind: "price", url: draft.url.trim(), target });
+    if (!parsed.success)
+      return {
+        error: parsed.error.issues.some((issue) => issue.path[0] === "target")
+          ? t`Enter a target price above zero`
+          : t`Enter an HTTPS URL`,
+      };
+    const everyMinutes = Math.max(draft.everyMinutes, PRICE_WATCH_MIN_MINUTES);
+    return {
+      watch: { ...base, everyMinutes, url: parsed.data.url, ...(target ? { target } : {}) },
+    };
   }
   const mcp = draft.kind === "mcp";
   if (mcp && !draft.mcpServerId) return { error: t`Pick an MCP server` };

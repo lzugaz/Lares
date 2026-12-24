@@ -10,7 +10,7 @@ export function spendingLimitRoutes(ctx: RouterContext) {
         spendingStatus(deps.prisma, context.actor.userId),
       ),
       set: authed.spendingLimit.set.handler(async ({ context, input }) => {
-        await saveSpendingLimit(deps.prisma, context.actor.userId, input.limit);
+        await saveSpendingLimit(deps.prisma, context.actor.userId, input.limit, input.perPurchase);
         return spendingStatus(deps.prisma, context.actor.userId);
       }),
       payments: authed.spendingLimit.payments.handler(({ context }) =>

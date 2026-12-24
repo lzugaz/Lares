@@ -143,8 +143,13 @@ export const SpendingLimitSchema = z
   .strict();
 export type SpendingLimit = z.infer<typeof SpendingLimitSchema>;
 
+/** The most one purchase may cost, in minor units. */
+export const PurchaseLimitSchema = SpendingLimitSchema.pick({ amount: true, currency: true });
+export type PurchaseLimit = z.infer<typeof PurchaseLimitSchema>;
+
 export const SpendingStatusSchema = z.object({
   limit: SpendingLimitSchema.nullable(),
+  perPurchase: PurchaseLimitSchema.nullable(),
   /** Spent in the limit's current period, in its currency; 0 without a limit. */
   spent: z.number().int().nonnegative(),
   /** Whether the setting is relevant yet: the user can pay, or already set a limit. */

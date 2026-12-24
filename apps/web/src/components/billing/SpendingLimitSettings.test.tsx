@@ -106,14 +106,24 @@ function type(input: HTMLInputElement | HTMLSelectElement, value: string) {
 }
 
 it("stays hidden until the user has a way to pay", async () => {
-  rpcMock.spendingLimit.get.mockResolvedValue({ limit: null, spent: 0, shown: false });
+  rpcMock.spendingLimit.get.mockResolvedValue({
+    limit: null,
+    perPurchase: null,
+    spent: 0,
+    shown: false,
+  });
   const container = await render();
   await vi.waitFor(() => expect(rpcMock.spendingLimit.get).toHaveBeenCalled());
   expect(container.textContent).toBe("");
 });
 
 it("sets a limit with an amount, currency and reset", async () => {
-  rpcMock.spendingLimit.get.mockResolvedValue({ limit: null, spent: 0, shown: true });
+  rpcMock.spendingLimit.get.mockResolvedValue({
+    limit: null,
+    perPurchase: null,
+    spent: 0,
+    shown: true,
+  });
   const limit = { amount: 25_050, currency: "eur", period: "week" };
   rpcMock.spendingLimit.set.mockResolvedValue({ limit, spent: 1_000, shown: true });
   const container = await render();
@@ -122,12 +132,15 @@ it("sets a limit with an amount, currency and reset", async () => {
   const save = button(container, "Save");
   expect(save.disabled).toBe(true);
   await act(async () => {
-    type(container.querySelector<HTMLInputElement>('input[aria-label="Amount"]')!, "250.50");
+    type(
+      container.querySelector<HTMLInputElement>('input[data-testid="spending-total"]')!,
+      "250.50",
+    );
     type(container.querySelector<HTMLSelectElement>('select[aria-label="Currency"]')!, "eur");
     type(container.querySelector<HTMLSelectElement>('select[aria-label="Resets"]')!, "week");
   });
   await act(async () => button(container, "Save").click());
-  expect(rpcMock.spendingLimit.set).toHaveBeenCalledWith({ limit });
+  expect(rpcMock.spendingLimit.set).toHaveBeenCalledWith({ limit, perPurchase: null });
   expect(container.textContent).toContain("€250.50 a week");
   expect(container.textContent).toContain("€10.00 spent this week");
 });
@@ -142,15 +155,25 @@ it("removes a limit, and keeps the form when a save fails", async () => {
   rpcMock.spendingLimit.set.mockRejectedValueOnce(new TypeError("Failed to fetch"));
   await act(async () => button(container, "Remove").click());
   expect(toast.error).toHaveBeenCalledWith("Could not reach the server");
-  expect(container.querySelector('input[aria-label="Amount"]')).not.toBeNull();
-  rpcMock.spendingLimit.set.mockResolvedValue({ limit: null, spent: 0, shown: true });
+  expect(container.querySelector('input[data-testid="spending-total"]')).not.toBeNull();
+  rpcMock.spendingLimit.set.mockResolvedValue({
+    limit: null,
+    perPurchase: null,
+    spent: 0,
+    shown: true,
+  });
   await act(async () => button(container, "Remove").click());
-  expect(rpcMock.spendingLimit.set).toHaveBeenLastCalledWith({ limit: null });
+  expect(rpcMock.spendingLimit.set).toHaveBeenLastCalledWith({ limit: null, perPurchase: null });
   expect(container.textContent).toContain("Spending limitNone");
 });
 
 it("lists the latest payments, and the rest on request", async () => {
-  rpcMock.spendingLimit.get.mockResolvedValue({ limit: null, spent: 0, shown: true });
+  rpcMock.spendingLimit.get.mockResolvedValue({
+    limit: null,
+    perPurchase: null,
+    spent: 0,
+    shown: true,
+  });
   rpcMock.spendingLimit.payments.mockResolvedValue(
     Array.from({ length: 7 }, (_, index) => ({
       id: `payment-${index}`,

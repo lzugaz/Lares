@@ -161,6 +161,7 @@ export const ROW_SECURITY_MODELS: ReadonlySet<string> = new Set([
   "UserKnowledgeFolder",
   "Purchase",
   "SpendingLimit",
+  "PurchaseLimit",
   "Payment",
   "TaughtSkill",
   "AgentSkill",

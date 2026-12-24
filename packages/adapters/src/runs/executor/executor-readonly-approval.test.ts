@@ -391,6 +391,7 @@ function fixture({
     spaceMember: { findUnique: vi.fn(async () => ({ id: "member-1" })) },
     spendingLimit: spending.client.spendingLimit,
     payment: spending.client.payment,
+    purchaseLimit: spending.client.purchaseLimit,
     user: { findUnique: vi.fn(async () => null), count: vi.fn(async () => 0) },
     run: {
       findFirst: vi.fn(
@@ -6121,13 +6122,13 @@ describe("a click that completes a purchase on a website", () => {
     expect(f.spending.payments).toEqual([]);
   });
 
-  it("presses it without asking in Never ask", async () => {
+  it("asks before pressing it in Never ask too", async () => {
     const page = pageBrowser();
     const f = fixture({ builtin: true, browser: page.provider, skipApprovals: true });
     f.setCalls([payCall()]);
     await f.run();
-    expect(f.pauseRunForInput).not.toHaveBeenCalled();
-    expect(page.acts).not.toEqual([]);
+    expect(page.acts).toEqual([]);
+    expect(f.pauseRunForInput).toHaveBeenCalledOnce();
   });
 
   it("asks in a webhook run too, with a card that expires unanswered", async () => {

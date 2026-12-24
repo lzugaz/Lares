@@ -209,7 +209,7 @@ export async function gateToolCall(
   const connectorProviders = ctx.tools.connectedPlugins.map((plugin) => plugin.provider);
   const connectorKind = connectorKindFromToolName(approvalName, connectorProviders);
   const watch = name === "schedule_create" ? watchFromTool(args.watch) : undefined;
-  const httpWatch = watch?.kind === "http";
+  const httpWatch = watch?.kind === "http" || watch?.kind === "price";
   // paid_request with only a purchase id sends the request its approval already named.
   const sendsToSite =
     httpWatch || (SITE_SENDING_TOOLS.has(name) && (name === "web_fetch" || args.url !== undefined));
@@ -458,6 +458,7 @@ export async function gateToolCall(
         checkerConfigured,
         newDestination: siteGate === "new",
         purchase: paying,
+        payClick: Boolean(purchase),
       });
   if (plan === "deny") {
     await auditToolCall(ctx, name, "denied", {

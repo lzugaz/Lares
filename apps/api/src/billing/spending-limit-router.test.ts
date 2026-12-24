@@ -27,6 +27,7 @@ function spendingDeps({ card = false, payments = [] as Array<typeof paid> } = {}
   let limit: Record<string, unknown> | null = null;
   // The fake runs a transaction on itself.
   let self: unknown;
+  let cap: object | null = null;
   const prisma = {
     space: { findUnique: vi.fn(async () => null) },
     spendingLimit: {
@@ -41,6 +42,17 @@ function spendingDeps({ card = false, payments = [] as Array<typeof paid> } = {}
         const count = limit ? 1 : 0;
         limit = null;
         return { count };
+      }),
+    },
+    purchaseLimit: {
+      findUnique: vi.fn(async () => cap),
+      upsert: vi.fn(async ({ create }: { create: object }) => {
+        cap = create;
+        return cap;
+      }),
+      deleteMany: vi.fn(async () => {
+        cap = null;
+        return { count: 1 };
       }),
     },
     payment: {
@@ -87,11 +99,13 @@ describe("spendingLimit routes", () => {
   it("hides the setting until the user can pay", async () => {
     expect((await spendingDeps().call("get")).body.json).toEqual({
       limit: null,
+      perPurchase: null,
       spent: 0,
       shown: false,
     });
     expect((await spendingDeps({ card: true }).call("get")).body.json).toEqual({
       limit: null,
+      perPurchase: null,
       spent: 0,
       shown: true,
     });
@@ -121,14 +135,32 @@ describe("spendingLimit routes", () => {
   it("sets, reads and removes the user's own limit", async () => {
     const { call, prisma } = spendingDeps();
     const limit = { amount: 20_000, currency: "usd", period: "month" };
-    expect((await call("set", { limit })).body.json).toEqual({ limit, spent: 1_250, shown: true });
+    expect((await call("set", { limit })).body.json).toEqual({
+      limit,
+      perPurchase: null,
+      spent: 1_250,
+      shown: true,
+    });
     expect(prisma.spendingLimit.upsert).toHaveBeenCalledWith(
       expect.objectContaining({ where: { userId: "user-1" } }),
     );
     expect((await call("set", { limit: null })).body.json).toEqual({
       limit: null,
+      perPurchase: null,
       spent: 0,
       shown: false,
+    });
+  });
+
+  it("keeps the per-purchase limit when a client that doesn't send one changes the total", async () => {
+    const { call } = spendingDeps();
+    const perPurchase = { amount: 5_000, currency: "usd" };
+    await call("set", { limit: null, perPurchase });
+    const limit = { amount: 20_000, currency: "usd", period: "month" };
+    expect((await call("set", { limit })).body.json).toMatchObject({ limit, perPurchase });
+    expect((await call("set", { limit: null, perPurchase: null })).body.json).toMatchObject({
+      limit: null,
+      perPurchase: null,
     });
   });
 

@@ -539,7 +539,8 @@ export const MessageView = memo(function MessageView({
               />
             );
           }
-          if (block.kind === "products") return <ProductsBlockView key={i} items={block.items} />;
+          if (block.kind === "products")
+            return <ProductsBlockView key={i} items={block.items} botId={message.botId} />;
           if (block.kind === "table") {
             return (
               <div key={i} className="flex justify-start">

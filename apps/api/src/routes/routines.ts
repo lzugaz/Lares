@@ -402,6 +402,11 @@ export function routinesRoutes(ctx: RouterContext) {
           watch?.kind === "mcp" &&
           previousWatch?.kind === "mcp" &&
           stableStringify(watch.mcpEvent) === stableStringify(previousWatch.mcpEvent);
+        // The same page keeps its price history through a new target or interval.
+        const samePricePage =
+          watch?.kind === "price" &&
+          previousWatch?.kind === "price" &&
+          watch.url === previousWatch.url;
         if (input.watch && !sameMcpEvent) await validateWatch(input.watch, context.actor, bot);
         if (
           crons.length === 0 &&
@@ -583,7 +588,9 @@ export function routinesRoutes(ctx: RouterContext) {
               ...(input.watch === undefined
                 ? {}
                 : { watch: (input.watch as Prisma.InputJsonValue | null) ?? Prisma.DbNull }),
-              ...(watchChanged && !sameMcpEvent ? { watchState: Prisma.DbNull } : {}),
+              ...(watchChanged && !sameMcpEvent && !samePricePage
+                ? { watchState: Prisma.DbNull }
+                : {}),
               ...(writesSchedule ? { nextRunAt } : {}),
               ...(endChanged ? { endsAt } : {}),
             },
