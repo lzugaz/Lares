@@ -1,9 +1,9 @@
 import { GROUP_MEMBER_MAX } from "@lares/contracts";
 
-type DraggedBot = { id: string; sectionId: string | null; pinned: boolean };
+type DraggedBot = { id: string; sectionId: string | null; pinned: boolean; isAssistant?: boolean };
 
 export type RosterDropTarget =
-  | { kind: "bot"; chat: { id: string; sectionId: string | null; pinned: boolean } }
+  | { kind: "bot"; chat: DraggedBot }
   | { kind: "group"; chat: { id: string; memberIds: readonly string[] } }
   | { kind: "section"; sectionId: string | null };
 
@@ -16,7 +16,8 @@ export type RosterDropAction =
  * Decide what dropping a dragged bot on a sidebar target does. Dropping on a
  * sibling row reorders; dropping on another section (its header or one of its
  * rows) moves the bot there; dropping on a group chat adds the bot as a member.
- * Pinned bots live in the Pinned list, so they only reorder. Returns null when
+ * Pinned bots live in the Pinned list, so they only reorder. The assistant leads
+ * its list, so nothing reorders past it and it does not move down. Returns null when
  * the drop should be refused.
  */
 export function resolveRosterDrop(input: {
@@ -31,7 +32,8 @@ export function resolveRosterDrop(input: {
       if (target.chat.id === dragged.id) return null;
       if (dragged.pinned !== target.chat.pinned) return null;
       if (dragged.pinned || target.chat.sectionId === dragged.sectionId) {
-        return input.sameList ? { action: "reorder", targetBotId: target.chat.id } : null;
+        const leads = dragged.isAssistant || target.chat.isAssistant;
+        return input.sameList && !leads ? { action: "reorder", targetBotId: target.chat.id } : null;
       }
       return { action: "move", sectionId: target.chat.sectionId };
     }

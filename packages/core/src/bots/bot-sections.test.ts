@@ -85,6 +85,17 @@ describe("reorderBotTo", () => {
 });
 
 describe("the personal assistant", () => {
+  it("is not moved, nor passed, by a reorder", () => {
+    const bots = [{ id: "mine", isAssistant: true }, { id: "a" }, { id: "b" }];
+    expect(reorderBotTo(bots, "b", "mine")).toBe(bots);
+    expect(reorderBotTo(bots, "mine", "b")).toBe(bots);
+    expect(reorderBotTo(bots, "b", "mine", "after").map((bot) => bot.id)).toEqual([
+      "mine",
+      "b",
+      "a",
+    ]);
+  });
+
   const bot = (id: string, isAssistant = false) => ({
     id,
     pinned: false,

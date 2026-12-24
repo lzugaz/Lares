@@ -14,6 +14,21 @@ const group = (id: string, sectionId: string | null, memberIds: string[]) => ({
 });
 
 describe("resolveRosterDrop", () => {
+  it("refuses a reorder that would put a bot above the assistant, or move it down", () => {
+    const assistant = { ...bot("mine", null), isAssistant: true };
+    const drop = (dragged: typeof assistant | ReturnType<typeof bot>, chat: typeof dragged) =>
+      resolveRosterDrop({ dragged, target: { kind: "bot", chat }, sameList: true });
+    expect(drop(bot("a", null), assistant)).toBeNull();
+    expect(drop(assistant, bot("a", null))).toBeNull();
+    expect(
+      resolveRosterDrop({
+        dragged: bot("a", "s1"),
+        target: { kind: "bot", chat: assistant },
+        sameList: false,
+      }),
+    ).toEqual({ action: "move", sectionId: null });
+  });
+
   it("reorders when the bot is dropped on a sibling in the same section", () => {
     expect(
       resolveRosterDrop({
