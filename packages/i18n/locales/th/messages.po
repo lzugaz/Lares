@@ -8544,7 +8544,7 @@ msgid "Hi, I'm {name}."
 msgstr "สวัสดี ฉันคือ {name}"
 
 #: apps/mobile/app/(settings)/voice.tsx
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/use-voice-sample.ts
 msgid "Hi, this is how I'll sound when I read replies out loud."
 msgstr "สวัสดี ตอนอ่านคำตอบออกเสียง เสียงของฉันจะเป็นแบบนี้"
 

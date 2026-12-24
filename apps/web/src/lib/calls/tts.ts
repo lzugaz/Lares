@@ -222,7 +222,12 @@ export class Speaker {
           caption: utterance,
           ...(device ? { device } : {}),
         });
-        if (device) return sayWithDevice(utterance, speechRate.get(), signal);
+        if (device) {
+          await sayWithDevice(utterance, speechRate.get(), signal).catch(() => {
+            throw new PlaybackError(false);
+          });
+          return;
+        }
         const end = await this.play(clip, signal);
         if (end === "failed" || end === "blocked") throw new PlaybackError(end === "blocked");
       },

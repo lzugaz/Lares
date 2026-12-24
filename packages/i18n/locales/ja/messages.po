@@ -8550,7 +8550,7 @@ msgid "Hi, I'm {name}."
 msgstr "こんにちは、{name}です。"
 
 #: apps/mobile/app/(settings)/voice.tsx
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/use-voice-sample.ts
 msgid "Hi, this is how I'll sound when I read replies out loud."
 msgstr "こんにちは。返信を読み上げるときは、このような声になります。"
 

@@ -56,6 +56,7 @@ import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { isComposingKey } from "../shell/shell-shortcuts";
 import { SpeechOnlyNote } from "./SpeechOnlyNote";
+import { useVoiceSample } from "./use-voice-sample";
 import { VoiceModelConnectionActions } from "./voice-model-connection-actions";
 import { voiceProviderOptions } from "./voice-provider-options";
 
@@ -552,15 +553,7 @@ export function VoiceSettingsOverlay({
     if (selected.speechModels) await showSavedSpeechModelVoices(selected.id);
   }
 
-  const sampleText = t`Hi, this is how I'll sound when I read replies out loud.`;
-  const sampleKey = `${scope}:${status?.provider}:${status?.voiceId}`;
-  // The voice that runs on this computer takes a few seconds, and rendering ahead costs nothing.
-  const rendersAhead =
-    call === null &&
-    Boolean(status?.ready && catalog.find((entry) => entry.id === status.provider)?.builtin);
-  useEffect(() => {
-    if (rendersAhead) speaker.prepareSample(sampleText, { sampleKey, spaceId, scope });
-  }, [rendersAhead, sampleText, sampleKey, spaceId, scope]);
+  const sample = useVoiceSample({ status, catalog, spaceId, scope, paused: call !== null });
 
   async function testVoice() {
     // The sample uses the call's speaker, so it would cut off the reply.
@@ -568,11 +561,7 @@ export function VoiceSettingsOverlay({
     setError(null);
     markPending("test");
     try {
-      await speaker.speak(sampleText, {
-        sampleKey,
-        spaceId,
-        scope,
-      });
+      await speaker.speak(sample.text, { sampleKey: sample.key, spaceId, scope });
       if (speaker.state.error) {
         setError(speaker.state.error);
         return;

@@ -8544,7 +8544,7 @@ msgid "Hi, I'm {name}."
 msgstr "Ciao, sono {name}."
 
 #: apps/mobile/app/(settings)/voice.tsx
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/use-voice-sample.ts
 msgid "Hi, this is how I'll sound when I read replies out loud."
 msgstr "Ciao, questa sarà la mia voce quando leggerò le risposte ad alta voce."
 

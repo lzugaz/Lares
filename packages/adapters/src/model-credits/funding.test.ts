@@ -47,6 +47,7 @@ function setup() {
   const deps = {
     billingEnabled: true,
     prisma: {
+      user: { findUnique: vi.fn(async () => ({ privacyMode: false })) },
       userModelCredential: { findUnique, findFirst: vi.fn(async () => personal) },
       userModelPreference: { findFirst: vi.fn(async () => null) },
       space: {

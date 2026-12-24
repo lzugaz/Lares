@@ -103,6 +103,7 @@ import { runModelBackups, startRunModel } from "../turn/run-model-start.js";
 import { RECENT_TURN_IMAGE_TURNS } from "../turn/run-turn-images.js";
 import { refreshTakeoverContinuePlan } from "../turn/takeover-resume.js";
 import { historyReplaysOutsideContent, historyToolResults } from "../turn/tool-step-calls.js";
+import { answersCall } from "./call-turn.js";
 import type { ThreadHistory, TurnContext } from "./run-assembly-history.js";
 import type { ConnectedRun, RunRecords, SavedTurn } from "./run-assembly-records.js";
 import { runBrowserRouting } from "./run-browser-routing.js";
@@ -110,19 +111,6 @@ import { lazyRunComputer } from "./run-computer.js";
 import { BOT_DIRECTORY_LIMIT } from "./run-instructions.prompt.js";
 import { runReplyMode } from "./run-replies.prompt.js";
 import { createRunTrustLoaders } from "./run-trust.js";
-
-/** Whether the person said this turn on a live call. */
-export async function answersCall(
-  deps: Pick<RunHold["deps"], "prisma">,
-  run: Pick<RunHold["run"], "trigger" | "sourceMessageId">,
-) {
-  if ((run.trigger !== "user" && run.trigger !== "follow_up") || !run.sourceMessageId) return false;
-  const source = await deps.prisma.message.findUnique({
-    where: { id: run.sourceMessageId },
-    select: { clientNonce: true },
-  });
-  return isCallClientNonce(source?.clientNonce);
-}
 
 /** Undefined when the run cannot start its model: it was failed instead of starting a turn. */
 export async function startTurnModel(

@@ -86,7 +86,7 @@ function executorFixture(
     userModelPreference: { findFirst: async () => null },
     spaceSettingOverride: { findUnique: vi.fn(async () => null) },
     userModelRoleChoice: { findMany: async () => [] },
-    userModelCredential: { findFirst: async () => null },
+    userModelCredential: { findMany: vi.fn(async () => []), findFirst: async () => null },
     deploymentSettings: {
       findUnique: async () => ({ defaultModelProvider: "scripted", defaultModelId: "scripted" }),
     },

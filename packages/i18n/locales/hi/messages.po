@@ -8550,7 +8550,7 @@ msgid "Hi, I'm {name}."
 msgstr "नमस्ते, मैं {name} हूँ।"
 
 #: apps/mobile/app/(settings)/voice.tsx
-#: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
+#: apps/web/src/pages/settings/use-voice-sample.ts
 msgid "Hi, this is how I'll sound when I read replies out loud."
 msgstr "नमस्ते, उत्तर पढ़कर सुनाते समय मेरी आवाज़ ऐसी होगी।"
 

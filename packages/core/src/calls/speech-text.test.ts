@@ -492,11 +492,9 @@ describe("spokenDecision", () => {
 
 describe("openSooner", () => {
   it("cuts only a long first sentence, at its first pause", () => {
-    expect(openSooner(["Sure, I moved the dentist, and told Sam about it.", "Done, all of it."])).toEqual([
-      "Sure, I moved the dentist,",
-      "and told Sam about it.",
-      "Done, all of it.",
-    ]);
+    expect(
+      openSooner(["Sure, I moved the dentist, and told Sam about it.", "Done, all of it."]),
+    ).toEqual(["Sure, I moved the dentist,", "and told Sam about it.", "Done, all of it."]);
     expect(openSooner(["No pause in here at all."])).toEqual(["No pause in here at all."]);
     expect(openSooner([])).toEqual([]);
   });

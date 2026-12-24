@@ -1,6 +1,6 @@
 import { CALL_CLIENT_NONCE_PREFIX } from "@lares/core";
 import { describe, expect, it, vi } from "vitest";
-import { answersCall } from "./run-assembly-capabilities.js";
+import { answersCall } from "./call-turn.js";
 
 describe("answersCall", () => {
   const answers = (clientNonce: string | null, trigger = "user") =>
