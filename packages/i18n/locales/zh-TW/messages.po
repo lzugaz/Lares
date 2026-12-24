@@ -6036,6 +6036,7 @@ msgstr "無法停止"
 
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/AskTitle.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "無法提交回答"
 
@@ -12379,6 +12380,7 @@ msgstr "播放中…"
 #: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Please try again."
 msgstr "請重試。"
 
@@ -14373,8 +14375,10 @@ msgstr "自架指南"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
@@ -14465,6 +14469,7 @@ msgstr "正在傳送郵件"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Sending…"
@@ -15188,7 +15193,9 @@ msgid "Someone is sharing their screen"
 msgstr "有人正在分享螢幕"
 
 #: apps/mobile/components/cards/AskActions.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 msgid "Something else"
 msgstr "其他"
 

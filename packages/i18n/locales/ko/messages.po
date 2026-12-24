@@ -6035,6 +6035,7 @@ msgstr "중지하지 못했습니다"
 
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/AskTitle.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "답변을 제출하지 못했습니다"
 
@@ -12378,6 +12379,7 @@ msgstr "재생 중…"
 #: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Please try again."
 msgstr "다시 시도하세요."
 
@@ -14372,8 +14374,10 @@ msgstr "자체 호스팅 가이드"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
@@ -14464,6 +14468,7 @@ msgstr "이메일 보내는 중"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Sending…"
@@ -15187,7 +15192,9 @@ msgid "Someone is sharing their screen"
 msgstr "누군가 화면을 공유하고 있습니다"
 
 #: apps/mobile/components/cards/AskActions.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 msgid "Something else"
 msgstr "기타"
 

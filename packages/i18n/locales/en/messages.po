@@ -6035,6 +6035,7 @@ msgstr "Could not stop"
 
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/AskTitle.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "Could not submit answer"
 
@@ -12378,6 +12379,7 @@ msgstr "Playing…"
 #: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Please try again."
 msgstr "Please try again."
 
@@ -14372,8 +14374,10 @@ msgstr "Self-hosting guide"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
@@ -14464,6 +14468,7 @@ msgstr "Sending an email"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Sending…"
@@ -15187,7 +15192,9 @@ msgid "Someone is sharing their screen"
 msgstr "Someone is sharing their screen"
 
 #: apps/mobile/components/cards/AskActions.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 msgid "Something else"
 msgstr "Something else"
 

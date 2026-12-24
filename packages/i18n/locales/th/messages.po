@@ -6029,6 +6029,7 @@ msgstr "หยุดไม่สำเร็จ"
 
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/AskTitle.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "ส่งคำตอบไม่สำเร็จ"
 
@@ -12372,6 +12373,7 @@ msgstr "กำลังเล่น…"
 #: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Please try again."
 msgstr "โปรดลองอีกครั้ง"
 
@@ -14366,8 +14368,10 @@ msgstr "คู่มือการโฮสต์เอง"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
@@ -14458,6 +14462,7 @@ msgstr "กำลังส่งอีเมล"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Sending…"
@@ -15181,7 +15186,9 @@ msgid "Someone is sharing their screen"
 msgstr "มีคนกำลังแชร์หน้าจอของเขา"
 
 #: apps/mobile/components/cards/AskActions.tsx
+#: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/web/src/components/messages/AskCard.tsx
+#: apps/web/src/components/messages/AskQuestions.tsx
 msgid "Something else"
 msgstr "อย่างอื่น"
 
