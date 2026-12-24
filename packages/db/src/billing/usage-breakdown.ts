@@ -249,6 +249,7 @@ async function breakdown(
     return {
       runs: raw.runs,
       ...totalsOf({ ...raw, totalComplete: raw.totalComplete || tokensPartial }),
+      costUsd: raw.costUsd ?? 0,
       tokensPartial,
       unpricedCalls: raw.unpricedCalls ?? 0,
     };

@@ -92,7 +92,7 @@ export const usageSources: Pick<Sources, "usageNames" | "usageReport" | "usageAl
         error: "",
         runs: count(report.totals.runs),
         tokens: `${count(report.totals.totalTokens)}${report.totals.tokensPartial ? "+" : ""}`,
-        cost: cost(report.totals.costUsd),
+        cost: `${cost(report.totals.costUsd)}${report.totals.unpricedCalls ? "+" : ""}`,
         bots: report.bots.map((bot) => ({
           key: bot.id,
           label: usageBotLabel(bot, "Deleted bot", (name) => `${name} (deleted)`),

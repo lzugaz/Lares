@@ -205,7 +205,10 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
             label: t`Tokens`,
             value: `${number(totals?.totalTokens)}${totals?.tokensPartial ? "+" : ""}`,
           },
-          { label: t`Cost`, value: cost(totals?.costUsd) },
+          {
+            label: t`Cost`,
+            value: `${cost(totals?.costUsd)}${totals?.unpricedCalls ? "+" : ""}`,
+          },
         ].map((stat) => (
           <SettingsCard key={stat.label} className="py-3">
             <dt className="text-body-sm text-muted-foreground">{stat.label}</dt>

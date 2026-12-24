@@ -218,7 +218,7 @@ describeBreakdown("usage.breakdown", () => {
       costUsd: 0,
     });
 
-    // A call without a price makes the cost unknown rather than zero.
+    // A call without a price leaves the total to the others, and only its own model unknown.
     await prisma.usageRecord.create({
       data: {
         ...owner,
@@ -233,9 +233,17 @@ describeBreakdown("usage.breakdown", () => {
       },
     });
     const mixed = await get({ range: "30d", botId: alpha.id });
-    expect(mixed.totals).toMatchObject({ runs: 2, modelCalls: 5, totalTokens: 207, costUsd: null });
+    expect(mixed.totals).toMatchObject({
+      runs: 2,
+      modelCalls: 5,
+      totalTokens: 207,
+      unpricedCalls: 1,
+    });
+    expect(mixed.totals.costUsd).toBeCloseTo(0.0165);
     expect(mixed.models.find((m) => m.model === "unpriced")?.costUsd).toBeNull();
     expect(mixed.models.find((m) => m.model === "m1")?.costUsd).toBeCloseTo(0.0115);
+    const unpricedOnly = await get({ range: "30d", provider: "p", model: "unpriced" });
+    expect(unpricedOnly.totals).toMatchObject({ costUsd: 0, unpricedCalls: 1 });
 
     // A call with no token count leaves the total as the sum of the others, marked partial.
     await prisma.usageRecord.create({

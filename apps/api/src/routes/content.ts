@@ -208,7 +208,7 @@ export function contentRoutes(ctx: RouterContext) {
             );
         const runs = new Set(runGroups.map((row) => row.parentRunId ?? row.runId).filter(Boolean))
           .size;
-        // A total that skips rows without a count would understate spend, so it reads as unknown.
+        // A sum that skips rows without a figure would understate it, so it reads as unknown.
         const completeSums = (
           group: {
             _sum: Record<keyof typeof sums, number | null>;
@@ -232,6 +232,9 @@ export function contentRoutes(ctx: RouterContext) {
         };
         return {
           ...completeSums(result, mediaCalls()),
+          // The overall cost adds up the calls with a price and says how many had none.
+          costUsd: result._sum.costUsd ?? 0,
+          unpricedCalls: result._count._all - result._count.costUsd,
           runs,
           models: modelGroups
             .map((group) => ({

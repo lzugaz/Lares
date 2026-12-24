@@ -30,7 +30,7 @@ export const UsageRecordSchema = z.object({
 
 export type UsageRecord = z.infer<typeof UsageRecordSchema>;
 
-/** Token and cost totals are null when any counted call lacks that figure. */
+/** Token and cost sums are null when any counted call lacks that figure; an overall cost is not. */
 const UsageTotalsSchema = z.object({
   inputTokens: z.number().nullable(),
   outputTokens: z.number().nullable(),
@@ -40,6 +40,8 @@ const UsageTotalsSchema = z.object({
 });
 export const UsageSummarySchema = UsageTotalsSchema.extend({
   runs: z.number(),
+  /** Calls with no recorded price, which the overall cost leaves out. */
+  unpricedCalls: z.number().optional(),
   models: z
     .array(UsageTotalsSchema.required().extend({ provider: z.string(), model: z.string() }))
     .optional(),
@@ -108,7 +110,7 @@ export const UsageBreakdownSchema = z.object({
     runs: z.number(),
     /** The token total adds up only the calls that reported a count; some did not. */
     tokensPartial: z.boolean().optional(),
-    /** Calls with no recorded price, whose spend no cost here includes. */
+    /** Calls with no recorded price, which the overall cost leaves out. */
     unpricedCalls: z.number().optional(),
   }),
   models: z.array(UsageBreakdownModelSchema),

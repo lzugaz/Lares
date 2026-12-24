@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Talking over a bot stops it,** also with a quiet microphone.
 - **Bots start now.** Asked to look something up, a bot is told to do it right away instead of scheduling it for later, unless you ask for later.
 - **Hearing a sample in Voice settings.** The built-in voice's sample is prepared when you open the page, so it plays sooner.
+- **Usage always shows a total cost.** One model without a known price no longer blanks the whole **Cost** total: it adds up every known price, with a **+** when some calls had none.
 
 ## [0.1.8] - 2026-12-24
 

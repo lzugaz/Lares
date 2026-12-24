@@ -208,7 +208,7 @@ export default function Account() {
           ? t`${ph({ runs: count.format(usage.runs) })} runs, ${ph({ tokens: tokenCount(usage.totalTokens) })} tokens`
           : undefined
       }
-      value={cost(usage?.costUsd)}
+      value={usage ? `${cost(usage.costUsd) ?? "—"}${usage.unpricedCalls ? "+" : ""}` : undefined}
     />
   );
   const creditsRow =
