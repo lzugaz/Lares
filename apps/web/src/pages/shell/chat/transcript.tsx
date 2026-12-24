@@ -542,6 +542,22 @@ export const Transcript = memo(function Transcript({
     onScrollRequestHandled();
   }, [messages, scrollRequest, scrollRef, onScrollRequestHandled, exchanges.lineOf]);
 
+  // A panel opening beside the chat narrows it and rewraps every line, with no new message.
+  useLayoutEffect(() => {
+    const element = scrollRef.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    // Width only: heights change while a reply streams, which the follow logic already handles,
+    // and an extra snap there can race the growing content and stop following.
+    let width = element.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (element.clientWidth === width) return;
+      width = element.clientWidth;
+      if (following.current) snapToEnd();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [scrollRef, snapToEnd]);
+
   const followedRequest = useRef(followRequest);
   useLayoutEffect(() => {
     if (followedRequest.current === followRequest) return;
@@ -680,7 +696,9 @@ export const Transcript = memo(function Transcript({
                 autoScrolling.current = false;
                 setAutoScrollFallback(null);
               }
-            } else if (!autoScrolling.current) {
+            } else if (!autoScrolling.current && !scrolledDown) {
+              // Only a move up is the reader leaving. Content that grows before a snap's own
+              // scroll event arrives also lands here.
               following.current = false;
             }
           }}

@@ -312,6 +312,47 @@ export async function settleFailedRunSteering(
 }
 
 /**
+ * Stop ends the work, not what a person said meanwhile: a message no stopped run was made for
+ * or had read stays queued for a run of its own. What a stopped run was working on, and
+ * scheduled or webhook work handed to the chat, ends with it. Says whether any stayed.
+ */
+export async function keepUnreadFollowUps(
+  tx: Prisma.TransactionClient,
+  input: {
+    threadId: string;
+    botIds: string[];
+    stopped: ReadonlyArray<{ id: string; sourceMessageId: string | null }>;
+  },
+): Promise<boolean> {
+  const mine = { botId: { in: input.botIds }, message: { threadId: input.threadId } };
+  const sourceIds = input.stopped.flatMap((run) => run.sourceMessageId ?? []);
+  const sources = sourceIds.length
+    ? await tx.message.findMany({
+        where: { id: { in: sourceIds }, threadId: input.threadId },
+        select: { id: true, seq: true },
+      })
+    : [];
+  const workedOn = input.stopped.flatMap((run) => {
+    const source = sources.find((message) => message.id === run.sourceMessageId);
+    return source
+      ? [{ runId: run.id, message: { threadId: input.threadId, seq: { lte: source.seq } } }]
+      : [];
+  });
+  await tx.steeringMessage.deleteMany({
+    where: {
+      ...mine,
+      OR: [
+        { claimedAt: { not: null } },
+        { originTrigger: { in: ["routine", "webhook"] } },
+        ...workedOn,
+      ],
+    },
+  });
+  const kept = await tx.steeringMessage.updateMany({ where: mine, data: { runId: null } });
+  return kept.count > 0;
+}
+
+/**
  * Under the thread lock, queue one follow-up when this bot has unclaimed steering and no live run.
  * A Space being deleted gets it too: its messages were accepted, and the executor holds the run
  * until the deletion ends or is called off. A paused Space's steering waits until it resumes.

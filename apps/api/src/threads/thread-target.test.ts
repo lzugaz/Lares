@@ -4766,7 +4766,10 @@ describe("stopThreadRuns", () => {
         ]),
         findUnique: vi.fn().mockResolvedValue({ status: "cancelled" }),
       },
-      steeringMessage: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+      steeringMessage: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
       secret: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
       computer: {
         findMany: vi.fn().mockImplementation(async ({ where }: { where: unknown }) => {
@@ -4821,6 +4824,7 @@ describe("stopThreadRuns", () => {
         prisma,
         sandbox: { releaseScreen, execute } as unknown as SandboxProvider,
         events: { notify: vi.fn().mockResolvedValue(undefined) } as never,
+        jobs: { enqueue: vi.fn() },
       },
       actor,
       target,
@@ -4915,7 +4919,10 @@ describe("stopThreadRuns", () => {
         // appendEventInTransaction re-reads the run after the flip.
         findUnique: vi.fn().mockResolvedValue({ status: "cancelled" }),
       },
-      steeringMessage: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+      steeringMessage: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
       secret: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
       computer: { findMany: vi.fn().mockResolvedValue([]) },
       computerExecutionLease: { findMany: vi.fn().mockResolvedValue([]) },
@@ -4958,6 +4965,7 @@ describe("stopThreadRuns", () => {
         prisma,
         sandbox: {} as SandboxProvider,
         events: { notify } as never,
+        jobs: { enqueue: vi.fn() },
       },
       actor,
       target,
@@ -5027,7 +5035,10 @@ describe("stopThreadRuns", () => {
         updateManyAndReturn: vi.fn().mockResolvedValue([]),
         findUnique: vi.fn(),
       },
-      steeringMessage: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+      steeringMessage: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
       secret: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
       computer: { findMany: vi.fn() },
       computerExecutionLease: { findMany: vi.fn() },
@@ -5057,6 +5068,7 @@ describe("stopThreadRuns", () => {
         prisma,
         sandbox: {} as SandboxProvider,
         events: { notify } as never,
+        jobs: { enqueue: vi.fn() },
       },
       actor,
       target,
@@ -5074,7 +5086,10 @@ describe("stopThreadRuns", () => {
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn(),
       run: { updateManyAndReturn: vi.fn().mockResolvedValue([]) },
-      steeringMessage: { deleteMany: vi.fn().mockResolvedValue({ count: 0 }) },
+      steeringMessage: {
+        deleteMany: vi.fn().mockResolvedValue({ count: 0 }),
+        updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
     };
     const $transaction = vi.fn(async (callback: (client: typeof transaction) => unknown) =>
       callback(transaction),
@@ -5090,6 +5105,7 @@ describe("stopThreadRuns", () => {
         prisma,
         sandbox: {} as SandboxProvider,
         events: { notify: vi.fn().mockResolvedValue(undefined) } as never,
+        jobs: { enqueue: vi.fn() },
       },
       { spaceId: "workspace-1", userId: "user-1" } as Actor,
       {

@@ -8,7 +8,7 @@ import { stopThreadRuns } from "../runs/lifecycle/run-stop.js";
 type StopWorkDeps = {
   prisma: PrismaClient;
   events: Pick<ThreadEvents, "notify" | "publishSpaceChange">;
-  jobs: Pick<JobPublisher, "cancel">;
+  jobs: Pick<JobPublisher, "cancel" | "enqueue">;
   /** Kills commands a stopped run left going; without it they end with the run's lease. */
   sandbox?: SandboxProvider;
 };

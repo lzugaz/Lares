@@ -214,7 +214,9 @@ component BotSettings
           row justify-content="center" padding="48px 0"
             progress aria-label="Loading"
         else
-          BotAppearance(botId=botId, spaceId=bot.spaceId, savedValue=bot.avatarValue, avatarSet=bot.avatarSet, keepsMatchingDefault=bot.keepsMatchingDefault, savedAvatar=bot.avatar, refreshing=pending(bot), changed=avatarChanged, generationBlocked=(dirty or busy), generateAvatar=generateAvatar)
+          // The Assistant's look is fixed; the server refuses a change.
+          if not bot.isAssistant
+            BotAppearance(botId=botId, spaceId=bot.spaceId, savedValue=bot.avatarValue, avatarSet=bot.avatarSet, keepsMatchingDefault=bot.keepsMatchingDefault, savedAvatar=bot.avatar, refreshing=pending(bot), changed=avatarChanged, generationBlocked=(dirty or busy), generateAvatar=generateAvatar)
           SettingsSection(title="")
             SettingsRow(label="Name", first=true)
               SettingsInput(value=name, label="Name", limit=80, edit=editName, submit=save, testId="bot-name")

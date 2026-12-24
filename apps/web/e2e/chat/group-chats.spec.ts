@@ -95,7 +95,7 @@ test("create group from + and see two bots in one transcript", async ({ page }, 
     .getByRole("button", { name: /^Draft team/ })
     .locator(".lares-group-avatar");
   await expect(groupAvatar).toBeVisible();
-  await expect(groupAvatar.locator(".lares-organic-avatar")).toHaveCount(2);
+  await expect(groupAvatar.locator(".lares-logo-avatar")).toHaveCount(2);
   const workingAvatar = groupAvatar.locator('[data-working="true"]');
   await expect(workingAvatar).toHaveCount(1);
   await expect(workingAvatar.locator(".lares-mascot-avatar-body-working")).toHaveCSS(
@@ -280,9 +280,10 @@ test("create group from + and see two bots in one transcript", async ({ page }, 
   const groupMarkdown = page.getByRole("button", { name: "Preview group-preview.md" });
   await expect(groupMarkdown).toBeVisible({ timeout: 30_000 });
   await groupMarkdown.click();
-  const markdownDialog = page.getByRole("dialog", { name: "group-preview.md" });
-  await expect(markdownDialog.getByRole("heading", { name: "Group artifact" })).toBeVisible();
-  await markdownDialog.getByRole("button", { name: "Close preview" }).click();
+  // Beside the chat, a preview opens in the side panel.
+  const filePanel = page.getByTestId("side-panel");
+  await expect(filePanel.getByRole("heading", { name: "Group artifact" })).toBeVisible();
+  await filePanel.getByRole("button", { name: "Close panel" }).click();
 
   await expect(page.getByTestId("chat-top-fade")).toBeVisible();
   await transcript.evaluate((element) => {

@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { captureScreenshot, completeOnboarding, signup } from "../helpers/helpers";
+import { captureScreenshot, completeOnboarding, rpc, signup } from "../helpers/helpers";
 
 function rosterRow(page: Page, name: RegExp) {
   return page.locator("[data-sidebar-group] [data-roster-bot-id]").filter({
@@ -34,17 +34,20 @@ test("created bots appear as regular bots and reorder across their creator", asy
   await page.mouse.move(1, 1);
   await captureScreenshot(page, testInfo, "sidebar-created-bots");
 
+  // The Assistant stays first, so reordering is between the other bots.
+  await rpc(page, "bots/create", { name: "Nova", computerMode: "team" });
   await page.reload();
   await expect(scout).toBeVisible();
   await expect(chief).toBeVisible();
 
   const rosterOrder = () => sidebar.locator("[data-roster-bot-name]").allTextContents();
   const before = await rosterOrder();
-  expect(before).toHaveLength(2);
-  const last = before[1] === "Scout" ? scout : chief;
+  expect(before).toHaveLength(3);
+  expect(before[0]).toBe("Assistant");
+  const last = before[2] === "Scout" ? scout : rosterRow(page, /^Nova/);
   await last.focus();
   await page.keyboard.press("Alt+ArrowUp");
-  await expect.poll(rosterOrder).toEqual([before[1], before[0]]);
+  await expect.poll(rosterOrder).toEqual(["Assistant", before[2], before[1]]);
 
   await scout.click();
   await expect(page).toHaveURL(/\/app\/[^/]+$/);

@@ -34,7 +34,7 @@ test("renders the real logo in every requested pose in both themes", async ({ pa
       );
     expect(smallAnimations).toEqual([]);
     await expect(page.locator(".lares-bot-avatar-picture img")).toBeVisible();
-    await expect(page.locator(".lares-logo-avatar")).toBeVisible();
+    await expect(page.locator(".lares-mascot-avatar")).toBeVisible();
     await captureScreenshot(page, testInfo, `logo-avatar-study-${theme}`);
   }
   expect(errors).toEqual([]);
@@ -259,7 +259,9 @@ test("all native tracks close in pose and velocity at their own and common loop 
   const proof = await page.evaluate(() => {
     // Scope to LogoAvatar: the fixture also renders an idle studio shape whose paused mascot
     // loops intentionally do not share the 24-second logo export interval.
-    const tracks = [...document.querySelectorAll(".lares-logo-avatar")].flatMap((avatar) =>
+    const tracks = [
+      ...document.querySelectorAll(".lares-logo-avatar:not(.lares-mascot-avatar)"),
+    ].flatMap((avatar) =>
       avatar
         .getAnimations({ subtree: true })
         .filter(
@@ -477,7 +479,7 @@ test("thinking ponders in one direction with a long squint and a small reconside
     expect(avatar.reconsiderLooksUp).toBe(true);
     expect(avatar.rest).toEqual([0, -2]);
     expect(avatar.squint).toEqual([0.8, 0.68, 1]);
-    expect(avatar.eyeCenters).toEqual([40.5, 59.5]);
+    expect(avatar.eyeCenters).toEqual([39.5, 60.5]);
     for (const [start, end] of avatar.holds) expect(start).toEqual(end);
   }
 });
@@ -553,7 +555,9 @@ test("expressive gaze reads at24/32/38px and stays on the logo silhouette", asyn
     );
     return avatars.map((avatar) => {
       const scan = avatar.querySelector<SVGGElement>(".logo-avatar-scan")!;
-      const imageElement = avatar.querySelector<SVGPathElement>(".logo-avatar-art > path")!;
+      const imageElement = avatar.querySelector<SVGPathElement>(
+        '.logo-avatar-art > path[fill^="url(#body-fill-"]',
+      )!;
       const eyes = [
         ...avatar.querySelectorAll<SVGEllipseElement>(".logo-avatar-eye ellipse:first-child"),
       ];
@@ -582,15 +586,15 @@ test("expressive gaze reads at24/32/38px and stays on the logo silhouette", asyn
             bounds[1]!.x +
               bounds[1]!.width / 2 -
               (bounds[0]!.x + bounds[0]!.width / 2) -
-              (19 * Number(avatar.getAttribute("width"))) / 100,
+              (21 * Number(avatar.getAttribute("width"))) / 100,
           ),
         );
         for (const eye of eyes) {
           const intoArtwork = imageElement.getCTM()!.inverse().multiply(eye.getCTM()!);
           for (let angle = 0; angle < 16; angle++) {
             const point = new DOMPoint(
-              Number(eye.getAttribute("cx")) + 5.2 * Math.cos((angle * Math.PI) / 8),
-              40 + 8 * Math.sin((angle * Math.PI) / 8),
+              eye.cx.baseVal.value + eye.rx.baseVal.value * Math.cos((angle * Math.PI) / 8),
+              eye.cy.baseVal.value + eye.ry.baseVal.value * Math.sin((angle * Math.PI) / 8),
             ).matrixTransform(intoArtwork);
             minAlpha = Math.min(
               minAlpha,

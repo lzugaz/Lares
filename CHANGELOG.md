@@ -30,6 +30,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **"Let me know when they reply" works.** A new watch says so at once when the reply is already there, tells the bot right away if its check cannot work, matches any of several senders in **Other email account**, and checks every 5 minutes instead of 15.
 - **Real icons on Connect apps.** The sidebar button shows app logos, or a mail and calendar icon for accounts added by address, instead of bare letters.
 - **Usage always shows a total cost.** One model without a known price no longer blanks the whole **Cost** total: it adds up every known price, with a **+** when some calls had none.
+- **Reloading Board, Mail, Calendar, Collections or Tables stays there.** A reload or a direct link to one of these Labs screens could land in the chat instead.
+- **Download waits for a memory save** instead of staying clickable while it runs.
+- **Select all in a file open beside the chat** selects only the document.
+- **Notification setup fits a phone screen** in Settings, Voice.
+- **The newest reply stays in view** when a side panel opens beside the chat, and **Esc** closes the panel.
+- **Stop keeps your follow-up.** Stopping a bot no longer drops a message you sent that it had not read yet: it is answered next.
 
 ## [0.1.8] - 2026-12-24
 

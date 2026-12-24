@@ -817,14 +817,17 @@ export async function sendThreadMessage(
           // Another person's message waits for a run of its own, which acts with their accounts,
           // and is never shown as part of theirs.
           const ownRunId = active.userId === actor.userId ? active.id : null;
-          await tx.steeringMessage.create({
-            data: {
-              messageId: message.id,
-              botId: target.botId,
-              userId: actor.userId,
-              runId: steersMessageFrom(active, actor) ? active.id : null,
-            },
-          });
+          // A stop is a command, not a follow-up: nothing is left queued for it.
+          if (!stopping) {
+            await tx.steeringMessage.create({
+              data: {
+                messageId: message.id,
+                botId: target.botId,
+                userId: actor.userId,
+                runId: steersMessageFrom(active, actor) ? active.id : null,
+              },
+            });
+          }
           if (ownRunId) {
             await tx.message.update({ where: { id: message.id }, data: { runId: ownRunId } });
           }

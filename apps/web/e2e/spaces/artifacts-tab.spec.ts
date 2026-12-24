@@ -53,21 +53,21 @@ test("opens Artifacts from the account menu and lists created files", async ({
     timeout: 30_000,
   });
   await page.getByRole("button", { name: "Preview weekly.md" }).click();
-  const preview = page.getByRole("dialog");
+  const preview = page.getByTestId("side-panel");
   await expect(preview.getByRole("button", { name: "Copy weekly.md" })).toBeVisible();
   await captureScreenshot(page, testInfo, "file-preview-copy");
   await preview.getByRole("button", { name: "Copy weekly.md" }).click();
   await expect(preview.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
-  await preview.getByRole("button", { name: "Close preview" }).focus();
+  await preview.getByRole("button", { name: "Close panel" }).focus();
   await page.keyboard.press("ControlOrMeta+a");
   expect(
     await page.evaluate(() => {
-      const body = document.querySelector('[role="dialog"] article');
+      const body = document.querySelector('[data-testid="side-panel"] article');
       const range = window.getSelection()?.getRangeAt(0);
       return !!body && !!range && range.commonAncestorContainer === body;
     }),
   ).toBe(true);
-  await preview.getByRole("button", { name: "Close preview" }).click();
+  await preview.getByRole("button", { name: "Close panel" }).click();
   await page.goto("/app/artifacts");
   await expect(page.getByRole("heading", { name: "Artifacts", exact: true })).toBeVisible();
   await expect(page.getByText("notes/artifacts-tab.md")).toBeVisible();

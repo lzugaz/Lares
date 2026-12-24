@@ -527,6 +527,21 @@ it("follows later messages to the end once a reply that fit has finished", () =>
   expect(scrollTo).toHaveBeenLastCalledWith({ top: 5_000, behavior: "auto" });
 });
 
+it("keeps following when the chat grows before its own snap is reported", () => {
+  const sent = history();
+  render(baseProps(sent));
+  const { transcript, size, scrollTo } = measuredTranscript({});
+  act(() => {
+    transcript.scrollTop = size.content - transcript.clientHeight;
+    transcript.dispatchEvent(new Event("scroll"));
+    // The scroll event for a snap arrives a frame later, after more content has been added.
+    size.content += 300;
+    transcript.dispatchEvent(new Event("scroll"));
+  });
+  render(baseProps([...sent, textMessage("late-reply", "bot", "A routine finished")]));
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: size.content, behavior: "auto" });
+});
+
 it("keeps following until Page preview input scrolls the transcript", () => {
   const sent = history();
   render(baseProps(sent));
@@ -660,4 +675,34 @@ it("announces the first reply in a thread that opened empty", () => {
   expect(liveRegion()).toBe("");
   render(baseProps([{ ...textMessage("m1", "bot", "Hello there"), botId: "bot" }]));
   expect(liveRegion()).toBe("Atlas: Hello there");
+});
+
+it("stays at the newest message when the chat narrows beside a panel", () => {
+  const resizes: Array<() => void> = [];
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        resizes.push(callback);
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  act(() => root.render(<Transcript {...baseProps(history())} />));
+  const scrollTo = vi.mocked(HTMLElement.prototype.scrollTo);
+  scrollTo.mockClear();
+
+  // A height change alone is left to the follow logic.
+  act(() => {
+    for (const resize of resizes) resize();
+  });
+  expect(scrollTo).not.toHaveBeenCalled();
+
+  const transcript = container.querySelector('[data-testid="transcript"]')!;
+  Object.defineProperty(transcript, "clientWidth", { value: 420, configurable: true });
+  act(() => {
+    for (const resize of resizes) resize();
+  });
+  expect(scrollTo).toHaveBeenCalled();
 });

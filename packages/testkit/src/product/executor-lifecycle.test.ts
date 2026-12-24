@@ -634,7 +634,7 @@ describeIntegration("run executor lifecycle", () => {
     }
   });
 
-  it("discards pending steering when the user stops active work", async () => {
+  it("queues an unread follow-up as its own run when the user stops active work", async () => {
     const seeded = await seedRun("steering-stop", "keep working", {
       status: "running",
       leaseOwner: "stop-worker",
@@ -644,7 +644,7 @@ describeIntegration("run executor lifecycle", () => {
     });
     await rpc(seeded.cookie, "threads/send", {
       botId: seeded.bot.id,
-      text: "Context that should stop with the run.",
+      text: "A follow-up the run has not read.",
       clientNonce: `stop-steering-${stamp}`,
     });
 
@@ -653,12 +653,19 @@ describeIntegration("run executor lifecycle", () => {
     await expect(db.run.findUniqueOrThrow({ where: { id: seeded.run.id } })).resolves.toMatchObject(
       { status: "cancelled" },
     );
-    expect(await db.steeringMessage.count({ where: { botId: seeded.bot.id } })).toBe(0);
-    expect(
-      await db.run.count({
-        where: { threadId: seeded.thread.id, trigger: { not: "created" } },
+    const followUp = await db.message.findFirstOrThrow({
+      where: { threadId: seeded.thread.id, clientNonce: `stop-steering-${stamp}` },
+    });
+    await expect(
+      db.run.findMany({
+        where: {
+          threadId: seeded.thread.id,
+          id: { not: seeded.run.id },
+          trigger: { not: "created" },
+        },
+        select: { sourceMessageId: true },
       }),
-    ).toBe(1);
+    ).resolves.toEqual([{ sourceMessageId: followUp.id }]);
   });
 
   it("turns a regular bot-thread send during active work into steering", async () => {

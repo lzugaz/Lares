@@ -1,7 +1,7 @@
 import type { LabFeature, WorkspaceAppDescriptor } from "@lares/contracts";
 import { enabledWorkspaceApps } from "@lares/contracts";
-import { useMemo, useSyncExternalStore } from "react";
-import { getLabs, subscribeLabs } from "./bootstrap";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { capabilitiesLoaded, getLabs, loadCapabilities, subscribeLabs } from "./bootstrap";
 
 const EMPTY_LABS: readonly LabFeature[] = [];
 
@@ -25,4 +25,13 @@ export function useWorkspaceApps(): readonly WorkspaceAppDescriptor[] {
     () => enabledWorkspaceApps(key ? (key.split(",") as LabFeature[]) : EMPTY_LABS),
     [key],
   );
+}
+
+/** Whether the account's Labs list is here yet, asking for it if not. */
+export function useCapabilitiesLoaded() {
+  const loaded = useSyncExternalStore(subscribeLabs, capabilitiesLoaded, () => false);
+  useEffect(() => {
+    if (!loaded) loadCapabilities();
+  }, [loaded]);
+  return loaded;
 }

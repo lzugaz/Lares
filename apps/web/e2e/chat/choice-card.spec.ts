@@ -102,8 +102,11 @@ test("renders tappable choice buttons and submits the offered action id", async 
   await page.setViewportSize({ width: 1280, height: 720 });
   await seoul.click();
 
-  await expect(seoul).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
-  await expect(seoul).toBeDisabled();
+  // The answered card keeps only the chosen option.
+  const chosen = page.getByRole("button", { name: "Seoul Your answer" });
+  await expect(chosen).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
+  await expect(chosen).toBeDisabled();
+  await expect(berlin).toHaveCount(0);
 
   await expect
     .poll(
@@ -147,10 +150,12 @@ test("renders tappable choice buttons and submits the offered action id", async 
   await expect(
     page.getByTestId("message-user-bubble").filter({ hasText: /^Somewhere else$/ }),
   ).toBeVisible();
-  await expect(customQuestion).toHaveClass(/opacity-50/);
   await expect(customQuestion).not.toContainText("Somewhere else");
   for (const name of ["Berlin", "Seoul", "Toronto", "Lisbon"]) {
-    await expect(customQuestion.getByRole("button", { name, exact: true })).toBeDisabled();
+    // Closed without a choice: every option stays, dimmed.
+    const option = customQuestion.getByRole("button", { name, exact: true });
+    await expect(option).toBeDisabled();
+    await expect(option).toHaveClass(/text-foreground\/40/);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));

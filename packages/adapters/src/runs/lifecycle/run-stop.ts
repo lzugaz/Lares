@@ -1,4 +1,4 @@
-import type { SandboxProvider } from "@lares/adapter-kit";
+import type { JobPublisher, SandboxProvider } from "@lares/adapter-kit";
 import type { Actor, MessageBlock } from "@lares/contracts";
 import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@lares/core";
 import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
@@ -11,6 +11,7 @@ import {
   createThreadMessageInTransaction,
   discardAnsweredSteering,
   expireComputerExecutionLeases,
+  keepUnreadFollowUps,
   liveMessagesWhere,
   liveRunsWhere,
   THREAD_LOCK_TRANSACTION_OPTIONS,
@@ -20,6 +21,7 @@ import { getLogger } from "@lares/logging";
 import { cancelComputerRunWork } from "../../computers/computer-idle.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import { toComputerRef } from "../../computers/screens/computer-support.js";
+import { wakeRun } from "../wakeups/wake-run.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */
 export function isStopMessage(input: { text?: string; artifactIds?: string[] }) {
@@ -61,6 +63,7 @@ export async function stopThreadRuns(
     prisma: PrismaClient;
     sandbox?: SandboxProvider;
     events: Pick<ThreadEvents, "notify" | "publishSpaceChange">;
+    jobs: Pick<JobPublisher, "enqueue">;
   },
   actor: Pick<Actor, "spaceId" | "userId">,
   target: StopTarget,
@@ -76,10 +79,11 @@ export async function stopThreadRuns(
 
 /**
  * Stop's database half, run in the caller's transaction: cancels the thread's active runs, and
- * the background helpers it started, and clears its pending steering under the thread lock.
+ * the background helpers it started, under the thread lock, and queues a run for any follow-up
+ * those runs never read.
  * `note` says so in the chat when anything was cancelled. A scope limits Stop to the named
- * helper, routine run or Live session; wake the continuations a Live scope returns. Call
- * finishThreadStop after commit.
+ * helper, routine run or Live session. Call finishThreadStop after commit, which also wakes the
+ * continuations.
  */
 export function cancelThreadRuns(
   actor: Pick<Actor, "spaceId">,
@@ -151,14 +155,9 @@ export function cancelThreadRuns(
         });
     const ids = cancelled.map((run) => run.id);
     if (!selected) await clearEndedRunState(tx, ids);
-    if (!scope) {
-      await tx.steeringMessage.deleteMany({
-        where: {
-          botId: { in: botIds },
-          message: { threadId: target.threadId },
-        },
-      });
-    }
+    const followUpsWaiting =
+      !scope &&
+      (await keepUnreadFollowUps(tx, { threadId: target.threadId, botIds, stopped: cancelled }));
     if (liveSessionId) {
       // Spoken words still queued end with the session.
       await tx.steeringMessage.deleteMany({
@@ -245,7 +244,7 @@ export function cancelThreadRuns(
       eventSeq = event.seq;
     }
     const continuationRunIds: string[] = [];
-    if (liveSessionId) {
+    if (followUpsWaiting || liveSessionId) {
       for (const botId of botIds) {
         const runId = await createPendingSteeringRun(tx, {
           spaceId: actor.spaceId,
@@ -280,6 +279,7 @@ export async function finishThreadStop(
     prisma: PrismaClient;
     sandbox?: SandboxProvider;
     events: Pick<ThreadEvents, "notify" | "publishSpaceChange">;
+    jobs: Pick<JobPublisher, "enqueue">;
   },
   actor: Pick<Actor, "spaceId" | "userId">,
   target: { threadId: string },
@@ -289,8 +289,10 @@ export async function finishThreadStop(
     leases,
     eventSeq,
     stoppedHelpers,
-  }: Omit<Awaited<ReturnType<ReturnType<typeof cancelThreadRuns>>>, "continuationRunIds">,
+    continuationRunIds,
+  }: Awaited<ReturnType<ReturnType<typeof cancelThreadRuns>>>,
 ) {
+  for (const runId of continuationRunIds) await wakeRun(deps.jobs, runId);
   if (eventSeq !== null) {
     // The events are durable; subscribers refetch from their persisted cursor.
     await deps.events.notify(target.threadId, eventSeq);

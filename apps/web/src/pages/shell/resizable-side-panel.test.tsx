@@ -14,7 +14,7 @@ let root: Root;
 
 let overlays: boolean[];
 
-function Shell({ open }: { open: boolean }) {
+function Shell({ open, onEscape }: { open: boolean; onEscape?: () => void }) {
   const [covered, setCovered] = useState(false);
   return (
     <>
@@ -24,6 +24,7 @@ function Shell({ open }: { open: boolean }) {
       <ResizableSidePanel
         open={open}
         panel="settings"
+        onEscape={onEscape}
         onCoversChat={setCovered}
         onOverlays={(value) => overlays.push(value)}
       >
@@ -69,6 +70,22 @@ describe("ResizableSidePanel", () => {
     show(true, 390);
 
     expect(document.activeElement).toBe(host.querySelector('[data-testid="side-panel"]'));
+  });
+
+  it("closes on Escape while focus is still on the control that opened it", () => {
+    const onEscape = vi.fn();
+    window.innerWidth = 1200;
+    act(() => root.render(<Shell open={false} onEscape={onEscape} />));
+    host.querySelector("button")!.focus();
+    act(() => root.render(<Shell open={true} onEscape={onEscape} />));
+
+    act(() => {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      );
+    });
+
+    expect(onEscape).toHaveBeenCalledOnce();
   });
 
   it("frees the chat again when the panel closes", () => {

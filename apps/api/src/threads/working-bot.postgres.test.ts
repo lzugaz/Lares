@@ -12,6 +12,7 @@ import {
   createDb,
   createGroupRepos,
   createRepos,
+  createThreadMessageInTransaction,
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
@@ -146,6 +147,7 @@ describe.skipIf(!enabled)("working bot visibility (PostgreSQL)", () => {
             prisma,
             sandbox: {} as SandboxProvider,
             events: { notify: vi.fn().mockResolvedValue(undefined) } as unknown as ThreadEvents,
+            jobs: { enqueue: vi.fn() },
           },
           actor,
           target,
@@ -160,6 +162,101 @@ describe.skipIf(!enabled)("working bot visibility (PostgreSQL)", () => {
           run: null,
           activeRuns: [],
         });
+      });
+    } finally {
+      await runAsSystem("test fixture cleanup", async () => {
+        await prisma.organization.delete({ where: { id: identity.spaceId } });
+        await prisma.user.delete({ where: { id: identity.userId } });
+      });
+      await prisma.$disconnect();
+      await pool.end();
+    }
+  });
+
+  it("answers a follow-up the stopped run never read, and not what it was working on", async () => {
+    const { prisma, pool } = createDb(process.env.DATABASE_URL!);
+    const identity = await runAsSystem("test fixture", () =>
+      provisionMessagingIdentity(prisma, {
+        provider: "sendblue",
+        address: `stop-follow-up-${crypto.randomUUID()}`,
+      }),
+    );
+    const actor: Actor = { ...identity, email: "fixture@example.test", isDeploymentOwner: false };
+    try {
+      await runAsTenant(actor, async () => {
+        const bot = await createRepos(prisma).createBot(actor, {
+          name: "Research Helper",
+          description: "",
+          instructions: "",
+          notifyOnFinish: true,
+        });
+        const target = await resolveThreadTarget(prisma, actor, { botId: bot.id });
+        const { threadId } = target;
+        const scope = { spaceId: actor.spaceId, userId: actor.userId, botId: bot.id, threadId };
+        const task = await prisma.task.create({
+          data: { ...scope, prompt: "Inspect sample files", status: "running" },
+        });
+        const say = (text: string) =>
+          prisma.$transaction((tx) =>
+            createThreadMessageInTransaction(tx, {
+              threadId,
+              role: "user",
+              authorUserId: actor.userId,
+              blocks: [{ kind: "text", text }],
+            }),
+          );
+        const asked = await say("Inspect the sample files");
+        const running = await prisma.run.create({
+          data: {
+            ...scope,
+            taskId: task.id,
+            status: "running",
+            trigger: "user",
+            sourceMessageId: asked.id,
+          },
+        });
+        const read = await say("Start with the newest");
+        const unread = await say("And what is two plus two?");
+        const row = { botId: bot.id, userId: actor.userId, runId: running.id };
+        await prisma.steeringMessage.createMany({
+          data: [
+            { ...row, messageId: read.id, claimedAt: new Date() },
+            { ...row, messageId: unread.id },
+          ],
+        });
+
+        const enqueue = vi.fn().mockResolvedValue(undefined);
+        await stopThreadRuns(
+          {
+            prisma,
+            sandbox: {} as SandboxProvider,
+            events: { notify: vi.fn().mockResolvedValue(undefined) } as unknown as ThreadEvents,
+            jobs: { enqueue },
+          },
+          actor,
+          target,
+        );
+
+        const next = await prisma.run.findMany({ where: { threadId, status: "queued" } });
+        expect(next).toMatchObject([{ trigger: "follow_up", sourceMessageId: unread.id }]);
+        expect(await prisma.steeringMessage.findMany({ where: { botId: bot.id } })).toMatchObject([
+          { messageId: unread.id, runId: next[0]!.id },
+        ]);
+        expect(enqueue).toHaveBeenCalledOnce();
+
+        // Stopping the run that answers it ends it: nothing is queued again.
+        await stopThreadRuns(
+          {
+            prisma,
+            sandbox: {} as SandboxProvider,
+            events: { notify: vi.fn().mockResolvedValue(undefined) } as unknown as ThreadEvents,
+            jobs: { enqueue },
+          },
+          actor,
+          target,
+        );
+        expect(await prisma.run.count({ where: { threadId, status: "queued" } })).toBe(0);
+        expect(await prisma.steeringMessage.count({ where: { botId: bot.id } })).toBe(0);
       });
     } finally {
       await runAsSystem("test fixture cleanup", async () => {
@@ -262,6 +359,7 @@ describe.skipIf(!enabled)("working bot visibility (PostgreSQL)", () => {
             prisma,
             sandbox: {} as SandboxProvider,
             events: { notify: vi.fn().mockResolvedValue(undefined) } as unknown as ThreadEvents,
+            jobs: { enqueue: vi.fn() },
           },
           actor,
           target,

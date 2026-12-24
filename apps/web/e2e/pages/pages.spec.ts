@@ -397,6 +397,18 @@ test("wheel scrolling within a Page preview keeps the chat following new message
   expect(await previewTop()).toBeGreaterThan(0);
   expect(await chatTop()).toBe(initialChatTop);
 
+  // A reply that does not fit is held at its first line, depending on how it arrived, so the
+  // reader scrolls on to the end once the run is over.
+  await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeHidden();
+  await expect
+    .poll(async () => {
+      await transcript.evaluate((element) => {
+        element.scrollTop = element.scrollHeight;
+      });
+      return gapToEnd();
+    })
+    .toBeLessThan(2);
+
   // A send outside this tab exercises follow mode without the composer's own-send snap.
   const note = `Fresh garden notes ${stamp}`;
   await rpc(page, "threads/send", {
@@ -672,11 +684,15 @@ test("a bot's page shows in its reply, opens full screen, is shared by link and 
   await pageFrame(page, title).getByRole("link", { name: "https://example.com/metrics" }).click();
   const leave = page.getByRole("alertdialog", { name: "Open external link?" });
   await expect(leave).toContainText("example.com/metrics");
+  // Answered here, so the new tab does not depend on the network.
+  await page
+    .context()
+    .route("https://example.com/**", (route) => route.fulfill({ body: "Metrics" }));
   const [popup] = await Promise.all([
     page.context().waitForEvent("page"),
     leave.getByRole("button", { name: "Open", exact: true }).click(),
   ]);
-  expect(popup.url()).toBe("https://example.com/metrics");
+  await expect(popup).toHaveURL("https://example.com/metrics");
   await popup.close();
 
   await view.getByRole("button", { name: title }).click();

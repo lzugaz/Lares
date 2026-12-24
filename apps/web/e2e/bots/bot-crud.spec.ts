@@ -179,11 +179,14 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
   // Rarely changed settings show only once the bot has them changed from the default.
   for (const name of [
     "Read replies aloud",
-    "Daily check-ins on unfinished work",
     "Allow cross-space bot communication",
     "Manage other bots",
   ])
     await expect(settings.getByRole("switch", { name, exact: true })).toHaveCount(0);
+  // The bot checks in unasked, so its off switch is always there.
+  await expect(
+    settings.getByRole("switch", { name: "Daily check-ins on unfinished work", exact: true }),
+  ).toBeVisible();
   await expect(settings.getByLabel("Disable a tool")).toHaveCount(0);
   await captureScreenshot(page, testInfo, "bot-settings-sections-advanced");
   await rpc(page, "scratchpad/create", {
@@ -320,8 +323,12 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
 test("the sidebar displays a saved photo from its avatar file", async ({ page }, testInfo) => {
   await signup(page, `avatar-file-${Date.now()}@lares.test`, "password12", "Avatar File");
   await completeOnboarding(page);
-  await page.goto("/app");
-  await page.waitForURL(/\/app\/[^/]+$/);
+  // The Assistant's look is fixed, so this uses a bot of the person's own.
+  const bot = await rpc<{ id: string }>(page, "bots/create", {
+    name: "Alpha",
+    computerMode: "team",
+  });
+  await page.goto(`/app/${bot.id}`);
   await openBotSettings(page);
   await page.getByTestId("avatar-studio-trigger").click();
   const studio = page.getByTestId("avatar-studio");
@@ -346,8 +353,8 @@ test("the sidebar displays a saved photo from its avatar file", async ({ page },
   );
   await page.reload();
   await failedImage;
-  const chief = page.getByTestId("bots-sidebar").getByRole("button", { name: /^Assistant/ });
-  await expect(chief.locator(".lares-logo-avatar")).toBeVisible();
+  const row = page.getByTestId("bots-sidebar").getByRole("button", { name: /^Alpha/ });
+  await expect(row.locator(".lares-logo-avatar")).toBeVisible();
   await expect(portrait).toHaveCount(0);
   await captureScreenshot(page, testInfo, "sidebar-avatar-file-fallback");
 });

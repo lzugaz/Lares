@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
+import { ownReleases } from "./own-releases.mjs";
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SITE, "..");
@@ -275,7 +276,7 @@ function buildPages(css) {
     );
   }
 
-  const list = releases();
+  const list = ownReleases(releases());
   const changelog = resolve(ROOT, "CHANGELOG.md");
   const entries = list
     .map(({ version, date, body }) => {
