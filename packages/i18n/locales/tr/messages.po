@@ -529,6 +529,10 @@ msgstr "{days} gün ücretsiz, sonra yılda {price}. İstediğin zaman iptal et.
 msgid "{daysBehind, plural, one {This server is # day behind {latestRelease}.} other {This server is # days behind {latestRelease}.}}"
 msgstr "{daysBehind, plural, one {Bu sunucu {latestRelease} sürümünün # gün gerisinde.} other {Bu sunucu {latestRelease} sürümünün # gün gerisinde.}}"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "{detail} is not installed on this computer."
+msgstr "{detail} bu bilgisayarda yüklü değil."
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{server} üzerinde {email}"
@@ -1872,6 +1876,10 @@ msgstr "Erişime izin ver"
 msgid "Allow Accessibility and Screen Recording for Lares in System Settings, then start again."
 msgstr "Sistem Ayarları’nda Lares için Erişilebilirlik ve Ekran Kaydı iznini verin, ardından yeniden başlatın."
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Allow Accessibility and Screen Recording for Lares in System Settings, then try again."
+msgstr "Sistem Ayarları’nda Lares için Erişilebilirlik ve Ekran Kaydı’na izin verin, ardından yeniden deneyin."
+
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Allow cross-space bot communication"
@@ -1887,7 +1895,6 @@ msgid "Allow in this space"
 msgstr "Bu alanda izin ver"
 
 #: apps/web/src/components/computers/AskScreenSettings.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Allow Lares to record your screen in System Settings, then try again."
 msgstr "Sistem Ayarları’nda Lares’in ekranınızı kaydetmesine izin verin, sonra yeniden deneyin."
 
@@ -2092,10 +2099,6 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Yanıtla"
 
-#: apps/web/src/pages/live/LivePage.tsx
-msgid "Answer it in Lares to continue."
-msgstr "Devam etmek için Lares’te yanıtlayın."
-
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -2254,8 +2257,8 @@ msgstr "Onaylar"
 
 #: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
-#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Approve"
@@ -2264,10 +2267,6 @@ msgstr "Onayla"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Approve claim"
 msgstr "Talebi onayla"
-
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Approve it in Lares to continue."
-msgstr "Devam etmek için Lares’te onaylayın."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Approve once"
@@ -2381,14 +2380,6 @@ msgstr "Sor"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Ekranım hakkında sor"
-
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Ask about this window"
-msgstr "Bu pencere hakkında sor"
-
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Ask about your screen"
-msgstr "Ekranınız hakkında sorun"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 #: apps/web/src/components/pages/PageReviewComments.tsx
@@ -2785,7 +2776,6 @@ msgstr "bot"
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/mobile/lib/search/search-sheet.ts
 #: apps/mobile/lib/thread/thread-voice.ts
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -3555,6 +3545,10 @@ msgstr "Seç"
 msgid "Choose .zip or export file"
 msgstr ".zip veya dışa aktarma dosyası seçin"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Choose {detail}"
+msgstr "{detail} seç"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Bir bot şekli ve rengi seçin veya görüntü yükleyin"
@@ -3753,9 +3747,21 @@ msgstr "Filtreleri temizle"
 msgid "Clearing…"
 msgstr "Temizleniyor…"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Click “{detail}”"
+msgstr "“{detail}” öğesine tıkla"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Click in {app}"
+msgstr "{app} içinde tıkla"
+
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Click the bot's name to change how it works."
 msgstr "Çalışma şeklini değiştirmek için botun adına tıklayın."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Click where the text should go, then try again."
+msgstr "Metnin gideceği yere tıklayın, ardından yeniden deneyin."
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
@@ -3875,6 +3881,10 @@ msgstr "Becerileri kapat"
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Close table"
 msgstr "Tabloyu kapat"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Close the window"
+msgstr "Pencereyi kapat"
 
 #: apps/web/src/pages/settings/SettingsOverlay.tsx
 msgid "Close user settings"
@@ -4200,6 +4210,10 @@ msgstr "Model bağla"
 #: packages/i18n/src/run-error.ts
 msgid "Connect a model in Settings before running bots."
 msgstr "Botları çalıştırmadan önce Ayarlar'dan bir model bağlayın."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Connect a model to do that."
+msgstr "Bunu yapmak için bir model bağlayın."
 
 #: apps/mobile/lib/thread/thread-voice.ts
 msgid "Connect a voice provider"
@@ -7243,12 +7257,8 @@ msgid "Display name"
 msgstr "Görünen ad"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Do it for me"
-msgstr "Bunu benim yerime yap"
-
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Do that for me."
-msgstr "Bunu benim yerime yap."
+msgid "Do it"
+msgstr "Yap"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Docs"
@@ -7295,6 +7305,7 @@ msgstr "Bitti"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8342,6 +8353,10 @@ msgstr "Gmail, Takvim ve Drive artık Entegrasyonlar'dan bağlanıyor."
 msgid "Go home"
 msgstr "Ana sayfaya git"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Go to {detail}"
+msgstr "{detail} adresine git"
+
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Bota git"
@@ -9128,6 +9143,10 @@ msgstr "Silinmiş veya başka birine ait olabilir."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Oturum açmadan açılır. Açmak için Lares uygulamasını yeniden başlatın."
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "It stopped before it was done. Try again."
+msgstr "Bitmeden durdu. Yeniden deneyin."
+
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Item"
@@ -9329,6 +9348,14 @@ msgstr "Lares"
 msgid "Lares credits"
 msgstr "Lares kredileri"
 
+#: apps/web/src/pages/screen-helper/screen-helper-api.ts
+msgid "Lares isn't answering. Check that it is running."
+msgstr "Lares yanıt vermiyor. Çalıştığını kontrol edin."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Lares may not use this computer yet."
+msgstr "Lares henüz bu bilgisayarı kullanamaz."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Lares on this computer"
 msgstr "Bu bilgisayardaki Lares"
@@ -9525,6 +9552,7 @@ msgid "List view"
 msgstr "Liste görünümü"
 
 #: apps/web/src/components/call/CallCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "Dinliyor"
@@ -9759,7 +9787,10 @@ msgstr "Sabitlemek, taşımak veya bildirimleri sessize almak için uzun bas"
 msgid "Long text"
 msgstr "Uzun metin"
 
-#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Look at {app}"
+msgstr "{app} uygulamasına bak"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Looking at the screen"
 msgstr "Ekrana bakıyor"
@@ -10254,6 +10285,10 @@ msgstr "Botları küçült"
 #: apps/web/src/components/call/CallCard.tsx
 msgid "Minimize call"
 msgstr "Aramayı küçült"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Minimize the window"
+msgstr "Pencereyi simge durumuna küçült"
 
 #: packages/i18n/src/cron.ts
 msgid "minute"
@@ -11331,6 +11366,10 @@ msgstr "Henüz kayıtlı bir şey yok."
 msgid "Nothing scheduled"
 msgstr "Planlanan bir şey yok"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing was done."
+msgstr "Hiçbir şey yapılmadı."
+
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
@@ -11483,6 +11522,10 @@ msgstr "Bu bilgisayarda"
 msgid "One moment."
 msgstr "Bir saniye."
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "One of your approval rules blocks using this computer."
+msgstr "Onay kurallarınızdan biri bu bilgisayarın kullanılmasını engelliyor."
+
 #: packages/i18n/src/cron.ts
 msgid "One-time"
 msgstr "Tek seferlik"
@@ -11594,6 +11637,7 @@ msgid "Open {0}"
 msgstr "{0} aç"
 
 #: apps/mobile/app/(settings)/messaging.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Open {app}"
 msgstr "{app} uygulamasını aç"
@@ -11645,6 +11689,10 @@ msgstr "Aramayı aç"
 msgid "Open chat with {0}"
 msgstr "{0} ile sohbeti aç"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Open Chrome and a new tab"
+msgstr "Chrome’u ve yeni bir sekme aç"
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 msgid "Open computer"
@@ -11681,10 +11729,6 @@ msgstr "CRM'de aç"
 msgid "Open in full window"
 msgstr "Tam pencerede aç"
 
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Open in Lares"
-msgstr "Lares’te aç"
-
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
@@ -11708,6 +11752,7 @@ msgid "Open photo {0} of {1}"
 msgstr "Fotoğrafı aç ({0}/{1})"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "Ayarları aç"
 
@@ -12408,10 +12453,6 @@ msgstr "Eklentiler"
 msgid "Point its source at the new webhook"
 msgstr "Kaynağını yeni webhook'a yönlendir"
 
-#: apps/web/src/pages/live/LivePage.tsx
-msgid "Pointing"
-msgstr "İşaret ediyor"
-
 #: apps/mobile/components/settings/space-policy-group.tsx
 #: apps/web/src/pages/settings/SpacePolicySettings.tsx
 msgid "Policies"
@@ -12448,6 +12489,10 @@ msgstr "Size bir soru hazırlanıyor"
 #: packages/i18n/src/meeting-status.ts
 msgid "Preparing transcript…"
 msgstr "Döküm hazırlanıyor…"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Press {detail}"
+msgstr "{detail} tuşuna bas"
 
 #: apps/web/src/components/computers/ShortcutSettings.tsx
 msgid "Press the keys"
@@ -12534,6 +12579,10 @@ msgstr "Öncelik"
 #: apps/web/src/pages/settings/PrivacyModeSettings.tsx
 msgid "Privacy"
 msgstr "Gizlilik"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Privacy mode does not allow your model."
+msgstr "Gizlilik modu modelinize izin vermiyor."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Privacy mode is on: nothing leaves this computer"
@@ -13672,6 +13721,10 @@ msgstr "Lares'ya dön"
 msgid "Review {0}"
 msgstr "{0} gözden geçir"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Review AI data sharing in Lares, then try again."
+msgstr "Lares’te yapay zekâ veri paylaşımını gözden geçirin, ardından yeniden deneyin."
+
 #: apps/mobile/app/page.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
 msgid "Review page"
@@ -13830,7 +13883,6 @@ msgstr "{name} çalıştırılıyor…"
 msgid "Running {workingRoutine}…"
 msgstr "{workingRoutine} çalışıyor…"
 
-#: apps/web/src/pages/live/LivePage.tsx
 #: packages/i18n/src/live-activity.ts
 msgid "Running a command"
 msgstr "Komut çalıştırıyor"
@@ -14146,6 +14198,10 @@ msgstr "Kapsamlar (isteğe bağlı)"
 msgid "Screen"
 msgstr "Ekran"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Screen control could not be set up. Check your internet connection, then try again."
+msgstr "Ekran denetimi kurulamadı. İnternet bağlantınızı kontrol edin, ardından yeniden deneyin."
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Screen not connected"
 msgstr "Ekran bağlı değil"
@@ -14157,6 +14213,10 @@ msgstr "Ekran paylaşımı durdu"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Screenshot"
 msgstr "Ekran görüntüsü"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Scroll"
+msgstr "Kaydır"
 
 #: apps/mobile/app/search.tsx
 #: apps/mobile/components/inbox/inbox-header.tsx
@@ -14380,7 +14440,6 @@ msgstr "Kendi sunucunda barındırma kılavuzu"
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
@@ -14452,6 +14511,11 @@ msgstr "Bu istemi {assistantName} asistanına gönder"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Send this prompt to your assistant"
 msgstr "Bu istemi asistanına gönder"
+
+#. placeholder {0}: bot.name
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Send to {0}"
+msgstr "Şuna gönder: {0}"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -15102,7 +15166,7 @@ msgstr "Beceriler"
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
-#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
 msgstr "Atla"
@@ -15197,10 +15261,6 @@ msgstr "Biri ekranını paylaşıyor"
 #: apps/web/src/components/messages/AskQuestions.tsx
 msgid "Something else"
 msgstr "Başka bir şey"
-
-#: apps/web/src/pages/live/live-deps.ts
-msgid "Something went wrong"
-msgstr "Bir şeyler ters gitti"
 
 #: apps/mobile/app/computer.tsx
 msgid "Something went wrong while it was starting. Try again in a moment."
@@ -15321,6 +15381,10 @@ msgstr "Alanlar işleri ayrı tutar. Botlar, sohbetler, hafıza ve bilgisayarlar
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 msgid "Spaces only they use pass to you."
 msgstr "Yalnızca bu kişinin kullandığı alanlar sana geçer."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Speak"
+msgstr "Konuş"
 
 #: apps/mobile/components/thread/message-row.tsx
 msgid "Speak message"
@@ -15499,6 +15563,7 @@ msgstr "Adımlar"
 #: apps/web/src/components/call/ScreenShare.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/live-deps.ts
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -15519,6 +15584,10 @@ msgstr "Dikteyi durdur"
 #: packages/i18n/src/meeting-status.ts
 msgid "Stop joining this series"
 msgstr "Bu seriye katılmayı bırak"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Stop listening"
+msgstr "Dinlemeyi durdur"
 
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Stop reading aloud"
@@ -15887,6 +15956,10 @@ msgstr "Bu URL'de ana makine eksik"
 msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "Bu ses bu sunucuda sunulmuyor, bu yüzden onun yerine {served} kullanıldı."
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "The app did not open."
+msgstr "Uygulama açılmadı."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "The bot can use the file but won't see the picture."
@@ -15950,6 +16023,10 @@ msgstr "{names} grupları da mesajları, dosyaları ve sayfalarıyla birlikte si
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Mikrofon ve Ara düğmesi her zaman orada, yerleşik ses de Windows’ta çalışıyor."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "The model did not answer. Try again, or choose another one."
+msgstr "Model yanıt vermedi. Yeniden deneyin veya başka birini seçin."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -16080,6 +16157,10 @@ msgstr "Kendi modelleri temizlendi. Her botta yeniden bir model seçebilirsin."
 #: packages/i18n/src/phone-call.ts
 msgid "Them"
 msgstr "Karşı taraf"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "There is no window to do that in."
+msgstr "Bunu yapacak bir pencere yok."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/pages/shell/bots/use-agent-import-source.ts
@@ -16913,6 +16994,10 @@ msgstr "Bir rutini kapatmak, yapmakta olduğu işi de durdurur."
 msgid "Type"
 msgstr "Tür"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Type “{detail}”"
+msgstr "“{detail}” yaz"
+
 #: apps/mobile/app/(settings)/organization/index.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 msgid "Type {name} to confirm"
@@ -17120,6 +17205,11 @@ msgstr "İlerlemeyi güncelle"
 #: apps/web/src/lib/platform/client-update.ts
 msgid "Update required"
 msgstr "Güncelleme gerekli"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Update the Lares desktop app, then try again."
+msgstr "Lares masaüstü uygulamasını güncelleyin, ardından yeniden deneyin."
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/lib/api/api.ts
@@ -17440,7 +17530,6 @@ msgstr "API anahtarını kullanarak"
 msgid "Using your API key. Free plan ends {freeUntil}."
 msgstr "Kendi API anahtarın kullanılıyor. Ücretsiz plan {freeUntil} tarihinde bitiyor."
 
-#: apps/web/src/pages/live/LivePage.tsx
 #: packages/i18n/src/live-activity.ts
 msgid "Using your computer"
 msgstr "Bilgisayarınızı kullanıyor"
@@ -17747,6 +17836,10 @@ msgstr "Bu rutin her çalıştığında ne yapmalı?"
 msgid "What this bot is for"
 msgstr "Bu botun amacı"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "What to do"
+msgstr "Ne yapılacak"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "What to recall"
 msgstr "Hatırlanacak içerik"
@@ -17884,6 +17977,7 @@ msgstr "İş"
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "Working"
 msgstr "Çalışıyor"
@@ -18104,6 +18198,14 @@ msgstr "Şehrin veya bölgen"
 msgid "Your computer"
 msgstr "Bilgisayarınız"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Your computer could not do that: {detail}"
+msgstr "Bilgisayarınız bunu yapamadı: {detail}"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Your computer is locked. Unlock it, then try again."
+msgstr "Bilgisayarınız kilitli. Kilidini açın, ardından yeniden deneyin."
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Your computer joined a local network. Restart the local server to allow phones."
 msgstr "Bilgisayarınız yerel ağa bağlandı. Telefonların bağlanabilmesi için yerel sunucuyu yeniden başlatın."
@@ -18142,6 +18244,10 @@ msgstr "E-posta adresin"
 #: apps/mobile/app/paywall.tsx
 msgid "Your free trial has started"
 msgstr "Ücretsiz denemen başladı"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Your model can't see pictures. Choose one that can."
+msgstr "Modeliniz resimleri göremiyor. Görebilen birini seçin."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -18195,6 +18301,10 @@ msgstr "Deneme süreniz bittiğinde planınız {tierTargetLabel} olur."
 msgid "Your plan does not include this size."
 msgstr "Planın bu boyutu içermiyor."
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Your plan or credits don't cover a model for this."
+msgstr "Planınız veya kredileriniz bunun için bir modeli kapsamıyor."
+
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Your private memory"
@@ -18205,10 +18315,6 @@ msgstr "Özel belleğiniz"
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 msgid "Your provider hasn't paired yet. Run the pairing command, then try again."
 msgstr "Sağlayıcın henüz eşleşmedi. Eşleştirme komutunu çalıştır, sonra tekrar dene."
-
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Your question"
-msgstr "Sorunuz"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Your recordings and the text you play are sent for transcription and speech."

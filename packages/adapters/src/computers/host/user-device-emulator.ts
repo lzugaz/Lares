@@ -1,5 +1,5 @@
 import type { ProcessEvent } from "@lares/adapter-kit";
-import type { HostScreenObservation } from "../screens/host-screen.js";
+import type { HostScreenApps, HostScreenObservation } from "../screens/host-screen.js";
 import type { HostComputerEnvironment, HostComputerRequest } from "./host-computer-protocol.js";
 import type { UserDevice, UserDeviceGateway } from "./user-device-protocol.js";
 
@@ -58,6 +58,18 @@ export class UserDeviceEmulator implements UserDeviceGateway {
         { type: "exit", code: 0 },
       ];
       for (const event of events) yield event as T;
+      return;
+    }
+    if (request.method === "screenApps") {
+      const apps: HostScreenApps = {
+        installed: ["Google Chrome", "Notes"],
+        windows: [{ app: "Notes", title: "Untitled" }],
+      };
+      yield apps as T;
+      return;
+    }
+    if (request.method === "screenRun") {
+      yield { completed: request.steps.length } as T;
       return;
     }
     if (request.method === "screenObserve" || request.method === "screenAct") {

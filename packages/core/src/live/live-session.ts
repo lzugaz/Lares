@@ -1,6 +1,5 @@
 /** How long a session lasts without a renewal: the app quit or lost the server. */
 export const LIVE_TTL_MS = 60_000;
-export const LIVE_RENEW_MS = 20_000;
 /** A session nobody speaks to and no bot works in ends on its own. */
 export const LIVE_IDLE_MS = 10 * 60_000;
 /** Points on the shared picture are given in thousandths of its width and height. */

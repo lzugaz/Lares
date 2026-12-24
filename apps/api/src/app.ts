@@ -670,6 +670,13 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     // The server's own screen is independent of a routine's paired-computer approval.
     userDevices: userDevicesOverride ?? userDevices,
     liveDevices: botUserDevices,
+    screenHelper: {
+      devices: botUserDevices,
+      runtime,
+      realtime,
+      resolveModel: executor.resolveModel,
+      billingEnabled: modelCreditsEnabled,
+    },
     browserEgressEnabled,
     mediaGeneration,
     pageRevisions,

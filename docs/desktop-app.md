@@ -127,5 +127,5 @@ includes **Quick Ask** to bring Lares forward and focus the composer. On macOS, 
 up to five recently active bots and a **Settings…** (`⌘,`) item.
 
 **Ask about my screen** (off until you turn it on in **Settings → Computers**) adds a global
-shortcut that opens a floating box about the window in front; see
-[Use your own computer](./computer.md#ask-about-your-screen).
+shortcut that opens a floating box: type or say something and it is done on this computer; see
+[Use your own computer](./computer.md#do-things-from-anywhere).

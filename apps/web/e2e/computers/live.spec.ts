@@ -1,3 +1,4 @@
+import type { LaresDesktop } from "@lares/contracts";
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 import { captureScreenshot, completeOnboarding, signup } from "../helpers/helpers";
@@ -8,7 +9,6 @@ interface LiveFixture {
   calls: string[];
   /** Makes a sound for as long as a short sentence takes. */
   speak: () => Promise<void>;
-  frame: (jpeg: string) => void;
 }
 
 /** The Windows app's bridge: no system speech, so what is said is recorded and transcribed. */
@@ -17,7 +17,6 @@ async function windowsDesktop(page: Page, jpeg: string) {
     const calls: string[] = [];
     const note = (call: string) => async () => void calls.push(call);
     let gain: GainNode | undefined;
-    let onFrame: (frame: string) => void = () => undefined;
     navigator.mediaDevices.getUserMedia = async () => {
       const context = new AudioContext();
       const microphone = context.createMediaStreamDestination();
@@ -52,7 +51,6 @@ async function windowsDesktop(page: Page, jpeg: string) {
         await new Promise((resolve) => setTimeout(resolve, 900));
         if (gain) gain.gain.value = 0;
       },
-      frame: (jpeg) => onFrame(jpeg),
     };
     Object.assign(window, { liveFixture: fixture });
     Object.defineProperty(window, "laresDesktop", {
@@ -77,10 +75,7 @@ async function windowsDesktop(page: Page, jpeg: string) {
           expand: async () => {},
           release: note("release"),
           close: note("close"),
-          onFrame: (listener: (frame: string) => void) => {
-            onFrame = listener;
-            return () => {};
-          },
+          onFrame: () => () => {},
           onControl: () => () => {},
         },
         askScreen: {
@@ -93,7 +88,9 @@ async function windowsDesktop(page: Page, jpeg: string) {
           }),
           onShow: () => () => {},
           openChat: async () => {},
-          close: async () => {},
+          computer: async () => ({ deviceId: "emulated-device", allowed: true }),
+          openSettings: note("openSettings"),
+          close: note("closeBox"),
         },
       },
     });
@@ -103,7 +100,25 @@ async function windowsDesktop(page: Page, jpeg: string) {
 const fixture = <T>(page: Page, read: (live: LiveFixture) => T | Promise<T>) =>
   page.evaluate(`(${read.toString()})(window.liveFixture)`) as Promise<T>;
 
-test("Live starts, works the computer from speech, and stops", async ({ page }, testInfo) => {
+/** Requests go to the emulated computer, and none of them may reach a chat. */
+function watchChats(page: Page) {
+  const sent: string[] = [];
+  page.on("request", (request) => {
+    if (/\/rpc\/threads\/(send|followUp|shareScreen)$/.test(request.url()))
+      sent.push(request.url());
+  });
+  return sent;
+}
+
+async function deviceRequests(page: Page, method: string) {
+  const api = process.env.API_URL ?? "http://127.0.0.1:3110";
+  const all = (await (await page.request.get(`${api}/__e2e/user-device-requests`)).json()) as {
+    request: { method: string; steps?: unknown };
+  }[];
+  return all.filter(({ request }) => request.method === method).map(({ request }) => request);
+}
+
+test("Live does what is said on the computer, and stops", async ({ page }, testInfo) => {
   await signup(page, `live-${Date.now()}@lares.test`, "password12", "Live Tester");
   await completeOnboarding(page);
   await windowsDesktop(page, JPEG);
@@ -125,46 +140,27 @@ test("Live starts, works the computer from speech, and stops", async ({ page }, 
     await fixture(page, (live) => live.speak());
     await expect.poll(() => said.length).toBe(0);
   };
-  const requests = async (method: string) => {
-    const api = process.env.API_URL ?? "http://127.0.0.1:3110";
-    const all = (await (await page.request.get(`${api}/__e2e/user-device-requests`)).json()) as {
-      request: { method: string };
-    }[];
-    return all.filter(({ request }) => request.method === method).length;
-  };
-
+  const chats = watchChats(page);
   await page.goto("/app/live");
   await expect(page.getByText("Listening", { exact: true })).toBeVisible();
-  const frame = page.waitForResponse(
-    (response) =>
-      response.url().endsWith("/threads/shareScreen") &&
-      Boolean(response.request().postData()?.includes('"frame"')),
-  );
-  await page.evaluate((jpeg) => {
-    (window as unknown as { liveFixture: LiveFixture }).liveFixture.frame(jpeg);
-  }, JPEG);
-  expect((await frame).ok()).toBe(true);
 
   // One lost attempt does not leave the bar deaf.
   await speak(null);
   await expect(page.getByText("Speech is not ready yet.")).toBeVisible();
 
-  const looks = await requests("screenObserve");
-  await speak("look at TextEdit on my computer");
-  // Looking needs no approval while Live is on.
-  await expect.poll(() => requests("screenObserve")).toBeGreaterThan(looks);
-  await expect(page.getByRole("button", { name: "Approve" })).toHaveCount(0);
+  const before = (await deviceRequests(page, "screenRun")).length;
+  await speak("open up google chrome and open new tab");
+  await expect.poll(async () => (await deviceRequests(page, "screenRun")).length).toBe(before + 1);
   await expect(page.getByText("Listening", { exact: true })).toBeVisible();
 
-  const acts = await requests("screenAct");
-  await speak('type "hello" in a new TextEdit document on my computer');
-  await page.getByRole("button", { name: "Approve" }).click();
-  await expect.poll(() => requests("screenAct")).toBeGreaterThan(acts);
+  await speak("press ctrl enter");
   await captureScreenshot(page, testInfo, "live-bar");
+  expect(await deviceRequests(page, "screenRun")).toHaveLength(before + 1);
+  await page.getByRole("button", { name: "Approve" }).click();
+  await expect.poll(async () => (await deviceRequests(page, "screenRun")).length).toBe(before + 2);
+  expect(chats).toEqual([]);
 
-  const ended = page.waitForResponse(/\/rpc\/live\/end$/);
   await page.getByRole("button", { name: "Stop" }).click();
-  expect((await ended).ok()).toBe(true);
   await expect.poll(() => fixture(page, (live) => live.calls.at(-1))).toBe("close");
 });
 
@@ -173,25 +169,52 @@ test("Live says why it could not start and tries again", async ({ page }, testIn
   await signup(page, `live-retry-${Date.now()}@lares.test`, "password12", "Live Tester");
   await completeOnboarding(page);
   await windowsDesktop(page, JPEG);
-  let failing = true;
-  await page.route(/\/rpc\/live\/start$/, (route) =>
-    failing ? route.fulfill({ status: 500, json: {} }) : route.continue(),
-  );
+  await page.addInitScript(() => {
+    const { live } = (window as unknown as { laresDesktop: LaresDesktop }).laresDesktop;
+    const begin = live!.begin;
+    let refused = true;
+    live!.begin = async (name) => {
+      if (!refused) return begin(name);
+      refused = false;
+      return { problem: "permissions", deviceId: null };
+    };
+  });
   await page.goto("/app/live");
   await expect(page.getByText("Could not start", { exact: true })).toBeVisible();
   await captureScreenshot(page, testInfo, "live-could-not-start");
-  failing = false;
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByText("Could not start", { exact: true })).toHaveCount(0);
 });
 
-test("a question with a screenshot attached is sent", async ({ page }) => {
+test("the box works the computer itself, asks first, and hands over only when told", async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 440, height: 260 });
   await signup(page, `ask-screen-${Date.now()}@lares.test`, "password12", "Ask Tester");
   await completeOnboarding(page);
   await windowsDesktop(page, JPEG);
+  const chats = watchChats(page);
   await page.goto("/app/ask-screen");
-  await expect(page.getByAltText("Screenshot")).toBeVisible();
-  await page.getByRole("textbox", { name: "Your question" }).fill("hi");
-  await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByRole("button", { name: "Open in Lares" })).toBeVisible();
+  const box = page.getByRole("textbox", { name: "What to do" });
+  await box.fill("open up google chrome and open new tab");
+  await box.press("Enter");
+  await expect(page.getByText("Done", { exact: true })).toBeVisible();
+  expect((await deviceRequests(page, "screenRun")).at(-1)?.steps).toEqual([
+    { kind: "open", app: "Google Chrome" },
+    { kind: "key", key: "t", modifiers: ["cmd"] },
+  ]);
+  await expect.poll(() => fixture(page, (live) => live.calls.at(-1))).toBe("closeBox");
+
+  await box.fill("press enter");
+  await box.press("Enter");
+  const ran = (await deviceRequests(page, "screenRun")).length;
+  await captureScreenshot(page, testInfo, "screen-helper-asks");
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByText("Nothing was done.")).toBeVisible();
+  expect(await deviceRequests(page, "screenRun")).toHaveLength(ran);
+  expect(chats).toEqual([]);
+
+  await box.fill("hi");
+  await page.getByRole("button", { name: /^Send to / }).click();
+  await expect.poll(() => chats.length).toBe(1);
 });

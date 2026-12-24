@@ -48,6 +48,34 @@ export const hostScreenAction = z.discriminatedUnion("kind", [
 ]);
 export type HostScreenAction = z.infer<typeof hostScreenAction>;
 
+/** One step the person asked for by name, done in the window in front rather than behind it. */
+export const hostScreenStep = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("open"), app }),
+  z.object({
+    kind: z.literal("url"),
+    url: z.url({ protocol: /^https?$/ }).max(2_000),
+    browser: app.optional(),
+  }),
+  z.object({
+    kind: z.literal("key"),
+    key: z.string().min(1).max(32),
+    modifiers: z
+      .array(z.enum(["cmd", "shift", "option", "ctrl"]))
+      .max(4)
+      .optional(),
+    times: z.number().int().min(1).max(10).optional(),
+  }),
+  z.object({ kind: z.literal("type"), text: z.string().min(1).max(10_000) }),
+  z.object({
+    kind: z.literal("scroll"),
+    direction: z.enum(["up", "down", "left", "right"]),
+    amount: z.number().int().min(1).max(20),
+  }),
+  z.object({ kind: z.literal("window"), action: z.enum(["close", "minimize"]) }),
+]);
+export type HostScreenStep = z.infer<typeof hostScreenStep>;
+export const HOST_SCREEN_MAX_STEPS = 8;
+
 const pointCoordinate = z.number().int().min(0).max(1_000);
 
 export const hostScreenMethods = {
@@ -57,7 +85,14 @@ export const hostScreenMethods = {
     label: z.string().trim().min(1).max(60),
     shape: z.enum(["ring", "arrow"]).optional(),
   },
-  screenObserve: { app, query: z.string().trim().min(1).max(200).optional() },
+  screenObserve: {
+    app,
+    query: z.string().trim().min(1).max(200).optional(),
+    /** False leaves the picture out where taking one costs time. */
+    image: z.boolean().optional(),
+  },
+  screenApps: {},
+  screenRun: { steps: z.array(hostScreenStep).min(1).max(HOST_SCREEN_MAX_STEPS) },
   screenAct: { app, actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS) },
 };
 
@@ -77,6 +112,36 @@ export interface HostScreenActResult {
   error?: string;
   observation?: HostScreenObservation;
 }
+
+/** What is on this computer: installed apps by name, and open windows front to back. */
+export interface HostScreenApps {
+  installed: string[];
+  windows: { app: string; title?: string }[];
+}
+
+/** Why a step could not run, for the person who asked: each has its own way to fix it. */
+type HostScreenProblem =
+  /** macOS has not allowed screen control. */
+  | "permission"
+  | "locked"
+  /** The screen driver could not be fetched or started. */
+  | "setup"
+  | "no-window"
+  | "no-field"
+  | "not-opened";
+
+export interface HostScreenFailure {
+  completed: number;
+  error: string;
+  problem?: HostScreenProblem;
+}
+
+export type HostScreenRunResult =
+  | { completed: number }
+  /** The apps a step named that are not installed. Nothing ran. */
+  | { completed: 0; missing: string[] }
+  /** Why the next step did not complete. Steps after it were not attempted. */
+  | HostScreenFailure;
 
 export type HostScreenScope = {
   botId: string;
@@ -101,13 +166,20 @@ export interface HostScreen {
   observe(
     scope: HostScreenScope,
     app: string,
-    options?: { query?: string },
+    options?: { query?: string; image?: boolean },
   ): Promise<HostScreenObservation>;
   act(
     scope: HostScreenScope,
     app: string,
     actions: readonly HostScreenAction[],
   ): Promise<HostScreenActResult>;
+  /** Installed apps and open windows. */
+  apps?(scope: HostScreenScope): Promise<HostScreenApps>;
+  /**
+   * Runs steps in front of the person, who asked for them and is watching: apps come forward and
+   * keys go to the window in front.
+   */
+  run?(scope: HostScreenScope, steps: readonly HostScreenStep[]): Promise<HostScreenRunResult>;
   /** Absent where nothing can be drawn over the screen. */
   point?(point: HostScreenPoint): Promise<void>;
   close(): Promise<void>;
@@ -115,10 +187,21 @@ export interface HostScreen {
 
 /** A message written for the bot. It reveals nothing beyond the person's own screen. */
 export class HostScreenError extends Error {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    readonly problem?: HostScreenProblem,
+  ) {
     super(message.length > 500 ? `${message.slice(0, 500)}…` : message);
     this.name = "HostScreenError";
   }
+}
+
+export function hostScreenFailure(error: HostScreenError, completed = 0): HostScreenFailure {
+  return {
+    completed,
+    error: error.message,
+    ...(error.problem ? { problem: error.problem } : {}),
+  };
 }
 
 /** Caps the tree the model reads and says when rows were left out. */

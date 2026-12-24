@@ -53,6 +53,7 @@ describe("desktop screen", () => {
     driver: async () => "/missing/cua-driver",
     home: "/missing",
     locked: () => false,
+    openPage: async () => undefined,
   };
 
   it("exists on macOS and Windows", () => {

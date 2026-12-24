@@ -1,5 +1,6 @@
+import type { HostScreen } from "@lares/adapters/host-screen";
 import type { DesktopSetup } from "@lares/contracts";
-import type { BrowserWindow } from "electron";
+import type { BrowserWindow, WebContents } from "electron";
 import type { UserDeviceAccess } from "./devices/user-device.js";
 import type { prepareHostComputer } from "./this-computer/host-computer.js";
 import type { StackController } from "./this-computer/local-stack.js";
@@ -25,6 +26,7 @@ export const desktop = {
   liveProbeWindows: 0,
   launchUpdateCheckScheduled: false,
   hostComputer: undefined,
+  hostScreen: undefined,
   userDevices: undefined,
 } as {
   mainWindow: BrowserWindow | null;
@@ -54,6 +56,8 @@ export const desktop = {
   launchUpdateCheckScheduled: boolean;
   localStack: StackController;
   hostComputer: Awaited<ReturnType<typeof prepareHostComputer>> | undefined;
+  /** This computer's screen driver, where there is one. */
+  hostScreen: HostScreen | undefined;
   userDevices: UserDeviceAccess | undefined;
 };
 
@@ -78,6 +82,13 @@ export function askScreenTarget(): AppTarget | null {
 /** The floating Live bar and the server it was opened for. */
 export function liveTarget(): AppTarget | null {
   return appTarget(desktop.liveWindow);
+}
+
+/** The floating window with this page: the box or the Live bar. */
+export function floatingTarget(contents: WebContents): AppTarget | null {
+  return (
+    [askScreenTarget(), liveTarget()].find((target) => target?.webContents === contents) ?? null
+  );
 }
 
 /** The window a server switch is replacing and the server it was opened for; null outside a switch. */

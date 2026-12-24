@@ -1,9 +1,11 @@
 import path from "node:path";
 import type {
   DesktopAskScreenCapture,
+  DesktopAskScreenComputer,
   DesktopAskScreenSettings,
   DesktopAskScreenState,
 } from "@lares/contracts";
+import { DESKTOP_ASK_SCREEN_SETTINGS_PAGES } from "@lares/contracts";
 import { isBotChatRouteId, isReservedAppSegment } from "@lares/core";
 import { bestEffort } from "@lares/logging";
 import type { BrowserWindow, Session } from "electron";
@@ -19,6 +21,7 @@ import {
 import { appWindowTargets, desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
+import { remoteServerOrigin } from "../windows/app-window.js";
 import {
   parseAskScreenSettings,
   readAskScreenSettings,
@@ -27,8 +30,9 @@ import {
 import type { FrameCapturer } from "./screen-frame.js";
 import { captureFrontWindow } from "./screen-frame.js";
 
-const BOX = { width: 440, height: 380 };
+const BOX = { width: 440, height: 260 };
 const ASK_PATH = "/app/ask-screen";
+const WARM_UP_MS = 20_000;
 
 /** The shortcut and the floating box it opens, for the person who turned it on in Settings. */
 function registerAskScreen(
@@ -89,6 +93,8 @@ function registerAskScreen(
   function createBox(origin: string, session: Session) {
     const win = new Window({
       ...BOX,
+      // A panel takes typing without taking over: the app the person was in stays in front.
+      ...(platform === "darwin" ? { type: "panel" } : {}),
       show: false,
       frame: false,
       resizable: false,
@@ -135,6 +141,22 @@ function registerAskScreen(
     box.show();
     box.focus();
     box.webContents.send("desktop.askScreen.show");
+    warmUp();
+  }
+
+  /** Gets the driver and the list of apps ready while the person types, once this is allowed. */
+  function warmUp() {
+    const screenAccess = settings && state(settings).screenAccess;
+    if (!computer().allowed || screenAccess === "needed") return;
+    void bestEffort(
+      "prepare the screen helper",
+      Promise.resolve(
+        desktop.hostScreen?.apps?.({
+          botId: "screen-helper",
+          signal: AbortSignal.timeout(WARM_UP_MS),
+        }),
+      ),
+    );
   }
 
   async function open() {
@@ -168,19 +190,33 @@ function registerAskScreen(
     return taken;
   });
   handleIpc("desktop.askScreen.openChat", (_event, target) => {
-    const main = desktop.mainWindow;
     const id =
       typeof target === "object" && target !== null
         ? ((target as { botId?: unknown; groupId?: unknown }).botId ??
           (target as { groupId?: unknown }).groupId)
         : undefined;
     const group = typeof target === "object" && target !== null && "groupId" in target;
-    if (!main || main.isDestroyed() || typeof id !== "string" || !isBotChatRouteId(id)) return;
+    if (typeof id !== "string" || !isBotChatRouteId(id)) return;
     if (isReservedAppSegment(id.toLowerCase())) return;
-    const route = group ? `/app/g/${id}` : `/app/${id}`;
-    // The app's own router follows history, so the chat opens without reloading the window.
+    goTo(group ? `/app/g/${id}` : `/app/${id}`);
+  });
+  handleIpc("desktop.askScreen.openSettings", (_event, page) => {
+    const known = DESKTOP_ASK_SCREEN_SETTINGS_PAGES.find((name) => name === page);
+    if (known) goTo(`/app?settings=${known}`);
+  });
+  handleIpc("desktop.askScreen.computer", () => computer());
+  handleIpc("desktop.askScreen.close", () => {
+    pending = null;
+    box?.hide();
+  });
+
+  /** Shows a page of the app in its own window and puts the box away. */
+  function goTo(route: string) {
+    const main = desktop.mainWindow;
+    if (!main || main.isDestroyed()) return;
+    // The app's own router follows history, so the page opens without reloading the window.
     void bestEffort(
-      "open chat from ask box",
+      "open a page from the ask box",
       main.webContents.executeJavaScript(
         `history.pushState(null, "", ${JSON.stringify(route)}); dispatchEvent(new PopStateEvent("popstate"))`,
       ),
@@ -189,11 +225,7 @@ function registerAskScreen(
     main.show();
     main.focus();
     box?.hide();
-  });
-  handleIpc("desktop.askScreen.close", () => {
-    pending = null;
-    box?.hide();
-  });
+  }
 
   return function start() {
     void bestEffort(
@@ -209,12 +241,23 @@ function registerAskScreen(
   };
 }
 
+/** The computer requests run on. Never the server's own when that is another machine. */
+function computer(): DesktopAskScreenComputer {
+  const origin = remoteServerOrigin();
+  if (!origin) return { deviceId: null, allowed: desktop.hostComputer?.isEnabled() === true };
+  const device = desktop.userDevices?.state(origin);
+  return {
+    deviceId: device?.deviceId ?? "not-paired",
+    allowed: device?.allowed === true && Boolean(device.deviceId),
+  };
+}
+
 async function confirmAskScreen(): Promise<boolean> {
   const win = desktop.mainWindow;
   if (!win || win.isDestroyed()) return false;
   const { response } = await dialog.showMessageBox(win, {
     type: "question",
-    message: t("Send the window in front to a bot when you press the shortcut?"),
+    message: t("Look at the window in front when you press the shortcut?"),
     buttons: [t("Cancel"), t("Allow")],
     defaultId: 0,
     cancelId: 0,

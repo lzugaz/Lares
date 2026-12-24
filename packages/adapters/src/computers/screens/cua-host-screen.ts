@@ -13,6 +13,7 @@ import {
   HOST_SCREEN_MAX_IMAGE_DIMENSION,
   HostScreenError,
 } from "./host-screen.js";
+import type { FrontStep, FrontWindow, HostScreenFront } from "./host-screen-steps.js";
 
 /** What the driver returns for one tool call: MCP content blocks and structured output. */
 export interface CuaToolResult {
@@ -97,7 +98,13 @@ export function cuaDriverConnector(options: {
   };
 }
 
-export function createCuaHostScreen(options: CuaHostScreenOptions): HostScreen {
+/** Browsers close a tab with Command-W and the window with Shift added. */
+const TABBED_APPS =
+  /^(?:google chrome|safari|firefox|microsoft edge|brave browser|arc|opera|vivaldi|terminal)$/i;
+
+export function createCuaHostScreen(
+  options: CuaHostScreenOptions,
+): HostScreen & { front: HostScreenFront } {
   let client: Promise<CuaToolClient> | undefined;
   let idle: NodeJS.Timeout | undefined;
   let active = 0;
@@ -349,7 +356,47 @@ export function createCuaHostScreen(options: CuaHostScreenOptions): HostScreen {
     }
   }
 
+  const frontWindows = async (signal: AbortSignal): Promise<FrontWindow[]> =>
+    (await listApps(signal))
+      .filter((app) => app.running && app.pid !== options.selfPid)
+      // The driver reports which app is in front; the rest have no order.
+      .sort((a, b) => Number(b.active === true) - Number(a.active === true))
+      .map((app) => ({
+        id: String(app.pid),
+        app: app.name,
+        programs: [app.name, app.bundle_id].flatMap((name) => (name ? [name.toLowerCase()] : [])),
+        ...(app.active ? {} : { minimized: true }),
+      }));
+
+  const front: HostScreenFront = {
+    windows: frontWindows,
+    async perform(window: FrontWindow, step: FrontStep, signal) {
+      const pid = Number(window.id);
+      const press = (key: string, modifiers: readonly string[] = []) =>
+        modifiers.length
+          ? call("hotkey", { pid, keys: [...modifiers, key] }, signal)
+          : call("press_key", { pid, key }, signal);
+      switch (step.kind) {
+        case "key":
+          for (let time = 0; time < (step.times ?? 1); time += 1)
+            await press(step.key === "backspace" ? "delete" : step.key, step.modifiers);
+          return;
+        case "type":
+          await call("type_text", { pid, text: step.text }, signal);
+          return;
+        case "scroll":
+          await call("scroll", { pid, direction: step.direction, amount: step.amount }, signal);
+          return;
+        case "window":
+          if (step.action === "minimize") await press("m", ["cmd"]);
+          else await press("w", TABBED_APPS.test(window.app) ? ["cmd", "shift"] : ["cmd"]);
+          return;
+      }
+    },
+  };
+
   return {
+    front,
     async observe(scope, app, observeOptions) {
       return observeTarget(await target(app, scope.signal), scope.signal, observeOptions?.query);
     },

@@ -66,6 +66,8 @@ export const hostComputerRequest = z.discriminatedUnion("method", [
   z.object({ ...base, method: z.literal("writeFile"), file }),
   z.object({ ...base, method: z.literal("screenObserve"), ...hostScreenMethods.screenObserve }),
   z.object({ ...base, method: z.literal("screenAct"), ...hostScreenMethods.screenAct }),
+  z.object({ ...base, method: z.literal("screenApps"), ...hostScreenMethods.screenApps }),
+  z.object({ ...base, method: z.literal("screenRun"), ...hostScreenMethods.screenRun }),
   z.object({ ...base, method: z.literal("screenPoint"), ...hostScreenMethods.screenPoint }),
   z.object({
     ...base,

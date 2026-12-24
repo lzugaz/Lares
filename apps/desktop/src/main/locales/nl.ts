@@ -277,8 +277,8 @@ export const NL_MESSAGES: Record<string, string> = {
   "Use this computer instead": "In plaats daarvan deze computer gebruiken",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Je computer heeft een gratis app genaamd Docker Desktop nodig om Lares te draaien. Download en installeer de app en open hem één keer. Lares gaat dan zelf verder.",
-  "Send the window in front to a bot when you press the shortcut?":
-    "Het voorste venster naar een bot sturen als je op de sneltoets drukt?",
+  "Look at the window in front when you press the shortcut?":
+    "Naar het voorste venster kijken wanneer je de sneltoets indrukt?",
   "Let {bot} use this computer until you stop?":
     "{bot} deze computer laten gebruiken tot je stopt?",
 };

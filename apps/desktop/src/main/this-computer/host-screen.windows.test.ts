@@ -35,6 +35,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows screen c
         requestScreenCapture: async () => [],
       },
       locked: () => false,
+      openPage: async () => undefined,
     })!;
     notepad = spawn("notepad.exe", { detached: true, stdio: "ignore" });
     await sleep(3_000);
@@ -46,6 +47,16 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows screen c
     await sleep(500);
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   });
+
+  it("lists the Start menu's apps and refuses one that is not installed", async () => {
+    const { installed, windows } = await screen.apps!(scope);
+    console.log(JSON.stringify({ installed, windows }));
+    expect(installed.length).toBeGreaterThan(0);
+    expect(windows.map((window) => window.app.toLowerCase())).toContain("notepad");
+    await expect(screen.run!(scope, [{ kind: "open", app: "lares-missing-app" }])).resolves.toEqual(
+      { completed: 0, missing: ["lares-missing-app"] },
+    );
+  }, 120_000);
 
   it("observes Notepad, writes into it in the background, and reads the text back", async () => {
     const before = await screen.observe(scope, "notepad");

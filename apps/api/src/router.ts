@@ -44,6 +44,7 @@ import type {
   ProviderCatalogCache,
   PushTokenStore,
   RemoteConnectorDependencies,
+  ScreenHelperDeps,
   TelegramBots,
   TicketChangeNotifier,
   UserCloudAgents,
@@ -60,6 +61,7 @@ import type { CreditCode } from "./billing/credit-codes.js";
 import { apiKeysRoutes } from "./bot-access/api-key-routes.js";
 import type { VoiceDeps } from "./calls/voice.js";
 import type { AppEnv } from "./env.js";
+import { screenHelperRoutes } from "./live/screen-helper-routes.js";
 import { meetingCalendarRoutes } from "./meetings/calendar/calendar-routes.js";
 import type { createMeetingAnswers } from "./meetings/meeting-answers.js";
 import { meetingRoutes } from "./meetings/meeting-routes.js";
@@ -126,6 +128,8 @@ export interface RouterDeps {
   browserEgressEnabled?: boolean;
   /** Every computer a bot may reach, this server's own screen included: what Live can use. */
   liveDevices?: Pick<UserDeviceGateway, "connected">;
+  /** The floating box's own screen helper, which works without a bot. */
+  screenHelper?: Omit<ScreenHelperDeps, "prisma">;
   prisma: PrismaClient;
   events: ThreadEvents;
   boardEvents: BoardEvents;
@@ -283,6 +287,7 @@ export function createRouter(deps: RouterDeps) {
     ...pagesRoutes(ctx),
     ...pinsRoutes(ctx),
     ...liveRoutes(ctx),
+    ...screenHelperRoutes(ctx),
     ...collectionsRoutes(ctx),
     ...tablesRoutes(ctx),
     ...calendarRoutes(ctx),

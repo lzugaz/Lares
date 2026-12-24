@@ -6,7 +6,7 @@ import { SandboxFileTooLargeError } from "@lares/adapter-kit";
 import { DesktopSandboxProvider } from "../../providers/computer/desktop/desktop-sandbox.js";
 import { WorkspacePathError } from "../screens/computer-support.js";
 import type { HostScreen } from "../screens/host-screen.js";
-import { HostScreenError } from "../screens/host-screen.js";
+import { HostScreenError, hostScreenFailure } from "../screens/host-screen.js";
 import { BrowserEgressRefusedError } from "./browser-egress-destination.js";
 import type { HostComputerFrame, HostComputerRequest } from "./host-computer-protocol.js";
 import {
@@ -97,11 +97,24 @@ export function createHostComputerRunner(options: {
         await options.browserEgress(input, context.signal);
         break;
       case "screenObserve":
-        yield await screen().observe(scope, input.app, { query: input.query });
+        yield await screen().observe(scope, input.app, { query: input.query, image: input.image });
         break;
       case "screenAct":
         yield await screen().act(scope, input.app, input.actions);
         break;
+      case "screenApps":
+      case "screenRun": {
+        const { apps, run } = screen();
+        if (!apps || !run)
+          throw new HostScreenError("Screen control is not available on this computer.");
+        try {
+          yield input.method === "screenRun" ? await run(scope, input.steps) : await apps(scope);
+        } catch (error) {
+          if (!(error instanceof HostScreenError)) throw error;
+          yield hostScreenFailure(error);
+        }
+        break;
+      }
       case "screenPoint": {
         const { x, y, label, shape } = input;
         const point = screen().point;

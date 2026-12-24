@@ -10,6 +10,7 @@ import {
   HOST_SCREEN_MAX_IMAGE_DIMENSION,
   HostScreenError,
 } from "./host-screen.js";
+import type { FrontStep, FrontWindow, HostScreenFront } from "./host-screen-steps.js";
 
 /** The JSON envelope every agent-desktop command prints. */
 export interface AgentDesktopEnvelope {
@@ -119,7 +120,7 @@ export function agentDesktopCli(options: {
           if (envelope) return resolve(envelope);
           reject(
             error?.syscall?.startsWith("spawn")
-              ? new HostScreenError(SCREEN_DRIVER_BLOCKED_MESSAGE)
+              ? new HostScreenError(SCREEN_DRIVER_BLOCKED_MESSAGE, "setup")
               : (error ?? new Error("no envelope")),
           );
         },
@@ -142,7 +143,9 @@ function parseEnvelope(stdout: string): AgentDesktopEnvelope | undefined {
  * never moves the pointer, types through the keyboard, or brings a window forward, so gestures
  * that only exist as physical input are refused with a way around them.
  */
-export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOptions): HostScreen {
+export function createAgentDesktopHostScreen(
+  options: AgentDesktopHostScreenOptions,
+): HostScreen & { front: HostScreenFront } {
   const close = new AbortController();
   // The latest snapshot per window: element numbers in actions refer to it.
   const snapshots = new Map<string, string>();
@@ -343,13 +346,16 @@ export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOpti
     found: Target,
     signal: AbortSignal,
     query?: string,
+    picture = true,
   ): Promise<HostScreenObservation> {
     const [{ tree, title }, image] = await Promise.all([
       rows(found, signal, query),
       // The tree is what bots act on; a window that refuses capture still has one.
-      screenshot(found, signal).catch((error) => {
-        if (!(error instanceof HostScreenError)) throw error;
-      }),
+      picture
+        ? screenshot(found, signal).catch((error) => {
+            if (!(error instanceof HostScreenError)) throw error;
+          })
+        : undefined,
     ]);
     return { app: found.name, ...(title ? { title } : {}), tree, ...(image ? { image } : {}) };
   }
@@ -459,9 +465,76 @@ export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOpti
     }
   }
 
+  /** Steps the person asked for and is watching, so these alone may use their keyboard. */
+  async function performInFront(window: FrontWindow, step: FrontStep, signal: AbortSignal) {
+    const scope = ["--window-id", window.id];
+    const run = (...args: string[]) => call(window.app, args, signal);
+    switch (step.kind) {
+      case "key": {
+        const name = step.key.toLowerCase();
+        // The driver's delete is Backspace, as on a Mac keyboard.
+        const key = name === "delete" ? "forwarddelete" : name;
+        const modifiers = [...new Set((step.modifiers ?? []).map((held) => MODIFIERS[held]))];
+        for (let time = 0; time < (step.times ?? 1); time += 1)
+          await run("--headed", "press", ...scope, "--", [...modifiers, key].join("+"));
+        return;
+      }
+      case "type": {
+        await run("focus-window", ...scope);
+        const field = await first(run, ["find", ...scope, "--state", "focused=true"]);
+        if (!field)
+          throw new HostScreenError(
+            "Click where the text should go, then ask for it again.",
+            "no-field",
+          );
+        await run("--headed", "type", "--", field, step.text);
+        return;
+      }
+      case "scroll":
+        return perform(
+          { name: window.app, windowId: window.id },
+          { kind: "scroll", direction: step.direction, amount: step.amount },
+          signal,
+        );
+      case "window":
+        // The driver holds back Alt+F4 unless told it is meant; the app still asks to save.
+        if (step.action === "close")
+          await run("--headed", "press", ...scope, "--force", "--", "alt+f4");
+        else await run("minimize", ...scope);
+        return;
+    }
+  }
+
+  const front: HostScreenFront = {
+    async windows(signal) {
+      return (await listWindows("", signal)).flatMap((window) =>
+        window.pid === options.selfPid ||
+        window.accessible === false ||
+        window.visible === false ||
+        !window.title
+          ? []
+          : [
+              {
+                id: window.id,
+                app: appName(window),
+                title: window.title,
+                programs: [appName(window).toLowerCase()],
+                ...(window.minimized ? { minimized: true } : {}),
+              },
+            ],
+      );
+    },
+    async focus(window, signal) {
+      await call(window.app, ["focus-window", "--window-id", window.id], signal);
+    },
+    perform: performInFront,
+  };
+
   return {
+    front,
     async observe(scope, app, observeOptions) {
-      return observeTarget(await target(app, scope.signal), scope.signal, observeOptions?.query);
+      const { query, image } = observeOptions ?? {};
+      return observeTarget(await target(app, scope.signal), scope.signal, query, image);
     },
     act(scope, app, actions) {
       // Find the window again each time: the last action may have closed it or opened another.

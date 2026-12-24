@@ -28,6 +28,18 @@ Nous Research, used under the MIT License:
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
+Plain screen commands (packages/core/src/computers/screen-command.ts) and the
+table of consequential button labels (packages/core/src/live/consequential-label.ts)
+adapt the command router and safety rules of Tandem,
+https://github.com/Piyusinha/open-skydive-alternative, Copyright (c) 2026
+Piyush Sinha and Tandem contributors, used under the MIT License above.
+
+Finding and starting installed apps
+(packages/adapters/src/computers/screens/installed-apps.ts) adapts the app
+launcher of Open Source Skydive,
+https://github.com/PansaLegrand/open-source-skydive, Copyright 2026 Open Source
+Skydive contributors, used under the Apache License, Version 2.0.
+
 Lares is a modified version of Rakazo (https://github.com/elie222/rakazo),
 Copyright Rakazo contributors, used under the Apache License, Version 2.0.
 Files changed for Lares are recorded in this repository's git history, which

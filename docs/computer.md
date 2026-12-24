@@ -94,19 +94,32 @@ on a connected server before its first command there too, unless a Block rule re
 in this space** covers the rest of that space, in any chat. Bots use your apps only in chats you
 start with your own bots, never from routines or other people's messages.
 
-### Ask about your screen
+### Do things from anywhere
 
 Turn on **Ask about my screen** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
-opens a small box above your other windows. It has taken a picture of the window in front, or of
-the whole screen when that window can't be captured, and shows it as a thumbnail you can remove
-with **×**. Pick a bot, ask your question, and the answer streams into the box. **Open in Lares**
-continues the chat in the full app. **Do it for me** asks the bot to do it on your computer, and
-the usual approvals apply: approve in the app. Choose another shortcut by clicking it in settings;
-it must include Command, Control or Alt.
+opens a small box above your other windows. Type what you want, or press the microphone and say it,
+and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
+takes part and nothing is written to a chat. The box shows each step and the result, and puts itself
+away when there is nothing to read. **Stop** or **Esc** ends the work. Choose another shortcut by
+clicking it in settings; it must include Command, Control or Alt.
 
-On a Mac, allow Lares under **Screen Recording** in System Settings the first time. Windows asks
-for nothing.
+**Plain commands need no model** and run at once: open or switch to an app, open a website, new, close or reopen a tab, close or minimize a window, type text, press keys, copy, paste
+and similar, and scroll, alone or joined with "and". They are recognized in English, and only when
+that is clearly all you said. Everything else goes to the model you chose for yourself, which reads
+the window's text first and takes a picture only when it needs one.
+
+**It asks first** in the box, with **Approve** and **Skip**, before a button that sends, posts, buys,
+deletes, signs or discards; before Return, Delete and unusual shortcuts; before a web address the
+screen suggested rather than you; and before anything else your model does not clearly judge safe.
+Your approval rules for using your computer apply too: a Block rule refuses, and an Ask rule asks
+every time. The check can be wrong, so watch what it does on anything that matters.
+
+It needs **Let bots use this computer**. Without that, and on Linux, it can still answer a question
+about the window in front: the box shows the picture it took, which you can remove with **×**. On a
+Mac, allow Lares under **Accessibility** and **Screen Recording** in System Settings the first time.
+
+**Send to** your assistant hands the request to that bot's chat instead, for longer work.
 
 ### Share your screen in a call
 
@@ -117,58 +130,33 @@ screen changed, at most every 2 seconds, scaled to 1280 pixels on its long edge.
 spoken turn sees the latest pictures (up to three, for motion). Say "do that for me" and the bot
 uses your computer, with the usual approvals. Sharing stops when you hang up or close the window.
 
-Both only work with a bot whose model takes images. If it doesn't, Lares sends no picture and says
+This only works with a bot whose model takes images. If it doesn't, Lares sends no picture and says
 so; pick a vision model, for example a local Qwen3-VL or Gemma 4 from the model list. With
 [privacy mode](./account.md#privacy-mode) on, pictures go only to models on this computer or network.
 
 Pictures live in memory for the turn that uses them. They are never saved to disk, to logs or to
-the chat history; the transcript keeps no picture of a shared screen. A screenshot you attach in
-the box is an ordinary attachment you chose to send.
+the chat history; the transcript keeps no picture of a shared screen.
 
 ### Live mode
 
-Live is a spoken session: you talk, and one of your own bots sees your screen and works your
-computer as you go. It needs the desktop app on a Mac or Windows, a bot whose model takes images,
-and a way to hear you: the Mac's own speech recognition, or a voice provider that transcribes.
+Live is the same box by voice, hands free: you talk, and Lares does it on your computer as you go.
+It needs the desktop app on a Mac or Windows and a way to hear you: the Mac's own speech recognition,
+or a voice provider that transcribes. No bot takes part and nothing is written to a chat.
 
-**Start it** with **Live** in the Ask about my screen box, or turn on **Live** in **Settings →
-Computers** and press its shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once:
-**Let _bot_ use this computer until you stop?** A small pill then stays on top of your other windows, showing the bot, whether it is listening or
-working, and **Stop**. It grows only when there is something to read or tap, and you can drag it.
-It doesn't take focus, so you stay in the window you were using; using your mouse or keyboard while
-the bot is working pauses it (see **Taking over**). The bot is the one picked in the box, or the
-last one you used there.
+**Start it** with **Live** in the box, or turn on **Live** in **Settings → Computers** and press its
+shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once: **Let Lares use this
+computer until you stop?** A small pill then stays on top of your other windows, showing whether it
+is listening or what it is doing, and **Stop**. It grows only when there is something to read or
+tap, and you can drag it. It doesn't take focus, so you stay in the window you were using.
 
-**What it sees.** The display under your pointer, scaled to 1280 pixels on its long edge and sent
-when it changes, a few times a second at most. The bot's next turn gets the latest picture. The
-same rules as screen sharing apply: pictures are held in memory only, and with privacy mode on go
-only to a model on this computer or network. The bar is left out of the picture where the system
-allows it.
+**Talking.** Each request is heard when you pause. A new request stops the work in hand, and talking
+over a spoken reply stops it. Replies are spoken when a voice is connected and shown otherwise.
 
-**Talking.** Where the recognizer reports words as you speak (the Mac's), the bot starts on a
-request as soon as it holds still for a moment, and gets the rest when you finish. Talking over the
-bot stops its voice, and a new request stops the work in hand. With a transcription provider, each
-request is heard when you pause.
+**What asks first** is the same as in the box. Speech never answers **Approve** or **Skip**.
 
-**What runs without asking.** Under the one confirmation, the bot can look at apps, scroll, move
-around with navigation keys, and take steps that only open, select, search or draft. Before any
-other click, keystroke or typing runs, the bot's own model checks it against the window; anything
-that would send, post, pay, order, delete, submit a form, change settings or enter a secret, every
-terminal command, and anything the check cannot clearly pass, waits for **Approve** or **Skip** on
-the bar. Speech never answers these. The check is a model's judgment and can be wrong, so watch
-what the bot does on anything that matters.
-
-**Taking over.** While the bot works, move the mouse or type and its actions stop at once; say what
-you want next to go on. **Esc** pauses it, **Esc** twice ends Live, as do **Stop** and saying
-"stop". Live holds the Esc key while it runs, so other apps don't see it.
-
-The bot can also **point**: it draws a ring or arrow with a short label over your screen, which
-clicks pass through.
-
-**The grant** is kept by the server for one session, one bot, its chat and this computer. It ends
-when you stop Live, about a minute after the app quits or loses the server, or after 10 minutes in
-which you say nothing and the bot does nothing. Ending it stops only the work you asked for by
-voice; typed tasks and routines carry on. Starting Live again ends any earlier session.
+**Taking over.** While it works, move the mouse or type and it stops at once; say what you want next
+to go on. **Esc** stops the work, **Esc** twice ends Live, as do **Stop** and saying "stop". Live
+holds the Esc key while it runs, so other apps don't see it.
 
 > [!WARNING]
 > A bot with access to your computer can read your files and run programs as you. Only turn it on

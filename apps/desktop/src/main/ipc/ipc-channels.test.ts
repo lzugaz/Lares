@@ -14,7 +14,8 @@ const PRELOADS = {
   setup: "preload/setup-preload.cjs",
   pageApp: "preload/page-app-preload.cjs",
   askScreen: "preload/preload.cjs",
-  appOrLive: "preload/preload.cjs",
+  appOrFloating: "preload/preload.cjs",
+  floating: "preload/preload.cjs",
   liveBar: "preload/preload.cjs",
 } as const satisfies Record<IpcWindow, string>;
 type Preload = (typeof PRELOADS)[IpcWindow];

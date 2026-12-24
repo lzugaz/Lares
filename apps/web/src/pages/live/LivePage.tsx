@@ -1,25 +1,25 @@
-import type { Bot } from "@lares/contracts";
-import { narrateTool } from "@lares/core";
 import { Button } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Navigate, useSearchParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
 import { pendingVoiceConsent, subscribeVoiceConsent } from "../../lib/calls/voice-consent";
 import { desktopBridge } from "../../lib/platform/desktop";
-import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
-import { rpc } from "../../lib/query/rpc";
+import { useSpaceQueries } from "../../lib/query/query";
 import { useEventListener } from "../../lib/use-event-listener";
-import { useAskThread } from "../ask-screen/use-ask-thread";
+import { ScreenHelperView, useScreenHelperWords } from "../screen-helper/ScreenHelperView";
+import { screenHelperApi } from "../screen-helper/screen-helper-api";
+import type { ScreenHelperSession } from "../screen-helper/screen-helper-session";
+import { createScreenHelperSession } from "../screen-helper/screen-helper-session";
 import type { LiveBridge } from "./live-deps";
 import { liveDeps } from "./live-deps";
 import type { LiveEngine } from "./live-engine";
 import { createLiveEngine } from "./live-engine";
 import { useMicLevel } from "./use-mic-level";
 
-/** The floating Live bar: what the bot hears and does, and the person's say over it. */
+/** The floating Live bar: what is heard and done, and the person's say over it. */
 export function LivePage() {
   const live = desktopBridge()?.live;
   if (!live) return <Navigate to="/app" replace />;
@@ -27,46 +27,26 @@ export function LivePage() {
 }
 
 function LiveBar({ live }: { live: LiveBridge }) {
-  const userId = useQueryUserId();
   const queries = useSpaceQueries();
-  const [params] = useSearchParams();
-  const bots = useQuery({
-    queryKey: [`user:${userId ?? ""}`, "liveBots"],
-    queryFn: () => rpc.bots.list(),
-  });
   const voice = useQuery(queries.voice.status.queryOptions());
-  const wanted = params.get("bot") ?? localStorage.getItem("lares.askScreenBot");
-  const choices = (bots.data ?? [])
-    .filter((bot: Bot) => !bot.archivedAt)
-    .sort((a: Bot, b: Bot) => b.updatedAt.localeCompare(a.updatedAt));
-  const bot = choices.find((candidate) => candidate.id === wanted) ?? choices[0];
-  const botId = bot?.id;
-  const botName = bot?.name;
-  // Voice settings that could not be read leave on-device listening and a silent bot.
+  // Voice settings that could not be read leave on-device listening and no spoken replies.
   const voiceKnown = voice.isFetched;
   const ready = Boolean(voice.data?.ready);
   const transcribe = Boolean(voice.data?.transcribe);
+  const [helper] = useState(() => createScreenHelperSession(screenHelperApi));
   const [engine, setEngine] = useState<LiveEngine | null>(null);
   useEffect(() => {
-    if (!botId || !botName || !voiceKnown) return;
-    const next = createLiveEngine(
-      liveDeps(live, { id: botId, name: botName }, { ready, transcribe }),
-    );
+    if (!voiceKnown) return;
+    const next = createLiveEngine(liveDeps(live, helper, { ready, transcribe }));
     setEngine(next);
     void next.start();
-    return () => void next.end();
-  }, [live, botId, botName, voiceKnown, ready, transcribe]);
-  useEventListener(window, "pagehide", () => void engine?.end());
+    return () => next.end();
+  }, [live, helper, voiceKnown, ready, transcribe]);
+  useEventListener(window, "pagehide", () => engine?.end());
   return (
     <>
-      {engine && botName ? (
-        <LiveControls
-          engine={engine}
-          botId={botId ?? null}
-          botName={botName}
-          spoken={ready}
-          onExpand={live.expand}
-        />
+      {engine ? (
+        <LiveControls engine={engine} helper={helper} spoken={ready} onExpand={live.expand} />
       ) : null}
       <AiDataConsentPrompt />
     </>
@@ -75,34 +55,30 @@ function LiveBar({ live }: { live: LiveBridge }) {
 
 function LiveControls({
   engine,
-  botId,
-  botName,
+  helper,
   spoken,
   onExpand,
 }: {
   engine: LiveEngine;
-  botId: string | null;
-  botName: string;
+  helper: ScreenHelperSession;
   spoken: boolean;
   onExpand: LiveBridge["expand"];
 }) {
   const { t } = useLingui();
+  const words = useScreenHelperWords();
   const state = useSyncExternalStore(engine.subscribe, engine.state);
-  const thread = useAskThread(botId);
-  useEffect(() => engine.onThread(thread), [engine, thread]);
+  const work = useSyncExternalStore(helper.subscribe, helper.state);
   const consent = useSyncExternalStore(subscribeVoiceConsent, pendingVoiceConsent);
-  // Small unless there is something to read or tap: a reply nobody can say is read here.
-  const expanded = Boolean(
-    state.approval ||
-      state.problem ||
-      state.waitingElsewhere ||
-      consent ||
-      (!spoken && state.reply),
-  );
-  useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const failed = state.phase === "failed";
+  // Small unless there is something to read or tap: a reply nobody can say is read here.
+  const reading = Boolean(
+    work.ask || work.problem || (!spoken && work.text && work.status === "done"),
+  );
+  const expanded = reading || Boolean(state.problem || consent);
+  useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const level = useMicLevel(!failed && state.phase !== "starting" && state.phase !== "ended");
-  const doing = state.approval
+  const step = work.steps.at(-1);
+  const doing = work.ask
     ? t`Waiting for your approval`
     : state.phase === "starting"
       ? t`Starting`
@@ -111,16 +87,11 @@ function LiveControls({
         : state.phase === "paused"
           ? t`Paused while you use your computer`
           : state.phase === "working"
-            ? toolLine(state.tool)
+            ? step
+              ? words.step(step)
+              : t`Working`
             : t`Listening`;
-
-  function toolLine(tool: string | null) {
-    if (tool === "user_computer_observe") return t`Looking at the screen`;
-    if (tool === "user_computer_act") return t`Using your computer`;
-    if (tool === "user_computer_point") return t`Pointing`;
-    if (tool === "user_computer_shell") return t`Running a command`;
-    return (tool && narrateTool(tool)) || t`Working`;
-  }
+  const openSettings = desktopBridge()?.askScreen?.openSettings;
 
   return (
     <main className="flex h-screen flex-col justify-center gap-2 overflow-hidden bg-background px-3 py-2 text-foreground">
@@ -130,17 +101,14 @@ function LiveControls({
           className="size-3 shrink-0 rounded-full bg-primary transition-transform"
           style={{ transform: `scale(${1 + level})` }}
         />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-body font-medium">{botName}</p>
-          <p className="truncate text-body-sm text-muted-foreground" aria-live="polite">
-            {doing}
-          </p>
-        </div>
+        <p className="min-w-0 flex-1 truncate text-body" aria-live="polite">
+          {doing}
+        </p>
         <Button
           variant="secondary"
           size="sm"
           className="[app-region:no-drag]"
-          onClick={() => void engine.end()}
+          onClick={() => engine.end()}
         >
           {failed ? t`Close` : t`Stop`}
         </Button>
@@ -151,30 +119,13 @@ function LiveControls({
           {t`Try again`}
         </Button>
       ) : null}
-      {state.approval || state.waitingElsewhere || state.reply ? (
-        <div className="min-h-0 flex-1 overflow-y-auto text-body-sm" dir="auto">
-          {state.approval ? (
-            <>
-              <p className="font-medium">{state.approval.text}</p>
-              <p className="whitespace-pre-wrap break-words text-muted-foreground">
-                {state.approval.detail}
-              </p>
-            </>
-          ) : state.waitingElsewhere ? (
-            <p>{t`Answer it in Lares to continue.`}</p>
-          ) : (
-            <p className="text-muted-foreground">{state.reply}</p>
-          )}
-        </div>
-      ) : null}
-      {state.approval ? (
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" size="sm" onClick={() => void engine.answer("deny")}>
-            {t`Skip`}
-          </Button>
-          <Button size="sm" onClick={() => void engine.answer("allow")}>
-            {t`Approve`}
-          </Button>
+      {reading ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <ScreenHelperView
+            state={work}
+            onAnswer={(allow) => void helper.answer(allow)}
+            openSettings={openSettings && ((page) => void openSettings(page))}
+          />
         </div>
       ) : null}
     </main>

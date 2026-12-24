@@ -6,12 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Say it and it happens.** The floating box now does what you type or say on your own computer straight away, without a bot and without writing to a chat. "Open up google chrome and open new tab" and other plain commands need no model at all; the rest uses the model you chose. Anything that sends, buys, deletes or changes settings asks in the box first ([Do things from anywhere](docs/computer.md#do-things-from-anywhere)).
+
 ### Changed
 
 - **Product cards fill themselves in.** When a bot shows products, a missing photo, price or rating is read from the shop's own page, and bots see a page's stated price and stock when they open it. A product without a photo still gets its card, and links go to the product itself, never to a search or a store's home page.
 - **"Show them to me" shows them here.** Bots are told to answer it with a card for each thing they named, in the same order, and to open a browser tab only when you ask them to open something.
 - **One card instead of a string of questions.** A bot can ask up to three questions on one card, answered together. Leave one blank and the bot decides.
 - **Do it now, and refine it now.** Bots are told to start with a useful first answer and say what they assumed, and to treat "a knife under $100" as a change to that work rather than something to schedule. A bot that schedules a one-time routine while you wait is reminded to do the work now if that is what you wanted.
+- **Live works the same way.** What you say is done on your computer directly instead of being sent to a bot's chat. To give longer work to a bot, use **Send to** in the box.
+- **The box and Live say what is missing.** No model connected, access not allowed, an app that isn't installed or a locked screen each get their own message, with a button to the setting that fixes it where there is one.
 - **A cleaner window on Windows.** The app runs to the top edge, with the minimize, maximize and close buttons in the app's own colors instead of a white title bar.
 - **Calls answer sooner.** Bots reply on a call without a long think first, and start speaking after the first few words instead of a whole sentence.
 

@@ -270,8 +270,7 @@ export const KO_MESSAGES: Record<string, string> = {
   "Use this computer instead": "대신 이 컴퓨터 사용",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "Lares를 실행하려면 Docker Desktop이라는 무료 앱이 필요합니다. 다운로드해 설치한 뒤 한 번 열어 주세요. 이후에는 Lares가 알아서 진행합니다.",
-  "Send the window in front to a bot when you press the shortcut?":
-    "단축키를 누르면 맨 앞 창을 봇에 보낼까요?",
+  "Look at the window in front when you press the shortcut?": "단축키를 누를 때 맨 앞 창을 볼까요?",
   "Let {bot} use this computer until you stop?":
     "중지할 때까지 {bot}이(가) 이 컴퓨터를 사용하도록 허용할까요?",
 };

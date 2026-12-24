@@ -21,7 +21,21 @@ export function liveHostScreen(
   controls: LiveControls,
   point: (mark: HostScreenPoint) => Promise<void>,
 ): HostScreen {
+  const { apps, run } = screen;
+  const isEscape = (key: string) => /^esc(ape)?$/i.test(key);
   return {
+    ...(apps && { apps: (scope) => apps(scope) }),
+    ...(run && {
+      // The person asked for these steps themselves just now, so they are not a takeover either.
+      run: (scope, steps) => {
+        const takeover = controls.current();
+        const all = () => run(scope, steps);
+        const during = () => (takeover ? takeover.during(all) : all());
+        return steps.some((step) => step.kind === "key" && isEscape(step.key))
+          ? controls.pressingEscape(during)
+          : during();
+      },
+    }),
     observe: (scope, app, options) => screen.observe(scope, app, options),
     act(scope, app, actions) {
       const takeover = controls.current();
@@ -46,9 +60,7 @@ export function liveHostScreen(
             actions,
           ),
         );
-      const escapes = actions.some(
-        (action) => action.kind === "key" && /^esc(ape)?$/i.test(action.key),
-      );
+      const escapes = actions.some((action) => action.kind === "key" && isEscape(action.key));
       return escapes ? controls.pressingEscape(run) : run();
     },
     point,

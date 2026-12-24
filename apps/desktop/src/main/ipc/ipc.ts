@@ -3,6 +3,7 @@ import { ipcMain } from "electron";
 import {
   askScreenTarget,
   desktop,
+  floatingTarget,
   liveTarget,
   permissionTarget,
   replacedAppTarget,
@@ -41,8 +42,10 @@ export function sentFrom(window: IpcWindow, event: IpcCaller): boolean {
     if (window === "pageApp") return fromPageAppShell(desktop.pageAppWindow, event);
     if (window === "askScreen") return fromAppFrame(askScreenTarget(), event);
     if (window === "liveBar") return fromAppFrame(liveTarget(), event);
-    if (window === "appOrLive")
-      return fromAppFrame(permissionTarget(), event) || fromAppFrame(liveTarget(), event);
+    const floating = floatingTarget(event.sender);
+    if (window === "floating") return fromAppFrame(floating, event);
+    if (window === "appOrFloating")
+      return fromAppFrame(permissionTarget(), event) || fromAppFrame(floating, event);
     if (window !== "setup")
       return (
         fromAppFrame(permissionTarget(), event) ||
@@ -70,7 +73,9 @@ export function sentFrom(window: IpcWindow, event: IpcCaller): boolean {
  * window is still reported.
  */
 function expected(window: IpcWindow, event: IpcCaller): boolean {
-  return (window === "app" || window === "appOrLive") && fromAppFrame(replacedAppTarget(), event);
+  return (
+    (window === "app" || window === "appOrFloating") && fromAppFrame(replacedAppTarget(), event)
+  );
 }
 
 /** A page that keeps calling cannot flood the reports, and one early report cannot hide a later caller. */

@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { promisify } from "node:util";
@@ -12,6 +13,10 @@ import {
 import { createCuaHostScreen, cuaDriverConnector } from "@lares/adapters/cua-host-screen";
 import type { HostScreen } from "@lares/adapters/host-screen";
 import { HostScreenError } from "@lares/adapters/host-screen";
+import type { HostScreenFront } from "@lares/adapters/host-screen-steps";
+import { hostScreenSteps } from "@lares/adapters/host-screen-steps";
+import type { InstalledApps } from "@lares/adapters/installed-apps";
+import { macInstalledApps, windowsInstalledApps } from "@lares/adapters/installed-apps";
 
 export const SCREEN_LOCKED_MESSAGE =
   "The user's screen is locked, so their apps can't be seen or used. Ask them to unlock it, then try again.";
@@ -44,7 +49,7 @@ export async function ensureScreenPermissions(api: ScreenPermissionApi) {
   if (api.getMediaAccessStatus("screen") !== "granted")
     await api.requestScreenCapture().catch(() => undefined);
   if (!accessibility || api.getMediaAccessStatus("screen") !== "granted")
-    throw new HostScreenError(SCREEN_PERMISSION_MESSAGE);
+    throw new HostScreenError(SCREEN_PERMISSION_MESSAGE, "permission");
 }
 
 export interface ScreenDriverRelease {
@@ -131,7 +136,7 @@ export function screenDriverInstaller(options: {
       await renameSoon(staging, path.dirname(command));
       return command;
     } catch {
-      throw new HostScreenError(SCREEN_DRIVER_DOWNLOAD_MESSAGE);
+      throw new HostScreenError(SCREEN_DRIVER_DOWNLOAD_MESSAGE, "setup");
     } finally {
       await rm(staging, { recursive: true, force: true });
     }
@@ -165,6 +170,15 @@ async function renameSoon(from: string, to: string) {
   }
 }
 
+/** The apps this computer lists as installed, which are the only ones a request can open. */
+function installedApps(platform: NodeJS.Platform): InstalledApps {
+  return platform === "win32"
+    ? windowsInstalledApps({ systemRoot: process.env.SystemRoot ?? "C:\\Windows" })
+    : macInstalledApps({
+        roots: ["/Applications", "/System/Applications", path.join(homedir(), "Applications")],
+      });
+}
+
 /** Screen control for this Mac or Windows PC, or undefined on other platforms. */
 export function createDesktopHostScreen(options: {
   platform: NodeJS.Platform;
@@ -176,8 +190,11 @@ export function createDesktopHostScreen(options: {
   /** A locked screen hides every window, so apps opened behind it show none. */
   locked: () => boolean;
   fitImage?: AgentDesktopHostScreenOptions["fitImage"];
+  /** Opens a page in the person's usual browser. */
+  openPage: (url: string) => Promise<void>;
+  apps?: InstalledApps;
 }): HostScreen | undefined {
-  let screen: HostScreen;
+  let screen: HostScreen & { front: HostScreenFront };
   if (options.platform === "darwin")
     screen = createCuaHostScreen({
       connect: async () =>
@@ -193,9 +210,22 @@ export function createDesktopHostScreen(options: {
     });
   else return undefined;
   const unlocked = () => {
-    if (options.locked()) throw new HostScreenError(SCREEN_LOCKED_MESSAGE);
+    if (options.locked()) throw new HostScreenError(SCREEN_LOCKED_MESSAGE, "locked");
   };
+  const steps = hostScreenSteps({
+    front: screen.front,
+    apps: options.apps ?? installedApps(options.platform),
+    openPage: options.openPage,
+  });
   return {
+    apps: async (scope) => {
+      unlocked();
+      return steps.apps(scope);
+    },
+    run: async (scope, wanted) => {
+      unlocked();
+      return steps.run(scope, wanted);
+    },
     observe: async (scope, app, observeOptions) => {
       unlocked();
       return screen.observe(scope, app, observeOptions);

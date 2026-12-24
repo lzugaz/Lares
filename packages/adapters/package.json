@@ -9,6 +9,8 @@
     "./cua-host-screen": "./src/computers/screens/cua-host-screen.ts",
     "./host-computer-server": "./src/computers/host/host-computer-server.ts",
     "./host-screen": "./src/computers/screens/host-screen.ts",
+    "./host-screen-steps": "./src/computers/screens/host-screen-steps.ts",
+    "./installed-apps": "./src/computers/screens/installed-apps.ts",
     "./meeting-media": "./src/meetings/meeting-media-grant.ts",
     "./model-json": "./src/models/model-json.ts",
     "./context-selection": "./src/runtime/context/context-selection.ts",

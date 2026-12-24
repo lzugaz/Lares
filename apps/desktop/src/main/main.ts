@@ -26,7 +26,7 @@ import { createBrowserAuthHandlers } from "./auth/browser-auth.js";
 import { chooseLinuxKeyring, deviceTokenCipher } from "./auth/device-token-cipher.js";
 import { associatedPasskeyRpIds } from "./auth/passkeys.js";
 import { installSessionPermissions } from "./auth/session-permissions.js";
-import { appWindowTargets, desktop, liveTarget, permissionTarget } from "./desktop-state.js";
+import { appWindowTargets, desktop, floatingTarget, permissionTarget } from "./desktop-state.js";
 import { createUserDeviceAccess, deviceName } from "./devices/user-device.js";
 import { confirmBrowserEgress, registerUserDeviceIpc } from "./devices/user-device-ipc.js";
 import { createLocaleHandler, errorDetail, startDesktopLocale, t, withDetail } from "./i18n.js";
@@ -179,7 +179,7 @@ app.once("will-finish-launching", () => markOnce("rk:main:will-finish-launching"
 app.once("ready", () => markOnce("rk:main:ready"));
 // Includes fresh partitions and popup-created sessions, before they load remote content.
 app.on("session-created", (value) =>
-  installSessionPermissions(value, permissionTarget, liveTarget),
+  installSessionPermissions(value, permissionTarget, floatingTarget),
 );
 const passkeyRpIds = associatedPasskeyRpIds({
   platform: process.platform,
@@ -569,7 +569,7 @@ if (!hasSingleInstanceLock) app.quit();
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) return;
   if (app.isPackaged) registerDeepLinkSchemes(app);
-  installSessionPermissions(session.defaultSession, permissionTarget, liveTarget);
+  installSessionPermissions(session.defaultSession, permissionTarget, floatingTarget);
   const userDataDir = app.getPath("userData");
   startDesktopLocale(
     await readUiLocale(userDataDir),
@@ -654,6 +654,7 @@ app.whenReady().then(async () => {
       }),
       home: path.join(userDataDir, "screen-driver", "home"),
       permissions: screenPermissions,
+      openPage: (url) => shell.openExternal(url),
       locked: () => powerMonitor.getSystemIdleState(1) === "locked",
       fitImage: (png, maxDimension) => {
         const image = nativeImage.createFromBuffer(png);
@@ -665,7 +666,7 @@ app.whenReady().then(async () => {
         return { png: fitted.toPNG(), ...fitted.getSize() };
       },
     });
-  hostScreen = driven && live.screen(driven);
+  hostScreen = desktop.hostScreen = driven && live.screen(driven);
   desktop.userDevices = createUserDeviceAccess({
     userDataDir,
     cipher: deviceTokenCipher(),

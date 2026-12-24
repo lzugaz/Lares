@@ -1,0 +1,126 @@
+import { describe, expect, it } from "vitest";
+import { matchScreenCommand, screenKeyNeedsConfirm, screenWebAddress } from "./screen-command.js";
+
+const steps = (text: string, platform: "darwin" | "win32" = "win32") =>
+  matchScreenCommand(text, platform)?.steps;
+const chrome = { kind: "open", app: "Google Chrome" };
+const newTab = { kind: "key", key: "t", modifiers: ["ctrl"] };
+
+describe("plain screen commands", () => {
+  it("opens a browser and a new tab, however it is joined", () => {
+    for (const text of [
+      "open up google chrome and open new tab",
+      "Open up Google Chrome and open new tab.",
+      "please open chrome, then open a new tab",
+      "open Chrome, open a new tab",
+      "open a new tab in Chrome",
+      "can you open google chrome and then open another tab please",
+    ])
+      expect(steps(text), text).toEqual([chrome, newTab]);
+    expect(steps("open chrome and open new tab", "darwin")).toEqual([
+      chrome,
+      { kind: "key", key: "t", modifiers: ["cmd"] },
+    ]);
+  });
+
+  it("opens pages in the browser that was named", () => {
+    expect(steps("go to youtube")).toEqual([{ kind: "url", url: "https://www.youtube.com/" }]);
+    expect(steps("open github.com/lares")).toEqual([
+      { kind: "url", url: "https://github.com/lares" },
+    ]);
+    const inChrome = [{ kind: "url", url: "https://www.youtube.com/", browser: "Google Chrome" }];
+    expect(steps("open youtube in chrome")).toEqual(inChrome);
+    expect(steps("open chrome and open a new tab and go to youtube")).toEqual(inChrome);
+  });
+
+  it("types what was said, word for word", () => {
+    expect(steps("type salt and pepper, please pass it")).toEqual([
+      { kind: "type", text: "salt and pepper, please pass it" },
+    ]);
+    expect(steps("type copy and paste")).toEqual([{ kind: "type", text: "copy and paste" }]);
+    expect(steps("type hello and press tab")).toEqual([
+      { kind: "type", text: "hello" },
+      { kind: "key", key: "tab" },
+    ]);
+  });
+
+  it("knows shortcuts, scrolling and windows", () => {
+    expect(steps("press ctrl + shift + t")).toEqual([
+      { kind: "key", key: "t", modifiers: ["ctrl", "shift"] },
+    ]);
+    expect(steps("press down three times")).toEqual([{ kind: "key", key: "down", times: 3 }]);
+    expect(steps("scroll down a lot")).toEqual([{ kind: "scroll", direction: "down", amount: 10 }]);
+    expect(steps("close this window")).toEqual([{ kind: "window", action: "close" }]);
+    expect(steps("switch to Visual Studio Code")).toEqual([
+      { kind: "open", app: "Visual Studio Code" },
+    ]);
+  });
+
+  it("confirms keys that can send, delete or quit", () => {
+    for (const text of [
+      "press enter",
+      "type yes and press enter",
+      "press delete",
+      "press backspace",
+      "press cmd q",
+      "press ctrl d",
+      "press ctrl enter",
+    ])
+      expect(matchScreenCommand(text, "win32")?.confirm, text).toBe(true);
+    for (const text of ["press escape", "close tab", "save", "press ctrl t", "type hello"])
+      expect(matchScreenCommand(text, "win32")?.confirm, text).toBe(false);
+    expect(screenKeyNeedsConfirm("Return")).toBe(true);
+    expect(screenKeyNeedsConfirm("+")).toBe(true);
+  });
+
+  it("leaves everything unclear to the model", () => {
+    for (const text of [
+      "",
+      "don't open chrome",
+      "how do I open a new tab",
+      "why did you close the tab",
+      "open chrome and firefox",
+      "open chrome and find cheap flights",
+      "open settings and delete my account",
+      "open the last file I worked on",
+      "open an email to Sam",
+      "open my document",
+      "open readme.md",
+      "open setup.sh",
+      "open file:///etc/passwd",
+      "open javascript:alert(1)",
+      "open https://user:pass@example.com",
+      "open C:\\Windows\\System32\\cmd.exe",
+      "open ../secrets",
+      "start music",
+      "go to sleep",
+      "go to the settings page",
+      "scroll down to the comments",
+      "type a reply to Sam",
+      "type my password",
+      "type something about the sea",
+      "type hello in the search box",
+      "press save",
+      "press the send button",
+      "press enter a hundred times",
+      "close chrome",
+      "copy the file to the desktop",
+      "save as pdf",
+      "send it",
+      "right",
+      "new tab groups are great",
+      "abre google chrome y abre una pestaña nueva",
+      "öffne google chrome",
+      "ouvre un nouvel onglet",
+      "打开谷歌浏览器",
+      "open chrome\nand type rm -rf",
+    ])
+      expect(matchScreenCommand(text, "win32"), text).toBeNull();
+  });
+
+  it("accepts only plain web addresses", () => {
+    expect(screenWebAddress("example.com/a?b=1")).toBe("https://example.com/a?b=1");
+    for (const value of ["ms-settings:privacy", "data:text/html,x", "notes.txt", "localhost"])
+      expect(screenWebAddress(value), value).toBeNull();
+  });
+});

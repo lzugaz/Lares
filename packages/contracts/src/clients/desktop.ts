@@ -122,7 +122,7 @@ export interface DesktopRecentBot {
   icon?: string;
 }
 
-/** The global shortcut that opens a floating box to ask a bot about the front window. */
+/** The global shortcut that opens a floating box to have something done on this computer. */
 export interface DesktopAskScreenSettings {
   enabled: boolean;
   /** An Electron accelerator such as `CommandOrControl+Shift+Space`. */
@@ -144,6 +144,20 @@ export interface DesktopAskScreenCapture {
   needsPermission: boolean;
 }
 
+export interface DesktopAskScreenComputer {
+  /** The paired device a remote server drives; null for the server on this computer. */
+  deviceId: string | null;
+  allowed: boolean;
+}
+
+export const DESKTOP_ASK_SCREEN_SETTINGS_PAGES = [
+  "computer",
+  "models",
+  "confirmations",
+  "billing",
+] as const;
+export type DesktopAskScreenSettingsPage = (typeof DESKTOP_ASK_SCREEN_SETTINGS_PAGES)[number];
+
 interface LaresDesktopAskScreen {
   state: () => Promise<DesktopAskScreenState | null>;
   update: (settings: DesktopAskScreenSettings) => Promise<DesktopAskScreenState | null>;
@@ -153,10 +167,17 @@ interface LaresDesktopAskScreen {
   onShow: (listener: () => void) => () => void;
   /** The box's own page only: shows that chat in the full app. */
   openChat: (target: { botId: string } | { groupId: string }) => Promise<void>;
+  /**
+   * The box and the Live bar: the computer requests run on, and whether the person has allowed
+   * it. Absent on older desktop releases, which cannot run them.
+   */
+  computer?: () => Promise<DesktopAskScreenComputer | null>;
+  /** The box and the Live bar: opens a page of Settings in the full app. */
+  openSettings?: (page: DesktopAskScreenSettingsPage) => Promise<void>;
   close: () => Promise<void>;
 }
 
-/** The global shortcut that starts Live: talk, while a bot sees and works this computer. */
+/** The global shortcut that starts Live: talk, and what you ask is done on this computer. */
 export interface DesktopLiveSettings {
   enabled: boolean;
   /** An Electron accelerator such as `CommandOrControl+Shift+L`. */
@@ -181,7 +202,7 @@ export type DesktopLiveControl = "paused" | "stop";
 interface LaresDesktopLive {
   state: () => Promise<DesktopLiveState | null>;
   update: (settings: DesktopLiveSettings) => Promise<DesktopLiveState | null>;
-  /** The Ask about my screen box only: opens the Live bar for that bot. */
+  /** The Ask about my screen box only: opens the Live bar. The name is only read by older releases. */
   open: (botId: string) => Promise<void>;
   /** The bar's own page only: asks the person, with a native prompt, then starts watching. */
   begin: (botName: string) => Promise<DesktopLiveStart | null>;

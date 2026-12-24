@@ -273,8 +273,8 @@ export const AR_MESSAGES: Record<string, string> = {
   "Use this computer instead": "استخدام هذا الكمبيوتر بدلًا من ذلك",
   "Your computer needs a free app called Docker Desktop to run Lares. Download it, install it and open it once. Lares carries on by itself.":
     "يحتاج جهازك إلى تطبيق مجاني اسمه Docker Desktop لتشغيل Lares. نزّله وثبّته وافتحه مرة واحدة، وسيتابع Lares بنفسه.",
-  "Send the window in front to a bot when you press the shortcut?":
-    "هل تريد إرسال النافذة الأمامية إلى بوت عند الضغط على الاختصار؟",
+  "Look at the window in front when you press the shortcut?":
+    "هل تريد النظر إلى النافذة الأمامية عند الضغط على الاختصار؟",
   "Let {bot} use this computer until you stop?":
     "هل تريد السماح لـ {bot} باستخدام هذا الكمبيوتر إلى أن توقفه؟",
 };

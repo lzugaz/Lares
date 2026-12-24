@@ -10,11 +10,12 @@ import type { PageAppShell } from "../page-apps/app/page-app-shell.js";
 export type IpcWindow =
   | "app"
   | "appOrReplaced"
-  | "appOrLive"
+  | "appOrFloating"
   | "setup"
   | "pageApp"
   | "askScreen"
-  | "liveBar";
+  | "liveBar"
+  | "floating";
 
 type BridgeMethod = (...args: never[]) => unknown;
 
@@ -75,9 +76,16 @@ const liveBar = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChan
   from: "liveBar",
   refused,
 });
-/** Listening, which the app window and the Live bar both do. */
-const appOrLive = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
-  from: "appOrLive",
+/** Either floating window. */
+const floating = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
+  from: "floating",
+  refused,
+});
+/** Listening, which the app window and both floating ones do. */
+const appOrFloating = <Method extends BridgeMethod>(
+  refused: Refused<Method>,
+): IpcChannel<Method> => ({
+  from: "appOrFloating",
   refused,
 });
 const setupPage = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
@@ -109,7 +117,10 @@ export const ipcChannels = {
   "desktop.appIcon.get": appPageLive<Desktop["appIcon"]["get"]>(),
   "desktop.appIcon.set": appPage<Desktop["appIcon"]["set"]>(false),
   "desktop.askScreen.close": askBox<Desktop["askScreen"]["close"]>(undefined),
+  "desktop.askScreen.computer": floating<NonNullable<Desktop["askScreen"]["computer"]>>(null),
   "desktop.askScreen.openChat": askBox<Desktop["askScreen"]["openChat"]>(undefined),
+  "desktop.askScreen.openSettings":
+    floating<NonNullable<Desktop["askScreen"]["openSettings"]>>(undefined),
   "desktop.askScreen.state": appPage<Desktop["askScreen"]["state"]>(null),
   "desktop.askScreen.take": askBox<Desktop["askScreen"]["take"]>(null),
   "desktop.askScreen.update": appPage<Desktop["askScreen"]["update"]>(null),
@@ -149,9 +160,9 @@ export const ipcChannels = {
   "desktop.server.change": appPage<Desktop["server"]["change"]>(undefined),
   "desktop.server.saved": appPage<NonNullable<Desktop["server"]["saved"]>>([]),
   "desktop.server.switch": appPage<NonNullable<Desktop["server"]["switch"]>>(undefined),
-  "desktop.speech.abort": appOrLive<Desktop["speech"]["abort"]>(undefined),
-  "desktop.speech.start": appOrLive<Desktop["speech"]["start"]>(false),
-  "desktop.speech.stop": appOrLive<Desktop["speech"]["stop"]>(undefined),
+  "desktop.speech.abort": appOrFloating<Desktop["speech"]["abort"]>(undefined),
+  "desktop.speech.start": appOrFloating<Desktop["speech"]["start"]>(false),
+  "desktop.speech.stop": appOrFloating<Desktop["speech"]["stop"]>(undefined),
   "desktop.tray.setRecentBots": appPage<Desktop["tray"]["setRecentBots"]>(undefined),
   "desktop.update.check": appPageLive<Desktop["update"]["check"]>(),
   "desktop.update.download": appPageLive<Desktop["update"]["download"]>(),
