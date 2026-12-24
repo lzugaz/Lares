@@ -3,7 +3,7 @@ import type {
   McpSourcePreset,
   PluginMarketplaceEntry,
 } from "@lares/contracts";
-import { SUBMIT_PLUGIN_URL } from "@lares/contracts";
+import { mcpServerConnection, SUBMIT_PLUGIN_URL } from "@lares/contracts";
 import type { CatalogMcpServer } from "@lares/core";
 import {
   addedMcpEndpoints,
@@ -103,6 +103,14 @@ export function PluginBrowse({
         })
       : [];
   const addedEndpoints = addedMcpEndpoints(state.sources, state.mcpServers);
+  const connectedEndpoints = new Set(
+    state.mcpServers
+      .filter((server) => mcpServerConnection(server) === "connected")
+      .map(({ endpoint }) => endpoint),
+  );
+  // One added before its company's client existed still has to sign in.
+  const installedEndpoints = (preset: McpSourcePreset) =>
+    preset.provider ? connectedEndpoints : addedEndpoints;
   const waitingForPublic = searchingPublic && publicCatalog.isFetching;
 
   const installedPlugin = (installedSource: string) =>
@@ -247,7 +255,9 @@ export function PluginBrowse({
               description={preset.description ?? ""}
               logo={preset.logo}
               site={preset.site}
-              installed={Boolean(!preset.account && preset.url && addedEndpoints.has(preset.url))}
+              installed={Boolean(
+                !preset.account && preset.url && installedEndpoints(preset).has(preset.url),
+              )}
               onOpen={() => onOpenPreset(preset)}
             />
           ))}

@@ -1563,6 +1563,10 @@ msgstr "Додати папку"
 msgid "Add header"
 msgstr "Додати заголовок"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Add it under Authorized redirect URIs and create the client."
+msgstr "Додайте його в Authorized redirect URIs і створіть клієнт."
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add item"
 msgstr "Додати елемент"
@@ -2399,10 +2403,6 @@ msgstr "Ставте ботові запитання"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "Попросіть цього бота в чаті налаштувати рутину."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Ask your bot to connect it. All it takes is an app password."
-msgstr "Попросіть бота підключити його. Потрібен лише пароль додатка."
-
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -3195,6 +3195,7 @@ msgstr "Не читає зображення"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3754,12 +3755,14 @@ msgstr "Натисніть на ім'я бота, щоб змінити, як в
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Client ID"
 msgstr "ID клієнта"
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Client secret"
 msgstr "Секрет клієнта"
 
@@ -4136,6 +4139,7 @@ msgstr "Підтвердити вилучення"
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
@@ -4151,7 +4155,9 @@ msgstr "Під'єднати"
 
 #. placeholder {0}: data.calendarLabel
 #. placeholder {0}: list.data.calendarLabel
+#. placeholder {0}: preset.name
 #: apps/mobile/app/meeting-calendar.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Connect {0}"
 msgstr "Під'єднати {0}"
@@ -4279,6 +4285,7 @@ msgstr "Під'єднано"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4401,6 +4408,7 @@ msgstr "Ліміт контексту"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -4593,6 +4601,10 @@ msgstr "Копіювати рядки"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Copy table"
 msgstr "Копіювати таблицю"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Copy the redirect URI, then open {name}'s setup page."
+msgstr "Скопіюйте URI переспрямування й відкрийте сторінку налаштування {name}."
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -5711,6 +5723,7 @@ msgstr "Не вдалося запустити рутину"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -5954,6 +5967,7 @@ msgstr "Не вдалося показати ключ вебхука"
 #: apps/mobile/lib/integrations/mcp-oauth.ts
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Could not sign in"
 msgstr "Не вдалося увійти"
 
@@ -7268,6 +7282,7 @@ msgstr "Готово"
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
@@ -8072,6 +8087,10 @@ msgstr "Завершіть під'єднання в браузері, потім
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Завершіть під'єднання в браузері. Якщо з'єднання досі очікує, виберіть «Під'єднати знову»."
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Finish in your browser."
+msgstr "Завершіть у браузері."
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Finish MCP authorization in the web app."
 msgstr "Завершіть авторизацію MCP у вебзастосунку."
@@ -8310,8 +8329,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "Подаруйте другові {weeks} тижнів безплатно"
 
 #: apps/web/src/components/whats-new/catalog.ts
-msgid "Gmail"
-msgstr "Gmail"
+msgid "Gmail, Calendar and Drive now connect from Integrations."
+msgstr "Gmail, Календар і Диск тепер підключаються в розділі «Інтеграції»."
 
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
@@ -8324,6 +8343,10 @@ msgstr "Перейти до бота"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "Хороша швидкість"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Google apps"
+msgstr "Застосунки Google"
 
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
@@ -11580,6 +11603,10 @@ msgstr "Відкрити {host}"
 msgid "Open {name}"
 msgstr "Відкрити {name}"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Open {name} setup"
+msgstr "Відкрити налаштування {name}"
+
 #: apps/mobile/lib/pages/page-card.tsx
 #: apps/web/src/components/pages/PageCard.tsx
 msgid "Open {title}"
@@ -12110,6 +12137,10 @@ msgstr "Вставити код"
 #: apps/mobile/app/(settings)/agent-import.tsx
 msgid "Paste reply"
 msgstr "Вставити відповідь"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Paste the client ID and secret it shows you."
+msgstr "Вставте показані ідентифікатор клієнта та секрет."
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Paste the code it shows you"
@@ -14515,6 +14546,14 @@ msgstr "Налаштовується на відповідному сервер�
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Set up"
 msgstr "Налаштувати"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up {name} once"
+msgstr "Налаштуйте {name} один раз"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up again"
+msgstr "Налаштувати знову"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
@@ -17175,6 +17214,10 @@ msgstr "Використання з часом"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Use {0}"
 msgstr "Використати {0}"
+
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Use {company} sign-in"
+msgstr "Увійти через {company}"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Use {hostLabel}"

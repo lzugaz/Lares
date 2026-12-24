@@ -13,17 +13,41 @@ knows the address. Choose **Other** to type your server's addresses.
 Most providers want an **app password**: a separate password you create for Lares and can revoke
 without changing your own. The form links to your provider's instructions.
 
-| Provider                        | Email                                                   | Calendar                                 |
-| ------------------------------- | ------------------------------------------------------- | ---------------------------------------- |
-| Gmail                           | Yes, with an app password                               | No. Google Calendar needs Google sign-in |
-| iCloud                          | Yes                                                     | Yes                                      |
-| Yahoo                           | Yes                                                     | Yes                                      |
-| Fastmail                        | Yes                                                     | Yes                                      |
-| Outlook, Hotmail, Microsoft 365 | No. Microsoft no longer accepts passwords for mail apps | No. Outlook has no CalDAV                |
-| Other                           | Any server with IMAP and SMTP over TLS                  | Any CalDAV server over HTTPS             |
+| Provider                        | Email                                                   | Calendar                     |
+| ------------------------------- | ------------------------------------------------------- | ---------------------------- |
+| Gmail                           | Yes, with an app password or Google sign-in             | With Google sign-in          |
+| iCloud                          | Yes                                                     | Yes                          |
+| Yahoo                           | Yes                                                     | Yes                          |
+| Fastmail                        | Yes                                                     | Yes                          |
+| Outlook, Hotmail, Microsoft 365 | No. Microsoft no longer accepts passwords for mail apps | No. Outlook has no CalDAV    |
+| Other                           | Any server with IMAP and SMTP over TLS                  | Any CalDAV server over HTTPS |
 
-For Google Calendar and Outlook, use an app catalog if your server has one, or add an MCP server.
+For Outlook, use an app catalog if your server has one, or add an MCP server.
 See [Connect apps](./integrations.md).
+
+## Sign in with Google
+
+One setup connects Gmail, Google Calendar, Drive, Docs, Sheets and Slides. It is free, and Google
+does not need to review anything when only you use it.
+
+1. In **Integrations**, choose **Google Calendar** or **Google Drive**. From **Gmail**, choose
+   **Use Google sign-in** in the form.
+2. Copy the **Redirect URI** and press **Open Google setup**.
+3. On Google's page, keep **Web application** and **Use this client for an AI-powered agent**, add
+   the address under **Authorized redirect URIs**, and create the client.
+4. Paste the client ID and secret into Lares and press **Continue**.
+5. Press **Connect** beside each app you want and allow it on Google's page.
+
+The desktop app signs in through your own browser, because Google refuses sign-in inside other
+apps' windows. The redirect URI in the desktop app differs from the one in a browser: to connect
+from both, add both to the same Google client.
+
+Google's quick setup is for your own Google account. If a sign-in says the client was not found or
+the redirect does not match, choose **Set up again** and check what you pasted.
+
+Only the server's owner sees this: a listed admin or, on a server that lists none, its only
+account. Everyone on the server then signs in through the same Google client, each to their own
+account.
 
 ## What bots can do
 

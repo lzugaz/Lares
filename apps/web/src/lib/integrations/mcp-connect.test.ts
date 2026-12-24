@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import type { LaresDesktopMcpOAuthCallback, LaresDesktopOAuthCallback } from "@lares/contracts";
 import { beforeEach, expect, it, vi } from "vitest";
-import { connectMcpEndpoint, connectMcpOauth, MCP_OAUTH_CHANNEL } from "./mcp-connect";
+import {
+  cancelBrowserSignIn,
+  connectMcpEndpoint,
+  connectMcpOauth,
+  MCP_OAUTH_CHANNEL,
+} from "./mcp-connect";
 
 const rpcMock = vi.hoisted(() => ({
   mcp: { servers: { connect: vi.fn() }, oauth: { begin: vi.fn(), complete: vi.fn() } },
@@ -238,6 +243,50 @@ it("does not offer a loopback redirect from a browser or an older desktop app", 
     void connectMcpOauth("clx123").catch(() => undefined);
     await vi.waitFor(() => expect(rpcMock.mcp.oauth.begin).toHaveBeenCalledTimes(2));
     expect(rpcMock.mcp.oauth.begin.mock.calls[1]?.[0].capturesLoopback).toBeUndefined();
+  } finally {
+    delete window.laresDesktop;
+  }
+});
+
+it("signs in through the person's own browser where the provider refuses app windows", async () => {
+  const url = "https://accounts.google.com/o/oauth2/v2/auth?state=session-1";
+  rpcMock.mcp.oauth.begin.mockResolvedValue({
+    status: "authorization_required",
+    sessionId: "session-1",
+    authorizationUrl: url,
+  });
+  let captured: ((callback: LaresDesktopOAuthCallback) => void) | undefined;
+  const oauth = {
+    open: vi.fn(async () => undefined),
+    cancel: vi.fn(async () => undefined),
+    onCallback: (listener: (callback: LaresDesktopOAuthCallback) => void) => {
+      captured = listener;
+      return () => undefined;
+    },
+  };
+  window.laresDesktop = { platform: "darwin", mcpBrowser: {}, oauth } as unknown as NonNullable<
+    Window["laresDesktop"]
+  >;
+  const popup = vi.spyOn(window, "open");
+  try {
+    const cancelled = connectMcpOauth("clx123");
+    await vi.waitFor(() => expect(oauth.open).toHaveBeenCalledWith(url));
+    cancelBrowserSignIn();
+    await expect(cancelled).resolves.toBe("cancelled");
+    // The address it came back to is free again for the next sign-in.
+    expect(oauth.cancel).toHaveBeenCalledWith(url);
+
+    const connecting = connectMcpOauth("clx123");
+    await vi.waitFor(() => expect(oauth.open).toHaveBeenCalledTimes(2));
+    captured?.({ code: "stale", state: "session-0" });
+    captured?.({ code: "code-1", state: "session-1" });
+    await expect(connecting).resolves.toBe("connected");
+    expect(rpcMock.mcp.oauth.complete).toHaveBeenCalledExactlyOnceWith({
+      sessionId: "session-1",
+      code: "code-1",
+      state: "session-1",
+    });
+    expect(popup).not.toHaveBeenCalled();
   } finally {
     delete window.laresDesktop;
   }

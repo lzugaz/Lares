@@ -22,8 +22,8 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       opens: "computer",
     },
     {
-      title: msg`Gmail`,
-      line: msg`Ask your bot to connect it. All it takes is an app password.`,
+      title: msg`Google apps`,
+      line: msg`Gmail, Calendar and Drive now connect from Integrations.`,
     },
   ],
   "0.1.7": [

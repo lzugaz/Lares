@@ -8,6 +8,7 @@ describe("mcpOAuthIssuerHint", () => {
       helpUrl:
         "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
       requiresClientSecret: true,
+      systemBrowser: true,
       defaultAuthorizationParams: "access_type=offline&prompt=consent",
     };
     expect(mcpOAuthIssuerHint("https://accounts.google.com")).toEqual(expected);

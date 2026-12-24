@@ -13,6 +13,7 @@ import {
   getMcpDefaultClients,
   removeMcpDefaultClient,
   saveMcpDefaultClient,
+  setUpMcpProvider,
 } from "./mcp-default-clients.js";
 
 const databaseUrl = process.env.VERIFY_DATABASE === "1" ? process.env.DATABASE_URL : undefined;
@@ -104,6 +105,85 @@ it.skipIf(!databaseUrl)(
     } finally {
       await system.integrationProviderConfig.deleteMany({ where });
       await system.user.deleteMany({ where: { id: userId } });
+      await db.prisma.$disconnect();
+    }
+  },
+);
+
+it.skipIf(!databaseUrl)(
+  "lets only the server's owner set up a company's client, for that company's servers",
+  async () => {
+    const db = createDb(databaseUrl!);
+    const system = asSystem(db.prisma);
+    const ownerId = randomUUID();
+    const memberId = randomUUID();
+    const email = `mcp-provider-${ownerId}@example.test`;
+    const secrets = new EncryptedSecretStore("test-only-encryption-key");
+    const defaults = new McpOAuthDefaultClientSettings(db.prisma, secrets);
+    const deps = {
+      prisma: db.prisma,
+      secrets,
+      jobs: {},
+      env: { adminEmails: [email] },
+      defaults,
+    } as unknown as McpDefaultClientDeps;
+    const actor = (userId: string): Actor => ({
+      userId,
+      spaceId: "unused-space",
+      email,
+      isDeploymentOwner: false,
+    });
+    const client = {
+      issuer: "https://accounts.google.com",
+      clientId: "fake-client",
+      clientSecret: "fake-client-secret",
+    };
+    const where = { id: MCP_OAUTH_DEFAULT_CLIENTS_ROW };
+    try {
+      await system.integrationProviderConfig.deleteMany({ where });
+      await system.user.createMany({
+        data: [
+          { id: ownerId, name: "Owner", email, emailVerified: true },
+          { id: memberId, name: "Member", email: `member-${email}`, emailVerified: true },
+        ],
+      });
+      await saveMcpDefaultClient(deps, actor(ownerId), {
+        issuer: "https://issuer.example",
+        clientId: "other-client",
+        servers: ["https://mcp.example.test"],
+      });
+
+      await expect(setUpMcpProvider(deps, actor(memberId), client)).rejects.toThrow("owner");
+      await expect(
+        setUpMcpProvider(deps, actor(ownerId), { ...client, issuer: "https://issuer.example" }),
+      ).rejects.toThrow("no built-in servers");
+      await setUpMcpProvider(deps, actor(ownerId), client);
+
+      const saved = await defaults.load();
+      expect(saved["https://issuer.example/"]?.client_id).toBe("other-client");
+      expect(saved["https://accounts.google.com/"]).toMatchObject({
+        client_id: "fake-client",
+        client_secret: "fake-client-secret",
+        authorization_params: "access_type=offline&prompt=consent",
+      });
+      for (const server of saved["https://accounts.google.com/"]?.servers ?? [])
+        expect(server).toMatch(/^https:\/\/[a-z]+mcp\.googleapis\.com$/);
+
+      // One kept in the environment stays there: saving here would replace it for everyone.
+      await system.integrationProviderConfig.deleteMany({ where });
+      const environment = parseMcpOAuthDefaultClients(
+        '{"https://env.example":{"client_id":"env-client","servers":["https://mcp.example.test"]}}',
+      );
+      const fromEnvironment = {
+        ...deps,
+        defaults: new McpOAuthDefaultClientSettings(db.prisma, secrets, environment),
+      };
+      await expect(setUpMcpProvider(fromEnvironment, actor(ownerId), client)).rejects.toThrow(
+        "owner",
+      );
+    } finally {
+      await system.integrationProviderConfig.deleteMany({ where });
+      await system.user.deleteMany({ where: { id: { in: [ownerId, memberId] } } });
       await db.prisma.$disconnect();
     }
   },

@@ -1569,6 +1569,10 @@ msgstr "新增資料夾"
 msgid "Add header"
 msgstr "新增標頭"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Add it under Authorized redirect URIs and create the client."
+msgstr "將其加入 Authorized redirect URIs 並建立用戶端。"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add item"
 msgstr "新增項目"
@@ -2405,10 +2409,6 @@ msgstr "向機器人提問"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "在聊天中請此機器人設定一個例行任務。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Ask your bot to connect it. All it takes is an app password."
-msgstr "請機器人幫您連接，只需要一組應用程式密碼。"
-
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -3201,6 +3201,7 @@ msgstr "無法讀取影像"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3760,12 +3761,14 @@ msgstr "點按機器人名稱即可變更它的運作方式。"
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Client ID"
 msgstr "用戶端 ID"
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Client secret"
 msgstr "用戶端密鑰"
 
@@ -4142,6 +4145,7 @@ msgstr "確認移除"
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
@@ -4157,7 +4161,9 @@ msgstr "連線"
 
 #. placeholder {0}: data.calendarLabel
 #. placeholder {0}: list.data.calendarLabel
+#. placeholder {0}: preset.name
 #: apps/mobile/app/meeting-calendar.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Connect {0}"
 msgstr "連線{0}"
@@ -4285,6 +4291,7 @@ msgstr "已連線"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4407,6 +4414,7 @@ msgstr "上下文長度限制"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -4599,6 +4607,10 @@ msgstr "複製列"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Copy table"
 msgstr "複製表格"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Copy the redirect URI, then open {name}'s setup page."
+msgstr "複製重新導向 URI，然後開啟 {name} 的設定頁面。"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -5717,6 +5729,7 @@ msgstr "無法執行例行任務"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -5960,6 +5973,7 @@ msgstr "無法顯示 Webhook 金鑰"
 #: apps/mobile/lib/integrations/mcp-oauth.ts
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Could not sign in"
 msgstr "無法登入"
 
@@ -7274,6 +7288,7 @@ msgstr "已完成"
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
@@ -8078,6 +8093,10 @@ msgstr "在瀏覽器中完成連線，然後重新整理此頁面。"
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "在瀏覽器中完成連線。如果連線一直處於待處理狀態，請選擇「重新連線」。"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Finish in your browser."
+msgstr "請在瀏覽器中完成。"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Finish MCP authorization in the web app."
 msgstr "請在網頁應用程式中完成 MCP 授權。"
@@ -8316,8 +8335,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "送朋友 {weeks} 週免費"
 
 #: apps/web/src/components/whats-new/catalog.ts
-msgid "Gmail"
-msgstr "Gmail"
+msgid "Gmail, Calendar and Drive now connect from Integrations."
+msgstr "現在可在整合中連接 Gmail、日曆和雲端硬碟。"
 
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
@@ -8330,6 +8349,10 @@ msgstr "前往機器人"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "速度良好"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Google apps"
+msgstr "Google 應用程式"
 
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
@@ -11586,6 +11609,10 @@ msgstr "開啟 {host}"
 msgid "Open {name}"
 msgstr "開啟 {name}"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Open {name} setup"
+msgstr "開啟 {name} 設定"
+
 #: apps/mobile/lib/pages/page-card.tsx
 #: apps/web/src/components/pages/PageCard.tsx
 msgid "Open {title}"
@@ -12116,6 +12143,10 @@ msgstr "貼上驗證碼"
 #: apps/mobile/app/(settings)/agent-import.tsx
 msgid "Paste reply"
 msgstr "貼上回覆"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Paste the client ID and secret it shows you."
+msgstr "貼上頁面顯示的用戶端 ID 和密鑰。"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Paste the code it shows you"
@@ -14521,6 +14552,14 @@ msgstr "在對應的伺服器上設定。"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Set up"
 msgstr "設定"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up {name} once"
+msgstr "設定一次 {name}"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up again"
+msgstr "重新設定"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
@@ -17181,6 +17220,10 @@ msgstr "用量趨勢"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Use {0}"
 msgstr "使用 {0}"
+
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Use {company} sign-in"
+msgstr "使用 {company} 登入"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Use {hostLabel}"

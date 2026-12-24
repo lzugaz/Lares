@@ -50,6 +50,8 @@ vi.mock("../../lib/query/rpc", () => {
 vi.mock("../../lib/integrations/mcp-connect", () => ({
   connectMcpOauth: api.connect,
   mcpOAuthRedirectUri: () => "https://app.example.test/mcp/oauth/callback",
+  mcpOAuthClientRedirectUri: (_issuer: unknown, web?: string) =>
+    web ?? "https://app.example.test/mcp/oauth/callback",
 }));
 vi.mock("../../lib/copy-text", () => ({
   useCopyText: () => [false, api.copy] as const,

@@ -1568,6 +1568,10 @@ msgstr "フォルダを追加"
 msgid "Add header"
 msgstr "ヘッダーを追加"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Add it under Authorized redirect URIs and create the client."
+msgstr "Authorized redirect URIs に追加してクライアントを作成します。"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add item"
 msgstr "項目を追加"
@@ -2404,10 +2408,6 @@ msgstr "ボットに質問する"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "チャットでこのBotにルーティンの設定を頼んでください。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Ask your bot to connect it. All it takes is an app password."
-msgstr "ボットに接続を頼んでください。必要なのはアプリ パスワードだけです。"
-
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -3200,6 +3200,7 @@ msgstr "画像を読み取れません"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3759,12 +3760,14 @@ msgstr "ボット名をクリックすると、動作を変更できます。"
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Client ID"
 msgstr "クライアントID"
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Client secret"
 msgstr "クライアントシークレット"
 
@@ -4141,6 +4144,7 @@ msgstr "削除の確認"
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
@@ -4156,7 +4160,9 @@ msgstr "接続"
 
 #. placeholder {0}: data.calendarLabel
 #. placeholder {0}: list.data.calendarLabel
+#. placeholder {0}: preset.name
 #: apps/mobile/app/meeting-calendar.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Connect {0}"
 msgstr "{0}を接続"
@@ -4284,6 +4290,7 @@ msgstr "接続済み"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4406,6 +4413,7 @@ msgstr "コンテキスト上限"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -4598,6 +4606,10 @@ msgstr "行をコピー"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Copy table"
 msgstr "表をコピー"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Copy the redirect URI, then open {name}'s setup page."
+msgstr "リダイレクト URI をコピーして、{name} の設定ページを開きます。"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -5716,6 +5728,7 @@ msgstr "ルーティンを実行できませんでした"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -5959,6 +5972,7 @@ msgstr "Webhookキーを表示できませんでした"
 #: apps/mobile/lib/integrations/mcp-oauth.ts
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Could not sign in"
 msgstr "ログインできませんでした"
 
@@ -7273,6 +7287,7 @@ msgstr "完了"
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
@@ -8077,6 +8092,10 @@ msgstr "ブラウザで接続を完了してから、このページを更新し
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "ブラウザで接続を完了してください。接続が保留中のままの場合は、「再接続」を選択してください。"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Finish in your browser."
+msgstr "ブラウザで完了してください。"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Finish MCP authorization in the web app."
 msgstr "WebアプリでMCPの認可を完了してください。"
@@ -8315,8 +8334,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "友だちに{weeks}週間無料をプレゼント"
 
 #: apps/web/src/components/whats-new/catalog.ts
-msgid "Gmail"
-msgstr "Gmail"
+msgid "Gmail, Calendar and Drive now connect from Integrations."
+msgstr "Gmail、カレンダー、ドライブを連携から接続できるようになりました。"
 
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
@@ -8329,6 +8348,10 @@ msgstr "ボットに移動"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "良好な速度"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Google apps"
+msgstr "Google アプリ"
 
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
@@ -11585,6 +11608,10 @@ msgstr "{host}を開く"
 msgid "Open {name}"
 msgstr "{name}を開く"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Open {name} setup"
+msgstr "{name} の設定を開く"
+
 #: apps/mobile/lib/pages/page-card.tsx
 #: apps/web/src/components/pages/PageCard.tsx
 msgid "Open {title}"
@@ -12115,6 +12142,10 @@ msgstr "コードを貼り付け"
 #: apps/mobile/app/(settings)/agent-import.tsx
 msgid "Paste reply"
 msgstr "返信を貼り付け"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Paste the client ID and secret it shows you."
+msgstr "表示されたクライアント ID とシークレットを貼り付けます。"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Paste the code it shows you"
@@ -14520,6 +14551,14 @@ msgstr "対応するサーバーで設定します。"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Set up"
 msgstr "設定"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up {name} once"
+msgstr "{name} を一度だけ設定"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up again"
+msgstr "もう一度設定"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
@@ -17180,6 +17219,10 @@ msgstr "使用量の推移"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Use {0}"
 msgstr "{0}を使用"
+
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Use {company} sign-in"
+msgstr "{company} のログインを使う"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Use {hostLabel}"

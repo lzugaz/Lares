@@ -1562,6 +1562,10 @@ msgstr "Tambah folder"
 msgid "Add header"
 msgstr "Tambah header"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Add it under Authorized redirect URIs and create the client."
+msgstr "Tambahkan di Authorized redirect URIs lalu buat klien."
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add item"
 msgstr "Tambah item"
@@ -2398,10 +2402,6 @@ msgstr "Ajukan pertanyaan kepada bot"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "Minta Bot ini di obrolan untuk menyiapkan rutinitas."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Ask your bot to connect it. All it takes is an app password."
-msgstr "Minta bot Anda menghubungkannya. Cukup dengan kata sandi aplikasi."
-
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -3194,6 +3194,7 @@ msgstr "Tidak dapat membaca gambar"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3753,12 +3754,14 @@ msgstr "Klik nama bot untuk mengubah cara kerjanya."
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Client ID"
 msgstr "Client ID"
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Client secret"
 msgstr "Rahasia klien"
 
@@ -4135,6 +4138,7 @@ msgstr "Konfirmasi penghapusan"
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
@@ -4150,7 +4154,9 @@ msgstr "Hubungkan"
 
 #. placeholder {0}: data.calendarLabel
 #. placeholder {0}: list.data.calendarLabel
+#. placeholder {0}: preset.name
 #: apps/mobile/app/meeting-calendar.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Connect {0}"
 msgstr "Hubungkan {0}"
@@ -4278,6 +4284,7 @@ msgstr "Terhubung"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4400,6 +4407,7 @@ msgstr "Batas konteks"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -4592,6 +4600,10 @@ msgstr "Salin baris"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Copy table"
 msgstr "Salin tabel"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Copy the redirect URI, then open {name}'s setup page."
+msgstr "Salin URI pengalihan, lalu buka halaman penyiapan {name}."
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -5710,6 +5722,7 @@ msgstr "Tidak dapat menjalankan rutinitas"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -5953,6 +5966,7 @@ msgstr "Tidak dapat menampilkan kunci webhook"
 #: apps/mobile/lib/integrations/mcp-oauth.ts
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Could not sign in"
 msgstr "Tidak dapat masuk"
 
@@ -7267,6 +7281,7 @@ msgstr "Selesai"
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
@@ -8071,6 +8086,10 @@ msgstr "Selesaikan koneksi di browser, lalu muat ulang halaman ini."
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Selesaikan koneksi di browser. Jika koneksi tetap tertunda, pilih Hubungkan ulang."
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Finish in your browser."
+msgstr "Selesaikan di browser Anda."
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Finish MCP authorization in the web app."
 msgstr "Selesaikan otorisasi MCP di aplikasi web."
@@ -8309,8 +8328,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "Beri teman {weeks} minggu gratis"
 
 #: apps/web/src/components/whats-new/catalog.ts
-msgid "Gmail"
-msgstr "Gmail"
+msgid "Gmail, Calendar and Drive now connect from Integrations."
+msgstr "Gmail, Calendar, dan Drive kini terhubung dari Integrasi."
 
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
@@ -8323,6 +8342,10 @@ msgstr "Buka bot"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "Kecepatan baik"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Google apps"
+msgstr "Aplikasi Google"
 
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
@@ -11579,6 +11602,10 @@ msgstr "Buka {host}"
 msgid "Open {name}"
 msgstr "Buka {name}"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Open {name} setup"
+msgstr "Buka penyiapan {name}"
+
 #: apps/mobile/lib/pages/page-card.tsx
 #: apps/web/src/components/pages/PageCard.tsx
 msgid "Open {title}"
@@ -12109,6 +12136,10 @@ msgstr "Tempel kode"
 #: apps/mobile/app/(settings)/agent-import.tsx
 msgid "Paste reply"
 msgstr "Tempel balasan"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Paste the client ID and secret it shows you."
+msgstr "Tempel ID klien dan rahasia yang ditampilkan."
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Paste the code it shows you"
@@ -14514,6 +14545,14 @@ msgstr "Diatur di servernya."
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Set up"
 msgstr "Siapkan"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up {name} once"
+msgstr "Siapkan {name} sekali saja"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up again"
+msgstr "Siapkan lagi"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
@@ -17174,6 +17213,10 @@ msgstr "Penggunaan dari waktu ke waktu"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Use {0}"
 msgstr "Gunakan {0}"
+
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Use {company} sign-in"
+msgstr "Gunakan login {company}"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Use {hostLabel}"

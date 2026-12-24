@@ -19,6 +19,7 @@ const calls = vi.hoisted(() => ({
   })),
   approve: vi.fn(async () => ({ ok: true })),
   servers: vi.fn(async () => [] as unknown[]),
+  presets: vi.fn(async () => []),
   updateServer: vi.fn(async () => ({ ok: true })),
   choose: vi.fn(),
   dismissFocus: vi.fn(),
@@ -36,6 +37,7 @@ vi.mock("../../../lib/query/rpc", () => {
       choose: calls.choose,
       dismissFocus: calls.dismissFocus,
     },
+    capabilities: { sourcePresets: calls.presets },
     mcp: {
       oauth: { begin: calls.oauthBegin },
       assignments: { approve: calls.approve },
@@ -320,6 +322,7 @@ it("takes the OAuth client a service needs in the card, then approves the bot", 
       ),
     );
     await act(async () => host.querySelector("button")?.click());
+    await vi.waitFor(() => expect(host.querySelector("form")).not.toBeNull());
     const form = host.querySelector("form")!;
     expect(host.querySelector('[role="alert"]')).toBeNull();
     const id = form.querySelector<HTMLInputElement>('input[id$="-client-id"]')!;

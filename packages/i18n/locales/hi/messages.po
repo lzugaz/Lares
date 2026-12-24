@@ -1568,6 +1568,10 @@ msgstr "फ़ोल्डर जोड़ें"
 msgid "Add header"
 msgstr "हेडर जोड़ें"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Add it under Authorized redirect URIs and create the client."
+msgstr "इसे Authorized redirect URIs में जोड़ें और क्लाइंट बनाएं।"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Add item"
 msgstr "आइटम जोड़ें"
@@ -2404,10 +2408,6 @@ msgstr "बॉट से सवाल पूछना"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "रूटीन सेट करने के लिए चैट में इस बॉट से कहें।"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Ask your bot to connect it. All it takes is an app password."
-msgstr "अपने बॉट से इसे कनेक्ट करने को कहें। बस एक ऐप पासवर्ड चाहिए।"
-
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -3200,6 +3200,7 @@ msgstr "तस्वीरें नहीं पढ़ सकता"
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -3759,12 +3760,14 @@ msgstr "बॉट के काम करने का तरीका बदल
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Client ID"
 msgstr "क्लाइंट ID"
 
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Client secret"
 msgstr "क्लाइंट सीक्रेट"
 
@@ -4141,6 +4144,7 @@ msgstr "हटाने की पुष्टि करें"
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/role-model-picker.tsx
@@ -4156,7 +4160,9 @@ msgstr "कनेक्ट करें"
 
 #. placeholder {0}: data.calendarLabel
 #. placeholder {0}: list.data.calendarLabel
+#. placeholder {0}: preset.name
 #: apps/mobile/app/meeting-calendar.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Connect {0}"
 msgstr "{0} कनेक्ट करें"
@@ -4284,6 +4290,7 @@ msgstr "कनेक्टेड"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4406,6 +4413,7 @@ msgstr "कॉन्टेक्स्ट सीमा"
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -4598,6 +4606,10 @@ msgstr "पंक्तियाँ कॉपी करें"
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Copy table"
 msgstr "तालिका कॉपी करें"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Copy the redirect URI, then open {name}'s setup page."
+msgstr "रीडायरेक्ट URI कॉपी करें, फिर {name} का सेटअप पेज खोलें।"
 
 #: apps/mobile/components/thread/routine-event-row.tsx
 msgid "Copy URL"
@@ -5716,6 +5728,7 @@ msgstr "रूटीन चलाया नहीं जा सका"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -5959,6 +5972,7 @@ msgstr "वेबहुक कुंजी नहीं दिखाई जा �
 #: apps/mobile/lib/integrations/mcp-oauth.ts
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Could not sign in"
 msgstr "साइन इन नहीं हो सका"
 
@@ -7273,6 +7287,7 @@ msgstr "पूर्ण"
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 #: apps/web/src/components/messages/ToolActivityDisclosure.tsx
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
@@ -8077,6 +8092,10 @@ msgstr "ब्राउज़र में कनेक्ट करना प�
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "ब्राउज़र में कनेक्ट करना पूरा करें। अगर कनेक्शन लंबित रहता है, तो फिर से कनेक्ट करें चुनें।"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Finish in your browser."
+msgstr "अपने ब्राउज़र में पूरा करें।"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Finish MCP authorization in the web app."
 msgstr "वेब ऐप में MCP ऑथराइज़ेशन पूरा करें।"
@@ -8315,8 +8334,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "किसी दोस्त को {weeks} हफ़्ते मुफ़्त दें"
 
 #: apps/web/src/components/whats-new/catalog.ts
-msgid "Gmail"
-msgstr "Gmail"
+msgid "Gmail, Calendar and Drive now connect from Integrations."
+msgstr "Gmail, Calendar और Drive अब इंटीग्रेशन से कनेक्ट होते हैं।"
 
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
@@ -8329,6 +8348,10 @@ msgstr "बॉट पर जाएं"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "अच्छी गति"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Google apps"
+msgstr "Google ऐप्स"
 
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
@@ -11585,6 +11608,10 @@ msgstr "{host} खोलें"
 msgid "Open {name}"
 msgstr "{name} खोलें"
 
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Open {name} setup"
+msgstr "{name} सेटअप खोलें"
+
 #: apps/mobile/lib/pages/page-card.tsx
 #: apps/web/src/components/pages/PageCard.tsx
 msgid "Open {title}"
@@ -12115,6 +12142,10 @@ msgstr "कोड पेस्ट करें"
 #: apps/mobile/app/(settings)/agent-import.tsx
 msgid "Paste reply"
 msgstr "जवाब पेस्ट करें"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Paste the client ID and secret it shows you."
+msgstr "दिखाया गया क्लाइंट ID और सीक्रेट पेस्ट करें।"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Paste the code it shows you"
@@ -14520,6 +14551,14 @@ msgstr "इसके सर्वर पर सेट है।"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Set up"
 msgstr "सेट अप करें"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up {name} once"
+msgstr "{name} को एक बार सेट अप करें"
+
+#: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+msgid "Set up again"
+msgstr "फिर से सेट अप करें"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Lares"
@@ -17180,6 +17219,10 @@ msgstr "समय के साथ उपयोग"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Use {0}"
 msgstr "{0} का उपयोग करें"
+
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Use {company} sign-in"
+msgstr "{company} साइन-इन इस्तेमाल करें"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Use {hostLabel}"

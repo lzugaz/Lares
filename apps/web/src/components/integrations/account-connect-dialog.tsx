@@ -27,11 +27,14 @@ import { Notice } from "../Notice";
 export function AccountConnectDialog({
   kind,
   title,
+  signIn,
   onClose,
   onConnected,
 }: {
   kind: AccountKind;
   title: string;
+  /** The company's own sign-in, offered instead of a password. */
+  signIn?: { name: string; onOpen: () => void };
   onClose: () => void;
   onConnected?: (connection: Connection) => unknown;
 }) {
@@ -55,6 +58,7 @@ export function AccountConnectDialog({
     presets.find((row) => row.domains.includes(domain)) ??
     // Opened for a service by name: a work address there has a domain of its own.
     presets.find((row) => row.name === title);
+  const company = signIn?.name;
   const other = preset?.id === OTHER_ACCOUNT_PRESET;
   const servers = !other
     ? true
@@ -218,6 +222,17 @@ export function AccountConnectDialog({
             )}
           </FieldGroup>
           <DialogFooter>
+            {signIn ? (
+              <Button
+                type="button"
+                variant="ghost"
+                className="sm:me-auto"
+                disabled={connect.pending}
+                onClick={signIn.onOpen}
+              >
+                <Trans>Use {company} sign-in</Trans>
+              </Button>
+            ) : null}
             <Button type="button" variant="secondary" disabled={connect.pending} onClick={onClose}>
               <Trans>Cancel</Trans>
             </Button>

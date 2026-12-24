@@ -19,6 +19,7 @@ import {
   containsSecret,
   mapConcurrent,
   matchesPluginQuery,
+  mcpOAuthIssuerHint,
   mcpSourcePresetsFor,
 } from "@lares/core";
 import type { Prisma } from "@lares/db";
@@ -35,6 +36,7 @@ import {
 import { ORPCError } from "@orpc/server";
 import { requireAdmin } from "../auth/admins.js";
 import { searchIntegrationCatalog } from "../integrations/integration-catalog.js";
+import { maySetUpMcpProvider } from "../integrations/mcp-default-clients.js";
 import { assertMcpRemoteEndpoint, mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";
 import {
   installConfig,
@@ -53,7 +55,7 @@ import { signalOrganizationCapabilities } from "../spaces/organization-capabilit
 import type { RouterContext } from "./context.js";
 
 export function capabilitiesRoutes(ctx: RouterContext) {
-  const { deps, mcpOAuth, removeMcpServerInTransaction, authed } = ctx;
+  const { deps, mcpOAuth, mcpOAuthDefaults, removeMcpServerInTransaction, authed } = ctx;
   const inspectOAuth = (endpoint: string, signal?: AbortSignal) =>
     mcpOAuth.inspectOAuthRequirements(endpoint, signal);
   const onOrganizationChange = (id: string) =>
@@ -165,18 +167,27 @@ export function capabilitiesRoutes(ctx: RouterContext) {
           createdAt: row.createdAt.toISOString(),
         }));
       }),
-      sourcePresets: authed.capabilities.sourcePresets.handler(async () =>
-        Promise.all(
-          mcpSourcePresetsFor(
-            deps.env.webOrigin,
-            (await deps.integrationSettings?.configuredIds()) ?? [],
-          ).map(async ({ account, ...preset }) =>
-            account && !(preset.url && (await mcpOAuth.hasDefaultClient(preset.url)))
-              ? { ...preset, account }
-              : preset,
+      sourcePresets: authed.capabilities.sourcePresets.handler(async ({ context }) => {
+        const [configured, maySetUp] = await Promise.all([
+          deps.integrationSettings?.configuredIds(),
+          maySetUpMcpProvider({ ...deps, defaults: mcpOAuthDefaults }, context.actor.userId),
+        ]);
+        return Promise.all(
+          mcpSourcePresetsFor(deps.env.webOrigin, configured ?? []).map(
+            async ({ account, issuer, ...preset }) => {
+              const ready = Boolean(preset.url && (await mcpOAuth.hasDefaultClient(preset.url)));
+              const name = mcpOAuthIssuerHint(issuer)?.name;
+              return {
+                ...preset,
+                ...(account && !ready ? { account } : {}),
+                ...(issuer && name && (ready || maySetUp)
+                  ? { provider: { issuer, name, ready } }
+                  : {}),
+              };
+            },
           ),
-        ),
-      ),
+        );
+      }),
       catalogSearch: authed.capabilities.catalogSearch.handler(async ({ context, input }) => {
         const baseUrl =
           deps.env.integrationsCatalogUrl ??

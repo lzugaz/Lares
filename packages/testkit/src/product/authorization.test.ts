@@ -403,6 +403,14 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["models/local/install", { modelId: "test-model", contextWindow: 8192 }],
       ["mcp/defaultClients/get"],
       [
+        "mcp/setUpProvider",
+        {
+          issuer: "https://accounts.google.com",
+          clientId: "fake-client",
+          clientSecret: "fake-client-secret",
+        },
+      ],
+      [
         "mcp/defaultClients/save",
         {
           issuer: "https://auth.example.test",
@@ -3074,6 +3082,11 @@ describeWithDatabase("API authorization and resource isolation", () => {
         apiKey: "fake-key",
       });
       await expectForbidden(app, cookie, "mcp/defaultClients/get", {});
+      await expectForbidden(app, cookie, "mcp/setUpProvider", {
+        issuer: "https://accounts.google.com",
+        clientId: "fake-client",
+        clientSecret: "fake-client-secret",
+      });
       await expectForbidden(app, cookie, "mcp/defaultClients/save", {
         issuer: "https://auth.example.test",
         clientId: "fake-client",

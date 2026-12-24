@@ -26,6 +26,7 @@ import {
   BotMcpServerSchema,
   McpDefaultOAuthClientInput,
   McpDefaultOAuthClientsSchema,
+  McpProviderClientInput,
   McpRemoteEndpointSchema,
   McpServerAccountInput,
   McpServerConfigInput,
@@ -213,6 +214,8 @@ export const integrationsRpc = {
         .input(z.object({ id: Id }).merge(McpServerAccessInput))
         .output(z.object({ server: McpServerSchema, assignments: z.array(BotMcpServerSchema) })),
     },
+    /** The server's owner only: one company's client for its built-in servers, such as Google's. */
+    setUpProvider: oc.input(McpProviderClientInput).output(z.object({ ok: z.literal(true) })),
     /** Admin-only: OAuth clients every user's remote servers can sign in with. */
     defaultClients: {
       get: oc.output(McpDefaultOAuthClientsSchema),

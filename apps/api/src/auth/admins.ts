@@ -14,6 +14,16 @@ export async function isAdmin(deps: AdminDeps, userId: string): Promise<boolean>
   return Boolean(user?.emailVerified && admins.includes(user.email.toLowerCase()));
 }
 
+/**
+ * Whether the person answers for the whole server: an admin when it names any, otherwise its only
+ * account, as on a desktop app's own server.
+ */
+export async function isServerOwner(deps: AdminDeps, userId: string): Promise<boolean> {
+  if ((deps.env.adminEmails ?? []).length > 0) return isAdmin(deps, userId);
+  const accounts = await deps.prisma.user.findMany({ select: { id: true }, take: 2 });
+  return accounts.length === 1 && accounts[0]?.id === userId;
+}
+
 export async function requireAdmin(deps: AdminDeps, userId: string): Promise<void> {
   if (!(await isAdmin(deps, userId))) throw new ORPCError("FORBIDDEN", { message: "Admins only" });
 }

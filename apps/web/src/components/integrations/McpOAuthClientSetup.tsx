@@ -11,7 +11,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useId, useState } from "react";
 import { useCopyText } from "../../lib/copy-text";
-import { connectMcpOauth, mcpOAuthRedirectUri } from "../../lib/integrations/mcp-connect";
+import { connectMcpOauth, mcpOAuthClientRedirectUri } from "../../lib/integrations/mcp-connect";
 import { useSave } from "../../lib/query/query";
 import { selectedSpaceId } from "../../lib/query/rpc";
 import { useBoundSpaceId } from "../../lib/query/space-rpc";
@@ -39,7 +39,10 @@ export function McpOAuthClientSetup({
   const [cancelledNotice, setCancelledNotice] = useState<ErrorDetails | null>(null);
 
   const hint = mcpOAuthIssuerHint(authorizationServer ?? server.oauthAuthorizationServer);
-  const redirectUri = server.oauthRedirectUri ?? mcpOAuthRedirectUri();
+  const redirectUri = mcpOAuthClientRedirectUri(
+    authorizationServer ?? server.oauthAuthorizationServer,
+    server.oauthRedirectUri ?? undefined,
+  );
   const trimmedId = clientId.trim();
   const keepsStoredSecret = Boolean(server.oauthClientId && trimmedId === server.oauthClientId);
   const missingSecret = Boolean(hint?.requiresClientSecret && !clientSecret && !keepsStoredSecret);

@@ -44,6 +44,7 @@ import type {
   PluginSelection,
 } from "../../components/integrations/plugin-marketplace";
 import { PluginDetail, pluginSelection } from "../../components/integrations/plugin-marketplace";
+import { ProviderSignInDialog } from "../../components/integrations/provider-sign-in-dialog";
 import { reachesOtherSpaces, useOwnSpaces } from "../../components/integrations/space-availability";
 import { connectMcpOauth } from "../../lib/integrations/mcp-connect";
 import { rpc } from "../../lib/query/rpc";
@@ -257,9 +258,29 @@ export function PluginsOverlay({
     onOpenChatApp: onOpenMessaging,
   };
 
+  const connectedEndpoints = new Set(
+    mcpServers.flatMap((server) =>
+      server.endpoint && mcpServerConnection(server) === "connected" ? [server.endpoint] : [],
+    ),
+  );
+  /** The preset whose company's sign-in is open. */
+  const [signInPresetId, setSignInPresetId] = useState<string | null>(null);
+  const signInPreset = sourcePresets.find(({ id }) => id === signInPresetId);
+  /** The preset behind the open address and password form, when its company can sign in too. */
+  const accountPreset = sourcePresets.find(
+    (preset) =>
+      preset.provider &&
+      preset.account === state.accountItem?.accountKind &&
+      preset.name === state.accountItem?.name,
+  );
+
   function beginSource(kind: SourceKind, preset: McpSourcePreset | null = null) {
     const account = presetAccountItem(preset, catalog);
     if (account) return connect(account);
+    if (preset?.provider && preset.url && !connectedEndpoints.has(preset.url)) {
+      setSignInPresetId(preset.id);
+      return;
+    }
     if (preset?.url && addedMcpEndpoints(sources, mcpServers).has(preset.url)) {
       openAddView("manage");
       return;
@@ -718,8 +739,29 @@ export function PluginsOverlay({
         <AccountConnectDialog
           kind={state.accountItem.accountKind}
           title={state.accountItem.name}
+          signIn={
+            accountPreset?.provider && {
+              name: accountPreset.provider.name,
+              onOpen: () => {
+                state.closeAccountForm();
+                setSignInPresetId(accountPreset.id);
+              },
+            }
+          }
           onClose={state.closeAccountForm}
           onConnected={() => state.accountItem && state.accountConnected(state.accountItem)}
+        />
+      ) : null}
+      {signInPreset?.provider ? (
+        <ProviderSignInDialog
+          key={signInPreset.id}
+          provider={signInPreset.provider}
+          presets={sourcePresets
+            .filter(({ provider }) => provider?.issuer === signInPreset.provider?.issuer)
+            .sort((a, b) => Number(b === signInPreset) - Number(a === signInPreset))}
+          connected={connectedEndpoints}
+          botId={activeBotId ?? undefined}
+          onClose={() => setSignInPresetId(null)}
         />
       ) : null}
     </Dialog>

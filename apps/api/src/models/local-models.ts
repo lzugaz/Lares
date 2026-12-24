@@ -10,22 +10,16 @@ import {
   OllamaClient,
 } from "@lares/hardware";
 import { ORPCError } from "@orpc/server";
-import { isAdmin } from "../auth/admins.js";
+import { isServerOwner } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 
 type LocalModelDeps = Pick<RouterDeps, "prisma"> & {
   env: Pick<RouterDeps["env"], "adminEmails" | "mcpAllowPrivateEndpoint">;
 };
 
-/**
- * Downloading models fills the server's disk and runs on its hardware, so it is the server
- * owner's call: the admins when the deployment names any, otherwise its only account.
- */
-export async function mayManageLocalModels(deps: LocalModelDeps, userId: string): Promise<boolean> {
-  if ((deps.env.adminEmails ?? []).length > 0) return isAdmin(deps, userId);
-  const accounts = await deps.prisma.user.findMany({ select: { id: true }, take: 2 });
-  return accounts.length === 1 && accounts[0]?.id === userId;
-}
+/** Downloading models fills the server's disk and runs on its hardware, so its owner decides. */
+export const mayManageLocalModels: (deps: LocalModelDeps, userId: string) => Promise<boolean> =
+  isServerOwner;
 
 /** The Ollama the deployment's local models use, as configured for the API and worker. */
 export function localOllamaUrl(source: { LARES_LOCAL_MODELS_URL?: string } = process.env): string {

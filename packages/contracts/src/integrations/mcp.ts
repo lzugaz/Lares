@@ -168,6 +168,14 @@ export function parseMcpOAuthAuthorizationParams(value: string): Record<string, 
   return params;
 }
 
+/** The company account a preset signs in with. */
+const McpPresetProviderSchema = z.object({
+  issuer: z.string(),
+  name: z.string(),
+  /** The server has a client for this preset, so signing in is all that is left. */
+  ready: z.boolean(),
+});
+
 /** A remote MCP service offered as a one-step source. */
 export const McpSourcePresetSchema = z.object({
   id: z.string(),
@@ -191,6 +199,8 @@ export const McpSourcePresetSchema = z.object({
   /** Connects with an address and app password instead, since signing in would need an OAuth
    * client this server does not have. */
   account: AccountKindSchema.optional(),
+  /** Signs in through a company whose services share one OAuth client, once that is set up. */
+  provider: McpPresetProviderSchema.optional(),
   featured: z.boolean().optional(),
   credentialHelpUrl: z.url({ protocol: /^https$/ }).optional(),
 });
@@ -257,6 +267,13 @@ export const McpDefaultOAuthClientInput = z.object({
   servers: z.array(McpRemoteEndpointSchema).min(1).max(100),
 });
 export type McpDefaultOAuthClientInput = z.infer<typeof McpDefaultOAuthClientInput>;
+/** The client the server's owner created for every built-in server of one company. */
+export const McpProviderClientInput = z.object({
+  issuer: McpRemoteEndpointSchema,
+  clientId: McpOAuthClientFields.clientId,
+  clientSecret: z.string().trim().min(8).max(4096),
+});
+export type McpProviderClientInput = z.infer<typeof McpProviderClientInput>;
 /** A client registered with the server's OAuth provider out of band, for
  * providers without dynamic client registration. On update, omit it to keep
  * the stored client and send null to remove it. A remote server discovers its

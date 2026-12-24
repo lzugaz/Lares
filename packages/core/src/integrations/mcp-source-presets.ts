@@ -4,6 +4,10 @@ import { mcpAppLogo } from "./mcp-app-logos.js";
 export type SourcePreset = McpSourcePreset & {
   /** Web origins the service accepts sign-in from, besides this machine. Omitted: any. */
   signInOrigins?: readonly string[];
+  /** The authorization server of a family of presets that one client signs in. */
+  issuer?: string;
+  /** What to ask for, where the server advertises every scope it knows. */
+  scope?: string;
   /** Integration provider that already offers this service when the deployment configures it. */
   replacedBy?: string;
 };
@@ -372,7 +376,15 @@ const OPEN_PRESETS: PresetRow[] = [
   ],
 ];
 
-const google = (id: string, name: string, app: string, description: string): SourcePreset => {
+const GOOGLE_SCOPE = "https://www.googleapis.com/auth/";
+
+const google = (
+  id: string,
+  name: string,
+  app: string,
+  description: string,
+  scopes: string[],
+): SourcePreset => {
   const url = `https://${app}mcp.googleapis.com/mcp/v1`;
   return {
     id,
@@ -382,24 +394,43 @@ const google = (id: string, name: string, app: string, description: string): Sou
     site: "https://workspace.google.com",
     url,
     signIn: true,
+    issuer: "https://accounts.google.com",
+    scope: scopes.map((scope) => `${GOOGLE_SCOPE}${scope}`).join(" "),
   };
 };
 
 /** MCP services offered as one-step sources. A preset with a URL always connects there. */
 export const MCP_SOURCE_PRESETS: SourcePreset[] = [
   {
-    ...google("gmail", "Gmail", "gmail", "Read, draft, and send email"),
+    ...google("gmail", "Gmail", "gmail", "Read, draft, and send email", ["gmail.modify"]),
     account: "email",
     featured: true,
   },
   {
-    ...google("google-calendar", "Google Calendar", "calendar", "Read and schedule events"),
+    ...google("google-calendar", "Google Calendar", "calendar", "Read and schedule events", [
+      "calendar",
+    ]),
     featured: true,
   },
-  { ...google("google-drive", "Google Drive", "drive", "Search and read files"), featured: true },
-  google("google-docs", "Google Docs", "docs", "Read and edit documents"),
-  google("google-sheets", "Google Sheets", "sheets", "Read and edit spreadsheets"),
-  google("google-slides", "Google Slides", "slides", "Read and edit presentations"),
+  {
+    ...google("google-drive", "Google Drive", "drive", "Search and read files", [
+      "drive.readonly",
+      "drive.file",
+    ]),
+    featured: true,
+  },
+  google("google-docs", "Google Docs", "docs", "Read and edit documents", [
+    "documents",
+    "drive.readonly",
+  ]),
+  google("google-sheets", "Google Sheets", "sheets", "Read and edit spreadsheets", [
+    "spreadsheets",
+    "drive.readonly",
+  ]),
+  google("google-slides", "Google Slides", "slides", "Read and edit presentations", [
+    "presentations",
+    "drive.readonly",
+  ]),
   {
     id: "slack",
     name: "Slack",
@@ -484,3 +515,19 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     signIn: true,
   },
 ];
+
+/** The scope a built-in server is asked for, when its preset names one. */
+export function mcpPresetScope(endpoint: string | null | undefined): string | undefined {
+  if (!endpoint || !URL.canParse(endpoint)) return undefined;
+  const { href } = new URL(endpoint);
+  return MCP_SOURCE_PRESETS.find(({ url }) => url === href)?.scope;
+}
+
+/** The built-in servers one company's client signs in, by its authorization server. */
+export function mcpProviderServers(issuer: string): string[] {
+  if (!URL.canParse(issuer)) return [];
+  const { origin } = new URL(issuer);
+  return MCP_SOURCE_PRESETS.flatMap((preset) =>
+    preset.issuer === origin && preset.url ? [preset.url] : [],
+  );
+}

@@ -146,6 +146,10 @@ keyed by.
 
 ### Servers that need your own OAuth client
 
+For Google, the server's owner can do this in **Integrations** instead: choose a Google app and
+follow the form ([Sign in with Google](email-and-calendar.md#sign-in-with-google)). The owner is a
+listed admin or, on a server that lists none, its only account.
+
 Most servers offered under **Browse MCP servers** sign in with one click. These need an OAuth
 client you create in the provider's console first. In each, register
 `<your web origin>/mcp/oauth/callback` as the redirect URL, then paste the client ID and secret

@@ -1,11 +1,11 @@
 import { MCP_OAUTH_CLIENT_REQUIRED, MOBILE_MCP_OAUTH_STATE_PREFIX } from "@lares/contracts";
-import { ClientError } from "@lares/core";
+import { ClientError, MCP_LOOPBACK_REDIRECT_URI } from "@lares/core";
 import type { Deferred } from "@lares/core/test-async";
 import { deferred } from "@lares/core/test-async";
 import { getLogger } from "@lares/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { OAuthMaterial } from "./mcp-oauth.js";
-import { MCP_LOOPBACK_REDIRECT_URI, McpOAuthBroker, StoredMcpOAuthProvider } from "./mcp-oauth.js";
+import { McpOAuthBroker, StoredMcpOAuthProvider } from "./mcp-oauth.js";
 import type { McpOAuthDefaultClients } from "./mcp-oauth-default-clients.js";
 import {
   fixedMcpOAuthDefaultClients,
@@ -4845,6 +4845,31 @@ describe("MCP sign-in on a loopback redirect", () => {
     });
     await expect(server.begin(true)).rejects.toBeInstanceOf(McpOAuthRefusedError);
     expect(server.registrations).toEqual(["refused"]);
+  });
+
+  it("comes back on loopback for a provider that refuses app windows, only on desktop", async () => {
+    const server = loopbackOnlyServer();
+    const healthy = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      const url = logicalHref(input, init);
+      if (url === "https://auth.example.test/register")
+        return Response.json({ client_id: "any-redirect", redirect_uris: [] }, { status: 201 });
+      const response = await healthy(input, init);
+      if (url !== "https://auth.example.test/.well-known/oauth-authorization-server")
+        return response;
+      const metadata = (await response.json()) as object;
+      return Response.json({
+        ...metadata,
+        authorization_endpoint: "https://accounts.google.com/authorize",
+      });
+    });
+    const redirectOf = async (capturesLoopback: boolean) => {
+      const started = await server.begin(capturesLoopback);
+      if (started.status !== "authorization_required") throw new Error("OAuth was not requested");
+      return new URL(started.authorizationUrl).searchParams.get("redirect_uri");
+    };
+    expect(await redirectOf(true)).toBe(MCP_LOOPBACK_REDIRECT_URI);
+    expect(await redirectOf(false)).toBe(WEB_CALLBACK);
   });
 
   it("tries the loopback redirect once", async () => {

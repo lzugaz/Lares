@@ -1,4 +1,6 @@
 import { MCP_SIGNIN_WINDOW_PREFIX } from "@lares/contracts";
+import { MCP_LOOPBACK_REDIRECT_URI, mcpOAuthIssuerHint } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { MCP_OAUTH_CALLBACK_PATH } from "../auth/sign-in-next";
 import { desktopBridge } from "../platform/desktop";
 import type { RpcClient } from "../query/rpc";
@@ -8,6 +10,8 @@ import { MCP_OAUTH_CHANNEL } from "./mcp-oauth-channel";
 export { MCP_OAUTH_CHANNEL } from "./mcp-oauth-channel";
 
 const MCP_OAUTH_TIMEOUT_MS = 2 * 60 * 1000;
+/** As long as the server keeps the sign-in; nothing tells us the browser tab was closed. */
+const BROWSER_SIGN_IN_TIMEOUT_MS = 10 * 60 * 1000;
 /** The main process closes a captured popup just before its message reaches us. */
 const CAPTURE_GRACE_MS = 500;
 
@@ -31,6 +35,16 @@ function capturesLoopback(): true | undefined {
   const desktop = desktopBridge();
   // An older desktop app has no loopback capture to report the code with.
   return desktop?.mcpBrowser && desktop.oauth ? true : undefined;
+}
+
+/** The address to register on a client for this authorization server, from this app. */
+export function mcpOAuthClientRedirectUri(
+  authorizationServer: string | null | undefined,
+  web = mcpOAuthRedirectUri(),
+): string {
+  return capturesLoopback() && mcpOAuthIssuerHint(authorizationServer)?.systemBrowser
+    ? MCP_LOOPBACK_REDIRECT_URI
+    : web;
 }
 
 /** Run the browser OAuth popup flow for an MCP server: request an
@@ -75,12 +89,72 @@ export async function connectMcpEndpoint(input: {
   return await signInInPopup(server.id, signIn);
 }
 
+let endBrowserSignIn: (() => void) | undefined;
+
+/** Ends a sign-in waiting on the person's own browser, which cannot report a closed tab. */
+export function cancelBrowserSignIn(): void {
+  endBrowserSignIn?.();
+}
+
+/** Signs in through the person's own browser, for a provider that refuses the app's windows. */
+async function signInInBrowser(
+  started: { sessionId: string; authorizationUrl: string },
+  client: RpcClient,
+  oauth: DesktopBrowserSignIn,
+): Promise<McpOauthResult> {
+  // They all come back to one address, so a new sign-in takes it from the last.
+  cancelBrowserSignIn();
+  let finish: (code: string | null) => void = () => undefined;
+  const code = new Promise<string | null>((resolve) => {
+    finish = resolve;
+  });
+  const cancel = () => finish(null);
+  endBrowserSignIn = cancel;
+  const release = oauth.onCallback((callback) => {
+    if (callback.state === started.sessionId) finish(callback.code);
+  });
+  const timeout = window.setTimeout(cancel, BROWSER_SIGN_IN_TIMEOUT_MS);
+  try {
+    await oauth.open(started.authorizationUrl);
+    const received = await code;
+    if (received === null) return "cancelled";
+    await client.mcp.oauth.complete({
+      sessionId: started.sessionId,
+      code: received,
+      state: started.sessionId,
+    });
+    const channel = new BroadcastChannel(MCP_OAUTH_CHANNEL);
+    channel.postMessage({ type: "mcp-oauth-complete", sessionId: started.sessionId });
+    channel.close();
+    return "connected";
+  } finally {
+    window.clearTimeout(timeout);
+    release();
+    if (endBrowserSignIn === cancel) endBrowserSignIn = undefined;
+    void bestEffort("stop waiting for the browser", oauth.cancel(started.authorizationUrl));
+  }
+}
+
+type DesktopBrowserSignIn = Required<
+  NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["oauth"]>
+>;
+
+function browserSignIn(authorizationUrl: string): DesktopBrowserSignIn | undefined {
+  const oauth = desktopBridge()?.oauth;
+  if (!mcpOAuthIssuerHint(authorizationUrl)?.systemBrowser) return undefined;
+  if (!oauth?.open || !oauth.cancel) return undefined;
+  const { open, cancel, onCallback } = oauth;
+  return { open, cancel, onCallback };
+}
+
 async function signInInPopup(
   serverId: string,
   started: { sessionId: string; authorizationUrl: string },
   client: RpcClient = rpc,
   spaceId: string | null = selectedSpaceId(),
 ): Promise<McpOauthResult> {
+  const own = browserSignIn(started.authorizationUrl);
+  if (own) return await signInInBrowser(started, client, own);
   // The callback page finishes the sign-in in this Space, in a popup or after this tab leaves.
   const spaceKey = `${MCP_OAUTH_CHANNEL}:${started.sessionId}`;
   try {

@@ -12,6 +12,7 @@ import {
   isLoopbackHost,
   McpRemoteEndpointSchema,
 } from "@lares/contracts";
+import type { SourcePreset } from "./mcp-source-presets.js";
 import { MCP_SOURCE_PRESETS } from "./mcp-source-presets.js";
 
 /** The presets a deployment at `webOrigin` can connect, given the integration providers it has
@@ -19,9 +20,9 @@ import { MCP_SOURCE_PRESETS } from "./mcp-source-presets.js";
 export function mcpSourcePresetsFor(
   webOrigin: string,
   configuredProviders: readonly string[] = [],
-): McpSourcePreset[] {
+): (McpSourcePreset & Pick<SourcePreset, "issuer">)[] {
   const { origin, hostname } = new URL(webOrigin);
-  return MCP_SOURCE_PRESETS.flatMap(({ signInOrigins, replacedBy, ...preset }) =>
+  return MCP_SOURCE_PRESETS.flatMap(({ signInOrigins, replacedBy, scope, ...preset }) =>
     (!signInOrigins || signInOrigins.includes(origin) || isLoopbackHost(hostname)) &&
     !(replacedBy && configuredProviders.includes(replacedBy))
       ? [preset]

@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Connect your email and calendar without an app catalog.** Add **Other email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Other calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
 - **Post to Instagram through Zapier.** A guide covers the setup, how to make sure a bot asks before publishing, and what kind of photo address works ([Post to Instagram](docs/instagram-posting.md)).
+- **Sign in with Google.** Set Google up once, from **Google Calendar**, **Google Drive** or **Gmail** in Integrations, and connect Gmail, Calendar, Drive, Docs, Sheets and Slides with a click each. Lares walks you through Google's page, which is free, and the desktop app signs in through your own browser. Bots can then search, read, draft and send your Gmail ([Set up Google](docs/email-and-calendar.md#sign-in-with-google)).
 - **Zapier's current server address.** The built-in Zapier connection uses the address Zapier's documentation now gives.
 
 ### Fixed

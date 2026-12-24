@@ -32,6 +32,11 @@ vi.mock("../../components/integrations/account-connect-dialog", () => ({
     <p data-testid="account-form">{`${title} by ${kind}`}</p>
   ),
 }));
+vi.mock("../../components/integrations/provider-sign-in-dialog", () => ({
+  ProviderSignInDialog: ({ presets }: { presets: { name: string }[] }) => (
+    <p data-testid="provider-sign-in">{presets.map(({ name }) => name).join(", ")}</p>
+  ),
+}));
 vi.mock("../../lib/integrations/mcp-connect", () => ({
   connectMcpOauth: vi.fn(),
   mcpOAuthRedirectUri: () => "https://app.example.test/mcp/oauth/callback",
@@ -320,6 +325,38 @@ it("connects a preset by app password, even where its MCP server was already add
   await act(async () => add()?.click());
   expect(document.querySelector('[data-testid="account-form"]')?.textContent).toBe(
     "Gmail by email",
+  );
+  expect(host.querySelector('[data-testid="integrations-source-form"]')).toBeNull();
+});
+
+it("opens a company's sign-in for its preset until that one is signed in", async () => {
+  const provider = { issuer: "https://auth.example.test", name: "Example", ready: false };
+  api.capabilities.sourcePresets.mockResolvedValue(
+    ["Mail", "Calendar"].map((name) => ({
+      id: name.toLowerCase(),
+      name,
+      url: `https://${name.toLowerCase()}.example.test/mcp`,
+      signIn: true,
+      featured: true,
+      provider,
+    })),
+  );
+  // Added before the client existed, so it never signed in.
+  api.capabilities.list.mockResolvedValue([
+    { id: "old", kind: "mcp", source: "https://calendar.example.test/mcp", name: "Calendar" },
+  ]);
+  await act(async () =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <PluginsOverlay onClose={() => {}} />
+      </QueryClientProvider>,
+    ),
+  );
+  const add = () => host.querySelector<HTMLButtonElement>('button[aria-label="Add Calendar"]');
+  await vi.waitFor(() => expect(add()).not.toBeNull());
+  await act(async () => add()?.click());
+  expect(document.querySelector('[data-testid="provider-sign-in"]')?.textContent).toBe(
+    "Calendar, Mail",
   );
   expect(host.querySelector('[data-testid="integrations-source-form"]')).toBeNull();
 });

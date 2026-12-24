@@ -12,10 +12,16 @@ import {
   recordSecretCleanup,
   savedSecretIn,
 } from "@lares/adapters";
-import type { Actor, McpDefaultOAuthClientInput, McpDefaultOAuthClients } from "@lares/contracts";
-import { ClientError } from "@lares/core";
+import type {
+  Actor,
+  McpDefaultOAuthClientInput,
+  McpDefaultOAuthClients,
+  McpProviderClientInput,
+} from "@lares/contracts";
+import { ClientError, mcpOAuthIssuerHint, mcpProviderServers } from "@lares/core";
 import { Prisma, recordSecurityEvent, withTransactionRetry } from "@lares/db";
-import { requireAdmin } from "../auth/admins.js";
+import { ORPCError } from "@orpc/server";
+import { isServerOwner, requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 
 export type McpDefaultClientDeps = Pick<RouterDeps, "prisma" | "secrets" | "jobs"> & {
@@ -78,6 +84,44 @@ export async function saveMcpDefaultClient(
   });
 }
 
+/** Whether this person may set up a company's client; one kept in the environment stays there. */
+export async function maySetUpMcpProvider(
+  deps: Pick<McpDefaultClientDeps, "prisma" | "env" | "defaults">,
+  userId: string,
+): Promise<boolean> {
+  return (await isServerOwner(deps, userId)) && !(await deps.defaults.usesFallback());
+}
+
+/**
+ * Saves the client the server's owner created for one company. It reaches only that company's
+ * built-in servers, so an owner who is not a listed admin can save it too.
+ */
+export async function setUpMcpProvider(
+  deps: McpDefaultClientDeps,
+  actor: Actor,
+  input: McpProviderClientInput,
+): Promise<void> {
+  if (!(await maySetUpMcpProvider(deps, actor.userId)))
+    throw new ORPCError("FORBIDDEN", { message: "Only this server's owner can set this up" });
+  const servers = mcpProviderServers(input.issuer);
+  if (!servers.length)
+    throw new ClientError("BAD_REQUEST", "There are no built-in servers for this company");
+  const issuer = new URL(input.issuer).href;
+  const params = mcpOAuthIssuerHint(issuer)?.defaultAuthorizationParams;
+  await replaceClients(deps, actor, (clients) => ({
+    ...clients,
+    [issuer]: {
+      client_id: input.clientId,
+      client_secret: input.clientSecret,
+      ...(params ? { authorization_params: params } : {}),
+      servers: [
+        ...(Object.hasOwn(clients, issuer) ? (clients[issuer]?.servers ?? []) : []),
+        ...servers.map((server) => new URL(server).origin),
+      ],
+    },
+  }));
+}
+
 /** Removing the last one goes back to the environment's clients. */
 export async function removeMcpDefaultClient(
   deps: McpDefaultClientDeps,
@@ -106,7 +150,7 @@ async function replaceClients(
     throw new ClientError("BAD_REQUEST", error instanceof Error ? error.message : String(error));
   }
   const empty = Object.keys(clients).length === 0;
-  if (empty && !before) return getMcpDefaultClients(deps, actor);
+  if (empty && !before) return view({}, await deps.defaults.usesFallback());
   const stored = empty
     ? undefined
     : await deps.secrets.put(

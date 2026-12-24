@@ -11,7 +11,9 @@ import {
 import {
   ClientError,
   isAbortError,
+  MCP_LOOPBACK_REDIRECT_URI,
   mcpOAuthIssuerHint,
+  mcpPresetScope,
   readBoundedResponseBytes,
 } from "@lares/core";
 import type { Prisma, PrismaClient } from "@lares/db";
@@ -385,9 +387,12 @@ export class StoredMcpOAuthProvider implements OAuthClientProvider {
     } as OAuthClientMetadata;
   }
 
-  /** The scope configured with the pre-registered or default client, if any. */
+  /** The scope configured with the pre-registered or default client, or a built-in server's own. */
   get configuredScope(): string | undefined {
-    return (this.material.oauthClient ?? this.deploymentClient())?.scope;
+    return (
+      (this.material.oauthClient ?? this.deploymentClient())?.scope ||
+      mcpPresetScope(this.options.mcpEndpoint)
+    );
   }
 
   private deploymentClient(): McpOAuthDefaultClient | undefined {
@@ -673,13 +678,6 @@ type Pending = {
 const PENDING_TTL_MS = 10 * 60_000;
 const MAX_PENDING_SESSIONS = 100;
 const OAUTH_INSPECT_TIMEOUT_MS = 5_000;
-
-/**
- * Where a sign-in is sent back when the authorization server registers only loopback
- * redirects. Nothing listens there: the desktop app reads the code from the navigation
- * itself, and RFC 8252 has servers accept any port on a loopback redirect.
- */
-export const MCP_LOOPBACK_REDIRECT_URI = "http://127.0.0.1:53682/callback";
 
 /** OAuth traffic runs through the same URL policy as runtime MCP requests
  * (HTTPS enforced, redirects rejected), with the endpoint-origin fallback
@@ -1309,7 +1307,14 @@ export class McpOAuthBroker {
     } finally {
       await networkFetch.close().catch(() => undefined);
     }
-    if (retryOnLoopback) return this.begin({ ...input, redirectUri: MCP_LOOPBACK_REDIRECT_URI });
+    // It would refuse the app's own window, so the desktop app signs in through the browser,
+    // which comes back on loopback.
+    const needsBrowser =
+      input.capturesLoopback === true &&
+      input.redirectUri !== MCP_LOOPBACK_REDIRECT_URI &&
+      mcpOAuthIssuerHint(authorizationUrl?.href)?.systemBrowser === true;
+    if (retryOnLoopback || needsBrowser)
+      return this.begin({ ...input, redirectUri: MCP_LOOPBACK_REDIRECT_URI });
     if (!authorizationUrl) {
       if (await provider.tokens()) {
         return { status: "already_connected" };

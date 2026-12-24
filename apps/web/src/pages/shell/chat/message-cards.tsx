@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { BuiCard, SuccessPop } from "../../../components/ai/primitives";
 import { ErrorNotice } from "../../../components/ErrorNotice";
 import { AccountConnectDialog } from "../../../components/integrations/account-connect-dialog";
-import { McpOAuthClientSetup } from "../../../components/integrations/McpOAuthClientSetup";
+import { McpServerClientSetup } from "../../../components/integrations/provider-sign-in-dialog";
 import { OptionRow } from "../../../components/messages/OptionRow";
 import { connectMcpOauth } from "../../../lib/integrations/mcp-connect";
 import type { ArtifactTarget } from "../../../lib/pages/artifact-open";
@@ -474,7 +474,7 @@ export function McpApprovalCard({
             </div>
           ) : null}
           {needsClient ? (
-            <McpOAuthClientSetup
+            <McpServerClientSetup
               server={needsClient}
               onSaved={authorize}
               onCancel={() => setNeedsClient(null)}
