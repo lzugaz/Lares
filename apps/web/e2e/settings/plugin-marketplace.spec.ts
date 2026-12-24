@@ -312,7 +312,11 @@ test("shows directly registered MCP servers in Integrations without catalog conn
     } else {
       await expect(server.getByText(name.charAt(0), { exact: true })).toBeVisible();
     }
-    await expect(server.getByRole("button")).toHaveCount(0);
+    // Only the server still missing its OAuth client offers a way to add one.
+    await expect(server.getByRole("button")).toHaveCount(name === "Figma" ? 1 : 0);
+    if (name === "Figma") {
+      await expect(server.getByRole("button", { name: "Set up", exact: true })).toBeVisible();
+    }
     const tone =
       label === "Connected"
         ? "text-success"

@@ -47,26 +47,26 @@ test("compact bot sidebar hides previews and preserves roster status accessibly"
   await expect(previewRow.locator("[data-roster-preview]")).toHaveCSS("text-overflow", "ellipsis");
   await expect(previewRow).toHaveAttribute("data-roster-unread", "true");
   await expect(previewRow).toHaveAccessibleName(/Compact Sample.*unread/i);
-  // The unread dot is the one blue in the sidebar, not ink.
+  // The unread dot wears the accent, not ink.
   await expect(previewRow.locator("[data-roster-unread-dot]")).toHaveCSS(
     "background-color",
-    "rgb(11, 109, 211)",
+    "rgb(168, 35, 61)",
   );
   // Times are tertiary text; a hovered row takes the light hover fill, lighter than selection.
   await expect(previewRow.locator("[data-roster-time]")).toHaveCSS(
     "color",
-    "rgba(28, 28, 28, 0.56)",
+    "rgba(27, 26, 24, 0.59)",
   );
   await previewRow.hover();
-  await expect(previewRow).toHaveCSS("background-color", "rgba(28, 28, 28, 0.06)");
-  await expect(selectedRow).toHaveCSS("background-color", "rgba(28, 28, 28, 0.08)");
+  await expect(previewRow).toHaveCSS("background-color", "rgba(27, 26, 24, 0.06)");
+  await expect(selectedRow).toHaveCSS("background-color", "rgba(27, 26, 24, 0.08)");
   // Once read, the preview is secondary text.
   await rpc(page, "threads/markRead", { botId: previewBot.id });
   await page.reload();
   await expect(previewRow).not.toHaveAttribute("data-roster-unread", "true");
   await expect(previewRow.locator("[data-roster-preview]")).toHaveCSS(
     "color",
-    "rgba(28, 28, 28, 0.68)",
+    "rgba(27, 26, 24, 0.72)",
   );
   await rpc(page, "threads/markUnread", { botId: previewBot.id });
   await page.reload();
