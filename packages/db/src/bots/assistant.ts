@@ -1,4 +1,4 @@
-import { ASSISTANT_AVATAR, isAssistantAvatar } from "@lares/contracts";
+import { ASSISTANT_AVATAR, isAssistantAvatar, parseBotAvatarValue } from "@lares/contracts";
 import { ClientError } from "@lares/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 
@@ -14,8 +14,8 @@ export async function assistantBotId(db: AssistantClient, userId: string): Promi
 }
 
 /**
- * Makes `botId` the account's assistant, in the assistant's look, unless the account was ever
- * given one.
+ * Makes `botId` the account's assistant, unless the account was ever given one. It takes the
+ * assistant's look, except over a picture its person uploaded.
  */
 export async function claimAssistant(prisma: PrismaClient, userId: string, botId: string) {
   await prisma.$transaction(async (tx) => {
@@ -23,7 +23,13 @@ export async function claimAssistant(prisma: PrismaClient, userId: string, botId
       data: [{ userId, botId }],
       skipDuplicates: true,
     });
-    if (count) await tx.bot.update({ where: { id: botId }, data: { color: ASSISTANT_AVATAR } });
+    if (!count) return;
+    const { color } = await tx.bot.findUniqueOrThrow({
+      where: { id: botId },
+      select: { color: true },
+    });
+    if (parseBotAvatarValue(color).kind === "image") return;
+    await tx.bot.update({ where: { id: botId }, data: { color: ASSISTANT_AVATAR } });
   });
 }
 

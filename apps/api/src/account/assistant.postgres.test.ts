@@ -174,7 +174,7 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     expect((await botsOf(actor))[0]!.color).toBe(ASSISTANT_AVATAR);
   });
 
-  it("leaves a first bot with an uploaded picture as it is, and makes an assistant", async () => {
+  it("makes an uploaded-picture Assistant the assistant without touching the picture", async () => {
     const actor = await account("picture");
     const picture = "data:image/png;base64,AAAA";
     const bot = await runAsSystem("test fixture", () =>
@@ -190,9 +190,25 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     await sweep();
 
     const bots = await botsOf(actor);
-    expect(bots).toHaveLength(2);
+    expect(bots).toHaveLength(1);
     expect(bots[0]).toMatchObject({ id: bot.id, color: picture });
-    expect(bots[1]).toMatchObject({ color: ASSISTANT_AVATAR });
+    expect(await assistantOf(actor)).toBe(bot.id);
+  });
+
+  it("does not give the role to an archived Assistant, which would leave none in sight", async () => {
+    const actor = await account("archived");
+    const old = await makeBot(actor, "Assistant", FIRST_BOT_SPAWN_KEY);
+    const archived = await system.bot.update({
+      where: { id: old.id },
+      data: { archivedAt: new Date() },
+    });
+
+    await sweep();
+
+    const bots = await botsOf(actor);
+    expect(bots).toHaveLength(2);
+    expect(bots[0]).toEqual(archived);
+    expect(bots[1]).toMatchObject({ color: ASSISTANT_AVATAR, archivedAt: null });
     expect(await assistantOf(actor)).toBe(bots[1]!.id);
   });
 
