@@ -44,8 +44,9 @@ test("command palette switches bots and runs actions", async ({ page }, testInfo
   await expect(search).toBeFocused();
   await palette.locator('[data-slot="input-group-addon"] svg').click();
   await expect(search).toBeFocused();
-  await page.keyboard.type("Research");
-  await expect(search).toHaveValue("Research");
+  // Not "Research": the Assistant's own description mentions research.
+  await page.keyboard.type("Researcher");
+  await expect(search).toHaveValue("Researcher");
   await captureScreenshot(page, testInfo, "command-palette-icon-focus");
   await expect(page.getByRole("option", { name: /Researcher/ })).toBeVisible();
   await expect(page.getByRole("option", { name: /Assistant/ })).toHaveCount(0);
