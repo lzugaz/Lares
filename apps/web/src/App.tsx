@@ -13,6 +13,7 @@ import {
 import { analyticsScreen } from "@lares/core";
 import { Button } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
+import type { ReactNode } from "react";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { LoadingState } from "./components/ai/primitives";
@@ -53,7 +54,7 @@ import { remoteImagesPreference } from "./lib/preferences/remote-images-preferen
 import { QueryUserProvider, setQueryUser } from "./lib/query/query";
 import { rpc } from "./lib/query/rpc";
 import { SideViewProvider } from "./lib/side-view/side-view";
-import { useWorkspaceApps } from "./lib/use-lab";
+import { useCapabilitiesLoaded, useWorkspaceApps } from "./lib/use-lab";
 import { IntegrationCallbackPage } from "./pages/integrations/IntegrationCallback";
 import { IntegrationSetupPage } from "./pages/integrations/IntegrationSetup";
 import { McpOAuthCallbackPage } from "./pages/integrations/McpOAuthCallback";
@@ -546,33 +547,72 @@ function SessionApp() {
                     <Route path="/app/g/:groupId" element={<ShellPage />} />
                     <Route path="/app/:botId" element={<ShellPage />} />
                   </Route>
-                  {mailEnabled ? (
-                    <Route element={<CallLayout />}>
-                      <Route path="/app/mail" element={<MailPage />} />
-                    </Route>
-                  ) : null}
-                  {calendarEnabled ? (
-                    <Route element={<CallLayout />}>
-                      <Route path="/app/calendar" element={<CalendarPage />} />
-                    </Route>
-                  ) : null}
-                  {boardEnabled ? (
-                    <Route element={<CallLayout />}>
-                      <Route path="/app/board" element={<BoardPage />} />
-                    </Route>
-                  ) : null}
-                  {collectionsEnabled ? (
-                    <Route element={<CallLayout />}>
-                      <Route path="/app/collections" element={<CollectionsPage />} />
-                      <Route path="/app/collections/:collectionId" element={<CollectionsPage />} />
-                    </Route>
-                  ) : null}
-                  {tablesEnabled ? (
-                    <Route element={<CallLayout />}>
-                      <Route path="/app/tables" element={<TablesPage />} />
-                      <Route path="/app/tables/:tableId" element={<TablesPage />} />
-                    </Route>
-                  ) : null}
+                  <Route element={<CallLayout />}>
+                    <Route
+                      path="/app/mail"
+                      element={
+                        <LabRoute enabled={mailEnabled}>
+                          <MailPage />
+                        </LabRoute>
+                      }
+                    />
+                  </Route>
+                  <Route element={<CallLayout />}>
+                    <Route
+                      path="/app/calendar"
+                      element={
+                        <LabRoute enabled={calendarEnabled}>
+                          <CalendarPage />
+                        </LabRoute>
+                      }
+                    />
+                  </Route>
+                  <Route element={<CallLayout />}>
+                    <Route
+                      path="/app/board"
+                      element={
+                        <LabRoute enabled={boardEnabled}>
+                          <BoardPage />
+                        </LabRoute>
+                      }
+                    />
+                  </Route>
+                  <Route element={<CallLayout />}>
+                    <Route
+                      path="/app/collections"
+                      element={
+                        <LabRoute enabled={collectionsEnabled}>
+                          <CollectionsPage />
+                        </LabRoute>
+                      }
+                    />
+                    <Route
+                      path="/app/collections/:collectionId"
+                      element={
+                        <LabRoute enabled={collectionsEnabled}>
+                          <CollectionsPage />
+                        </LabRoute>
+                      }
+                    />
+                  </Route>
+                  <Route element={<CallLayout />}>
+                    <Route
+                      path="/app/tables"
+                      element={
+                        <LabRoute enabled={tablesEnabled}>
+                          <TablesPage />
+                        </LabRoute>
+                      }
+                    />
+                    <Route
+                      path="/app/tables/:tableId"
+                      element={
+                        <LabRoute enabled={tablesEnabled}>
+                          <TablesPage />
+                        </LabRoute>
+                      }
+                    />
+                  </Route>
                 </Route>
                 <Route element={<CallLayout />}>
                   <Route path="/onboarding/:step?" element={<OnboardingPage />} />
@@ -589,6 +629,16 @@ function SessionApp() {
       </MarkdownLinkPrompt>
     </QueryUserProvider>
   );
+}
+
+/**
+ * A Labs screen's route exists from the start: added later, a reload would match it as a bot's
+ * chat first and lose the address.
+ */
+function LabRoute({ enabled, children }: { enabled: boolean; children: ReactNode }) {
+  const loaded = useCapabilitiesLoaded();
+  if (enabled) return children;
+  return loaded ? <Navigate to="/app" replace /> : <PageLoading />;
 }
 
 /**

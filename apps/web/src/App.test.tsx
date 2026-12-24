@@ -15,6 +15,7 @@ interface SessionState {
 const signedIn: SessionState = { isPending: false, data: { user: { id: "user-1" } }, error: null };
 const capability = vi.hoisted(() => ({
   enabled: false,
+  loaded: false,
   boardLoaded: vi.fn(),
   screen: vi.fn(async () => ({ ok: true })),
   session: null as SessionState | null,
@@ -24,6 +25,8 @@ const capability = vi.hoisted(() => ({
 vi.mock("./lib/bootstrap", () => ({
   getLabs: () => (capability.enabled ? ["board"] : []),
   subscribeLabs: () => () => {},
+  capabilitiesLoaded: () => capability.loaded,
+  loadCapabilities: () => {},
 }));
 vi.mock("./lib/auth/auth", () => ({
   authClient: {
@@ -106,7 +109,7 @@ it.each([
   },
 );
 
-it("loads the board chunk only after bootstrap enables the route", async () => {
+it("waits for Labs before leaving a board link, and loads its chunk only once enabled", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const container = document.createElement("div");
   const root = createRoot(container);
@@ -117,9 +120,11 @@ it("loads the board chunk only after bootstrap enables the route", async () => {
   );
   try {
     await act(async () => root.render(render()));
-    expect(container.textContent).toBe("Shell");
+    // Falling through to the chat now would lose the address before Labs says whether it is on.
+    expect(container.textContent).toBe("");
     expect(capability.screen).toHaveBeenCalledExactlyOnceWith({ screen: "board", surface: "web" });
     expect(capability.boardLoaded).not.toHaveBeenCalled();
+    capability.loaded = true;
     capability.enabled = true;
     await act(async () => {
       root.render(render());
@@ -127,7 +132,15 @@ it("loads the board chunk only after bootstrap enables the route", async () => {
     });
     expect(capability.boardLoaded).toHaveBeenCalledOnce();
     expect(container.textContent).toBe("Board page");
+    capability.enabled = false;
+    await act(async () => {
+      root.render(render());
+      await flush();
+    });
+    expect(container.textContent).toBe("Shell");
   } finally {
+    capability.enabled = false;
+    capability.loaded = false;
     await act(async () => root.unmount());
     vi.unstubAllGlobals();
   }

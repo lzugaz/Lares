@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Reloading Board, Mail, Calendar, Collections or Tables stays there.** A reload or a direct link to one of these Labs screens could land in the chat instead.
 - **Download waits for a memory save** instead of staying clickable while it runs.
 - **Select all in a file open beside the chat** selects only the document.
 - **Notification setup fits a phone screen** in Settings, Voice.

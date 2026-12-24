@@ -7,6 +7,8 @@ import { markOnce } from "./platform/performance";
 import { rpc, selectedSpaceId } from "./query/rpc";
 
 let labs: readonly LabFeature[] = [];
+/** False until the account's Labs list has arrived, when an empty list does not mean "all off". */
+let labsLoaded = false;
 let maxUploadSizeBytes = ATTACHMENT_MAX_BYTES;
 export function getMaxUploadSizeBytes() {
   return maxUploadSizeBytes;
@@ -15,9 +17,13 @@ const capabilityListeners = new Set<() => void>();
 export function getLabs() {
   return labs;
 }
+export function capabilitiesLoaded() {
+  return labsLoaded;
+}
 /** Applies a saved Labs list at once, so routes and menus follow without a reload. */
 export function setLabs(next: readonly LabFeature[]) {
   labs = next;
+  labsLoaded = true;
   for (const listener of capabilityListeners) listener();
 }
 export function subscribeLabs(listener: () => void) {
@@ -105,6 +111,12 @@ export function discardPrimedBootstrap(promise: Promise<AppBootstrap>): void {
   if (primedBootstrap?.promise === promise) primedBootstrap = null;
 }
 
+/** For a screen opened before anything else asked what the account allows. */
+export function loadCapabilities(): void {
+  // A failed load settles too: the screen falls back to the chat, which reports the error.
+  void (peekInitialBootstrap() ?? requestBootstrap()).catch(() => setLabs(labs));
+}
+
 function requestBootstrap(botId?: string, spaceId?: string, groupId?: string) {
   markOnce("rk:renderer:bootstrap-request-start");
   const input = { ...(botId ? { botId } : {}), ...(groupId ? { groupId } : {}) };
@@ -123,6 +135,7 @@ function applyCapabilities(bootstrap: AppBootstrap): AppBootstrap {
 /** Applies what the account allows (Labs, upload size), as a bootstrap does. */
 export function applyAccountCapabilities(me: Me) {
   labs = parseLabs(me.labs);
+  labsLoaded = true;
   maxUploadSizeBytes = attachmentMaxBytes(me);
   for (const listener of capabilityListeners) listener();
 }
