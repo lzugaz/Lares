@@ -30,11 +30,9 @@ const catalog: ConnectionCatalogItem[] = [
   },
 ];
 
-it("uses artwork-first catalog suggestions without changing the fetched order", () => {
+it("suggests only catalog apps with artwork, without changing the fetched order", () => {
   expect(connectedAppMarks(catalog, [])).toEqual([
     { name: "Delta", logo: "https://example.test/delta.svg" },
-    { name: "Alpha", logo: null },
-    { name: "Beta", logo: null },
   ]);
   expect(catalog[0]!.name).toBe("Alpha");
 });
@@ -67,33 +65,51 @@ it("shows connected apps instead of suggestions and returns suggestions after di
       [],
     ),
   ).toEqual([{ name: "Beta", logo: null }]);
-  expect(connectedAppMarks(catalog, [])).toHaveLength(3);
+  expect(connectedAppMarks(catalog, []).map((app) => app.name)).toEqual(["Delta"]);
   expect(connectedAppMarks([], [])).toEqual([]);
 });
 
-it("deduplicates suggestions and preserves catalog order when artwork is missing", () => {
-  const letters = catalog.slice(0, 3);
+it("deduplicates connected apps and preserves catalog order when artwork is missing", () => {
+  const letters = catalog.slice(0, 3).map((item) => ({ ...item, connected: true }));
   expect(connectedAppMarks([letters[0]!, ...letters], [])).toEqual(
     letters.map(({ name, logo }) => ({ name, logo })),
   );
 });
 
-for (const connected of [false, true]) {
-  it(`prefers distinct fallback initials for ${connected ? "connected apps" : "suggestions"}`, () => {
-    const items = ["Gamma", "Garden", "Guide", "Alpha", "Beta"].map((name) => ({
-      ...catalog[0]!,
-      name,
-      slug: name.toLowerCase(),
-      connected,
-    }));
-    expect(connectedAppMarks(items, []).map((app) => app.name)).toEqual(["Gamma", "Alpha", "Beta"]);
-    expect(connectedAppMarks(items.slice(0, 3), []).map((app) => app.name)).toEqual([
-      "Gamma",
-      "Garden",
-      "Guide",
-    ]);
-  });
-}
+it("suggests well-known apps when nothing in the catalog has artwork", () => {
+  const marks = connectedAppMarks(catalog.slice(0, 3), []);
+  expect(marks.map((app) => app.name)).toEqual(["Gmail", "Google Calendar", "Google Drive"]);
+  expect(marks.every((app) => app.logo)).toBe(true);
+});
+
+it("gives accounts added by address their own artwork", () => {
+  const accounts = (["email", "calendar"] as const).map((accountKind) => ({
+    ...catalog[0]!,
+    name: `Other ${accountKind} account`,
+    slug: accountKind,
+    connected: true,
+    accountKind,
+  }));
+  const marks = connectedAppMarks(accounts, []);
+  expect(marks).toHaveLength(2);
+  expect(marks.every((app) => app.logo?.startsWith("data:image/svg+xml"))).toBe(true);
+  expect(marks[0]!.logo).not.toBe(marks[1]!.logo);
+});
+
+it("prefers distinct fallback initials for connected apps", () => {
+  const items = ["Gamma", "Garden", "Guide", "Alpha", "Beta"].map((name) => ({
+    ...catalog[0]!,
+    name,
+    slug: name.toLowerCase(),
+    connected: true,
+  }));
+  expect(connectedAppMarks(items, []).map((app) => app.name)).toEqual(["Gamma", "Alpha", "Beta"]);
+  expect(connectedAppMarks(items.slice(0, 3), []).map((app) => app.name)).toEqual([
+    "Gamma",
+    "Garden",
+    "Guide",
+  ]);
+});
 
 it("distinguishes code-point initials that share a UTF-16 high surrogate", () => {
   const names = ["😀 One", "😁 Two", "𠮷野", "Alpha"];

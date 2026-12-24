@@ -3,6 +3,18 @@ function svgLogo(fill: string, path: string): string {
   return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
 
+/** Marks for an account added by its address, whose provider has no artwork here. */
+export const ACCOUNT_LOGOS = {
+  email: svgLogo(
+    "#52525B",
+    "M4 4h16a2 2 0 0 1 2 2v.6l-10 6.2L2 6.6V6a2 2 0 0 1 2-2zM2 8.9l9.5 5.9a1 1 0 0 0 1 0L22 8.9V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
+  ),
+  calendar: svgLogo(
+    "#52525B",
+    "M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v2H3V6a2 2 0 0 1 2-2h2zM3 10h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  ),
+};
+
 // Simple Icons artwork (https://simpleicons.org), colored to identify the Google apps.
 // The marks are trademarks of Google LLC.
 const logosByHost = new Map([
