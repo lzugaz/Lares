@@ -12,6 +12,7 @@ const catalogDir = path.join(mobileDir, "e2e", "ios-screenshots");
 
 /** Screens the catalog cannot reach yet, and why. Capture one and remove it here. */
 const UNCOVERED: Record<string, string> = {
+  "about-you/entry": "opens from one saved About you entry; the catalog fixtures save none",
   "calendar/index": "behind the calendar Labs toggle; the catalog fixtures do not enable it",
   "collections/index": "behind the collections Labs toggle; the catalog fixtures do not enable it",
   "integration-setup": "redirects to Integrations",
@@ -22,6 +23,7 @@ const UNCOVERED: Record<string, string> = {
   "model-settings": "opens only for a model the catalog cannot describe; the fixtures connect none",
   pair: "requires a desktop This computer pairing code; the catalog fixtures run without a desktop host",
   share: "Android only: iOS has no share extension yet",
+  tables: "behind the Tables Labs toggle; the catalog fixtures do not enable it",
   "this-phone": "Android only: iOS has no app usage action yet",
 };
 

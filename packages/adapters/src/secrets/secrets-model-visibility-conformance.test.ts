@@ -405,6 +405,7 @@ describe("secrets model-visibility conformance", () => {
       );
 
       const prisma = {
+        user: { findUnique: async () => null },
         mcpServer: NO_SHARED_SERVERS,
         spacePolicy: { findUnique: async () => null },
         botMcpServer: {
