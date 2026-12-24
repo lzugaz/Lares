@@ -16,7 +16,7 @@
     "build": "turbo build",
     "check": "turbo check",
     "lint": "biome check .",
-    "checks": "node --test scripts/checks/*.test.mjs",
+    "checks": "node --test scripts/checks/*.test.mjs scripts/release/*.test.mjs",
     "format": "biome check --write .",
     "db:generate": "pnpm --filter @lares/db generate",
     "db:migrate": "pnpm --filter @lares/api db:migrate",

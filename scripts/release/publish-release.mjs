@@ -37,6 +37,19 @@ const other = PLATFORMS[platform === "mac" ? "windows" : "mac"];
 
 const gh = (...args) =>
   execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+/** GitHub can answer 404 for a moment on a release it has just made. Uploads replace, so repeating is safe. */
+function ghRetrying(...args) {
+  const pause = Number(process.env.RELEASE_RETRY_MS ?? 15_000);
+  for (let left = 4; ; left -= 1) {
+    try {
+      return gh(...args);
+    } catch (error) {
+      if (left === 0) throw error;
+      console.log(`GitHub refused; trying again in ${pause} ms.`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, pause);
+    }
+  }
+}
 const belongsTo = (side, name) => name === side.feed || side.installer.test(name);
 
 // Listing also returns drafts, which looking a release up by its tag does not.
@@ -47,7 +60,7 @@ const find = () => releases().find((release) => release.tag_name === tag);
 function upload(folder, names, feed) {
   const files = names.filter((name) => name !== feed);
   const send = (list) =>
-    gh(
+    ghRetrying(
       "release",
       "upload",
       tag,

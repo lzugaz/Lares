@@ -1,8 +1,9 @@
+import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, test } from "node:test";
 
 // Answers each look at the run with the next line of `states`, and the last one from then on.
 const FAKE_GH = `#!/usr/bin/env bash
@@ -44,26 +45,19 @@ function retry(states, annotation, env = {}) {
   return { status, calls };
 }
 
-describe("retry-unstarted-build", () => {
-  it("tries again until GitHub has a runner, then stops when the build finishes", () => {
-    const states = ["completed cancelled", "queued ", "completed failure", "in_progress "];
-    expect(retry([...states, "completed success"], NO_RUNNER)).toEqual({
-      status: 0,
-      calls: ["rerun", "rerun"],
-    });
-  });
+test("it tries again until GitHub has a runner, then stops when the build finishes", () => {
+  const states = ["completed cancelled", "queued ", "completed failure", "in_progress "];
+  const result = retry([...states, "completed success"], NO_RUNNER);
+  assert.deepEqual(result, { status: 0, calls: ["rerun", "rerun"] });
+});
 
-  it("leaves a build that started and failed alone", () => {
-    expect(retry(["completed failure"], "Process completed with exit code 1.")).toEqual({
-      status: 0,
-      calls: [],
-    });
-  });
+test("it leaves a build that started and failed alone", () => {
+  const result = retry(["completed failure"], "Process completed with exit code 1.");
+  assert.deepEqual(result, { status: 0, calls: [] });
+});
 
-  it("hands over to a new run before its own time is up", () => {
-    expect(retry(["queued "], NO_RUNNER, { RETRY_FOR_SECONDS: "1" })).toEqual({
-      status: 0,
-      calls: ["workflow run release-lares-retry.yml --repo lzugaz/Lares --field run=12"],
-    });
-  });
+test("it hands over to a new run before its own time is up", () => {
+  const result = retry(["queued "], NO_RUNNER, { RETRY_FOR_SECONDS: "1" });
+  const handover = "workflow run release-lares-retry.yml --repo lzugaz/Lares --field run=12";
+  assert.deepEqual(result, { status: 0, calls: [handover] });
 });

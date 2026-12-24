@@ -1,8 +1,9 @@
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, test } from "node:test";
 
 // A `gh` that keeps releases in a JSON file. Asset contents are the version they were built for.
 const FAKE_GH = `#!${process.execPath}
@@ -22,6 +23,11 @@ if (args[0] === "api" && args[1] === "--method") {
   state.releases.unshift({ tag_name: args[2], draft: true, prerelease: false, assets: [] });
 } else if (args[1] === "upload") {
   if (!release) process.exit(1);
+  if (state.refuse > 0) {
+    state.refuse -= 1;
+    fs.writeFileSync(file, JSON.stringify(state));
+    process.exit(1);
+  }
   for (const source of args.slice(3, args.indexOf("--repo"))) {
     const name = path.basename(source);
     release.assets = release.assets.filter((asset) => asset.name !== name);
@@ -76,6 +82,7 @@ function publish(platform, version, tag = `v${version}`) {
       PATH: `${folder}${path.delimiter}${process.env.PATH}`,
       FAKE_GH_STATE: statePath(),
       GITHUB_REPOSITORY: "lzugaz/Lares",
+      RELEASE_RETRY_MS: "1",
     },
   });
 }
@@ -88,57 +95,68 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(folder, { recursive: true, force: true }));
 
-describe("publish-release", () => {
-  it.each([
-    ["windows", "mac"],
-    ["mac", "windows"],
-  ])("lets %s go out first, with the previous %s files standing in", (first, second) => {
+for (const [first, second] of [
+  ["windows", "mac"],
+  ["mac", "windows"],
+]) {
+  test(`${first} can go out first, with the previous ${second} files standing in`, () => {
     publish("mac", "0.1.7");
     publish("windows", "0.1.7");
 
     publish(first, "0.1.8");
     const feeds = { mac: "latest-mac.yml", windows: "latest.yml" };
-    expect(state().latest).toBe("v0.1.8");
-    expect(assets("v0.1.8")[feeds[first]]).toBe("0.1.8");
-    expect(assets("v0.1.8")[feeds[second]]).toBe("0.1.7");
-    const installer = second === "mac" ? "Lares-0.1.7-universal.pkg" : "Lares-Setup-0.1.7.exe";
-    expect(assets("v0.1.8")).toHaveProperty([installer]);
+    const early = assets("v0.1.8");
+    assert.equal(state().latest, "v0.1.8");
+    assert.equal(early[feeds[first]], "0.1.8");
+    assert.equal(early[feeds[second]], "0.1.7");
+    assert.ok(
+      second === "mac" ? early["Lares-0.1.7-universal.pkg"] : early["Lares-Setup-0.1.7.exe"],
+    );
     // Each app version downloads its server bundle from its own release.
-    expect(assets("v0.1.8")).not.toHaveProperty(["lares-server-darwin-arm64-0.1.7.tar.xz"]);
+    assert.ok(!("lares-server-darwin-arm64-0.1.7.tar.xz" in early));
 
     publish(second, "0.1.8");
-    expect(Object.keys(assets("v0.1.8")).sort()).toEqual(
-      [...FILES.mac("0.1.8"), ...FILES.windows("0.1.8")].sort(),
-    );
-    expect(new Set(Object.values(assets("v0.1.8")))).toEqual(new Set(["0.1.8"]));
+    const done = assets("v0.1.8");
+    const expected = [...FILES.mac("0.1.8"), ...FILES.windows("0.1.8")];
+    assert.deepEqual(Object.keys(done).sort(), expected.sort());
+    assert.deepEqual([...new Set(Object.values(done))], ["0.1.8"]);
   });
+}
 
-  it("publishes the first release ever with nothing to carry over", () => {
-    publish("windows", "0.1.0");
-    expect(state().latest).toBe("v0.1.0");
-    expect(Object.keys(assets("v0.1.0")).sort()).toEqual(FILES.windows("0.1.0").sort());
-  });
+test("the first release ever has nothing to carry over", () => {
+  publish("windows", "0.1.0");
+  assert.equal(state().latest, "v0.1.0");
+  assert.deepEqual(Object.keys(assets("v0.1.0")).sort(), FILES.windows("0.1.0").sort());
+});
 
-  it("does not make an older version the latest", () => {
-    publish("mac", "0.1.10");
-    publish("windows", "0.1.9");
-    expect(state().latest).toBe("v0.1.10");
-    expect(assets("v0.1.9")).not.toHaveProperty(["latest-mac.yml"]);
-  });
+test("an older version does not become the latest", () => {
+  publish("mac", "0.1.10");
+  publish("windows", "0.1.9");
+  assert.equal(state().latest, "v0.1.10");
+  assert.ok(!("latest-mac.yml" in assets("v0.1.9")));
+});
 
-  it("can run twice, and publishes a draft that an earlier run left behind", () => {
-    publish("mac", "0.1.7");
-    const left = state();
-    left.releases.unshift({ tag_name: "v0.1.8", draft: true, prerelease: false, assets: [] });
-    writeFileSync(statePath(), JSON.stringify(left));
-    publish("windows", "0.1.8");
-    publish("windows", "0.1.8");
-    expect(state().latest).toBe("v0.1.8");
-    expect(state().releases).toHaveLength(2);
-    expect(assets("v0.1.8")["latest-mac.yml"]).toBe("0.1.7");
-  });
+test("it can run twice, and publishes a draft that an earlier run left behind", () => {
+  publish("mac", "0.1.7");
+  const left = state();
+  left.releases.unshift({ tag_name: "v0.1.8", draft: true, prerelease: false, assets: [] });
+  writeFileSync(statePath(), JSON.stringify(left));
+  publish("windows", "0.1.8");
+  publish("windows", "0.1.8");
+  assert.equal(state().latest, "v0.1.8");
+  assert.equal(state().releases.length, 2);
+  assert.equal(assets("v0.1.8")["latest-mac.yml"], "0.1.7");
+});
 
-  it("refuses a tag that is not a version", () => {
-    expect(() => publish("mac", "0.1.8", "main")).toThrow(/not a release tag/);
-  });
+test("it repeats an upload that GitHub refuses at first, and stays a draft if that never ends", () => {
+  writeFileSync(statePath(), JSON.stringify({ ...state(), refuse: 2 }));
+  publish("windows", "0.1.8");
+  assert.equal(state().latest, "v0.1.8");
+  writeFileSync(statePath(), JSON.stringify({ ...state(), refuse: 99 }));
+  assert.throws(() => publish("windows", "0.1.9"));
+  assert.equal(state().releases[0].draft, true);
+});
+
+test("it refuses a tag that is not a version", () => {
+  assert.throws(() => publish("mac", "0.1.8", "main"), /not a release tag/);
 });
