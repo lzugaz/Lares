@@ -207,10 +207,14 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   const builtinSkill = knowledge.getByRole("button", { name: /Interrogate/ });
   await expect(builtinSkill).toBeVisible();
   await expect(builtinSkill.getByText("Built-in", { exact: true })).toBeVisible();
+  // From the library, a new skill is written with the bot: the request starts in the composer.
   await knowledge.getByRole("button", { name: "New skill", exact: true }).click();
-  const editor = knowledge.locator("textarea");
-  await editor.fill(
-    [
+  await expect(skillsDialog).toBeHidden();
+  const draftRequest = page.getByRole("combobox", { name: /^Message/ });
+  await expect(draftRequest).toHaveValue(/Help me create a new skill for/);
+  await draftRequest.fill("");
+  await rpc(page, "agentSkills/create", {
+    content: [
       "---",
       "name: greet-politely",
       "description: Say hello before anything else.",
@@ -218,9 +222,9 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
       "",
       "Always open with a greeting.",
     ].join("\n"),
-  );
-  await captureScreenshot(page, testInfo, "81-knowledge-skill-editor");
-  await knowledge.getByRole("button", { name: "Save", exact: true }).click();
+  });
+  await openSkills();
+  const editor = knowledge.locator("textarea");
   const skillRow = knowledge.getByRole("button", { name: /greet-politely/ });
   await expect(skillRow).toBeVisible();
   await expect(knowledge.getByText("Say hello before anything else.")).toBeVisible();

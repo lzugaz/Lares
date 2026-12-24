@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Download waits for a memory save** instead of staying clickable while it runs.
 - **Select all in a file open beside the chat** selects only the document.
 - **Notification setup fits a phone screen** in Settings, Voice.
 - **The newest reply stays in view** when a side panel opens beside the chat, and **Esc** closes the panel.
