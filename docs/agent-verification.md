@@ -606,6 +606,20 @@ model-call timeout errors, mostly within two seconds rather than at the trial's
 three-minute deadline. The saved report lacks transport diagnostics to establish
 the cause. No live qualification of the suite or its judge is claimed.
 
+### Product picks evals
+
+```sh
+pnpm test:evals --suite product-picks --list
+```
+
+A gift request, narrowed by "a knife under $100", must be researched and shown as
+product cards in the same chat, with at most one question card and no routine. "Can
+you show them to me", after a text table of four knives, must show one set of those
+four cards in the same order, each linked to its own page, and open no browser. One
+case repeats it with search down. The `product-picks-meaning-v1` rubric grades the
+written reply. Its anchors need human review, and the suite has not been run with a
+live model yet, so no pass rate is claimed.
+
 ### Initiative evals
 
 ```sh

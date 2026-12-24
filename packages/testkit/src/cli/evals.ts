@@ -89,6 +89,12 @@ import {
 } from "../evals/suites/memory-long/memory-long.js";
 import { PAGES_EVAL_CASES, PAGES_FIXTURE_VERSION } from "../evals/suites/pages.js";
 import {
+  PRODUCT_PICKS_EVAL_CASES,
+  PRODUCT_PICKS_FIXTURE_VERSION,
+  PRODUCT_PICKS_JUDGE_CALIBRATION,
+  PRODUCT_PICKS_JUDGE_VERSION,
+} from "../evals/suites/product-picks.js";
+import {
   loadRecallCases,
   RECALL_EVAL_CASES,
   RECALL_FIXTURE_VERSION,
@@ -251,6 +257,11 @@ async function main() {
       cases: INITIATIVE_EVAL_CASES,
       fixtureVersion: INITIATIVE_FIXTURE_VERSION,
       judge: { version: INITIATIVE_JUDGE_VERSION, calibration: INITIATIVE_JUDGE_CALIBRATION },
+    },
+    "product-picks": {
+      cases: PRODUCT_PICKS_EVAL_CASES,
+      fixtureVersion: PRODUCT_PICKS_FIXTURE_VERSION,
+      judge: { version: PRODUCT_PICKS_JUDGE_VERSION, calibration: PRODUCT_PICKS_JUDGE_CALIBRATION },
     },
     "routine-mode": ROUTINE_MODE_SUITE,
     memory: {
