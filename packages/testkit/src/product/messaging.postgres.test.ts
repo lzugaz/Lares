@@ -584,8 +584,15 @@ describeMessaging("messaging surface journeys", () => {
       emulator.sent.some((send) => send.kind === "dm" && send.to === owner && send.body === note),
     );
 
-    const runs = await prisma.run.count({ where: { botId: identity.botId } });
     expect([await confirmations(), await notes()]).toEqual([1, 1]);
+
+    // The photo arrived while the first run was working and was never read, so it runs next.
+    const followUp = await running();
+    expect(followUp.id).not.toBe(first.id);
+    await text("stop", `stop-follow-up-${stamp}`);
+    await waitForDatabase(async () => (await runStatus(followUp.id)) === "cancelled");
+    await waitForDatabase(async () => (await confirmations()) === 2);
+    const runs = await prisma.run.count({ where: { botId: identity.botId } });
 
     // Nothing running: still the command, answered without a turn.
     await text("stop", `stop-idle-${stamp}`);
@@ -595,7 +602,7 @@ describeMessaging("messaging surface journeys", () => {
       ),
     );
     expect(await prisma.run.count({ where: { botId: identity.botId } })).toBe(runs);
-    expect([await confirmations(), await notes()]).toEqual([1, 1]);
+    expect([await confirmations(), await notes()]).toEqual([2, 2]);
   });
 
   it("leaves an approved channel on LEAVE and can rejoin via a later invite", async () => {
