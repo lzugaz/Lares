@@ -2387,7 +2387,6 @@ msgstr "المُخرَجات"
 msgid "Ask"
 msgstr "اسأل"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "اسأل عن شاشتي"
@@ -2915,6 +2914,10 @@ msgstr "يمكن للبوتات استخدام كل بيانات تسجيل دخ
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "تتوقف البوتات في كل مساحة ليس لها مزوّد خاص عن استخدامه."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "تذكّرك البوتات عندما تحتاج إلى ردّك."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4023,6 +4026,10 @@ msgstr "التواصل"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "مضغوط"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "قارن المنتجات وتابع الأسعار وحدّد أقصى تكلفة لعملية الشراء الواحدة."
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10086,6 +10093,10 @@ msgstr "خوادم MCP التي تستخدمه"
 msgid "Medium"
 msgstr "متوسط"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "تعرّف على Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "اجتماع"
@@ -10191,6 +10202,11 @@ msgstr "يذكر ميزات OpenClaw"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "الإشارات: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14213,6 +14229,10 @@ msgstr "جارٍ الحفظ..."
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "قل ما تريد إنجازه أو اكتبه، فيتم على حاسوبك."
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "قل نعم أو لا، أو أجب بجملة."
@@ -14882,6 +14902,10 @@ msgstr "مشترك مع الضيوف"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "تتم مشاركة الشاشة"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "التسوق"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17802,6 +17826,7 @@ msgstr "في انتظار ردك"
 msgid "Waiting in line…"
 msgstr "في قائمة الانتظار…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "بانتظارك"
@@ -18369,6 +18394,10 @@ msgstr "تظل مساحاتك الأخرى خاصة"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "الذكاء الاصطناعي الخاص بك"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "أصبح لمساعدك الشخصي اسم خاص به."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

@@ -96,7 +96,7 @@ start with your own bots, never from routines or other people's messages.
 
 ### Do things from anywhere
 
-Turn on **Ask about my screen** next to **Let bots use this computer** in **Settings → Computers**.
+**Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
 opens a small box above your other windows. Type what you want, or press the microphone and say it,
 and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot

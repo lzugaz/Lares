@@ -60,7 +60,7 @@ const breakdown = {
   bots: [
     {
       id: "bot-1",
-      name: "Assistant",
+      name: "Wick",
       deleted: false,
       runs: 42,
       inputTokens: 910_000,
@@ -119,7 +119,7 @@ const breakdown = {
     {
       id: "routine-1",
       name: "Morning brief",
-      botName: "Assistant",
+      botName: "Wick",
       runs: 30,
       inputTokens: 700_000,
       outputTokens: 60_000,
@@ -337,7 +337,7 @@ test("account menu shows the usage hint and Usage shows allowances and credits o
   const botFilter = settings.getByRole("combobox", { name: "Bot" });
   await expect(botFilter).toHaveText("All bots");
   await botFilter.click();
-  await expect(page.getByRole("option")).toHaveText(["All bots", "Assistant"]);
+  await expect(page.getByRole("option")).toHaveText(["All bots", "Wick"]);
   await page.keyboard.press("Escape");
   await expect(settings.getByRole("button", { name: "30 days" })).toHaveAttribute(
     "aria-pressed",
@@ -356,7 +356,7 @@ test("account menu shows the usage hint and Usage shows allowances and credits o
   page.on("request", (request) => {
     if (request.url().includes("/rpc/usage/breakdown")) requests.push(request.postData() ?? "");
   });
-  await chooseOption(botFilter, "Assistant");
+  await chooseOption(botFilter, "Wick");
   await settings.getByRole("button", { name: "7 days" }).click();
   await expect(settings.getByRole("button", { name: "7 days" })).toHaveAttribute(
     "aria-pressed",

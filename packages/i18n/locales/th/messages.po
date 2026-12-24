@@ -2381,7 +2381,6 @@ msgstr "อาร์ติแฟกต์"
 msgid "Ask"
 msgstr "ถามก่อน"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "ถามเกี่ยวกับหน้าจอของฉัน"
@@ -2909,6 +2908,10 @@ msgstr "บอทใช้ข้อมูลเข้าสู่ระบบท
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "บอทในทุกสเปซที่ไม่มีผู้ให้บริการของตัวเองจะหยุดใช้ผู้ให้บริการนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "บอทจะเตือนคุณเมื่อต้องการคำตอบจากคุณ"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4017,6 +4020,10 @@ msgstr "การสื่อสาร"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "กระชับ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "เปรียบเทียบสินค้า เฝ้าดูราคา และจำกัดค่าใช้จ่ายต่อการซื้อหนึ่งครั้ง"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10080,6 +10087,10 @@ msgstr "เซิร์ฟเวอร์ MCP ที่ใช้ไคลเอ�
 msgid "Medium"
 msgstr "กลาง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "รู้จักกับ Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "การประชุม"
@@ -10185,6 +10196,11 @@ msgstr "กล่าวถึงฟีเจอร์ของ OpenClaw"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "เมนชัน: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14207,6 +14223,10 @@ msgstr "กำลังบันทึก..."
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "พูดหรือพิมพ์สิ่งที่ต้องการ แล้วจะเกิดขึ้นบนคอมพิวเตอร์ของคุณ"
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "ตอบใช่หรือไม่ หรือตอบเป็นประโยคก็ได้"
@@ -14876,6 +14896,10 @@ msgstr "แชร์กับผู้เยี่ยมชมอยู่"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "กำลังแชร์หน้าจอ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "ช้อปปิ้ง"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17796,6 +17820,7 @@ msgstr "รอคำตอบจากคุณ"
 msgid "Waiting in line…"
 msgstr "กำลังรอคิว…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "รอคุณอยู่"
@@ -18363,6 +18388,10 @@ msgstr "สเปซอื่น ๆ ยังคงเป็นส่วนต�
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI ของคุณเอง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "ผู้ช่วยส่วนตัวของคุณมีชื่อเป็นของตัวเองแล้ว"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

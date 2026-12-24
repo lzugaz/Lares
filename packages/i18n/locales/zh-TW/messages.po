@@ -2388,7 +2388,6 @@ msgstr "成品"
 msgid "Ask"
 msgstr "詢問"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "詢問我的螢幕"
@@ -2916,6 +2915,10 @@ msgstr "在你變更每筆匯入登入資訊的機器人設定之前，機器人
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "所有未設定自己供應商的空間中的機器人將停止使用它。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "機器人需要你回覆時會提醒你。"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4024,6 +4027,10 @@ msgstr "溝通"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "緊湊"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "比較商品、關注價格，並限制單次購買的金額。"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10087,6 +10094,10 @@ msgstr "使用它的 MCP 伺服器"
 msgid "Medium"
 msgstr "中"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "認識 Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "會議"
@@ -10192,6 +10203,11 @@ msgstr "提及 OpenClaw 功能"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "提及：{mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14214,6 +14230,10 @@ msgstr "儲存中…"
 msgid "Saving…"
 msgstr "正在儲存…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "說出或輸入你想做的事，就會在你的電腦上完成。"
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "回答是或否，或一句話說明。"
@@ -14883,6 +14903,10 @@ msgstr "已與訪客共用"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "正在分享螢幕"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "購物"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17803,6 +17827,7 @@ msgstr "等待你回覆"
 msgid "Waiting in line…"
 msgstr "排隊等候…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "等你處理"
@@ -18370,6 +18395,10 @@ msgstr "你的其他空間仍保持私人"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "你自己的 AI"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "你的個人助理有了自己的名字。"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

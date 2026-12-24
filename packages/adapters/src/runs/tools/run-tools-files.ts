@@ -315,11 +315,14 @@ export const fileTools: ToolHandlers = {
     );
     if (notPages.length) return call.finish({ error: notProductPageError(notPages) });
     const unfound = await unfoundLinks(ctx, parsed.data.items);
-    if (unfound.length)
-      return call.finish({
-        error: productLinksNotFoundError(unfound.map(({ title }) => clean(title) ?? "One product")),
-      });
-    const filled = await withPageDetails(ctx, parsed.data.items);
+    const unfoundTitles = unfound.items.map(({ title }) => clean(title) ?? "One product");
+    if (unfound.ask) return call.finish({ error: productLinksNotFoundError(unfoundTitles) });
+    const filled = await withPageDetails(
+      ctx,
+      parsed.data.items.map((item) =>
+        unfound.items.includes(item) ? { ...item, href: undefined } : item,
+      ),
+    );
     const items = filled.map(({ title, price, badge, store, href, images, rating, reviews }) => ({
       title: clean(title),
       price: clean(price),
@@ -364,6 +367,7 @@ export const fileTools: ToolHandlers = {
     return call.finish({
       shown: usable.length,
       ...(prices.length ? { pricesFromPages: prices } : {}),
+      ...(unfoundTitles.length ? { shownWithoutLink: unfoundTitles } : {}),
       ...(noPhoto.length ? { noPhoto, next: PRODUCTS_NO_PHOTO_NEXT } : {}),
     });
   },

@@ -2387,7 +2387,6 @@ msgstr "成果物"
 msgid "Ask"
 msgstr "確認"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "画面について質問"
@@ -2915,6 +2914,10 @@ msgstr "インポートした各ログインは、その「ボット」設定を
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "独自のプロバイダーがないすべてのスペースのボットは、これを使用しなくなります。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "返事が必要なとき、ボットがお知らせします。"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4023,6 +4026,10 @@ msgstr "コミュニケーション"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "コンパクト"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "商品を比較し、価格を見守り、1回の購入額に上限を設定できます。"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10086,6 +10093,10 @@ msgstr "このクライアントを使うMCPサーバー"
 msgid "Medium"
 msgstr "中"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "Wick の紹介"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "会議"
@@ -10191,6 +10202,11 @@ msgstr "OpenClawの機能に言及しています"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "言及: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14213,6 +14229,10 @@ msgstr "保存中..."
 msgid "Saving…"
 msgstr "保存中…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "やりたいことを話すか入力すると、このコンピューターで実行されます。"
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "「はい」か「いいえ」、または文章で答えてください。"
@@ -14882,6 +14902,10 @@ msgstr "ゲストと共有中"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "画面を共有中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "買い物"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17802,6 +17826,7 @@ msgstr "返信を待っています"
 msgid "Waiting in line…"
 msgstr "順番待ち…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "あなたの対応待ち"
@@ -18369,6 +18394,10 @@ msgstr "他のスペースは非公開のままです"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "自分のAI"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "パーソナルアシスタントに名前が付きました。"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

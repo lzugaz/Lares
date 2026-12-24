@@ -6,7 +6,7 @@ import { BotCreationLockedError, claimAssistant, createRepos, isUniqueViolation 
 import { getLogger } from "@lares/logging";
 import { startHourlySweep } from "../http/hourly-sweep.js";
 import { ASSISTANT_BOT } from "./first-bot.js";
-import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
+import { FIRST_BOT_PROFILE, LEGACY_ASSISTANT_NAME } from "./first-bot.prompt.js";
 
 const BATCH = 100;
 
@@ -77,7 +77,14 @@ async function giveAssistant(
     .map((space) => space.id);
   if (!spaceIds.length) return;
   const startedWith = await startingAssistantId(deps.prisma, user.id, spaceIds);
-  if (startedWith) return claimAssistant(deps.prisma, user.id, startedWith);
+  if (startedWith) {
+    await claimAssistant(deps.prisma, user.id, startedWith);
+    await deps.prisma.bot.updateMany({
+      where: { id: startedWith, name: LEGACY_ASSISTANT_NAME },
+      data: { name: FIRST_BOT_PROFILE.name },
+    });
+    return;
+  }
   if (await deletedAssistant(deps.prisma, user.id, spaceIds)) return;
   const inSight = { where: { spaceId: { in: spaceIds } }, select: { id: true } } as const;
   const history = await Promise.all([
@@ -118,7 +125,7 @@ async function startingAssistantId(
       archivedAt: null,
       OR: [
         { spawnKey: FIRST_BOT_SPAWN_KEY },
-        { name: { equals: FIRST_BOT_PROFILE.name, mode: "insensitive" } },
+        { name: { equals: LEGACY_ASSISTANT_NAME, mode: "insensitive" } },
       ],
     },
     select: {
@@ -131,16 +138,16 @@ async function startingAssistantId(
     },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
-  const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
+  const seed = initialBotMemory(LEGACY_ASSISTANT_NAME).trim();
   const found =
     bots.find(
       (bot) =>
         bot.spawnKey === FIRST_BOT_SPAWN_KEY &&
-        (bot.name === FIRST_BOT_PROFILE.name ||
+        (bot.name === LEGACY_ASSISTANT_NAME ||
           bot.description === FIRST_BOT_PROFILE.description ||
           bot.instructions === FIRST_BOT_PROFILE.instructions ||
           bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
-    ) ?? bots.find((bot) => bot.name.toLowerCase() === FIRST_BOT_PROFILE.name.toLowerCase());
+    ) ?? bots.find((bot) => bot.name.toLowerCase() === LEGACY_ASSISTANT_NAME.toLowerCase());
   return found?.id ?? null;
 }
 
@@ -156,7 +163,7 @@ async function deletedAssistant(
 ): Promise<boolean> {
   const spaceId = { in: spaceIds };
   const named = await prisma.botDeletion.findFirst({
-    where: { spaceId, deletedByUserId: userId, name: FIRST_BOT_PROFILE.name },
+    where: { spaceId, deletedByUserId: userId, name: LEGACY_ASSISTANT_NAME },
     select: { id: true },
   });
   if (named) return true;
@@ -170,6 +177,6 @@ async function deletedAssistant(
     },
     select: { content: true },
   });
-  const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
+  const seed = initialBotMemory(LEGACY_ASSISTANT_NAME).trim();
   return archived.some((doc) => doc.content.split("\n")[0] === seed);
 }

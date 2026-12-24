@@ -5,10 +5,10 @@ work on.
 
 ## Create a bot
 
-Your first bot, a personal assistant called **Assistant**, is created when you sign up. Each account has one, listed first, with a character of its own that no other bot can have; you can rename or delete it, though not change its look, and copies of it are ordinary bots. To add another, choose **Create** (the **+** at
+Your first bot, a personal assistant called **Wick**, is created when you sign up. Each account has one, listed first, with a character of its own that no other bot can have; you can rename or delete it, though not change its look, and copies of it are ordinary bots. To add another, choose **Create** (the **+** at
 the top of the sidebar), then **New bot**. Give it a name and choose **Create**.
 
-Your Assistant also helps with shopping: it finds and compares products, [watches a price](routines.md#a-products-price), reports your [spending limit](approvals.md#spending-limit) and what counts against it, prepares a purchase up to your approval, and follows orders and returns through your connected apps and the browser. It cannot change a limit or skip an approval, and it answers about your spending only in your own chat with it.
+Wick also helps with shopping: it finds and compares products, [watches a price](routines.md#a-products-price), reports your [spending limit](approvals.md#spending-limit) and what counts against it, prepares a purchase up to your approval, and follows orders and returns through your connected apps and the browser. It cannot change a limit or skip an approval, and it answers about your spending only in your own chat with it.
 
 Then tell it its job in the chat, in plain words. It asks for anything else it needs, such as a
 sign-in or an app to connect.

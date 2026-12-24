@@ -39,7 +39,7 @@ export const desktop = {
   setupWindow: BrowserWindow | null;
   /** In an installed page app, its one window. */
   pageAppWindow: BrowserWindow | null;
-  /** The floating box the Ask about my screen shortcut opens. */
+  /** The floating box the Mercury shortcut opens. */
   askScreenWindow: BrowserWindow | null;
   /** The floating Live bar, while it is open. */
   liveWindow: BrowserWindow | null;
@@ -74,7 +74,7 @@ export function permissionTarget(): AppTarget | null {
   return appTarget(desktop.mainWindow);
 }
 
-/** The floating Ask about my screen box and the server it was opened for. */
+/** The floating Mercury box and the server it was opened for. */
 export function askScreenTarget(): AppTarget | null {
   return appTarget(desktop.askScreenWindow);
 }

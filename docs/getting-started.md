@@ -6,7 +6,7 @@ routines, and computer, and you can reach it from the desktop app or a browser.
 ## Start with your first bot
 
 1. Run your own instance with the [self-hosting guide](./self-host.md), then sign in to it.
-2. When you set up a new account, Lares creates your personal assistant, **Assistant**. On the
+2. When you set up a new account, Lares creates your personal assistant, **Wick**. On the
    web and desktop, its chat opens automatically. If
    there isn't a bot in your current space, choose **New bot**.
 3. Tell it what to call you and what you do. It then offers to connect your email and calendar,

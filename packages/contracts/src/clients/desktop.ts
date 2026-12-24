@@ -202,7 +202,7 @@ export type DesktopLiveControl = "paused" | "stop";
 interface LaresDesktopLive {
   state: () => Promise<DesktopLiveState | null>;
   update: (settings: DesktopLiveSettings) => Promise<DesktopLiveState | null>;
-  /** The Ask about my screen box only: opens the Live bar. The name is only read by older releases. */
+  /** The Mercury box only: opens the Live bar. The name is only read by older releases. */
   open: (botId: string) => Promise<void>;
   /** The bar's own page only: asks the person, with a native prompt, then starts watching. */
   begin: (botName: string) => Promise<DesktopLiveStart | null>;

@@ -36,7 +36,7 @@ test("command palette switches bots and runs actions", async ({ page }, testInfo
   const dialog = page.getByRole("dialog", { name: "Command menu" });
   await expect(dialog).toBeVisible();
   await expect(palette).toBeVisible();
-  await expect(page.getByRole("option", { name: /Assistant/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Wick/ })).toBeVisible();
   await expect(page.getByRole("option", { name: /Researcher/ })).toBeVisible();
   await captureScreenshot(page, testInfo, "command-palette-bots");
 
@@ -44,12 +44,12 @@ test("command palette switches bots and runs actions", async ({ page }, testInfo
   await expect(search).toBeFocused();
   await palette.locator('[data-slot="input-group-addon"] svg').click();
   await expect(search).toBeFocused();
-  // Not "Research": the Assistant's own description mentions research.
+  // Not "Research": the Wick's own description mentions research.
   await page.keyboard.type("Researcher");
   await expect(search).toHaveValue("Researcher");
   await captureScreenshot(page, testInfo, "command-palette-icon-focus");
   await expect(page.getByRole("option", { name: /Researcher/ })).toBeVisible();
-  await expect(page.getByRole("option", { name: /Assistant/ })).toHaveCount(0);
+  await expect(page.getByRole("option", { name: /Wick/ })).toHaveCount(0);
   await captureScreenshot(page, testInfo, "command-palette-filtered");
 
   await page.getByRole("option", { name: /Researcher/ }).click();
@@ -76,7 +76,7 @@ test("command palette switches bots and runs actions", async ({ page }, testInfo
   await page.keyboard.press("ControlOrMeta+K");
   await search.fill("models");
   await expect(page.getByRole("option", { name: "Settings: Models" })).toBeVisible();
-  await expect(page.getByRole("option", { name: /Assistant/ })).toHaveCount(0);
+  await expect(page.getByRole("option", { name: /Wick/ })).toHaveCount(0);
   await page.getByRole("option", { name: "Settings: Models" }).click();
   await page.waitForURL(/[?&]settings=models/);
 });

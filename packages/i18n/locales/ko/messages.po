@@ -2387,7 +2387,6 @@ msgstr "아티팩트"
 msgid "Ask"
 msgstr "묻기"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "내 화면에 대해 질문"
@@ -2915,6 +2914,10 @@ msgstr "가져온 각 로그인 정보는 '봇' 설정을 바꾸기 전까지 �
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "자체 서비스가 없는 모든 스페이스의 봇이 더 이상 사용하지 않습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "봇이 답변이 필요할 때 알려 줍니다."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4023,6 +4026,10 @@ msgstr "커뮤니케이션"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "좁게"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "제품을 비교하고, 가격을 지켜보고, 한 번의 구매 금액을 제한하세요."
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10086,6 +10093,10 @@ msgstr "이 클라이언트를 사용하는 MCP 서버"
 msgid "Medium"
 msgstr "보통"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "Wick을 소개합니다"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "회의"
@@ -10191,6 +10202,11 @@ msgstr "OpenClaw 기능을 언급함"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "언급: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14213,6 +14229,10 @@ msgstr "저장 중..."
 msgid "Saving…"
 msgstr "저장 중…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "원하는 일을 말하거나 입력하면 컴퓨터에서 바로 실행됩니다."
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "예 또는 아니요로 답하거나 문장으로 답해 주세요."
@@ -14882,6 +14902,10 @@ msgstr "게스트와 공유됨"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "화면 공유 중"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "쇼핑"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17802,6 +17826,7 @@ msgstr "답장을 기다리는 중"
 msgid "Waiting in line…"
 msgstr "줄에서 기다리는 중…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "내 확인 대기 중"
@@ -18369,6 +18394,10 @@ msgstr "다른 스페이스는 비공개로 유지됩니다"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "내 AI"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "개인 비서에게 이제 이름이 생겼습니다."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

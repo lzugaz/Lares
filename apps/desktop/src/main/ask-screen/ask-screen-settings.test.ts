@@ -16,7 +16,7 @@ afterEach(async () => {
   await Promise.all(dirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
-describe("the Ask about my screen shortcut", () => {
+describe("the Mercury shortcut", () => {
   it("is off until the person turns it on, on the documented keys", () => {
     expect(DEFAULT_ASK_SCREEN_SETTINGS).toEqual({
       enabled: false,

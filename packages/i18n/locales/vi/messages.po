@@ -2387,7 +2387,6 @@ msgstr "Tác phẩm"
 msgid "Ask"
 msgstr "Hỏi"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Hỏi về màn hình của tôi"
@@ -2915,6 +2914,10 @@ msgstr "Các trợ lý có thể dùng mỗi đăng nhập đã nhập cho đế
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Trợ lý trong mọi không gian chưa có nhà cung cấp riêng sẽ ngừng dùng nhà cung cấp này."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "Bot nhắc bạn khi cần câu trả lời của bạn."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4023,6 +4026,10 @@ msgstr "Giao tiếp"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "Gọn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "So sánh sản phẩm, theo dõi giá và giới hạn chi phí cho một lần mua."
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10086,6 +10093,10 @@ msgstr "Máy chủ MCP dùng client này"
 msgid "Medium"
 msgstr "Trung bình"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "Làm quen với Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "Cuộc họp"
@@ -10191,6 +10202,11 @@ msgstr "Có nhắc đến tính năng OpenClaw"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "Lượt nhắc: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14213,6 +14229,10 @@ msgstr "Đang lưu..."
 msgid "Saving…"
 msgstr "Đang lưu…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "Nói hoặc gõ điều bạn muốn làm, và việc đó diễn ra trên máy tính của bạn."
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "Nói có hoặc không, hoặc trả lời bằng một câu."
@@ -14882,6 +14902,10 @@ msgstr "Đã chia sẻ với khách"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "Đang chia sẻ màn hình"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "Mua sắm"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17802,6 +17826,7 @@ msgstr "Đang chờ bạn trả lời"
 msgid "Waiting in line…"
 msgstr "Đang xếp hàng…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "Đang chờ bạn"
@@ -18369,6 +18394,10 @@ msgstr "Các không gian khác của bạn vẫn riêng tư"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI của riêng bạn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "Trợ lý cá nhân của bạn giờ đã có tên riêng."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

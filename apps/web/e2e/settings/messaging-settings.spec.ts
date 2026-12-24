@@ -48,7 +48,7 @@ test("messaging settings show linked chat apps, channels, connections, and team 
               provider: "whatsapp",
               address: "+15551230001",
               botId: "bot-1",
-              botName: "Assistant",
+              botName: "Wick",
             },
             {
               id: "mi-2",
@@ -96,7 +96,7 @@ test("messaging settings show linked chat apps, channels, connections, and team 
           {
             id: "cn1",
             botId: "bot-1",
-            peerBotName: "Assistant",
+            peerBotName: "Wick",
             peerOwnerLabel: "Dana",
             status: "pending",
             incoming: true,
@@ -189,14 +189,12 @@ test("messaging settings show linked chat apps, channels, connections, and team 
   await expect(messagingSettings).toBeVisible();
   // One row per chat app: connected ones say which account and bot, the rest offer Connect.
   await expect(messagingSettings.getByText("Example workspace", { exact: false })).toBeVisible();
-  await expect(messagingSettings.getByText("+15551230001, Assistant")).toBeVisible();
+  await expect(messagingSettings.getByText("+15551230001, Wick")).toBeVisible();
   await expect(messagingSettings.getByText("424242, Lead")).toBeVisible();
   // Each request says what it asks: a group the bot was added to, or another person's bot.
-  await expect(messagingSettings.getByText("Assistant was invited to Family")).toBeVisible();
+  await expect(messagingSettings.getByText("Wick was invited to Family")).toBeVisible();
   await expect(messagingSettings.getByText("iMessage group")).toBeVisible();
-  await expect(
-    messagingSettings.getByText("Dana's Assistant wants to connect to Assistant"),
-  ).toBeVisible();
+  await expect(messagingSettings.getByText("Dana's Wick wants to connect to Wick")).toBeVisible();
   await expect(messagingSettings.getByRole("button", { name: "Allow" })).toHaveCount(2);
   await expect(messagingSettings.getByRole("button", { name: "Connect Feishu" })).toBeEnabled();
   await expect(messagingSettings.getByRole("button", { name: "Connect WhatsApp" })).toHaveCount(0);
@@ -238,7 +236,7 @@ test("messaging settings show linked chat apps, channels, connections, and team 
   await settings.getByTestId("settings-nav-messaging").click();
 
   await expect(messagingSettings).toBeVisible();
-  await expect(messagingSettings.getByText("+15551230001, Assistant")).toBeVisible();
+  await expect(messagingSettings.getByText("+15551230001, Wick")).toBeVisible();
   await expect(messagingSettings.getByText("424242, Lead")).toBeVisible();
   // The request sentences follow the new language too.
   await expect(
@@ -332,7 +330,7 @@ test("Slack setup asks which bot answers, then opens workspace authorization", a
   const scoutOption = page.getByRole("menuitem", { name: /^Scout/ });
   await expect(scoutOption.getByText("Work", { exact: true })).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: /^Assistant/ }).getByText("Personal", { exact: true }),
+    page.getByRole("menuitem", { name: /^Wick/ }).getByText("Personal", { exact: true }),
   ).toBeVisible();
   await captureScreenshot(page, testInfo, "messaging-connect-slack-bot");
   const popupPromise = page.waitForEvent("popup");

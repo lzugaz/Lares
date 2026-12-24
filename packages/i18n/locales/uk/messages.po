@@ -2382,7 +2382,6 @@ msgstr "Артефакти"
 msgid "Ask"
 msgstr "Запитати"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Запитати про мій екран"
@@ -2910,6 +2909,10 @@ msgstr "Боти можуть користуватися кожним імпор
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Боти в кожному просторі без власного постачальника перестануть його використовувати."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "Боти нагадують, коли їм потрібна ваша відповідь."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4018,6 +4021,10 @@ msgstr "Спілкування"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "Компактно"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "Порівнюйте товари, стежте за цінами й обмежуйте вартість однієї покупки."
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10081,6 +10088,10 @@ msgstr "Сервери MCP, які його використовують"
 msgid "Medium"
 msgstr "Середній"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "Знайомтеся: Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "Зустріч"
@@ -10186,6 +10197,11 @@ msgstr "Згадує функції OpenClaw"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "Згадки: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14208,6 +14224,10 @@ msgstr "Зберігаємо..."
 msgid "Saving…"
 msgstr "Зберігаємо…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "Скажіть або напишіть, що потрібно зробити, і це станеться на вашому комп’ютері."
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "Скажіть «так» або «ні» чи дайте відповідь реченням."
@@ -14877,6 +14897,10 @@ msgstr "Спільне з гостями"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "Триває показ екрана"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "Покупки"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17797,6 +17821,7 @@ msgstr "Чекає на вашу відповідь"
 msgid "Waiting in line…"
 msgstr "Стоїмо в черзі…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "Чекає на вас"
@@ -18364,6 +18389,10 @@ msgstr "Ваші інші простори залишаються приватн
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Ваш власний AI"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "Ваш особистий помічник тепер має власне ім’я."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

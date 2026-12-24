@@ -21,7 +21,7 @@ test("a chat's menu exports the conversation as a Markdown file", async ({ page 
   });
 
   const sidebar = page.locator("aside").first();
-  await sidebar.getByRole("button", { name: /^Assistant/ }).click({ button: "right" });
+  await sidebar.getByRole("button", { name: /^Wick/ }).click({ button: "right" });
   await expect(page.getByRole("menuitem", { name: "Export chat", exact: true })).toBeVisible();
   await captureScreenshot(page, testInfo, "chat-context-menu-export");
 
@@ -30,6 +30,6 @@ test("a chat's menu exports the conversation as a Markdown file", async ({ page 
   const file = await download;
   expect(file.suggestedFilename()).toBe("assistant-chat.md");
   const markdown = await readFile((await file.path())!, "utf8");
-  expect(markdown).toMatch(/^# Assistant\n/);
+  expect(markdown).toMatch(/^# Wick\n/);
   expect(markdown).toContain("Plan the launch for Friday");
 });

@@ -734,7 +734,7 @@ test("imports bots from their Lares exports", async ({ page, browser }, testInfo
   await choice.getByRole("checkbox", { name: "Garden team" }).click();
   await expect(other.getByRole("button", { name: "Export 1 bot" })).toBeVisible();
   await choice.getByRole("checkbox", { name: "Garden team" }).click();
-  await choice.getByRole("checkbox", { name: "Assistant" }).click();
+  await choice.getByRole("checkbox", { name: "Wick" }).click();
   await expect(choice.getByRole("checkbox", { name: "Juniper" })).toBeChecked();
   await captureScreenshot(other, testInfo, "export-bots");
   const [download] = await Promise.all([

@@ -2381,7 +2381,6 @@ msgstr "Artefak"
 msgid "Ask"
 msgstr "Tanya"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "Tanya soal layar saya"
@@ -2909,6 +2908,10 @@ msgstr "Bot dapat menggunakan setiap info masuk yang diimpor hingga Anda menguba
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Bot di setiap Ruang tanpa penyedianya sendiri akan berhenti menggunakannya."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "Bot mengingatkan Anda saat membutuhkan jawaban Anda."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4017,6 +4020,10 @@ msgstr "Komunikasi"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "Ringkas"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "Bandingkan produk, pantau harga, dan batasi biaya satu pembelian."
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10080,6 +10087,10 @@ msgstr "Server MCP yang menggunakannya"
 msgid "Medium"
 msgstr "Sedang"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "Kenalkan, Wick"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "Rapat"
@@ -10185,6 +10196,11 @@ msgstr "Menyebut fitur OpenClaw"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "Sebutan: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14207,6 +14223,10 @@ msgstr "Menyimpan..."
 msgid "Saving…"
 msgstr "Menyimpan…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "Ucapkan atau ketik yang ingin dilakukan, dan itu terjadi di komputer Anda."
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "Jawab ya atau tidak, atau jawab dalam satu kalimat."
@@ -14876,6 +14896,10 @@ msgstr "Dibagikan dengan tamu"
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "Membagikan layar"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "Belanja"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17796,6 +17820,7 @@ msgstr "Menunggu balasan Anda"
 msgid "Waiting in line…"
 msgstr "Menunggu antrean…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "Menunggu Anda"
@@ -18363,6 +18388,10 @@ msgstr "Ruang Anda lainnya tetap privat"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI Anda sendiri"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "Asisten pribadi Anda kini punya nama sendiri."
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

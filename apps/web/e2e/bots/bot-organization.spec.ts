@@ -237,7 +237,7 @@ test("chat composer controls are vertically centered", async ({ page }, testInfo
   await completeOnboarding(page);
 
   const bar = page.getByTestId("composer-bar");
-  const composer = page.getByRole("combobox", { name: "Message Assistant" });
+  const composer = page.getByRole("combobox", { name: "Message Wick" });
   const centers = await bar.evaluate((composerBar) =>
     ["Attach file", "Hold to talk", "Send"].map((label) => {
       const element = composerBar.querySelector<HTMLElement>(`[aria-label="${label}"]`);
@@ -422,7 +422,7 @@ test("a snoozed bot leaves the list until it is unsnoozed", async ({ page }, tes
   await page.waitForURL(/\/app\/[^/]+$/);
 
   const sidebar = page.locator("aside").first();
-  const bot = sidebar.getByRole("button", { name: /^Assistant/ });
+  const bot = sidebar.getByRole("button", { name: /^Wick/ });
 
   await bot.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Snooze", exact: true }).hover();
@@ -441,7 +441,7 @@ test("a snoozed bot leaves the list until it is unsnoozed", async ({ page }, tes
   await shelf.click();
   await captureScreenshot(page, testInfo, "snoozed-shelf");
   // Shown on hover or keyboard focus.
-  await sidebar.getByRole("button", { name: "Unsnooze Assistant" }).focus();
+  await sidebar.getByRole("button", { name: "Unsnooze Wick" }).focus();
   await page.keyboard.press("Enter");
   await expect(bot).toBeVisible();
   await expect(shelf).toHaveCount(0);

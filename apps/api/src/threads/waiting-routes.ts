@@ -1,7 +1,7 @@
 import { waitingPath, waitingStates } from "@lares/adapters";
 import { resolveBotAvatarSet } from "@lares/contracts";
 import { runAsSystem } from "@lares/db";
-import type { RouterContext } from "./context.js";
+import type { RouterContext } from "../routes/context.js";
 
 /** What is waiting on the signed-in user: only their own, in Spaces they still belong to. */
 export function waitingRoutes(ctx: RouterContext) {

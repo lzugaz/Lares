@@ -2387,7 +2387,6 @@ msgstr "आर्टिफ़ैक्ट"
 msgid "Ask"
 msgstr "पूछें"
 
-#: apps/web/src/components/computers/AskScreenSettings.tsx
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Ask about my screen"
 msgstr "मेरी स्क्रीन के बारे में पूछें"
@@ -2915,6 +2914,10 @@ msgstr "बॉट हर इम्पोर्ट किए गए लॉगि�
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "जिन कार्यस्थानों का अपना प्रोवाइडर नहीं है, उनके बॉट इसका उपयोग बंद कर देंगे।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots remind you when they need your answer."
+msgstr "जब बॉट को आपके जवाब की ज़रूरत होती है, तो वे आपको याद दिलाते हैं।"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -4023,6 +4026,10 @@ msgstr "संचार"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Compact"
 msgstr "कॉम्पैक्ट"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Compare products, watch prices and limit what one purchase may cost."
+msgstr "प्रोडक्ट की तुलना करें, कीमतों पर नज़र रखें और एक खरीदारी की सीमा तय करें।"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/mobile/lib/personal-calendar/device-calendar.ts
@@ -10086,6 +10093,10 @@ msgstr "इसका उपयोग करने वाले MCP सर्व�
 msgid "Medium"
 msgstr "मध्यम"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Meet Wick"
+msgstr "मिलिए Wick से"
+
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "Meeting"
 msgstr "मीटिंग"
@@ -10191,6 +10202,11 @@ msgstr "OpenClaw की सुविधाओं का ज़िक्र ह�
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Mentions: {mentions}"
 msgstr "ज़िक्र: {mentions}"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury"
+msgstr "Mercury"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -14213,6 +14229,10 @@ msgstr "सहेजा जा रहा है..."
 msgid "Saving…"
 msgstr "सहेजा जा रहा है…"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Say or type what you want done, and it happens on your computer."
+msgstr "जो करवाना है उसे बोलें या लिखें, और वह आपके कंप्यूटर पर हो जाता है।"
+
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "हां या ना कहें, या एक वाक्य में उत्तर दें।"
@@ -14882,6 +14902,10 @@ msgstr "मेहमानों के साथ शेयर किया ग�
 #: apps/web/src/components/call/ScreenShare.tsx
 msgid "Sharing screen"
 msgstr "स्क्रीन साझा हो रही है"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Shopping"
+msgstr "खरीदारी"
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -17802,6 +17826,7 @@ msgstr "आपके जवाब का इंतज़ार है"
 msgid "Waiting in line…"
 msgstr "कतार में प्रतीक्षा…"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting on you"
 msgstr "आप पर रुका हुआ"
@@ -18369,6 +18394,10 @@ msgstr "आपके दूसरे स्पेस निजी रहते �
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "आपका अपना AI"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your personal assistant has a name of its own."
+msgstr "आपके निजी असिस्टेंट का अब अपना नाम है।"
 
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Your phone number"

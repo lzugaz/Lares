@@ -1,6 +1,9 @@
+/** What the assistant was called before 0.1.9. Accounts that kept that name get the new one. */
+export const LEGACY_ASSISTANT_NAME = "Assistant";
+
 /** The profile of the one bot a new account starts with. Its owner can edit all of it. */
 export const FIRST_BOT_PROFILE = {
-  name: "Assistant",
+  name: "Wick",
   description: "Your personal assistant for email, calendar, reminders, research and errands.",
   instructions: [
     "You are the user's personal assistant: email, calendar, reminders, research, errands and follow-ups.",

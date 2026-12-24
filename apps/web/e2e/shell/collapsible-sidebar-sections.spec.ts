@@ -9,7 +9,7 @@ test("titled sidebar section expands and collapses", async ({ page }, testInfo) 
   await page.waitForURL(/\/app\/[^/]+$/);
 
   const sidebar = page.locator("aside").first();
-  const bot = sidebar.getByRole("button", { name: /^Assistant/ });
+  const bot = sidebar.getByRole("button", { name: /^Wick/ });
 
   await bot.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Move to", exact: true }).hover();
@@ -20,7 +20,7 @@ test("titled sidebar section expands and collapses", async ({ page }, testInfo) 
 
   const projects = sidebar.locator('[data-sidebar-group^="section:"]');
   await expect(projects).toContainText("Projects");
-  await expect(projects).toContainText("Assistant");
+  await expect(projects).toContainText("Wick");
 
   const toggle = projects.getByRole("button", { name: /Collapse Projects|Expand Projects/ });
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -28,7 +28,7 @@ test("titled sidebar section expands and collapses", async ({ page }, testInfo) 
   await page.mouse.move(1, 1);
   await captureScreenshot(page, testInfo, "sidebar-section-expanded");
 
-  // Hover header with Assistant selected underneath — outer edges must match.
+  // Hover header with Wick selected underneath — outer edges must match.
   await bot.click();
   await toggle.hover();
   const headerBox = await toggle.boundingBox();
@@ -64,7 +64,7 @@ test("titled sidebar section expands and collapses", async ({ page }, testInfo) 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect.poll(() => fold.evaluate(({ shrinks }) => shrinks)).toBe(true);
-  await expect(projects.getByRole("button", { name: /^Assistant/ })).toHaveCount(0);
+  await expect(projects.getByRole("button", { name: /^Wick/ })).toHaveCount(0);
   await page.mouse.move(1, 1);
   await expect(toggle).toHaveAccessibleDescription("1 chat");
   await expect(toggle.getByText("1", { exact: true })).toBeVisible();
@@ -72,5 +72,5 @@ test("titled sidebar section expands and collapses", async ({ page }, testInfo) 
 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(projects.getByRole("button", { name: /^Assistant/ })).toHaveCount(1);
+  await expect(projects.getByRole("button", { name: /^Wick/ })).toHaveCount(1);
 });

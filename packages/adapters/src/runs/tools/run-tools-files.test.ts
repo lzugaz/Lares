@@ -251,7 +251,7 @@ describe("show_products", () => {
     expect(JSON.stringify(result)).not.toContain("Page text");
   });
 
-  it("sends links the run never found back once, then shows what it is given", async () => {
+  it("sends links the run never found back once, then shows their cards without the link", async () => {
     const found = "https://shop.example.test/products/mac";
     const ctx = {
       runId: "run-1",
@@ -271,7 +271,10 @@ describe("show_products", () => {
     ];
     expect(await show(items, [], ctx)).toEqual({ error: expect.stringContaining("photo: Misen.") });
     expect(publishMessage).not.toHaveBeenCalled();
-    expect(await show(items, [], ctx)).toMatchObject({ shown: 3 });
+    expect(await show(items, [], ctx)).toMatchObject({ shown: 3, shownWithoutLink: ["Misen"] });
+    expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toMatchObject({
+      items: [{ href: found }, { title: "Misen", href: undefined }, { href: items[2]!.href }],
+    });
   });
 
   it("drops unsafe URLs before publishing", async () => {

@@ -9,7 +9,7 @@ import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
 import { accountAssistantSweep } from "./assistant-backfill.js";
 import { ensureFirstBot } from "./first-bot.js";
-import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
+import { FIRST_BOT_PROFILE, LEGACY_ASSISTANT_NAME } from "./first-bot.prompt.js";
 
 // The runtime login applies row-level security as a deployment does; the owner login seeds.
 const runtimeUrl = process.env.DATABASE_URL;
@@ -158,6 +158,7 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
     const bot = await runAsSystem("test fixture", () =>
       createRepos(db).createBot(actor, {
         ...FIRST_BOT_PROFILE,
+        name: LEGACY_ASSISTANT_NAME,
         notifyOnFinish: true,
         spawnKey: FIRST_BOT_SPAWN_KEY,
       }),
@@ -241,7 +242,8 @@ describe.skipIf(!enabled)("one personal assistant per account (PostgreSQL)", () 
 
     await sweep();
 
-    expect(await botsOf(actor)).toHaveLength(2);
+    const names = (await botsOf(actor)).map((bot) => bot.name);
+    expect(names.toSorted()).toEqual(["Scout", "Wick"]);
     expect(await assistantOf(actor)).toBe(own.id);
   });
 

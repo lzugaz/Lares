@@ -2,7 +2,7 @@ import { archiveBot } from "@lares/adapters";
 import type { AccountExportRecord, Actor } from "@lares/contracts";
 import { isAssistantAvatar, isEmptyBotMemory } from "@lares/contracts";
 import { assistantBotId, claimAssistant, moveAssistant, runAsSystem } from "@lares/db";
-import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
+import { FIRST_BOT_PROFILE, LEGACY_ASSISTANT_NAME } from "./first-bot.prompt.js";
 
 /**
  * How surely an exported bot was its owner's assistant: 2 when the export says so, 1 when only
@@ -44,7 +44,7 @@ export async function handOverAssistant(
     });
     const untouched =
       current &&
-      current.name === FIRST_BOT_PROFILE.name &&
+      [FIRST_BOT_PROFILE.name, LEGACY_ASSISTANT_NAME].includes(current.name) &&
       current.description === FIRST_BOT_PROFILE.description &&
       current.instructions === FIRST_BOT_PROFILE.instructions &&
       !current.thread?.messages.length &&

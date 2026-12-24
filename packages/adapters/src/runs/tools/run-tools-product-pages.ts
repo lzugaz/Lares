@@ -33,19 +33,20 @@ export function linksToOnePage(href: string): boolean {
   return !SEARCH_PAGE.test(last) && !LISTING.test(last) && !LISTING.test(path.at(-2) ?? "");
 }
 
-/** The runs already sent back once, so links from a source not known here can still be shown. */
+/** The runs already asked once to look their links up. */
 const sentBack = new WeakSet<object>();
 
 /**
  * Items whose link this run never found or opened, which is how a guessed one looks. A photo means
- * the item came from somewhere, such as a shop's own tool. Asked once in a run.
+ * the item came from somewhere, such as a shop's own tool. `ask` is true once in a run: after
+ * that the cards show without these links.
  */
 export async function unfoundLinks(
   ctx: RunContext,
   items: readonly ProductInput[],
-): Promise<ProductInput[]> {
+): Promise<{ items: ProductInput[]; ask: boolean }> {
   const canLook = ctx.tools?.offered.some(({ name }) => name === "web_search");
-  if (!canLook || sentBack.has(ctx.trust)) return [];
+  if (!canLook) return { items: [], ask: false };
   const checked = await Promise.all(
     items.map(async (item) => {
       const url = item.images?.length ? undefined : normalizedHttpUrl(item.href ?? "");
@@ -54,8 +55,9 @@ export async function unfoundLinks(
     }),
   );
   const unfound = checked.flat();
-  if (unfound.length) sentBack.add(ctx.trust);
-  return unfound;
+  const ask = unfound.length > 0 && !sentBack.has(ctx.trust);
+  if (ask) sentBack.add(ctx.trust);
+  return { items: unfound, ask };
 }
 
 /**

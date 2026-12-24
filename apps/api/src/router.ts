@@ -99,7 +99,7 @@ import { spacesRoutes } from "./routes/spaces.js";
 import { spendingLimitRoutes } from "./routes/spending-limit.js";
 import { tablesRoutes } from "./routes/tables.js";
 import { threadsRoutes } from "./routes/threads.js";
-import { waitingRoutes } from "./routes/waiting.js";
+import { waitingRoutes } from "./threads/waiting-routes.js";
 
 export { botIntroPrompt } from "./bots/hidden-turns.prompt.js";
 export { nextConnectionLabel } from "./models/model-credentials.js";

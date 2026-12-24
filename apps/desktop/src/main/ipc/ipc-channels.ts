@@ -66,7 +66,7 @@ const ownWindow = <Method extends BridgeMethod>(refused: Refused<Method>): IpcCh
   from: "appOrReplaced",
   refused,
 });
-/** The floating Ask about my screen box, never the app window or any other page. */
+/** The floating Mercury box, never the app window or any other page. */
 const askBox = <Method extends BridgeMethod>(refused: Refused<Method>): IpcChannel<Method> => ({
   from: "askScreen",
   refused,

@@ -850,6 +850,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["export/accountToken"],
       ["notifications/subscribe"],
       ["waiting/list"],
+      ["screenHelper/run", { text: "open notes" }],
+      ["screenHelper/answer", { askId: "missing-ask", allow: true }],
       ["notifications/subscribeCalls"],
       ["notifications/declineIncomingCall", { callId: "00000000-0000-4000-8000-000000000001" }],
       [

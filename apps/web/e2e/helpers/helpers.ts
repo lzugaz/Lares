@@ -51,9 +51,9 @@ export async function uploadedAttachmentText(page: Page, upload: Response) {
 export async function completeOnboarding(page: Page, testInfo?: TestInfo) {
   await page.waitForURL(/\/(onboarding|app)/, { timeout: 20_000 });
   // Optional Server integrations step (needsSetup). Skip when shown, then the
-  // first bot is created automatically — land in Assistant's chat with no form.
+  // first bot is created automatically — land in Wick's chat with no form.
   const integrations = page.getByRole("heading", { name: "Server integrations", exact: true });
-  const chief = page.getByText("Assistant", { exact: true }).first();
+  const chief = page.getByText("Wick", { exact: true }).first();
   await integrations.or(chief).waitFor({ timeout: 20_000 });
   if ((await chief.isVisible().catch(() => false)) && page.url().includes("/app")) {
     if (testInfo) {
@@ -67,7 +67,7 @@ export async function completeOnboarding(page: Page, testInfo?: TestInfo) {
     await page.getByRole("button", { name: "Skip", exact: true }).click();
   }
   await page.waitForURL(/\/app\//, { timeout: 20_000 });
-  await expect(page.getByText("Assistant", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Wick", { exact: true }).first()).toBeVisible();
   if (testInfo) {
     await captureScreenshot(page, testInfo, "03-create-first-bot");
     await captureScreenshot(page, testInfo, "06-onboarding-complete");

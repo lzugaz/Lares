@@ -33,13 +33,13 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   }
   await name.press("Enter");
 
-  // The account already has Assistant, so the new space starts empty with a way to add a bot.
+  // The account already has Wick, so the new space starts empty with a way to add a bot.
   await page.waitForURL(/\/app/);
   await expect(sidebar.getByText("Typo space", { exact: true })).toBeVisible();
   await expect(
     page.locator("main").getByRole("button", { name: "New bot", exact: true }),
   ).toBeVisible();
-  await expect(sidebar.getByRole("button", { name: /^Assistant/ })).toHaveCount(1);
+  await expect(sidebar.getByRole("button", { name: /^Wick/ })).toHaveCount(1);
   await captureScreenshot(page, testInfo, "new-space-empty");
   // One bot of its own, so deleting the space names what goes with it.
   const { spaces } = await rpc<{ spaces: Array<{ id: string; name: string }> }>(
@@ -122,7 +122,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   await deleteSpaceDialog.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(sidebar.getByText("Temporary", { exact: true })).toHaveCount(0);
   await expect(page).not.toHaveURL(/\/onboarding/);
-  await expect(sidebar.getByRole("button", { name: /^Assistant/ })).toHaveCount(1);
+  await expect(sidebar.getByRole("button", { name: /^Wick/ })).toHaveCount(1);
   await page.reload();
   await expect(sidebar.getByText("Temporary", { exact: true })).toHaveCount(0);
 
@@ -130,7 +130,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   await page.goto("/onboarding");
   await page.waitForURL(/\/app/);
   await expect(page).not.toHaveURL(/\/onboarding/);
-  await expect(sidebar.getByRole("button", { name: /^Assistant/ })).toHaveCount(1);
+  await expect(sidebar.getByRole("button", { name: /^Wick/ })).toHaveCount(1);
 
   // With one Space left, Spaces still names it, and its members are on its own page.
   await page.goto("/app?settings=spaces");
@@ -203,10 +203,10 @@ test("deleting the last bot in a space stays in the app after first use", {
     .click();
   await expect(sidebar.getByText("Side", { exact: true })).toHaveCount(0);
   await sidebar.getByRole("button", { name: /^Archived/ }).click();
-  await expect(sidebar.getByText("Assistant", { exact: true })).toBeVisible();
+  await expect(sidebar.getByText("Wick", { exact: true })).toBeVisible();
 });
 
-test("deleting every bot leaves an empty space instead of a new Assistant", async ({ page }) => {
+test("deleting every bot leaves an empty space instead of a new Wick", async ({ page }) => {
   await signup(page, `spaces-cleared-${Date.now()}@lares.test`, "password12", "Space Owner");
   await completeOnboarding(page);
   const [chief] = await rpc<Array<{ id: string }>>(page, "bots/list", {});
