@@ -170,14 +170,19 @@ export function macInstalledApps(options: {
   };
 }
 
-/** Constant, with no name or other input in it. Prints the Start menu's own list of apps. */
+/**
+ * Constant, with no name or other input in it. Prints the Start menu's own list of apps, a line
+ * each. It uses no cmdlets: loading PowerShell's modules in the bare environment it is given takes
+ * 10 to 20 seconds, and without them it takes about one.
+ */
 const START_MENU_APPS = `
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$folder = (New-Object -ComObject Shell.Application).NameSpace('shell:AppsFolder')
-@($folder.Items() | ForEach-Object {
-  [pscustomobject]@{ name = $_.Name; id = $_.Path; target = $_.ExtendedProperty('System.Link.TargetParsingPath') }
-}) | ConvertTo-Json -Compress
+$shell = [Activator]::CreateInstance([Type]::GetTypeFromProgID('Shell.Application'))
+foreach ($item in $shell.NameSpace('shell:AppsFolder').Items()) {
+  $target = $item.ExtendedProperty('System.Link.TargetParsingPath')
+  [Console]::Out.WriteLine([string]::Join([string][char]31, @([string]$item.Name, [string]$item.Path, [string]$target)))
+}
 `;
 
 export function windowsInstalledApps(options: {
@@ -206,13 +211,17 @@ export function windowsInstalledApps(options: {
   );
   return {
     list: remembered(async () => {
-      const printed: unknown = JSON.parse(
-        await read(powershell, ["-NoProfile", "-NonInteractive", "-Command", START_MENU_APPS]),
-      );
-      return (Array.isArray(printed) ? printed : [printed]).flatMap((item): InstalledApp[] => {
-        const { name, id, target } = (item ?? {}) as Record<string, unknown>;
-        if (typeof name !== "string" || typeof id !== "string" || !name.trim()) return [];
-        const program = typeof target === "string" && target ? target : undefined;
+      const printed = await read(powershell, [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        START_MENU_APPS,
+      ]);
+      return printed.split(/\r?\n/).flatMap((line): InstalledApp[] => {
+        const [name, id, target] = line.split("\u001f");
+        if (!name?.trim() || !id) return [];
+        // Some shortcuts keep the quotes a path with spaces needs.
+        const program = target?.replaceAll('"', "").trim() || undefined;
         // The Start menu also lists manuals, web links and uninstallers.
         if (program && !/\.exe$/i.test(program)) return [];
         if (/^https?:|["\r\n]/i.test(id) || /uninstall/i.test(name)) return [];

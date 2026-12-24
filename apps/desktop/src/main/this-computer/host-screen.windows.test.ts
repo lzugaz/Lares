@@ -58,6 +58,17 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows screen c
     );
   }, 120_000);
 
+  it("opens an installed app and closes its window", async () => {
+    const steps = [
+      { kind: "open", app: "Character Map" },
+      { kind: "window", action: "close" },
+    ] as const;
+    await expect(screen.run!(scope, [...steps])).resolves.toEqual({ completed: 2 });
+    await sleep(1_000);
+    const { windows } = await screen.apps!(scope);
+    expect(windows.map((window) => window.app.toLowerCase())).not.toContain("charmap");
+  }, 60_000);
+
   it("observes Notepad, writes into it in the background, and reads the text back", async () => {
     const before = await screen.observe(scope, "notepad");
     console.log(before.tree);

@@ -11,7 +11,7 @@ import { macInstalledApps, windowsInstalledApps } from "./installed-apps.js";
 const scope = { botId: "helper", signal: new AbortController().signal };
 const chromeExe = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const startMenu = [
-  { name: "Google Chrome", id: "Chrome", target: chromeExe },
+  { name: "Google Chrome", id: "Chrome", target: `"${chromeExe}"` },
   { name: "Settings", id: "windows.immersivecontrolpanel_cw5n1h2txyewy!settings", target: null },
   { name: "Uninstall Chrome", id: "x", target: "C:\\chrome\\uninstall.exe" },
   { name: "Chrome Manual", id: "y", target: "C:\\chrome\\manual.chm" },
@@ -30,7 +30,9 @@ function windows(open: object[] = [own, editor]) {
     if (args.includes("shell:AppsFolder\\Chrome")) state.open = [own, chrome, editor];
     void file;
   });
-  const read = vi.fn(async (_file: string, _args: string[]) => JSON.stringify(startMenu));
+  const read = vi.fn(async (_file: string, _args: string[]) =>
+    startMenu.map(({ name, id, target }) => `${name}\u001f${id}\u001f${target ?? ""}\r\n`).join(""),
+  );
   const run = vi.fn(async (args: readonly string[]): Promise<AgentDesktopEnvelope> => {
     if (args[0] === "list-windows") return { ok: true, data: state.open };
     commands.push([...args]);
