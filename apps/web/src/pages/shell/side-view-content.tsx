@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Maximize2, Minimize2, X } from "lucide-react";
 import { IconTooltip } from "../../components/IconTooltip";
 import { FilePreview } from "../../components/messages/ArtifactFileCard";
+import { selectFilePreviewContents } from "../../lib/pages/file-preview-selection";
 import type { SideView } from "../../lib/side-view/side-view";
 import { useSideView } from "../../lib/side-view/side-view";
 import { TablesPage } from "../space/Tables";
@@ -67,7 +68,16 @@ export function SideViewContent({ view }: { view: SideView }) {
   }
   if (view.kind === "file") {
     return (
-      <div className="flex h-full min-h-0 flex-col">
+      <section
+        aria-label={view.name}
+        className="flex h-full min-h-0 flex-col"
+        onKeyDown={(event) =>
+          selectFilePreviewContents(
+            event,
+            event.currentTarget.querySelector("[data-file-preview-body]"),
+          )
+        }
+      >
         <FilePreview
           key={view.artifactId}
           {...view}
@@ -75,7 +85,7 @@ export function SideViewContent({ view }: { view: SideView }) {
           controls={<Controls />}
           onClose={() => sideView?.close()}
         />
-      </div>
+      </section>
     );
   }
   return (

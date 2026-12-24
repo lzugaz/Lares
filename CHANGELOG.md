@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Select all in a file open beside the chat** selects only the document.
 - **Notification setup fits a phone screen** in Settings, Voice.
 - **The newest reply stays in view** when a side panel opens beside the chat, and **Esc** closes the panel.
 - **Stop keeps your follow-up.** Stopping a bot no longer drops a message you sent that it had not read yet: it is answered next.
