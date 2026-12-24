@@ -1,5 +1,6 @@
 import type { WebPageProduct } from "@lares/adapter-kit";
 import type { ProductInput } from "@lares/contracts";
+import { deadlineSignal } from "@lares/core";
 import { normalizedHttpUrl, urlSite } from "@lares/core/egress";
 import { getLogger } from "@lares/logging";
 import { MAX_FETCH_URL_LENGTH } from "../../approvals/approval-ask.js";
@@ -44,7 +45,7 @@ export async function withPageDetails(
   const web = ctx.providers.web;
   if (!web.product || !ctx.tools.offered.some((tool) => tool.name === "web_fetch"))
     return [...items];
-  const signal = AbortSignal.any([ctx.context.signal, AbortSignal.timeout(PAGES_TIMEOUT_MS)]);
+  const signal = deadlineSignal(PAGES_TIMEOUT_MS, ctx.context.signal);
   const read = async (href: string): Promise<WebPageProduct | undefined> => {
     const url = normalizedHttpUrl(href);
     const site = url ? urlSite(url) : undefined;

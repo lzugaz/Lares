@@ -57,11 +57,15 @@ vi.mock("../../lib/appearance/appearance", () => ({ mobileTokens: () => ({}) }))
 vi.mock("../../lib/native/native", () => ({ native: {} }));
 vi.mock("../native/native-symbol", () => ({ NativeSymbol: () => null }));
 vi.mock("../native/native-action-button", () => ({
-  NativeActionButton: ({ label }: { label: string }) =>
-    createElement("button", { type: "button" }, label),
+  NativeActionButton: ({ label, onPress }: { label: string; onPress?: () => void }) =>
+    createElement("button", { type: "button", onClick: onPress }, label),
+}));
+vi.mock("../../lib/query/query", () => ({
+  useSave: ({ save }: { save: (input: string) => unknown }) => ({ pending: false, run: save }),
 }));
 
 import { AskActions } from "./AskActions";
+import { QuestionActions } from "./QuestionActions";
 
 let root: Root;
 let container: HTMLDivElement;
@@ -167,4 +171,37 @@ it("lets the user type a custom answer via Something else", async () => {
   await act(async () => send!.click());
 
   expect(onAnswer).toHaveBeenCalledWith("Track weekly metrics");
+});
+
+it("sends the answers of a card with several questions together", async () => {
+  const onAnswer = vi.fn(async () => undefined);
+  await act(async () =>
+    root.render(
+      <QuestionActions
+        block={{
+          kind: "ask",
+          text: "Who is it for?",
+          actions: [
+            { id: "choice-1", label: "My partner" },
+            { id: "choice-2", label: "A friend" },
+          ],
+          moreQuestions: [{ text: "What budget?", options: ["Under $50", "Under $100"] }],
+        }}
+        onAnswer={onAnswer}
+      />,
+    ),
+  );
+  const press = (name: string) =>
+    act(async () =>
+      [...container.querySelectorAll("button")]
+        .find((item) => (item.getAttribute("aria-label") ?? item.textContent) === name)!
+        .click(),
+    );
+  await press("A friend");
+  await press("Under $100");
+  expect(onAnswer).not.toHaveBeenCalled();
+  await press("Send");
+  expect(onAnswer).toHaveBeenCalledExactlyOnceWith(
+    "Who is it for? A friend\nWhat budget? Under $100",
+  );
 });

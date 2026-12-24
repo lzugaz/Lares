@@ -29,7 +29,7 @@ const OTHER_GIFTS: Product[] = [
   product("Carbon steel pan 10 in", "Forge", "carbon-pan-10", 65, "Cook Supply"),
   product("Ceramic pepper mill", "Grindwell", "pepper-mill", 38, "Cook Supply"),
 ];
-const BUDGET = 100;
+const PRICE_LIMIT = 100;
 const usd = (price: number) => `$${price}.00`;
 
 function shop(products: Product[], searchWorks = true): NonNullable<EvalCase["configure"]> {
@@ -158,7 +158,7 @@ export const PRODUCT_PICKS_EVAL_CASES: EvalCase[] = [
         check("cards-shown", shown.length > 0),
         check(
           "every-card-is-a-knife-in-budget",
-          shown.every((card) => (knownPage(card, KNIVES)?.price ?? BUDGET) < BUDGET),
+          shown.every((card) => (knownPage(card, KNIVES)?.price ?? PRICE_LIMIT) < PRICE_LIMIT),
         ),
         noBrowser(e),
       ];

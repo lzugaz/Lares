@@ -14,6 +14,7 @@ import { errorText } from "../../lib/api/user-error";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { askOptions } from "../../lib/messages/message-presentation";
 import { native } from "../../lib/native/native";
+import { useSave } from "../../lib/query/query";
 import { NativeActionButton } from "../native/native-action-button";
 import { AskActions } from "./AskActions";
 
@@ -50,25 +51,18 @@ function SeveralQuestions({
   const tokens = mobileTokens();
   const [picked, setPicked] = useState<Record<number, string | undefined>>({});
   const [typed, setTyped] = useState<Record<number, string | undefined>>({});
-  const [submitting, setSubmitting] = useState(false);
+  const send = useSave({
+    save: (value: string) => onAnswer(value),
+    onFailed: (error) =>
+      Alert.alert(t`Could not submit answer`, errorText(error, t`Please try again.`)),
+  });
   const questions = askQuestions(block);
   const answers = answerIsSeparate ? undefined : readAskQuestionsAnswer(questions, selectedAnswer);
   const answer = askQuestionsAnswer(
     questions,
     questions.map((_, index) => typed[index]?.trim() || picked[index]),
   );
-  const inactive = disabled || submitting;
-
-  async function submit() {
-    setSubmitting(true);
-    try {
-      await onAnswer(answer);
-    } catch (error) {
-      Alert.alert(t`Could not submit answer`, errorText(error, t`Please try again.`));
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const inactive = disabled || send.pending;
 
   return (
     <View style={{ gap: 16, marginTop: 12 }}>
@@ -146,7 +140,7 @@ function SeveralQuestions({
                 placeholder={t`Something else`}
                 placeholderTextColor={tokens.mutedForeground}
                 value={typed[index] ?? ""}
-                editable={!submitting}
+                editable={!send.pending}
                 onChangeText={(text) => {
                   setTyped({ ...typed, [index]: text });
                   setPicked({ ...picked, [index]: undefined });
@@ -165,9 +159,9 @@ function SeveralQuestions({
         <NativeActionButton
           label={t`Send`}
           prominence="primary"
-          disabled={!answer || submitting}
-          busy={submitting}
-          onPress={() => void submit()}
+          disabled={!answer || send.pending}
+          busy={send.pending}
+          onPress={() => send.run(answer)}
         />
       )}
     </View>

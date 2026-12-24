@@ -12,6 +12,7 @@ import type { ResolvedAppearance } from "../../src/lib/preferences/ui-appearance
 import { applyResolvedAppearance } from "../../src/lib/preferences/ui-appearance";
 import { queryClient } from "../../src/lib/query/query";
 import "../../src/styles.css";
+import { answeredSeveralQuestionsAsk, severalQuestionsAsk } from "./ask-fixtures";
 import { emailDraftAsk, postDraftAsk } from "./draft-fixtures";
 import { productCards } from "./product-fixtures";
 import { BOT, FixtureTranscript } from "./thread-fixture";
@@ -131,32 +132,13 @@ const stale = bot([
     ],
   },
 ]);
-const giftQuestions = {
-  kind: "ask" as const,
-  text: "Who is the gift for?",
-  actions: [
-    { id: "choice-1", label: "My partner" },
-    { id: "choice-2", label: "A friend" },
-    { id: "choice-3", label: "A colleague" },
-  ],
-  moreQuestions: [
-    { text: "How much do you want to spend?", options: ["Under $50", "$50 to $100", "Over $100"] },
-    { text: "When do you need it?", options: ["This week", "No rush"] },
-  ],
-};
 const severalQuestions: Scenario = {
   id: "several-questions",
   label: "Several questions",
   messages: [
     user("Help me find a gift"),
-    bot([{ ...giftQuestions, status: "pending" }]),
-    bot([
-      {
-        ...giftQuestions,
-        status: "answered",
-        answer: "Who is the gift for? A friend\nHow much do you want to spend? About $70",
-      },
-    ]),
+    bot([severalQuestionsAsk]),
+    bot([answeredSeveralQuestionsAsk]),
   ],
 };
 const questions: Scenario = {

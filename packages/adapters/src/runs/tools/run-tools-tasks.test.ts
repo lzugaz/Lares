@@ -10,6 +10,7 @@ type Row = {
   spaceId: string;
   botId: string;
   userId?: string;
+  crons?: string[];
 };
 
 /**
@@ -20,6 +21,15 @@ function groupRun() {
   const rows: Row[] = [
     { id: "routine-dm", name: "Daily check", threadId: "dm-thread", spaceId: "s", botId: "b" },
     { id: "routine-group", name: "Digest", threadId: "group-thread", spaceId: "s", botId: "b" },
+    {
+      id: "routine-once",
+      name: "Gift research",
+      threadId: "group-thread",
+      spaceId: "s",
+      botId: "gifts",
+      userId: "u",
+      crons: ["@once"],
+    },
     { id: "routine-web", name: "Weekly", threadId: null, spaceId: "s", botId: "b" },
     {
       id: "routine-peer",
@@ -45,9 +55,9 @@ function groupRun() {
       ),
     );
   const saved = (row: Row) => ({
+    crons: ["0 9 * * *"],
     ...row,
     prompt: "p",
-    crons: ["0 9 * * *"],
     timezone: "UTC",
     active: true,
     inChat: false,
@@ -262,6 +272,22 @@ describe("routine tools on a bot this bot manages", () => {
         AND: [{ OR: [{ memberUserId: null }] }],
       },
     });
+  });
+
+  it("says that work put off to a one-time routine does not answer someone who is waiting", async () => {
+    const { ctx, call } = groupRun();
+    const target = { ...ctx, run: { ...ctx.run }, bot: { ...ctx.bot, id: "gifts" } } as RunContext;
+    const update = (trigger: string, args: object) => {
+      target.run.trigger = trigger;
+      return taskTools.schedule_update!(
+        target,
+        call("schedule_update", { routineId: "routine-once", ...args }),
+      );
+    };
+    const note = expect.stringContaining("do the work in this reply");
+    await expect(update("user", { prompt: "A knife under $100" })).resolves.toMatchObject({ note });
+    await expect(update("user", { name: "Gifts" })).resolves.not.toHaveProperty("note");
+    await expect(update("routine", { prompt: "x" })).resolves.not.toHaveProperty("note");
   });
 
   it("finds no bot outside the space, and naming itself keeps a group run to the group", async () => {

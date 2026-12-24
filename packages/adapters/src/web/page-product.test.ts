@@ -1,3 +1,4 @@
+import { expectLinearTime } from "@lares/contracts/test-timing";
 import { describe, expect, it } from "vitest";
 import { pageProduct } from "./page-product.js";
 
@@ -66,10 +67,10 @@ describe("pageProduct", () => {
   });
 
   it("stays quick on markup that never closes", () => {
-    const started = performance.now();
-    pageProduct('<script type="application/ld+json">'.repeat(100_000), URL);
-    pageProduct("<meta ".repeat(500_000), URL);
-    pageProduct(`<meta ${"a".repeat(2_000_000)}>`, URL);
-    expect(performance.now() - started).toBeLessThan(2_000);
+    expectLinearTime(() => {
+      pageProduct('<script type="application/ld+json">'.repeat(100_000), URL);
+      pageProduct("<meta ".repeat(500_000), URL);
+      pageProduct(`<meta ${"a".repeat(2_000_000)}>`, URL);
+    });
   });
 });
