@@ -67,9 +67,10 @@ import {
   attachFileNotFoundError,
   attachFileOutsideHomeError,
   NO_PRODUCT_SHOWN,
-  PRODUCTS_NOT_SHOWN_NEXT,
+  notProductPageError,
+  PRODUCTS_NO_PHOTO_NEXT,
 } from "./run-tools-files.prompt.js";
-import { withPageDetails } from "./run-tools-product-pages.js";
+import { linksToOnePage, withPageDetails } from "./run-tools-product-pages.js";
 
 export type AttachmentBlock = Extract<MessageBlock, { kind: "image" | "file" }>;
 
@@ -308,6 +309,10 @@ export const fileTools: ToolHandlers = {
     };
     const safeNumber = (value: number | undefined) =>
       value === undefined || containsSecret(value, secrets) ? undefined : value;
+    const notPages = parsed.data.items.flatMap(({ title, href }) =>
+      href && !linksToOnePage(href) ? [clean(title) ?? "One product"] : [],
+    );
+    if (notPages.length) return call.finish({ error: notProductPageError(notPages) });
     const filled = await withPageDetails(ctx, parsed.data.items);
     const items = filled.map(({ title, price, badge, store, href, images, rating, reviews }) => ({
       title: clean(title),
@@ -319,9 +324,8 @@ export const fileTools: ToolHandlers = {
       rating: safeNumber(rating),
       reviews: safeNumber(reviews),
     }));
-    // Drop any item cleaning left unusable (no photo, or a field the item schema no longer accepts),
-    // and any whose clean fields still join into a secret in the line text readers show.
-    const notShown: string[] = [];
+    // Drop any item cleaning left unusable (a field the item schema no longer accepts), and any
+    // whose clean fields still join into a secret in the line text readers show.
     const usable = items.flatMap((item) => {
       const checked = ProductItemSchema.safeParse(item);
       if (
@@ -329,7 +333,6 @@ export const fileTools: ToolHandlers = {
         !containsSecret(productTextLines({ kind: "products", items: [checked.data] }), secrets)
       )
         return [checked.data];
-      if (item.title) notShown.push(item.title);
       return [];
     });
     if (!usable.length) return call.finish({ error: NO_PRODUCT_SHOWN });
@@ -351,10 +354,11 @@ export const fileTools: ToolHandlers = {
         ? [`${title}: ${price}`]
         : [],
     );
+    const noPhoto = usable.flatMap(({ title, images }) => (images.length ? [] : [title]));
     return call.finish({
       shown: usable.length,
       ...(prices.length ? { pricesFromPages: prices } : {}),
-      ...(notShown.length ? { notShown, next: PRODUCTS_NOT_SHOWN_NEXT } : {}),
+      ...(noPhoto.length ? { noPhoto, next: PRODUCTS_NO_PHOTO_NEXT } : {}),
     });
   },
   async show_table(ctx, call) {

@@ -10,9 +10,13 @@ export function attachFileOutsideHomeError(filePath: string): string {
 }
 
 /** show_products had nothing it could draw. */
-export const NO_PRODUCT_SHOWN =
-  "No product can be shown: each needs a title and a photo at an https address, and no photo could be read from a product page. Open the pages with web_fetch for their photos, or give the options in your reply with prices and links.";
+export const NO_PRODUCT_SHOWN = "No product can be shown: each needs a title.";
 
-/** show_products drew some of the products. */
-export const PRODUCTS_NOT_SHOWN_NEXT =
-  "These have no photo, so no card shows them. Give them in your reply with prices and links.";
+/** show_products was given links that open no single product. Nothing was shown yet. */
+export function notProductPageError(titles: readonly string[]): string {
+  return `Nothing shown yet. These link to a search, home or category page: ${titles.join("; ")}. Give each its own product page: search for it, or open the maker's or a store's page for it with web_fetch. If you cannot find one, leave href out. Then call show_products once with every item.`;
+}
+
+/** show_products drew some cards without a photo. */
+export const PRODUCTS_NO_PHOTO_NEXT =
+  "These cards have no photo. Say plainly in your reply which ones, and never make one up.";

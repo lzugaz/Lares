@@ -223,7 +223,7 @@ describe("show_products", () => {
     const result = await show(
       [
         { title: "Chef's knife", href: found },
-        { title: "Elsewhere", href: "https://unasked.example.test/?q=chat-text" },
+        { title: "Elsewhere", href: "https://unasked.example.test/item?q=chat-text" },
       ],
       [],
       ctx,
@@ -240,12 +240,13 @@ describe("show_products", () => {
           reviews: 210,
           images: ["https://images.example.test/knife.jpg"],
         },
+        { title: "Elsewhere", href: "https://unasked.example.test/item?q=chat-text", images: [] },
       ],
     });
     expect(result).toMatchObject({
-      shown: 1,
+      shown: 2,
       pricesFromPages: ["Chef's knife: $89.00"],
-      notShown: ["Elsewhere"],
+      noPhoto: ["Elsewhere"],
     });
     expect(JSON.stringify(result)).not.toContain("Page text");
   });
@@ -280,7 +281,7 @@ describe("show_products", () => {
     ]);
   });
 
-  it("leaves out a product left with no safe photo and keeps the rest as given", async () => {
+  it("shows a product left with no safe photo without one, and says which", async () => {
     const mug = {
       title: "Mug",
       price: "$5",
@@ -293,10 +294,10 @@ describe("show_products", () => {
     };
     expect(
       await show([{ title: "Kettle", images: ["http://shop.example.test/kettle.png"] }, mug]),
-    ).toMatchObject({ shown: 1, notShown: ["Kettle"] });
+    ).toMatchObject({ shown: 2, noPhoto: ["Kettle"] });
     expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toEqual({
       kind: "products",
-      items: [mug],
+      items: [{ title: "Kettle", images: [] }, mug],
     });
   });
 
@@ -313,19 +314,28 @@ describe("show_products", () => {
         ],
         [],
       ),
-    ).toMatchObject({ shown: 2 });
+    ).toMatchObject({ shown: 3, noPhoto: ["Kettle"] });
     expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toEqual({
       kind: "products",
-      items: [{ title: "Priced", images, price: "x".repeat(80) }, mug],
+      items: [
+        { title: "Kettle", images: [] },
+        { title: "Priced", images, price: "x".repeat(80) },
+        mug,
+      ],
     });
   });
 
-  it("refuses products when none is left with a safe photo", async () => {
+  it("shows nothing until every link opens one product's own page", async () => {
+    const mac = {
+      title: "Mac chef's knife",
+      href: "https://shop.example.test/products/mac",
+      images,
+    };
     const result = await show([
-      { title: "Kettle", images: ["http://shop.example.test/kettle.png"] },
-      { title: "Mug", images: ["https://user@shop.example.test/mug.png"] },
+      mac,
+      { title: "Misen", href: "https://shop.example.test/search?q=misen" },
     ]);
-    expect(result).toEqual({ error: expect.stringContaining("No product can be shown") });
+    expect(result).toEqual({ error: expect.stringContaining("page: Misen.") });
     expect(publishMessage).not.toHaveBeenCalled();
   });
 

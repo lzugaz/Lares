@@ -8,7 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **Product cards fill themselves in.** When a bot shows products, a missing photo, price or rating is read from the shop's own page, and bots see a page's stated price and stock when they open it. Anything still without a photo comes as a link instead of vanishing.
+- **Product cards fill themselves in.** When a bot shows products, a missing photo, price or rating is read from the shop's own page, and bots see a page's stated price and stock when they open it. A product without a photo still gets its card, and links go to the product itself, never to a search or a store's home page.
+- **"Show them to me" shows them here.** Bots are told to answer it with a card for each thing they named, in the same order, and to open a browser tab only when you ask them to open something.
+- **One card instead of a string of questions.** A bot can ask up to three questions on one card, answered together. Leave one blank and the bot decides.
+- **Do it now, and refine it now.** Bots are told to start with a useful first answer and say what they assumed, and to treat "a knife under $100" as a change to that work rather than something to schedule. A bot that schedules a one-time routine while you wait is reminded to do the work now if that is what you wanted.
 - **A cleaner window on Windows.** The app runs to the top edge, with the minimize, maximize and close buttons in the app's own colors instead of a white title bar.
 - **Calls answer sooner.** Bots reply on a call without a long think first, and start speaking after the first few words instead of a whole sentence.
 

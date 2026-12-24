@@ -9,6 +9,29 @@ import { addressGiven } from "./run-tools-page-images.js";
 /** All pages are read at once, and a slow shop only costs its own card the details. */
 const PAGES_TIMEOUT_MS = 10_000;
 
+const SEARCH_PARAMS = ["q", "s", "k", "query", "search", "keyword", "_nkw", "searchterm"];
+const SEARCH_PAGE = /^(?:search|sch|s)(?:\.\w+)?$/i;
+const LISTING = /^(?:collections?|categor(?:y|ies)|departments?|browse)$/i;
+const LOCALE = /^[a-z]{2}(?:[-_][a-z]{2})?$/i;
+
+/** False for an address that plainly opens a store's home, a search or a category, not one item. */
+export function linksToOnePage(href: string): boolean {
+  // An address that is no link at all is dropped with the other unsafe ones.
+  if (!URL.canParse(href)) return true;
+  const { pathname, searchParams } = new URL(href);
+  const path = pathname.split("/").filter(Boolean);
+  if (path[0] && LOCALE.test(path[0])) path.shift();
+  const last = path.at(-1);
+  if (!last)
+    return (
+      searchParams.size > 0 &&
+      ![...searchParams.keys()].some((key) => SEARCH_PARAMS.includes(key.toLowerCase()))
+    );
+  if (path[0] && SEARCH_PAGE.test(path[0])) return false;
+  // "/collections/knives" lists; "/collections/knives/products/mac" is one item.
+  return !SEARCH_PAGE.test(last) && !LISTING.test(last) && !LISTING.test(path.at(-2) ?? "");
+}
+
 /**
  * Fills in the photo, price and rating a bot left out of a card from the product's own page. Only
  * an address the run may already fetch without asking is read, and nothing the page says goes back

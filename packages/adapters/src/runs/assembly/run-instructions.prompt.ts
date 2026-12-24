@@ -319,6 +319,14 @@ function listWords(words: readonly string[]): string {
   return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]!;
 }
 
+/** "Show me" is a request to see it here, which a browser tab on the bot's computer is not. */
+function showInChatClause(disabled?: ReadonlySet<string>): string {
+  const files = builtinOffered(disabled, "attach_file")
+    ? " files and pictures with attach_file,"
+    : "";
+  return `Asked to show something or let the user see it ("show them to me", "what do they look like"), work out exactly which things in this chat they mean and show those here in your reply:${files} a place with its details and link. Opening a browser tab shows them nothing. Open one only when asked to open or go to something, and then its exact page.`;
+}
+
 function offeredBuiltinClause(
   disabled: ReadonlySet<string> | undefined,
   name: string,
@@ -354,7 +362,7 @@ function toolUsageLine(parts: {
     webLookupClause(disabled),
     ...secretGuidance(disabled),
     builtinOffered(disabled, "ask_user")
-      ? "Make a reasonable attempt before asking, even when details only the user knows are missing: give a first version with your assumptions stated or placeholders for those details, then ask for them. When you would end your reply asking the user to choose, call ask_user with the two to four best options instead of listing them in text; never use it for an optional offer to do more."
+      ? 'Asked for something, do it now, in this reply. Use what you already know about the user, and make a reasonable attempt before asking, even when details only the user knows are missing: give a real first version with your assumptions stated or placeholders for those details. Ask first only when the answers would change most of the work, and then everything in one ask_user card. When you would end your reply asking the user to choose, call ask_user with the two to four best options instead of listing them in text; never use it for an optional offer to do more. A message that narrows or corrects what you are working on ("under $100", "for my dad") means redo it that way now, not ask again or put it in a routine.'
       : undefined,
     builtinOffered(disabled, "connect_app")
       ? "Use connect_app when a task needs data or actions in an app you cannot reach (to send email, read a calendar), or the user asks to connect one, instead of saying you cannot or asking them to do it by hand; then wait for them."
@@ -550,10 +558,11 @@ export function userTurnInstructions(parts: {
       "render_plot",
       'For charts make_chart cannot draw (facets, maps, custom marks), use render_plot: a JSON spec over Observable Plot. Call it with {"help": true} first to read the guide.',
     ),
+    showInChatClause(parts.disabledBuiltinTools),
     offeredBuiltinClause(
       parts.disabledBuiltinTools,
       "show_products",
-      "Use show_products to present a set of items the person can compare or buy, with their photos, prices and links.",
+      "When the person wants something to buy, or ideas for it, look up real products now and answer with product cards, never a text table or list: one show_products call (load it with find_tool) with three to six, each linked to its own product page. Asked to show or see products already named here, look up each one's product page and show a card for every one, in the same order. If search fails, open the makers' or stores' product pages directly.",
     ),
     offeredBuiltinClause(
       parts.disabledBuiltinTools,

@@ -1,4 +1,4 @@
-import { redactSecrets, textEditsGiven } from "@lares/core";
+import { isConversationalRun, redactSecrets, textEditsGiven } from "@lares/core";
 import { isPrivateBot, routineVisibleWhere } from "@lares/db";
 import { bestEffort } from "@lares/logging";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
@@ -48,6 +48,7 @@ import {
 } from "../../tools/skill-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
 import type { ToolCall, ToolHandlers } from "./run-tool-gate.js";
+import { ONE_SHOT_ROUTINE_NOTE } from "./run-tools-tasks.prompt.js";
 
 /** A command watch may not run what the desktop guard keeps the bot from running itself. */
 function commandWatchGuardError(ctx: RunContext, watch: unknown): string | undefined {
@@ -126,7 +127,7 @@ export const taskTools: ToolHandlers = {
       status: args.status ? String(args.status) : undefined,
       notes: args.notes !== undefined ? String(args.notes) : undefined,
     });
-    return call.finish(created);
+    return call.finish(withOneShotNote(ctx, created));
   },
   async scratchpad_update(ctx, call) {
     const { deps, run, bot } = ctx;
@@ -274,12 +275,14 @@ export const taskTools: ToolHandlers = {
     if ("error" in saved) return call.finish(saved);
     const prompt = saved.changes.prompt?.after;
     if (textEditsGiven(call.args.promptEdits) && typeof prompt === "string") {
-      return call.finish({
-        ...saved,
-        changes: { ...saved.changes, prompt: { promptLength: prompt.length } },
-      });
+      return call.finish(
+        withOneShotNote(ctx, {
+          ...saved,
+          changes: { ...saved.changes, prompt: { promptLength: prompt.length } },
+        }),
+      );
     }
-    return call.finish(saved);
+    return call.finish(prompt === undefined ? saved : withOneShotNote(ctx, saved));
   },
   async schedule_list(ctx, call) {
     const { deps, run } = ctx;
@@ -434,6 +437,13 @@ function scheduleUpdateInput(args: Record<string, unknown>) {
         }
       : {}),
   };
+}
+
+/** A run someone is waiting on is told that work it put off does not answer them. */
+function withOneShotNote<T extends object>(ctx: RunContext, saved: T): T | (T & { note: string }) {
+  return "oneShot" in saved && saved.oneShot === true && isConversationalRun(ctx.run.trigger)
+    ? { ...saved, note: ONE_SHOT_ROUTINE_NOTE }
+    : saved;
 }
 
 /**
