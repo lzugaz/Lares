@@ -104,7 +104,7 @@ const SIGN_IN_PRESETS: PresetRow[] = [
   [
     "zapier",
     "Zapier",
-    "https://mcp.zapier.com/api/mcp/mcp",
+    "https://mcp.zapier.com/api/v1/connect",
     "https://zapier.com",
     "Run actions in thousands of apps",
   ],

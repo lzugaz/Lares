@@ -12,6 +12,8 @@ The easiest way is to ask: "connect my Google Calendar". The bot posts a card in
 **Other email account** and **Other calendar account** are built in and work on any server, with an app
 password. See [Email and calendar accounts](./email-and-calendar.md).
 
+To publish photos to Instagram through Zapier, see [Post to Instagram](./instagram-posting.md).
+
 ## Connect from Integrations
 
 On web and desktop, choose **Connect apps** at the bottom of the sidebar to open **Integrations**.
