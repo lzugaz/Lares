@@ -546,7 +546,12 @@ export const Transcript = memo(function Transcript({
   useLayoutEffect(() => {
     const element = scrollRef.current;
     if (!element || typeof ResizeObserver === "undefined") return;
+    // Width only: heights change while a reply streams, which the follow logic already handles,
+    // and an extra snap there can race the growing content and stop following.
+    let width = element.clientWidth;
     const observer = new ResizeObserver(() => {
+      if (element.clientWidth === width) return;
+      width = element.clientWidth;
       if (following.current) snapToEnd();
     });
     observer.observe(element);

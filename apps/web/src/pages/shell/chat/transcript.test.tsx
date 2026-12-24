@@ -678,9 +678,16 @@ it("stays at the newest message when the chat narrows beside a panel", () => {
   const scrollTo = vi.mocked(HTMLElement.prototype.scrollTo);
   scrollTo.mockClear();
 
+  // A height change alone is left to the follow logic.
   act(() => {
     for (const resize of resizes) resize();
   });
+  expect(scrollTo).not.toHaveBeenCalled();
 
+  const transcript = container.querySelector('[data-testid="transcript"]')!;
+  Object.defineProperty(transcript, "clientWidth", { value: 420, configurable: true });
+  act(() => {
+    for (const resize of resizes) resize();
+  });
   expect(scrollTo).toHaveBeenCalled();
 });
