@@ -24,10 +24,10 @@ export function startAccountAssistantBackfill(prisma: PrismaClient) {
 }
 
 /**
- * Gives every account that was never given an assistant its one: the Assistant it started with
- * if it has that, else a new one set up as a new account's. It only adds a bot; nothing runs, is
- * scheduled or is posted. A new account with nothing in sight is left to its first load, which
- * also greets it.
+ * Gives every account that was never given an assistant its one: the Assistant it started with,
+ * or else its own bot of that name, else a new one set up as a new account's. It only adds a bot;
+ * nothing runs, is scheduled or is posted. An account that deleted its Assistant gets none, and a
+ * new account with nothing in sight is left to its first load, which also greets it.
  */
 export function accountAssistantSweep(deps: AssistantBackfillDeps) {
   return async (signal?: AbortSignal): Promise<void> => {
@@ -78,6 +78,7 @@ async function giveAssistant(
   if (!spaceIds.length) return;
   const startedWith = await startingAssistantId(deps.prisma, user.id, spaceIds);
   if (startedWith) return claimAssistant(deps.prisma, user.id, startedWith);
+  if (await deletedAssistant(deps.prisma, user.id, spaceIds)) return;
   const inSight = { where: { spaceId: { in: spaceIds } }, select: { id: true } } as const;
   const history = await Promise.all([
     deps.prisma.bot.findFirst(inSight),
@@ -100,10 +101,10 @@ async function giveAssistant(
 }
 
 /**
- * The Assistant this account started with, renamed or not. The first bot of earlier releases was
- * a blank Chief with the same key, so the key alone is not enough: any trace of the assistant's
- * profile counts. One wearing a picture its person uploaded stays theirs: the assistant's look
- * is fixed, and taking it would overwrite the picture.
+ * The account's Assistant: the one it started with, renamed or not, else its own bot of that
+ * name. The first bot of earlier releases was a blank Chief with the same key, so the key alone
+ * is not enough: any trace of the assistant's profile counts. One wearing a picture its person
+ * uploaded stays theirs: the assistant's look is fixed, and taking it would overwrite the picture.
  */
 async function startingAssistantId(
   prisma: PrismaClient,
@@ -111,11 +112,19 @@ async function startingAssistantId(
   spaceIds: string[],
 ): Promise<string | null> {
   const bots = await prisma.bot.findMany({
-    where: { userId, spaceId: { in: spaceIds }, spawnKey: FIRST_BOT_SPAWN_KEY },
+    where: {
+      userId,
+      spaceId: { in: spaceIds },
+      OR: [
+        { spawnKey: FIRST_BOT_SPAWN_KEY },
+        { name: { equals: FIRST_BOT_PROFILE.name, mode: "insensitive" } },
+      ],
+    },
     select: {
       id: true,
       name: true,
       color: true,
+      spawnKey: true,
       description: true,
       instructions: true,
       memoryDocuments: { where: { scope: "bot", path: "MEMORY.md" }, select: { content: true } },
@@ -123,13 +132,46 @@ async function startingAssistantId(
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
   const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
-  const found = bots.find(
-    (bot) =>
-      parseBotAvatarValue(bot.color).kind !== "image" &&
-      (bot.name === FIRST_BOT_PROFILE.name ||
-        bot.description === FIRST_BOT_PROFILE.description ||
-        bot.instructions === FIRST_BOT_PROFILE.instructions ||
-        bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
-  );
+  const takeable = bots.filter((bot) => parseBotAvatarValue(bot.color).kind !== "image");
+  const found =
+    takeable.find(
+      (bot) =>
+        bot.spawnKey === FIRST_BOT_SPAWN_KEY &&
+        (bot.name === FIRST_BOT_PROFILE.name ||
+          bot.description === FIRST_BOT_PROFILE.description ||
+          bot.instructions === FIRST_BOT_PROFILE.instructions ||
+          bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
+    ) ??
+    takeable.find((bot) => bot.name.toLowerCase() === FIRST_BOT_PROFILE.name.toLowerCase());
   return found?.id ?? null;
+}
+
+/**
+ * Whether the person deleted their Assistant. A deletion keeps only the name, so one renamed
+ * first is known by the memory it left behind; renamed and deleted with its memory, it cannot
+ * be told from any other bot.
+ */
+async function deletedAssistant(
+  prisma: PrismaClient,
+  userId: string,
+  spaceIds: string[],
+): Promise<boolean> {
+  const spaceId = { in: spaceIds };
+  const named = await prisma.botDeletion.findFirst({
+    where: { spaceId, deletedByUserId: userId, name: FIRST_BOT_PROFILE.name },
+    select: { id: true },
+  });
+  if (named) return true;
+  // Content is encrypted at rest, so the heading is checked here rather than in the query.
+  const archived = await prisma.memoryDocument.findMany({
+    where: {
+      spaceId,
+      userId,
+      scope: "user",
+      path: { startsWith: "Archived bots/", endsWith: "/MEMORY.md" },
+    },
+    select: { content: true },
+  });
+  const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
+  return archived.some((doc) => doc.content.split("\n")[0] === seed);
 }
