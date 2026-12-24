@@ -251,6 +251,29 @@ describe("show_products", () => {
     expect(JSON.stringify(result)).not.toContain("Page text");
   });
 
+  it("sends links the run never found back once, then shows what it is given", async () => {
+    const found = "https://shop.example.test/products/mac";
+    const ctx = {
+      runId: "run-1",
+      deps: { prisma: { externalEffect: { findFirst: async () => null } } },
+      tools: { offered: [{ name: "web_search" }] },
+      providers: { web: {} },
+      trust: {
+        loadApprovalRules: async () => [],
+        loadTrustedSites: async () => new Set(),
+        searchResultUrls: new Set([found]),
+      },
+    };
+    const items = [
+      { title: "Mac", href: found },
+      { title: "Misen", href: "https://misen.example.test/products/guessed" },
+      { title: "From a shop tool", href: "https://other.example.test/products/pan", images },
+    ];
+    expect(await show(items, [], ctx)).toEqual({ error: expect.stringContaining("photo: Misen.") });
+    expect(publishMessage).not.toHaveBeenCalled();
+    expect(await show(items, [], ctx)).toMatchObject({ shown: 3 });
+  });
+
   it("drops unsafe URLs before publishing", async () => {
     expect(
       await show([

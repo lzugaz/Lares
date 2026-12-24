@@ -17,6 +17,11 @@ export function notProductPageError(titles: readonly string[]): string {
   return `Nothing shown yet. These link to a search, home or category page: ${titles.join("; ")}. Give each its own product page: search for it, or open the maker's or a store's page for it with web_fetch. If you cannot find one, leave href out. Then call show_products once with every item.`;
 }
 
+/** show_products was given links this run never found or opened. Nothing was shown yet. */
+export function productLinksNotFoundError(titles: readonly string[]): string {
+  return `Nothing shown yet. You have not found or opened these links in this reply, so they may be wrong and their cards would have no photo: ${titles.join("; ")}. Use web_search now, one search per item, and take each link from its results. If search fails, open the page with web_fetch. Leave href out where you find none. Then call show_products once with every item.`;
+}
+
 /** show_products drew some cards without a photo. */
 export const PRODUCTS_NO_PHOTO_NEXT =
   "These cards have no photo. Say plainly in your reply which ones, and never make one up.";

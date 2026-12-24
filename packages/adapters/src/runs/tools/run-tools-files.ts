@@ -69,8 +69,9 @@ import {
   NO_PRODUCT_SHOWN,
   notProductPageError,
   PRODUCTS_NO_PHOTO_NEXT,
+  productLinksNotFoundError,
 } from "./run-tools-files.prompt.js";
-import { linksToOnePage, withPageDetails } from "./run-tools-product-pages.js";
+import { linksToOnePage, unfoundLinks, withPageDetails } from "./run-tools-product-pages.js";
 
 export type AttachmentBlock = Extract<MessageBlock, { kind: "image" | "file" }>;
 
@@ -313,6 +314,11 @@ export const fileTools: ToolHandlers = {
       href && !linksToOnePage(href) ? [clean(title) ?? "One product"] : [],
     );
     if (notPages.length) return call.finish({ error: notProductPageError(notPages) });
+    const unfound = await unfoundLinks(ctx, parsed.data.items);
+    if (unfound.length)
+      return call.finish({
+        error: productLinksNotFoundError(unfound.map(({ title }) => clean(title) ?? "One product")),
+      });
     const filled = await withPageDetails(ctx, parsed.data.items);
     const items = filled.map(({ title, price, badge, store, href, images, rating, reviews }) => ({
       title: clean(title),

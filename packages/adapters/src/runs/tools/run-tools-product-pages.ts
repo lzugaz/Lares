@@ -33,6 +33,31 @@ export function linksToOnePage(href: string): boolean {
   return !SEARCH_PAGE.test(last) && !LISTING.test(last) && !LISTING.test(path.at(-2) ?? "");
 }
 
+/** The runs already sent back once, so links from a source not known here can still be shown. */
+const sentBack = new WeakSet<object>();
+
+/**
+ * Items whose link this run never found or opened, which is how a guessed one looks. A photo means
+ * the item came from somewhere, such as a shop's own tool. Asked once in a run.
+ */
+export async function unfoundLinks(
+  ctx: RunContext,
+  items: readonly ProductInput[],
+): Promise<ProductInput[]> {
+  const canLook = ctx.tools?.offered.some(({ name }) => name === "web_search");
+  if (!canLook || sentBack.has(ctx.trust)) return [];
+  const checked = await Promise.all(
+    items.map(async (item) => {
+      const url = item.images?.length ? undefined : normalizedHttpUrl(item.href ?? "");
+      const site = url ? urlSite(url) : undefined;
+      return url && site && !(await addressGiven(ctx, url, site)) ? [item] : [];
+    }),
+  );
+  const unfound = checked.flat();
+  if (unfound.length) sentBack.add(ctx.trust);
+  return unfound;
+}
+
 /**
  * Fills in the photo, price and rating a bot left out of a card from the product's own page. Only
  * an address the run may already fetch without asking is read, and nothing the page says goes back
