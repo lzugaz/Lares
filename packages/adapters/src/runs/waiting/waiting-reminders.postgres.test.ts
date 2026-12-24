@@ -353,7 +353,7 @@ describePostgres("waiting reminders (PostgreSQL)", () => {
   });
 
   /** A finished turn whose reply is `blocks`, judged by a model that answers `verdict`. */
-  async function finishTurn(blocks: MessageBlock[], verdict: string, trigger = "routine") {
+  async function finishTurn(blocks: MessageBlock[], verdict: string) {
     const { run } = await newRun({ status: "completed" });
     await runAsSystem("waiting message", () =>
       createThreadMessage(db.prisma, { ...identity, runId: run.id, role: "bot", blocks }),
@@ -363,7 +363,7 @@ describePostgres("waiting reminders (PostgreSQL)", () => {
     });
     const ctx = {
       deps: { prisma: system, events: {}, runtime: { run: judged } },
-      run: { ...run, trigger },
+      run,
       runId: run.id,
       bot: { id: identity.botId },
       thread: { id: identity.threadId },
@@ -384,11 +384,14 @@ describePostgres("waiting reminders (PostgreSQL)", () => {
   });
 
   it("asks no model about a quick reply to someone who just wrote", async () => {
-    const { wait, judged } = await finishTurn(
-      [{ kind: "text", text: "Which day?" }],
-      "WAITING",
-      "user",
+    await runAsSystem("waiting message", () =>
+      createThreadMessage(db.prisma, {
+        ...identity,
+        role: "user",
+        blocks: [{ kind: "text", text: "Plan it" }],
+      }),
     );
+    const { wait, judged } = await finishTurn([{ kind: "text", text: "Which day?" }], "WAITING");
     expect(wait).toBeNull();
     expect(judged).not.toHaveBeenCalled();
   });

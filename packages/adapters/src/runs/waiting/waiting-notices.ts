@@ -9,7 +9,6 @@ import { openCardName } from "./waiting-state.js";
 
 /** A reply this soon after someone wrote reaches them in the chat, so nothing needs judging. */
 const ATTENDED_REPLY_MS = 60_000;
-const PERSON_TRIGGERS = new Set(["user", "follow_up", "messaging"]);
 
 type WaitingRun = {
   id: string;
@@ -73,9 +72,16 @@ export async function openCompletionWait(
   }
   const last = messages.at(0);
   const model = ctx.state.servingModel;
-  const attended =
-    PERSON_TRIGGERS.has(run.trigger) && Date.now() - run.createdAt.getTime() < ATTENDED_REPLY_MS;
-  if (!input.reply || !last || !model || attended) return null;
+  if (!input.reply || !last || !model) return null;
+  const justWrote = await deps.prisma.message.findFirst({
+    where: {
+      threadId: thread.id,
+      role: "user",
+      createdAt: { gt: new Date(Date.now() - ATTENDED_REPLY_MS) },
+    },
+    select: { id: true },
+  });
+  if (justWrote) return null;
   const waits = await replyWaitsOnPerson(
     {
       runtime: deps.runtime,
