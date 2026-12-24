@@ -96,10 +96,12 @@ describe("Lares Windows release workflow", () => {
     expect(source).toContain("if: steps.check.outputs.run == 'true'");
   });
 
-  it("only uploads from a tag, to a release the Mac workflow creates", () => {
-    expect(workflow.jobs.publish?.if).toBe("github.ref_type == 'tag'");
-    expect(source).toContain("--clobber");
-    expect(source).not.toContain("gh release create");
+  it("publishes only from a tag, once the server images exist, without waiting for the Mac build", () => {
+    const publish = workflow.jobs.publish;
+    expect(publish?.if).toBe("github.ref_type == 'tag'");
+    expect(publish?.needs).toEqual(["build", "server-images"]);
+    expect(source).toContain("publish-release.mjs windows release-files");
+    expect(source).toContain("group: publish-lares-release-${{ github.ref }}");
   });
 
   it("pins every action to a commit", () => {

@@ -1,8 +1,9 @@
 name: release-lares-windows
 
-# Builds the Lares app for Windows (x64 NSIS installer plus the latest.yml update feed) and attaches
-# it to the GitHub release that release-lares-mac creates for the same version tag (v0.1.0,
-# matching apps/desktop/package.json). Run by hand from a branch, it builds and checks everything
+# Builds the Lares app for Windows (x64 NSIS installer plus the latest.yml update feed) and publishes
+# it on the GitHub release for the version tag (v0.1.0, matching apps/desktop/package.json).
+# release-lares-mac publishes on the same release, in either order: see
+# scripts/release/publish-release.mjs. Run by hand from a branch, it builds and checks everything
 # and keeps the files as a workflow artifact without touching a release.
 #
 # Signing is optional (docs/windows.md). When the SignPath secret and variables are set, the build is
@@ -202,47 +203,68 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-  publish:
-    name: Attach the installer to the GitHub release
-    # A manual run from a branch builds and checks everything but publishes nothing.
+  server-images:
+    name: Wait for this version's server images
     if: github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-24.04
-    # Long enough to wait for the Mac workflow, which creates the release.
-    timeout-minutes: 120
+    timeout-minutes: 70
     permissions:
-      contents: write
+      actions: read
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: lares-windows
-          path: release-files
-      - name: Upload to the release once the Mac workflow has created it
+      - name: Wait until publish-server-image has finished
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ needs.build.outputs.tag }}
         run: |
           set -euo pipefail
-          # The Mac workflow creates the release as a draft and publishes it when its files are
-          # attached. Creating it here too would race it, so wait for it and upload with --clobber.
-          for _ in $(seq 1 110); do
-            # `release list` also shows drafts, which `release view` by tag does not.
-            if gh release list --repo "$GITHUB_REPOSITORY" --json tagName --jq '.[].tagName' | grep -Fqx "$RELEASE_TAG"; then
-              gh release upload "$RELEASE_TAG" release-files/* --repo "$GITHUB_REPOSITORY" --clobber
-              exit 0
-            fi
+          # The Windows app pulls these images, so it must not be offered before they exist.
+          for _ in $(seq 1 60); do
+            state="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-server-image.yml/runs?branch=$RELEASE_TAG&event=push&per_page=1" \
+              --jq '.workflow_runs[0] | (.status // "") + " " + (.conclusion // "")')"
+            case "$state" in
+              "completed success") exit 0 ;;
+              completed*) break ;;
+            esac
             sleep 60
           done
-          echo "::error::Release $RELEASE_TAG was never created. Run release-lares-mac for this tag, then re-run this workflow."
+          echo "::error::The server images for $RELEASE_TAG are not published. Fix publish-server-image, then re-run this job."
           exit 1
+
+  publish:
+    name: Publish the installer on the GitHub release
+    # A manual run from a branch builds and checks everything but publishes nothing.
+    if: github.ref_type == 'tag'
+    needs: [build, server-images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # The Mac and Windows workflows change the same release, so they take turns.
+    concurrency:
+      group: publish-lares-release-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-windows
+          path: release-files
+      - name: Publish the files on the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+        run: node scripts/release/publish-release.mjs windows release-files "$RELEASE_TAG"
 
   winget:
     name: Open the winget pull request
     if: github.ref_type == 'tag'
     needs: [build, publish]
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -270,7 +292,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          RELEASE_TAG: ${{ needs.build.outputs.tag }}
         run: |
           set -euo pipefail
           run=false
@@ -280,17 +301,6 @@ jobs:
             echo "::notice::Lzugaz.Lares is not in winget-pkgs yet. Submit the winget-manifests artifact by hand once (docs/windows.md); later versions are automatic."
           else
             run=true
-            # The action reads public release assets, so wait until the Mac workflow publishes the draft.
-            for _ in $(seq 1 110); do
-              if [[ "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == "false" ]]; then
-                break
-              fi
-              sleep 60
-            done
-            if [[ "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != "false" ]]; then
-              echo "::error::Release $RELEASE_TAG is still a draft, so winget cannot download it."
-              exit 1
-            fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
       - name: Open the pull request at microsoft/winget-pkgs

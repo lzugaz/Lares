@@ -4,7 +4,7 @@ The Windows release is an x64 installer that runs "This computer" on Docker. It 
 
 ## What works
 
-- `.github/workflows/release-lares-windows.yml` builds `Lares-Setup-<version>.exe` and `latest.yml` on `windows-latest` for every `v*` tag and attaches them to the release that `release-lares-mac` creates. It waits for that release, so push one tag and both workflows run.
+- `.github/workflows/release-lares-windows.yml` builds `Lares-Setup-<version>.exe` and `latest.yml` on `windows-latest` for every `v*` tag and publishes them on that tag's GitHub release. Push one tag and both the Mac and Windows workflows run; whichever finishes first publishes the release and carries over the other system's installer from the previous release until the new one is ready (`scripts/release/publish-release.mjs`).
 - The installer is NSIS (one-click, per user), so electron-updater updates it in place. The checked-in `win.verifyUpdateCodeSignature: true` stays on for signed builds, where updates must carry the same publisher name (`SignPath Foundation` for SignPath). The workflow turns it off only for unsigned builds.
 - After the release is attached, the `winget` job opens a pull request that adds the version to the Windows Package Manager (`winget install Lzugaz.Lares`). It needs the setup below.
 - Docker detection already handles Windows (`docker-cli.ts`: `docker.exe` under Program Files, in Docker's per-user folder `%LOCALAPPDATA%\Programs\DockerDesktop`, or on `PATH`; Docker Desktop launch).

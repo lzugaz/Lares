@@ -13,6 +13,7 @@ const workflow = parse(source) as {
     string,
     {
       if?: string;
+      needs?: string | string[];
       "runs-on": string;
       permissions?: Record<string, string>;
       steps: { run?: string; uses?: string }[];
@@ -36,12 +37,15 @@ describe("Lares Mac release workflow", () => {
     expect(workflow.jobs.publish?.if).toBe("github.ref_type == 'tag'");
     expect(source).toContain("/releases/download/");
     expect(source).toContain("lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz");
-    expect(source).toContain("release-files/*");
+    expect(source).toContain("publish-release.mjs mac release-files");
+    expect(source).toContain("group: publish-lares-release-${{ github.ref }}");
     expect(source).toContain("--universal");
   });
 
   it("publishes the decision engine image for both architectures with the workflow token, from a tag only", () => {
     const image = workflow.jobs["laya-image"];
+    // Windows uses the image too, so it must not wait for a Mac to be free.
+    expect(image?.needs).toBe("version");
     expect(image?.permissions).toEqual({ contents: "read", packages: "write" });
     expect(source).toContain("infra/laya/Dockerfile");
     expect(source).toContain("platforms: linux/${{ matrix.arch }}");

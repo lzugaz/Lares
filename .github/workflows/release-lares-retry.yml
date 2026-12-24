@@ -1,0 +1,42 @@
+name: release-lares-retry
+
+# GitHub cancels a job after about 15 minutes when it has no Mac free to run it. This tries the Mac
+# release again until one is, and leaves every other failure alone. A job may last six hours at most, so
+# before that the script starts this workflow by hand, and the new run carries on.
+on:
+  workflow_run:
+    workflows: [release-lares-mac]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The id of the release-lares-mac run to try again.
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-lares-retry-${{ inputs.run || github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    name: Try the Mac build again
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion != 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: scripts/release/retry-unstarted-build.sh "$RUN_ID"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run || github.event.workflow_run.id }}
