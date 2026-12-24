@@ -2699,6 +2699,10 @@ msgstr "Bearer token (אופציונלי)"
 msgid "Best quality"
 msgstr "האיכות הטובה ביותר"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "שיחות טובות יותר"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3645,6 +3649,10 @@ msgstr "בחירת אופן השימוש ב-Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "לבחור שוב את התיקיות האלה"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "בחרו איפה בוט רושם דברים."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7716,6 +7724,10 @@ msgstr "כל {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "כל {n} שעות בדקה {minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "לכל חשבון יש אחד, עם מראה משלו."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "כל בוט במרחב קורא את הזיכרון שלו ושומר אותו מעודכן."
@@ -9444,6 +9456,7 @@ msgstr "בוטים מקושרים"
 msgid "Linked records"
 msgstr "רשומות מקושרות"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "טבלאות מקושרות"
@@ -9482,6 +9495,10 @@ msgstr "עדכונים חיים של הלוח אינם זמינים."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "לא ניתן להפעיל את Live במחשב הזה."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "מצב חי"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11347,6 +11364,10 @@ msgstr "חיבור OAuth נכשל"
 msgid "Off"
 msgstr "כבוי"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "כבוי זה כבוי"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -11789,13 +11810,13 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
-#: apps/mobile/components/integrations/account-connect-sheet.tsx
-#: apps/web/src/components/integrations/account-connect-dialog.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
 msgstr "אחר"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/plugin-category-messages.ts
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Other"
 msgstr "אחר"
 
@@ -12600,6 +12621,10 @@ msgstr "שאלות, אישורים, השתלטות"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "בתור"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "תשובות מהירות יותר, ואפשר לדבר מעל הבוט."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15655,6 +15680,10 @@ msgstr "קבל שליטה כדי לערוך"
 msgid "Talk anytime"
 msgstr "לדבר בכל רגע"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "דברו בזמן שבוט עובד על המחשב שלכם."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "יש להקיש על הפעלה תוך 10 דקות, או לשלוח את {code} אל {address}."
@@ -16799,6 +16828,10 @@ msgstr "הפעלה"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "הפעילו קיצור דרך כדי לשאול על החלון שלפניכם."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "כיבוי שגרה עוצר גם את מה שהיא עשתה."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17937,6 +17970,10 @@ msgstr "Anthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "האפליקציות שלך"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "העוזר שלך"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

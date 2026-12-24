@@ -2699,6 +2699,10 @@ msgstr "Bearerトークン（任意）"
 msgid "Best quality"
 msgstr "最高品質"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "通話の改善"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3645,6 +3649,10 @@ msgstr "Laresの使い方を選択"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "これらのフォルダを選び直す"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "ボットが記録する場所を選べます。"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7716,6 +7724,10 @@ msgstr "{n}{unit}ごと"
 msgid "Every {n} hours at :{minute}"
 msgstr "{n}時間ごと、{minute}分"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "どのアカウントにも専用の見た目のアシスタントが1人います。"
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "スペース内のすべてのボットがそのメモリを読み取り、最新の状態に保ちます。"
@@ -9444,6 +9456,7 @@ msgstr "リンク済みのボット"
 msgid "Linked records"
 msgstr "関連レコード"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "リンク済みのテーブル"
@@ -9482,6 +9495,10 @@ msgstr "ボードのリアルタイム更新は利用できません。"
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "このコンピュータでは Live を開始できませんでした。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "ライブモード"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11347,6 +11364,10 @@ msgstr "OAuth接続に失敗しました"
 msgid "Off"
 msgstr "オフ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "オフはオフ"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -11789,13 +11810,13 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
-#: apps/mobile/components/integrations/account-connect-sheet.tsx
-#: apps/web/src/components/integrations/account-connect-dialog.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
 msgstr "その他"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/plugin-category-messages.ts
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Other"
 msgstr "その他"
 
@@ -12600,6 +12621,10 @@ msgstr "質問、承認、操作の引き継ぎ"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "待機中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "返事が速くなり、ボットの話をさえぎれます。"
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15655,6 +15680,10 @@ msgstr "編集するには操作権を取得してください"
 msgid "Talk anytime"
 msgstr "いつでも話せる"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "ボットがパソコンを操作する間、話しかけられます。"
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10分以内に「開始」をタップするか、{code}を{address}に送信してください。"
@@ -16799,6 +16828,10 @@ msgstr "オンにする"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "ショートカットをオンにして、手前のウィンドウについて質問できます。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "ルーティンをオフにすると、実行中の作業も止まります。"
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17937,6 +17970,10 @@ msgstr "お使いのAnthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "あなたのアプリ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "あなたのアシスタント"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

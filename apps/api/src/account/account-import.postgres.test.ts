@@ -10,9 +10,9 @@ import type {
 } from "@lares/adapter-kit";
 import { EncryptedSecretStore, LocalAgentHomeStore } from "@lares/adapters";
 import type { AccountExportRecord, Actor } from "@lares/contracts";
-import { PAGE_SOURCE_MAX_BYTES } from "@lares/contracts";
+import { ASSISTANT_AVATAR, PAGE_SOURCE_MAX_BYTES } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
-import { asSystem, createDb, createOrganizationForUser } from "@lares/db";
+import { asSystem, createDb, createOrganizationForUser, createRepos, runAsSystem } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AccountImportError, importAccount } from "./account-import.js";
 import {
@@ -22,6 +22,7 @@ import {
   incompressibleBytes,
   manifestFor,
 } from "./account-import.test-support.js";
+import { FIRST_BOT_PROFILE } from "./first-bot.prompt.js";
 
 const databaseUrl = process.env.DATABASE_URL;
 const describePostgres = process.env.VERIFY_DATABASE && databaseUrl ? describe : describe.skip;
@@ -628,6 +629,72 @@ describePostgres("account import (PostgreSQL)", () => {
     const older = await runImport(archive());
     const olderBots = await system.bot.findMany({ where: { spaceId: older.spaces[0]!.id } });
     expect(olderBots.map((bot) => bot.conversationMode)).toEqual(["shared", "shared"]);
+  });
+
+  const imported = async (bot: Partial<Extract<AccountExportRecord, { type: "bot" }>>) => {
+    const base = sourceRecords().find((record) => record.type === "bot")!;
+    const result = await runImport(
+      buildArchive(
+        exportFiles(manifestFor([{ id: "src-space", name: "Personal" }]), [
+          {
+            id: "src-space",
+            records: [
+              { ...base, ...bot, sectionId: null, parentBotId: null } as AccountExportRecord,
+            ],
+          },
+        ]),
+      ),
+    );
+    return system.bot.findFirstOrThrow({ where: { spaceId: result.spaces[0]!.id } });
+  };
+  // The assistant a new account is given when it first opens.
+  const newAssistant = () =>
+    runAsSystem("test fixture", () =>
+      createRepos(prisma).createBot(actor, {
+        ...FIRST_BOT_PROFILE,
+        notifyOnFinish: true,
+        assistant: true,
+      }),
+    );
+  const assistantOf = async () =>
+    (await system.accountAssistant.findUnique({ where: { userId } }))?.botId;
+  const dropAssistant = async (botId: string) => {
+    await system.accountAssistant.deleteMany({ where: { userId } });
+    await system.bot.deleteMany({ where: { id: botId } });
+  };
+
+  it.each([
+    { label: "marked in the export", record: { assistant: true, name: "Jeeves" } },
+    // An export from before accounts had a recorded assistant.
+    {
+      label: "known by its profile",
+      record: { name: "Jeeves", instructions: FIRST_BOT_PROFILE.instructions },
+    },
+  ])("gives the role to an imported assistant $label while the new one is untouched", async (c) => {
+    const fresh = await newAssistant();
+
+    const bot = await imported(c.record);
+
+    expect(await assistantOf()).toBe(bot.id);
+    expect(bot).toMatchObject({ name: "Jeeves", color: ASSISTANT_AVATAR, archivedAt: null });
+    const replaced = await system.bot.findUniqueOrThrow({ where: { id: fresh.id } });
+    expect(replaced.archivedAt).not.toBeNull();
+    expect(replaced.color).not.toBe(ASSISTANT_AVATAR);
+    await dropAssistant(bot.id);
+  });
+
+  it("leaves the role where it is once the new assistant has been used", async () => {
+    const fresh = await newAssistant();
+    const thread = await system.thread.findUniqueOrThrow({ where: { botId: fresh.id } });
+    await system.message.create({
+      data: { threadId: thread.id, seq: 0, role: "user", blocks: [{ kind: "text", text: "hi" }] },
+    });
+
+    const bot = await imported({ assistant: true, name: "Jeeves" });
+
+    expect(await assistantOf()).toBe(fresh.id);
+    expect(bot.color).not.toBe(ASSISTANT_AVATAR);
+    await dropAssistant(fresh.id);
   });
 
   it("imports the same archive twice as two independent copies", async () => {

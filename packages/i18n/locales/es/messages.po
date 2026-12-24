@@ -2699,6 +2699,10 @@ msgstr "Token Bearer (opcional)"
 msgid "Best quality"
 msgstr "Mejor calidad"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "Mejores llamadas"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3645,6 +3649,10 @@ msgstr "Elige cómo usar Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "Vuelve a elegir estas carpetas"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "Elige dónde un bot anota las cosas."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7716,6 +7724,10 @@ msgstr "cada {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Cada {n} horas en el minuto :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "Cada cuenta tiene uno, con su propio aspecto."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "Todos los bots de un espacio leen su memoria y la mantienen actualizada."
@@ -9444,6 +9456,7 @@ msgstr "Bots vinculados"
 msgid "Linked records"
 msgstr "Registros vinculados"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "Tablas vinculadas"
@@ -9482,6 +9495,10 @@ msgstr "Las actualizaciones en vivo del tablero no están disponibles."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "No se pudo iniciar Live en este ordenador."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "Modo en vivo"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11347,6 +11364,10 @@ msgstr "Falló la conexión OAuth"
 msgid "Off"
 msgstr "Desactivado"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "Apagado es apagado"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -11789,15 +11810,15 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
-#: apps/mobile/components/integrations/account-connect-sheet.tsx
-#: apps/web/src/components/integrations/account-connect-dialog.tsx
-msgid "Other"
-msgstr "Otro"
-
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
 msgstr "Otros"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Other"
+msgstr "Otro"
 
 #: apps/mobile/components/integrations/tool-permissions.tsx
 #: apps/web/src/pages/plugins/tool-permissions.tsx
@@ -12600,6 +12621,10 @@ msgstr "Preguntas, aprobaciones, toma de control"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "En cola"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "Respuestas más rápidas, y puedes interrumpir al bot."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15655,6 +15680,10 @@ msgstr "Toma el control para editar"
 msgid "Talk anytime"
 msgstr "Habla cuando quieras"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "Habla mientras un bot usa tu ordenador."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Toca Iniciar en los próximos 10 minutos o envía {code} a {address}."
@@ -16799,6 +16828,10 @@ msgstr "Activar"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Activa un atajo para preguntar sobre la ventana que tienes delante."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "Desactivar una rutina también detiene lo que estaba haciendo."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17937,6 +17970,10 @@ msgstr "Tu Anthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "Tus apps"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "Tu asistente"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
