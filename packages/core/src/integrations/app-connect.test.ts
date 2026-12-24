@@ -6,6 +6,7 @@ import {
   appConnectedInput,
   appConnectLabel,
   connectedAppBlock,
+  matchAppCapability,
   matchAppCatalog,
 } from "./app-connect.js";
 
@@ -66,5 +67,29 @@ describe("appConnectLabel", () => {
       ConnectionLabelSchema.safeParse(appConnectLabel({ ...card, name: "B".repeat(200) })).success,
     ).toBe(true);
     expect(appConnectLabel({ ...card, name: " " })).toBe(card.provider);
+  });
+});
+
+describe("password accounts", () => {
+  const account: ConnectionCatalogItem = {
+    connectorId: "email_account",
+    slug: "email_account",
+    name: "Other email account",
+    logo: null,
+    connected: false,
+    noAuth: false,
+    accountKind: "email",
+  };
+  const gmail: ConnectionCatalogItem = { ...entry, slug: "gmail", name: "Gmail" };
+
+  it("offers the account when no catalog app has the capability", () => {
+    for (const query of ["email", "iCloud Mail"])
+      expect(matchAppCapability([account], query)).toEqual([account]);
+    expect(appConnectCard(account).accountKind).toBe("email");
+  });
+  it("prefers a catalog app, unless only the account is connected", () => {
+    expect(matchAppCapability([account, gmail], "email")).toEqual([gmail]);
+    const connected = { ...account, connected: true };
+    expect(matchAppCapability([connected, gmail], "email")).toEqual([connected]);
   });
 });

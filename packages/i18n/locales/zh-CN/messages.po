@@ -586,6 +586,11 @@ msgstr "{label} 为 {accepted}"
 msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
 msgstr "{label} 是更新、更强的模型，能在这台电脑上良好运行，可以替换 {currentLabel}。"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "{label} port"
+msgstr "{label}端口"
+
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "{label} with {words}"
@@ -2188,6 +2193,11 @@ msgstr "API URL"
 msgid "App icon"
 msgstr "应用图标"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "App password"
+msgstr "应用专用密码"
+
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "App tour"
 msgstr "应用导览"
@@ -2975,6 +2985,11 @@ msgstr "按钮“{button}”· 读取自页面，未核实"
 msgid "Cached"
 msgstr "缓存"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "CalDAV address"
+msgstr "CalDAV 地址"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/calendar/index.tsx
@@ -3173,6 +3188,7 @@ msgstr "无法读取图像"
 #: apps/web/src/components/ConfirmDialog.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3561,6 +3577,8 @@ msgid "Choose a plan"
 msgstr "选择方案"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 msgid "Choose a provider"
 msgstr "选择提供商"
@@ -4097,6 +4115,7 @@ msgstr "确认移除"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/pair.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/connected-apps.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
@@ -4106,6 +4125,7 @@ msgstr "确认移除"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/mobile/lib/cards/app-connect.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4293,6 +4313,7 @@ msgstr "正在连接屏幕…"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4742,8 +4763,10 @@ msgstr "无法完成更新。请重试。"
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -7460,7 +7483,9 @@ msgid "Email"
 msgstr "邮件"
 
 #: apps/mobile/components/bots/bot-email.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Email address"
 msgstr "邮箱地址"
 
@@ -8267,6 +8292,11 @@ msgstr "前往 Bot"
 msgid "Good speed"
 msgstr "速度良好"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Google Calendar doesn't accept app passwords, so it can't connect here."
+msgstr "Google 日历不接受应用专用密码，因此无法在此连接。"
+
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
@@ -8596,6 +8626,11 @@ msgstr "频率"
 msgid "How other bots see it"
 msgstr "其他 Bot 如何了解它"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "How to create an app password"
+msgstr "如何创建应用专用密码"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "How to know it worked"
 msgstr "如何确认已成功"
@@ -8686,6 +8721,11 @@ msgstr "图片上传区域"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "图片和视频"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "IMAP server"
+msgstr "IMAP 服务器"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
@@ -10126,6 +10166,11 @@ msgstr "消息"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Microphone failed"
 msgstr "麦克风失败"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Microsoft no longer accepts app passwords for Outlook mail."
+msgstr "Microsoft 已不再接受 Outlook 邮件的应用专用密码。"
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Minimal"
@@ -11744,6 +11789,11 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Other"
+msgstr "其他"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
@@ -11772,6 +11822,11 @@ msgstr "其他模型…"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Other models that fit"
 msgstr "其他可用的模型"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Outlook calendars don't support CalDAV, so they can't connect here."
+msgstr "Outlook 日历不支持 CalDAV，因此无法在此连接。"
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Output"
@@ -11945,11 +12000,13 @@ msgstr "口令短语"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -12476,7 +12533,9 @@ msgstr "协议"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/model-settings/deployment-model-settings.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
@@ -14996,6 +15055,11 @@ msgstr "上滑锁定"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Slow"
 msgstr "慢"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "SMTP server"
+msgstr "SMTP 服务器"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx

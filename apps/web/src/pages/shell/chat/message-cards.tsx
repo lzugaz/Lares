@@ -1,6 +1,7 @@
 import { useLinkPrompt } from "@lares/chat-ui/web";
 import type { MessageBlock } from "@lares/contracts";
 import { appConnectedInput, appConnectRequest, appConnectState, waitForSignIn } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { Button, Dialog, DialogClose, DialogContent, DialogTitle } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -8,6 +9,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BuiCard, SuccessPop } from "../../../components/ai/primitives";
 import { ErrorNotice } from "../../../components/ErrorNotice";
+import { AccountConnectDialog } from "../../../components/integrations/account-connect-dialog";
 import { OptionRow } from "../../../components/messages/OptionRow";
 import { connectMcpOauth } from "../../../lib/integrations/mcp-connect";
 import type { ArtifactTarget } from "../../../lib/pages/artifact-open";
@@ -153,6 +155,7 @@ export function AppConnectCard({
   const [busy, setBusy] = useState(false);
   const [localStatus, setLocalStatus] = useState<"pending" | "connected">(block.status);
   const [error, setError] = useState<string | null>(null);
+  const [accountForm, setAccountForm] = useState(false);
   const connectionAttempt = useRef<AbortController | null>(null);
   const readOnReturn = useRef<(() => void) | null>(null);
   const queries = useSpaceQueries();
@@ -166,6 +169,10 @@ export function AppConnectCard({
 
   async function authorize() {
     if (!canAuthorize) return;
+    if (block.accountKind) {
+      setAccountForm(true);
+      return;
+    }
     connectionAttempt.current?.abort();
     const controller = new AbortController();
     connectionAttempt.current = controller;
@@ -248,6 +255,20 @@ export function AppConnectCard({
         )}
       </div>
       {error ? <p className="mt-2 text-label text-destructive">{error}</p> : null}
+      {accountForm && block.accountKind ? (
+        <AccountConnectDialog
+          kind={block.accountKind}
+          title={block.name}
+          onClose={() => setAccountForm(false)}
+          onConnected={async () => {
+            setLocalStatus("connected");
+            await bestEffort(
+              "tell onboarding an app was connected",
+              rpc.onboarding.appConnected(appConnectedInput(botId, threadId, block, messageId)),
+            );
+          }}
+        />
+      ) : null}
     </BuiCard>
   );
 }

@@ -586,6 +586,11 @@ msgstr "{label} is {accepted}"
 msgid "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
 msgstr "{label} is a newer, stronger model that runs well on this computer, so it can replace {currentLabel}."
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "{label} port"
+msgstr "{label} port"
+
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "{label} with {words}"
@@ -2188,6 +2193,11 @@ msgstr "API URL"
 msgid "App icon"
 msgstr "App icon"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "App password"
+msgstr "App password"
+
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "App tour"
 msgstr "App tour"
@@ -2975,6 +2985,11 @@ msgstr "Button “{button}” · read from the page, not checked"
 msgid "Cached"
 msgstr "Cached"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "CalDAV address"
+msgstr "CalDAV address"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/mobile/app/calendar/index.tsx
@@ -3173,6 +3188,7 @@ msgstr "Can't read images"
 #: apps/web/src/components/ConfirmDialog.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3561,6 +3577,8 @@ msgid "Choose a plan"
 msgstr "Choose a plan"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 msgid "Choose a provider"
 msgstr "Choose a provider"
@@ -4097,6 +4115,7 @@ msgstr "Confirm removal"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/mobile/app/pair.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/connected-apps.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
@@ -4106,6 +4125,7 @@ msgstr "Confirm removal"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/mobile/lib/cards/app-connect.ts
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4293,6 +4313,7 @@ msgstr "Connecting to the screen…"
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-setup.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/McpOAuthClientSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
@@ -4742,8 +4763,10 @@ msgstr "Could not complete the update. Try again."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/integrations/integration-catalog-search.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -7460,7 +7483,9 @@ msgid "Email"
 msgstr "Email"
 
 #: apps/mobile/components/bots/bot-email.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Email address"
 msgstr "Email address"
 
@@ -8267,6 +8292,11 @@ msgstr "Go to bot"
 msgid "Good speed"
 msgstr "Good speed"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Google Calendar doesn't accept app passwords, so it can't connect here."
+msgstr "Google Calendar doesn't accept app passwords, so it can't connect here."
+
 #: apps/mobile/lib/api/client-update.ts
 msgid "Google Play"
 msgstr "Google Play"
@@ -8596,6 +8626,11 @@ msgstr "How often"
 msgid "How other bots see it"
 msgstr "How other bots see it"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "How to create an app password"
+msgstr "How to create an app password"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "How to know it worked"
 msgstr "How to know it worked"
@@ -8686,6 +8721,11 @@ msgstr "Image upload area"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Images and video"
 msgstr "Images and video"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "IMAP server"
+msgstr "IMAP server"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/settings/account-data/PassphraseDialog.tsx
@@ -10126,6 +10166,11 @@ msgstr "Messaging"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Microphone failed"
 msgstr "Microphone failed"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Microsoft no longer accepts app passwords for Outlook mail."
+msgstr "Microsoft no longer accepts app passwords for Outlook mail."
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Minimal"
@@ -11744,6 +11789,11 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Other"
+msgstr "Other"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
@@ -11772,6 +11822,11 @@ msgstr "Other model…"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Other models that fit"
 msgstr "Other models that fit"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Outlook calendars don't support CalDAV, so they can't connect here."
+msgstr "Outlook calendars don't support CalDAV, so they can't connect here."
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Output"
@@ -11945,11 +12000,13 @@ msgstr "Passphrase"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -12476,7 +12533,9 @@ msgstr "Protocol"
 
 #: apps/mobile/app/(settings)/organization/models.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/pages/model-settings/deployment-model-settings.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
@@ -14996,6 +15055,11 @@ msgstr "Slide up to lock"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Slow"
 msgstr "Slow"
+
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "SMTP server"
+msgstr "SMTP server"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx

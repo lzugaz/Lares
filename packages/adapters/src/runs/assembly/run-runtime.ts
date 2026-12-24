@@ -35,6 +35,7 @@ import { reconcileCloudAgents } from "../../cloud-agents/cloud-agent-service.js"
 import { browserEgressRouteIssuer } from "../../computers/browser-egress-run.js";
 import { createIdleComputerSweeper } from "../../computers/computer-idle.js";
 import { reconcileComputerUpdates } from "../../computers/computer-update.js";
+import { createAccountConnectors } from "../../integrations/accounts/account-connectors.js";
 import { createConnectorStack } from "../../integrations/connector-registry.js";
 import type { RemoteConnectorDependencies } from "../../integrations/installed-connectors.js";
 import { InstalledConnectorProvider } from "../../integrations/installed-connectors.js";
@@ -250,6 +251,11 @@ export function createConnectorRuntime(
     composio,
     [
       installed,
+      ...createAccountConnectors({
+        prisma,
+        secrets,
+        allowPrivateEndpoint: env.mcpAllowPrivateEndpoint,
+      }),
       ...integrationSettings
         .providers()
         .filter((provider) => !composio || provider.describe().id !== "composio"),

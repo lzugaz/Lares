@@ -2,7 +2,6 @@ import type { TransactionalEmail, TransactionalEmailProvider } from "@lares/adap
 import { EmailRecipientRejectedError } from "@lares/adapter-kit";
 import { retry } from "@lares/core";
 import type { NodemailerError, Transporter } from "nodemailer";
-import nodemailer from "nodemailer";
 
 /**
  * Nodemailer waits up to 2 minutes to connect and 10 minutes on an idle socket,
@@ -38,7 +37,8 @@ interface SmtpEmailDependencies {
 
 /** SMTP delivery works with SES, Resend, and self-hosted mail servers. */
 export class SmtpEmailProvider implements TransactionalEmailProvider {
-  private readonly transport: Transporter;
+  private readonly createTransport: () => Promise<Transporter>;
+  private opened?: Promise<Transporter>;
   private readonly retryDelaysMs: readonly number[];
   private readonly drainTimeoutMs: number;
   private readonly sleep?: (delayMs: number, signal: AbortSignal) => Promise<void>;
@@ -57,9 +57,12 @@ export class SmtpEmailProvider implements TransactionalEmailProvider {
       throw new Error("SMTP_URL must use smtp:// or smtps://");
     }
     if (!config.from.trim()) throw new Error("EMAIL_FROM is required when SMTP_URL is configured");
-    this.transport =
-      dependencies.transport ??
-      (dependencies.createTransport ?? nodemailer.createTransport)(secureUrl);
+    const { transport, createTransport } = dependencies;
+    const given = transport ?? createTransport?.(secureUrl);
+    if (given) this.opened = Promise.resolve(given);
+    // Nodemailer loads with the first message.
+    this.createTransport = async () =>
+      (await import("nodemailer")).default.createTransport(secureUrl);
     this.retryDelaysMs = dependencies.retryDelaysMs ?? [250, 1_000];
     this.drainTimeoutMs = dependencies.drainTimeoutMs ?? 10_000;
     this.sleep = dependencies.sleep;
@@ -103,7 +106,7 @@ export class SmtpEmailProvider implements TransactionalEmailProvider {
       }
     } finally {
       try {
-        this.transport.close();
+        (await this.opened)?.close();
       } catch {
         // Cleanup must continue even when the transport cannot close cleanly.
       }
@@ -116,8 +119,10 @@ export class SmtpEmailProvider implements TransactionalEmailProvider {
     await retry(
       async () => {
         signal.throwIfAborted();
+        this.opened ??= this.createTransport();
+        const transport = await this.opened;
         try {
-          await this.transport.sendMail({
+          await transport.sendMail({
             from: message.from ?? this.config.from,
             to: message.to,
             ...(message.cc?.length ? { cc: message.cc } : {}),

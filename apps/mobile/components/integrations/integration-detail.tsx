@@ -134,7 +134,7 @@ export function IntegrationDetail({
             ) : null}
           </View>
         ))}
-        {organizationName ? (
+        {organizationName && !item.accountKind ? (
           <ConnectionOwnerPicker
             organizationName={organizationName}
             value={owner}
@@ -149,7 +149,7 @@ export function IntegrationDetail({
           }
           disabled={connecting || uninstalling}
           label={connecting ? t`Working…` : adding ? t`Connect` : t`Add another`}
-          onPress={() => onConnect(organizationName ? owner : "me")}
+          onPress={() => onConnect(organizationName && !item.accountKind ? owner : "me")}
           prominence="secondary"
         />
       </View>

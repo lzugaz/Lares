@@ -105,6 +105,8 @@ export * from "./email/email-provider.js";
 export * from "./email/inbound-email.js";
 export * from "./email/lifecycle-email.js";
 export * from "./ingress/ingress-factory.js";
+export { AccountConnector } from "./integrations/accounts/account-connector.js";
+export { accountForm } from "./integrations/accounts/account-presets.js";
 export * from "./integrations/connection-cleanup.js";
 export {
   connectedContext,
