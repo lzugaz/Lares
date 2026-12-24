@@ -2399,6 +2399,10 @@ msgstr "Ставте ботові запитання"
 msgid "Ask this Bot in chat to set up a routine."
 msgstr "Попросіть цього бота в чаті налаштувати рутину."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Ask your bot to connect it. All it takes is an app password."
+msgstr "Попросіть бота підключити його. Потрібен лише пароль додатка."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
@@ -8300,6 +8304,10 @@ msgstr "Додайте адресу електронної пошти в нал�
 msgid "Give a friend {weeks} weeks free"
 msgstr "Подаруйте другові {weeks} тижнів безплатно"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Gmail"
+msgstr "Gmail"
+
 #: apps/web/src/pages/NotFound.tsx
 msgid "Go home"
 msgstr "На головну"
@@ -11818,13 +11826,13 @@ msgstr "OTA {id}"
 msgid "OTA {id}, {date}"
 msgstr "OTA {id}, {date}"
 
-#: apps/mobile/components/integrations/account-connect-sheet.tsx
-#: apps/web/src/components/integrations/account-connect-dialog.tsx
+#. js-lingui-explicit-id
+#: packages/i18n/src/plugin-category-messages.ts
 msgid "Other"
 msgstr "Інше"
 
-#. js-lingui-explicit-id
-#: packages/i18n/src/plugin-category-messages.ts
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
 msgid "Other"
 msgstr "Інше"
 

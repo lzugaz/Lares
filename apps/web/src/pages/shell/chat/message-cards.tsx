@@ -479,19 +479,20 @@ export function McpApprovalCard({
               onSaved={authorize}
               onCancel={() => setNeedsClient(null)}
             />
-          ) : null}
-          <div className={needsClient ? "hidden" : "mt-3 flex flex-wrap gap-2"}>
-            <Button disabled={state !== "pending" || busy} onClick={() => void authorize()}>
-              {state === "connecting" ? t`Connecting…` : needsOAuth ? t`Authorize` : t`Approve`}
-            </Button>
-            <Button
-              variant="secondary"
-              disabled={state !== "pending" || busy}
-              onClick={() => void dismiss()}
-            >
-              <Trans>Not now</Trans>
-            </Button>
-          </div>
+          ) : (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button disabled={state !== "pending" || busy} onClick={() => void authorize()}>
+                {state === "connecting" ? t`Connecting…` : needsOAuth ? t`Authorize` : t`Approve`}
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={state !== "pending" || busy}
+                onClick={() => void dismiss()}
+              >
+                <Trans>Not now</Trans>
+              </Button>
+            </div>
+          )}
         </>
       ) : null}
       {state === "connected" ? (

@@ -21,6 +21,10 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       line: msg`Fixed: questions with a screenshot now go through.`,
       opens: "computer",
     },
+    {
+      title: msg`Gmail`,
+      line: msg`Ask your bot to connect it. All it takes is an app password.`,
+    },
   ],
   "0.1.7": [
     {

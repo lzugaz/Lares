@@ -8,10 +8,12 @@ import type { ElectronApplication } from "@playwright/test";
 import { _electron as electron, expect, test } from "@playwright/test";
 import { shownWindow } from "./shown-window.js";
 
-type AppWindow = typeof window & { laresDesktop: LaresDesktop };
+type AppWindow = typeof window & { laresDesktop: LaresDesktop; control: Promise<string> };
 
 // Live runs on macOS and Windows; only Windows lets a test runner record the screen.
 test.skip(process.platform !== "win32");
+
+const SHORTCUT = "CommandOrControl+Shift+L";
 
 let server: Server;
 let userData: string;
@@ -51,25 +53,42 @@ test("Live starts, sees the screen, hears the microphone and closes", async () =
       LARES_WEB_URL: `http://127.0.0.1:${address.port}`,
     },
   });
-  // The person's "Allow".
-  await app.evaluate(({ dialog }) => {
+  // The person's "Allow", and their keys: a test cannot press a system-wide shortcut.
+  await app.evaluate(({ dialog, globalShortcut }) => {
     dialog.showMessageBox = async () => ({ response: 1, checkboxChecked: false });
+    const pressed: Record<string, () => void> = {};
+    (globalThis as { pressed?: typeof pressed }).pressed = pressed;
+    globalShortcut.register = (key: string, press: () => void) => {
+      pressed[key] = press;
+      return true;
+    };
   });
+  const press = (key: string) =>
+    app!.evaluate((_electron, name) => {
+      (globalThis as unknown as { pressed: Record<string, () => void> }).pressed[name]!();
+    }, key);
   const main = await shownWindow(app);
-  const opened = app.waitForEvent("window", (page) => page.url().includes("/app/live"));
-  await main.evaluate(() => (window as unknown as AppWindow).laresDesktop.live!.open("bot-1"));
-  const bar = await opened;
+  await main.evaluate(async (accelerator) => {
+    const { live } = (window as unknown as AppWindow).laresDesktop;
+    await live!.update({ enabled: true, accelerator });
+  }, SHORTCUT);
+  await press(SHORTCUT);
+  const liveBar = () => app!.windows().find((page) => page.url().includes("/app/live"));
+  await expect.poll(() => liveBar()?.url()).toBeTruthy();
+  const bar = liveBar()!;
   await bar.waitForLoadState();
 
   const started = await bar.evaluate(async () => {
     const live = (window as unknown as AppWindow).laresDesktop.live!;
     const frame = new Promise<string>((resolve) => live.onFrame(resolve));
+    (window as unknown as AppWindow).control = new Promise((resolve) => live.onControl(resolve));
     const start = await live.begin("Assistant");
-    return { start, frame: start?.problem === null ? (await frame).slice(0, 23) : null };
+    return { start, frame: start?.problem === null ? (await frame).slice(0, 4) : null };
   });
   expect(started).toEqual({
     start: { problem: null, deviceId: "pc" },
-    frame: "data:image/jpeg;base64,",
+    // How every base64 JPEG begins.
+    frame: "/9j/",
   });
 
   const recorded = await bar.evaluate(async () => {
@@ -83,6 +102,9 @@ test("Live starts, sees the screen, hears the microphone and closes", async () =
     return audio;
   });
   expect(recorded).toBeGreaterThan(0);
+
+  await press("Escape");
+  expect(await bar.evaluate(() => (window as unknown as AppWindow).control)).toBe("paused");
 
   const closed = bar.waitForEvent("close");
   await bar

@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Live mode starts.** Pressing **Live** always ended in "Something went wrong"; it now starts. If it ever can't, the bar says so and offers **Try again**, and one request it could not transcribe no longer leaves it deaf.
+- **Asking for Gmail connects Gmail.** Asking a bot to connect Gmail no longer ends at "Needs an OAuth client ID": you type your address and an app password. A service that does need a client asks for it in the chat card.
 - **Asking about your screen.** A question with a screenshot attached no longer fails with "Could not reach the server".
 - **Updates say they are updates.** After the desktop app updates, its start screen now says "Updating Lares" and that your chats and settings stay as they are, instead of welcoming you as if you were installing it for the first time.
 

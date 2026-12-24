@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@lares/contracts";
 import { deferred } from "@lares/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
@@ -17,6 +18,8 @@ const calls = vi.hoisted(() => ({
     authorizationUrl: "https://identity.example.test/authorize",
   })),
   approve: vi.fn(async () => ({ ok: true })),
+  servers: vi.fn(async () => [] as unknown[]),
+  updateServer: vi.fn(async () => ({ ok: true })),
   choose: vi.fn(),
   dismissFocus: vi.fn(),
 }));
@@ -33,7 +36,11 @@ vi.mock("../../../lib/query/rpc", () => {
       choose: calls.choose,
       dismissFocus: calls.dismissFocus,
     },
-    mcp: { oauth: { begin: calls.oauthBegin }, assignments: { approve: calls.approve } },
+    mcp: {
+      oauth: { begin: calls.oauthBegin },
+      assignments: { approve: calls.approve },
+      servers: { list: calls.servers, update: calls.updateServer },
+    },
   };
   return { rpc, rpcForSpace: () => rpc, createSpaceRpc: () => rpc, selectedSpaceId: () => null };
 });
@@ -270,6 +277,71 @@ it("links OAuth failures in chat to the shared recovery guide without approving 
     expect(host.querySelector("button")?.disabled).toBe(false);
   } finally {
     await act(async () => root.unmount());
+  }
+});
+
+it("takes the OAuth client a service needs in the card, then approves the bot", async () => {
+  calls.oauthBegin.mockRejectedValueOnce(
+    Object.assign(new Error("Needs an OAuth client ID"), { code: MCP_OAUTH_CLIENT_REQUIRED }),
+  );
+  calls.servers.mockResolvedValue([
+    {
+      id: "server",
+      name: "Gmail",
+      slug: "gmail",
+      transport: "streamable_http",
+      endpoint: "https://example.test/mcp",
+      manageable: true,
+      headerKeys: [],
+    },
+  ]);
+  calls.approve.mockClear();
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    await act(async () =>
+      root.render(
+        <QueryClientProvider client={new QueryClient()}>
+          <McpApprovalCard
+            botId="bot"
+            threadId="thread"
+            block={{
+              kind: "mcp_approval",
+              name: "Gmail",
+              serverId: "server",
+              transport: "streamable_http",
+              endpoint: "https://example.test/mcp",
+              needsOAuth: true,
+              status: "pending",
+            }}
+          />
+        </QueryClientProvider>,
+      ),
+    );
+    await act(async () => host.querySelector("button")?.click());
+    const form = host.querySelector("form")!;
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    const id = form.querySelector<HTMLInputElement>('input[id$="-client-id"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(id, "mine");
+      id.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const connected = { status: "already_connected" } as never;
+    calls.oauthBegin.mockResolvedValueOnce(connected).mockResolvedValueOnce(connected);
+    await act(async () => form.requestSubmit());
+    await vi.waitFor(() => expect(calls.approve).toHaveBeenCalledOnce());
+    expect(calls.updateServer).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "server",
+        config: expect.objectContaining({
+          oauthClient: expect.objectContaining({ clientId: "mine" }),
+        }),
+      }),
+    );
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
   }
 });
 
