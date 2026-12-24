@@ -259,7 +259,9 @@ test("all native tracks close in pose and velocity at their own and common loop 
   const proof = await page.evaluate(() => {
     // Scope to LogoAvatar: the fixture also renders an idle studio shape whose paused mascot
     // loops intentionally do not share the 24-second logo export interval.
-    const tracks = [...document.querySelectorAll(".lares-logo-avatar:not(.lares-mascot-avatar)")].flatMap((avatar) =>
+    const tracks = [
+      ...document.querySelectorAll(".lares-logo-avatar:not(.lares-mascot-avatar)"),
+    ].flatMap((avatar) =>
       avatar
         .getAnimations({ subtree: true })
         .filter(
