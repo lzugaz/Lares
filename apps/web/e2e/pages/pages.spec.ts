@@ -397,6 +397,18 @@ test("wheel scrolling within a Page preview keeps the chat following new message
   expect(await previewTop()).toBeGreaterThan(0);
   expect(await chatTop()).toBe(initialChatTop);
 
+  // A reply that does not fit is held at its first line, depending on how it arrived, so the
+  // reader scrolls on to the end once the run is over.
+  await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeHidden();
+  await expect
+    .poll(async () => {
+      await transcript.evaluate((element) => {
+        element.scrollTop = element.scrollHeight;
+      });
+      return gapToEnd();
+    })
+    .toBeLessThan(2);
+
   // A send outside this tab exercises follow mode without the composer's own-send snap.
   const note = `Fresh garden notes ${stamp}`;
   await rpc(page, "threads/send", {
