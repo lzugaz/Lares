@@ -421,3 +421,8 @@
   border-radius: 99px;
   background: rgba(247, 244, 238, 0.55);
 }
+
+/* Mercury: the box comes first and its steps follow. */
+.mock-mercury .mock-input {
+  margin-top: 1.25rem;
+}
