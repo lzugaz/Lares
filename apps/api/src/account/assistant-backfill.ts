@@ -1,5 +1,5 @@
 import type { Actor, Bot } from "@lares/contracts";
-import { FIRST_BOT_SPAWN_KEY, initialBotMemory, parseBotAvatarValue } from "@lares/contracts";
+import { FIRST_BOT_SPAWN_KEY, initialBotMemory } from "@lares/contracts";
 import { MESSAGING_EMAIL_SUFFIX } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { BotCreationLockedError, claimAssistant, createRepos, isUniqueViolation } from "@lares/db";
@@ -103,8 +103,8 @@ async function giveAssistant(
 /**
  * The account's Assistant: the one it started with, renamed or not, else its own bot of that
  * name. The first bot of earlier releases was a blank Chief with the same key, so the key alone
- * is not enough: any trace of the assistant's profile counts. One wearing a picture its person
- * uploaded stays theirs: the assistant's look is fixed, and taking it would overwrite the picture.
+ * is not enough: any trace of the assistant's profile counts. An archived bot is passed over,
+ * since the role would leave the account with no assistant in sight.
  */
 async function startingAssistantId(
   prisma: PrismaClient,
@@ -115,6 +115,7 @@ async function startingAssistantId(
     where: {
       userId,
       spaceId: { in: spaceIds },
+      archivedAt: null,
       OR: [
         { spawnKey: FIRST_BOT_SPAWN_KEY },
         { name: { equals: FIRST_BOT_PROFILE.name, mode: "insensitive" } },
@@ -123,7 +124,6 @@ async function startingAssistantId(
     select: {
       id: true,
       name: true,
-      color: true,
       spawnKey: true,
       description: true,
       instructions: true,
@@ -132,17 +132,15 @@ async function startingAssistantId(
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
   const seed = initialBotMemory(FIRST_BOT_PROFILE.name).trim();
-  const takeable = bots.filter((bot) => parseBotAvatarValue(bot.color).kind !== "image");
   const found =
-    takeable.find(
+    bots.find(
       (bot) =>
         bot.spawnKey === FIRST_BOT_SPAWN_KEY &&
         (bot.name === FIRST_BOT_PROFILE.name ||
           bot.description === FIRST_BOT_PROFILE.description ||
           bot.instructions === FIRST_BOT_PROFILE.instructions ||
           bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
-    ) ??
-    takeable.find((bot) => bot.name.toLowerCase() === FIRST_BOT_PROFILE.name.toLowerCase());
+    ) ?? bots.find((bot) => bot.name.toLowerCase() === FIRST_BOT_PROFILE.name.toLowerCase());
   return found?.id ?? null;
 }
 
