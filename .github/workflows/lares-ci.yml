@@ -10,31 +10,94 @@ permissions:
   contents: read
 
 concurrency:
-  group: lares-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # A new push replaces a pull request's run. Every main commit keeps its own, because releases
+  # require a passing run on the tagged commit.
+  group: lares-ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
-    name: Lint, typecheck and test
+    name: Lint and typecheck
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm db:generate
+      - uses: ./.github/actions/setup-workspace
       - run: pnpm lint
+      - run: pnpm db:generate
       - run: pnpm checks
-      - name: Typecheck the packages Lares changes
-        run: pnpm --filter @lares/hardware --filter @lares/contracts --filter @lares/core --filter @lares/adapters --filter @lares/testkit --filter @lares/api --filter @lares/web --filter @lares/mobile --filter @lares/desktop check
-      - name: Unit tests for the packages Lares changes
-        run: pnpm vitest run packages/hardware apps/api/src/models apps/api/src/threads apps/web/src/pages/onboarding apps/web/src/pages/model-settings apps/web/src/pages/settings apps/web/src/pages/shell/composer packages/adapters/src/runs packages/adapters/src/tools packages/adapters/src/integrations packages/adapters/src/routines packages/adapters/src/memory packages/adapters/src/knowledge packages/core/src/plot packages/core/src/table apps/mobile/lib/settings research/memory-eval
+      - run: pnpm check
+
+  unit:
+    name: Unit tests (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - run: pnpm db:generate
+      - name: Script tests
+        if: matrix.shard == '1/3'
+        run: node --test scripts/pnpm.test.mjs scripts/setup-worktree.test.mjs
+      - run: pnpm exec vitest run --shard=${{ matrix.shard }}
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - run: pnpm db:generate
+      - run: pnpm build
+
+  images:
+    name: Build the ${{ matrix.name }} image
+    # Releases publish these, so a broken Dockerfile must show up with its commit. Pull requests
+    # are covered by publish-server-image, which also scans them.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: app
+            dockerfile: infra/compose/Dockerfile
+            context: .
+          - name: updater
+            dockerfile: infra/updater/Dockerfile
+            context: .
+          - name: computer
+            dockerfile: infra/sandboxes/computer/Dockerfile
+            context: infra/sandboxes/computer
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: false
+          # The app image's filesystem is written out so the credential check can read it.
+          outputs: ${{ matrix.name == 'app' && 'type=tar,dest=/tmp/rootfs.tar' || 'type=cacheonly' }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+      - name: Check the app image ships no credentials
+        if: matrix.name == 'app'
+        run: bash infra/compose/check-image.sh /tmp/rootfs.tar
 
   integration:
     name: Postgres integration tests (${{ matrix.shard }})

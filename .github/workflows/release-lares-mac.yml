@@ -23,7 +23,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    name: Require a green CI run
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # Only a tag releases anything. Other runs pass straight through.
+      - if: github.ref_type == 'tag'
+        uses: ./.github/actions/require-green-ci
+
   build:
+    needs: gate
     name: Build the Mac app and server bundle
     # Apple silicon with the Xcode 26 the app icon needs. Xcode 26's actool crashes on macos-15.
     runs-on: macos-26

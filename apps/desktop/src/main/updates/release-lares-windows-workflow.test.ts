@@ -104,7 +104,8 @@ describe("Lares Windows release workflow", () => {
 
   it("pins every action to a commit", () => {
     for (const [, reference] of source.matchAll(/uses:\s+([^\s#]+)/g)) {
-      expect(reference).toMatch(/@[0-9a-f]{40}$/);
+      // This repository's own actions are pinned by the checkout itself.
+      if (!reference?.startsWith("./")) expect(reference).toMatch(/@[0-9a-f]{40}$/);
     }
   });
 });

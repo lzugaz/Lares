@@ -112,7 +112,10 @@ describe("server image publish workflow", () => {
     }
     expect(Object.keys(depot.outputs ?? {}).sort()).toEqual(["app", "computer", "updater"]);
     const fallback = workflow.jobs.build;
-    expect(fallback.needs).toEqual(["build-depot"]);
+    expect(fallback.needs).toEqual(["gate", "build-depot"]);
+    // !cancelled() would otherwise publish past a failed gate.
+    expect(fallback.if).toContain("needs.gate.result == 'success'");
+    expect(depot.needs).toEqual(["gate"]);
     expect(fallback.if).toContain("!cancelled()");
     expect(fallback.if).toContain("contains(needs.build-depot.outputs.*, 'failed')");
   });
@@ -215,8 +218,7 @@ describe("server image publish workflow", () => {
     expect(build?.with?.["cache-to"]).toContain(cacheScope);
     for (const text of [workflowText, publisherText, scannerText]) {
       for (const match of text.matchAll(/uses:\s+([^\s#]+)/g)) {
-        if (match[1] === publicationAction || match[1] === "./.github/actions/setup-trivy")
-          continue;
+        if (match[1]?.startsWith("./.github/actions/")) continue;
         expect(match[1], match[1]).toMatch(/@[0-9a-f]{40}$/);
       }
     }
