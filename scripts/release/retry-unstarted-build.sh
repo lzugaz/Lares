@@ -8,7 +8,7 @@ set -euo pipefail
 
 run="${1:?Usage: retry-unstarted-build.sh <run id>}"
 repo="${GITHUB_REPOSITORY:?}"
-pause="${RETRY_PAUSE_SECONDS:-300}"
+pause="${RETRY_PAUSE_SECONDS:-45}"
 poll="${RETRY_POLL_SECONDS:-60}"
 # A job may last six hours; stop a little before.
 deadline=$((SECONDS + ${RETRY_FOR_SECONDS:-20000}))

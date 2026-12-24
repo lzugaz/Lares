@@ -1,0 +1,71 @@
+name: release-lares-publish
+
+# Publishes files that a Mac or Windows release run has already built, for a tag whose own run could
+# not: started by hand with the id of that run. The release workflows normally do this themselves.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which build to publish.
+        type: choice
+        options: [windows, mac]
+        required: true
+      tag:
+        description: The version tag, such as v0.1.7.
+        required: true
+      run:
+        description: The id of the release-lares-mac or release-lares-windows run that built it.
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish the ${{ inputs.platform }} build of ${{ inputs.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: publish-lares-release-refs/tags/${{ inputs.tag }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PLATFORM: ${{ inputs.platform }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      RUN_ID: ${{ inputs.run }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Check that run built this tag, and that its build passed
+        run: |
+          set -euo pipefail
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          built="$(gh api "$run" --jq '.path + " " + .event + " " + .head_branch')"
+          expected=".github/workflows/release-lares-$PLATFORM.yml push $RELEASE_TAG"
+          if [[ "$built" != "$expected" ]]; then
+            echo "::error::Run $RUN_ID is '$built', not '$expected'."
+            exit 1
+          fi
+          gh api "$run/jobs" --jq '.jobs[] | select(.name | startswith("Build the")) | .conclusion' | grep -qx success
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-${{ inputs.platform }}
+          path: release-files
+          run-id: ${{ inputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the update feed matches the files
+        run: |
+          set -euo pipefail
+          feed="release-files/latest.yml"
+          [[ "$PLATFORM" == mac ]] && feed="release-files/latest-mac.yml"
+          grep -Fqx "version: ${RELEASE_TAG#v}" "$feed"
+          file="$(sed -nE 's/^path: +//p' "$feed")"
+          want="$(sed -nE 's/^sha512: +//p' "$feed")"
+          test -n "$want"
+          test "$want" = "$(openssl dgst -sha512 -binary "release-files/$file" | base64 -w0)"
+      - name: Publish the files on the release
+        run: node scripts/release/publish-release.mjs "$PLATFORM" release-files "$RELEASE_TAG"
