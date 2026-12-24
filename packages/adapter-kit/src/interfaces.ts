@@ -121,6 +121,7 @@ import type {
   WebFetchCapabilities,
   WebFetchRequest,
   WebFetchResult,
+  WebPageProduct,
   WebSearchCapabilities,
   WebSearchHit,
   WebSearchRequest,
@@ -922,6 +923,11 @@ export interface WebSearchProvider {
 export interface WebFetchProvider {
   describe(): AdapterDescriptor<WebFetchCapabilities>;
   fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult>;
+  /** The product a page sells, read from the page itself; absent when the reader cannot tell. */
+  product?(
+    request: Pick<WebFetchRequest, "url" | "signal">,
+    context: AdapterContext,
+  ): Promise<WebPageProduct | undefined>;
 }
 
 /** Convenience when one adapter owns both search and fetch. */

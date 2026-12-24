@@ -2,6 +2,7 @@ import type {
   AdapterContext,
   WebFetchRequest,
   WebFetchResult,
+  WebPageProduct,
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
@@ -9,6 +10,7 @@ import type {
 import { WebProviderBusyError } from "@lares/adapter-kit";
 import { Readability } from "@mozilla/readability";
 import { isToolImage } from "../../../media/tool-result-image.js";
+import { pageProduct } from "../../../web/page-product.js";
 import {
   clampMaxChars,
   clampMaxResults,
@@ -112,10 +114,8 @@ export class KeylessHttpWebProvider implements WebProvider {
     return this.searchBackend.parse(body, maxResults);
   }
 
-  async fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult> {
-    const maxChars = clampMaxChars(request.maxChars);
-    const offset = clampOffset(request.offset);
-    const response = await fetchSafeWebBytes(request.url, {
+  private read(request: Pick<WebFetchRequest, "url" | "signal">, context: AdapterContext) {
+    return fetchSafeWebBytes(request.url, {
       fetch: this.fetchImpl,
       resolveHostname: this.resolveHostname,
       timeoutMs: this.fetchTimeoutMs,
@@ -123,6 +123,20 @@ export class KeylessHttpWebProvider implements WebProvider {
       userAgent: this.userAgent,
       signal: request.signal ?? context.signal,
     });
+  }
+
+  async product(
+    request: Pick<WebFetchRequest, "url" | "signal">,
+    context: AdapterContext,
+  ): Promise<WebPageProduct | undefined> {
+    const { body, contentType, url } = await this.read(request, context);
+    return pageProduct(decodeWebText(body, contentType), url);
+  }
+
+  async fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult> {
+    const maxChars = clampMaxChars(request.maxChars);
+    const offset = clampOffset(request.offset);
+    const response = await this.read(request, context);
     const { url, contentType } = response;
     // The bytes decide, not the label: servers often send pictures as octet-stream.
     if (isToolImage(response.body))
@@ -140,10 +154,12 @@ export class KeylessHttpWebProvider implements WebProvider {
       mediaType?.endsWith("+json")
         ? { title: "Untitled", text: body }
         : await extractReadableText(body, url);
+    const product = offset ? undefined : pageProduct(body, url);
     return {
       url,
       title: extracted.title,
       ...pageWindow(extracted.text.slice(offset), maxChars, offset),
+      ...(product ? { product } : {}),
     };
   }
 }

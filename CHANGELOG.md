@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Product cards fill themselves in.** When a bot shows products, a missing photo, price or rating is read from the shop's own page, and bots see a page's stated price and stock when they open it. Anything still without a photo comes as a link instead of vanishing.
 - **A cleaner window on Windows.** The app runs to the top edge, with the minimize, maximize and close buttons in the app's own colors instead of a white title bar.
 - **Calls answer sooner.** Bots reply on a call without a long think first, and start speaking after the first few words instead of a whole sentence.
 

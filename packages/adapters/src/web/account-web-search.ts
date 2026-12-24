@@ -33,6 +33,7 @@ export function webWithAccountSearch(
   return {
     describe: () => server.describe(),
     fetch: server.fetch.bind(server),
+    product: server.product?.bind(server),
     async search(request, context) {
       // A failed lookup is not kept, so a later search in the same run tries it again.
       search ??= accountSearch(deps, userId, server, network).catch((error: unknown) => {

@@ -43,6 +43,7 @@ export function webWithJsonSearch(
       };
     },
     fetch: local.fetch.bind(local),
+    product: local.product?.bind(local),
     async search(request, context) {
       const query = request.query.trim();
       if (!query) throw new Error("query is required");

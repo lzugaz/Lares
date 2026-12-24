@@ -63,10 +63,18 @@ export const ProductItemSchema = z.strictObject({
 });
 
 const MAX_PRODUCTS = 10;
+/** What a bot gives for a card: photos it leaves out are read from the product's page. */
+const ProductInputSchema = ProductItemSchema.extend({
+  images: z.array(z.string().max(2_048)).max(5).optional(),
+});
+export type ProductInput = z.infer<typeof ProductInputSchema>;
 export const ProductsInputSchema = z.strictObject({
+  items: z.array(ProductInputSchema).min(1).max(MAX_PRODUCTS),
+});
+export const ProductsBlock = z.strictObject({
+  kind: z.literal("products"),
   items: z.array(ProductItemSchema).min(1).max(MAX_PRODUCTS),
 });
-export const ProductsBlock = ProductsInputSchema.extend({ kind: z.literal("products") });
 export type ProductItem = z.infer<typeof ProductItemSchema>;
 
 /** What a routine row in the chat says happened. */

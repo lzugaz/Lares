@@ -63,7 +63,13 @@ import { textContentArg } from "../turn/tool-text.js";
 import { listStoppedRunFiles, readStoppedRunFile } from "./run-stopped-file.js";
 import type { ToolCall, ToolHandlers } from "./run-tool-gate.js";
 import { captureBotScreen, recordComputerAction } from "./run-tools-computer.js";
-import { attachFileNotFoundError, attachFileOutsideHomeError } from "./run-tools-files.prompt.js";
+import {
+  attachFileNotFoundError,
+  attachFileOutsideHomeError,
+  NO_PRODUCT_SHOWN,
+  PRODUCTS_NOT_SHOWN_NEXT,
+} from "./run-tools-files.prompt.js";
+import { withPageDetails } from "./run-tools-product-pages.js";
 
 export type AttachmentBlock = Extract<MessageBlock, { kind: "image" | "file" }>;
 
@@ -277,7 +283,8 @@ export const fileTools: ToolHandlers = {
     const workspace = runWorkspace(ctx, call);
     return makeChartFromTool(deps, run, args, executionId, workspace, call.finish);
   },
-  async show_products({ deps, run, secrets }, call) {
+  async show_products(ctx, call) {
+    const { deps, run, secrets } = ctx;
     const parsed = ProductsInputSchema.safeParse(call.args);
     if (!parsed.success) return call.finish({ error: z.prettifyError(parsed.error) });
     // Readers drop directional controls and collapse whitespace, which can rejoin a secret the
@@ -301,37 +308,34 @@ export const fileTools: ToolHandlers = {
     };
     const safeNumber = (value: number | undefined) =>
       value === undefined || containsSecret(value, secrets) ? undefined : value;
-    const items = parsed.data.items.map(
-      ({ title, price, badge, store, href, images, rating, reviews }) => ({
-        title: clean(title),
-        price: clean(price),
-        badge: clean(badge),
-        store: clean(store),
-        href: safeUrl(href),
-        images: [...new Set(images.flatMap((image) => safeUrl(image) ?? []))],
-        rating: safeNumber(rating),
-        reviews: safeNumber(reviews),
-      }),
-    );
+    const filled = await withPageDetails(ctx, parsed.data.items);
+    const items = filled.map(({ title, price, badge, store, href, images, rating, reviews }) => ({
+      title: clean(title),
+      price: clean(price),
+      badge: clean(badge),
+      store: clean(store),
+      href: safeUrl(href),
+      images: [...new Set((images ?? []).flatMap((image) => safeUrl(image) ?? []))],
+      rating: safeNumber(rating),
+      reviews: safeNumber(reviews),
+    }));
     // Drop any item cleaning left unusable (no photo, or a field the item schema no longer accepts),
     // and any whose clean fields still join into a secret in the line text readers show.
+    const notShown: string[] = [];
     const usable = items.flatMap((item) => {
       const checked = ProductItemSchema.safeParse(item);
-      return checked.success &&
+      if (
+        checked.success &&
         !containsSecret(productTextLines({ kind: "products", items: [checked.data] }), secrets)
-        ? [checked.data]
-        : [];
+      )
+        return [checked.data];
+      if (item.title) notShown.push(item.title);
+      return [];
     });
-    const checked = ProductsInputSchema.safeParse({ items: usable });
-    if (!checked.success)
-      return call.finish({
-        error: usable.length
-          ? z.prettifyError(checked.error)
-          : "No product can be shown: each needs a title and a photo at an https address.",
-      });
+    if (!usable.length) return call.finish({ error: NO_PRODUCT_SHOWN });
     // Readers also join the items (one line each, or titles in a reply preview), which can form
     // a secret no single item holds.
-    const block = { kind: "products" as const, ...checked.data };
+    const block = { kind: "products" as const, items: usable };
     if (
       containsSecret(
         [selectableMessageText({ blocks: [block] }), messageReplyPreview([block], "bot").text],
@@ -340,7 +344,18 @@ export const fileTools: ToolHandlers = {
     )
       return call.finish({ error: "These products together contain a secret. Don't show them." });
     const message = await publishMessage(deps, run, "bot", [block]);
-    return call.finish({ shown: message === null ? 0 : checked.data.items.length });
+    if (message === null) return call.finish({ shown: 0 });
+    // The bot learns the prices it did not give, so it can hold them to the person's budget.
+    const prices = usable.flatMap(({ title, price }) =>
+      price && !parsed.data.items.some((given) => given.price && clean(given.title) === title)
+        ? [`${title}: ${price}`]
+        : [],
+    );
+    return call.finish({
+      shown: usable.length,
+      ...(prices.length ? { pricesFromPages: prices } : {}),
+      ...(notShown.length ? { notShown, next: PRODUCTS_NOT_SHOWN_NEXT } : {}),
+    });
   },
   async show_table(ctx, call) {
     const { deps, run, secrets } = ctx;

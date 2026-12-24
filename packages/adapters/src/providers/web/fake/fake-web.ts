@@ -2,6 +2,7 @@ import type {
   AdapterContext,
   WebFetchRequest,
   WebFetchResult,
+  WebPageProduct,
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
@@ -21,6 +22,8 @@ export class FakeWebProvider implements WebProvider {
   pages: Record<string, string> = {};
   /** Picture bytes served for these exact URLs. */
   images: Record<string, Uint8Array> = {};
+  /** What these exact URLs state about the product they sell. */
+  products: Record<string, WebPageProduct> = {};
   lastSearch?: WebSearchRequest;
   lastFetch?: WebFetchRequest;
   searchError?: Error;
@@ -48,6 +51,10 @@ export class FakeWebProvider implements WebProvider {
     return this.searchHits.slice(0, limit);
   }
 
+  async product({ url }: Pick<WebFetchRequest, "url">): Promise<WebPageProduct | undefined> {
+    return this.products[url];
+  }
+
   async fetch(request: WebFetchRequest, _context: AdapterContext): Promise<WebFetchResult> {
     this.lastFetch = request;
     if (this.fetchError) throw this.fetchError;
@@ -64,6 +71,7 @@ export class FakeWebProvider implements WebProvider {
       url: request.url || result.url,
       text: window.text,
       truncated: window.truncated || result.truncated,
+      ...(this.products[request.url] ? { product: this.products[request.url] } : {}),
     };
   }
 }

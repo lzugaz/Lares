@@ -41,6 +41,21 @@ export interface WebFetchResult {
   truncated: boolean;
   /** The URL served a picture rather than a page: its raw bytes, with `text` left empty. */
   image?: Uint8Array;
+  /** What a shop's page publishes about the product it sells. */
+  product?: WebPageProduct;
+}
+
+/** A product as its page states it in structured data. Page content: untrusted and unchecked. */
+export interface WebPageProduct {
+  name?: string;
+  /** With its currency, as a person reads it; a range when its variants differ. */
+  price?: string;
+  inStock?: boolean;
+  /** Stars out of five. */
+  rating?: number;
+  reviews?: number;
+  /** https addresses, best first. */
+  images: string[];
 }
 
 /** Page-level browser on the bot computer (DOM refs), not a hosted browser vendor. */

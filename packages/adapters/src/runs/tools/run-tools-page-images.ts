@@ -36,7 +36,8 @@ export function parsePageImageSources(value: unknown): PageImageSources | string
   return sources;
 }
 
-async function addressGiven(ctx: RunContext, url: string, site: string): Promise<boolean> {
+/** Whether the run may read this address without asking: it searched for, was given or fetched it. */
+export async function addressGiven(ctx: RunContext, url: string, site: string): Promise<boolean> {
   const rules = await ctx.trust.loadApprovalRules();
   if (resolveActionApprovalDetail({ toolName: "web_fetch", site, rules }).decision !== "allow")
     return false;

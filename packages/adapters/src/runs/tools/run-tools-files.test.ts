@@ -187,9 +187,9 @@ vi.mock("../assembly/run-messages.js", async (original) => ({
 const run = { trigger: "user" };
 const deps = {};
 const images = ["https://images.example.test/photo.png"];
-const show = (items: unknown[], secrets: string[] = []) =>
+const show = (items: unknown[], secrets: string[] = [], ctx: object = { providers: { web: {} } }) =>
   fileTools.show_products!(
-    { run, deps, secrets } as RunContext,
+    { run, deps, secrets, ...ctx } as RunContext,
     {
       args: { items },
       finish: async (result: unknown) => result,
@@ -198,6 +198,58 @@ const show = (items: unknown[], secrets: string[] = []) =>
 
 describe("show_products", () => {
   beforeEach(() => vi.mocked(publishMessage).mockReset());
+
+  it("fills a missing photo and price from the product's page, only at an address the run was given", async () => {
+    const product = vi.fn(async () => ({
+      name: "Page text the bot must not be told",
+      price: "$89.00",
+      rating: 4.6,
+      reviews: 210,
+      images: ["https://images.example.test/knife.jpg"],
+    }));
+    const found = "https://shop.example.test/knife";
+    const ctx = {
+      runId: "run-1",
+      context: { signal: new AbortController().signal },
+      deps: { prisma: { externalEffect: { findFirst: async () => null } } },
+      tools: { offered: [{ name: "web_fetch" }] },
+      providers: { web: { product } },
+      trust: {
+        loadApprovalRules: async () => [],
+        loadTrustedSites: async () => new Set(),
+        searchResultUrls: new Set([found]),
+      },
+    };
+    const result = await show(
+      [
+        { title: "Chef's knife", href: found },
+        { title: "Elsewhere", href: "https://unasked.example.test/?q=chat-text" },
+      ],
+      [],
+      ctx,
+    );
+    expect(product).toHaveBeenCalledOnce();
+    expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toEqual({
+      kind: "products",
+      items: [
+        {
+          title: "Chef's knife",
+          href: found,
+          price: "$89.00",
+          rating: 4.6,
+          reviews: 210,
+          images: ["https://images.example.test/knife.jpg"],
+        },
+      ],
+    });
+    expect(result).toMatchObject({
+      shown: 1,
+      pricesFromPages: ["Chef's knife: $89.00"],
+      notShown: ["Elsewhere"],
+    });
+    expect(JSON.stringify(result)).not.toContain("Page text");
+  });
+
   it("drops unsafe URLs before publishing", async () => {
     expect(
       await show([
@@ -241,7 +293,7 @@ describe("show_products", () => {
     };
     expect(
       await show([{ title: "Kettle", images: ["http://shop.example.test/kettle.png"] }, mug]),
-    ).toEqual({ shown: 1 });
+    ).toMatchObject({ shown: 1, notShown: ["Kettle"] });
     expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toEqual({
       kind: "products",
       items: [mug],
@@ -261,7 +313,7 @@ describe("show_products", () => {
         ],
         [],
       ),
-    ).toEqual({ shown: 2 });
+    ).toMatchObject({ shown: 2 });
     expect(vi.mocked(publishMessage).mock.calls[0]?.[3][0]).toEqual({
       kind: "products",
       items: [{ title: "Priced", images, price: "x".repeat(80) }, mug],
