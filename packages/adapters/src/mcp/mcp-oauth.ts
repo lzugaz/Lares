@@ -1153,6 +1153,11 @@ export class McpOAuthBroker {
     }
   }
 
+  /** Whether the operator registered an OAuth client this server may sign in with. */
+  async hasDefaultClient(endpoint: string): Promise<boolean> {
+    return defaultListsServer(await this.defaultClients.load(), endpoint);
+  }
+
   async statusFor(server: ServerRef, context: ActorRef): Promise<McpOAuthSummary["status"]> {
     return (await this.summaryFor(server, context)).status;
   }

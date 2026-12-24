@@ -290,6 +290,7 @@ type SetByRunRuntime =
   | "connector"
   | "connectors"
   | "mcpEvents"
+  | "mcpOAuth"
   | "userCloudAgents"
   | "listConnectedPlugins"
   | "secrets"
@@ -382,6 +383,7 @@ export function createRunRuntime(
     connector: connectors.stack.connector,
     connectors: connectors.stack.connector,
     mcpEvents: connectors.mcpEvents,
+    mcpOAuth: connectors.mcpOAuth,
     userCloudAgents: connectors.userCloudAgents,
     listConnectedPlugins: (userId) => connectors.integrationSettings.listConnectedPlugins(userId),
     secrets: [

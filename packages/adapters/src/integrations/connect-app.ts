@@ -17,8 +17,9 @@ import {
   ToolNotAllowedError,
 } from "@lares/db";
 import { bestEffort } from "@lares/logging";
+import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import { CONNECT_APP_CAPABILITY_NEXT_STEP } from "./connect-app.prompt.js";
-import { mcpPresetsFor } from "./connect-app-mcp.js";
+import { findMcpPreset, mcpPresetsFor } from "./connect-app-mcp.js";
 import { loadOrganizationReconnectCheck } from "./connection-context.js";
 import { DEFAULT_CONNECTOR_ID } from "./connector-registry.js";
 
@@ -26,7 +27,7 @@ const RECENT_MESSAGES = 50;
 
 /** Catalog data is the only source of card content; serialize dedupe with the message write. */
 export async function connectApp(
-  deps: { prisma: PrismaClient; events: ThreadEvents },
+  deps: { prisma: PrismaClient; events: ThreadEvents } & Pick<ExecutorDeps, "mcpOAuth">,
   providers: ManagedConnectorProvider[],
   context: AdapterContext,
   target: { id: string; spaceId: string; threadId: string; botId: string },
@@ -63,6 +64,8 @@ export async function connectApp(
     ).flat();
   let catalog = await load(app);
   let capable: ReturnType<typeof matchAppCapability> = [];
+  // The service itself, when the account card stands in for it.
+  let named: ReturnType<typeof findMcpPreset>;
   if (!matchAppCatalog(catalog, app) && appCapabilityApps(app).length) {
     catalog = (await Promise.all(appCapabilityApps(app).map(load))).flat();
     capable = matchAppCapability(catalog, app);
@@ -71,6 +74,9 @@ export async function connectApp(
     if (connected) capable = [connected];
     // A password account must not hide the built-in services that meet the same need.
     else if (capable.length && capable.every((item) => item.accountKind)) {
+      named = findMcpPreset(app);
+      if (named?.url && (await deps.mcpOAuth?.hasDefaultClient(named.url)))
+        return { status: "not_in_catalog" as const };
       const presets = mcpPresetsFor(app);
       if (presets.length)
         return {
@@ -132,7 +138,11 @@ export async function connectApp(
       message: "This app is already connected and its tools are available.",
     };
   const block = {
-    ...appConnectCard({ ...entry, connected: false }),
+    ...appConnectCard({
+      ...entry,
+      connected: false,
+      ...(named ? { name: named.name, logo: named.logo ?? entry.logo } : {}),
+    }),
     ...(orgOnly ? { organizationConnectionId: shared.id } : {}),
   };
   const committed = await deps.prisma.$transaction(async (tx) => {

@@ -22,6 +22,10 @@ const APP_CAPABILITIES: Record<string, readonly string[]> = {
   email: ["Gmail", "Outlook", EMAIL_ACCOUNT],
   mail: ["Gmail", "Outlook", EMAIL_ACCOUNT],
   inbox: ["Gmail", "Outlook", EMAIL_ACCOUNT],
+  // Google's own sign-in needs an OAuth client most servers don't have; an app password does not.
+  gmail: [EMAIL_ACCOUNT],
+  "google mail": [EMAIL_ACCOUNT],
+  googlemail: [EMAIL_ACCOUNT],
   // Providers only an app password reaches.
   "icloud mail": [EMAIL_ACCOUNT],
   "yahoo mail": [EMAIL_ACCOUNT],

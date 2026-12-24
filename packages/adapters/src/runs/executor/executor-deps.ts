@@ -57,6 +57,8 @@ export interface ExecutorDeps {
     McpEventClient,
     "poll" | "stillAuthorized" | "servers" | "types" | "schema" | "validate"
   >;
+  /** Whether an MCP server can sign people in without a client of their own. */
+  mcpOAuth?: { hasDefaultClient(endpoint: string): Promise<boolean> };
   connectors?: {
     managed(id: string): ManagedConnectorProvider | undefined;
     managedProviders?(): ManagedConnectorProvider[];

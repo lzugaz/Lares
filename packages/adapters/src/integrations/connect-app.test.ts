@@ -233,7 +233,18 @@ describe("connect_app with only password accounts in the catalog", () => {
     });
   });
 
-  it("leaves a named service to the built-in connection", async () => {
-    expect(await fixture([account]).call("gmail")).toEqual({ status: "not_in_catalog" });
+  it("offers a named service by password, under its own name", async () => {
+    expect(await fixture([account]).call("gmail")).toMatchObject({ status: "pending" });
+    expect(stored[0]?.blocks[0]).toMatchObject({
+      name: "Gmail",
+      provider: "email_account",
+      accountKind: "email",
+    });
+  });
+
+  it("leaves it to the service's own sign-in where the operator set that up", async () => {
+    const f = fixture([account]);
+    f.deps.mcpOAuth = { hasDefaultClient: async () => true };
+    expect(await f.call("gmail")).toEqual({ status: "not_in_catalog" });
   });
 });

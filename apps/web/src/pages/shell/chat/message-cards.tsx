@@ -1,5 +1,6 @@
 import { useLinkPrompt } from "@lares/chat-ui/web";
-import type { MessageBlock } from "@lares/contracts";
+import type { McpServer, MessageBlock } from "@lares/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@lares/contracts";
 import { appConnectedInput, appConnectRequest, appConnectState, waitForSignIn } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import { Button, Dialog, DialogClose, DialogContent, DialogTitle } from "@lares/ui-web";
@@ -10,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { BuiCard, SuccessPop } from "../../../components/ai/primitives";
 import { ErrorNotice } from "../../../components/ErrorNotice";
 import { AccountConnectDialog } from "../../../components/integrations/account-connect-dialog";
+import { McpOAuthClientSetup } from "../../../components/integrations/McpOAuthClientSetup";
 import { OptionRow } from "../../../components/messages/OptionRow";
 import { connectMcpOauth } from "../../../lib/integrations/mcp-connect";
 import type { ArtifactTarget } from "../../../lib/pages/artifact-open";
@@ -20,7 +22,7 @@ import { queryClient, useSave, useSpaceQueries } from "../../../lib/query/query"
 import { rpc } from "../../../lib/query/rpc";
 import { useBoundSpaceId, useSpaceRpc } from "../../../lib/query/space-rpc";
 import type { ErrorDetails } from "../../../lib/query/user-error";
-import { errorDetails, errorText } from "../../../lib/query/user-error";
+import { errorCode, errorDetails, errorText } from "../../../lib/query/user-error";
 import { useEventListener } from "../../../lib/use-event-listener";
 import { useNearViewport } from "../../../lib/use-near-viewport";
 import { galleryImageKey, ImageLightbox, useOpenImage } from "./image-gallery";
@@ -375,6 +377,8 @@ export function McpApprovalCard({
   const [localStatus, setLocalStatus] = useState<McpApprovalState>("pending");
   const [error, setError] = useState<ErrorDetails | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Set once signing in needs an OAuth client the person has to create. */
+  const [needsClient, setNeedsClient] = useState<McpServer | null>(null);
   // A removal repaints the block to pending. Drop an in-session connected
   // override so the card does not keep the old decision.
   useEffect(() => {
@@ -408,13 +412,24 @@ export function McpApprovalCard({
         }
       }
       await client.mcp.assignments.approve({ botId, serverId, threadId, messageId });
+      setNeedsClient(null);
       setLocalStatus("connected");
     } catch (err) {
-      setError(errorDetails(err, t`Could not approve this server`));
+      const server =
+        errorCode(err) === MCP_OAUTH_CLIENT_REQUIRED
+          ? await bestEffort("read the MCP server to set up", ownServer())
+          : undefined;
+      if (server) setNeedsClient(server);
+      else setError(errorDetails(err, t`Could not approve this server`));
       setLocalStatus("pending");
     } finally {
       setBusy(false);
     }
+  }
+
+  async function ownServer() {
+    const servers = await client.mcp.servers.list();
+    return servers.find((server) => server.id === serverId && server.manageable !== false);
   }
 
   async function dismiss() {
@@ -458,7 +473,14 @@ export function McpApprovalCard({
               <ErrorNotice error={error} />
             </div>
           ) : null}
-          <div className="mt-3 flex flex-wrap gap-2">
+          {needsClient ? (
+            <McpOAuthClientSetup
+              server={needsClient}
+              onSaved={authorize}
+              onCancel={() => setNeedsClient(null)}
+            />
+          ) : null}
+          <div className={needsClient ? "hidden" : "mt-3 flex flex-wrap gap-2"}>
             <Button disabled={state !== "pending" || busy} onClick={() => void authorize()}>
               {state === "connecting" ? t`Connecting…` : needsOAuth ? t`Authorize` : t`Approve`}
             </Button>

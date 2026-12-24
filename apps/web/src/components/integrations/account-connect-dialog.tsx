@@ -51,7 +51,10 @@ export function AccountConnectDialog({
 
   const domain = email.trim().split("@")[1]?.toLowerCase() ?? "";
   const preset =
-    presets.find((row) => row.id === chosen) ?? presets.find((row) => row.domains.includes(domain));
+    presets.find((row) => row.id === chosen) ??
+    presets.find((row) => row.domains.includes(domain)) ??
+    // Opened for a service by name: a work address there has a domain of its own.
+    presets.find((row) => row.name === title);
   const other = preset?.id === OTHER_ACCOUNT_PRESET;
   const servers = !other
     ? true

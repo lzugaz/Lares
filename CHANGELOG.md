@@ -10,11 +10,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Connect your email and calendar without an app catalog.** Add **Other email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Other calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
+- **Post to Instagram through Zapier.** A guide covers the setup, how to make sure a bot asks before publishing, and what kind of photo address works ([Post to Instagram](docs/instagram-posting.md)).
+- **Zapier's current server address.** The built-in Zapier connection uses the address Zapier's documentation now gives.
+
+### Fixed
+
+- **Live mode starts.** Pressing **Live** always ended in "Something went wrong"; it now starts. If it ever can't, the bar says so and offers **Try again**, and one request it could not transcribe no longer leaves it deaf.
+- **Asking about your screen.** A question with a screenshot attached no longer fails with "Could not reach the server".
+- **Updates say they are updates.** After the desktop app updates, its start screen now says "Updating Lares" and that your chats and settings stay as they are, instead of welcoming you as if you were installing it for the first time.
+
+## [0.1.7] - 2026-12-24
+
+### Added
+
 - **Live mode.** Talk while a bot watches your screen and works your Mac or Windows computer. Start it with the **Live** button in the Ask about my screen box, or turn on its own shortcut (Cmd+Shift+L, Ctrl+Shift+L on Windows) in **Settings → Computers**. One confirmation covers looking, clicking and typing until you stop; sending, paying, deleting, submitting, passwords and terminal commands still wait for your tap. Stopping it ends a run of steps at once and leaves typed tasks and routines running ([Live mode](docs/computer.md#live-mode)).
 - **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account (a bot you already call Assistant takes that place instead), and it leads your bot list, with its own character: a little Lar holding a flame. If you already have an Assistant, its look changes to that character, replacing any colour or character you chose, and can no longer be changed. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again. A picture you uploaded is kept. An archived Assistant stays archived, and you get a new one. When you move to another computer, your imported assistant takes the role back from the new one you have not used yet, which is archived.
-- **Post to Instagram through Zapier.** A guide covers the setup, how to make sure a bot asks before publishing, and what kind of photo address works ([Post to Instagram](docs/instagram-posting.md)).
-- **Connect your email and calendar without an app catalog.** Add **Other email account** (Gmail, iCloud, Yahoo, Fastmail or any IMAP and SMTP server) or **Other calendar account** (iCloud, Fastmail, Yahoo or any CalDAV server) with an app password, and bots can read, draft and send mail and manage events. Sending and changing events ask first ([Email and calendar accounts](docs/email-and-calendar.md)).
-- **One personal assistant for every account.** Accounts that have none get **Assistant**, set up as for a new account, and it leads your bot list, with its own character: a little Lar holding a flame. Nothing runs or is scheduled until you say yes, your other bots, chats and memories are unchanged, and a deleted assistant is not made again. A first bot you gave your own picture keeps it, and you get a new Assistant beside it.
 - **Link tables to a bot.** Choose where a bot records things, from the table (**Link a bot**), from the bot's **Settings** (**Linked tables**), or by telling it ("put my expenses in the Expenses table"). It then adds to that table in every chat and routine instead of starting a new table or a file ([Tables](docs/tables.md#linked-tables)).
 - **A short tour for new accounts.** On web and desktop, five skippable steps point at where to message a bot, open its settings, connect an app, create a routine and add a bot or group. It shows once, and **Settings → General → App tour** replays it.
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
@@ -31,12 +42,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- **Live mode starts.** Pressing **Live** always ended in "Something went wrong"; it now starts. If it ever can't, the bar says so and offers **Try again**, and one request it could not transcribe no longer leaves it deaf.
-- **Asking about your screen.** A question with a screenshot attached no longer fails with "Could not reach the server".
-- **Updates say they are updates.** After the desktop app updates, its start screen now says "Updating Lares" and that your chats and settings stay as they are, instead of welcoming you as if you were installing it for the first time.
-
-## [0.1.7] - 2026-12-24
-- **Zapier's current server address.** The built-in Zapier connection uses the address Zapier's documentation now gives.
 - **Off means off.** Turning a routine off or deleting it now also stops its runs that are queued, running or waiting for you, the work they handed to helpers or other bots, and the follow-ups they set up. A bot no longer creates a replacement for a routine you turned off, and a routine run or check-in can set only a one-time follow-up, not a new repeating routine.
 - **Turning off daily check-ins.** The switch now always shows in the bot's **Settings**, and turning it off also stops check-ins already under way and the one-time follow-ups the bot set for itself.
 - **Records go into tables.** With Tables on, a bot keeps ongoing records in a table rather than sometimes writing a CSV file; it makes a file when you ask for one.
