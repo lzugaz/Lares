@@ -4142,6 +4142,10 @@ msgstr "Połącz {0}"
 msgid "Connect {app}"
 msgstr "Połącz {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "Połącz {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7906,6 +7910,7 @@ msgstr "Błąd"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Błąd"
 
@@ -8400,6 +8405,10 @@ msgstr "Haptyka"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "Klawiatura fizyczna"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "Ma pytanie"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10458,6 +10467,10 @@ msgstr "Nazwij swojego bota"
 msgid "Names and terms (optional)"
 msgstr "Nazwy i terminy (opcjonalnie)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "Potrzebne połączenie"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "Wymaga odpowiedzi"
@@ -10518,6 +10531,18 @@ msgstr "Wymaga przejęcia kontroli"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "Potrzebuje Cię"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "Potrzebne Twoje logowanie"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "Musisz przejąć sterowanie"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "Potrzebna Twoja zgoda"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17490,9 +17515,17 @@ msgstr "Czeka na Twoją zgodę"
 msgid "Waiting for your provider"
 msgstr "Oczekiwanie na dostawcę"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "Czeka na Twoją odpowiedź"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "Oczekiwanie w kolejce…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "Czeka na Ciebie"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

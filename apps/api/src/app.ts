@@ -611,6 +611,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
           secretStore: secrets,
           jobs,
           events,
+          webOrigin: env.webOrigin,
           notifications,
           cloudAgent,
           userCloudAgents,

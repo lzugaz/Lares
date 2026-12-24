@@ -162,6 +162,7 @@ model User {
   devices                     UserDevice[]
   phoneLines                  PhoneLine[]
   phoneCalls                  PhoneCall[]
+  waitingItems WaitingItem[]
 
   @@unique([email])
   @@map("user")
@@ -1085,6 +1086,7 @@ model Space {
   capabilityInstallSpaces     CapabilityInstallSpace[]
   phoneLines                  PhoneLine[]
   phoneCalls                  PhoneCall[]
+  waitingItems WaitingItem[]
 
   @@unique([id, organizationId])
   @@index([organizationId, createdAt])
@@ -1464,6 +1466,7 @@ model Bot {
   emailMessages     BotEmailMessage[]
   emailLabels       EmailLabel[]
   phoneCalls        PhoneCall[]
+  waitingItems WaitingItem[]
 
   @@unique([spaceId, spawnKey])
   @@index([spaceId, userId, archivedAt, pinned, updatedAt])
@@ -1587,6 +1590,7 @@ model Thread {
   routines                    Routine[]
   phoneCalls                  PhoneCall[]
   liveSessions                LiveSession[]
+  waitingItems WaitingItem[]
 
   @@index([spaceId])
   @@index([spaceId, userId])
@@ -1805,6 +1809,36 @@ model Run {
   // Partial index runs_helper_outcome_pending_idx (unreturned background-helper outcomes) is created in SQL.
   @@index([routineId, createdAt])
   @@map("runs")
+}
+
+/// Something a person was asked for and has not given yet. It drives the waiting list and its
+/// follow-ups; whether it is still waiting is always read from the run or message it names.
+model WaitingItem {
+  id             String    @id @default(cuid())
+  spaceId        String
+  space          Space     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  botId          String
+  bot            Bot       @relation(fields: [botId], references: [id], onDelete: Cascade)
+  threadId       String
+  thread         Thread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  /// "run" (paused on the person), "card" (a sign-in card left open), "reply" (a turn that ended
+  /// on a question) or "failure".
+  kind           String
+  /// The run for "run" and "failure", the message for "card" and "reply".
+  subjectId      String
+  since          DateTime
+  reminders      Int       @default(0)
+  /// Null once no more follow-ups are due.
+  nextReminderAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@unique([kind, subjectId])
+  @@index([nextReminderAt])
+  @@index([userId, since])
+  @@index([threadId])
+  @@map("waiting_items")
 }
 
 model SteeringMessage {

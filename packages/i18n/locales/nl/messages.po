@@ -4142,6 +4142,10 @@ msgstr "{0} koppelen"
 msgid "Connect {app}"
 msgstr "{app} koppelen"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "{detail} koppelen"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7906,6 +7910,7 @@ msgstr "Mislukt"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Mislukt"
 
@@ -8400,6 +8405,10 @@ msgstr "Haptische feedback"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "Hardwaretoetsenbord"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "Heeft een vraag"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10458,6 +10467,10 @@ msgstr "Geef je bot een naam"
 msgid "Names and terms (optional)"
 msgstr "Namen en termen (optioneel)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "Heeft een koppeling nodig"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "Heeft een antwoord nodig"
@@ -10518,6 +10531,18 @@ msgstr "Overname nodig"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "Heeft jou nodig"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "Je moet inloggen"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "Je moet het overnemen"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "Heeft je goedkeuring nodig"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17490,9 +17515,17 @@ msgstr "Wacht op je goedkeuring"
 msgid "Waiting for your provider"
 msgstr "Wachten op je aanbieder"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "Wacht op je antwoord"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "In de wachtrij…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "Wacht op jou"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

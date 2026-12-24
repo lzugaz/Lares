@@ -5,7 +5,10 @@ import { ChatAlertSchema } from "@lares/contracts";
 /** Transient: an alert published while the user has no app open is not replayed. */
 export interface ChatAlerts {
   publish(userId: string, alert: ChatAlert): Promise<void>;
-  /** Only alerts for `spaceId`, so other spaces never crowd them out of the queue. */
+  /**
+   * Alerts for `spaceId`, plus those from any Space where a bot needs the person, so routine
+   * completions elsewhere never crowd the queue.
+   */
   follow(userId: string, spaceId: string, signal?: AbortSignal): AsyncGenerator<ChatAlert>;
 }
 
@@ -37,7 +40,10 @@ export function createChatAlerts(realtime?: RealtimeFanout): ChatAlerts {
               return;
             }
             const alert = ChatAlertSchema.safeParse(parsed);
-            if (!alert.success || alert.data.spaceId !== spaceId) return;
+            if (!alert.success) return;
+            const { kind, reminder } = alert.data;
+            const needsPerson = reminder || kind === "help" || kind === "takeover";
+            if (alert.data.spaceId !== spaceId && !needsPerson) return;
             if (queue.push(alert.data) > MAX_QUEUED_ALERTS) queue.shift();
             wake?.();
           })

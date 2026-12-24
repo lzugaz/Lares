@@ -287,6 +287,7 @@ async function main() {
       secretStore: secrets,
       jobs,
       events,
+      webOrigin: env.webOrigin,
       notifications,
       cloudAgent,
       userCloudAgents: connectors.userCloudAgents,

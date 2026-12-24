@@ -4142,6 +4142,10 @@ msgstr "连接 {0}"
 msgid "Connect {app}"
 msgstr "连接 {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "连接 {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7906,6 +7910,7 @@ msgstr "失败"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "失败"
 
@@ -8400,6 +8405,10 @@ msgstr "触感反馈"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "实体键盘"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "有一个问题"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10458,6 +10467,10 @@ msgstr "给 Bot 命名"
 msgid "Names and terms (optional)"
 msgstr "名称和术语（可选）"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "需要连接"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "等你回答"
@@ -10518,6 +10531,18 @@ msgstr "需要接管"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "需要接管"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "需要你登录"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "需要你接管"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "需要你批准"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17490,9 +17515,17 @@ msgstr "等待你批准"
 msgid "Waiting for your provider"
 msgstr "正在等待你的提供商"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "等待你回复"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "排队等候…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "等你处理"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

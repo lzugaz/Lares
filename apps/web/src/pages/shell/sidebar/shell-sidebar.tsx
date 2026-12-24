@@ -52,6 +52,7 @@ import { SidebarFooter } from "./sidebar-footer";
 import { SidebarHeader } from "./sidebar-header";
 import { SidebarPins } from "./sidebar-pins";
 import type { SidebarSearch } from "./use-sidebar-search";
+import { WaitingList } from "./waiting-list";
 
 /** Focuses the search box once it renders, its text selected so typing replaces it. */
 export function focusSidebarSearch() {
@@ -326,6 +327,16 @@ export function ShellSidebar({
             />
           ) : (
             <>
+              {mini ? null : (
+                <WaitingList
+                  toggledSections={collapsedSidebarSections}
+                  onToggleSection={toggleSidebarSection}
+                  onOpen={(entry) => {
+                    setMobileOpen(false);
+                    openSpaceChat(entry.spaceId, entry.path);
+                  }}
+                />
+              )}
               {pins ? (
                 <SidebarPins
                   rpc={pins.rpc}

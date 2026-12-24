@@ -109,18 +109,23 @@ export async function notifyRun(
     getLogger().error("notification preference lookup", error);
     return null;
   });
-  // A question or approval the owner chose to hear about by text or call, whether or not this
-  // chat's own alerts are on. Never the action's details: a text is not a private channel.
+  // A question, approval or takeover the owner chose to hear about by text or call, whether or
+  // not this chat's own alerts are on. Never the action's details: a text is not a private channel.
   if (
     notice &&
-    message.kind === "help" &&
-    !notice.groupId &&
+    (message.kind === "help" || message.kind === "takeover") &&
     !notice.externalConversationId &&
     (!notice.privateTo || notice.privateTo === run.userId)
   ) {
+    const chat = notice.groupId ? `/app/g/${notice.groupId}` : `/app/${message.botId}`;
     void bestEffort(
       "owner phone alert",
-      alertOwnerNeeded(deps, run.userId, `${message.title}. Open Lares to answer.`),
+      alertOwnerNeeded(
+        deps,
+        run.userId,
+        `${message.title}. Open Lares to answer.`,
+        deps.webOrigin && new URL(chat, deps.webOrigin).href,
+      ),
     );
   }
   if (!notice?.enabled) return;
@@ -299,6 +304,27 @@ async function spaceMemberIds(prisma: PrismaClient, spaceId: string): Promise<st
   return members.map((member) => member.userId);
 }
 
+/** A follow-up on something still unanswered, to the one person it waits on. */
+export async function deliverReminder(
+  deps: Pick<ExecutorDeps, "prisma" | "events" | "notifications">,
+  input: {
+    spaceId: string;
+    userId: string;
+    message: NotificationMessage;
+    groupId: string | null;
+    externalConversationId: string | null;
+    messageId: string | null;
+    bot?: { id: string; name: string; color: string; avatarSet: string };
+  },
+) {
+  const { userId, messageId, ...notice } = input;
+  await deliverChatNotice(deps, {
+    ...notice,
+    recipients: [userId],
+    reminder: { ...(messageId ? { messageId } : {}) },
+  });
+}
+
 /** Alerts open apps and pushes to each recipient's devices, with their own unread count. */
 async function deliverChatNotice(
   deps: Pick<ExecutorDeps, "prisma" | "events" | "notifications">,
@@ -312,6 +338,8 @@ async function deliverChatNotice(
     retryOnFailure?: boolean;
     /** Open apps still alert; devices are not pushed. */
     inAppOnly?: boolean;
+    /** A follow-up, which alerts again even where the first notice already showed. */
+    reminder?: { messageId?: string };
   },
 ) {
   const { spaceId, message, groupId, bot } = input;
@@ -334,6 +362,7 @@ async function deliverChatNotice(
       message,
       groupId,
       input.externalConversationId,
+      input.reminder,
     );
   }
   const notifications = deps.notifications;
@@ -389,6 +418,7 @@ export function publishChatAlert(
   groupId: string | null,
   /** A team-chat conversation's thread, whose page answers what its runs ask. */
   externalConversationId?: string | null,
+  reminder?: { messageId?: string },
 ) {
   void (async () =>
     events?.publishChatAlert?.(run.userId, {
@@ -401,6 +431,7 @@ export function publishChatAlert(
       ...(groupId ? { groupId } : {}),
       // Only a question goes to that page: it answers asks, and only the run's own person sees it.
       ...(externalConversationId && message.kind === "help" ? { externalConversationId } : {}),
+      ...(reminder ? { reminder: true, ...reminder } : {}),
     }))().catch((error) => getLogger().error("chat alert publish", error));
 }
 

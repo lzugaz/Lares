@@ -92,6 +92,7 @@ import { auditLogConfig, createAuditLogReconciler } from "../../webhooks/audit-f
 import { createRunExecutor } from "../executor/executor.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { deploymentLabsFromEnv } from "../labs-env.js";
+import { sendWaitingReminders } from "../waiting/waiting-reminders.js";
 import { createBackgroundJobHandlers } from "../wakeups/background-job-handlers.js";
 import { createJobReconciler } from "../wakeups/job-reconciler.js";
 
@@ -365,6 +366,7 @@ export function createRunRuntime(
   const executor = createRunExecutor({
     ...executorDeps,
     runtime,
+    webOrigin: env.webOrigin,
     browserEgress: browserEgressRouteIssuer(
       deps.prisma,
       deps.userDevices,
@@ -462,6 +464,7 @@ export function createRunReconciler(
     | "billingEnabled"
     | "mediaGeneration"
     | "secretStore"
+    | "webOrigin"
   > & {
     cloudAgent: NonNullable<ExecutorDeps["cloudAgent"]> | null;
     userCloudAgents?: ExecutorDeps["userCloudAgents"];
@@ -482,6 +485,7 @@ export function createRunReconciler(
     events: deps.events,
     notifications: deps.notifications,
     ...workerOnly,
+    reconcileWaitingReminders: () => sendWaitingReminders(deps, new Date()),
     reconcileChatDelivery:
       messagingDelivery && teamChat
         ? async () => {

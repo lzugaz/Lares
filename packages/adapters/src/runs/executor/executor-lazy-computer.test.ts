@@ -107,6 +107,8 @@ async function runRoutine(
   // relay; the executor still sees the option's signal through AbortSignal.any.
   const shutdownRelay = new AbortController();
   const runtimeRun = vi.fn(async function* (request: AgentRunRequest) {
+    // The check for a question left in the final reply takes no tools.
+    if (request.runId.endsWith(":reply-waiting")) return;
     if (options.cancelRun) run.status = "cancelled";
     if (options.steering && !options.steeringAfterFirst) {
       steeringInputs.push(...((await request.claimSteering?.([])) ?? []));

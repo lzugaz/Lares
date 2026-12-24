@@ -38,6 +38,7 @@ import {
 import type { RunContext, RunState } from "../assembly/run-context.js";
 import { runPromotesMidTurnNarration } from "../assembly/run-replies.prompt.js";
 import { scheduleRoutineRetry } from "../assembly/run-routines.js";
+import { openFailureWait } from "../waiting/waiting-notices.js";
 import {
   computerRetryDelay,
   enqueueSteeringContinuation,
@@ -299,5 +300,6 @@ export async function failRun(
       botId: bot.id,
       threadId: thread.id,
     });
+    await openFailureWait(deps, { ...run, id: runId, botId: bot.id, threadId: thread.id });
   }
 }

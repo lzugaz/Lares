@@ -169,6 +169,7 @@ function modelTurnRequest(
   const { ctx } = turn;
   const { script, state } = turn.ctx;
   const { effects } = turn.ctx.state;
+  turn.ctx.state.servingModel = mainRunModel;
   // The scripted runtime interprets the prompt as fixture commands. Entries picked for this turn
   // change with each request, so they stay out of the cacheable instructions on every trigger.
   const currentTurnDataInPrompt =
@@ -360,6 +361,7 @@ function modelTurnRequest(
       activeModel["model.id"] = modelId;
       // The used-up account must not keep judging what the bot may do.
       if (turn.ctx.live && model) followLiveModel(turn.ctx.live, model);
+      if (!computerMode && model) turn.ctx.state.servingModel = model;
     },
     resumeFromCheckpoint: takeoverResume?.checkpoint,
     turnCheckpoint,

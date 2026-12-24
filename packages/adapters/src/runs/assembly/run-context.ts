@@ -211,6 +211,8 @@ export interface ScreenState {
 
 /** What one attempt changes while it runs. Every piece shares these objects by reference. */
 export interface RunState {
+  /** The model and account now serving the turn, for judging what it wrote. */
+  servingModel?: AgentRunRequest["model"];
   routineItemNotes?: RoutineItemNote[];
   lease: RunLeaseState;
   computerUse: RunComputerUseState;

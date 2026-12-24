@@ -4136,6 +4136,10 @@ msgstr "เชื่อมต่อ {0}"
 msgid "Connect {app}"
 msgstr "เชื่อมต่อ {app}"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "เชื่อมต่อ {detail}"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7900,6 +7904,7 @@ msgstr "ไม่สำเร็จ"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "ล้มเหลว"
 
@@ -8394,6 +8399,10 @@ msgstr "การสั่น"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "คีย์บอร์ดภายนอก"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "มีคำถาม"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10452,6 +10461,10 @@ msgstr "ตั้งชื่อบอท"
 msgid "Names and terms (optional)"
 msgstr "ชื่อและคำศัพท์ (ไม่บังคับ)"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "ต้องการการเชื่อมต่อ"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "ต้องการคำตอบ"
@@ -10512,6 +10525,18 @@ msgstr "ต้องเข้าควบคุมแทน"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "รอคุณดำเนินการ"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "ต้องการให้คุณลงชื่อเข้าใช้"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "ต้องการให้คุณเข้าควบคุม"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "ต้องการการอนุมัติจากคุณ"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17484,9 +17509,17 @@ msgstr "รอการอนุมัติจากคุณ"
 msgid "Waiting for your provider"
 msgstr "กำลังรอผู้ให้บริการของคุณ"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "รอคำตอบจากคุณ"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "กำลังรอคิว…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "รอคุณอยู่"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

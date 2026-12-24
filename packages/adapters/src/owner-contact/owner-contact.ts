@@ -499,6 +499,7 @@ export async function alertOwnerNeeded(
   deps: OwnerContactDeps,
   userId: string,
   text: string,
+  clickUrl?: string,
 ): Promise<void> {
   const row = await deps.prisma.userOwnerContact.findUnique({
     where: { userId },
@@ -508,5 +509,6 @@ export async function alertOwnerNeeded(
   await contactOwner(deps, userId, {
     channel: row.notifyChannel,
     message: text,
+    clickUrl,
   });
 }

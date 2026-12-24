@@ -4142,6 +4142,10 @@ msgstr "{0}を接続"
 msgid "Connect {app}"
 msgstr "{app}を接続"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Connect {detail}"
+msgstr "{detail}を接続"
+
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/app/(settings)/wallet.tsx
 #: apps/mobile/components/cards/AppConnectCard.tsx
@@ -7906,6 +7910,7 @@ msgstr "失敗"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "失敗"
 
@@ -8400,6 +8405,10 @@ msgstr "触覚フィードバック"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Hardware keyboard"
 msgstr "ハードウェアキーボード"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Has a question"
+msgstr "質問があります"
 
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Has attachments"
@@ -10458,6 +10467,10 @@ msgstr "ボットに名前を付ける"
 msgid "Names and terms (optional)"
 msgstr "名前と用語（任意）"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs a connection"
+msgstr "接続が必要です"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs an answer"
 msgstr "回答が必要"
@@ -10518,6 +10531,18 @@ msgstr "引き継ぎが必要"
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Needs you"
 msgstr "対応が必要"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to sign in"
+msgstr "サインインが必要です"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs you to take over"
+msgstr "操作の引き継ぎが必要です"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Needs your approval"
+msgstr "承認が必要です"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -17490,9 +17515,17 @@ msgstr "承認を待っています"
 msgid "Waiting for your provider"
 msgstr "プロバイダーの応答を待っています"
 
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting for your reply"
+msgstr "返信を待っています"
+
 #: apps/web/src/lib/chat/roster-status.ts
 msgid "Waiting in line…"
 msgstr "順番待ち…"
+
+#: apps/web/src/pages/shell/sidebar/waiting-list.tsx
+msgid "Waiting on you"
+msgstr "あなたの対応待ち"
 
 #: apps/mobile/app/(settings)/voice.tsx
 msgid "Waiting sound"

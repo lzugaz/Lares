@@ -52,6 +52,7 @@ import {
   RUN_TURN_CHECKPOINT_KIND,
   retireIntroTurnCheckpoint,
 } from "../runs/run-turn-checkpoint.js";
+import { openRunWait } from "../runs/waiting-items.js";
 import { publishSpaceChange } from "../spaces/space-changes.js";
 import { notifyCommittedEvent, notifyRealtime } from "./event-stream.js";
 import type { FinalizeRunResult } from "./events.js";
@@ -968,6 +969,7 @@ export async function pauseRunForInput(
       where: { runId: input.runId, ...transientRunEventsWhere() },
     });
     await releaseUnreadHandovers(tx, input.runId);
+    if (run?.userId) await openRunWait(tx, { ...input, userId: run.userId, requestThreadId });
     const continuationRunId = input.requestThreadId
       ? null
       : await createPendingSteeringRun(tx, input);

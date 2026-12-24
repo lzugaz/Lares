@@ -15,7 +15,7 @@ import {
   redactSecrets,
   withoutLastToolStepNotes,
 } from "@lares/core";
-import { getLogger } from "@lares/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
   answeredSteeringMessageIds,
@@ -50,6 +50,7 @@ import {
   stripNoResponseReply,
 } from "../assembly/silent-reply.js";
 import { keptTurnTranscript, saveLatestStepScreenshot } from "../turn/tool-step-calls.js";
+import { openCompletionWait } from "../waiting/waiting-notices.js";
 import { enqueueSteeringContinuation, renewRunLease } from "./run-lifecycle.js";
 import {
   completionMarksUnread,
@@ -232,8 +233,37 @@ export async function completeRun(ctx: RunContext) {
     );
   }
   const notifyBody = completionNotificationPreview(text);
-  // Agent-to-agent work the chat stays read for is not news to the user either.
-  if (
+  // A message already waiting means the person has answered, so nothing is left to ask them.
+  const wait =
+    completed.continuationRunId || run.trigger === BACKGROUND_HELPER_TRIGGER
+      ? null
+      : await bestEffort(
+          "record what the turn still needs",
+          openCompletionWait(ctx, {
+            reply:
+              runSendsFinishNotification(run.trigger) &&
+              run.trigger !== "bot_message" &&
+              marksUnread &&
+              !groupSilentEnd
+                ? text
+                : "",
+          }),
+        );
+  if (wait) {
+    const name = displayName(bot.name, "Bot");
+    await notifyRun(deps, run, {
+      kind: "help",
+      title:
+        wait.need === "connect"
+          ? `${name} needs you to connect ${wait.app}`
+          : `${name} needs an answer`,
+      body: notifyBody,
+      botId: bot.id,
+      threadId: thread.id,
+      runId: run.id,
+    });
+  } else if (
+    // Agent-to-agent work the chat stays read for is not news to the user either.
     runSendsFinishNotification(run.trigger) &&
     marksUnread &&
     notifyBody &&
