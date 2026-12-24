@@ -696,7 +696,9 @@ export const Transcript = memo(function Transcript({
                 autoScrolling.current = false;
                 setAutoScrollFallback(null);
               }
-            } else if (!autoScrolling.current) {
+            } else if (!autoScrolling.current && !scrolledDown) {
+              // Only a move up is the reader leaving. Content that grows before a snap's own
+              // scroll event arrives also lands here.
               following.current = false;
             }
           }}

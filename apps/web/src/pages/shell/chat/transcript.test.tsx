@@ -527,6 +527,21 @@ it("follows later messages to the end once a reply that fit has finished", () =>
   expect(scrollTo).toHaveBeenLastCalledWith({ top: 5_000, behavior: "auto" });
 });
 
+it("keeps following when the chat grows before its own snap is reported", () => {
+  const sent = history();
+  render(baseProps(sent));
+  const { transcript, size, scrollTo } = measuredTranscript({});
+  act(() => {
+    transcript.scrollTop = size.content - transcript.clientHeight;
+    transcript.dispatchEvent(new Event("scroll"));
+    // The scroll event for a snap arrives a frame later, after more content has been added.
+    size.content += 300;
+    transcript.dispatchEvent(new Event("scroll"));
+  });
+  render(baseProps([...sent, textMessage("late-reply", "bot", "A routine finished")]));
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: size.content, behavior: "auto" });
+});
+
 it("keeps following until Page preview input scrolls the transcript", () => {
   const sent = history();
   render(baseProps(sent));
