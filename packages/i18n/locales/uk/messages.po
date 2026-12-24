@@ -2684,6 +2684,10 @@ msgstr "Токен Bearer (необов'язково)"
 msgid "Best quality"
 msgstr "Найкраща якість"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "Кращі дзвінки"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3622,6 +3626,10 @@ msgstr "Виберіть, як користуватися Lares"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "Виберіть ці теки знову"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "Виберіть, куди бот записує дані."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7686,6 +7694,10 @@ msgstr "кожні {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Кожні {n} год о :{minute}"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "У кожному обліковому записі є один, зі своїм виглядом."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "Кожен бот у просторі читає його пам'ять і підтримує її актуальною."
@@ -9399,6 +9411,7 @@ msgstr "Прив’язані боти"
 msgid "Linked records"
 msgstr "Пов’язані записи"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "Прив’язані таблиці"
@@ -9437,6 +9450,10 @@ msgstr "Живі оновлення дошки недоступні."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Не вдалося запустити Live на цьому комп’ютері."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "Режим Live"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11297,6 +11314,10 @@ msgstr "Не вдалося під'єднати OAuth"
 msgid "Off"
 msgstr "Вимкнено"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "Вимкнено означає вимкнено"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12536,6 +12557,10 @@ msgstr "Запитання, схвалення, втручання"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "У черзі"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "Швидші відповіді, і бота можна перебивати."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15586,6 +15611,10 @@ msgstr "Візьміть керування, щоб редагувати"
 msgid "Talk anytime"
 msgstr "Говоріть будь-коли"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "Говоріть, поки бот працює на вашому комп’ютері."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "Натисніть «Почати» протягом 10 хвилин або надішліть {code} на {address}."
@@ -16730,6 +16759,10 @@ msgstr "Увімкнути"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Увімкніть комбінацію клавіш, щоб запитувати про вікно на передньому плані."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "Вимкнення рутини зупиняє й те, що вона робила."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17868,6 +17901,10 @@ msgstr "Ваш Anthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "Ваші застосунки"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "Ваш помічник"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx

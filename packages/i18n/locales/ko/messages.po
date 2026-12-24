@@ -2689,6 +2689,10 @@ msgstr "Bearer 토큰(선택 사항)"
 msgid "Best quality"
 msgstr "최고 품질"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Better calls"
+msgstr "더 나은 통화"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3627,6 +3631,10 @@ msgstr "Lares 사용 방식 선택"
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "Choose these folders again"
 msgstr "이 폴더를 다시 선택하세요"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Choose where a bot records things."
+msgstr "봇이 기록할 곳을 선택하세요."
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Lares."
@@ -7691,6 +7699,10 @@ msgstr "{n} {unit}마다"
 msgid "Every {n} hours at :{minute}"
 msgstr "{n}시간마다 {minute}분"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Every account has one, with its own look."
+msgstr "모든 계정에 고유한 모습의 어시스턴트가 하나씩 있습니다."
+
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
 msgstr "스페이스의 모든 봇이 이 기억을 읽고 최신 상태로 유지합니다."
@@ -9404,6 +9416,7 @@ msgstr "연결된 봇"
 msgid "Linked records"
 msgstr "연결된 레코드"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/bots/bot-linked-tables.tsx
 msgid "Linked tables"
 msgstr "연결된 표"
@@ -9442,6 +9455,10 @@ msgstr "보드 실시간 업데이트를 사용할 수 없습니다."
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "이 컴퓨터에서 Live를 시작할 수 없습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Live mode"
+msgstr "라이브 모드"
 
 #: apps/web/src/pages/space/Tables.tsx
 msgid "Live table updates are unavailable."
@@ -11302,6 +11319,10 @@ msgstr "OAuth 연결 실패"
 msgid "Off"
 msgstr "꺼짐"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Off means off"
+msgstr "끄면 꺼집니다"
+
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Offline"
@@ -12541,6 +12562,10 @@ msgstr "질문, 승인, 제어권 가져오기"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "대기 중"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker replies, and you can talk over the bot."
+msgstr "더 빠른 답변, 그리고 봇이 말할 때 끼어들 수 있습니다."
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Quit and stop bots"
@@ -15591,6 +15616,10 @@ msgstr "편집하려면 제어권을 가져오세요"
 msgid "Talk anytime"
 msgstr "언제든 대화하기"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk while a bot works your computer."
+msgstr "봇이 컴퓨터를 조작하는 동안 말하세요."
+
 #: apps/mobile/app/(settings)/messaging.tsx
 msgid "Tap Start within 10 minutes, or send {code} to {address}."
 msgstr "10분 안에 시작을 탭하거나 {address}(으)로 {code}을(를) 보내세요."
@@ -16735,6 +16764,10 @@ msgstr "켜기"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "단축키를 켜고 맨 앞 창에 대해 물어보세요."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Turning a routine off also stops what it was doing."
+msgstr "루틴을 끄면 진행 중이던 작업도 멈춥니다."
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/tables/table-dialogs.tsx
@@ -17873,6 +17906,10 @@ msgstr "사용 중인 Anthropic"
 #: apps/web/src/pages/plugins/manage-view.tsx
 msgid "Your apps"
 msgstr "내 앱"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your assistant"
+msgstr "나의 어시스턴트"
 
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
