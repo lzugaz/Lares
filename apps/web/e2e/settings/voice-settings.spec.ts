@@ -124,3 +124,18 @@ test("read-aloud asks before sharing voice data and cancel sends no speech", asy
   expect(speechRequests).toBe(0);
   expect(grants).toBe(0);
 });
+
+test("notification setup stays inside its card at phone width", async ({ page }, testInfo) => {
+  await signup(page, `voice-narrow-${Date.now()}@lares.test`, "password12", "Voice Narrow");
+  await completeOnboarding(page);
+  await openUserSettings(page, "voice");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const ownServer = page.getByRole("button", { name: "Use my own ntfy server" });
+  await ownServer.scrollIntoViewIfNeeded();
+  await captureScreenshot(page, testInfo, "voice-notifications-phone-width");
+  const overflow = await ownServer.evaluate((button) => {
+    const row = button.parentElement!.getBoundingClientRect();
+    return button.getBoundingClientRect().right - row.right;
+  });
+  expect(overflow).toBeLessThanOrEqual(0.5);
+});
