@@ -672,11 +672,15 @@ test("a bot's page shows in its reply, opens full screen, is shared by link and 
   await pageFrame(page, title).getByRole("link", { name: "https://example.com/metrics" }).click();
   const leave = page.getByRole("alertdialog", { name: "Open external link?" });
   await expect(leave).toContainText("example.com/metrics");
+  // Answered here, so the new tab does not depend on the network.
+  await page
+    .context()
+    .route("https://example.com/**", (route) => route.fulfill({ body: "Metrics" }));
   const [popup] = await Promise.all([
     page.context().waitForEvent("page"),
     leave.getByRole("button", { name: "Open", exact: true }).click(),
   ]);
-  expect(popup.url()).toBe("https://example.com/metrics");
+  await expect(popup).toHaveURL("https://example.com/metrics");
   await popup.close();
 
   await view.getByRole("button", { name: title }).click();
