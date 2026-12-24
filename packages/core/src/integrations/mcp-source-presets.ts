@@ -387,7 +387,11 @@ const google = (id: string, name: string, app: string, description: string): Sou
 
 /** MCP services offered as one-step sources. A preset with a URL always connects there. */
 export const MCP_SOURCE_PRESETS: SourcePreset[] = [
-  { ...google("gmail", "Gmail", "gmail", "Read, draft, and send email"), featured: true },
+  {
+    ...google("gmail", "Gmail", "gmail", "Read, draft, and send email"),
+    account: "email",
+    featured: true,
+  },
   {
     ...google("google-calendar", "Google Calendar", "calendar", "Read and schedule events"),
     featured: true,

@@ -1,6 +1,7 @@
 import * as z from "zod";
 import { SpaceAvailabilitySchema } from "../account/space-availability.js";
 import { Id } from "../ids.js";
+import { AccountKindSchema } from "./accounts.js";
 import { MCP_OAUTH_CLIENT_REQUIRED } from "./connector-errors.js";
 
 export const McpTransportSchema = z.enum(["streamable_http", "sse", "stdio"]);
@@ -187,6 +188,9 @@ export const McpSourcePresetSchema = z.object({
   signIn: z.boolean().optional(),
   /** A public server that takes no credential. */
   noAuth: z.boolean().optional(),
+  /** Connects with an address and app password instead, since signing in would need an OAuth
+   * client this server does not have. */
+  account: AccountKindSchema.optional(),
   featured: z.boolean().optional(),
   credentialHelpUrl: z.url({ protocol: /^https$/ }).optional(),
 });

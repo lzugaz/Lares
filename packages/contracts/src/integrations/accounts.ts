@@ -20,6 +20,8 @@ const AccountPresetSchema = z.object({
   domains: z.array(z.string()),
   /** The provider's own page about app passwords. */
   passwordHelpUrl: z.url().optional(),
+  /** Where the provider makes one, when it has a page of its own for that. */
+  passwordUrl: z.url().optional(),
   /** Why an app password cannot reach this provider. */
   unsupported: z.enum(["google_calendar", "microsoft_calendar", "microsoft_mail"]).optional(),
 });

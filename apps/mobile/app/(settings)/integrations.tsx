@@ -18,6 +18,7 @@ import {
   matchesWordPrefixes,
   pluginBrands,
   pluginCategories,
+  presetAccountItem,
   presetsOutsideCatalog,
 } from "@lares/core";
 import { pluginCategoryLabel } from "@lares/i18n/plugin-catalog";
@@ -210,7 +211,7 @@ export default function Integrations() {
     formProps,
   } = useCustomSourceForm({
     sourcePresets: presetsOutsideCatalog(sourcePresets, catalog).filter(
-      ({ url }) => !url || !addedEndpoints.has(url),
+      ({ url, account }) => !account && (!url || !addedEndpoints.has(url)),
     ),
     stale,
     authorizeMcp,
@@ -590,7 +591,8 @@ export default function Integrations() {
 
                 {directPresets
                   .filter(
-                    ({ url }) =>
+                    ({ url, account }) =>
+                      account ||
                       !url ||
                       !(showFeatured
                         ? addedEndpoints.has(url)
@@ -614,16 +616,24 @@ export default function Integrations() {
                           </Text>
                         ) : null}
                       </View>
-                      {preset.url && addedEndpoints.has(preset.url) ? (
+                      {!preset.account && preset.url && addedEndpoints.has(preset.url) ? (
                         <Text style={styles.secondary}>{t`Added`}</Text>
                       ) : (
                         <NativeActionButton
                           fill={false}
                           label={t`Connect`}
                           accessibilityLabel={t`Connect ${ph({ name: preset.name })}`}
-                          onPress={() =>
-                            startAdding({ id: preset.id, label: preset.name, kind: "mcp", preset })
-                          }
+                          onPress={() => {
+                            const account = presetAccountItem(preset, catalog);
+                            if (account) connect(account);
+                            else
+                              startAdding({
+                                id: preset.id,
+                                label: preset.name,
+                                kind: "mcp",
+                                preset,
+                              });
+                          }}
                           prominence="secondary"
                         />
                       )}

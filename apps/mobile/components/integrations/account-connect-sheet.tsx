@@ -40,7 +40,9 @@ export function AccountConnectSheet({
 
   const domain = email.trim().split("@")[1]?.toLowerCase() ?? "";
   const preset =
-    presets.find((row) => row.id === chosen) ?? presets.find((row) => row.domains.includes(domain));
+    presets.find((row) => row.id === chosen) ??
+    presets.find((row) => row.domains.includes(domain)) ??
+    presets.find((row) => row.name === title);
   const other = preset?.id === OTHER_ACCOUNT_PRESET;
   const servers = !other
     ? true
@@ -158,6 +160,15 @@ export function AccountConnectSheet({
             {field(preset?.passwordHelpUrl ? t`App password` : t`Password`, password, setPassword, {
               secureTextEntry: true,
             })}
+            {preset?.passwordUrl ? (
+              <Text
+                accessibilityRole="link"
+                style={styles.inlineLink}
+                onPress={() => void openExternalUrl(preset.passwordUrl as string)}
+              >
+                {t`Create an app password`}
+              </Text>
+            ) : null}
             {preset?.passwordHelpUrl ? (
               <Text
                 accessibilityRole="link"

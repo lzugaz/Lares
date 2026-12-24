@@ -6387,6 +6387,11 @@ msgstr "创建一个 Web OAuth 客户端，允许此重定向 URI，然后粘贴
 msgid "Create account"
 msgstr "创建账户"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "创建应用专用密码"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

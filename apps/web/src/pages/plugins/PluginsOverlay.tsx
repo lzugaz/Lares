@@ -17,6 +17,7 @@ import {
   installedPluginSelection,
   managedAppFor,
   organizationOfSpace,
+  presetAccountItem,
   presetsOutsideCatalog,
 } from "@lares/core";
 import {
@@ -257,6 +258,8 @@ export function PluginsOverlay({
   };
 
   function beginSource(kind: SourceKind, preset: McpSourcePreset | null = null) {
+    const account = presetAccountItem(preset, catalog);
+    if (account) return connect(account);
     if (preset?.url && addedMcpEndpoints(sources, mcpServers).has(preset.url)) {
       openAddView("manage");
       return;

@@ -6387,6 +6387,11 @@ msgstr "웹 OAuth 클라이언트를 만들고 이 리디렉션 URI를 허용한
 msgid "Create account"
 msgstr "계정 만들기"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "앱 비밀번호 만들기"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

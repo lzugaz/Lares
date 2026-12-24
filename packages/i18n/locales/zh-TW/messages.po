@@ -6388,6 +6388,11 @@ msgstr "建立網頁 OAuth 用戶端，允許此重新導向 URI，然後貼上�
 msgid "Create account"
 msgstr "建立帳號"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "建立應用程式密碼"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

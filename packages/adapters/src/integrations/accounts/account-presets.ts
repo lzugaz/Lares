@@ -31,6 +31,7 @@ export const EMAIL_PRESETS: readonly EmailPreset[] = [
     id: "gmail",
     name: "Gmail",
     domains: GMAIL,
+    passwordUrl: "https://myaccount.google.com/apppasswords",
     passwordHelpUrl: "https://support.google.com/accounts/answer/185833",
     imap: { host: "imap.gmail.com", port: 993 },
     smtp: { host: "smtp.gmail.com", port: 465 },
@@ -96,10 +97,11 @@ export function accountForm(kind: AccountKind): { kind: AccountKind; presets: Ac
   const presets: readonly AccountPreset[] = kind === "email" ? EMAIL_PRESETS : CALENDAR_PRESETS;
   return {
     kind,
-    presets: presets.map(({ id, name, domains, passwordHelpUrl, unsupported }) => ({
+    presets: presets.map(({ id, name, domains, passwordUrl, passwordHelpUrl, unsupported }) => ({
       id,
       name,
       domains,
+      ...(passwordUrl ? { passwordUrl } : {}),
       ...(passwordHelpUrl ? { passwordHelpUrl } : {}),
       ...(unsupported ? { unsupported } : {}),
     })),

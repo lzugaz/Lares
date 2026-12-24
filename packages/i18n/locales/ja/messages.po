@@ -6387,6 +6387,11 @@ msgstr "ウェブ用の OAuth クライアントを作成し、このリダイ�
 msgid "Create account"
 msgstr "アカウントを作成"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "アプリ パスワードを作成"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

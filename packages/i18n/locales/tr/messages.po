@@ -6387,6 +6387,11 @@ msgstr "Bir web OAuth istemcisi oluşturun, bu yönlendirme URI'sine izin verin,
 msgid "Create account"
 msgstr "Hesap oluştur"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "Uygulama şifresi oluştur"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

@@ -6387,6 +6387,11 @@ msgstr "Erstelle einen Web-OAuth-Client, erlaube diese Weiterleitungs-URI und f√
 msgid "Create account"
 msgstr "Konto erstellen"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "App-Passwort erstellen"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

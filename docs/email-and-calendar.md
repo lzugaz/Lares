@@ -5,7 +5,8 @@ standards IMAP, SMTP and CalDAV and need no app catalog.
 
 ## Connect
 
-Ask your bot to connect your email or calendar, or add **Other email account** or **Other calendar account** in
+For Gmail, choose **Gmail** in **Integrations**. For the rest, ask your bot to connect your email or
+calendar, or add **Other email account** or **Other calendar account** in
 **Integrations**. Enter your address and check the **Provider**; it is chosen for you when Lares
 knows the address. Choose **Other** to type your server's addresses.
 

@@ -6387,6 +6387,11 @@ msgstr "Crie um cliente OAuth web, permita este URI de redirecionamento e cole o
 msgid "Create account"
 msgstr "Criar Conta"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "Criar uma senha de app"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

@@ -247,7 +247,7 @@ export function PluginBrowse({
               description={preset.description ?? ""}
               logo={preset.logo}
               site={preset.site}
-              installed={Boolean(preset.url && addedEndpoints.has(preset.url))}
+              installed={Boolean(!preset.account && preset.url && addedEndpoints.has(preset.url))}
               onOpen={() => onOpenPreset(preset)}
             />
           ))}

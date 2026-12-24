@@ -27,6 +27,11 @@ vi.mock("../../lib/query/rpc", () => ({
   createSpaceRpc: () => api,
   selectedSpaceId: () => null,
 }));
+vi.mock("../../components/integrations/account-connect-dialog", () => ({
+  AccountConnectDialog: ({ kind, title }: { kind: string; title: string }) => (
+    <p data-testid="account-form">{`${title} by ${kind}`}</p>
+  ),
+}));
 vi.mock("../../lib/integrations/mcp-connect", () => ({
   connectMcpOauth: vi.fn(),
   mcpOAuthRedirectUri: () => "https://app.example.test/mcp/oauth/callback",
@@ -284,6 +289,39 @@ it("opens Manage for an already-added direct MCP source", async () => {
   await act(async () => added()?.click());
   expect(host.querySelector('[data-testid="integrations-source-form"]')).toBeNull();
   expect(host.textContent).toContain("Remove");
+});
+
+it("connects a preset by app password, even where its MCP server was already added", async () => {
+  const url = "https://mail.example.test/mcp";
+  api.connections.catalog.mockResolvedValue([
+    {
+      connectorId: "email_account",
+      slug: "email_account",
+      name: "Other email account",
+      logo: null,
+      connected: false,
+      noAuth: false,
+      accountKind: "email",
+    },
+  ]);
+  api.capabilities.sourcePresets.mockResolvedValue([
+    { id: "gmail", name: "Gmail", url, signIn: true, account: "email", featured: true },
+  ]);
+  api.capabilities.list.mockResolvedValue([{ id: "old", kind: "mcp", source: url, name: "Gmail" }]);
+  await act(async () =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <PluginsOverlay onClose={() => {}} />
+      </QueryClientProvider>,
+    ),
+  );
+  const add = () => host.querySelector<HTMLButtonElement>('button[aria-label="Add Gmail"]');
+  await vi.waitFor(() => expect(add()).not.toBeNull());
+  await act(async () => add()?.click());
+  expect(document.querySelector('[data-testid="account-form"]')?.textContent).toBe(
+    "Gmail by email",
+  );
+  expect(host.querySelector('[data-testid="integrations-source-form"]')).toBeNull();
 });
 
 it("keeps complete Unicode initials in the connected-app marks", async () => {

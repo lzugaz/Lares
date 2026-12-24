@@ -6387,6 +6387,11 @@ msgstr "צרו לקוח OAuth לאתר, אשרו את כתובת ההפניה ה
 msgid "Create account"
 msgstr "יצירת חשבון"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "יצירת סיסמת אפליקציה"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

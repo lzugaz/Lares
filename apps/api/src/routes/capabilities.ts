@@ -166,9 +166,15 @@ export function capabilitiesRoutes(ctx: RouterContext) {
         }));
       }),
       sourcePresets: authed.capabilities.sourcePresets.handler(async () =>
-        mcpSourcePresetsFor(
-          deps.env.webOrigin,
-          (await deps.integrationSettings?.configuredIds()) ?? [],
+        Promise.all(
+          mcpSourcePresetsFor(
+            deps.env.webOrigin,
+            (await deps.integrationSettings?.configuredIds()) ?? [],
+          ).map(async ({ account, ...preset }) =>
+            account && !(preset.url && (await mcpOAuth.hasDefaultClient(preset.url)))
+              ? { ...preset, account }
+              : preset,
+          ),
         ),
       ),
       catalogSearch: authed.capabilities.catalogSearch.handler(async ({ context, input }) => {

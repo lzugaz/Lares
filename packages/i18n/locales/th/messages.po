@@ -6381,6 +6381,11 @@ msgstr "สร้างไคลเอนต์ OAuth แบบเว็บ อ�
 msgid "Create account"
 msgstr "สร้างบัญชี"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "สร้างรหัสผ่านสำหรับแอป"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

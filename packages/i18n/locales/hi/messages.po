@@ -6387,6 +6387,11 @@ msgstr "एक वेब OAuth क्लाइंट बनाएँ, इस र
 msgid "Create account"
 msgstr "खाता बनाएं"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "ऐप पासवर्ड बनाएं"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

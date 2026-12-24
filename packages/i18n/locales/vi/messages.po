@@ -6387,6 +6387,11 @@ msgstr "Tạo ứng dụng khách OAuth web, cho phép URI chuyển hướng nà
 msgid "Create account"
 msgstr "Tạo tài khoản"
 
+#: apps/mobile/components/integrations/account-connect-sheet.tsx
+#: apps/web/src/components/integrations/account-connect-dialog.tsx
+msgid "Create an app password"
+msgstr "Tạo mật khẩu ứng dụng"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Create bot"

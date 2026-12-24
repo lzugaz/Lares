@@ -191,6 +191,15 @@ export function AccountConnectDialog({
                     connect.reset();
                   }}
                 >
+                  {preset?.passwordUrl ? (
+                    <Button
+                      variant="secondary"
+                      nativeButton={false}
+                      render={<a href={preset.passwordUrl} target="_blank" rel="noreferrer" />}
+                    >
+                      <Trans>Create an app password</Trans>
+                    </Button>
+                  ) : null}
                   {preset?.passwordHelpUrl ? (
                     <a
                       className="text-body-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"

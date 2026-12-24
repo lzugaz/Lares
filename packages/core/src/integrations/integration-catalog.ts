@@ -1,5 +1,6 @@
 import type {
   CapabilityInstall,
+  ConnectionCatalogItem,
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpServer,
@@ -26,6 +27,16 @@ export function mcpSourcePresetsFor(
       ? [preset]
       : [],
   );
+}
+
+/** The account to connect in a preset's place, under the preset's own name; undefined when the
+ * preset signs in by itself. */
+export function presetAccountItem(
+  preset: Pick<McpSourcePreset, "account" | "name" | "logo"> | null | undefined,
+  catalog: readonly ConnectionCatalogItem[],
+): ConnectionCatalogItem | undefined {
+  const item = preset?.account && catalog.find(({ accountKind }) => accountKind === preset.account);
+  return item ? { ...item, name: preset.name, logo: preset.logo ?? item.logo } : undefined;
 }
 
 const catalogKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
