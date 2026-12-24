@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Guides and release notes on the website.** [uselares.dev/docs](https://uselares.dev/docs/) has the user guides, and [Updates](https://uselares.dev/updates/) lists what changed in each release.
 - **Open things beside the chat.** A table a bot sends, a file preview and a link to one of your Tables now open in the panel next to the chat, with **Full view** and close.
 
-- **Keep typing while a bot replies.** Send a follow-up at any time, in a chat or a group: it shows in the chat at once and the bot takes it up in its current reply or right after. **Stop** stays beside **Send**.
+- **Keep typing while a bot replies.** Send a follow-up at any time, in a chat or a group: it shows in the chat at once and the bot takes it up in its current reply or right after. **Stop** stays beside **Send**. Stopping leaves a follow-up the bot had not read yet queued, and it is answered next.
 
 - **A bot's instruction files in its settings.** Next to **Instructions**, a bot's **Settings** now always list its memory, the shared memory every bot in the space reads, and a way to **About you**, so you can open and edit what shapes how it behaves.
 - **See your bots' computers.** **Settings → Computers** lists the Team Computer and each bot's own, with whether it is running and for how long, its size and disk use where known, and buttons to go to the bot or stop it.

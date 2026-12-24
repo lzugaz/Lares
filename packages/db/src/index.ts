@@ -117,6 +117,7 @@ export {
   createPendingSteeringRun,
   discardAnsweredSteering,
   handQueuedRunToWorkingRun,
+  keepUnreadFollowUps,
 } from "./threads/thread-steering.js";
 export * from "./threads/thread-takeover.js";
 export * from "./threads/tool-questions.js";

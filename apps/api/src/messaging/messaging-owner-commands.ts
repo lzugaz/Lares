@@ -104,7 +104,8 @@ export async function stopOwnerWork(
     return stop;
   }, THREAD_LOCK_TRANSACTION_OPTIONS);
   await deps.delivery.send([{ identityId: identity.id }]);
-  if (stop?.runIds.length) await finishThreadStop(deps, identity, target, stop);
+  if (stop?.runIds.length || stop?.continuationRunIds.length)
+    await finishThreadStop(deps, identity, target, stop);
 }
 
 /** The newest message this line sent the person, as it stood when their reply arrived. */
