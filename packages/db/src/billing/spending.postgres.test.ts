@@ -90,6 +90,7 @@ describePostgres("spending limit (PostgreSQL)", () => {
     ).toMatchObject({ refused: "unchecked" });
     expect(await as(() => spendingStatus(prisma, actor.userId))).toEqual({
       limit: { amount: 10_000, currency: "usd", period: "month" },
+      perPurchase: null,
       spent: 6_000,
       shown: true,
     });
@@ -162,6 +163,7 @@ describePostgres("spending limit (PostgreSQL)", () => {
     // A bot has paid, so the setting shows even without a card or wallet.
     expect(await as(() => spendingStatus(prisma, actor.userId))).toEqual({
       limit: null,
+      perPurchase: null,
       spent: 0,
       shown: true,
     });
@@ -310,6 +312,27 @@ describePostgres("spending limit (PostgreSQL)", () => {
     expect(await runAsTenant(stranger, () => recentPayments(prisma, actor.userId))).toEqual([]);
   });
 
+  it("holds each purchase to its own limit, which only its owner sees", async () => {
+    const actor = await seedUser();
+    const other = await seedUser();
+    const prisma = db!.prisma;
+    const as = <T>(fn: () => Promise<T>) => runAsTenant(actor, fn);
+    const perPurchase = { amount: 500, currency: "usd" as const };
+    await as(() => saveSpendingLimit(prisma, actor.userId, null, perPurchase));
+
+    expect(await as(() => recordPayment(prisma, payment(actor, 500)))).toBeNull();
+    expect(await as(() => recordPayment(prisma, payment(actor, 501)))).toEqual({
+      refused: "over_purchase_limit",
+      limit: perPurchase,
+    });
+    expect((await runAsTenant(other, () => spendingStatus(prisma, actor.userId))).perPurchase).toBe(
+      null,
+    );
+    // Saving the total alone leaves it.
+    await as(() => saveSpendingLimit(prisma, actor.userId, null));
+    expect((await as(() => spendingStatus(prisma, actor.userId))).perPurchase).toEqual(perPurchase);
+  });
+
   it("keeps one user's limit and payments from another", async () => {
     const actor = await seedUser();
     const other = await seedUser();
@@ -320,6 +343,7 @@ describePostgres("spending limit (PostgreSQL)", () => {
     await runAsTenant(actor, () => recordPayment(prisma, payment(actor, 100, { currency: "gbp" })));
     expect(await runAsTenant(other, () => spendingStatus(prisma, actor.userId))).toEqual({
       limit: null,
+      perPurchase: null,
       spent: 0,
       shown: false,
     });

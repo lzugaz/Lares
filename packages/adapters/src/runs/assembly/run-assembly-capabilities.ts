@@ -24,6 +24,7 @@ import {
 import { bestEffort, getLogger } from "@lares/logging";
 import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect.js";
 import { appendOutsideText, taskPromptIsOutside } from "../../approvals/review-target-sources.js";
+import { isPersonalAssistant } from "../../billing/shopping-status.js";
 import { loadGroupContext } from "../../bots/group-handoff.js";
 import { USER_CLOUD_AGENT_KEY_PREFIX } from "../../cloud-agents/cloud-agent-factory.js";
 import { recordComputerDisk } from "../../computers/computer-disk.js";
@@ -886,6 +887,7 @@ export async function selectRunTools(
       emailClaimable: Boolean(deps.inboundEmailDomain) && !emailName && run.userId === bot.userId,
       emailSend: Boolean(deps.email),
       privacyMode,
+      personalAssistant: await isPersonalAssistant(deps.prisma, run.userId, bot),
     }).filter(
       (tool) => tool.name !== "run_subagent" || backgroundHelpersAllowed({ trigger: run.trigger }),
     ),

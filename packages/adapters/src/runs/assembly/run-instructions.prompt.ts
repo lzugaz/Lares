@@ -1,5 +1,6 @@
 import { FLEET_WRITE_TOOL_NAMES } from "@lares/contracts";
 import { runReadsThreadHistory, toolRequiresExplicitApproval } from "@lares/core";
+import { SHOPPING_INSTRUCTION } from "../../billing/shopping.prompt.js";
 import { MODEL_CANNOT_SEE_MESSAGE } from "../../models/model-vision.prompt.js";
 import { SCHEDULE_TOOL_NAMES } from "../../tools/schedule-tools.js";
 import { recordKeepingInstruction } from "../tools/linked-tables.prompt.js";
@@ -485,6 +486,8 @@ export function userTurnInstructions(parts: {
   userComputer?: UserComputerState;
   /** The run can add table rows; `link` when it can also link a table. */
   recordTables?: { link: boolean };
+  /** The run is the personal assistant's and was offered shopping_status. */
+  shopping?: boolean;
 }): (string | undefined)[] {
   return [
     LARES_PLATFORM_INSTRUCTION,
@@ -504,6 +507,7 @@ export function userTurnInstructions(parts: {
     parts.taskCatalogInstruction,
     parts.workspaceInstruction,
     parts.recordTables ? recordKeepingInstruction(parts.recordTables.link) : undefined,
+    parts.shopping ? SHOPPING_INSTRUCTION : undefined,
     parts.agentEnvironmentInstruction,
     "A bot and a subagent are different. Never use both for the same request.",
     offeredBuiltinClause(

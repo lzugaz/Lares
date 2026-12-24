@@ -52,6 +52,22 @@ For a connected MCP app that offers events, tell the bot which app and change to
 look up which events and filters the app offers, then create or update the watch in chat. Lares
 checks for new events at the selected interval.
 
+### A product's price
+
+Ask ("tell me if this gets cheaper", "watch this until it's under 80"), press **Watch price** on a
+product card, or choose **When something changes** → **A product's price**. The bot checks the page
+every 6 to 24 hours and tells you when the price drops, or the first time it is at or below your
+target. Rises are recorded quietly. The routine shows the current and previous price; its switch
+turns it off.
+
+The price is read, without a model, from the data the page itself publishes for search engines. If a
+page states no price that way, states several (sizes, colors, related items) or changes currency,
+nothing is guessed: the watch turns off and says why. It does the same when a site's `robots.txt`
+closes the page to automated readers or the site refuses the request (401, 403, 407, 429, 451), and
+does not ask again until you turn it back on. A page that cannot be reached is tried once more at the
+next check. Pages that need a sign-in, or draw their price only with scripts, cannot be watched. A
+shop can publish a price that differs from what it charges at checkout.
+
 ### Webhook
 
 Gives you a URL and key. Any service that can send a POST request can start the routine.

@@ -16,18 +16,24 @@ import { Id } from "../ids.js";
  *   arguments; its result is the fingerprint.
  * - `http`: a public HTTPS endpoint, checked with GET without a computer.
  *   No custom headers, credentials, request body, or redirects are supported.
+ * - `price`: a public product page, read the same way. Only the price its own
+ *   structured data states counts; the routine runs when it drops or reaches
+ *   `target`.
  *
  * `track` (tool, command, and http) narrows a JSON result to its items: objects that
  * carry the first field are compared by the listed fields only, so a fetch
  * time or a snippet does not count as a change, and the note can say which
  * items are new, updated or gone.
  */
-export const ROUTINE_WATCH_KINDS = ["files", "command", "tool", "http", "mcp"] as const;
+export const ROUTINE_WATCH_KINDS = ["files", "command", "tool", "http", "price", "mcp"] as const;
 export const ROUTINE_WATCH_DEFAULT_MINUTES = 15;
 /** A bot's integration watch is often someone waiting for a reply, and a quiet check is free. */
 export const ROUTINE_TOOL_WATCH_DEFAULT_MINUTES = 5;
 /** Keep unattended checks from hammering computers or connected services. */
 export const ROUTINE_WATCH_MIN_MINUTES = 5;
+/** Shops are asked at most four times a day. */
+export const PRICE_WATCH_MIN_MINUTES = 360;
+export const PRICE_WATCH_HISTORY = 20;
 
 const MAX_MCP_ARGUMENT_BYTES = 16 * 1024;
 const MAX_MCP_ARGUMENT_DEPTH = 32;
@@ -93,6 +99,8 @@ export const RoutineWatchSchema = z
     tool: z.string().trim().min(1).max(200).optional(),
     url: z.string().trim().min(1).max(2000).optional(),
     args: z.record(z.string(), z.unknown()).optional(),
+    /** price: tell me once the price is at or below this, in the page's own currency. */
+    target: z.number().positive().max(1_000_000_000).optional(),
     mcpEvent: McpRoutineEventSchema.optional(),
     track: z.array(z.string().trim().min(1).max(100)).min(1).max(5).optional(),
     everyMinutes: z
@@ -114,7 +122,14 @@ export const RoutineWatchSchema = z
     if (value.kind === "command" && !value.command) {
       ctx.addIssue({ code: "custom", message: "Add a command to run", path: ["command"] });
     }
-    if (value.kind === "files" && value.track) {
+    if (value.kind !== "price" && value.target !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Only a price watch takes a target",
+        path: ["target"],
+      });
+    }
+    if ((value.kind === "files" || value.kind === "price") && value.track) {
       ctx.addIssue({
         code: "custom",
         message: "Tracked fields apply to a command, tool, or HTTP endpoint",
@@ -126,7 +141,7 @@ export const RoutineWatchSchema = z
         ctx.addIssue({ code: "custom", message: "Pick a tool to check", path: ["tool"] });
       }
     }
-    if (value.kind === "http") {
+    if (value.kind === "http" || value.kind === "price") {
       let valid = false;
       try {
         const url = new URL(value.url ?? "");
@@ -139,9 +154,25 @@ export const RoutineWatchSchema = z
         ctx.addIssue({ code: "custom", message: "Enter an HTTPS URL", path: ["url"] });
       }
     }
-  });
+  })
+  .overwrite((value) =>
+    value.kind === "price"
+      ? { ...value, everyMinutes: Math.max(value.everyMinutes, PRICE_WATCH_MIN_MINUTES) }
+      : value,
+  );
 export type RoutineWatch = z.infer<typeof RoutineWatchSchema>;
 export type RoutineWatchInput = z.input<typeof RoutineWatchSchema>;
+
+/** The prices a price watch read from the page's structured data. */
+const PriceWatchReadingSchema = z.object({
+  currency: z.string(),
+  amount: z.number(),
+  /** Each price the page has stated, oldest first; the last is `amount`. */
+  history: z.array(z.object({ amount: z.number(), at: z.string() })).max(PRICE_WATCH_HISTORY),
+  /** The target already reported, so it is told once. */
+  reported: z.number().optional(),
+});
+export type PriceWatchReading = z.infer<typeof PriceWatchReadingSchema>;
 
 export const ROUTINE_WATCH_OUTCOMES = ["baseline", "unchanged", "changed", "failed"] as const;
 
@@ -157,6 +188,7 @@ const RoutineWatchStateBase = z.object({
    * Kept so a change can be described, not just detected.
    */
   entries: z.record(z.string(), z.string()).optional(),
+  price: PriceWatchReadingSchema.optional(),
   /** What changed, or why the check failed, in a sentence or a short list. */
   detail: z.string().nullable(),
 });

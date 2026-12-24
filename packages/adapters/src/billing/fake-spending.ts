@@ -1,4 +1,4 @@
-import type { SpendingLimit } from "@lares/contracts";
+import type { PurchaseLimit, SpendingLimit } from "@lares/contracts";
 
 type PaymentRow = {
   operationKey: string;
@@ -12,9 +12,13 @@ type PaymentRow = {
 type Where = { operationKey?: string; userId?: string; currency?: string; releasedAt?: null };
 
 /** In memory, just the spending limit and payment calls the ledger makes. One user, no timezone. */
-export function fakeSpendingPrisma(initial: SpendingLimit | null = null) {
+export function fakeSpendingPrisma(
+  initial: SpendingLimit | null = null,
+  perPurchase: PurchaseLimit | null = null,
+) {
   const state = {
     limit: initial ? { ...initial, startsAt: new Date(0) } : null,
+    perPurchase,
     payments: [] as PaymentRow[],
   };
   const matches = (row: PaymentRow, where: Where) =>
@@ -26,6 +30,12 @@ export function fakeSpendingPrisma(initial: SpendingLimit | null = null) {
     spendingLimit: {
       findUnique: async ({ where }: { where: { userId: string } }) =>
         state.limit ? { userId: where.userId, updatedAt: new Date(0), ...state.limit } : null,
+    },
+    purchaseLimit: {
+      findUnique: async ({ where }: { where: { userId: string } }) =>
+        state.perPurchase
+          ? { userId: where.userId, updatedAt: new Date(0), ...state.perPurchase }
+          : null,
     },
     payment: {
       findUnique: async ({ where }: { where: { operationKey: string } }) =>

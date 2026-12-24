@@ -10,6 +10,11 @@ import {
   READ_USAGE_ARGS_ERROR,
   readUsageArgs,
 } from "../../billing/read-usage.tool-definition.js";
+import { shoppingStatus } from "../../billing/shopping-status.js";
+import {
+  SHOPPING_STATUS,
+  SHOPPING_STATUS_OUTSIDE_ERROR,
+} from "../../billing/shopping-status.tool-definition.js";
 import { argumentGiven } from "../../bots/update-bot-patch.js";
 import {
   credentialProxySignUpHeld,
@@ -134,6 +139,18 @@ const TOOL_HANDLERS = new Map<string, ToolHandler>([
     LIST_MODELS,
     async (ctx, call) => {
       return call.finish(await listModels(ctx.deps, { userId: ctx.run.userId, model: ctx.model }));
+    },
+  ],
+  [
+    SHOPPING_STATUS,
+    async (ctx, call) => {
+      const refused = readUsageRefusal(
+        ctx.source,
+        await isOwnUsageChat(ctx.deps.prisma, ctx),
+        await ctx.trust.receivedOutsideMessage(),
+      );
+      if (refused) return call.finish({ error: SHOPPING_STATUS_OUTSIDE_ERROR });
+      return call.finish(await shoppingStatus(ctx.deps.prisma, ctx.run));
     },
   ],
   [

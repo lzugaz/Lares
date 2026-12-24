@@ -559,9 +559,11 @@ describe("planActionGate", () => {
     }
   });
 
-  it("runs a purchase in Never ask, where only a block or the spending limit stops it", () => {
+  it("asks before the click that pays in Never ask, where a block still refuses it", () => {
+    expect(gate("never", { purchase: true, payClick: true, consequential: false })).toBe("ask");
+    expect(gate("never", { purchase: true, payClick: true, resolved: blocked })).toBe("deny");
+    // A saved card or login is typed without asking; the press that pays is what asks.
     expect(gate("never", { purchase: true, consequential: false })).toBe("allow");
-    expect(gate("never", { purchase: true, resolved: blocked })).toBe("deny");
   });
 
   it("runs reads in every mode", () => {

@@ -58,6 +58,7 @@ import {
 import { recordVaultItemUse } from "../secrets/vault/vault-activity.js";
 import type { SafeWebFetchOptions } from "../web/web-ssrf.js";
 import { fetchSafeHttpRequest } from "../web/web-ssrf.js";
+import { checkPriceWatch } from "./price-watch.js";
 import { endWatchPastItsEnd } from "./routine-end.js";
 import type { RoutineMcpEventBatch, RoutineMcpEvents } from "./routine-mcp-watch.js";
 import { checkRoutineMcpWatch, storedMcpWatchState } from "./routine-mcp-watch.js";
@@ -196,6 +197,7 @@ export function describeRoutineWatch(watch: RoutineWatch): string {
   if (watch.kind === "command") return `\`${watch.command ?? ""}\``;
   // A status URL can contain an access token, so do not copy it into messages.
   if (watch.kind === "http") return "HTTPS endpoint";
+  if (watch.kind === "price") return "a product price";
   return watch.tool ?? "";
 }
 
@@ -210,6 +212,7 @@ export async function checkRoutineWatch(
   if (watch.kind === "mcp")
     return checkRoutineMcpWatch(deps.mcpEvents, routine, watch.mcpEvent, now, filter);
   const previous = parseRoutineWatchState(routine.watchState);
+  if (watch.kind === "price") return checkPriceWatch(deps.http, watch, previous, now);
   const reading =
     watch.kind === "http"
       ? await readHttp(deps, watch, routine.id)
@@ -734,7 +737,8 @@ export async function tickRoutineWatch(
       if (error instanceof VaultKeyUnavailableError)
         getLogger().warn("routine.watch_deferred", { "routine.id": routine.id, error });
       // These wait a full interval and record the failure, so the next check can tell.
-      const remoteCheck = watch?.kind === "http" || watch?.kind === "mcp";
+      const remoteCheck =
+        watch?.kind === "http" || watch?.kind === "price" || watch?.kind === "mcp";
       const recorded = watch && (remoteCheck || oneMoreCheck);
       const retryAt = recorded
         ? nextRoutineWatchAt(watch, now)
@@ -751,6 +755,7 @@ export async function tickRoutineWatch(
                   retrying: true,
                   fingerprint: previous?.fingerprint ?? null,
                   ...(mcp ? { mcp } : {}),
+                  ...(previous?.price ? { price: previous.price } : {}),
                   ...(oneMoreCheck && previous?.entries ? { entries: previous.entries } : {}),
                   detail: error.message,
                 } satisfies StoredRoutineWatchState,
@@ -766,7 +771,11 @@ export async function tickRoutineWatch(
             spaceId: routine.spaceId,
             ...target,
             role: "system",
-            text: `The **${routine.name}** routine's ${label} check failed: ${error.message} I'll keep checking.`,
+            // A system line shows as plain text, and a price check gets only one more try.
+            text:
+              watch.kind === "price"
+                ? `${routine.name} routine: price check failed. ${error.message} I'll try once more at the next check.`
+                : `The **${routine.name}** routine's ${label} check failed: ${error.message} I'll keep checking.`,
           });
         }
       }
@@ -787,6 +796,7 @@ export async function tickRoutineWatch(
           outcome: "failed",
           fingerprint: corruptState ? null : (previous?.fingerprint ?? null),
           ...(mcp ? { mcp } : {}),
+          ...(previous?.price ? { price: previous.price } : {}),
           ...(!corruptState && previous?.entries ? { entries: previous.entries } : {}),
           detail: reason,
         } satisfies StoredRoutineWatchState,

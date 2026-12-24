@@ -14,6 +14,7 @@ import {
 } from "./billing.js";
 import {
   PaymentWalletStatusSchema,
+  PurchaseLimitSchema,
   SpendingLimitSchema,
   SpendingPaymentSchema,
   SpendingStatusSchema,
@@ -140,9 +141,16 @@ export const billingRpc = {
   /** The account's spending limit for payments its bots make. */
   spendingLimit: {
     get: oc.output(SpendingStatusSchema),
-    /** `null` removes the limit. */
+    /** `null` removes a limit; an omitted `perPurchase` is left as it is. */
     set: oc
-      .input(z.object({ limit: SpendingLimitSchema.nullable() }).strict())
+      .input(
+        z
+          .object({
+            limit: SpendingLimitSchema.nullable(),
+            perPurchase: PurchaseLimitSchema.nullable().optional(),
+          })
+          .strict(),
+      )
       .output(SpendingStatusSchema),
     /** The latest payments that count, newest first. */
     payments: oc.output(z.array(SpendingPaymentSchema)),

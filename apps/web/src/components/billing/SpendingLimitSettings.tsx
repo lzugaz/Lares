@@ -1,4 +1,5 @@
 import type {
+  PurchaseLimit,
   SpendingCurrency,
   SpendingLimit,
   SpendingPayment,
@@ -22,7 +23,7 @@ import {
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { formatRelativeTime } from "../../lib/locale/relative-time";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { SettingsGroup, SettingsRow } from "../settings/SettingsRows";
@@ -32,14 +33,14 @@ export function SpendingLimitSettings() {
   const { t, i18n } = useLingui();
   const queries = useSpaceQueries();
   const queryClient = useQueryClient();
+  const id = useId();
   const query = useQuery(queries.spendingLimit.get.queryOptions());
   const status = query.data;
-  const [editing, setEditing] = useState<SpendingLimit | null>(null);
-  const [amountText, setAmountText] = useState("");
+  const [editing, setEditing] = useState<Form | null>(null);
   const save = useSave({
     failed: t`Could not save spending limit`,
-    save: async (next: SpendingLimit | null, rpc) => {
-      const saved: SpendingStatus = await rpc.spendingLimit.set({ limit: next });
+    save: async (next: Limits, rpc) => {
+      const saved: SpendingStatus = await rpc.spendingLimit.set(next);
       await writeSaved(queryClient, queries.spendingLimit.get.queryKey(), () => saved);
     },
     onSaved: () => setEditing(null),
@@ -50,7 +51,8 @@ export function SpendingLimitSettings() {
     enabled: Boolean(status?.shown),
   }).data;
   if (!status?.shown) return null;
-  const { limit, spent } = status;
+  const { limit, perPurchase, spent } = status;
+  const set = Boolean(limit || perPurchase);
   const money = (amount: number, currency: string) =>
     formatMinorAmount(amount, currency, i18n.locale);
   const periods: Array<{ value: SpendingPeriod; label: string }> = [
@@ -76,14 +78,34 @@ export function SpendingLimitSettings() {
     return t`${shown} spent`;
   }
 
+  function each({ amount, currency }: PurchaseLimit) {
+    const shown = money(amount, currency);
+    return t`${shown} per purchase`;
+  }
+
   function edit() {
-    const start = limit ?? { amount: 0, currency: "usd" as const, period: "month" as const };
-    setEditing(start);
-    setAmountText(limit ? String(limit.amount / 100) : "");
+    setEditing({
+      perPurchase: perPurchase ? String(perPurchase.amount / 100) : "",
+      total: limit ? String(limit.amount / 100) : "",
+      currency: limit?.currency ?? perPurchase?.currency ?? "usd",
+      period: limit?.period ?? "month",
+    });
     save.reset();
   }
 
-  const amount = parseLimitInput(amountText);
+  // Either field may be left empty; what is filled must be an amount, and one must be.
+  function limits({ perPurchase, total, currency, period }: Form): Limits | null {
+    const [one, all] = [perPurchase, total].map((text) =>
+      text.trim() ? parseLimitInput(text) : undefined,
+    );
+    if (one === null || all === null || (one === undefined && all === undefined)) return null;
+    return {
+      limit: all ? { amount: all, currency, period } : null,
+      perPurchase: one ? { amount: one, currency } : null,
+    };
+  }
+
+  const next = editing ? limits(editing) : null;
   return (
     <SettingsGroup data-testid="spending-limit">
       <SettingsRow
@@ -92,10 +114,16 @@ export function SpendingLimitSettings() {
           editing ? null : (
             <>
               <span className="text-body-sm text-muted-foreground">
-                {limit ? summary(limit) : <Trans>None</Trans>}
+                {set ? (
+                  [perPurchase && each(perPurchase), limit && summary(limit)]
+                    .filter(Boolean)
+                    .join(", ")
+                ) : (
+                  <Trans>None</Trans>
+                )}
               </span>
               <Button variant="secondary" size="sm" onClick={edit}>
-                {limit ? <Trans>Edit</Trans> : <Trans>Set</Trans>}
+                {set ? <Trans>Edit</Trans> : <Trans>Set</Trans>}
               </Button>
             </>
           )
@@ -104,24 +132,41 @@ export function SpendingLimitSettings() {
         {limit && !editing ? (
           <p className="mt-1 text-body-sm text-muted-foreground">{spentText(limit)}</p>
         ) : null}
+        {set || editing ? (
+          <p className="mt-1 text-body-sm text-muted-foreground">
+            <Trans>
+              Checked against the total the page shows. A shop can charge something else.
+            </Trans>
+          </p>
+        ) : null}
         {editing ? (
           <form
             className="mt-2 flex flex-col gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              if (amount !== null) save.run({ ...editing, amount });
+              if (next) save.run(next);
             }}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <Input
-                aria-label={t`Amount`}
-                inputMode="decimal"
-                className="w-28"
-                value={amountText}
-                disabled={saving}
-                autoFocus
-                onChange={(event) => setAmountText(event.target.value)}
-              />
+              {(["perPurchase", "total"] as const).map((field, index) => (
+                <label
+                  key={field}
+                  htmlFor={`${id}-${field}`}
+                  className="flex items-center gap-2 text-body-sm text-muted-foreground"
+                >
+                  {field === "perPurchase" ? <Trans>Per purchase</Trans> : <Trans>Total</Trans>}
+                  <Input
+                    id={`${id}-${field}`}
+                    data-testid={field === "total" ? "spending-total" : "spending-per-purchase"}
+                    inputMode="decimal"
+                    className="w-24"
+                    value={editing[field]}
+                    disabled={saving}
+                    autoFocus={index === 0}
+                    onChange={(event) => setEditing({ ...editing, [field]: event.target.value })}
+                  />
+                </label>
+              ))}
               <Select
                 value={editing.currency}
                 onValueChange={(value) =>
@@ -168,13 +213,13 @@ export function SpendingLimitSettings() {
             </div>
             <FormActions
               destructive={
-                limit ? (
+                set ? (
                   <Button
                     type="button"
                     variant="destructive-secondary"
                     size="sm"
                     disabled={saving}
-                    onClick={() => save.run(null)}
+                    onClick={() => save.run({ limit: null, perPurchase: null })}
                   >
                     <Trash2 data-icon="inline-start" />
                     <Trans>Remove</Trans>
@@ -191,7 +236,7 @@ export function SpendingLimitSettings() {
               >
                 <Trans>Cancel</Trans>
               </Button>
-              <Button type="submit" size="sm" disabled={saving || amount === null}>
+              <Button type="submit" size="sm" disabled={saving || !next}>
                 <Trans>Save</Trans>
               </Button>
             </FormActions>
@@ -202,6 +247,14 @@ export function SpendingLimitSettings() {
     </SettingsGroup>
   );
 }
+
+type Form = {
+  perPurchase: string;
+  total: string;
+  currency: SpendingCurrency;
+  period: SpendingPeriod;
+};
+type Limits = { limit: SpendingLimit | null; perPurchase: PurchaseLimit | null };
 
 const FIRST_PAYMENTS = 5;
 

@@ -4,7 +4,7 @@ import type {
   RoutineEventTrigger,
   RoutineEventWhere,
 } from "@lares/contracts";
-import { ROUTINE_WATCH_MIN_MINUTES } from "@lares/contracts";
+import { PRICE_WATCH_MIN_MINUTES, ROUTINE_WATCH_MIN_MINUTES } from "@lares/contracts";
 import { mcpEventLabel } from "@lares/core/routine-presets";
 import { routineEventFieldText, routineMessageTriggerLabel } from "@lares/i18n/routine-event";
 import {
@@ -43,6 +43,7 @@ import { BotEmailAddressField } from "../../../components/BotEmailAddressField";
 import { InfoTooltip } from "../../../components/InfoTooltip";
 import { authClient } from "../../../lib/auth/auth";
 import { useCopyText } from "../../../lib/copy-text";
+import { formatPagePrice } from "../../../lib/routines/price-watch";
 import type { RoutineWatchDraft } from "../../../lib/routines/routine-draft";
 import { McpEventFields, mcpFilterSummary, useMcpEventCatalog } from "./mcp-event-fields";
 
@@ -67,6 +68,7 @@ export function WatchTriggerCard({
   const { i18n, t } = useLingui();
   const id = useId();
   const mcp = watch.kind === "mcp";
+  const minMinutes = watch.kind === "price" ? PRICE_WATCH_MIN_MINUTES : ROUTINE_WATCH_MIN_MINUTES;
   const catalog = useMcpEventCatalog(botId, watch);
   const { event, server } = catalog;
   const [editingTrigger, setEditingTrigger] = useState<boolean>();
@@ -138,12 +140,19 @@ export function WatchTriggerCard({
               onChange({
                 ...watch,
                 kind,
+                ...(kind === "price"
+                  ? {
+                      track: "",
+                      everyMinutes: Math.max(watch.everyMinutes, PRICE_WATCH_MIN_MINUTES),
+                    }
+                  : {}),
                 ...(kind === "mcp" || watch.kind === "mcp" ? { args: "{}" } : {}),
               })
             }
             options={[
               { value: "files", label: t`Files or folders on the computer` },
               { value: "http", label: t`An HTTPS endpoint` },
+              { value: "price", label: t`A product's price` },
               { value: "command", label: t`A command's output` },
               { value: "tool", label: t`An integration tool` },
               { value: "mcp", label: t`An MCP event` },
@@ -177,6 +186,31 @@ export function WatchTriggerCard({
               className="font-mono text-body-sm"
             />
           ) : null}
+          {watch.kind === "price" ? (
+            <>
+              <Input
+                aria-label={t`Product page URL`}
+                type="url"
+                placeholder="https://shop.example.com/product"
+                value={watch.url}
+                onChange={(e) => onChange({ ...watch, url: e.target.value })}
+                className="font-mono text-body-sm"
+              />
+              <label
+                htmlFor={`${id}-target`}
+                className="flex items-center gap-2 text-body text-muted-foreground"
+              >
+                <Trans>Target price (optional)</Trans>
+                <Input
+                  id={`${id}-target`}
+                  inputMode="decimal"
+                  value={watch.target}
+                  onChange={(e) => onChange({ ...watch, target: e.target.value })}
+                  className="w-24"
+                />
+              </label>
+            </>
+          ) : null}
           {watch.kind === "tool" ? (
             <>
               <Input
@@ -207,7 +241,7 @@ export function WatchTriggerCard({
               <Input
                 id={`${id}-every`}
                 type="number"
-                min={ROUTINE_WATCH_MIN_MINUTES}
+                min={minMinutes}
                 max={1440}
                 value={watch.everyMinutes || ""}
                 onChange={(e) =>
@@ -221,7 +255,7 @@ export function WatchTriggerCard({
                     ...watch,
                     everyMinutes: Math.min(
                       1440,
-                      Math.max(ROUTINE_WATCH_MIN_MINUTES, Math.round(watch.everyMinutes)),
+                      Math.max(minMinutes, Math.round(watch.everyMinutes)),
                     ),
                   })
                 }
@@ -230,7 +264,7 @@ export function WatchTriggerCard({
               <Trans>minutes</Trans>
             </label>
           ) : null}
-          {watch.kind !== "files" && watch.kind !== "mcp" ? (
+          {watch.kind !== "files" && watch.kind !== "mcp" && watch.kind !== "price" ? (
             <label
               htmlFor={`${id}-track`}
               className="block space-y-1.5 text-body text-muted-foreground"
@@ -266,6 +300,19 @@ export function WatchTriggerCard({
             </div>
           ) : null}
         </div>
+      ) : null}
+      {state?.price ? (
+        <ul className="mt-2 text-body-sm text-muted-foreground" data-testid="price-history">
+          {state.price.history
+            .slice(-5)
+            .reverse()
+            .map((entry) => (
+              <li key={entry.at} className="flex justify-between gap-4 tabular-nums">
+                <span>{formatPagePrice(entry.amount, state.price!.currency, i18n.locale)}</span>
+                <span>{new Date(entry.at).toLocaleDateString(i18n.locale || "en")}</span>
+              </li>
+            ))}
+        </ul>
       ) : null}
       {status ? (
         <p

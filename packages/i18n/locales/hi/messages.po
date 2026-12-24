@@ -509,6 +509,10 @@ msgstr "{count} मिनट पहले"
 msgid "{current} of {total}"
 msgstr "{total} में से {current}"
 
+#: apps/web/src/lib/routines/price-watch.ts
+msgid "{current}, was {before}"
+msgstr "{current}, पहले {before}"
+
 #: apps/web/src/pages/model-settings/local-model-suggestion.tsx
 msgid "{currentLabel} is too big for this computer to run comfortably. {label} will respond faster."
 msgstr "{currentLabel} इस कंप्यूटर पर आराम से चलने के लिए बहुत बड़ा है। {label} तेज़ी से जवाब देगा।"
@@ -949,6 +953,10 @@ msgid "{shown} in total"
 msgstr "कुल {shown}"
 
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "{shown} per purchase"
+msgstr "प्रति खरीद {shown}"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "{shown} spent"
 msgstr "{shown} खर्च हुए"
 
@@ -1212,6 +1220,10 @@ msgstr "टिकटों का एक कानबान बोर्ड, ज
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
 msgstr "एक मॉडल सामान्य कार्यों को अनुमोदित करता है और बाकी के बारे में आपसे पूछता है।"
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "A product's price"
+msgstr "किसी उत्पाद की कीमत"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2030,7 +2042,6 @@ msgid "AMD"
 msgstr "AMD"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "राशि"
 
@@ -3494,6 +3505,10 @@ msgstr "चेकबॉक्स"
 #: apps/web/src/components/tables/table-filters.tsx
 msgid "Checked"
 msgstr "चुना हुआ"
+
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Checked against the total the page shows. A shop can charge something else."
+msgstr "पेज पर दिखाए गए कुल से जाँच होती है। दुकान कोई और रकम ले सकती है।"
 
 #: apps/web/src/components/computers/ComputersUnavailableHint.tsx
 msgid "Checking computer setup…"
@@ -6045,6 +6060,10 @@ msgstr "सिखाना शुरू नहीं हो सका"
 msgid "Could not start the call"
 msgstr "कॉल शुरू नहीं हो सकी"
 
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Could not start the price watch"
+msgstr "कीमत पर नज़र रखना शुरू नहीं हो सका"
+
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/computers/BotComputers.tsx
@@ -7634,6 +7653,10 @@ msgstr "पासवर्ड दर्ज करें"
 #: apps/mobile/lib/api/endpoint.ts
 msgid "Enter a server URL"
 msgstr "सर्वर URL दर्ज करें"
+
+#: apps/web/src/lib/routines/routine-draft.ts
+msgid "Enter a target price above zero"
+msgstr "शून्य से बड़ी लक्ष्य कीमत डालें"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a valid email"
@@ -12273,6 +12296,10 @@ msgstr "भुगतान विफल रहा"
 msgid "Pending"
 msgstr "लंबित"
 
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
+msgid "Per purchase"
+msgstr "प्रति खरीद"
+
 #: apps/mobile/app/bot-settings.tsx
 msgid "Permissions"
 msgstr "अनुमतियाँ"
@@ -12593,6 +12620,14 @@ msgstr "पिछले सेटिंग्स अनुभाग"
 msgid "Previously: {value}"
 msgstr "पहले: {value}"
 
+#: apps/web/src/pages/routines/RoutineList.tsx
+msgid "Price watch"
+msgstr "कीमत पर नज़र"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Price: {product}"
+msgstr "कीमत: {product}"
+
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
 #: apps/web/src/pages/space/board-views.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -12643,6 +12678,10 @@ msgstr "प्रत्येक सदस्य के लिए निजी"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
 msgstr "अपने बॉट्स और समूहों वाला निजी वर्कस्पेस।"
+
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+msgid "Product page URL"
+msgstr "उत्पाद पेज का URL"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -15866,6 +15905,11 @@ msgstr "खोलने के लिए टैप करें"
 msgid "Target"
 msgstr "लक्ष्य"
 
+#: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Target price (optional)"
+msgstr "लक्ष्य कीमत (वैकल्पिक)"
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Taught"
 msgstr "सिखाया गया"
@@ -15894,6 +15938,10 @@ msgstr "तकनीकी विवरण"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Telegram no longer accepts this bot's token. Disconnect the bot and connect it again."
 msgstr "Telegram अब इस बॉट का टोकन स्वीकार नहीं करता। बॉट को डिस्कनेक्ट करके दोबारा कनेक्ट करें।"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Tell me the new price and link the product page."
+msgstr "मुझे नई कीमत बताएँ और उत्पाद पेज का लिंक दें।"
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
@@ -16812,6 +16860,7 @@ msgid "Topic watch"
 msgstr "विषय निगरानी"
 
 #: apps/mobile/components/cards/ask-receipt.tsx
+#: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Total"
@@ -17775,6 +17824,18 @@ msgstr "जगाएँ"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Wallet"
 msgstr "वॉलेट"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch"
+msgstr "नज़र रखें"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watch price"
+msgstr "कीमत पर नज़र रखें"
+
+#: apps/web/src/pages/shell/chat/watch-price-button.tsx
+msgid "Watching price"
+msgstr "कीमत पर नज़र है"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

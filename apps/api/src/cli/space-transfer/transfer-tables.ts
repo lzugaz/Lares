@@ -93,6 +93,7 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   user_action_approval_rules: byUser,
   user_action_auto_review_preferences: byUser,
   spending_limits: byUser,
+  purchase_limits: byUser,
   user_profiles: byUser,
   account_assistants: byUser,
   user_knowledge_folders: {

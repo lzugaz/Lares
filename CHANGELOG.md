@@ -9,9 +9,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - **Say it and it happens.** The floating box now does what you type or say on your own computer straight away, without a bot and without writing to a chat. "Open up google chrome and open new tab" and other plain commands need no model at all; the rest uses the model you chose. Anything that sends, buys, deletes or changes settings asks in the box first ([Do things from anywhere](docs/computer.md#do-things-from-anywhere)).
+- **Your Assistant helps with shopping.** It can find and compare products, set up price watches, tell you your spending limits and what counts against them, prepare a purchase up to your approval, and follow orders and returns using the apps you connected and the browser. It cannot change a limit or skip an approval.
+- **Price watches.** Ask a bot to track a product's price, or press **Watch price** on a product card, with an optional target price. It checks at most every six hours and tells you when the price drops or reaches the target. The bot's **Routines** show the current and previous price, and the switch turns the watch off ([price watches](docs/routines.md#a-products-price)).
+- **A limit per purchase.** Beside the total spending limit, **Settings → Approvals** can cap what one purchase may cost ([spending limit](docs/approvals.md#spending-limit)).
+- **Bots tell you when they are waiting on you.** A question, approval or sign-in you have not answered shows under **Waiting on you**, and you get up to three reminders, after 30 minutes, 4 hours and 24 hours, never between 22:00 and 08:00.
 
 ### Changed
 
+- **Paying always asks.** A click that pays now waits for your approval under **Never ask** too, so an unattended purchase waits for you instead of going through.
 - **Product cards fill themselves in.** When a bot shows products, a missing photo, price or rating is read from the shop's own page, and bots see a page's stated price and stock when they open it. A product without a photo still gets its card, and links go to the product itself, never to a search or a store's home page.
 - **"Show them to me" shows them here.** Bots are told to answer it with a card for each thing they named, in the same order, and to open a browser tab only when you ask them to open something.
 - **One card instead of a string of questions.** A bot can ask up to three questions on one card, answered together. Leave one blank and the bot decides.

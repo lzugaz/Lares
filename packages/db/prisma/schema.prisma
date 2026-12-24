@@ -130,6 +130,7 @@ model User {
   voiceCredentials            UserVoiceCredential[]
   paymentWallet               PaymentWallet?
   spendingLimit               SpendingLimit?
+  purchaseLimit               PurchaseLimit?
   payments                    Payment[]
   secrets                     Secret[]
   mcpServers                  McpServer[]
@@ -1925,6 +1926,18 @@ model SpendingLimit {
   updatedAt DateTime @updatedAt
 
   @@map("spending_limits")
+}
+
+/// The most one purchase may cost, apart from the total over a period. Minor units.
+model PurchaseLimit {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int
+  /// Lowercase ISO 4217 code.
+  currency  String
+  updatedAt DateTime @updatedAt
+
+  @@map("purchase_limits")
 }
 
 /// A payment the user approved, from a checkout click or their wallet, counted against the

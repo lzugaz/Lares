@@ -32,10 +32,11 @@ test("shows the spending limit once a card is saved, sets a monthly limit, and l
   const limit = settings.getByTestId("spending-limit");
   await expect(limit).toContainText("None");
   await limit.getByRole("button", { name: "Set", exact: true }).click();
-  await limit.getByRole("textbox", { name: "Amount" }).fill("200");
+  await limit.getByRole("textbox", { name: "Per purchase" }).fill("50");
+  await limit.getByRole("textbox", { name: "Total" }).fill("200");
   await captureScreenshot(page, testInfo, "spending-limit-edit");
   await limit.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(limit).toContainText("$200.00 a month");
+  await expect(limit).toContainText("$50.00 per purchase, $200.00 a month");
   await expect(limit).toContainText("$0.00 spent this month");
   await captureScreenshot(page, testInfo, "spending-limit-set");
 

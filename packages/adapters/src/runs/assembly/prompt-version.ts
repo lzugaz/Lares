@@ -126,6 +126,7 @@ export function promptVersionParts() {
             agentSkillsLine: "Skills.",
             taughtSkillsLine: undefined,
             replyGuidance: runReplyGuidance("user"),
+            shopping: true,
             disabledBuiltinTools,
             offeredFleetTools: FLEET_WRITE_TOOL_NAMES,
             followUpsOffered: true,
