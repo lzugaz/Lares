@@ -3760,6 +3760,7 @@ msgstr "Client secret (opsional)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5950,6 +5951,10 @@ msgstr "Tidak dapat membacakan"
 msgid "Could not speak that."
 msgstr "Tidak dapat membacakan itu."
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Could not start"
+msgstr "Tidak dapat dimulai"
+
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
 msgid "Could not start MCP OAuth"
@@ -8059,6 +8064,14 @@ msgstr "Selesai."
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "Menyelesaikan koneksi MCP…"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it now starts when you press Live."
+msgstr "Diperbaiki: kini dimulai saat Anda menekan Live."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: questions with a screenshot now go through."
+msgstr "Diperbaiki: pertanyaan dengan tangkapan layar kini terkirim."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -16675,6 +16688,7 @@ msgstr "Situs tepercaya"
 #: apps/web/src/components/pages/PageNotice.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/onboarding/first-bot.tsx

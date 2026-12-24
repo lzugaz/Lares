@@ -26,7 +26,7 @@ interface LiveApproval {
 }
 
 export interface LiveSnapshot {
-  phase: "starting" | "listening" | "working" | "paused" | "ended";
+  phase: "starting" | "failed" | "listening" | "working" | "paused" | "ended";
   heard: string;
   /** The tool under way, as its wire name; the page words it. */
   tool: string | null;
@@ -62,7 +62,10 @@ export interface LiveDeps {
   };
   ears: {
     listen(options: { endpointMs: number; onFinal: (text: string) => void }): void;
-    subscribe(listener: (state: { transcript: string; error?: string }) => void): () => void;
+    /** `retryable`: that attempt was lost, not the microphone. */
+    subscribe(
+      listener: (state: { transcript: string; error?: string; retryable?: boolean }) => void,
+    ): () => void;
     stop(): void;
     /** Words arrive while the person still speaks. */
     interim: boolean;
@@ -147,6 +150,13 @@ export function createLiveEngine(deps: LiveDeps) {
     await bestEffort("stop sharing the screen", deps.share.stop());
   }
 
+  /** A half-started session holds nothing; the bar stays to say why and to offer another try. */
+  async function couldNotStart() {
+    deps.desktop.release();
+    await teardown();
+    if (!ended) set({ phase: "failed" });
+  }
+
   async function end() {
     if (ended) return;
     ended = true;
@@ -218,8 +228,21 @@ export function createLiveEngine(deps: LiveDeps) {
     });
   }
 
-  function heard({ transcript, error }: { transcript: string; error?: string }) {
-    if (error) return set({ problem: error });
+  function heard({
+    transcript,
+    error,
+    retryable,
+  }: {
+    transcript: string;
+    error?: string;
+    retryable?: boolean;
+  }) {
+    if (error) {
+      set({ problem: error });
+      // Nothing else listens again after a lost attempt.
+      if (retryable) listen();
+      return;
+    }
     if (!transcript || ended) return;
     if (deps.voice.speaking()) {
       if (!isInterimCallBargeIn(transcript)) return;
@@ -325,7 +348,9 @@ export function createLiveEngine(deps: LiveDeps) {
         watchers.delete(watcher);
       };
     },
+    /** Starts the session, or tries again after one that failed to start. */
     async start() {
+      if (state !== INITIAL) set(INITIAL);
       try {
         // Refuses here, in plain words, when the bot's model cannot see or privacy mode forbids.
         await deps.share.start();
@@ -340,7 +365,10 @@ export function createLiveEngine(deps: LiveDeps) {
         const begun = await deps.begin();
         if (ended) return;
         if (begun === "declined") return void end();
-        if ("problem" in begun) return set({ problem: begun.problem });
+        if ("problem" in begun) {
+          set({ problem: begun.problem });
+          return void (await couldNotStart());
+        }
         const session = await deps.session.start(begun.deviceId);
         if (ended) return void bestEffort("end Live", deps.session.end(session.sessionId));
         sessionId = session.sessionId;
@@ -350,10 +378,8 @@ export function createLiveEngine(deps: LiveDeps) {
         listen();
       } catch (error) {
         if (ended) return;
-        // A half-started session holds nothing; the bar stays to say why.
         fail(error);
-        deps.desktop.release();
-        await teardown();
+        await couldNotStart();
       }
     },
     onThread(next: ThreadSnapshot | null) {

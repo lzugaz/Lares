@@ -3767,6 +3767,7 @@ msgstr "用戶端密鑰（選填）"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5957,6 +5958,10 @@ msgstr "無法朗讀"
 msgid "Could not speak that."
 msgstr "無法朗讀。"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Could not start"
+msgstr "無法啟動"
+
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
 msgid "Could not start MCP OAuth"
@@ -8066,6 +8071,14 @@ msgstr "已完成。"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "正在完成 MCP 連線…"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it now starts when you press Live."
+msgstr "已修正：現在按下 Live 即可啟動。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: questions with a screenshot now go through."
+msgstr "已修正：附帶螢幕截圖的問題現在可以送出。"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -16682,6 +16695,7 @@ msgstr "受信任的網站"
 #: apps/web/src/components/pages/PageNotice.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/onboarding/first-bot.tsx

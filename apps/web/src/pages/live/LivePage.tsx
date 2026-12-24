@@ -100,16 +100,19 @@ function LiveControls({
       (!spoken && state.reply),
   );
   useEffect(() => void onExpand(expanded), [expanded, onExpand]);
-  const level = useMicLevel(state.phase !== "starting" && state.phase !== "ended");
+  const failed = state.phase === "failed";
+  const level = useMicLevel(!failed && state.phase !== "starting" && state.phase !== "ended");
   const doing = state.approval
     ? t`Waiting for your approval`
     : state.phase === "starting"
       ? t`Starting`
-      : state.phase === "paused"
-        ? t`Paused while you use your computer`
-        : state.phase === "working"
-          ? toolLine(state.tool)
-          : t`Listening`;
+      : failed
+        ? t`Could not start`
+        : state.phase === "paused"
+          ? t`Paused while you use your computer`
+          : state.phase === "working"
+            ? toolLine(state.tool)
+            : t`Listening`;
 
   function toolLine(tool: string | null) {
     if (tool === "user_computer_observe") return t`Looking at the screen`;
@@ -139,11 +142,16 @@ function LiveControls({
           className="[app-region:no-drag]"
           onClick={() => void engine.end()}
         >
-          {t`Stop`}
+          {failed ? t`Close` : t`Stop`}
         </Button>
       </div>
       {state.problem ? <Notice tone="error">{state.problem}</Notice> : null}
-      {expanded ? (
+      {failed ? (
+        <Button size="sm" className="self-end" onClick={() => void engine.start()}>
+          {t`Try again`}
+        </Button>
+      ) : null}
+      {state.approval || state.waitingElsewhere || state.reply ? (
         <div className="min-h-0 flex-1 overflow-y-auto text-body-sm" dir="auto">
           {state.approval ? (
             <>

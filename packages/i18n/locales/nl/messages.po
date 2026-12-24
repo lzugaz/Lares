@@ -3766,6 +3766,7 @@ msgstr "Clientgeheim (optioneel)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5956,6 +5957,10 @@ msgstr "Spreken mislukt"
 msgid "Could not speak that."
 msgstr "Dat kon niet uitgesproken worden."
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Could not start"
+msgstr "Kon niet starten"
+
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
 msgid "Could not start MCP OAuth"
@@ -8065,6 +8070,14 @@ msgstr "Voltooid."
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "MCP-verbinding afronden…"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it now starts when you press Live."
+msgstr "Opgelost: start nu wanneer je op Live drukt."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: questions with a screenshot now go through."
+msgstr "Opgelost: vragen met een schermafbeelding komen nu aan."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -16681,6 +16694,7 @@ msgstr "Vertrouwde sites"
 #: apps/web/src/components/pages/PageNotice.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/onboarding/first-bot.tsx

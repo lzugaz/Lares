@@ -3760,6 +3760,7 @@ msgstr "Client secret (ไม่บังคับ)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5950,6 +5951,10 @@ msgstr "อ่านออกเสียงไม่สำเร็จ"
 msgid "Could not speak that."
 msgstr "อ่านออกเสียงไม่สำเร็จ"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Could not start"
+msgstr "เริ่มไม่ได้"
+
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
 msgid "Could not start MCP OAuth"
@@ -8059,6 +8064,14 @@ msgstr "เสร็จสิ้น"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "กำลังเชื่อมต่อ MCP…"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it now starts when you press Live."
+msgstr "แก้ไขแล้ว: ตอนนี้เริ่มทำงานเมื่อคุณกด Live"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: questions with a screenshot now go through."
+msgstr "แก้ไขแล้ว: คำถามที่แนบภาพหน้าจอส่งได้แล้ว"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -16675,6 +16688,7 @@ msgstr "เว็บไซต์ที่เชื่อถือ"
 #: apps/web/src/components/pages/PageNotice.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/onboarding/first-bot.tsx

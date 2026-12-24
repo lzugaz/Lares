@@ -11,6 +11,17 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.8": [
+    {
+      title: msg`Live mode`,
+      line: msg`Fixed: it now starts when you press Live.`,
+    },
+    {
+      title: msg`Ask about my screen`,
+      line: msg`Fixed: questions with a screenshot now go through.`,
+      opens: "computer",
+    },
+  ],
   "0.1.7": [
     {
       title: msg`Live mode`,

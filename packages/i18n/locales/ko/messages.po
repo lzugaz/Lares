@@ -3766,6 +3766,7 @@ msgstr "클라이언트 시크릿(선택 사항)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5956,6 +5957,10 @@ msgstr "읽어 주지 못했습니다"
 msgid "Could not speak that."
 msgstr "해당 내용을 읽어 주지 못했습니다."
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Could not start"
+msgstr "시작할 수 없음"
+
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/integrations/use-connection-actions.ts
 msgid "Could not start MCP OAuth"
@@ -8065,6 +8070,14 @@ msgstr "완료되었습니다."
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "MCP 연결을 마무리하는 중…"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it now starts when you press Live."
+msgstr "수정됨: 이제 Live를 누르면 시작됩니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: questions with a screenshot now go through."
+msgstr "수정됨: 이제 스크린샷이 첨부된 질문이 전송됩니다."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -16681,6 +16694,7 @@ msgstr "신뢰할 수 있는 사이트"
 #: apps/web/src/components/pages/PageNotice.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/onboarding/first-bot.tsx

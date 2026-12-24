@@ -6,9 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-24
+
 ### Fixed
 
-- **Live mode starts.** Pressing **Live** always ended in "Something went wrong"; it now starts.
+- **Live mode starts.** Pressing **Live** always ended in "Something went wrong"; it now starts. If it ever can't, the bar says so and offers **Try again**, and one request it could not transcribe no longer leaves it deaf.
 - **Asking about your screen.** A question with a screenshot attached no longer fails with "Could not reach the server".
 - **Updates say they are updates.** After the desktop app updates, its start screen now says "Updating Lares" and that your chats and settings stay as they are, instead of welcoming you as if you were installing it for the first time.
 
