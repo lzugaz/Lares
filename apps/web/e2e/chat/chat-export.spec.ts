@@ -28,7 +28,7 @@ test("a chat's menu exports the conversation as a Markdown file", async ({ page 
   const download = page.waitForEvent("download");
   await page.getByRole("menuitem", { name: "Export chat", exact: true }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("assistant-chat.md");
+  expect(file.suggestedFilename()).toBe("wick-chat.md");
   const markdown = await readFile((await file.path())!, "utf8");
   expect(markdown).toMatch(/^# Wick\n/);
   expect(markdown).toContain("Plan the launch for Friday");

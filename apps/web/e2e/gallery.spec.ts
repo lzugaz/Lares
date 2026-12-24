@@ -81,7 +81,7 @@ test("gallery renders every chat scenario in both themes", async ({ page }, test
     }
   }
 
-  await nav.getByRole("button", { name: "Questions" }).click();
+  await nav.getByRole("button", { name: "Questions", exact: true }).click();
   await nav.getByRole("button", { name: "Phone width" }).click();
   const phone = page.frameLocator('iframe[title="Phone preview"]');
   await expect(phone.getByText("Which city should I use?")).toBeVisible();

@@ -239,11 +239,9 @@ test("messaging settings show linked chat apps, channels, connections, and team 
   await expect(messagingSettings.getByText("+15551230001, Wick")).toBeVisible();
   await expect(messagingSettings.getByText("424242, Lead")).toBeVisible();
   // The request sentences follow the new language too.
+  await expect(messagingSettings.getByText("Wick이(가) Family에 초대되었습니다")).toBeVisible();
   await expect(
-    messagingSettings.getByText("Assistant이(가) Family에 초대되었습니다"),
-  ).toBeVisible();
-  await expect(
-    messagingSettings.getByText("Dana님의 Assistant이(가) Assistant에 연결하려고 합니다"),
+    messagingSettings.getByText("Dana님의 Wick이(가) Wick에 연결하려고 합니다"),
   ).toBeVisible();
   await expect(messagingSettings.getByRole("button", { name: "허용" })).toHaveCount(2);
 
