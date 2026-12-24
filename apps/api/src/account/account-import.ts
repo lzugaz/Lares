@@ -60,6 +60,7 @@ import type { SpaceDeletionDeps } from "../spaces/space-deletion.js";
 import { deleteSpaceWithContent } from "../spaces/space-deletion.js";
 import { isAccountHomePath } from "./account-home-path.js";
 import { inflateEntry, parseZipArchive, readExact, ZipFormatError } from "./account-zip-reader.js";
+import { assistantEvidence, handOverAssistant } from "./imported-assistant.js";
 import { WorkspaceImport } from "./move/import-workspace.js";
 import { openWithPassphrase } from "./move/passphrase-crypto.js";
 import type { ImportedIds, RestoreDeps } from "./move/restore-account.js";
@@ -443,6 +444,8 @@ class AccountImporter implements ArchiveSink {
   private lineLength = 0;
   private readonly repos;
   private secrets: AccountExportSecrets | null = null;
+  /** The imported bot most likely to have been the exporter's assistant. */
+  private assistant: { botId: string; evidence: number } | null = null;
   private readonly imported: ImportedIds = {
     spaces: new Map(),
     bots: new Map(),
@@ -563,6 +566,12 @@ class AccountImporter implements ArchiveSink {
     const restored = manifest.account
       ? await restoreAccount(this.deps, this.actor, manifest.account, this.secrets, this.imported)
       : null;
+    // The data is in; a failure here leaves an ordinary bot, not a reason to undo the import.
+    if (this.assistant)
+      await bestEffort(
+        "hand the assistant role to the imported bot",
+        handOverAssistant(this.deps, this.actor, this.assistant.botId),
+      );
     return {
       spaces,
       summary: {
@@ -1188,6 +1197,8 @@ class AccountImporter implements ArchiveSink {
     if (record.parentBotId)
       space.parentLinks.push({ botId: bot.id, parentBotId: record.parentBotId });
     if (record.conversationMode === "private") space.privateBots.push(bot.id);
+    const evidence = assistantEvidence(record);
+    if (evidence > (this.assistant?.evidence ?? 0)) this.assistant = { botId: bot.id, evidence };
   }
 
   private async writeMessages(space: SpaceImport) {
