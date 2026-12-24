@@ -1,12 +1,22 @@
 import { expect, test } from "@playwright/test";
-import { captureScreenshot, completeOnboarding, openBotPanel, signup } from "../helpers/helpers";
+import {
+  captureScreenshot,
+  completeOnboarding,
+  openBotPanel,
+  rpc,
+  signup,
+} from "../helpers/helpers";
 
 test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo) => {
   const stamp = Date.now();
   await signup(page, `avatar-studio-${stamp}@lares.test`, "password12", "Avatar Studio");
   await completeOnboarding(page);
-  await page.goto("/app");
-  await page.waitForURL(/\/app\/[^/]+$/);
+  // The Assistant's look is fixed, so this uses a bot of the person's own.
+  const bot = await rpc<{ id: string }>(page, "bots/create", {
+    name: "Alpha",
+    computerMode: "team",
+  });
+  await page.goto(`/app/${bot.id}`);
 
   await page.getByTestId("bot-settings-trigger").click();
   const settings = page.getByTestId("bot-settings");

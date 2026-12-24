@@ -19,15 +19,17 @@ test("agent-attached files appear as cards with previews and downloads", async (
   await captureScreenshot(page, testInfo, "current-file-card");
   await fileCard.click();
 
-  const textDialog = page.getByRole("dialog", { name: "result.txt" });
-  await expect(textDialog.getByText("Result notes")).toBeVisible();
+  // Beside the chat, a preview opens in the side panel.
+  const panel = page.getByTestId("side-panel");
+  await expect(panel.getByRole("heading", { name: "result.txt" })).toBeVisible();
+  await expect(panel.getByText("Result notes")).toBeVisible();
   await captureScreenshot(page, testInfo, "text-preview-open");
   const downloadPromise = page.waitForEvent("download");
-  await textDialog.getByRole("button", { name: "Download result.txt" }).click();
+  await panel.getByRole("button", { name: "Download result.txt" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("result.txt");
-  await page.keyboard.press("Escape");
-  await expect(textDialog).toHaveCount(0);
+  await panel.getByRole("button", { name: "Close panel" }).click();
+  await expect(panel).toHaveAttribute("data-panel", "closed");
 
   await expect(page.getByRole("button", { name: "Send" })).toBeVisible({ timeout: 30_000 });
   await composer.fill(
@@ -48,21 +50,14 @@ test("agent-attached files appear as cards with previews and downloads", async (
   });
   await previewButton.click();
 
-  const dialog = page.getByRole("dialog", { name: "preview.md" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("status", { name: "Loading preview…" })).toBeVisible();
-  await expect(dialog).not.toContainText("Loading preview…");
+  await expect(panel.getByRole("heading", { name: "preview.md" })).toBeVisible();
+  await expect(panel.getByRole("status", { name: "Loading preview…" })).toBeVisible();
+  await expect(panel).not.toContainText("Loading preview…");
   await captureScreenshot(page, testInfo, "markdown-preview-loading-spinner");
   releasePreview();
-  await expect(dialog.getByRole("heading", { name: "Project preview" })).toBeVisible();
-  const closeButton = dialog.getByRole("button", { name: "Close preview" });
-  const downloadButton = dialog.getByRole("button", { name: "Download preview.md" });
-  const copyButton = dialog.getByRole("button", { name: "Copy preview.md" });
-  await expect(closeButton).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(copyButton).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await expect(closeButton).toBeFocused();
+  await expect(panel.getByRole("heading", { name: "Project preview" })).toBeVisible();
+  const downloadButton = panel.getByRole("button", { name: "Download preview.md" });
+  await expect(panel.getByRole("button", { name: "Copy preview.md" })).toBeVisible();
   await captureScreenshot(page, testInfo, "markdown-preview-open");
 
   const markdownDownloadPromise = page.waitForEvent("download");
@@ -70,8 +65,10 @@ test("agent-attached files appear as cards with previews and downloads", async (
   const markdownDownload = await markdownDownloadPromise;
   expect(markdownDownload.suggestedFilename()).toBe("preview.md");
 
+  // Escape closes the panel from the control that opened it, which keeps focus.
+  await previewButton.focus();
   await page.keyboard.press("Escape");
-  await expect(dialog).toHaveCount(0);
+  await expect(panel).toHaveAttribute("data-panel", "closed");
   await expect(previewButton).toBeFocused();
 
   await expect(page.getByRole("button", { name: "Send" })).toBeVisible({ timeout: 30_000 });
@@ -84,10 +81,9 @@ test("agent-attached files appear as cards with previews and downloads", async (
   await expect(htmlPreviewButton).toBeVisible({ timeout: 30_000 });
   await htmlPreviewButton.click();
 
-  const htmlDialog = page.getByRole("dialog", { name: "page.html" });
-  await expect(htmlDialog).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "page.html" })).toBeVisible();
   // The viewer loads the network shell, which renders the document in a nested sandboxed frame.
-  const shell = htmlDialog.locator('iframe[title="page.html"]');
+  const shell = panel.locator('iframe[title="page.html"]');
   await expect(shell).toHaveAttribute("src", "/html-viewer.html");
   const preview = shell.contentFrame().locator("iframe#preview").contentFrame();
   await expect(preview.getByRole("heading", { name: "Rendered page" })).toBeVisible();

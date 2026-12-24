@@ -1,19 +1,18 @@
 import { expect, test } from "@playwright/test";
-import {
-  activeBotId,
-  captureScreenshot,
-  completeOnboarding,
-  rpc,
-  signup,
-} from "../helpers/helpers";
+import { captureScreenshot, completeOnboarding, rpc, signup } from "../helpers/helpers";
 
 test("user bubbles stay neutral while Send wears the avatar color in both themes", async ({
   page,
 }, testInfo) => {
   await signup(page, `bubble-colors-${Date.now()}@lares.test`, "password12", "Bubble Demo");
   await completeOnboarding(page);
-  await rpc(page, "bots/update", { botId: activeBotId(page), color: "#FF781C" });
-  await page.reload();
+  // The Assistant's look is fixed, so the color goes on a bot of the person's own.
+  const bot = await rpc<{ id: string }>(page, "bots/create", {
+    name: "Alpha",
+    computerMode: "team",
+  });
+  await rpc(page, "bots/update", { botId: bot.id, color: "#FF781C" });
+  await page.goto(`/app/${bot.id}`);
 
   const message = "Let's plan the week ahead.";
   const composer = page.getByRole("combobox", { name: /^Message/ });
