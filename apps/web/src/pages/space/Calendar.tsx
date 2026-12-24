@@ -205,7 +205,7 @@ export function CalendarPage() {
 
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden bg-background text-foreground">
-      <header className="app-drag flex flex-wrap items-center gap-2 border-b px-3 py-3 sm:gap-3 sm:px-4">
+      <header className="app-drag flex flex-wrap items-center gap-2 border-b py-3 pl-3 pr-[calc(0.75rem+var(--window-controls))] sm:gap-3 sm:pl-4">
         {desktopBridge() ? <WindowChrome className={rail ? "md:hidden" : undefined} /> : null}
         <div className="flex min-w-fit flex-1 items-center gap-1">
           <IconTooltip label={t`Back`}>

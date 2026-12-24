@@ -66,13 +66,36 @@ export function appWindowBackground(saved: SavedBackground | null, systemUsesDar
     : saved.color;
 }
 
-function windowChrome(platform: NodeJS.Platform) {
+/** The Windows caption buttons, drawn over the page in a color that reads on its background. */
+export function captionButtons(background: string) {
+  return {
+    color: "#00000000",
+    symbolColor: isDark(background) ? LIGHT_BACKGROUND : DARK_BACKGROUND,
+    height: 36,
+  };
+}
+
+/**
+ * `captionsOver` is the background of a Windows page that leaves room for the caption buttons
+ * (see `--window-controls` in the web styles); without it the window keeps its title bar.
+ */
+function windowChrome(platform: NodeJS.Platform, captionsOver: string | null) {
   const mac = platform === "darwin";
+  if (platform === "win32" && captionsOver !== null) {
+    return {
+      show: true,
+      autoHideMenuBar: true,
+      frame: true,
+      titleBarStyle: "hidden" as const,
+      titleBarOverlay: captionButtons(captionsOver),
+    };
+  }
   return {
     show: true,
     autoHideMenuBar: true,
     frame: mac || platform === "win32",
     titleBarStyle: mac ? ("hiddenInset" as const) : undefined,
+    titleBarOverlay: undefined,
     trafficLightPosition: mac ? { x: 16, y: 19 } : undefined,
   };
 }
@@ -86,13 +109,17 @@ export const APP_WINDOW_MIN_WIDTH = 390;
 export const APP_WINDOW_MIN_HEIGHT = 480;
 
 /** Opens as a window inside the screen's work area rather than filling it. */
-export function browserWindowOptions(platform: NodeJS.Platform, workArea: WorkArea) {
+export function browserWindowOptions(
+  platform: NodeJS.Platform,
+  workArea: WorkArea,
+  captionsOver: string | null = null,
+) {
   return {
     width: Math.min(1280, Math.round(workArea.width * 0.8)),
     height: Math.min(840, Math.round(workArea.height * 0.85)),
     minWidth: Math.min(APP_WINDOW_MIN_WIDTH, workArea.width),
     minHeight: Math.min(APP_WINDOW_MIN_HEIGHT, workArea.height),
-    ...windowChrome(platform),
+    ...windowChrome(platform, captionsOver),
   };
 }
 
@@ -114,7 +141,7 @@ export function setupWindowOptions(platform: NodeJS.Platform, workArea: WorkArea
     minWidth: Math.min(480, width),
     minHeight: Math.min(560, height),
     backgroundColor: DARK_BACKGROUND,
-    ...windowChrome(platform),
+    ...windowChrome(platform, DARK_BACKGROUND),
   };
 }
 

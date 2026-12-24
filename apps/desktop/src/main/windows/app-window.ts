@@ -52,6 +52,7 @@ import type { SavedBackground, SavedWindowBounds } from "./window-options.js";
 import {
   appWindowBackground,
   browserWindowOptions,
+  captionButtons,
   developmentIconFile,
   paintedBackground,
   parseSavedBackground,
@@ -319,9 +320,21 @@ export function createWindow(url: string, partition: string | null) {
   // A window being replaced may have moved within the save delay; record it so this one opens there.
   if (desktop.mainWindow && !desktop.mainWindow.isDestroyed()) saveWindowBounds(desktop.mainWindow);
   const saved = savedWindowBounds();
+  const openingBackground = appWindowBackground(
+    lastPaintedBackground(),
+    nativeTheme.shouldUseDarkColors,
+  );
+  // Another server's web app may be older and put its own buttons under the caption buttons.
+  const drawsCaptions =
+    process.platform === "win32" &&
+    servesBundledRenderer(url, desktop.currentSetup?.mode === "new");
   const win = new BrowserWindow({
-    ...browserWindowOptions(process.platform, screen.getPrimaryDisplay().workAreaSize),
-    backgroundColor: appWindowBackground(lastPaintedBackground(), nativeTheme.shouldUseDarkColors),
+    ...browserWindowOptions(
+      process.platform,
+      screen.getPrimaryDisplay().workAreaSize,
+      drawsCaptions ? openingBackground : null,
+    ),
+    backgroundColor: openingBackground,
     ...(saved === null
       ? {}
       : {
@@ -352,6 +365,7 @@ export function createWindow(url: string, partition: string | null) {
     const background = paintedBackground(color);
     if (background === null) return;
     win.setBackgroundColor(background);
+    if (drawsCaptions) win.setTitleBarOverlay(captionButtons(background));
     saveBackground({ color: background, systemUsesDarkColors: nativeTheme.shouldUseDarkColors });
   });
   win.on("unresponsive", () =>

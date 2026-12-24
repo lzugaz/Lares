@@ -23,15 +23,20 @@ describe("desktop window chrome", () => {
     expect(opts.trafficLightPosition).toEqual({ x: 16, y: 19 });
   });
 
-  it("uses the native Windows frame in the app and setup windows", () => {
-    for (const opts of [
-      browserWindowOptions("win32", laptop),
-      setupWindowOptions("win32", laptop),
-    ]) {
-      expect(opts.frame).toBe(true);
-      expect(opts.titleBarStyle).toBeUndefined();
-      expect(opts.trafficLightPosition).toBeUndefined();
-    }
+  it("draws only the caption buttons on Windows, in a color that shows on the page", () => {
+    const dark = browserWindowOptions("win32", laptop, "#171513");
+    expect(dark).toMatchObject({ frame: true, titleBarStyle: "hidden" });
+    expect(dark.titleBarOverlay?.symbolColor).toBe("#EFEBE3");
+    const light = browserWindowOptions("win32", laptop, "#EFEBE3");
+    expect(light.titleBarOverlay?.symbolColor).toBe("#171513");
+    expect(setupWindowOptions("win32", laptop).titleBarOverlay).toEqual(dark.titleBarOverlay);
+  });
+
+  it("keeps the Windows title bar for a server whose web app may not leave room", () => {
+    const opts = browserWindowOptions("win32", laptop);
+    expect(opts.frame).toBe(true);
+    expect(opts.titleBarStyle).toBeUndefined();
+    expect(opts.titleBarOverlay).toBeUndefined();
   });
 
   it("keeps Linux frameless so its in-app buttons control the window", () => {
@@ -81,7 +86,7 @@ describe("setup window chrome", () => {
   it("matches the app window chrome so first run looks like the product", () => {
     for (const platform of ["darwin", "win32", "linux"] as const) {
       const setup = setupWindowOptions(platform, laptop);
-      const app = browserWindowOptions(platform, laptop);
+      const app = browserWindowOptions(platform, laptop, "#171513");
       expect(setup.frame).toBe(app.frame);
       expect(setup.titleBarStyle).toBe(app.titleBarStyle);
     }

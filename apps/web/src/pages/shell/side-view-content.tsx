@@ -80,7 +80,7 @@ export function SideViewContent({ view }: { view: SideView }) {
   }
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-3">
+      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border pl-3 pr-[calc(0.75rem+var(--window-controls))]">
         <Title>{view.block.title || <Trans>Table</Trans>}</Title>
         <Controls />
       </div>

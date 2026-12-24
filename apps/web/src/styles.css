@@ -37,10 +37,51 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* On Windows the desktop app draws the caption buttons over the page's top right corner. The top row
+   that reaches that corner leaves `--window-controls` free on its right. Where a row is too narrow for
+   that, or starts from the right, everything moves below them by `--window-controls-top` instead.
+   Both are zero everywhere else. */
+:root {
+  --window-controls-area: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+  --window-controls: var(--window-controls-area);
+  --window-controls-top: 0px;
+}
+:root[dir="rtl"] {
+  --window-controls: 0px;
+  --window-controls-top: env(titlebar-area-height, 0px);
+}
+@media (max-width: 47.99rem) {
+  :root {
+    --window-controls: 0px;
+    --window-controls-top: env(titlebar-area-height, 0px);
+  }
+}
+main:has(~ [data-testid="side-panel"][data-open]) {
+  --window-controls: 0px;
+}
+[data-slot="sidebar-container"],
+[data-slot="sheet-content"] {
+  padding-top: var(--window-controls-top);
+}
+/* With no title bar, the window drags by the strip beside the caption buttons on every page. What
+   takes clicks there comes later in the document, so it can take itself out of the strip. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(titlebar-area-height, 0px);
+  -webkit-app-region: drag;
+}
+:where([data-slot$="-content"], [data-slot="sonner-toast"]),
+:where(header, form, [data-testid="side-panel"], [data-testid="mail-page"])
+  :where(a, button, input, select, textarea) {
+  -webkit-app-region: no-drag;
+}
+
 /* viewport-fit=cover lets the shell reach the screen edges; keep it clear of notches and the home indicator. */
 #root {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
-    env(safe-area-inset-left);
+  padding: calc(env(safe-area-inset-top) + var(--window-controls-top)) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 /* Switching spaces in place (pages/shell/space-switch.ts): the sidebar holds still while the

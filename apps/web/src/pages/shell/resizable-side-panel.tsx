@@ -141,6 +141,7 @@ export function ResizableSidePanel({
       data-testid="side-panel"
       data-panel={panel}
       data-overlay={overlay || undefined}
+      data-open={open || undefined}
       style={{ "--panel-width": `${width}px` } as CSSProperties}
       className={`absolute inset-y-0 end-0 flex min-h-0 shrink-0 flex-col overflow-hidden bg-background focus:outline-none ${full ? "z-40 w-full" : `z-20 ${overlay ? "md:absolute" : "md:relative"} ${open ? "w-full max-w-[384px] border-s border-sidebar-border md:w-(--panel-width) md:max-w-none" : "pointer-events-none w-0"}`} ${dragging ? "" : "transition-[width] duration-150 ease-out motion-reduce:transition-none"}`}
     >

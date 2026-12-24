@@ -61,7 +61,7 @@ export function AccountMenu({
             <Button
               variant="ghost"
               size="icon"
-              className="app-no-drag fixed top-4 right-6 text-muted-foreground"
+              className="app-no-drag fixed top-4 right-[calc(1.5rem+var(--window-controls-area))] text-muted-foreground"
             />
           }
         >

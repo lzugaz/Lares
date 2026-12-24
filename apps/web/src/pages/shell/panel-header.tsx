@@ -18,7 +18,7 @@ export function PanelHeader({
 }) {
   return (
     <div
-      className={`sticky top-0 z-10 -mx-5 flex items-center bg-background px-5 pt-3 pb-3.5 md:pt-2 md:pb-4.5 ${align === "end" ? "justify-end gap-2" : "justify-between"}`}
+      className={`sticky top-0 z-10 -mx-5 flex items-center bg-background pl-5 pr-[calc(1.25rem+var(--window-controls))] pt-3 pb-3.5 md:pt-2 md:pb-4.5 ${align === "end" ? "justify-end gap-2" : "justify-between"}`}
     >
       {children}
     </div>

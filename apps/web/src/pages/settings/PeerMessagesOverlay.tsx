@@ -115,7 +115,7 @@ export function PeerMessagesOverlay({
         {/* macOS keeps its native window controls on the physical left. */}
         <div
           dir={chromeKind === "darwin" ? "ltr" : undefined}
-          className={`app-drag grid items-center gap-4 border-b border-sidebar-border px-[18px] py-3.5 ${
+          className={`app-drag grid items-center gap-4 border-b border-sidebar-border py-3.5 pl-[18px] pr-[calc(18px+var(--window-controls-area))] ${
             hasWindowChrome
               ? "grid-cols-[72px_minmax(0,1fr)_72px]"
               : "grid-cols-[1.75rem_minmax(0,1fr)_1.75rem]"

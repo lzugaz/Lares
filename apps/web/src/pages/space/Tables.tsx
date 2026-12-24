@@ -152,7 +152,7 @@ export function TablesPage({
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden bg-background text-foreground">
       <header
-        className={`flex flex-wrap items-center gap-2 border-b px-3 py-3 ${beside ? "" : "app-drag sm:gap-3 sm:px-4"}`}
+        className={`flex flex-wrap items-center gap-2 border-b py-3 pl-3 ${beside ? "pr-3" : "app-drag pr-[calc(0.75rem+var(--window-controls))] sm:gap-3 sm:pl-4"}`}
       >
         {desktopBridge() && !beside ? (
           <WindowChrome className={rail ? "md:hidden" : undefined} />

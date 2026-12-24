@@ -40,6 +40,11 @@ body {
   flex: none;
 }
 
+/* The Windows caption buttons sit over the page's top right corner. */
+html[data-platform="win32"] .titlebar {
+  padding-right: calc(14px + 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+}
+
 html[data-platform="darwin"] .titlebar {
   padding-left: 88px;
 }
