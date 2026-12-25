@@ -242,4 +242,16 @@ describe("screen helper", () => {
     // It can't start over a second time.
     expect(hard!.tools.map((tool) => tool.name)).not.toContain("take_time");
   });
+
+  it("does not count a step that failed as done when it starts over", async () => {
+    const helper = setup({
+      calls: [
+        ["do_steps", { steps: [{ kind: "open", app: "Mial" }] }],
+        ["take_time", { notes: "Mial is not there" }],
+      ],
+      run: { completed: 0, missing: ["Mial"] },
+    });
+    await helper.run("sort out everything Ana asked me for this week");
+    expect(helper.requests[1]!.prompt).not.toContain("already_done");
+  });
 });

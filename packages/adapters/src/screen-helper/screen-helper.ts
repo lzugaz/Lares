@@ -544,12 +544,15 @@ async function useComputer(
     const { steps, last } = parsed.data;
     if (work.asks || stepsNeedTap(steps, { asked: input.text, sawScreen: seen.size > 0 }))
       await confirm(steps.map(shownStep));
+    const before = did.length;
     for (const step of steps) emit({ type: "step", step: shownStep(step) });
     const result = await computer<HostScreenRunResult>({
       method: "screenRun",
       steps,
       ...(last ? {} : { report: true }),
     });
+    // What did not work is still to be done, should the task start over.
+    if ("missing" in result || "error" in result) did.length = before;
     if ("missing" in result) return { error: screenHelperMissingApps(result.missing) };
     if ("error" in result && result.problem !== "no-field" && result.problem !== "no-window")
       throw stopped(result);
@@ -605,6 +608,7 @@ async function useComputer(
           },
         )));
     if (!runs) await confirm(shown);
+    const before = did.length;
     for (const step of shown) emit({ type: "step", step });
     const result = await computer<HostScreenActResult>({
       method: "screenAct",
@@ -613,6 +617,7 @@ async function useComputer(
       front: true,
     });
     if (last && !result.error) return FINISHED;
+    if (result.error) did.length = Math.min(did.length, before + result.completed);
     const note = `completed ${result.completed} of ${actions.length}${
       result.error ? `; stopped: ${result.error}` : ""
     }\n`;
