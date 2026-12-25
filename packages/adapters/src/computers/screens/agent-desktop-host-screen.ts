@@ -88,6 +88,12 @@ interface Target {
 
 const LAUNCH_WAIT_MS = 4_000;
 const OBSERVE_TIMEOUT_MS = "8000";
+/** How long a browser gets to describe its page: it only starts to once something asks. */
+const PAGE_ROWS_WAIT_MS = 6_000;
+const PAGE_ROWS_AGAIN_MS = 250;
+/** What a browser shows in place of a page it has not described yet, and the page itself. */
+const PAGE_MISSING = /"Chrome Legacy Window"/;
+const PAGE_ROWS = /^\s*- (?:\[\d+\] )?document\b/m;
 const REF = /^@([^:\s]+):e(\d+)$/;
 // The OS calls the app primary shortcut modifier ctrl on Windows; cmd there is the Windows key.
 const MODIFIERS = { cmd: "ctrl", ctrl: "ctrl", option: "alt", shift: "shift" } as const;
@@ -326,7 +332,8 @@ export function createAgentDesktopHostScreen(
     const visit = (node: AgentDesktopNode, depth: number, within?: string) => {
       // Rows that say nothing, or repeat the button or link they sit in, only cost reading time.
       const says = node.name?.trim() || node.value?.trim() || node.description?.trim();
-      if (!node.ref_id && (!says || (node.role === "statictext" && node.name === within))) {
+      const usable = node.ref_id && (says || !node.states?.includes("disabled"));
+      if (!usable && (!says || (node.role === "statictext" && node.name === within))) {
         if (node.subtree_truncated) truncated = true;
         for (const child of node.children ?? []) visit(child, depth, within);
         return;
@@ -375,14 +382,32 @@ export function createAgentDesktopHostScreen(
     );
   }
 
+  /** A window's rows once they are worth reading: the first look at an app often falls short. */
+  async function wholeRows(found: Target, signal: AbortSignal) {
+    return pollUntil(
+      async () => {
+        const read = await rows(found, signal).catch((error) => {
+          if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
+          throw error;
+        });
+        return read && (!PAGE_MISSING.test(read.tree) || PAGE_ROWS.test(read.tree)) && read;
+      },
+      {
+        intervalMs: PAGE_ROWS_AGAIN_MS,
+        timeoutMs: PAGE_ROWS_WAIT_MS,
+        signal,
+        onTimeout: () => rows(found, signal),
+      },
+    );
+  }
+
   async function observeTarget(
     found: Target,
     signal: AbortSignal,
-    query?: string,
-    picture = true,
+    { query, picture = true, front }: { query?: string; picture?: boolean; front?: boolean } = {},
   ): Promise<HostScreenObservation> {
     const [{ tree, title }, image] = await Promise.all([
-      rows(found, signal, query),
+      front && !query ? wholeRows(found, signal) : rows(found, signal, query),
       // The tree is what bots act on; a window that refuses capture still has one.
       picture
         ? screenshot(found, signal).catch((error) => {
@@ -529,6 +554,37 @@ export function createAgentDesktopHostScreen(
       );
   }
 
+  /** What has the keyboard: the innermost match, inside the window and page that hold it. */
+  async function focused(found: Pick<Target, "name" | "windowId">, signal: AbortSignal) {
+    const data = (await call(
+      found.name,
+      ["find", "--window-id", found.windowId, "--state", "focused=true", "--limit", "20"],
+      signal,
+    )) as { matches?: AgentDesktopNode[] } | null;
+    return data?.matches?.findLast((match) => match.ref_id)?.ref_id;
+  }
+
+  /** The middle of an element on the screen. */
+  async function centre(app: string, element: string, signal: AbortSignal) {
+    const data = (await call(app, ["get", element, "--property", "bounds"], signal)) as {
+      value?: AgentDesktopWindow["bounds"];
+    } | null;
+    const box = data?.value;
+    if (!box?.width || !box.height)
+      throw new HostScreenError("That element is not on the screen. Scroll to it first.");
+    return { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) };
+  }
+
+  async function clickOn(
+    found: Pick<Target, "name" | "windowId">,
+    element: string,
+    signal: AbortSignal,
+  ) {
+    const at = await centre(found.name, element, signal);
+    await call(found.name, ["focus-window", "--window-id", found.windowId], signal);
+    await call(found.name, ["--headed", "mouse-click", `--xy=${at.x},${at.y}`], signal);
+  }
+
   /** Types as the person would, into one element or whatever has the keyboard. */
   async function typeText(
     found: Pick<Target, "name" | "windowId">,
@@ -543,13 +599,19 @@ export function createAgentDesktopHostScreen(
       // Typed text carries no Enter, so each line break is pressed.
       if (index) await pressKeys(found, { key: "return" }, signal);
       if (!line) continue;
-      const field = element ?? (await first(run, ["find", ...scope, "--state", "focused=true"]));
+      const field = element ?? (await focused(found, signal));
       if (!field)
         throw new HostScreenError(
           "Click where the text should go, then ask for it again.",
           "no-field",
         );
-      await run("--headed", "type", "--", field, line);
+      const type = () => run("--headed", "type", "--", field, line);
+      await type().catch(async (error) => {
+        if (!element || !(error instanceof AgentDesktopError) || !error.notDelivered) throw error;
+        // Some fields only take the keyboard once they are really clicked.
+        await clickOn(found, element, signal);
+        await type();
+      });
     }
   }
 
@@ -565,9 +627,9 @@ export function createAgentDesktopHostScreen(
           else if (action.double) await run("--headed", "double-click", "--", element);
           else
             await run("--headed", "click", "--", element).catch((error) => {
-              // Something may cover it, or it may be scrolled away: it can still be clicked unseen.
               if (!(error instanceof AgentDesktopError) || !error.notDelivered) throw error;
-              return run("click", "--", element);
+              // A text field, say, has nothing to press, but the mouse can click it.
+              return clickOn(found, element, signal);
             });
           return;
         }
@@ -624,12 +686,7 @@ export function createAgentDesktopHostScreen(
         if (!options.mark) throw new HostScreenError("Nothing can be drawn on this screen.");
         const { label, shape } = action;
         if (element) {
-          const box = (await run("get", element, "--property", "bounds")) as {
-            value?: AgentDesktopWindow["bounds"];
-          } | null;
-          if (!box?.value?.width) throw new HostScreenError("That element is not on the screen.");
-          const { x, y, width, height } = box.value;
-          return options.mark({ x: x + width / 2, y: y + height / 2 }, { label, shape });
+          return options.mark(await centre(found.name, element, signal), { label, shape });
         }
         if (action.x === undefined || action.y === undefined)
           throw new HostScreenError("mark needs an element or both x and y.");
@@ -693,7 +750,11 @@ export function createAgentDesktopHostScreen(
     front,
     async observe(scope, app, observeOptions) {
       const { query, image, front } = observeOptions ?? {};
-      return observeTarget(await target(app, scope.signal, front), scope.signal, query, image);
+      return observeTarget(await target(app, scope.signal, front), scope.signal, {
+        query,
+        picture: image,
+        front,
+      });
     },
     act(scope, app, actions, actOptions) {
       const byHand = actOptions?.front === true;
@@ -708,7 +769,10 @@ export function createAgentDesktopHostScreen(
         },
         // The rows say what changed; whoever watches asks for a picture when they are not enough.
         async () =>
-          observeTarget(await target(app, scope.signal), scope.signal, undefined, !byHand),
+          observeTarget(await target(app, scope.signal), scope.signal, {
+            picture: !byHand,
+            front: byHand,
+          }),
         scope.guard,
       );
     },
