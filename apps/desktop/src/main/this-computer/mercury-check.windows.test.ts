@@ -29,6 +29,13 @@ const row = (tree: string, wanted: RegExp) => {
   return line ? Number(/\[(\d+)\]/.exec(line)![1]) : undefined;
 };
 
+let bin = "";
+const driver = async (...args: string[]) => {
+  const { readdir } = await import("node:fs/promises");
+  const { execFile } = await import("node:child_process");
+  const exe = (await readdir(bin, { recursive: true })).find((name) => name.endsWith(".exe"))!;
+  return new Promise((resolve) => execFile(path.join(bin, exe), args, (_error, out) => resolve(String(out).trim().slice(0, 600))));
+};
 describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real apps", () => {
   let dir: string;
   let screen: HostScreen;
@@ -53,6 +60,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       },
       mark: async (at, mark) => console.log("MARK", JSON.stringify({ at, mark })),
     })!;
+    bin = path.join(dir, "bin");
     console.log(JSON.stringify(await screen.apps!(scope)));
   }, 120_000);
 
@@ -125,92 +133,72 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
     await act("scroll", [{ kind: "scroll", direction: "down", amount: 5 }]);
   }, 180_000);
 
-  it("opens YouTube and clicks the first video", async () => {
-    const opened = await timed("open youtube", () =>
-      screen.run!(
-        scope,
-        [
-          {
-            kind: "url",
-            url: "https://www.youtube.com/results?search_query=blender+open+movie",
-            browser: "Google Chrome",
-          },
-        ],
-        { report: true },
-      ),
-    );
-    console.log("OPENED", JSON.stringify(opened));
-    const app = "front" in opened ? opened.front! : "chrome";
-    let seen = await timed("observe youtube", () => screen.observe(scope, app, front));
-    console.log(seen.title, seen.tree.length, seen.tree.slice(0, 14_000));
-    console.log(`SHOT:youtube:${seen.image?.data}`);
-    await sleep(4_000);
-    seen = await timed("observe youtube again", () => screen.observe(scope, app, front));
-    console.log("LATER", seen.title, seen.tree.length, seen.tree.slice(0, 14_000));
-    const video = row(seen.tree, /(minutes|seconds|hour)/i);
-    console.log("VIDEO", video);
-    const clicked = await timed("click video", () =>
-      screen.act(scope, app, [{ kind: "click", element: video! }], front),
-    );
-    console.log("RESULT youtube", clicked.error, clicked.observation?.title);
-    await sleep(4_000);
-    const after = await screen.observe(scope, app, front);
-    console.log("AFTER", after.title);
-    console.log(`SHOT:video:${after.image?.data}`);
-    const home = await screen.run!(
-      scope,
-      [{ kind: "url", url: "https://www.youtube.com/", browser: "Google Chrome" }],
-      { report: true },
-    );
-    const page = await screen.observe(scope, app, front);
-    console.log("HOME", JSON.stringify(home), page.title, page.tree.slice(0, 5_000));
-    console.log(`SHOT:home:${page.image?.data}`);
-  }, 180_000);
+  const direct = async (said: string) => {
+    const { matchScreenRequest } = await import("../../../../../packages/core/src/computers/screen-request.js");
+    const { canDoDirectly, doDirectly } = await import("../../../../../packages/adapters/src/screen-helper/screen-helper-direct.js");
+    const { hostScreenFailure, HostScreenError } = await import("../../../../../packages/adapters/src/computers/screens/host-screen.js");
+    const from = Date.now();
+    const parts = matchScreenRequest(said, "win32");
+    console.log("SAID", said, JSON.stringify(parts));
+    const computer = async (request: any): Promise<any> => {
+      const at = Date.now();
+      let answer: any;
+      try {
+        if (request.method === "screenRun") answer = await screen.run!(scope, request.steps, { report: request.report });
+        else if (request.method === "screenApps") answer = await screen.apps!(scope);
+        else if (request.method === "screenObserve") answer = await screen.observe(scope, request.app, { image: request.image, front: true });
+        else answer = await screen.act(scope, request.app, request.actions, { front: true });
+      } catch (error) {
+        if (!(error instanceof HostScreenError)) throw error;
+        answer = hostScreenFailure(error);
+      }
+      const { observation, tree, ...rest } = answer;
+      console.log(`TIME  ${request.method} ${Date.now() - at}ms ${JSON.stringify(request.actions ?? request.steps ?? "")} -> ${JSON.stringify(rest).slice(0, 200)} ${(tree ?? observation?.tree)?.length ?? ""}`);
+      last = tree ?? observation?.tree ?? last;
+      return answer;
+    };
+    if (!parts || !(await canDoDirectly(parts, computer))) throw new Error("not direct");
+    const result = await doDirectly(parts, {
+      computer,
+      confirm: async (steps) => console.log("CONFIRM", JSON.stringify(steps)),
+      emit: (event) => console.log("STEP", Date.now() - from, JSON.stringify(event)),
+      signal: scope.signal,
+      asks: false,
+    });
+    console.log(`RESULT direct ${Date.now() - from}ms ${JSON.stringify(result)}`);
+    return result;
+  };
+  let last = "";
+  const shot = async (name: string, app: string) => {
+    const seen = await screen.observe(scope, app, front);
+    console.log("NOW", name, seen.title);
+    console.log(`SHOT:${name}:${seen.image?.data}`);
+    return seen;
+  };
+
+  it("does requests in a browser without a model", async () => {
+    const played = await direct("open youtube and search for blender open movie and click on the first video");
+    if (!played.finished) console.log(last.slice(0, 12_000));
+    await shot("video", "chrome");
+    const typed = await direct("search wikipedia for alan turing and click on Contents");
+    if (!typed.finished) console.log(last.slice(0, 6_000));
+    await shot("wiki", "chrome");
+    expect(played.finished).toBe(true);
+  }, 120_000);
 
   it("opens VS Code and runs commands in its terminal", async () => {
-    const opened = await timed("open code", () =>
-      screen.run!(scope, [{ kind: "open", app: "Visual Studio Code" }], { report: true }),
-    );
-    console.log("OPENED", JSON.stringify(opened));
-    let seen = await timed("observe code", () =>
-      screen.observe(scope, "Visual Studio Code", front),
-    );
-    console.log(seen.app, seen.title, seen.tree.slice(0, 9_000));
-    console.log(`SHOT:code:${seen.image?.data}`);
-    const skip = row(seen.tree, /without signing in/i);
-    console.log("SKIP", skip);
-    if (skip !== undefined) await timed("skip welcome", () => screen.act(scope, "Code", [{ kind: "click", element: skip }], front)).then((r) => console.log("RESULT skip", r.completed, r.error));
-    await sleep(2_000);
-    let again = await screen.observe(scope, "Code", { ...front, image: false });
-    const next = row(again.tree, /button.*(continue|get started|skip|done|close)/i);
-    if (next !== undefined) await screen.act(scope, "Code", [{ kind: "click", element: next }], front).then((r) => console.log("RESULT next", r.completed, r.error));
-    await sleep(2_000);
-    await sleep(5_000);
-    await timed("terminal key", () =>
-      screen.run!(scope, [{ kind: "key", key: "`", modifiers: ["ctrl"] }], { report: true }),
-    ).then((r) => console.log(JSON.stringify(r)));
-    await sleep(5_000);
-    seen = await screen.observe(scope, "Visual Studio Code", front);
-    console.log("TERMINAL", seen.tree.slice(0, 9_000));
-    console.log(`SHOT:terminal:${seen.image?.data}`);
-    const out = path.join(dir, "made.txt");
-    const typed = await timed("type commands", () =>
-      screen.act(
-        scope,
-        "Visual Studio Code",
-        [{ kind: "type", text: `echo mercury > "${out}"\necho second >> "${out}"\n` }],
-        front,
-      ),
-    );
-    console.log("RESULT code", JSON.stringify({ completed: typed.completed, error: typed.error }));
-    await sleep(3_000);
-    const after = await screen.observe(scope, "Code", front);
-    console.log(`SHOT:ran:${after.image?.data}`);
-    const { readFile } = await import("node:fs/promises");
-    const made = await readFile(out);
-    console.log("MADE", made.toString("latin1"));
-    expect(made.length).toBeGreaterThan(0);
-  }, 180_000);
+    const { mkdir, readdir } = await import("node:fs/promises");
+    const user = path.join(process.env.APPDATA!, "Code", "User");
+    await mkdir(user, { recursive: true });
+    await writeFile(path.join(user, "settings.json"), JSON.stringify({ "workbench.startupEditor": "none", "workbench.welcomePage.experimentalOnboarding": false, "workbench.welcomePage.walkthroughs.openOnInstall": false, "chat.disableAIFeatures": true, "security.workspace.trust.enabled": false, "terminal.integrated.cwd": dir }));
+    const result = await direct("open up vs code and run mkdir mercury and mkdir second");
+    await sleep(4_000);
+    if (!result.finished) console.log("TREE", last.slice(0, 12_000));
+    await shot("code", "Code").catch((error) => console.log("NOW code", String(error)));
+    const made = (await readdir(dir)).filter((name) => /mercury|second/.test(name));
+    console.log("MADE", made.join(" "));
+    expect(made).toHaveLength(2);
+  }, 120_000);
 
   it("clicks through a window kept on top only while told to", async () => {
     const main = path.join(dir, "box.cjs");
