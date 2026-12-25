@@ -1,0 +1,26 @@
+name: mercury-check
+on:
+  push:
+    branches: ["claude/mercury-mouse-check"]
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - shell: pwsh
+        run: |
+          Start-Job -Name code { Invoke-WebRequest "https://update.code.visualstudio.com/latest/win32-x64-user/stable" -OutFile "$env:RUNNER_TEMP\code.exe"; & "$env:RUNNER_TEMP\code.exe" /VERYSILENT /NORESTART /MERGETASKS=!runcode | Out-Null } | Out-Null
+          pnpm install --frozen-lockfile
+          Get-Job code | Wait-Job -Timeout 240 | Receive-Job
+          Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse | Select-Object -Expand Name
+      - run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
+      - run: npx vitest run apps/desktop/src/main/this-computer/mercury-check.windows.test.ts --disable-console-intercept
