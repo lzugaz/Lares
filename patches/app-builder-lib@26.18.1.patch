@@ -1,0 +1,29 @@
+diff --git a/templates/nsis/include/installUtil.nsh b/templates/nsis/include/installUtil.nsh
+index 4736774..c0121d6 100644
+--- a/templates/nsis/include/installUtil.nsh
++++ b/templates/nsis/include/installUtil.nsh
+@@ -216,7 +216,23 @@ Function uninstallOldVersion
+     IntOp $R5 $R5 + 1
+ 
+     ${if} $R5 > 5
+-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY OneMoreAttempt
++      # The old uninstaller keeps failing, so do without it: move the old app aside. This
++      # process may have been started inside that folder, which would keep it from moving.
++      SetOutPath $PLUGINSDIR
++      RMDir /r "$installationDir.replaced"
++      ClearErrors
++      Rename "$installationDir" "$installationDir.replaced"
++      ${if} ${Errors}
++      ${andIf} ${FileExists} "$appExe"
++        # Another program holds one of its files, and the uninstaller put the rest back.
++        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY OneMoreAttempt
++        # The app closed for this update; open the version that is still there.
++        Exec '"$appExe"'
++        SetErrorLevel 2
++        Quit
++      ${endIf}
++      ClearErrors
++      StrCpy $R0 0
+       Return
+     ${endIf}
+ 
