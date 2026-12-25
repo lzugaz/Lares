@@ -7431,6 +7431,10 @@ msgstr "초안 준비됨"
 msgid "Draft revision"
 msgstr "수정본 초안"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "{app}에서 드래그"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "이미지를 끌어다 놓거나 붙여넣으세요"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "켜기 전까지 일시 중지"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "컴퓨터를 사용하는 동안 일시 중지됨"
 
@@ -14942,6 +14947,10 @@ msgstr "단축키"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "보기"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "“{detail}” 표시"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx

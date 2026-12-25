@@ -7431,6 +7431,10 @@ msgstr "Borrador listo"
 msgid "Draft revision"
 msgstr "Borrador de revisión"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Arrastrar en {app}"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "Arrastra, suelta o pega una imagen"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "En pausa hasta que lo actives"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "En pausa mientras usas tu ordenador"
 
@@ -14942,6 +14947,10 @@ msgstr "Atajo"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Mostrar"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "Mostrar «{detail}»"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx

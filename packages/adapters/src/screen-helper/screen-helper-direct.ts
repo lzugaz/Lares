@@ -1,6 +1,6 @@
-import { setTimeout as sleep } from "node:timers/promises";
 import type { ScreenHelperEvent, ScreenHelperStep } from "@lares/contracts";
 import type { ScreenRequestPart } from "@lares/core";
+import { abortableDelay } from "@lares/core";
 import type {
   HostScreenAction,
   HostScreenActResult,
@@ -25,7 +25,7 @@ const LOADING_MS = 5_000;
 const SETTLED_MS = 1_500;
 const LOOK_AGAIN_MS = 150;
 
-export interface DirectWork {
+interface DirectWork {
   computer: Computer;
   confirm: (steps: ScreenHelperStep[]) => Promise<void>;
   emit: (event: ScreenHelperEvent) => void;
@@ -35,7 +35,7 @@ export interface DirectWork {
   asks: boolean;
 }
 
-export type DirectResult =
+type DirectResult =
   | { finished: true }
   | { finished: false; did: ScreenHelperStep[]; front?: string; missing?: string[] };
 
@@ -109,7 +109,7 @@ export async function doDirectly(
       const found = observation && find(observation.tree);
       if (found !== null) return { found, observation: observation! };
       if (Date.now() >= until) return null;
-      await sleep(LOOK_AGAIN_MS, undefined, { signal });
+      await abortableDelay(LOOK_AGAIN_MS, signal);
     }
   }
 

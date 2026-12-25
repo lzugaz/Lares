@@ -2408,4 +2408,24 @@ describe("Dictation on a call", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
     dictation.release();
   });
+
+  it("ends at once when the words so far are already a whole request", async () => {
+    vi.useFakeTimers();
+    const { level } = stubCallMic();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "endpoint",
+      transcribe: true,
+      partials: "pause",
+      complete: (text) => text === "hello",
+      onFinal,
+    });
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(2_400);
+    level.current = 0;
+    await vi.advanceTimersByTimeAsync(560);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("hello");
+    dictation.release();
+  });
 });

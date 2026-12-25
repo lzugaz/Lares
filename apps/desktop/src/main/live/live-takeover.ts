@@ -9,7 +9,7 @@ export const LIVE_INPUT_GRACE_MS = 1_500;
 /** How long their mouse and keyboard must rest before the work goes on by itself. */
 export const LIVE_RESUME_MS = 1_500;
 
-export interface InputSample {
+type InputSample = {
   cursor: { x: number; y: number };
   /** Whole seconds since the system last saw input. */
   idleSeconds: number;
@@ -18,7 +18,7 @@ export interface InputSample {
    * acts. Undefined where the system cannot tell the two apart.
    */
   keyIdleSeconds?: number;
-}
+};
 
 /**
  * Decides when the person has taken their computer back, and when they have let go of it again.

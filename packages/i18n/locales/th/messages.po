@@ -7425,6 +7425,10 @@ msgstr "ฉบับร่างพร้อมแล้ว"
 msgid "Draft revision"
 msgstr "ร่างฉบับแก้ไข"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "ลากใน {app}"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "ลากและวาง หรือวางรูปภาพ"
@@ -12312,6 +12316,7 @@ msgid "Paused until you turn it on"
 msgstr "หยุดชั่วคราวจนกว่าคุณจะเปิดใช้งาน"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "หยุดชั่วคราวขณะที่คุณใช้คอมพิวเตอร์"
 
@@ -14936,6 +14941,10 @@ msgstr "แป้นลัด"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "แสดง"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "แสดง “{detail}”"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
