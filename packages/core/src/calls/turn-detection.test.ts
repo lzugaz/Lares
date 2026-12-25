@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createVoiceActivity, endOfTurnSilenceMs } from "./turn-detection.js";
+import {
+  createNearVoiceActivity,
+  createVoiceActivity,
+  endOfTurnSilenceMs,
+} from "./turn-detection.js";
 
 const readings = (activity: ReturnType<typeof createVoiceActivity>, level: number, n: number) =>
   Array.from({ length: n }, () => activity.hear(level)).at(-1)!;
@@ -37,6 +41,27 @@ describe("createVoiceActivity", () => {
     };
     expect(cutsIn()).toBe(false);
     expect(cutsIn(0.05)).toBe(true);
+  });
+});
+
+describe("createNearVoiceActivity", () => {
+  it("does not take people talking further away for the person at the microphone", () => {
+    const activity = createNearVoiceActivity();
+    for (const level of [0.12, 0.06, 0.09, 0.05]) expect(activity.hear(level).speaking).toBe(true);
+    for (const level of [0.03, 0.02, 0.035, 0.01, 0.03])
+      expect(activity.hear(level).speaking).toBe(false);
+  });
+
+  it("starts a turn only near the loudness the person is known by", () => {
+    expect(createNearVoiceActivity().hear(0.025).speaking).toBe(true);
+    expect(createNearVoiceActivity(0.06).hear(0.025).speaking).toBe(false);
+    expect(createNearVoiceActivity(0.06).hear(0.05).speaking).toBe(true);
+  });
+
+  it("stops hearing a fan that was switched on", () => {
+    const activity = createNearVoiceActivity();
+    expect(activity.hear(0.03).speaking).toBe(true);
+    expect(Array.from({ length: 40 }, () => activity.hear(0.03).speaking).at(-1)).toBe(false);
   });
 });
 

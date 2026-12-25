@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Windows updates finish by themselves** when the old version's uninstaller fails, instead of stopping at "Lares cannot be closed". When another program really is using one of Lares' files, cancelling opens the version you had.
 - **Mercury stays open** after each request, so you can ask for the next one. Close it with the new **×** button or Esc.
+- **Mercury hears you, not the room.** People talking further away, a television or a fan no longer keep it listening after you have finished.
+- **Mercury answers sooner.** It starts turning your words into text the moment you pause, its box opens without waiting for a screenshot it does not need, and openings such as "um" or "I want you to" no longer send a simple command to the model.
 
 ## [0.1.10] - 2026-12-25
 

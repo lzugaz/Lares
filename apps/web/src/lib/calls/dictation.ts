@@ -1,6 +1,7 @@
 import {
   cancelResponseBody,
   combineTranscript,
+  createNearVoiceActivity,
   createVoiceActivity,
   endOfTurnSilenceMs,
   isAbortError,
@@ -60,6 +61,7 @@ const PARTIAL_EVERY_MS = 1_500;
 const PARTIAL_BUDGET_MS = 1_500;
 /** How often a recording nobody has spoken into starts over, so it does not fill with silence. */
 const UNHEARD_RESTART_MS = 2_000;
+const NEAR_LEVEL_FADE = 0.9;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
 /** Web Speech codes that mean the cloud recognizer cannot be used. */
 const WEB_SPEECH_SERVICE_ERRORS = new Set([
@@ -190,7 +192,10 @@ export class Dictation {
   /** Set while listening over a reply: only a voice that stands calls it and starts the turn. */
   private interrupt: (() => void) | null = null;
   /** Whether this recording may be transcribed before it ends. */
-  private partials = false;
+  private partials: boolean | "pause" = false;
+  private near = false;
+  /** How loud the person is with `near`, which leaves the microphone's own gain off. */
+  private nearLevel: number | undefined;
   /** Words carried into this recording from the recognizer that handed over to it. */
   private prefix = "";
   /** The turn transcribed ahead of its end; stale once the caller speaks again. */
@@ -294,8 +299,13 @@ export class Dictation {
     endpointMs?: number;
     /** Listen over a playing reply, and call this once the caller clearly speaks. */
     onVoice?: () => void;
-    /** Transcribe as the caller speaks; only for a transcriber that costs nothing to repeat. */
-    partials?: boolean;
+    /**
+     * Transcribe as the caller speaks, or only from each pause; only for a transcriber that
+     * costs nothing to repeat.
+     */
+    partials?: boolean | "pause";
+    /** Hear only the person at the microphone, not others talking in the room. */
+    near?: boolean;
     onFinal: (text: string) => void;
   }): Promise<void> {
     this.stop("replace");
@@ -312,7 +322,8 @@ export class Dictation {
     this.onFinal = opts.onFinal;
     this.mode = opts.mode;
     this.interrupt = opts.onVoice ?? null;
-    this.partials = Boolean(opts.partials);
+    this.partials = opts.partials ?? false;
+    this.near = Boolean(opts.near);
     this.set({ status: "listening", transcript: "" });
     const transcribe = Boolean(opts.transcribe);
     // Desktop system speech is a fallback for an unconfigured transcription provider.
@@ -501,7 +512,12 @@ export class Dictation {
     for (const track of held?.stream.getTracks() ?? []) track.stop();
     this.held = null;
     return navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true },
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        // Automatic gain turns the rest of the room up whenever the person is quiet.
+        ...(this.near ? { autoGainControl: false } : {}),
+      },
     });
   }
 
@@ -631,7 +647,10 @@ export class Dictation {
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
       const data = new Uint8Array(analyser.fftSize);
-      const activity = createVoiceActivity(this.callerLevel);
+      const near = this.near;
+      const activity = near
+        ? createNearVoiceActivity(this.nearLevel)
+        : createVoiceActivity(this.callerLevel);
       let interrupts = false;
       this.sampleInput = () => {
         if (this.token !== mine || ctx.state !== "running") return false;
@@ -645,7 +664,8 @@ export class Dictation {
         const playing = this.interrupt !== null;
         const level = Math.sqrt(sum / data.length);
         const heard = activity.hear(level, playing);
-        if (heard.speaking && !playing)
+        if (heard.speaking && near) this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
+        else if (heard.speaking && !playing)
           this.callerLevel = (this.callerLevel ?? level) * 0.9 + level * 0.1;
         interrupts = heard.interrupts && turn.cancelsEcho;
         // Over a reply a voice counts only once it has stood long enough to cut it off.
@@ -688,6 +708,8 @@ export class Dictation {
           if (unheardFor >= UNHEARD_RESTART_MS) {
             unheardFor = 0;
             restarted = true;
+            // Someone who has moved back, or changed microphone, is heard again after a moment.
+            if (near && this.nearLevel) this.nearLevel *= NEAR_LEVEL_FADE;
             turn.restart();
           }
           return;
@@ -698,7 +720,7 @@ export class Dictation {
             this.voiced += 1;
             this.early = null;
             sinceCaption += ENDPOINT_TICK_MS;
-            if (this.partials && sinceCaption >= PARTIAL_EVERY_MS && !this.partialAbort) {
+            if (this.partials === true && sinceCaption >= PARTIAL_EVERY_MS && !this.partialAbort) {
               sinceCaption = 0;
               if (captionMs < PARTIAL_BUDGET_MS) {
                 const from = Date.now();

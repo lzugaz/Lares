@@ -144,10 +144,14 @@ function registerAskScreen(
     warmUp();
   }
 
+  function canUseScreen() {
+    const screenAccess = settings && state(settings).screenAccess;
+    return computer().allowed && screenAccess !== "needed";
+  }
+
   /** Gets the driver and the list of apps ready while the person types, once this is allowed. */
   function warmUp() {
-    const screenAccess = settings && state(settings).screenAccess;
-    if (!computer().allowed || screenAccess === "needed") return;
+    if (!canUseScreen()) return;
     void bestEffort(
       "prepare the screen helper",
       Promise.resolve(
@@ -161,8 +165,9 @@ function registerAskScreen(
 
   async function open() {
     if (desktop.quitting || desktop.setupWindow) return;
-    // The picture is taken first: once the box is up, it is the window in front.
-    pending = await captureFrontWindow(capturer);
+    // The picture is taken first: once the box is up, it is the window in front. With control of
+    // the computer the box never uses one, and taking it would only hold the box back.
+    pending = canUseScreen() ? null : await captureFrontWindow(capturer);
     const main = desktop.mainWindow;
     if (main && !main.isDestroyed()) show(main);
     else reopen(false, (win) => show(win));

@@ -2380,4 +2380,32 @@ describe("Dictation on a call", () => {
     expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledOnce();
     dictation.release();
   });
+
+  it("ends a request while others talk further away, asking for its words at the pause", async () => {
+    vi.useFakeTimers();
+    const { level, fetchMock } = stubCallMic();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "endpoint",
+      transcribe: true,
+      near: true,
+      partials: "pause",
+      onFinal,
+    });
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledWith({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
+    });
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(2_400);
+    expect(fetchMock).not.toHaveBeenCalled();
+    level.current = 0.06;
+    await vi.advanceTimersByTimeAsync(480);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(onFinal).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(600);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("hello");
+    expect(fetchMock).toHaveBeenCalledOnce();
+    dictation.release();
+  });
 });

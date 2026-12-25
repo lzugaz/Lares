@@ -125,6 +125,8 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     void dictation.listen({
       mode: "endpoint",
       transcribe: Boolean(voice.data?.transcribe),
+      near: true,
+      ...(voice.data?.liveTranscription ? { partials: "pause" as const } : {}),
       onFinal: (text) => {
         setListening(false);
         void run(text);

@@ -45,6 +45,43 @@ export function createVoiceActivity(callerLevel?: number) {
   };
 }
 
+/**
+ * How much of their own loudness a voice keeps in its quieter moments. Anything under it is someone
+ * further away, a television or the room.
+ */
+const NEAR_VOICE_SHARE = 0.35;
+/** The share of the person's usual loudness that starts a turn. */
+const NEAR_START_SHARE = 0.55;
+/** How a voice's loudness fades per reading, so one loud word does not hide the ones after it. */
+const NEAR_VOICE_DECAY = 0.985;
+/** Readings without a dip that make a sound a hum: speech dips between words. */
+const HUM_READINGS = 30;
+
+/**
+ * Tells the voice at the microphone from other people talking further away, by loudness. It needs
+ * a microphone without automatic gain, which turns distant voices up while nobody is near.
+ * `usualLevel` is how loud the person was before, so a voice well below it starts nothing.
+ */
+export function createNearVoiceActivity(usualLevel = 0) {
+  const start = Math.min(MAX_THRESHOLD, usualLevel * NEAR_START_SHARE);
+  const recent: number[] = [];
+  let floor = MIN_THRESHOLD / 3;
+  let voice = 0;
+  return {
+    hear(level: number): { speaking: boolean; interrupts: boolean } {
+      const room = Math.min(MAX_THRESHOLD, Math.max(MIN_THRESHOLD, floor * 3));
+      const speaking = level > Math.max(room, voice ? voice * NEAR_VOICE_SHARE : start);
+      if (speaking) voice = Math.max(level, voice * NEAR_VOICE_DECAY);
+      else floor = level < floor ? level : floor * 0.95 + level * 0.05;
+      recent.push(level);
+      if (recent.length > HUM_READINGS) recent.shift();
+      // A fan that starts mid-turn is over the floor it is held to, so it is found by its evenness.
+      if (recent.length === HUM_READINGS) floor = Math.max(floor, Math.min(...recent));
+      return { speaking, interrupts: false };
+    },
+  };
+}
+
 /** Words that leave a sentence unfinished, so a pause after them is a breath. */
 const CONTINUES =
   /(?:[,;:、，-]|(?<![\p{L}\p{N}])(?:and|but|or|so|because|the|a|an|to|um+|uh+))$/iu;

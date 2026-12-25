@@ -32,7 +32,7 @@ const DEFAULT_SCROLL = 3;
 const MAX_REPEAT = 10;
 
 const PREFIX =
-  /^(?:(?:please|pls|ok(?:ay)?|now|just|can you|could you|would you|will you)[,]?\s+)+/i;
+  /^(?:(?:please|pls|ok(?:ay)?|now|just|can you|could you|would you|will you|um+|uh+|hey|hi|so|well|al ?right|go ahead and|(?:i want|i need|i'd like) you to)[,.]?\s+)+/i;
 const SUFFIX = /(?:[,]?\s+(?:please|for me|right now|now|thanks|thank you))+$/i;
 const TRAILING = /[\s.!?,;]+$/;
 const THEN = /\s*(?:,?\s*\b(?:and\s+then|then|after\s+that)\b|;)\s*/i;

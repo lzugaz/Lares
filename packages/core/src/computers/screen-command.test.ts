@@ -15,6 +15,7 @@ describe("plain screen commands", () => {
       "open Chrome, open a new tab",
       "open a new tab in Chrome",
       "can you open google chrome and then open another tab please",
+      "Um, okay. So I want you to open Chrome and open a new tab.",
     ])
       expect(steps(text), text).toEqual([chrome, newTab]);
     expect(steps("open chrome and open new tab", "darwin")).toEqual([
