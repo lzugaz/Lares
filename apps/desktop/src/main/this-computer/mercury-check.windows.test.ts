@@ -56,8 +56,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       },
       locked: () => false,
       openPage: async (url) => {
-        const child = spawn("powershell", ["-NoProfile", "-Command", `Start-Process '${url}'`]);
-        child.stderr.on("data", (d) => console.log("NOW open", String(d)));
+        spawn("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", [url], { stdio: "ignore" });
       },
       mark: async (at, mark) => console.log("MARK", JSON.stringify({ at, mark })),
     })!;
