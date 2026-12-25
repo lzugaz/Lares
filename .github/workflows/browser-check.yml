@@ -18,14 +18,24 @@ jobs:
       - run: pnpm db:generate
         env:
           DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
-      - name: chrome
-        if: always()
-        run: pnpm exec vitest run packages/adapters/src/providers/browser/installed --disable-console-intercept
-      - name: edge
-        if: always()
-        run: pnpm exec vitest run packages/adapters/src/providers/browser/installed/installed-browser.test.ts --disable-console-intercept
+      - shell: bash
+        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build && node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
         env:
-          CHROME_PATH: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-      - name: server path
-        if: always()
-        run: pnpm exec vitest run packages/adapters/src/computers/host/host-computer.test.ts --disable-console-intercept
+          LARES_ALLOW_DEV_SECRETS: "1"
+      - shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pnpm --filter @lares/desktop exec electron-builder --win --x64 --dir --publish never -c.win.verifyUpdateCodeSignature=false
+      - shell: bash
+        run: |
+          cd apps/desktop/out/win-unpacked; ls resources
+          npx --yes @electron/asar list resources/app.asar | tr '\\' '/' > /tmp/list; wc -l /tmp/list
+          grep -E "playwright-core/(package.json|index.js|lib/coreBundle.js)|dist/lares-page-browser" /tmp/list | sed 's/^/PACKED /'
+          cat > /tmp/try.cjs <<'JS'
+          const path = require("node:path");
+          const app = path.join(process.cwd(), "resources", "app.asar");
+          const { chromium } = require(path.join(app, "node_modules", "playwright-core"));
+          require("node:fs").readFileSync(path.join(app, "dist", "lares-page-browser"));
+          (async () => { const c = await chromium.launchPersistentContext(require("node:os").tmpdir() + "/prof", { channel: "chrome", headless: false }); const p = c.pages()[0]; await p.goto("https://example.com"); console.log("PACKED APP OPENED", await p.title()); await c.close(); process.exit(0); })().catch((e) => { console.log("PACKED FAILED", e); process.exit(1); });
+          JS
+          ELECTRON_RUN_AS_NODE=1 timeout 60 ./Lares.exe "$(cygpath -w /tmp/try.cjs)" | cat
