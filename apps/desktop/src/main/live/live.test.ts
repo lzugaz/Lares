@@ -2,7 +2,7 @@ import type { HostScreen, HostScreenScope } from "@lares/adapters/host-screen";
 import { describe, expect, it } from "vitest";
 import { liveOverlayUrl } from "./live-overlay.js";
 import { liveHostScreen } from "./live-screen.js";
-import { createTakeover, LIVE_INPUT_GRACE_MS } from "./live-takeover.js";
+import { createTakeover, LIVE_INPUT_GRACE_MS, LIVE_RESUME_MS } from "./live-takeover.js";
 
 function takeover() {
   let at = 0;
@@ -51,6 +51,39 @@ describe("taking the computer back in Live", () => {
     wait(200);
     subject.escape();
     expect(controls).toEqual(["paused", "stop"]);
+  });
+
+  it("goes on once they have let go of the mouse, unless they pressed Escape", () => {
+    const { subject, controls, wait } = takeover();
+    const at = (x: number) => ({ cursor: { x, y: 100 }, idleSeconds: 3 });
+    subject.setWorking(true);
+    for (const x of [100, 400, 500]) subject.sample(at(x));
+    subject.setWorking(false);
+    subject.sample(at(600));
+    wait(LIVE_RESUME_MS - 1);
+    subject.sample(at(600));
+    expect(controls).toEqual(["paused"]);
+    wait(1);
+    subject.sample(at(600));
+    subject.sample(at(600));
+    expect(controls).toEqual(["paused", "resumed"]);
+    subject.setWorking(true);
+    subject.escape();
+    wait(LIVE_RESUME_MS * 2);
+    subject.sample(at(600));
+    expect(controls).toEqual(["paused", "resumed", "paused"]);
+  });
+
+  it("does not take the bot's own use of the pointer for theirs", async () => {
+    const { subject } = takeover();
+    const at = (x: number) => ({ cursor: { x, y: 100 }, idleSeconds: 30 });
+    subject.setWorking(true);
+    subject.sample(at(100));
+    await subject.during(async () => subject.sample(at(500)), { hands: true });
+    subject.sample(at(700));
+    expect(subject.paused()).toBe(false);
+    subject.sample(at(900));
+    expect(subject.paused()).toBe(true);
   });
 
   /** A batch of three steps in the driver's hands; `step` asks to run the next one. */
