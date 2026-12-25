@@ -8,8 +8,10 @@ name: release-lares-mac
 # scripts/release/publish-release.mjs. GitHub sometimes has no Mac free and cancels the build before
 # it starts; release-lares-retry then tries again.
 #
-# The app is ad-hoc signed and not notarized: it needs no Apple Developer account and no secrets.
-# The first time it opens, macOS asks the person to click Open Anyway (the disk image says how).
+# Signing is optional (docs/mac-signing.md). With the Apple secrets set, the app and the .pkg are
+# signed with the Developer ID certificates and notarized, so a download opens without a block. With
+# none set, the app is ad-hoc signed and macOS asks the person to click Open Anyway the first time.
+# With only some set, the build stops rather than publish an unsigned app by mistake.
 # The decision engine image (infra/laya) is published to this repository's GitHub Packages under the
 # same version, for the app to pull on a Mac with enough memory and for the Windows Compose stack.
 # The native server bundle is published beside the app, at the address the app names for its own
@@ -59,11 +61,27 @@ jobs:
     needs: version
     # Apple silicon with the Xcode 26 the app icon needs. Xcode 26's actool crashes on macos-15.
     runs-on: macos-26
-    timeout-minutes: 90
+    # Apple's notary service usually answers within minutes, but the app and the .pkg each wait for it.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
+      - name: Choose how to sign
+        id: signing
+        env:
+          CSC_LINK: ${{ secrets.DESKTOP_MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.DESKTOP_MAC_CSC_KEY_PASSWORD }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          mode="$(node apps/desktop/scripts/mac-signing.mjs --check)"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == "adhoc" ]]; then
+            echo "::notice::No Apple Developer secrets are set, so this app is not notarized. See docs/mac-signing.md."
+          fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -92,17 +110,48 @@ jobs:
       - name: Point the packaged update feed at this repository
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
       - name: Package the universal app (ad-hoc signed, not notarized)
+        if: steps.signing.outputs.mode == 'adhoc'
         run: pnpm --filter @lares/desktop exec electron-builder --mac --universal --publish never
+      - name: Package the universal app, signed and notarized
+        if: steps.signing.outputs.mode == 'signed'
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.DESKTOP_MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.DESKTOP_MAC_CSC_KEY_PASSWORD }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY: ${{ runner.temp }}/apple-api-key.p8
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$APPLE_API_KEY"' EXIT
+          (umask 077 && printf '%s\n' "$APPLE_API_KEY_P8" > "$APPLE_API_KEY")
+          unset APPLE_API_KEY_P8
+          node apps/desktop/scripts/mac-signing.mjs apps/desktop/package.json
+          pnpm --filter @lares/desktop exec electron-builder --mac --universal --publish never
       - name: Check the app, the update feed and the server bundle
         shell: bash
         env:
           RELEASE_VERSION: ${{ needs.version.outputs.version }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
         run: |
           set -euo pipefail
           app="apps/desktop/out/mac-universal/Lares.app"
           codesign --verify --deep --strict --verbose=2 "$app"
-          details="$(codesign -dv "$app" 2>&1)"
-          grep -q "Signature=adhoc" <<< "$details"
+          details="$(codesign -dvv "$app" 2>&1)"
+          if [[ "$SIGNING_MODE" == "signed" ]]; then
+            # What a Mac checks when someone opens the download, for the app and for the installer.
+            grep -q "Authority=Developer ID Application: " <<< "$details"
+            xcrun stapler validate "$app"
+            spctl --assess --type execute --verbose=2 "$app"
+            for pkg in apps/desktop/out/*.pkg; do
+              pkgutil --check-signature "$pkg"
+              xcrun stapler validate "$pkg"
+              spctl --assess --type install --verbose=2 "$pkg"
+            done
+          else
+            grep -q "Signature=adhoc" <<< "$details"
+          fi
           lipo "$app/Contents/MacOS/Lares" -verify_arch x86_64 arm64
           node apps/desktop/scripts/release-feed.mjs --verify "$app/Contents/Resources/app-update.yml"
 
