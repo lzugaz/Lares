@@ -12,8 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        how: [updater, fresh]
+        how: [button, folder-in-use, file-in-use]
     steps:
+      - uses: actions/checkout@v5
       - name: Update and watch
         shell: pwsh
         env:
@@ -37,29 +38,23 @@ jobs:
             $x = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe -ErrorAction SilentlyContinue | select -First 1
             if ($x) { "installed: $($x.FullName) $($x.VersionInfo.ProductVersion)" }
           }
-          Get-Setup '0.1.10'
-          if ($env:HOW -eq 'updater') {
-            Get-Setup '0.1.8'
-            Start-Process "$env:RUNNER_TEMP\setup-0.1.8.exe" '/S' -Wait
-          } else {
-            Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe" '/S' -Wait
-          }
+          Get-Setup '0.1.8'
+          Start-Process "$env:RUNNER_TEMP\setup-0.1.8.exe" '/S' -Wait
           $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe | select -First 1).FullName
-          $env:ELECTRON_ENABLE_LOGGING = '1'
-          Start-Process $exe -RedirectStandardOutput "$env:RUNNER_TEMP\out1.txt" -RedirectStandardError "$env:RUNNER_TEMP\err1.txt"
-          Start-Sleep 40
-          State 'first start'; Shot "$env:HOW-first"
-          if ($env:HOW -eq 'updater') {
-            # What electron-updater runs: the installer with --updated, then the app quits.
-            Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe" '--updated'
-            Start-Sleep 1
-            Get-Process Lares -ErrorAction SilentlyContinue | ? MainWindowHandle -ne 0 | % { $_.CloseMainWindow() }
-            foreach ($t in 1..4) { Start-Sleep 15; State "after update $($t * 15)s" }
-            Shot 'updater-after'
-          }
-          "== output"; Get-Content "$env:RUNNER_TEMP\out1.txt", "$env:RUNNER_TEMP\err1.txt" -ErrorAction SilentlyContinue | select -Last 60
+          $dir = Split-Path $exe
+          $log = "$env:RUNNER_TEMP\page.txt"
+          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden
+          if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
+          if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
+          $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
+          Start-Process $exe
+          foreach ($t in 1..60) { Start-Sleep 2; if ((Get-Content $log -Raw -ErrorAction SilentlyContinue) -match 'pressing') { break } }
+          Get-Content $log
+          foreach ($t in 1..5) { Start-Sleep 9; State "pressed +$($t * 9)s"; Get-CimInstance Win32_Process | ? { $_.Name -match 'setup|installer|uninst|Un_' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)" } }
+          Shot "$env:HOW-after"
+          "== page"; Get-Content $log
+          "== install folder"; Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
+          Get-ChildItem "$env:LOCALAPPDATA\lares-updater" -Recurse | % { "$($_.Length) $($_.FullName)" }
           "== event log"
           Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error', 'Windows Error Reporting', 'Application Hang'; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue | ? Message -match 'Lares' | select -First 6 | % { $_.TimeCreated; $_.Message }
-          "== files"
-          Get-ChildItem "$env:APPDATA\Lares", "$env:APPDATA\@lares", "$env:LOCALAPPDATA\lares-updater" -Recurse -ErrorAction SilentlyContinue | ? { $_.Name -match 'dmp|log|json|exe' -and $_.FullName -notmatch 'Cache' } | select -First 40 | % { "$($_.Length) $($_.FullName)" }
           exit 0
