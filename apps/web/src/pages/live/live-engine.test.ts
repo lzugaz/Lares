@@ -6,7 +6,20 @@ import { createLiveEngine } from "./live-engine";
 
 const settled = () => new Promise(setImmediate);
 
-function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean } = {}) {
+const WORDS = {
+  onIt: "On it.",
+  oneMoment: "One moment.",
+  done: "Done.",
+  approval: "This needs you.",
+  failed: "I couldn't.",
+};
+
+function setup(
+  options: { events?: ScreenHelperEvent[]; refused?: () => boolean; speaks?: boolean } = {},
+) {
+  const spoken: string[] = [];
+  let play: (playing: boolean) => void = () => undefined;
+  let voiceOver: (() => void) | undefined;
   const calls: string[] = [];
   const inputs: ScreenHelperInput[] = [];
   let say: (text: string) => void = () => undefined;
@@ -34,17 +47,34 @@ function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean 
     begin: async () => (options.refused?.() ? { problem: "Not allowed" } : { deviceId: "pc" }),
     ears: {
       interim: true,
-      listen: ({ onFinal }) => {
+      listen: ({ onFinal, onVoice }) => {
         say = onFinal;
+        voiceOver = onVoice;
         listens += 1;
       },
       subscribe: (listener) => {
         hear = listener;
         return () => undefined;
       },
+      playbackStarted: (onVoice) => {
+        voiceOver = onVoice;
+      },
+      playbackEnded: () => {
+        voiceOver = undefined;
+      },
       stop: () => undefined,
     },
-    voice: { ready: false, speaking: () => false, say: () => undefined, stop: () => undefined },
+    voice: {
+      ready: options.speaks ?? false,
+      speaking: () => false,
+      say: (line) => spoken.push(line),
+      stop: () => spoken.push("(quiet)"),
+      subscribe: (listener) => {
+        play = listener;
+        return () => undefined;
+      },
+      words: WORDS,
+    },
     desktop: {
       working: (active) => calls.push(`working ${active}`),
       release: () => calls.push("release"),
@@ -62,6 +92,9 @@ function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean 
     calls,
     inputs,
     signals,
+    spoken,
+    play: (playing: boolean) => play(playing),
+    voiceOver: () => voiceOver?.(),
     say: (text: string) => say(text),
     control: (next: DesktopLiveControl) => control(next),
     hear: (next: Parameters<typeof hear>[0]) => hear(next),
@@ -177,5 +210,81 @@ describe("a Live session in the bar", () => {
     await settled();
     expect(inputs.at(-1)).toMatchObject({ text: "no, only the newsletters" });
     expect(inputs.at(-1)!.earlier).toHaveLength(2);
+  });
+
+  it("answers at once and says each finished sentence while it still works", async () => {
+    const { engine, spoken, say } = setup({
+      speaks: true,
+      events: [
+        { type: "text", text: "The first shop asks" },
+        { type: "text", text: "The first shop asks 40 dollars. Checking the" },
+        { type: "text", text: "The first shop asks 40 dollars. Checking the second" },
+        { type: "step", step: { kind: "look", app: "Chrome" } },
+        { type: "text", text: "The second is cheaper." },
+        { type: "done", text: "The second is cheaper." },
+      ],
+    });
+    await engine.start();
+    say("compare the price of this board in two shops");
+    expect(spoken).toEqual(["(quiet)", "On it."]);
+    await settled();
+    expect(spoken.slice(2)).toEqual([
+      "The first shop asks 40 dollars.",
+      "Checking the second",
+      "The second is cheaper.",
+    ]);
+  });
+
+  it("stays quiet about a plain command that is done at once", async () => {
+    const { engine, spoken, say } = setup({ speaks: true });
+    await engine.start();
+    say("open a new tab");
+    await settled();
+    expect(spoken).toEqual(["(quiet)"]);
+  });
+
+  it("goes quiet the moment the person talks over it", async () => {
+    const { engine, spoken, voiceOver, play, listens } = setup({ speaks: true });
+    await engine.start();
+    voiceOver();
+    expect(spoken).toEqual([]);
+    play(true);
+    voiceOver();
+    expect(spoken).toEqual(["(quiet)"]);
+    expect(listens()).toBe(1);
+    play(false);
+    voiceOver();
+    expect(spoken).toEqual(["(quiet)"]);
+  });
+
+  it("keeps a long task going through a word that asks for nothing", async () => {
+    const { engine, calls, say } = setup({
+      events: [
+        { type: "text", text: "The first shop asks 40 dollars." },
+        { type: "step", step: { kind: "look", app: "Chrome" } },
+      ],
+    });
+    await engine.start();
+    say("compare the price of this board in two shops");
+    await settled();
+    say("Okay.");
+    await settled();
+    expect(calls.filter((call) => call.startsWith("run"))).toHaveLength(1);
+  });
+
+  it("keeps what a long task found out when the person pauses it", async () => {
+    const { engine, inputs, say, control } = setup({
+      events: [
+        { type: "text", text: "The first shop asks 40 dollars." },
+        { type: "step", step: { kind: "look", app: "Chrome" } },
+      ],
+    });
+    await engine.start();
+    say("compare the price of this board in two shops");
+    await settled();
+    control("paused");
+    control("resumed");
+    await settled();
+    expect(inputs.at(-1)!.earlier![0]!.answered).toBe("The first shop asks 40 dollars.");
   });
 });

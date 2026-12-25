@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Botun, mesajlaşır gibi birkaç kısa mesajla yanıt vermesini ve çalışma adımlarını sohbetin dışında tutmasını sağlayan bir bot ayarı"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Botlar için tarayıcı"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Daha sakin bir sohbet"
 
@@ -2914,6 +2918,10 @@ msgstr "Botlar, içe aktarılan her girişi sen Botlar ayarını değiştirene k
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Kendi sağlayıcısı olmayan tüm Alanlardaki botlar onu kullanmayı bırakır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Bilgisayarındaki botlar artık Chrome veya Edge tarayıcını kendi penceresinde kullanıyor."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "Bitti"
 msgid "Done clears what you copied from the clipboard."
 msgstr "«Bitti», panoya kopyaladığını temizler."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Bitti."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Aşağı"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Bunu yapamadım."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "Yalıtılmış"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Yalıtılmış önizleme: hesabına erişimi yok"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Hemen yanıtlar, çalışırken konuşur ve sen konuşunca susar."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "Sabitlemek veya bir bölüme taşımak için uzun bas"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Sabitlemek, taşımak veya bildirimleri sessize almak için uzun bas"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Uzun görevler"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Uzun metin"
@@ -10233,6 +10257,14 @@ msgstr "Bahsedilenler: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury, Windows'ta her uygulamada tıklayabilir, sürükleyebilir ve yazabilir."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury zor istekleri iyice düşünür ve çok daha uzun süre çalışır."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "Daha fazla uygulama"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Sabah özeti"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Fare ve klavye"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "{day} günü saat {time}"
 msgid "On hold · {clock}"
 msgstr "Beklemede · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Hemen yapıyorum."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "ayın 1'inde saat {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "Bu bilgisayarda"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Bir saniye."
 
@@ -16574,6 +16615,10 @@ msgstr "Bu not değişti"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Bu not artık yok"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Bunun için onayın gerekiyor."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

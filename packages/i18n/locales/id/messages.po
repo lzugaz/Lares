@@ -1198,6 +1198,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Pengaturan bot untuk membalas dalam beberapa pesan singkat, seperti berkirim SMS, tanpa menampilkan proses kerjanya di obrolan"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Browser untuk bot"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Chat yang lebih tenang"
 
@@ -2908,6 +2912,10 @@ msgstr "Bot dapat menggunakan setiap info masuk yang diimpor hingga Anda menguba
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Bot di setiap Ruang tanpa penyedianya sendiri akan berhenti menggunakannya."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Bot di komputer Anda kini memakai Chrome atau Edge Anda, di jendela tersendiri."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7345,6 +7353,10 @@ msgstr "Selesai"
 msgid "Done clears what you copied from the clipboard."
 msgstr "Selesai akan menghapus item yang Anda salin dari papan klip."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Selesai."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Bawah"
@@ -8803,6 +8815,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Saya tidak bisa melakukannya."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9183,6 +9199,10 @@ msgstr "Terisolasi"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Pratinjau terisolasi: tidak ada akses ke akun Anda"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Langsung menjawab, berbicara sambil bekerja, dan berhenti saat Anda bicara."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9841,6 +9861,10 @@ msgstr "Tekan lama untuk menyematkan atau memindahkan ke bagian"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Tekan lama untuk menyematkan, memindahkan, atau membisukan notifikasi"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Tugas panjang"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Teks panjang"
@@ -10227,6 +10251,14 @@ msgstr "Sebutan: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury dapat mengeklik, menyeret, dan mengetik di aplikasi apa pun di Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury memikirkan permintaan rumit dan terus bekerja jauh lebih lama."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10529,6 +10561,10 @@ msgstr "Aplikasi lainnya"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Ringkasan pagi"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Mouse dan keyboard"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11580,6 +11616,10 @@ msgstr "pada tanggal {day} pukul {time}"
 msgid "On hold · {clock}"
 msgstr "Ditahan · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Segera saya kerjakan."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "pada tanggal 1 pukul {time}"
@@ -11602,6 +11642,7 @@ msgid "On this computer"
 msgstr "Di komputer ini"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Sebentar."
 
@@ -16568,6 +16609,10 @@ msgstr "Catatan ini telah berubah"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Catatan ini tidak lagi ada"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Ini memerlukan persetujuan Anda."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

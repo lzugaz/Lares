@@ -77,7 +77,7 @@ export type ScreenHelperEvent = z.infer<typeof ScreenHelperEvent>;
 const SCREEN_HELPER_MAX_TEXT = 4_000;
 export const SCREEN_HELPER_MAX_EARLIER = 6;
 /** What is kept of the steps an earlier request took. */
-export const SCREEN_HELPER_MAX_EARLIER_STEPS = 20;
+export const SCREEN_HELPER_MAX_EARLIER_STEPS = 60;
 
 export const ScreenHelperInput = z.object({
   text: z.string().trim().min(1).max(SCREEN_HELPER_MAX_TEXT),

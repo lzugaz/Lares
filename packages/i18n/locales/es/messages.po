@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Un ajuste del bot para responder con unos pocos mensajes cortos, como por mensaje de texto, sin mostrar su razonamiento en el chat"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Un navegador para los bots"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Un chat más tranquilo"
 
@@ -2914,6 +2918,10 @@ msgstr "Los bots pueden usar cada inicio de sesión importado hasta que cambies 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Los bots de todos los Espacios sin proveedor propio dejarán de usarlo."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Los bots de tu ordenador usan ahora tu Chrome o Edge en una ventana propia."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "Listo"
 msgid "Done clears what you copied from the clipboard."
 msgstr "Al pulsar Listo se borra lo que copiaste del portapapeles."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Listo."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Abajo"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "No he podido hacerlo."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "Aislado"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Vista previa aislada: sin acceso a tu cuenta"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Responde al momento, habla mientras trabaja y se calla cuando hablas."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "Mantén pulsado para fijar o mover a una sección"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Mantén pulsado para fijar, mover o silenciar notificaciones"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Tareas largas"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Texto largo"
@@ -10233,6 +10257,14 @@ msgstr "Menciona: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury puede hacer clic, arrastrar y escribir en cualquier aplicación de Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury piensa a fondo las peticiones difíciles y sigue trabajando mucho más tiempo."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "Más apps"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Resumen matutino"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Ratón y teclado"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "el día {day} a las {time}"
 msgid "On hold · {clock}"
 msgstr "En espera · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Voy."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "el día 1 a las {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "En este equipo"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Un momento."
 
@@ -16574,6 +16615,10 @@ msgstr "Esta nota cambió"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Esta nota ya no existe"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Esto necesita tu aprobación."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

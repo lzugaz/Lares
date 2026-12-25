@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "बॉट सेटिंग जो टेक्स्ट मैसेज की तरह कुछ छोटे संदेशों में जवाब देती है, और उसका काम चैट से बाहर रखती है"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "बॉट के लिए ब्राउज़र"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "ज़्यादा शांत चैट"
 
@@ -2914,6 +2918,10 @@ msgstr "बॉट हर इम्पोर्ट किए गए लॉगि�
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "जिन कार्यस्थानों का अपना प्रोवाइडर नहीं है, उनके बॉट इसका उपयोग बंद कर देंगे।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "आपके कंप्यूटर पर बॉट अब आपके Chrome या Edge का उपयोग अपनी अलग विंडो में करते हैं।"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "पूर्ण"
 msgid "Done clears what you copied from the clipboard."
 msgstr "\"पूर्ण\" क्लिपबोर्ड से आपकी कॉपी की गई चीज़ हटा देता है।"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "हो गया।"
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "नीचे"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "मुझसे यह नहीं हो पाया।"
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "पृथक"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "पृथक प्रीव्यू: आपके खाते तक कोई पहुँच नहीं"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "यह तुरंत जवाब देता है, काम करते हुए बोलता है और आपके बोलते ही चुप हो जाता है।"
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "पिन करने या सेक्शन में ले जा
 msgid "Long press to pin, move, or silence notifications"
 msgstr "पिन करने, ले जाने या सूचनाएँ बंद करने के लिए देर तक दबाएँ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "लंबे काम"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "लंबा टेक्स्ट"
@@ -10233,6 +10257,14 @@ msgstr "ज़िक्र: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury Windows के किसी भी ऐप में क्लिक, ड्रैग और टाइप कर सकता है।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury मुश्किल अनुरोधों पर सोच-विचार करता है और बहुत देर तक काम जारी रखता है।"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "और ऐप्स"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "सुबह की ब्रीफ़िंग"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "माउस और कीबोर्ड"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "{day} तारीख को {time} पर"
 msgid "On hold · {clock}"
 msgstr "होल्ड पर · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "अभी करते हैं।"
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "हर महीने की 1 तारीख को {time} बजे"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "इस कंप्यूटर पर"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "एक पल।"
 
@@ -16574,6 +16615,10 @@ msgstr "यह नोट बदल गया"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "यह नोट अब मौजूद नहीं है"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "इसके लिए आपकी मंज़ूरी चाहिए।"
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

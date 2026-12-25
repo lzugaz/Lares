@@ -70,6 +70,7 @@ import {
   SCREEN_HELPER_LOOK_TOOL,
   SCREEN_HELPER_QUESTION_TOOLS,
   SCREEN_HELPER_STEPS_TOOL,
+  SCREEN_HELPER_TAKE_TIME,
   SCREEN_HELPER_TOOLS,
   SCREEN_HELPER_USE_COMPUTER_TOOL,
 } from "./screen-helper.tool-definition.js";
@@ -87,8 +88,13 @@ import { canDoDirectly, doDirectly } from "./screen-helper-direct.js";
 import { actionsRisk, stepsNeedTap } from "./screen-helper-gate.js";
 import { shownActions, shownStep } from "./screen-helper-steps.js";
 
-const MAX_TOOL_CALLS = 20;
+/** Enough for a long task; Esc, the mouse or a word ends one sooner. */
+const MAX_TOOL_CALLS = 80;
 const MAX_REPLY_TOKENS = 2_048;
+/** Thinking counts as output, so a task thought through needs more room. */
+const MAX_HARD_REPLY_TOKENS = 8_192;
+/** Keeps a long task quick and affordable: past this, windows read long ago are dropped. */
+const CONTEXT_TOKENS = 64_000;
 /** Names the model is given; a longer list is mostly things nobody asks for. */
 const MAX_LISTED_APPS = 150;
 /** Rows sent along with a request; a fuller window is read when the model asks for it. */
@@ -111,6 +117,13 @@ type Scope = { userId: string; spaceId: string };
 
 /** A tool's answer when it finished the request and the model has nothing to add. */
 const FINISHED = Symbol("finished");
+
+/** The model asked to think this one through; it starts over with thinking on and its notes. */
+class TakeTime extends Error {
+  constructor(readonly notes: string) {
+    super("take time");
+  }
+}
 
 /** Events in the order they happen, from work that keeps running while they are read. */
 function eventStream() {
@@ -239,16 +252,31 @@ async function approvalFor(prisma: PrismaClient, scope: Scope): Promise<boolean>
   return decisions.includes("ask");
 }
 
-async function modelFor(deps: ScreenHelperDeps, scope: Scope): Promise<AgentRunRequest["model"]> {
+type HelperModel = AgentRunRequest["model"];
+
+/** A model that never thinks unless told to still gets a little room on a hard task. */
+function thinkingModel(chosen: HelperModel): HelperModel {
+  const { thinkingLevel, maxTokens } = chosen;
+  return {
+    ...chosen,
+    thinkingLevel: !thinkingLevel || thinkingLevel === "off" ? "low" : thinkingLevel,
+    maxTokens: Math.min(maxTokens ?? MAX_HARD_REPLY_TOKENS, MAX_HARD_REPLY_TOKENS),
+  };
+}
+
+function quickModel(chosen: HelperModel): HelperModel {
+  return {
+    ...chosen,
+    thinkingLevel: "off",
+    maxTokens: Math.min(chosen.maxTokens ?? MAX_REPLY_TOKENS, MAX_REPLY_TOKENS),
+  };
+}
+
+async function modelFor(deps: ScreenHelperDeps, scope: Scope): Promise<HelperModel> {
   if (deps.billingEnabled && !(await memberHasModelAccess(deps.prisma, scope)))
     throw new HelperStopped("model_access");
   try {
-    const model = await deps.resolveModel(scope);
-    return {
-      ...model,
-      thinkingLevel: "off",
-      maxTokens: Math.min(model.maxTokens ?? MAX_REPLY_TOKENS, MAX_REPLY_TOKENS),
-    };
+    return await deps.resolveModel(scope);
   } catch (error) {
     if (error instanceof PrivacyModeError) throw new HelperStopped("privacy");
     if (error instanceof HostedModelCreditsRequiredError) throw new HelperStopped("model_access");
@@ -286,6 +314,7 @@ async function runModel(
   let reason: unknown;
   let finished = false;
   let text = "";
+  let turns = 0;
   try {
     for await (const event of deps.runtime.run(
       {
@@ -299,6 +328,7 @@ async function runModel(
           ...(turn.answered ? [{ role: "assistant" as const, content: turn.answered }] : []),
         ]),
         wrapUpAfterToolCalls: MAX_TOOL_CALLS,
+        contextBudgetTokens: CONTEXT_TOKENS,
         allowSilentEmpty: true,
         usageOperationKind: "answer",
         onUsage,
@@ -309,7 +339,11 @@ async function runModel(
             finished = true;
             return terminatingToolResult("done", {});
           } catch (error) {
-            if (error instanceof HelperStopped || error instanceof HelperDeclined) {
+            if (
+              error instanceof HelperStopped ||
+              error instanceof HelperDeclined ||
+              error instanceof TakeTime
+            ) {
               reason = error;
               halt.abort();
             }
@@ -320,12 +354,16 @@ async function runModel(
       { ...scope, operationId: id, traceId: id, signal },
     )) {
       if (event.type === "usage" && !event.accounted) await onUsage(event);
-      if (event.type === "turn") text = "";
+      if (event.type === "turn") {
+        turns += 1;
+        text = "";
+      }
       if (event.type === "text") {
         text += event.text;
         emit({ type: "text", text });
       }
-      if (event.type === "done" && event.text) text = event.text;
+      // The run's own text holds every turn's; the last turn's is the answer.
+      if (event.type === "done" && event.text && !turns) text ||= event.text;
     }
   } catch (error) {
     outer.throwIfAborted();
@@ -346,7 +384,7 @@ async function answerQuestion(
   emit: Emit,
   signal: AbortSignal,
 ) {
-  const model = await modelFor(deps, scope);
+  const model = quickModel(await modelFor(deps, scope));
   if (!modelAcceptsImageInput(model.provider, model.id, model.acceptsImages))
     throw new HelperStopped("no_pictures");
   return runModel(
@@ -419,15 +457,25 @@ async function useComputer(
     done?: { did: ScreenHelperStep[]; front?: string };
   },
 ): Promise<ScreenHelperEvent> {
-  const { computer, confirm, emit, signal } = work;
+  const { computer, confirm, signal } = work;
+  /** Everything done so far, for a task that starts over with thinking on. */
+  const did: ScreenHelperStep[] = [];
+  const emit: Emit = (event) => {
+    if (event.type === "step" && event.step.kind !== "look") did.push(event.step);
+    work.emit(event);
+  };
   // What plainly opens something starts now, while the model is still being found.
   const lead =
     work.asks || input.continuing || work.done
       ? null
       : leadingScreenCommand(input.text, work.platform);
-  const [model, opened] = await Promise.all([modelFor(deps, scope), openLead()]);
+  const [chosen, opened] = await Promise.all([modelFor(deps, scope), openLead()]);
+  const model = quickModel(chosen);
   const apps = await computer<HostScreenApps | HostScreenFailure>({ method: "screenApps" });
   if ("error" in apps) throw stopped(apps);
+  const { installed } = apps;
+  // Names only: a window's title is written by whatever page or file is open in it.
+  const openApps = [...new Set(apps.windows.map((window) => window.app))].slice(0, 30);
   /** The app the last steps left in front, which a look or an action means unless it names one. */
   let frontApp = opened?.front ?? apps.windows[0]?.app;
   const id = `${HELPER_ID}:${randomUUID()}`;
@@ -573,44 +621,55 @@ async function useComputer(
       : { result: note };
   }
 
-  const window = opened || USES_WINDOW.test(input.text) ? await frontWindow() : null;
-  const rows = window && window.tree.length <= MAX_WINDOW_CHARS ? window : null;
-  return runModel(
-    deps,
-    scope,
-    input,
-    {
-      id,
-      model,
-      prompt: screenHelperRequest({
-        asked: input.text,
-        done: opened?.did,
-        continuing: input.continuing,
-        ...(rows
-          ? { window: `${JSON.stringify({ app: rows.app, title: rows.title })}\n${rows.tree}` }
-          : {}),
-      }),
-      tools: SCREEN_HELPER_TOOLS,
-      instructions: screenHelperInstructions({
-        platform: work.platform,
-        front: frontApp,
-        // Names only: a window's title is written by whatever page or file is open in it.
-        windows: [...new Set(apps.windows.map((window) => window.app))].slice(0, 30),
-        installed: apps.installed.slice(0, MAX_LISTED_APPS),
-      }),
-      execute: async (name, args) => {
-        try {
-          if (name === SCREEN_HELPER_STEPS_TOOL) return await doSteps(args);
-          if (name === SCREEN_HELPER_LOOK_TOOL) return await look(args);
-          if (name === SCREEN_HELPER_ACT_TOOL) return await act(args);
-        } catch (error) {
-          if (error instanceof ScreenUnread) return { error: error.message };
-          throw error;
-        }
-        return { error: `There is no tool named ${name}.` };
+  async function attempt(hard?: TakeTime): Promise<ScreenHelperEvent> {
+    const reads = hard || opened || USES_WINDOW.test(input.text);
+    const window = reads ? await frontWindow() : null;
+    const rows = window && window.tree.length <= MAX_WINDOW_CHARS ? window : null;
+    return runModel(
+      deps,
+      scope,
+      input,
+      {
+        id: hard ? `${HELPER_ID}:${randomUUID()}` : id,
+        model: hard ? thinkingModel(chosen) : model,
+        prompt: screenHelperRequest({
+          asked: input.text,
+          done: hard ? [...(work.done?.did ?? []), ...did] : opened?.did,
+          notes: hard?.notes,
+          continuing: input.continuing,
+          ...(rows
+            ? { window: `${JSON.stringify({ app: rows.app, title: rows.title })}\n${rows.tree}` }
+            : {}),
+        }),
+        tools: hard ? SCREEN_HELPER_TOOLS : [...SCREEN_HELPER_TOOLS, SCREEN_HELPER_TAKE_TIME],
+        instructions: screenHelperInstructions({
+          platform: work.platform,
+          front: frontApp,
+          windows: openApps,
+          installed: installed.slice(0, MAX_LISTED_APPS),
+          hard: Boolean(hard),
+        }),
+        execute: async (name, args) => {
+          try {
+            if (name === SCREEN_HELPER_STEPS_TOOL) return await doSteps(args);
+            if (name === SCREEN_HELPER_LOOK_TOOL) return await look(args);
+            if (name === SCREEN_HELPER_ACT_TOOL) return await act(args);
+          } catch (error) {
+            if (error instanceof ScreenUnread) return { error: error.message };
+            throw error;
+          }
+          if (name === SCREEN_HELPER_TAKE_TIME.name && !hard)
+            throw new TakeTime(typeof args.notes === "string" ? args.notes : "");
+          return { error: `There is no tool named ${name}.` };
+        },
       },
-    },
-    emit,
-    signal,
-  );
+      emit,
+      signal,
+    );
+  }
+
+  return attempt().catch((error) => {
+    if (error instanceof TakeTime) return attempt(error);
+    throw error;
+  });
 }

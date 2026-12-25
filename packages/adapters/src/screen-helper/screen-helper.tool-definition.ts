@@ -117,6 +117,23 @@ export const SCREEN_HELPER_TOOLS: ConnectorTool[] = [
   },
 ];
 
+/** Offered only until it is called: the request then starts over with thinking on. */
+export const SCREEN_HELPER_TAKE_TIME: ConnectorTool = {
+  name: "take_time",
+  description:
+    "Call alone, before anything else, when the request is long or tricky: many parts, comparing or working something out, or several apps. Also when two tries failed. You then go on with time to think. Never for something simple; it makes the person wait.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      notes: {
+        type: "string",
+        maxLength: 4000,
+        description: "What you learned so far that the rest needs, and what went wrong.",
+      },
+    },
+  },
+};
+
 export const SCREEN_HELPER_QUESTION_TOOLS: ConnectorTool[] = [
   {
     name: SCREEN_HELPER_USE_COMPUTER_TOOL,

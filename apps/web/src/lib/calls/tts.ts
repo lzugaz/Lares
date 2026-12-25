@@ -81,6 +81,8 @@ export class Speaker {
   private slowCallId: string | undefined;
   /** The voice sample settings may play next, rendered before it is asked for. */
   private sample: { key: string; clip: Promise<Blob> } | null = null;
+  /** Short lines a call says again and again, rendered before the first is needed. */
+  private lines = new Map<string, Promise<Blob>>();
 
   subscribe(fn: (s: SpeechSnapshot) => void): () => void {
     this.watchers.add(fn);
@@ -268,6 +270,19 @@ export class Speaker {
     });
   }
 
+  /** Renders a call's stock lines ahead of time, so each starts the moment it is wanted. */
+  prepareLines(texts: readonly string[], callId: string): void {
+    this.lines.clear();
+    const spaceId = selectedSpaceId();
+    for (const text of texts) {
+      const clip = this.render(text, { callId }, new AbortController().signal, spaceId);
+      this.lines.set(text, clip);
+      clip.catch(() => {
+        if (this.lines.get(text) === clip) this.lines.delete(text);
+      });
+    }
+  }
+
   private async renderSample(
     text: string,
     opts: SpeakOptions,
@@ -297,7 +312,9 @@ export class Speaker {
     };
     late = setTimeout(giveUp, CALL_VOICE_WAIT_MS);
     try {
-      return await this.render(text, opts, AbortSignal.any([signal, attempt.signal]), spaceId);
+      const both = AbortSignal.any([signal, attempt.signal]);
+      const ready = this.lines.get(text);
+      return await (ready ? withAbort(ready, both) : this.render(text, opts, both, spaceId));
     } catch (error) {
       if (signal.aborted || !deviceVoiceReady()) throw error;
       // One slow clip may be the voice still loading; it gets a second chance.

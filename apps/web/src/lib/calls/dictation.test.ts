@@ -2353,6 +2353,22 @@ describe("Dictation on a call", () => {
     dictation.release();
   });
 
+  it("hears a voice over a reply that starts while it already listens to the person nearby", async () => {
+    vi.useFakeTimers();
+    const { level } = stubCallMic();
+    const onVoice = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({ mode: "endpoint", transcribe: true, near: true, onFinal: vi.fn() });
+    await vi.advanceTimersByTimeAsync(400);
+    dictation.playbackStarted(onVoice);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onVoice).not.toHaveBeenCalled();
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onVoice).toHaveBeenCalledOnce();
+    dictation.release();
+  });
+
   it("keeps the microphone open between a call's turns and starts on the pause early", async () => {
     vi.useFakeTimers();
     const { level, fetchMock } = stubCallMic();

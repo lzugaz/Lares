@@ -223,4 +223,23 @@ describe("screen helper", () => {
     ]);
     expect(helper.did()).toContain("screenAct");
   });
+
+  it("starts a tricky request over with time to think, its notes and what was done", async () => {
+    const helper = setup({
+      calls: [
+        ["do_steps", { steps: [{ kind: "open", app: "Mail" }] }],
+        ["take_time", { notes: "Ana wrote twice" }],
+      ],
+    });
+    const events = await helper.run("sort out everything Ana asked me for this week");
+    expect(events.at(-1)).toEqual({ type: "done", text: "Done." });
+    const [quick, hard] = helper.requests;
+    expect(helper.requests).toHaveLength(2);
+    expect(quick!.model.thinkingLevel).toBe("off");
+    expect(hard!.model.thinkingLevel).toBe("low");
+    expect(hard!.prompt).toContain("Ana wrote twice");
+    expect(hard!.prompt).toContain('{"kind":"open","app":"Mail"}');
+    // It can't start over a second time.
+    expect(hard!.tools.map((tool) => tool.name)).not.toContain("take_time");
+  });
 });

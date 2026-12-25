@@ -47,6 +47,8 @@ type Target = Pick<ScreenHelperInput, "deviceId" | "picture">;
 export function createScreenHelperSession(api: ScreenHelperApi) {
   let state = INITIAL;
   let current: AbortController | null = null;
+  /** What it said between steps, which is what a long request has found out so far. */
+  let notes: string[] = [];
   let earlier: NonNullable<ScreenHelperInput["earlier"]> = [];
   let target: Target = { deviceId: null };
   /** The opening words already acted on while the person still speaks. */
@@ -61,6 +63,7 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
   function take(event: ScreenHelperEvent) {
     switch (event.type) {
       case "step":
+        if (state.text && notes.at(-1) !== state.text) notes.push(state.text);
         return set({ status: "working", ask: null, steps: [...state.steps, event.step] });
       case "ask":
         return set({ status: "asking", ask: { askId: event.askId, steps: event.steps } });
@@ -91,7 +94,7 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
       ...earlier,
       {
         asked: state.asked.slice(0, EARLIER_CHARS),
-        answered: stopped ? "" : state.text.slice(0, EARLIER_CHARS),
+        answered: (stopped ? notes.join("\n") : state.text).slice(-EARLIER_CHARS),
         did: state.steps.slice(-SCREEN_HELPER_MAX_EARLIER_STEPS),
         ...(stopped ? { stopped } : {}),
       },
@@ -114,6 +117,7 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
     const { signal } = running;
     current = running;
     target = input;
+    notes = [];
     set({ ...INITIAL, status: "working", asked: text });
     try {
       const events = await api.run(

@@ -58,6 +58,15 @@ describe("createNearVoiceActivity", () => {
     expect(createNearVoiceActivity(0.06).hear(0.05).speaking).toBe(true);
   });
 
+  it("is cut in on only by a voice that stands over the reply", () => {
+    const activity = createNearVoiceActivity(0.1);
+    for (const level of [0.2, 0.03, 0.2, 0.2, 0.2])
+      expect(activity.hear(level, true).interrupts).toBe(false);
+    expect(activity.hear(0.2, true).interrupts).toBe(true);
+    // The reply's own sound is not taken for how loud the person is.
+    expect(activity.hear(0.06).speaking).toBe(true);
+  });
+
   it("stops hearing a fan that was switched on", () => {
     const activity = createNearVoiceActivity();
     expect(activity.hear(0.03).speaking).toBe(true);

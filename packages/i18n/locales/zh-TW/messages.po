@@ -1205,6 +1205,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "機器人設定：像傳簡訊一樣用幾則簡短訊息回覆，處理過程不顯示在聊天中"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "機器人專用瀏覽器"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "更清爽的聊天"
 
@@ -2915,6 +2919,10 @@ msgstr "在你變更每筆匯入登入資訊的機器人設定之前，機器人
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "所有未設定自己供應商的空間中的機器人將停止使用它。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "你電腦上的機器人現在會在獨立視窗中使用你的 Chrome 或 Edge。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7352,6 +7360,10 @@ msgstr "完成"
 msgid "Done clears what you copied from the clipboard."
 msgstr "點選「完成」會從剪貼簿清除你複製的內容。"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "好了。"
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "向下"
@@ -8810,6 +8822,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "我沒辦法完成。"
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9190,6 +9206,10 @@ msgstr "隔離"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "隔離預覽：無法存取你的帳號"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "它會立刻回應，邊做邊說，你一開口它就停下。"
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9848,6 +9868,10 @@ msgstr "長按可置頂或移動到分組"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "長按可置頂、移動或靜音通知"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "長時間任務"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "長文字"
@@ -10234,6 +10258,14 @@ msgstr "提及：{mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury 可以在 Windows 的任何應用程式中點按、拖曳和輸入。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury 會仔細思考棘手的要求，並能持續工作更久。"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10536,6 +10568,10 @@ msgstr "更多應用程式"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "晨間簡報"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "滑鼠和鍵盤"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11587,6 +11623,10 @@ msgstr "{day} 日 {time}"
 msgid "On hold · {clock}"
 msgstr "保留中 · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "馬上辦。"
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "1 日 {time}"
@@ -11609,6 +11649,7 @@ msgid "On this computer"
 msgstr "在此電腦上"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "稍等一下。"
 
@@ -16575,6 +16616,10 @@ msgstr "這則筆記已變更"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "這則筆記已不存在"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "這一步需要你核准。"
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

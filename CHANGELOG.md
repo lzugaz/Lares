@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-25
+
 ### Added
+
+- **Live talks naturally.** Mercury says it is on it right away, says each sentence as soon as it is written, tells you when something needs your approval, and goes quiet the moment you talk over it. If your connected voice is slow, your computer's own voice steps in.
+- **Mercury handles long and tricky tasks.** It can take 80 moves instead of 20. A request with many parts, or one that needs comparing or working out, gets time to think, notes on what it has found, and a check after each part. Simple requests stay as quick as before.
 
 - **Bots have a browser when they run on your computer.** "Use this computer" used to leave every bot without one. They now open the Chrome or Edge you already have, in a separate window and profile that never touches your own. Sign in once in that window and it stays signed in. A bot can fill a cart, but the button that pays waits for your approval.
 - **Mercury uses your mouse and keyboard on Windows.** It clicks, double clicks, right clicks, drags, scrolls and types in any app, including places on the screen that have no name.
@@ -18,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **A bot without a computer or browser says why** and what to turn on.
 - **Mercury starts sooner.** When what you said is already a whole request it begins at once instead of waiting to hear if you go on, and it opens apps and sites while you are still talking. Live now also ignores people talking further away.
+- **A pause no longer costs Mercury what it learned.** When you use your mouse in the middle of a long task, it goes on with what it had found out. A cough or an "okay" no longer replaces the task under way.
 
 ## [0.1.11] - 2026-12-25
 

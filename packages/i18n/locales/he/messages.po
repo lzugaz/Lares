@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "הגדרת בוט למענה בכמה הודעות קצרות, כמו בהתכתבות, בלי להציג בצ'אט את תהליך העבודה"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "דפדפן לבוטים"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "צ׳אט רגוע יותר"
 
@@ -2914,6 +2918,10 @@ msgstr "בוטים יכולים להשתמש בכל פרטי התחברות שי
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "הבוטים בכל מרחב שאין לו ספק משלו יפסיקו להשתמש בו."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "בוטים במחשב שלך משתמשים עכשיו ב-Chrome או ב-Edge שלך, בחלון משלהם."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "הושלם"
 msgid "Done clears what you copied from the clipboard."
 msgstr "\"הושלם\" מוחק את מה שהעתקת מלוח ההעתקה."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "בוצע."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "למטה"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "לא הצלחתי לעשות את זה."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "מבודד"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "תצוגה מקדימה מבודדת: ללא גישה לחשבון שלך"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "עונה מיד, מדבר תוך כדי עבודה ומשתתק כשמדברים."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "לחיצה ארוכה להצמדה או להעברה למקטע"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "לחיצה ארוכה להצמדה, להעברה או להשתקת התראות"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "משימות ארוכות"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "טקסט ארוך"
@@ -10233,6 +10257,14 @@ msgstr "מזכיר: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury יכול ללחוץ, לגרור ולהקליד בכל אפליקציה ב-Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury חושב לעומק על בקשות מורכבות וממשיך לעבוד הרבה יותר זמן."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "עוד אפליקציות"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "תדריך בוקר"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "עכבר ומקלדת"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "ביום {day} בשעה {time}"
 msgid "On hold · {clock}"
 msgstr "בהמתנה · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "על זה."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "ב-1 לחודש בשעה {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "במחשב הזה"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "רגע אחד."
 
@@ -16574,6 +16615,10 @@ msgstr "ההערה הזו השתנתה"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "ההערה הזו כבר לא קיימת"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "זה דורש את האישור שלך."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

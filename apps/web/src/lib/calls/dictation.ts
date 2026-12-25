@@ -226,6 +226,12 @@ export class Dictation {
     return this.recording || (!this.media && this.snapshot.status === "listening");
   }
 
+  /** A reply starts while already listening: only a voice that stands over it counts now. */
+  playbackStarted(onVoice: () => void): void {
+    // Whoever is already speaking keeps their turn.
+    if (this.mode === "endpoint" && !this.endpointArmed) this.interrupt = onVoice;
+  }
+
   /** The reply stopped on its own: keep listening, now to anyone who speaks. */
   playbackEnded(): void {
     this.interrupt = null;
@@ -668,8 +674,9 @@ export class Dictation {
         const playing = this.interrupt !== null;
         const level = Math.sqrt(sum / data.length);
         const heard = activity.hear(level, playing);
-        if (heard.speaking && near) this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
-        else if (heard.speaking && !playing)
+        if (heard.speaking && near && !playing)
+          this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
+        else if (heard.speaking && !near && !playing)
           this.callerLevel = (this.callerLevel ?? level) * 0.9 + level * 0.1;
         interrupts = heard.interrupts && turn.cancelsEcho;
         // Over a reply a voice counts only once it has stood long enough to cut it off.

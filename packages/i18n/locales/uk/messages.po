@@ -1199,6 +1199,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Налаштування бота, щоб він відповідав кількома короткими повідомленнями, як у листуванні, а хід роботи не показував у чаті"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Браузер для ботів"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Спокійніший чат"
 
@@ -2909,6 +2913,10 @@ msgstr "Боти можуть користуватися кожним імпор
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Боти в кожному просторі без власного постачальника перестануть його використовувати."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Боти на вашому комп’ютері тепер використовують ваш Chrome або Edge в окремому вікні."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7346,6 +7354,10 @@ msgstr "Готово"
 msgid "Done clears what you copied from the clipboard."
 msgstr "«Готово» очищує те, що ви скопіювали з буфера обміну."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Готово."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Униз"
@@ -8804,6 +8816,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Не вдалося це зробити."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9184,6 +9200,10 @@ msgstr "Ізольовано"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Ізольований перегляд: без доступу до вашого облікового запису"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Відповідає одразу, говорить під час роботи й замовкає, коли говорите ви."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9842,6 +9862,10 @@ msgstr "Довге натискання, щоб закріпити або пер
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Довге натискання, щоб закріпити, перемістити або вимкнути сповіщення"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Довгі завдання"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Довгий текст"
@@ -10228,6 +10252,14 @@ msgstr "Згадки: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury може клацати, перетягувати й друкувати в будь-якій програмі Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury обмірковує складні прохання й працює значно довше."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10530,6 +10562,10 @@ msgstr "Більше застосунків"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Ранкове зведення"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Миша та клавіатура"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11581,6 +11617,10 @@ msgstr "у день {day} о {time}"
 msgid "On hold · {clock}"
 msgstr "На утриманні · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Уже роблю."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "1-го числа о {time}"
@@ -11603,6 +11643,7 @@ msgid "On this computer"
 msgstr "На цьому комп'ютері"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Секунду."
 
@@ -16569,6 +16610,10 @@ msgstr "Цю нотатку змінено"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Цієї нотатки більше немає"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Для цього потрібне ваше схвалення."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

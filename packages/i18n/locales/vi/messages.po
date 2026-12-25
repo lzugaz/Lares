@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Thiết lập trợ lý trả lời bằng vài tin nhắn ngắn như nhắn tin, không hiện quá trình làm việc trong hội thoại"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Trình duyệt cho bot"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Trò chuyện nhẹ nhàng hơn"
 
@@ -2914,6 +2918,10 @@ msgstr "Các trợ lý có thể dùng mỗi đăng nhập đã nhập cho đế
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Trợ lý trong mọi không gian chưa có nhà cung cấp riêng sẽ ngừng dùng nhà cung cấp này."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Bot trên máy tính của bạn nay dùng Chrome hoặc Edge của bạn trong cửa sổ riêng."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "Xong"
 msgid "Done clears what you copied from the clipboard."
 msgstr "Nhấn Xong sẽ xoá nội dung bạn đã sao chép khỏi bộ nhớ tạm."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Xong."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Xuống"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Tôi không làm được việc đó."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "Tách biệt"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Xem trước tách biệt: không truy cập tài khoản của bạn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Trả lời ngay, vừa làm vừa nói và dừng lại khi bạn nói."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "Nhấn giữ để ghim hoặc chuyển sang mục khác"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Nhấn giữ để ghim, di chuyển hoặc tắt thông báo"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Việc dài"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Văn bản dài"
@@ -10233,6 +10257,14 @@ msgstr "Lượt nhắc: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury có thể nhấp, kéo và gõ trong mọi ứng dụng trên Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury suy nghĩ kỹ các yêu cầu khó và làm việc lâu hơn nhiều."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "Ứng dụng khác"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Bản tin buổi sáng"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Chuột và bàn phím"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "vào ngày {day} lúc {time}"
 msgid "On hold · {clock}"
 msgstr "Đang chờ máy · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Tôi làm ngay."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "vào ngày 1 lúc {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "Trên máy tính này"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Đợi một chút."
 
@@ -16574,6 +16615,10 @@ msgstr "Ghi chú này đã thay đổi"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Ghi chú này không còn tồn tại"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Việc này cần bạn phê duyệt."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

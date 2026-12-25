@@ -11,6 +11,25 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.12": [
+    {
+      title: msg`Mercury`,
+      line: msg`It answers right away, talks while it works and stops when you speak.`,
+      opens: "computer",
+    },
+    {
+      title: msg`Long tasks`,
+      line: msg`Mercury thinks tricky requests through and keeps going much longer.`,
+    },
+    {
+      title: msg`Mouse and keyboard`,
+      line: msg`Mercury can click, drag and type in any app on Windows.`,
+    },
+    {
+      title: msg`A browser for bots`,
+      line: msg`Bots on your computer now use your Chrome or Edge, in a window of their own.`,
+    },
+  ],
   "0.1.11": [
     {
       title: msg`Mercury`,

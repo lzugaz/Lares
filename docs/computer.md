@@ -134,6 +134,12 @@ once you have stopped; **Esc** ends the work from any app. Ask "show me where" a
 place on the screen instead of clicking. When an app does not say which field has the keyboard, it
 pastes the text and puts back what you had copied.
 
+**Long or tricky requests** get time to think first: "compare this board in three shops and put the
+prices in a sheet". Mercury works through the parts one after another, checks each one and tells you
+what it could not do. It stops after 80 moves and says how far it got; say "go on" to continue. How
+well this goes depends on the model you chose. Anything that may send, buy, delete or sign still
+waits for your tap, and so does opening an address you did not name once it has read your screen.
+
 **Commands for a terminal** are shown exactly as they will run, and wait for one **Approve**.
 
 **It asks first** in the box, with **Approve** and **Skip**, before a button that sends, posts, buys,
@@ -169,6 +175,10 @@ the chat history; the transcript keeps no picture of a shared screen.
 Live is the same box by voice, hands free: you talk, and Lares does it on your computer as you go.
 It needs the desktop app on a Mac or Windows and a way to hear you: the Mac's own speech recognition,
 or a voice provider that transcribes. No bot takes part and nothing is written to a chat.
+
+**It talks back.** With a voice connected in **Settings → Voice**, Mercury answers right
+away, says what it finds while it works, and goes quiet when you speak over it. Say something new to
+change what it is doing.
 
 **Start it** with **Live** in the box, or turn on **Live** in **Settings → Computers** and press its
 shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once: **Let Lares use this

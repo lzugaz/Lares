@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Uma configuração do bot para responder em algumas mensagens curtas, como numa conversa por mensagem, sem mostrar o raciocínio no chat"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Um navegador para os bots"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Um chat mais tranquilo"
 
@@ -2914,6 +2918,10 @@ msgstr "Os bots podem usar cada login importado até você alterar a configuraç
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Os bots de todos os Espaços sem provedor próprio deixarão de usá-lo."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Os bots no seu computador agora usam seu Chrome ou Edge, em uma janela só deles."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "Concluído"
 msgid "Done clears what you copied from the clipboard."
 msgstr "Ao tocar em Concluído, o que você copiou é apagado da área de transferência."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Pronto."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Para baixo"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Não consegui fazer isso."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "Isolado"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "Pré-visualização isolada: sem acesso à sua conta"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Responde na hora, fala enquanto trabalha e para quando você fala."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "Toque e segure para fixar ou mover para uma seção"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Toque e segure para fixar, mover ou silenciar notificações"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Tarefas longas"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "Texto longo"
@@ -10233,6 +10257,14 @@ msgstr "Menciona: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "O Mercury pode clicar, arrastar e digitar em qualquer app no Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "O Mercury pensa bem nos pedidos difíceis e continua trabalhando por muito mais tempo."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "Mais apps"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Resumo matinal"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Mouse e teclado"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "no dia {day} às {time}"
 msgid "On hold · {clock}"
 msgstr "Em espera · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Deixa comigo."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "no dia 1 às {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "Neste computador"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Um momento."
 
@@ -16574,6 +16615,10 @@ msgstr "Esta nota mudou"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "Esta nota não existe mais"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Isto precisa da sua aprovação."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

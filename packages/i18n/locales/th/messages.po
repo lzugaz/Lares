@@ -1198,6 +1198,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "การตั้งค่าบอทให้ตอบเป็นข้อความสั้น ๆ ไม่กี่ข้อความเหมือนส่งข้อความหากัน โดยไม่แสดงขั้นตอนการทำงานในแชท"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "เบราว์เซอร์สำหรับบอท"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "แชตที่สบายตาขึ้น"
 
@@ -2908,6 +2912,10 @@ msgstr "บอทใช้ข้อมูลเข้าสู่ระบบท
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "บอทในทุกสเปซที่ไม่มีผู้ให้บริการของตัวเองจะหยุดใช้ผู้ให้บริการนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "บอทบนคอมพิวเตอร์ของคุณใช้ Chrome หรือ Edge ของคุณในหน้าต่างแยกได้แล้ว"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7345,6 +7353,10 @@ msgstr "เสร็จสิ้น"
 msgid "Done clears what you copied from the clipboard."
 msgstr "การกดเสร็จสิ้นจะล้างสิ่งที่คุณคัดลอกออกจากคลิปบอร์ด"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "เสร็จแล้ว"
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "ลง"
@@ -8803,6 +8815,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "ทำสิ่งนั้นไม่ได้"
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9183,6 +9199,10 @@ msgstr "แยกส่วน"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "ตัวอย่างแบบแยกส่วน: ไม่มีสิทธิ์เข้าถึงบัญชีของคุณ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "ตอบทันที พูดระหว่างทำงาน และหยุดเมื่อคุณพูด"
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9841,6 +9861,10 @@ msgstr "กดค้างเพื่อปักหมุดหรือย้
 msgid "Long press to pin, move, or silence notifications"
 msgstr "กดค้างเพื่อปักหมุด ย้าย หรือปิดการแจ้งเตือน"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "งานที่ใช้เวลานาน"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "ข้อความยาว"
@@ -10227,6 +10251,14 @@ msgstr "เมนชัน: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury คลิก ลาก และพิมพ์ในแอปใดก็ได้บน Windows"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury คิดคำขอที่ซับซ้อนอย่างรอบคอบและทำงานต่อได้นานขึ้นมาก"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10529,6 +10561,10 @@ msgstr "แอปเพิ่มเติม"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "บทสรุปประจำเช้า"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "เมาส์และคีย์บอร์ด"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11580,6 +11616,10 @@ msgstr "วันที่ {day} เวลา {time}"
 msgid "On hold · {clock}"
 msgstr "พักสาย · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "กำลังทำให้เลย"
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "วันที่ 1 เวลา {time}"
@@ -11602,6 +11642,7 @@ msgid "On this computer"
 msgstr "ในคอมพิวเตอร์เครื่องนี้"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "สักครู่"
 
@@ -16568,6 +16609,10 @@ msgstr "โน้ตนี้มีการเปลี่ยนแปลง"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "โน้ตนี้ไม่มีอยู่แล้ว"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "ขั้นตอนนี้ต้องได้รับการอนุมัติจากคุณ"
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx

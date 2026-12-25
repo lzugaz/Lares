@@ -1204,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "문자를 주고받듯 짧은 메시지 몇 개로 답장하고, 작업 과정은 채팅에 표시하지 않는 봇 설정"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "봇을 위한 브라우저"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "더 차분한 채팅"
 
@@ -2914,6 +2918,10 @@ msgstr "가져온 각 로그인 정보는 '봇' 설정을 바꾸기 전까지 �
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "자체 서비스가 없는 모든 스페이스의 봇이 더 이상 사용하지 않습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "컴퓨터의 봇이 이제 사용자의 Chrome이나 Edge를 별도 창에서 사용합니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -7351,6 +7359,10 @@ msgstr "완료"
 msgid "Done clears what you copied from the clipboard."
 msgstr "'완료'를 누르면 복사한 내용이 클립보드에서 지워집니다."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "완료했어요."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "아래"
@@ -8809,6 +8821,10 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "하지 못했어요."
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
@@ -9189,6 +9205,10 @@ msgstr "이 Bot만 사용"
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Isolated preview: no access to your account"
 msgstr "격리된 미리보기: 계정에 액세스할 수 없음"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "바로 대답하고, 일하면서 말하고, 사용자가 말하면 멈춥니다."
 
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
@@ -9847,6 +9867,10 @@ msgstr "길게 눌러 고정하거나 섹션으로 이동"
 msgid "Long press to pin, move, or silence notifications"
 msgstr "길게 눌러 고정, 이동 또는 알림 끄기"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "긴 작업"
+
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
 msgstr "긴 텍스트"
@@ -10233,6 +10257,14 @@ msgstr "언급: {mentions}"
 msgid "Mercury"
 msgstr "Mercury"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury가 Windows의 모든 앱에서 클릭하고, 드래그하고, 입력할 수 있습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury가 까다로운 요청을 깊이 생각하고 훨씬 오래 작업합니다."
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -10535,6 +10567,10 @@ msgstr "앱 더보기"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "아침 브리핑"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "마우스와 키보드"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -11586,6 +11622,10 @@ msgstr "{day}일 {time}"
 msgid "On hold · {clock}"
 msgstr "대기 중 · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "바로 할게요."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "매월 1일 {time}"
@@ -11608,6 +11648,7 @@ msgid "On this computer"
 msgstr "이 컴퓨터에 있음"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "잠시만요."
 
@@ -16574,6 +16615,10 @@ msgstr "이 메모가 변경되었습니다"
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "This note no longer exists"
 msgstr "이 메모는 더 이상 존재하지 않습니다"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "이 작업은 승인이 필요해요."
 
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx
