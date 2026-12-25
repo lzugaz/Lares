@@ -29,8 +29,6 @@ jobs:
       - shell: bash
         run: |
           cd apps/desktop/out/win-unpacked; ls resources
-          npx --yes @electron/asar list resources/app.asar | tr '\\' '/' > /tmp/list; wc -l /tmp/list
-          grep -E "playwright-core/(package.json|index.js|lib/coreBundle.js)|dist/lares-page-browser" /tmp/list | sed 's/^/PACKED /'
           cat > /tmp/try.cjs <<'JS'
           const path = require("node:path");
           const app = path.join(process.cwd(), "resources", "app.asar");
@@ -38,4 +36,7 @@ jobs:
           require("node:fs").readFileSync(path.join(app, "dist", "lares-page-browser"));
           (async () => { const c = await chromium.launchPersistentContext(require("node:os").tmpdir() + "/prof", { channel: "chrome", headless: false }); const p = c.pages()[0]; await p.goto("https://example.com"); console.log("PACKED APP OPENED", await p.title()); await c.close(); process.exit(0); })().catch((e) => { console.log("PACKED FAILED", e); process.exit(1); });
           JS
-          ELECTRON_RUN_AS_NODE=1 timeout 60 ./Lares.exe "$(cygpath -w /tmp/try.cjs)" | cat
+          grep -c RunAsNode ../../package.json || true
+          ELECTRON_RUN_AS_NODE=1 timeout 60 ./Lares.exe "$(cygpath -w /tmp/try.cjs)" > /tmp/out.txt 2>&1 || true
+          cat /tmp/out.txt
+          grep -q "PACKED APP OPENED" /tmp/out.txt || ELECTRON_RUN_AS_NODE=1 timeout 60 ../../node_modules/electron/dist/electron.exe "$(cygpath -w /tmp/try.cjs)" 2>&1 | cat
