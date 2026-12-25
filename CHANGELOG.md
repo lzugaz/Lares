@@ -21,6 +21,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Gemini through a custom endpoint can use tools** again after its first tool call.
 - **Product cards no longer link to some stores' search pages.**
 - **Waiting on you** drops a failed chat once you have read it, and shows the newest items when there are more than 50.
+- **Importing a CSV keeps codes whole.** Zip codes such as 02134 and long account numbers stay as text instead of losing digits.
+- **Table filters show the right rows.** A filter on an unchecked box includes rows nobody ticked, a day matches cells that also have a time, and changing a filter's column runs the condition it shows.
+- **Editing a table cell.** Escape now cancels the edit instead of saving it, and text in a number cell shows an error instead of emptying the cell. Links to tables with more than 100 rows show and offer up to 500.
+- **Show more in a long table keeps working** past 500 rows, where it used to end in an error.
+- **An imported account keeps the order of a group's members,** so the same bot answers a message to no one in particular.
+- **Tags in CRM can be typed.** The comma and space vanished as you typed, so a second tag was impossible. A new record no longer starts with what you left in another list, and lists show up to 500 records instead of 200.
+- **Send to** in Mercury stops listening before it hands your request to a bot.
 
 ## [0.1.9] - 2026-12-24
 

@@ -94,7 +94,7 @@ export function CollectionsPage() {
   const recordsQuery = useQuery({
     ...queries.collections.records.list.queryOptions({
       input: activeCollection
-        ? { collectionId: activeCollection.id, query: search.trim() || undefined }
+        ? { collectionId: activeCollection.id, query: search.trim() || undefined, limit: 500 }
         : skipToken,
     }),
     refetchOnWindowFocus: "always",
@@ -377,6 +377,7 @@ export function CollectionsPage() {
 
       {activeCollection ? (
         <CreateRecordDialog
+          key={activeCollection.id}
           collection={activeCollection}
           open={creatingRecord}
           onOpenChange={setCreatingRecord}
@@ -560,6 +561,42 @@ function CreateRecordDialog({
   );
 }
 
+const tagsOf = (text: string) =>
+  text
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+/** Tags typed as a list. The text is kept as typed, or its last comma and space would vanish. */
+export function TagsEditor({
+  id,
+  field,
+  value,
+  onChange,
+}: {
+  id: string;
+  field: CollectionField;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const [text, setText] = useState(Array.isArray(value) ? value.map(String).join(", ") : "");
+  return (
+    <Field>
+      <FieldLabel htmlFor={id}>{field.name}</FieldLabel>
+      <Input
+        id={id}
+        type="text"
+        value={text}
+        onChange={(event) => {
+          setText(event.target.value);
+          onChange(tagsOf(event.target.value));
+        }}
+        required={field.required}
+      />
+    </Field>
+  );
+}
+
 function RecordFieldEditor({
   field,
   value,
@@ -624,35 +661,17 @@ function RecordFieldEditor({
       </Field>
     );
   }
-  if (field.type === "multi_select") {
-    const selected = Array.isArray(value) ? value.map(String) : [];
-    return (
-      <Field>
-        <FieldLabel htmlFor={id}>{field.name}</FieldLabel>
-        <Input
-          id={id}
-          type="text"
-          value={selected.join(", ")}
-          onChange={(e) =>
-            onChange(
-              e.target.value
-                .split(",")
-                .map((item) => item.trim())
-                .filter(Boolean),
-            )
-          }
-          required={field.required}
-        />
-      </Field>
-    );
-  }
+  if (field.type === "multi_select")
+    return <TagsEditor id={id} field={field} value={value} onChange={onChange} />;
+  // A date saved with a time still shows its day; the input takes nothing else.
+  const shown = value === undefined || value === null ? "" : String(value);
   return (
     <Field>
       <FieldLabel htmlFor={id}>{field.name}</FieldLabel>
       <Input
         id={id}
         type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
-        value={value === undefined || value === null ? "" : String(value)}
+        value={field.type === "date" ? shown.slice(0, 10) : shown}
         onChange={(e) =>
           onChange(
             field.type === "number"

@@ -1,4 +1,5 @@
 import type { DataTableColumn, DataTableRow } from "@lares/contracts";
+import { DATA_TABLE_LIMITS } from "@lares/contracts";
 import {
   Checkbox,
   Input,
@@ -10,7 +11,7 @@ import {
 } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSpaceQueries } from "../../lib/query/query";
 
 type Commit = (value: unknown) => void;
@@ -35,9 +36,14 @@ function TextCell({
     setSeen(shown);
     setDraft(shown);
   }
+  const cancelled = useRef(false);
   const save = () => {
-    if (draft === shown) return;
-    commit(column.type === "number" && draft.trim() !== "" ? Number(draft) : draft);
+    const kept = cancelled.current;
+    cancelled.current = false;
+    if (kept || draft === shown) return;
+    // Text that is no number goes as typed: the server says so, where NaN would empty the cell.
+    const number = column.type === "number" && draft.trim() !== "" ? Number(draft) : Number.NaN;
+    commit(Number.isNaN(number) ? draft : number);
   };
   return (
     <Input
@@ -54,6 +60,8 @@ function TextCell({
         if (event.key === "Enter") event.currentTarget.blur();
         if (event.key === "Escape") {
           setDraft(shown);
+          // Leaving the field saves it, still with what was typed.
+          cancelled.current = true;
           event.currentTarget.blur();
         }
       }}
@@ -157,7 +165,12 @@ function LinkCell({
   const queries = useSpaceQueries();
   const target = column.linkTableId ?? tableId;
   const targetTable = useQuery(queries.tables.get.queryOptions({ input: { tableId: target } }));
-  const rows = useQuery(queries.tables.rows.query.queryOptions({ input: { tableId: target } }));
+  // The default page is far smaller, and a linked row past it would show as empty.
+  const rows = useQuery(
+    queries.tables.rows.query.queryOptions({
+      input: { tableId: target, limit: DATA_TABLE_LIMITS.maxQueryRows },
+    }),
+  );
   const labelColumn = targetTable.data?.columns[0]?.id;
   const label = (row: DataTableRow) =>
     String((labelColumn && row.values[labelColumn]) || t`Untitled`);

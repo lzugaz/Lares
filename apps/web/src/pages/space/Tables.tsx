@@ -1,4 +1,5 @@
-import type { DataTable, DataTableSort } from "@lares/contracts";
+import type { DataTable, DataTableRow, DataTableSort } from "@lares/contracts";
+import { DATA_TABLE_LIMITS } from "@lares/contracts";
 import { followStream } from "@lares/core";
 import {
   Button,
@@ -81,16 +82,32 @@ export function TablesPage({
     setLimit(PAGE_SIZE);
   }, [tableId]);
 
+  const rowsInput = {
+    tableId: table?.id ?? "",
+    search: search.trim() || undefined,
+    filters: table ? toFilters(table, drafts) : [],
+    sort: sort ? [sort] : [],
+    limit,
+  };
   const rowsQuery = useQuery({
-    ...queries.tables.rows.query.queryOptions({
-      input: {
-        tableId: table?.id ?? "",
-        search: search.trim() || undefined,
-        filters: table ? toFilters(table, drafts) : [],
-        sort: sort ? [sort] : [],
-        limit,
-      },
-    }),
+    ...queries.tables.rows.query.queryOptions({ input: rowsInput }),
+    // One request answers only so many rows, so a longer list is read in parts.
+    queryFn: async ({ signal }) => {
+      const read: DataTableRow[] = [];
+      for (;;) {
+        const part = await queries.tables.rows.query.call(
+          {
+            ...rowsInput,
+            offset: read.length,
+            limit: Math.min(limit - read.length, DATA_TABLE_LIMITS.maxQueryRows),
+          },
+          { signal },
+        );
+        read.push(...part.rows);
+        if (!part.rows.length || read.length >= Math.min(limit, part.total))
+          return { rows: read, total: part.total };
+      }
+    },
     enabled: Boolean(table),
     placeholderData: keepPreviousData,
     refetchOnWindowFocus: "always",

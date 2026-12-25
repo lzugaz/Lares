@@ -61,6 +61,9 @@ interface Target {
   title?: string;
 }
 
+/** The driver's delete is Backspace, as on a Mac keyboard. */
+const driverKey = (key: string) => (key.toLowerCase() === "backspace" ? "delete" : key);
+
 const LAUNCH_WAIT_MS = 4_000;
 
 /** Starts the driver as this app's child, so the OS credits its permissions to this app. */
@@ -327,9 +330,10 @@ export function createCuaHostScreen(
       case "key": {
         const element_token = token(found, action.element);
         const target = { pid: found.pid, ...(element_token ? { element_token } : {}) };
+        const key = driverKey(action.key);
         if (action.modifiers?.length)
-          await call("hotkey", { ...target, keys: [...action.modifiers, action.key] }, signal);
-        else await call("press_key", { ...target, key: action.key }, signal);
+          await call("hotkey", { ...target, keys: [...action.modifiers, key] }, signal);
+        else await call("press_key", { ...target, key }, signal);
         return;
       }
       case "scroll": {
@@ -379,7 +383,7 @@ export function createCuaHostScreen(
       switch (step.kind) {
         case "key":
           for (let time = 0; time < (step.times ?? 1); time += 1)
-            await press(step.key === "backspace" ? "delete" : step.key, step.modifiers);
+            await press(driverKey(step.key), step.modifiers);
           return;
         case "type":
           await call("type_text", { pid, text: step.text }, signal);

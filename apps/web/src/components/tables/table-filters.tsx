@@ -14,6 +14,12 @@ type Op = DataTableFilter["op"];
 /** A filter as typed: the value is text until the query is built. */
 export type FilterDraft = { columnId: string; op: Op; value: string };
 
+/** The condition a column's filter really has: one its type lacks falls back to its first. */
+function shownOp(column: DataTableColumn, op: Op): Op {
+  if (op !== "contains") return op;
+  return ["number", "date", "checkbox", "select"].includes(column.type) ? "eq" : op;
+}
+
 function useOps(column: DataTableColumn | undefined): { value: Op; label: string }[] {
   const { t } = useLingui();
   const empty = [
@@ -44,16 +50,17 @@ export function toFilters(table: DataTable, drafts: readonly FilterDraft[]): Dat
   return drafts.flatMap((draft): DataTableFilter[] => {
     const column = table.columns.find((item) => item.id === draft.columnId);
     if (!column) return [];
-    if (draft.op === "empty" || draft.op === "not_empty")
-      return [{ columnId: draft.columnId, op: draft.op }];
-    if (draft.value === "") return [];
+    const op = shownOp(column, draft.op);
+    if (op === "empty" || op === "not_empty") return [{ columnId: draft.columnId, op }];
+    if (draft.value.trim() === "") return [];
+    if (column.type === "number" && !Number.isFinite(Number(draft.value))) return [];
     const value =
       column.type === "number"
         ? Number(draft.value)
         : column.type === "checkbox"
           ? draft.value === "true"
           : draft.value;
-    return [{ columnId: draft.columnId, op: draft.op, value }];
+    return [{ columnId: draft.columnId, op, value }];
   });
 }
 
@@ -81,13 +88,13 @@ function FilterRow({
         options={table.columns.map((item) => ({ value: item.id, label: item.name }))}
         onValueChange={(columnId) => {
           const next = table.columns.find((item) => item.id === columnId);
-          onChange({ columnId, op: next?.type === "number" ? "eq" : "contains", value: "" });
+          onChange({ columnId, op: next ? shownOp(next, "contains") : "contains", value: "" });
         }}
       />
       <OptionSelect
         aria-label={t`Condition`}
         className="w-32"
-        value={ops.some((op) => op.value === draft.op) ? draft.op : (ops[0]?.value ?? "eq")}
+        value={column ? shownOp(column, draft.op) : draft.op}
         options={ops}
         onValueChange={(op) => onChange({ ...draft, op })}
       />

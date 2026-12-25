@@ -21,6 +21,9 @@ function comparable(column: DataTableColumn, value: unknown): number | string | 
   return text;
 }
 
+/** A date without a time stands for the whole day, whatever time a cell of that day has. */
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
 function filterTarget(column: DataTableColumn, value: unknown): number | string | null {
   if (typeof value === "boolean" || typeof value === "number") return comparable(column, value);
   if (typeof value === "string") return comparable(column, value.trim());
@@ -41,7 +44,11 @@ function matches(column: DataTableColumn, filter: DataTableFilter, cell: unknown
       ? haystack.includes(needle)
       : haystack.some((text) => text.includes(needle));
   }
-  const left = comparable(column, cell);
+  // A checkbox nobody touched is shown, and counts, as unchecked.
+  const held = column.type === "checkbox" && isEmptyTableCell(cell) ? false : cell;
+  const whole = comparable(column, held);
+  const day = column.type === "date" && typeof target === "string" && DAY.test(target);
+  const left = day && typeof whole === "string" ? whole.slice(0, 10) : whole;
   if (filter.op === "eq" || filter.op === "neq") {
     const equal = Array.isArray(cell)
       ? cell.map((item) => String(item).toLowerCase()).includes(String(target))

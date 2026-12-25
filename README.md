@@ -133,11 +133,9 @@ packages public in GitHub's package settings so installs can pull them without s
 
 ## Code signing policy
 
-Free code signing for the Windows installer is provided by [SignPath.io](https://signpath.io), and
-the certificate by the [SignPath Foundation](https://signpath.org). Until signing is set up,
-installers are unsigned. Only releases built from this repository by the
-[release workflow](./.github/workflows/release-lares-windows.yml) on GitHub Actions are submitted
-for signing.
+The Mac app is ad-hoc signed and not notarized, and the Windows installer is not signed yet, so both
+systems warn the first time it runs. Releases are built only from this repository
+by its [release workflows](./.github/workflows) on GitHub Actions.
 
 - Committers and reviewers: [lzugaz](https://github.com/lzugaz)
 - Approvers: [lzugaz](https://github.com/lzugaz)

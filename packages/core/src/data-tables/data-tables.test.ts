@@ -157,6 +157,17 @@ describe("csv", () => {
       "5": "c@d.co",
     });
   });
+  it("keeps codes and impossible dates as text instead of losing them", () => {
+    const table = csvToTable("Zip,Account,Due,Cost\n02134,12345678901234567890,2026-02-31,0.5\n");
+    if ("error" in table) throw new Error(table.error);
+    expect(table.columns.map((c) => c.type)).toEqual(["text", "text", "text", "number"]);
+    expect(table.rows[0]).toEqual({
+      "0": "02134",
+      "1": "12345678901234567890",
+      "2": "2026-02-31",
+      "3": 0.5,
+    });
+  });
   it("refuses too many columns and empty files", () => {
     expect("error" in csvToTable("")).toBe(true);
     expect(
@@ -172,6 +183,23 @@ describe("csv", () => {
     );
     expect(csv).toBe(`Note,Cost\r\n"'=HYPERLINK(""x"")",-3\r\n"plain, with comma",\r\n`);
   });
+});
+
+it("filters untouched checkboxes as unchecked and a day whatever its time", () => {
+  const columns = [col("checkbox"), col("date")];
+  const rows = [
+    { values: { c_checkbox: true, c_date: "2026-03-31T10:00:00.000Z" } },
+    { values: { c_date: "2026-04-01" } },
+  ];
+  const found = (columnId: string, op: "eq" | "neq" | "gt" | "lte", value: unknown) =>
+    queryTableRows(columns, rows, { filters: [{ columnId, op, value }] }).map((row) =>
+      rows.indexOf(row),
+    );
+  expect(found("c_checkbox", "eq", false)).toEqual([1]);
+  expect(found("c_checkbox", "neq", true)).toEqual([1]);
+  expect(found("c_date", "eq", "2026-03-31")).toEqual([0]);
+  expect(found("c_date", "lte", "2026-03-31")).toEqual([0]);
+  expect(found("c_date", "gt", "2026-03-31")).toEqual([1]);
 });
 
 describe("bot access", () => {

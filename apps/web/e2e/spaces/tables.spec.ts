@@ -54,6 +54,13 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.reload();
   await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
 
+  // Escape leaves the cell as it was.
+  await grid.getByLabel("Company").first().fill("Not this");
+  await grid.getByLabel("Company").first().press("Escape");
+  await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
+  await page.reload();
+  await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
+
   // A second client's edit shows up here without a reload.
   const other = await browser.newContext({ storageState: await page.context().storageState() });
   const peer = await other.newPage();
@@ -72,6 +79,12 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.getByLabel("Value").fill("birch");
   await expect(grid.getByLabel("Company")).toHaveCount(1);
   await captureScreenshot(page, testInfo, "tables-filtered");
+  // Another column's filter runs the condition it shows.
+  await page.getByLabel("Column", { exact: true }).click();
+  await page.getByRole("option", { name: "Applied" }).click();
+  await page.getByLabel("Value").fill("2026-03-09");
+  await expect(grid.getByLabel("Company")).toHaveCount(1);
+  await expect(grid.getByLabel("Company")).toHaveValue("Birch");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /^Filter/ }).click();
   await page.getByRole("button", { name: "Remove filter" }).click();
@@ -113,6 +126,22 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await captureScreenshot(page, testInfo, "tables-bot-settings");
   await unlink.click();
   await expect(unlink).toHaveCount(0);
+  await page.goto(new URL("/app/tables", botUrl).toString());
+
+  // A table longer than one request answers is read on.
+  await page.getByRole("button", { name: "New table", exact: true }).click();
+  await dialog.getByLabel("Name", { exact: true }).fill("Long");
+  await dialog.getByLabel("Import a CSV file (optional)").setInputFiles({
+    name: "long.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(`Item\n${Array.from({ length: 620 }, (_, i) => `Row ${i}`).join("\n")}\n`),
+  });
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(grid.getByLabel("Item")).toHaveCount(200);
+  for (const count of [400, 600, 620]) {
+    await page.getByRole("button", { name: "Show more" }).click();
+    await expect(grid.getByLabel("Item")).toHaveCount(count);
+  }
   await page.goto(new URL("/app/tables", botUrl).toString());
 
   await page.setViewportSize({ width: 390, height: 800 });

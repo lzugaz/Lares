@@ -142,6 +142,8 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const request = question.trim() || (state.status === "failed" ? state.asked : "");
   async function handOver() {
     if (!bot || !request) return;
+    // The box goes away, so nothing said after this may still run on the computer.
+    quiet();
     session.stop();
     try {
       await rpc.threads.send({ botId: bot.id, text: request, clientNonce: newClientId() });

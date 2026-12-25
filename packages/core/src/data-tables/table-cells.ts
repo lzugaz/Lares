@@ -19,7 +19,7 @@ export function isEmptyTableCell(value: unknown): boolean {
   );
 }
 
-function validDateOnly(value: string): boolean {
+export function validDateOnly(value: string): boolean {
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
