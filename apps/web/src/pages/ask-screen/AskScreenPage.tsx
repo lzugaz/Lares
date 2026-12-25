@@ -1,4 +1,3 @@
-import { useTimeout } from "@lares/chat-ui/hooks";
 import type { DesktopAskScreenCapture, DesktopAskScreenComputer } from "@lares/contracts";
 import { newClientId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
@@ -19,9 +18,6 @@ import { useEventListener } from "../../lib/use-event-listener";
 import { ScreenHelperView } from "../screen-helper/ScreenHelperView";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
 import { createScreenHelperSession } from "../screen-helper/screen-helper-session";
-
-/** Long enough to see that it worked, short enough to be out of the way. */
-const HIDE_AFTER_MS = 900;
 
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 
@@ -88,8 +84,6 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       }),
     [],
   );
-  const finished = state.status === "done" && !state.text && !state.declined;
-  useTimeout(() => void ask.close(), finished && !question && !listening ? HIDE_AFTER_MS : null);
 
   function close() {
     quiet();
@@ -155,30 +149,41 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
 
   return (
     <main className="flex h-screen flex-col gap-3 bg-background p-3 text-foreground">
-      <div className="relative">
-        <Textarea
-          ref={input}
-          aria-label={t`What to do`}
-          placeholder={listening ? t`Listening` : t`Open Chrome and a new tab`}
-          className="min-h-16 resize-none pe-11"
-          value={question}
-          onChange={(event) => setQuestion(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault();
-              void run(question);
-            }
-          }}
-        />
+      <div className="flex items-start gap-1">
+        <div className="relative min-w-0 flex-1">
+          <Textarea
+            ref={input}
+            aria-label={t`What to do`}
+            placeholder={listening ? t`Listening` : t`Open Chrome and a new tab`}
+            className="min-h-16 resize-none pe-11"
+            value={question}
+            onChange={(event) => setQuestion(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                void run(question);
+              }
+            }}
+          />
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={listening ? t`Stop listening` : t`Speak`}
+            aria-pressed={listening}
+            className={`absolute end-1.5 top-1.5 ${listening ? "text-foreground" : "text-muted-foreground"}`}
+            onClick={listen}
+          >
+            <Mic />
+          </Button>
+        </div>
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={listening ? t`Stop listening` : t`Speak`}
-          aria-pressed={listening}
-          className={`absolute end-1.5 top-1.5 ${listening ? "text-foreground" : "text-muted-foreground"}`}
-          onClick={listen}
+          aria-label={t`Close`}
+          className="text-muted-foreground"
+          onClick={close}
         >
-          <Mic />
+          <X />
         </Button>
       </div>
       {picture ? (

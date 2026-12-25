@@ -100,8 +100,8 @@ start with your own bots, never from routines or other people's messages.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
 opens a small box above your other windows. Type what you want, or press the microphone and say it,
 and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
-takes part and nothing is written to a chat. The box shows each step and the result, and puts itself
-away when there is nothing to read. **Stop** or **Esc** ends the work. Choose another shortcut by
+takes part and nothing is written to a chat. The box shows each step and the result, and stays
+open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. Choose another shortcut by
 clicking it in settings; it must include Command, Control or Alt.
 
 **Plain commands need no model** and run at once: open or switch to an app, open a website, new, close or reopen a tab, close or minimize a window, type text, press keys, copy, paste
