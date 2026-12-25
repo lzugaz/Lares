@@ -43,7 +43,9 @@ jobs:
           $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe | select -First 1).FullName
           $dir = Split-Path $exe
           $log = "$env:RUNNER_TEMP\page.txt"
-          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden
+          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden -RedirectStandardError "$env:RUNNER_TEMP\node.txt"
+          foreach ($t in 1..30) { curl.exe -s -o NUL http://127.0.0.1:45999/; if ($LASTEXITCODE -eq 0) { "server up"; break }; Start-Sleep 1 }
+          Get-Content "$env:RUNNER_TEMP\node.txt"
           if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
           if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
           $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
