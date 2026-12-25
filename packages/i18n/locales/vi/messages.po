@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Đã sửa: tìm kiếm sẽ thử lại khi dịch vụ tìm kiếm đang bận."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Đã sửa: bỏ qua người nói chuyện gần đó, trả lời nhanh hơn và luôn mở."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Đã sửa: giờ sẽ bắt đầu khi bạn nhấn Live."
 
@@ -8191,6 +8195,10 @@ msgstr "Đã sửa: theo dõi giá đọc được nhiều cửa hàng hơn và 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Đã sửa: câu hỏi kèm ảnh chụp màn hình giờ đã gửi được."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Đã sửa: cập nhật không còn bị kẹt vì không thể đóng Lares."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "Ai được khởi chạy nó"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Ai được xem"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Cập nhật trên Windows"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "수정됨: 검색 서비스가 바쁘면 다시 검색합니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "수정됨: 주변 사람들의 말소리를 무시하고, 더 빨리 응답하며, 열린 상태를 유지합니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "수정됨: 이제 Live를 누르면 시작됩니다."
 
@@ -8191,6 +8195,10 @@ msgstr "수정됨: 가격 추적이 더 많은 쇼핑몰과 1,299 같은 가격�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "수정됨: 이제 스크린샷이 첨부된 질문이 전송됩니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "수정됨: Lares를 닫을 수 없다는 메시지에서 업데이트가 더 이상 멈추지 않습니다."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "시작할 수 있는 사람"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "보기 권한"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows 업데이트"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

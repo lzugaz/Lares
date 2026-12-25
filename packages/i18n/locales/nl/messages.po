@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Opgelost: een zoekopdracht wordt opnieuw geprobeerd als de zoekdienst bezet is."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Opgelost: het negeert mensen die in de buurt praten, antwoordt sneller en blijft open."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Opgelost: start nu wanneer je op Live drukt."
 
@@ -8191,6 +8195,10 @@ msgstr "Opgelost: prijsbewaking leest meer winkels en prijzen zoals 1.299."
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Opgelost: vragen met een schermafbeelding komen nu aan."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Opgelost: bijwerken loopt niet meer vast omdat Lares niet kan worden gesloten."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "Wie het kan starten"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Wie kan kijken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows-updates"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

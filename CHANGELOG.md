@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-25
+
 ### Fixed
 
 - **Windows updates finish by themselves** when the old version's uninstaller fails, instead of stopping at "Lares cannot be closed". When another program really is using one of Lares' files, cancelling opens the version you had.

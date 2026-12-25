@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Düzeltildi: arama hizmeti meşgulken arama yeniden denenir."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Düzeltildi: yakında konuşanları dikkate almaz, daha hızlı yanıt verir ve açık kalır."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Düzeltildi: Artık Live'a bastığınızda başlıyor."
 
@@ -8191,6 +8195,10 @@ msgstr "Düzeltildi: fiyat takibi daha fazla mağazayı ve 1.299 gibi fiyatları
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Düzeltildi: Ekran görüntülü sorular artık gönderiliyor."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Düzeltildi: Lares kapatılamadığı için güncelleme artık takılmıyor."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "Kimler başlatabilir"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Kimler görebilir"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows güncellemeleri"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

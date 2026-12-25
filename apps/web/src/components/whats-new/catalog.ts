@@ -11,6 +11,17 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.11": [
+    {
+      title: msg`Mercury`,
+      line: msg`Fixed: it ignores people talking nearby, answers sooner and stays open.`,
+      opens: "computer",
+    },
+    {
+      title: msg`Windows updates`,
+      line: msg`Fixed: updating no longer gets stuck on “Lares cannot be closed”.`,
+    },
+  ],
   "0.1.10": [
     {
       title: msg`Mercury`,

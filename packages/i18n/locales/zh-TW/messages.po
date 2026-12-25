@@ -8178,6 +8178,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "已修正：搜尋服務忙碌時會再次搜尋。"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "已修正：忽略附近的說話聲，回應更快，並保持開啟。"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "已修正：現在按下 Live 即可啟動。"
 
@@ -8192,6 +8196,10 @@ msgstr "已修正：價格追蹤可讀取更多商店，以及 1,299 這樣的�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "已修正：附帶螢幕截圖的問題現在可以送出。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "已修正：更新不再因無法關閉 Lares 而卡住。"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18079,6 +18087,10 @@ msgstr "誰可以啟動"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "誰可以檢視"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows 更新"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

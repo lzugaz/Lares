@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "修正: 検索サービスが混雑しているときは、もう一度検索します。"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "修正: 近くの人の話し声を無視し、より早く応答し、開いたままになります。"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "修正: Live を押すと開始するようになりました。"
 
@@ -8191,6 +8195,10 @@ msgstr "修正: 価格の見守りが、より多くのショップと 1,299 の
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "修正: スクリーンショット付きの質問を送信できるようになりました。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "修正: Lares を終了できないという表示で更新が止まることはなくなりました。"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "開始できる人"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "閲覧できるユーザー"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows の更新"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

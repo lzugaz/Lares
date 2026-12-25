@@ -8171,6 +8171,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "แก้ไขแล้ว: ค้นหาซ้ำอีกครั้งเมื่อบริการค้นหาไม่ว่าง"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "แก้ไขแล้ว: ไม่สนใจเสียงคนคุยกันใกล้ ๆ ตอบเร็วขึ้น และเปิดค้างไว้"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "แก้ไขแล้ว: ตอนนี้เริ่มทำงานเมื่อคุณกด Live"
 
@@ -8185,6 +8189,10 @@ msgstr "แก้ไขแล้ว: การติดตามราคาอ�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "แก้ไขแล้ว: คำถามที่แนบภาพหน้าจอส่งได้แล้ว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "แก้ไขแล้ว: การอัปเดตไม่ค้างเพราะปิด Lares ไม่ได้อีกต่อไป"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18072,6 +18080,10 @@ msgstr "ใครเริ่มได้บ้าง"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "ใครดูได้บ้าง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "การอัปเดตบน Windows"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"

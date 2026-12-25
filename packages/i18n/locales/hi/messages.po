@@ -8177,6 +8177,10 @@ msgid "Fixed: a search tries again when the search service is busy."
 msgstr "ठीक किया गया: खोज सेवा व्यस्त होने पर खोज फिर से कोशिश करती है।"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "ठीक किया गया: यह आसपास बात कर रहे लोगों को अनदेखा करता है, जल्दी जवाब देता है और खुला रहता है।"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "ठीक किया गया: अब Live दबाने पर यह शुरू होता है।"
 
@@ -8191,6 +8195,10 @@ msgstr "ठीक किया गया: कीमत पर नज़र अ�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "ठीक किया गया: स्क्रीनशॉट वाले सवाल अब भेजे जाते हैं।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "ठीक किया गया: Lares बंद न हो पाने के संदेश पर अपडेट अब नहीं अटकता।"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -18078,6 +18086,10 @@ msgstr "कौन शुरू कर सकता है"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "कौन देख सकता है"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows अपडेट"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
