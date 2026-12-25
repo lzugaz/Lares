@@ -30,6 +30,7 @@ export interface DirectWork {
   confirm: (steps: ScreenHelperStep[]) => Promise<void>;
   emit: (event: ScreenHelperEvent) => void;
   signal: AbortSignal;
+  platform: "darwin" | "win32";
   /** The person's rules ask before every action. */
   asks: boolean;
 }
@@ -154,7 +155,16 @@ export async function doDirectly(
     if (EDITOR.test(front!)) {
       // Seen once first, since an editor still starting drops the shortcut.
       if (!(await seek((tree) => (tree ? true : null)))) return false;
-      if (!(await act([{ kind: "key", key: "`", modifiers: ["ctrl", "shift"] }]))) return false;
+      // Through the command palette, since the shortcut's own key differs between keyboards.
+      const palette = [work.platform === "darwin" ? "cmd" : "ctrl", "shift"] as const;
+      const opened = await act([
+        { kind: "key", key: "p", modifiers: [...palette] },
+        { kind: "wait", ms: 300 },
+        { kind: "type", text: "Terminal: Create New Terminal" },
+        { kind: "wait", ms: 400 },
+        { kind: "key", key: "return" },
+      ]);
+      if (!opened) return false;
       const terminal = await seek(findTerminal);
       if (!terminal) return false;
       actions[0] = { ...typed(part), element: terminal.found } as HostScreenAction;

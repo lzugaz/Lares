@@ -568,7 +568,7 @@ export function createAgentDesktopHostScreen(
 
   /** What has the keyboard: the innermost match, inside the window and page that hold it. */
   async function focused(found: Pick<Target, "name" | "windowId">, signal: AbortSignal) {
-    return pollUntil<string | undefined>(
+    return pollUntil(
       async () => {
         const data = (await call(
           found.name,
@@ -578,14 +578,16 @@ export function createAgentDesktopHostScreen(
           if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
           throw error;
         })) as { matches?: AgentDesktopNode[] } | null;
-        return data?.matches?.findLast((match) => match.ref_id && !NOT_A_FIELD.test(match.role))
-          ?.ref_id;
+        return (
+          data?.matches?.findLast((match) => match.ref_id && !NOT_A_FIELD.test(match.role))
+            ?.ref_id ?? null
+        );
       },
       {
         intervalMs: 150,
         timeoutMs: FOCUS_WAIT_MS,
         signal,
-        onTimeout: () => undefined,
+        onTimeout: (): string | null => null,
       },
     );
   }

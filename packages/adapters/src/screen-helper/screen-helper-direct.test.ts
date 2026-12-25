@@ -39,6 +39,7 @@ function work(trees: string[], options: { front?: string; run?: HostScreenRunRes
     emit: () => undefined,
     signal: new AbortController().signal,
     asks: false,
+    platform: "win32",
   } as never as Parameters<typeof doDirectly>[1] & {
     requests: typeof requests;
     asked: typeof asked;
