@@ -1,0 +1,31 @@
+name: browser-check
+on:
+  push:
+    branches: ["claude/bot-browser-check"]
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
+      - name: chrome
+        if: always()
+        run: pnpm exec vitest run packages/adapters/src/providers/browser/installed --disable-console-intercept
+      - name: edge
+        if: always()
+        run: pnpm exec vitest run packages/adapters/src/providers/browser/installed/installed-browser.test.ts --disable-console-intercept
+        env:
+          CHROME_PATH: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+      - name: server path
+        if: always()
+        run: pnpm exec vitest run packages/adapters/src/computers/host/host-computer.test.ts --disable-console-intercept
