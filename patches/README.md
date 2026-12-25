@@ -65,3 +65,13 @@ for object-storage uploads. Drop when the SDK version supports tar 8.
 Tar 8 extracts from an input or a file. Save the downloaded headers to a temporary
 file while calculating their checksum, extract the file, and remove it before
 installing the headers. Drop when node-gyp supports tar 8.
+
+## `app-builder-lib@26.18.1.patch`
+
+Windows installer: an update first runs the installed version's uninstaller, and
+when that kept failing the installer only offered "Lares cannot be closed" with a
+Retry that could never work, leaving the app closed. The patch moves the old app
+folder aside and installs without the uninstaller. When another program really
+holds one of the app's files, it still asks, and cancelling opens the installed
+version again. Drop once electron-builder installs past a failing uninstaller:
+check by replacing `Uninstall Lares.exe` with a program that exits with 1.
