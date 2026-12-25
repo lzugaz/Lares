@@ -1,30 +1,55 @@
 name: win-update-check
-# Installs 0.1.8, updates it to 0.1.10 the way the app's updater does, and records whether it survives.
+# Builds this branch's Windows installer and runs it over 0.1.8 in the ways an update got stuck.
 on:
   push:
     branches: ["claude/win-update-check"]
 permissions:
   contents: read
 jobs:
-  update:
+  build:
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
+      - shell: bash
+        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build && node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json && pnpm --filter @lares/desktop exec electron-builder --win --x64 --publish never -c.win.verifyUpdateCodeSignature=false
+        env:
+          LARES_ALLOW_DEV_SECRETS: "1"
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup
+          path: apps/desktop/out/Lares-Setup-*.exe
+          compression-level: 0
+          retention-days: 3
+  update:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        how: [rename-folder]
+        how: [normal, broken-uninstaller, folder-in-use, file-in-use, file-released]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: setup
       - name: Update and watch
         shell: pwsh
         env:
           HOW: ${{ matrix.how }}
         run: |
           $ErrorActionPreference = 'Continue'
-          $base = 'https://github.com/lzugaz/Lares/releases/download'
-          function Get-Setup($v) { curl.exe -sSL -o "$env:RUNNER_TEMP\setup-$v.exe" "$base/v$v/Lares-Setup-$v.exe" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           function Shot($name) {
-            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
             $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
             $i = New-Object Drawing.Bitmap $b.Width, $b.Height
             $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0, 0, 0, 0, $i.Size)
@@ -34,24 +59,33 @@ jobs:
           }
           function State($label) {
             "== $label $(Get-Date -Format HH:mm:ss)"
-            Get-CimInstance Win32_Process | ? { $_.Name -match 'Lares|elevate' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Substring(0, [Math]::Min(220, "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Length)) }
-            $x = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe -ErrorAction SilentlyContinue | select -First 1
-            if ($x) { "installed: $($x.FullName) $($x.VersionInfo.ProductVersion)" }
+            Get-Process Lares*, Un_* -ErrorAction SilentlyContinue | % { "running: $($_.Name) '$($_.MainWindowTitle)'" } | sort -Unique
+            if (Test-Path $exe) { "installed: $((Get-Item $exe).VersionInfo.ProductVersion)" } else { "installed: none" }
+            "folders: " + ((Get-ChildItem "$env:LOCALAPPDATA\Programs" | % Name) -join ', ')
           }
-          Get-Setup '0.1.8'; Get-Setup '0.1.10'
-          Start-Process "$env:RUNNER_TEMP\setup-0.1.8.exe" '/S' -Wait
-          $dir = "$env:LOCALAPPDATA\Programs\lares"
+          $dir = "$env:LOCALAPPDATA\Programs\lares"; $exe = "$dir\Lares.exe"
+          curl.exe -sSL -o "$env:RUNNER_TEMP\old.exe" https://github.com/lzugaz/Lares/releases/download/v0.1.8/Lares-Setup-0.1.8.exe
+          Start-Process "$env:RUNNER_TEMP\old.exe" '/S' -Wait
           New-Item -ItemType Directory -Force "$env:APPDATA\Lares" | Out-Null; 'keep' | Set-Content "$env:APPDATA\Lares\marker.txt"
-          # An old uninstaller that always fails.
-          Copy-Item C:\Windows\System32\find.exe "$dir\Uninstall Lares.exe" -Force
+          Start-Process $exe; Start-Sleep 8
           "server up"
-          $p = Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe" -PassThru
-          Start-Sleep 25; State 'broken uninstaller'; Shot 'broken'
-          Stop-Process -Id $p.Id -Force; Start-Sleep 2
-          Rename-Item $dir 'lares-old'; "renamed: $?"
-          Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe"
-          Start-Sleep 35; State 'after rename'; Shot 'renamed'
-          Get-ChildItem "$env:LOCALAPPDATA\Programs" | % Name
-          Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
+          State 'before'
+          if ($env:HOW -eq 'broken-uninstaller') { Copy-Item C:\Windows\System32\find.exe "$dir\Uninstall Lares.exe" -Force }
+          if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
+          if ($env:HOW -match '^file') { $held = [IO.File]::Open("$dir\resources\app.asar", 'Open', 'Read', 'Read') }
+          $setup = (Get-ChildItem Lares-Setup-*.exe).FullName
+          # The app's updater starts the installer from inside the app's own folder.
+          Start-Process $setup '--updated', '--force-run' -WorkingDirectory $dir
+          foreach ($t in 1..12) { Start-Sleep 5; if ((Get-Process Lares -ErrorAction SilentlyContinue) -and -not (Get-Process Lares-Setup* -ErrorAction SilentlyContinue)) { break } }
+          State 'after'; Shot "$env:HOW"
+          if ($env:HOW -match '^file') {
+            if ($env:HOW -eq 'file-released') { $held.Close() }
+            $shell = New-Object -ComObject WScript.Shell
+            "focused: " + $shell.AppActivate((Get-Process Lares-Setup*).Id)
+            Start-Sleep 1
+            if ($env:HOW -eq 'file-released') { $shell.SendKeys('{ENTER}') } else { $shell.SendKeys('{ESC}') }
+            Start-Sleep 30
+            State 'after answering'; Shot "$env:HOW-answered"
+          }
           "data kept: " + (Get-Content "$env:APPDATA\Lares\marker.txt")
           exit 0
