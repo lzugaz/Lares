@@ -33,15 +33,16 @@ function LiveBar({ live }: { live: LiveBridge }) {
   const voiceKnown = voice.isFetched;
   const ready = Boolean(voice.data?.ready);
   const transcribe = Boolean(voice.data?.transcribe);
+  const captions = Boolean(voice.data?.liveTranscription);
   const [helper] = useState(() => createScreenHelperSession(screenHelperApi));
   const [engine, setEngine] = useState<LiveEngine | null>(null);
   useEffect(() => {
     if (!voiceKnown) return;
-    const next = createLiveEngine(liveDeps(live, helper, { ready, transcribe }));
+    const next = createLiveEngine(liveDeps(live, helper, { ready, transcribe, captions }));
     setEngine(next);
     void next.start();
     return () => next.end();
-  }, [live, helper, voiceKnown, ready, transcribe]);
+  }, [live, helper, voiceKnown, ready, transcribe, captions]);
   useEventListener(window, "pagehide", () => engine?.end());
   return (
     <>

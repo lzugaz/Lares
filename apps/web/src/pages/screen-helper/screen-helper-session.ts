@@ -5,7 +5,7 @@ import type {
   ScreenHelperStep,
 } from "@lares/contracts";
 import { SCREEN_HELPER_MAX_EARLIER, SCREEN_HELPER_MAX_EARLIER_STEPS } from "@lares/contracts";
-import { afterLeadingCommand, leadingScreenCommand } from "@lares/core";
+import { afterLeadingCommand, leadingScreenCommand, matchScreenRequest } from "@lares/core";
 
 export interface ScreenHelperApi {
   run(input: ScreenHelperInput, signal: AbortSignal): Promise<AsyncIterable<ScreenHelperEvent>>;
@@ -196,4 +196,8 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
     },
   };
 }
+
+/** Whether these words can be done as they stand, so nobody waits to hear if more is coming. */
+export const isWholeScreenRequest = (text: string) => matchScreenRequest(text, "win32") !== null;
+
 export type ScreenHelperSession = ReturnType<typeof createScreenHelperSession>;

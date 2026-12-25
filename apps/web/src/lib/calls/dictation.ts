@@ -199,7 +199,8 @@ export class Dictation {
   /** Words carried into this recording from the recognizer that handed over to it. */
   private prefix = "";
   /** The turn transcribed ahead of its end; stale once the caller speaks again. */
-  private early: { voiced: number; text: Promise<string | null> } | null = null;
+  private early: { voiced: number; text: Promise<string | null>; whole: boolean } | null = null;
+  private complete: ((text: string) => boolean) | null = null;
   private partialAbort: AbortController | null = null;
   /** Readings holding a voice in this recording. */
   private voiced = 0;
@@ -306,6 +307,8 @@ export class Dictation {
     partials?: boolean | "pause";
     /** Hear only the person at the microphone, not others talking in the room. */
     near?: boolean;
+    /** Whether these words are a whole request already, so the quiet gap need not run out. */
+    complete?: (text: string) => boolean;
     onFinal: (text: string) => void;
   }): Promise<void> {
     this.stop("replace");
@@ -324,6 +327,7 @@ export class Dictation {
     this.interrupt = opts.onVoice ?? null;
     this.partials = opts.partials ?? false;
     this.near = Boolean(opts.near);
+    this.complete = opts.complete ?? null;
     this.set({ status: "listening", transcript: "" });
     const transcribe = Boolean(opts.transcribe);
     // Desktop system speech is a fallback for an unconfigured transcription provider.
@@ -735,7 +739,15 @@ export class Dictation {
           silentFor += ENDPOINT_TICK_MS;
           if (this.partials && silentFor >= EARLY_TRANSCRIBE_MS && !this.early) {
             this.partialAbort?.abort();
-            this.early = { voiced: this.voiced, text: this.transcribeSoFar(request) };
+            const early = {
+              voiced: this.voiced,
+              text: this.transcribeSoFar(request),
+              whole: false,
+            };
+            this.early = early;
+            void early.text.then((text) => {
+              early.whole = Boolean(text && this.complete?.(this.withPrefix(text)));
+            });
           }
           const gap =
             turn.endpointMs ??
@@ -743,7 +755,7 @@ export class Dictation {
               text: this.snapshot.transcript,
               voicedMs: this.voiced * ENDPOINT_TICK_MS,
             });
-          if (silentFor < gap) return;
+          if (silentFor < gap && !this.early?.whole) return;
         }
         this.stopVad();
         try {

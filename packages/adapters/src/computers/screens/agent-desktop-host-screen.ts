@@ -91,6 +91,13 @@ const OBSERVE_TIMEOUT_MS = "8000";
 /** How long a browser gets to describe its page: it only starts to once something asks. */
 const PAGE_ROWS_WAIT_MS = 6_000;
 const PAGE_ROWS_AGAIN_MS = 250;
+const ROWS_UNREAD =
+  "This window's rows could not be read. Look with a picture and use x and y, or use the keyboard.";
+/** How long a field that was just clicked gets to take the keyboard. */
+const FOCUS_WAIT_MS = 1_200;
+const PASTE_READ_MS = 300;
+/** Containers that have the keyboard only while no field in them does. */
+const NOT_A_FIELD = /^(?:window|pane|group|document|application)$/;
 /** What a browser shows in place of a page it has not described yet, and the page itself. */
 const PAGE_MISSING = /"Chrome Legacy Window"/;
 const PAGE_ROWS = /^\s*- (?:\[\d+\] )?document\b/m;
@@ -396,7 +403,12 @@ export function createAgentDesktopHostScreen(
         intervalMs: PAGE_ROWS_AGAIN_MS,
         timeoutMs: PAGE_ROWS_WAIT_MS,
         signal,
-        onTimeout: () => rows(found, signal),
+        onTimeout: () =>
+          rows(found, signal).catch((error) => {
+            if (!(error instanceof AgentDesktopError) || error.code !== "TIMEOUT") throw error;
+            // The mouse and keyboard still work in a window that can't describe itself.
+            return { tree: ROWS_UNREAD, title: found.title };
+          }),
       },
     );
   }
@@ -556,12 +568,55 @@ export function createAgentDesktopHostScreen(
 
   /** What has the keyboard: the innermost match, inside the window and page that hold it. */
   async function focused(found: Pick<Target, "name" | "windowId">, signal: AbortSignal) {
-    const data = (await call(
-      found.name,
-      ["find", "--window-id", found.windowId, "--state", "focused=true", "--limit", "20"],
-      signal,
-    )) as { matches?: AgentDesktopNode[] } | null;
-    return data?.matches?.findLast((match) => match.ref_id)?.ref_id;
+    return pollUntil<string | undefined>(
+      async () => {
+        const data = (await call(
+          found.name,
+          ["find", "--window-id", found.windowId, "--state", "focused=true", "--limit", "20"],
+          signal,
+        ).catch((error) => {
+          if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
+          throw error;
+        })) as { matches?: AgentDesktopNode[] } | null;
+        return data?.matches?.findLast((match) => match.ref_id && !NOT_A_FIELD.test(match.role))
+          ?.ref_id;
+      },
+      {
+        intervalMs: 150,
+        timeoutMs: FOCUS_WAIT_MS,
+        signal,
+        onTimeout: () => undefined,
+      },
+    );
+  }
+
+  /**
+   * Puts a line in through the clipboard, for apps that don't say which field has the keyboard.
+   * What the person had copied goes back; if it is not text, it can't, and nothing is pasted.
+   */
+  async function paste(
+    found: Pick<Target, "name" | "windowId">,
+    line: string,
+    signal: AbortSignal,
+  ) {
+    const had = (await call(found.name, ["clipboard-get", "--format", "auto"], signal)) as {
+      type?: string;
+      text?: string;
+    } | null;
+    if (had?.type && had.type !== "text" && had.type !== "empty")
+      throw new HostScreenError(
+        "Click where the text should go, then ask for it again.",
+        "no-field",
+      );
+    await call(found.name, ["clipboard-set", "--", line], signal);
+    try {
+      await pressKeys(found, { key: "v", modifiers: ["ctrl"] }, signal);
+      // The app reads the clipboard when it gets to the key press.
+      await sleep(PASTE_READ_MS, undefined, { signal });
+    } finally {
+      const restore = had?.text ? ["clipboard-set", "--", had.text] : ["clipboard-clear"];
+      await call(found.name, restore, close.signal);
+    }
   }
 
   /** The middle of an element on the screen. */
@@ -600,11 +655,10 @@ export function createAgentDesktopHostScreen(
       if (index) await pressKeys(found, { key: "return" }, signal);
       if (!line) continue;
       const field = element ?? (await focused(found, signal));
-      if (!field)
-        throw new HostScreenError(
-          "Click where the text should go, then ask for it again.",
-          "no-field",
-        );
+      if (!field) {
+        await paste(found, line, signal);
+        continue;
+      }
       const type = () => run("--headed", "type", "--", field, line);
       await type().catch(async (error) => {
         if (!element || !(error instanceof AgentDesktopError) || !error.notDelivered) throw error;

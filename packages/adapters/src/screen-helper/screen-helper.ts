@@ -16,7 +16,7 @@ import type { ActionApprovalRule } from "@lares/core";
 import {
   leadingScreenCommand,
   MISSING_MODEL_RUN_ERROR,
-  matchScreenCommand,
+  matchScreenRequest,
   PrivacyModeError,
   resolveActionApprovalDetail,
   screenWebAddress,
@@ -74,11 +74,19 @@ import {
   SCREEN_HELPER_USE_COMPUTER_TOOL,
 } from "./screen-helper.tool-definition.js";
 import { askInHelper } from "./screen-helper-ask.js";
+import type { Computer } from "./screen-helper-computer.js";
+import {
+  connection,
+  HELPER_ID,
+  HelperDeclined,
+  HelperStopped,
+  ScreenUnread,
+  stopped,
+} from "./screen-helper-computer.js";
+import { canDoDirectly, doDirectly } from "./screen-helper-direct.js";
 import { actionsRisk, stepsNeedTap } from "./screen-helper-gate.js";
 import { shownActions, shownStep } from "./screen-helper-steps.js";
 
-/** Requests to the computer carry this in place of a bot: no bot takes part. */
-const HELPER_ID = "screen-helper";
 const MAX_TOOL_CALLS = 20;
 const MAX_REPLY_TOKENS = 2_048;
 /** Names the model is given; a longer list is mostly things nobody asks for. */
@@ -101,35 +109,8 @@ export interface ScreenHelperDeps {
 
 type Scope = { userId: string; spaceId: string };
 
-/** Ends a request with a problem the box has words, and often a button, for. */
-class HelperStopped extends Error {
-  constructor(
-    readonly problem: ScreenHelperProblem,
-    readonly detail?: string,
-  ) {
-    super(problem);
-  }
-}
-class HelperDeclined extends Error {}
-/** One window could not be read or used; the model is told and may go on another way. */
-class ScreenUnread extends Error {}
-
 /** A tool's answer when it finished the request and the model has nothing to add. */
 const FINISHED = Symbol("finished");
-
-const FROM_COMPUTER: Record<string, ScreenHelperProblem> = {
-  permission: "permission",
-  locked: "locked",
-  setup: "setup",
-  "no-window": "no_window",
-  "no-field": "no_field",
-  "not-opened": "not_opened",
-};
-
-function stopped(failure: HostScreenFailure): HelperStopped {
-  const problem = failure.problem && FROM_COMPUTER[failure.problem];
-  return new HelperStopped(problem ?? "failed", problem ? undefined : failure.error);
-}
 
 /** Events in the order they happen, from work that keeps running while they are read. */
 function eventStream() {
@@ -219,7 +200,7 @@ async function doRequest(
   const usable = device?.deviceId === deviceId && hasScreenControl(device.platform);
   const platform = device?.platform === "darwin" ? "darwin" : "win32";
   // Steps already taken are never repeated blindly, so work that goes on is the model's.
-  const plain = input.continuing ? null : matchScreenCommand(input.text, platform);
+  const plain = input.continuing ? null : matchScreenRequest(input.text, platform);
   if (!usable || !deps.devices) {
     // A question about the picture needs no control of the computer.
     if (plain || !input.picture) throw new HelperStopped("computer");
@@ -235,28 +216,17 @@ async function doRequest(
     );
     if (!allowed) throw new HelperDeclined();
   };
-  if (plain) {
-    const steps = plain.steps.map((step): HostScreenStep => ({ ...step }));
-    if (asks || plain.confirm) await confirm(steps.map(shownStep));
-    for (const step of steps) emit({ type: "step", step: shownStep(step) });
-    const result = await computer<HostScreenRunResult>({ method: "screenRun", steps });
-    if ("error" in result) throw stopped(result);
-    if (!("missing" in result)) return { type: "done" };
-    // The name may be short for something installed, which the model can tell from the list.
-    return useComputer(deps, scope, input, {
-      computer,
-      confirm,
-      emit,
-      signal,
-      platform,
-      asks,
-    }).catch((error) => {
-      if (error instanceof HelperStopped && error.problem === "model")
-        throw new HelperStopped("not_installed", result.missing.join(", "));
-      throw error;
-    });
-  }
-  return useComputer(deps, scope, input, { computer, confirm, emit, signal, platform, asks });
+  const work = { computer, confirm, emit, signal, platform, asks } as const;
+  if (!plain || !(await canDoDirectly(plain, computer)))
+    return useComputer(deps, scope, input, work);
+  const result = await doDirectly(plain, work);
+  if (result.finished) return { type: "done" };
+  // What was named isn't plainly there, so the model works out what was meant and goes on.
+  return useComputer(deps, scope, input, { ...work, done: result }).catch((error) => {
+    if (error instanceof HelperStopped && error.problem === "model" && result.missing)
+      throw new HelperStopped("not_installed", result.missing.join(", "));
+    throw error;
+  });
 }
 
 /** The person's own rules for screen tools hold here too: a block refuses, "ask first" asks. */
@@ -267,41 +237,6 @@ async function approvalFor(prisma: PrismaClient, scope: Scope): Promise<boolean>
   );
   if (decisions.includes("deny")) throw new HelperStopped("blocked");
   return decisions.includes("ask");
-}
-
-type ScreenRequest = HostComputerRequest extends infer Request
-  ? Request extends { method: "screenRun" | "screenApps" | "screenObserve" | "screenAct" }
-    ? Omit<Request, "botId" | "runId">
-    : never
-  : never;
-type Computer = <T>(request: ScreenRequest) => Promise<T>;
-
-function connection(
-  devices: Pick<UserDeviceGateway, "request">,
-  userId: string,
-  deviceId: string,
-  signal: AbortSignal,
-): Computer {
-  return async <T>(request: ScreenRequest) => {
-    let result: { value: T } | undefined;
-    const full = { ...request, botId: HELPER_ID } as HostComputerRequest;
-    try {
-      for await (const value of devices.request<T>(userId, full, signal, deviceId))
-        result = { value };
-    } catch (error) {
-      signal.throwIfAborted();
-      const message = error instanceof Error ? error.message : "";
-      if (error instanceof UserDeviceOfflineError || message === DISCONNECTED_MESSAGE)
-        throw new HelperStopped("computer");
-      if (request.method === "screenObserve" || request.method === "screenAct")
-        throw new ScreenUnread(message);
-      // It was connected a moment ago, so this is a desktop app from before these requests.
-      getLogger().warn("screen_helper.computer_refused", { error });
-      throw new HelperStopped("update");
-    }
-    if (!result) throw new HelperStopped("computer");
-    return result.value;
-  };
 }
 
 async function modelFor(deps: ScreenHelperDeps, scope: Scope): Promise<AgentRunRequest["model"]> {
@@ -480,12 +415,16 @@ async function useComputer(
     platform: "darwin" | "win32";
     /** The person's rules ask before every action. */
     asks: boolean;
+    /** What was already done for this request without the model. */
+    done?: { did: ScreenHelperStep[]; front?: string };
   },
 ): Promise<ScreenHelperEvent> {
   const { computer, confirm, emit, signal } = work;
   // What plainly opens something starts now, while the model is still being found.
   const lead =
-    work.asks || input.continuing ? null : leadingScreenCommand(input.text, work.platform);
+    work.asks || input.continuing || work.done
+      ? null
+      : leadingScreenCommand(input.text, work.platform);
   const [model, opened] = await Promise.all([modelFor(deps, scope), openLead()]);
   const apps = await computer<HostScreenApps | HostScreenFailure>({ method: "screenApps" });
   if ("error" in apps) throw stopped(apps);
@@ -498,6 +437,7 @@ async function useComputer(
 
   /** Null when nothing opened: the model then reads the whole request itself. */
   async function openLead() {
+    if (work.done?.did.length) return work.done;
     if (!lead) return null;
     const steps = lead.steps.map((step): HostScreenStep => ({ ...step }));
     for (const step of steps) emit({ type: "step", step: shownStep(step) });
