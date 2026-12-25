@@ -8,12 +8,35 @@ Self-hosters normally do not need to publish their own mobile app: the Lares
 client can select a compatible server from the sign-in screen. If you distribute
 your own branded build, use your own Expo and store accounts.
 
+## Build without an Expo account
+
+The `lares-phone` workflow builds both apps on GitHub's own runners. It needs no Expo or store account: Android comes out
+as an APK and an app bundle (AAB), and iOS as an unsigned Simulator build that proves the app compiles.
+
+To sign the Android app, make one upload key, keep a private backup of it, and add these repository secrets:
+
+| Secret                      | Value                               |
+| --------------------------- | ----------------------------------- |
+| `ANDROID_KEYSTORE_BASE64`   | The keystore file as base64         |
+| `ANDROID_KEYSTORE_PASSWORD` | Its password (used for the key too) |
+| `ANDROID_KEY_ALIAS`         | The key's name in it                |
+
+```sh
+keytool -genkeypair -keystore lares-upload.jks -alias lares -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Without them the build is signed with a public test key. Install that only to try the app: a phone refuses to update it
+to a build signed with your real key, and Google Play rejects it.
+
+The app has no default server, so its first screen asks people to pair their computer or enter a server address. Set
+`EXPO_PUBLIC_API_URL` only for a build that belongs to one server.
+
 ## Configure a build
 
 1. Link `apps/mobile` to an Expo project owned by your account.
 2. Choose unique iOS and Android application identifiers.
-3. Configure `EXPO_PUBLIC_API_URL` in the EAS build environment. Production
-   builds require a valid HTTPS URL.
+3. Optionally set `EXPO_PUBLIC_API_URL` in the EAS build environment to give the
+   app a default server. Production builds require it to be HTTPS.
 4. Keep store application IDs, team IDs, signing credentials, API keys, and
    review-account credentials out of Git. To override upstream's iOS and Expo
    identifiers at build time without editing `apps/mobile/app.json`, set:
@@ -107,8 +130,7 @@ scores once processed. Managed publishing can delay release after approval.
 
 ## Android APK
 
-Android users should install [Lares from Google Play](https://play.google.com/store/apps/details?id=com.lares.app).
-For manual installation, an APK remains available.
+Lares is not on Google Play yet, so Android people install the APK by hand.
 `release-mobile` publishes it, or run the `release-android-apk` workflow from
 `main` on its own. It builds the `android-apk` EAS profile, signed with the
 project's managed keystore, and replaces the rolling `android` GitHub release,

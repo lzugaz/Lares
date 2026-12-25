@@ -6,8 +6,8 @@ import { emailText, greeting, linkStyle, message, withNodes } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
 
 const APPS: Readonly<Record<string, string>> = {
-  iPhone: IOS_APP_STORE_URL,
-  Android: ANDROID_APP_STORE_URL,
+  ...(IOS_APP_STORE_URL ? { iPhone: IOS_APP_STORE_URL } : {}),
+  ...(ANDROID_APP_STORE_URL ? { Android: ANDROID_APP_STORE_URL } : {}),
   Mac: "https://github.com/lzugaz/lares/releases/latest",
   Windows: "https://github.com/lzugaz/lares/releases/latest",
   Linux: "https://github.com/lzugaz/lares/releases/latest",

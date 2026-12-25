@@ -4,9 +4,10 @@ const store = new Map<string, string>();
 const native = vi.hoisted(() => ({
   os: "ios",
   appState: "active",
-  appId: "com.lares.app" as string | null,
+  appId: "dev.uselares.app" as string | null,
   module: {} as object | null,
   available: true,
+  listed: true,
   requestReview: vi.fn(async () => undefined),
   openUrl: vi.fn(async (_url: string) => undefined),
 }));
@@ -43,8 +44,16 @@ vi.mock("expo-store-review", () => ({
   isAvailableAsync: async () => native.available,
   requestReview: native.requestReview,
 }));
+vi.mock("@lares/contracts", () => ({
+  get IOS_APP_STORE_URL() {
+    return native.listed ? "https://apps.apple.com/app/lares/id12345" : null;
+  },
+  get ANDROID_APP_STORE_URL() {
+    return native.listed ? "https://play.google.com/store/apps/details?id=dev.uselares.app" : null;
+  },
+}));
 vi.mock("./open-url", () => ({ openExternalUrl: native.openUrl }));
-vi.mock("./store-update", () => ({ OFFICIAL_BUNDLE_ID: "com.lares.app" }));
+vi.mock("./store-update", () => ({ OFFICIAL_BUNDLE_ID: "dev.uselares.app" }));
 
 const DAY = 24 * 60 * 60_000;
 const start = new Date(2026, 10, 2, 12).getTime();
@@ -76,7 +85,7 @@ describe("store review prompt", () => {
     Object.assign(native, {
       os: "ios",
       appState: "active",
-      appId: "com.lares.app",
+      appId: "dev.uselares.app",
       module: {},
       available: true,
     });
@@ -193,13 +202,16 @@ describe("store review prompt", () => {
     const review = await load();
     review.openWriteReview();
     expect(native.openUrl).toHaveBeenLastCalledWith(
-      "https://apps.apple.com/app/lares/id6801531099?action=write-review",
+      "https://apps.apple.com/app/lares/id12345?action=write-review",
     );
     native.os = "android";
     review.openWriteReview();
     expect(native.openUrl).toHaveBeenLastCalledWith(
-      "https://play.google.com/store/apps/details?id=com.lares.app",
+      "https://play.google.com/store/apps/details?id=dev.uselares.app",
     );
+    native.listed = false;
+    expect(review.writeReviewUrl()).toBeNull();
+    native.listed = true;
     native.appId = "com.example.fork";
     expect(review.writeReviewUrl()).toBeNull();
   });

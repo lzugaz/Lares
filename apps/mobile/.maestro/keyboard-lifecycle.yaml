@@ -1,4 +1,4 @@
-appId: com.lares.app
+appId: dev.uselares.app
 name: Keyboard lifecycle regression
 tags:
   - screenshots

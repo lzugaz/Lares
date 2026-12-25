@@ -105,6 +105,6 @@ describe("APNs VoIP", () => {
         APNS_VOIP_TEAM_ID: "test-team",
         APNS_VOIP_PRIVATE_KEY: "test-key-contents",
       }),
-    ).toMatchObject({ environment: "production", bundleId: "com.lares.app" });
+    ).toMatchObject({ environment: "production", bundleId: "dev.uselares.app" });
   });
 });

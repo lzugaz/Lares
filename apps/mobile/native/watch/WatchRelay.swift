@@ -9,7 +9,7 @@ import WatchConnectivity
 @MainActor
 final class WatchRelay: NSObject, WCSessionDelegate {
   static let shared = WatchRelay()
-  private static let logger = Logger(subsystem: "com.lares.app", category: "WatchRelay")
+  private static let logger = Logger(subsystem: "dev.uselares.app", category: "WatchRelay")
   private var scope: UUID?
   private var identityRevision = UUID()
   private var rosterRevision = UUID()

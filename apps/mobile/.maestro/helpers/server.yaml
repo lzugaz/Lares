@@ -1,4 +1,4 @@
-appId: com.lares.app
+appId: dev.uselares.app
 ---
 # Reuse an already-open server sheet, or open it from authentication.
 - runFlow:

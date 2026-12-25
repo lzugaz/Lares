@@ -1,7 +1,7 @@
 import { isPrivateNetworkHost } from "@lares/contracts";
 import { cancelResponseBody, readBoundedJsonResponse, withAbort } from "@lares/core";
 import { t } from "@lingui/core/macro";
-import { DEFAULT_API, LOCAL_API } from "./server-config";
+import { DEFAULT_API, HAS_DEFAULT_SERVER, LOCAL_API } from "./server-config";
 
 export const API_PROBE_TIMEOUT_MS = 8_000;
 export const MAX_API_PROBE_RESPONSE_BYTES = 64 * 1024;
@@ -11,6 +11,11 @@ type HealthResponse = { json?: { ok?: boolean }; error?: { message?: string } };
 
 export function defaultApiBase() {
   return originOnly(DEFAULT_API) ?? LOCAL_API;
+}
+
+/** Whether there is a server to sign in to: one the person chose, or the build's own. */
+export function hasServer(url: string): boolean {
+  return HAS_DEFAULT_SERVER || usesCustomApiBase(url);
 }
 
 export function normalizeApiBase(input: string): EndpointResult {

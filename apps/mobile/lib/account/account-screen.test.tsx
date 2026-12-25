@@ -574,7 +574,7 @@ it("offers rating the app only on store builds", async () => {
   expect(view.button("Rate Lares")).toBeUndefined();
   act(() => root?.unmount());
 
-  storeReview.url = "https://apps.apple.com/app/lares/id6801531099?action=write-review";
+  storeReview.url = "https://apps.apple.com/app/lares/id12345?action=write-review";
   const rateable = await renderAccount();
   await rateable.press("Rate Lares");
   expect(storeReview.open).toHaveBeenCalled();

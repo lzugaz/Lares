@@ -36,10 +36,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { NativeActionButton } from "../components/native/native-action-button";
+import { ConnectComputer } from "../components/settings/connect-computer";
 import { SocialSignInButtons } from "../components/settings/social-sign-in-buttons";
 import { currentApiBase } from "../lib/api/api";
 import { switchAccount } from "../lib/api/api-server";
-import { displayApiHost, usesCustomApiBase } from "../lib/api/endpoint";
+import { displayApiHost, hasServer, usesCustomApiBase } from "../lib/api/endpoint";
 import { serverHeaders } from "../lib/api/server-headers";
 import { parkedAccounts, subscribeParkedAccounts } from "../lib/api/server-sessions";
 import { settledSessionToken } from "../lib/api/session";
@@ -172,6 +173,7 @@ export default function SignIn() {
     );
   }
   if (hasSession) return <Redirect href={hasIncomingShare() ? "/share" : "/"} />;
+  if (!hasServer(apiBase)) return <ConnectComputer />;
 
   const providers = reset ? signInProviders(reset) : [];
   const codeFlow = Boolean(reset?.passwordAuth && reset.emailCode && mode !== "forgot");

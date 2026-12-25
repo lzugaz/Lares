@@ -31,7 +31,7 @@ interface SectionResult {
 const LOCAL_API_PORT = 3110;
 // Debug builds load JavaScript from this port unless told otherwise.
 const DEFAULT_METRO_PORT = 8081;
-const APP_ID = "com.lares.app";
+const APP_ID = "dev.uselares.app";
 // The local API names this as the web origin, which computer screens load through, as in production.
 const SCREEN_RELAY_PORT = 5180;
 const LOCAL_PASSWORD = "ios-screenshot-password-1234";

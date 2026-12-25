@@ -16,6 +16,7 @@ import {
   apiBaseWarning,
   defaultApiBase,
   displaySavedServer,
+  hasServer,
   normalizeApiBase,
   probeApiBase,
   usesCustomApiBase,
@@ -39,7 +40,7 @@ export default function ServerScreen() {
   const current = currentApiBase();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const adding = mode === "add";
-  const [draft, setDraft] = useState(adding ? "" : current);
+  const [draft, setDraft] = useState(adding || !hasServer(current) ? "" : current);
   const [headerRows, setHeaderRows] = useState<ModelHeaderRow[]>(() =>
     adding ? [] : Object.entries(serverHeaders(current)).map(([name, value]) => ({ name, value })),
   );
@@ -184,7 +185,9 @@ export default function ServerScreen() {
               setError(null);
             }}
             onSubmitEditing={() => void save()}
-            placeholder={defaultApiBase()}
+            placeholder={
+              hasServer(defaultApiBase()) ? defaultApiBase() : "https://lares.example.com"
+            }
             placeholderTextColor={tokens.mutedForeground}
             returnKeyType="go"
             style={{
@@ -258,7 +261,8 @@ export default function ServerScreen() {
                 ))}
             </SettingsGroup>
           </View>
-          {usesCustomApiBase(current) || draft.trim() !== current ? (
+          {hasServer(defaultApiBase()) &&
+          (usesCustomApiBase(current) || draft.trim() !== current) ? (
             <NativeActionButton
               disabled={pending}
               label={t`Use default server`}

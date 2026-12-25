@@ -1,3 +1,4 @@
+import type * as Contracts from "@lares/contracts";
 import { deferred, flush } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -33,12 +34,24 @@ const rn = vi.hoisted(() => {
   };
 });
 
+const IOS_APP_STORE_URL = "https://apps.apple.com/app/lares/id12345";
+const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=dev.uselares.app";
+const store = vi.hoisted(() => ({ listed: true }));
+vi.mock("@lares/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof Contracts>()),
+  get IOS_APP_STORE_URL() {
+    return store.listed ? IOS_APP_STORE_URL : null;
+  },
+  get ANDROID_APP_STORE_URL() {
+    return store.listed ? ANDROID_APP_STORE_URL : null;
+  },
+}));
 vi.mock("expo-modules-core", () => ({ requireOptionalNativeModule }));
 vi.mock("expo-updates", () => updates);
 vi.mock("react-native", () => rn);
 vi.mock("./api", () => ({ configureClientBuild: vi.fn() }));
 
-import { ANDROID_APK_URL, ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@lares/contracts";
+import { ANDROID_APK_URL, CHANGELOG_URL } from "@lares/contracts";
 import {
   applyAvailableUpdate,
   applyRequiredUpdate,
@@ -52,6 +65,7 @@ import {
 } from "./client-update";
 
 afterEach(() => {
+  store.listed = true;
   rn.Platform.OS = "ios";
   updates.checkForUpdateAsync
     .mockReset()
@@ -150,6 +164,16 @@ describe("update required", () => {
     pressUpdate();
     await flush();
     expect(rn.Linking.openURL).toHaveBeenCalledExactlyOnceWith(ANDROID_APP_STORE_URL);
+  });
+
+  it("opens the GitHub downloads while no store lists the app", async () => {
+    store.listed = false;
+    await applyRequiredUpdate();
+    expect(rn.Linking.openURL).toHaveBeenLastCalledWith(CHANGELOG_URL);
+    rn.Platform.OS = "android";
+    await applyRequiredUpdate();
+    expect(rn.Alert.alert).not.toHaveBeenCalled();
+    expect(rn.Linking.openURL).toHaveBeenLastCalledWith(ANDROID_APK_URL);
   });
 
   it("opens the store when no over-the-air update can fix it, and asks again next time", async () => {

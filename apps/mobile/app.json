@@ -2,9 +2,8 @@
   "expo": {
     "name": "Lares",
     "slug": "lares",
-    "owner": "inbox-zero",
     "scheme": "lares",
-    "version": "1.0.25",
+    "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -73,7 +72,7 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.com.lares.app",
+            "appGroupId": "group.dev.uselares.app",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -135,7 +134,7 @@
       "zh-Hant": "./locales/zh-Hant.json"
     },
     "ios": {
-      "bundleIdentifier": "com.lares.app",
+      "bundleIdentifier": "dev.uselares.app",
       "buildNumber": "1",
       "supportsTablet": true,
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
@@ -160,8 +159,8 @@
     },
     "android": {
       "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
-      "package": "com.lares.app",
-      "versionCode": 10,
+      "package": "dev.uselares.app",
+      "versionCode": 1,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/icon.png",
       "adaptiveIcon": {
@@ -177,39 +176,38 @@
       "router": {},
       "supportsRTL": true,
       "eas": {
-        "projectId": "07f7eb04-45e3-47fe-9374-99a2f991131e",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "LaresWatch",
-                  "bundleIdentifier": "com.lares.app.watchkitapp",
+                  "bundleIdentifier": "dev.uselares.app.watchkitapp",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.lares.app"]
+                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
                   }
                 },
                 {
                   "targetName": "LaresWatchComplications",
-                  "bundleIdentifier": "com.lares.app.watchkitapp.complications",
+                  "bundleIdentifier": "dev.uselares.app.watchkitapp.complications",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.lares.app"]
+                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
                   }
                 },
                 {
                   "targetName": "LaresWidgets",
-                  "bundleIdentifier": "com.lares.app.widgets"
+                  "bundleIdentifier": "dev.uselares.app.widgets"
                 },
                 {
                   "targetName": "expo-sharing-extension",
-                  "bundleIdentifier": "com.lares.app.expo-sharing-extension",
+                  "bundleIdentifier": "dev.uselares.app.expo-sharing-extension",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.lares.app"]
+                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
                   }
                 },
                 {
                   "targetName": "AgentNotifications",
-                  "bundleIdentifier": "com.lares.app.notifications",
+                  "bundleIdentifier": "dev.uselares.app.notifications",
                   "entitlements": {
                     "com.apple.developer.usernotifications.communication": true
                   }
@@ -222,9 +220,6 @@
     },
     "runtimeVersion": {
       "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/07f7eb04-45e3-47fe-9374-99a2f991131e"
     }
   }
 }

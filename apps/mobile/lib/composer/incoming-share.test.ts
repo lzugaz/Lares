@@ -9,7 +9,7 @@ const state = vi.hoisted(() => ({
   remove: vi.fn(),
   // The iOS app group container; null on Android and on iOS builds without the extension.
   container: null as { uri: string; files: string[] } | null,
-  containerGroup: "group.com.lares.app",
+  containerGroup: "group.dev.uselares.app",
   iosAppGroup: undefined as string | undefined,
 }));
 vi.mock("react-native", () => ({
@@ -89,7 +89,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   state.os = "android";
   state.container = null;
-  state.containerGroup = "group.com.lares.app";
+  state.containerGroup = "group.dev.uselares.app";
   state.iosAppGroup = undefined;
   cancelIncomingShare();
   state.payloads = [];

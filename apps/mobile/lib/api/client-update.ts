@@ -2,6 +2,7 @@ import {
   ANDROID_APK_URL,
   ANDROID_APP_STORE_URL,
   buildIdAt,
+  CHANGELOG_URL,
   CLIENT_BUILD_HEADER,
   formatClientBuild,
   IOS_APP_STORE_URL,
@@ -120,11 +121,13 @@ export async function reloadAppForRecovery(timeoutMs = UPDATE_CHECK_TIMEOUT_MS):
 }
 
 async function androidUpdateUrl(): Promise<string> {
+  const play = ANDROID_APP_STORE_URL;
+  if (!play) return ANDROID_APK_URL;
   const native = requireOptionalNativeModule<{
     getInstallSource(): Promise<"play" | "apk" | null>;
   }>("LaresInstallSource");
   const source = await bestEffort("read Android install source", native?.getInstallSource());
-  if (source === "play") return ANDROID_APP_STORE_URL;
+  if (source === "play") return play;
   if (source === "apk") return ANDROID_APK_URL;
 
   return new Promise((resolve) => {
@@ -132,7 +135,7 @@ async function androidUpdateUrl(): Promise<string> {
       t`Update required`,
       t`Choose where you installed Lares.`,
       [
-        { text: t`Google Play`, onPress: () => resolve(ANDROID_APP_STORE_URL) },
+        { text: t`Google Play`, onPress: () => resolve(play) },
         { text: t`GitHub APK`, onPress: () => resolve(ANDROID_APK_URL) },
       ],
       { cancelable: false },
@@ -148,7 +151,7 @@ export async function applyRequiredUpdate(timeoutMs = UPDATE_CHECK_TIMEOUT_MS): 
     Platform.OS === "android"
       ? await androidUpdateUrl()
       : Platform.OS === "ios"
-        ? IOS_APP_STORE_URL
+        ? (IOS_APP_STORE_URL ?? CHANGELOG_URL)
         : ANDROID_APK_URL;
   await bestEffort("open required update", Linking.openURL(url));
 }

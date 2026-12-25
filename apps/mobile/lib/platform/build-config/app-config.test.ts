@@ -113,13 +113,13 @@ describe("mobile app config", () => {
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.lares.app", supportsTablet: true },
+      ios: { bundleIdentifier: "dev.uselares.app", supportsTablet: true },
       plugins: [
         "expo-router",
         [
           "expo-sharing",
           {
-            ios: { enabled: true, appGroupId: "group.com.lares.app" },
+            ios: { enabled: true, appGroupId: "group.dev.uselares.app" },
             android: { enabled: true },
           },
         ],
@@ -134,13 +134,13 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "LaresWidgets",
-                    bundleIdentifier: "com.lares.app.widgets",
+                    bundleIdentifier: "dev.uselares.app.widgets",
                   },
                   {
                     targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.lares.app.expo-sharing-extension",
+                    bundleIdentifier: "dev.uselares.app.expo-sharing-extension",
                     entitlements: {
-                      "com.apple.security.application-groups": ["group.com.lares.app"],
+                      "com.apple.security.application-groups": ["group.dev.uselares.app"],
                     },
                   },
                   {
@@ -215,7 +215,7 @@ describe("mobile app config", () => {
       updates: { enabled: false, fallbackToCacheTimeout: 0 },
     });
     expect(actual).not.toHaveProperty("owner");
-    expect(upstream.ios?.bundleIdentifier).toBe("com.lares.app");
+    expect(upstream.ios?.bundleIdentifier).toBe("dev.uselares.app");
   });
 
   it("points push tokens and OTA updates at a self-built app's own Expo project", () => {
@@ -270,7 +270,7 @@ describe("mobile app config", () => {
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.lares.app" },
+      ios: { bundleIdentifier: "dev.uselares.app" },
       extra: {
         ...config.extra,
         eas: {
@@ -281,7 +281,7 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "AgentNotifications",
-                    bundleIdentifier: "com.lares.app.notifications",
+                    bundleIdentifier: "dev.uselares.app.notifications",
                   },
                 ],
               },

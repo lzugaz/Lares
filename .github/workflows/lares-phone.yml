@@ -1,0 +1,134 @@
+name: lares-phone
+
+# Builds the iPhone and Android apps on GitHub's runners, with no Expo or store account.
+# Android is signed when the keystore secrets are set (docs/mobile-release.md), otherwise with a public
+# test key. iOS is an unsigned Simulator build: a build for real iPhones needs an Apple Developer
+# account. Nothing is published.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/phone-apps"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lares-phone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Check native dependency versions
+        run: pnpm --filter @lares/mobile check
+      - name: Generate the Android project
+        env:
+          CI: "1"
+        run: |
+          pnpm --filter @lares/mobile exec expo prebuild --platform android --no-install
+          sed -i 's/MaxMetaspaceSize=512m/MaxMetaspaceSize=1g/' apps/mobile/android/gradle.properties
+      - name: Build the APK and app bundle
+        working-directory: apps/mobile/android
+        run: ./gradlew app:assembleRelease app:bundleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64 --no-daemon
+      - name: Sign with the upload key, or say it is a test build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE: ${{ runner.temp }}/lares-upload.jks
+        run: |
+          set -euo pipefail
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          out="$RUNNER_TEMP/android"
+          mkdir -p "$out"
+          apk=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          aab=apps/mobile/android/app/build/outputs/bundle/release/app-release.aab
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::notice::Signed with a public test key. See docs/mobile-release.md for the upload key."
+            cp "$apk" "$out/lares-test.apk"
+          else
+            trap 'rm -f "$KEYSTORE"' EXIT
+            (umask 077 && base64 --decode <<< "$KEYSTORE_BASE64" > "$KEYSTORE")
+            "$tools/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out "$out/lares.apk" "$apk"
+            # The bundle carries Gradle's test signature, which has to go before the real one.
+            cp "$aab" "$out/lares.aab"
+            zip -q -d "$out/lares.aab" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF'
+            jarsigner -keystore "$KEYSTORE" -storepass:env KEYSTORE_PASSWORD -keypass:env KEYSTORE_PASSWORD \
+              "$out/lares.aab" "$KEY_ALIAS"
+          fi
+          for file in "$out"/*.apk; do
+            "$tools/apksigner" verify --print-certs "$file"
+            "$tools/aapt2" dump badging "$file" | grep -E "^(package|targetSdkVersion|minSdkVersion|application-label:)"
+            "$tools/aapt2" dump badging "$file" | grep -q "^package: name='dev.uselares.app'"
+          done
+          ls -lh "$out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-android
+          path: ${{ runner.temp }}/android
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    name: iPhone app (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+        with:
+          filter: "@lares/mobile..."
+      - name: Use the newest Xcode on the runner
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)/Contents/Developer"
+          xcodebuild -version
+      - name: Generate the iOS project
+        env:
+          CI: "1"
+        run: pnpm --filter @lares/mobile exec expo prebuild --platform ios --clean
+      - name: Build for the Simulator, code signing off
+        working-directory: apps/mobile/ios
+        shell: bash
+        run: |
+          set -euo pipefail
+          workspace="$(ls -d ./*.xcworkspace | head -1)"
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release \
+            -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/xcodebuild.log" ||
+            { grep -nE "error:|BUILD FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -60; tail -n 60 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
+      - name: Check the app
+        working-directory: apps/mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$(find ios/build/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$app"
+          id="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$app/Info.plist")"
+          echo "$id $(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Info.plist")"
+          test "$id" = "dev.uselares.app"
+          for key in NSCameraUsageDescription NSPhotoLibraryUsageDescription NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription NSLocalNetworkUsageDescription; do
+            test -n "$(/usr/libexec/PlistBuddy -c "Print :$key" "$app/Info.plist")"
+          done
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/lares-ios-simulator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-ios-simulator
+          path: ${{ runner.temp }}/lares-ios-simulator.zip
+          if-no-files-found: error
+          retention-days: 14

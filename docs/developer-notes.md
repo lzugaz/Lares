@@ -11,8 +11,6 @@ Lares is an open source, self-hosted AI agent platform.
 Give each AI bot a job. Each one has its own memory, routines, apps, and computer. Run it on your
 own machine, with the model you choose.
 
-[Android](https://play.google.com/store/apps/details?id=com.lares.app).
-
 ## Features
 
 - Routines

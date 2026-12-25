@@ -72,12 +72,11 @@ function update(change: (current: ReviewState) => ReviewState): Promise<ReviewSt
   return next;
 }
 
-/** Store builds of the official app only: a fork or dev build has no listing of its own. */
-function officialStoreBuild(): boolean {
-  return (
-    (Platform.OS === "ios" || Platform.OS === "android") &&
-    Application.applicationId === OFFICIAL_BUNDLE_ID
-  );
+/** The official app's listing. A fork, a dev build or an app that is not listed yet has none. */
+function storeListingUrl(): string | null {
+  if (Application.applicationId !== OFFICIAL_BUNDLE_ID) return null;
+  if (Platform.OS === "ios") return IOS_APP_STORE_URL;
+  return Platform.OS === "android" ? ANDROID_APP_STORE_URL : null;
 }
 
 /** A run the person watched finish. */
@@ -104,7 +103,7 @@ export async function askForReviewIfDue(isActive: () => boolean): Promise<void> 
   );
   if (!winPending || asking) return;
   winPending = false;
-  if (!reviewDue(current, now) || !officialStoreBuild()) return;
+  if (!reviewDue(current, now) || !storeListingUrl()) return;
   // An over-the-air update can reach a build made before the module was added.
   if (!requireOptionalNativeModule("ExpoStoreReview")) return;
   asking = true;
@@ -124,8 +123,8 @@ export async function askForReviewIfDue(isActive: () => boolean): Promise<void> 
 
 /** The store page to write a review on, for official store builds. */
 export function writeReviewUrl(): string | null {
-  if (!officialStoreBuild()) return null;
-  return Platform.OS === "ios" ? `${IOS_APP_STORE_URL}?action=write-review` : ANDROID_APP_STORE_URL;
+  const url = storeListingUrl();
+  return url && Platform.OS === "ios" ? `${url}?action=write-review` : url;
 }
 
 export function openWriteReview(): void {

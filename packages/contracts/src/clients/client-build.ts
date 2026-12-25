@@ -19,10 +19,11 @@ export const CLIENT_KINDS = ["web", "mobile"] as const;
 export type ClientKind = (typeof CLIENT_KINDS)[number];
 export type MinimumClientBuilds = Partial<Record<ClientKind, string>>;
 
-export const IOS_APP_STORE_URL = "https://apps.apple.com/app/lares/id6801531099";
+/** The store pages, or null while Lares is not listed there. Links to them stay hidden until then. */
+export const IOS_APP_STORE_URL: string | null = null;
+export const ANDROID_APP_STORE_URL: string | null = null;
 export const ANDROID_APK_URL =
   "https://github.com/lzugaz/Lares/releases/download/android/lares.apk";
-export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.lares.app";
 export const CHANGELOG_URL = "https://github.com/lzugaz/lares/releases";
 
 const BUILD_ID = /^\d{14}$/;

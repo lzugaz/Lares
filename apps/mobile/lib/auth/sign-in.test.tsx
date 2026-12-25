@@ -243,6 +243,16 @@ function expectBefore(first: Element, second: Element) {
   expect(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 }
 
+it("offers to pair a computer instead of a sign-in form while the phone knows no server", async () => {
+  server.base = "http://127.0.0.1:3100";
+  await render();
+  expect(host.querySelector("input")).toBeNull();
+  await press("Pair with computer");
+  expect(router.push).toHaveBeenLastCalledWith("/pair");
+  await press("Use a custom server");
+  expect(router.push).toHaveBeenLastCalledWith("/server");
+});
+
 it.each(["in", "up"])("offers a provider before the email form in %s mode", async (mode) => {
   route.mode = mode;
   vi.mocked(passwordResetCapabilities).mockResolvedValue({ ...capabilities, sso: exampleSso });

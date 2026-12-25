@@ -8,20 +8,17 @@ const EXPO_PROJECT_ID = /^[A-Za-z0-9-]+$/;
 export default ({ config }: ConfigContext): ExpoConfig => {
   if (RELEASE_PROFILES.has(process.env.EAS_BUILD_PROFILE ?? "")) {
     const apiUrl = process.env.EXPO_PUBLIC_API_URL;
-    if (!apiUrl) {
-      throw new Error(
-        "EXPO_PUBLIC_API_URL must be set in the EAS production environment before building a release.",
-      );
-    }
-
-    let parsed: URL;
-    try {
-      parsed = new URL(apiUrl);
-    } catch {
-      throw new Error("EXPO_PUBLIC_API_URL must be a valid URL.");
-    }
-    if (parsed.protocol !== "https:") {
-      throw new Error("EXPO_PUBLIC_API_URL must use HTTPS for production builds.");
+    // Without one the app has no default server, and its first screen offers to pair a computer.
+    if (apiUrl) {
+      let parsed: URL;
+      try {
+        parsed = new URL(apiUrl);
+      } catch {
+        throw new Error("EXPO_PUBLIC_API_URL must be a valid URL.");
+      }
+      if (parsed.protocol !== "https:") {
+        throw new Error("EXPO_PUBLIC_API_URL must use HTTPS for production builds.");
+      }
     }
   }
 

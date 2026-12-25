@@ -4,14 +4,13 @@ Chat with your bots, answer their questions, watch their computers and take call
 
 ## Install
 
-- iPhone, iPhone Duo and iPad: [App Store](https://apps.apple.com/app/lares/id6801531099).
-- Android: [Google Play](https://play.google.com/store/apps/details?id=com.lares.app).
-
-You can also choose **Get the mobile app** from the account menu in the web or desktop app.
+The phone app is not in the App Store or on Google Play yet. [Mobile builds and store releases](./mobile-release.md)
+says how it is built and what publishing it needs.
 
 ## Sign in
 
-Tap **Use a custom server** on the sign-in screen and enter your server's address. For a server on your local network, follow
+On the first screen, tap **Pair with computer** for Lares on your own computer, or **Use a custom server** to enter a
+server's address. For a server on your local network, follow
 [Connecting a phone on the same network](./self-host-clients.md#connecting-a-phone-on-the-same-network);
 over Tailscale, follow [Connecting a phone over Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale).
 To connect to the desktop app's **This computer** server, turn on **Phone access** in desktop

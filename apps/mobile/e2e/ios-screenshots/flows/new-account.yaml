@@ -1,4 +1,4 @@
-appId: com.lares.app
+appId: dev.uselares.app
 name: New account
 ---
 # A hosted sign-up without a plan: the survey, then the paywall before the inbox.

@@ -1,7 +1,7 @@
 import type { Hono } from "hono";
 
 /** Package of the Lares Android app (apps/mobile/app.json). */
-const ANDROID_PACKAGE = "com.lares.app";
+const ANDROID_PACKAGE = "dev.uselares.app";
 
 /**
  * Which native apps can use this server's passkeys: only those the domain vouches for

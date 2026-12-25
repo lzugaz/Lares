@@ -1,4 +1,4 @@
-appId: com.lares.app
+appId: dev.uselares.app
 name: Organizations
 ---
 # Last in the catalog: it leaves a second organization in the populated account.
