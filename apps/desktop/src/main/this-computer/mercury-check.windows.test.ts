@@ -73,7 +73,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       ["--no-first-run", "--no-default-browser-check", `file:///${file.replace(/\\/g, "/")}`],
       { detached: true, stdio: "ignore" },
     );
-    await sleep(6_000);
+    await sleep(12_000);
     const seen = await timed("observe with picture", () =>
       screen.observe(scope, "Google Chrome", front),
     );
@@ -177,6 +177,13 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
     );
     console.log(seen.app, seen.title, seen.tree.slice(0, 9_000));
     console.log(`SHOT:code:${seen.image?.data}`);
+    const skip = row(seen.tree, /without signing in/i);
+    if (skip !== undefined) await timed("skip welcome", () => screen.act(scope, "Code", [{ kind: "click", element: skip }], front)).then((r) => console.log("RESULT skip", r.completed, r.error));
+    await sleep(2_000);
+    let again = await screen.observe(scope, "Code", { ...front, image: false });
+    const next = row(again.tree, /button.*(continue|get started|skip|done|close)/i);
+    if (next !== undefined) await screen.act(scope, "Code", [{ kind: "click", element: next }], front).then((r) => console.log("RESULT next", r.completed, r.error));
+    await sleep(2_000);
     await sleep(5_000);
     await timed("terminal key", () =>
       screen.run!(scope, [{ kind: "key", key: "`", modifiers: ["ctrl"] }], { report: true }),
@@ -210,8 +217,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       main,
       `const { app, BrowserWindow } = require("electron");
        app.whenReady().then(() => {
-         const make = (x, title) => { const w = new BrowserWindow({ x, y: 60, width: 440, height: 260, frame: false, title }); w.loadURL("data:text/html,<title>" + title + "</title><body style='background:%23fc9' onclick=\\"document.title='" + title + " hit'\\">" + title); w.on("page-title-updated", (_e, t) => console.log("TITLE " + t)); return w; };
-         const under = make(60, "under");
+         const make = (x, title) => { const w = new BrowserWindow({ x, y: 60, width: 440, height: 260, frame: false, title }); w.loadURL("data:text/html,<title>" + title + "</title><body style='background:%23fc9' onclick=\\"document.title='" + title + " hit'\\">" + title); w.on("page-title-updated", (_e, t) => console.log("TITLE " + t)); w.webContents.on("input-event", (_e, input) => input.type === "mouseDown" && console.log("DOWN " + title)); return w; };
+         const under = make(60, "under"); let hits = 0;
          const box = make(60, "box");
          box.setAlwaysOnTop(true, "screen-saver");
          process.stdin.on("data", (d) => box.setIgnoreMouseEvents(String(d).includes("through")));
