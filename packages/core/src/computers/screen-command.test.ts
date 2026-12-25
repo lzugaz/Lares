@@ -1,4 +1,11 @@
-import { describe, expect, it } from "vitest";
+import {
+  afterLeadingCommand,
+  describe,
+  expect,
+  it,
+  leadingScreenCommand,
+  namesKnownSite,
+} from "vitest";
 import { matchScreenCommand, screenKeyNeedsConfirm, screenWebAddress } from "./screen-command.js";
 
 const steps = (text: string, platform: "darwin" | "win32" = "win32") =>
@@ -131,5 +138,40 @@ describe("plain screen commands", () => {
     expect(screenWebAddress("example.com/a?b=1")).toBe("https://example.com/a?b=1");
     for (const value of ["ms-settings:privacy", "data:text/html,x", "notes.txt", "localhost"])
       expect(screenWebAddress(value), value).toBeNull();
+  });
+
+  it("starts on the part of a longer request that plainly opens something", () => {
+    const lead = leadingScreenCommand("Open up YouTube and click on the first video", "win32");
+    expect(lead).toEqual({
+      steps: [{ kind: "url", url: "https://www.youtube.com/" }],
+      said: "Open up YouTube",
+      rest: "click on the first video",
+    });
+    expect(
+      leadingScreenCommand("open vs code, open a new tab and then run npm install", "win32"),
+    ).toMatchObject({ said: "open vs code, open a new tab", rest: "run npm install" });
+    for (const text of [
+      "open youtube",
+      "open youtube and",
+      "find the mail from Ana and open it",
+      "open my last file and read it",
+      "press enter and tell me what happens",
+    ])
+      expect(leadingScreenCommand(text, "win32"), text).toBeNull();
+  });
+
+  it("finds what is left to do once the opening words were acted on", () => {
+    expect(afterLeadingCommand("Open YouTube, and click the first video.", "open youtube")).toBe(
+      "click the first video.",
+    );
+    expect(afterLeadingCommand("open youtube", "Open YouTube")).toBe("");
+    // Recognition changed its mind, so the whole request counts.
+    expect(afterLeadingCommand("open your tube and play it", "open youtube")).toBeNull();
+  });
+
+  it("knows a site by the name people say, never one that only contains it", () => {
+    expect(namesKnownSite("play a song on YouTube", "www.youtube.com")).toBe(true);
+    expect(namesKnownSite("play a song on YouTube", "youtube.example.com")).toBe(false);
+    expect(namesKnownSite("play a song", "www.youtube.com")).toBe(false);
   });
 });

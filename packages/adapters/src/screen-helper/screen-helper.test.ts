@@ -192,4 +192,35 @@ describe("screen helper", () => {
       await last({ ...noModel, run: { completed: 0, missing: ["Figma"] } }, "open figma"),
     ).toMatchObject({ problem: "not_installed", detail: "Figma" });
   });
+
+  it("opens what was named at once and gives the model the window it led to", async () => {
+    const helper = setup({
+      run: { completed: 1, front: "chrome" },
+      calls: [["act", { actions: [{ kind: "click", element: 3 }], last: true }]],
+    });
+    const events = await helper.run("open up youtube and click on the first video");
+    expect(events[0]).toMatchObject({ type: "step", step: { kind: "url" } });
+    expect(events.at(-1)).toEqual({ type: "done" });
+    expect(helper.did()).toEqual(["screenRun", "screenApps", "screenObserve", "screenAct"]);
+    expect(helper.asked[0]).toMatchObject({ report: true });
+    expect(helper.asked[2]).toMatchObject({ app: "chrome", front: true });
+    expect(helper.asked[3]).toMatchObject({ app: "chrome", front: true });
+    expect(helper.requests[0]!.prompt).toContain('[3] AXButton "Bold"');
+    expect(helper.requests[0]!.prompt).toContain("already_done");
+  });
+
+  it("shows the exact commands once before they run in a terminal", async () => {
+    const text = "npm install\nnpm test\n";
+    const helper = setup({
+      calls: [
+        ["look", {}],
+        ["act", { actions: [{ kind: "type", text }] }],
+      ],
+    });
+    const events = await helper.run("run npm install and npm test", true);
+    expect(events.filter((event) => event.type === "ask")).toMatchObject([
+      { steps: [{ kind: "type", detail: text }] },
+    ]);
+    expect(helper.did()).toContain("screenAct");
+  });
 });
