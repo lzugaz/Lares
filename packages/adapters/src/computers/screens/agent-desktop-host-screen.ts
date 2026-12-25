@@ -96,8 +96,9 @@ const ROWS_UNREAD =
 /** How long a field that was just clicked gets to take the keyboard. */
 const FOCUS_WAIT_MS = 1_200;
 const PASTE_READ_MS = 300;
+const FIELD = /^(?:textfield|textarea|searchfield|combobox|edit|spinbutton)$/;
 /** Containers that have the keyboard only while no field in them does. */
-const NOT_A_FIELD = /^(?:window|pane|group|document|application)$/;
+const CONTAINER = /^(?:window|pane|group|document|application)$/;
 /** What a browser shows in place of a page it has not described yet, and the page itself. */
 const PAGE_MISSING = /"Chrome Legacy Window"/;
 const PAGE_ROWS = /^\s*- (?:\[\d+\] )?document\b/m;
@@ -566,30 +567,29 @@ export function createAgentDesktopHostScreen(
       );
   }
 
-  /** What has the keyboard: the innermost match, inside the window and page that hold it. */
+  /** The field that has the keyboard. Null when the app names none, or something else in it. */
   async function focused(found: Pick<Target, "name" | "windowId">, signal: AbortSignal) {
-    return pollUntil(
-      async () => {
-        const data = (await call(
-          found.name,
-          ["find", "--window-id", found.windowId, "--state", "focused=true", "--limit", "20"],
-          signal,
-        ).catch((error) => {
-          if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
-          throw error;
-        })) as { matches?: AgentDesktopNode[] } | null;
-        return (
-          data?.matches?.findLast((match) => match.ref_id && !NOT_A_FIELD.test(match.role))
-            ?.ref_id ?? null
-        );
-      },
-      {
-        intervalMs: 150,
-        timeoutMs: FOCUS_WAIT_MS,
+    const look = async () => {
+      const data = (await call(
+        found.name,
+        ["find", "--window-id", found.windowId, "--state", "focused=true", "--limit", "20"],
         signal,
-        onTimeout: (): string | null => null,
-      },
-    );
+      ).catch((error) => {
+        if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
+        throw error;
+      })) as { matches?: AgentDesktopNode[] } | null;
+      const inside = (data?.matches ?? []).filter((match) => !CONTAINER.test(match.role));
+      const field = inside.findLast((match) => match.ref_id && FIELD.test(match.role));
+      // A list under a field can say it has the keyboard while the field is what takes the keys.
+      return inside.length ? { ref: field?.ref_id } : null;
+    };
+    const held = await pollUntil(look, {
+      intervalMs: 150,
+      timeoutMs: FOCUS_WAIT_MS,
+      signal,
+      onTimeout: (): { ref?: string } => ({}),
+    });
+    return held.ref;
   }
 
   /**
