@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        how: [button, folder-in-use, file-in-use]
+        how: [started-by-lares, started-elsewhere]
     steps:
       - uses: actions/checkout@v5
       - name: Update and watch
@@ -47,6 +47,10 @@ jobs:
           foreach ($t in 1..30) { curl.exe -s -o NUL http://127.0.0.1:45999/; if ($LASTEXITCODE -eq 0) { "server up"; break }; Start-Sleep 1 }
           Get-Content "$env:RUNNER_TEMP\node.txt"
           if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
+          Get-ChildItem "$env:USERPROFILE\Desktop\Lares.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lares.lnk" -ErrorAction SilentlyContinue | % { "shortcut starts in: " + (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).WorkingDirectory }
+          # Stands in for Docker Desktop: a program that outlives Lares and inherited its folder, or did not.
+          if ($env:HOW -eq 'started-by-lares') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $dir -WindowStyle Hidden }
+          if ($env:HOW -eq 'started-elsewhere') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $env:USERPROFILE -WindowStyle Hidden }
           if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
           $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
           Start-Process $exe
