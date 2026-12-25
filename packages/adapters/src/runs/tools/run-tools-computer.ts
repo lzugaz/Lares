@@ -244,6 +244,7 @@ export async function pageBrowserTool(ctx: RunContext, call: ToolCall) {
   const redactions = () => [...ctx.secrets];
   const desktopTools =
     ctx.computer.graphicalToolsAllowed && builtinOffered(ctx.tools.disabled, "computer_act");
+  const ownWindow = ctx.computer.pageBrowserOnly;
   // A file the page downloads goes to the bot's own Downloads folder. Its name is redacted like any
   // page text, so one that echoes a secret is listed under another name than it has on disk.
   const downloads = {
@@ -287,6 +288,7 @@ export async function pageBrowserTool(ctx: RunContext, call: ToolCall) {
       ? redactBrowserResult(
           await tool(pageUrlTrackingBrowser, await ctx.computer.get("tool", name), context, args, {
             desktopTools,
+            ownWindow,
             downloads,
           }),
           redactions(),
@@ -298,6 +300,7 @@ export async function pageBrowserTool(ctx: RunContext, call: ToolCall) {
           args,
           {
             desktopTools,
+            ownWindow,
             downloads,
             redactions,
             approvedPurchase: paying,

@@ -60,11 +60,13 @@ export type BrowserActInput =
   | CodeFillStep;
 /**
  * desktopTools: the run also has computer_act, so a page-tool failure can fall back to it.
+ * ownWindow: the page is in a window on the user's own screen, where they can act themselves.
  * downloads: the folder in the computer's home that the page's file downloads are saved to, and the
  * path the bot's own tools use for a file there.
  */
 export type PageToolOptions = {
   desktopTools?: boolean;
+  ownWindow?: boolean;
   downloads?: { folder: string; botPath: (path: string) => string };
 };
 /** `typed` is called once the page may have typed it, never for a fill refused before that. */
@@ -542,8 +544,17 @@ function withBotPaths<T extends { downloads?: BrowserDownload[] }>(
 
 function formatBrowserResult<
   T extends { fallback?: "computer_act"; error?: string; dialog?: string },
->(result: T, { desktopTools = true }: PageToolOptions) {
+>(result: T, { desktopTools = true, ownWindow }: PageToolOptions) {
   if (result.fallback !== "computer_act") return result;
+  if (ownWindow) {
+    const { fallback: _fallback, ...rest } = result;
+    return {
+      ...rest,
+      note: result.dialog
+        ? "Ask the user with ask_user to answer it in the browser window. Do not repeat the step that opened it."
+        : "Page browser could not complete this step. Call browser_snapshot to check the page before continuing. If it keeps failing, tell the user what the error says. Do not replay completed or uncertain actions.",
+    };
+  }
   // A confirm, prompt or "Leave site?" dialog asks something; page tools never answer it.
   if (result.dialog) {
     if (desktopTools) {

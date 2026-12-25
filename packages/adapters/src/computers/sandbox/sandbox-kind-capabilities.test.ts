@@ -62,6 +62,7 @@ const EXPECTED: Record<KnownSandboxKind, Row> = {
 };
 const OFFERS_HOST_COMPUTER: string[] = ["docker", "local-vm"];
 const RUNS_LOCALLY: string[] = ["desktop", "docker", "fake", "local-vm"];
+const PAGE_BROWSER_ONLY: string[] = ["desktop"];
 const IN_GUEST_REMOTE_DISK: string[] = [
   "boat",
   "boxd",
@@ -114,6 +115,7 @@ describe("sandbox kind capabilities", () => {
       ...capabilities(EXPECTED[kind]),
       ...(OFFERS_HOST_COMPUTER.includes(kind) ? { offersHostComputer: true } : {}),
       ...(RUNS_LOCALLY.includes(kind) ? { runsLocally: true } : {}),
+      ...(PAGE_BROWSER_ONLY.includes(kind) ? { pageBrowserOnly: true } : {}),
       ...(IN_GUEST_REMOTE_DISK.includes(kind) ? { remoteDiskMount: "in-guest" as const } : {}),
       ...(UNAVAILABLE.includes(kind) ? { unavailable: true } : {}),
     });

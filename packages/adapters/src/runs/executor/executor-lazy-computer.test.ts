@@ -276,7 +276,7 @@ async function runRoutine(
         defaultModelId: "deepseek/deepseek-v4-flash-0731",
       })),
     },
-    taughtSkill: { findMany: vi.fn(async () => []) },
+    taughtSkill: { findFirst: vi.fn(async () => null), findMany: vi.fn(async () => []) },
     vaultCredential: { findMany: vi.fn(async () => []) },
     agentSkill: { findMany: vi.fn(async () => []) },
     scratchpadItem: { findMany: vi.fn(async () => []), count: vi.fn(async () => 0) },
@@ -305,6 +305,15 @@ async function runRoutine(
           return { platform: "win32", home: "C:\\Users\\example", shell: "powershell.exe" };
         })
       : undefined,
+    ...(options.native && {
+      pageBrowser: vi.fn(async () => ({
+        ok: true,
+        url: "https://shop.example/",
+        title: "Shop",
+        tree: '- button "Add to cart" [ref=e1]',
+        elements: [],
+      })),
+    }),
     listFiles: vi.fn(async () => [{ path: "notes.txt", kind: "file", size: 4 }]),
     writeFile: vi.fn(async () => undefined),
     releaseScreen: vi.fn(async () => undefined),
@@ -600,6 +609,29 @@ describe("run computer provisioning", () => {
       );
     },
   );
+
+  it("browses in a window of its own when bots run on the user's computer", async () => {
+    const { runtimeRun, sandbox, toolResults } = await runRoutine(
+      [{ name: "browser_snapshot", args: {} }],
+      { native: true },
+    );
+    expect(sandbox.pageBrowser).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ command: "snapshot" }),
+      expect.anything(),
+    );
+    expect(JSON.stringify(toolResults)).toContain("Add to cart");
+    const request = runtimeRun.mock.calls[0]?.[0] as AgentRunRequest;
+    const offered = request.tools.map((tool) => tool.name);
+    expect(offered).toEqual(
+      expect.arrayContaining(["browser_navigate", "browser_snapshot", "browser_act"]),
+    );
+    // There is no screen of the bot's to take over: the browser is already in front of the user.
+    expect(offered).not.toContain("request_takeover");
+    expect(offered).not.toContain("computer_act");
+    expect(request.instructions).toContain("You do have a browser");
+    expect(request.instructions).not.toContain("request_takeover");
+  });
 
   it("starts the computer the first time a tool needs it and reuses it", async () => {
     const { finalizeRun, sandbox, sleepJobs, toolResults } = await runRoutine([
@@ -1148,6 +1180,7 @@ describe("run computer provisioning", () => {
     for (const name of COMPUTER_TOOL_NAMES) expect(offeredNames).not.toContain(name);
     expect(request.instructions).not.toContain("You have a persistent");
     expect(request.instructions).not.toContain("Use the computer");
+    expect(request.instructions).toContain("You have no computer or browser in this chat");
     expect(request.instructions).not.toContain("private home");
     expect(request.instructions).not.toContain("request_takeover");
     expect(request.instructions).not.toContain("render_plot");

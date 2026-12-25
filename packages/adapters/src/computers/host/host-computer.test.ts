@@ -11,7 +11,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { ComputerRef, ProcessEvent } from "@lares/adapter-kit";
+import type { ComputerRef, PageBrowserResult, ProcessEvent } from "@lares/adapter-kit";
 import { SandboxFileTooLargeError } from "@lares/adapter-kit";
 import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,6 +24,7 @@ import {
 } from "../computer-workspace.js";
 import { sandboxKindCapabilities } from "../sandbox/sandbox-kind-capabilities.js";
 import { assertSandboxReadLimit } from "../sandbox/sandbox-test-support.js";
+import type { HostBrowser } from "./host-browser.js";
 import {
   HOST_COMPUTER_MAX_BYTES,
   HOST_COMPUTER_MAX_FILE_BYTES,
@@ -54,9 +55,20 @@ describe("native host computer transport", () => {
   let client: HostComputerSandbox;
   let url: string;
   let computer: ComputerRef;
+  const browser = {
+    run: vi.fn<HostBrowser["run"]>(
+      async (): Promise<PageBrowserResult> => ({
+        ok: true,
+        url: "https://shop.example/",
+        title: "",
+      }),
+    ),
+    forget: vi.fn(async () => undefined),
+    close: vi.fn(async () => undefined),
+  };
   beforeEach(async () => {
     root = await realpath(await mkdtemp(path.join(tmpdir(), "lares-host-test-")));
-    server = await startHostComputerServer({ root, token, hostname: "127.0.0.1" });
+    server = await startHostComputerServer({ root, token, hostname: "127.0.0.1", browser });
     url = `http://127.0.0.1:${server.port}`;
     client = new HostComputerSandbox(url, token);
     server.setEnabled(true);
@@ -73,6 +85,35 @@ describe("native host computer transport", () => {
       expect(win32NtRelativeAvailable()).toBe(true);
     },
   );
+
+  it("runs page steps in this computer's browser, without any saved value, until access ends", async () => {
+    await client.pageBrowser(
+      computer,
+      {
+        command: "act",
+        actions: [
+          { kind: "click", ref: "e1" },
+          { kind: "fill", ref: "e2", text: "my-password", origin: "https://shop.example" },
+        ],
+      },
+      { ...context, botId: "running-bot" },
+    );
+    const [scope, page] = browser.run.mock.calls.at(-1)!;
+    expect(scope).toMatchObject({ session: "running-bot" });
+    expect(scope.workspace.startsWith(root)).toBe(true);
+    expect(page).toEqual({
+      command: "act",
+      actions: [{ kind: "click", ref: "e1" }, { kind: "saved" }],
+    });
+    await expect(
+      client.pageBrowser(computer, { command: "navigate", url: "file:///etc/passwd" }, context),
+    ).resolves.toMatchObject({ ok: false, uncertain: false });
+
+    await client.destroy(computer, context);
+    expect(browser.forget).toHaveBeenCalledWith(scope.profile);
+    server.setEnabled(false);
+    expect(browser.close).toHaveBeenCalled();
+  });
 
   it("flushes headers and keeps quiet native commands active on the HTTP stream", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });

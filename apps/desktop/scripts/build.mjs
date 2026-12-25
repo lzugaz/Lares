@@ -32,7 +32,7 @@ const result = await build({
   banner: {
     js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);',
   },
-  external: ["electron", "electron-updater", "koffi", "@sentry/electron"],
+  external: ["electron", "electron-updater", "koffi", "playwright-core", "@sentry/electron"],
   // Only the release workflow's builds report errors; local and agent builds never do.
   define: {
     "process.env.LARES_DESKTOP_RELEASE": JSON.stringify(process.env.LARES_DESKTOP_RELEASE ?? ""),

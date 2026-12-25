@@ -1,6 +1,6 @@
 import type { AgentRunRequest } from "@lares/adapter-kit";
 import type { MessageBlock } from "@lares/contracts";
-import { APP_USAGE_TODAY, disabledBuiltinToolSet } from "@lares/contracts";
+import { APP_USAGE_TODAY } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   chatAppConnectNote,
@@ -110,6 +110,7 @@ import type { ConnectedRun, RunRecords, SavedTurn } from "./run-assembly-records
 import { runBrowserRouting } from "./run-browser-routing.js";
 import { lazyRunComputer } from "./run-computer.js";
 import { BOT_DIRECTORY_LIMIT } from "./run-instructions.prompt.js";
+import { resolvePageBrowser } from "./run-page-browser.js";
 import { runReplyMode } from "./run-replies.prompt.js";
 import { createRunTrustLoaders } from "./run-trust.js";
 
@@ -611,8 +612,8 @@ export async function resolveRunCapabilities(
     modelSeesImages ||
     Boolean(computerModel || savedComputerMode);
   const graphicalToolsAllowed = graphical && acceptsImages && !heldForTakeover;
-  const pageBrowserAllowed = graphical && browser.describe().capabilities.page && !heldForTakeover;
-  const disabledBuiltinTools = disabledBuiltinToolSet(bot.disabledBuiltinTools);
+  const pageBrowser = resolvePageBrowser({ ...parts, browser, heldForTakeover, bot });
+  const { disabledBuiltinTools } = pageBrowser;
   // A live call says the reply as it is written, which needs chat mode's visible text.
   const replyMode =
     voiceCall && !callEndRun
@@ -712,8 +713,7 @@ export async function resolveRunCapabilities(
     computerAvailable,
     graphicalToolsAllowed,
     computerScreenshotAllowed: graphical && !heldForTakeover,
-    pageBrowserAllowed,
-    disabledBuiltinTools,
+    ...pageBrowser,
     replyMode,
     emailName,
     botEmail,
@@ -782,6 +782,7 @@ export async function selectRunTools(
     paymentWalletEnabled,
     phoneAppUsage,
     sourceMessage,
+    turnedOffTools,
     userComputerScreen,
     userComputerShell,
     voiceCall,
@@ -871,8 +872,8 @@ export async function selectRunTools(
       voiceCall,
       // Every member already got a message that names nobody, so a handoff only repeats it.
       disabledBuiltinTools: groupReplyOptional
-        ? [...(bot.disabledBuiltinTools ?? []), "handoff_to_bot"]
-        : bot.disabledBuiltinTools,
+        ? [...(turnedOffTools ?? []), "handoff_to_bot"]
+        : turnedOffTools,
       fleetManagement: bot.fleetManagement,
       createBotsAllowed: await mayCreateBots(deps.prisma, run),
       hasTeammates: teammates.length > 0,

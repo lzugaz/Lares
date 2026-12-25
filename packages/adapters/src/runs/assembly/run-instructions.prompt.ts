@@ -27,6 +27,22 @@ export const COMPUTER_USE_INSTRUCTION =
 export const PRIVATE_WORKSPACE_INSTRUCTION =
   "This entire computer workspace is your private home. Relative file paths and shell working directories start at its root.";
 
+/** The bot's browser when its computer is the user's own. */
+export const OWN_WINDOW_BROWSER_INSTRUCTION =
+  "You do have a browser: the page tools open Chrome or Edge in a separate window on the user's screen, with a profile of its own that starts signed out of everything and stays signed in once the user signs in there. Never open a browser with commands instead, and never read the user's own browser profile. When a site needs a sign-in, a code, a CAPTCHA or a payment card, leave that page open, ask the user with ask_user to do it in that window, then take a new snapshot and continue. fill_secret, fill_code, fill_card and fill_pay_token do not work in it. For shopping, open the shop, choose the options, fill the cart and go through the checkout up to the final button yourself.";
+
+/** Why a run has no computer, so the bot can say what to change instead of claiming it never can. */
+export function noComputerInstruction(reason: "privacy" | "private" | "none"): string {
+  const why = {
+    privacy:
+      "privacy mode is on and this bot's computer runs somewhere else. The user can turn privacy mode off in Settings",
+    private:
+      "bots with private chats get no computer until the member's own is set up, and never while bots run on the user's own computer. The user can open the bot's computer panel in this chat, choose a sandbox computer in Settings > Computers, or ask a bot without private chats",
+    none: "this server runs without bot computers. The person who runs it can set them up",
+  }[reason];
+  return `You have no computer or browser in this chat because ${why}. If a task needs one, say that in one sentence instead of describing steps you would take, and do the rest with the tools you have.`;
+}
+
 /** Where commands run when the computer is a host with its own shell rather than a sandbox. */
 export function hostComputerInstruction(
   computerKind: string | undefined,
@@ -35,7 +51,7 @@ export function hostComputerInstruction(
   const shell = `Home: ${JSON.stringify(host.home)}. Shell: ${JSON.stringify(host.shell)}. The shell tool executes commands with that shell. Use its native syntax, paths and installed tools; do not assume Linux or bash.`;
   return computerKind === "wuying"
     ? `Commands run on a Windows cloud computer. ${shell} Files outside the bot workspace can be accessed through commands. The screen shows the Windows desktop; use the graphical tools for apps without a command line.`
-    : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; graphical screen control is unavailable.`;
+    : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; controlling the windows of those apps is not.`;
 }
 
 /** Cap the roster so a large Space cannot flood the prompt. */

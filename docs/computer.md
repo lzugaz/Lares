@@ -94,6 +94,22 @@ on a connected server before its first command there too, unless a Block rule re
 in this space** covers the rest of that space, in any chat. Bots use your apps only in chats you
 start with your own bots, never from routines or other people's messages.
 
+### Browsing on your own computer
+
+When bots run on this computer (**Use this computer**, or **Use this Mac**), they browse in a
+separate window of Chrome, or of Edge if Chrome isn't installed. The window opens the first time a
+bot needs a page.
+
+- It has its own profile. It starts signed out everywhere and never uses your everyday browser's
+  sign-ins, history or saved passwords. Bots that share a Team Computer share this profile.
+- When a site needs a sign-in, a code, a CAPTCHA or a card, the bot asks you to do it in that
+  window. You stay signed in there for next time.
+- The bot fills the cart and goes through the checkout, but the click that pays waits for your
+  approval.
+- Turning off access closes the window. Removing the computer deletes its profile.
+
+Some shops block automated browsers. If one does, finish that step yourself in the window.
+
 ### Do things from anywhere
 
 **Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.

@@ -3,6 +3,8 @@ import type {
   CommandRequest,
   ComputerFileEntry,
   ComputerRef,
+  PageBrowserCommand,
+  PageBrowserResult,
   PortableFile,
   ProcessEvent,
   SandboxProvider,
@@ -12,6 +14,7 @@ import { SandboxFileTooLargeError } from "@lares/adapter-kit";
 import { boundedSandboxCommandTimeoutMs } from "@lares/core/node/sandbox-command";
 import { describeDesktopSandbox } from "../../providers/computer/desktop/desktop-sandbox.js";
 import { shouldSkipPortableWorkspaceFile } from "../../storage/workspace-save-policy.js";
+import { hostBrowserCommand } from "./host-browser.js";
 import type {
   HostComputerEnvironment,
   HostComputerFrame,
@@ -234,6 +237,29 @@ export class HostComputerSandbox implements SandboxProvider {
   }
   async destroy(computer: ComputerRef, context: AdapterContext) {
     await this.one({ method: "destroy", botId: computer.botId }, context);
+  }
+  async pageBrowser(
+    computer: ComputerRef,
+    request: PageBrowserCommand,
+    context: AdapterContext,
+  ): Promise<PageBrowserResult> {
+    const page = hostBrowserCommand.safeParse(request);
+    if (!page.success)
+      return {
+        ok: false,
+        uncertain: false,
+        completed: 0,
+        error: "The browser on the user's computer cannot do that step.",
+      };
+    return this.one<PageBrowserResult>(
+      {
+        method: "pageBrowser",
+        botId: computer.botId,
+        session: context.botId ?? computer.botId,
+        page: page.data,
+      },
+      context,
+    );
   }
   async connectScreen(): Promise<never> {
     throw new Error(

@@ -3,6 +3,7 @@ import { rm } from "node:fs/promises";
 import path from "node:path";
 import { startHostComputerServer } from "@lares/adapters/host-computer-server";
 import type { HostScreen } from "@lares/adapters/host-screen";
+import { createInstalledBrowser } from "@lares/adapters/installed-browser";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { StackChoice } from "./docker-move.js";
 
@@ -27,7 +28,13 @@ export async function prepareHostComputer(
   }
   let server: Awaited<ReturnType<typeof startHostComputerServer>>;
   const hostname = stack === "native" ? "127.0.0.1" : "0.0.0.0";
-  const options = { root: path.join(userDataDir, "computers"), token, screen, hostname };
+  // Opens only when a bot first uses it, and closes when access is turned off.
+  const browser = createInstalledBrowser({
+    profiles: path.join(userDataDir, "bot-browsers"),
+    // Beside the bundled app: see scripts/copy-static.mjs.
+    helper: path.join(import.meta.dirname, "lares-page-browser"),
+  });
+  const options = { root: path.join(userDataDir, "computers"), token, screen, browser, hostname };
   try {
     server = await startHostComputerServer({ ...options, port });
   } catch (error) {

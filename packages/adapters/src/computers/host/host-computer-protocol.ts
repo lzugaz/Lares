@@ -2,6 +2,7 @@ import { BrowserEgressConsentProof, BrowserEgressHost, BrowserEgressHosts } from
 import { boundedSandboxCommandTimeoutMs } from "@lares/core/node/sandbox-command";
 import { z } from "zod";
 import { hostScreenMethods } from "../screens/host-screen.js";
+import { hostBrowserCommand } from "./host-browser.js";
 
 export const HOST_COMPUTER_MAX_BYTES = 12 * 1024 * 1024;
 export const HOST_COMPUTER_MAX_FILE_BYTES = 8 * 1024 * 1024;
@@ -71,6 +72,13 @@ export const hostComputerRequest = z.discriminatedUnion("method", [
   z.object({ ...base, method: z.literal("screenPoint"), ...hostScreenMethods.screenPoint }),
   z.object({
     ...base,
+    method: z.literal("pageBrowser"),
+    /** The running bot, whose own tab the command is for. */
+    session: z.string().min(1).max(256),
+    page: hostBrowserCommand,
+  }),
+  z.object({
+    ...base,
     method: z.literal("browserEgress"),
     host: BrowserEgressHost,
     approvedHosts: BrowserEgressHosts,
@@ -123,5 +131,6 @@ export function hostComputerFileTooLargeLimit(message: string): number | undefin
 export function hostComputerDeadlineMs(request: HostComputerRequest) {
   if (request.method === "execute")
     return boundedSandboxCommandTimeoutMs(request.command.timeoutMs) + 30_000;
+  if (request.method === "pageBrowser") return 90_000;
   return request.method.startsWith("screen") ? 2 * 60_000 : 10 * 60_000;
 }

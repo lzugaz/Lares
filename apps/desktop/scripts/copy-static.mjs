@@ -20,6 +20,12 @@ const TOKENS_FILE = path.resolve(
   "../../../packages/ui-tokens/src/tokens.css",
 );
 
+// The purchase check inside the bot computer's page helper also guards this computer's browser.
+const PAGE_BROWSER_HELPER = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../infra/sandboxes/computer/lares-page-browser",
+);
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 
@@ -29,4 +35,5 @@ await Promise.all([
     copyFile(path.join(root, "src", file), path.join(dist, path.basename(file))),
   ),
   copyFile(TOKENS_FILE, path.join(dist, "tokens.css")),
+  copyFile(PAGE_BROWSER_HELPER, path.join(dist, "lares-page-browser")),
 ]);

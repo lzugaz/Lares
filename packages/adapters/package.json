@@ -11,6 +11,7 @@
     "./host-screen": "./src/computers/screens/host-screen.ts",
     "./host-screen-steps": "./src/computers/screens/host-screen-steps.ts",
     "./installed-apps": "./src/computers/screens/installed-apps.ts",
+    "./installed-browser": "./src/providers/browser/installed/installed-browser.ts",
     "./meeting-media": "./src/meetings/meeting-media-grant.ts",
     "./model-json": "./src/models/model-json.ts",
     "./context-selection": "./src/runtime/context/context-selection.ts",
@@ -108,6 +109,7 @@
     "@types/pg": "8.23.1",
     "@types/ws": "8.18.2",
     "fast-check": "4.10.2",
+    "playwright-core": "1.64.1",
     "shell-quote": "1.12.0",
     "typescript": "7.0.2",
     "vitest": "5.1.0"

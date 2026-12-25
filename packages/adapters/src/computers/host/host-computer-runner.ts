@@ -8,6 +8,7 @@ import { WorkspacePathError } from "../screens/computer-support.js";
 import type { HostScreen } from "../screens/host-screen.js";
 import { HostScreenError, hostScreenFailure } from "../screens/host-screen.js";
 import { BrowserEgressRefusedError } from "./browser-egress-destination.js";
+import type { HostBrowser } from "./host-browser.js";
 import type { HostComputerFrame, HostComputerRequest } from "./host-computer-protocol.js";
 import {
   HOST_COMPUTER_MAX_FILE_BYTES,
@@ -42,6 +43,7 @@ export interface HostComputerCall {
 export function createHostComputerRunner(options: {
   root: string;
   screen?: HostScreen;
+  browser?: HostBrowser;
   browserEgress?: (
     request: Extract<HostComputerRequest, { method: "browserEgress" }>,
     signal: AbortSignal,
@@ -123,6 +125,21 @@ export function createHostComputerRunner(options: {
         yield { shown: true };
         return;
       }
+      case "pageBrowser":
+        yield (await options.browser?.run(
+          {
+            profile: computer.botId,
+            session: input.session,
+            workspace: computer.providerRef,
+            signal: context.signal,
+          },
+          input.page,
+        )) ?? {
+          ok: false,
+          uncertain: false,
+          error: "Page browser is unavailable on this computer.",
+        };
+        break;
       case "environment":
         yield await provider.environment();
         break;
@@ -191,8 +208,10 @@ export function createHostComputerRunner(options: {
           if (work?.botId === input.botId && controller.signal !== context.signal)
             controller.abort();
         }
-        if (input.method === "destroy") await provider.destroy(computer, context);
-        else await provider.stop(computer, context);
+        if (input.method === "destroy") {
+          await options.browser?.forget(computer.botId);
+          await provider.destroy(computer, context);
+        } else await provider.stop(computer, context);
         yield null;
         break;
     }
@@ -204,6 +223,7 @@ export function createHostComputerRunner(options: {
       for (const controller of pool.active) controller.abort();
     }
     provider.cancelAllCommands();
+    void options.browser?.close();
   }
 
   return {
