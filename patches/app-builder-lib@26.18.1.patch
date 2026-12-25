@@ -1,8 +1,32 @@
+diff --git a/templates/nsis/include/extractAppPackage.nsh b/templates/nsis/include/extractAppPackage.nsh
+index f5470bf..f078771 100644
+--- a/templates/nsis/include/extractAppPackage.nsh
++++ b/templates/nsis/include/extractAppPackage.nsh
+@@ -112,7 +112,9 @@
+     ${if} $R1 < 5
+       # Try copying a few times before asking for a user action.
+       Goto RetryExtract7za
+-    ${else}
++    ${elseif} $emptyFolderInUse != "true"
++      # Copying into a folder another program is using reports an error. With none of the old
++      # app's files left to hold, the extraction below is safe without asking.
+       MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDRETRY IDCANCEL AbortExtract7za
+     ${endIf}
+ 
 diff --git a/templates/nsis/include/installUtil.nsh b/templates/nsis/include/installUtil.nsh
-index 4736774..c0121d6 100644
+index 4736774..16edf1b 100644
 --- a/templates/nsis/include/installUtil.nsh
 +++ b/templates/nsis/include/installUtil.nsh
-@@ -216,7 +216,23 @@ Function uninstallOldVersion
+@@ -145,6 +145,8 @@ Function uninstallOldVersion
+   Var /GLOBAL installationDir
+   Var /GLOBAL uninstallString
+   Var /GLOBAL rootKey
++  # Set when the old app's files are gone but its folder, in use by another program, is not.
++  Var /GLOBAL emptyFolderInUse
+ 
+   ClearErrors
+   Exch $rootKey
+@@ -216,7 +218,25 @@ Function uninstallOldVersion
      IntOp $R5 $R5 + 1
  
      ${if} $R5 > 5
@@ -21,6 +45,8 @@ index 4736774..c0121d6 100644
 +        Exec '"$appExe"'
 +        SetErrorLevel 2
 +        Quit
++      ${elseif} ${FileExists} "$installationDir\*.*"
++        StrCpy $emptyFolderInUse "true"
 +      ${endIf}
 +      ClearErrors
 +      StrCpy $R0 0
