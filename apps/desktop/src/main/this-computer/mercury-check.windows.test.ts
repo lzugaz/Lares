@@ -56,7 +56,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       },
       locked: () => false,
       openPage: async (url) => {
-        spawn("cmd", ["/c", "start", "", url], { stdio: "ignore" });
+        const child = spawn("powershell", ["-NoProfile", "-Command", `Start-Process '${url}'`]);
+        child.stderr.on("data", (d) => console.log("NOW open", String(d)));
       },
       mark: async (at, mark) => console.log("MARK", JSON.stringify({ at, mark })),
     })!;
@@ -172,7 +173,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
   let last = "";
   const shot = async (name: string, app: string) => {
     const seen = await screen.observe(scope, app, front);
-    console.log("NOW", name, seen.title);
+    console.log("NOW", name, seen.title, JSON.stringify((await screen.apps!(scope)).windows));
     console.log(`SHOT:${name}:${seen.image?.data}`);
     return seen;
   };
