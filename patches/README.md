@@ -71,7 +71,8 @@ installing the headers. Drop when node-gyp supports tar 8.
 Windows installer: an update first runs the installed version's uninstaller, and
 when that kept failing the installer only offered "Lares cannot be closed" with a
 Retry that could never work, leaving the app closed. The patch moves the old app
-folder aside and installs without the uninstaller. When another program really
+folder aside and installs without the uninstaller, and unpacks straight into a
+folder that is empty but in use. When another program really
 holds one of the app's files, it still asks, and cancelling opens the installed
 version again. Drop once electron-builder installs past a failing uninstaller:
 check by replacing `Uninstall Lares.exe` with a program that exits with 1.
