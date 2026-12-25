@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Bots have a browser when they run on your computer.** "Use this computer" used to leave every bot without one. They now open the Chrome or Edge you already have, in a separate window and profile that never touches your own. Sign in once in that window and it stays signed in. A bot can fill a cart, but the button that pays waits for your approval.
 - **Mercury uses your mouse and keyboard on Windows.** It clicks, double clicks, right clicks, drags, scrolls and types in any app, including places on the screen that have no name.
 - **Mercury does much more without waiting for a model.** "Open YouTube and click the first video", "search YouTube for cats", "click Sign in" and "open VS Code and run npm install and npm test" start right away. Terminal commands are shown once for you to approve.
 - **Mercury makes room for you.** Use your mouse or keyboard and it pauses, then goes on when you stop. Esc ends the work from any app.
@@ -15,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **A bot without a computer or browser says why** and what to turn on.
 - **Mercury starts sooner.** When what you said is already a whole request it begins at once instead of waiting to hear if you go on, and it opens apps and sites while you are still talking. Live now also ignores people talking further away.
 
 ## [0.1.11] - 2026-12-25
