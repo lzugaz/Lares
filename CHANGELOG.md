@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-25
+
+### Fixed
+
+- **A page can no longer hide a button from Mercury's check.** Text on a page that looked like another element's number could keep a button such as **Buy** from being recognized before it was pressed. The same check now protects Live and bots working on your computer.
+- **Mercury only counts a site as named when you named that very site.** After reading your screen it asks before opening an address you did not write yourself; part of a longer address no longer counts.
+- **Mercury types what you said in full.** "Type how are you?" keeps its question mark, and words such as "now" or "please" at the end are no longer dropped.
+- **Mercury finds an app you just installed**, opens File Explorer by name, and says so when the list of apps can't be read instead of asking you to update Lares.
+- **Mercury keeps your words when something goes wrong**, and stays open while you are speaking.
+- **Target prices such as 1,299 mean what they say.** They were read as 1.299, so the alert never came.
+- **Price watches read more shops.** Products sold in variants, more ways of stating a price, and links with a "#" part now work. A shop that is busy, or a page that stops showing its price for a moment, gets another try before the watch is paused.
+- **Web search tries again.** When no search service answers, the search is tried once more, and one failure no longer blocks every search for the next 30 seconds.
+- **Gemini through a custom endpoint can use tools** again after its first tool call.
+- **Product cards no longer link to some stores' search pages.**
+- **Waiting on you** drops a failed chat once you have read it, and shows the newest items when there are more than 50.
+
 ## [0.1.9] - 2026-12-24
 
 ### Added

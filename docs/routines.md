@@ -63,9 +63,9 @@ turns it off.
 The price is read, without a model, from the data the page itself publishes for search engines. If a
 page states no price that way, states several (sizes, colors, related items) or changes currency,
 nothing is guessed: the watch turns off and says why. It does the same when a site's `robots.txt`
-closes the page to automated readers or the site refuses the request (401, 403, 407, 429, 451), and
-does not ask again until you turn it back on. A page that cannot be reached is tried once more at the
-next check. Pages that need a sign-in, or draw their price only with scripts, cannot be watched. A
+closes the page to automated readers or the site refuses the request (401, 403, 407, 451), and
+does not ask again until you turn it back on. A page that cannot be reached, a shop that is busy, or a
+page that stops stating the price it had is tried once more at the next check. Pages that need a sign-in, or draw their price only with scripts, cannot be watched. A
 shop can publish a price that differs from what it charges at checkout.
 
 ### Webhook

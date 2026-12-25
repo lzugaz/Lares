@@ -38,6 +38,13 @@ describe("plain screen commands", () => {
       { kind: "type", text: "salt and pepper, please pass it" },
     ]);
     expect(steps("type copy and paste")).toEqual([{ kind: "type", text: "copy and paste" }]);
+    expect(steps("Type how are you?")).toEqual([{ kind: "type", text: "how are you?" }]);
+    expect(steps("open notes and type see you soon!")).toEqual([
+      { kind: "open", app: "notes" },
+      { kind: "type", text: "see you soon!" },
+    ]);
+    expect(steps("Type hello.")).toEqual([{ kind: "type", text: "hello" }]);
+    expect(steps("type see you right now")).toBeUndefined();
     expect(steps("type hello and press tab")).toEqual([
       { kind: "type", text: "hello" },
       { kind: "key", key: "tab" },
@@ -51,6 +58,7 @@ describe("plain screen commands", () => {
     expect(steps("press down three times")).toEqual([{ kind: "key", key: "down", times: 3 }]);
     expect(steps("scroll down a lot")).toEqual([{ kind: "scroll", direction: "down", amount: 10 }]);
     expect(steps("close this window")).toEqual([{ kind: "window", action: "close" }]);
+    expect(steps("open file explorer")).toEqual([{ kind: "open", app: "file explorer" }]);
     expect(steps("switch to Visual Studio Code")).toEqual([
       { kind: "open", app: "Visual Studio Code" },
     ]);

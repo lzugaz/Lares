@@ -18,6 +18,28 @@ describe("pagePrice", () => {
     ["JSON-LD", ldJson(product("1,299.00")), 1299],
     ["JSON-LD in a graph", ldJson({ "@graph": [product(42.5)] }), 42.5],
     [
+      "a product sold in variants",
+      ldJson({
+        "@type": "ProductGroup",
+        name: "Knife",
+        hasVariant: [product("49.99"), product(49.99)],
+      }),
+      49.99,
+    ],
+    [
+      "a listed price specification",
+      ldJson({
+        "@type": "http://schema.org/Product",
+        offers: { priceSpecification: [{ price: "8.50", priceCurrency: "USD" }] },
+      }),
+      8.5,
+    ],
+    [
+      "one product beside related ones",
+      ldJson({ ...product("10"), isRelatedTo: [product("99")] }),
+      10,
+    ],
+    [
       "meta tags",
       '<meta property="product:price:amount" content="9.99"><meta content="USD" property="product:price:currency">',
       9.99,
@@ -42,6 +64,13 @@ describe("pagePrice", () => {
       }),
     ],
     ["an ambiguous separator", ldJson(product("1,299"))],
+    [
+      "two products",
+      ldJson([
+        { ...product("10"), name: "A" },
+        { ...product("10"), name: "B" },
+      ]),
+    ],
     ["a price without a currency", ldJson(product("10", ""))],
     ["a price only in a comment", `<!-- ${ldJson(product("10"))} -->`],
     [
@@ -137,14 +166,14 @@ describe("a price watch", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it.each([401, 403, 429])("stops for good when the site answers %s", async (status) => {
+  it.each([401, 403])("stops for good when the site answers %s", async (status) => {
     const { result } = check({ "/p": () => new Response("", { status }) });
     await expect(result).rejects.toThrow("refuses automated access");
     await result.catch((error) => expect(error).not.toBeInstanceOf(RoutineWatchToolFailure));
   });
 
-  it("gives a server error one more check", async () => {
-    const { result } = check({ "/p": () => new Response("", { status: 503 }) });
+  it.each([429, 503])("gives a %s answer one more check", async (status) => {
+    const { result } = check({ "/p": () => new Response("", { status }) });
     await expect(result).rejects.toBeInstanceOf(RoutineWatchToolFailure);
   });
 

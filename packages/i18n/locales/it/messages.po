@@ -8166,8 +8166,20 @@ msgid "Finishing MCP connection…"
 msgstr "Completamento connessione MCP…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "Corretto: la ricerca riprova quando il servizio di ricerca è occupato."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Corretto: ora si avvia quando premi Live."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "Corretto: scrive le tue parole per intero e trova le app appena installate."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "Corretto: il monitoraggio dei prezzi legge più negozi e prezzi come 1.299."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15369,6 +15381,7 @@ msgstr "Qualcosa è andato storto. Riprova."
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17855,6 +17868,10 @@ msgstr "Segui prezzo"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "Prezzo seguito"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "Ricerca web"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

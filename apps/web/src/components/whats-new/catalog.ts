@@ -11,6 +11,21 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.10": [
+    {
+      title: msg`Mercury`,
+      line: msg`Fixed: it types your words in full and finds apps you just installed.`,
+      opens: "computer",
+    },
+    {
+      title: msg`Shopping`,
+      line: msg`Fixed: price watches read more shops and prices like 1,299.`,
+    },
+    {
+      title: msg`Web search`,
+      line: msg`Fixed: a search tries again when the search service is busy.`,
+    },
+  ],
   "0.1.9": [
     {
       title: msg`Mercury`,

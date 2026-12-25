@@ -8172,8 +8172,20 @@ msgid "Finishing MCP connection…"
 msgstr "جارٍ إنهاء اتصال MCP…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "تم الإصلاح: يُعاد البحث عندما تكون خدمة البحث مشغولة."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "تم الإصلاح: يبدأ الآن عند الضغط على Live."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "تم الإصلاح: يكتب كلماتك كاملة ويعثر على التطبيقات التي ثبّتها للتو."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "تم الإصلاح: مراقبة الأسعار تقرأ متاجر أكثر وأسعارًا مثل 1,299."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15375,6 +15387,7 @@ msgstr "حدث خطأ ما. حاول مرة أخرى."
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17861,6 +17874,10 @@ msgstr "مراقبة السعر"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "تتم مراقبة السعر"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "البحث على الويب"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

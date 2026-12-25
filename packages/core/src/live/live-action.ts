@@ -24,9 +24,13 @@ const NAVIGATION_KEYS = new Set([
 /** Accessibility roles that hold a password, as the screen drivers name them. */
 const SECRET_FIELD = /securetextfield|password/i;
 
-/** The row of an observed window that an element number names, `[12] …`. */
-function liveElementRow(tree: string, element: number): string | undefined {
-  return tree.split("\n").find((line) => line.includes(`[${element}]`));
+/**
+ * The row of an observed window that an element number names, `[12] …`. Only the number a row
+ * starts with counts: a page can put "[12]" in its own text to be taken for another element.
+ */
+export function liveElementRow(tree: string, element: number): string | undefined {
+  const row = new RegExp(`^\\s*(?:- )?\\[${element}\\]`);
+  return tree.split("\n").find((line) => row.test(line));
 }
 
 /**

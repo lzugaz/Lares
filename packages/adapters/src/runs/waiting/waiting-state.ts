@@ -215,7 +215,7 @@ export async function removeWaitingItem(prisma: PrismaClient, item: WaitingItem)
 const LIST_LIMIT = 50;
 
 /**
- * Everything still waiting on this person, oldest first, clearing what has since been settled.
+ * What is still waiting on this person, the latest of it, oldest first, clearing what has since been settled.
  * Reads across their Spaces, so the caller runs it for the signed-in user only.
  */
 export async function waitingStates(
@@ -225,11 +225,11 @@ export async function waitingStates(
 ): Promise<WaitingState[]> {
   const items = await prisma.waitingItem.findMany({
     where: { userId },
-    orderBy: [{ since: "asc" }, { id: "asc" }],
+    orderBy: [{ since: "desc" }, { id: "desc" }],
     take: LIST_LIMIT,
   });
   const states: WaitingState[] = [];
-  for (const item of items) {
+  for (const item of items.reverse()) {
     const state = await waitingState(prisma, item, now);
     if (state) states.push(state);
     else await removeWaitingItem(prisma, item);

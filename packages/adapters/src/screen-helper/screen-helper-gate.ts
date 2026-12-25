@@ -1,4 +1,9 @@
-import { isConsequentialLabel, liveActionsRisk, screenKeyNeedsConfirm } from "@lares/core";
+import {
+  isConsequentialLabel,
+  liveActionsRisk,
+  liveElementRow,
+  screenKeyNeedsConfirm,
+} from "@lares/core";
 import type {
   HostScreenAction,
   HostScreenObservation,
@@ -10,11 +15,16 @@ const TEXT_FIELD = /^(?:AX)?(?:textfield|textarea|searchfield|document|edit)\b/i
 
 /** An element's row in what was last seen of a window: its role and its label. */
 export function elementRow(tree: string, element: number): { role: string; label: string } | null {
-  const line = tree.split("\n").find((row) => row.includes(`[${element}]`));
-  const match = /\[\d+\]\s+(\S+)(.*)$/.exec(line ?? "");
+  const match = /\[\d+\]\s+(\S+)(.*)$/.exec(liveElementRow(tree, element) ?? "");
   if (!match) return null;
   const quoted = /"((?:[^"\\]|\\.)*)"/.exec(match[2]!)?.[1];
   return { role: match[1]!, label: quoted ?? "" };
+}
+
+/** Whether the person wrote this very site: "netflix.com" does not name "flix.com". */
+function namesSite(asked: string, host: string): boolean {
+  const site = host.replace(/[^a-z0-9-]/g, "\\$&");
+  return new RegExp(`(?<![a-z0-9.-])(?:www\\.)?${site}(?![a-z0-9-]|\\.[a-z0-9])`, "i").test(asked);
 }
 
 /**
@@ -31,8 +41,7 @@ export function stepsNeedTap(
     if (step.kind === "key") return screenKeyNeedsConfirm(step.key, step.modifiers);
     if (step.kind === "type") return /[\r\n]/.test(step.text);
     if (step.kind === "url" && context.sawScreen) {
-      const host = new URL(step.url).hostname.replace(/^www\./, "");
-      return !context.asked.toLowerCase().includes(host);
+      return !namesSite(context.asked, new URL(step.url).hostname.replace(/^www\./, ""));
     }
     return false;
   });

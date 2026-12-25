@@ -8172,8 +8172,20 @@ msgid "Finishing MCP connection…"
 msgstr "MCP कनेक्शन पूरा हो रहा है…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "ठीक किया गया: खोज सेवा व्यस्त होने पर खोज फिर से कोशिश करती है।"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "ठीक किया गया: अब Live दबाने पर यह शुरू होता है।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "ठीक किया गया: यह आपके शब्द पूरे टाइप करता है और अभी इंस्टॉल किए गए ऐप ढूंढ लेता है।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "ठीक किया गया: कीमत पर नज़र अब ज़्यादा दुकानें और 1,299 जैसी कीमतें पढ़ती है।"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15375,6 +15387,7 @@ msgstr "कुछ गलत हो गया। फिर से कोशिश
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17861,6 +17874,10 @@ msgstr "कीमत पर नज़र रखें"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "कीमत पर नज़र है"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "वेब खोज"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

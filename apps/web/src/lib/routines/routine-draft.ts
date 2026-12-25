@@ -25,6 +25,7 @@ import {
 import { buildRoutineEventFilters } from "@lares/core/routine-presets";
 import { t } from "@lingui/core/macro";
 import { modelOptionKey } from "../models/model-catalog";
+import { parseTargetPrice } from "./price-watch";
 
 /** Core's `ROUTINE_DEFAULT_NAME` and `ROUTINE_DEFAULT_PROMPT`, translated. */
 export function routineDefaults(): { name: string; prompt: string } {
@@ -207,9 +208,14 @@ export function watchFromDraft(
     return { watch: { ...base, url: parsed.data.url, ...track } };
   }
   if (draft.kind === "price") {
-    const text = draft.target.trim().replace(",", ".");
-    const target = text ? Number(text) : undefined;
-    const parsed = RoutineWatchSchema.safeParse({ kind: "price", url: draft.url.trim(), target });
+    // An unreadable amount fails the schema's check for one above zero.
+    const target = draft.target.trim() ? (parseTargetPrice(draft.target) ?? 0) : undefined;
+    const parsed = RoutineWatchSchema.safeParse({
+      kind: "price",
+      // A "#" part only picks a place on the page.
+      url: draft.url.trim().replace(/#.*$/, ""),
+      target,
+    });
     if (!parsed.success)
       return {
         error: parsed.error.issues.some((issue) => issue.path[0] === "target")

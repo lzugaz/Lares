@@ -8172,8 +8172,20 @@ msgid "Finishing MCP connection…"
 msgstr "MCP接続を完了しています…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "修正: 検索サービスが混雑しているときは、もう一度検索します。"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "修正: Live を押すと開始するようになりました。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "修正: 言葉を最後まで入力し、インストールしたばかりのアプリも見つけます。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "修正: 価格の見守りが、より多くのショップと 1,299 のような価格を読み取ります。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15375,6 +15387,7 @@ msgstr "問題が発生しました。もう一度お試しください。"
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17861,6 +17874,10 @@ msgstr "価格を追跡"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "価格を追跡中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "ウェブ検索"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

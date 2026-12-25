@@ -181,10 +181,30 @@ describe("web fetch fallback", () => {
     expect(primary.fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("tries a search once more when nothing answered and no provider named a wait", async () => {
+    const first = providers(async () => page("first")).primary;
+    const last = providers(async () => page("last")).primary;
+    first.search = vi.fn().mockRejectedValue(new WebProviderBusyError("busy", { retryAfterMs: 9 }));
+    const hit = [{ title: "Found", url: "https://example.test/", snippet: "" }];
+    last.search = vi
+      .fn()
+      .mockRejectedValueOnce(new WebProviderBusyError("busy"))
+      .mockResolvedValue(hit);
+    const delay = vi.fn(async () => undefined);
+    const web = webWithProviderFallbacks([first, last], [first, last], last, () => 1_000, delay);
+    expect(await web.search({ query: "q" }, context)).toEqual(hit);
+    expect(await web.search({ query: "q" }, context)).toEqual(hit);
+    expect(delay).toHaveBeenCalledTimes(1);
+    expect(first.search).toHaveBeenCalledTimes(1);
+    expect(last.search).toHaveBeenCalledTimes(3);
+  });
+
   it("honors the last provider's retry delay when all search providers are busy", async () => {
     const first = providers(async () => page("first")).primary;
     const last = providers(async () => page("last")).primary;
-    first.search = vi.fn().mockRejectedValue(new WebProviderBusyError("First is busy"));
+    first.search = vi
+      .fn()
+      .mockRejectedValue(new WebProviderBusyError("First is busy", { retryAfterMs: 30_000 }));
     const rateLimit = new WebProviderBusyError("Last is busy", { retryAfterMs: 12_000 });
     last.search = vi.fn().mockRejectedValue(rateLimit);
     let now = 1_000;

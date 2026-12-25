@@ -5,11 +5,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Eye } from "lucide-react";
 import { useState } from "react";
 import { useSave, useSpaceQueries } from "../../../lib/query/query";
+import { parseTargetPrice } from "../../../lib/routines/price-watch";
 
 /** Starts a price watch on a product card's page; turning it off is in the bot's routines. */
 export function WatchPriceButton({
   botId,
-  url,
+  url: link,
   title,
 }: {
   botId: string;
@@ -18,6 +19,8 @@ export function WatchPriceButton({
 }) {
   const { t } = useLingui();
   const queries = useSpaceQueries();
+  // A "#" part only picks a place on the page, and a watch takes the page's own address.
+  const url = link.replace(/#.*$/, "");
   const routines = useQuery(queries.routines.list.queryOptions({ input: { botId } })).data;
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState("");
@@ -48,9 +51,7 @@ export function WatchPriceButton({
         <Trans>Watching price</Trans>
       </p>
     );
-  const text = target.trim().replace(",", ".");
-  const amount = text ? Number(text) : undefined;
-  const valid = amount === undefined || (Number.isFinite(amount) && amount > 0);
+  const amount = target.trim() ? parseTargetPrice(target) : undefined;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger render={<Button variant="ghost" size="sm" className="mx-2 mb-2" />}>
@@ -62,7 +63,7 @@ export function WatchPriceButton({
           className="flex flex-col gap-2"
           onSubmit={(event) => {
             event.preventDefault();
-            if (valid) save.run(amount);
+            if (amount !== null) save.run(amount);
           }}
         >
           <Input
@@ -73,7 +74,7 @@ export function WatchPriceButton({
             disabled={save.pending}
             onChange={(event) => setTarget(event.target.value)}
           />
-          <Button type="submit" size="sm" disabled={save.pending || !valid}>
+          <Button type="submit" size="sm" disabled={save.pending || amount === null}>
             <Trans>Watch</Trans>
           </Button>
         </form>

@@ -11,7 +11,7 @@ import { addressGiven } from "./run-tools-page-images.js";
 const PAGES_TIMEOUT_MS = 10_000;
 
 const SEARCH_PARAMS = ["q", "s", "k", "query", "search", "keyword", "_nkw", "searchterm"];
-const SEARCH_PAGE = /^(?:search|sch|s)(?:\.\w+)?$/i;
+const SEARCH_PAGE = /^(?:search|searchpage|sch|s)(?:\.\w+)?$/i;
 const LISTING = /^(?:collections?|categor(?:y|ies)|departments?|browse)$/i;
 const LOCALE = /^[a-z]{2}(?:[-_][a-z]{2})?$/i;
 

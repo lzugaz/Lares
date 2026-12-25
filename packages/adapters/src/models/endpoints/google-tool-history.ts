@@ -5,6 +5,9 @@ import { isRecord } from "@lares/core";
 // https://ai.google.dev/gemini-api/docs/generate-content/thought-signatures#faqs
 const SKIP_THOUGHT_SIGNATURE = "skip_thought_signature_validator";
 
+const servedByGoogle = (baseUrl: string) =>
+  URL.parse(baseUrl)?.hostname.endsWith(".googleapis.com") === true;
+
 /**
  * Gemini rejects a request when the first function call of a model step has no thought
  * signature. Pi replays a signature only for calls the same provider, API and model made,
@@ -17,8 +20,10 @@ export function withGoogleToolHistory(
   model: Model<Api>,
   options: SimpleStreamOptions,
 ): SimpleStreamOptions {
-  if (model.api !== "google-generative-ai" && model.api !== "google-vertex") return options;
   if (!/gemini/i.test(model.id)) return options;
+  const compatible = model.api === "openai-completions" && servedByGoogle(model.baseUrl);
+  if (!compatible && model.api !== "google-generative-ai" && model.api !== "google-vertex")
+    return options;
   return {
     ...options,
     async onPayload(payload, requestedModel) {
@@ -32,6 +37,15 @@ export function withGoogleToolHistory(
           );
           if (firstCall && !firstCall.thoughtSignature)
             firstCall.thoughtSignature = SKIP_THOUGHT_SIGNATURE;
+        }
+      }
+      // Pi drops the signatures of Google's OpenAI-compatible endpoint, so no call has one.
+      if (compatible && isRecord(payload) && Array.isArray(payload.messages)) {
+        for (const message of payload.messages) {
+          const calls = isRecord(message) ? message.tool_calls : undefined;
+          const firstCall = Array.isArray(calls) ? calls[0] : undefined;
+          if (isRecord(firstCall) && !firstCall.extra_content)
+            firstCall.extra_content = { google: { thought_signature: SKIP_THOUGHT_SIGNATURE } };
         }
       }
       const replacement = await options.onPayload?.(payload, requestedModel);

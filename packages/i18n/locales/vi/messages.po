@@ -8172,8 +8172,20 @@ msgid "Finishing MCP connection…"
 msgstr "Đang hoàn tất kết nối MCP…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "Đã sửa: tìm kiếm sẽ thử lại khi dịch vụ tìm kiếm đang bận."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Đã sửa: giờ sẽ bắt đầu khi bạn nhấn Live."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "Đã sửa: gõ đầy đủ lời bạn nói và tìm thấy ứng dụng vừa cài đặt."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "Đã sửa: theo dõi giá đọc được nhiều cửa hàng hơn và các mức giá như 1.299."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15375,6 +15387,7 @@ msgstr "Đã có lỗi. Thử lại."
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17861,6 +17874,10 @@ msgstr "Theo dõi giá"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "Đang theo dõi giá"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "Tìm kiếm trên web"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

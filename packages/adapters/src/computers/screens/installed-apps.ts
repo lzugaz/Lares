@@ -24,11 +24,14 @@ export interface InstalledApp {
 }
 
 export interface InstalledApps {
-  list(): Promise<InstalledApp[]>;
+  /** `again` reads the list anew, for a name the remembered one lacks. */
+  list(again?: boolean): Promise<InstalledApp[]>;
   start(command: readonly [file: string, ...args: string[]], page?: string): Promise<void>;
 }
 
 const FRESH_MS = 60_000;
+/** A list this new is not read again even for a missing name. */
+const JUST_READ_MS = 5_000;
 
 /** What people call an app whose installed name is longer. The full name must be installed too. */
 const SAID_AS: Record<string, string[]> = {
@@ -66,8 +69,8 @@ function remembered(read: () => Promise<InstalledApp[]>) {
   let known: InstalledApp[] | undefined;
   let readAt = 0;
   let reading: Promise<InstalledApp[]> | undefined;
-  return async () => {
-    if (known && Date.now() - readAt < FRESH_MS) return known;
+  return async (again = false) => {
+    if (known && Date.now() - readAt < (again ? JUST_READ_MS : FRESH_MS)) return known;
     reading ??= read()
       .then((apps) => {
         readAt = Date.now();
@@ -77,7 +80,7 @@ function remembered(read: () => Promise<InstalledApp[]>) {
       .finally(() => {
         reading = undefined;
       });
-    if (!known) return reading;
+    if (!known || again) return reading;
     // An older list answers now while the new one is read.
     void bestEffort("refresh the installed apps", reading);
     return known;
@@ -216,7 +219,9 @@ export function windowsInstalledApps(options: {
         "-NonInteractive",
         "-Command",
         START_MENU_APPS,
-      ]);
+      ]).catch(() => {
+        throw new HostScreenError("The list of installed apps could not be read.");
+      });
       return printed.split(/\r?\n/).flatMap((line): InstalledApp[] => {
         const [name, id, target] = line.split("\u001f");
         if (!name?.trim() || !id) return [];

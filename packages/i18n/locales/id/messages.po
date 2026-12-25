@@ -8166,8 +8166,20 @@ msgid "Finishing MCP connection…"
 msgstr "Menyelesaikan koneksi MCP…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "Diperbaiki: pencarian dicoba lagi saat layanan pencarian sibuk."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "Diperbaiki: kini dimulai saat Anda menekan Live."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "Diperbaiki: kata-kata Anda diketik lengkap dan aplikasi yang baru dipasang ditemukan."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "Diperbaiki: pemantauan harga membaca lebih banyak toko dan harga seperti 1.299."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15369,6 +15381,7 @@ msgstr "Terjadi kesalahan. Coba lagi."
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17855,6 +17868,10 @@ msgstr "Pantau harga"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "Harga dipantau"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "Pencarian web"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

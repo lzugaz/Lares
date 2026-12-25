@@ -8172,8 +8172,20 @@ msgid "Finishing MCP connection…"
 msgstr "MCP 연결을 마무리하는 중…"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: a search tries again when the search service is busy."
+msgstr "수정됨: 검색 서비스가 바쁘면 다시 검색합니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
 msgstr "수정됨: 이제 Live를 누르면 시작됩니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it types your words in full and finds apps you just installed."
+msgstr "수정됨: 말한 내용을 끝까지 입력하고 방금 설치한 앱도 찾습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: price watches read more shops and prices like 1,299."
+msgstr "수정됨: 가격 추적이 더 많은 쇼핑몰과 1,299 같은 가격을 읽습니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
@@ -15375,6 +15387,7 @@ msgstr "문제가 발생했습니다. 다시 시도하세요."
 #: apps/mobile/lib/query/query.ts
 #: apps/mobile/lib/settings/approval-settings.ts
 #: apps/web/src/App.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
@@ -17861,6 +17874,10 @@ msgstr "가격 추적"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watching price"
 msgstr "가격 추적 중"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Web search"
+msgstr "웹 검색"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Web, desktop and mobile"

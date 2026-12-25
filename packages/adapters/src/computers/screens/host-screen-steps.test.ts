@@ -99,6 +99,23 @@ describe("steps in front of the person on Windows", () => {
     expect(JSON.stringify(pc.read.mock.calls)).not.toMatch(/Photoshop|calc|evil/);
   });
 
+  it("finds an app installed since the list was read", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const pc = windows();
+      await pc.steps.run(scope, [{ kind: "open", app: "Chrome" }]);
+      vi.setSystemTime(Date.now() + 10_000);
+      pc.read.mockResolvedValueOnce("Fresh\u001fFresh\u001fC:\\fresh.exe\r\n");
+      const result = await pc.steps.run(scope, [{ kind: "open", app: "Fresh" }]);
+      expect(result).not.toHaveProperty("missing");
+      expect(pc.launch).toHaveBeenLastCalledWith("C:\\Windows\\explorer.exe", [
+        "shell:AppsFolder\\Fresh",
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("types into the focused field of the window in front, never its own", async () => {
     const pc = windows();
     await pc.steps.run(scope, [{ kind: "type", text: "--hello" }]);

@@ -1,6 +1,8 @@
 import { isAbandonedRequest } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import { isEgressRefused } from "../network/network-address.js";
+import type { ProductNode } from "../web/page-product.js";
+import { collectProducts, productName, productOffers } from "../web/page-product.js";
 import type { SafeWebFetchOptions } from "../web/web-ssrf.js";
 import { decodeWebText, fetchSafeHttpRequest } from "../web/web-ssrf.js";
 import { RoutineWatchError, RoutineWatchToolFailure } from "./routine-watch-errors.js";
@@ -17,6 +19,8 @@ export type PagePrice = { amount: number; currency: string };
 
 const UNREADABLE = "The page does not state one clear price, so none was recorded.";
 const REFUSED = "The site refuses automated access, so it was not asked again.";
+
+export class PriceNotStated extends RoutineWatchError {}
 
 async function get(http: PriceHttp | undefined, url: string, maxBytes: number) {
   try {
@@ -110,14 +114,15 @@ export async function readPagePrice(
       url = new URL(location, url);
       continue;
     }
-    if ([401, 403, 407, 429, 451].includes(status)) throw new RoutineWatchError(REFUSED);
+    if (status === 429) throw new RoutineWatchToolFailure("The shop asked to be read less often.");
+    if ([401, 403, 407, 451].includes(status)) throw new RoutineWatchError(REFUSED);
     if (status === 408 || status >= 500)
       throw new RoutineWatchToolFailure(`The product page answered with status ${status}.`);
     if (status < 200 || status >= 300)
       throw new RoutineWatchError(`The product page answered with status ${status}.`);
     if (response.truncated) throw new RoutineWatchError("The product page is too large to read.");
     const price = pagePrice(decodeWebText(response.body, response.headers.get("content-type")));
-    if (!price) throw new RoutineWatchError(UNREADABLE);
+    if (!price) throw new PriceNotStated(UNREADABLE);
     return price;
   }
   throw new RoutineWatchError("The product page redirects too many times.");
@@ -144,13 +149,14 @@ function attributes(tag: string): Map<string, string> {
  */
 export function pagePrice(html: string): PagePrice | null {
   const offers: Array<PagePrice | null> = [];
+  const products: ProductNode[] = [];
   const tagged = new Map<string, Set<string>>();
   for (const [tag, script, body] of html.matchAll(TOKEN)) {
     if (tag.startsWith("<!--")) continue;
     if (script !== undefined) {
       if (attributes(script).get("type")?.toLowerCase() !== "application/ld+json") continue;
       try {
-        collectOffers(JSON.parse(body!), offers);
+        collectProducts(JSON.parse(body!), products);
       } catch {
         offers.push(null);
       }
@@ -165,6 +171,8 @@ export function pagePrice(html: string): PagePrice | null {
     const value = found.get("content");
     if (key && value !== undefined) tagged.set(key, (tagged.get(key) ?? new Set()).add(value));
   }
+  if (new Set(products.map(productName)).size > 1) return null;
+  offers.push(...offerPrices(products));
   if (!offers.length) {
     const only = (...keys: string[]) => {
       const values = new Set(keys.flatMap((key) => [...(tagged.get(key) ?? [])]));
@@ -184,30 +192,18 @@ export function pagePrice(html: string): PagePrice | null {
     : null;
 }
 
-function collectOffers(data: unknown, offers: Array<PagePrice | null>, depth = 0): void {
-  if (!data || typeof data !== "object" || depth > 32) return;
-  if (Array.isArray(data)) {
-    for (const item of data) collectOffers(item, offers, depth + 1);
-    return;
-  }
-  const node = data as Record<string, unknown>;
-  const types = [node["@type"]].flat();
-  if (types.includes("Product") && node.offers !== undefined) {
-    for (const raw of [node.offers].flat()) {
-      const offer = (raw ?? {}) as Record<string, unknown>;
-      const spec = (offer.priceSpecification ?? {}) as Record<string, unknown>;
-      const currency = offer.priceCurrency ?? spec.priceCurrency;
-      const range = [offer["@type"]].flat().includes("AggregateOffer");
-      offers.push(
-        range
-          ? offer.highPrice === offer.lowPrice
-            ? statedPrice(offer.lowPrice, currency)
-            : null
-          : statedPrice(offer.price ?? spec.price, currency),
-      );
-    }
-  }
-  for (const child of Object.values(node)) collectOffers(child, offers, depth + 1);
+/** What each offer states. One that states no price at all, as a theme's stub does, says nothing. */
+function offerPrices(products: ProductNode[]): Array<PagePrice | null> {
+  return products.flatMap(productOffers).flatMap((offer) => {
+    const specs = [offer.priceSpecification ?? []].flat() as Array<Record<string, unknown>>;
+    // Several specifications are a list price, a sale price or a price per unit: not one price.
+    const spec = specs.length === 1 ? specs[0] : undefined;
+    const currency = offer.priceCurrency ?? spec?.priceCurrency;
+    if (offer.lowPrice !== undefined || offer.highPrice !== undefined)
+      return [offer.highPrice === offer.lowPrice ? statedPrice(offer.lowPrice, currency) : null];
+    const price = offer.price ?? spec?.price;
+    return price === undefined && !specs.length ? [] : [statedPrice(price, currency)];
+  });
 }
 
 // schema.org writes a dot for decimals; "1,299" alone could mean either, so it is not read.

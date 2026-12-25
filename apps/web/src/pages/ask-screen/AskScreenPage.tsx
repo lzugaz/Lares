@@ -1,6 +1,7 @@
 import { useTimeout } from "@lares/chat-ui/hooks";
 import type { DesktopAskScreenCapture, DesktopAskScreenComputer } from "@lares/contracts";
 import { newClientId } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { Button, Textarea } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -88,7 +89,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     [],
   );
   const finished = state.status === "done" && !state.text && !state.declined;
-  useTimeout(() => void ask.close(), finished && !question ? HIDE_AFTER_MS : null);
+  useTimeout(() => void ask.close(), finished && !question && !listening ? HIDE_AFTER_MS : null);
 
   function close() {
     quiet();
@@ -108,10 +109,17 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     setProblem("");
     setQuestion("");
     // Read again: the person may have just turned it on.
-    const target = await ask.computer?.();
+    const target =
+      ask.computer && (await bestEffort("find this computer for the ask box", ask.computer()));
     if (target) setComputer(target);
-    if (ask.computer && !target) return;
-    if (!target) return setProblem(t`Update the Lares desktop app, then try again.`);
+    if (!target) {
+      setQuestion(text);
+      return setProblem(
+        ask.computer
+          ? t`Something went wrong. Try again.`
+          : t`Update the Lares desktop app, then try again.`,
+      );
+    }
     const image = target.allowed ? undefined : capture?.image?.split(",")[1];
     await session.run(text, { deviceId: target.deviceId, ...(image ? { picture: image } : {}) });
   }

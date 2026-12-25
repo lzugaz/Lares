@@ -1,11 +1,13 @@
 import type { AdapterContext, WebFetchProvider, WebProvider } from "@lares/adapter-kit";
 import { WebProviderBusyError } from "@lares/adapter-kit";
-import { isRetryableError, isTimeoutError, MAX_RETRY_AFTER_MS } from "@lares/core";
+import { abortableDelay, isRetryableError, isTimeoutError, MAX_RETRY_AFTER_MS } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import { StreamableHTTPError } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { WebHttpError } from "./web-ssrf.js";
 
 const DEFAULT_BUSY_MS = 30_000;
+/** How long a search waits for its one more try when no provider could answer. */
+const SEARCH_RETRY_MS = 2_000;
 
 export function webProviderBusy(
   status: number | undefined,
@@ -52,6 +54,7 @@ export function webWithProviderFallbacks(
   readers: readonly [WebFetchProvider, ...WebFetchProvider[]],
   direct: WebFetchProvider,
   now: () => number = Date.now,
+  delay: typeof abortableDelay = abortableDelay,
 ): WebProvider {
   const providerCooldowns = new Map<object, number>();
   return {
@@ -59,6 +62,7 @@ export function webWithProviderFallbacks(
     product: direct.product?.bind(direct),
     search: withFallback("search", providers, (provider) => provider.search.bind(provider), {
       now,
+      retry: delay,
       providerCooldowns,
     }),
     fetch: withFallback("fetch", readers, (provider) => provider.fetch.bind(provider), {
@@ -81,8 +85,11 @@ function withFallback<
     now,
     providerCooldowns,
     originReader,
+    retry,
   }: {
     now: () => number;
+    /** Set where a refusal is often over in seconds, and nothing else could answer. */
+    retry?: typeof abortableDelay;
     providerCooldowns?: Map<object, number>;
     originReader?: Provider;
   },
@@ -93,6 +100,8 @@ function withFallback<
     run: bind(provider),
     originReader: provider === originReader,
     busyUntil: 0,
+    /** Busy without naming a wait, so its rest is our own guess and may be cut short. */
+    guessed: false,
   }));
   const availableAt = (attempt: (typeof attempts)[number]) =>
     Math.max(
@@ -101,14 +110,29 @@ function withFallback<
     );
   return async (request: Request, context: AdapterContext): Promise<Result> => {
     let lastError: unknown;
-    for (const attempt of attempts) {
+    let again = false;
+    // A second round, where there is one, holds only the providers whose rest is a guess.
+    for (const attempt of retry ? [...attempts, null, ...attempts] : attempts) {
       context.signal.throwIfAborted();
       request.signal?.throwIfAborted();
-      if (now() < availableAt(attempt)) continue;
+      if (!attempt) {
+        if (!attempts.some(({ guessed }) => guessed)) break;
+        again = true;
+        const signals = [context.signal, ...(request.signal ? [request.signal] : [])];
+        await retry?.(SEARCH_RETRY_MS, AbortSignal.any(signals));
+        continue;
+      }
+      if (again ? !attempt.guessed : now() < availableAt(attempt)) continue;
       try {
         const result = await attempt.run(request, context);
         context.signal.throwIfAborted();
         request.signal?.throwIfAborted();
+        // It answers again, so the next request need not wait out its rest.
+        if (again) {
+          attempt.busyUntil = 0;
+          providerCooldowns?.delete(attempt.provider);
+        }
+        attempt.guessed = false;
         return result;
       } catch (error) {
         context.signal.throwIfAborted();
@@ -121,6 +145,7 @@ function withFallback<
               : undefined;
         if (!busy && !(providerCooldowns && isTimeoutError(error))) throw error;
         lastError = busy ?? error;
+        attempt.guessed = busy !== undefined && busy.retryAfterMs === undefined;
         // A slow or busy page origin does not make the direct reader unavailable for other URLs.
         if (!attempt.originReader) {
           const waitMs = Math.min(busy?.retryAfterMs ?? DEFAULT_BUSY_MS, MAX_RETRY_AFTER_MS);

@@ -124,12 +124,17 @@ export function hostScreenSteps(options: {
       );
       const found = new Map<string, InstalledApp>();
       if (named.length) {
-        const installed = await apps.list();
-        const missing = named.filter((name) => {
-          const app = findInstalledApp(installed, name);
-          if (app) found.set(name, app);
-          return !app;
-        });
+        const look = async (again: boolean) => {
+          const installed = await apps.list(again);
+          return named.filter((name) => {
+            const app = findInstalledApp(installed, name);
+            if (app) found.set(name, app);
+            return !app;
+          });
+        };
+        let missing = await look(false);
+        // It may have been installed since the list was read.
+        if (missing.length) missing = await look(true);
         if (missing.length) return { completed: 0, missing: [...new Set(missing)] };
       }
       let completed = 0;

@@ -1,8 +1,8 @@
 import type { PriceWatchReading, RoutineWatch, RoutineWatchState } from "@lares/contracts";
 import { PRICE_WATCH_HISTORY } from "@lares/contracts";
 import type { PagePrice, PriceHttp } from "./price-page.js";
-import { readPagePrice } from "./price-page.js";
-import { RoutineWatchError } from "./routine-watch-errors.js";
+import { PriceNotStated, readPagePrice } from "./price-page.js";
+import { RoutineWatchError, RoutineWatchToolFailure } from "./routine-watch-errors.js";
 
 /**
  * Pure: what a new reading means. The routine runs when the price drops, or the first time it is at
@@ -55,6 +55,11 @@ export async function checkPriceWatch(
   previous: RoutineWatchState | null,
   now: Date,
 ) {
-  const read = await readPagePrice(http, watch.url!);
+  const read = await readPagePrice(http, watch.url!).catch((error: unknown) => {
+    // A page that stated its price before may only be sold out or changing, so it gets another try.
+    if (error instanceof PriceNotStated && previous?.price)
+      throw new RoutineWatchToolFailure(error.message);
+    throw error;
+  });
   return comparePrice(previous?.price, read, watch.target, watch.url!, now);
 }

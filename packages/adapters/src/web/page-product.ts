@@ -7,7 +7,7 @@ const MAX_DEPTH = 6;
 /** Longer than any tag whose attributes are read here, so one endless tag costs little. */
 const MAX_TAG_LENGTH = 8_192;
 
-type Node = Record<string, unknown>;
+export type ProductNode = Record<string, unknown>;
 
 /**
  * The one product a shop's page publishes about itself for search engines and link previews:
@@ -16,7 +16,7 @@ type Node = Record<string, unknown>;
  * products, or taken from the page's running text. All of it is what the page says, not checked.
  */
 export function pageProduct(html: string, pageUrl: string): WebPageProduct | undefined {
-  const products: Node[] = [];
+  const products: ProductNode[] = [];
   for (const body of jsonLdBodies(html)) {
     try {
       collectProducts(JSON.parse(body), products);
@@ -25,16 +25,16 @@ export function pageProduct(html: string, pageUrl: string): WebPageProduct | und
     }
   }
   // Review and theme plugins often state the shop's one product again.
-  if (new Set(products.map((node) => text(node.name))).size > 1) return undefined;
+  if (new Set(products.map(productName)).size > 1) return undefined;
   const meta = metaTags(html);
   const tag = (...keys: string[]) => keys.flatMap((key) => meta.get(key) ?? []);
   const tagPrice = tag("product:price:amount", "og:price:amount")[0];
   const tagged = tag("og:type")[0]?.toLowerCase().startsWith("product") || tagPrice !== undefined;
   if (!products.length && !tagged) return undefined;
 
-  const first = <T>(read: (node: Node) => T | undefined) =>
+  const first = <T>(read: (node: ProductNode) => T | undefined) =>
     products.map(read).find((value) => value !== undefined);
-  const name = first((node) => text(node.name)) ?? text(tag("og:title")[0]);
+  const name = first(productName) ?? text(tag("og:title")[0]);
   const images = [
     ...products.flatMap((node) => imageAddresses(node.image)),
     ...tag("og:image:secure_url", "og:image", "og:image:url"),
@@ -116,9 +116,9 @@ function decodeEntities(value: string): string {
 
 const list = (value: unknown): unknown[] =>
   value === undefined || value === null ? [] : [value].flat();
-const nodes = (value: unknown): Node[] =>
-  list(value).filter((item): item is Node => typeof item === "object" && item !== null);
-const isType = (node: Node, ...types: string[]) =>
+const nodes = (value: unknown): ProductNode[] =>
+  list(value).filter((item): item is ProductNode => typeof item === "object" && item !== null);
+const isType = (node: ProductNode, ...types: string[]) =>
   list(node["@type"]).some((type) =>
     types.includes(String(type).replace(/^https?:\/\/schema\.org\//, "")),
   );
@@ -128,8 +128,10 @@ function text(value: unknown): string | undefined {
   return value.replace(/\s+/g, " ").trim() || undefined;
 }
 
+export const productName = (product: ProductNode) => text(product.name);
+
 /** The products a page is about. Those it only mentions, such as related items, are not walked. */
-function collectProducts(data: unknown, found: Node[], depth = 0): void {
+export function collectProducts(data: unknown, found: ProductNode[], depth = 0): void {
   if (depth > MAX_DEPTH) return;
   for (const node of nodes(data)) {
     if (isType(node, "Product", "ProductGroup", "IndividualProduct", "Book")) found.push(node);
@@ -154,7 +156,7 @@ function httpsAddress(address: string, pageUrl: string): string | undefined {
 }
 
 /** A product's offers, or for a product sold in variants, the offers of all of them. */
-function offers(product: Node): Node[] {
+export function productOffers(product: ProductNode): ProductNode[] {
   return [
     ...nodes(product.offers),
     ...nodes(product.hasVariant).flatMap((variant) => nodes(variant.offers)),
@@ -163,11 +165,11 @@ function offers(product: Node): Node[] {
   );
 }
 
-function offersPrice(product: Node): string | undefined {
-  const stated = offers(product).map((offer) => {
+function offersPrice(product: ProductNode): string | undefined {
+  const stated = productOffers(product).map((offer) => {
     const specs = nodes(offer.priceSpecification);
     // Several specifications are a list price, a sale price or a price per unit: not one price.
-    const spec: Node = specs.length === 1 ? specs[0]! : {};
+    const spec: ProductNode = specs.length === 1 ? specs[0]! : {};
     return {
       amounts:
         offer.lowPrice === undefined
@@ -183,8 +185,8 @@ function offersPrice(product: Node): string | undefined {
   );
 }
 
-function offersInStock(product: Node): boolean | undefined {
-  const states = offers(product).flatMap((offer) => text(offer.availability) ?? []);
+function offersInStock(product: ProductNode): boolean | undefined {
+  const states = productOffers(product).flatMap((offer) => text(offer.availability) ?? []);
   if (!states.length) return undefined;
   return states.some((state) => !/(?:OutOfStock|SoldOut|Discontinued)$/i.test(state));
 }

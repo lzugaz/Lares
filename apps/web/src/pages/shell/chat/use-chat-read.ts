@@ -5,6 +5,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { autoReadStillWanted } from "../../../lib/chat/auto-read";
 import type { createSpaceRpc } from "../../../lib/query/rpc";
+import { chatReadForWaiting } from "../../../lib/query/space-changes";
 import { useEventListener } from "../../../lib/use-event-listener";
 
 /**
@@ -77,6 +78,7 @@ export function useChatRead({
       );
       if (!answer) return undefined;
       endBotWake(id);
+      chatReadForWaiting();
       if (!manuallyUnread.current.has(id)) updateBotUnread(id, false);
       return answer.unreadAfterSeq;
     },
@@ -143,6 +145,7 @@ export function useChatRead({
             return;
           }
           captureReadBoundary(visit, answer.unreadAfterSeq);
+          chatReadForWaiting();
           setGroups((current) => {
             current = endWake(current, groupId);
             const group = current.find((candidate) => candidate.id === groupId);

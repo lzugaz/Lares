@@ -234,6 +234,28 @@ it("leaves other protocols and non-Gemini models unchanged", () => {
   expect(withGoogleToolHistory({ ...model, id: "gemma-4-31b-it" }, options)).toBe(options);
 });
 
+it("signs the first call of each turn on Google's OpenAI-compatible endpoint", async () => {
+  const compatible: Model<Api> = {
+    ...model,
+    api: "openai-completions",
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+  };
+  const payload = {
+    messages: [
+      { role: "user", content: "Fixture request." },
+      { role: "assistant", tool_calls: [{ id: "first" }, { id: "second" }] },
+    ],
+  };
+  await withGoogleToolHistory(compatible, {}).onPayload?.(payload, compatible);
+  expect(payload.messages[1]?.tool_calls).toEqual([
+    {
+      id: "first",
+      extra_content: { google: { thought_signature: "skip_thought_signature_validator" } },
+    },
+    { id: "second" },
+  ]);
+});
+
 it("keeps the caller's payload hook and its replacement", async () => {
   const payload = {
     contents: [

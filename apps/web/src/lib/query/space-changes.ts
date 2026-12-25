@@ -108,6 +108,21 @@ const READS: Record<ReadChangeKind, readonly Procedure[]> = {
 export const isReadChangeKind = (kind: string): kind is ReadChangeKind =>
   Object.hasOwn(READS, kind);
 
+/** A chat's failure stops waiting once it is read, which nothing signals to the list. */
+export function chatReadForWaiting(client = queryClient): void {
+  const filters: QueryFilters = {
+    predicate: ({ queryKey: [path], state }) =>
+      Array.isArray(path) &&
+      path.slice(-2).join(".") === "waiting.list" &&
+      Boolean(
+        (state.data as { entries: { need: string }[] } | undefined)?.entries.some(
+          (entry) => entry.need === "failure",
+        ),
+      ),
+  };
+  void refreshQueriesAfterSignal(client, filters);
+}
+
 export const preferencesChanges = new EventTarget();
 
 /** Reads again what the server says may have changed; only screens showing it refetch. */

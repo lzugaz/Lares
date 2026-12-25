@@ -250,6 +250,12 @@ function clean(text: string) {
   return squash(squash(text).replace(PREFIX, "").replace(TRAILING, "").replace(SUFFIX, ""));
 }
 
+/** What `clean` takes off the end, which text being typed may need back. */
+function ending(text: string) {
+  const whole = squash(text).replace(PREFIX, "");
+  return whole.slice(whole.indexOf(clean(text)) + clean(text).length);
+}
+
 function scroll(text: string, mac: boolean): Routed | null {
   const end = SCROLL_END.exec(text)?.[1]?.toLowerCase();
   if (end)
@@ -291,13 +297,17 @@ function number(word: string): number | undefined {
   return /^\d{1,2}$/.test(word) ? Number(word) : NUMBERS[word];
 }
 
-function type(text: string): Routed | null {
+/** Typed word for word: "?" and "!" belong to the text, one closing "." or "," to the sentence. */
+function type(text: string, ended: string): Routed | null {
   const body = TYPE.exec(text)?.[1]?.trim();
   if (!body) return null;
   const quoted = QUOTED.exec(body)?.[1];
   if (quoted) return { steps: [{ kind: "type", text: quoted }] };
+  // "Type see you now": whether the last words are to be typed is for the model to tell.
+  if (/\w/.test(ended)) return null;
   if (COMPOSE.test(body) || TYPE_TARGET.test(` ${body} `)) return null;
-  return { steps: [{ kind: "type", text: body }] };
+  const kept = ended.trim();
+  return { steps: [{ kind: "type", text: /^[.,;]?$/.test(kept) ? body : body + kept }] };
 }
 
 function press(text: string): Routed | null {
@@ -355,6 +365,7 @@ function open(text: string): Routed | null {
   if (verb.startsWith("start")) return null;
   // "readme.md" is a file.
   if (/\.\w{1,5}$/.test(name)) return null;
+  if (name.toLowerCase() === "file explorer") return { steps: [{ kind: "open", app: name }] };
   const words = name.toLowerCase().split(" ");
   if (words.length > 5 || !APP_NAME.test(name) || words.some((word) => NOT_AN_APP.has(word)))
     return null;
@@ -381,12 +392,19 @@ function shortcut(text: string, mac: boolean): Routed | null {
     : null;
 }
 
-function one(text: string, mac: boolean): Routed | null {
-  return type(text) ?? scroll(text, mac) ?? shortcut(text, mac) ?? press(text) ?? open(text);
+function one(said: string, mac: boolean): Routed | null {
+  const text = clean(said);
+  return (
+    type(text, ending(said)) ??
+    scroll(text, mac) ??
+    shortcut(text, mac) ??
+    press(text) ??
+    open(text)
+  );
 }
 
 /** Every part must route on its own. Text being typed keeps its "and" unless a key press follows. */
-function parts(text: string, mac: boolean): Routed[] | null {
+function parts(text: string, ended: string, mac: boolean): Routed[] | null {
   const pieces = text.split(THEN).flatMap((clause) => {
     const [first, ...rest] = clause.split(AND);
     const joined = [first!];
@@ -400,9 +418,10 @@ function parts(text: string, mac: boolean): Routed[] | null {
     return joined;
   });
   if (pieces.length < 2) return null;
+  if (TYPE.test(clean(pieces.at(-1)!))) pieces[pieces.length - 1] += ended;
   const routed: Routed[] = [];
   for (const piece of pieces) {
-    const result = one(clean(piece), mac);
+    const result = one(piece, mac);
     if (!result) return null;
     routed.push(result);
   }
@@ -449,10 +468,10 @@ export function matchScreenCommand(
   const text = clean(request);
   if (!text) return null;
   const single = () => {
-    const routed = one(text, mac);
+    const routed = one(request, mac);
     return routed && [routed];
   };
-  const whole = parts(text, mac) ?? single();
+  const whole = parts(text, ending(request), mac) ?? single();
   if (!whole) return null;
   const steps = joinPages(
     whole.flatMap((routed) => routed.steps),

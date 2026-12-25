@@ -1,5 +1,12 @@
 import type { PriceWatchReading } from "@lares/contracts";
+import { parseLimitInput } from "@lares/core";
 import { t } from "@lingui/core/macro";
+
+/** A target the person typed, such as "1,299" or "12,50"; null for anything that is no amount. */
+export function parseTargetPrice(text: string): number | null {
+  const minor = parseLimitInput(text);
+  return minor === null ? null : minor / 100;
+}
 
 export function formatPagePrice(amount: number, currency: string, locale: string): string {
   try {
