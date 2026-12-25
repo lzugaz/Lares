@@ -198,7 +198,7 @@ describe("screen helper", () => {
       run: { completed: 1, front: "chrome" },
       calls: [["act", { actions: [{ kind: "click", element: 3 }], last: true }]],
     });
-    const events = await helper.run("open up youtube and click on the first video");
+    const events = await helper.run("open up youtube and find me something funny");
     expect(events[0]).toMatchObject({ type: "step", step: { kind: "url" } });
     expect(events.at(-1)).toEqual({ type: "done" });
     expect(helper.did()).toEqual(["screenRun", "screenApps", "screenObserve", "screenAct"]);

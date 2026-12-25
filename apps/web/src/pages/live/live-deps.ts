@@ -4,6 +4,7 @@ import { speaker } from "../../lib/calls/tts";
 import type { desktopBridge } from "../../lib/platform/desktop";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
 import type { ScreenHelperSession } from "../screen-helper/screen-helper-session";
+import { isWholeScreenRequest } from "../screen-helper/screen-helper-session";
 import type { LiveDeps } from "./live-engine";
 
 export type LiveBridge = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["live"]>;
@@ -12,7 +13,7 @@ export type LiveBridge = NonNullable<NonNullable<ReturnType<typeof desktopBridge
 export function liveDeps(
   live: LiveBridge,
   helper: ScreenHelperSession,
-  voice: { ready: boolean; transcribe: boolean },
+  voice: { ready: boolean; transcribe: boolean; captions: boolean },
 ): LiveDeps {
   return {
     helper,
@@ -33,7 +34,14 @@ export function liveDeps(
     ears: {
       interim: !usesServerDictation(voice.transcribe),
       listen: (options) =>
-        void dictation.listen({ mode: "endpoint", transcribe: voice.transcribe, ...options }),
+        void dictation.listen({
+          mode: "endpoint",
+          transcribe: voice.transcribe,
+          near: true,
+          partials: voice.captions,
+          complete: isWholeScreenRequest,
+          ...options,
+        }),
       subscribe: (listener) => dictation.subscribe(listener),
       stop: () => dictation.stop(),
     },

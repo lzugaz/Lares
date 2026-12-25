@@ -17,7 +17,10 @@ import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { ScreenHelperView } from "../screen-helper/ScreenHelperView";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
-import { createScreenHelperSession } from "../screen-helper/screen-helper-session";
+import {
+  createScreenHelperSession,
+  isWholeScreenRequest,
+} from "../screen-helper/screen-helper-session";
 
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 
@@ -142,6 +145,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       mode: "endpoint",
       transcribe: Boolean(voice.data?.transcribe),
       near: true,
+      complete: isWholeScreenRequest,
       ...(voice.data?.liveTranscription ? { partials: "pause" as const } : {}),
       onFinal: (text) => {
         setListening(false);
