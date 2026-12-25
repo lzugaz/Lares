@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        how: [started-by-lares, started-elsewhere]
+        how: [rename-folder]
     steps:
       - uses: actions/checkout@v5
       - name: Update and watch
@@ -38,29 +38,20 @@ jobs:
             $x = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe -ErrorAction SilentlyContinue | select -First 1
             if ($x) { "installed: $($x.FullName) $($x.VersionInfo.ProductVersion)" }
           }
-          Get-Setup '0.1.8'
+          Get-Setup '0.1.8'; Get-Setup '0.1.10'
           Start-Process "$env:RUNNER_TEMP\setup-0.1.8.exe" '/S' -Wait
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe | select -First 1).FullName
-          $dir = Split-Path $exe
-          $log = "$env:RUNNER_TEMP\page.txt"
-          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden -RedirectStandardError "$env:RUNNER_TEMP\node.txt"
-          foreach ($t in 1..30) { curl.exe -s -o NUL http://127.0.0.1:45999/; if ($LASTEXITCODE -eq 0) { "server up"; break }; Start-Sleep 1 }
-          Get-Content "$env:RUNNER_TEMP\node.txt"
-          if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
-          Get-ChildItem "$env:USERPROFILE\Desktop\Lares.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lares.lnk" -ErrorAction SilentlyContinue | % { "shortcut starts in: " + (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).WorkingDirectory }
-          # Stands in for Docker Desktop: a program that outlives Lares and inherited its folder, or did not.
-          if ($env:HOW -eq 'started-by-lares') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $dir -WindowStyle Hidden }
-          if ($env:HOW -eq 'started-elsewhere') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $env:USERPROFILE -WindowStyle Hidden }
-          if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
-          $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
-          Start-Process $exe
-          foreach ($t in 1..60) { Start-Sleep 2; if ((Get-Content $log -Raw -ErrorAction SilentlyContinue) -match 'pressing') { break } }
-          Get-Content $log
-          foreach ($t in 1..5) { Start-Sleep 9; State "pressed +$($t * 9)s"; Get-CimInstance Win32_Process | ? { $_.Name -match 'setup|installer|uninst|Un_' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)" } }
-          Shot "$env:HOW-after"
-          "== page"; Get-Content $log
-          "== install folder"; Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
-          Get-ChildItem "$env:LOCALAPPDATA\lares-updater" -Recurse | % { "$($_.Length) $($_.FullName)" }
-          "== event log"
-          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error', 'Windows Error Reporting', 'Application Hang'; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue | ? Message -match 'Lares' | select -First 6 | % { $_.TimeCreated; $_.Message }
+          $dir = "$env:LOCALAPPDATA\Programs\lares"
+          New-Item -ItemType Directory -Force "$env:APPDATA\Lares" | Out-Null; 'keep' | Set-Content "$env:APPDATA\Lares\marker.txt"
+          # An old uninstaller that always fails.
+          Copy-Item C:\Windows\System32\find.exe "$dir\Uninstall Lares.exe" -Force
+          "server up"
+          $p = Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe" -PassThru
+          Start-Sleep 25; State 'broken uninstaller'; Shot 'broken'
+          Stop-Process -Id $p.Id -Force; Start-Sleep 2
+          Rename-Item $dir 'lares-old'; "renamed: $?"
+          Start-Process "$env:RUNNER_TEMP\setup-0.1.10.exe"
+          Start-Sleep 35; State 'after rename'; Shot 'renamed'
+          Get-ChildItem "$env:LOCALAPPDATA\Programs" | % Name
+          Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
+          "data kept: " + (Get-Content "$env:APPDATA\Lares\marker.txt")
           exit 0
