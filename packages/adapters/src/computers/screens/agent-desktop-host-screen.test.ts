@@ -369,7 +369,8 @@ describe("in front of the person who asked", () => {
   it("types where the cursor is and presses Return for each line break", async () => {
     const { screen, acted } = cli({
       "list-windows": () => ok(windows),
-      find: () => ok({ match: { ref_id: "@s1:e4" }, matches: [{ ref_id: "@s1:e4" }] }),
+      find: () =>
+        ok({ match: { ref_id: "@s1:e4" }, matches: [{ ref_id: "@s1:e4", role: "textfield" }] }),
     });
     const result = await screen.act(scope, "notepad", [{ kind: "type", text: "a\nb\n" }], front);
     expect(result.error).toBeUndefined();
