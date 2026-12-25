@@ -1,12 +1,12 @@
+import { describe, expect, it } from "vitest";
 import {
   afterLeadingCommand,
-  describe,
-  expect,
-  it,
   leadingScreenCommand,
+  matchScreenCommand,
   namesKnownSite,
-} from "vitest";
-import { matchScreenCommand, screenKeyNeedsConfirm, screenWebAddress } from "./screen-command.js";
+  screenKeyNeedsConfirm,
+  screenWebAddress,
+} from "./screen-command.js";
 
 const steps = (text: string, platform: "darwin" | "win32" = "win32") =>
   matchScreenCommand(text, platform)?.steps;
