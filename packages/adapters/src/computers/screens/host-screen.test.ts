@@ -62,7 +62,7 @@ describe("host screen requests", () => {
     );
     const actions = [{ kind: "menu", path: ["File", "New"] }];
     await send(screen, { method: "screenAct", botId: "bot-1", app: "TextEdit", actions });
-    expect(screen.act).toHaveBeenCalledWith(expect.anything(), "TextEdit", actions);
+    expect(screen.act).toHaveBeenCalledWith(expect.anything(), "TextEdit", actions, {});
   });
 
   it.each([

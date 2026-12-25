@@ -7431,6 +7431,10 @@ msgstr "Bản nháp đã sẵn sàng"
 msgid "Draft revision"
 msgstr "Bản sửa nháp"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Kéo trong {app}"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "Kéo thả hoặc dán một ảnh"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "Tạm dừng cho đến khi bạn bật lại"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "Tạm dừng khi bạn đang dùng máy tính"
 
@@ -14942,6 +14947,10 @@ msgstr "Phím tắt"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Hiện"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "Chỉ vào “{detail}”"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx

@@ -124,6 +124,7 @@ export const ipcChannels = {
   "desktop.askScreen.state": appPage<Desktop["askScreen"]["state"]>(null),
   "desktop.askScreen.take": askBox<Desktop["askScreen"]["take"]>(null),
   "desktop.askScreen.update": appPage<Desktop["askScreen"]["update"]>(null),
+  "desktop.askScreen.working": askBox<NonNullable<Desktop["askScreen"]["working"]>>(undefined),
   "desktop.badge.set": appPage<Desktop["badge"]["set"]>(false),
   "desktop.bots.quitAndStop": appPage<Desktop["bots"]["quitAndStop"]>(undefined),
   "desktop.bots.quitAndStopAvailable": appPage<Desktop["bots"]["quitAndStopAvailable"]>(false),

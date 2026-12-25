@@ -16,6 +16,8 @@ export const ScreenHelperStep = z.object({
     "click",
     "set",
     "menu",
+    "drag",
+    "point",
   ]),
   /** The app it is done in, or the one opened. */
   app: z.string().optional(),
@@ -74,6 +76,8 @@ export type ScreenHelperEvent = z.infer<typeof ScreenHelperEvent>;
 
 const SCREEN_HELPER_MAX_TEXT = 4_000;
 export const SCREEN_HELPER_MAX_EARLIER = 6;
+/** What is kept of the steps an earlier request took. */
+export const SCREEN_HELPER_MAX_EARLIER_STEPS = 20;
 
 export const ScreenHelperInput = z.object({
   text: z.string().trim().min(1).max(SCREEN_HELPER_MAX_TEXT),
@@ -81,9 +85,19 @@ export const ScreenHelperInput = z.object({
   deviceId: z.string().min(1).max(64).nullable(),
   /** What was asked and answered since the box opened, oldest first. */
   earlier: z
-    .array(z.object({ asked: z.string().max(4_000), answered: z.string().max(4_000) }))
+    .array(
+      z.object({
+        asked: z.string().max(4_000),
+        answered: z.string().max(4_000),
+        did: z.array(ScreenHelperStep).max(SCREEN_HELPER_MAX_EARLIER_STEPS).optional(),
+        /** The person changed or paused it before it was done. */
+        stopped: z.boolean().optional(),
+      }),
+    )
     .max(SCREEN_HELPER_MAX_EARLIER)
     .optional(),
+  /** The last of `earlier` was paused while the person used their computer, and goes on now. */
+  continuing: z.boolean().optional(),
   /** The window in front as a base64 JPEG, for a question where the screen can't be read live. */
   picture: z.string().max(4_000_000).optional(),
 });

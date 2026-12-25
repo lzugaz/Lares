@@ -36,7 +36,8 @@ function windows(open: object[] = [own, editor]) {
   const run = vi.fn(async (args: readonly string[]): Promise<AgentDesktopEnvelope> => {
     if (args[0] === "list-windows") return { ok: true, data: state.open };
     commands.push([...args]);
-    if (args[0] === "find") return { ok: true, data: { match: { ref_id: "@s1:e4" } } };
+    if (args[0] === "find")
+      return { ok: true, data: { matches: [{ ref_id: "@s1:e4", role: "textfield" }] } };
     return { ok: true, data: {} };
   });
   const openPage = vi.fn(async (_url: string) => undefined);
@@ -121,7 +122,7 @@ describe("steps in front of the person on Windows", () => {
     await pc.steps.run(scope, [{ kind: "type", text: "--hello" }]);
     expect(pc.commands).toEqual([
       ["focus-window", "--window-id", "w-1"],
-      ["find", "--window-id", "w-1", "--state", "focused=true", "--first"],
+      ["find", "--window-id", "w-1", "--state", "focused=true", "--limit", "20"],
       ["--headed", "type", "--", "@s1:e4", "--hello"],
     ]);
     const alone = windows([own]);

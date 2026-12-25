@@ -32,17 +32,25 @@ export interface HostScreenFront {
   perform(window: FrontWindow, step: FrontStep, signal: AbortSignal): Promise<void>;
 }
 
+const BROWSER =
+  /^(?:(?:google )?chrome|chromium|msedge|microsoft edge|firefox|brave|opera|vivaldi|arc|safari|zen)\b/i;
 const OPEN_WAIT_MS = 10_000;
 /** How long an app whose windows cannot be told apart gets to come forward. */
 const UNKNOWN_WINDOW_WAIT_MS = 2_000;
 const LOOK_AGAIN_MS = 60;
+/** How long a page that is about to be read gets to load, and how often its title must hold. */
+const PAGE_WAIT_MS = 6_000;
+const STEADY_LOOKS = 4;
 
 export function hostScreenSteps(options: {
   front: HostScreenFront;
   apps: InstalledApps;
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
-}): Required<Pick<HostScreen, "apps" | "run">> {
+}): Required<Pick<HostScreen, "apps" | "run">> & {
+  /** The program an installed app's window belongs to, or the name as given. */
+  programOf(name: string, signal: AbortSignal): Promise<string>;
+} {
   const { front, apps } = options;
 
   function windowOf(windows: FrontWindow[], app: InstalledApp) {
@@ -90,18 +98,50 @@ export function hostScreenSteps(options: {
     );
   }
 
-  async function settled(signal: AbortSignal) {
+  /** Waits for what was opened to come forward, and with `page` for that page to have loaded. */
+  async function settled(signal: AbortSignal, page?: string, before: readonly FrontWindow[] = []) {
+    const was = new Map(before.map((window) => [window.id, window.title]));
+    const host = page && new URL(page).hostname.replace(/^www\./, "");
+    // Until a page says what it is called, browsers show its address or that nothing is there.
+    const loading = (title: string) =>
+      host !== undefined && (title.includes(`${host}/`) || /^(?:new tab|untitled)\b/i.test(title));
+    let raised = false;
     const inFrontNow = async () => {
-      const window = (await front.windows(signal)).find((open) => !open.minimized);
-      return `${window?.id} ${window?.title}`;
+      const windows = (await front.windows(signal)).filter((open) => !open.minimized);
+      let window = windows[0];
+      // The system may leave the browser it opened a page in behind other windows.
+      const opened = windows.find(
+        (open) =>
+          BROWSER.test(open.app) &&
+          (!was.has(open.id) || (was.get(open.id) ?? "") !== (open.title ?? "")),
+      );
+      if (page && before.length && opened && opened !== window && !raised && front.focus) {
+        raised = true;
+        await front.focus(opened, signal);
+        window = opened;
+      }
+      return { key: `${window?.id} ${window?.title}`, title: window?.title ?? "" };
     };
-    const before = await inFrontNow();
-    await pollUntil(async () => (await inFrontNow()) !== before, {
-      intervalMs: 100,
-      timeoutMs: UNKNOWN_WINDOW_WAIT_MS,
-      signal,
-      onTimeout: () => true,
-    });
+    let last = await inFrontNow();
+    let changed = false;
+    let steady = 0;
+    await pollUntil(
+      async () => {
+        const now = await inFrontNow();
+        const same = now.key === last.key;
+        steady = same ? steady + 1 : 0;
+        changed ||= !same;
+        last = now;
+        // A page's title changes more than once while it loads.
+        return changed && (!page || (steady >= STEADY_LOOKS && !loading(now.title)));
+      },
+      {
+        intervalMs: 100,
+        timeoutMs: page ? PAGE_WAIT_MS : UNKNOWN_WINDOW_WAIT_MS,
+        signal,
+        onTimeout: () => true,
+      },
+    );
   }
 
   return {
@@ -112,7 +152,15 @@ export function hostScreenSteps(options: {
         windows: windows.map(({ app, title }) => ({ app, ...(title ? { title } : {}) })),
       };
     },
-    async run(scope: HostScreenScope, steps): Promise<HostScreenRunResult> {
+    async programOf(name, signal) {
+      const windows = await front.windows(signal);
+      const wanted = name.trim().toLowerCase();
+      if (windows.some((window) => window.app.toLowerCase() === wanted)) return name;
+      const app = findInstalledApp(await apps.list(), name);
+      return (app && windowOf(windows, app)?.app) ?? name;
+    },
+    async run(scope: HostScreenScope, steps, runOptions): Promise<HostScreenRunResult> {
+      const report = runOptions?.report === true;
       const { signal } = scope;
       // Every app is found before anything runs, so a wrong name never leaves work half done.
       const named = steps.flatMap((step) =>
@@ -142,13 +190,20 @@ export function hostScreenSteps(options: {
         signal.throwIfAborted();
         try {
           if (step.kind === "open") {
-            await open(found.get(step.app)!, index < steps.length - 1, signal);
+            await open(found.get(step.app)!, report || index < steps.length - 1, signal);
           } else if (step.kind === "url") {
             const browser = step.browser ? found.get(step.browser) : undefined;
+            const before = report
+              ? await front.windows(signal).catch((error) => {
+                  if (!(error instanceof HostScreenError)) throw error;
+                  return [];
+                })
+              : [];
             if (browser?.openPage) await apps.start(browser.openPage, step.url);
             else await options.openPage(step.url);
             // Later steps are for the page, so its browser gets a moment to come forward.
-            if (index < steps.length - 1) await settled(signal);
+            if (report || index < steps.length - 1)
+              await settled(signal, report ? step.url : undefined, before);
           } else {
             const window = (await front.windows(signal)).find((open) => !open.minimized);
             if (!window)
@@ -164,7 +219,9 @@ export function hostScreenSteps(options: {
         }
         completed += 1;
       }
-      return { completed };
+      if (!report) return { completed };
+      const inFront = (await front.windows(signal)).find((open) => !open.minimized);
+      return { completed, ...(inFront ? { front: inFront.app } : {}) };
     },
   };
 }

@@ -14,7 +14,6 @@ import {
   clipboard,
   desktopCapturer,
   dialog,
-  nativeImage,
   net,
   powerMonitor,
   session,
@@ -116,7 +115,9 @@ import { nativeStackEligible, readServerBundle } from "./this-computer/mac-runti
 import { NativeStackController, prefetchForUpdate } from "./this-computer/native-stack.js";
 import { defaultSleep } from "./this-computer/native-stack-processes.js";
 import { OllamaEngine } from "./this-computer/ollama-engine.js";
+import { clearOfWindows } from "./this-computer/own-windows.js";
 import { registerPhoneAccessIpc } from "./this-computer/phone-access.js";
+import { fitScreenPicture } from "./this-computer/screen-picture.js";
 import { saveHostChoice } from "./this-computer/stack-capability.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
 import {
@@ -656,15 +657,10 @@ app.whenReady().then(async () => {
       permissions: screenPermissions,
       openPage: (url) => shell.openExternal(url),
       locked: () => powerMonitor.getSystemIdleState(1) === "locked",
-      fitImage: (png, maxDimension) => {
-        const image = nativeImage.createFromBuffer(png);
-        const { width, height } = image.getSize();
-        if (!width || !height) return undefined;
-        const fitted = image.resize(
-          width >= height ? { width: maxDimension } : { height: maxDimension },
-        );
-        return { png: fitted.toPNG(), ...fitted.getSize() };
-      },
+      mark: live.mark,
+      clearOfOwnWindows: (work) =>
+        clearOfWindows([desktop.askScreenWindow, desktop.liveWindow], work),
+      fitImage: fitScreenPicture,
     });
   hostScreen = desktop.hostScreen = driven && live.screen(driven);
   desktop.userDevices = createUserDeviceAccess({

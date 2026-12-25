@@ -17,7 +17,10 @@ import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { ScreenHelperView } from "../screen-helper/ScreenHelperView";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
-import { createScreenHelperSession } from "../screen-helper/screen-helper-session";
+import {
+  createScreenHelperSession,
+  isWholeScreenRequest,
+} from "../screen-helper/screen-helper-session";
 
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 
@@ -74,15 +77,31 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     open();
     return ask.onShow(open);
   }, [ask, session, quiet]);
+  const deviceId = computer?.allowed ? computer.deviceId : undefined;
   useEffect(
     () =>
       dictation.subscribe(({ transcript, error }) => {
         if (transcript) setQuestion(transcript);
+        if (transcript && deviceId !== undefined) session.hear(transcript, { deviceId });
         if (!error) return;
         setListening(false);
         setProblem(error);
       }),
-    [],
+    [session, deviceId],
+  );
+  // While it works, Esc stops it from any app and the person's own mouse holds it.
+  const { status } = state;
+  useEffect(() => {
+    if (status !== "paused") void ask.working?.(status === "working");
+  }, [ask, status]);
+  useEffect(
+    () =>
+      ask.onControl?.((control) => {
+        if (control === "resumed") session.resume();
+        else if (control === "paused") session.pause();
+        else session.stop();
+      }),
+    [ask, session],
   );
 
   function close() {
@@ -92,7 +111,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   }
   useEventListener(window, "keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (busy) session.stop();
+    if (busy || state.status === "paused") session.stop();
     else close();
   });
 
@@ -126,6 +145,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       mode: "endpoint",
       transcribe: Boolean(voice.data?.transcribe),
       near: true,
+      complete: isWholeScreenRequest,
       ...(voice.data?.liveTranscription ? { partials: "pause" as const } : {}),
       onFinal: (text) => {
         setListening(false);

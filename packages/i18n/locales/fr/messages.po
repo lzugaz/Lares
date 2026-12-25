@@ -7431,6 +7431,10 @@ msgstr "Brouillon prêt"
 msgid "Draft revision"
 msgstr "Brouillon de révision"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Glisser dans {app}"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "Glissez, déposez ou collez une image"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "En pause jusqu’à l’activation"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "En pause pendant que vous utilisez l’ordinateur"
 
@@ -14942,6 +14947,10 @@ msgstr "Raccourci"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Afficher"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "Montrer « {detail} »"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx

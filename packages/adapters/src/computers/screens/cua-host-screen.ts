@@ -5,7 +5,12 @@ import {
   getDefaultEnvironment,
   StdioClientTransport,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
-import type { HostScreen, HostScreenAction, HostScreenObservation } from "./host-screen.js";
+import type {
+  HostScreen,
+  HostScreenAction,
+  HostScreenMark,
+  HostScreenObservation,
+} from "./host-screen.js";
 import {
   actThenObserve,
   boundedHostScreenTree,
@@ -34,6 +39,8 @@ export interface CuaHostScreenOptions {
   permissions: () => Promise<void>;
   /** This app's own process. Driving it could answer its own approval cards. */
   selfPid: number;
+  /** Absent where nothing can be drawn over the screen. */
+  mark?: HostScreenMark;
   idleMs?: number;
 }
 
@@ -52,6 +59,7 @@ interface CuaWindow {
   layer?: number;
   is_on_screen?: boolean;
   z_index?: number | null;
+  bounds?: { x: number; y: number; width: number; height: number };
 }
 
 interface Target {
@@ -59,6 +67,7 @@ interface Target {
   pid: number;
   windowId: number;
   title?: string;
+  bounds?: CuaWindow["bounds"];
 }
 
 /** The driver's delete is Backspace, as on a Mac keyboard. */
@@ -113,6 +122,8 @@ export function createCuaHostScreen(
   let active = 0;
   // The latest snapshot per window: element numbers in actions refer to it.
   const snapshots = new Map<number, string>();
+  // The size of the latest picture per window: points in actions are its pixels.
+  const pictures = new Map<number, { width: number; height: number }>();
 
   function release() {
     const current = client;
@@ -230,7 +241,13 @@ export function createCuaHostScreen(
       throw new HostScreenError(
         `${app.name} is open but shows no window. Ask the user to open one, then try again.`,
       );
-    return { name: app.name, pid, windowId: window.window_id, title: window.title };
+    return {
+      name: app.name,
+      pid,
+      windowId: window.window_id,
+      title: window.title,
+      ...(window.bounds ? { bounds: window.bounds } : {}),
+    };
   }
 
   async function observeTarget(
@@ -263,6 +280,7 @@ export function createCuaHostScreen(
         : found.title;
     const image = result.content?.find((block) => block.type === "image" && block.data);
     const size = imageSize(structured);
+    if (size) pictures.set(found.windowId, size);
     return {
       app: found.name,
       ...(title ? { title } : {}),
@@ -354,6 +372,40 @@ export function createCuaHostScreen(
       case "menu":
         await call("invoke_menu", { ...window, path: action.path }, signal);
         return;
+      case "drag":
+        await call(
+          "drag",
+          {
+            ...window,
+            from_x: action.x,
+            from_y: action.y,
+            to_x: action.toX,
+            to_y: action.toY,
+          },
+          signal,
+        );
+        return;
+      case "mark": {
+        const picture = pictures.get(found.windowId);
+        const { bounds } = found;
+        if (
+          !options.mark ||
+          action.x === undefined ||
+          action.y === undefined ||
+          !picture ||
+          !bounds
+        )
+          throw new HostScreenError(
+            `Take a picture of ${found.name}, then mark a point in it with x and y.`,
+          );
+        return options.mark(
+          {
+            x: bounds.x + (action.x * bounds.width) / picture.width,
+            y: bounds.y + (action.y * bounds.height) / picture.height,
+          },
+          { label: action.label, shape: action.shape },
+        );
+      }
       case "wait":
         await sleep(action.ms, undefined, { signal });
         return;

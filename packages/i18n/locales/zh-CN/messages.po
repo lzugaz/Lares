@@ -7431,6 +7431,10 @@ msgstr "草稿已就绪"
 msgid "Draft revision"
 msgstr "修订草稿"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "在 {app} 中拖动"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "拖放或粘贴图片"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "已暂停，等待你启用"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "你使用电脑时已暂停"
 
@@ -14942,6 +14947,10 @@ msgstr "快捷键"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "显示"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "指出“{detail}”"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx

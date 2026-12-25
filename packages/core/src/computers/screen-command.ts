@@ -9,7 +9,7 @@
 
 type ScreenKeyModifier = "cmd" | "shift" | "option" | "ctrl";
 
-type ScreenCommandStep =
+export type ScreenCommandStep =
   /** An app by the name it is installed under; the computer resolves it, never a path. */
   | { kind: "open"; app: string }
   | { kind: "url"; url: string; browser?: string }
@@ -479,4 +479,79 @@ export function matchScreenCommand(
   );
   if (steps.length > MAX_STEPS) return null;
   return { steps, confirm: whole.some((routed) => routed.confirm) };
+}
+
+/** Where one spoken instruction can end and the next begin. */
+const NEXT = /\s*(?:,?\s*\b(?:and\s+then|then|after\s+that)\b|;)\s*|\s*,?\s+and\s+|[,.!]\s+/gi;
+
+/**
+ * The part of a longer request that plainly opens something, so it can start at once while a
+ * model reads the rest: "open YouTube" of "open YouTube and click the first video".
+ */
+export function leadingScreenCommand(
+  request: string,
+  platform: "darwin" | "win32",
+): { steps: ScreenCommandStep[]; said: string; rest: string } | null {
+  if (request.length > MAX_COMMAND_CHARS || /[\r\n]/.test(request.trim())) return null;
+  for (const match of [...request.matchAll(NEXT)].reverse()) {
+    const said = request.slice(0, match.index);
+    const rest = request.slice(match.index + match[0].length).trim();
+    if (!rest) continue;
+    const command = matchScreenCommand(said, platform);
+    if (!command || command.confirm) continue;
+    const opens = ({ kind }: ScreenCommandStep) => kind === "open" || kind === "url";
+    if (
+      command.steps.every((step) => opens(step) || step.kind === "key") &&
+      opens(command.steps[0]!)
+    )
+      return { steps: command.steps, said, rest };
+  }
+  return null;
+}
+
+/** A request without what is only said around it: "please", "um", a full stop. */
+export const cleanScreenRequest = clean;
+
+/** Puts pages into the browser opened for them. */
+export function joinScreenPages(steps: ScreenCommandStep[], platform: "darwin" | "win32") {
+  return joinPages(steps, platform === "darwin");
+}
+
+/** A request cut where one instruction may end, each piece with the words that joined it on. */
+export function splitScreenRequest(request: string): { before: string; text: string }[] | null {
+  if (request.length > MAX_COMMAND_CHARS || /[\r\n]/.test(request.trim())) return null;
+  const pieces: { before: string; text: string }[] = [];
+  let from = 0;
+  let before = "";
+  for (const match of request.matchAll(NEXT)) {
+    if (match.index > from) pieces.push({ before, text: request.slice(from, match.index) });
+    before = match[0];
+    from = match.index + match[0].length;
+  }
+  if (from < request.length) pieces.push({ before, text: request.slice(from) });
+  return pieces;
+}
+
+/** What is left of a finished request once its opening words were already acted on, if they are. */
+export function afterLeadingCommand(request: string, said: string): string | null {
+  const words = said.match(/[\p{L}\p{N}]+/gu) ?? [];
+  let at = 0;
+  for (const word of words) {
+    const next = /[\p{L}\p{N}]+/gu;
+    next.lastIndex = at;
+    const found = next.exec(request);
+    if (found?.[0].toLowerCase() !== word.toLowerCase()) return null;
+    at = next.lastIndex;
+  }
+  return request
+    .slice(at)
+    .replace(/^[\s,.;!]*(?:(?:and\s+then|and|then|after\s+that)\b[\s,]*)?/i, "")
+    .trim();
+}
+
+/** Whether a request names a well-known site in words, "on YouTube", whose own host this is. */
+export function namesKnownSite(asked: string, host: string): boolean {
+  return Object.entries(SITES).some(
+    ([name, url]) => new URL(url).hostname === host && new RegExp(`\\b${name}\\b`, "i").test(asked),
+  );
 }

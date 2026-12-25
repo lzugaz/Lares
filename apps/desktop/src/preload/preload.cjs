@@ -51,6 +51,8 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     openChat: (target) => ipcRenderer.invoke("desktop.askScreen.openChat", target),
     computer: () => ipcRenderer.invoke("desktop.askScreen.computer"),
     openSettings: (page) => ipcRenderer.invoke("desktop.askScreen.openSettings", page),
+    working: (active) => ipcRenderer.invoke("desktop.askScreen.working", active),
+    onControl: subscribe("desktop.askScreen.control"),
     close: () => ipcRenderer.invoke("desktop.askScreen.close"),
   },
   // Working the screen is a macOS and Windows feature.

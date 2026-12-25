@@ -121,9 +121,20 @@ open for the next request until you close it with **×** or **Esc**. **Stop** or
 clicking it in settings; it must include Command, Control or Alt.
 
 **Plain commands need no model** and run at once: open or switch to an app, open a website, new, close or reopen a tab, close or minimize a window, type text, press keys, copy, paste
-and similar, and scroll, alone or joined with "and". They are recognized in English, and only when
-that is clearly all you said. Everything else goes to the model you chose for yourself, which reads
+and similar, and scroll, search the web or a site such as YouTube, click something by its name, play or open the
+first, second or last video or search result, and run commands in a terminal or in the terminal of a
+code editor. Join them with "and": "open YouTube and click the first video", "open VS Code and run
+npm install and npm test". They are recognized in English, and only when that is clearly all you
+said; if what you named is not plainly on the screen, your model takes over from there. Everything else goes to the model you chose for yourself, which reads
 the window's text first and takes a picture only when it needs one.
+
+**On Windows it uses the real mouse and keyboard** in the window in front: click, double click, right
+click, drag, scroll and type. Move the mouse or press a key yourself and it pauses, then goes on
+once you have stopped; **Esc** ends the work from any app. Ask "show me where" and it points at the
+place on the screen instead of clicking. When an app does not say which field has the keyboard, it
+pastes the text and puts back what you had copied.
+
+**Commands for a terminal** are shown exactly as they will run, and wait for one **Approve**.
 
 **It asks first** in the box, with **Approve** and **Skip**, before a button that sends, posts, buys,
 deletes, signs or discards; before Return, Delete and unusual shortcuts; before a web address the

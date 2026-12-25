@@ -174,6 +174,13 @@ interface LaresDesktopAskScreen {
   computer?: () => Promise<DesktopAskScreenComputer | null>;
   /** The box and the Live bar: opens a page of Settings in the full app. */
   openSettings?: (page: DesktopAskScreenSettingsPage) => Promise<void>;
+  /**
+   * The box's own page only: while true, Esc stops the work from any app, and the person's mouse
+   * or keyboard pauses it. Absent on older desktop releases.
+   */
+  working?: (active: boolean) => Promise<void>;
+  /** The box's own page only. */
+  onControl?: (listener: (control: DesktopLiveControl) => void) => () => void;
   close: () => Promise<void>;
 }
 
@@ -196,8 +203,11 @@ export interface DesktopLiveStart {
   deviceId: string | null;
 }
 
-/** `paused`: the person took the mouse or keyboard back. `stop`: Esc was pressed twice. */
-export type DesktopLiveControl = "paused" | "stop";
+/**
+ * `paused`: the person took the mouse or keyboard back. `resumed`: they have let go of them
+ * again. `stop`: Esc was pressed twice, or once for the Mercury box.
+ */
+export type DesktopLiveControl = "paused" | "resumed" | "stop";
 
 interface LaresDesktopLive {
   state: () => Promise<DesktopLiveState | null>;

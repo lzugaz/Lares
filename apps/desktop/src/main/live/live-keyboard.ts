@@ -9,12 +9,8 @@ const KEY_DOWN = 10;
  * Seconds since a key press that cannot have been the bot's, so typing is seen while it acts.
  * Undefined where that cannot be told.
  */
-export function keyboardIdleSeconds(
-  platform: NodeJS.Platform,
-  systemIdleSeconds: () => number,
-): (() => number) | undefined {
-  // The Windows driver never sends system input, so any there is the person's.
-  if (platform === "win32") return systemIdleSeconds;
+export function keyboardIdleSeconds(platform: NodeJS.Platform): (() => number) | undefined {
+  // Windows counts the bot's own key presses too, so nothing there tells the two apart.
   if (platform !== "darwin") return undefined;
   try {
     // Events a driver posts to an app never pass through the hardware state.

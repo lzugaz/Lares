@@ -1,4 +1,4 @@
-import type { DesktopLiveControl, ScreenHelperEvent } from "@lares/contracts";
+import type { DesktopLiveControl, ScreenHelperEvent, ScreenHelperInput } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import { createScreenHelperSession } from "../screen-helper/screen-helper-session";
 import type { LiveDeps } from "./live-engine";
@@ -8,6 +8,7 @@ const settled = () => new Promise(setImmediate);
 
 function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean } = {}) {
   const calls: string[] = [];
+  const inputs: ScreenHelperInput[] = [];
   let say: (text: string) => void = () => undefined;
   let hear: Parameters<LiveDeps["ears"]["subscribe"]>[0] = () => undefined;
   let listens = 0;
@@ -15,6 +16,7 @@ function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean 
   const signals: AbortSignal[] = [];
   const helper = createScreenHelperSession({
     async run(input, signal) {
+      inputs.push(input);
       calls.push(`run ${input.text} on ${input.deviceId}`);
       signals.push(signal);
       return (async function* (): AsyncGenerator<ScreenHelperEvent> {
@@ -58,6 +60,7 @@ function setup(options: { events?: ScreenHelperEvent[]; refused?: () => boolean 
     engine,
     helper,
     calls,
+    inputs,
     signals,
     say: (text: string) => say(text),
     control: (next: DesktopLiveControl) => control(next),
@@ -135,5 +138,44 @@ describe("a Live session in the bar", () => {
     hear({ transcript: "", error: "Speech is not ready yet.", retryable: true });
     expect(listens()).toBe(2);
     expect(engine.state().problem).toBe("Speech is not ready yet.");
+  });
+
+  it("starts on the opening words while the rest is still being said", async () => {
+    const { engine, calls, say, hear } = setup();
+    await engine.start();
+    hear({ transcript: "open up youtube" });
+    expect(calls).toEqual([]);
+    hear({ transcript: "open up youtube and click" });
+    hear({ transcript: "open up youtube and click on the first" });
+    say("Open up YouTube and click on the first video");
+    await settled();
+    expect(calls.filter((call) => call.startsWith("run"))).toEqual([
+      "run open up youtube on pc",
+      "run click on the first video on pc",
+    ]);
+  });
+
+  it("goes on with what it was doing once the person rests", async () => {
+    const { engine, helper, inputs, say, control } = setup({
+      events: [{ type: "step", step: { kind: "look", app: "Mail" } }],
+    });
+    await engine.start();
+    say("tidy up my inbox");
+    await settled();
+    control("paused");
+    expect(helper.state().status).toBe("paused");
+    control("resumed");
+    await settled();
+    expect(helper.state().status).toBe("working");
+    expect(inputs.at(-1)).toMatchObject({
+      text: "tidy up my inbox",
+      continuing: true,
+      earlier: [{ asked: "tidy up my inbox", did: [{ kind: "look", app: "Mail" }], stopped: true }],
+    });
+    // A correction keeps what was under way, so "the other one" means something.
+    say("no, only the newsletters");
+    await settled();
+    expect(inputs.at(-1)).toMatchObject({ text: "no, only the newsletters" });
+    expect(inputs.at(-1)!.earlier).toHaveLength(2);
   });
 });

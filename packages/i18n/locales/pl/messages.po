@@ -7431,6 +7431,10 @@ msgstr "Wersja robocza gotowa"
 msgid "Draft revision"
 msgstr "Wersja robocza"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Przeciągnij w {app}"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
 msgstr "Przeciągnij, upuść lub wklej obraz"
@@ -12318,6 +12322,7 @@ msgid "Paused until you turn it on"
 msgstr "Wstrzymano do czasu włączenia"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "Wstrzymano, gdy używasz komputera"
 
@@ -14942,6 +14947,10 @@ msgstr "Skrót"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Pokaż"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "Pokaż „{detail}”"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
