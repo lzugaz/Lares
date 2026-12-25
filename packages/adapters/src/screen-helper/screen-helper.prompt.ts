@@ -14,7 +14,7 @@ export function screenHelperInstructions(input: {
 - After do_steps opens something you get its rows, so act on them right away. Otherwise look first. Then act with element numbers; when the rows don't show what you need, look with a picture and use x and y.
 - If a page or app is still loading, wait and look again before you give up.
 - Lists such as videos or search results come in order: the first video is the first real result, not an ad, a menu or a filter.
-- To run commands in a code editor or terminal: bring its terminal up (in Visual Studio Code, key \` with ctrl), then type every command in one act call, each ended by a line break. The person approves them once.
+- To run commands in a code editor or terminal: use one act call that brings up its terminal and then types every command, each ended by a line break, so the person approves once. In Visual Studio Code: key p with ${mac ? "cmd" : "ctrl"} and shift, wait 300, type "Terminal: Create New Terminal", wait 400, key return, wait 2000, type the commands.
 - When they ask where something is or how to do it, show them with mark instead of doing it: a short label each, numbered when there are several.
 - The person may change their mind while you work: their newest words win over the earlier ones.
 - Shortcuts use ${mac ? "cmd" : "ctrl"}.

@@ -32,6 +32,8 @@ export interface HostScreenFront {
   perform(window: FrontWindow, step: FrontStep, signal: AbortSignal): Promise<void>;
 }
 
+const BROWSER =
+  /^(?:(?:google )?chrome|chromium|msedge|microsoft edge|firefox|brave|opera|vivaldi|arc|safari|zen)\b/i;
 const OPEN_WAIT_MS = 10_000;
 /** How long an app whose windows cannot be told apart gets to come forward. */
 const UNKNOWN_WINDOW_WAIT_MS = 2_000;
@@ -97,13 +99,27 @@ export function hostScreenSteps(options: {
   }
 
   /** Waits for what was opened to come forward, and with `page` for that page to have loaded. */
-  async function settled(signal: AbortSignal, page?: string) {
+  async function settled(signal: AbortSignal, page?: string, before: readonly FrontWindow[] = []) {
+    const was = new Map(before.map((window) => [window.id, window.title]));
     const host = page && new URL(page).hostname.replace(/^www\./, "");
     // Until a page says what it is called, browsers show its address or that nothing is there.
     const loading = (title: string) =>
       host !== undefined && (title.includes(`${host}/`) || /^(?:new tab|untitled)\b/i.test(title));
+    let raised = false;
     const inFrontNow = async () => {
-      const window = (await front.windows(signal)).find((open) => !open.minimized);
+      const windows = (await front.windows(signal)).filter((open) => !open.minimized);
+      let window = windows[0];
+      // The system may leave the browser it opened a page in behind other windows.
+      const opened = windows.find(
+        (open) =>
+          BROWSER.test(open.app) &&
+          (!was.has(open.id) || (was.get(open.id) ?? "") !== (open.title ?? "")),
+      );
+      if (page && before.length && opened && opened !== window && !raised && front.focus) {
+        raised = true;
+        await front.focus(opened, signal);
+        window = opened;
+      }
       return { key: `${window?.id} ${window?.title}`, title: window?.title ?? "" };
     };
     let last = await inFrontNow();
@@ -177,11 +193,17 @@ export function hostScreenSteps(options: {
             await open(found.get(step.app)!, report || index < steps.length - 1, signal);
           } else if (step.kind === "url") {
             const browser = step.browser ? found.get(step.browser) : undefined;
+            const before = report
+              ? await front.windows(signal).catch((error) => {
+                  if (!(error instanceof HostScreenError)) throw error;
+                  return [];
+                })
+              : [];
             if (browser?.openPage) await apps.start(browser.openPage, step.url);
             else await options.openPage(step.url);
             // Later steps are for the page, so its browser gets a moment to come forward.
             if (report || index < steps.length - 1)
-              await settled(signal, report ? step.url : undefined);
+              await settled(signal, report ? step.url : undefined, before);
           } else {
             const window = (await front.windows(signal)).find((open) => !open.minimized);
             if (!window)
