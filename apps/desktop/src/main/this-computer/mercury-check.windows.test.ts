@@ -178,6 +178,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
     console.log(seen.app, seen.title, seen.tree.slice(0, 9_000));
     console.log(`SHOT:code:${seen.image?.data}`);
     const skip = row(seen.tree, /without signing in/i);
+    console.log("SKIP", skip);
     if (skip !== undefined) await timed("skip welcome", () => screen.act(scope, "Code", [{ kind: "click", element: skip }], front)).then((r) => console.log("RESULT skip", r.completed, r.error));
     await sleep(2_000);
     let again = await screen.observe(scope, "Code", { ...front, image: false });
@@ -221,7 +222,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
          const under = make(60, "under"); let hits = 0;
          const box = make(60, "box");
          box.setAlwaysOnTop(true, "screen-saver");
-         process.stdin.on("data", (d) => box.setIgnoreMouseEvents(String(d).includes("through")));
+         setInterval(() => require("fs").existsSync(require("path").join(__dirname, "through")) && box.setIgnoreMouseEvents(true), 100);
          setTimeout(() => console.log("READY"), 1500);
        });`,
     );
@@ -249,7 +250,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
     console.log("solid");
     await run("--headed", "mouse-click", "--xy=200,200");
     await sleep(700);
-    child.stdin.write("through\n");
+    await writeFile(path.join(dir, "through"), "1");
     await sleep(500);
     console.log("through");
     await run("--headed", "mouse-click", "--xy=200,200");
