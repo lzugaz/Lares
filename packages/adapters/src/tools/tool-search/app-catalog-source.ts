@@ -19,7 +19,8 @@ const words = (text: string) =>
 
 /**
  * The apps people can connect, from every app catalog this deployment has: those the request names,
- * or whose name starts with one of its words. connect_app takes a hit's id.
+ * whose name starts with one of its words, or whose description says what it asks for. connect_app
+ * takes a hit's id. Catalog descriptions come from outside, so they only match and are never shown.
  */
 export function appCatalogSource(
   providers: readonly ManagedConnectorProvider[],
@@ -82,14 +83,23 @@ export function appCatalogSource(
  * starts a word of it. Only whole words count, so "box" in "inbox" is not Box and "Pagesnapper"
  * is not Pagesnap, and short words never match part of a name, so "to" or "com" never find
  * "Microsoft To Do" or "Monday.com".
+ * 0.5: the description has every longer word of the request. It takes two, since one word such
+ * as "with" or "email" is in too many descriptions to pick an app.
  */
 function appRank(entry: ConnectorCatalogItem, named: Set<string>, queryWords: string[]): number {
   if ([squash(entry.name), squash(entry.slug)].some((name) => named.has(name))) return 3;
   const longWords = queryWords.filter((word) => word.length >= MIN_PREFIX_LENGTH);
   const nameWords = words(`${entry.name} ${entry.slug}`);
   if (longWords.some((word) => nameWords.includes(word))) return 2;
-  return longWords.some((word) => nameWords.some((name) => name.startsWith(word))) ? 1 : 0;
+  if (longWords.some((word) => nameWords.some((name) => name.startsWith(word)))) return 1;
+  const asked = [...new Set(longWords)];
+  if (asked.length < 2) return 0;
+  const described = words(entry.description ?? "");
+  return asked.every((word) => described.some((other) => other.startsWith(stem(word)))) ? 0.5 : 0;
 }
+
+/** Enough of a word for "schedule" to find "scheduling". */
+const stem = (word: string) => (word.length > 5 ? word.slice(0, -1) : word);
 
 /** An app several catalogs list counts once, as connected when any of them connected it. */
 function dedupe(entries: ConnectorCatalogItem[]): ConnectorCatalogItem[] {

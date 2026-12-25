@@ -15,6 +15,7 @@ import {
   normalizeHost,
 } from "@lares/contracts";
 import { cancelResponseBody } from "@lares/core";
+import { getLogger } from "@lares/logging";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import {
   StreamableHTTPClientTransport,
@@ -173,6 +174,7 @@ export async function listMcpTools(
   const tools: Tool[] = [];
   let ttlMs: number | undefined;
   let cursor: string | undefined;
+  let dropped = false;
   for (let page = 0; page < maxPages && tools.length < maxTools; page += 1) {
     const params = { ...(cursor ? { cursor } : {}), ...(meta ? { _meta: meta } : {}) };
     const result = await client.listTools(
@@ -180,12 +182,16 @@ export async function listMcpTools(
       options,
     );
     const visible = result.tools.filter(mcpToolVisibleToModel);
+    dropped ||= visible.length > maxTools - tools.length;
     tools.push(...visible.slice(0, maxTools - tools.length));
     if (typeof result.ttlMs === "number" && Number.isFinite(result.ttlMs))
       ttlMs = Math.min(ttlMs ?? Number.POSITIVE_INFINITY, Math.max(0, result.ttlMs));
     cursor = result.nextCursor;
     if (!cursor) break;
   }
+  // A dropped tool looks to the bot like one the server never had, so say why in the log.
+  if (dropped || cursor)
+    getLogger().warn("mcp.tools.truncated", { kept: tools.length, maxTools, maxPages });
   return { tools, ttlMs };
 }
 

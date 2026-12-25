@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { createServer as createNetServer } from "node:net";
 import { ATTACHMENT_MAX_BASE64_LENGTH } from "@lares/contracts";
+import { getLogger } from "@lares/logging";
 import { fetch as undiciFetch } from "undici";
 import { describe, expect, it, vi } from "vitest";
 import { toolCompletionAuditPayload } from "../runs/turn/tool-completion-audit.js";
@@ -17,6 +18,7 @@ import {
   createSafeLookup,
   createSafeRemoteFetch,
   limitRemoteMcpPayload,
+  listMcpTools,
   MCP_HTTP_TIMEOUTS,
   MCP_TOOL_MAX_TOTAL_MS,
   MCP_TOOL_TIMEOUT_MS,
@@ -24,6 +26,27 @@ import {
 } from "./remote-mcp.js";
 
 const publicResolver = async () => [{ address: "203.0.113.10", family: 4 as const }];
+
+describe("MCP tool discovery caps", () => {
+  it("warns when a server has more tools than are kept, and not otherwise", async () => {
+    const tools = ["a", "b", "c"].map((name) => ({ name, inputSchema: { type: "object" } }));
+    const client = { listTools: async () => ({ tools }) } as never;
+    const warn = vi.spyOn(getLogger(), "warn").mockImplementation(() => undefined);
+    try {
+      await listMcpTools(client, {});
+      expect(warn).not.toHaveBeenCalled();
+      vi.stubEnv("MCP_MAX_TOOLS", "2");
+      expect((await listMcpTools(client, {})).tools).toHaveLength(2);
+      expect(warn).toHaveBeenCalledWith(
+        "mcp.tools.truncated",
+        expect.objectContaining({ kept: 2 }),
+      );
+    } finally {
+      warn.mockRestore();
+      vi.unstubAllEnvs();
+    }
+  });
+});
 
 describe("remote MCP URL policy", () => {
   it("accepts public HTTPS endpoints", async () => {

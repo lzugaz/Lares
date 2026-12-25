@@ -122,6 +122,19 @@ describe("app catalog source", () => {
     ]);
   });
 
+  it("finds an app by what its description says, without showing that description", async () => {
+    const described = catalogOf([
+      { ...app("Pagesnap"), description: "Capture screenshots of web pages." },
+      { ...app("Calendly"), description: "Scheduling meetings with people." },
+    ]);
+    const { hits } = await described.search("schedule a meeting", 5);
+    expect(hits.map((hit) => [hit.name, hit.description])).toEqual([
+      ["Calendly", "An app the user can connect."],
+    ]);
+    // One shared word is too common to pick an app.
+    expect((await described.search("meeting", 5)).hits).toEqual([]);
+  });
+
   it("finds an app by the id or name find_tool showed", async () => {
     expect((await apps.find(["pagesnap", "google sheets"])).hits.map((hit) => hit.id)).toEqual([
       "PAGESNAP",
