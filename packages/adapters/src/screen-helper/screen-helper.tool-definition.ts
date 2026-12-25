@@ -59,7 +59,7 @@ export const SCREEN_HELPER_TOOLS: ConnectorTool[] = [
   {
     name: SCREEN_HELPER_LOOK_TOOL,
     description:
-      "Read an open app's window as numbered rows ([N]). query keeps only matching rows. picture adds a screenshot; ask for it only when the rows don't show what you need.",
+      "Read an open app's window as numbered rows ([N]); without app, the one in front. query keeps only matching rows. picture adds a screenshot; ask for it only when the rows don't show what you need.",
     inputSchema: {
       type: "object",
       properties: {
@@ -67,14 +67,13 @@ export const SCREEN_HELPER_TOOLS: ConnectorTool[] = [
         query: { type: "string", maxLength: 200 },
         picture: { type: "boolean" },
       },
-      required: ["app"],
     },
     readOnly: true,
   },
   {
     name: SCREEN_HELPER_ACT_TOOL,
     description:
-      'Act on elements of a window you looked at, and get its new rows back. Ordered actions: click (element), set (element, value: a field\'s whole text or a pop-up\'s choice), key (key, modifiers), scroll (direction, amount, element), menu (path from the menu bar, like ["File","New"]), wait (ms).',
+      'Use the mouse and keyboard in a window you looked at, and get its new rows back. Ordered actions: click (element, or x and y; button; double), type (text, into element or where the cursor is; each line break presses Return), set (element, value: a field\'s whole text or a pop-up\'s choice), key (key, modifiers), scroll (direction, amount, element or x and y), drag (x, y, toX, toY), menu (path from the menu bar, like ["File","New"]), mark (element, or x and y; label; shape: draws on the screen to show the person where something is, and touches nothing), wait (ms). x and y are pixels of the last picture of that window. Without app, the one in front.',
     inputSchema: {
       type: "object",
       properties: {
@@ -86,8 +85,20 @@ export const SCREEN_HELPER_TOOLS: ConnectorTool[] = [
           items: {
             type: "object",
             properties: {
-              kind: { type: "string", enum: ["click", "set", "key", "scroll", "menu", "wait"] },
+              kind: {
+                type: "string",
+                enum: ["click", "type", "set", "key", "scroll", "drag", "menu", "mark", "wait"],
+              },
               element: { type: "integer", minimum: 0 },
+              x: { type: "number", minimum: 0 },
+              y: { type: "number", minimum: 0 },
+              toX: { type: "number", minimum: 0 },
+              toY: { type: "number", minimum: 0 },
+              button: { type: "string", enum: ["left", "right"] },
+              double: { type: "boolean" },
+              text: { type: "string" },
+              label: { type: "string", maxLength: 60 },
+              shape: { type: "string", enum: ["ring", "arrow"] },
               value: { type: "string" },
               key: { type: "string" },
               modifiers,
@@ -101,7 +112,7 @@ export const SCREEN_HELPER_TOOLS: ConnectorTool[] = [
         },
         last,
       },
-      required: ["app", "actions"],
+      required: ["actions"],
     },
   },
 ];

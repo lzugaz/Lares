@@ -66,7 +66,7 @@ describe("taking the computer back in Live", () => {
     } as unknown as HostScreen;
     const screen = liveHostScreen(
       inner,
-      { current: () => running, pressingEscape: (action) => action() },
+      { current: () => running, sharesPointer: true, pressingEscape: (action) => action() },
       async () => undefined,
     );
     void screen.act({ botId: "bot", signal: new AbortController().signal }, "Notes", []);
@@ -120,10 +120,10 @@ describe("taking the computer back in Live", () => {
   });
 
   it("draws a bot's label as text, never as markup", () => {
-    const url = liveOverlayUrl(
-      { x: 500, y: 500, label: "<img src=x>" },
-      { width: 1000, height: 800 },
-    );
+    const url = liveOverlayUrl([{ x: 500, y: 500, label: "<img src=x>" }], {
+      width: 1000,
+      height: 800,
+    });
     const page = decodeURIComponent(url);
     expect(page).not.toContain("<img");
     expect(page).toContain("&#60;img src=x&#62;");

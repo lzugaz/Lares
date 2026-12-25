@@ -97,10 +97,14 @@ export function createHostComputerRunner(options: {
         await options.browserEgress(input, context.signal);
         break;
       case "screenObserve":
-        yield await screen().observe(scope, input.app, { query: input.query, image: input.image });
+        yield await screen().observe(scope, input.app, {
+          query: input.query,
+          image: input.image,
+          front: input.front,
+        });
         break;
       case "screenAct":
-        yield await screen().act(scope, input.app, input.actions);
+        yield await screen().act(scope, input.app, input.actions, { front: input.front });
         break;
       case "screenApps":
       case "screenRun": {
@@ -108,7 +112,9 @@ export function createHostComputerRunner(options: {
         if (!apps || !run)
           throw new HostScreenError("Screen control is not available on this computer.");
         try {
-          yield input.method === "screenRun" ? await run(scope, input.steps) : await apps(scope);
+          yield input.method === "screenRun"
+            ? await run(scope, input.steps, { report: input.report })
+            : await apps(scope);
         } catch (error) {
           if (!(error instanceof HostScreenError)) throw error;
           yield hostScreenFailure(error);

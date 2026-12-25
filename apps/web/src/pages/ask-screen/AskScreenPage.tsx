@@ -74,15 +74,31 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     open();
     return ask.onShow(open);
   }, [ask, session, quiet]);
+  const deviceId = computer?.allowed ? computer.deviceId : undefined;
   useEffect(
     () =>
       dictation.subscribe(({ transcript, error }) => {
         if (transcript) setQuestion(transcript);
+        if (transcript && deviceId !== undefined) session.hear(transcript, { deviceId });
         if (!error) return;
         setListening(false);
         setProblem(error);
       }),
-    [],
+    [session, deviceId],
+  );
+  // While it works, Esc stops it from any app and the person's own mouse holds it.
+  const { status } = state;
+  useEffect(() => {
+    if (status !== "paused") void ask.working?.(status === "working");
+  }, [ask, status]);
+  useEffect(
+    () =>
+      ask.onControl?.((control) => {
+        if (control === "resumed") session.resume();
+        else if (control === "paused") session.pause();
+        else session.stop();
+      }),
+    [ask, session],
   );
 
   function close() {
@@ -92,7 +108,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   }
   useEventListener(window, "keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (busy) session.stop();
+    if (busy || state.status === "paused") session.stop();
     else close();
   });
 

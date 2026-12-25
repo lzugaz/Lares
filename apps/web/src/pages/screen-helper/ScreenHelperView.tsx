@@ -39,6 +39,10 @@ export function useScreenHelperWords() {
         return t`Look at ${app}`;
       case "click":
         return detail ? t`Click “${detail}”` : t`Click in ${app}`;
+      case "drag":
+        return t`Drag in ${app}`;
+      case "point":
+        return t`Show “${detail}”`;
       case "menu":
         return t`Choose ${detail}`;
     }
@@ -129,6 +133,10 @@ export function ScreenHelperView({
           </Button>
         </div>
       </div>
+    );
+  if (status === "paused")
+    return (
+      <p className="text-body-sm text-muted-foreground">{t`Paused while you use your computer`}</p>
     );
   if (problem)
     return (

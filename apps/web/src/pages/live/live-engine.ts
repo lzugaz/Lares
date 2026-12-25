@@ -120,6 +120,8 @@ export function createLiveEngine(deps: LiveDeps) {
       if (now.retryable) listen();
       return;
     }
+    if (now.transcript && !deps.voice.speaking() && state.phase !== "paused")
+      helper.hear(now.transcript, { deviceId });
     if (now.transcript && deps.voice.speaking() && isInterimCallBargeIn(now.transcript))
       deps.voice.stop();
   }
@@ -141,8 +143,9 @@ export function createLiveEngine(deps: LiveDeps) {
 
   function control(next: DesktopLiveControl) {
     if (next === "stop") return end();
+    if (next === "resumed") return helper.resume();
     set({ phase: "paused" });
-    helper.stop();
+    helper.pause();
   }
 
   return {

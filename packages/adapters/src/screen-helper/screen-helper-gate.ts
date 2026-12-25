@@ -2,6 +2,7 @@ import {
   isConsequentialLabel,
   liveActionsRisk,
   liveElementRow,
+  namesKnownSite,
   screenKeyNeedsConfirm,
 } from "@lares/core";
 import type {
@@ -41,29 +42,58 @@ export function stepsNeedTap(
     if (step.kind === "key") return screenKeyNeedsConfirm(step.key, step.modifiers);
     if (step.kind === "type") return /[\r\n]/.test(step.text);
     if (step.kind === "url" && context.sawScreen) {
-      return !namesSite(context.asked, new URL(step.url).hostname.replace(/^www\./, ""));
+      const { hostname } = new URL(step.url);
+      return (
+        !namesKnownSite(context.asked, hostname) &&
+        !namesSite(context.asked, hostname.replace(/^www\./, ""))
+      );
     }
     return false;
   });
 }
 
+/** A field whose Return only looks something up. An address bar is not one: it can send. */
+const SEARCH_FIELD = /\bsearch\b(?!.*\b(?:address|url)\b)/i;
+
+/** Leaves out Return pressed right after a search field was clicked or filled in. */
+function withoutSearching(actions: readonly HostScreenAction[], tree: string) {
+  let searching = false;
+  return actions.filter((action) => {
+    if (action.kind === "key" && /^(?:return|enter)$/i.test(action.key))
+      return !(searching && !action.modifiers?.length && action.element === undefined);
+    if (action.kind === "wait") return true;
+    const row =
+      "element" in action && action.element !== undefined ? elementRow(tree, action.element) : null;
+    if (action.kind !== "type" || action.element !== undefined)
+      searching = Boolean(
+        row &&
+          (TEXT_FIELD.test(row.role) || /^combobox$/i.test(row.role)) &&
+          SEARCH_FIELD.test(row.label) &&
+          !/\baddress\b/i.test(row.label),
+      );
+    return true;
+  });
+}
+
 /** Sorts actions on a window: run them, ask the person, or let a model judge what they do. */
 export function actionsRisk(
-  actions: readonly HostScreenAction[],
+  given: readonly HostScreenAction[],
   observation: HostScreenObservation | undefined,
 ): "run" | "ask" | "judge" {
   if (!observation) return "ask";
+  const actions = withoutSearching(given, observation.tree);
   const named = actions.flatMap((action) => {
     if (action.kind === "menu") return action.path;
     const element = "element" in action ? action.element : undefined;
-    if (action.kind === "scroll" || element === undefined) return [];
+    if (action.kind === "scroll" || action.kind === "mark" || element === undefined) return [];
     return [elementRow(observation.tree, element)?.label ?? ""];
   });
   if (named.some(isConsequentialLabel)) return "ask";
   const rest = actions.filter((action) => {
     if (action.kind === "key") return screenKeyNeedsConfirm(action.key, action.modifiers);
-    if (action.kind !== "set") return true;
-    return !TEXT_FIELD.test(elementRow(observation.tree, action.element)?.role ?? "");
+    if (action.kind !== "set" && (action.kind !== "type" || action.element === undefined))
+      return true;
+    return !TEXT_FIELD.test(elementRow(observation.tree, action.element!)?.role ?? "");
   });
   // Every action counts towards secrets and line breaks; only the rest is worth a judgement.
   const risk = liveActionsRisk(actions, observation.tree);

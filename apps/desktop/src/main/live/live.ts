@@ -19,9 +19,10 @@ import { deviceName } from "../devices/user-device.js";
 import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { remoteServerOrigin } from "../windows/app-window.js";
+import { createBoxWatch } from "./box-watch.js";
 import { startLiveCapture } from "./live-capture.js";
 import { keyboardIdleSeconds } from "./live-keyboard.js";
-import { liveOverlayUrl } from "./live-overlay.js";
+import { createScreenMarks } from "./live-marks.js";
 import { liveHostScreen } from "./live-screen.js";
 import { readLiveSettings, writeLiveSettings } from "./live-settings.js";
 import type { Takeover } from "./live-takeover.js";
@@ -32,7 +33,6 @@ const PILL = { width: 280, height: 60 };
 const PANEL = { width: 400, height: 260 };
 const LIVE_PATH = "/app/live";
 const SAMPLE_MS = 100;
-const POINT_SHOWN_MS = 4_000;
 
 type Reopen = (focusComposer: boolean, afterOpen?: (win: BrowserWindow) => void) => void;
 
@@ -58,24 +58,18 @@ export function createLive(deps: {
   const platform = deps.platform ?? process.platform;
   const supported = platform === "darwin" || platform === "win32";
   const userData = app.getPath("userData");
-  const keyIdleSeconds = keyboardIdleSeconds(platform, () => powerMonitor.getSystemIdleTime());
+  const keyIdleSeconds = keyboardIdleSeconds(platform);
   let settings: DesktopLiveSettings | undefined;
   let registered = false;
   let bar: BrowserWindow | null = null;
   let barOrigin: string | null = null;
   let running: Running | null = null;
-  let overlay: BrowserWindow | null = null;
-  let overlayTimer: NodeJS.Timeout | undefined;
+  const marks = createScreenMarks(platform);
+  const boxWatch = createBoxWatch(keyIdleSeconds);
 
   const sendBar = (channel: "desktop.live.frame" | "desktop.live.control", value: string) => {
     if (bar && !bar.isDestroyed()) bar.webContents.send(channel, value);
   };
-
-  function closeOverlay() {
-    clearTimeout(overlayTimer);
-    if (overlay && !overlay.isDestroyed()) overlay.destroy();
-    overlay = null;
-  }
 
   function stop() {
     if (!running) return;
@@ -83,7 +77,7 @@ export function createLive(deps: {
     clearInterval(running.sampler);
     globalShortcut.unregister("Escape");
     running = null;
-    closeOverlay();
+    marks.clear();
   }
 
   function listenForEscape(takeover: Takeover) {
@@ -124,29 +118,8 @@ export function createLive(deps: {
 
   async function point(mark: HostScreenPoint) {
     if (!running) throw new HostScreenError("Live is not on, so nothing can be pointed at.");
-    closeOverlay();
-    const { bounds } = running.display;
-    const win = new Window({
-      ...bounds,
-      frame: false,
-      transparent: true,
-      hasShadow: false,
-      resizable: false,
-      movable: false,
-      focusable: false,
-      skipTaskbar: true,
-      show: false,
-      webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true },
-    });
-    overlay = win;
-    win.setIgnoreMouseEvents(true);
-    win.setAlwaysOnTop(true, "screen-saver");
-    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-    win.setContentProtection(true);
-    await win.loadURL(liveOverlayUrl(mark, bounds));
-    if (overlay !== win || win.isDestroyed()) return;
-    win.showInactive();
-    overlayTimer = setTimeout(closeOverlay, POINT_SHOWN_MS);
+    marks.clear();
+    await marks.draw(running.display, [mark]);
   }
 
   function close() {
@@ -317,14 +290,16 @@ export function createLive(deps: {
   handleIpc("desktop.live.close", () => close());
 
   return {
+    mark: marks.at,
     /** The screen driver as bots reach it, with the person's takeover in front of it. */
     screen: (inner: HostScreen) =>
       liveHostScreen(
         inner,
         {
-          current: () => running?.takeover ?? null,
+          current: () => running?.takeover ?? boxWatch.current(),
+          sharesPointer: platform === "win32",
           async pressingEscape(action) {
-            if (!running) return action();
+            if (!running) return boxWatch.pressingEscape(action);
             globalShortcut.unregister("Escape");
             try {
               return await action();

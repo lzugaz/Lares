@@ -43,7 +43,7 @@ export function liveActionsRisk(
 ): "harmless" | "confirm" | "judge" {
   let harmless = true;
   for (const action of actions) {
-    if (action.kind === "wait" || action.kind === "scroll") continue;
+    if (action.kind === "wait" || action.kind === "scroll" || action.kind === "mark") continue;
     if (
       action.kind === "key" &&
       !action.modifiers?.length &&
