@@ -1,32 +1,37 @@
 diff --git a/templates/nsis/include/extractAppPackage.nsh b/templates/nsis/include/extractAppPackage.nsh
-index f5470bf..f078771 100644
+index f5470bf..d4e1a28 100644
 --- a/templates/nsis/include/extractAppPackage.nsh
 +++ b/templates/nsis/include/extractAppPackage.nsh
-@@ -112,7 +112,9 @@
+@@ -98,6 +98,13 @@
+   Pop $R0
+   SetOutPath $R0
+ 
++  # The uninstaller removes all of the old app or none of it.
++  Var /GLOBAL oldAppRemains
++  StrCpy $oldAppRemains "false"
++  ${if} ${FileExists} "$appExe"
++    StrCpy $oldAppRemains "true"
++  ${endIf}
++
+   # Retry counter
+   StrCpy $R1 0
+ 
+@@ -112,7 +119,9 @@
      ${if} $R1 < 5
        # Try copying a few times before asking for a user action.
        Goto RetryExtract7za
 -    ${else}
-+    ${elseif} $emptyFolderInUse != "true"
-+      # Copying into a folder another program is using reports an error. With none of the old
-+      # app's files left to hold, the extraction below is safe without asking.
++    ${elseif} $oldAppRemains == "true"
++      # Without the old app, the error only means another program is using the folder, and the
++      # extraction below needs no answer.
        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDRETRY IDCANCEL AbortExtract7za
      ${endIf}
  
 diff --git a/templates/nsis/include/installUtil.nsh b/templates/nsis/include/installUtil.nsh
-index 4736774..16edf1b 100644
+index 4736774..c0121d6 100644
 --- a/templates/nsis/include/installUtil.nsh
 +++ b/templates/nsis/include/installUtil.nsh
-@@ -145,6 +145,8 @@ Function uninstallOldVersion
-   Var /GLOBAL installationDir
-   Var /GLOBAL uninstallString
-   Var /GLOBAL rootKey
-+  # Set when the old app's files are gone but its folder, in use by another program, is not.
-+  Var /GLOBAL emptyFolderInUse
- 
-   ClearErrors
-   Exch $rootKey
-@@ -216,7 +218,25 @@ Function uninstallOldVersion
+@@ -216,7 +216,23 @@ Function uninstallOldVersion
      IntOp $R5 $R5 + 1
  
      ${if} $R5 > 5
@@ -45,8 +50,6 @@ index 4736774..16edf1b 100644
 +        Exec '"$appExe"'
 +        SetErrorLevel 2
 +        Quit
-+      ${elseif} ${FileExists} "$installationDir\*.*"
-+        StrCpy $emptyFolderInUse "true"
 +      ${endIf}
 +      ClearErrors
 +      StrCpy $R0 0
