@@ -118,7 +118,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
     await act("search and return", [
       {
         kind: "click",
-        element: row(tree, /textfield.*Search|Search.*textfield/i) ?? row(tree, /"Search"/)!,
+        element: row(tree, /textfield "Search"/)!,
       },
       { kind: "type", text: "lares cats" },
       { kind: "key", key: "return" },
@@ -164,6 +164,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Mercury on real 
       emit: (event) => console.log("STEP", Date.now() - from, JSON.stringify(event)),
       signal: scope.signal,
       asks: false,
+      platform: "win32",
     });
     console.log(`RESULT direct ${Date.now() - from}ms ${JSON.stringify(result)}`);
     return result;
