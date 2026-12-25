@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { rm } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pollUntil } from "@lares/core/retry";
 import { getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -578,8 +579,8 @@ export function createAgentDesktopHostScreen(
         if (error instanceof AgentDesktopError && error.code === "TIMEOUT") return null;
         throw error;
       })) as { matches?: AgentDesktopNode[] } | null;
-      const inside = (data?.matches ?? []).filter((match) => !CONTAINER.test(match.role));
-      const field = inside.findLast((match) => match.ref_id && FIELD.test(match.role));
+      const inside = (data?.matches ?? []).filter((match) => !CONTAINER.test(match.role ?? ""));
+      const field = inside.findLast((match) => match.ref_id && FIELD.test(match.role ?? ""));
       // A list under a field can say it has the keyboard while the field is what takes the keys.
       return inside.length ? { ref: field?.ref_id } : null;
     };
@@ -587,37 +588,49 @@ export function createAgentDesktopHostScreen(
       intervalMs: 150,
       timeoutMs: FOCUS_WAIT_MS,
       signal,
-      onTimeout: (): { ref?: string } => ({}),
+      onTimeout: (): { ref: string | undefined } => ({ ref: undefined }),
     });
     return held.ref;
   }
 
-  /**
-   * Puts a line in through the clipboard, for apps that don't say which field has the keyboard.
-   * What the person had copied goes back; if it is not text, it can't, and nothing is pasted.
-   */
+  /** Takes what the person has copied, and gives back the way to return it. */
+  async function keepClipboard(app: string, signal: AbortSignal) {
+    const had = (await call(app, ["clipboard-get", "--format", "auto"], signal)) as {
+      text?: string;
+      file_urls?: string[];
+      path?: string;
+    } | null;
+    const picture = had?.path;
+    const back = had?.text
+      ? ["clipboard-set", "--", had.text]
+      : had?.file_urls?.length
+        ? ["clipboard-set", ...had.file_urls.map((file) => `--file-url=${file}`)]
+        : picture
+          ? ["clipboard-set", `--image=${picture}`]
+          : ["clipboard-clear"];
+    return async () => {
+      try {
+        await call(app, back, close.signal);
+      } finally {
+        if (picture) await rm(picture, { force: true });
+      }
+    };
+  }
+
+  /** Puts a line in through the clipboard, for apps that don't say which field takes the keys. */
   async function paste(
     found: Pick<Target, "name" | "windowId">,
     line: string,
     signal: AbortSignal,
   ) {
-    const had = (await call(found.name, ["clipboard-get", "--format", "auto"], signal)) as {
-      type?: string;
-      text?: string;
-    } | null;
-    if (had?.type && had.type !== "text" && had.type !== "empty")
-      throw new HostScreenError(
-        "Click where the text should go, then ask for it again.",
-        "no-field",
-      );
-    await call(found.name, ["clipboard-set", "--", line], signal);
+    const putBack = await keepClipboard(found.name, signal);
     try {
+      await call(found.name, ["clipboard-set", "--", line], signal);
       await pressKeys(found, { key: "v", modifiers: ["ctrl"] }, signal);
       // The app reads the clipboard when it gets to the key press.
       await sleep(PASTE_READ_MS, undefined, { signal });
     } finally {
-      const restore = had?.text ? ["clipboard-set", "--", had.text] : ["clipboard-clear"];
-      await call(found.name, restore, close.signal);
+      await putBack();
     }
   }
 

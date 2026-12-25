@@ -36,7 +36,8 @@ function windows(open: object[] = [own, editor]) {
   const run = vi.fn(async (args: readonly string[]): Promise<AgentDesktopEnvelope> => {
     if (args[0] === "list-windows") return { ok: true, data: state.open };
     commands.push([...args]);
-    if (args[0] === "find") return { ok: true, data: { matches: [{ ref_id: "@s1:e4" }] } };
+    if (args[0] === "find")
+      return { ok: true, data: { matches: [{ ref_id: "@s1:e4", role: "textfield" }] } };
     return { ok: true, data: {} };
   });
   const openPage = vi.fn(async (_url: string) => undefined);
