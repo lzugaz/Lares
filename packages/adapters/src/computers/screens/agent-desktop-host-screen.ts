@@ -323,14 +323,21 @@ export function createAgentDesktopHostScreen(
     else snapshots.delete(found.windowId);
     const lines: string[] = [];
     let truncated = data?.complete === false;
-    const visit = (node: AgentDesktopNode, depth: number) => {
+    const visit = (node: AgentDesktopNode, depth: number, within?: string) => {
+      // Rows that say nothing, or repeat the button or link they sit in, only cost reading time.
+      const says = node.name?.trim() || node.value?.trim() || node.description?.trim();
+      if (!node.ref_id && (!says || (node.role === "statictext" && node.name === within))) {
+        if (node.subtree_truncated) truncated = true;
+        for (const child of node.children ?? []) visit(child, depth, within);
+        return;
+      }
       if (lines.length >= HOST_SCREEN_MAX_ELEMENTS) {
         truncated = true;
         return;
       }
       lines.push(`${"  ".repeat(depth)}- ${row(node, snapshot)}`);
       if (node.subtree_truncated) truncated = true;
-      for (const child of node.children ?? []) visit(child, depth + 1);
+      for (const child of node.children ?? []) visit(child, depth + 1, node.name);
     };
     if (data?.tree) visit(data.tree, 0);
     for (const match of data?.matches ?? []) visit({ ...match, children: [] }, 0);

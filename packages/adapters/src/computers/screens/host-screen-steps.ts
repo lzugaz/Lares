@@ -37,7 +37,7 @@ const OPEN_WAIT_MS = 10_000;
 const UNKNOWN_WINDOW_WAIT_MS = 2_000;
 const LOOK_AGAIN_MS = 60;
 /** How long a page that is about to be read gets to load, and how often its title must hold. */
-const PAGE_WAIT_MS = 4_000;
+const PAGE_WAIT_MS = 6_000;
 const STEADY_LOOKS = 4;
 
 export function hostScreenSteps(options: {
@@ -96,10 +96,15 @@ export function hostScreenSteps(options: {
     );
   }
 
-  async function settled(steadily: boolean, signal: AbortSignal) {
+  /** Waits for what was opened to come forward, and with `page` for that page to have loaded. */
+  async function settled(signal: AbortSignal, page?: string) {
+    const host = page && new URL(page).hostname.replace(/^www\./, "");
+    // Until a page says what it is called, browsers show its address or that nothing is there.
+    const loading = (title: string) =>
+      host !== undefined && (title.includes(`${host}/`) || /^(?:new tab|untitled)\b/i.test(title));
     const inFrontNow = async () => {
       const window = (await front.windows(signal)).find((open) => !open.minimized);
-      return `${window?.id} ${window?.title}`;
+      return { key: `${window?.id} ${window?.title}`, title: window?.title ?? "" };
     };
     let last = await inFrontNow();
     let changed = false;
@@ -107,15 +112,16 @@ export function hostScreenSteps(options: {
     await pollUntil(
       async () => {
         const now = await inFrontNow();
-        steady = now === last ? steady + 1 : 0;
-        changed ||= now !== last;
+        const same = now.key === last.key;
+        steady = same ? steady + 1 : 0;
+        changed ||= !same;
         last = now;
         // A page's title changes more than once while it loads.
-        return changed && (!steadily || steady >= STEADY_LOOKS);
+        return changed && (!page || (steady >= STEADY_LOOKS && !loading(now.title)));
       },
       {
         intervalMs: 100,
-        timeoutMs: steadily ? PAGE_WAIT_MS : UNKNOWN_WINDOW_WAIT_MS,
+        timeoutMs: page ? PAGE_WAIT_MS : UNKNOWN_WINDOW_WAIT_MS,
         signal,
         onTimeout: () => true,
       },
@@ -174,7 +180,8 @@ export function hostScreenSteps(options: {
             if (browser?.openPage) await apps.start(browser.openPage, step.url);
             else await options.openPage(step.url);
             // Later steps are for the page, so its browser gets a moment to come forward.
-            if (report || index < steps.length - 1) await settled(report, signal);
+            if (report || index < steps.length - 1)
+              await settled(signal, report ? step.url : undefined);
           } else {
             const window = (await front.windows(signal)).find((open) => !open.minimized);
             if (!window)
