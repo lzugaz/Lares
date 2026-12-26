@@ -22,6 +22,9 @@ import {
   isWholeScreenRequest,
 } from "../screen-helper/screen-helper-session";
 
+/** Held at least this long, the microphone button is let go of to send. */
+const HOLD_MS = 500;
+
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 
 /** The floating box the shortcut opens: say or type something, and it is done on this computer. */
@@ -53,6 +56,8 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const [problem, setProblem] = useState("");
   const [listening, setListening] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
+  /** When the microphone button was pressed to start, for a hold that ends as it is let go. */
+  const heldSince = useRef(0);
   const busy = state.status === "working" || state.status === "asking";
   // A picture is only needed where the computer itself can't be looked at.
   const picture = computer?.allowed ? null : (capture?.image ?? null);
@@ -71,7 +76,10 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       setProblem("");
       setCapture(null);
       void ask.take().then(setCapture);
-      void ask.computer?.().then(setComputer);
+      void ask.computer?.().then((found) => {
+        setComputer(found);
+        if (found?.allowed) session.prepare({ deviceId: found.deviceId });
+      });
       input.current?.focus();
     };
     open();
@@ -183,7 +191,10 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
-                void run(question);
+                // Enter says "that was all" sooner than any silence can.
+                if (listening && (!question.trim() || question === dictation.state.transcript))
+                  dictation.submitHold();
+                else void run(question);
               }
             }}
           />
@@ -193,7 +204,20 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             aria-label={listening ? t`Stop listening` : t`Speak`}
             aria-pressed={listening}
             className={`absolute end-1.5 top-1.5 ${listening ? "text-foreground" : "text-muted-foreground"}`}
-            onClick={listen}
+            onPointerDown={(event) => {
+              if (event.button) return;
+              heldSince.current = listening ? 0 : Date.now();
+              if (!listening) listen();
+            }}
+            onPointerUp={() => {
+              if (heldSince.current && Date.now() - heldSince.current >= HOLD_MS)
+                dictation.submitHold();
+            }}
+            onClick={() => {
+              // A press that started listening goes on listening; keyboards only click.
+              if (!heldSince.current) listen();
+              heldSince.current = 0;
+            }}
           >
             <Mic />
           </Button>

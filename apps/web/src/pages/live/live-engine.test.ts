@@ -21,8 +21,10 @@ function setup(
   let play: (playing: boolean) => void = () => undefined;
   let voiceOver: (() => void) | undefined;
   const calls: string[] = [];
+  const prepared: (string | null)[] = [];
   const inputs: ScreenHelperInput[] = [];
   let say: (text: string) => void = () => undefined;
+  let gap: (text: string) => number = () => 0;
   let hear: Parameters<LiveDeps["ears"]["subscribe"]>[0] = () => undefined;
   let listens = 0;
   let control: (next: DesktopLiveControl) => void = () => undefined;
@@ -38,6 +40,7 @@ function setup(
         if (options.events) await new Promise(() => undefined);
       })();
     },
+    prepare: async ({ deviceId }) => prepared.push(deviceId),
     answer: async (askId, allow) => calls.push(`answer ${askId} ${allow}`),
     errorText: String,
   });
@@ -47,7 +50,8 @@ function setup(
     begin: async () => (options.refused?.() ? { problem: "Not allowed" } : { deviceId: "pc" }),
     ears: {
       interim: true,
-      listen: ({ onFinal, onVoice }) => {
+      listen: ({ onFinal, onVoice, endpointMs }) => {
+        gap = endpointMs;
         say = onFinal;
         voiceOver = onVoice;
         listens += 1;
@@ -92,6 +96,8 @@ function setup(
     calls,
     inputs,
     signals,
+    prepared,
+    gap: (text: string) => gap(text),
     spoken,
     play: (playing: boolean) => play(playing),
     voiceOver: () => voiceOver?.(),
@@ -117,6 +123,22 @@ describe("a Live session in the bar", () => {
     expect(calls).toEqual(["working true", "run open a new tab on pc", "working false"]);
     expect(engine.state().phase).toBe("listening");
     expect(listens()).toBe(2);
+  });
+
+  it("has the model ready when it starts and again after each request", async () => {
+    const { engine, prepared, say } = setup();
+    await engine.start();
+    expect(prepared).toEqual(["pc"]);
+    say("open a new tab");
+    await settled();
+    expect(prepared).toEqual(["pc", "pc"]);
+  });
+
+  it("waits less after a finished sentence and longer after an unfinished one", async () => {
+    const { engine, gap } = setup();
+    await engine.start();
+    expect(gap("Turn it down.")).toBeLessThan(gap("turn it down"));
+    expect(gap("turn it down and")).toBeGreaterThan(gap("turn it down"));
   });
 
   it("never lets speech answer what waits for a tap", async () => {

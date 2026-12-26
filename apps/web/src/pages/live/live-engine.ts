@@ -1,5 +1,6 @@
 import type { DesktopLiveControl } from "@lares/contracts";
 import {
+  endOfTurnSilenceMs,
   endsSpokenSentence,
   isCallBargeIn,
   isInterimCallBargeIn,
@@ -10,7 +11,10 @@ import {
 import type { ScreenHelperSession } from "../screen-helper/screen-helper-session";
 import { isWholeScreenRequest } from "../screen-helper/screen-helper-session";
 
-/** Server transcription gives no words until the person stops, so it ends a turn sooner. */
+/**
+ * The quiet gap where the words don't say whether they are finished. Server transcription gives
+ * none until the person stops, so it ends a turn sooner.
+ */
 const ENDPOINT_MS = { interim: 900, recorded: 700 };
 /** A plain command is usually done before this, and then its result says enough. */
 const PLAIN_ACKNOWLEDGE_MS = 1_200;
@@ -28,7 +32,7 @@ export interface LiveDeps {
   helper: ScreenHelperSession;
   ears: {
     listen(options: {
-      endpointMs: number;
+      endpointMs: (text: string) => number;
       onFinal: (text: string) => void;
       /** Set while Lares talks: called once the person clearly speaks over it. */
       onVoice?: () => void;
@@ -163,7 +167,11 @@ export function createLiveEngine(deps: LiveDeps) {
   function listen() {
     if (ended) return;
     deps.ears.listen({
-      endpointMs: deps.ears.interim ? ENDPOINT_MS.interim : ENDPOINT_MS.recorded,
+      endpointMs: (text) =>
+        endOfTurnSilenceMs({
+          text,
+          unsureMs: deps.ears.interim ? ENDPOINT_MS.interim : ENDPOINT_MS.recorded,
+        }),
       onFinal: (text) => {
         // While Lares talks, only a real interruption is the person; the rest is echo.
         const echo = deps.voice.speaking() ? !isCallBargeIn(text) : spokenMemory.isEcho(text);
@@ -224,6 +232,8 @@ export function createLiveEngine(deps: LiveDeps) {
     if (working) owed?.();
     if (working || status === "asking") return set({ phase: "working" });
     clearTimeout(acknowledge);
+    // Checking a step may have made a model on this computer let go of its instructions.
+    if (status === "done" || status === "failed") helper.prepare({ deviceId });
     if (state.phase !== "paused") set({ phase: "listening" });
     if (status === "failed") say(deps.voice.words.failed);
     // "On it" is followed by how it went, even when there is nothing else to tell.
@@ -254,6 +264,7 @@ export function createLiveEngine(deps: LiveDeps) {
         if (begun === "declined") return end();
         if ("problem" in begun) return couldNotStart(begun.problem);
         deviceId = begun.deviceId;
+        helper.prepare({ deviceId });
         unsubscribe.push(
           deps.desktop.onControl(control),
           helper.subscribe(follow),
