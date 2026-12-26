@@ -76,6 +76,8 @@ export const BotSchema = z.object({
   runErrorId: Id.nullable().default(null),
   computerMode: ComputerModeSchema,
   updatedAt: z.string(),
+  /** The newest message the viewer sees, or the bot's creation. Absent from older servers. */
+  lastMessageAt: z.string().optional(),
   createdAt: z.string(),
   voiceId: z.string().nullable(),
   autoSpeak: z.boolean(),

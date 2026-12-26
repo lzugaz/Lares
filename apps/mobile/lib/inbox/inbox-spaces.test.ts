@@ -11,8 +11,10 @@ import {
   canDeleteInboxSpace,
   deleteSpaceTitle,
   inboxHasNoChats,
+  inboxItemKey,
   inboxNeedsCreateHint,
   inboxSignal,
+  pinnedChats,
   removeInboxSpace,
   retryInboxSpaceFallback,
   selectInboxSpace,
@@ -66,6 +68,33 @@ const bot: MobileBot = {
 };
 
 describe("spaceInboxItems", () => {
+  it("lists bots and groups by their newest message, pinned tiles too", () => {
+    const group: InboxSpace["groups"][number] = {
+      id: "team",
+      spaceId: "space-work",
+      name: "Team",
+      pinned: false,
+      sectionId: null,
+      members: [],
+      preview: "",
+      unread: false,
+      updatedAt: "2026-05-01T00:00:00.000Z",
+      lastMessageAt: "2026-02-01T00:00:00.000Z",
+    };
+    const old = { ...bot, id: "old", lastMessageAt: "2026-01-01T00:00:00.000Z" };
+    const recent = { ...bot, id: "recent", lastMessageAt: "2026-03-01T00:00:00.000Z" };
+    const items = spaceInboxItems([
+      space({ isDefault: true, bots: [old, recent], groups: [group] }),
+    ]);
+    expect(items.map(inboxItemKey)).toEqual(["recent", "group-team", "old"]);
+    const pin = <T extends object>(chat: T) => ({ ...chat, pinned: true });
+    expect(
+      pinnedChats([pin(old), pin(recent)], [pin(group)], Date.now()).map((chat) =>
+        chat.kind === "bot" ? chat.bot.id : chat.group.id,
+      ),
+    ).toEqual(["recent", "team", "old"]);
+  });
+
   it("keeps the heading that marks guests on a lone default Space", () => {
     const lone = space({ isDefault: true, bots: [bot] });
     expect(spaceInboxItems([lone]).some((item) => item.type === "heading")).toBe(false);

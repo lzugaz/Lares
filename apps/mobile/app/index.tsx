@@ -79,7 +79,7 @@ import { chatRpc } from "../lib/inbox/chat-rpc";
 import type { CreateAction } from "../lib/inbox/create-chooser";
 import { onInboxChanged, onOpenChatFromInbox } from "../lib/inbox/inbox-changes";
 import { retainInboxValue } from "../lib/inbox/inbox-retention";
-import type { InboxItem, InboxSpace, PinnedChat } from "../lib/inbox/inbox-spaces";
+import type { InboxItem, InboxSpace } from "../lib/inbox/inbox-spaces";
 import {
   canDeleteInboxSpace,
   deleteSpaceTitle,
@@ -87,6 +87,7 @@ import {
   inboxItemKey,
   inboxNeedsCreateHint,
   inboxSignal,
+  pinnedChats,
   removeInboxSpace,
   retryInboxSpaceFallback,
   selectInboxSpace,
@@ -402,14 +403,11 @@ function Home({ embedded, onSelectSpace, onShareSelect }: InboxPaneProps & { emb
       );
     // Pins sit above the list as tiles, as on desktop.
     const otherSpaces = shownSpaces.filter((space) => space.id !== me?.spaceId);
-    const pinned: PinnedChat[] = [
-      ...[...visible, ...otherSpaces.flatMap((space) => space.bots)]
-        .filter((bot) => bot.pinned && !chatSnoozed(bot, snoozeNow))
-        .map((bot) => ({ kind: "bot" as const, bot })),
-      ...[...visibleGroups, ...otherSpaces.flatMap((space) => space.groups)]
-        .filter((group) => group.pinned && !chatSnoozed(group, snoozeNow))
-        .map((group) => ({ kind: "group" as const, group })),
-    ];
+    const pinned = pinnedChats(
+      [...visible, ...otherSpaces.flatMap((space) => space.bots)],
+      [...visibleGroups, ...otherSpaces.flatMap((space) => space.groups)],
+      snoozeNow,
+    );
     // A snoozed pin waits under Snoozed rather than in the tiles.
     const sidebarSpaces = inboxSpaces.map((space) => ({
       ...space,

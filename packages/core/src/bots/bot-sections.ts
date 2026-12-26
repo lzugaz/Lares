@@ -11,8 +11,27 @@ export type BotListSection<T> = {
 type SidebarLabels = { pinned: string; assistant?: string; bots?: string; unassigned: string };
 
 type Section = { id: string; name: string };
-type SectionedBot = { pinned: boolean; sectionId: string | null; isAssistant?: boolean };
+type DatedChat = { lastMessageAt?: string; updatedAt?: string };
+type SectionedBot = DatedChat & {
+  pinned: boolean;
+  sectionId: string | null;
+  isAssistant?: boolean;
+};
 
+/** When a chat last got a message. Servers before `lastMessageAt` send only `updatedAt`. */
+export function lastMessageTime(chat: DatedChat): string {
+  return chat.lastMessageAt ?? chat.updatedAt ?? "";
+}
+
+/** Chats as a phone lists texts: the newest message first. Ties and undated chats keep their order. */
+export function newestChatsFirst<T extends DatedChat>(chats: readonly T[]): T[] {
+  return [...chats].sort((a, b) => {
+    const [first, second] = [lastMessageTime(a), lastMessageTime(b)];
+    return first === second ? 0 : first < second ? 1 : -1;
+  });
+}
+
+/** Splits a chat list into its headed groups, each with the newest message first. */
 export function groupBotsForSidebar<T extends SectionedBot>(
   bots: readonly T[],
   sections: readonly Section[],
@@ -27,7 +46,7 @@ export function groupBotsForSidebar<T extends SectionedBot>(
   // their other bots, unless they filed or pinned it.
   let assistant: T | undefined;
 
-  for (const bot of bots) {
+  for (const bot of newestChatsFirst(bots)) {
     if (bot.pinned) {
       pinned.push(bot);
     } else if (bot.sectionId && knownSectionIds.has(bot.sectionId)) {

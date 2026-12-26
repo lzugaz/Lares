@@ -1,4 +1,4 @@
-import { chatSnoozed, chatWoke, groupBotsForSidebar } from "@lares/core";
+import { chatSnoozed, chatWoke, groupBotsForSidebar, lastMessageTime } from "@lares/core";
 
 type SidebarChat = {
   id: string;
@@ -8,6 +8,8 @@ type SidebarChat = {
   isAssistant?: boolean;
   sectionId: string | null;
   snoozedUntil?: string | null;
+  lastMessageAt?: string;
+  updatedAt?: string;
 };
 
 type SidebarSpace<TBot extends SidebarChat, TGroup extends SidebarChat> = {
@@ -58,6 +60,7 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
         pinned: item.chat.pinned,
         isAssistant: item.chat.isAssistant,
         sectionId: item.chat.sectionId,
+        lastMessageAt: lastMessageTime(item.chat),
         woke: chatWoke(item.chat, now),
       })),
       space.botSections,

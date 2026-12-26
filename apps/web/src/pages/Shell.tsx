@@ -553,7 +553,6 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
   const rosterDrop = useRosterDrop({
     rpc,
     bots,
-    reorderRosterBot: roster.reorderRosterBot,
     refreshBots,
     refreshGroupThread: (id) => refreshGroupThreadRef.current(id),
     activeGroupId,
@@ -704,7 +703,6 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
             draggedBotId={rosterDrop.draggedBotId}
             setDraggedBotId={rosterDrop.setDraggedBotId}
             chatMenu={chatMenu}
-            reorderRosterBot={roster.reorderRosterBot}
             activeSnapshot={activeSnapshot}
           />
         }

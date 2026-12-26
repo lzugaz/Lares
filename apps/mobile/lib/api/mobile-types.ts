@@ -31,6 +31,7 @@ export type MobileBot = Pick<
   | "archivedAt"
   | "unread"
   | "updatedAt"
+  | "lastMessageAt"
   | "computerMode"
   | "modelProvider"
   | "modelId"
@@ -82,6 +83,7 @@ export type MobileGroup = Pick<
   | "archivedAt"
   | "unread"
   | "updatedAt"
+  | "lastMessageAt"
   | "members"
 > &
   Partial<Pick<Group, "spaceId" | "snoozedUntil">>;

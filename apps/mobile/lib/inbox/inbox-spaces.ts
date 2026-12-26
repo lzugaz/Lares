@@ -1,5 +1,11 @@
 import type { SpaceBot, SpaceGroup } from "@lares/contracts";
-import { chatSnoozed, groupBotsForSidebar, logoAvatarNeedsAttention } from "@lares/core";
+import {
+  chatSnoozed,
+  groupBotsForSidebar,
+  lastMessageTime,
+  logoAvatarNeedsAttention,
+  newestChatsFirst,
+} from "@lares/core";
 import { ph, t } from "@lingui/core/macro";
 import { rpc, selectedSpaceId } from "../api/api";
 import { adoptDeletedSpaceFallback, selectSpace } from "../api/api-server";
@@ -42,6 +48,24 @@ export type PinnedChat =
   | { kind: "bot"; bot: MobileBot | SpaceBot }
   | { kind: "group"; group: MobileGroup | SpaceGroup };
 export type InboxItem = InboxSpaceItem | { type: "pinned"; chats: PinnedChat[] };
+
+/** Pinned chats as tiles, newest message first. A snoozed pin waits under Snoozed instead. */
+export function pinnedChats(
+  bots: readonly (MobileBot | SpaceBot)[],
+  groups: readonly (MobileGroup | SpaceGroup)[],
+  now: number,
+): PinnedChat[] {
+  const shown = (chat: MobileBot | SpaceBot | MobileGroup | SpaceGroup) =>
+    chat.pinned && !chatSnoozed(chat, now);
+  return newestChatsFirst([
+    ...bots
+      .filter(shown)
+      .map((bot) => ({ kind: "bot" as const, bot, lastMessageAt: lastMessageTime(bot) })),
+    ...groups
+      .filter(shown)
+      .map((group) => ({ kind: "group" as const, group, lastMessageAt: lastMessageTime(group) })),
+  ]);
+}
 
 /** A bot waiting on you: a question or an approval only you can answer. */
 export function botNeedsAttention(bot: MobileBot | SpaceBot): boolean {
@@ -130,6 +154,7 @@ export function spaceInboxItems(
         pinned: chat.pinned,
         isAssistant: chat.isAssistant,
         sectionId: chat.sectionId,
+        lastMessageAt: lastMessageTime(chat),
       })),
       ...space.groups.map((chat) => ({
         type: "group" as const,
@@ -137,11 +162,12 @@ export function spaceInboxItems(
         id: chat.id,
         pinned: chat.pinned,
         sectionId: chat.sectionId,
+        lastMessageAt: lastMessageTime(chat),
       })),
     ];
     const isSnoozed = (item: (typeof allChats)[number]) =>
       chatSnoozed(item.type === "bot" ? item.bot : item.group, now);
-    const snoozed = allChats.filter(isSnoozed);
+    const snoozed = newestChatsFirst(allChats.filter(isSnoozed));
     const chats = allChats.filter((item) => !isSnoozed(item));
     const items: InboxSpaceItem[] = [];
     // A Space with guests keeps its heading, which marks them, even as the only one.
