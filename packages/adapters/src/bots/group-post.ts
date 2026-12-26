@@ -146,3 +146,23 @@ export async function postToGroup(
   }
   return posted(committed.messageId);
 }
+
+/** Whether the bot belongs to a group other than this chat's, which post_to_group can post into. */
+export async function inAnotherGroup(
+  prisma: PrismaClient,
+  bot: { id: string; spaceId: string },
+  groupId: string | null,
+): Promise<boolean> {
+  const others = await prisma.chatGroup.findMany({
+    where: {
+      spaceId: bot.spaceId,
+      archivedAt: null,
+      thread: { isNot: null },
+      members: { some: { botId: bot.id } },
+      ...(groupId ? { id: { not: groupId } } : {}),
+    },
+    select: { id: true },
+    take: 1,
+  });
+  return others.length > 0;
+}

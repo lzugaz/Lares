@@ -26,6 +26,7 @@ import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect
 import { appendOutsideText, taskPromptIsOutside } from "../../approvals/review-target-sources.js";
 import { isPersonalAssistant } from "../../billing/shopping-status.js";
 import { loadGroupContext } from "../../bots/group-handoff.js";
+import { inAnotherGroup } from "../../bots/group-post.js";
 import { USER_CLOUD_AGENT_KEY_PREFIX } from "../../cloud-agents/cloud-agent-factory.js";
 import { recordComputerDisk } from "../../computers/computer-disk.js";
 import { routineSleepNotAfter, scheduleComputerSleep } from "../../computers/computer-idle.js";
@@ -813,18 +814,6 @@ export async function selectRunTools(
           orderBy: { createdAt: "asc" },
           take: BOT_DIRECTORY_LIMIT,
         });
-  // Another group the bot belongs to, which post_to_group can post into.
-  const otherGroups = await deps.prisma.chatGroup.findMany({
-    where: {
-      spaceId: run.spaceId,
-      archivedAt: null,
-      thread: { isNot: null },
-      members: { some: { botId: bot.id } },
-      ...(conversationThread.groupId ? { id: { not: conversationThread.groupId } } : {}),
-    },
-    select: { id: true },
-    take: 1,
-  });
   const personalAssistant = await isPersonalAssistant(deps.prisma, run.userId, bot);
   const builtins = [
     ...selectBuiltinToolsForRun({
@@ -878,7 +867,7 @@ export async function selectRunTools(
       fleetManagement: bot.fleetManagement,
       createBotsAllowed: await mayCreateBots(deps.prisma, run),
       hasTeammates: teammates.length > 0,
-      hasGroups: otherGroups.length > 0,
+      hasGroups: await inAnotherGroup(deps.prisma, bot, conversationThread.groupId),
       privateChat: Boolean(privateMemberUserId),
       followUpFromUser: sourceMessage?.role === "user",
       userComputer: userComputerShell,

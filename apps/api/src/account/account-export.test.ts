@@ -67,6 +67,7 @@ const botRecord = (id: string): Extract<AccountExportRecord, { type: "bot" }> =>
   teamChatRules: "",
   crossSpaceCommunication: false,
   dailyCheckIns: false,
+  checkInLevel: "normal",
   fleetManagement: true,
   replyMode: "chat",
   createdAt,
@@ -153,6 +154,7 @@ describe("account export archive", () => {
   it("preserves the check-in opt-out and defaults older archives to on", () => {
     expect(AccountExportRecordSchema.parse(botRecord("bot-1"))).toMatchObject({
       dailyCheckIns: false,
+      checkInLevel: "normal",
     });
     const { dailyCheckIns: _dailyCheckIns, ...olderRecord } = botRecord("bot-1");
     expect(AccountExportRecordSchema.parse(olderRecord)).toMatchObject({ dailyCheckIns: true });

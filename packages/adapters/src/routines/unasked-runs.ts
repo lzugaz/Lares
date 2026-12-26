@@ -18,7 +18,7 @@ type UnaskedBot = {
 };
 
 /** Whether it is a fair hour to message someone. Without a saved timezone any hour may be. */
-export function isSociableHour(now: Date, timeZone: string | null | undefined): boolean {
+function isSociableHour(now: Date, timeZone: string | null | undefined): boolean {
   if (!timeZone) return true;
   let hour: number;
   try {

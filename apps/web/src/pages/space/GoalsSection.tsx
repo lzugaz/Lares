@@ -28,6 +28,7 @@ export function GoalsSection({ botId }: { botId: string }) {
   const { data } = useQuery({ ...list, refetchOnMount: "always" });
   const change = useSave({
     stale: [list.queryKey],
+    failed: t`Could not update`,
     save: async (input: Change, rpc) => {
       const updated = await rpc.scratchpad.update({
         itemId: input.item.id,
@@ -130,9 +131,6 @@ export function GoalsSection({ botId }: { botId: string }) {
           );
         })}
       </div>
-      {change.error ? (
-        <div className="mt-2 text-body-sm text-destructive">{t`Could not update`}</div>
-      ) : null}
     </section>
   );
 }

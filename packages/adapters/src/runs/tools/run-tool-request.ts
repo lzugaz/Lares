@@ -825,10 +825,7 @@ function uncheckedPress(why: UncheckedPress): { error: string } {
  */
 const OWNER_SETTINGS = ["model", "thinkingLevel", "voice", "readAloud", ...BOT_SETTING_ARGS];
 
-/**
- * Everything a bot may change on itself. Credentials, access, approvals and turning tools back
- * on stay in Settings.
- */
+// All a bot may change on itself; credentials, access, approvals and re-enabling tools are not here.
 const OWN_FIELDS = new Set([
   ...OWNER_SETTINGS,
   "name",
