@@ -10375,11 +10375,6 @@ msgstr "Berichten mogen maximaal {limit} tekens bevatten."
 msgid "Messages in this folder will appear here."
 msgstr "Berichten in deze map verschijnen hier."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Stuurt jou eerst een bericht"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Berichten, chatgeschiedenis, botinstructies, herinneringen, bijlagen, schermafbeeldingen en content van gekoppelde apps worden verstuurd om je bots te laten werken, inclusief routines."
@@ -18306,6 +18301,11 @@ msgstr "Schrijf wat deze routine moet doen."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Typ wat je nodig hebt. Het antwoord komt in deze chat."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Stuurt jou eerst een bericht"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -10369,11 +10369,6 @@ msgstr "Pesan maksimal {limit} karakter."
 msgid "Messages in this folder will appear here."
 msgstr "Pesan dalam folder ini akan muncul di sini."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Mengirim pesan lebih dulu"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Pesan, riwayat obrolan, instruksi bot, memori, lampiran, tangkapan layar, dan konten aplikasi terhubung dikirim untuk menjalankan bot Anda, termasuk rutinitas."
@@ -18300,6 +18295,11 @@ msgstr "Tulis apa yang harus dilakukan rutinitas ini."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Tulis yang Anda butuhkan. Jawabannya muncul di obrolan ini."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Mengirim pesan lebih dulu"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

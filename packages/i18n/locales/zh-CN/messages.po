@@ -10375,11 +10375,6 @@ msgstr "消息最多 {limit} 个字符。"
 msgid "Messages in this folder will appear here."
 msgstr "此文件夹中的邮件会显示在这里。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "主动给你发消息"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "消息、聊天记录、Bot 指令、记忆、附件、截图及已连接应用的内容会被发送，以运行你的 Bot，包括例行任务。"
@@ -18306,6 +18301,11 @@ msgstr "写下此例行任务要做的事。"
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "写下你的需求，它会在这个聊天中回复。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "主动给你发消息"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

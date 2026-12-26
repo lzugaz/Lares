@@ -10375,11 +10375,6 @@ msgstr "يمكن أن يصل طول الرسائل إلى {limit} حرف."
 msgid "Messages in this folder will appear here."
 msgstr "تظهر هنا رسائل هذا المجلد."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "يراسلك أولاً"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "تُرسَل الرسائل وسجل المحادثات وتعليمات البوت والذكريات والمرفقات ولقطات الشاشة ومحتوى التطبيقات المتصلة لتشغيل بوتاتك، بما في ذلك الروتينات."
@@ -18306,6 +18301,11 @@ msgstr "اكتب ما يجب أن يفعله هذا الروتين."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "اكتب ما تحتاج إليه، وسيرد في هذه المحادثة."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "يراسلك أولاً"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

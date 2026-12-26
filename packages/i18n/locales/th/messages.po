@@ -10369,11 +10369,6 @@ msgstr "ข้อความยาวได้ไม่เกิน {limit} ต
 msgid "Messages in this folder will appear here."
 msgstr "อีเมลในโฟลเดอร์นี้จะแสดงที่นี่"
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "ส่งข้อความหาคุณก่อน"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "ข้อความ, ประวัติแชท, คำสั่งของบอท, ความจำ, ไฟล์แนบ, สกรีนช็อต และเนื้อหาจากแอปที่เชื่อมต่อ จะถูกส่งเพื่อรันบอท รวมถึงรูทีนด้วย"
@@ -18300,6 +18295,11 @@ msgstr "เขียนว่ารูทีนนี้ควรทำอะไ
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "พิมพ์สิ่งที่คุณต้องการ บอตจะตอบในแชทนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "ส่งข้อความหาคุณก่อน"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

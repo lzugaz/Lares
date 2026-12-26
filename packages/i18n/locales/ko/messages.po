@@ -10375,11 +10375,6 @@ msgstr "메시지는 최대 {limit}자까지 입력할 수 있습니다."
 msgid "Messages in this folder will appear here."
 msgstr "이 폴더의 메시지가 여기에 표시됩니다."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "먼저 메시지 보내기"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "자동 실행을 포함해 봇을 실행하기 위해 메시지, 채팅 기록, 봇 지침, 기억, 첨부 파일, 스크린샷, 연결된 앱의 콘텐츠가 전송됩니다."
@@ -18306,6 +18301,11 @@ msgstr "이 자동 실행이 할 일을 적어 주세요."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "필요한 것을 적으면 이 채팅에서 답합니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "먼저 메시지 보내기"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

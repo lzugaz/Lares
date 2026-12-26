@@ -10375,11 +10375,6 @@ msgstr "הודעות יכולות להכיל עד {limit} תווים."
 msgid "Messages in this folder will appear here."
 msgstr "הודעות מהתיקייה הזו יופיעו כאן."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "כותב לך ראשון"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "הודעות, היסטוריית צ׳אט, הוראות בוטים, זיכרונות, קבצים מצורפים, צילומי מסך ותוכן מאפליקציות מחוברות נשלחים כדי להפעיל את הבוטים שלך, כולל רוטינות."
@@ -18306,6 +18301,11 @@ msgstr "יש לכתוב מה הרוטינה הזו צריכה לעשות."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "כתבו מה שאתם צריכים. התשובה תגיע בצ'אט הזה."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "כותב לך ראשון"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -10375,11 +10375,6 @@ msgstr "Tin nhắn tối đa {limit} ký tự."
 msgid "Messages in this folder will appear here."
 msgstr "Thư trong thư mục này sẽ xuất hiện ở đây."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Nhắn cho bạn trước"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Tin nhắn, lịch sử hội thoại, chỉ dẫn của trợ lý, bộ nhớ, tệp đính kèm, ảnh chụp màn hình và nội dung ứng dụng đã kết nối được gửi đi để chạy trợ lý của bạn, kể cả tác vụ định kỳ."
@@ -18306,6 +18301,11 @@ msgstr "Viết việc tác vụ định kỳ này cần làm."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Viết điều bạn cần. Bot sẽ trả lời ngay trong cuộc trò chuyện này."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Nhắn cho bạn trước"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

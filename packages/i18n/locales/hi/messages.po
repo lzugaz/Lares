@@ -10375,11 +10375,6 @@ msgstr "संदेश अधिकतम {limit} वर्णों के ह
 msgid "Messages in this folder will appear here."
 msgstr "इस फ़ोल्डर के संदेश यहाँ दिखेंगे।"
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "आपको पहले संदेश भेजता है"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "आपके बॉट चलाने के लिए, रूटीन्स सहित, संदेश, चैट इतिहास, बॉट निर्देश, मेमोरी, अटैचमेंट, स्क्रीनशॉट और कनेक्टेड ऐप की सामग्री भेजी जाती है।"
@@ -18306,6 +18301,11 @@ msgstr "लिखें कि इस रूटीन को क्या कर
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "आपको जो चाहिए, लिखें। जवाब इसी चैट में मिलेगा।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "आपको पहले संदेश भेजता है"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -10375,11 +10375,6 @@ msgstr "Сообщение может содержать не более {limit}
 msgid "Messages in this folder will appear here."
 msgstr "Здесь появятся письма из этой папки."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Пишет вам первым"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Сообщения, история чата, инструкции ботов, воспоминания, вложения, снимки экрана и содержимое подключённых приложений отправляются для работы ваших ботов, включая задачи."
@@ -18306,6 +18301,11 @@ msgstr "Опишите, что должна делать эта задача."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Напишите, что вам нужно. Ответ придёт в этот чат."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Пишет вам первым"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -42,7 +42,7 @@ test("the personal assistant has its own heading, goals and say in how often it 
   await captureScreenshot(page, testInfo, "assistant-panel-goals");
 
   await openBotSettings(page);
-  const pace = settings.getByRole("combobox", { name: "Messages you first" });
+  const pace = settings.getByRole("combobox", { name: "Writes to you first" });
   await pace.click();
   await page.getByRole("option", { name: "Less often" }).click();
   await captureScreenshot(page, testInfo, "assistant-messages-you-first");

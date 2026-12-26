@@ -10375,11 +10375,6 @@ msgstr "Les messages peuvent contenir jusqu’à {limit} caractères."
 msgid "Messages in this folder will appear here."
 msgstr "Les messages de ce dossier apparaîtront ici."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Vous écrit en premier"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Les messages, l'historique des discussions, les instructions des bots, les souvenirs, les pièces jointes, les captures d'écran et le contenu des applications connectées sont envoyés pour faire fonctionner vos bots, y compris les routines."
@@ -18306,6 +18301,11 @@ msgstr "Décrivez ce que cette routine doit faire."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Écrivez ce qu'il vous faut. La réponse arrive dans cette discussion."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Vous écrit en premier"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -10375,11 +10375,6 @@ msgstr "メッセージは最大{limit}文字までです。"
 msgid "Messages in this folder will appear here."
 msgstr "このフォルダー内のメッセージがここに表示されます。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "自分から連絡"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "メッセージ、チャット履歴、ボットの指示、メモリ、添付ファイル、スクリーンショット、接続アプリのコンテンツが、ルーティンを含むボットの実行のために送信されます。"
@@ -18306,6 +18301,11 @@ msgstr "このルーティンで行うことを書いてください。"
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "必要なことを入力すると、このチャットで返事が来ます。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "自分から連絡"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -10376,11 +10376,6 @@ msgstr "訊息最多 {limit} 個字元。"
 msgid "Messages in this folder will appear here."
 msgstr "這個資料夾的郵件會顯示在這裡。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "主動傳訊息給你"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "為了執行機器人與例行任務，會傳送訊息、聊天紀錄、機器人指令、記憶、附件、螢幕截圖，以及已連接應用程式的內容。"
@@ -18307,6 +18302,11 @@ msgstr "寫下此例行任務要做的事。"
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "寫下你的需求，它會在這個聊天中回覆。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "主動傳訊息給你"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

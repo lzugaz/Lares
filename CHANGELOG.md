@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Goals.** Tell Wick about something big, such as a trip or a move, and it makes a plan, starts on the first step and shows its progress in its panel. You can tick steps yourself.
 - **Wick keeps watching.** When tickets are not on sale yet or something is sold out, Wick sets up its own check, tells you when that changes and then stops. Other bots offer to.
-- **Wick can speak up first.** Now and then it offers one useful thing it noticed, during the day where you are. **Messages you first** in its settings sets how often: never, less often, normal or more often.
+- **Wick can speak up first.** Now and then it offers one useful thing it noticed, during the day where you are. **Writes to you first** in its settings sets how often: never, less often, normal or more often.
 - **Personal assistant has its own heading** in the sidebar.
 - **Wick's panel shows what it did lately and what it remembers** without opening its settings.
 

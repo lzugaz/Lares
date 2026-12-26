@@ -10370,11 +10370,6 @@ msgstr "Повідомлення може мати до {limit} символів
 msgid "Messages in this folder will appear here."
 msgstr "Тут з’являться листи з цієї папки."
 
-#: apps/web/src/components/whats-new/catalog.ts
-#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-msgid "Messages you first"
-msgstr "Пише вам першим"
-
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Повідомлення, історія чатів, інструкції ботів, спогади, вкладення, знімки екрана й вміст під'єднаних застосунків надсилаються для роботи ваших ботів, зокрема рутин."
@@ -18301,6 +18296,11 @@ msgstr "Напишіть, що має робити ця рутина."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Напишіть, що вам потрібно. Відповідь прийде в цей чат."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Пише вам першим"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"

@@ -13,7 +13,7 @@ Wick sits under **Personal assistant** in the sidebar. Its panel lists:
 - **Goals**: bigger things with a plan. Ask for one ("help me plan a week in Lisbon") and Wick writes the steps, starts on the first and keeps them current. Tick a step yourself, or choose **Finish goal**.
 - Its routines, what it finished lately, and what it remembers about you.
 
-When something is not ready yet, such as tickets not on sale, Wick sets up its own check, messages you when that changes and then stops. It can also message you first with something useful. **Messages you first** in its settings sets how often, or **Never**. These messages come between 9:00 and 20:00 in your time zone. In them Wick can look things up but cannot send, buy or book anything. They use your model like any other message.
+When something is not ready yet, such as tickets not on sale, Wick sets up its own check, messages you when that changes and then stops. It can also message you first with something useful. **Writes to you first** in its settings sets how often, or **Never**. These messages come between 9:00 and 20:00 in your time zone. In them Wick can look things up but cannot send, buy or book anything. They use your model like any other message.
 
 Wick also helps with shopping: it finds and compares products, [watches a price](routines.md#a-products-price), reports your [spending limit](approvals.md#spending-limit) and what counts against it, prepares a purchase up to your approval, and follows orders and returns through your connected apps and the browser. It cannot change a limit or skip an approval, and it answers about your spending only in your own chat with it.
 

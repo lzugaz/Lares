@@ -111,7 +111,7 @@ export function CheckInLevelRow({
       htmlFor={id}
       className="flex min-h-12 items-center justify-between gap-3 text-body text-foreground"
     >
-      <Trans>Messages you first</Trans>
+      <Trans>Writes to you first</Trans>
       <OptionSelect
         id={id}
         className="w-fit max-w-2/3"

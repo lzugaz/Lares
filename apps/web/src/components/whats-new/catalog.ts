@@ -21,7 +21,7 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       line: msg`Bigger things get a plan, and you can see how far along it is.`,
     },
     {
-      title: msg`Messages you first`,
+      title: msg`Writes to you first`,
       line: msg`Wick can bring you something useful. Choose how often in its settings.`,
     },
   ],
