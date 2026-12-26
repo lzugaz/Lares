@@ -1,6 +1,7 @@
 import type { ConnectorTool } from "@lares/adapter-kit";
 import {
   MAX_SCRATCHPAD_STEPS,
+  SCRATCHPAD_NOTES_MAX_LENGTH,
   SCRATCHPAD_STEP_MAX_LENGTH,
   TICKET_COMMENT_MAX_LENGTH,
   TICKET_DESCRIPTION_MAX_LENGTH,
@@ -8,10 +9,7 @@ import {
   TICKET_STATUSES,
   TICKET_TITLE_MAX_LENGTH,
 } from "@lares/contracts";
-import {
-  SCRATCHPAD_NOTES_MAX_LENGTH,
-  SCRATCHPAD_TITLE_MAX_LENGTH,
-} from "../tasks/scratchpad-tools.js";
+import { SCRATCHPAD_TITLE_MAX_LENGTH } from "../tasks/scratchpad-tools.js";
 import { SCHEDULE_TIMING_FIELDS } from "./schedule-tools.js";
 
 const scheduleCreateProperties = {

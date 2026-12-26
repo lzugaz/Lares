@@ -11503,6 +11503,7 @@ msgstr "काम नहीं कर रहा"
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 msgid "Notes"
 msgstr "नोट्स"
 

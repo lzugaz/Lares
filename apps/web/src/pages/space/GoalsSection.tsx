@@ -1,4 +1,5 @@
 import type { ScratchpadItem } from "@lares/contracts";
+import { SCRATCHPAD_NOTES_MAX_LENGTH } from "@lares/contracts";
 import { isGoal, orderedGoals } from "@lares/core";
 import { writeSaved } from "@lares/core/query";
 import {
@@ -9,14 +10,17 @@ import {
   CollapsibleTrigger,
   Progress,
   SectionHeading,
+  Textarea,
 } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 
 type Change =
   | { item: ScratchpadItem; steps: NonNullable<ScratchpadItem["steps"]> }
+  | { item: ScratchpadItem; notes: string }
   | { item: ScratchpadItem; status: "open" | "done" };
 
 /** The bot's goals: what each is, how far along it is, and its steps behind a tap. */
@@ -29,11 +33,8 @@ export function GoalsSection({ botId }: { botId: string }) {
   const change = useSave({
     stale: [list.queryKey],
     failed: t`Could not update`,
-    save: async (input: Change, rpc) => {
-      const updated = await rpc.scratchpad.update({
-        itemId: input.item.id,
-        ...("steps" in input ? { steps: input.steps } : { status: input.status }),
-      });
+    save: async ({ item, ...patch }: Change, rpc) => {
+      const updated = await rpc.scratchpad.update({ itemId: item.id, ...patch });
       await writeSaved(queryClient, list.queryKey, (current) =>
         (current ?? [])
           .map((item) => (item.id === updated.id ? updated : item))
@@ -117,6 +118,11 @@ export function GoalsSection({ botId }: { botId: string }) {
                     </li>
                   ))}
                 </ul>
+                <GoalNotes
+                  id={`${goal.id}-notes`}
+                  notes={goal.notes}
+                  onSave={(notes) => change.run({ item: goal, notes })}
+                />
                 <Button
                   variant="ghost"
                   size="sm"
@@ -132,5 +138,43 @@ export function GoalsSection({ botId }: { botId: string }) {
         })}
       </div>
     </section>
+  );
+}
+
+/** What the assistant has worked out for a goal, open to the person's corrections. */
+function GoalNotes({
+  id,
+  notes,
+  onSave,
+}: {
+  id: string;
+  notes: string;
+  onSave: (notes: string) => void;
+}) {
+  // Null while untouched, so notes the assistant adds meanwhile still show. A draft stays until it
+  // is saved, so a failed save loses nothing.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  if (!editing && draft !== null && draft.trim() === notes) setDraft(null);
+  return (
+    <div className="mt-2">
+      <label htmlFor={id} className="mb-1 block text-label text-muted-foreground">
+        <Trans>Notes</Trans>
+      </label>
+      <Textarea
+        id={id}
+        dir="auto"
+        rows={2}
+        maxLength={SCRATCHPAD_NOTES_MAX_LENGTH}
+        className="max-h-60"
+        value={draft ?? notes}
+        onChange={(event) => setDraft(event.target.value)}
+        onFocus={() => setEditing(true)}
+        onBlur={() => {
+          setEditing(false);
+          if (draft !== null && draft.trim() !== notes) onSave(draft.trim());
+        }}
+      />
+    </div>
   );
 }

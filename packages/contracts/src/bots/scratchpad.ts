@@ -3,6 +3,7 @@ import { ConversationModeSchema, Id } from "../ids.js";
 
 export const ScratchpadItemStatusSchema = z.enum(["open", "parked", "done"]);
 
+export const SCRATCHPAD_NOTES_MAX_LENGTH = 4_000;
 export const MAX_SCRATCHPAD_STEPS = 20;
 export const SCRATCHPAD_STEP_MAX_LENGTH = 200;
 
@@ -37,7 +38,7 @@ export const CreateScratchpadItemInput = z.object({
   botId: Id,
   title: ScratchpadItemTitle,
   status: ScratchpadItemStatusSchema.default("open"),
-  notes: z.string().max(4_000).default(""),
+  notes: z.string().max(SCRATCHPAD_NOTES_MAX_LENGTH).default(""),
   /** The mode the member drafted under, so a switch since refuses the item instead of moving it. */
   conversationMode: ConversationModeSchema.optional(),
 });

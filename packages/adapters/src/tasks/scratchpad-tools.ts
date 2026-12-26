@@ -1,6 +1,7 @@
 import type { ScratchpadStep } from "@lares/contracts";
 import {
   MAX_SCRATCHPAD_STEPS,
+  SCRATCHPAD_NOTES_MAX_LENGTH,
   SCRATCHPAD_STEP_MAX_LENGTH,
   ScratchpadStepsSchema,
 } from "@lares/contracts";
@@ -12,7 +13,6 @@ export type ScratchpadStatus = (typeof SCRATCHPAD_STATUSES)[number];
 export const OPEN_SCRATCHPAD_STATUSES: ScratchpadStatus[] = ["open", "parked"];
 
 export const SCRATCHPAD_TITLE_MAX_LENGTH = 200;
-export const SCRATCHPAD_NOTES_MAX_LENGTH = 4_000;
 
 export type ScratchpadToolDeps = {
   prisma: PrismaClient;

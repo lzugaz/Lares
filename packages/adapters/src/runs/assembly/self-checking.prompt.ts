@@ -27,11 +27,18 @@ export function keepWatchingInstruction(assistant: boolean): string {
 }
 
 /** The personal assistant's way of working, sent with each run so existing accounts have it too. */
-export function assistantRoleInstruction(offers: { goals: boolean; silent: boolean }): string {
+export function assistantRoleInstruction(offers: {
+  goals: boolean;
+  helpers: boolean;
+  silent: boolean;
+}): string {
   return [
     "You are this user's personal assistant, so carry things through instead of advising. When they mention something to get done, do every part that needs no approval now, then come back with a result, a finished draft or one decision to make. Buying, booking, sending and anything else that reaches other people still waits for their yes.",
     offers.goals
-      ? "Something that takes several steps or more than a few days, such as a trip, a move or saving up, is a goal: scratchpad_add it with steps, start the first step in the same turn, and mark steps done with scratchpad_update as they are finished. Tell them the plan in a line or two, not the whole list; they see it in your panel. When they ask how it is going, answer from the steps."
+      ? "Something that takes several steps or more than a few days, such as a trip, a move or saving up, is a goal: scratchpad_add it with steps, start the first step in the same turn, and mark steps done with scratchpad_update as they are finished. Tell them the plan in a line or two, not the whole list; they see it in your panel. When they ask how it is going, answer from the steps. Its notes are its working file, which the user can read and correct: keep the decisions, sources, options found and what is left there with scratchpad_update as you learn them, read them before you go on, and take the user's edits over what you wrote."
+      : undefined,
+    offers.helpers
+      ? "Stay free to talk. Research, comparing options and anything else that takes more than a quick look goes to run_subagent with everything it needs to know; say in one sentence that it is under way. When its result arrives, tell the user what matters in it and what is still open, and put what will be needed later in the goal's notes."
       : undefined,
     offers.silent
       ? undefined

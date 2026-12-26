@@ -39,6 +39,12 @@ test("the personal assistant has its own heading, goals and say in how often it 
   await goals.getByRole("button", { name: /Week in Lisbon/ }).click();
   await goals.getByRole("checkbox", { name: "Compare flights" }).click();
   await expect(goals).toContainText("2 of 3 steps");
+  const notes = goals.getByRole("textbox", { name: "Notes" });
+  await notes.fill("Fly from Boston, not New York.");
+  await notes.blur();
+  await expect
+    .poll(async () => (await rpc<Array<{ notes: string }>>(page, "scratchpad/list", { botId }))[0])
+    .toMatchObject({ notes: "Fly from Boston, not New York." });
   await captureScreenshot(page, testInfo, "assistant-panel-goals");
 
   await openBotSettings(page);

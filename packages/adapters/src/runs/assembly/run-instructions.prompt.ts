@@ -545,6 +545,9 @@ export function userTurnInstructions(parts: {
           goals: ["scratchpad_add", "scratchpad_update"].every((name) =>
             builtinOffered(parts.disabledBuiltinTools, name),
           ),
+          helpers:
+            Boolean(parts.backgroundHelpersAllowed) &&
+            builtinOffered(parts.disabledBuiltinTools, "run_subagent"),
           silent: Boolean(parts.silentReplyAllowed),
         })
       : undefined,

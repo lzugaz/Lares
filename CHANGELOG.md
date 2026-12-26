@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Goals keep notes.** Wick writes what it found and decided into a goal's notes. You can correct them, and it goes by your version.
+
+### Changed
+
+- **Wick stays free to talk.** Longer research goes to a helper in the background, and the result comes back to the same chat.
+
 ## [0.1.13] - 2026-12-26
 
 ### Added
