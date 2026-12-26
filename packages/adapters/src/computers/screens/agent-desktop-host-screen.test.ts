@@ -76,6 +76,23 @@ describe("agent-desktop host screen", () => {
     expect(calls).toContainEqual(["screenshot", "--window-id", "w-8"]);
   });
 
+  it("lists the windows once for calls right after each other, and again once something acts", async () => {
+    const { screen, calls } = cli();
+    const lists = () => calls.filter(([name]) => name === "list-windows").length;
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
+    await screen.front.windows(scope.signal);
+    await screen.observe(scope, "Notepad", { image: false });
+    expect(lists()).toBe(1);
+    await screen.act(scope, "Notepad", [{ kind: "set", element: 1, value: "list-windows" }], {
+      observe: false,
+    });
+    await screen.front.windows(scope.signal);
+    expect(lists()).toBe(2);
+    now.mockReturnValue(1_050);
+    await screen.front.windows(scope.signal);
+    expect(lists()).toBe(3);
+  });
+
   it("narrows rows to a query without letting it read as a flag", async () => {
     const { screen, calls } = cli({
       find: () =>

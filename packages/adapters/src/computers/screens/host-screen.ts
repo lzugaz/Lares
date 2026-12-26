@@ -125,6 +125,8 @@ export const hostScreenMethods = {
     app,
     actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS),
     front,
+    /** False when nobody will read the window afterwards. */
+    observe: z.boolean().optional(),
   },
 };
 
@@ -210,7 +212,7 @@ export interface HostScreen {
     scope: HostScreenScope,
     app: string,
     actions: readonly HostScreenAction[],
-    options?: { front?: boolean },
+    options?: { front?: boolean; observe?: boolean },
   ): Promise<HostScreenActResult>;
   /** Installed apps and open windows. */
   apps?(scope: HostScreenScope): Promise<HostScreenApps>;
@@ -260,14 +262,15 @@ export function boundedHostScreenTree(tree: string, truncated: boolean): string 
 
 /**
  * Runs actions in order until one is refused, then looks at the window. Actions that ran stay
- * counted even when that look fails, so the bot never repeats them blindly.
+ * counted even when that look fails, so the bot never repeats them blindly. Without `look` it is left out unless an
+ * action was refused.
  */
 export async function actThenObserve(
   signal: AbortSignal,
   actions: readonly HostScreenAction[],
   perform: (action: HostScreenAction) => Promise<void>,
   observe: () => Promise<HostScreenObservation>,
-  guard?: HostScreenScope["guard"],
+  { guard, look = true }: { guard?: HostScreenScope["guard"]; look?: boolean } = {},
 ): Promise<HostScreenActResult> {
   let completed = 0;
   let error: string | undefined;
@@ -282,6 +285,7 @@ export async function actThenObserve(
     }
     completed += 1;
   }
+  if (!look && !error) return { completed };
   // Let the app redraw before the look that shows the result.
   await sleep(300, undefined, { signal });
   try {
