@@ -114,8 +114,8 @@ Some shops block automated browsers. If one does, finish that step yourself in t
 
 **Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
-opens a small box above your other windows. Type what you want, or press the microphone and say it,
-and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
+opens a small box above your other windows. Type what you want, or press the microphone and say it
+(hold it and let go to send, or press Enter, to skip the wait for silence), and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
 takes part and nothing is written to a chat. The box shows each step and the result, and stays
 open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. Choose another shortcut by
 clicking it in settings; it must include Command, Control or Alt.
@@ -127,6 +127,12 @@ code editor. Join them with "and": "open YouTube and click the first video", "op
 npm install and npm test". They are recognized in English, and only when that is clearly all you
 said; if what you named is not plainly on the screen, your model takes over from there. Everything else goes to the model you chose for yourself, which reads
 the window's text first and takes a picture only when it needs one.
+
+**It starts before your model has finished.** When a request takes several steps, each one runs as
+soon as your model has written it and begun the next. A step that needs your approval waits for it,
+and so does everything after that step. A model that runs on your computer or network is loaded and
+given its instructions when the box opens, so your first request does not wait for that; a hosted
+model is asked nothing until you ask for something.
 
 **On Windows it uses the real mouse and keyboard** in the window in front: click, double click, right
 click, drag, scroll and type. Move the mouse or press a key yourself and it pauses, then goes on
@@ -186,7 +192,8 @@ computer until you stop?** A small pill then stays on top of your other windows,
 is listening or what it is doing, and **Stop**. It grows only when there is something to read or
 tap, and you can drag it. It doesn't take focus, so you stay in the window you were using.
 
-**Talking.** Each request is heard when you pause. A new request stops the work in hand, and talking
+**Talking.** Each request is heard when you pause: soon after a plain command or a finished
+sentence, a little later when your last words sound unfinished. A new request stops the work in hand, and talking
 over a spoken reply stops it. Replies are spoken when a voice is connected and shown otherwise.
 
 **What asks first** is the same as in the box. Speech never answers **Approve** or **Skip**.
