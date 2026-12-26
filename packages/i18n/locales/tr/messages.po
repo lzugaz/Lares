@@ -537,6 +537,11 @@ msgstr "{daysBehind, plural, one {Bu sunucu {latestRelease} sürümünün # gün
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} bu bilgisayarda yüklü değil."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{total} adımdan {done} tamam"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{server} üzerinde {email}"
@@ -2712,6 +2717,10 @@ msgstr "En iyi kalite"
 msgid "Better calls"
 msgstr "Daha iyi aramalar"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Büyük işlerin bir planı olur ve ne kadar ilerlediğini görebilirsin."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2885,6 +2894,7 @@ msgstr "İkisi de"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6148,6 +6158,7 @@ msgstr "Bu yazıya dökülemedi."
 msgid "Could not try again"
 msgstr "Yeniden denenemedi"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Güncellenemedi"
@@ -8156,6 +8167,10 @@ msgstr "Bağlantıyı tarayıcıda tamamla, sonra bu sayfayı yenile."
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Bağlanmayı tarayıcıda tamamla. Bağlantı beklemede kalırsa Yeniden bağlan'ı seç."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Hedefi bitir"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Tarayıcınızda tamamlayın."
@@ -8432,6 +8447,11 @@ msgstr "{detail} adresine git"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Bota git"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Hedefler"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9218,6 +9238,10 @@ msgstr "Şunları yapabilir:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Açılamadı. Kenar çubuğundan tekrar dene."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Kendisi yeniden bakar, izlemeyi sürdürür ve bir şey değişince sana söyler."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9536,6 +9560,10 @@ msgstr "Ayrılıyor…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Sol"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Daha seyrek"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10347,6 +10375,11 @@ msgstr "Mesajlar en fazla {limit} karakter olabilir."
 msgid "Messages in this folder will appear here."
 msgstr "Bu klasördeki iletiler burada görünür."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "Sana önce o yazar"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Botlarını çalıştırmak için (rutinler dahil) mesajlar, sohbet geçmişi, bot talimatları, hafıza kayıtları, ekler, ekran görüntüleri ve bağlı uygulama içerikleri gönderilir."
@@ -10563,6 +10596,10 @@ msgstr "Diğer onay seçenekleri"
 msgid "More apps"
 msgstr "Daha fazla uygulama"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Daha sık"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10777,6 +10814,10 @@ msgstr "Onayınız gerekiyor"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Gerekenler: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Hiçbir zaman"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11332,6 +11373,7 @@ msgid "None or other"
 msgstr "Yok veya diğer"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Normal"
@@ -12353,6 +12395,7 @@ msgstr "Duraklat: {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12401,6 +12444,11 @@ msgstr "Kişisel"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Kişisel erişim token'ı"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Kişisel asistan"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12784,6 +12832,11 @@ msgstr "Profil"
 msgid "Program: {name}"
 msgstr "Program: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "{0} ilerlemesi"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13042,6 +13095,10 @@ msgstr "Son ödemeler"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "Son sunucular"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Son yapılanlar"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13788,6 +13845,10 @@ msgstr "Çalışma alanın geri yükleniyor"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "Geri yükleniyor…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Sürdür"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18140,6 +18201,14 @@ msgstr "Kimler başlatabilir"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Kimler görebilir"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick sana yararlı bir şey getirebilir. Ne sıklıkta olacağını ayarlarından seç."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick senin için kontrol eder"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

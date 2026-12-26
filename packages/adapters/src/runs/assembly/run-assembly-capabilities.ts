@@ -825,6 +825,7 @@ export async function selectRunTools(
     select: { id: true },
     take: 1,
   });
+  const personalAssistant = await isPersonalAssistant(deps.prisma, run.userId, bot);
   const builtins = [
     ...selectBuiltinToolsForRun({
       ticketBoardEnabled,
@@ -888,7 +889,7 @@ export async function selectRunTools(
       emailClaimable: Boolean(deps.inboundEmailDomain) && !emailName && run.userId === bot.userId,
       emailSend: Boolean(deps.email),
       privacyMode,
-      personalAssistant: await isPersonalAssistant(deps.prisma, run.userId, bot),
+      personalAssistant,
     }).filter(
       (tool) => tool.name !== "run_subagent" || backgroundHelpersAllowed({ trigger: run.trigger }),
     ),
@@ -981,6 +982,7 @@ export async function selectRunTools(
   const approvedEffectReplays = createApprovedEffectReplayQueue(approvedEffects);
   return {
     privacyMode,
+    personalAssistant,
     teammates,
     myChatsAllowed,
     strategicBuiltins,

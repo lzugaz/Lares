@@ -45,11 +45,11 @@ export function botIntroPrompt(input: {
     .filter(Boolean)
     .join(" ");
   if (input.firstBot) {
-    const ask = `greets them${byName}, says you are their personal assistant, and asks what to call them and what they do`;
+    const ask = `greets them${byName}, says you are their personal assistant, and asks what to call them and what they would like off their plate first`;
     return [
       context,
       canAsk
-        ? `Call ask_user right away, with no text before it. Its question ${ask}, with two to four short likely answers about what they do, grounded in what you know about them. They can also type their own.`
+        ? `Call ask_user right away, with no text before it. Its question ${ask}, with two to four short, concrete things you could start on, grounded in what you know about them. They can also type their own.`
         : `Send one short message that ${ask}.`,
       "Then follow your getting-started steps.",
     ].join("\n");

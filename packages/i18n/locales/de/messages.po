@@ -537,6 +537,11 @@ msgstr "{daysBehind, plural, one {Dieser Server ist # Tag hinter {latestRelease}
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} ist auf diesem Computer nicht installiert."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} von {total} Schritten"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} auf {server}"
@@ -2712,6 +2717,10 @@ msgstr "Beste Qualität"
 msgid "Better calls"
 msgstr "Bessere Anrufe"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Größere Vorhaben bekommen einen Plan, und du siehst, wie weit er ist."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2885,6 +2894,7 @@ msgstr "Beides"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6148,6 +6158,7 @@ msgstr "Das konnte nicht transkribiert werden."
 msgid "Could not try again"
 msgstr "Erneuter Versuch fehlgeschlagen"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Aktualisierung fehlgeschlagen"
@@ -8156,6 +8167,10 @@ msgstr "Schließe die Verbindung im Browser ab und aktualisiere dann diese Seite
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Schließe die Verbindung im Browser ab. Wenn die Verbindung ausstehend bleibt, wähle Erneut verbinden."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Ziel abschließen"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Schließe die Anmeldung im Browser ab."
@@ -8432,6 +8447,11 @@ msgstr "{detail} aufrufen"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Zu Bot wechseln"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Ziele"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9218,6 +9238,10 @@ msgstr "Die App kann:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Er konnte nicht geöffnet werden. Versuche es erneut über die Seitenleiste."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Er sieht selbst noch einmal nach, behält es im Blick und sagt dir, wenn sich etwas ändert."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9536,6 +9560,10 @@ msgstr "Wird verlassen…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Nach links"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Seltener"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10347,6 +10375,11 @@ msgstr "Nachrichten dürfen höchstens {limit} Zeichen lang sein."
 msgid "Messages in this folder will appear here."
 msgstr "Hier erscheinen Nachrichten aus diesem Ordner."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "Schreibt dir zuerst"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Nachrichten, Chatverlauf, Bot-Anweisungen, Erinnerungen, Anhänge, Screenshots und Inhalte verbundener Apps werden gesendet, um deine Bots auszuführen, einschließlich Routinen."
@@ -10563,6 +10596,10 @@ msgstr "Weitere Freigabeoptionen"
 msgid "More apps"
 msgstr "Weitere Apps"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Öfter"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10777,6 +10814,10 @@ msgstr "Braucht deine Freigabe"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Benötigt: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Nie"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11332,6 +11373,7 @@ msgid "None or other"
 msgstr "Keine oder andere"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Normal"
@@ -12353,6 +12395,7 @@ msgstr "{name} pausieren"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12401,6 +12444,11 @@ msgstr "Privat"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Persönliches Zugriffstoken"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Persönlicher Assistent"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12784,6 +12832,11 @@ msgstr "Profil"
 msgid "Program: {name}"
 msgstr "Programm: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Fortschritt bei {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13042,6 +13095,10 @@ msgstr "Letzte Zahlungen"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "Letzte Server"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Kürzlich erledigt"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13788,6 +13845,10 @@ msgstr "Dein Arbeitsbereich wird wiederhergestellt"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "Wird wiederhergestellt…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Fortsetzen"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18140,6 +18201,14 @@ msgstr "Wer es starten kann"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Wer kann sie sehen"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick kann sich mit etwas Nützlichem melden. Wie oft, legst du in seinen Einstellungen fest."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick prüft für dich nach"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

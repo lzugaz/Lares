@@ -532,6 +532,11 @@ msgstr "{daysBehind, plural, one {Цей сервер відстає на # де
 msgid "{detail} is not installed on this computer."
 msgstr "Застосунок {detail} не встановлено на цьому комп’ютері."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "Кроки: {done} з {total}"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} на {server}"
@@ -2707,6 +2712,10 @@ msgstr "Найкраща якість"
 msgid "Better calls"
 msgstr "Кращі дзвінки"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Для великих справ складається план, і видно, як він просувається."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2880,6 +2889,7 @@ msgstr "Обидва"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6143,6 +6153,7 @@ msgstr "Не вдалося це транскрибувати."
 msgid "Could not try again"
 msgstr "Не вдалося повторити"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Не вдалося оновити"
@@ -8151,6 +8162,10 @@ msgstr "Завершіть під'єднання в браузері, потім
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Завершіть під'єднання в браузері. Якщо з'єднання досі очікує, виберіть «Під'єднати знову»."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Завершити ціль"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Завершіть у браузері."
@@ -8427,6 +8442,11 @@ msgstr "Перейти на {detail}"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Перейти до бота"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Цілі"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9213,6 +9233,10 @@ msgstr "Він уміє:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Не вдалося відкрити. Спробуйте ще раз із бічної панелі."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Він сам перевіряє ще раз, стежить далі й повідомляє, коли щось змінюється."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9531,6 +9555,10 @@ msgstr "Виходимо…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Залишилось"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Рідше"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10342,6 +10370,11 @@ msgstr "Повідомлення може мати до {limit} символів
 msgid "Messages in this folder will appear here."
 msgstr "Тут з’являться листи з цієї папки."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "Пише вам першим"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Повідомлення, історія чатів, інструкції ботів, спогади, вкладення, знімки екрана й вміст під'єднаних застосунків надсилаються для роботи ваших ботів, зокрема рутин."
@@ -10558,6 +10591,10 @@ msgstr "Більше варіантів схвалення"
 msgid "More apps"
 msgstr "Більше застосунків"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Частіше"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10772,6 +10809,10 @@ msgstr "Потрібне ваше схвалення"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Потрібно: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Ніколи"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11327,6 +11368,7 @@ msgid "None or other"
 msgstr "Немає або інша"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Звичайний"
@@ -12348,6 +12390,7 @@ msgstr "Призупинити {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12396,6 +12439,11 @@ msgstr "Особисте"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Особистий токен доступу"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Особистий помічник"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12779,6 +12827,11 @@ msgstr "Профіль"
 msgid "Program: {name}"
 msgstr "Програма: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Поступ: {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13037,6 +13090,10 @@ msgstr "Недавні платежі"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "Недавні сервери"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Нещодавно зроблено"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13783,6 +13840,10 @@ msgstr "Відновлюємо ваш робочий простір"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "Відновлюємо…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Відновити"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18135,6 +18196,14 @@ msgstr "Хто може її запустити"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Хто може переглядати"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick може підказати щось корисне. Як часто, виберіть у його налаштуваннях."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick перевіряє за вас"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

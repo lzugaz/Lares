@@ -131,6 +131,7 @@ export function promptVersionParts() {
             taughtSkillsLine: undefined,
             replyGuidance: runReplyGuidance("user"),
             shopping: true,
+            personalAssistant: true,
             disabledBuiltinTools,
             offeredFleetTools: FLEET_WRITE_TOOL_NAMES,
             followUpsOffered: true,

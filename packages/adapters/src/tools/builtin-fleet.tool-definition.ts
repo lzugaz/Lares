@@ -3,6 +3,7 @@ import {
   ATTACHMENT_MAX_COUNT,
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
+  CheckInLevelSchema,
   ComputerModeSchema,
   FEEDBACK_DESCRIPTION_MAX_LENGTH,
   FEEDBACK_KINDS,
@@ -221,6 +222,7 @@ export const fleetTools: ConnectorTool[] = [
         },
         // Explained in the update_bot instructions; kept short for the listed-tool budget.
         dailyCheckIns: { type: "boolean" },
+        checkInLevel: { type: "string", enum: [...CheckInLevelSchema.options] },
         notifyOnFinish: {
           type: "boolean",
           description: "Notify the user when this bot finishes a run.",

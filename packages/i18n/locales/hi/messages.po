@@ -537,6 +537,11 @@ msgstr "{daysBehind, plural, one {यह सर्वर {latestRelease} से 
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} इस कंप्यूटर पर इंस्टॉल नहीं है।"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{total} में से {done} चरण"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{server} पर {email}"
@@ -2712,6 +2717,10 @@ msgstr "सर्वोत्तम गुणवत्ता"
 msgid "Better calls"
 msgstr "बेहतर कॉल"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "बड़े कामों की योजना बनती है और आप देख सकते हैं कि वह कहाँ तक पहुँची।"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2885,6 +2894,7 @@ msgstr "दोनों"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6148,6 +6158,7 @@ msgstr "वह ट्रांसक्राइब नहीं हो सक�
 msgid "Could not try again"
 msgstr "फिर से कोशिश नहीं की जा सकी"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "अपडेट नहीं हो सका"
@@ -8156,6 +8167,10 @@ msgstr "ब्राउज़र में कनेक्ट करना प�
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "ब्राउज़र में कनेक्ट करना पूरा करें। अगर कनेक्शन लंबित रहता है, तो फिर से कनेक्ट करें चुनें।"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "लक्ष्य पूरा करें"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "अपने ब्राउज़र में पूरा करें।"
@@ -8432,6 +8447,11 @@ msgstr "{detail} पर जाएँ"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "बॉट पर जाएं"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "लक्ष्य"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9218,6 +9238,10 @@ msgstr "यह कर सकता है:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "इसे खोला नहीं जा सका। साइडबार से फिर कोशिश करें।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "यह ख़ुद दोबारा देखता है, नज़र रखता है और कुछ बदलने पर आपको बताता है।"
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9536,6 +9560,10 @@ msgstr "छोड़ रहा है…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "बाएँ"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "कम बार"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10347,6 +10375,11 @@ msgstr "संदेश अधिकतम {limit} वर्णों के ह
 msgid "Messages in this folder will appear here."
 msgstr "इस फ़ोल्डर के संदेश यहाँ दिखेंगे।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "आपको पहले संदेश भेजता है"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "आपके बॉट चलाने के लिए, रूटीन्स सहित, संदेश, चैट इतिहास, बॉट निर्देश, मेमोरी, अटैचमेंट, स्क्रीनशॉट और कनेक्टेड ऐप की सामग्री भेजी जाती है।"
@@ -10563,6 +10596,10 @@ msgstr "अनुमोदन के और विकल्प"
 msgid "More apps"
 msgstr "और ऐप्स"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "ज़्यादा बार"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10777,6 +10814,10 @@ msgstr "आपकी मंज़ूरी चाहिए"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "ज़रूरी: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "कभी नहीं"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11332,6 +11373,7 @@ msgid "None or other"
 msgstr "कोई नहीं या अन्य"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "सामान्य"
@@ -12353,6 +12395,7 @@ msgstr "{name} रोकें"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12401,6 +12444,11 @@ msgstr "व्यक्तिगत"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "पर्सनल एक्सेस टोकन"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "निजी सहायक"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12784,6 +12832,11 @@ msgstr "प्रोफ़ाइल"
 msgid "Program: {name}"
 msgstr "प्रोग्राम: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "{0} की प्रगति"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13042,6 +13095,10 @@ msgstr "हाल के भुगतान"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "हाल के सर्वर"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "हाल ही में पूरा हुआ"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13788,6 +13845,10 @@ msgstr "आपका वर्कस्पेस बहाल हो रहा �
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "बहाल हो रहा है…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "फिर शुरू करें"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18140,6 +18201,14 @@ msgstr "कौन शुरू कर सकता है"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "कौन देख सकता है"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick आपके लिए कुछ उपयोगी ला सकता है। कितनी बार, यह इसकी सेटिंग में चुनें।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick आपके लिए जाँच करता है"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

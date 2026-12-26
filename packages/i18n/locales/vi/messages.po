@@ -537,6 +537,11 @@ msgstr "{daysBehind, plural, other {Máy chủ này chậm # ngày so với {lat
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} chưa được cài đặt trên máy tính này."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done}/{total} bước"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} trên {server}"
@@ -2712,6 +2717,10 @@ msgstr "Chất lượng tốt nhất"
 msgid "Better calls"
 msgstr "Cuộc gọi tốt hơn"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Việc lớn sẽ có kế hoạch và bạn thấy được tiến độ."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2885,6 +2894,7 @@ msgstr "Cả hai"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6148,6 +6158,7 @@ msgstr "Không phiên âm được nội dung đó."
 msgid "Could not try again"
 msgstr "Không thử lại được"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Không cập nhật được"
@@ -8156,6 +8167,10 @@ msgstr "Hoàn tất kết nối trong trình duyệt, rồi tải lại trang n�
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Hoàn tất kết nối trong trình duyệt. Nếu kết nối vẫn chờ, chọn Kết nối lại."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Hoàn tất mục tiêu"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Hoàn tất trong trình duyệt."
@@ -8432,6 +8447,11 @@ msgstr "Đi tới {detail}"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Đến trợ lý"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Mục tiêu"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9218,6 +9238,10 @@ msgstr "Nó có thể:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Không mở được. Thử lại từ thanh bên."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Wick tự xem lại, tiếp tục theo dõi và báo cho bạn khi có thay đổi."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9536,6 +9560,10 @@ msgstr "Đang rời…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Đã rời"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Ít hơn"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10347,6 +10375,11 @@ msgstr "Tin nhắn tối đa {limit} ký tự."
 msgid "Messages in this folder will appear here."
 msgstr "Thư trong thư mục này sẽ xuất hiện ở đây."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "Nhắn cho bạn trước"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Tin nhắn, lịch sử hội thoại, chỉ dẫn của trợ lý, bộ nhớ, tệp đính kèm, ảnh chụp màn hình và nội dung ứng dụng đã kết nối được gửi đi để chạy trợ lý của bạn, kể cả tác vụ định kỳ."
@@ -10563,6 +10596,10 @@ msgstr "Tuỳ chọn phê duyệt khác"
 msgid "More apps"
 msgstr "Ứng dụng khác"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Thường xuyên hơn"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10777,6 +10814,10 @@ msgstr "Cần bạn phê duyệt"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Cần: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Không bao giờ"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11332,6 +11373,7 @@ msgid "None or other"
 msgstr "Không có hoặc khác"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Bình thường"
@@ -12353,6 +12395,7 @@ msgstr "Tạm dừng {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12401,6 +12444,11 @@ msgstr "Cá nhân"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Token truy cập cá nhân"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Trợ lý cá nhân"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12784,6 +12832,11 @@ msgstr "Hồ sơ"
 msgid "Program: {name}"
 msgstr "Chương trình: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Tiến độ của {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13042,6 +13095,10 @@ msgstr "Thanh toán gần đây"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "Máy chủ gần đây"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Vừa làm xong"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13788,6 +13845,10 @@ msgstr "Đang khôi phục không gian làm việc"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "Đang khôi phục…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Tiếp tục"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18140,6 +18201,14 @@ msgstr "Ai được khởi chạy nó"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Ai được xem"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick có thể gợi ý điều hữu ích cho bạn. Chọn tần suất trong phần cài đặt của Wick."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick kiểm tra giúp bạn"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

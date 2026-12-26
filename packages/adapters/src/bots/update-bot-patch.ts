@@ -1,7 +1,10 @@
+import type { CheckInLevel } from "@lares/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_NAME_MAX_LENGTH,
+  CheckInLevelSchema,
   ComputerModeSchema,
+  checkInLevelOf,
   DisabledBuiltinToolsSchema,
   UpdateBotInput,
 } from "@lares/contracts";
@@ -14,6 +17,7 @@ export type UpdateBotPatch = {
   color?: string;
   notifyOnFinish?: boolean;
   dailyCheckIns?: boolean;
+  checkInLevel?: CheckInLevel;
 };
 
 function hasUpdateBotAvatarArgs(args: Record<string, unknown>): boolean {
@@ -32,6 +36,11 @@ export function parseUpdateBotPatch(
     if (typeof args.dailyCheckIns !== "boolean")
       return { error: "dailyCheckIns must be true or false." };
     patch.dailyCheckIns = args.dailyCheckIns;
+  }
+  if (args.checkInLevel !== undefined) {
+    const level = CheckInLevelSchema.safeParse(args.checkInLevel);
+    if (!level.success) return { error: "checkInLevel must be less, normal or more." };
+    patch.checkInLevel = level.data;
   }
   const notifyRaw = args.notifyOnFinish !== undefined ? args.notifyOnFinish : args.notify_on_finish;
   if (notifyRaw !== undefined) {
@@ -160,6 +169,7 @@ export type OwnBotCurrentValues = {
   color: string;
   notifyOnFinish: boolean;
   dailyCheckIns: boolean;
+  checkInLevel?: string;
   thinkingLevel: string | null;
   autoSpeak: boolean;
   voiceId: string | null;
@@ -191,6 +201,7 @@ export function dropUnchangedOwnBotArgs(
     notifyOnFinish: [current.notifyOnFinish],
     notify_on_finish: [current.notifyOnFinish],
     dailyCheckIns: [current.dailyCheckIns],
+    checkInLevel: [checkInLevelOf(current.checkInLevel)],
     model: currentModelNames.map((name) => name.toLowerCase()),
     thinkingLevel: current.thinkingLevel
       ? [current.thinkingLevel]

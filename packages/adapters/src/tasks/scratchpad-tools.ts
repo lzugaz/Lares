@@ -1,3 +1,9 @@
+import type { ScratchpadStep } from "@lares/contracts";
+import {
+  MAX_SCRATCHPAD_STEPS,
+  SCRATCHPAD_STEP_MAX_LENGTH,
+  ScratchpadStepsSchema,
+} from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 
 export const SCRATCHPAD_STATUSES = ["open", "parked", "done"] as const;
@@ -18,6 +24,7 @@ export type ScratchpadRow = {
   title: string;
   status: string;
   notes: string;
+  steps?: unknown;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -29,9 +36,24 @@ export function mapScratchpadItem(row: ScratchpadRow) {
     title: row.title,
     status: coerceScratchpadStatus(row.status),
     notes: row.notes,
+    steps: ScratchpadStepsSchema.catch([]).parse(row.steps ?? []),
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
+}
+
+/** A goal's steps from a tool call: titles, or `{ title, done }` once some are finished. */
+function parseSteps(value: unknown): { steps: ScratchpadStep[] } | { error: string } {
+  const parsed = ScratchpadStepsSchema.safeParse(
+    Array.isArray(value)
+      ? value.map((step) => (typeof step === "string" ? { title: step } : step))
+      : value,
+  );
+  return parsed.success
+    ? { steps: parsed.data }
+    : {
+        error: `steps must be a list of at most ${MAX_SCRATCHPAD_STEPS} steps, each { title, done } with a title of at most ${SCRATCHPAD_STEP_MAX_LENGTH} characters.`,
+      };
 }
 
 export function isScratchpadStatus(value: unknown): value is ScratchpadStatus {
@@ -81,6 +103,7 @@ export async function addScratchpadItemFromTool(
     title: string;
     status?: string;
     notes?: string;
+    steps?: unknown;
   },
 ) {
   const title = input.title.trim();
@@ -90,6 +113,9 @@ export async function addScratchpadItemFromTool(
   const notes = (input.notes ?? "").trim();
   if (notes.length > SCRATCHPAD_NOTES_MAX_LENGTH)
     return { error: `notes must be at most ${SCRATCHPAD_NOTES_MAX_LENGTH} characters.` };
+
+  const plan = parseSteps(input.steps ?? []);
+  if ("error" in plan) return plan;
 
   let status: ScratchpadStatus = "open";
   if (input.status !== undefined) {
@@ -108,6 +134,7 @@ export async function addScratchpadItemFromTool(
       title,
       status,
       notes,
+      steps: plan.steps,
     },
   });
   return { item: mapScratchpadItem(row) };
@@ -138,6 +165,7 @@ export async function updateScratchpadItemFromTool(
     title?: string;
     status?: string;
     notes?: string;
+    steps?: unknown;
   },
 ) {
   const itemId = input.itemId.trim();
@@ -148,7 +176,7 @@ export async function updateScratchpadItemFromTool(
   });
   if (!existing) return { error: "Scratchpad item not found." };
 
-  const data: { title?: string; status?: string; notes?: string } = {};
+  const data: { title?: string; status?: string; notes?: string; steps?: ScratchpadStep[] } = {};
   if (input.title !== undefined) {
     const title = input.title.trim();
     if (!title) return { error: "title cannot be empty." };
@@ -168,8 +196,13 @@ export async function updateScratchpadItemFromTool(
       return { error: `notes must be at most ${SCRATCHPAD_NOTES_MAX_LENGTH} characters.` };
     data.notes = notes;
   }
+  if (input.steps !== undefined && input.steps !== null) {
+    const plan = parseSteps(input.steps);
+    if ("error" in plan) return plan;
+    data.steps = plan.steps;
+  }
   if (Object.keys(data).length === 0) {
-    return { error: "Provide title, status, and/or notes to update." };
+    return { error: "Provide title, status, notes, and/or steps to update." };
   }
 
   // The scope is part of the write, so the item cannot change hands between the read and it.

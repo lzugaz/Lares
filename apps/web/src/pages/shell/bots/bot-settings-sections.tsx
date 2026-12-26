@@ -1,8 +1,9 @@
-import type { ComputerMode, ConversationMode, ThinkingLevel } from "@lares/contracts";
+import type { CheckInLevel, ComputerMode, ConversationMode, ThinkingLevel } from "@lares/contracts";
 import {
   BOT_COMPUTER_MODES,
   BOT_DESCRIPTION_MAX_LENGTH,
   BUILTIN_TOOL_NAMES,
+  CheckInLevelSchema,
 } from "@lares/contracts";
 import type { ChatModelChoice } from "@lares/core";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
@@ -86,6 +87,51 @@ export function SwitchRow({
     >
       {label}
       <Switch id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} />
+    </label>
+  );
+}
+
+/** How often the assistant speaks up unasked. Off is the bot's check-ins switched off. */
+export function CheckInLevelRow({
+  id,
+  checkIns,
+  level,
+  disabled,
+  onChange,
+}: {
+  id: string;
+  checkIns: boolean;
+  level: CheckInLevel;
+  disabled?: boolean;
+  onChange: (patch: { dailyCheckIns: boolean; checkInLevel?: CheckInLevel }) => void;
+}) {
+  const { t } = useLingui();
+  return (
+    <label
+      htmlFor={id}
+      className="flex min-h-12 items-center justify-between gap-3 text-body text-foreground"
+    >
+      <Trans>Messages you first</Trans>
+      <OptionSelect
+        id={id}
+        className="w-fit max-w-2/3"
+        value={checkIns ? level : "off"}
+        disabled={disabled}
+        onValueChange={(value) => {
+          const next = CheckInLevelSchema.safeParse(value);
+          onChange(
+            next.success
+              ? { dailyCheckIns: true, checkInLevel: next.data }
+              : { dailyCheckIns: false },
+          );
+        }}
+        options={[
+          { value: "off", label: t`Never` },
+          { value: "less", label: t`Less often` },
+          { value: "normal", label: t`Normal` },
+          { value: "more", label: t`More often` },
+        ]}
+      />
     </label>
   );
 }

@@ -7,6 +7,11 @@ import { recordKeepingInstruction } from "../tools/linked-tables.prompt.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
 import { DESKTOP_HELD_FOR_TAKEOVER_MESSAGE } from "../turn/takeover-resume.prompt.js";
 import { replyGuidanceForOfferedTools } from "./run-replies.prompt.js";
+import {
+  assistantRoleInstruction,
+  keepWatchingInstruction,
+  selfCheckingInstruction,
+} from "./self-checking.prompt.js";
 
 /** Added to the turn prompt when the user spoke this message on a live voice call. */
 const VOICE_CALL_BASE_INSTRUCTION =
@@ -288,7 +293,7 @@ function scratchpadClause(disabled?: ReadonlySet<string>): string | undefined {
  * the item keeps the routine's id so closing the loop cancels it and a later turn sees it.
  */
 const FOLLOW_UP_INSTRUCTION =
-  "Do not wait to be asked about open loops. When something is left open until a known time, or the user is waiting on an outcome or has an event that matters to them (a reply, an interview, an appointment), you may schedule_create one one-shot follow-up for then (the day after an event, a few days after a wait began, at a sociable hour) that checks the scratchpad item and stays silent if it is done, and record the follow-up's routineId in that item's notes. At most one follow-up per item. When it fires, send one short, natural check-in about it, not a reminder notice. When the item is resolved, complete it and schedule_cancel its follow-up. Never follow up on something the user declined. Never create a routine the user did not agree to; if they agree to one you suggested, schedule_create it.";
+  "Do not wait to be asked about open loops. When something is left open until a known time, or the user is waiting on an outcome or has an event that matters to them (a reply, an interview, an appointment), you may schedule_create one one-shot follow-up for then (the day after an event, a few days after a wait began, at a sociable hour) that checks the scratchpad item and stays silent if it is done, and record the follow-up's routineId in that item's notes. At most one follow-up per item. When it fires, send one short, natural check-in about it, not a reminder notice. When the item is resolved, complete it and schedule_cancel its follow-up. Never follow up on something the user declined. Never create any other routine the user did not agree to; if they agree to one you suggested, schedule_create it.";
 
 /** "Do this forever" is either a rule to keep or work to repeat; the user learns which. */
 function lastingRequestSentence(disabled?: ReadonlySet<string>): string {
@@ -372,11 +377,17 @@ function toolUsageLine(parts: {
   pageBrowserAllowed: boolean;
   disabledBuiltinTools?: ReadonlySet<string>;
   followUpsOffered?: boolean;
+  personalAssistant?: boolean;
 }): string {
   const disabled = parts.disabledBuiltinTools;
   const clauses = [
     pageWorkClause(parts.pageBrowserAllowed, disabled),
     webLookupClause(disabled),
+    builtinOffered(disabled, "web_search") || builtinOffered(disabled, "web_fetch")
+      ? selfCheckingInstruction({
+          browser: parts.pageBrowserAllowed && builtinOffered(disabled, "browser_navigate"),
+        })
+      : undefined,
     ...secretGuidance(disabled),
     builtinOffered(disabled, "ask_user")
       ? 'Asked for something, do it now, in this reply. Use what you already know about the user, and make a reasonable attempt before asking, even when details only the user knows are missing: give a real first version with your assumptions stated or placeholders for those details. Ask first only when the answers would change most of the work, and then everything in one ask_user card. When you would end your reply asking the user to choose, call ask_user with the two to four best options instead of listing them in text; never use it for an optional offer to do more. A message that narrows or corrects what you are working on ("under $100", "for my dad") means redo it that way now, not ask again or put it in a routine.'
@@ -385,7 +396,9 @@ function toolUsageLine(parts: {
       ? "Use connect_app when a task needs data or actions in an app you cannot reach (to send email, read a calendar), or the user asks to connect one, instead of saying you cannot or asking them to do it by hand; then wait for them."
       : undefined,
     scratchpadClause(disabled),
-    parts.followUpsOffered ? FOLLOW_UP_INSTRUCTION : undefined,
+    parts.followUpsOffered
+      ? `${FOLLOW_UP_INSTRUCTION} ${keepWatchingInstruction(Boolean(parts.personalAssistant))}`
+      : undefined,
     builtinOffered(disabled, "request_takeover")
       ? "Use request_takeover when the user must provide protected input or human judgment, or operate the screen."
       : undefined,
@@ -502,6 +515,10 @@ export function userTurnInstructions(parts: {
   userComputer?: UserComputerState;
   /** The run can add table rows; `link` when it can also link a table. */
   recordTables?: { link: boolean };
+  /** The run is the personal assistant's, outside any group. */
+  personalAssistant?: boolean;
+  /** Nobody is waiting on the run, so it may say nothing. */
+  silentReplyAllowed?: boolean;
   /** The run is the personal assistant's and was offered shopping_status. */
   shopping?: boolean;
 }): (string | undefined)[] {
@@ -523,6 +540,14 @@ export function userTurnInstructions(parts: {
     parts.taskCatalogInstruction,
     parts.workspaceInstruction,
     parts.recordTables ? recordKeepingInstruction(parts.recordTables.link) : undefined,
+    parts.personalAssistant
+      ? assistantRoleInstruction({
+          goals: ["scratchpad_add", "scratchpad_update"].every((name) =>
+            builtinOffered(parts.disabledBuiltinTools, name),
+          ),
+          silent: Boolean(parts.silentReplyAllowed),
+        })
+      : undefined,
     parts.shopping ? SHOPPING_INSTRUCTION : undefined,
     parts.agentEnvironmentInstruction,
     "A bot and a subagent are different. Never use both for the same request.",

@@ -8,6 +8,7 @@ import {
   SCRATCHPAD_PREAMBLE,
   scratchpadMoreItemsNote,
   scratchpadParkedNote,
+  scratchpadStepsNote,
 } from "./scratchpad-context.prompt.js";
 
 const MAX_SCRATCHPAD_CONTEXT_BYTES = 4 * 1024;
@@ -40,7 +41,10 @@ export async function loadAgentScratchpadContext(
 
   const entries = items.slice(0, MAX_OPEN_ITEMS).map((item, index) => ({
     head: `${index === 0 ? "" : "\n"}- [${item.status}] ${escapePromptData(item.title)}`,
-    notes: escapePromptData(item.notes.trim()),
+    // A goal's plan leads its notes, so a cut takes the notes first.
+    notes: escapePromptData(
+      [scratchpadStepsNote(item.steps ?? []), item.notes.trim()].filter(Boolean).join(" "),
+    ),
     tail: ` (id: ${escapePromptData(item.id)})`,
   }));
   const more =

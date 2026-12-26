@@ -1429,6 +1429,8 @@ model Bot {
   teamChatRules          String  @default("")
   crossSpaceCommunication Boolean @default(true)
   dailyCheckIns Boolean @default(true)
+  /// How often it speaks up unasked while dailyCheckIns is on: "less", "normal" or "more".
+  checkInLevel String @default("normal")
   fleetManagement        Boolean @default(true)
   replyMode              String  @default("chat")
   /// "shared": one chat every member sees. "private": each member gets their own chat and memory.
@@ -2320,6 +2322,8 @@ model ScratchpadItem {
   title     String
   status    String   @default("open")
   notes     String   @default("")
+  /// The plan of a goal, as `ScratchpadStepsSchema`; empty on plain open work.
+  steps     Json     @default("[]")
   /// Set on notes from a member's private chat; only that member's runs see them.
   memberUserId String?
   createdAt DateTime @default(now())

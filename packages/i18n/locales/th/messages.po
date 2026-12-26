@@ -531,6 +531,11 @@ msgstr "{daysBehind, plural, other {เซิร์ฟเวอร์นี้�
 msgid "{detail} is not installed on this computer."
 msgstr "ไม่ได้ติดตั้ง {detail} บนคอมพิวเตอร์เครื่องนี้"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} จาก {total} ขั้นตอน"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} บน {server}"
@@ -2706,6 +2711,10 @@ msgstr "คุณภาพดีที่สุด"
 msgid "Better calls"
 msgstr "การโทรที่ดีขึ้น"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "เรื่องใหญ่จะมีแผน และคุณดูได้ว่าคืบหน้าไปแค่ไหน"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2879,6 +2888,7 @@ msgstr "ทั้งสอง"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6142,6 +6152,7 @@ msgstr "ถอดเสียงไม่สำเร็จ"
 msgid "Could not try again"
 msgstr "ลองอีกครั้งไม่สำเร็จ"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "อัปเดตไม่สำเร็จ"
@@ -8150,6 +8161,10 @@ msgstr "เชื่อมต่อให้เสร็จในเบราว
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "เชื่อมต่อให้เสร็จในเบราว์เซอร์ หากการเชื่อมต่อยังรอดำเนินการ ให้เลือกเชื่อมต่อใหม่"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "จบเป้าหมาย"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "ทำต่อให้เสร็จในเบราว์เซอร์"
@@ -8426,6 +8441,11 @@ msgstr "ไปที่ {detail}"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "ไปที่บอท"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "เป้าหมาย"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9212,6 +9232,10 @@ msgstr "แอปนี้สามารถ:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "เปิดไม่สำเร็จ ลองอีกครั้งจากแถบด้านข้าง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "ตรวจดูซ้ำเอง คอยติดตามต่อ และบอกคุณเมื่อมีอะไรเปลี่ยน"
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9530,6 +9554,10 @@ msgstr "กำลังออก…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "ซ้าย"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "น้อยลง"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10341,6 +10369,11 @@ msgstr "ข้อความยาวได้ไม่เกิน {limit} ต
 msgid "Messages in this folder will appear here."
 msgstr "อีเมลในโฟลเดอร์นี้จะแสดงที่นี่"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "ส่งข้อความหาคุณก่อน"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "ข้อความ, ประวัติแชท, คำสั่งของบอท, ความจำ, ไฟล์แนบ, สกรีนช็อต และเนื้อหาจากแอปที่เชื่อมต่อ จะถูกส่งเพื่อรันบอท รวมถึงรูทีนด้วย"
@@ -10557,6 +10590,10 @@ msgstr "ตัวเลือกการอนุมัติเพิ่มเ
 msgid "More apps"
 msgstr "แอปเพิ่มเติม"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "บ่อยขึ้น"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10771,6 +10808,10 @@ msgstr "ต้องการการอนุมัติจากคุณ"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "ต้องการ: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "ไม่เลย"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11326,6 +11367,7 @@ msgid "None or other"
 msgstr "ไม่มีหรืออื่นๆ"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "ปกติ"
@@ -12347,6 +12389,7 @@ msgstr "หยุด {name} ชั่วคราว"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12395,6 +12438,11 @@ msgstr "ส่วนตัว"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Personal access token"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "ผู้ช่วยส่วนตัว"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12778,6 +12826,11 @@ msgstr "โปรไฟล์"
 msgid "Program: {name}"
 msgstr "โปรแกรม: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "ความคืบหน้าของ {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13036,6 +13089,10 @@ msgstr "การชำระเงินล่าสุด"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "เซิร์ฟเวอร์ล่าสุด"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "เพิ่งทำเสร็จ"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13782,6 +13839,10 @@ msgstr "กำลังคืนค่าพื้นที่ทำงาน"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "กำลังคืนค่า…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "ทำต่อ"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18134,6 +18195,14 @@ msgstr "ใครเริ่มได้บ้าง"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "ใครดูได้บ้าง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick นำเรื่องที่เป็นประโยชน์มาบอกคุณได้ เลือกความถี่ได้ในการตั้งค่าของ Wick"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick ตรวจดูให้คุณ"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

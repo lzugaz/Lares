@@ -1,6 +1,7 @@
 import type {
   Bot,
   BotAvatarSet,
+  CheckInLevel,
   ComputerMode,
   ConversationMode,
   ModelCatalogEntry,
@@ -37,10 +38,13 @@ import { errorText } from "../../../lib/query/user-error";
 import { useMemberLimits } from "../../../lib/spaces/space-policy";
 import { useLab } from "../../../lib/use-lab";
 import { ROUTINE_PREVIEW_COUNT, RoutineList } from "../../routines/RoutineList";
+import { GoalsSection } from "../../space/GoalsSection";
+import { RecentWorkSection } from "../../space/RecentWorkSection";
 import { PanelHeader } from "../panel-header";
 import { AvatarStudioPopover } from "./avatar-studio-popover";
 import { BotLinkedTables } from "./bot-linked-tables";
 import {
+  CheckInLevelRow,
   ConversationModeRow,
   DescriptionGroup,
   ModelRow,
@@ -117,6 +121,7 @@ export function BotSettings({
     fleetManagement?: boolean;
     crossSpaceCommunication?: boolean;
     dailyCheckIns?: boolean;
+    checkInLevel?: CheckInLevel;
     replyMode?: ReplyMode;
     conversationMode?: ConversationMode;
     voiceId?: string | null;
@@ -168,6 +173,8 @@ export function BotSettings({
   );
   const [dailyCheckIns, setDailyCheckIns] = useState(bot.dailyCheckIns ?? true);
   useEffect(() => setDailyCheckIns(bot.dailyCheckIns ?? true), [bot.dailyCheckIns]);
+  const [checkInLevel, setCheckInLevel] = useState<CheckInLevel>(bot.checkInLevel ?? "normal");
+  useEffect(() => setCheckInLevel(bot.checkInLevel ?? "normal"), [bot.checkInLevel]);
   const [fleetManagement, setFleetManagement] = useState(bot.fleetManagement);
   useEffect(() => setFleetManagement(bot.fleetManagement), [bot.fleetManagement]);
   const briefUpdatesLab = useLab("brief_updates");
@@ -334,6 +341,7 @@ export function BotSettings({
       fleetManagement?: boolean;
       crossSpaceCommunication?: boolean;
       dailyCheckIns?: boolean;
+      checkInLevel?: CheckInLevel;
       replyMode?: ReplyMode;
       conversationMode?: ConversationMode;
       disabledBuiltinTools?: string[];
@@ -349,7 +357,8 @@ export function BotSettings({
         return;
       }
       if (patchOverrides?.dailyCheckIns !== undefined) {
-        await onSave({ dailyCheckIns: patchOverrides.dailyCheckIns });
+        const { dailyCheckIns, checkInLevel } = patchOverrides;
+        await onSave({ dailyCheckIns, ...(checkInLevel ? { checkInLevel } : {}) });
         return;
       }
       if (patchOverrides?.fleetManagement !== undefined) {
@@ -470,8 +479,8 @@ export function BotSettings({
         setNotifyOnFinish(acceptedAutomatic.current.notifyOnFinish);
       if (patchOverrides?.crossSpaceCommunication !== undefined)
         setCrossSpaceCommunication(!patchOverrides.crossSpaceCommunication);
-      if (patchOverrides?.dailyCheckIns !== undefined)
-        setDailyCheckIns(!patchOverrides.dailyCheckIns);
+      if (patchOverrides?.dailyCheckIns !== undefined) setDailyCheckIns(bot.dailyCheckIns ?? true);
+      if (patchOverrides?.checkInLevel !== undefined) setCheckInLevel(bot.checkInLevel ?? "normal");
       if (patchOverrides?.fleetManagement !== undefined)
         setFleetManagement(!patchOverrides.fleetManagement);
       if (patchOverrides?.replyMode !== undefined)
@@ -518,6 +527,7 @@ export function BotSettings({
     fleetManagement?: boolean;
     crossSpaceCommunication?: boolean;
     dailyCheckIns?: boolean;
+    checkInLevel?: CheckInLevel;
     replyMode?: ReplyMode;
     conversationMode?: ConversationMode;
     disabledBuiltinTools?: string[];
@@ -562,6 +572,17 @@ export function BotSettings({
     <Button variant="floating" size="icon-lg" aria-label={t`Close panel`} onClick={onClose}>
       <X className="size-4.5" strokeWidth={1.75} />
     </Button>
+  );
+
+  const knowledge = (
+    <KnowledgeSection
+      botId={bot.id}
+      privateChats={bot.conversationMode === "private"}
+      canEditBotMemory={
+        Boolean(bot.canChangeConversationMode) || bot.conversationMode !== "private"
+      }
+      onOpenAboutYou={onOpenAboutYou}
+    />
   );
 
   return (
@@ -663,6 +684,9 @@ export function BotSettings({
           ) : null}
         </div>
         <div className="space-y-6">
+          <ErrorBoundary fallback={<SectionLoadFailed />}>
+            <GoalsSection botId={bot.id} />
+          </ErrorBoundary>
           {computer ? (
             <PanelSection label={<Trans>Computer</Trans>}>{computer}</PanelSection>
           ) : null}
@@ -705,6 +729,13 @@ export function BotSettings({
         <ErrorBoundary fallback={<SectionLoadFailed />}>
           <Suspense fallback={null}>
             <ScratchpadSection botId={bot.id} conversationMode={bot.conversationMode} />
+            {bot.isAssistant ? (
+              <>
+                <RecentWorkSection botId={bot.id} />
+                {/* What it remembers is part of using an assistant, not a setting to look for. */}
+                <div className="mt-6">{knowledge}</div>
+              </>
+            ) : null}
           </Suspense>
         </ErrorBoundary>
         <MemorySuggestionsSection key={bot.id} botId={bot.id} />
@@ -781,16 +812,30 @@ export function BotSettings({
                 />
               ) : null}
               {/* The bot does this unasked, so its off switch is always offered. */}
-              <SwitchRow
-                id={`${ids}-daily-check-ins`}
-                label={<Trans>Daily check-ins on unfinished work</Trans>}
-                checked={dailyCheckIns}
-                disabled={saving}
-                onChange={(checked) => {
-                  setDailyCheckIns(checked);
-                  void enqueueSave({ dailyCheckIns: checked });
-                }}
-              />
+              {bot.isAssistant ? (
+                <CheckInLevelRow
+                  id={`${ids}-check-in-level`}
+                  checkIns={dailyCheckIns}
+                  level={checkInLevel}
+                  disabled={saving}
+                  onChange={(patch) => {
+                    setDailyCheckIns(patch.dailyCheckIns);
+                    if (patch.checkInLevel) setCheckInLevel(patch.checkInLevel);
+                    void enqueueSave(patch);
+                  }}
+                />
+              ) : (
+                <SwitchRow
+                  id={`${ids}-daily-check-ins`}
+                  label={<Trans>Daily check-ins on unfinished work</Trans>}
+                  checked={dailyCheckIns}
+                  disabled={saving}
+                  onChange={(checked) => {
+                    setDailyCheckIns(checked);
+                    void enqueueSave({ dailyCheckIns: checked });
+                  }}
+                />
+              )}
               {changed.crossSpaceCommunication ? (
                 <SwitchRow
                   id={`${ids}-cross-space`}
@@ -847,14 +892,7 @@ export function BotSettings({
             ) : null}
             <ErrorBoundary fallback={<SectionLoadFailed />}>
               <Suspense fallback={null}>
-                <KnowledgeSection
-                  botId={bot.id}
-                  privateChats={bot.conversationMode === "private"}
-                  canEditBotMemory={
-                    Boolean(bot.canChangeConversationMode) || bot.conversationMode !== "private"
-                  }
-                  onOpenAboutYou={onOpenAboutYou}
-                />
+                {bot.isAssistant ? null : knowledge}
                 {/* Read only once the settings are open, as most visits never look. */}
                 {settingsOpen ? <BotSkillsSection botId={bot.id} /> : null}
               </Suspense>

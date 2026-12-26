@@ -537,6 +537,11 @@ msgstr "{daysBehind, plural, one {هذا الخادم متأخر يومًا وا
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} غير مثبّت على هذا الكمبيوتر."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} من {total} خطوات"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} على {server}"
@@ -2712,6 +2717,10 @@ msgstr "أفضل جودة"
 msgid "Better calls"
 msgstr "مكالمات أفضل"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "تحصل الأمور الكبيرة على خطة، ويمكنك رؤية مدى تقدمها."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2885,6 +2894,7 @@ msgstr "كلاهما"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6148,6 +6158,7 @@ msgstr "تعذّر تفريغ ذلك نصيًا."
 msgid "Could not try again"
 msgstr "تعذّرت إعادة المحاولة"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "تعذّر التحديث"
@@ -8156,6 +8167,10 @@ msgstr "أكمل الاتصال في المتصفح، ثم حدّث هذه ال�
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "أكمل الاتصال في المتصفح. إذا بقي الاتصال معلّقًا، فاختر إعادة الاتصال."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "إنهاء الهدف"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "أكمِل في متصفحك."
@@ -8432,6 +8447,11 @@ msgstr "الانتقال إلى {detail}"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "الانتقال إلى البوت"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "الأهداف"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9218,6 +9238,10 @@ msgstr "يمكنه:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "تعذّر فتحه. حاول مرة أخرى من الشريط الجانبي."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "يعيد التحقق بنفسه ويواصل المراقبة ويخبرك عندما يتغير شيء."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9536,6 +9560,10 @@ msgstr "جارٍ المغادرة…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "إلى اليسار"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "مرات أقل"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10347,6 +10375,11 @@ msgstr "يمكن أن يصل طول الرسائل إلى {limit} حرف."
 msgid "Messages in this folder will appear here."
 msgstr "تظهر هنا رسائل هذا المجلد."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "يراسلك أولاً"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "تُرسَل الرسائل وسجل المحادثات وتعليمات البوت والذكريات والمرفقات ولقطات الشاشة ومحتوى التطبيقات المتصلة لتشغيل بوتاتك، بما في ذلك الروتينات."
@@ -10563,6 +10596,10 @@ msgstr "مزيد من خيارات الموافقة"
 msgid "More apps"
 msgstr "مزيد من التطبيقات"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "مرات أكثر"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10777,6 +10814,10 @@ msgstr "يحتاج إلى موافقتك"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "يحتاج إلى: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "أبدًا"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11332,6 +11373,7 @@ msgid "None or other"
 msgstr "لا شيء أو غير ذلك"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "عادي"
@@ -12353,6 +12395,7 @@ msgstr "إيقاف {name} مؤقتًا"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12401,6 +12444,11 @@ msgstr "شخصي"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "رمز وصول شخصي"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "المساعد الشخصي"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12784,6 +12832,11 @@ msgstr "الملف الشخصي"
 msgid "Program: {name}"
 msgstr "البرنامج: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "التقدم في {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13042,6 +13095,10 @@ msgstr "المدفوعات الأخيرة"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "الخوادم الأخيرة"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "أُنجز مؤخرًا"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13788,6 +13845,10 @@ msgstr "جارٍ استعادة مساحة العمل"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "جارٍ الاستعادة…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "استئناف"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18140,6 +18201,14 @@ msgstr "من يمكنه بدؤه"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "من يمكنه العرض"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "يمكن لـ Wick أن يأتيك بشيء مفيد. اختر عدد المرات في إعداداته."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "يتحقق Wick نيابةً عنك"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

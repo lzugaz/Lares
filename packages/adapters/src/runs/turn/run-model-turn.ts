@@ -24,6 +24,7 @@ import {
 } from "../assembly/run-instructions.prompt.js";
 import {
   GROUP_UNADDRESSED_REPLY_GUIDANCE,
+  runAllowsSilentEmpty,
   runReplyGuidance,
 } from "../assembly/run-replies.prompt.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
@@ -144,7 +145,13 @@ function modelTurnRequest(
     sourceMessage,
     userComputer,
   } = turn.capabilities;
-  const { strategicBuiltins, taskCatalogInstruction, tools, unavailableToolReasons } = turn.tools;
+  const {
+    personalAssistant,
+    strategicBuiltins,
+    taskCatalogInstruction,
+    tools,
+    unavailableToolReasons,
+  } = turn.tools;
   const { computerInstruction, workspaceInstruction } = turn.computerInstructions;
   const {
     agentSkillsLine,
@@ -282,6 +289,8 @@ function modelTurnRequest(
       }),
       memoryArchiveOffered: tools.some((tool) => tool.name === "read_memory_archive"),
       userComputer,
+      personalAssistant: personalAssistant && !groupContext,
+      silentReplyAllowed: runAllowsSilentEmpty(run.trigger),
       shopping: tools.some((tool) => tool.name === SHOPPING_STATUS),
       recordTables: tools.some((tool) => tool.name === "table_insert")
         ? { link: tools.some((tool) => tool.name === "table_link") }

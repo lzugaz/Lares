@@ -35,6 +35,15 @@ export const InstructionVersionSchema = z.object({
   createdAt: z.string(),
 });
 
+/** How often a bot speaks up unasked while its check-ins are on. */
+export const CheckInLevelSchema = z.enum(["less", "normal", "more"]);
+export type CheckInLevel = z.infer<typeof CheckInLevelSchema>;
+
+/** The level a stored value means; an unknown one is the usual pace. */
+export function checkInLevelOf(value: unknown): CheckInLevel {
+  return CheckInLevelSchema.catch("normal").parse(value);
+}
+
 export const BotSchema = z.object({
   meetingsEnabled: z.boolean().optional(),
   id: Id,
@@ -79,6 +88,8 @@ export const BotSchema = z.object({
   teamChatRules: z.string(),
   crossSpaceCommunication: z.boolean().optional(),
   dailyCheckIns: z.boolean().optional(),
+  /** Absent from older servers. */
+  checkInLevel: CheckInLevelSchema.optional(),
   fleetManagement: z.boolean().default(true),
   replyMode: ReplyModeSchema.default("chat"),
   conversationMode: ConversationModeSchema.default("shared"),
@@ -154,6 +165,7 @@ export const CreateBotInput = z.object({
   instructions: z.string().max(BOT_INSTRUCTIONS_MAX_LENGTH).default(""),
   notifyOnFinish: z.boolean().default(true),
   dailyCheckIns: z.boolean().optional(),
+  checkInLevel: CheckInLevelSchema.optional(),
   fleetManagement: z.boolean().optional(),
   color: BotAvatarValueSchema.optional(),
   /** Ignored: a new bot takes its owner's set. Older apps still send one. */
@@ -198,6 +210,7 @@ export const UpdateBotInput = z
     teamChatRules: z.string().max(TEAM_CHAT_RULES_MAX_LENGTH).optional(),
     crossSpaceCommunication: z.boolean().optional(),
     dailyCheckIns: z.boolean().optional(),
+    checkInLevel: CheckInLevelSchema.optional(),
     fleetManagement: z.boolean().optional(),
     replyMode: ReplyModeSchema.optional(),
     conversationMode: ConversationModeSchema.optional(),

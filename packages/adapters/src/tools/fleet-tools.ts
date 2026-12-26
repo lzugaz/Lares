@@ -534,6 +534,7 @@ export type FleetListing = {
   bot?: Omit<FleetBot, "section" | "pinned" | "createdByMe"> & {
     notifyOnFinish: boolean;
     dailyCheckIns: boolean;
+    checkInLevel: string;
     readAloud: boolean;
     replyMode: string;
     instructions: string;
@@ -567,6 +568,7 @@ export async function listFleet(
         thinkingLevel: true,
         notifyOnFinish: true,
         dailyCheckIns: true,
+        checkInLevel: true,
         autoSpeak: true,
         replyMode: true,
         instructions: true,
@@ -585,6 +587,7 @@ export async function listFleet(
       thinkingLevel: row.thinkingLevel ?? "default",
       notifyOnFinish: row.notifyOnFinish,
       dailyCheckIns: row.dailyCheckIns,
+      checkInLevel: row.checkInLevel,
       readAloud: row.autoSpeak,
       replyMode: row.replyMode,
       instructionsVersion: instructionsVersionOf(row),

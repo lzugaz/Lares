@@ -7,21 +7,24 @@ export type BotListSection<T> = {
   bots: T[];
 };
 
+/** `bots` heads the rest of the list when there are no saved sections but the assistant leads it. */
+type SidebarLabels = { pinned: string; assistant?: string; bots?: string; unassigned: string };
+
 type Section = { id: string; name: string };
 type SectionedBot = { pinned: boolean; sectionId: string | null; isAssistant?: boolean };
 
 export function groupBotsForSidebar<T extends SectionedBot>(
   bots: readonly T[],
   sections: readonly Section[],
-  options: { includeEmptySections?: boolean; labels?: { pinned: string; unassigned: string } } = {},
+  options: { includeEmptySections?: boolean; labels?: SidebarLabels } = {},
 ): BotListSection<T>[] {
   const knownSectionIds = new Set(sections.map((section) => section.id));
   const pinned: T[] = [];
   const sectionMembers = new Map<string, T[]>();
   const unassigned: T[] = [];
   const grouped: BotListSection<T>[] = [];
-  // Without sections the server's order already leads with the assistant. With them it gets a
-  // group of its own above them, unless the person filed or pinned it.
+  // The assistant gets a headed group of its own above the rest, so people can tell it from
+  // their other bots, unless they filed or pinned it.
   let assistant: T | undefined;
 
   for (const bot of bots) {
@@ -31,7 +34,7 @@ export function groupBotsForSidebar<T extends SectionedBot>(
       const members = sectionMembers.get(bot.sectionId) ?? [];
       members.push(bot);
       sectionMembers.set(bot.sectionId, members);
-    } else if (bot.isAssistant && sections.length > 0) {
+    } else if (bot.isAssistant && !assistant) {
       assistant = bot;
     } else {
       unassigned.push(bot);
@@ -41,7 +44,13 @@ export function groupBotsForSidebar<T extends SectionedBot>(
   if (pinned.length > 0) {
     grouped.push({ key: "pinned", title: options.labels?.pinned ?? "Pinned", bots: pinned });
   }
-  if (assistant) grouped.push({ key: "assistant", title: null, bots: [assistant] });
+  if (assistant) {
+    grouped.push({
+      key: "assistant",
+      title: options.labels?.assistant ?? "Personal assistant",
+      bots: [assistant],
+    });
+  }
   for (const section of sections) {
     const members = sectionMembers.get(section.id) ?? [];
     if (members.length > 0 || options.includeEmptySections) {
@@ -52,9 +61,11 @@ export function groupBotsForSidebar<T extends SectionedBot>(
     grouped.push({
       key: "unassigned",
       title:
-        pinned.length > 0 || sections.length > 0
-          ? (options.labels?.unassigned ?? "Unassigned")
-          : null,
+        assistant && sections.length === 0
+          ? (options.labels?.bots ?? "Bots")
+          : pinned.length > 0 || sections.length > 0
+            ? (options.labels?.unassigned ?? "Unassigned")
+            : null,
       bots: unassigned,
     });
   }

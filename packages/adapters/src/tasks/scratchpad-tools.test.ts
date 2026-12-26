@@ -57,6 +57,7 @@ describe("scratchpad tools store", () => {
         userId: "user",
         title: "  Ship PR  ",
         notes: " after review ",
+        steps: ["Write tests", { title: " Open PR ", done: true }],
       },
     );
 
@@ -69,6 +70,10 @@ describe("scratchpad tools store", () => {
         title: "Ship PR",
         status: "open",
         notes: "after review",
+        steps: [
+          { title: "Write tests", done: false },
+          { title: "Open PR", done: true },
+        ],
       },
     });
     expect(result).toEqual({

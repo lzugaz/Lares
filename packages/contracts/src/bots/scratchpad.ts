@@ -3,12 +3,28 @@ import { ConversationModeSchema, Id } from "../ids.js";
 
 export const ScratchpadItemStatusSchema = z.enum(["open", "parked", "done"]);
 
+export const MAX_SCRATCHPAD_STEPS = 20;
+export const SCRATCHPAD_STEP_MAX_LENGTH = 200;
+
+/** The plan of a goal, in order. Open work without one is a plain item. */
+export const ScratchpadStepsSchema = z
+  .array(
+    z.object({
+      title: z.string().trim().min(1).max(SCRATCHPAD_STEP_MAX_LENGTH),
+      done: z.boolean().default(false),
+    }),
+  )
+  .max(MAX_SCRATCHPAD_STEPS);
+export type ScratchpadStep = z.infer<typeof ScratchpadStepsSchema>[number];
+
 export const ScratchpadItemSchema = z.object({
   id: Id,
   botId: Id,
   title: z.string(),
   status: ScratchpadItemStatusSchema,
   notes: z.string(),
+  /** Absent from older servers. */
+  steps: ScratchpadStepsSchema.optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

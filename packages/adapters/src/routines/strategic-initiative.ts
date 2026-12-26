@@ -1,19 +1,25 @@
 import type { JobPublisher } from "@lares/adapter-kit";
+import type { CheckInLevel } from "@lares/contracts";
+import { checkInLevelOf, ScratchpadStepsSchema } from "@lares/contracts";
 import { ACTIVE_RUN_STATUSES, computerUsingRuns, ONCE_ROUTINE_CRON } from "@lares/core";
 import type { Prisma, PrismaClient } from "@lares/db";
-import {
-  isUniqueViolation,
-  memberHasModelAccess,
-  STRATEGIC_INITIATIVE_NONCE_PREFIX,
-  THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@lares/db";
+import { memberHasModelAccess, STRATEGIC_INITIATIVE_NONCE_PREFIX } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
+import { reconcileAssistantSuggestions } from "./assistant-suggestions.js";
 import { reconcileRequestPatterns } from "./patterns/request-pattern-suggestions.js";
 import { initiativePrompt } from "./strategic-initiative.prompt.js";
+import { queueUnaskedRun, quietLongEnough, reachableNow } from "./unasked-runs.js";
 
-const STRATEGIC_INITIATIVE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+const STRATEGIC_INITIATIVE_INTERVAL_MS = 24 * HOUR_MS;
+/** How long a bot stays quiet between check-ins at each level its owner can pick. */
+const CHECK_IN_INTERVAL_MS: Record<CheckInLevel, number> = {
+  less: 3 * STRATEGIC_INITIATIVE_INTERVAL_MS,
+  normal: STRATEGIC_INITIATIVE_INTERVAL_MS,
+  more: 12 * HOUR_MS,
+};
 // A failed check-in usually means the bot's model setup is broken; retrying daily only repeats it.
 const FAILED_CHECK_IN_BACKOFF_MS = 7 * STRATEGIC_INITIATIVE_INTERVAL_MS;
 const STALE_SCRATCHPAD_ITEM_MS = 12 * 60 * 60 * 1000;
@@ -21,20 +27,18 @@ const STALE_SCRATCHPAD_ITEM_MS = 12 * 60 * 60 * 1000;
 const PARK_SCRATCHPAD_ITEM_MS = 14 * STRATEGIC_INITIATIVE_INTERVAL_MS;
 const MAX_ITEMS_IN_PROMPT = 5;
 const MAX_STALE_ITEMS_SCANNED = 50;
-const STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES = new Set(["ask_user"]);
-
-type StrategicBot = {
-  id: string;
-  spaceId: string;
-  userId: string;
-  name: string;
-  thread: { id: string } | null;
-  scratchpadItems: Array<{
-    title: string;
-    notes: string;
-    updatedAt: Date;
-  }>;
-};
+// Reads, the bot's own notes and the question card: nothing that acts for the person.
+const STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES = new Set([
+  "ask_user",
+  "web_search",
+  "web_fetch",
+  "search_history",
+  "read_history",
+  "recall_memory",
+  "scratchpad_list",
+  "scratchpad_update",
+  "scratchpad_complete",
+]);
 
 /** A follow-up covers its item until it fires and for a day after, like a check-in. */
 function pendingFollowUps(now: Date): Prisma.RoutineWhereInput {
@@ -120,15 +124,12 @@ function strategicBotEligibility(now: Date): Prisma.BotWhereInput {
         updatedAt: { lte: new Date(now.getTime() - STALE_SCRATCHPAD_ITEM_MS) },
       },
     },
+    OR: quietLongEnough(now, CHECK_IN_INTERVAL_MS),
     runs: {
       none: {
         OR: [
           // A background helper leaves its bot free, so it does not hold off the check-in.
           { status: { in: [...ACTIVE_RUN_STATUSES] }, ...computerUsingRuns() },
-          {
-            clientNonce: { startsWith: `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:` },
-            createdAt: { gt: new Date(now.getTime() - STRATEGIC_INITIATIVE_INTERVAL_MS) },
-          },
           {
             clientNonce: { startsWith: `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:` },
             status: "failed",
@@ -170,6 +171,7 @@ export function createStrategicInitiativeReconciler(deps: {
       await reconcileStrategicInitiatives(sweep);
       // After the check-in, which a bot's one unprompted message of the day goes to first.
       await bestEffort("suggest routines for repeated requests", reconcileRequestPatterns(sweep));
+      await bestEffort("offer the assistant's own ideas", reconcileAssistantSuggestions(sweep));
     })()
       .then(
         () => {
@@ -206,7 +208,7 @@ export async function reconcileStrategicInitiatives(deps: {
         id: true,
         spaceId: true,
         userId: true,
-        name: true,
+        checkInLevel: true,
         thread: { select: { id: true } },
         scratchpadItems: {
           where: {
@@ -214,7 +216,7 @@ export async function reconcileStrategicInitiatives(deps: {
             status: "open",
             updatedAt: { lte: new Date(deps.now.getTime() - STALE_SCRATCHPAD_ITEM_MS) },
           },
-          select: { title: true, notes: true, updatedAt: true },
+          select: { id: true, title: true, notes: true, steps: true, updatedAt: true },
           orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
           take: MAX_STALE_ITEMS_SCANNED,
         },
@@ -231,16 +233,17 @@ export async function reconcileStrategicInitiatives(deps: {
       if (!bot.thread) continue;
       const scratchpadItems = bot.scratchpadItems
         .filter((item) => !bot.routines.some((routine) => item.notes.includes(routine.id)))
-        .slice(0, MAX_ITEMS_IN_PROMPT);
+        .slice(0, MAX_ITEMS_IN_PROMPT)
+        .map((item) => ({ ...item, steps: ScratchpadStepsSchema.catch([]).parse(item.steps) }));
       if (scratchpadItems.length === 0) continue;
-      const membership = await deps.prisma.spaceMember.findUnique({
-        where: { spaceId_userId: { spaceId: bot.spaceId, userId: bot.userId } },
-        select: { id: true },
-      });
-      if (!membership) continue;
+      if (!(await reachableNow(deps.prisma, bot, deps.now))) continue;
       // The bot's person pays: a guest's run is decided by their own plan, not the space's.
       if (deps.billingEnabled && !(await memberHasModelAccess(deps.prisma, bot))) continue;
-      const runId = await queueStrategicInitiativeRun(deps, { ...bot, scratchpadItems }, deps.now);
+      const runId = await queueUnaskedRun(deps, bot, {
+        eligible: strategicBotEligibility(deps.now),
+        nonce: checkInNonce(bot.id, deps.now, checkInLevelOf(bot.checkInLevel)),
+        prompt: initiativePrompt({ scratchpadItems }),
+      });
       if (!runId) continue;
       queued += 1;
       await wakeRun(deps.jobs, runId);
@@ -258,7 +261,7 @@ export function isStrategicInitiativeRun(input: {
   return Boolean(nonce?.startsWith(`${STRATEGIC_INITIATIVE_NONCE_PREFIX}:`));
 }
 
-/** Strategic sweeps are read-mostly and user-facing: no autonomous side effects. */
+/** Runs nobody asked for look things up and speak; they never act for the person. */
 export function filterStrategicInitiativeTools<T extends { name: string }>(
   tools: readonly T[],
   input: { trigger: string; clientNonce: string | null | undefined },
@@ -275,67 +278,7 @@ export function strategicInitiativeToolAllowed(
   return !isStrategicInitiativeRun(run) || STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES.has(name);
 }
 
-function strategicInitiativeNonce(botId: string, now: Date): string {
-  const bucket = Math.floor(now.getTime() / STRATEGIC_INITIATIVE_INTERVAL_MS);
+function checkInNonce(botId: string, now: Date, level: CheckInLevel): string {
+  const bucket = Math.floor(now.getTime() / CHECK_IN_INTERVAL_MS[level]);
   return `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:${botId}:${bucket}`;
-}
-
-async function queueStrategicInitiativeRun(
-  deps: { prisma: PrismaClient },
-  bot: StrategicBot,
-  now: Date,
-): Promise<string | null> {
-  const nonce = strategicInitiativeNonce(bot.id, now);
-  try {
-    return await deps.prisma.$transaction(async (tx) => {
-      // Match the thread-before-bot lock order used by message creation. Recheck after
-      // the lock so concurrent sweeps and a user starting work cannot race this claim.
-      await tx.$queryRaw`SELECT id FROM threads WHERE id = ${bot.thread!.id} FOR UPDATE`;
-      const eligible = await tx.bot.findFirst({
-        where: {
-          id: bot.id,
-          ...strategicBotEligibility(now),
-          space: {
-            deletingAt: null,
-            pausedAt: null,
-            memberships: { some: { userId: bot.userId } },
-          },
-        },
-        select: { id: true },
-      });
-      if (!eligible) return null;
-      const existing = await tx.run.findUnique({
-        where: { spaceId_clientNonce: { spaceId: bot.spaceId, clientNonce: nonce } },
-        select: { id: true },
-      });
-      if (existing) return null;
-      const task = await tx.task.create({
-        data: {
-          spaceId: bot.spaceId,
-          botId: bot.id,
-          threadId: bot.thread!.id,
-          userId: bot.userId,
-          prompt: initiativePrompt(bot),
-          status: "queued",
-        },
-      });
-      const run = await tx.run.create({
-        data: {
-          spaceId: bot.spaceId,
-          botId: bot.id,
-          threadId: bot.thread!.id,
-          taskId: task.id,
-          userId: bot.userId,
-          status: "queued",
-          trigger: "routine",
-          clientNonce: nonce,
-        },
-        select: { id: true },
-      });
-      return run.id;
-    }, THREAD_LOCK_TRANSACTION_OPTIONS);
-  } catch (error) {
-    if (isUniqueViolation(error)) return null;
-    throw error;
-  }
 }

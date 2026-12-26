@@ -80,6 +80,7 @@ export async function prepareChildBotUpdate(
     "notifyOnFinish",
     "notify_on_finish",
     "dailyCheckIns",
+    "checkInLevel",
   ].some((key) => argumentGiven(args[key]));
   const profile = profileGiven ? parseUpdateBotPatch(args) : { patch: {} };
   if ("error" in profile) return profile;
@@ -165,6 +166,7 @@ export async function prepareChildBotUpdate(
     lines.push(`Notify when done: ${onOff(patch.notifyOnFinish)}`);
   if (patch.dailyCheckIns !== undefined)
     lines.push(`Daily check-ins: ${onOff(patch.dailyCheckIns)}`);
+  if (patch.checkInLevel !== undefined) lines.push(`Speaks up on its own: ${patch.checkInLevel}`);
   if (color !== undefined) lines.push(`Avatar: ${color}`);
   if (settings.autoSpeak !== undefined) lines.push(`Read aloud: ${onOff(settings.autoSpeak)}`);
   if (settings.voiceId !== undefined) {
@@ -203,6 +205,7 @@ export async function prepareChildBotUpdate(
       ...(patch.description !== undefined ? { description: patch.description } : {}),
       ...(patch.notifyOnFinish !== undefined ? { notifyOnFinish: patch.notifyOnFinish } : {}),
       ...(patch.dailyCheckIns !== undefined ? { dailyCheckIns: patch.dailyCheckIns } : {}),
+      ...(patch.checkInLevel !== undefined ? { checkInLevel: patch.checkInLevel } : {}),
       ...(color !== undefined ? { color } : {}),
       ...(changesSettings ? { settings } : {}),
     },
@@ -232,6 +235,7 @@ export async function updateChildBot(
   if (ownOnly) return ownOnly;
   const profile = {
     dailyCheckIns: argumentGiven(args.dailyCheckIns) ? args.dailyCheckIns : undefined,
+    checkInLevel: argumentGiven(args.checkInLevel) ? args.checkInLevel : undefined,
     name: argumentGiven(args.name) ? args.name : undefined,
     description: argumentGiven(args.description) ? args.description : undefined,
     notifyOnFinish: argumentGiven(args.notifyOnFinish)

@@ -531,6 +531,11 @@ msgstr "{daysBehind, plural, other {Server ini tertinggal # hari dari {latestRel
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} tidak terinstal di komputer ini."
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} dari {total} langkah"
+
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
 msgstr "{email} di {server}"
@@ -2706,6 +2711,10 @@ msgstr "Kualitas terbaik"
 msgid "Better calls"
 msgstr "Panggilan lebih baik"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Hal besar mendapat rencana, dan Anda bisa melihat kemajuannya."
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -2879,6 +2888,7 @@ msgstr "Keduanya"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -6142,6 +6152,7 @@ msgstr "Tidak dapat mentranskripsi itu."
 msgid "Could not try again"
 msgstr "Tidak dapat mencoba lagi"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Tidak dapat memperbarui"
@@ -8150,6 +8161,10 @@ msgstr "Selesaikan koneksi di browser, lalu muat ulang halaman ini."
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Selesaikan koneksi di browser. Jika koneksi tetap tertunda, pilih Hubungkan ulang."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Selesaikan tujuan"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Selesaikan di browser Anda."
@@ -8426,6 +8441,11 @@ msgstr "Buka {detail}"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Buka bot"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Tujuan"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
@@ -9212,6 +9232,10 @@ msgstr "Ini dapat:"
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Tidak dapat dibuka. Coba lagi dari bilah samping."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Ia memeriksa ulang sendiri, terus memantau, dan memberi tahu Anda saat ada perubahan."
+
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "It may have been deleted, or it belongs to someone else."
@@ -9530,6 +9554,10 @@ msgstr "Keluar…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Kiri"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Lebih jarang"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -10341,6 +10369,11 @@ msgstr "Pesan maksimal {limit} karakter."
 msgid "Messages in this folder will appear here."
 msgstr "Pesan dalam folder ini akan muncul di sini."
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you first"
+msgstr "Mengirim pesan lebih dulu"
+
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
 msgstr "Pesan, riwayat obrolan, instruksi bot, memori, lampiran, tangkapan layar, dan konten aplikasi terhubung dikirim untuk menjalankan bot Anda, termasuk rutinitas."
@@ -10557,6 +10590,10 @@ msgstr "Opsi persetujuan lainnya"
 msgid "More apps"
 msgstr "Aplikasi lainnya"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Lebih sering"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -10771,6 +10808,10 @@ msgstr "Perlu persetujuan Anda"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Memerlukan: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Jangan pernah"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -11326,6 +11367,7 @@ msgid "None or other"
 msgstr "Tidak ada atau lainnya"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Normal"
@@ -12347,6 +12389,7 @@ msgstr "Jeda {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12395,6 +12438,11 @@ msgstr "Pribadi"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Token akses pribadi"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Asisten pribadi"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12778,6 +12826,11 @@ msgstr "Profil"
 msgid "Program: {name}"
 msgstr "Program: {name}"
 
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Kemajuan {0}"
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -13036,6 +13089,10 @@ msgstr "Pembayaran terbaru"
 #: apps/mobile/app/server.tsx
 msgid "Recent servers"
 msgstr "Server terbaru"
+
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Baru selesai"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -13782,6 +13839,10 @@ msgstr "Memulihkan ruang kerja Anda"
 #: apps/web/src/components/computers/ComputerMaintenanceActions.tsx
 msgid "Restoring…"
 msgstr "Memulihkan…"
+
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Lanjutkan"
 
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
@@ -18134,6 +18195,14 @@ msgstr "Siapa yang dapat memulainya"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Siapa yang dapat melihat"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick bisa membawakan sesuatu yang berguna. Pilih seberapa sering di pengaturannya."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick memeriksa untuk Anda"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

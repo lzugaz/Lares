@@ -103,6 +103,17 @@ describe("the personal assistant", () => {
     isAssistant,
   });
 
+  it("has a heading of its own, and so do the bots after it", () => {
+    const groups = (bots: ReturnType<typeof bot>[]) =>
+      groupBotsForSidebar(bots, []).map(({ title, bots: listed }) => [title, listed.length]);
+    expect(groups([bot("mine", true), bot("scout"), bot("ada")])).toEqual([
+      ["Personal assistant", 1],
+      ["Bots", 2],
+    ]);
+    expect(groups([bot("mine", true)])).toEqual([["Personal assistant", 1]]);
+    expect(groups([bot("scout")])).toEqual([[null, 1]]);
+  });
+
   it("sits above the sections unless the person filed it", () => {
     const sections = [{ id: "work", name: "Work" }];
     const filed = { ...bot("scout"), sectionId: "work" };

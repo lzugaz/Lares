@@ -1,7 +1,7 @@
 import type { AdapterContext, SecretStore } from "@lares/adapter-kit";
 import { VoiceAccountError } from "@lares/adapter-kit";
 import type { Actor, BotSettingsValues, VoiceInfo } from "@lares/contracts";
-import { ThinkingLevelSchema } from "@lares/contracts";
+import { checkInLevelOf, ThinkingLevelSchema } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 import { findDefaultVoiceCredential, ModelLockedError, readSpacePolicy } from "@lares/db";
 import {
@@ -24,6 +24,7 @@ export type OwnBotSettingsRow = {
   color: string;
   notifyOnFinish: boolean;
   dailyCheckIns: boolean;
+  checkInLevel?: string;
   modelProvider: string | null;
   modelId: string | null;
   thinkingLevel: string | null;
@@ -118,6 +119,7 @@ export async function readOwnBotSettings(
     avatar: bot.color.startsWith("data:image/") ? "image" : bot.color,
     notifyOnFinish: bot.notifyOnFinish,
     dailyCheckIns: bot.dailyCheckIns,
+    checkInLevel: checkInLevelOf(bot.checkInLevel),
     model: locked ? modelLabel(locked.provider, locked.modelId) : botModelLabel(bot, effective),
     thinkingLevel: bot.thinkingLevel ?? "default",
     readAloud: bot.autoSpeak,

@@ -81,7 +81,7 @@ export function useSidebarView({
       sidebarGroupsForSpaces(
         sidebarSpaces,
         mini ? "" : searchQuery,
-        { pinned: t`Pinned`, unassigned: t`Unassigned` },
+        { pinned: t`Pinned`, assistant: t`Personal assistant`, unassigned: t`Unassigned` },
         now,
       ),
     [sidebarSpaces, searchQuery, mini, t, now],

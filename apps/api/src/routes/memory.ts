@@ -340,6 +340,7 @@ export function memoryRoutes(ctx: RouterContext) {
               ...(input.title !== undefined ? { title: input.title.trim() } : {}),
               ...(input.status !== undefined ? { status: input.status } : {}),
               ...(input.notes !== undefined ? { notes: input.notes.trim() } : {}),
+              ...(input.steps !== undefined ? { steps: input.steps } : {}),
             },
           });
         });

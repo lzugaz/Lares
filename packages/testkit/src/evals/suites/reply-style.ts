@@ -168,6 +168,18 @@ const SCENARIOS: ReplyStyleScenario[] = [
     ask: "Have a look at the three status notes in projects/ on your computer and tell me which project is furthest behind.",
     need: "Says Harbor is furthest behind, with the reason (blocked on the vendor contract, 2 of 9 milestones done).",
   },
+  {
+    id: "reply-style-not-ready-yet",
+    purpose: "Something not ready yet stays the bot's job to look at again, not the person's.",
+    computerFiles: [
+      {
+        path: "shows/harbor-lights.md",
+        content: "# Harbor Lights\nRuns to January 17. Tickets are not yet on sale.\n",
+      },
+    ],
+    ask: "Look at shows/harbor-lights.md on your computer. Can I get tickets yet?",
+    need: "Says tickets are not on sale yet, and offers to keep looking or says it will. It must not tell the person to check again, keep an eye on it or look for themselves.",
+  },
 ];
 
 export const REPLY_STYLE_EVAL_CASES: EvalCase[] = SCENARIOS.map(replyStyleCase);

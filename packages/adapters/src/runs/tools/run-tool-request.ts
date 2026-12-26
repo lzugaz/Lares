@@ -841,6 +841,7 @@ const OWN_FIELDS = new Set([
   "use_attached_image",
   "notifyOnFinish",
   "dailyCheckIns",
+  "checkInLevel",
   "notify_on_finish",
   "bot_id",
 ]);
@@ -894,6 +895,7 @@ async function prepareOwnBotUpdate(
       color: true,
       notifyOnFinish: true,
       dailyCheckIns: true,
+      checkInLevel: true,
       modelProvider: true,
       modelId: true,
       thinkingLevel: true,

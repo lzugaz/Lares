@@ -11,6 +11,7 @@ import type {
 import {
   ASSISTANT_AVATAR,
   canonicalPiProviderId,
+  checkInLevelOf,
   DEFAULT_NEW_BOT_AVATAR_SET,
   disabledBuiltinToolSet,
   InstructionVersionSchema,
@@ -122,6 +123,7 @@ function mapBot(
     teamChatRules?: string;
     crossSpaceCommunication?: boolean;
     dailyCheckIns?: boolean;
+    checkInLevel?: string;
     fleetManagement?: boolean;
     replyMode?: string;
     disabledBuiltinTools?: string[];
@@ -172,6 +174,7 @@ function mapBot(
     teamChatRules: bot.teamChatRules ?? "",
     crossSpaceCommunication: bot.crossSpaceCommunication ?? true,
     dailyCheckIns: bot.dailyCheckIns ?? true,
+    checkInLevel: checkInLevelOf(bot.checkInLevel),
     fleetManagement: bot.fleetManagement ?? true,
     replyMode: bot.replyMode === "messages" ? "messages" : "chat",
     // Stored lists may name a tool that no longer exists; settings resend what they read.
@@ -593,6 +596,7 @@ export function createRepos(
         instructions: string;
         notifyOnFinish: boolean;
         dailyCheckIns?: boolean;
+        checkInLevel?: string;
         fleetManagement?: boolean;
         replyMode?: string;
         conversationMode?: ConversationMode;
@@ -721,6 +725,7 @@ export function createRepos(
               instructions: input.instructions,
               notifyOnFinish: input.notifyOnFinish,
               dailyCheckIns: input.dailyCheckIns,
+              checkInLevel: input.checkInLevel,
               fleetManagement: input.fleetManagement,
               replyMode: input.replyMode,
               conversationMode: input.conversationMode,

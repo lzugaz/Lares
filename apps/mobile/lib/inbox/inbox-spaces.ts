@@ -150,7 +150,12 @@ export function spaceInboxItems(
     }
     for (const group of groupBotsForSidebar(chats, space.botSections, {
       includeEmptySections: true,
-      labels: { pinned: t`Pinned`, unassigned: t`Unassigned` },
+      labels: {
+        pinned: t`Pinned`,
+        assistant: t`Personal assistant`,
+        bots: t`Bots`,
+        unassigned: t`Unassigned`,
+      },
     })) {
       if (group.title) {
         const key = `${space.id}:${group.key}`;

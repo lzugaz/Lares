@@ -11,6 +11,20 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.13": [
+    {
+      title: msg`Wick checks for you`,
+      line: msg`It looks again itself, keeps watching and tells you when something changes.`,
+    },
+    {
+      title: msg`Goals`,
+      line: msg`Bigger things get a plan, and you can see how far along it is.`,
+    },
+    {
+      title: msg`Messages you first`,
+      line: msg`Wick can bring you something useful. Choose how often in its settings.`,
+    },
+  ],
   "0.1.12": [
     {
       title: msg`Mercury`,

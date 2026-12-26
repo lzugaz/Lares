@@ -35,7 +35,7 @@ export async function commitSpaceRename(input: {
 export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends SidebarChat>(
   spaces: readonly SidebarSpace<TBot, TGroup>[],
   query: string,
-  labels?: { pinned: string; unassigned: string },
+  labels?: { pinned: string; assistant: string; unassigned: string },
   now = Date.now(),
 ) {
   const needle = query.toLowerCase();
@@ -92,7 +92,11 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
     );
     // A Space whose chats are all pinned keeps its name above the tiles.
     const listIndex = headed.findIndex((group) => group.key !== "pinned");
-    const firstHeader = Math.max(listIndex, 0);
+    // The assistant's heading says what it is, so the Space's settings go on the list after it.
+    const afterAssistant = headed.findIndex(
+      (group) => group.key !== "pinned" && group.key !== "assistant",
+    );
+    const firstHeader = Math.max(afterAssistant < 0 ? listIndex : afterAssistant, 0);
     const sections = headed.map((group, index) => {
       const untitledTiles = group.key === "pinned" && index !== firstHeader;
       // The first header needs a title so it can host the Space settings button.

@@ -2,7 +2,11 @@ import { archiveBot } from "@lares/adapters";
 import type { AccountExportRecord, Actor } from "@lares/contracts";
 import { isAssistantAvatar, isEmptyBotMemory } from "@lares/contracts";
 import { assistantBotId, claimAssistant, moveAssistant, runAsSystem } from "@lares/db";
-import { FIRST_BOT_PROFILE, LEGACY_ASSISTANT_NAME } from "./first-bot.prompt.js";
+import {
+  FIRST_BOT_PROFILE,
+  isStockAssistantInstructions,
+  LEGACY_ASSISTANT_NAME,
+} from "./first-bot.prompt.js";
 
 /**
  * How surely an exported bot was its owner's assistant: 2 when the export says so, 1 when only
@@ -12,7 +16,7 @@ export function assistantEvidence(record: Extract<AccountExportRecord, { type: "
   if (record.archivedAt) return 0;
   if (record.assistant || isAssistantAvatar(record.color)) return 2;
   return record.description === FIRST_BOT_PROFILE.description ||
-    record.instructions === FIRST_BOT_PROFILE.instructions
+    isStockAssistantInstructions(record.instructions)
     ? 1
     : 0;
 }
@@ -46,7 +50,7 @@ export async function handOverAssistant(
       current &&
       [FIRST_BOT_PROFILE.name, LEGACY_ASSISTANT_NAME].includes(current.name) &&
       current.description === FIRST_BOT_PROFILE.description &&
-      current.instructions === FIRST_BOT_PROFILE.instructions &&
+      isStockAssistantInstructions(current.instructions) &&
       !current.thread?.messages.length &&
       !current.routines.length &&
       !current.groupMembers.length &&
