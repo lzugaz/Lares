@@ -63,11 +63,13 @@ main:has(~ [data-testid="side-panel"][data-open]) {
 [data-slot="sheet-content"] {
   padding-top: var(--window-controls-top);
 }
-/* With no title bar, the window drags by the strip beside the caption buttons on every page. What
-   takes clicks there comes later in the document, so it can take itself out of the strip. */
+/* With no title bar, the window drags by the strip beside the caption buttons on every page. Drag
+   regions apply in paint order, so the strip sits behind the page: whatever takes clicks there is
+   painted later and can take itself out of the strip. */
 body::before {
   content: "";
   position: fixed;
+  z-index: -1;
   inset: 0 0 auto;
   height: env(titlebar-area-height, 0px);
   -webkit-app-region: drag;

@@ -24,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Wick stays free to talk.** Longer research goes to a helper in the background, and the result comes back to the same chat.
 - **A new account's first chat starts with something done** instead of setup.
 
+### Fixed
+
+- **On Windows, all of the Chats button in the left bar takes clicks.** The strip that drags the window covered most of it.
+
 ## [0.1.12] - 2026-12-25
 
 ### Added
