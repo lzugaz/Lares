@@ -107,9 +107,11 @@ describe("sidebarGroupsForSpaces", () => {
       bots: [{ ...chat("pin", "Pinned bot"), pinned: true }, chat("loose", "Loose bot")],
     });
     expect(
-      sidebarGroupsForSpaces([input], "", { pinned: "Pinned", unassigned: "Unassigned" }).map(
-        (group) => [group.title, group.tiles, group.canOpenSpaceSettings],
-      ),
+      sidebarGroupsForSpaces([input], "", {
+        pinned: "Pinned",
+        assistant: "Personal assistant",
+        unassigned: "Unassigned",
+      }).map((group) => [group.title, group.tiles, group.canOpenSpaceSettings]),
     ).toEqual([
       [null, true, false],
       ["Personal", false, true],
