@@ -35,7 +35,7 @@ describe.skipIf(!enabled)("the assistant's own ideas (PostgreSQL)", () => {
     }
   });
 
-  /** An account that wrote to its assistant an hour ago, and one other bot. */
+  /** An account that wrote to its assistant some hours ago, and one other bot. */
   async function account(
     label: string,
     options: {
@@ -43,6 +43,7 @@ describe.skipIf(!enabled)("the assistant's own ideas (PostgreSQL)", () => {
       checkIns?: boolean;
       timezone?: string;
       lastWroteHoursAgo?: number;
+      ageHours?: number;
     } = {},
   ) {
     const userId = `idea-${label}-${suffix}`;
@@ -88,6 +89,7 @@ describe.skipIf(!enabled)("the assistant's own ideas (PostgreSQL)", () => {
           color: "#000",
           checkInLevel: options.level ?? "normal",
           dailyCheckIns: options.checkIns ?? true,
+          createdAt: new Date(noon.getTime() - (options.ageHours ?? 24 * 60) * HOUR_MS),
         },
       });
       const threadId = `${botId}-thread`;
@@ -104,7 +106,7 @@ describe.skipIf(!enabled)("the assistant's own ideas (PostgreSQL)", () => {
           taskId: task.id,
           status: "completed",
           trigger: "user",
-          createdAt: new Date(noon.getTime() - (options.lastWroteHoursAgo ?? 1) * HOUR_MS),
+          createdAt: new Date(noon.getTime() - (options.lastWroteHoursAgo ?? 5) * HOUR_MS),
         },
       });
     }
@@ -136,6 +138,8 @@ describe.skipIf(!enabled)("the assistant's own ideas (PostgreSQL)", () => {
       await account("off", { checkIns: false }),
       await account("asleep", { timezone: "Pacific/Auckland" }),
       await account("away", { lastWroteHoursAgo: 24 * 30 }),
+      await account("mid-chat", { lastWroteHoursAgo: 1 }),
+      await account("new", { ageHours: 10 }),
     ];
 
     await sweep(noon);

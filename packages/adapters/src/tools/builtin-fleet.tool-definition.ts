@@ -199,7 +199,7 @@ export const fleetTools: ConnectorTool[] = [
       properties: {
         name: {
           type: "string",
-          description: "Display name shown in the chat header and bot list.",
+          description: "Display name.",
         },
         description: {
           type: "string",

@@ -14,12 +14,16 @@ const SUGGESTION_INTERVAL_MS = { normal: 3 * DAY_MS, more: DAY_MS } satisfies Pa
 >;
 // Someone who has not written for this long is not using it, and ideas would be noise and spend.
 const ACTIVE_WITHIN_MS = 14 * DAY_MS;
+// Ideas need something to go on, and must not talk over a conversation.
+const SETTLED_AFTER_MS = DAY_MS;
+const QUIET_CHAT_MS = 3 * 60 * 60 * 1000;
 const FAILED_BACKOFF_MS = 7 * DAY_MS;
 
 function suggestionEligibility(now: Date): Prisma.BotWhereInput {
   return {
     archivedAt: null,
     dailyCheckIns: true,
+    createdAt: { lte: new Date(now.getTime() - SETTLED_AFTER_MS) },
     thread: { isNot: null },
     // Ideas come from what the bot knows about one person, so only a chat that person alone reads.
     conversationMode: "shared",
@@ -30,6 +34,7 @@ function suggestionEligibility(now: Date): Prisma.BotWhereInput {
       none: {
         OR: [
           { status: { in: [...ACTIVE_RUN_STATUSES] } },
+          { trigger: "user", createdAt: { gt: new Date(now.getTime() - QUIET_CHAT_MS) } },
           {
             clientNonce: { startsWith: `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:` },
             status: "failed",

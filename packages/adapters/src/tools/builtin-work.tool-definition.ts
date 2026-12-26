@@ -244,8 +244,7 @@ export const workTools: ConnectorTool[] = [
         steps: {
           type: "array",
           maxItems: MAX_SCRATCHPAD_STEPS,
-          description:
-            "A goal's plan, in order. With steps the item is a goal and the user sees its progress.",
+          description: "A goal's plan, in order; the user sees its progress.",
           items: {
             type: "object",
             properties: {
@@ -276,8 +275,7 @@ export const workTools: ConnectorTool[] = [
         steps: {
           type: "array",
           maxItems: MAX_SCRATCHPAD_STEPS,
-          description:
-            "Replaces the whole plan: send every step, with done: true on finished ones.",
+          description: "Replaces the whole plan; send every step.",
           items: {
             type: "object",
             properties: {
