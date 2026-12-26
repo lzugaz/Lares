@@ -1,3 +1,4 @@
+import type { QuietGap } from "@lares/core";
 import {
   cancelResponseBody,
   combineTranscript,
@@ -7,6 +8,7 @@ import {
   isAbortError,
   MAX_TRANSCRIPTION_RESPONSE_BYTES,
   normalizedTranscript,
+  quietFor,
   readJsonObjectWithin,
   recognitionLocaleTag,
   speechLocaleTag,
@@ -53,6 +55,8 @@ const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
 const WEB_SPEECH_SILENCE_MS = 1_200;
 const WEB_SPEECH_FINISHED_MS = 800;
 const ENDPOINT_TICK_MS = 80;
+/** Each result came after its words, so a whole request needs only this long without another. */
+const WEB_SPEECH_WHOLE_MS = 400;
 /** Silence that starts transcribing a finished-sounding turn before it has formally ended. */
 const EARLY_TRANSCRIBE_MS = 320;
 /** How much new speech a running caption waits for before it is transcribed again. */
@@ -199,7 +203,12 @@ export class Dictation {
   /** Words carried into this recording from the recognizer that handed over to it. */
   private prefix = "";
   /** The turn transcribed ahead of its end; stale once the caller speaks again. */
-  private early: { voiced: number; text: Promise<string | null>; whole: boolean } | null = null;
+  private early: {
+    voiced: number;
+    text: Promise<string | null>;
+    said: string;
+    whole: boolean;
+  } | null = null;
   private complete: ((text: string) => boolean) | null = null;
   private partialAbort: AbortController | null = null;
   /** Readings holding a voice in this recording. */
@@ -302,8 +311,8 @@ export class Dictation {
     callId?: string;
     transcribe?: boolean;
     autoLanguage?: boolean;
-    /** A fixed quiet gap; without one it follows how finished the turn sounds. */
-    endpointMs?: number;
+    /** The quiet gap; without one it follows how finished the turn sounds. */
+    endpointMs?: QuietGap;
     /** Listen over a playing reply, and call this once the caller clearly speaks. */
     onVoice?: () => void;
     /**
@@ -355,7 +364,7 @@ export class Dictation {
 
   private listenWebSpeech(
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     mine: number,
     transcribe: boolean,
     spaceId: string | null,
@@ -397,7 +406,7 @@ export class Dictation {
           if (!live || this.token !== mine) return;
           this.finish(this.snapshot.transcript, mine);
         },
-        endpointMs ??
+        (this.complete?.(transcript) ? WEB_SPEECH_WHOLE_MS : quietFor(endpointMs, transcript)) ??
           (/[.!?。！？]$/u.test(transcript) ? WEB_SPEECH_FINISHED_MS : WEB_SPEECH_SILENCE_MS),
       );
     };
@@ -489,7 +498,7 @@ export class Dictation {
     rec: SpeechRecognitionLike,
     mine: number,
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     spaceId: string | null,
   ) {
     const recognized = normalizedTranscript(this.snapshot.transcript);
@@ -534,7 +543,7 @@ export class Dictation {
   private async listenRecorder(
     mine: number,
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     spaceId: string | null,
     autoLanguage = false,
   ) {
@@ -640,7 +649,7 @@ export class Dictation {
     request: { mine: number; spaceId: string | null; autoLanguage: boolean },
     turn: {
       endpoint: boolean;
-      endpointMs: number | undefined;
+      endpointMs: QuietGap | undefined;
       cancelsEcho: boolean;
       restart: () => void;
     },
@@ -749,15 +758,18 @@ export class Dictation {
             const early = {
               voiced: this.voiced,
               text: this.transcribeSoFar(request),
+              said: "",
               whole: false,
             };
             this.early = early;
             void early.text.then((text) => {
-              early.whole = Boolean(text && this.complete?.(this.withPrefix(text)));
+              if (!text) return;
+              early.said = this.withPrefix(text);
+              early.whole = Boolean(this.complete?.(early.said));
             });
           }
           const gap =
-            turn.endpointMs ??
+            quietFor(turn.endpointMs, this.early?.said ?? "") ??
             endOfTurnSilenceMs({
               text: this.snapshot.transcript,
               voicedMs: this.voiced * ENDPOINT_TICK_MS,

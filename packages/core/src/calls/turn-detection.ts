@@ -96,9 +96,9 @@ export function createNearVoiceActivity(usualLevel = 0) {
   };
 }
 
-/** Words that leave a sentence unfinished, so a pause after them is a breath. */
+/** Words and marks that leave a sentence unfinished, so a pause after them is a breath. */
 const CONTINUES =
-  /(?:[,;:、，-]|(?<![\p{L}\p{N}])(?:and|but|or|so|because|the|a|an|to|um+|uh+))$/iu;
+  /(?:[,;:、，…-]|\.{2,}|(?<![\p{L}\p{N}])(?:and|but|or|so|because|the|a|an|to|um+|uh+))$/iu;
 const FINISHED = /[.!?。！？]["'”’)\]]*$/u;
 
 /**
@@ -108,12 +108,23 @@ const FINISHED = /[.!?。！？]["'”’)\]]*$/u;
 export function endOfTurnSilenceMs({
   text = "",
   voicedMs,
+  unsureMs,
 }: {
   text?: string;
   voicedMs?: number;
+  /** The gap where the words don't say whether they are finished. */
+  unsureMs?: number;
 }): number {
   const said = text.trim();
   if (CONTINUES.test(said)) return 1_200;
   if (FINISHED.test(said)) return 550;
+  if (unsureMs !== undefined) return unsureMs;
   return voicedMs !== undefined && voicedMs < 600 ? 950 : 750;
+}
+
+/** A set quiet gap, or one that follows the words heard so far, "" while none are known. */
+export type QuietGap = number | ((text: string) => number);
+
+export function quietFor(gap: QuietGap | undefined, text: string): number | undefined {
+  return typeof gap === "function" ? gap(text) : gap;
 }

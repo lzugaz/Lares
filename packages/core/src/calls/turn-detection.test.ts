@@ -80,5 +80,9 @@ describe("endOfTurnSilenceMs", () => {
     expect(endOfTurnSilenceMs({ text: "book it for Friday and" })).toBe(1_200);
     expect(endOfTurnSilenceMs({ text: "book it", voicedMs: 2_000 })).toBe(750);
     expect(endOfTurnSilenceMs({ voicedMs: 200 })).toBe(950);
+    expect(endOfTurnSilenceMs({ text: "open the…" })).toBe(1_200);
+    expect(endOfTurnSilenceMs({ text: "open the..." })).toBe(1_200);
+    expect(endOfTurnSilenceMs({ text: "open it", unsureMs: 700 })).toBe(700);
+    expect(endOfTurnSilenceMs({ text: "Open it.", unsureMs: 700 })).toBe(550);
   });
 });

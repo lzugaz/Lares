@@ -1342,6 +1342,32 @@ describe("Dictation web speech", () => {
     expect(instances[0]?.lang).toBe("it-IT");
   });
 
+  it("sends a whole request soon, and otherwise asks how long these words need", async () => {
+    vi.useFakeTimers();
+    const onFinal = vi.fn();
+    const options = {
+      mode: "endpoint" as const,
+      endpointMs: (text: string) => (text.endsWith("and") ? 1_200 : 900),
+      complete: (text: string) => text === "open mail",
+      onFinal,
+    };
+    const dictation = new Dictation();
+    await dictation.listen(options);
+    said(instances.at(-1), "open mail");
+    await vi.advanceTimersByTimeAsync(300);
+    // More words right after it make it another request.
+    said(instances.at(-1), "open mail and");
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(onFinal).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(onFinal).toHaveBeenCalledWith("open mail and");
+
+    await dictation.listen(options);
+    said(instances.at(-1), "open mail");
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onFinal).toHaveBeenLastCalledWith("open mail");
+  });
+
   it("rides out a pause in the middle of a sentence", async () => {
     vi.useFakeTimers();
     const onFinal = vi.fn();
