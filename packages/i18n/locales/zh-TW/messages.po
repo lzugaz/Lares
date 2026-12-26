@@ -3457,7 +3457,6 @@ msgstr "在其他應用程式中與你的機器人聊天。"
 msgid "ChatGPT subscription"
 msgstr "ChatGPT 訂閱"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "聊天"
@@ -12057,6 +12056,10 @@ msgstr "組織選項"
 msgid "Organization settings"
 msgstr "組織設定"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "組織"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "正在整理你的機器人"
@@ -14582,10 +14585,6 @@ msgstr "{name} 的分組操作"
 msgid "Section name"
 msgstr "分組名稱"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "區塊"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "安全"
@@ -17004,6 +17003,7 @@ msgstr "工具權限"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "工具"
 

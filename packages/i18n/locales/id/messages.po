@@ -3450,7 +3450,6 @@ msgstr "Mengobrol dengan bot Anda dari aplikasi lain."
 msgid "ChatGPT subscription"
 msgstr "Langganan ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Obrolan"
@@ -12050,6 +12049,10 @@ msgstr "Opsi organisasi"
 msgid "Organization settings"
 msgstr "Pengaturan organisasi"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Organisasi"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "Menata bot Anda"
@@ -14575,10 +14578,6 @@ msgstr "Tindakan bagian untuk {name}"
 msgid "Section name"
 msgstr "Nama bagian"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Bagian"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Keamanan"
@@ -16997,6 +16996,7 @@ msgstr "Izin alat"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Alat"
 

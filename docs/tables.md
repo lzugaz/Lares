@@ -4,9 +4,8 @@
 > Tables are a Labs feature. Each account turns them on in **Settings → Labs**. There is no
 > server setting for them.
 
-A table is a small database that you and your bots fill in, like a simple spreadsheet. Choose
-**Tables** in the navigation rail on web and desktop (or from the account menu on a narrow
-screen).
+A table is a small database that you and your bots fill in, like a simple spreadsheet. On web
+and desktop, choose **Tables** under **Tools** at the top of the sidebar.
 
 Select **New table**, name it, and optionally pick a CSV file to import. Types are guessed from
 the data. In the grid you can edit a cell by typing in it, add and delete rows and columns, rename

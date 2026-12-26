@@ -3456,7 +3456,6 @@ msgstr "Trò chuyện với trợ lý của bạn từ ứng dụng khác."
 msgid "ChatGPT subscription"
 msgstr "Gói đăng ký ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Hội thoại"
@@ -12056,6 +12055,10 @@ msgstr "Tuỳ chọn tổ chức"
 msgid "Organization settings"
 msgstr "Cài đặt tổ chức"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Tổ chức"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "Đang sắp xếp các bot của bạn"
@@ -14581,10 +14584,6 @@ msgstr "Thao tác mục cho {name}"
 msgid "Section name"
 msgstr "Tên mục"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Mục"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Bảo mật"
@@ -17003,6 +17002,7 @@ msgstr "Quyền công cụ"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Công cụ"
 

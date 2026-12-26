@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Labs pages sit in the sidebar.** Mail, Calendar, Board, CRM and Tables are listed above your chats and open beside them, so the list stays in view.
+
 ### Fixed
 
 - **Chats sort like text messages.** In the sidebar and the mobile inbox, the chat with the newest message is on top of its list, bots and groups together, and moves up when a message is sent or arrives. This replaces dragging chats into an order of your own; you can still drag a bot into a section or a group.

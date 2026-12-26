@@ -384,7 +384,7 @@ export function ActivitySection({
   children,
 }: {
   title: string;
-  count: number;
+  count?: number;
   open: boolean;
   onToggle: () => void;
   children: ReactNode;
@@ -395,7 +395,7 @@ export function ActivitySection({
         <SectionHeading variant="label">
           <CollapsibleTrigger className="flex w-full items-center gap-2 rounded-lg px-2.5 pb-1 pt-1.5 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
             <span className="min-w-0 flex-1 truncate text-start">{title}</span>
-            <span className="tabular-nums">{count}</span>
+            {count === undefined ? null : <span className="tabular-nums">{count}</span>}
             <ChevronDown
               size={14}
               strokeWidth={1.8}

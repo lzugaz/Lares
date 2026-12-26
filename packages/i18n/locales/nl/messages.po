@@ -3456,7 +3456,6 @@ msgstr "Chat met je bots vanuit andere apps."
 msgid "ChatGPT subscription"
 msgstr "ChatGPT-abonnement"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Chats"
@@ -12056,6 +12055,10 @@ msgstr "Organisatie-opties"
 msgid "Organization settings"
 msgstr "Organisatie-instellingen"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Organisaties"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "Ordent je bots"
@@ -14581,10 +14584,6 @@ msgstr "Sectie-acties voor {name}"
 msgid "Section name"
 msgstr "Sectienaam"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Secties"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Beveiliging"
@@ -17003,6 +17002,7 @@ msgstr "Toolmachtigingen"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Tools"
 

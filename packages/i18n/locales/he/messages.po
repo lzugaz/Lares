@@ -3456,7 +3456,6 @@ msgstr "שיחה עם הבוטים שלך מאפליקציות אחרות."
 msgid "ChatGPT subscription"
 msgstr "מנוי ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "צ׳אטים"
@@ -12056,6 +12055,10 @@ msgstr "אפשרויות הארגון"
 msgid "Organization settings"
 msgstr "הגדרות הארגון"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "ארגונים"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "מסדר את הבוטים שלך"
@@ -14581,10 +14584,6 @@ msgstr "פעולות מקטע עבור {name}"
 msgid "Section name"
 msgstr "שם המקטע"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "אזורים"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "אבטחה"
@@ -17003,6 +17002,7 @@ msgstr "הרשאות כלים"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "כלים"
 

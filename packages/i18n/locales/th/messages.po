@@ -3450,7 +3450,6 @@ msgstr "แชทกับบอทจากแอปอื่น ๆ ได้"
 msgid "ChatGPT subscription"
 msgstr "การสมัครใช้งาน ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "แชท"
@@ -12050,6 +12049,10 @@ msgstr "ตัวเลือกองค์กร"
 msgid "Organization settings"
 msgstr "การตั้งค่าองค์กร"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "องค์กร"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "กำลังจัดระเบียบบอทของคุณ"
@@ -14575,10 +14578,6 @@ msgstr "การทำงานของส่วน {name}"
 msgid "Section name"
 msgstr "ชื่อส่วน"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "ส่วนต่างๆ"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "ความปลอดภัย"
@@ -16997,6 +16996,7 @@ msgstr "สิทธิ์ของเครื่องมือ"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "เครื่องมือ"
 

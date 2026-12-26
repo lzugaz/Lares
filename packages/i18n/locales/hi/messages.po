@@ -3456,7 +3456,6 @@ msgstr "दूसरे ऐप्स से अपने बॉट्स से 
 msgid "ChatGPT subscription"
 msgstr "ChatGPT सब्सक्रिप्शन"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "चैट"
@@ -12056,6 +12055,10 @@ msgstr "संगठन विकल्प"
 msgid "Organization settings"
 msgstr "संगठन सेटिंग्स"
 
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "संगठन"
+
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
 msgstr "आपके बॉट व्यवस्थित कर रहा है"
@@ -14581,10 +14584,6 @@ msgstr "{name} के लिए सेक्शन क्रियाएँ"
 msgid "Section name"
 msgstr "सेक्शन का नाम"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "सेक्शन"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "सुरक्षा"
@@ -17003,6 +17002,7 @@ msgstr "टूल अनुमतियाँ"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "टूल"
 

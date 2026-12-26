@@ -47,11 +47,11 @@ export function SidebarApps({
         aria-current={openApp?.id === app.id ? "page" : undefined}
         className={cn(
           "app-no-drag flex items-center rounded-xl text-body-sm font-medium text-foreground",
-          mini ? "mx-auto size-12 justify-center" : "w-full gap-3 px-2.5 py-2",
+          mini ? "mx-auto size-12 justify-center" : "w-full gap-3 px-2.5 py-1",
           openApp?.id === app.id ? "bg-sidebar-accent" : "hover:bg-accent",
         )}
       >
-        <span className="grid size-7 shrink-0 place-items-center text-muted-foreground">
+        <span className="grid size-9 shrink-0 place-items-center text-muted-foreground">
           <Icon className="size-4.5" strokeWidth={1.75} aria-hidden="true" />
         </span>
         {mini ? null : <span className="min-w-0 truncate">{label}</span>}
@@ -68,15 +68,14 @@ export function SidebarApps({
   return (
     <nav
       data-testid="sidebar-apps"
-      aria-label={t`Apps`}
+      aria-label={t`Tools`}
       className={mini ? "mb-1 border-b border-sidebar-border pb-2" : "mb-1"}
     >
       {mini ? (
         rows
       ) : (
         <ActivitySection
-          title={t`Apps`}
-          count={apps.length}
+          title={t`Tools`}
           open={!toggledSections.has("apps")}
           onToggle={() => onToggleSection("apps")}
         >
