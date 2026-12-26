@@ -70,12 +70,12 @@ describe("listSpaceGroupsForSpaces", () => {
         unread: true,
         snoozedUntil: "2026-08-21T09:00:00.000Z",
         updatedAt: "2026-08-20T00:00:00.000Z",
+        lastMessageAt: "2026-08-20T00:00:00.000Z",
       },
     ]);
     const query = findMany.mock.calls[0]![0];
     expect(query.select).not.toHaveProperty("userId");
     expect(query.select).not.toHaveProperty("archivedAt");
-    expect(query.select).not.toHaveProperty("createdAt");
   });
 });
 

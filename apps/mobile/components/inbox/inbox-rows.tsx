@@ -1,5 +1,5 @@
 import type { SpaceBot, SpaceGroup } from "@lares/contracts";
-import { chatSnoozed, chatWoke, isRunWorking } from "@lares/core";
+import { chatSnoozed, chatWoke, isRunWorking, lastMessageTime } from "@lares/core";
 import { botColors } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -387,7 +387,8 @@ function useChatTime(
   if (chat.snoozedUntil && chatSnoozed(chat, now))
     return formatSnoozeWake(chat.snoozedUntil, new Date(), locale);
   if (chatWoke(chat, now)) return woke;
-  return chat.updatedAt ? formatThreadTime(chat.updatedAt, new Date(day), locale) : "";
+  const movedAt = lastMessageTime(chat);
+  return movedAt ? formatThreadTime(movedAt, new Date(day), locale) : "";
 }
 
 /** A chat row with the iOS swipe actions and context menu; other platforms get the row as is. */

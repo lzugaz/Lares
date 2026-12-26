@@ -37,6 +37,8 @@ export const GroupSchema = z.object({
   /** Hidden from the viewer's chat list until then; past, the chat has just woken. */
   snoozedUntil: z.string().nullable().optional(),
   updatedAt: z.string(),
+  /** The newest message, or the group's creation. Absent from older servers. */
+  lastMessageAt: z.string().optional(),
   createdAt: z.string(),
 });
 export type Group = z.infer<typeof GroupSchema>;

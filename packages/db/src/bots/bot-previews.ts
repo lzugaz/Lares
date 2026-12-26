@@ -93,7 +93,8 @@ async function messageOutlines(
 
 /**
  * Sidebar preview text per bot thread: the newest user-visible message with text, read page by
- * page. Only the messages the preview is taken from are loaded in full.
+ * page. Only the messages the preview is taken from are loaded in full. `visibleAt` is when the
+ * newest user-visible message arrived, so hidden work between bots does not count.
  */
 export async function botThreadPreviews(prisma: PrismaClient, threadIds: string[]) {
   const peerRunIds = new Set<string>();
@@ -123,6 +124,7 @@ export async function botThreadPreviews(prisma: PrismaClient, threadIds: string[
     ),
   );
   const previews = new Map<string, string>();
+  const visibleAt = new Map<string, Date>();
   for (let page = 1; pages.size > 0; page++) {
     await classifyRunIds(
       [...pages.values()].flat().flatMap((message) => (message.runId ? [message.runId] : [])),
@@ -137,6 +139,9 @@ export async function botThreadPreviews(prisma: PrismaClient, threadIds: string[
         }),
       ]),
     );
+    for (const [threadId, [newest]] of visibleByThread) {
+      if (newest && !visibleAt.has(threadId)) visibleAt.set(threadId, newest.createdAt);
+    }
     const exhausted: string[] = [];
     let scanning = [...visibleByThread.keys()];
     // Usually the first candidate has text; when it does not, read the rest of the page at once.
@@ -182,5 +187,5 @@ export async function botThreadPreviews(prisma: PrismaClient, threadIds: string[
       }),
     );
   }
-  return { previews, newestAt };
+  return { previews, newestAt, visibleAt };
 }

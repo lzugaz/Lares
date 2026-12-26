@@ -294,6 +294,7 @@ export function createRepos(
           pinned: true,
           sectionId: true,
           updatedAt: true,
+          createdAt: true,
           parentBotId: true,
           conversationMode: true,
           thread: { select: { id: true, reads: readStateFor(userId) } },
@@ -333,6 +334,7 @@ export function createRepos(
         threadStatus: threadRunStatus(bot.runs, bot.thread.id),
         runErrorId: rosterRunErrorId(bot.thread.runs[0], activeRun),
         updatedAt: rosterUpdatedAt(bot.thread.messages[0], bot.updatedAt).toISOString(),
+        lastMessageAt: (bot.thread.messages[0]?.createdAt ?? bot.createdAt).toISOString(),
         conversationMode: conversationModeOf(bot),
       };
     });
@@ -394,7 +396,7 @@ export function createRepos(
         : [];
     const callsByThread = new Map(callMessages.map((message) => [message.threadId, message]));
     const profile = options.botId && bots[0]?.avatarSetPinned ? bots[0] : undefined;
-    const [{ previews, newestAt }, avatarOwner] = await Promise.all([
+    const [{ previews, newestAt, visibleAt }, avatarOwner] = await Promise.all([
       botThreadPreviews(prisma, threadIds),
       profile &&
         prisma.user.findUnique({
@@ -415,6 +417,7 @@ export function createRepos(
       );
       return {
         ...mapped,
+        lastMessageAt: (visibleAt.get(mapped.threadId) ?? bot.createdAt).toISOString(),
         isAssistant: bot.id === assistantId,
         threadStatus: threadRunStatus(bot.runs, mapped.threadId),
         canChangeConversationMode: bot.userId === actor.userId || spaceOwner,

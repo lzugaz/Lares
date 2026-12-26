@@ -64,6 +64,48 @@ describe("groupBotsForSidebar", () => {
   });
 });
 
+describe("newest first", () => {
+  const chat = (id: string, lastMessageAt?: string, where = {}) => ({
+    id,
+    pinned: false,
+    sectionId: null as string | null,
+    updatedAt: "2026-06-01T00:00:00.000Z",
+    lastMessageAt,
+    ...where,
+  });
+
+  it("orders every list by its newest message and leaves the lists where they are", () => {
+    const groups = groupBotsForSidebar(
+      [
+        chat("old", "2026-01-01T00:00:00.000Z"),
+        chat("new", "2026-03-01T00:00:00.000Z"),
+        chat("home", "2026-05-01T00:00:00.000Z", { sectionId: "home" }),
+        chat("work-old", "2026-01-01T00:00:00.000Z", { sectionId: "work" }),
+        chat("work-new", "2026-02-01T00:00:00.000Z", { sectionId: "work" }),
+        chat("pin-old", "2026-01-01T00:00:00.000Z", { pinned: true }),
+        chat("pin-new", "2026-02-01T00:00:00.000Z", { pinned: true }),
+        chat("wick", "2026-01-01T00:00:00.000Z", { isAssistant: true }),
+      ],
+      sections,
+    );
+    expect(groups.map((group) => [group.key, group.bots.map((bot) => bot.id)])).toEqual([
+      ["pinned", ["pin-new", "pin-old"]],
+      ["assistant", ["wick"]],
+      ["section:work", ["work-new", "work-old"]],
+      ["section:home", ["home"]],
+      ["unassigned", ["new", "old"]],
+    ]);
+  });
+
+  it("falls back to updatedAt from an older server, and keeps the given order on a tie", () => {
+    const listed = groupBotsForSidebar(
+      [chat("b", "2026-06-01T00:00:00.000Z"), chat("a"), chat("c", "2026-07-01T00:00:00.000Z")],
+      [],
+    );
+    expect(listed[0]?.bots.map((bot) => bot.id)).toEqual(["c", "b", "a"]);
+  });
+});
+
 describe("reorderBotTo", () => {
   const bots = [{ id: "a" }, { id: "b" }, { id: "c" }];
 

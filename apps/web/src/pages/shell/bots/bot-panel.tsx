@@ -148,8 +148,8 @@ export function BotSettings({
   const [name, setName] = useState(bot.name);
   const savedNameRef = useRef(bot.name);
   const [description, setDescription] = useState(bot.description);
-  // A roster refresh can skip replacing bots while a reorder is in flight, so
-  // this prop keeps the description from when the panel opened. Later saves
+  // The roster can still hold the bot as it was when the panel opened, with
+  // the description from then. Later saves
   // compare against the description last saved here; otherwise a model or
   // voice change treats that stale text as an edit and overwrites instructions.
   const savedDescriptionRef = useRef(bot.description ?? "");

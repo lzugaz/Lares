@@ -14,17 +14,20 @@ export type RosterDropAction =
 
 /**
  * Decide what dropping a dragged bot on a sidebar target does. Dropping on a
- * sibling row reorders; dropping on another section (its header or one of its
+ * sibling row reorders a list that keeps a manual order; dropping on another section (its header or one of its
  * rows) moves the bot there; dropping on a group chat adds the bot as a member.
- * Pinned bots live in the Pinned list, so they only reorder. The assistant leads
+ * Pinned bots live in the Pinned list, so they never change section. The assistant leads
  * its list, so nothing reorders past it and it does not move down. Returns null when
  * the drop should be refused.
  */
 export function resolveRosterDrop(input: {
   dragged: DraggedBot;
   target: RosterDropTarget;
-  /** True when the target and dragged rows belong to the same visible list. */
-  sameList: boolean;
+  /**
+   * True when both rows belong to the same visible list and that list keeps a manual order. A list
+   * sorted by newest message leaves it out, so a drop on a sibling does nothing.
+   */
+  sameList?: boolean;
 }): RosterDropAction | null {
   const { dragged, target } = input;
   switch (target.kind) {

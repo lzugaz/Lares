@@ -1,6 +1,6 @@
 import type { Space } from "@lares/contracts";
 import { DESKTOP_RECENT_BOTS_LIMIT } from "@lares/contracts";
-import { chatSnoozed, notificationAvatarSource } from "@lares/core";
+import { chatSnoozed, newestChatsFirst, notificationAvatarSource } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import type { RefObject } from "react";
 import { useEffect, useEffectEvent, useMemo, useRef } from "react";
@@ -17,10 +17,8 @@ export function useDesktopRecentBots(
   const recent = useMemo(
     () =>
       tray && userId
-        ? spaces
-            .flatMap((space) => space.bots)
+        ? newestChatsFirst(spaces.flatMap((space) => space.bots))
             .filter((bot) => !chatSnoozed(bot, now))
-            .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
             .slice(0, DESKTOP_RECENT_BOTS_LIMIT)
         : [],
     [tray, userId, spaces, now],

@@ -545,7 +545,6 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
   const rosterDrop = useRosterDrop({
     rpc,
     bots,
-    reorderRosterBot: roster.reorderRosterBot,
     refreshBots,
     refreshGroupThread: (id) => refreshGroupThreadRef.current(id),
     activeGroupId,
@@ -706,7 +705,6 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
             draggedBotId={rosterDrop.draggedBotId}
             setDraggedBotId={rosterDrop.setDraggedBotId}
             chatMenu={chatMenu}
-            reorderRosterBot={roster.reorderRosterBot}
             activeSnapshot={activeSnapshot}
           />
         }

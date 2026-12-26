@@ -5,11 +5,9 @@ import type {
   ComputerStatus,
   Group,
   Me,
-  ReorderBotsInput,
   Space,
   ThreadSnapshot,
 } from "@lares/contracts";
-import { reorderBotTo } from "@lares/core";
 import type { RosterDropTarget } from "@lares/core/bot-sections";
 import { resolveRosterDrop } from "@lares/core/bot-sections";
 import { useLingui } from "@lingui/react/macro";
@@ -72,18 +70,6 @@ export function useSpaceRosterSeed(
 }
 
 /** The space's bots, groups, sections and spaces, refreshed while the shell is open. */
-type BotOrderMove = {
-  sourceId: string;
-  targetId: string;
-  side: "before" | "after";
-};
-
-function botOrderIds(bots: readonly Bot[]): string[] {
-  return [...bots.filter((bot) => bot.pinned), ...bots.filter((bot) => !bot.pinned)].map(
-    (bot) => bot.id,
-  );
-}
-
 export function useSpaceRoster({
   rpc,
   seed,
@@ -101,9 +87,6 @@ export function useSpaceRoster({
   const [bots, setBots] = useState<Bot[]>(seed?.bots ?? []);
   const botsRef = useRef(bots);
   botsRef.current = bots;
-  const botOrderEpochRef = useRef(0);
-  const pendingBotOrderRef = useRef<(ReorderBotsInput & { moves: BotOrderMove[] }) | null>(null);
-  const savingBotOrderRef = useRef(false);
   const [botSections, setBotSections] = useState<BotSection[]>(seed?.botSections ?? []);
   const [spaces, setSpaces] = useState<Space[]>(seed?.spaces ?? []);
   // Until the server says otherwise, an account with nothing in sight is treated as new.
@@ -150,11 +133,9 @@ export function useSpaceRoster({
   }, []);
 
   const refreshBots = useCallback(
-    async (includeArchived = false, replaceBotOrder = false) => {
+    async (includeArchived = false) => {
       markOnce("rk:renderer:bots-request-start");
       const request = ++botsRefreshEpoch.current;
-      const botOrderEpoch = botOrderEpochRef.current;
-      const preserveBotOrder = savingBotOrderRef.current || pendingBotOrderRef.current !== null;
       const archivedRequest = includeArchived ? ++archivedBotsRefreshEpoch.current : null;
       if (meMissingRef.current) {
         // Apart from the roster, so a failing account read cannot hold it back. The RPC client
@@ -190,12 +171,7 @@ export function useSpaceRoster({
       if (archivedFresh && archivedGroupList)
         setArchivedGroups((previous) => replaceEqualDeep(previous, archivedGroupList));
       if (!botsFresh) return;
-      if (
-        botOrderEpoch === botOrderEpochRef.current &&
-        (replaceBotOrder || (!preserveBotOrder && !savingBotOrderRef.current))
-      ) {
-        setBots((previous) => replaceEqualDeep(previous, list));
-      }
+      setBots((previous) => replaceEqualDeep(previous, list));
       setBotSections((previous) => replaceEqualDeep(previous, sections));
       setGroups((previous) => replaceEqualDeep(previous, groupList));
       setSpaces((previous) => replaceEqualDeep(previous, navigation.spaces));
@@ -247,82 +223,6 @@ export function useSpaceRoster({
     [refreshBots],
   );
 
-  const flushBotOrder = useCallback(async () => {
-    if (savingBotOrderRef.current) return;
-    savingBotOrderRef.current = true;
-    let repairOrder = false;
-    let acceptedBots: readonly Bot[] | undefined;
-    try {
-      while (pendingBotOrderRef.current) {
-        const { moves, ...order } = pendingBotOrderRef.current;
-        pendingBotOrderRef.current = null;
-        try {
-          if (repairOrder) {
-            // Later gestures were made over an optimistic order. Replay those gestures
-            // over the server's roster without applying the rejected order again.
-            const current = acceptedBots ?? (await rpc.spaces.list({})).current.bots;
-            const next = moves.reduce<readonly Bot[]>((bots, { sourceId, targetId, side }) => {
-              const dragged = bots.find((bot) => bot.id === sourceId);
-              const target = bots.find((bot) => bot.id === targetId);
-              if (!dragged || !target) return bots;
-              const action = resolveRosterDrop({
-                dragged,
-                target: { kind: "bot", chat: target },
-                sameList: true,
-              });
-              return action?.action === "reorder"
-                ? reorderBotTo(bots, sourceId, targetId, side)
-                : bots;
-            }, current);
-            if (next !== current)
-              await rpc.bots.reorder({
-                botIds: botOrderIds(next),
-                expectedBotIds: botOrderIds(current),
-              });
-            acceptedBots = next;
-          } else {
-            await rpc.bots.reorder(order);
-          }
-        } catch {
-          repairOrder = true;
-          acceptedBots = undefined;
-        }
-      }
-      if (repairOrder) await refreshBots(false, true).catch(() => undefined);
-    } finally {
-      savingBotOrderRef.current = false;
-      // A reorder may have arrived while saving=true and returned early.
-      if (pendingBotOrderRef.current) {
-        void flushBotOrder();
-      }
-    }
-  }, [refreshBots]);
-  const reorderRosterBot = useCallback(
-    (sourceId: string, targetId: string, groupBotIds: string[]) => {
-      if (!groupBotIds.includes(sourceId) || !groupBotIds.includes(targetId)) return;
-      const current = botsRef.current;
-      const reordered = reorderBotTo(current, sourceId, targetId);
-      if (reordered === current) return;
-      const next = [...reordered];
-      botOrderEpochRef.current += 1;
-      botsRef.current = next;
-      setBots(next);
-      const pending = pendingBotOrderRef.current;
-      const side =
-        reordered.findIndex((bot) => bot.id === sourceId) <
-        reordered.findIndex((bot) => bot.id === targetId)
-          ? "before"
-          : "after";
-      pendingBotOrderRef.current = {
-        botIds: botOrderIds(next),
-        expectedBotIds: pending?.expectedBotIds ?? botOrderIds(current),
-        moves: [...(pending?.moves ?? []), { sourceId, targetId, side }],
-      };
-      void flushBotOrder();
-    },
-    [flushBotOrder],
-  );
-
   /** Shows a bot created here at once: a roster requested before creation may omit it. */
   function addCreatedBot(bot: Bot) {
     botsRefreshEpoch.current += 1;
@@ -360,7 +260,6 @@ export function useSpaceRoster({
     liveRoute,
     beginSpaceSwitch,
     refreshBots,
-    reorderRosterBot,
     addCreatedBot,
   };
 }
@@ -571,11 +470,10 @@ export function useSpaceBootstrap({
   return rosterSignals;
 }
 
-/** Dragging a bot in the roster: reorder it, move it to a section, or add it to a group. */
+/** Dragging a bot in the roster: move it to a section or add it to a group. The list sorts itself. */
 export function useRosterDrop({
   rpc,
   bots,
-  reorderRosterBot,
   refreshBots,
   refreshGroupThread,
   activeGroupId,
@@ -583,7 +481,6 @@ export function useRosterDrop({
 }: {
   rpc: ReturnType<typeof createSpaceRpc>;
   bots: Bot[];
-  reorderRosterBot: SpaceRoster["reorderRosterBot"];
   refreshBots: () => Promise<void>;
   refreshGroupThread: (groupId: string) => Promise<ThreadSnapshot>;
   activeGroupId: RefObject<string | undefined>;
@@ -595,21 +492,17 @@ export function useRosterDrop({
   // Drags only act on bots of the active space; other spaces are read-only here.
   const draggedBot = draggedBotId ? bots.find((bot) => bot.id === draggedBotId) : undefined;
   const rosterDropAction = useCallback(
-    (target: RosterDropTarget, sameList: boolean) =>
-      draggedBot ? resolveRosterDrop({ dragged: draggedBot, target, sameList }) : null,
+    (target: RosterDropTarget) =>
+      draggedBot ? resolveRosterDrop({ dragged: draggedBot, target }) : null,
     [draggedBot],
   );
   const applyRosterDrop = useCallback(
-    (target: RosterDropTarget, sameList: boolean, groupBotIds: string[]) => {
-      const action = rosterDropAction(target, sameList);
+    (target: RosterDropTarget) => {
+      const action = rosterDropAction(target);
       setDraggedBotId(null);
       setRosterDropKey(null);
-      if (!action || !draggedBot) return;
+      if (!action || action.action === "reorder" || !draggedBot) return;
       setSendError(null);
-      if (action.action === "reorder") {
-        reorderRosterBot(draggedBot.id, action.targetBotId, groupBotIds);
-        return;
-      }
       const request =
         action.action === "move"
           ? rpc.bots.update({ botId: draggedBot.id, sectionId: action.sectionId })
@@ -630,7 +523,7 @@ export function useRosterDrop({
           void refreshBots().catch(() => undefined);
         });
     },
-    [draggedBot, refreshBots, reorderRosterBot, rosterDropAction, t],
+    [draggedBot, refreshBots, rosterDropAction, t],
   );
   return {
     draggedBotId,

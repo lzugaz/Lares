@@ -35,7 +35,7 @@ type GroupRecord = {
   thread: {
     id: string;
     reads: Array<{ unread: boolean; snoozedUntil: Date | null }>;
-    messages: Array<{ blocks: unknown }>;
+    messages: Array<{ blocks: unknown; createdAt: Date }>;
   } | null;
   members: Array<{
     bot: {
@@ -50,11 +50,11 @@ type GroupRecord = {
 
 type SpaceGroupRecord = Pick<
   GroupRecord,
-  "id" | "spaceId" | "name" | "pinned" | "sectionId" | "updatedAt" | "members"
+  "id" | "spaceId" | "name" | "pinned" | "sectionId" | "createdAt" | "updatedAt" | "members"
 > & {
   thread: {
     reads: Array<{ unread: boolean; snoozedUntil: Date | null }>;
-    messages: Array<{ blocks: unknown }>;
+    messages: Array<{ blocks: unknown; createdAt: Date }>;
   } | null;
 };
 
@@ -89,6 +89,7 @@ function mapGroup(group: GroupRecord): Group {
     unread: unreadFor(group.thread),
     snoozedUntil: snoozedUntilFor(group.thread),
     updatedAt: group.updatedAt.toISOString(),
+    lastMessageAt: (group.thread.messages[0]?.createdAt ?? group.createdAt).toISOString(),
     createdAt: group.createdAt.toISOString(),
   };
 }
@@ -106,6 +107,7 @@ function mapSpaceGroup(group: SpaceGroupRecord): SpaceGroup {
     unread: unreadFor(group.thread),
     snoozedUntil: snoozedUntilFor(group.thread),
     updatedAt: group.updatedAt.toISOString(),
+    lastMessageAt: (group.thread.messages[0]?.createdAt ?? group.createdAt).toISOString(),
   };
 }
 
@@ -313,6 +315,7 @@ export function createGroupRepos(prisma: PrismaClient) {
           name: true,
           pinned: true,
           sectionId: true,
+          createdAt: true,
           updatedAt: true,
           thread: { select: { id: true, reads: readStateFor(userId) } },
           members: groupMembersInclude,
