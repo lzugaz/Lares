@@ -1,10 +1,10 @@
 import type { Bot } from "@lares/contracts";
-import { chatWoke, shownBotThreadId } from "@lares/core";
+import { shownBotThreadId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import { useIsMobile } from "@lares/ui-web/hooks/use-mobile";
 import { useQuery } from "@tanstack/react-query";
-import type { Ref } from "react";
-import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode, Ref } from "react";
+import { Suspense, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { CallCard } from "../components/call/CallCard";
 import { IncomingCall } from "../components/call/IncomingCall";
@@ -49,7 +49,6 @@ import { useComposerModelShortcuts } from "./shell/composer/use-composer-model-s
 import { ComputerOverlay } from "./shell/computers/computer-overlay";
 import { ComputerPanel } from "./shell/computers/computer-panel";
 import { useComputerControls, useComputerState } from "./shell/computers/use-computer";
-import { HostComputerPrompt } from "./shell/host-computer-prompt";
 import { KeyboardShortcutsDialog } from "./shell/keyboard-shortcuts-dialog";
 import { rightPanelStorageKey } from "./shell/right-panel-state";
 import { ShellDialogs, useShellDialogs } from "./shell/shell-dialogs";
@@ -75,7 +74,7 @@ import {
   useSpaceRosterSeed,
 } from "./shell/sidebar/use-space-roster";
 import { useSpaceEpoch } from "./shell/space-switch";
-import { TimezonePrompt, withSavedTimezone } from "./shell/timezone-prompt";
+import { StartupPrompts } from "./shell/startup-prompts";
 import { useActiveChat } from "./shell/use-active-chat";
 import { inCallWith, useBotCall } from "./shell/use-bot-call";
 import { useBrowserNotifications } from "./shell/use-browser-notifications";
@@ -92,14 +91,17 @@ import { useShellStatus } from "./shell/use-shell-status";
 import { useSpaceActions } from "./shell/use-space-actions";
 import { useOpenSpaceChat } from "./shell/use-space-switch";
 
-export function ShellPage() {
+type ShellProps = { sidebarScrollRef: Ref<HTMLDivElement>; page?: ReactNode };
+
+/** The chats sidebar with the open chat, or `page` in its place. */
+export function ShellPage({ page }: { page?: ReactNode }) {
   // Reset the Space's shell while keeping the scroll position of the shared roster.
   const spaceEpoch = useSpaceEpoch();
   const sidebarScrollRef = useSidebarScroll();
-  return <SpaceShell key={spaceEpoch} sidebarScrollRef={sidebarScrollRef} />;
+  return <SpaceShell key={spaceEpoch} sidebarScrollRef={sidebarScrollRef} page={page} />;
 }
 
-function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement> }) {
+function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
   const { botId, groupId } = useParams();
   const [shellSpaceId] = useState(selectedSpaceId);
   const [rpc] = useState(() => createSpaceRpc(shellSpaceId));
@@ -203,7 +205,16 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
     openSpaceChat: openSpaceChatRef,
   });
   const { inGroup, routeChat, active, activeGroup, activeBotId, activeGroupId, userBubble } =
-    useActiveChat({ botId, groupId, startChat, bots, groups, now: snoozeNow });
+    useActiveChat({
+      botId,
+      groupId,
+      startChat,
+      page,
+      redirectKeepingOverlay,
+      bots,
+      groups,
+      now: snoozeNow,
+    });
   const selectBot = useCallback(
     (id: string) => {
       setMobileSidebarOpen(false);
@@ -254,18 +265,15 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
     activeBotId,
     openVoiceSettings: () => openSettings("voice"),
   });
-  const read = useChatRead({ rpc, active, groupId, activeGroup, setBots, setGroups });
-  // A chat that wakes while it is open is already seen: read it, which ends the snooze.
-  const openChatWoke = active
-    ? chatWoke(active, snoozeNow)
-    : activeGroup
-      ? chatWoke(activeGroup, snoozeNow)
-      : false;
-  useEffect(() => {
-    if (!openChatWoke) return;
-    if (groupId) read.markGroupReadOnReply(groupId);
-    else if (active) read.markBotReadIfVisible(active.id);
-  }, [openChatWoke]);
+  const read = useChatRead({
+    rpc,
+    active,
+    groupId,
+    activeGroup,
+    setBots,
+    setGroups,
+    now: snoozeNow,
+  });
   const {
     refreshThread,
     refreshGroupThread,
@@ -439,7 +447,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
     initialBotsLoaded &&
     (inGroup
       ? Boolean(activeGroup && activeSnapshot)
-      : bots.length === 0 || Boolean(active && activeSnapshot));
+      : Boolean(page) || bots.length === 0 || Boolean(active && activeSnapshot));
 
   useShellReadyMarks({
     botsLoaded: initialBotsLoaded,
@@ -647,17 +655,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
           if (active) void refreshThread(active.id);
         }}
       />
-      {bootstrapMe !== undefined ? (
-        <HostComputerPrompt initialMe={bootstrapMe ?? undefined} onMeUpdated={setBootstrapMe} />
-      ) : null}
-      {userId && bootstrapMe ? (
-        <TimezonePrompt
-          key={userId}
-          userId={userId}
-          timezone={bootstrapMe.timezone}
-          onSaved={(me, adopted) => setBootstrapMe((prev) => withSavedTimezone(prev, me, adopted))}
-        />
-      ) : null}
+      <StartupPrompts userId={userId} me={bootstrapMe} setMe={setBootstrapMe} />
       <ShellSidebar
         scrollRef={sidebarScrollRef}
         isMobile={isMobileSidebar}
@@ -741,6 +739,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
       />
 
       <ChatColumn
+        page={page}
         pinTarget={groupId ? { groupId } : active ? { botId: active.id } : undefined}
         onJumpToMessage={jumpToReplyMessage}
         drawerOpen={mobileSidebarOpen}
@@ -851,7 +850,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
 
       <ShellSidePanel
         rpc={rpc}
-        panel={panel}
+        panel={page && panel !== "create-group" ? null : panel}
         setPanel={setPanel}
         active={active}
         activeGroup={activeGroup}

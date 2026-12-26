@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import type { ArtifactTarget } from "../pages/artifact-open";
 import { useEventListener } from "../use-event-listener";
+import { workspaceAppAt } from "../workspace-app-path";
 
 /** Something opened from the chat, shown in the panel beside it. */
 export type SideView =
@@ -56,6 +57,8 @@ export function SideViewProvider({ children }: { children: ReactNode }) {
     "click",
     (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
+      // On an app's own page a table link moves through that app.
+      if (workspaceAppAt(window.location.pathname)) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as Element | null)?.closest?.("a[href]");
       const tableId = anchor

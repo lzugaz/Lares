@@ -26,11 +26,32 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await expect(settings.getByTestId("lab-tables-toggle")).toBeChecked();
   await settings.getByRole("button", { name: "Close user settings" }).click();
 
-  const rail = page.getByTestId("app-rail");
-  await rail.getByRole("link", { name: "Tables" }).click();
+  const apps = page.getByTestId("sidebar-apps");
+  await apps.getByRole("link", { name: "Tables" }).click();
   await expect(page).toHaveURL(/\/app\/tables$/);
   await expect(page.getByText("No tables yet", { exact: true })).toBeVisible();
+  // The page takes the chat's place beside the sidebar, and the chat comes back from there.
+  await expect(apps.getByRole("link", { name: "Tables" })).toHaveAttribute("aria-current", "page");
   await captureScreenshot(page, testInfo, "tables-empty");
+  await page
+    .getByTestId("bots-sidebar")
+    .getByRole("button", { name: /^Planner/ })
+    .click();
+  await expect(page).toHaveURL(botUrl);
+  await expect(page.getByPlaceholder("Message Planner")).toBeVisible();
+  await page.reload();
+  await apps.getByRole("link", { name: "Tables" }).click();
+  await page.reload();
+  await expect(page).toHaveURL(/\/app\/tables$/);
+  await expect(page.getByText("No tables yet", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await captureScreenshot(page, testInfo, "tables-phone");
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await captureScreenshot(page, testInfo, "sidebar-apps-phone");
+  await apps.getByRole("link", { name: "Tables" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   await page.getByRole("button", { name: "New table", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "New table" });

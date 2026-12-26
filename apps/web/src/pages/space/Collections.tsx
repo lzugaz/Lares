@@ -64,11 +64,9 @@ import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { spaceChanged } from "../../lib/query/space-changes";
 import { errorText } from "../../lib/query/user-error";
-import { useAppRail } from "../shell/app-rail";
 
 export function CollectionsPage() {
   const { t } = useLingui();
-  const rail = useAppRail();
   const navigate = useNavigate();
   const { collectionId } = useParams<{ collectionId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -158,7 +156,7 @@ export function CollectionsPage() {
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden bg-background text-foreground">
       <header className="app-drag flex flex-wrap items-center gap-2 border-b py-3 pl-3 pr-[calc(0.75rem+var(--window-controls))] sm:gap-3 sm:pl-4">
-        {desktopBridge() ? <WindowChrome className={rail ? "md:hidden" : undefined} /> : null}
+        {desktopBridge() ? <WindowChrome className="md:hidden" /> : null}
         <div className="flex min-w-fit flex-1 items-center gap-1">
           {activeCollection ? (
             <IconTooltip label={t`Back to CRM`}>
@@ -182,7 +180,7 @@ export function CollectionsPage() {
                 className={buttonVariants({
                   variant: "ghost",
                   size: "icon",
-                  className: `app-no-drag text-muted-foreground ${rail ? "md:hidden" : ""}`,
+                  className: "app-no-drag text-muted-foreground md:hidden",
                 })}
               >
                 <ChevronLeft />

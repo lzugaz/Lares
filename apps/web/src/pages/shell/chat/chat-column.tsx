@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { CallReturnBar } from "../../../components/call/CallCard";
 import { AttachmentPlaybackPausedContext } from "../../../lib/pages/attachment-playback-context";
 import type { ChatTarget } from "../../../lib/query/query";
@@ -10,6 +10,7 @@ import "./chat-top-fade.css";
 
 /** The open chat's column beside the sidebar: its floating header, find bar, body and composer. */
 export function ChatColumn({
+  page,
   drawerOpen,
   covered,
   findOpen,
@@ -21,6 +22,8 @@ export function ChatColumn({
   children,
   composer,
 }: {
+  /** A workspace app shown in the chat's place. */
+  page?: ReactNode;
   /** The phone drawer is open over the chat. */
   drawerOpen: boolean;
   /** A side panel covers the chat. */
@@ -36,6 +39,21 @@ export function ChatColumn({
 }) {
   const chatColumnRef = useRef<HTMLDivElement>(null);
   const [dropZone, setDropZone] = useState<HTMLElement | null>(null);
+  if (page) {
+    return (
+      <main
+        data-space-switch="main"
+        aria-hidden={drawerOpen || undefined}
+        inert={drawerOpen || covered}
+        className="relative isolate flex min-w-0 flex-1 flex-col bg-background"
+      >
+        <CallReturnBar />
+        <div className="min-h-0 flex-1">
+          <Suspense fallback={null}>{page}</Suspense>
+        </div>
+      </main>
+    );
+  }
   return (
     // Keep the composer's z-index inside the chat so phone overlays like the side panel cover it.
     <main

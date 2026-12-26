@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { DesktopUpdateState, WorkspaceAppDescriptor } from "@lares/contracts";
-import { CHANGELOG_URL, WORKSPACE_APPS } from "@lares/contracts";
+import type { DesktopUpdateState } from "@lares/contracts";
+import { CHANGELOG_URL } from "@lares/contracts";
 import { Toaster } from "@lares/ui-web";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -25,7 +25,6 @@ async function render(
   name = "Demo User",
   image?: string,
   onIntegrations = vi.fn(),
-  workspaceApps?: readonly WorkspaceAppDescriptor[],
   logos?: Array<{ name: string; logo?: string }>,
 ) {
   const email = "account@lares.test";
@@ -47,8 +46,6 @@ async function render(
           onOpenChange={() => {}}
           onIntegrations={onIntegrations}
           onSkills={vi.fn()}
-          workspaceApps={workspaceApps}
-          onWorkspaceApp={workspaceApps ? vi.fn() : undefined}
           onArtifacts={() => {}}
           onSettings={() => {}}
           onLogOut={() => {}}
@@ -139,7 +136,7 @@ it("shows the account image and falls back to the initial after a load error", a
 
 it("opens integrations and keeps the existing account actions and links", async () => {
   const onIntegrations = vi.fn();
-  await render("Demo User", undefined, onIntegrations, WORKSPACE_APPS);
+  await render("Demo User", undefined, onIntegrations);
   const connect = [...host.querySelectorAll("button")].find((button) =>
     button.textContent?.includes("Connect apps"),
   )!;
@@ -150,11 +147,6 @@ it("opens integrations and keeps the existing account actions and links", async 
     "Settings",
     "Skills",
     "Artifacts",
-    "Mail",
-    "Calendar",
-    "Board",
-    "CRM",
-    "Tables",
     "Docs",
     "Changelog",
     "Log out",
@@ -167,15 +159,8 @@ it("opens integrations and keeps the existing account actions and links", async 
     "Account menu for Demo User",
   );
 });
-it("omits Board when unavailable", async () => {
-  await render();
-  expect(document.querySelector('[data-slot="popover-content"]')?.textContent).not.toContain(
-    "Board",
-  );
-});
-
 it("falls back when app artwork fails and accepts replacement artwork", async () => {
-  await render("Demo User", undefined, undefined, undefined, [
+  await render("Demo User", undefined, undefined, [
     { name: "Slack", logo: "https://example.test/slack.svg" },
   ]);
   const pill = [...host.querySelectorAll("button")].find((button) =>
@@ -184,7 +169,7 @@ it("falls back when app artwork fails and accepts replacement artwork", async ()
   await act(async () => pill.querySelector("img")!.dispatchEvent(new Event("error")));
   expect(pill.querySelector("img")).toBeNull();
   expect(pill.textContent).toContain("S");
-  await render("Demo User", undefined, undefined, undefined, [
+  await render("Demo User", undefined, undefined, [
     { name: "Slack", logo: "https://example.test/new-slack.svg" },
   ]);
   expect(pill.querySelector("img")?.src).toBe("https://example.test/new-slack.svg");
@@ -236,7 +221,7 @@ it.each([
 });
 
 it("keeps at most three marks with the same tile and a missing-logo fallback", async () => {
-  await render("Demo User", undefined, undefined, undefined, [
+  await render("Demo User", undefined, undefined, [
     { name: "Gmail", logo: "https://example.test/gmail.svg" },
     { name: "Notion" },
     { name: "GitHub", logo: "https://example.test/github.svg" },

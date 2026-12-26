@@ -43,7 +43,6 @@ import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { spaceChanged } from "../../lib/query/space-changes";
 import { errorText } from "../../lib/query/user-error";
-import { useAppRail } from "../shell/app-rail";
 
 const PAGE_SIZE = 200;
 
@@ -54,7 +53,6 @@ export function TablesPage({
   beside?: { tableId: string; controls: ReactNode; onClose: () => void };
 } = {}) {
   const { t } = useLingui();
-  const rail = useAppRail();
   const navigate = useNavigate();
   const params = useParams<{ tableId?: string }>();
   const tableId = beside ? beside.tableId : params.tableId;
@@ -171,9 +169,7 @@ export function TablesPage({
       <header
         className={`flex flex-wrap items-center gap-2 border-b py-3 pl-3 ${beside ? "pr-3" : "app-drag pr-[calc(0.75rem+var(--window-controls))] sm:gap-3 sm:pl-4"}`}
       >
-        {desktopBridge() && !beside ? (
-          <WindowChrome className={rail ? "md:hidden" : undefined} />
-        ) : null}
+        {desktopBridge() && !beside ? <WindowChrome className="md:hidden" /> : null}
         <div className="flex min-w-0 flex-1 items-center gap-1">
           {beside ? null : (
             <IconTooltip label={table ? t`Back to tables` : t`Back`}>
@@ -183,7 +179,7 @@ export function TablesPage({
                 className={buttonVariants({
                   variant: "ghost",
                   size: "icon",
-                  className: `app-no-drag text-muted-foreground ${table || !rail ? "" : "md:hidden"}`,
+                  className: `app-no-drag text-muted-foreground ${table ? "" : "md:hidden"}`,
                 })}
               >
                 <ChevronLeft />

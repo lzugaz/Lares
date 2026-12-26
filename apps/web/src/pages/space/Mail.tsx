@@ -50,13 +50,10 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconTooltip } from "../../components/IconTooltip";
 import { Notice } from "../../components/Notice";
-import { WindowChrome } from "../../components/WindowChrome";
-import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { spaceChanged } from "../../lib/query/space-changes";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
-import { useAppRail } from "../shell/app-rail";
 import type { MailLayoutMode } from "./mail/MailThreadList";
 import { MailThreadList } from "./mail/MailThreadList";
 import { ComposeMailDialog, ThreadViewer } from "./mail/MailViewers";
@@ -88,7 +85,6 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 export function MailPage() {
   const { t } = useLingui();
-  const rail = useAppRail();
   const queries = useSpaceQueries();
   const queryClient = useQueryClient();
 
@@ -386,7 +382,6 @@ export function MailPage() {
         <aside className="hidden w-56 shrink-0 flex-col border-e border-border bg-sidebar md:flex">
           <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3">
             <div className="flex items-center gap-2">
-              {desktopBridge() && !rail ? <WindowChrome /> : null}
               <SectionHeading variant="heading">
                 <Trans>Mail</Trans>
               </SectionHeading>

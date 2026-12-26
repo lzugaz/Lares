@@ -47,6 +47,7 @@ function Harness({ active, group }: { active?: Bot; group?: Group }) {
   const [bots, setBots] = useState([botA, botB]);
   const [groups, setGroups] = useState([groupG]);
   const read = useChatRead({
+    now: 0,
     rpc,
     active,
     groupId: group?.id,

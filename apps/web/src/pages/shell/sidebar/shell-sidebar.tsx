@@ -1,10 +1,4 @@
-import type {
-  Bot,
-  Group,
-  NavLink,
-  SwitchableAccount,
-  WorkspaceAppDescriptor,
-} from "@lares/contracts";
+import type { Bot, Group, NavLink, SwitchableAccount } from "@lares/contracts";
 import { MAX_SIGNED_IN_ACCOUNTS } from "@lares/contracts";
 import { accountDisplay } from "@lares/core";
 import { formatBillingDate } from "@lares/i18n/billing";
@@ -42,12 +36,14 @@ import { useQueryUserId, useSpaceQueries } from "../../../lib/query/query";
 import type { RpcClient } from "../../../lib/query/rpc";
 import { switchOrganization, useOrganizations } from "../../../lib/spaces/organizations";
 import { useWorkspaceApps } from "../../../lib/use-lab";
+import { workspaceAppAt } from "../../../lib/workspace-app-path";
 import { ActivityList } from "../../space/ActivityList";
 import { SpaceSearchResults } from "../../space/SpaceSearch";
 import { useAppRail } from "../app-rail";
 import type { ChatMenuState } from "../chat/chat-context-menu";
 import type { Panel } from "../right-panel-state";
 import type { SettingsSection } from "../shell-overlay-url";
+import { SidebarApps } from "./sidebar-apps";
 import { SidebarFooter } from "./sidebar-footer";
 import { SidebarHeader } from "./sidebar-header";
 import { SidebarPins } from "./sidebar-pins";
@@ -349,6 +345,13 @@ export function ShellSidebar({
                   onCloseMobileSidebar={() => setMobileOpen(false)}
                 />
               ) : null}
+              <SidebarApps
+                apps={workspaceApps}
+                mini={mini}
+                toggledSections={collapsedSidebarSections}
+                onToggleSection={toggleSidebarSection}
+                onOpen={() => setMobileOpen(false)}
+              />
               {roster}
             </>
           )}
@@ -372,7 +375,8 @@ export function ShellSidebar({
             }}
             onOpenRoutines={() => {
               setMobileOpen(false);
-              if (window.location.pathname.includes("/groups/") && bots[0]) {
+              const { pathname } = window.location;
+              if ((pathname.includes("/groups/") || workspaceAppAt(pathname)) && bots[0]) {
                 navigate(`/app/${bots[0].id}`);
               }
               setPanel("routines");
@@ -388,7 +392,6 @@ export function ShellSidebar({
           mini={mini}
           logos={footerLogos}
           user={user}
-          workspaceApps={workspaceApps}
           navLinks={navLinks}
           closeMobileSidebar={() => setMobileOpen(false)}
           navigate={navigate}
@@ -406,7 +409,6 @@ function ShellSidebarFooter({
   mini,
   logos,
   user,
-  workspaceApps,
   navLinks,
   closeMobileSidebar,
   navigate,
@@ -418,7 +420,6 @@ function ShellSidebarFooter({
   mini: boolean;
   logos: Array<{ name: string; logo?: string | null }>;
   user: User | undefined;
-  workspaceApps: readonly WorkspaceAppDescriptor[];
   navLinks: NavLink[];
   closeMobileSidebar: () => void;
   navigate: (path: string) => void;
@@ -514,12 +515,6 @@ function ShellSidebarFooter({
         onSkills={() => {
           setMenuOpen(false);
           openSkills();
-        }}
-        workspaceApps={workspaceApps}
-        onWorkspaceApp={(app) => {
-          setMenuOpen(false);
-          closeMobileSidebar();
-          navigate(app.webPath);
         }}
         links={navLinks}
         onLink={(link) => {

@@ -40,6 +40,7 @@ import {
 import type { createSpaceRpc } from "../../../lib/query/rpc";
 import { errorText } from "../../../lib/query/user-error";
 import { useEventListener } from "../../../lib/use-event-listener";
+import { workspaceAppAt } from "../../../lib/workspace-app-path";
 import type { ThreadState } from "../chat/use-thread-state";
 import type { useShellNavigation } from "../use-shell-navigation";
 import { firstThreadRoute } from "../use-shell-navigation";
@@ -143,6 +144,8 @@ export function useSpaceRoster({
   /** The chat the URL names now, not at the shell's last render; null on another page's URL. */
   const liveRoute = useCallback((): ChatRoute | null => {
     const { pathname } = window.location;
+    // An app beside the sidebar names no chat, so there is no route to repair.
+    if (workspaceAppAt(pathname)) return null;
     const route = initialBootstrapTarget(pathname, false);
     if (!route || route.botId || route.groupId) return route;
     // Only the router knows which chatless paths under /app are the shell's: those it rendered.
@@ -456,7 +459,7 @@ export function useSpaceBootstrap({
     spaces,
   };
   useLayoutEffect(() => {
-    if (routeChat) {
+    if (routeChat && !workspaceAppAt(window.location.pathname)) {
       redirectKeepingOverlay(
         routeChat.groupId ? `/app/g/${routeChat.groupId}` : `/app/${routeChat.botId}`,
       );
