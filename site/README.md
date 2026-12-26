@@ -17,8 +17,9 @@ Node 22 or newer.
 
 ## Docs and Updates
 
-`/docs/` and `/updates/` are plain HTML with no script, rendered by `tools/docs.mjs` from `../docs` and
-`../CHANGELOG.md` (released versions only), so edit the Markdown there. A guide is published only when
+`/docs/` and `/updates/` are plain HTML, rendered by `tools/docs.mjs` from `../docs` and
+`../CHANGELOG.md`, so edit the Markdown there. `/updates/` hides versions newer than the latest GitHub release;
+`public/updates.js` shows them once they are out, without a new build. A guide is published only when
 it is listed in `GUIDES` in that file; links to anything else go to GitHub. A broken link or anchor in a
 published guide fails the build. The build needs the whole repository checked out, not only `site/`.
 
