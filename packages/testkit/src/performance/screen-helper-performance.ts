@@ -248,6 +248,8 @@ async function modelServer(speed: ModelSpeed) {
         ],
       });
     for (let at = 0; at < written.length; at += CHARS_PER_TOKEN) {
+      // Like a real server, it stops once nobody listens.
+      if (response.destroyed) return;
       const due = writing + ((at / CHARS_PER_TOKEN + 1) / speed.writeTokensPerSecond) * 1_000;
       await sleep(Math.max(0, due - performance.now()));
       const part = written.slice(at, at + CHARS_PER_TOKEN);
