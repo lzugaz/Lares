@@ -2906,6 +2906,10 @@ msgstr "Bots"
 msgid "Bots and browser automation"
 msgstr "Bots and browser automation"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Bots and groups sort like text messages."
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "It may have been deleted, or it belongs to someone else."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "It opens without signing in. Restart the Lares app to open it."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "It starts while your model is still writing. Hold the microphone button to talk."
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "It stopped before it was done. Try again."
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury can click, drag and type in any app on Windows."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury is faster"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury thinks tricky requests through and keeps going much longer."
 
@@ -10990,6 +11002,10 @@ msgstr "New ticket"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "New variable"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "Newest chat on top"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "Table to link to"
 msgid "Tables"
 msgstr "Tables"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Tables, Board and the other Labs pages open beside your chats."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "Tools"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "Tools for your bot."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Tools in the sidebar"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

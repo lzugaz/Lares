@@ -2906,6 +2906,10 @@ msgstr "Botlar"
 msgid "Bots and browser automation"
 msgstr "Botlar ve tarayıcı otomasyonu"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Botlar ve gruplar kısa mesajlar gibi sıralanır."
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "Silinmiş veya başka birine ait olabilir."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Oturum açmadan açılır. Açmak için Lares uygulamasını yeniden başlatın."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "Modelin hâlâ yazarken başlar. Konuşmak için mikrofon düğmesini basılı tut."
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "Bitmeden durdu. Yeniden deneyin."
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury, Windows'ta her uygulamada tıklayabilir, sürükleyebilir ve yazabilir."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury daha hızlı"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury zor istekleri iyice düşünür ve çok daha uzun süre çalışır."
 
@@ -10990,6 +11002,10 @@ msgstr "Yeni talep"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "Yeni değişken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "En yeni sohbet en üstte"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "Bağlanacak tablo"
 msgid "Tables"
 msgstr "Tablolar"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Tablolar, Pano ve diğer Labs sayfaları sohbetlerinin yanında açılır."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "Araçlar"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "Botun için araçlar."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Araçlar kenar çubuğunda"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

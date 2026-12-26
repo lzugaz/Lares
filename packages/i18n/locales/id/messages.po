@@ -2900,6 +2900,10 @@ msgstr "Bot"
 msgid "Bots and browser automation"
 msgstr "Bot dan otomatisasi browser"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Bot dan grup diurutkan seperti pesan teks."
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9244,6 +9248,10 @@ msgstr "Mungkin sudah dihapus, atau milik orang lain."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Terbuka tanpa masuk. Mulai ulang aplikasi Lares untuk membukanya."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "Ia mulai saat model Anda masih menulis. Tahan tombol mikrofon untuk berbicara."
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "Berhenti sebelum selesai. Coba lagi."
@@ -10283,6 +10291,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury dapat mengeklik, menyeret, dan mengetik di aplikasi apa pun di Windows."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury lebih cepat"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury memikirkan permintaan rumit dan terus bekerja jauh lebih lama."
 
@@ -10984,6 +10996,10 @@ msgstr "Tiket baru"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "Variabel baru"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "Obrolan terbaru di atas"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16017,6 +16033,10 @@ msgstr "Tabel tujuan tautan"
 msgid "Tables"
 msgstr "Tabel"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Tabel, Papan, dan halaman Labs lainnya terbuka di samping obrolan Anda."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17004,6 +17024,10 @@ msgstr "Alat"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "Alat untuk bot Anda."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Alat di bilah sisi"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

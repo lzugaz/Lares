@@ -2906,6 +2906,10 @@ msgstr "البوتات"
 msgid "Bots and browser automation"
 msgstr "البوتات وأتمتة المتصفح"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "تُرتَّب البوتات والمجموعات مثل الرسائل النصية."
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "ربما تم حذفه، أو أنه يخص شخصًا آخر."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "يفتح من دون تسجيل الدخول. أعد تشغيل تطبيق Lares لفتحه."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "يبدأ بينما لا يزال نموذجك يكتب. اضغط مطولاً على زر الميكروفون للتحدث."
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "توقف قبل أن يكتمل. حاول مجددًا."
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "يستطيع Mercury النقر والسحب والكتابة في أي تطبيق على Windows."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury أسرع"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "يفكر Mercury مليًا في الطلبات الصعبة ويواصل العمل مدة أطول بكثير."
 
@@ -10990,6 +11002,10 @@ msgstr "تذكرة جديدة"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "متغير جديد"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "أحدث محادثة في الأعلى"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "الجدول المراد الربط به"
 msgid "Tables"
 msgstr "الجداول"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "تُفتح الجداول واللوحة وبقية صفحات Labs بجانب محادثاتك."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "الأدوات"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "أدوات لبوتك."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "الأدوات في الشريط الجانبي"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

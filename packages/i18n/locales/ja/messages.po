@@ -2906,6 +2906,10 @@ msgstr "ボット"
 msgid "Bots and browser automation"
 msgstr "ボットとブラウザ自動化"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "ボットとグループがテキストメッセージのように並びます。"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "削除されたか、別のユーザーのページの可能性があり
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "サインインせずに開きます。開くには Lares アプリを再起動してください。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "モデルがまだ書いている間に動き始めます。マイクボタンを長押しして話せます。"
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "完了する前に停止しました。もう一度お試しください。"
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury は Windows のどのアプリでもクリック、ドラッグ、入力ができます。"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury が高速に"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury は難しい依頼をよく考え、ずっと長く作業を続けます。"
 
@@ -10990,6 +11002,10 @@ msgstr "新しいチケット"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "新しい変数"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "最新のチャットが一番上に"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "リンク先のテーブル"
 msgid "Tables"
 msgstr "テーブル"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "テーブル、ボードなどの Labs ページがチャットの横に開きます。"
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "ツール"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "ボット用のツールです。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "サイドバーにツール"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

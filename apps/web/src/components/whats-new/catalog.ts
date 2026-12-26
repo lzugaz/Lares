@@ -11,6 +11,20 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.14": [
+    {
+      title: msg`Mercury is faster`,
+      line: msg`It starts while your model is still writing. Hold the microphone button to talk.`,
+    },
+    {
+      title: msg`Newest chat on top`,
+      line: msg`Bots and groups sort like text messages.`,
+    },
+    {
+      title: msg`Tools in the sidebar`,
+      line: msg`Tables, Board and the other Labs pages open beside your chats.`,
+    },
+  ],
   "0.1.13": [
     {
       title: msg`Wick checks for you`,

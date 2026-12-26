@@ -2907,6 +2907,10 @@ msgstr "機器人"
 msgid "Bots and browser automation"
 msgstr "機器人與瀏覽器自動化"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "機器人和群組像簡訊一樣排序。"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9251,6 +9255,10 @@ msgstr "它可能已被刪除，或屬於其他人。"
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "無需登入即可開啟。請重新啟動 Lares 應用程式來開啟。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "模型還在撰寫時它就開始行動。按住麥克風按鈕即可說話。"
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "尚未完成就停止了。請再試一次。"
@@ -10290,6 +10298,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury 可以在 Windows 的任何應用程式中點按、拖曳和輸入。"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury 更快了"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury 會仔細思考棘手的要求，並能持續工作更久。"
 
@@ -10991,6 +11003,10 @@ msgstr "新增工作項目"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "新增變數"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "最新聊天在最上方"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16024,6 +16040,10 @@ msgstr "要連結的表格"
 msgid "Tables"
 msgstr "表格"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "表格、看板和其他 Labs 頁面會在聊天旁邊開啟。"
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17011,6 +17031,10 @@ msgstr "工具"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "為你的機器人提供的工具。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "側邊欄中的工具"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

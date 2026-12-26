@@ -2906,6 +2906,10 @@ msgstr "봇"
 msgid "Bots and browser automation"
 msgstr "봇과 브라우저 자동화"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "봇과 그룹이 문자 메시지처럼 정렬됩니다."
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "삭제되었거나 다른 사람의 페이지일 수 있습니다."
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "로그인 없이 열립니다. 열려면 Lares 앱을 다시 시작하세요."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "모델이 아직 작성하는 동안 시작합니다. 말하려면 마이크 버튼을 길게 누르세요."
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "끝나기 전에 중단되었습니다. 다시 시도하세요."
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury가 Windows의 모든 앱에서 클릭하고, 드래그하고, 입력할 수 있습니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "더 빨라진 Mercury"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury가 까다로운 요청을 깊이 생각하고 훨씬 오래 작업합니다."
 
@@ -10990,6 +11002,10 @@ msgstr "새 티켓"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "새 변수"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "최신 채팅이 맨 위에"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "연결할 표"
 msgid "Tables"
 msgstr "표"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "테이블, 보드 등 Labs 페이지가 채팅 옆에 열립니다."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "도구"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "봇을 위한 도구입니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "사이드바의 도구"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts

@@ -2906,6 +2906,10 @@ msgstr "बॉट्स"
 msgid "Bots and browser automation"
 msgstr "बॉट और ब्राउज़र ऑटोमेशन"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "बॉट और ग्रुप टेक्स्ट मैसेज की तरह क्रम में रहते हैं।"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
 msgid "Bots and routines that rely on this connection may stop."
@@ -9250,6 +9254,10 @@ msgstr "हो सकता है इसे हटा दिया गया �
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "यह साइन इन किए बिना खुलता है। इसे खोलने के लिए Lares ऐप को फिर से शुरू करें।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "आपका मॉडल लिख ही रहा होता है और यह शुरू कर देता है। बोलने के लिए माइक्रोफ़ोन बटन दबाए रखें।"
+
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
 msgstr "पूरा होने से पहले रुक गया। दोबारा कोशिश करें।"
@@ -10289,6 +10297,10 @@ msgid "Mercury can click, drag and type in any app on Windows."
 msgstr "Mercury Windows के किसी भी ऐप में क्लिक, ड्रैग और टाइप कर सकता है।"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury अब तेज़ है"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury मुश्किल अनुरोधों पर सोच-विचार करता है और बहुत देर तक काम जारी रखता है।"
 
@@ -10990,6 +11002,10 @@ msgstr "नया टिकट"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "नया वेरिएबल"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "सबसे नई चैट सबसे ऊपर"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -16023,6 +16039,10 @@ msgstr "लिंक करने के लिए तालिका"
 msgid "Tables"
 msgstr "तालिकाएँ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "टेबल, बोर्ड और Labs के बाकी पेज आपकी चैट के बगल में खुलते हैं।"
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -17010,6 +17030,10 @@ msgstr "टूल"
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Tools for your bot."
 msgstr "आपके बॉट के लिए टूल।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "साइडबार में टूल"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
