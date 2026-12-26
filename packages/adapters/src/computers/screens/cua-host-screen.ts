@@ -253,7 +253,7 @@ export function createCuaHostScreen(
   async function observeTarget(
     found: Target,
     signal: AbortSignal,
-    query?: string,
+    { query, picture = true }: { query?: string; picture?: boolean } = {},
   ): Promise<HostScreenObservation> {
     const result = await call(
       "get_window_state",
@@ -263,6 +263,8 @@ export function createCuaHostScreen(
         max_elements: HOST_SCREEN_MAX_ELEMENTS,
         max_image_dimension: HOST_SCREEN_MAX_IMAGE_DIMENSION,
         ...(query ? { query } : {}),
+        // Taking, shrinking and sending a picture nobody looks at slows every step.
+        ...(picture ? {} : { include_screenshot: false }),
       },
       signal,
     );
@@ -454,17 +456,24 @@ export function createCuaHostScreen(
   return {
     front,
     async observe(scope, app, observeOptions) {
-      return observeTarget(await target(app, scope.signal), scope.signal, observeOptions?.query);
+      return observeTarget(await target(app, scope.signal), scope.signal, {
+        query: observeOptions?.query,
+        picture: observeOptions?.image,
+      });
     },
-    act(scope, app, actions) {
+    act(scope, app, actions, actOptions) {
       // Find the front window again each time: the last action may have closed the one it
       // acted on or opened another, like File > New replacing an Open panel.
       return actThenObserve(
         scope.signal,
         actions,
         async (action) => perform(await target(app, scope.signal), action, scope.signal),
-        async () => observeTarget(await target(app, scope.signal), scope.signal),
-        scope.guard,
+        // Whoever watches asks for a picture when the rows are not enough.
+        async () =>
+          observeTarget(await target(app, scope.signal), scope.signal, {
+            picture: !actOptions?.front,
+          }),
+        { guard: scope.guard, look: actOptions?.observe },
       );
     },
     async close() {

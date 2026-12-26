@@ -106,7 +106,10 @@ export function createHostComputerRunner(options: {
         });
         break;
       case "screenAct":
-        yield await screen().act(scope, input.app, input.actions, { front: input.front });
+        yield await screen().act(scope, input.app, input.actions, {
+          front: input.front,
+          observe: input.observe,
+        });
         break;
       case "screenApps":
       case "screenRun": {

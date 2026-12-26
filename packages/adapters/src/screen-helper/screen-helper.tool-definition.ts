@@ -134,6 +134,9 @@ export const SCREEN_HELPER_TAKE_TIME: ConnectorTool = {
   },
 };
 
+/** What a request starts with, until it is found to need thinking through. */
+export const SCREEN_HELPER_QUICK_TOOLS = [...SCREEN_HELPER_TOOLS, SCREEN_HELPER_TAKE_TIME];
+
 export const SCREEN_HELPER_QUESTION_TOOLS: ConnectorTool[] = [
   {
     name: SCREEN_HELPER_USE_COMPUTER_TOOL,

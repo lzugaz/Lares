@@ -22,6 +22,11 @@ it("lets Return run a search, and asks before it can send or run anything else",
   expect(risk(into(3), enter)).not.toBe("run");
   expect(risk(into(1), { kind: "click", element: 4 }, enter)).not.toBe("run");
   expect(risk({ kind: "type", text: "npm install\n" })).toBe("ask");
+  // A click there only puts the cursor in the field; one on a button may do anything.
+  expect(risk({ kind: "click", element: 3 })).toBe("run");
+  expect(risk({ kind: "click", element: 3 }, enter)).not.toBe("run");
+  expect(risk({ kind: "click", element: 3, button: "right" })).toBe("judge");
+  expect(risk({ kind: "click", element: 4 })).toBe("judge");
   // Nothing says what is at a point, so a model that sees the picture judges it.
   expect(risk({ kind: "click", x: 10, y: 10 })).toBe("judge");
   expect(risk({ kind: "mark", element: 4, label: "Press this" })).toBe("run");

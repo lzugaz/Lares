@@ -126,6 +126,25 @@ describe("Cua host screen", () => {
     ]);
   });
 
+  it("takes no picture when nobody asked for one", async () => {
+    const { screen, calls } = driver(runningTextEdit);
+    const pictured = () =>
+      calls.flatMap(([name, args]) =>
+        name === "get_window_state" ? [args.include_screenshot !== false] : [],
+      );
+    await screen.observe(scope, "TextEdit");
+    await screen.observe(scope, "TextEdit", { image: false, front: true });
+    await screen.act(scope, "TextEdit", [{ kind: "key", key: "tab" }]);
+    await screen.act(scope, "TextEdit", [{ kind: "key", key: "tab" }], { front: true });
+    expect(pictured()).toEqual([true, false, true, false]);
+    // After the last action nobody reads the window at all.
+    const last = { front: true, observe: false };
+    expect(await screen.act(scope, "TextEdit", [{ kind: "key", key: "tab" }], last)).toEqual({
+      completed: 1,
+    });
+    expect(pictured()).toHaveLength(4);
+  });
+
   it("acts on element numbers from the latest observation and returns the window afterwards", async () => {
     const { screen, calls } = driver(runningTextEdit);
     await screen.observe(scope, "TextEdit");

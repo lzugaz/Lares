@@ -88,6 +88,9 @@ interface Target {
 }
 
 const LAUNCH_WAIT_MS = 4_000;
+const LIST_KEPT_MS = 50;
+/** Commands that change nothing on the screen. */
+const READS = new Set(["list-windows", "snapshot", "find", "screenshot", "get", "clipboard-get"]);
 const OBSERVE_TIMEOUT_MS = "8000";
 /** How long a browser gets to describe its page: it only starts to once something asks. */
 const PAGE_ROWS_WAIT_MS = 6_000;
@@ -178,10 +181,14 @@ export function createAgentDesktopHostScreen(
   const snapshots = new Map<string, string>();
   // The size of the latest picture per window: points in actions are its pixels.
   const pictures = new Map<string, { width: number; height: number }>();
+  /** Every command starts a process, so a list read a moment ago serves until something acts. */
+  let listed: { at: number; windows: AgentDesktopWindow[] } | undefined;
   const clear = options.clearOfOwnWindows ?? ((work) => work());
 
   async function call(app: string, args: string[], signal: AbortSignal): Promise<unknown> {
     signal.throwIfAborted();
+    // Options come first and take no value, so the command is the first word without dashes.
+    if (!READS.has(args.find((arg) => !arg.startsWith("--")) ?? "")) listed = undefined;
     const both = AbortSignal.any([signal, close.signal]);
     let envelope: AgentDesktopEnvelope;
     try {
@@ -204,10 +211,13 @@ export function createAgentDesktopHostScreen(
   }
 
   async function listWindows(query: string, signal: AbortSignal): Promise<AgentDesktopWindow[]> {
-    const windows = await call(query, ["list-windows"], signal);
-    return Array.isArray(windows)
-      ? (windows as AgentDesktopWindow[]).filter((window) => window?.id && window.app_name)
+    if (listed && Date.now() - listed.at < LIST_KEPT_MS) return listed.windows;
+    const found = await call(query, ["list-windows"], signal);
+    const windows = Array.isArray(found)
+      ? (found as AgentDesktopWindow[]).filter((window) => window?.id && window.app_name)
       : [];
+    listed = { at: Date.now(), windows };
+    return windows;
   }
 
   /** Only the exact program the user approved, with or without .exe; a near name could be another app. */
@@ -842,7 +852,7 @@ export function createAgentDesktopHostScreen(
             picture: !byHand,
             front: byHand,
           }),
-        scope.guard,
+        { guard: scope.guard, look: actOptions?.observe },
       );
     },
     async close() {

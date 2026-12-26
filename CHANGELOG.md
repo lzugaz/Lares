@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **Labs pages sit in the sidebar.** Mail, Calendar, Board, CRM and Tables are listed above your chats and open beside them, so the list stays in view.
+- **Mercury starts sooner.** When a request takes several steps, the first ones run while your model is still writing the rest. A step that needs your approval, and every step after it, still waits for you.
+- **Mercury has your own model ready.** Opening the box or starting Live loads a model that runs on your computer or network and has it read its instructions while you talk. Models you pay for are not asked ahead.
+- **Less for your model to read.** After a click or a key, it gets only what changed in the window, which saves the most time with a model on your own computer.
+- **Mercury answers sooner after you stop talking.** A plain command such as "open Chrome" and a finished sentence end your turn faster, and an unfinished one such as "open the…" gets more time.
+- **Hold the microphone button to talk** and let go to send, or press Enter while Mercury listens. Neither waits for silence.
+- **Less waiting on your computer.** Mercury no longer reads the window after its last action, takes no picture on a Mac unless it needs one, and starts fewer helper processes on Windows.
 
 ### Fixed
 

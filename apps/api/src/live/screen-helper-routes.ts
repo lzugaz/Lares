@@ -1,4 +1,4 @@
-import { answerScreenHelper, runScreenHelper } from "@lares/adapters";
+import { answerScreenHelper, prepareScreenHelper, runScreenHelper } from "@lares/adapters";
 import { ClientError } from "@lares/core";
 import type { RouterContext } from "../routes/context.js";
 import { HEARTBEAT, withHeartbeats } from "../routes/shared.js";
@@ -20,6 +20,11 @@ export function screenHelperRoutes(ctx: RouterContext) {
         );
         for await (const event of events)
           yield event === HEARTBEAT ? { type: "alive" as const } : event;
+      }),
+      prepare: authed.screenHelper.prepare.handler(async ({ context, input, signal }) => {
+        const { userId, spaceId } = context.actor;
+        await prepareScreenHelper(helper(), { userId, spaceId }, input, signal);
+        return { ok: true as const };
       }),
       answer: authed.screenHelper.answer.handler(async ({ context, input }) => {
         await answerScreenHelper(helper().realtime, context.actor.userId, input);
