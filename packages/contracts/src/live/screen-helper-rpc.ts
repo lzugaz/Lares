@@ -110,6 +110,13 @@ export const screenHelperRpc = {
      * bot and writes to no chat; closing the stream stops it.
      */
     run: oc.input(ScreenHelperInput).output(eventIterator(ScreenHelperEvent)),
+    /**
+     * Has a model that runs on the person's own hardware ready before they finish asking. Does
+     * nothing for any other model, and nothing on the computer.
+     */
+    prepare: oc
+      .input(ScreenHelperInput.pick({ deviceId: true }))
+      .output(z.object({ ok: z.literal(true) })),
     answer: oc
       .input(z.object({ askId: Id, allow: z.boolean() }))
       .output(z.object({ ok: z.literal(true) })),

@@ -7,14 +7,18 @@ import type { HostScreenRunResult } from "../computers/screens/host-screen.js";
 import { InMemoryRealtimeFanout } from "../notifications/realtime.js";
 import { runScreenHelper } from "./screen-helper.js";
 import { answerScreenHelper } from "./screen-helper-ask.js";
+import { prepareScreenHelper } from "./screen-helper-prepare.js";
 
 type Call = [name: string, args: Record<string, unknown>];
+type Written = { reply: number; json: string };
 
 const TREE = '[1] AXButton "Send"\n[2] AXTextField "To"\n[3] AXButton "Bold"';
 
 function setup(
   options: {
     calls?: Call[];
+    /** What the model is seen writing before its first call runs. */
+    writes?: Written[];
     judge?: string;
     model?: () => Promise<never>;
     connected?: boolean;
@@ -39,6 +43,7 @@ function setup(
     },
   };
   const requests: AgentRunRequest[] = [];
+  const results: unknown[] = [];
   let judged = 0;
   const runtime = {
     async *run(request: AgentRunRequest) {
@@ -48,8 +53,12 @@ function setup(
         return;
       }
       requests.push(request);
+      for (const written of options.writes ?? []) {
+        request.onToolArguments?.({ name: "do_steps", ...written });
+        await new Promise(setImmediate);
+      }
       for (const [name, args] of options.calls ?? [])
-        await request.executeTool!(name, args, "call");
+        results.push(await request.executeTool!(name, args, "call"));
       yield { type: "done", text: "Done." };
     },
   } as unknown as AgentRuntime;
@@ -59,19 +68,18 @@ function setup(
     userActionApprovalRule: { findMany: async () => options.rules ?? [] },
   } as unknown as PrismaClient;
   const realtime = new InMemoryRealtimeFanout();
+  const deps = {
+    prisma,
+    devices: devices as never,
+    runtime,
+    realtime,
+    resolveModel: options.model ?? (async () => ({ provider: "test", id: "test" }) as never),
+  };
+  const scope = { userId: "owner", spaceId: "space" };
+  const prepare = () => prepareScreenHelper(deps, scope, { deviceId: "mac" });
   const run = async (text: string, answer?: boolean, picture?: string) => {
     const events: ScreenHelperEvent[] = [];
-    for await (const event of runScreenHelper(
-      {
-        prisma,
-        devices: devices as never,
-        runtime,
-        realtime,
-        resolveModel: options.model ?? (async () => ({ provider: "test", id: "test" }) as never),
-      },
-      { userId: "owner", spaceId: "space" },
-      { text, deviceId: "mac", picture },
-    )) {
+    for await (const event of runScreenHelper(deps, scope, { text, deviceId: "mac", picture })) {
       events.push(event);
       if (event.type !== "ask") continue;
       // Someone else's tap on the same question never counts.
@@ -82,7 +90,7 @@ function setup(
     return events;
   };
   const did = () => asked.map((request) => request.method);
-  return { run, did, asked, requests, judged: () => judged };
+  return { run, prepare, results, did, asked, requests, judged: () => judged };
 }
 
 describe("screen helper", () => {
@@ -167,6 +175,104 @@ describe("screen helper", () => {
       });
       expect(helper.did()).not.toContain("screenRun");
     }
+  });
+
+  describe("while the model still writes", () => {
+    const open = { kind: "open", app: "Mail" };
+    const tab = { kind: "key", key: "tab" };
+    const enter = { kind: "key", key: "return" };
+    const written = (steps: object[], reply = 1): Written => ({
+      reply,
+      json: JSON.stringify({ steps }),
+    });
+    const ran = (helper: ReturnType<typeof setup>) =>
+      helper.asked.flatMap((request) => (request.method === "screenRun" ? [request.steps] : []));
+
+    it("runs whole steps at once and the finished call runs only the rest", async () => {
+      const steps = [open, tab, tab];
+      const helper = setup({
+        writes: [{ reply: 1, json: '{"steps":[{"kind":"open","app":"Mail"},{"ki' }, written(steps)],
+        calls: [["do_steps", { steps, last: true }]],
+      });
+      const events = await helper.run("find the mail from Ana");
+      expect(ran(helper)).toEqual([[open], [tab], [tab]]);
+      expect(events.filter((event) => event.type === "step")).toHaveLength(3);
+      expect(events.at(-1)).toEqual({ type: "done" });
+    });
+
+    it("never gets ahead of the person's tap", async () => {
+      const steps = [open, enter, tab, tab];
+      const call: Call = ["do_steps", { steps }];
+      const refused = setup({ writes: [written(steps)], calls: [call] });
+      const events = await refused.run("answer the mail from Ana", false);
+      expect(events.at(-1)).toMatchObject({ declined: true });
+      expect(events.find((event) => event.type === "ask")).toMatchObject({
+        steps: [{ detail: "return" }, { detail: "tab" }, { detail: "tab" }],
+      });
+      expect(ran(refused)).toEqual([[open]]);
+
+      const rule = { matchKind: "tool", matchValue: "user_computer_act" };
+      const asking = setup({
+        writes: [written(steps)],
+        calls: [call],
+        rules: [{ ...rule, effect: "require_approval" }],
+      });
+      await asking.run("answer the mail from Ana", false);
+      expect(ran(asking)).toEqual([]);
+    });
+
+    it("does not repeat what a lost reply already ran", async () => {
+      const same = setup({
+        writes: [written([open, tab]), written([open, tab, tab], 2)],
+        calls: [["do_steps", { steps: [open, tab, tab] }]],
+      });
+      await same.run("find the mail from Ana");
+      expect(ran(same)).toEqual([[open], [tab, tab]]);
+      const other = setup({
+        writes: [written([open, tab])],
+        calls: [["do_steps", { steps: [tab, tab] }]],
+      });
+      await other.run("find the mail from Ana");
+      expect(ran(other)).toEqual([[open]]);
+    });
+  });
+
+  it("tells the model only what an action changed, and reads nothing after the last one", async () => {
+    const act = { app: "Mail", actions: [{ kind: "key", key: "tab" }] };
+    const helper = setup({
+      calls: [
+        ["look", { app: "Mail" }],
+        ["act", act],
+        ["act", { ...act, last: true }],
+      ],
+    });
+    await helper.run("go to the next field");
+    expect(JSON.stringify(helper.results[0])).toContain("Bold");
+    expect(JSON.stringify(helper.results[1])).not.toContain("Bold");
+    expect(helper.asked.at(-1)).toMatchObject({ method: "screenAct", observe: false });
+  });
+
+  it("has a model on the person's own hardware read its instructions ahead, and no other", async () => {
+    const ready = async (baseUrl: string, rules?: Parameters<typeof setup>[0]) => {
+      const helper = setup({
+        ...rules,
+        model: async () => ({ provider: "test", id: "test", baseUrl }) as never,
+      });
+      await helper.prepare();
+      return helper;
+    };
+    expect((await ready("https://models.example/v1")).requests).toEqual([]);
+    const rule = { effect: "deny", matchKind: "tool", matchValue: "user_computer_observe" };
+    const blocked = await ready("http://127.0.0.1:8080/v1", { rules: [rule] });
+    expect([...blocked.did(), ...blocked.requests]).toEqual([]);
+    const local = await ready("http://127.0.0.1:8080/v1");
+    expect(local.did()).toEqual(["screenApps"]);
+    await local.run("find the mail from Ana");
+    const [ahead, request] = local.requests;
+    // Only the same beginning is worth having read.
+    expect(request!.instructions).toBe(ahead!.instructions);
+    expect(request!.tools).toEqual(ahead!.tools);
+    expect(request!.model).toEqual(ahead!.model);
   });
 
   it("holds to the person's own rules for screen tools", async () => {

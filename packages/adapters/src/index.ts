@@ -367,9 +367,10 @@ export * from "./runtime/pi/pi-session.js";
 export { serializeToolResult } from "./runtime/pi/tools/pi-runtime-tool-result.js";
 export { shutdownPiTelemetry } from "./runtime/pi/usage/pi-telemetry.js";
 export * from "./runtime/scripted-runtime.js";
-export type { ScreenHelperDeps } from "./screen-helper/screen-helper.js";
 export { runScreenHelper } from "./screen-helper/screen-helper.js";
 export { answerScreenHelper } from "./screen-helper/screen-helper-ask.js";
+export type { ScreenHelperDeps } from "./screen-helper/screen-helper-model.js";
+export { prepareScreenHelper } from "./screen-helper/screen-helper-prepare.js";
 export {
   accountVaultSpaces,
   defaultVaultItemTitle,

@@ -290,6 +290,13 @@ export interface AgentRunRequest {
     observer?: AgentToolExecutionObserver,
   ) => Promise<unknown>;
   /**
+   * The first tool call of each model reply while its arguments are still being written, as raw
+   * JSON text so far. Nothing here is validated or approved, and a reply that is lost or retried
+   * may write another: `reply` then differs. `executeTool` is still the only thing that settles a
+   * call. Must return at once and never throw.
+   */
+  onToolArguments?: (written: { reply: number; name: string; json: string }) => void;
+  /**
    * Finds tools, apps and services this run does not list, for find_tool: by words, or by the
    * exact names. Results include unavailable sources. Only shown hits mark outside content as read.
    */

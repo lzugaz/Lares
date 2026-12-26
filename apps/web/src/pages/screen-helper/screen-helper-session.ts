@@ -6,10 +6,13 @@ import type {
 } from "@lares/contracts";
 import { SCREEN_HELPER_MAX_EARLIER, SCREEN_HELPER_MAX_EARLIER_STEPS } from "@lares/contracts";
 import { afterLeadingCommand, leadingScreenCommand, matchScreenRequest } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 
 export interface ScreenHelperApi {
   run(input: ScreenHelperInput, signal: AbortSignal): Promise<AsyncIterable<ScreenHelperEvent>>;
   answer(askId: string, allow: boolean): Promise<unknown>;
+  /** Has a model on the person's own hardware ready before the first request. */
+  prepare(input: Pick<ScreenHelperInput, "deviceId">): Promise<unknown>;
   errorText(error: unknown): string;
 }
 
@@ -148,6 +151,10 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
       return () => {
         watchers.delete(watcher);
       };
+    },
+    /** The person is about to ask for something: nothing waits for this, and it may fail. */
+    prepare({ deviceId }: Target) {
+      void bestEffort("prepare the screen helper's model", api.prepare({ deviceId }));
     },
     async run(text: string, input: Target) {
       const opening = begun;
