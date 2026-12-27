@@ -13,7 +13,6 @@ declare module "cloudflare:workers" {
 }
 
 interface DurableObjectState {
-  blockConcurrencyWhile(run: () => Promise<void>): void;
   acceptWebSocket(socket: WebSocket): void;
   getWebSockets(): WebSocket[];
   setWebSocketAutoResponse(pair: WebSocketRequestResponsePair): void;

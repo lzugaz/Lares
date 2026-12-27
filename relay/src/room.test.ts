@@ -12,17 +12,20 @@ function setup() {
   let count: JoinCount | undefined;
   let next = 1;
   let forgotten = false;
+  const writes: string[] = [];
   const room = new Room({
-    roomId,
     sockets: () => sockets,
     load: async () => count,
     save: async (value) => {
+      writes.push("save");
       count = value;
     },
     forget: async () => {
       forgotten = true;
     },
-    wakeAt: async () => undefined,
+    wakeAt: async () => {
+      writes.push("alarm");
+    },
     now: () => now,
     random: (length) => new Uint8Array(length).fill(next++),
   });
@@ -47,7 +50,7 @@ function setup() {
   const join = async (kind: "computer" | "phone") => {
     const joined = socket();
     sockets.push(joined);
-    await room.join(joined, kind);
+    await room.join(joined, kind, roomId);
     return joined;
   };
   const owner = async (key = secret) => {
@@ -65,6 +68,7 @@ function setup() {
       now += ms;
     },
     forgotten: () => forgotten,
+    writes,
   };
 }
 
@@ -100,6 +104,14 @@ describe("relay room", () => {
     const phone = await t.join("phone");
     t.room.closed(computer);
     expect(phone.code).toBe(4404);
+  });
+
+  it("writes nothing for a phone that finds no computer", async () => {
+    const t = setup();
+    for (let i = 0; i <= LIMITS.phoneJoins; i++) {
+      expect((await t.join("phone")).code).toBe(4404);
+    }
+    expect(t.writes).toEqual([]);
   });
 
   it("limits phones, message size and connection attempts", async () => {
