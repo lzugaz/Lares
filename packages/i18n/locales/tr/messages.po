@@ -8749,6 +8749,10 @@ msgstr "Webhook anahtarını gizle"
 msgid "High"
 msgstr "Yüksek"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Konuşmak için kısayolu basılı tutun. Göndermek için bırakın."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Konuşmak için basılı tut"
@@ -17088,7 +17092,7 @@ msgstr "Transkripsiyon modeli"
 msgid "Transcription request timed out."
 msgstr "Transkripsiyon isteği zaman aşımına uğradı."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Transkripsiyon yanıtı çok büyük."
 

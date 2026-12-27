@@ -6,10 +6,8 @@ import {
   createVoiceActivity,
   endOfTurnSilenceMs,
   isAbortError,
-  MAX_TRANSCRIPTION_RESPONSE_BYTES,
   normalizedTranscript,
   quietFor,
-  readJsonObjectWithin,
   recognitionLocaleTag,
   speechLocaleTag,
   VOICE_RESPONSE_TIMEOUT_MS,
@@ -21,6 +19,7 @@ import { desktopBridge } from "../platform/desktop.js";
 import { selectedSpaceId, withSpaceHeaders } from "../query/rpc.js";
 import { errorText, voiceAccountErrorText } from "../query/user-error.js";
 import { DesktopSpeechRecognition } from "./desktop-speech.js";
+import { blobToBase64, readTranscriptionBody } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
 export type DictationMode = "hold" | "endpoint";
@@ -57,6 +56,8 @@ const WEB_SPEECH_FINISHED_MS = 800;
 const ENDPOINT_TICK_MS = 80;
 /** Each result came after its words, so a whole request needs only this long without another. */
 const WEB_SPEECH_WHOLE_MS = 400;
+/** How long a recognizer that was told to stop has to hand over the last words. */
+const WEB_SPEECH_LAST_WORDS_MS = 1_500;
 /** Silence that starts transcribing a finished-sounding turn before it has formally ended. */
 const EARLY_TRANSCRIBE_MS = 320;
 /** How much new speech a running caption waits for before it is transcribed again. */
@@ -944,9 +945,20 @@ export class Dictation {
     }
   }
 
-  submitHold() {
+  /** `lastWords` lets the on-device recognizer catch up before the turn is delivered. */
+  submitHold({ lastWords = false } = {}) {
     if (this.media && this.media.state !== "inactive") {
       this.media.stop();
+      return;
+    }
+    if (lastWords && this.recognition && this.mode === "hold") {
+      const mine = this.token;
+      // Its end delivers the turn; the timer is for one that never says it has ended.
+      this.silenceTimer = setTimeout(
+        () => this.finish(this.snapshot.transcript, mine),
+        WEB_SPEECH_LAST_WORDS_MS,
+      );
+      this.recognition.stop();
       return;
     }
     this.finish(this.snapshot.transcript, this.token);
@@ -979,22 +991,6 @@ export class Dictation {
     // watches for idle itself.
     else if (mode === "endpoint") onFinal?.("");
   }
-}
-
-async function blobToBase64(blob: Blob): Promise<string> {
-  const buffer = await blob.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
-
-function readTranscriptionBody(response: Response, signal: AbortSignal) {
-  return readJsonObjectWithin<{ text?: string; error?: string; code?: string }>(response, {
-    maxBytes: MAX_TRANSCRIPTION_RESPONSE_BYTES,
-    tooLargeMessage: t`Transcription response is too large.`,
-    signal,
-  });
 }
 
 export const dictation = new Dictation();

@@ -3,7 +3,7 @@ import { newClientId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import { Button, Textarea } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Mic, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Navigate } from "react-router-dom";
@@ -21,10 +21,12 @@ import {
   createScreenHelperSession,
   isWholeScreenRequest,
 } from "../screen-helper/screen-helper-session";
+import { createHeldTalk } from "./held-talk";
 
 /** Held at least this long, the microphone button is let go of to send. */
 const HOLD_MS = 500;
 
+type Voice = Awaited<ReturnType<typeof rpc.voice.status>>;
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
 
 /** The floating box the shortcut opens: say or type something, and it is done on this computer. */
@@ -39,6 +41,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const live = desktopBridge()?.live?.open;
   const userId = useQueryUserId();
   const queries = useSpaceQueries();
+  const client = useQueryClient();
   const voice = useQuery(queries.voice.status.queryOptions());
   const bots = useQuery({
     queryKey: [`user:${userId ?? ""}`, "askScreenBots"],
@@ -61,11 +64,32 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const busy = state.status === "working" || state.status === "asking";
   // A picture is only needed where the computer itself can't be looked at.
   const picture = computer?.allowed ? null : (capture?.image ?? null);
+  /** What listening calls, as of now: it can end long after the render that started it. */
+  const latest = useRef({ voiceStatus, hearHeld, run });
+  useEffect(() => {
+    latest.current = { voiceStatus, hearHeld, run };
+  });
+  const [talk] = useState(() =>
+    createHeldTalk({
+      ready: () => latest.current.voiceStatus(),
+      listen: (status: Voice | undefined) => latest.current.hearHeld(status),
+      send: () => {
+        if (dictation.state.status === "listening") dictation.submitHold({ lastWords: true });
+      },
+      // A tap only opens the box: what was heard, or went wrong hearing it, is forgotten.
+      drop: () => {
+        dictation.stop();
+        setQuestion("");
+        setProblem("");
+      },
+    }),
+  );
 
   const quiet = useCallback(() => {
+    talk.stop();
     dictation.stop();
     setListening(false);
-  }, []);
+  }, [talk]);
 
   // Each time the shortcut opens the box it starts afresh.
   useEffect(() => {
@@ -81,21 +105,25 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
         if (found?.allowed) session.prepare({ deviceId: found.deviceId });
       });
       input.current?.focus();
+      const { held } = ask;
+      if (held) void bestEffort("listen while the shortcut is held", talk.opened(held));
     };
     open();
     return ask.onShow(open);
-  }, [ask, session, quiet]);
+  }, [ask, session, quiet, talk]);
+  useEffect(() => ask.onRelease?.((send) => talk.released(send)), [ask, talk]);
   const deviceId = computer?.allowed ? computer.deviceId : undefined;
   useEffect(
     () =>
-      dictation.subscribe(({ transcript, error }) => {
+      dictation.subscribe(({ status, transcript, error }) => {
+        setListening(status !== "idle");
         if (transcript) setQuestion(transcript);
-        if (transcript && deviceId !== undefined) session.hear(transcript, { deviceId });
-        if (!error) return;
-        setListening(false);
-        setProblem(error);
+        // Nothing is done while the shortcut is down: letting go says it was meant.
+        if (transcript && deviceId !== undefined && !talk.down())
+          session.hear(transcript, { deviceId });
+        if (error) setProblem(error);
       }),
-    [session, deviceId],
+    [session, deviceId, talk],
   );
   // While it works, Esc stops it from any app and the person's own mouse holds it.
   const { status } = state;
@@ -145,21 +173,35 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     await session.run(text, { deviceId: target.deviceId, ...(image ? { picture: image } : {}) });
   }
 
-  function listen() {
-    if (listening) return quiet();
+  function startListening(mode: "endpoint" | "hold", status: Voice | undefined) {
     setProblem("");
     setListening(true);
     void dictation.listen({
-      mode: "endpoint",
-      transcribe: Boolean(voice.data?.transcribe),
+      mode,
+      transcribe: Boolean(status?.transcribe),
       near: true,
       complete: isWholeScreenRequest,
-      ...(voice.data?.liveTranscription ? { partials: "pause" as const } : {}),
+      ...(status?.liveTranscription ? { partials: "pause" as const } : {}),
       onFinal: (text) => {
         setListening(false);
-        void run(text);
+        // The picture may have arrived since listening started.
+        void latest.current.run(text);
       },
     });
+  }
+  function listen() {
+    if (listening) return quiet();
+    startListening("endpoint", voice.data);
+  }
+  /** A box that has only just loaded may not know yet what can transcribe. */
+  function voiceStatus() {
+    return bestEffort(
+      "read the voice status for the talk key",
+      client.ensureQueryData(queries.voice.status.queryOptions()),
+    );
+  }
+  function hearHeld(status: Voice | undefined) {
+    startListening("hold", status);
   }
 
   // Offered for what is typed, or for what could not be done here.

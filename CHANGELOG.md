@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Talk to Mercury from any app.** Hold the Mercury shortcut, say what you want, such as "open YouTube", and let go. Tap it to open the box as before. Works in the desktop app on Mac and Windows.
+
 ## [0.1.14] - 2026-12-26
 
 ### Changed

@@ -8749,6 +8749,10 @@ msgstr "वेबहुक कुंजी छिपाएँ"
 msgid "High"
 msgstr "उच्च"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "बोलने के लिए शॉर्टकट दबाए रखें। भेजने के लिए छोड़ दें।"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "बोलने के लिए दबाए रखें"
@@ -17088,7 +17092,7 @@ msgstr "ट्रांसक्रिप्शन मॉडल"
 msgid "Transcription request timed out."
 msgstr "ट्रांसक्रिप्शन अनुरोध का समय समाप्त हो गया।"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "ट्रांसक्रिप्शन प्रतिक्रिया बहुत बड़ी है।"
 

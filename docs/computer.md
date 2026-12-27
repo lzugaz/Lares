@@ -120,6 +120,13 @@ takes part and nothing is written to a chat. The box shows each step and the res
 open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. Choose another shortcut by
 clicking it in settings; it must include Command, Control or Alt.
 
+**Hold the shortcut to talk**, on a Mac or Windows. Press it in any app, say what you want, such as
+"open YouTube", and let go: the box opens already listening, and letting go sends. A quick tap only
+opens the box and sends nothing. It needs a way to hear you: the Mac's own speech recognition, or a
+voice provider that transcribes. After two minutes held, it stops listening and sends nothing. To
+tell when you let go, Lares asks the system whether the shortcut's own keys are still down, only
+while you hold them; it reads no other key.
+
 **Plain commands need no model** and run at once: open or switch to an app, open a website, new, close or reopen a tab, close or minimize a window, type text, press keys, copy, paste
 and similar, and scroll, search the web or a site such as YouTube, click something by its name, play or open the
 first, second or last video or search result, and run commands in a terminal or in the terminal of a

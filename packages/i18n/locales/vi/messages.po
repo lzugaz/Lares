@@ -8749,6 +8749,10 @@ msgstr "Ẩn key webhook"
 msgid "High"
 msgstr "Cao"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Giữ phím tắt để nói. Thả ra để gửi."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Giữ để nói"
@@ -17088,7 +17092,7 @@ msgstr "Mô hình chuyển giọng nói thành chữ"
 msgid "Transcription request timed out."
 msgstr "Yêu cầu chuyển giọng nói thành chữ quá thời gian."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Kết quả chuyển giọng nói thành chữ quá lớn."
 

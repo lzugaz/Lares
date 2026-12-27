@@ -8749,6 +8749,10 @@ msgstr "웹훅 키 숨기기"
 msgid "High"
 msgstr "높음"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "단축키를 길게 누른 채 말하세요. 손을 떼면 전송됩니다."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "눌러서 말하기"
@@ -17088,7 +17092,7 @@ msgstr "텍스트 변환 모델"
 msgid "Transcription request timed out."
 msgstr "텍스트 변환 요청 시간이 초과되었습니다."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "텍스트 변환 응답이 너무 큽니다."
 

@@ -8750,6 +8750,10 @@ msgstr "隱藏 Webhook 金鑰"
 msgid "High"
 msgstr "高"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "按住快速鍵說話，放開即傳送。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "按住說話"
@@ -17089,7 +17093,7 @@ msgstr "轉錄模型"
 msgid "Transcription request timed out."
 msgstr "轉錄請求逾時。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "轉錄回應過大。"
 

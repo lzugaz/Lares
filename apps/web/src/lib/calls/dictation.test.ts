@@ -1275,6 +1275,25 @@ describe("Dictation web speech", () => {
     return { transcript, isFinal: true };
   }
 
+  it.each([
+    ["the recognizer ends", true],
+    ["it never says it ended", false],
+  ])("waits for the last words of a hold until %s", async (_name, ends) => {
+    vi.useFakeTimers();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({ mode: "hold", onFinal });
+    said(instances[0], "open");
+    dictation.submitHold({ lastWords: true });
+    expect(instances[0]?.stop).toHaveBeenCalledOnce();
+    said(instances[0], "open YouTube");
+    expect(onFinal).not.toHaveBeenCalled();
+    if (ends) instances[0]?.onend?.();
+    else await vi.advanceTimersByTimeAsync(1_500);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("open YouTube");
+    vi.useRealTimers();
+  });
+
   it("listens in the language the app is set to", async () => {
     vi.stubGlobal("localStorage", {
       getItem: (key: string) => (key === "lares.uiLocale" ? "nl" : null),

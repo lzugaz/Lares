@@ -8749,6 +8749,10 @@ msgstr "Ocultar chave de webhook"
 msgid "High"
 msgstr "Alto"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Segure o atalho para falar. Solte para enviar."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Segure para falar"
@@ -17088,7 +17092,7 @@ msgstr "Modelo de transcrição"
 msgid "Transcription request timed out."
 msgstr "A solicitação de transcrição expirou."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "A resposta da transcrição é grande demais."
 

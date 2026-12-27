@@ -8749,6 +8749,10 @@ msgstr "הסתרת מפתח ה-webhook"
 msgid "High"
 msgstr "גבוהה"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "החזיקו את קיצור הדרך כדי לדבר. שחררו כדי לשלוח."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "לחיצה ארוכה לדיבור"
@@ -17088,7 +17092,7 @@ msgstr "מודל תמלול"
 msgid "Transcription request timed out."
 msgstr "תם הזמן לבקשת התמלול."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "תשובת התמלול גדולה מדי."
 

@@ -118,6 +118,7 @@ export const ipcChannels = {
   "desktop.appIcon.set": appPage<Desktop["appIcon"]["set"]>(false),
   "desktop.askScreen.close": askBox<Desktop["askScreen"]["close"]>(undefined),
   "desktop.askScreen.computer": floating<NonNullable<Desktop["askScreen"]["computer"]>>(null),
+  "desktop.askScreen.held": askBox<NonNullable<Desktop["askScreen"]["held"]>>(false),
   "desktop.askScreen.openChat": askBox<Desktop["askScreen"]["openChat"]>(undefined),
   "desktop.askScreen.openSettings":
     floating<NonNullable<Desktop["askScreen"]["openSettings"]>>(undefined),

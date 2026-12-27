@@ -27,8 +27,10 @@ import {
   readAskScreenSettings,
   writeAskScreenSettings,
 } from "./ask-screen-settings.js";
+import { keyStateReader } from "./key-state.js";
 import type { FrameCapturer } from "./screen-frame.js";
 import { captureFrontWindow } from "./screen-frame.js";
+import { createTalkKey } from "./talk-key.js";
 
 const BOX = { width: 440, height: 260 };
 const ASK_PATH = "/app/ask-screen";
@@ -45,6 +47,14 @@ function registerAskScreen(
   let box: BrowserWindow | null = null;
   /** Taken as the shortcut is pressed, handed to the box once, and kept nowhere else. */
   let pending: DesktopAskScreenCapture | null = null;
+  const talkKey = createTalkKey({
+    platform,
+    isDown: keyStateReader(platform),
+    // A page that is not ready misses this and finds the keys up when it asks.
+    onRelease: (send) => {
+      if (box && !box.isDestroyed()) box.webContents.send("desktop.askScreen.release", send);
+    },
+  });
 
   const capturer: FrameCapturer = {
     async screenAccess() {
@@ -69,6 +79,7 @@ function registerAskScreen(
     return {
       ...current,
       registered,
+      holdToTalk: talkKey.supported,
       screenAccess:
         platform !== "darwin"
           ? "not-required"
@@ -79,6 +90,7 @@ function registerAskScreen(
   }
 
   function unregister() {
+    talkKey.cancel();
     if (settings && registered) globalShortcut.unregister(settings.accelerator);
     registered = false;
   }
@@ -87,7 +99,7 @@ function registerAskScreen(
     unregister();
     settings = next;
     if (next.enabled && !desktop.quitting)
-      registered = globalShortcut.register(next.accelerator, open);
+      registered = globalShortcut.register(next.accelerator, () => pressed(next.accelerator));
   }
 
   function createBox(origin: string, session: Session) {
@@ -163,8 +175,12 @@ function registerAskScreen(
     );
   }
 
+  function pressed(accelerator: string) {
+    if (desktop.quitting || desktop.setupWindow || !talkKey.press(accelerator)) return;
+    void open();
+  }
+
   async function open() {
-    if (desktop.quitting || desktop.setupWindow) return;
     // The picture is taken first: once the box is up, it is the window in front. With control of
     // the computer the box never uses one, and taking it would only hold the box back.
     pending = canUseScreen() ? null : await captureFrontWindow(capturer);
@@ -194,6 +210,7 @@ function registerAskScreen(
     pending = null;
     return taken;
   });
+  handleIpc("desktop.askScreen.held", () => talkKey.holding());
   handleIpc("desktop.askScreen.openChat", (_event, target) => {
     const id =
       typeof target === "object" && target !== null

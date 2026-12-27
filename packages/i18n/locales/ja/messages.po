@@ -8749,6 +8749,10 @@ msgstr "Webhookキーを非表示"
 msgid "High"
 msgstr "高"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "ショートカットを長押しして話します。離すと送信します。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "長押しで話す"
@@ -17088,7 +17092,7 @@ msgstr "文字起こしモデル"
 msgid "Transcription request timed out."
 msgstr "文字起こしリクエストがタイムアウトしました。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "文字起こしのレスポンスが大きすぎます。"
 

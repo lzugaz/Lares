@@ -8749,6 +8749,10 @@ msgstr "Webhooksleutel verbergen"
 msgid "High"
 msgstr "Hoog"
 
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Houd de sneltoets ingedrukt om te praten. Laat los om te verzenden."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Houd ingedrukt om te praten"
@@ -17088,7 +17092,7 @@ msgstr "Transcriptiemodel"
 msgid "Transcription request timed out."
 msgstr "Er is een time-out opgetreden bij het transcriptieverzoek."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Het transcriptieantwoord is te groot."
 
