@@ -5,6 +5,7 @@ import { VoiceAccountError } from "@lares/adapter-kit";
 import * as adapters from "@lares/adapters";
 import { VoiceProviderRefusedError } from "@lares/adapters";
 import type { Actor } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
 import type { PrismaClient } from "@lares/db";
 import * as db from "@lares/db";
 import { createLogger, createTestSink, installLogger } from "@lares/logging";
@@ -1319,7 +1320,7 @@ describe("the built-in Whisper transcription", () => {
   });
 
   it("drops a person's running dictation when a newer one arrives", async () => {
-    const first = Promise.withResolvers<void>();
+    const first = deferred<void>();
     let requests = 0;
     const slow = createServer((_request, response) => {
       requests += 1;
@@ -1390,7 +1391,7 @@ describe("the built-in Whisper transcription", () => {
 
 describe("warming the transcriber", () => {
   it("loads once, however often the microphone is pressed", async () => {
-    const loaded = Promise.withResolvers<void>();
+    const loaded = deferred<void>();
     const load = vi.fn(() => loaded.promise);
     const first = warmTranscriber(load);
     const second = warmTranscriber(load);
