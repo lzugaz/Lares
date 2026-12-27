@@ -1,6 +1,6 @@
 # Mobile app
 
-Chat with your bots, answer their questions, watch their computers and take calls from your phone.
+Read and answer your chats from your phone, and start new ones. Everything else is set up in Lares on the computer.
 
 ## Install
 
@@ -14,69 +14,24 @@ server's address. For a server on your local network, follow
 [Connecting a phone on the same network](./self-host-clients.md#connecting-a-phone-on-the-same-network);
 over Tailscale, follow [Connecting a phone over Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale).
 To connect to the desktop app's **This computer** server, turn on **Phone access** in desktop
-**Settings → Computers** and scan the QR code or paste the pairing link under
-**Use a custom server → Pair with computer**; see
+**Settings → Computers** and scan the QR code or paste the pairing link; see
 [Desktop "This computer" servers](./self-host-clients.md#desktop-this-computer-servers).
 
-Custom servers you switch to or away from are listed on that screen (the five most recent are kept,
-counting the one in use; press and hold one to remove it). Mobile keeps each server's sign-in on
-the device, and you can stay signed in to multiple accounts and switch between accounts and saved
-servers from the inbox title menu or Settings. See
-[Apps and clients](./self-host-clients.md#connect-mobile-clients).
+**Settings → Computer** switches to another computer or server.
 
 ## What you can do
 
-- Chat with bots and groups, attach photos, files or camera shots, and talk instead of typing.
-- Answer questions and [approvals](./approvals.md), and save credentials a bot asks for.
-- Open a bot's profile to see its **Computer** and settings, or go to **Routines** to
-  [create or edit a routine](./routines.md#on-mobile).
-- Take control of a bot's computer, with an on-screen keyboard.
-- Call a bot, or answer when a bot calls you. See [Voice and calls](./voice-and-calls.md).
-- Connect apps, manage skills, models, voice, approvals, chat apps and your vault from Settings.
-- Export a bot or group chat as a Markdown file from the bot's profile or group settings.
-- On Android, turn on **Let bots read app usage** under **This phone** in Settings to ask a bot how
-  much time you spent in an app today.
+- See all your chats in one list, your assistant on top, and search them by name. Swipe a chat to pin or mute it or
+  change whether it is unread.
+- Chat with a bot or a group, attach photos, files or camera shots, dictate, and stop a reply.
+- Answer a bot's questions, and **Approve** or **Decline** what it asks to do. Standing rules are made on the computer.
+- Open the tables, pages and files a bot sends. They are read-only.
+- Start a chat: pick a bot, pick several for a group, or make a bot from its name and one line about its job.
 
-The first time you send something, the app asks permission to share it with the AI services your
-server uses. Review or withdraw it later in **AI data sharing** in Settings.
-
-On an iPad, an unfolded iPhone Duo or an Android tablet, the chat list stays beside the open chat.
-
-Turn off **Haptics** in Settings if you don't want touch feedback.
-
-## What stays on web and desktop
-
-- [Teach a task](./skills.md#teach-a-task-by-showing-it).
-- [Using your own computer](./desktop-app.md) with bots.
+The first time you send something, the app asks permission to share it with the AI services your server uses. Review or
+withdraw it later in **AI data sharing** in Settings.
 
 ## Notifications
 
-Bots notify you when they finish or need input, controlled per bot with
-**When it finishes or needs input** in its settings.
-
-On iOS, Live Activities show bots at work on the Lock Screen and in the Dynamic Island.
-They are unavailable with the App Store build connected to a self-hosted server; see
-[the APNs requirements](./self-host-clients.md#mobile-incoming-calls).
-
-On Android, **Notifications** in Settings also lets you choose which kinds you get, including a live
-working status while a bot runs.
-
-## Shortcuts and Siri
-
-On iPhone, Lares adds actions to Shortcuts, Siri and the Action button:
-
-- **Message Bot** and **Ask Bot**: send a message. Ask Bot also returns the reply.
-- **Record Message**: talk, then pause or press again to send it to the bot whose chat you opened last.
-  Progress shows in the Dynamic Island and on the Lock Screen.
-- **Open Bot**, **Start Voice Chat** and **Run Routine**.
-
-On Apple Watch, you can speak to a bot from any chat, and the **Talk to Bot** shortcut can be
-assigned to the Action button on Apple Watch Ultra.
-
-## Share to a bot
-
-On iOS, open another app's share sheet and choose **Lares** to share text, a link, images or files.
-Pick a bot to open the chat with the shared content in the draft, then review it before sending.
-
-On Android, share text, images, audio, video, PDFs or files from another app to Lares.
-Pick a bot to open the chat with the shared content in the draft, then review it before sending.
+The phone notifies you when a bot replies or needs an answer; tapping the notification opens that chat. Mute a chat by
+swiping it. On Android, **Notifications** in Settings also chooses which kinds you get, including a live working status.

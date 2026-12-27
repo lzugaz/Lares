@@ -40,9 +40,8 @@ The app has no default server, so its first screen asks people to pair their com
 4. Keep store application IDs, team IDs, signing credentials, API keys, and
    review-account credentials out of Git. To override upstream's iOS and Expo
    identifiers at build time without editing `apps/mobile/app.json`, set:
-   - `LARES_IOS_BUNDLE_ID`: your iOS bundle identifier. App extensions and the
-     share extension's App Group (`group.<bundle identifier>`) follow it. When
-     this differs from `app.json`'s bundle identifier and
+   - `LARES_IOS_BUNDLE_ID`: your iOS bundle identifier. The app extension's
+     identifier follows it. When this differs from `app.json`'s bundle identifier and
      `LARES_EXPO_PROJECT_ID` is unset, upstream's Expo project ID, owner, and
      OTA updates are detached so the build cannot pull upstream bundles.
    - `LARES_APPLE_TEAM_ID`: your 10-character Apple Developer Team ID
@@ -77,6 +76,115 @@ local change that is never committed.
 Before submission, verify the production API, account deletion, sign-in,
 notifications, store privacy answers, age rating, screenshots, support page,
 and review account on a physical device.
+
+## TestFlight with GitHub Actions, without a Mac
+
+This is what it takes to put your own build of the iPhone app on your phone through TestFlight, with an Apple Developer
+Program account (paid, yearly), GitHub's macOS runners and a free Expo account. No workflow in this repository does the
+signed upload yet: `lares-phone` stops at an unsigned Simulator build.
+
+### In Apple's developer site
+
+Choose a bundle identifier that is yours, for example `com.example.lares`. Under **Certificates, Identifiers &
+Profiles → Identifiers**, register two App IDs:
+
+| App ID                              | Capabilities to tick                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `com.example.lares`                 | Push Notifications, Communication Notifications, Time Sensitive Notifications, Sign in with Apple |
+| `com.example.lares.notifications`   | Communication Notifications                                                               |
+
+The second one is the notification extension that shows a bot's name and face on a notification. Note your 10-character
+Team ID. Add Associated Domains to the first App ID only if the build sets `EXPO_PUBLIC_API_URL`.
+
+In **App Store Connect → Apps → +**, create the app record: platform iOS, a name, a language, the first bundle
+identifier and any SKU. An upload is refused until this record exists.
+
+### Signing
+
+Pick one of two ways. Both use a team API key from **App Store Connect → Users and Access → Integrations**: download the
+`.p8` file (offered once) and note its Key ID and the Issuer ID.
+
+**Automatic (nothing to make by hand).** Create the key with the **Admin** role. Apple signs with a certificate it keeps
+for you, and `xcodebuild` makes the profiles itself. Apple requires Account Holder or Admin for this; an App Manager or
+Developer key fails with a cloud signing permission error.
+
+**Manual (a narrower key).** Create the key with the **App Manager** role, which can upload and manage TestFlight, and
+make the certificate and profiles yourself. On any computer with OpenSSL:
+
+```sh
+openssl req -new -newkey rsa:2048 -nodes -keyout dist.key -out dist.csr -subj "/CN=Lares distribution"
+# Certificates → + → Apple Distribution, upload dist.csr, download distribution.cer
+openssl x509 -inform der -in distribution.cer -out distribution.pem
+openssl pkcs12 -export -legacy -inkey dist.key -in distribution.pem -out dist.p12
+```
+
+Then, under **Profiles → +**, make one **App Store Connect** distribution profile for each of the two App IDs, both with
+that certificate. The certificate and profiles expire after a year. Keep `dist.key` and `dist.p12` private.
+
+### Repository secrets
+
+| Secret                                             | Needed for | Value                                  |
+| -------------------------------------------------- | ---------- | -------------------------------------- |
+| `APPLE_TEAM_ID`                                    | both       | Your Team ID                           |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID`                      | both       | From the API key page                  |
+| `ASC_PRIVATE_KEY`                                  | both       | Contents of the `.p8` file             |
+| `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`     | manual     | `dist.p12` as base64, and its password |
+| `IOS_PROFILE_BASE64`, `IOS_NOTIFY_PROFILE_BASE64`  | manual     | The two profiles as base64             |
+
+The bundle identifier and the Expo project ID are not secrets; repository variables will do.
+
+### What the job runs
+
+On a macOS runner with a released Xcode (App Store Connect refuses builds from a beta):
+
+1. Set `LARES_IOS_BUNDLE_ID`, `LARES_APPLE_TEAM_ID` and, for push, `LARES_EXPO_PROJECT_ID` and `LARES_EXPO_OWNER`.
+2. Give the build a number higher than the last upload (`expo.ios.buildNumber` in `app.json`, for example the run
+   number), then `pnpm --filter @lares/mobile exec expo prebuild --platform ios --clean`.
+3. `xcodebuild archive` with `-destination generic/platform=iOS` and `DEVELOPMENT_TEAM`. Automatic signing adds
+   `-allowProvisioningUpdates -authenticationKeyPath <p8> -authenticationKeyID <id>
+   -authenticationKeyIssuerID <issuer>`. Manual signing first imports `dist.p12` into a temporary keychain and copies the
+   profiles to `~/Library/MobileDevice/Provisioning Profiles`, and names each target's profile.
+4. `xcodebuild -exportArchive` with an export options file (`method` `app-store-connect`, `destination` `upload`) and the
+   same key.
+
+In TestFlight, add yourself as an internal tester; internal builds need no review and appear a few minutes after Apple
+processes them. Testers outside your App Store Connect team need a Beta App Review. A build expires after 90 days.
+
+## Push notifications for a server on your own computer
+
+The computer only makes outbound requests. The app gives your server a push token; when a bot replies or needs an
+answer, the server sends the notification to Expo's push service, which hands it to Apple. Nothing has to reach the
+computer from outside, but the notification's title and text pass through Expo and Apple.
+
+For your own build:
+
+1. Create a free Expo project and set `LARES_EXPO_PROJECT_ID` when building. Without it the app gets no push token,
+   because a build under your bundle identifier is detached from upstream's Expo project.
+2. In Apple's developer site, under **Keys**, create a key with **Apple Push Notifications service** enabled.
+3. On expo.dev, open the project → **Credentials** → iOS → your bundle identifier, and upload that key as the push key.
+
+A server needs no setting for this. Other people can use your build with their own servers, since each server sends to
+the tokens its own users registered. Leave Expo's enhanced push security off in that case, or every server would need
+your `EXPO_ACCESS_TOKEN`.
+
+## Reaching your computer away from home
+
+There is no relay. The phone talks straight to the address you gave it, so a phone paired on your home Wi-Fi stops
+reaching the computer when it leaves. The app then says it cannot reach the computer; notifications still arrive, but
+opening a chat does not load. In the desktop app, **Phone access → Away from home** expects an `https://` address that
+you already route to the computer.
+
+| Way                                                   | Cost                        | Safety                                                                                              |
+| ----------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) (`tailscale serve`) | Free personal plan          | Best: only your own signed-in devices can connect. The phone runs the Tailscale app.                 |
+| Tailscale Funnel                                      | Free personal plan          | Public address. Anyone can reach the sign-in page, so close sign-ups.                               |
+| Cloudflare Tunnel                                     | A domain (yearly fee)       | Public address, no open ports. Close sign-ups; an access proxy adds a second lock.                  |
+| Your own reverse proxy and router port forwarding     | A domain, your upkeep       | Exposes your home address and whatever you fail to patch.                                           |
+| Run the server on a rented host instead               | Monthly fee                 | Always on, but your data lives on that host rather than your computer.                              |
+
+For any public address, limit accounts with [`SIGNUP_ALLOWLIST`](./self-host-accounts.md) and use a strong password.
+An access proxy that needs a header works with the app's **Server → Headers**. The app refuses plain `http://` to a
+public address.
 
 ## Release
 
