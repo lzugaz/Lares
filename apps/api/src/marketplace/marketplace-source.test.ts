@@ -23,7 +23,7 @@ describe("marketplace source", () => {
   const local: typeof fetch = (input, init) => {
     const url = String(input);
     expect(url.startsWith(MARKETPLACE_URL)).toBe(true);
-    return fetch(url.replace("https://uselares.dev", origin), init);
+    return fetch(url.replace("https://www.uselares.dev", origin), init);
   };
   const source = createMarketplaceSource({ fetch: local, timeoutMs: 300 });
   const json = (body: string) => (response: ServerResponse) => {

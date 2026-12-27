@@ -5,7 +5,7 @@ import { ClientError, readResponseWithin } from "@lares/core";
 import { getLogger } from "@lares/logging";
 
 /** The only place team files come from; there is no setting that points anywhere else. */
-export const MARKETPLACE_URL = "https://uselares.dev/marketplace/";
+export const MARKETPLACE_URL = "https://www.uselares.dev/marketplace/";
 
 const INDEX_MAX_BYTES = 64 * 1024;
 const TEAM_MAX_BYTES = 256 * 1024;
