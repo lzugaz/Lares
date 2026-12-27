@@ -90,7 +90,7 @@ const MAC_KEYS: Record<string, Key> = {
   plus: [24],
 };
 const MAC_CHARACTERS: Record<string, number> = Object.fromEntries(
-  [..."asdfghzxcv", "", ..."bqweryt123465=97-80]ou[ip", "", ..."lj'k;\\,/nm."].flatMap(
+  [..."asdfhgzxcv", "", ..."bqweryt123465=97-80]ou[ip", "", ..."lj'k;\\,/nm."].flatMap(
     (character, code) => (character ? [[character, code]] : []),
   ),
 );

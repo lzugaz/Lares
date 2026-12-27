@@ -141,3 +141,10 @@ describe("holding the Mercury shortcut to talk", () => {
     expect(keyStateReader("darwin", missing)).toBeUndefined();
   });
 });
+
+it("asks a Mac about the letter in the shortcut, not a neighbouring one", () => {
+  // From Apple's HIToolbox Events.h (kVK_ANSI_*), which is not in alphabetical or keyboard order.
+  const codes = { a: 0, h: 4, g: 5, b: 11, y: 16, t: 17, "6": 22, "5": 23, l: 37, k: 40, m: 46 };
+  for (const [key, code] of Object.entries(codes))
+    expect(acceleratorKeys(key, "darwin"), key).toEqual([[code]]);
+});
