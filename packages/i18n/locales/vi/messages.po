@@ -1436,6 +1436,7 @@ msgstr "Thêm"
 msgid "Admin"
 msgstr "Quản trị"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -3430,6 +3431,10 @@ msgstr "Soạn thư"
 msgid "Computer"
 msgstr "Máy tính"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Máy tính đang ngủ hoặc ngoại tuyến"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3666,18 @@ msgstr "Đã kết nối"
 msgid "Connected {0}"
 msgstr "Đã kết nối {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Đã kết nối trực tiếp"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Kết nối từ {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Đã kết nối qua Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6271,10 @@ msgstr "Đã bật tác vụ định kỳ \"{name}\""
 msgid "Encrypted connection (HTTPS)"
 msgstr "Kết nối được mã hóa (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Mã hóa đầu cuối"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6329,10 @@ msgstr "Nhập số nguyên từ 1 đến {MAX_MODEL_MAX_TOKENS} cho số token 
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Nhập số nguyên từ 1 đến 1000 cho giới hạn ảnh."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Nhập địa chỉ wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10553,10 @@ msgid "Phone pairing QR code"
 msgstr "Mã QR ghép nối điện thoại"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Điện thoại kết nối từ mọi nơi, được mã hóa, khi máy tính này đang bật."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Điện thoại trên cùng mạng Wi-Fi có thể kết nối qua HTTP không mã hóa."
 
@@ -11235,6 +11260,14 @@ msgstr "Đã từ chối"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Đang từ chối…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Địa chỉ chuyển tiếp"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Không dùng được máy chủ chuyển tiếp"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12139,10 @@ msgstr "Dùng điện thoại kết nối cùng mạng Wi-Fi để quét. Mã ch
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Quét bằng điện thoại để kết nối qua HTTPS. Mã chỉ dùng được một lần và hết hạn sau 5 phút."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Quét bằng điện thoại. Mã này dùng được một lần và hết hạn sau 5 phút."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15521,10 @@ msgid "Working…"
 msgstr "Đang làm…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Hoạt động từ mọi nơi khi máy tính của bạn đang bật."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Hoạt động khi điện thoại này kết nối cùng mạng Wi-Fi với máy tính của bạn."
 
@@ -15656,6 +15697,7 @@ msgstr "Thay đổi của bạn chưa được lưu. Hãy kiểm tra kết nối
 msgid "Your city or area"
 msgstr "Thành phố hoặc khu vực của bạn"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Máy tính của bạn"

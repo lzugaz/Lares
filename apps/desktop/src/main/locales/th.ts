@@ -77,6 +77,8 @@ export const TH_MESSAGES: Record<string, string> = {
     "บอทบน {host} สามารถรันคำสั่ง อ่านและแก้ไขไฟล์ และเปิดแอปด้วยสิทธิ์ของบัญชีคุณ คุณสามารถยกเลิกการเข้าถึงได้ในการตั้งค่า",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "บอทในอินสแตนซ์ในเครื่องนี้สามารถรันคำสั่ง อ่านและแก้ไขไฟล์ และเปิดแอปด้วยสิทธิ์ของบัญชีคุณ คุณสามารถปิดได้ในการตั้งค่า",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "การเชื่อมต่อนอกบ้านต้องใช้พวงกุญแจของคอมพิวเตอร์เครื่องนี้เพื่อเก็บคีย์",
   "Local computer access requires an app-managed local instance.":
     "การเข้าถึงคอมพิวเตอร์ในเครื่องต้องมีอินสแตนซ์ในเครื่องที่แอปจัดการ",
   "Local server is unavailable": "เซิร์ฟเวอร์ในเครื่องไม่พร้อมใช้งาน",

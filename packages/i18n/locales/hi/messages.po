@@ -1436,6 +1436,7 @@ msgstr "क्या जोड़ा जाएगा"
 msgid "Admin"
 msgstr "एडमिन"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -3430,6 +3431,10 @@ msgstr "ईमेल लिखें"
 msgid "Computer"
 msgstr "कंप्यूटर"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "कंप्यूटर स्लीप में है या ऑफ़लाइन है"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3666,18 @@ msgstr "कनेक्टेड"
 msgid "Connected {0}"
 msgstr "{0} कनेक्ट हो गया"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "सीधे कनेक्टेड"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "{0} से कनेक्ट है"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Lares के ज़रिए कनेक्टेड"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6271,10 @@ msgstr "रूटीन \"{name}\" सक्षम किया गया"
 msgid "Encrypted connection (HTTPS)"
 msgstr "एन्क्रिप्टेड कनेक्शन (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "एंड-टू-एंड एन्क्रिप्टेड"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6329,10 @@ msgstr "अधिकतम आउटपुट टोकन के लिए 1 �
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "इमेज सीमा के लिए 1 से 1000 के बीच कोई पूर्णांक दर्ज करें।"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "wss:// पता डालें"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10553,10 @@ msgid "Phone pairing QR code"
 msgstr "फ़ोन पेयरिंग का QR कोड"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "जब तक यह कंप्यूटर चालू है, फ़ोन कहीं से भी एन्क्रिप्टेड रूप से कनेक्ट होते हैं।"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "उसी Wi-Fi पर मौजूद फ़ोन बिना एन्क्रिप्शन वाले HTTP से कनेक्ट हो सकते हैं।"
 
@@ -11235,6 +11260,14 @@ msgstr "अस्वीकृत"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "अस्वीकार किया जा रहा है…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "रिले पता"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "रिले उपलब्ध नहीं है"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12139,10 @@ msgstr "उसी Wi-Fi से जुड़े फ़ोन से स्कै�
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "HTTPS से कनेक्ट करने के लिए फ़ोन से स्कैन करें। यह कोड एक बार काम करता है और 5 मिनट में एक्सपायर हो जाता है।"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "अपने फ़ोन से स्कैन करें। यह कोड एक बार काम करता है और 5 मिनट में समाप्त हो जाता है।"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15521,10 @@ msgid "Working…"
 msgstr "काम चल रहा है…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "जब तक आपका कंप्यूटर चालू है, कहीं से भी काम करता है।"
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "यह तब तक काम करता है जब तक यह फ़ोन और आपका कंप्यूटर एक ही Wi-Fi नेटवर्क से जुड़े हैं।"
 
@@ -15656,6 +15697,7 @@ msgstr "आपके बदलाव सहेजे नहीं गए। अ�
 msgid "Your city or area"
 msgstr "आपका शहर या क्षेत्र"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "आपका कंप्यूटर"

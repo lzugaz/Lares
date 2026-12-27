@@ -1430,6 +1430,7 @@ msgstr "Penambahan"
 msgid "Admin"
 msgstr "Admin"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -3424,6 +3425,10 @@ msgstr "Tulis email"
 msgid "Computer"
 msgstr "Komputer"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Komputer tidur atau offline"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3655,10 +3660,18 @@ msgstr "Terhubung"
 msgid "Connected {0}"
 msgstr "Terhubung ke {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Terhubung langsung"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Terhubung dari {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Terhubung lewat Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6252,6 +6265,10 @@ msgstr "Rutinitas \"{name}\" diaktifkan"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Koneksi terenkripsi (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Terenkripsi ujung ke ujung"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6306,6 +6323,10 @@ msgstr "Masukkan bilangan bulat dari 1 hingga {MAX_MODEL_MAX_TOKENS} untuk token
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Masukkan bilangan bulat dari 1 hingga 1000 untuk batas gambar."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Masukkan alamat wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10526,6 +10547,10 @@ msgid "Phone pairing QR code"
 msgstr "Kode QR untuk memasangkan ponsel"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Ponsel terhubung dari mana saja, terenkripsi, selama komputer ini menyala."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Ponsel di jaringan Wi-Fi yang sama dapat terhubung melalui HTTP tanpa enkripsi."
 
@@ -11229,6 +11254,14 @@ msgstr "Ditolak"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Menolak…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Alamat relay"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Relay tidak tersedia"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12100,6 +12133,10 @@ msgstr "Pindai dengan ponsel yang terhubung ke Wi-Fi yang sama. Kode ini hanya b
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Pindai dengan ponsel untuk terhubung melalui HTTPS. Kode ini hanya bisa digunakan sekali dan kedaluwarsa dalam 5 menit."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Pindai dengan ponsel Anda. Kode ini berlaku sekali dan kedaluwarsa dalam 5 menit."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15478,6 +15515,10 @@ msgid "Working…"
 msgstr "Sedang bekerja…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Berfungsi dari mana saja selama komputer Anda menyala."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Berfungsi selama ponsel ini terhubung ke jaringan Wi-Fi yang sama dengan komputer Anda."
 
@@ -15650,6 +15691,7 @@ msgstr "Perubahan Anda belum disimpan. Periksa koneksi Anda."
 msgid "Your city or area"
 msgstr "Kota atau area Anda"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Komputer Anda"

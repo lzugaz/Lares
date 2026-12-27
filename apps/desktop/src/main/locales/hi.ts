@@ -80,6 +80,8 @@ export const HI_MESSAGES: Record<string, string> = {
     "{host} के बॉट आपके खाते की अनुमतियों से कमांड चला सकते हैं, फ़ाइलें पढ़ और बदल सकते हैं, और ऐप खोल सकते हैं। आप सेटिंग्स में एक्सेस वापस ले सकते हैं।",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "इस लोकल इंस्टेंस के बॉट आपके खाते की अनुमतियों से कमांड चला सकते हैं, फ़ाइलें पढ़ और बदल सकते हैं, और ऐप खोल सकते हैं। आप इसे सेटिंग्स में बंद कर सकते हैं।",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "घर से दूर कनेक्ट करने के लिए कुंजियाँ रखने हेतु इस कंप्यूटर का कीचेन चाहिए।",
   "Local computer access requires an app-managed local instance.":
     "लोकल कंप्यूटर एक्सेस के लिए ऐप से मैनेज होने वाला लोकल इंस्टेंस ज़रूरी है।",
   "Local server is unavailable": "लोकल सर्वर उपलब्ध नहीं है",

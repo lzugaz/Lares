@@ -79,6 +79,8 @@ export const HE_MESSAGES: Record<string, string> = {
     "בוטים ב-{host} יכולים להריץ פקודות, לקרוא ולשנות קבצים ולפתוח אפליקציות עם ההרשאות של החשבון שלך. אפשר לבטל את הגישה בהגדרות.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "בוטים במופע המקומי הזה יכולים להריץ פקודות, לקרוא ולשנות קבצים ולפתוח אפליקציות עם ההרשאות של החשבון שלך. אפשר לכבות אותה בהגדרות.",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "חיבור מחוץ לבית דורש את צרור המפתחות של המחשב כדי לשמור את המפתחות.",
   "Local computer access requires an app-managed local instance.":
     "גישה למחשב המקומי דורשת מופע מקומי שהאפליקציה מנהלת.",
   "Local server is unavailable": "השרת המקומי לא זמין",

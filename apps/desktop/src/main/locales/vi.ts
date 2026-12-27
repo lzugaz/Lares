@@ -80,6 +80,8 @@ export const VI_MESSAGES: Record<string, string> = {
     "Trợ lý trên {host} có thể chạy lệnh, đọc và sửa tệp, mở ứng dụng với quyền của tài khoản bạn. Bạn có thể thu hồi quyền trong Cài đặt.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "Trợ lý trên máy chủ cục bộ này có thể chạy lệnh, đọc và sửa tệp, mở ứng dụng với quyền của tài khoản bạn. Bạn có thể tắt quyền này trong Cài đặt.",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "Truy cập khi xa nhà cần chuỗi khóa của máy tính này để lưu khóa.",
   "Local computer access requires an app-managed local instance.":
     "Truy cập máy tính cục bộ cần máy chủ cục bộ do ứng dụng quản lý.",
   "Local server is unavailable": "Máy chủ cục bộ không khả dụng",

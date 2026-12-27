@@ -86,6 +86,8 @@ export const ID_MESSAGES: Record<string, string> = {
     "Bot di {host} dapat menjalankan perintah, membaca dan mengubah file, serta membuka aplikasi dengan izin akun Anda. Anda dapat mencabut akses di Pengaturan.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "Bot di instans lokal ini dapat menjalankan perintah, membaca dan mengubah file, serta membuka aplikasi dengan izin akun Anda. Anda dapat mematikannya di Pengaturan.",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "Akses dari luar rumah memerlukan keychain komputer ini untuk menyimpan kuncinya.",
   "Local computer access requires an app-managed local instance.":
     "Akses komputer lokal memerlukan instans lokal yang dikelola aplikasi.",
   "Local server is unavailable": "Server lokal tidak tersedia",

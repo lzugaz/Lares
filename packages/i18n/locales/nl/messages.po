@@ -1436,6 +1436,7 @@ msgstr "Bevat"
 msgid "Admin"
 msgstr "Beheerder"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -3430,6 +3431,10 @@ msgstr "Opstellen"
 msgid "Computer"
 msgstr "Computer"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Computer in slaapstand of offline"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3666,18 @@ msgstr "Gekoppeld"
 msgid "Connected {0}"
 msgstr "{0} gekoppeld"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Rechtstreeks verbonden"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Verbonden vanaf {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Verbonden via Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6271,10 @@ msgstr "Routine \"{name}\" ingeschakeld"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Versleutelde verbinding (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "End-to-end versleuteld"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6329,10 @@ msgstr "Voer een geheel getal van 1 tot {MAX_MODEL_MAX_TOKENS} in voor het maxim
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Voer een geheel getal van 1 tot 1000 in voor de afbeeldingslimiet."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Voer een wss://-adres in"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10553,10 @@ msgid "Phone pairing QR code"
 msgstr "QR-code om een telefoon te koppelen"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Telefoons maken overal vandaan versleuteld verbinding zolang deze computer wakker is."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Telefoons op hetzelfde wifinetwerk kunnen via onversleuteld HTTP verbinding maken."
 
@@ -11235,6 +11260,14 @@ msgstr "Afgewezen"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Afwijzen…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Relayadres"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Relay niet beschikbaar"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12139,10 @@ msgstr "Scan de code met je telefoon op hetzelfde wifinetwerk. De code is eenmal
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Scan de code met je telefoon om via HTTPS verbinding te maken. De code is eenmalig te gebruiken en verloopt na 5 minuten."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Scan met je telefoon. Deze code werkt één keer en verloopt over 5 minuten."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15521,10 @@ msgid "Working…"
 msgstr "Bezig…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Werkt overal zolang je computer wakker is."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Werkt zolang deze telefoon op hetzelfde wifinetwerk zit als je computer."
 
@@ -15656,6 +15697,7 @@ msgstr "Je wijzigingen zijn niet opgeslagen. Controleer je verbinding."
 msgid "Your city or area"
 msgstr "Je stad of regio"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Je computer"

@@ -1436,6 +1436,7 @@ msgstr "追加されるもの"
 msgid "Admin"
 msgstr "管理者"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -3430,6 +3431,10 @@ msgstr "メールを作成"
 msgid "Computer"
 msgstr "コンピューター"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "コンピュータはスリープ中かオフラインです"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3666,18 @@ msgstr "接続済み"
 msgid "Connected {0}"
 msgstr "{0}を接続しました"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "直接接続中"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "接続元: {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Lares 経由で接続中"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6271,10 @@ msgstr "ルーティン「{name}」を有効にしました"
 msgid "Encrypted connection (HTTPS)"
 msgstr "暗号化接続 (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "エンドツーエンドで暗号化"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6329,10 @@ msgstr "最大出力トークン数には1〜{MAX_MODEL_MAX_TOKENS}の整数を�
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "画像の上限には1〜1000の整数を入力してください。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "wss:// アドレスを入力してください"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10553,10 @@ msgid "Phone pairing QR code"
 msgstr "スマートフォンのペアリング用 QR コード"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "このコンピュータが起動している間、スマートフォンはどこからでも暗号化して接続できます。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "同じ Wi-Fi に接続しているスマートフォンは、暗号化されていない HTTP で接続できます。"
 
@@ -11235,6 +11260,14 @@ msgstr "却下済み"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "却下中…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "リレーのアドレス"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "リレーを利用できません"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12139,10 @@ msgstr "同じ Wi-Fi に接続しているスマートフォンで読み取っ�
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "スマートフォンで読み取って HTTPS で接続してください。このコードは1回限り有効で、5分で期限切れになります。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "スマートフォンで読み取ってください。このコードは1回だけ使え、5分で期限切れになります。"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15521,10 @@ msgid "Working…"
 msgstr "処理中…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "コンピュータが起動していれば、どこからでも使えます。"
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "このスマートフォンがコンピューターと同じ Wi-Fi に接続している間に使用できます。"
 
@@ -15656,6 +15697,7 @@ msgstr "変更は保存されていません。接続を確認してください
 msgid "Your city or area"
 msgstr "お住まいの市区町村または地域"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "あなたのコンピューター"
