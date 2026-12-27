@@ -25,6 +25,8 @@ const api = vi.hoisted(() => ({
   save: vi.fn(),
 }));
 const announce = vi.hoisted(() => vi.fn());
+// A build with its own server, so the screen offers a way back to it.
+vi.hoisted(() => vi.stubEnv("EXPO_PUBLIC_API_URL", "https://lares.example.test"));
 const saved = vi.hoisted(() => ({
   list: [] as Array<{ apiBase: string; headers: Record<string, string> }>,
   remove: vi.fn(),
