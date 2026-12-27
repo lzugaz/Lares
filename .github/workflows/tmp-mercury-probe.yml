@@ -38,17 +38,21 @@ jobs:
           $text = Get-Content -Raw "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
           Write-Host $text
       - name: A policy that denies it, the CI way
-        timeout-minutes: 8
+        timeout-minutes: 6
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
           Set-Location $env:RUNNER_TEMP
-          Write-Host "rule $(Get-Date -f T)"
-          $rules = New-CIPolicyRule -DriverFilePath "$env:RUNNER_TEMP\deny\agent-desktop.exe" -Level Hash -Deny
-          Write-Host "merge $(Get-Date -f T) $($rules.Count)"
-          Copy-Item "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml" policy.xml
-          Merge-CIPolicy -OutputFilePath merged.xml -PolicyPaths policy.xml -Rules $rules | Out-Null
-          Write-Host "options $(Get-Date -f T)"
+          $hash = (Get-AppLockerFileInformation -Path "$env:RUNNER_TEMP\deny\agent-desktop.exe").Hash.HashDataString -replace '^0x', ''
+          Write-Host "hash $hash"
+          $xml = Get-Content -Raw "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
+          Write-Host $xml
+          $deny = "<Deny ID=`"ID_DENY_LARES`" FriendlyName=`"agent-desktop`" Hash=`"$hash`" />"
+          if ($xml -match "<FileRules\s*/>") { $xml = $xml -replace "<FileRules\s*/>", "<FileRules>$deny</FileRules>" } else { $xml = $xml -replace "</FileRules>", "$deny</FileRules>" }
+          # The rule applies to the user-mode signing scenario.
+          $xml = $xml -replace '(?s)(<SigningScenario Value="12".*?<FileRulesRef>)', '$1<FileRuleRef RuleID="ID_DENY_LARES" />'
+          Set-Content merged.xml $xml
           Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny"
           Set-RuleOption -FilePath merged.xml -Option 0
           Set-RuleOption -FilePath merged.xml -Option 16
