@@ -43,8 +43,8 @@ Lares is a Win32 desktop app built with Electron. It starts and stops its own se
 
 ## Privacy policy
 
-Partner Center asks for a URL. Use `https://www.uselares.dev/privacy/`, which is built from
-[privacy.md](./privacy.md). Read it first, settle the points in
+Partner Center asks for a URL. Use `https://www.uselares.dev/privacy/`, once that page is built from
+[privacy.md](./privacy.md). It is not on the website yet. Read it first, settle the points in
 [windows.md](./windows.md#before-the-privacy-page-goes-live), and publish the website before
 submitting.
 

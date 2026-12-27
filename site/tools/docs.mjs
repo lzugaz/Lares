@@ -211,7 +211,7 @@ function page({ path, title, description, css, current, nav, navLabel, main, scr
 <main id="main" class="doc-body">${main}</main>
 </div>
 <footer class="doc-foot">
-<a href="/">Home</a><a href="/docs/">Docs</a><a href="/updates/">Updates</a><a href="/privacy/">Privacy</a>
+<a href="/">Home</a><a href="/docs/">Docs</a><a href="/updates/">Updates</a>
 <a href="${REPO}/releases/latest">Download</a><a href="${REPO}" rel="noopener">GitHub</a>
 <span>Open source, Apache 2.0</span>
 </footer>
@@ -276,21 +276,6 @@ function buildPages(css, latest) {
     );
   }
 
-  const privacy = resolve(ROOT, "docs", "privacy.md");
-  pages.set(
-    "privacy/index.html",
-    page({
-      path: "/privacy/",
-      title: "Privacy · Lares",
-      description: "What Lares stores and what it sends, and to whom.",
-      css,
-      current: "/privacy/",
-      nav: guideNav(),
-      navLabel: "All guides",
-      main: render(read(privacy), privacy, { strict: true, images }),
-    }),
-  );
-
   const list = ownReleases(releases());
   const changelog = resolve(ROOT, "CHANGELOG.md");
   const forVersion = (version) =>
@@ -349,7 +334,7 @@ export function docsPages() {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? "").split("?")[0];
-        if (!/^\/(docs|updates|privacy|sitemap\.xml)(\/|$)/.test(path)) return next();
+        if (!/^\/(docs|updates|sitemap\.xml)(\/|$)/.test(path)) return next();
         const { pages, images } = buildPages("/src/docs.css", await latestRelease(REPO));
         const name = path.slice(1).replace(/\/$/, "");
         const image = images.get(name);
