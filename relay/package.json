@@ -1,0 +1,26 @@
+{
+  "name": "@lares/relay",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./node-relay": {
+      "types": "./src/node-relay.ts",
+      "development": "./src/node-relay.ts",
+      "default": "./src/node-relay.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsrs --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lares/relay-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0",
+    "ws": "8.23.1"
+  }
+}

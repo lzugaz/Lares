@@ -18,6 +18,7 @@ const include = [
   "apps/api/src/**/*.test.ts",
   "apps/worker/src/**/*.test.ts",
   "apps/cli/src/**/*.test.ts",
+  "relay/src/**/*.test.ts",
   "research/*/src/**/*.test.ts",
 ];
 

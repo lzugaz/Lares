@@ -1,0 +1,10 @@
+// Deploy by hand with `npx wrangler deploy` from this folder. Nothing deploys it automatically.
+{
+  "name": "lares-relay",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-01",
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RelayRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RelayRoom"] }],
+  // Request URLs carry a room id; keep them out of the account's logs.
+  "observability": { "enabled": false }
+}
