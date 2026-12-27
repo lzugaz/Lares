@@ -584,14 +584,6 @@ msgstr "{name}が停止しました"
 msgid "{name} will be skipped in future turns"
 msgstr "{name}は今後のターンでスキップされます"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}、オフ"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}、オン"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "{name}のコンピューター"
@@ -1402,6 +1394,7 @@ msgstr "追加されるもの"
 msgid "Admin"
 msgstr "管理者"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1564,7 +1557,6 @@ msgstr "ボットと通話するにはマイクへのアクセスを許可して
 msgid "Allow microphone access to dictate."
 msgstr "音声入力するにはマイクへのアクセスを許可してください。"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "今回のみ許可"
@@ -1865,6 +1857,7 @@ msgid "Approvals"
 msgstr "承認"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2580,6 @@ msgstr "画像を読み取れません"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3351,6 +3343,10 @@ msgstr "メールを作成"
 msgid "Computer"
 msgstr "コンピューター"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "コンピュータはスリープ中かオフラインです"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3582,10 +3578,18 @@ msgstr "接続済み"
 msgid "Connected {0}"
 msgstr "{0}を接続しました"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "直接接続中"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "接続元: {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Lares 経由で接続中"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4915,7 +4919,6 @@ msgid "Could not stop"
 msgstr "停止できませんでした"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "回答を送信できませんでした"
@@ -5426,6 +5429,7 @@ msgid "Decision engine"
 msgstr "判断エンジン"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5649,6 @@ msgstr "削除コード"
 msgid "Denied"
 msgstr "拒否済み"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6074,8 +6077,6 @@ msgstr "列を編集"
 msgid "Edit entry"
 msgstr "予定を編集"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "名前を編集"
@@ -6172,6 +6173,10 @@ msgstr "ルーティン「{name}」を有効にしました"
 msgid "Encrypted connection (HTTPS)"
 msgstr "暗号化接続 (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "エンドツーエンドで暗号化"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6226,6 +6231,10 @@ msgstr "最大出力トークン数には1〜{MAX_MODEL_MAX_TOKENS}の整数を�
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "画像の上限には1〜1000の整数を入力してください。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "wss:// アドレスを入力してください"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8749,7 +8758,6 @@ msgstr "その他"
 msgid "More actions"
 msgstr "その他の操作"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "その他の承認オプション"
@@ -8818,8 +8826,6 @@ msgstr "ミュート中"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10359,6 +10365,10 @@ msgid "Phone pairing QR code"
 msgstr "スマートフォンのペアリング用 QR コード"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "このコンピュータが起動している間、スマートフォンはどこからでも暗号化して接続できます。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "同じ Wi-Fi に接続しているスマートフォンは、暗号化されていない HTTP で接続できます。"
 
@@ -10460,7 +10470,6 @@ msgid "Playing…"
 msgstr "再生中…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11059,6 +11068,14 @@ msgstr "却下済み"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "却下中…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "リレーのアドレス"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "リレーを利用できません"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11761,8 +11778,6 @@ msgstr "土曜日"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11923,6 +11938,10 @@ msgstr "同じ Wi-Fi に接続しているスマートフォンで読み取っ�
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "スマートフォンで読み取って HTTPS で接続してください。このコードは1回限り有効で、5分で期限切れになります。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "スマートフォンで読み取ってください。このコードは1回だけ使え、5分で期限切れになります。"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15232,6 +15251,10 @@ msgid "Working…"
 msgstr "処理中…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "コンピュータが起動していれば、どこからでも使えます。"
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "このスマートフォンがコンピューターと同じ Wi-Fi に接続している間に使用できます。"
 
@@ -15399,6 +15422,7 @@ msgstr "変更は保存されていません。接続を確認してください
 msgid "Your city or area"
 msgstr "お住まいの市区町村または地域"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "あなたのコンピューター"

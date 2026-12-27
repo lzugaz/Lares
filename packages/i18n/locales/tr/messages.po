@@ -584,14 +584,6 @@ msgstr "{name} durduruldu"
 msgid "{name} will be skipped in future turns"
 msgstr "{name} sonraki turlarda atlanacak"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}, Kapalı"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}, Açık"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "{name} adlı kişinin bilgisayarı"
@@ -1402,6 +1394,7 @@ msgstr "Eklenecekler"
 msgid "Admin"
 msgstr "Yönetici"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1564,7 +1557,6 @@ msgstr "Bir botu aramak için mikrofon erişimine izin ver."
 msgid "Allow microphone access to dictate."
 msgstr "Dikte için mikrofon erişimine izin ver."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Bir kez izin ver"
@@ -1865,6 +1857,7 @@ msgid "Approvals"
 msgstr "Onaylar"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2580,6 @@ msgstr "Görselleri okuyamaz"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3351,6 +3343,10 @@ msgstr "E-posta yaz"
 msgid "Computer"
 msgstr "Bilgisayar"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Bilgisayar uykuda veya çevrimdışı"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3582,10 +3578,18 @@ msgstr "Bağlandı"
 msgid "Connected {0}"
 msgstr "{0} bağlandı"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Doğrudan bağlı"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Bağlantı kaynağı: {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Lares üzerinden bağlı"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4915,7 +4919,6 @@ msgid "Could not stop"
 msgstr "Durdurulamadı"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "Yanıt gönderilemedi"
@@ -5426,6 +5429,7 @@ msgid "Decision engine"
 msgstr "Karar motoru"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5649,6 @@ msgstr "Silme kodu"
 msgid "Denied"
 msgstr "Reddedildi"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6074,8 +6077,6 @@ msgstr "Sütunu düzenle"
 msgid "Edit entry"
 msgstr "Takvim öğesini düzenle"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "Adı düzenle"
@@ -6172,6 +6173,10 @@ msgstr "\"{name}\" rutini etkinleştirildi"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Şifreli bağlantı (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Uçtan uca şifreli"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6226,6 +6231,10 @@ msgstr "Maksimum çıktı token sayısı için 1 ile {MAX_MODEL_MAX_TOKENS} aras
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Görüntü sınırı için 1 ile 1000 arasında bir tam sayı girin."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Bir wss:// adresi girin"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8749,7 +8758,6 @@ msgstr "Daha fazla"
 msgid "More actions"
 msgstr "Diğer işlemler"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "Diğer onay seçenekleri"
@@ -8818,8 +8826,6 @@ msgstr "Sessiz"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10359,6 +10365,10 @@ msgid "Phone pairing QR code"
 msgstr "Telefon eşleştirme QR kodu"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Bu bilgisayar açıkken telefonlar her yerden şifreli olarak bağlanır."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Aynı Wi-Fi ağındaki telefonlar şifrelenmemiş HTTP üzerinden bağlanabilir."
 
@@ -10460,7 +10470,6 @@ msgid "Playing…"
 msgstr "Çalınıyor…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11059,6 +11068,14 @@ msgstr "Reddedildi"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Reddediliyor…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Aktarıcı adresi"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Aktarıcı kullanılamıyor"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11761,8 +11778,6 @@ msgstr "Cumartesi"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11923,6 +11938,10 @@ msgstr "Aynı Wi-Fi ağına bağlı telefonunuzla tarayın. Bu kod tek kullanım
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "HTTPS üzerinden bağlanmak için telefonunuzla tarayın. Bu kod tek kullanımlıktır ve 5 dakika sonra geçerliliğini yitirir."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Telefonunuzla tarayın. Bu kod bir kez çalışır ve 5 dakikada sona erer."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15232,6 +15251,10 @@ msgid "Working…"
 msgstr "Çalışıyor…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Bilgisayarınız açıkken her yerden çalışır."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Bu telefon bilgisayarınızla aynı Wi-Fi ağına bağlıyken çalışır."
 
@@ -15399,6 +15422,7 @@ msgstr "Değişikliklerin kaydedilmedi. Bağlantını kontrol et."
 msgid "Your city or area"
 msgstr "Şehrin veya bölgen"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Bilgisayarınız"

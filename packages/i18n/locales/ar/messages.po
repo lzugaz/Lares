@@ -584,14 +584,6 @@ msgstr "توقف {name}"
 msgid "{name} will be skipped in future turns"
 msgstr "سيتم تخطي {name} في الأدوار القادمة"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}، متوقف"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}، مُفعّل"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "حاسوب {name}"
@@ -1402,6 +1394,7 @@ msgstr "يضيف"
 msgid "Admin"
 msgstr "المسؤول"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1564,7 +1557,6 @@ msgstr "اسمح بالوصول إلى الميكروفون للاتصال بب�
 msgid "Allow microphone access to dictate."
 msgstr "اسمح بالوصول إلى الميكروفون للإملاء الصوتي."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "السماح مرة واحدة"
@@ -1865,6 +1857,7 @@ msgid "Approvals"
 msgstr "الموافقات"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2580,6 @@ msgstr "لا يمكن قراءة الصور"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3351,6 +3343,10 @@ msgstr "إنشاء رسالة"
 msgid "Computer"
 msgstr "الحاسوب"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "الكمبيوتر في وضع السكون أو غير متصل"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3582,10 +3578,18 @@ msgstr "متصل"
 msgid "Connected {0}"
 msgstr "تم ربط {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "متصل مباشرةً"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "متصل من {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "متصل عبر Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4915,7 +4919,6 @@ msgid "Could not stop"
 msgstr "تعذّر الإيقاف"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "تعذّر إرسال الإجابة"
@@ -5426,6 +5429,7 @@ msgid "Decision engine"
 msgstr "محرك القرار"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5649,6 @@ msgstr "رمز الحذف"
 msgid "Denied"
 msgstr "مرفوض"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6074,8 +6077,6 @@ msgstr "تعديل العمود"
 msgid "Edit entry"
 msgstr "تعديل الإدخال"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "تعديل الاسم"
@@ -6172,6 +6173,10 @@ msgstr "تم تفعيل الروتين \"{name}\""
 msgid "Encrypted connection (HTTPS)"
 msgstr "اتصال مشفّر (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "مشفّر من طرف إلى طرف"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6226,6 +6231,10 @@ msgstr "أدخل عددًا صحيحًا من 1 إلى {MAX_MODEL_MAX_TOKENS} ل
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "أدخل عددًا صحيحًا من 1 إلى 1000 لحد الصور."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "أدخل عنوان wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8749,7 +8758,6 @@ msgstr "المزيد"
 msgid "More actions"
 msgstr "مزيد من الإجراءات"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "مزيد من خيارات الموافقة"
@@ -8818,8 +8826,6 @@ msgstr "مكتوم"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10359,6 +10365,10 @@ msgid "Phone pairing QR code"
 msgstr "رمز QR لإقران الهاتف"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "تتصل الهواتف من أي مكان، بشكل مشفّر، ما دام هذا الكمبيوتر يعمل."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "يمكن للهواتف المتصلة بشبكة Wi-Fi نفسها الاتصال عبر HTTP غير المشفّر."
 
@@ -10460,7 +10470,6 @@ msgid "Playing…"
 msgstr "جارٍ التشغيل…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11059,6 +11068,14 @@ msgstr "مرفوض"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "جارٍ الرفض…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "عنوان المُرحّل"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "المُرحّل غير متاح"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11761,8 +11778,6 @@ msgstr "السبت"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11923,6 +11938,10 @@ msgstr "امسح الرمز بهاتفك وهو متصل بشبكة Wi-Fi نفس
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "امسح الرمز بهاتفك للاتصال عبر HTTPS. يعمل هذا الرمز مرة واحدة وتنتهي صلاحيته بعد 5 دقائق."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "امسح الرمز بهاتفك. يعمل هذا الرمز مرة واحدة وتنتهي صلاحيته خلال 5 دقائق."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15232,6 +15251,10 @@ msgid "Working…"
 msgstr "جارٍ العمل…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "يعمل من أي مكان ما دام الكمبيوتر يعمل."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "يعمل ما دام هذا الهاتف متصلًا بشبكة Wi-Fi نفسها التي يتصل بها حاسوبك."
 
@@ -15399,6 +15422,7 @@ msgstr "لم تُحفظ تغييراتك. تحقق من اتصالك."
 msgid "Your city or area"
 msgstr "مدينتك أو منطقتك"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "حاسوبك"

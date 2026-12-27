@@ -578,14 +578,6 @@ msgstr "{name} berhenti"
 msgid "{name} will be skipped in future turns"
 msgstr "{name} akan dilewati pada giliran berikutnya"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}, Nonaktif"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}, Aktif"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "Komputer {name}"
@@ -1396,6 +1388,7 @@ msgstr "Penambahan"
 msgid "Admin"
 msgstr "Admin"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1558,7 +1551,6 @@ msgstr "Izinkan akses mikrofon untuk menelepon bot."
 msgid "Allow microphone access to dictate."
 msgstr "Izinkan akses mikrofon untuk mendikte."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Izinkan sekali"
@@ -1859,6 +1851,7 @@ msgid "Approvals"
 msgstr "Persetujuan"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2581,7 +2574,6 @@ msgstr "Tidak dapat membaca gambar"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3345,6 +3337,10 @@ msgstr "Tulis email"
 msgid "Computer"
 msgstr "Komputer"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Komputer tidur atau offline"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3576,10 +3572,18 @@ msgstr "Terhubung"
 msgid "Connected {0}"
 msgstr "Terhubung ke {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Terhubung langsung"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Terhubung dari {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Terhubung lewat Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4909,7 +4913,6 @@ msgid "Could not stop"
 msgstr "Tidak dapat menghentikan"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "Tidak dapat mengirim jawaban"
@@ -5420,6 +5423,7 @@ msgid "Decision engine"
 msgstr "Mesin keputusan"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5639,7 +5643,6 @@ msgstr "Kode penghapusan"
 msgid "Denied"
 msgstr "Ditolak"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6068,8 +6071,6 @@ msgstr "Edit kolom"
 msgid "Edit entry"
 msgstr "Edit entri"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "Edit nama"
@@ -6166,6 +6167,10 @@ msgstr "Rutinitas \"{name}\" diaktifkan"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Koneksi terenkripsi (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Terenkripsi ujung ke ujung"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6220,6 +6225,10 @@ msgstr "Masukkan bilangan bulat dari 1 hingga {MAX_MODEL_MAX_TOKENS} untuk token
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Masukkan bilangan bulat dari 1 hingga 1000 untuk batas gambar."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Masukkan alamat wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8743,7 +8752,6 @@ msgstr "Lainnya"
 msgid "More actions"
 msgstr "Tindakan lainnya"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "Opsi persetujuan lainnya"
@@ -8812,8 +8820,6 @@ msgstr "Dibisukan"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10353,6 +10359,10 @@ msgid "Phone pairing QR code"
 msgstr "Kode QR untuk memasangkan ponsel"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Ponsel terhubung dari mana saja, terenkripsi, selama komputer ini menyala."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Ponsel di jaringan Wi-Fi yang sama dapat terhubung melalui HTTP tanpa enkripsi."
 
@@ -10454,7 +10464,6 @@ msgid "Playing…"
 msgstr "Memutar…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11053,6 +11062,14 @@ msgstr "Ditolak"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Menolak…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Alamat relay"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Relay tidak tersedia"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11755,8 +11772,6 @@ msgstr "Sabtu"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11917,6 +11932,10 @@ msgstr "Pindai dengan ponsel yang terhubung ke Wi-Fi yang sama. Kode ini hanya b
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Pindai dengan ponsel untuk terhubung melalui HTTPS. Kode ini hanya bisa digunakan sekali dan kedaluwarsa dalam 5 menit."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Pindai dengan ponsel Anda. Kode ini berlaku sekali dan kedaluwarsa dalam 5 menit."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15226,6 +15245,10 @@ msgid "Working…"
 msgstr "Sedang bekerja…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Berfungsi dari mana saja selama komputer Anda menyala."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Berfungsi selama ponsel ini terhubung ke jaringan Wi-Fi yang sama dengan komputer Anda."
 
@@ -15393,6 +15416,7 @@ msgstr "Perubahan Anda belum disimpan. Periksa koneksi Anda."
 msgid "Your city or area"
 msgstr "Kota atau area Anda"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Komputer Anda"

@@ -578,14 +578,6 @@ msgstr "{name} หยุดแล้ว"
 msgid "{name} will be skipped in future turns"
 msgstr "{name} จะถูกข้ามในเทิร์นถัดไป"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}, ปิด"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}, เปิด"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "คอมพิวเตอร์ของ {name}"
@@ -1396,6 +1388,7 @@ msgstr "สิ่งที่จะเพิ่ม"
 msgid "Admin"
 msgstr "ผู้ดูแลระบบ"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1558,7 +1551,6 @@ msgstr "อนุญาตการเข้าถึงไมโครโฟน
 msgid "Allow microphone access to dictate."
 msgstr "อนุญาตการเข้าถึงไมโครโฟนเพื่อพิมพ์ด้วยเสียง"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "อนุญาตครั้งเดียว"
@@ -1859,6 +1851,7 @@ msgid "Approvals"
 msgstr "การอนุมัติ"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2581,7 +2574,6 @@ msgstr "อ่านรูปภาพไม่ได้"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3345,6 +3337,10 @@ msgstr "เขียนอีเมล"
 msgid "Computer"
 msgstr "คอมพิวเตอร์"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "คอมพิวเตอร์พักเครื่องหรือออฟไลน์"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3576,10 +3572,18 @@ msgstr "เชื่อมต่อแล้ว"
 msgid "Connected {0}"
 msgstr "เชื่อมต่อ {0} แล้ว"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "เชื่อมต่อโดยตรง"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "เชื่อมต่อจาก {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "เชื่อมต่อผ่าน Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4909,7 +4913,6 @@ msgid "Could not stop"
 msgstr "หยุดไม่สำเร็จ"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "ส่งคำตอบไม่สำเร็จ"
@@ -5420,6 +5423,7 @@ msgid "Decision engine"
 msgstr "เอนจินตัดสินใจ"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5639,7 +5643,6 @@ msgstr "รหัสยืนยันการลบ"
 msgid "Denied"
 msgstr "ปฏิเสธแล้ว"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6068,8 +6071,6 @@ msgstr "แก้ไขคอลัมน์"
 msgid "Edit entry"
 msgstr "แก้ไขรายการ"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "แก้ไขชื่อ"
@@ -6166,6 +6167,10 @@ msgstr "เปิดใช้รูทีน “{name}” แล้ว"
 msgid "Encrypted connection (HTTPS)"
 msgstr "การเชื่อมต่อแบบเข้ารหัส (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "เข้ารหัสจากต้นทางถึงปลายทาง"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6220,6 +6225,10 @@ msgstr "ป้อนจำนวนเต็มตั้งแต่ 1 ถึง
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "ป้อนจำนวนเต็มตั้งแต่ 1 ถึง 1000 สำหรับขีดจำกัดรูปภาพ"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "ป้อนที่อยู่ wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8743,7 +8752,6 @@ msgstr "เพิ่มเติม"
 msgid "More actions"
 msgstr "การทำงานเพิ่มเติม"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "ตัวเลือกการอนุมัติเพิ่มเติม"
@@ -8812,8 +8820,6 @@ msgstr "ปิดเสียงแล้ว"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10353,6 +10359,10 @@ msgid "Phone pairing QR code"
 msgstr "โค้ด QR สำหรับจับคู่โทรศัพท์"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "โทรศัพท์เชื่อมต่อได้จากทุกที่แบบเข้ารหัส ขณะที่คอมพิวเตอร์เครื่องนี้เปิดทำงานอยู่"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "โทรศัพท์ที่อยู่บน Wi-Fi เดียวกันสามารถเชื่อมต่อผ่าน HTTP แบบไม่เข้ารหัสได้"
 
@@ -10454,7 +10464,6 @@ msgid "Playing…"
 msgstr "กำลังเล่น…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11053,6 +11062,14 @@ msgstr "ปฏิเสธแล้ว"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "กำลังปฏิเสธ…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "ที่อยู่รีเลย์"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "รีเลย์ใช้งานไม่ได้"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11755,8 +11772,6 @@ msgstr "วันเสาร์"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11917,6 +11932,10 @@ msgstr "ใช้โทรศัพท์ที่เชื่อมต่อ Wi
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "สแกนด้วยโทรศัพท์เพื่อเชื่อมต่อผ่าน HTTPS โค้ดนี้ใช้ได้ครั้งเดียวและหมดอายุใน 5 นาที"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "สแกนด้วยโทรศัพท์ รหัสนี้ใช้ได้ครั้งเดียวและหมดอายุใน 5 นาที"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15226,6 +15245,10 @@ msgid "Working…"
 msgstr "กำลังทำงาน…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "ใช้ได้จากทุกที่ขณะที่คอมพิวเตอร์เปิดทำงานอยู่"
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "ใช้งานได้เมื่อโทรศัพท์เครื่องนี้อยู่บนเครือข่าย Wi-Fi เดียวกับคอมพิวเตอร์ของคุณ"
 
@@ -15393,6 +15416,7 @@ msgstr "การเปลี่ยนแปลงของคุณยังไ
 msgid "Your city or area"
 msgstr "เมืองหรือพื้นที่ของคุณ"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "คอมพิวเตอร์ของคุณ"

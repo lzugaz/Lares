@@ -578,14 +578,6 @@ msgstr "{name} si è fermato"
 msgid "{name} will be skipped in future turns"
 msgstr "{name} verrà saltato nei prossimi turni"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}, Disattivato"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}, Attivo"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "Computer di {name}"
@@ -1396,6 +1388,7 @@ msgstr "Aggiunge"
 msgid "Admin"
 msgstr "Amministratore"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -1558,7 +1551,6 @@ msgstr "Consenti l'accesso al microfono per chiamare un bot."
 msgid "Allow microphone access to dictate."
 msgstr "Consenti l'accesso al microfono per dettare."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Consenti una volta"
@@ -1859,6 +1851,7 @@ msgid "Approvals"
 msgstr "Approvazioni"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2581,7 +2574,6 @@ msgstr "Non può leggere le immagini"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -3345,6 +3337,10 @@ msgstr "Scrivi"
 msgid "Computer"
 msgstr "Computer"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Computer in stop o non in linea"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3576,10 +3572,18 @@ msgstr "Connesso"
 msgid "Connected {0}"
 msgstr "{0} connesso"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Connesso direttamente"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Connessione da {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Connesso tramite Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -4909,7 +4913,6 @@ msgid "Could not stop"
 msgstr "Impossibile interrompere"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "Impossibile inviare la risposta"
@@ -5420,6 +5423,7 @@ msgid "Decision engine"
 msgstr "Motore decisionale"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5639,7 +5643,6 @@ msgstr "Codice di eliminazione"
 msgid "Denied"
 msgstr "Negato"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -6068,8 +6071,6 @@ msgstr "Modifica colonna"
 msgid "Edit entry"
 msgstr "Modifica evento"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "Modifica nome"
@@ -6166,6 +6167,10 @@ msgstr "Routine \"{name}\" attivata"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Connessione crittografata (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Crittografia end-to-end"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6220,6 +6225,10 @@ msgstr "Inserisci un numero intero da 1 a {MAX_MODEL_MAX_TOKENS} per il numero m
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Inserisci un numero intero da 1 a 1000 per il limite di immagini."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Inserisci un indirizzo wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -8743,7 +8752,6 @@ msgstr "Altro"
 msgid "More actions"
 msgstr "Altre azioni"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "Altre opzioni di approvazione"
@@ -8812,8 +8820,6 @@ msgstr "Silenziato"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -10353,6 +10359,10 @@ msgid "Phone pairing QR code"
 msgstr "Codice QR per associare il telefono"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "I telefoni si collegano da ovunque, in modo cifrato, finché questo computer è attivo."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "I telefoni sulla stessa rete Wi-Fi possono connettersi tramite HTTP non crittografato."
 
@@ -10454,7 +10464,6 @@ msgid "Playing…"
 msgstr "In riproduzione…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11053,6 +11062,14 @@ msgstr "Rifiutato"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Rifiuto in corso…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Indirizzo del relay"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Relay non disponibile"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -11755,8 +11772,6 @@ msgstr "Sabato"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -11917,6 +11932,10 @@ msgstr "Scansiona il codice con il telefono connesso alla stessa rete Wi-Fi. Il 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Scansiona il codice con il telefono per connetterti tramite HTTPS. Il codice si può usare una sola volta e scade dopo 5 minuti."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Scansiona con il telefono. Questo codice funziona una volta e scade tra 5 minuti."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15226,6 +15245,10 @@ msgid "Working…"
 msgstr "In corso…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Funziona da ovunque finché il computer è attivo."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Funziona mentre questo telefono e il computer sono connessi alla stessa rete Wi-Fi."
 
@@ -15393,6 +15416,7 @@ msgstr "Le modifiche non sono state salvate. Controlla la connessione."
 msgid "Your city or area"
 msgstr "La tua città o zona"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Il tuo computer"

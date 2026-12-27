@@ -82,6 +82,8 @@ export const PT_BR_MESSAGES: Record<string, string> = {
     "Os bots em {host} podem executar comandos, ler e alterar arquivos e abrir apps com as permissões da sua conta. Você pode revogar o acesso em Configurações.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "Os bots desta instância local podem executar comandos, ler e alterar arquivos e abrir apps com as permissões da sua conta. Você pode desativar isso em Configurações.",
+  "Away from home needs this computer’s keychain to keep its keys.":
+    "O acesso fora de casa precisa do chaveiro deste computador para guardar as chaves.",
   "Local computer access requires an app-managed local instance.":
     "O acesso ao computador local requer uma instância local gerenciada pelo app.",
   "Local server is unavailable": "O servidor local não está disponível",
