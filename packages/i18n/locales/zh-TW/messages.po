@@ -277,7 +277,8 @@ msgid "{0} TB"
 msgstr "{0} TB"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0}，開啟前保持暫停"
 
@@ -1050,7 +1051,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1073,7 +1074,7 @@ msgstr "**8:00 以來 12 封新郵件**\n"
 "**低優先順序**：7 封電子報和通知"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1096,7 +1097,7 @@ msgstr "**有 2 個 pull request 在等你**\n"
 "看起來沒問題。建議審查結果：核准。"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1119,7 +1120,7 @@ msgstr "**本週**\n"
 "電池回收方面沒有新消息。"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1259,7 +1260,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "在同一個行事曆檢視有日期的記錄、例行任務和會議"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "每週彙整你關注主題的最新變化"
 
@@ -1738,7 +1739,8 @@ msgid "Address line 2"
 msgstr "地址第 2 行"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "將新增"
 
@@ -2590,9 +2592,10 @@ msgstr "不在家"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2872,12 +2875,6 @@ msgstr "機器人設定"
 msgid "Bot style"
 msgstr "機器人風格"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "機器人範本"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "機器人權杖"
@@ -2896,6 +2893,7 @@ msgstr "兩者都有"
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -3854,10 +3852,6 @@ msgstr "關閉"
 msgid "Close {name}"
 msgstr "關閉 {name}"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "關閉機器人範本"
-
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
 msgstr "關閉圖表"
@@ -3882,6 +3876,10 @@ msgstr "關閉圖片預覽"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "關閉整合"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "關閉市集"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4349,11 +4347,11 @@ msgstr "已連線"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4979,7 +4977,7 @@ msgid "Could not create space"
 msgstr "無法建立空間"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "無法建立機器人"
 
@@ -5193,6 +5191,10 @@ msgstr "無法安裝連接器"
 msgid "Could not install plugin"
 msgstr "無法安裝外掛"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "無法安裝團隊"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5253,6 +5255,7 @@ msgstr "無法載入機器人"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "無法載入機器人清單"
 
@@ -5439,7 +5442,6 @@ msgstr "無法載入技能"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "無法載入範本"
 
@@ -5450,6 +5452,10 @@ msgstr "無法載入桌面。此裝置無法存取螢幕地址。"
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "無法載入紀錄。"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "無法載入團隊"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5537,7 +5543,7 @@ msgstr "無法開啟訊息"
 msgid "Could not open security settings. Try again."
 msgstr "無法開啟安全性設定。請再試一次。"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "無法開啟機器人"
 
@@ -5702,6 +5708,10 @@ msgstr "無法移除此項目"
 #: apps/mobile/app/server.tsx
 msgid "Could not remove the server"
 msgstr "無法移除伺服器"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "無法移除團隊"
 
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -6476,7 +6486,7 @@ msgid "Create an app password"
 msgstr "建立應用程式密碼"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "建立機器人"
 
@@ -6541,7 +6551,7 @@ msgstr "正在產生圖片"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -8207,6 +8217,10 @@ msgstr "已完成。"
 msgid "Finishing MCP connection…"
 msgstr "正在完成 MCP 連線…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "第一則訊息"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "已修正：搜尋服務忙碌時會再次搜尋。"
@@ -8518,6 +8532,10 @@ msgstr "Grok Bot"
 #: packages/i18n/src/search.ts
 msgid "Group"
 msgstr "群組"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "群組聊天"
 
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
@@ -9019,7 +9037,7 @@ msgid "Inbox & email"
 msgstr "收件匣和郵件"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "收件匣整理"
 
@@ -9050,6 +9068,7 @@ msgstr "來電"
 msgid "Input"
 msgstr "輸入"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9077,7 +9096,12 @@ msgstr "安裝免費的 ntfy 應用程式，掃描此 QR 碼或開啟連結來�
 msgid "Install update"
 msgstr "安裝更新"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "已安裝"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "正在安裝…"
 
@@ -9099,7 +9123,7 @@ msgstr "指令歷史"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9271,6 +9295,10 @@ msgstr "項目"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "項目"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "團隊的機器人和群組聊天會移至「已封存」，你可以在那裡還原。"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9529,6 +9557,10 @@ msgstr "Laya,在這台電腦上"
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"
 msgstr "版面配置"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "負責人"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
@@ -9826,10 +9858,11 @@ msgstr "正在載入語音供應商…"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -10113,6 +10146,17 @@ msgstr "Markdown 表格"
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Marketing"
 msgstr "行銷"
+
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "市集"
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
@@ -10582,6 +10626,7 @@ msgstr "每月 1 日"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10608,7 +10653,7 @@ msgid "More often"
 msgstr "多一點"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "晨間簡報"
 
@@ -11804,8 +11849,9 @@ msgstr "只有你看得到。可以隨意編輯或刪除。"
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -12672,7 +12718,7 @@ msgid "Post comment"
 msgstr "發表留言"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "PR 審查員"
 
@@ -13335,6 +13381,7 @@ msgstr "遠端 MCP 伺服器"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13409,6 +13456,7 @@ msgstr "移除 {name}"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "移除 {name}？"
 
@@ -13528,6 +13576,10 @@ msgstr "要移除此已儲存的工作階段嗎？"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "移除 Webhook"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "移除…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13895,12 +13947,13 @@ msgstr "恢復通知"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13959,7 +14012,7 @@ msgid "Reviewer notes"
 msgstr "審核備註"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "審查等你處理的 pull request"
 
@@ -15362,7 +15415,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "技能"
 
@@ -15564,7 +15618,7 @@ msgid "Sorted by {column}, descending"
 msgstr "已依 {column} 遞減排序"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "分類新郵件並草擬回覆"
 
@@ -16104,6 +16158,14 @@ msgstr "團隊"
 msgid "Team Computer"
 msgstr "團隊電腦"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "團隊"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "無法載入團隊。"
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "技術詳細資訊"
@@ -16118,13 +16180,6 @@ msgstr "告訴我新價格，並附上商品頁面連結。"
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
-msgstr "範本"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
 msgstr "範本"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
@@ -16857,12 +16912,16 @@ msgstr "此訂閱登入在 Lares 中尚不可用。請使用部署憑證或選�
 msgid "This table was deleted or is not shared with you."
 msgstr "此表格已被刪除，或未與你共用。"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "這個團隊剛剛更新。請再看一次。"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "此範本已無法使用。"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "此範本剛剛更新，請重新查看。"
 
@@ -17037,7 +17096,7 @@ msgid "Tools in the sidebar"
 msgstr "側邊欄中的工具"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "主題追蹤"
 
@@ -18293,7 +18352,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "手機和電腦連上同一個 Wi-Fi 網路時即可使用。"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "搭配使用的應用程式"
 
@@ -18518,7 +18577,7 @@ msgid "Your data"
 msgstr "你的資料"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "每個工作日早上，一眼掌握當天安排"
 

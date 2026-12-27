@@ -270,7 +270,8 @@ msgid "{0} TB"
 msgstr "{0} TB"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0} หยุดชั่วคราวจนกว่าจะเปิดใช้"
 
@@ -1043,7 +1044,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1066,7 +1067,7 @@ msgstr "**ใหม่ 12 รายการตั้งแต่ 8:00**\n"
 "**ความสำคัญต่ำ**: จดหมายข่าวและการแจ้งเตือน 7 รายการ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1089,7 +1090,7 @@ msgstr "**มี pull request 2 รายการรอให้คุณรี
 "ดูเรียบร้อยดี แนะนำการรีวิว: อนุมัติ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1112,7 +1113,7 @@ msgstr "**สัปดาห์นี้**\n"
 "ไม่มีข่าวใหม่เรื่องการรีไซเคิลแบตเตอรี่"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1252,7 +1253,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "ปฏิทินที่รวมระเบียนที่ระบุวันที่ รูทีน และการประชุมไว้ด้วยกัน"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "สรุปรายสัปดาห์ของสิ่งที่เปลี่ยนแปลงในหัวข้อที่ติดตาม"
 
@@ -1731,7 +1732,8 @@ msgid "Address line 2"
 msgstr "ที่อยู่ 2"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "สิ่งที่จะเพิ่ม"
 
@@ -2583,9 +2585,10 @@ msgstr "นอกบ้าน"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2865,12 +2868,6 @@ msgstr "การตั้งค่าบอต"
 msgid "Bot style"
 msgstr "สไตล์ของบอท"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "เทมเพลตบอท"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "โทเค็นของบอต"
@@ -2889,6 +2886,7 @@ msgstr "ทั้งสอง"
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -3847,10 +3845,6 @@ msgstr "ปิด"
 msgid "Close {name}"
 msgstr "ปิด {name}"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "ปิดเทมเพลตบอท"
-
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
 msgstr "ปิดแผนภูมิ"
@@ -3875,6 +3869,10 @@ msgstr "ปิดตัวอย่างรูปภาพ"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "ปิดอินทิเกรชัน"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "ปิดมาร์เก็ตเพลส"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4342,11 +4340,11 @@ msgstr "เชื่อมต่อแล้ว"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4972,7 +4970,7 @@ msgid "Could not create space"
 msgstr "สร้างสเปซไม่สำเร็จ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "สร้างบอทไม่สำเร็จ"
 
@@ -5186,6 +5184,10 @@ msgstr "ติดตั้งคอนเนกเตอร์ไม่สำเ
 msgid "Could not install plugin"
 msgstr "ติดตั้งปลั๊กอินไม่สำเร็จ"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "ติดตั้งทีมไม่ได้"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5246,6 +5248,7 @@ msgstr "โหลดบอทไม่สำเร็จ"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "โหลดบอทไม่สำเร็จ"
 
@@ -5432,7 +5435,6 @@ msgstr "โหลดสกิลไม่สำเร็จ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "โหลดเทมเพลตไม่สำเร็จ"
 
@@ -5443,6 +5445,10 @@ msgstr "โหลดเดสก์ท็อปไม่สำเร็จ อ�
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "โหลดบันทึกไม่สำเร็จ"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "โหลดทีมไม่ได้"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5530,7 +5536,7 @@ msgstr "เปิดข้อความไม่สำเร็จ"
 msgid "Could not open security settings. Try again."
 msgstr "เปิดการตั้งค่าความปลอดภัยไม่สำเร็จ ลองอีกครั้ง"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "เปิดบอทไม่สำเร็จ"
 
@@ -5695,6 +5701,10 @@ msgstr "นำรายการออกไม่สำเร็จ"
 #: apps/mobile/app/server.tsx
 msgid "Could not remove the server"
 msgstr "นำเซิร์ฟเวอร์ออกไม่สำเร็จ"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "นำทีมออกไม่ได้"
 
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -6469,7 +6479,7 @@ msgid "Create an app password"
 msgstr "สร้างรหัสผ่านสำหรับแอป"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "สร้างบอท"
 
@@ -6534,7 +6544,7 @@ msgstr "กำลังสร้างรูปภาพ"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -8200,6 +8210,10 @@ msgstr "เสร็จสิ้น"
 msgid "Finishing MCP connection…"
 msgstr "กำลังเชื่อมต่อ MCP…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "ข้อความแรก"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "แก้ไขแล้ว: ค้นหาซ้ำอีกครั้งเมื่อบริการค้นหาไม่ว่าง"
@@ -8511,6 +8525,10 @@ msgstr "Grok Bot"
 #: packages/i18n/src/search.ts
 msgid "Group"
 msgstr "กลุ่ม"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "แชทกลุ่ม"
 
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
@@ -9012,7 +9030,7 @@ msgid "Inbox & email"
 msgstr "กล่องจดหมายและอีเมล"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "คัดกรองกล่องจดหมาย"
 
@@ -9043,6 +9061,7 @@ msgstr "สายเรียกเข้า"
 msgid "Input"
 msgstr "อินพุต"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9070,7 +9089,12 @@ msgstr "ติดตั้งแอป ntfy ฟรี แล้วสมัค�
 msgid "Install update"
 msgstr "ติดตั้งอัปเดต"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "กำลังติดตั้ง…"
 
@@ -9092,7 +9116,7 @@ msgstr "ประวัติคำสั่ง"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9264,6 +9288,10 @@ msgstr "รายการ"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "รายการ"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "bot และแชทกลุ่มของทีมจะย้ายไปที่เก็บถาวร ซึ่งคุณกู้คืนได้"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9522,6 +9550,10 @@ msgstr "Laya บนคอมพิวเตอร์เครื่องนี�
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"
 msgstr "เค้าโครง"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "หัวหน้า"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
@@ -9819,10 +9851,11 @@ msgstr "กำลังโหลดผู้ให้บริการเสี
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -10106,6 +10139,17 @@ msgstr "ตาราง Markdown"
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Marketing"
 msgstr "การตลาด"
+
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "มาร์เก็ตเพลส"
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
@@ -10575,6 +10619,7 @@ msgstr "ทุกวันที่ 1 ของเดือน"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10601,7 +10646,7 @@ msgid "More often"
 msgstr "บ่อยขึ้น"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "บทสรุปประจำเช้า"
 
@@ -11797,8 +11842,9 @@ msgstr "มีแค่คุณที่เห็นสิ่งนี้ แ�
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -12665,7 +12711,7 @@ msgid "Post comment"
 msgstr "โพสต์ความคิดเห็น"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "ผู้รีวิว PR"
 
@@ -13328,6 +13374,7 @@ msgstr "เซิร์ฟเวอร์ MCP ระยะไกล"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13402,6 +13449,7 @@ msgstr "นำ {name} ออก"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "นำ {name} ออกไหม?"
 
@@ -13521,6 +13569,10 @@ msgstr "นำเซสชันที่บันทึกไว้นี้อ
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "นำ webhook ออก"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "นำออก…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13888,12 +13940,13 @@ msgstr "เปิดการแจ้งเตือนอีกครั้ง
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13952,7 +14005,7 @@ msgid "Reviewer notes"
 msgstr "บันทึกของผู้ตรวจสอบ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "รีวิว pull request ที่รอคุณอยู่"
 
@@ -15355,7 +15408,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "สกิล"
 
@@ -15557,7 +15611,7 @@ msgid "Sorted by {column}, descending"
 msgstr "เรียงตาม {column} จากมากไปน้อย"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "คัดแยกอีเมลใหม่และสร้างฉบับร่างการตอบกลับ"
 
@@ -16097,6 +16151,14 @@ msgstr "ทีม"
 msgid "Team Computer"
 msgstr "คอมพิวเตอร์ของทีม"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "ทีม"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "โหลดทีมไม่ได้"
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "รายละเอียดเทคนิค"
@@ -16111,13 +16173,6 @@ msgstr "บอกราคาใหม่และแนบลิงก์หน
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
-msgstr "เทมเพลต"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
 msgstr "เทมเพลต"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
@@ -16850,12 +16905,16 @@ msgstr "การเข้าสู่ระบบด้วยการสมั
 msgid "This table was deleted or is not shared with you."
 msgstr "ตารางนี้ถูกลบแล้วหรือไม่ได้แชร์กับคุณ"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "ทีมนี้เพิ่งอัปเดต โปรดตรวจอีกครั้ง"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "เทมเพลตนี้ไม่พร้อมใช้งานแล้ว"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "เทมเพลตนี้เพิ่งอัปเดต ให้ตรวจสอบอีกครั้ง"
 
@@ -17030,7 +17089,7 @@ msgid "Tools in the sidebar"
 msgstr "เครื่องมือในแถบด้านข้าง"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "ติดตามหัวข้อ"
 
@@ -18286,7 +18345,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "ใช้งานได้เมื่อโทรศัพท์เครื่องนี้อยู่บนเครือข่าย Wi-Fi เดียวกับคอมพิวเตอร์ของคุณ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "ทำงานร่วมกับ"
 
@@ -18511,7 +18570,7 @@ msgid "Your data"
 msgstr "ข้อมูลของคุณ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "ภาพรวมของวันในหน้าเดียว ทุกเช้าวันธรรมดา"
 

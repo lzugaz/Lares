@@ -276,7 +276,8 @@ msgid "{0} TB"
 msgstr "{0} To"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0}, en pause jusqu'à ce que vous l'activiez"
 
@@ -1049,7 +1050,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1072,7 +1073,7 @@ msgstr "**12 nouveaux depuis 8:00**\n"
 "**Priorité basse** : 7 newsletters et notifications"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1095,7 +1096,7 @@ msgstr "**2 demandes de fusion vous attendent**\n"
 "Ça semble bon. Revue suggérée : approuver."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1118,7 +1119,7 @@ msgstr "**Cette semaine**\n"
 "Rien de nouveau sur le recyclage des batteries."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1258,7 +1259,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Un calendrier commun pour les enregistrements datés, les routines et les réunions"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "Un récapitulatif hebdomadaire des nouveautés sur les sujets que vous suivez"
 
@@ -1737,7 +1738,8 @@ msgid "Address line 2"
 msgstr "Complément d'adresse"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "Inclut"
 
@@ -2589,9 +2591,10 @@ msgstr "Hors de chez vous"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2871,12 +2874,6 @@ msgstr "Réglages du bot"
 msgid "Bot style"
 msgstr "Style des bots"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "Modèles de bots"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "Jeton du bot"
@@ -2895,6 +2892,7 @@ msgstr "Les deux"
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -3853,10 +3851,6 @@ msgstr "Fermer"
 msgid "Close {name}"
 msgstr "Fermer {name}"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "Fermer les modèles de bots"
-
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
 msgstr "Fermer le graphique"
@@ -3881,6 +3875,10 @@ msgstr "Fermer l'aperçu de l'image"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "Fermer les intégrations"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "Fermer la place de marché"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4348,11 +4346,11 @@ msgstr "Connecté"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4978,7 +4976,7 @@ msgid "Could not create space"
 msgstr "Impossible de créer l'espace"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "Impossible de créer le bot"
 
@@ -5192,6 +5190,10 @@ msgstr "Impossible d'installer le connecteur"
 msgid "Could not install plugin"
 msgstr "Impossible d'installer le plugin"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "Impossible d’installer l’équipe"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5252,6 +5254,7 @@ msgstr "Impossible de charger le bot"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "Impossible de charger les bots"
 
@@ -5438,7 +5441,6 @@ msgstr "Impossible de charger la compétence"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "Impossible de charger les modèles"
 
@@ -5449,6 +5451,10 @@ msgstr "Impossible de charger le bureau. Cet appareil ne peut pas joindre l'URL 
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "Impossible de charger le journal."
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "Impossible de charger l’équipe"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5536,7 +5542,7 @@ msgstr "Impossible d'ouvrir le message"
 msgid "Could not open security settings. Try again."
 msgstr "Impossible d'ouvrir les paramètres de sécurité. Réessayez."
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "Impossible d'ouvrir le bot"
 
@@ -5701,6 +5707,10 @@ msgstr "Impossible de retirer l'élément"
 #: apps/mobile/app/server.tsx
 msgid "Could not remove the server"
 msgstr "Impossible de supprimer le serveur"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "Impossible de retirer l’équipe"
 
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
@@ -6475,7 +6485,7 @@ msgid "Create an app password"
 msgstr "Créer un mot de passe d’application"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "Créer le bot"
 
@@ -6540,7 +6550,7 @@ msgstr "Crée une image"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -8206,6 +8216,10 @@ msgstr "Terminé."
 msgid "Finishing MCP connection…"
 msgstr "Finalisation de la connexion MCP…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "Premier message"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Corrigé : une recherche est relancée quand le service de recherche est occupé."
@@ -8517,6 +8531,10 @@ msgstr "Grok Bot"
 #: packages/i18n/src/search.ts
 msgid "Group"
 msgstr "Groupe"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "Discussion de groupe"
 
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
@@ -9018,7 +9036,7 @@ msgid "Inbox & email"
 msgstr "Boîte de réception et e-mail"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "Tri des e-mails"
 
@@ -9049,6 +9067,7 @@ msgstr "Appel entrant"
 msgid "Input"
 msgstr "Entrée"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9076,7 +9095,12 @@ msgstr "Installez l'app gratuite ntfy et abonnez-vous à votre sujet privé en s
 msgid "Install update"
 msgstr "Installer la mise à jour"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "Installée"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "Installation…"
 
@@ -9098,7 +9122,7 @@ msgstr "Historique des instructions"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9270,6 +9294,10 @@ msgstr "Élément"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "Éléments"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "Ses bots et sa discussion de groupe sont archivés ; vous pourrez les restaurer."
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9528,6 +9556,10 @@ msgstr "Laya, sur cet ordinateur"
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Layout"
 msgstr "Disposition"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "Responsable"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
@@ -9825,10 +9857,11 @@ msgstr "Chargement des fournisseurs vocaux…"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -10112,6 +10145,17 @@ msgstr "Tableau Markdown"
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Marketing"
 msgstr "Marketing"
+
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "Place de marché"
 
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
@@ -10581,6 +10625,7 @@ msgstr "Le 1er de chaque mois"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10607,7 +10652,7 @@ msgid "More often"
 msgstr "Plus souvent"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Briefing du matin"
 
@@ -11803,8 +11848,9 @@ msgstr "Vous seul voyez ceci. Modifiez ou supprimez ce que vous voulez."
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -12671,7 +12717,7 @@ msgid "Post comment"
 msgstr "Publier le commentaire"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "Relecteur de PR"
 
@@ -13334,6 +13380,7 @@ msgstr "Serveur MCP distant"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13408,6 +13455,7 @@ msgstr "Retirer {name}"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "Retirer {name} ?"
 
@@ -13527,6 +13575,10 @@ msgstr "Retirer cette session enregistrée ?"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "Retirer le webhook"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "Retirer…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13894,12 +13946,13 @@ msgstr "Réactiver les notifications"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13958,7 +14011,7 @@ msgid "Reviewer notes"
 msgstr "Notes de l’examinateur"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "Relit les demandes de fusion qui vous attendent"
 
@@ -15361,7 +15414,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "Compétence"
 
@@ -15563,7 +15617,7 @@ msgid "Sorted by {column}, descending"
 msgstr "Trié par {column}, décroissant"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "Trie les nouveaux e-mails et rédige les réponses"
 
@@ -16103,6 +16157,14 @@ msgstr "Équipe"
 msgid "Team Computer"
 msgstr "Ordinateur d'équipe"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "Équipes"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "Impossible de charger les équipes."
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "Détails techniques"
@@ -16118,13 +16180,6 @@ msgstr "Indique-moi le nouveau prix avec le lien vers la page du produit."
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
 msgstr "Modèle"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
-msgstr "Modèles"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Terminal"
@@ -16856,12 +16911,16 @@ msgstr "Cette connexion par abonnement n'est pas encore disponible dans Lares. U
 msgid "This table was deleted or is not shared with you."
 msgstr "Cette table a été supprimée ou n'est pas partagée avec vous."
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "Cette équipe vient d’être mise à jour. Vérifiez-la à nouveau."
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "Ce modèle n'est plus disponible."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Ce modèle vient d'être mis à jour. Vérifiez-le à nouveau."
 
@@ -17036,7 +17095,7 @@ msgid "Tools in the sidebar"
 msgstr "Outils dans la barre latérale"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "Veille thématique"
 
@@ -18292,7 +18351,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Fonctionne tant que ce téléphone est connecté au même réseau Wi-Fi que votre ordinateur."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "Fonctionne avec"
 
@@ -18517,7 +18576,7 @@ msgid "Your data"
 msgstr "Vos données"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "Votre journée en un coup d'œil, chaque matin en semaine"
 

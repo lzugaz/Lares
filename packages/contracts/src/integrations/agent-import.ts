@@ -5,6 +5,7 @@ import { BotAvatarSetSchema, BotAvatarValueSchema } from "../bots/bot-avatar.js"
 import { BOT_TEMPLATE_IMPORT_KEY_PREFIX } from "../bots/bot-template.js";
 import { ComputerModeSchema } from "../computers/computer.js";
 import { Id } from "../ids.js";
+import { BOT_TEAM_IMPORT_KEY_PREFIX } from "../marketplace/bot-team.js";
 import { GROUP_NAME_MAX_LENGTH } from "../spaces/groups.js";
 import { AGENT_IMPORT_MAX_FILES } from "./agent-import-limits.js";
 import { AgentImportStatusSchema } from "./agent-import-setup.js";
@@ -308,7 +309,12 @@ const importKey = z
   .trim()
   .min(8)
   .max(100)
-  .refine((key) => !key.startsWith(BOT_TEMPLATE_IMPORT_KEY_PREFIX), "That import key is reserved.");
+  .refine(
+    (key) =>
+      !key.startsWith(BOT_TEMPLATE_IMPORT_KEY_PREFIX) &&
+      !key.startsWith(BOT_TEAM_IMPORT_KEY_PREFIX),
+    "That import key is reserved.",
+  );
 
 export const AgentImportCreateInput = z.strictObject({
   importKey: importKey.optional(),

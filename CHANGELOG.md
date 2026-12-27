@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Marketplace.** Ready-made bots now sit in Marketplace, under **+**, together with seven free teams for marketing, coding, research, money, studying, job search and home. A team is a few bots and a group chat with a lead you talk to. Look inside first: nothing is added until you choose Install, routines start paused, and you can remove a team later. Installing teams is on web and desktop.
+
 ## [0.1.14] - 2026-12-26
 
 ### Changed

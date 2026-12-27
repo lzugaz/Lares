@@ -95,6 +95,7 @@ export function ShellSidebar({
   navigate,
   setNewSpaceOpen,
   openAgentImport,
+  openMarketplace,
   setCreateBotOpen,
   chatMenu,
   pins,
@@ -127,6 +128,7 @@ export function ShellSidebar({
   navigate: (path: string) => void;
   setNewSpaceOpen: (open: boolean) => void;
   openAgentImport: () => void;
+  openMarketplace: () => void;
   setCreateBotOpen: (open: boolean) => void;
   chatMenu: ChatMenuState;
   pins?: {
@@ -221,6 +223,7 @@ export function ShellSidebar({
           navigate={navigate}
           setNewSpaceOpen={setNewSpaceOpen}
           openAgentImport={openAgentImport}
+          openMarketplace={openMarketplace}
           setCreateBotOpen={setCreateBotOpen}
         />
         {mini ||

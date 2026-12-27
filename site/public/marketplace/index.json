@@ -1,0 +1,46 @@
+{
+  "teams": [
+    {
+      "id": "fama",
+      "version": 1,
+      "name": "Fama",
+      "summary": "A marketing team that plans, writes posts and checks what worked"
+    },
+    {
+      "id": "vulcan",
+      "version": 1,
+      "name": "Vulcan",
+      "summary": "A coding team that builds, reviews and tests your changes"
+    },
+    {
+      "id": "argus",
+      "version": 1,
+      "name": "Argus",
+      "summary": "A research team that finds sources, checks facts and writes it up with links"
+    },
+    {
+      "id": "moneta",
+      "version": 1,
+      "name": "Moneta",
+      "summary": "Tracks bills and subscriptions and prepares invoices, never moves money"
+    },
+    {
+      "id": "minerva",
+      "version": 1,
+      "name": "Minerva",
+      "summary": "Explains, quizzes and plans revision so you learn it yourself"
+    },
+    {
+      "id": "janus",
+      "version": 1,
+      "name": "Janus",
+      "summary": "Finds openings, tailors your resume truthfully and preps interviews"
+    },
+    {
+      "id": "vesta",
+      "version": 1,
+      "name": "Vesta",
+      "summary": "Keeps meals, shopping lists, the family calendar and chores in order"
+    }
+  ]
+}

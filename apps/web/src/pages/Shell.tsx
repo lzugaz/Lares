@@ -733,6 +733,7 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
         openIntegrations={() => setOverlay({ kind: "integrations" })}
         openSkills={() => setOverlay({ kind: "skills" })}
         openAgentImport={() => setOverlay({ kind: "import" })}
+        openMarketplace={() => setOverlay({ kind: "marketplace" })}
         openSpaceChat={openSpaceChat}
       />
 
@@ -918,6 +919,7 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
           messagingEnabled={messagingSurfaceEnabled}
           onConnectedAppsChange={setFooterLogos}
           onOpenBot={openAndRefreshBot}
+          refreshBots={refreshBots}
         />
       </Suspense>
 

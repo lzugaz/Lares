@@ -3,13 +3,13 @@ import { useLingui } from "@lingui/react/macro";
 import {
   Import,
   Keyboard,
-  LayoutTemplate,
   Lock,
   Monitor,
   Moon,
   Plug,
   Plus,
   ScrollText,
+  Store,
   Sun,
   Users,
 } from "lucide-react";
@@ -83,10 +83,10 @@ export function usePaletteActions({
       onSelect: () => setOverlay({ kind: "integrations" }),
     },
     {
-      id: "bot-templates",
-      label: t`Bot templates`,
-      icon: LayoutTemplate,
-      onSelect: () => setOverlay({ kind: "templates" }),
+      id: "marketplace",
+      label: t`Marketplace`,
+      icon: Store,
+      onSelect: () => setOverlay({ kind: "marketplace" }),
     },
     {
       id: "import-agent",
