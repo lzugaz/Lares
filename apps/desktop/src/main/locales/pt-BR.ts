@@ -282,4 +282,9 @@ export const PT_BR_MESSAGES: Record<string, string> = {
     "Olhar a janela em primeiro plano quando você pressionar o atalho?",
   "Let {bot} use this computer until you stop?":
     "Permitir que {bot} use este computador até você parar?",
+  "Always on": "Sempre ligado",
+  "Keep this computer on?": "Manter este computador ligado?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Ele continuará ativo com a tampa fechada enquanto estiver na tomada. Desativar Sempre ligado restaura essa configuração do Windows.",
+  "Turn On": "Ativar",
 };

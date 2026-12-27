@@ -261,4 +261,9 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "執行 Lares 需要一個名為 Docker Desktop 的免費 App。請下載、安裝並開啟一次，之後 Lares 會自動繼續。",
   "Look at the window in front when you press the shortcut?": "按下快速鍵時查看最前面的視窗？",
   "Let {bot} use this computer until you stop?": "允許 {bot} 使用這台電腦，直到你停止嗎？",
+  "Always on": "永遠開啟",
+  "Keep this computer on?": "讓這台電腦保持開啟？",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "接上電源時，闔上蓋子它仍會保持喚醒。關閉「永遠開啟」後，該 Windows 設定會恢復原狀。",
+  "Turn On": "開啟",
 };

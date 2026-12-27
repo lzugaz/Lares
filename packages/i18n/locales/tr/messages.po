@@ -2043,6 +2043,10 @@ msgstr "Her zaman izinli"
 msgid "Always ask"
 msgstr "Her zaman sor"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Her zaman açık"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Ses ayarlarını kapat"
 msgid "Close without saving?"
 msgstr "Kaydetmeden kapatılsın mı?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Kapağı kapatmak bilgisayarı uykuya alır."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Davet iptal edilemedi"
 msgid "Could not cancel invites"
 msgstr "Davetler iptal edilemedi"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9431,6 +9440,10 @@ msgstr "Her şeyi bu bilgisayarda tut"
 msgid "Keep inline"
 msgstr "Metin olarak bırak"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Fişe takılı ve kapağı açık tutun. Kapağı kapatmak, uyku, kapatma veya boş pil yine de durdurur."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10388,6 +10401,7 @@ msgstr "Mercury daha hızlı"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury zor istekleri iyice düşünür ve çok daha uzun süre çalışır."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11755,6 +11769,10 @@ msgstr "{name} ile görüşmede"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Zamanlamayla"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Pildeyken kapağı kapatmak bilgisayarı uykuya alır."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15544,6 +15562,10 @@ msgstr "{0} atlandı"
 msgid "Skipped {items}"
 msgstr "Atlandı: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Uyku veya kapatma yine de durdurur."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Kilitlemek için yukarı kaydır"
@@ -15890,6 +15912,10 @@ msgstr "Eyalet veya bölge"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Durum"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Fişe takılıyken kapağı kapalı olsa da uyanık kalır. Uyku, kapatma veya boş pil yine de durdurur."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17356,6 +17382,14 @@ msgstr "Aç"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Öndeki pencere hakkında soru sormak için bir kısayol açın."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Kapatıldı: Lares’in oturum açtığınızda başlamasına izin verilmiyor."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Kapatıldı: bu bilgisayar uyanık kalmayı reddetti."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Bir rutini kapatmak, yapmakta olduğu işi de durdurur."
@@ -18352,6 +18386,10 @@ msgstr "Wick sana yararlı bir şey getirebilir. Ne sıklıkta olacağını ayar
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick senin için kontrol eder"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows kapak ayarının değiştirilmesine izin vermedi. Kapağı kapatmak bilgisayarı uykuya alır."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

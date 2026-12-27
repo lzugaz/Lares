@@ -2043,6 +2043,10 @@ msgstr "Luôn được phép"
 msgid "Always ask"
 msgstr "Luôn hỏi"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Luôn bật"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Đóng cài đặt giọng nói"
 msgid "Close without saving?"
 msgstr "Đóng mà không lưu?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Gập nắp sẽ đưa máy vào chế độ ngủ."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Không huỷ được lời mời"
 msgid "Could not cancel invites"
 msgstr "Không huỷ được các lời mời"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9431,6 +9440,10 @@ msgstr "Giữ mọi thứ trên máy tính này"
 msgid "Keep inline"
 msgstr "Giữ trong dòng"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Hãy cắm điện và để nắp mở. Gập nắp, chế độ ngủ, tắt máy hoặc hết pin vẫn làm máy dừng."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10388,6 +10401,7 @@ msgstr "Mercury nhanh hơn"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury suy nghĩ kỹ các yêu cầu khó và làm việc lâu hơn nhiều."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11755,6 +11769,10 @@ msgstr "Đang gọi với {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Theo lịch"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Khi dùng pin, gập nắp sẽ đưa máy vào chế độ ngủ."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15544,6 +15562,10 @@ msgstr "Đã bỏ qua {0}"
 msgid "Skipped {items}"
 msgstr "Đã bỏ qua {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Chế độ ngủ hoặc tắt máy vẫn làm máy dừng."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Vuốt lên để khoá"
@@ -15890,6 +15912,10 @@ msgstr "Tỉnh/bang hoặc khu vực"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Trạng thái"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Vẫn thức khi gập nắp miễn là đang cắm điện. Chế độ ngủ, tắt máy hoặc hết pin vẫn làm máy dừng."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17356,6 +17382,14 @@ msgstr "Bật"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Bật phím tắt để hỏi về cửa sổ phía trước."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Đã tắt: Lares không được phép khởi động khi bạn đăng nhập."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Đã tắt: máy tính này từ chối luôn thức."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Tắt một thói quen cũng dừng việc nó đang làm."
@@ -18352,6 +18386,10 @@ msgstr "Wick có thể gợi ý điều hữu ích cho bạn. Chọn tần suấ
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick kiểm tra giúp bạn"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows không cho phép thay đổi cài đặt nắp. Gập nắp sẽ đưa máy vào chế độ ngủ."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
