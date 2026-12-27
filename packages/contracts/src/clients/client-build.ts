@@ -23,7 +23,7 @@ export const IOS_APP_STORE_URL = "https://apps.apple.com/app/lares/id6801531099"
 export const ANDROID_APK_URL =
   "https://github.com/lzugaz/Lares/releases/download/android/lares.apk";
 export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.lares.app";
-export const CHANGELOG_URL = "https://github.com/lzugaz/lares/releases";
+export const CHANGELOG_URL = "https://www.uselares.dev/updates/";
 
 const BUILD_ID = /^\d{14}$/;
 

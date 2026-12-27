@@ -18,6 +18,10 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       opens: "computer",
     },
     {
+      title: msg`Quicker calls`,
+      line: msg`Bots start talking sooner, and calls have a new ring.`,
+    },
+    {
       title: msg`Straight to the newest update`,
       line: msg`A waiting update is replaced when a newer one comes out.`,
     },

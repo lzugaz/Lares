@@ -2958,6 +2958,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "봇이 답변이 필요할 때 알려 줍니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "봇이 더 빨리 말하기 시작하고, 통화 벨소리가 새로워졌습니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "사이드바가 바뀌어도 봇이 포인터 아래에 그대로 있습니다."
 
@@ -10423,6 +10427,7 @@ msgstr "더 빨라진 Mercury"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury가 까다로운 요청을 깊이 생각하고 훨씬 오래 작업합니다."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13073,6 +13078,10 @@ msgstr "질문, 승인, 제어권 가져오기"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "대기 중"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "더 빨라진 통화"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."

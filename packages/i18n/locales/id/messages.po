@@ -2952,6 +2952,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "Bot mengingatkan Anda saat membutuhkan jawaban Anda."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "Bot mulai berbicara lebih cepat, dan panggilan punya nada dering baru."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "Bot tetap di bawah penunjuk saat bilah sisi berubah."
 
@@ -10417,6 +10421,7 @@ msgstr "Mercury lebih cepat"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury memikirkan permintaan rumit dan terus bekerja jauh lebih lama."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13067,6 +13072,10 @@ msgstr "Pertanyaan, persetujuan, pengambilalihan"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "Dalam antrean"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "Panggilan lebih cepat"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."

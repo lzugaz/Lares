@@ -2952,6 +2952,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "บอทจะเตือนคุณเมื่อต้องการคำตอบจากคุณ"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "บอทเริ่มพูดเร็วขึ้น และการโทรมีเสียงเรียกเข้าใหม่"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "บอทยังอยู่ใต้ตัวชี้เมื่อแถบด้านข้างเปลี่ยนไป"
 
@@ -10417,6 +10421,7 @@ msgstr "Mercury เร็วขึ้น"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury คิดคำขอที่ซับซ้อนอย่างรอบคอบและทำงานต่อได้นานขึ้นมาก"
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13067,6 +13072,10 @@ msgstr "คำถาม, การอนุมัติ, การเข้า�
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "อยู่ในคิว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "การโทรที่เร็วขึ้น"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."

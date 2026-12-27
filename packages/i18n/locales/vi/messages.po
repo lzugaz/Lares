@@ -2958,6 +2958,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "Bot nhắc bạn khi cần câu trả lời của bạn."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "Bot bắt đầu nói sớm hơn và cuộc gọi có nhạc chuông mới."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "Bot vẫn ở dưới con trỏ khi thanh bên thay đổi."
 
@@ -10423,6 +10427,7 @@ msgstr "Mercury nhanh hơn"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury suy nghĩ kỹ các yêu cầu khó và làm việc lâu hơn nhiều."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13073,6 +13078,10 @@ msgstr "Câu hỏi, phê duyệt, tiếp quản"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "Đang xếp hàng"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "Cuộc gọi nhanh hơn"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."

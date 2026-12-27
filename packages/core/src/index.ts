@@ -198,6 +198,7 @@ export * from "./table/table-build.js";
 export * from "./table/table-values.js";
 export * from "./table/table-view.js";
 export * from "./table/table-xlsx.js";
+export * from "./threads/chat-row.js";
 export * from "./threads/chat-snooze.js";
 export * from "./threads/thread-message-updates.js";
 export * from "./threads/thread-scroll.js";

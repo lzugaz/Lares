@@ -2953,6 +2953,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "Боти нагадують, коли їм потрібна ваша відповідь."
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "Боти починають говорити раніше, а дзвінки мають новий сигнал."
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "Боти залишаються під вказівником, коли бічна панель змінюється."
 
@@ -10418,6 +10422,7 @@ msgstr "Mercury став швидшим"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury обмірковує складні прохання й працює значно довше."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13068,6 +13073,10 @@ msgstr "Запитання, схвалення, втручання"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "У черзі"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "Швидші дзвінки"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."

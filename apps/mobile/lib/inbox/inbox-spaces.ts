@@ -2,6 +2,7 @@ import type { SpaceBot, SpaceGroup } from "@lares/contracts";
 import {
   chatSnoozed,
   groupBotsForSidebar,
+  hasChatRow,
   lastMessageTime,
   logoAvatarNeedsAttention,
   newestChatsFirst,
@@ -144,18 +145,22 @@ export function spaceInboxItems(
   collapsed: ReadonlySet<string> = new Set(),
   editableSpaceId?: string,
   now = Date.now(),
+  /** Sharing into a chat offers every bot, team members too. */
+  everyBot = false,
 ): InboxSpaceItem[] {
   return spaces.flatMap((space): InboxSpaceItem[] => {
     const allChats = [
-      ...space.bots.map((chat) => ({
-        type: "bot" as const,
-        bot: chat,
-        id: chat.id,
-        pinned: chat.pinned,
-        isAssistant: chat.isAssistant,
-        sectionId: chat.sectionId,
-        lastMessageAt: lastMessageTime(chat),
-      })),
+      ...space.bots
+        .filter((bot) => everyBot || hasChatRow(bot))
+        .map((chat) => ({
+          type: "bot" as const,
+          bot: chat,
+          id: chat.id,
+          pinned: chat.pinned,
+          isAssistant: chat.isAssistant,
+          sectionId: chat.sectionId,
+          lastMessageAt: lastMessageTime(chat),
+        })),
       ...space.groups.map((chat) => ({
         type: "group" as const,
         group: chat,

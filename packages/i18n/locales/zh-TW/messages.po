@@ -2959,6 +2959,10 @@ msgid "Bots remind you when they need your answer."
 msgstr "機器人需要你回覆時會提醒你。"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots start talking sooner, and calls have a new ring."
+msgstr "機器人更快開口說話，通話也有了新鈴聲。"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots stay under your pointer when the sidebar changes."
 msgstr "側邊欄變動時，機器人仍停在指標下方。"
 
@@ -10424,6 +10428,7 @@ msgstr "Mercury 更快了"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury 會仔細思考棘手的要求，並能持續工作更久。"
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -13074,6 +13079,10 @@ msgstr "提問、核准和接管"
 #: packages/i18n/src/run-status.ts
 msgid "Queued"
 msgstr "排隊中"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Quicker calls"
+msgstr "通話更快"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Quicker replies, and you can talk over the bot."
