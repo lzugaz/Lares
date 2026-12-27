@@ -4,7 +4,12 @@ import type {
   DesktopPhoneAccessState,
   PairedPhoneSession,
 } from "@lares/contracts";
-import { buildPhonePairingUrl, normalizeHttpsOrigin } from "@lares/contracts";
+import {
+  buildPhonePairingUrl,
+  normalizeHttpsOrigin,
+  normalizeRelayUrl,
+  PHONE_CHANNEL_CLIENT_IP,
+} from "@lares/contracts";
 import {
   Button,
   Dialog,
@@ -18,6 +23,7 @@ import {
   toast,
   useCopyText,
 } from "@lares/ui-web";
+import { Disclosure } from "@lares/ui-web/components/ui/disclosure";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, QrCode as QrCodeIcon, Smartphone, Trash2 } from "lucide-react";
@@ -68,21 +74,29 @@ export function PhonePairingSettings() {
   const [selectedMode, setSelectedMode] = useState<DesktopPhoneAccessMode | null>(null);
   const [httpsDraft, setHttpsDraft] = useState<string | null>(null);
   const [httpsError, setHttpsError] = useState<string | null>(null);
+  const [relayDraft, setRelayDraft] = useState<string | null>(null);
+  const [relayError, setRelayError] = useState<string | null>(null);
   const [pairingDialog, setPairingDialog] = useState<{
     url: string;
-    origin: string;
+    origin: string | null;
     isLan: boolean;
   } | null>(null);
   const [copiedLink, copyLink] = useCopyText();
 
   const effectiveMode: DesktopPhoneAccessMode = selectedMode ?? access?.mode ?? "off";
   const effectiveHttpsDraft = httpsDraft ?? access?.httpsOrigin ?? "";
+  const effectiveRelayDraft = relayDraft ?? access?.relayUrl ?? "";
+  // Older desktop releases have no relay: there, away from home means your own https:// address.
+  const hasRelay = Boolean(bridge?.relayPairingLink);
+  const away = effectiveMode === "relay" || effectiveMode === "https";
 
   const updateAccess = useSave({
     save: async (config: DesktopPhoneAccessConfig) => {
       if (!bridge) return;
+      const leavingRelay = access?.mode === "relay" && config.mode !== "relay";
       await bridge.update(config);
-      if (config.mode === "off") {
+      // Phones paired through the relay cannot use any other way in.
+      if (config.mode === "off" || leavingRelay) {
         await revokeAllPairedPhones();
       }
       setSelectedMode(null);
@@ -100,9 +114,10 @@ export function PhonePairingSettings() {
 
   const createCode = useSave({
     save: async () => {
-      if (!access?.reachableOrigin) return;
+      const relay = access?.mode === "relay" ? bridge?.relayPairingLink : undefined;
+      if (!access || (!relay && !access.reachableOrigin)) return;
       const { code } = await createPhonePairingCode();
-      const url = buildPhonePairingUrl(access.reachableOrigin, code);
+      const url = relay ? await relay(code) : buildPhonePairingUrl(access.reachableOrigin!, code);
       if (!url) throw new Error(t`Could not create a pairing link`);
       setPairingDialog({
         url,
@@ -114,7 +129,11 @@ export function PhonePairingSettings() {
   });
 
   const revokePhone = useSave({
-    save: (sessionId: string) => revokePairedPhone(sessionId),
+    save: async (sessionId: string) => {
+      // First, so a live connection ends even if the server cannot be asked.
+      await bridge?.revoke?.(sessionId);
+      await revokePairedPhone(sessionId);
+    },
     stale: [phonesQuery.queryKey],
     onSaved: () => {
       toast.success(t`Phone disconnected`);
@@ -128,6 +147,7 @@ export function PhonePairingSettings() {
 
   function onModeSelect(next: DesktopPhoneAccessMode) {
     setHttpsError(null);
+    setRelayError(null);
     if (next === "https") {
       setSelectedMode("https");
       return;
@@ -146,6 +166,17 @@ export function PhonePairingSettings() {
     }
     setHttpsError(null);
     updateAccess.run({ mode: "https", origin: normalized });
+  }
+
+  function onSaveRelay() {
+    const typed = effectiveRelayDraft.trim();
+    const relayUrl = typed ? normalizeRelayUrl(typed) : null;
+    if (typed && !relayUrl) {
+      setRelayError(t`Enter a wss:// address`);
+      return;
+    }
+    setRelayError(null);
+    updateAccess.run(relayUrl ? { mode: "relay", relayUrl } : { mode: "relay" });
   }
 
   function onCopyLink() {
@@ -168,6 +199,8 @@ export function PhonePairingSettings() {
               <Trans>Only this computer can reach your local server.</Trans>
             ) : effectiveMode === "lan" ? (
               <Trans>Phones on the same Wi-Fi can connect over plain HTTP.</Trans>
+            ) : effectiveMode === "relay" ? (
+              <Trans>Phones connect from anywhere, encrypted, while this computer is awake.</Trans>
             ) : (
               <Trans>
                 Route an HTTPS address to 127.0.0.1:{access.localPort}, such as{" "}
@@ -182,7 +215,7 @@ export function PhonePairingSettings() {
               spacing={1}
               className="grid grid-cols-3"
               aria-label={t`Phone access mode`}
-              value={[effectiveMode]}
+              value={[away && hasRelay ? "relay" : effectiveMode]}
               onValueChange={(values) => {
                 const next = values[0] as DesktopPhoneAccessMode | undefined;
                 if (next) onModeSelect(next);
@@ -194,33 +227,83 @@ export function PhonePairingSettings() {
               <ToggleGroupItem value="lan" disabled={busy}>
                 <Trans>Same network</Trans>
               </ToggleGroupItem>
-              <ToggleGroupItem value="https" disabled={busy}>
+              <ToggleGroupItem value={hasRelay ? "relay" : "https"} disabled={busy}>
                 <Trans>Away from home</Trans>
               </ToggleGroupItem>
             </ToggleGroup>
           }
         >
-          {effectiveMode === "https" ? (
-            <div className="mt-3 space-y-2">
+          {away && !hasRelay ? (
+            <div className="mt-3">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Input
+                    size="default"
+                    type="url"
+                    aria-label={t`HTTPS server address`}
+                    placeholder="https://mac.tail1234.ts.net"
+                    value={effectiveHttpsDraft}
+                    disabled={busy}
+                    onChange={(event) => {
+                      setHttpsDraft(event.target.value);
+                      setHttpsError(null);
+                    }}
+                  />
+                  <Button variant="secondary" size="default" disabled={busy} onClick={onSaveHttps}>
+                    <Trans>Save</Trans>
+                  </Button>
+                </div>
+                {httpsError ? <FieldError>{httpsError}</FieldError> : null}
+              </div>
+            </div>
+          ) : null}
+          {away && hasRelay ? (
+            <Disclosure
+              className="mt-3"
+              contentClassName="space-y-2 pt-2"
+              summaryClassName="text-body-sm text-muted-foreground"
+              summary={<Trans>Advanced</Trans>}
+              defaultOpen={effectiveMode === "https" || Boolean(access.relayUrl)}
+            >
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Input
+                    size="default"
+                    type="url"
+                    aria-label={t`HTTPS server address`}
+                    placeholder="https://mac.tail1234.ts.net"
+                    value={effectiveHttpsDraft}
+                    disabled={busy}
+                    onChange={(event) => {
+                      setHttpsDraft(event.target.value);
+                      setHttpsError(null);
+                    }}
+                  />
+                  <Button variant="secondary" size="default" disabled={busy} onClick={onSaveHttps}>
+                    <Trans>Save</Trans>
+                  </Button>
+                </div>
+                {httpsError ? <FieldError>{httpsError}</FieldError> : null}
+              </div>
               <div className="flex items-center gap-2">
                 <Input
                   size="default"
                   type="url"
-                  aria-label={t`HTTPS server address`}
-                  placeholder="https://mac.tail1234.ts.net"
-                  value={effectiveHttpsDraft}
+                  aria-label={t`Relay address`}
+                  placeholder={t`Relay address`}
+                  value={effectiveRelayDraft}
                   disabled={busy}
                   onChange={(event) => {
-                    setHttpsDraft(event.target.value);
-                    setHttpsError(null);
+                    setRelayDraft(event.target.value);
+                    setRelayError(null);
                   }}
                 />
-                <Button variant="secondary" size="default" disabled={busy} onClick={onSaveHttps}>
+                <Button variant="secondary" size="default" disabled={busy} onClick={onSaveRelay}>
                   <Trans>Save</Trans>
                 </Button>
               </div>
-              {httpsError ? <FieldError>{httpsError}</FieldError> : null}
-            </div>
+              {relayError ? <FieldError>{relayError}</FieldError> : null}
+            </Disclosure>
           ) : null}
         </SettingsRow>
 
@@ -253,10 +336,10 @@ export function PhonePairingSettings() {
           </div>
         ) : null}
 
-        {access.mode !== "off" && access.reachableOrigin ? (
+        {access.mode === "relay" || (access.mode !== "off" && access.reachableOrigin) ? (
           <SettingsRow
             label={<Trans>Pair a phone</Trans>}
-            description={access.reachableOrigin}
+            description={access.reachableOrigin ?? undefined}
             control={
               <Button
                 variant="secondary"
@@ -295,7 +378,11 @@ export function PhonePairingSettings() {
                 <span>{phone.deviceName}</span>
               </span>
             }
-            description={phone.ipAddress ? t`Connected from ${phone.ipAddress}` : t`Paired phone`}
+            description={
+              phone.ipAddress && phone.ipAddress !== PHONE_CHANNEL_CLIENT_IP
+                ? t`Connected from ${phone.ipAddress}`
+                : t`Paired phone`
+            }
             control={
               <Button
                 variant="ghost"
@@ -328,6 +415,8 @@ export function PhonePairingSettings() {
                 Scan with your phone on the same Wi-Fi. This code works once and expires in 5
                 minutes.
               </Trans>
+            ) : pairingDialog?.origin === null ? (
+              <Trans>Scan with your phone. This code works once and expires in 5 minutes.</Trans>
             ) : (
               <Trans>
                 Scan with your phone to connect over HTTPS. This code works once and expires in 5
@@ -338,9 +427,11 @@ export function PhonePairingSettings() {
           {pairingDialog ? (
             <div className="flex flex-col items-center gap-4 pt-2">
               <QrCode value={pairingDialog.url} label={t`Phone pairing QR code`} size={180} />
-              <p className="w-full truncate text-center font-mono text-body-sm text-muted-foreground">
-                {pairingDialog.origin}
-              </p>
+              {pairingDialog.origin ? (
+                <p className="w-full truncate text-center font-mono text-body-sm text-muted-foreground">
+                  {pairingDialog.origin}
+                </p>
+              ) : null}
               <div className="flex w-full justify-end gap-2">
                 <Button variant="secondary" size="default" onClick={onCopyLink}>
                   <Copy data-icon="inline-start" />
