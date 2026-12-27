@@ -2,83 +2,60 @@ name: tmp-mercury-probe
 on:
   push:
     branches: [claude/mercury-works]
-    paths: [.github/workflows/tmp-mercury-probe.yml]
+    paths: [".github/workflows/tmp-mercury-probe.yml"]
 permissions:
   contents: read
 jobs:
-  probe:
+  policy:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
-      - name: Facts
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+        with:
+          electron: "true"
+          filter: "@lares/desktop..."
+      - run: pnpm db:generate
+      - name: Deny the pinned driver by code integrity policy
         shell: powershell
-        run: |
-          $PSVersionTable.PSVersion
-          (Get-CimInstance Win32_OperatingSystem).Caption
-          Get-ChildItem "$env:windir\schemas\CodeIntegrity\ExamplePolicies"
-          Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml" | Select-String -Pattern "<Option>" | ForEach-Object { $_.Line }
-          Get-Command CiTool.exe
-      - name: An unsigned program, then a policy that denies it
-        timeout-minutes: 4
-        shell: powershell
-        run: |
-          $ProgressPreference = 'SilentlyContinue'
-          $ErrorActionPreference = 'Stop'
-          Set-Location $env:RUNNER_TEMP
-          Invoke-WebRequest https://github.com/vercel-labs/agent-desktop/releases/download/v1.0.2/agent-desktop-v1.0.2-x86_64-pc-windows-msvc.tar.gz -OutFile d.tar.gz
-          tar -xzf d.tar.gz agent-desktop.exe
-          Get-AuthenticodeSignature .\agent-desktop.exe | Format-List Status
-          .\agent-desktop.exe --version
-          New-Item -ItemType Directory deny | Out-Null
-          Copy-Item agent-desktop.exe deny\
-          Write-Host "hashing"
-          $hash = (Get-AppLockerFileInformation -Path "$env:RUNNER_TEMP\deny\agent-desktop.exe").Hash.HashDataString -replace '^0x', ''
-          Write-Host "hash $hash"
-          [xml]$xml = Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
-          $text = Get-Content -Raw "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
-          Write-Host $text
-      - name: A policy that denies it, the CI way
-        timeout-minutes: 6
-        shell: powershell
+        timeout-minutes: 10
         run: |
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
-          Set-Location $env:RUNNER_TEMP
-          $hash = (Get-AppLockerFileInformation -Path "$env:RUNNER_TEMP\deny\agent-desktop.exe").Hash.HashDataString -replace '^0x', ''
-          Write-Host "hash $hash"
-          $xml = Get-Content -Raw "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
-          Write-Host $xml
-          $deny = "<Deny ID=`"ID_DENY_LARES`" FriendlyName=`"agent-desktop`" Hash=`"$hash`" />"
-          if ($xml -match "<FileRules\s*/>") { $xml = $xml -replace "<FileRules\s*/>", "<FileRules>$deny</FileRules>" } else { $xml = $xml -replace "</FileRules>", "$deny</FileRules>" }
-          # The rule applies to the user-mode signing scenario.
-          $xml = $xml -replace '(?s)(<SigningScenario Value="12".*?<FileRulesRef>)', '$1<FileRuleRef RuleID="ID_DENY_LARES" />'
-          Set-Content merged.xml $xml
-          Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny"
+          $work = "$env:RUNNER_TEMP\policy"
+          New-Item -ItemType Directory -Force "$work\deny" | Out-Null
+          Set-Location $work
+          Invoke-WebRequest -UseBasicParsing -OutFile driver.tar.gz "https://github.com/vercel-labs/agent-desktop/releases/download/v1.0.2/agent-desktop-v1.0.2-x86_64-pc-windows-msvc.tar.gz"
+          tar -xzf driver.tar.gz -C deny agent-desktop.exe
+          Write-Host "before: $(& .\deny\agent-desktop.exe --version 2>&1)"
+          Write-Host "scan $(Get-Date -f T)"
+          New-CIPolicy -FilePath deny.xml -ScanPath "$work\deny" -Level Hash -UserPEs -Deny -NoShadowCopy | Out-Null
+          Write-Host "merge $(Get-Date -f T)"
+          Merge-CIPolicy -PolicyPaths "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml", "$work\deny.xml" -OutputFilePath merged.xml | Out-Null
+          Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny" | Out-Null
           Set-RuleOption -FilePath merged.xml -Option 0
+          Set-RuleOption -FilePath merged.xml -Option 6
           Set-RuleOption -FilePath merged.xml -Option 16
           Set-RuleOption -FilePath merged.xml -Option 3 -Delete
-          Set-RuleOption -FilePath merged.xml -Option 6
           Get-Content merged.xml
-          Write-Host "convert $(Get-Date -f T)"
           ConvertFrom-CIPolicy merged.xml policy.cip | Out-Null
-          Write-Host "apply $(Get-Date -f T)"
-          CiTool.exe --update-policy "$env:RUNNER_TEMP\policy.cip" -json
-          Write-Host "applied $(Get-Date -f T)"
-      - name: What the policy does
+          CiTool.exe --update-policy "$work\policy.cip" -json
+          Start-Sleep 5
+          try { Write-Host "after: $(& .\deny\agent-desktop.exe --version 2>&1)"; Write-Host "NOT BLOCKED"; exit 1 }
+          catch { Write-Host "blocked: $($_.Exception.Message)" }
+          Get-WinEvent -LogName Microsoft-Windows-CodeIntegrity/Operational -MaxEvents 3 | Format-List Id, Message
+      - name: The real browser test, with the policy refusing the driver
+        shell: cmd
+        env:
+          LARES_CI_DRIVER_DENIED_BY_POLICY: "1"
+        run: pnpm exec vitest run apps/desktop/src/main/this-computer/host-screen-native
+      - name: What script enforcement would do to PowerShell
         if: always()
-        timeout-minutes: 3
-        shell: pwsh
+        shell: cmd
         run: |
-          Set-Location $env:RUNNER_TEMP
-          Set-Content probe.cjs @'
-          const { execFile, spawn } = require("node:child_process");
-          try {
-            const c = execFile(process.argv[2], ["--version"], (e, o) => console.log("callback", e && e.code, e && e.syscall, e && e.message, o));
-            c.on("error", (e) => console.log("error event", e.code, e.syscall));
-          } catch (e) { console.log("thrown", e.code, e.errno, e.syscall, e.message); }
-          '@
-          node probe.cjs "$env:RUNNER_TEMP\agent-desktop.exe"
-          $ps = "$env:windir\System32\WindowsPowerShell\v1.0\powershell.exe"
-          & $ps -NoProfile -NonInteractive -Command '$ExecutionContext.SessionState.LanguageMode'
-          & $ps -NoProfile -NonInteractive -Command '$ErrorActionPreference=''Stop''; $s = [Activator]::CreateInstance([Type]::GetTypeFromProgID(''Shell.Application'')); $s.NameSpace(''shell:AppsFolder'').Items().Count'
-          exit 0
+          cd /d %RUNNER_TEMP%\policy
+          powershell -NoProfile -Command "Set-RuleOption -FilePath merged.xml -Option 11 -Delete; ConvertFrom-CIPolicy merged.xml policy2.cip | Out-Null"
+          CiTool.exe --update-policy "%RUNNER_TEMP%\policy\policy2.cip" -json
+          powershell -NoProfile -Command "Start-Sleep 5; $ExecutionContext.SessionState.LanguageMode; (New-Object -ComObject Shell.Application).NameSpace('shell:AppsFolder').Items().Count; [Activator]::CreateInstance([type]::GetTypeFromProgID('Shell.Application')).NameSpace('shell:AppsFolder').Items().Count"

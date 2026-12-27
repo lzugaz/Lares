@@ -114,16 +114,18 @@ Some shops block automated browsers. If one does, finish that step yourself in t
 
 **Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
-opens a small box above your other windows. Type what you want, or press the microphone and say it
-(hold it and let go to send, or press Enter, to skip the wait for silence), and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
+opens a small box above your other windows, already listening. Say what you want, or type it: typing
+stops the listening, and so does **Esc**. A pause ends what you said (press Enter to skip the wait).
+The microphone button starts it again; hold it and let go to send. Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
 takes part and nothing is written to a chat. The box shows each step and the result, and stays
-open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. Choose another shortcut by
+open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. If nothing is heard in a few
+seconds, or nothing can listen, the box says why and what fixes it. Choose another shortcut by
 clicking it in settings; it must include Command, Control or Alt.
 
 **Hold the shortcut to talk**, on a Mac or Windows. Press it in any app, say what you want, such as
-"open YouTube", and let go: the box opens already listening, and letting go sends. A quick tap only
-opens the box and sends nothing. It needs a way to hear you: the Mac's own speech recognition, or a
-voice provider that transcribes. After two minutes held, it stops listening and sends nothing. To
+"open YouTube", and let go: letting go sends. A quick tap leaves the box listening until you
+pause. It needs a way to hear you: the Mac's own speech recognition, or a
+voice provider that transcribes, which Windows always needs. After two minutes held, it stops listening and sends nothing. To
 tell when you let go, Lares asks the system whether the shortcut's own keys are still down, only
 while you hold them; it reads no other key.
 
@@ -134,6 +136,12 @@ code editor. Join them with "and": "open YouTube and click the first video", "op
 npm install and npm test". They are recognized in English, and only when that is clearly all you
 said; if what you named is not plainly on the screen, your model takes over from there. Everything else goes to the model you chose for yourself, which reads
 the window's text first and takes a picture only when it needs one.
+
+**Tab commands go to a browser.** "Open a new tab" goes to the browser you used last, even from
+another app or when it is minimized, and opens your usual browser when none is open. Closing,
+reopening, switching and reloading tabs only ever go to a browser; with none open, the box says so.
+Where Lares can see that nothing changed on screen, it says the step did not work instead of
+**Done**.
 
 **It starts before your model has finished.** When a request takes several steps, each one runs as
 soon as your model has written it and begun the next. A step that needs your approval waits for it,
@@ -146,6 +154,12 @@ click, drag, scroll and type. Move the mouse or press a key yourself and it paus
 once you have stopped; **Esc** ends the work from any app. Ask "show me where" and it points at the
 place on the screen instead of clicking. When an app does not say which field has the keyboard, it
 pastes the text and puts back what you had copied.
+
+**On Windows, everyday steps need no other program.** Opening apps and pages, tabs, keys, typing,
+scrolling, and minimizing and closing windows are done by Lares itself. Reading what is inside a
+window and clicking it by name uses a separate, unsigned program that Lares downloads when first
+needed. Windows can block it, for example with Smart App Control; the box then says so and the
+everyday steps keep working. A window of an app running as administrator takes no input from Lares.
 
 **Long or tricky requests** get time to think first: "compare this board in three shops and put the
 prices in a sheet". Mercury works through the parts one after another, checks each one and tells you

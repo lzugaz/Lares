@@ -6,7 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Tap the Mercury shortcut and just talk.** The box opens already listening and acts when you pause. Typing or Esc stops the listening, and holding the shortcut to talk works as before.
+
 ### Fixed
+
+- **Mercury no longer does nothing without saying why.** When it cannot hear you, cannot find a browser, or a step changes nothing, the box and the Live bar say so.
+- **A new tab goes to your browser.** "Open a new tab" and the other tab commands now reach the browser from any app, and a new tab opens the browser when it is closed.
+- **Windows:** opening apps and tabs, typing, scrolling and closing windows no longer depend on a downloaded helper that Windows security settings can block.
 
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
 

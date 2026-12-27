@@ -1948,6 +1948,10 @@ msgstr "Autoriser les téléphones à se connecter"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Autorisez la reconnaissance vocale dans Réglages, ou connectez un fournisseur vocal qui transcrit."
 
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "Autorisez le micro dans les réglages de confidentialité de votre ordinateur, ou tapez à la place."
+
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Allow usage access"
 msgstr "Autoriser l'accès à l'utilisation"
@@ -7139,6 +7143,10 @@ msgstr "Vouliez-vous dire <0>{emailSuggestion}</0> ?"
 msgid "Didn't catch that."
 msgstr "Je n'ai pas compris."
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "Pas compris. Réessayez, ou tapez à la place."
+
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
 msgstr "Désactiver un outil"
@@ -7377,6 +7385,7 @@ msgstr "Terminé"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -9502,6 +9511,10 @@ msgstr "Langue"
 msgid "Lares"
 msgstr "Lares"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "Impossible de joindre Lares pour écouter. Tapez à la place."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -9725,10 +9738,13 @@ msgid "List view"
 msgstr "Vue en liste"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "Écoute"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "À l’écoute. Parlez ou tapez."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11207,6 +11223,10 @@ msgstr "Aucun bot"
 msgid "No bots match"
 msgstr "Aucun bot ne correspond"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "Aucun navigateur n’est ouvert."
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "Aucune application de messagerie connectée"
@@ -11304,6 +11324,10 @@ msgstr "Aucun message avec {peerBotName} pour le moment."
 #: apps/mobile/lib/search/search-sheet.ts
 msgid "No messages yet"
 msgstr "Aucun message pour l'instant"
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "Aucun micro trouvé. Branchez-en un, ou tapez à la place."
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -11531,6 +11555,10 @@ msgstr "Absent du catalogue de Lares"
 msgid "Not in the plugin catalog"
 msgstr "Pas dans le catalogue de plugins"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "N’écoute pas"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -11615,6 +11643,14 @@ msgstr "Notes"
 msgid "Notes (optional)"
 msgstr "Notes (facultatif)"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "Rien n’a changé à l’écran, cela n’a donc pas fonctionné."
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "Rien ici ne peut transformer la parole en texte. Connectez un fournisseur vocal qui transcrit, ou tapez à la place."
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "Rien n'attend votre réponse ici."
@@ -11636,6 +11672,10 @@ msgstr "Rien de prévu"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "Rien n’a été fait."
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
+msgstr "Rien entendu. Vérifiez que le bon micro est sélectionné, ou tapez à la place."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -12025,6 +12065,7 @@ msgid "Open photo {0} of {1}"
 msgstr "Ouvrir la photo {0} sur {1}"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "Ouvrir les paramètres"
@@ -15945,6 +15986,8 @@ msgstr "Arrêtez d’abord l’ordinateur."
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "Arrêté"
 
@@ -16317,6 +16360,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "Ce serveur ne propose pas cette voix, {served} a donc été utilisée à la place."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "Cette fenêtre s’exécute en tant qu’administrateur et Windows ne permet à aucune autre application de la contrôler."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "L’application ne s’est pas ouverte."
 
@@ -16383,6 +16430,10 @@ msgstr "Les groupes {names} seront également supprimés, avec leurs messages, f
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Le micro et le bouton d’appel sont toujours là, et la voix intégrée fonctionne sous Windows."
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "Le micro n’a pas pu démarrer. Fermez les autres applications qui l’utilisent, ou tapez à la place."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -18353,9 +18404,17 @@ msgstr "Wick peut vous apporter quelque chose d’utile. Choisissez la fréquenc
 msgid "Wick checks for you"
 msgstr "Wick vérifie pour vous"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "Windows a bloqué le module de lecture d’écran, par exemple avec Smart App Control : Lares ne peut donc ni lire ni cliquer dans les fenêtres. Ouvrir des applications et des onglets, taper et faire défiler fonctionnent toujours."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "Mises à jour Windows"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "Windows n’a pas mis cette fenêtre au premier plan. Cliquez dessus, puis réessayez."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -18391,6 +18450,7 @@ msgstr "Travail"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx

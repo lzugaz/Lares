@@ -7,7 +7,7 @@ import type {
 } from "@lares/contracts";
 import { DESKTOP_ASK_SCREEN_SETTINGS_PAGES } from "@lares/contracts";
 import { isBotChatRouteId, isReservedAppSegment } from "@lares/core";
-import { bestEffort } from "@lares/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import type { BrowserWindow, Session } from "electron";
 import {
   app,
@@ -47,6 +47,7 @@ function registerAskScreen(
   let box: BrowserWindow | null = null;
   /** Taken as the shortcut is pressed, handed to the box once, and kept nowhere else. */
   let pending: DesktopAskScreenCapture | null = null;
+  let pressedAt = 0;
   const talkKey = createTalkKey({
     platform,
     isDown: keyStateReader(platform),
@@ -177,6 +178,7 @@ function registerAskScreen(
 
   function pressed(accelerator: string) {
     if (desktop.quitting || desktop.setupWindow || !talkKey.press(accelerator)) return;
+    pressedAt = Date.now();
     void open();
   }
 
@@ -227,6 +229,14 @@ function registerAskScreen(
     if (known) goTo(`/app?settings=${known}`);
   });
   handleIpc("desktop.askScreen.computer", () => computer());
+  handleIpc("desktop.askScreen.timing", (_event, mark, elapsedMs) => {
+    if (mark === "listening" && pressedAt) {
+      getLogger().info(`mercury: listening ${Date.now() - pressedAt} ms after the shortcut`);
+      pressedAt = 0;
+    } else if (mark === "first-step" && typeof elapsedMs === "number") {
+      getLogger().info(`mercury: first step ${elapsedMs} ms after the speech ended`);
+    }
+  });
   handleIpc("desktop.askScreen.close", () => {
     pending = null;
     box?.hide();

@@ -157,6 +157,7 @@ export const DESKTOP_ASK_SCREEN_SETTINGS_PAGES = [
   "models",
   "confirmations",
   "billing",
+  "voice",
 ] as const;
 export type DesktopAskScreenSettingsPage = (typeof DESKTOP_ASK_SCREEN_SETTINGS_PAGES)[number];
 
@@ -193,6 +194,11 @@ interface LaresDesktopAskScreen {
   working?: (active: boolean) => Promise<void>;
   /** The box's own page only. */
   onControl?: (listener: (control: DesktopLiveControl) => void) => () => void;
+  /**
+   * The box's own page only: speed marks for the app's log. `listening` as the microphone opens;
+   * `first-step` with the time since the speech ended. Absent on older desktop releases.
+   */
+  timing?: (mark: "listening" | "first-step", elapsedMs?: number) => Promise<void>;
   close: () => Promise<void>;
 }
 

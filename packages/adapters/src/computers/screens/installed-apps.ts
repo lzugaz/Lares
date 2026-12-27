@@ -3,7 +3,6 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { bestEffort } from "@lares/logging";
-import { getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { HostScreenError } from "./host-screen.js";
 
 /**
@@ -90,7 +89,7 @@ function remembered(read: () => Promise<InstalledApp[]>) {
 type Launch = (file: string, args: string[]) => Promise<void>;
 
 /** Starts a program without a shell and does not wait for it to end. */
-const launchDetached: Launch = (file, args) =>
+export const launchDetached: Launch = (file, args) =>
   new Promise((resolve, reject) => {
     const child = spawn(file, args, {
       detached: true,
@@ -173,60 +172,27 @@ export function macInstalledApps(options: {
   };
 }
 
-/**
- * Constant, with no name or other input in it. Prints the Start menu's own list of apps, a line
- * each. It uses no cmdlets: loading PowerShell's modules in the bare environment it is given takes
- * 10 to 20 seconds, and without them it takes about one.
- */
-const START_MENU_APPS = `
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$shell = [Activator]::CreateInstance([Type]::GetTypeFromProgID('Shell.Application'))
-foreach ($item in $shell.NameSpace('shell:AppsFolder').Items()) {
-  $target = $item.ExtendedProperty('System.Link.TargetParsingPath')
-  [Console]::Out.WriteLine([string]::Join([string][char]31, @([string]$item.Name, [string]$item.Path, [string]$target)))
-}
-`;
+/** One entry of the Start menu's own list of apps: its name, app id and shortcut target. */
+export type StartMenuEntry = readonly [name: string, id: string, target: string];
 
 export function windowsInstalledApps(options: {
   systemRoot: string;
-  /** Runs a program and returns what it printed. */
-  read?: (file: string, args: string[]) => Promise<string>;
+  /** Reads the Start menu's apps, as Explorer lists them. */
+  read: () => Promise<StartMenuEntry[]>;
   launch?: Launch;
 }): InstalledApps {
   const windows = path.win32;
-  const read =
-    options.read ??
-    (async (file: string, args: string[]) =>
-      (
-        await promisify(execFile)(file, args, {
-          env: getDefaultEnvironment(),
-          windowsHide: true,
-          timeout: 30_000,
-          maxBuffer: 8 * 1024 * 1024,
-        })
-      ).stdout);
   const launch = options.launch ?? launchDetached;
   const explorer = windows.join(options.systemRoot, "explorer.exe");
-  const powershell = windows.join(
-    options.systemRoot,
-    "System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-  );
   return {
     list: remembered(async () => {
-      const printed = await read(powershell, [
-        "-NoProfile",
-        "-NonInteractive",
-        "-Command",
-        START_MENU_APPS,
-      ]).catch(() => {
+      const entries = await options.read().catch(() => {
         throw new HostScreenError("The list of installed apps could not be read.");
       });
-      return printed.split(/\r?\n/).flatMap((line): InstalledApp[] => {
-        const [name, id, target] = line.split("\u001f");
-        if (!name?.trim() || !id) return [];
+      return entries.flatMap(([name, id, target]): InstalledApp[] => {
+        if (!name.trim() || !id) return [];
         // Some shortcuts keep the quotes a path with spaces needs.
-        const program = target?.replaceAll('"', "").trim() || undefined;
+        const program = target.replaceAll('"', "").trim() || undefined;
         // The Start menu also lists manuals, web links and uninstallers.
         if (program && !/\.exe$/i.test(program)) return [];
         if (/^https?:|["\r\n]/i.test(id) || /uninstall/i.test(name)) return [];

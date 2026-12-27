@@ -68,6 +68,16 @@ export function useScreenHelperWords() {
         return t`Click where the text should go, then try again.`;
       case "not_opened":
         return t`The app did not open.`;
+      case "screen_blocked":
+        return t`Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work.`;
+      case "admin_window":
+        return t`That window runs as administrator, and Windows lets no other app control it.`;
+      case "not_front":
+        return t`Windows would not bring that window to the front. Click it, then try again.`;
+      case "no_browser":
+        return t`No browser is open.`;
+      case "no_effect":
+        return t`Nothing changed on screen, so that did not work.`;
       case "not_installed":
         return t`${detail} is not installed on this computer.`;
       case "blocked":
@@ -163,6 +173,8 @@ export function ScreenHelperView({
         <p className="whitespace-pre-wrap break-words text-body" dir="auto">
           {text}
         </p>
+      ) : state.stopped ? (
+        <p className="text-body text-muted-foreground">{t`Stopped`}</p>
       ) : status === "done" ? (
         <p className="text-body text-muted-foreground">
           {state.declined ? t`Nothing was done.` : t`Done`}

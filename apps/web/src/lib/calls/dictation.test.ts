@@ -1142,6 +1142,44 @@ describe("Dictation recorder fallback", () => {
   });
 });
 
+describe("Dictation that opens itself", () => {
+  it("says when nothing was heard in time", async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn();
+    stubRecorderFallback(fetchMock);
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "running";
+        createMediaStreamSource() {
+          return { connect() {} };
+        }
+        createAnalyser() {
+          return { fftSize: 2048, getByteTimeDomainData: (data: Uint8Array) => data.fill(128) };
+        }
+        close() {
+          return Promise.resolve();
+        }
+      },
+    );
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "hold",
+      transcribe: true,
+      unheardMs: 6_000,
+      onFinal: () => undefined,
+    });
+    // Held keys wait as long as the person holds them; a tap starts the wait.
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(dictation.state.status).not.toBe("idle");
+    dictation.awaitPause();
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(dictation.state.status).toBe("idle");
+    expect(dictation.state.error).toMatch(/nothing was heard/i);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
 describe("dictation engine choice", () => {
   it("uses Web Speech when the browser implements it", () => {
     vi.stubGlobal("window", { SpeechRecognition: class {} });

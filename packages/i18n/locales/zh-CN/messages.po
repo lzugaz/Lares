@@ -1948,6 +1948,10 @@ msgstr "允许手机连接"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "请在设置中允许语音识别，或连接支持转写的语音提供商。"
 
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "请在电脑的隐私设置中允许使用麦克风，或改为打字。"
+
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Allow usage access"
 msgstr "允许使用情况访问"
@@ -7139,6 +7143,10 @@ msgstr "你是不是想输入 <0>{emailSuggestion}</0>？"
 msgid "Didn't catch that."
 msgstr "没听清。"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "没听清。请重试，或改为打字。"
+
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
 msgstr "禁用工具"
@@ -7377,6 +7385,7 @@ msgstr "已完成"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -9502,6 +9511,10 @@ msgstr "语言"
 msgid "Lares"
 msgstr "Lares"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "无法连接 Lares 进行聆听。请改为打字。"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -9725,10 +9738,13 @@ msgid "List view"
 msgstr "列表视图"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "聆听"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "正在聆听。请说话或打字。"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11207,6 +11223,10 @@ msgstr "没有 Bot"
 msgid "No bots match"
 msgstr "没有匹配的 Bot"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "没有打开的浏览器。"
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "未连接聊天应用"
@@ -11304,6 +11324,10 @@ msgstr "还没有与 {peerBotName} 的消息。"
 #: apps/mobile/lib/search/search-sheet.ts
 msgid "No messages yet"
 msgstr "还没有消息"
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "未找到麦克风。请连接一个，或改为打字。"
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -11531,6 +11555,10 @@ msgstr "不在 Lares 目录中"
 msgid "Not in the plugin catalog"
 msgstr "不在插件目录中"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "未在聆听"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -11615,6 +11643,14 @@ msgstr "备注"
 msgid "Notes (optional)"
 msgstr "备注（可选）"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "屏幕上没有任何变化，因此未成功。"
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "这里没有可将语音转为文字的功能。请连接支持转写的语音服务商，或改为打字。"
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "这里没有等待你处理的请求。"
@@ -11636,6 +11672,10 @@ msgstr "暂无安排"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "未执行任何操作。"
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
+msgstr "什么都没听到。请检查是否选择了正确的麦克风，或改为打字。"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -12025,6 +12065,7 @@ msgid "Open photo {0} of {1}"
 msgstr "打开第 {0} 张照片，共 {1} 张"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "打开设置"
@@ -15945,6 +15986,8 @@ msgstr "请先停止电脑。"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "已停止"
 
@@ -16317,6 +16360,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "此服务器不提供该语音，因此改用了 {served}。"
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "该窗口以管理员身份运行，Windows 不允许其他应用控制它。"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "应用未能打开。"
 
@@ -16383,6 +16430,10 @@ msgstr "群组 {names} 也会被删除，包括其中的消息、文件和页面
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "麦克风和通话按钮始终可用，内置语音也能在 Windows 上使用。"
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "麦克风无法启动。请关闭正在使用它的其他应用，或改为打字。"
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -18353,9 +18404,17 @@ msgstr "Wick 可以主动带来有用的内容。在它的设置中选择频率�
 msgid "Wick checks for you"
 msgstr "Wick 替你核实"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "Windows 阻止了屏幕读取组件（例如通过 Smart App Control），因此 Lares 无法读取或点击窗口内部。打开应用和标签页、打字和滚动仍然可用。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "Windows 更新"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "Windows 未将该窗口置于前台。请点击它，然后重试。"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -18391,6 +18450,7 @@ msgstr "工作"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx

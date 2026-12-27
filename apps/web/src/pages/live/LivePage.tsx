@@ -1,3 +1,4 @@
+import { useTimeout } from "@lares/chat-ui/hooks";
 import { Button } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -54,6 +55,9 @@ function LiveBar({ live }: { live: LiveBridge }) {
   );
 }
 
+/** How long the bar says how a request ended. */
+const RESULT_MS = 2_000;
+
 function LiveControls({
   engine,
   helper,
@@ -79,6 +83,11 @@ function LiveControls({
   useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const level = useMicLevel(!failed && state.phase !== "starting" && state.phase !== "ended");
   const step = work.steps.at(-1);
+  // How a request ended is said for a moment, then the bar is back to listening.
+  const ended = work.status === "done" || work.stopped;
+  const [told, setTold] = useState<typeof work | null>(null);
+  useTimeout(() => setTold(work), ended ? RESULT_MS : null, work);
+  const result = ended && told !== work;
   const doing = work.ask
     ? t`Waiting for your approval`
     : state.phase === "starting"
@@ -87,11 +96,17 @@ function LiveControls({
         ? t`Could not start`
         : state.phase === "paused"
           ? t`Paused while you use your computer`
-          : state.phase === "working"
-            ? step
-              ? words.step(step)
-              : t`Working`
-            : t`Listening`;
+          : state.deaf
+            ? t`Not listening`
+            : state.phase === "working"
+              ? step
+                ? words.step(step)
+                : t`Working`
+              : result
+                ? work.stopped
+                  ? t`Stopped`
+                  : t`Done`
+                : t`Listening`;
   const openSettings = desktopBridge()?.askScreen?.openSettings;
 
   return (
@@ -115,8 +130,12 @@ function LiveControls({
         </Button>
       </div>
       {state.problem ? <Notice tone="error">{state.problem}</Notice> : null}
-      {failed ? (
-        <Button size="sm" className="self-end" onClick={() => void engine.start()}>
+      {failed || state.deaf ? (
+        <Button
+          size="sm"
+          className="self-end"
+          onClick={() => (failed ? void engine.start() : engine.listenAgain())}
+        >
           {t`Try again`}
         </Button>
       ) : null}

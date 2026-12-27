@@ -25,6 +25,8 @@ export interface ScreenHelperState {
   /** What waits for the person's tap. */
   ask: { askId: string; steps: ScreenHelperStep[] } | null;
   declined: boolean;
+  /** The person stopped it before it was done. */
+  stopped: boolean;
   /** Why it stopped: a known problem with its own words, or the server could not be asked. */
   problem: { kind: ScreenHelperProblem; detail?: string } | { message: string } | null;
 }
@@ -36,6 +38,7 @@ const INITIAL: ScreenHelperState = {
   text: "",
   ask: null,
   declined: false,
+  stopped: false,
   problem: null,
 };
 /** What is kept of each earlier turn: enough for "and now the other one". */
@@ -110,7 +113,8 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
     if (busy) remember(true);
     current?.abort();
     current = null;
-    if (busy || state.status === "paused") set({ status, ask: null, text: "" });
+    if (busy || state.status === "paused")
+      set({ status, ask: null, text: "", stopped: status === "idle" });
   }
   const stop = () => halt("idle");
 
