@@ -1,68 +1,38 @@
 name: win-update-check
-# Installs a published version, updates it to the latest release the way the app's updater does, and records whether it survives.
+# Runs the update check against an installer another run built.
 on:
   push:
     branches: ["claude/win-update-check"]
 permissions:
   contents: read
+  actions: read
 jobs:
-  update:
-    runs-on: windows-2025
-    timeout-minutes: 25
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        from: ["0.1.11", "0.1.12"]
-        how: [button, started-by-lares, file-in-use]
+        mode: [updates, blocked]
     steps:
       - uses: actions/checkout@v5
-      - name: Update and watch
-        shell: pwsh
-        env:
-          HOW: ${{ matrix.how }}
-          FROM: ${{ matrix.from }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: lares-windows
+          path: new
+          run-id: 52030646752
+          github-token: ${{ github.token }}
+      - shell: pwsh
         run: |
-          $ErrorActionPreference = 'Continue'
-          $base = 'https://github.com/lzugaz/Lares/releases/download'
-          function Get-Setup($v) { curl.exe -sSL -o "$env:RUNNER_TEMP\setup-$v.exe" "$base/v$v/Lares-Setup-$v.exe" }
-          function Shot($name) {
+          $w = Start-Job { foreach ($t in 1..5) { Start-Sleep 13
             Add-Type -AssemblyName System.Windows.Forms, System.Drawing
             $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
             $i = New-Object Drawing.Bitmap $b.Width, $b.Height
-            $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0, 0, 0, 0, $i.Size)
-            $s = New-Object Drawing.Bitmap $i, ([int]($b.Width * 0.7)), ([int]($b.Height * 0.7))
-            $m = New-Object IO.MemoryStream; $s.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
-            "SHOT:$($name):" + [Convert]::ToBase64String($m.ToArray())
-          }
-          function State($label) {
-            "== $label $(Get-Date -Format HH:mm:ss)"
-            Get-CimInstance Win32_Process | ? { $_.Name -match 'Lares|elevate' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Substring(0, [Math]::Min(220, "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Length)) }
-            $x = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe -ErrorAction SilentlyContinue | select -First 1
-            if ($x) { "installed: $($x.FullName) $($x.VersionInfo.ProductVersion)" }
-          }
-          Get-Setup $env:FROM
-          Start-Process "$env:RUNNER_TEMP\setup-$($env:FROM).exe" '/S' -Wait
-          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe | select -First 1).FullName
-          $dir = Split-Path $exe
-          $log = "$env:RUNNER_TEMP\page.txt"
-          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden -RedirectStandardError "$env:RUNNER_TEMP\node.txt"
-          foreach ($t in 1..30) { curl.exe -s -o NUL http://127.0.0.1:45999/; if ($LASTEXITCODE -eq 0) { "server up"; break }; Start-Sleep 1 }
-          Get-Content "$env:RUNNER_TEMP\node.txt"
-          if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
-          Get-ChildItem "$env:USERPROFILE\Desktop\Lares.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lares.lnk" -ErrorAction SilentlyContinue | % { "shortcut starts in: " + (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).WorkingDirectory }
-          # Stands in for Docker Desktop: a program that outlives Lares and inherited its folder, or did not.
-          if ($env:HOW -eq 'started-by-lares') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $dir -WindowStyle Hidden }
-          if ($env:HOW -eq 'started-elsewhere') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $env:USERPROFILE -WindowStyle Hidden }
-          if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
-          $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
-          Start-Process $exe
-          foreach ($t in 1..60) { Start-Sleep 2; if ((Get-Content $log -Raw -ErrorAction SilentlyContinue) -match 'pressing') { break } }
-          Get-Content $log
-          foreach ($t in 1..8) { Start-Sleep 9; State "pressed +$($t * 9)s"; Get-CimInstance Win32_Process | ? { $_.Name -match 'setup|installer|uninst|Un_' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)" } }
-          Shot "$env:HOW-after"
-          "== page"; Get-Content $log
-          "== install folder"; Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
-          Get-ChildItem "$env:LOCALAPPDATA\lares-updater" -Recurse | % { "$($_.Length) $($_.FullName)" }
-          "== event log"
-          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error', 'Windows Error Reporting', 'Application Hang'; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue | ? Message -match 'Lares' | select -First 6 | % { $_.TimeCreated; $_.Message }
-          exit 0
+            [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+            $m = New-Object IO.MemoryStream; $i.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+            "SHOT:$($t):" + [Convert]::ToBase64String($m.ToArray()) } }
+          $s = (Get-ChildItem new/Lares-Setup-*.exe).FullName
+          node .github/check-windows-update.mjs ${{ matrix.mode }} $s $s
+          $code = $LASTEXITCODE
+          Wait-Job $w -Timeout 70 | Out-Null; Receive-Job $w
+          exit $code
