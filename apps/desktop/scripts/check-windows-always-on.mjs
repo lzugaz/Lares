@@ -6,7 +6,7 @@
 // A closed lid cannot be tried on a virtual machine; the lid setting is read back instead, with
 // LARES_ASSUME_LID standing in for the lid this machine does not have.
 import { execFile, execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -253,8 +253,11 @@ await open();
 await check(seen.state?.enabled === true, "Expected the switch still on after an update");
 await expectOn("after an update");
 
-// `_?=` keeps the uninstaller from handing over to a copy of itself and returning at once.
-execFileSync(path.join(appDir, "Uninstall Lares.exe"), ["/S", `_?=${appDir}`]);
+// Run from a copy outside the app's folder, as Windows does, or the uninstaller's own "close
+// Lares" step stops it. `_?=` makes it wait here instead of handing over and returning at once.
+const uninstaller = path.join(process.env.TEMP, "lares-check-uninstall.exe");
+copyFileSync(path.join(appDir, "Uninstall Lares.exe"), uninstaller);
+execFileSync(uninstaller, ["/S", `_?=${appDir}`]);
 await until(async () => (await processes()) === 0, "The uninstaller left Lares running.");
 await expectOff("after uninstalling with the switch on");
 await check(!existsSync(exe), "Expected Lares uninstalled");
