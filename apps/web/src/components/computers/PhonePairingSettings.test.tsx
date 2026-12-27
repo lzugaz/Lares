@@ -228,4 +228,56 @@ describe("PhonePairingSettings", () => {
     expect(revokeAllPairedPhones).toHaveBeenCalledTimes(1);
     expect(update).toHaveBeenLastCalledWith({ mode: "off" });
   });
+
+  it("pairs through the relay and cuts a disconnected phone off at once", async () => {
+    const relayPairingLink = vi.fn(async (code: string) => `lares://pair?code=${code}`);
+    const revoke = vi.fn(async () => undefined);
+    const state: DesktopPhoneAccessState = {
+      mode: "relay",
+      reachableOrigin: null,
+      lanOrigin: null,
+      httpsOrigin: null,
+      localPort: 45173,
+    };
+    setDesktop({ state: async () => state, update: async () => state, relayPairingLink, revoke });
+    listPairedPhones.mockResolvedValue([
+      {
+        sessionId: "sess-1",
+        deviceName: "iPhone",
+        createdAt: "2026-12-08T10:00:00.000Z",
+        updatedAt: "2026-12-08T10:00:00.000Z",
+        ipAddress: "192.0.2.1",
+      },
+    ]);
+    createPhonePairingCode.mockResolvedValue({ code: "a".repeat(43), expiresAt: "" });
+    await act(async () => {
+      root.render(
+        <I18nProvider i18n={i18n}>
+          <PhonePairingSettings />
+        </I18nProvider>,
+      );
+    });
+    await act(async () => {
+      await flush();
+    });
+    expect(container.textContent).not.toContain("192.0.2.1");
+    const pair = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Pair phone"),
+    );
+    await act(async () => {
+      pair!.click();
+    });
+    await act(async () => {
+      await flush();
+    });
+    expect(relayPairingLink).toHaveBeenCalledWith("a".repeat(43));
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("button[aria-label='Disconnect iPhone']")!.click();
+    });
+    await act(async () => {
+      await flush();
+    });
+    expect(revoke).toHaveBeenCalledWith("sess-1");
+    expect(revokePairedPhone).toHaveBeenCalledWith("sess-1");
+  });
 });
