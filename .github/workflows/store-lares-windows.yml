@@ -26,6 +26,9 @@ on:
       - "apps/desktop/src/main/this-computer/screen-driver-releases.ts"
       - "apps/desktop/src/main/page-apps/page-apps-support.ts"
       - "apps/desktop/src/main/updates/auto-update.ts"
+      - "apps/desktop/src/main/updates/updater-environment.ts"
+      - "apps/desktop/src/main/this-computer/host-screen.ts"
+      - "apps/desktop/src/main/windows/deep-link.ts"
   workflow_dispatch:
 
 permissions:
