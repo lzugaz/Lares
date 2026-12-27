@@ -241,7 +241,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     const tries = 10;
     const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
     async function attempt(words: string, worked: () => Promise<boolean>) {
-      const row = (tally[words] ??= { done: 0, step: [], shown: [] });
+      tally[words] ??= { done: 0, step: [], shown: [] };
+      const row = tally[words];
       const from = performance.now();
       const result = await say(words);
       row.step.push(Math.round(performance.now() - from));
