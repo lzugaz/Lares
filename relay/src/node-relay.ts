@@ -18,7 +18,7 @@ export interface NodeRelay {
 }
 
 export async function startNodeRelay(port = 0): Promise<NodeRelay> {
-  const rooms = new Map<string, { room: Room; sockets: Set<RelaySocket> }>();
+  const rooms = new Map<string, { room: Room; sockets: Set<RelaySocket>; stored: () => boolean }>();
   const seen: Uint8Array[] = [];
   const server = http.createServer((_request, response) => response.writeHead(404).end());
   const upgrades = new WebSocketServer({ noServer: true, maxPayload: MAX_WIRE_MESSAGE + 1024 });
@@ -31,7 +31,6 @@ export async function startNodeRelay(port = 0): Promise<NodeRelay> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let due = Number.POSITIVE_INFINITY;
     const room: Room = new Room({
-      roomId,
       sockets: () => [...sockets],
       load: async () => count && { ...count },
       save: async (next) => {
@@ -54,7 +53,7 @@ export async function startNodeRelay(port = 0): Promise<NodeRelay> {
       now: () => Date.now(),
       random: (length) => new Uint8Array(randomBytes(length)),
     });
-    entry = { room, sockets };
+    entry = { room, sockets, stored: () => count !== undefined };
     rooms.set(roomId, entry);
     return entry;
   }
@@ -66,7 +65,7 @@ export async function startNodeRelay(port = 0): Promise<NodeRelay> {
       return;
     }
     upgrades.handleUpgrade(request, stream, head, (ws) => {
-      const { room, sockets } = roomFor(match[1]!);
+      const { room, sockets, stored } = roomFor(match[1]!);
       let meta: SocketMeta = { role: "gone" };
       const socket: RelaySocket = {
         send: (data) => ws.send(data),
@@ -80,7 +79,8 @@ export async function startNodeRelay(port = 0): Promise<NodeRelay> {
         },
       };
       sockets.add(socket);
-      const joined = room.join(socket, match[2] === "computer" ? "computer" : "phone");
+      const role = match[2] === "computer" ? "computer" : "phone";
+      const joined = room.join(socket, role, match[1]!);
       ws.on("message", (data: Buffer, binary) => {
         if (!binary && data.toString() === "ping") return ws.send("pong");
         if (binary) seen.push(new Uint8Array(data));
@@ -90,6 +90,7 @@ export async function startNodeRelay(port = 0): Promise<NodeRelay> {
       ws.on("close", () => {
         room.closed(socket);
         sockets.delete(socket);
+        if (sockets.size === 0 && !stored()) rooms.delete(match[1]!);
       });
     });
   });

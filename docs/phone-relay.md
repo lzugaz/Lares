@@ -52,6 +52,13 @@ the local owner sign-in is not on the list. The signed-in session is still requi
 **Disconnect** on a phone, or turning Away from home off, closes its live connections at once and
 forgets its key. Turning it off also discards the computer's keys and signs relay phones out.
 
+A session can also end elsewhere: disconnected from a browser, a password reset, an administrator.
+The server re-checks the session behind every live stream and ends it within about 20 seconds. The
+computer asks its server about each connecting phone, and every 45 seconds while it stays connected;
+when the server answers that the session is gone, its connections close and its key is forgotten. A
+server that is down or restarting revokes nobody. To ask, the computer keeps the phone's session
+token in the same sealed file as its keys.
+
 ## The relay
 
 A Cloudflare Worker with one SQLite-backed Durable Object per computer, using WebSocket
@@ -65,6 +72,7 @@ locally.
   phone connection attempts a minute, 64 KiB a message, 32 MiB per socket each 10 s (8 times that
   for the computer). Workers report no buffered byte count, so this rate budget and the channel's
   flow control bound what can queue.
+- A phone that finds no computer in a room is refused without anything being stored or scheduled.
 - A room nobody is in forgets everything after an hour.
 
 ### What the relay can see
@@ -80,7 +88,7 @@ locally.
 
 It cannot see requests, replies, files, account names, session tokens, the phone's or computer's
 long-term encryption keys, or whether two phones belong to one person. It stores no messages: only
-the room id and a connection counter.
+a connection counter.
 
 ### Free plan use
 
@@ -100,6 +108,15 @@ Nothing deploys it automatically. The app's built-in address is `DEFAULT_PHONE_R
 set it (or **Phone access → Away from home → Advanced → Relay address**) to
 `wss://<your-worker-address>`. A phone paired with one relay address keeps using it: pair again after
 changing it.
+
+### Protect the quota
+
+The limits inside the Worker run only once a request has reached it, so refused requests still use up
+the daily quota. Put a public relay on a custom domain and add a Cloudflare rate-limiting rule per
+client IP address in front of it.
+
+Anyone who once had a room's id (a revoked phone, a copy of a pairing code) can still crowd that
+room. Turning Away from home off and on again makes a new room.
 
 ## Threat model
 

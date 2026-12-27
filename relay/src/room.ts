@@ -22,7 +22,7 @@ export const LIMITS = {
 const PEER_PREFIX = 4;
 
 export type SocketMeta =
-  | { role: "pending"; nonce: string; since: number }
+  | { role: "pending"; roomId: string; nonce: string; since: number }
   | { role: "computer" }
   | { role: "phone"; peer: number }
   /** Closed by the room; whatever still arrives from it is ignored. */
@@ -37,7 +37,6 @@ export interface RelaySocket {
 }
 
 export interface RoomHost {
-  roomId: string;
   sockets(): RelaySocket[];
   load(): Promise<JoinCount | undefined>;
   save(count: JoinCount): Promise<void>;
@@ -105,23 +104,24 @@ export class Room {
   }
 
   /** `socket` is already one of `host.sockets()`, marked `gone` until this accepts it. */
-  async join(socket: RelaySocket, kind: "computer" | "phone"): Promise<void> {
-    if (!(await this.allow(kind))) return this.refuse(socket, RELAY_CLOSE.busy);
+  async join(socket: RelaySocket, kind: "computer" | "phone", roomId: string): Promise<void> {
+    // A room without a computer is what a stranger guessing ids finds: it costs no storage.
+    if (!this.computer()) {
+      if (kind === "phone") return this.refuse(socket, RELAY_CLOSE.computerOffline);
+    } else if (!(await this.allow(kind))) return this.refuse(socket, RELAY_CLOSE.busy);
     const now = this.host.now();
     if (kind === "computer") {
       const pending = this.withRole("pending");
       if (pending.length >= LIMITS.pending) this.drop(pending[0]!, RELAY_CLOSE.busy);
       const nonce = hex(this.host.random(32));
-      socket.setMeta({ role: "pending", nonce, since: now });
+      socket.setMeta({ role: "pending", roomId, nonce, since: now });
       socket.send(JSON.stringify({ t: "challenge", nonce }));
       await this.host.wakeAt(now + LIMITS.authMs);
       return;
     }
+    // Asked again: it may have left while the count was saved.
     const computer = this.computer();
-    if (!computer) {
-      await this.host.wakeAt(now + LIMITS.idleMs);
-      return this.refuse(socket, RELAY_CLOSE.computerOffline);
-    }
+    if (!computer) return this.refuse(socket, RELAY_CLOSE.computerOffline);
     if (this.withRole("phone").length >= LIMITS.phones) {
       return this.refuse(socket, RELAY_CLOSE.busy);
     }
@@ -178,7 +178,7 @@ export class Room {
 
   private authenticate(
     socket: RelaySocket,
-    meta: { nonce: string; since: number },
+    meta: { roomId: string; nonce: string; since: number },
     data: string | Uint8Array,
   ) {
     let auth: Record<string, unknown> | undefined;
@@ -190,7 +190,7 @@ export class Room {
     if (
       !auth ||
       this.host.now() - meta.since > LIMITS.authMs ||
-      !verifyRoomAuth(this.host.roomId, meta.nonce, auth)
+      !verifyRoomAuth(meta.roomId, meta.nonce, auth)
     ) {
       return this.drop(socket, RELAY_CLOSE.rejected);
     }

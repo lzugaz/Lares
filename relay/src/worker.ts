@@ -15,19 +15,11 @@ interface Env {
 export class RelayRoom extends DurableObject<Env> {
   private readonly adapters = new WeakMap<WebSocket, RelaySocket>();
   private readonly room: Room;
-  private roomId = "";
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
-    ctx.blockConcurrencyWhile(async () => {
-      this.roomId = (await ctx.storage.get<string>("room")) ?? "";
-    });
-    const state = () => this;
     this.room = new Room({
-      get roomId() {
-        return state().roomId;
-      },
       sockets: () => ctx.getWebSockets().map((socket) => this.adapt(socket)),
       load: () => ctx.storage.get<JoinCount>("joins"),
       save: (count) => ctx.storage.put("joins", count),
@@ -72,15 +64,11 @@ export class RelayRoom extends DurableObject<Env> {
 
   override async fetch(request: Request): Promise<Response> {
     const [, roomId = "", role = ""] = RELAY_PATH.exec(new URL(request.url).pathname) ?? [];
-    if (this.roomId !== roomId) {
-      this.roomId = roomId;
-      await this.ctx.storage.put("room", roomId);
-    }
     const [client, server] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
     this.ctx.acceptWebSocket(server);
     const socket = this.adapt(server);
     socket.setMeta({ role: "gone" });
-    await this.room.join(socket, role === "computer" ? "computer" : "phone");
+    await this.room.join(socket, role === "computer" ? "computer" : "phone", roomId);
     return new Response(null, { status: 101, webSocket: client } as ResponseInit);
   }
 
