@@ -68,6 +68,8 @@ export const NL_MESSAGES: Record<string, string> = {
     "Deze update kon niet worden geverifieerd. Installeer Lares opnieuw vanaf een vertrouwde download.",
   "The update could not be completed. Try again later.":
     "De update kon niet worden voltooid. Probeer het later opnieuw.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windows heeft de update tegengehouden. Download Lares opnieuw en voer het uit. Je bots en chats blijven behouden.",
   "Could not reach the update server.": "De updateserver is niet bereikbaar.",
   "Allow local computer access?": "Toegang tot de lokale computer toestaan?",
   "Allow bots to use this computer?": "Bots toestaan deze computer te gebruiken?",

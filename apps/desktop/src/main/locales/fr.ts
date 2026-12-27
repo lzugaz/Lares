@@ -69,6 +69,8 @@ export const FR_MESSAGES: Record<string, string> = {
     "Impossible de vérifier cette mise à jour. Réinstallez Lares depuis un téléchargement fiable.",
   "The update could not be completed. Try again later.":
     "Impossible de terminer la mise à jour. Réessayez plus tard.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windows a bloqué la mise à jour. Téléchargez à nouveau Lares et lancez-le. Vos bots et vos discussions sont conservés.",
   "Could not reach the update server.": "Impossible de joindre le serveur de mises à jour.",
   "Allow local computer access?": "Autoriser l’accès à l’ordinateur local ?",
   "Allow bots to use this computer?": "Autoriser les bots à utiliser cet ordinateur ?",

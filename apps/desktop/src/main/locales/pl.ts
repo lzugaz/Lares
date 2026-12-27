@@ -72,6 +72,8 @@ export const PL_MESSAGES: Record<string, string> = {
     "Nie udało się zweryfikować aktualizacji. Zainstaluj Lares ponownie z zaufanego źródła.",
   "The update could not be completed. Try again later.":
     "Nie udało się dokończyć aktualizacji. Spróbuj ponownie później.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "System Windows zatrzymał aktualizację. Pobierz Lares ponownie i uruchom. Twoje boty i czaty zostaną zachowane.",
   "Could not reach the update server.": "Nie udało się połączyć z serwerem aktualizacji.",
 
   // Computer access

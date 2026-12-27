@@ -69,6 +69,8 @@ export const JA_MESSAGES: Record<string, string> = {
     "このアップデートを検証できませんでした。信頼できるダウンロード元からLaresを再インストールしてください。",
   "The update could not be completed. Try again later.":
     "アップデートを完了できませんでした。しばらくしてからもう一度お試しください。",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windowsがアップデートを停止しました。Laresをもう一度ダウンロードして実行してください。ボットとチャットはそのまま残ります。",
   "Could not reach the update server.": "アップデートサーバに接続できませんでした。",
   "Allow local computer access?": "ローカルコンピュータへのアクセスを許可しますか？",
   "Allow bots to use this computer?": "ボットにこのコンピュータの使用を許可しますか？",

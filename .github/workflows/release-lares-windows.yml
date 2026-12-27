@@ -13,16 +13,29 @@ name: release-lares-windows
 # is unsigned and Windows SmartScreen warns the first time it runs. After the release is attached, a
 # winget pull request is opened when WINGET_TOKEN is set. Windows runs the Docker stack only; there is
 # no native server bundle for it.
+#
+# Nothing is published until the update check has pressed "Restart to update" on real Windows. A
+# branch that changes the updater, the installer or how Lares quits runs it on push as well.
 on:
   push:
     tags: ["v*"]
+    branches: ["**"]
+    paths:
+      - ".github/workflows/release-lares-windows.yml"
+      - "apps/desktop/assets/installer.nsh"
+      - "apps/desktop/package.json"
+      - "apps/desktop/scripts/check-windows-update.mjs"
+      - "apps/desktop/src/main/main.ts"
+      - "apps/desktop/src/main/updates/**"
+      - "apps/desktop/src/main/windows/app-menu.ts"
+      - "patches/app-builder-lib@*"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-lares-windows
+  group: release-lares-windows-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -203,6 +216,54 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+  update-check:
+    name: Restart to update (${{ matrix.check }})
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # What people have now takes this build; this build takes the next one; and this build stays
+        # open when Windows refuses an update.
+        check: [from-last-release, from-this-build, blocked]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-windows
+          path: new
+      - name: Download the last release
+        if: matrix.check == 'from-last-release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern "Lares-Setup-*.exe" --dir old
+      - name: Press Restart to update
+        shell: bash
+        env:
+          CHECK: ${{ matrix.check }}
+        run: |
+          set -euo pipefail
+          new=(new/Lares-Setup-*.exe)
+          case "$CHECK" in
+            from-last-release) set -- updates old/Lares-Setup-*.exe "${new[0]}" ;;
+            from-this-build) set -- updates "${new[0]}" "${new[0]}" ;;
+            blocked) set -- blocked "${new[0]}" ;;
+          esac
+          node apps/desktop/scripts/check-windows-update.mjs "$@"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: update-check-${{ matrix.check }}
+          path: update-check
+          if-no-files-found: ignore
+          retention-days: 7
+
   server-images:
     name: Wait for this version's server images
     if: github.ref_type == 'tag'
@@ -236,7 +297,7 @@ jobs:
     name: Publish the installer on the GitHub release
     # A manual run from a branch builds and checks everything but publishes nothing.
     if: github.ref_type == 'tag'
-    needs: [build, server-images]
+    needs: [build, update-check, server-images]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # The Mac and Windows workflows change the same release, so they take turns.

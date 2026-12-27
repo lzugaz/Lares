@@ -35,6 +35,8 @@ Bump `apps/desktop/package.json` to the new version in the same branch and open 
 
 ## 4. Tag
 
+First see `release-lares-windows` pass on the exact commit, including its three "Restart to update" checks (`.agents/skills/desktop-updates/SKILL.md`).
+
 After the PR merges, tag its merge commit and push the tag:
 
 ```sh
