@@ -49,6 +49,8 @@ export async function startIosScreenshotBackend(input: {
     SIGNUPS_ENABLED: "true",
     SIGNUP_ALLOWLIST: "",
     PAYMENT_WALLET_PROVIDER: "emulator",
+    // As on a "This computer" server, so the walkthrough can pair the phone.
+    LARES_DESKTOP_PHONE_PAIRING: "true",
     LOG_LEVEL: "warn",
     CI: "1",
   });

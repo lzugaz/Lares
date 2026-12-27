@@ -19,6 +19,13 @@
     "screens": ["thread"]
   },
   {
+    "id": "notification",
+    "title": "Notification",
+    "flow": "flows/notification.yaml",
+    "screens": ["thread"],
+    "notify": true
+  },
+  {
     "id": "new-chat",
     "title": "New chat",
     "flow": "flows/new-chat.yaml",

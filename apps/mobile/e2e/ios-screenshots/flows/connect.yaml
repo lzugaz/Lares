@@ -17,18 +17,42 @@ name: Connect and sign in
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 02-pair
-- tapOn: "Cancel"
-- tapOn: "Use a custom server"
+# Pair as from the desktop app's code, then sign out and sign in by server address.
+- tapOn:
+    id: "pairing-link-input"
+- inputText: ${LARES_SCREENSHOT_PAIR_LINK}
+- tapOn: "Connect"
+- tapOn:
+    text: "Allow"
+    optional: true
 - extendedWaitUntil:
-    visible:
-      id: "server-address"
-    timeout: 15000
+    visible: ".*Researcher.*"
+    timeout: 40000
 - waitForAnimationToEnd:
     timeout: 3000
-- takeScreenshot: 03-server
-- tapOn: "Cancel"
-- runFlow: ../subflows/connect.yaml
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: 04-sign-in
-- runFlow: ../subflows/enter-credentials.yaml
+- takeScreenshot: 03-paired
+- tapOn: "Settings"
+- tapOn: "Sign out"
+- tapOn:
+    text: "Sign out"
+    index: 0
+    optional: true
+- extendedWaitUntil:
+    visible: "Welcome to Lares|Sign in to Lares|Sign up for Lares"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Welcome to Lares"
+    commands:
+      - tapOn: "Use a custom server"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: 04-server
+      - tapOn: "Cancel"
+      - runFlow: ../subflows/connect.yaml
+- runFlow:
+    when:
+      visible: "Sign in to Lares|Sign up for Lares"
+    commands:
+      - takeScreenshot: 05-sign-in
+      - runFlow: ../subflows/enter-credentials.yaml

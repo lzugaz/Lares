@@ -7,6 +7,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { buildPhonePairingUrl } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import { runProcess } from "../cli/process.js";
 import { startIosScreenshotBackend } from "./ios-screenshot-backend.js";
@@ -14,7 +15,7 @@ import { loadIosScreenshotCatalog } from "./ios-screenshot-catalog.js";
 import type { IosGallerySection } from "./ios-screenshot-gallery.js";
 import { renderIosScreenshotGallery } from "./ios-screenshot-gallery.js";
 import { assertPublishConfigured, publishIosGallery } from "./ios-screenshot-publish.js";
-import { seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
+import { ensureUser, seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const CATALOG_DIR = path.join(ROOT, "apps", "mobile", "e2e", "ios-screenshots");
@@ -97,12 +98,16 @@ async function main() {
       password,
       completeCheckout: backend.completeCheckout,
     });
+    // Made just before the first section, which pairs with it: the code lasts five minutes.
+    const session = await ensureUser(apiUrl, email, password, "Screenshot User");
+    const pairLink = await createPairingLink(apiUrl, session.headers);
     await captureSections({
       sections,
       udid,
       outDir,
       env: {
         LARES_SCREENSHOT_SERVER: apiUrl,
+        LARES_SCREENSHOT_PAIR_LINK: pairLink,
         LARES_SCREENSHOT_EMAIL: email,
         LARES_SCREENSHOT_EMPTY_EMAIL: emptyEmail,
         LARES_SCREENSHOT_FREE_EMAIL: freeEmail,
@@ -162,6 +167,10 @@ async function captureSections(input: {
         process.env,
       );
     await setLook(udid, section);
+    // Late enough for the flow to be waiting for the banner.
+    const push = section.notify
+      ? setTimeout(() => void notify(udid, work, env.LARES_SCREENSHOT_BOT_ID ?? ""), 20_000)
+      : undefined;
     try {
       await capture();
       results.push({
@@ -178,6 +187,8 @@ async function captureSections(input: {
         screenshots: await publishShots(work, path.join(outDir, section.id)).catch(() => []),
         error: await describeFailure(work),
       });
+    } finally {
+      clearTimeout(push);
     }
   }
 
@@ -206,6 +217,35 @@ async function captureSections(input: {
   }
   console.log(`Gallery: ${path.join(outDir, "index.html")}`);
   if (results.some((result) => !result.ok)) process.exitCode = 1;
+}
+
+async function createPairingLink(apiUrl: string, headers: Record<string, string>) {
+  const response = await fetch(`${apiUrl}/api/auth/phone-pairing/create`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    body: "{}",
+  });
+  if (!response.ok) throw new Error(`Could not create a pairing code: ${response.status}`);
+  const { code } = (await response.json()) as { code: string };
+  const link = buildPhonePairingUrl(apiUrl, code);
+  if (!link) throw new Error("Could not build a pairing link");
+  return link;
+}
+
+/** What Expo's push service would deliver for a reply; its data travels under `body`. */
+async function notify(udid: string, work: string, botId: string) {
+  const file = path.join(work, "push.json");
+  await writeFile(
+    file,
+    JSON.stringify({
+      aps: { alert: { title: "Researcher", body: "The notes are ready." }, sound: "default" },
+      body: { botId },
+    }),
+  );
+  await bestEffort(
+    "deliver the simulator notification",
+    promisify(execFile)("xcrun", ["simctl", "push", udid, APP_ID, file]),
+  );
 }
 
 /** Sets the section's look, and puts the default back for the sections without one. */

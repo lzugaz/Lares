@@ -194,7 +194,7 @@ jobs:
             xcrun simctl shutdown "$udid"
           }
           size=small; run small "$(pick '^iPhone (1[6-9]e|SE)')"
-          size=large; run large "$(pick '^iPhone 1[6-9] Pro Max$')" -- --section connect --section chats --section thread --section new-chat
+          size=large; run large "$(pick '^iPhone 1[6-9] Pro Max$')" -- --section connect --section chats --section thread --section new-chat --section dark
           exit "$status"
       - name: Print small copies of the screenshots
         if: always()
