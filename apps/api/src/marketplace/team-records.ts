@@ -1,15 +1,13 @@
 import type { Actor } from "@lares/contracts";
 import { BOT_TEAM_IMPORT_KEY_PREFIX, GROUP_MEMBER_MIN } from "@lares/contracts";
 import type { Prisma } from "@lares/db";
-import { readJsonColumn } from "@lares/db";
+import { readJsonColumn, TEAM_SOURCE } from "@lares/db";
 import * as z from "zod";
 
 /**
  * An installed team is its bots' import records: source `team`, the lead under the team's import
  * key, each other member under `<key>/<member>`, and all of them naming the group chat.
  */
-export const TEAM_SOURCE = "team";
-
 const TeamRecordSchema = z.object({ groupId: z.string(), lead: z.boolean() });
 
 export function teamKey(teamId: string, memberId?: string): string {

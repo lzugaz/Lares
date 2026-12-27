@@ -6,8 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Calls have a new, softer ring, a matching ringback, short connect and end sounds, and a faint tap while an answer is still coming.
+
 ### Fixed
 
+- A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
+- Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.
+- An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+- The Changelog link opens the release notes on the Lares website instead of GitHub.
 - **New Claude models show up when Anthropic releases them.** With an Anthropic key or a Claude subscription, the model list now comes from your account, so a new model no longer waits for a Lares update.
 
 ## [0.1.15] - 2026-12-27
