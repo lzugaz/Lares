@@ -72,8 +72,8 @@ export const ES_MESSAGES: Record<string, string> = {
     "No se pudo verificar esta actualización. Vuelve a instalar Lares desde una descarga de confianza.",
   "The update could not be completed. Try again later.":
     "No se pudo completar la actualización. Inténtalo de nuevo más tarde.",
-  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
-    "Windows detuvo la actualización. Descarga Lares de nuevo y ejecútalo. Tus bots y chats se conservan.",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows bloqueó la actualización. Esta versión de Lares sigue funcionando.",
   "Could not reach the update server.": "No se pudo conectar con el servidor de actualizaciones.",
 
   // Computer access

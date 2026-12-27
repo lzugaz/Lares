@@ -8777,6 +8777,10 @@ msgstr "Webhook anahtarını gizle"
 msgid "High"
 msgstr "Yüksek"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Herhangi bir uygulamada kısayolunu basılı tutun, istediğinizi söyleyin ve bırakın."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "Konuşmak için kısayolu basılı tutun. Göndermek için bırakın."
@@ -9517,6 +9521,10 @@ msgstr "Lares henüz bu bilgisayarı kullanamaz."
 msgid "Lares on this computer"
 msgstr "Bu bilgisayardaki Lares"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Windows bir güncellemeyi durdurursa Lares açık kalır."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared ve bot- ile başlayan kimlikler Lares için ayrılmıştır."
@@ -9739,6 +9747,7 @@ msgstr "Canlı pano güncellemeleri kullanılamıyor."
 msgid "Live call model"
 msgstr "Canlı arama modeli"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "Canlı aramalar"
@@ -10181,6 +10190,7 @@ msgstr "Pazarlama"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10814,6 +10824,10 @@ msgstr "Botuna isim ver"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "Adlar ve terimler (isteğe bağlı)"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Kendi OpenAI anahtarınızla doğal sesli aramalar."
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14226,6 +14240,10 @@ msgstr "{0} hesabında çalışır."
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Bu bot bu sağlayıcıdan doğrulanmış bir mesaj aldığında çalışır."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Windows'ta daha güvenli güncellemeler"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15008,6 +15026,10 @@ msgstr "Kurulum yardımı"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "Kurulum meşgul. Birazdan tekrar dene."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "İş, ders ve ev için yedi ücretsiz ekip. + menüsüne bakın."
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16144,6 +16166,10 @@ msgstr "İstediğin zaman konuş"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "Gerçek zamanlı konuşun. {name} her dakika için hesabınızdan ücret alır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Mercury ile her yerden konuşun"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

@@ -8771,6 +8771,10 @@ msgstr "Sembunyikan kunci Webhook"
 msgid "High"
 msgstr "Tinggi"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Tahan pintasannya di aplikasi apa pun, ucapkan keinginan Anda, lalu lepaskan."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "Tahan pintasan untuk bicara. Lepaskan untuk mengirim."
@@ -9511,6 +9515,10 @@ msgstr "Lares belum boleh menggunakan komputer ini."
 msgid "Lares on this computer"
 msgstr "Lares di komputer ini"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares tetap terbuka jika Windows menghentikan pembaruan."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared dan ID yang diawali bot- dicadangkan untuk Lares."
@@ -9733,6 +9741,7 @@ msgstr "Pembaruan papan langsung tidak tersedia."
 msgid "Live call model"
 msgstr "Model panggilan langsung"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "Panggilan langsung"
@@ -10175,6 +10184,7 @@ msgstr "Pemasaran"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10808,6 +10818,10 @@ msgstr "Beri nama Bot Anda"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "Nama dan istilah (opsional)"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Panggilan suara alami dengan kunci OpenAI Anda sendiri."
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14220,6 +14234,10 @@ msgstr "Berjalan di akun {0} Anda."
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Berjalan saat bot ini menerima pesan terverifikasi dari penyedia ini."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Pembaruan lebih aman di Windows"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15002,6 +15020,10 @@ msgstr "Bantuan penyiapan"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "Penyiapan sedang sibuk. Coba lagi sebentar lagi."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "Tujuh tim gratis untuk kerja, belajar, dan rumah. Lihat di menu +."
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16138,6 +16160,10 @@ msgstr "Bicara kapan saja"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "Bicara secara real time. {name} menagih akun Anda untuk setiap menit."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Bicara dengan Mercury di mana saja"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

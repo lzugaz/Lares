@@ -8777,6 +8777,10 @@ msgstr "Webhook-Schlüssel ausblenden"
 msgid "High"
 msgstr "Hoch"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Halte die Tastenkombination in einer beliebigen App gedrückt, sag, was du willst, und lass los."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "Zum Sprechen das Tastenkürzel gedrückt halten. Zum Senden loslassen."
@@ -9517,6 +9521,10 @@ msgstr "Lares darf diesen Computer noch nicht verwenden."
 msgid "Lares on this computer"
 msgstr "Lares auf diesem Computer"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares bleibt geöffnet, wenn Windows ein Update stoppt."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared und IDs, die mit bot- beginnen, sind für Lares reserviert."
@@ -9739,6 +9747,7 @@ msgstr "Live-Updates des Boards sind nicht verfügbar."
 msgid "Live call model"
 msgstr "Modell für Live-Anrufe"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "Live-Anrufe"
@@ -10181,6 +10190,7 @@ msgstr "Marketing"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10814,6 +10824,10 @@ msgstr "Benenne deinen Bot"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "Namen und Begriffe (optional)"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Natürliche Sprachanrufe mit deinem eigenen OpenAI-Schlüssel."
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14226,6 +14240,10 @@ msgstr "Läuft über dein {0}-Konto."
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Läuft, wenn dieser Bot eine verifizierte Nachricht von diesem Anbieter erhält."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Sicherere Updates unter Windows"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15008,6 +15026,10 @@ msgstr "Einrichtungshilfe"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "Die Einrichtung ist ausgelastet. Versuche es gleich noch einmal."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "Sieben kostenlose Teams für Arbeit, Lernen und Zuhause. Du findest sie im Menü +."
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16144,6 +16166,10 @@ msgstr "Jederzeit sprechen"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "Sprich in Echtzeit. {name} berechnet deinem Konto jede Minute."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Überall mit Mercury sprechen"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

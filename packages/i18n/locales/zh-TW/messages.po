@@ -8778,6 +8778,10 @@ msgstr "隱藏 Webhook 金鑰"
 msgid "High"
 msgstr "高"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "在任何應用程式中按住快速鍵，說出需求後放開。"
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "按住快速鍵說話，放開即傳送。"
@@ -9518,6 +9522,10 @@ msgstr "Lares 還不能使用這台電腦。"
 msgid "Lares on this computer"
 msgstr "此電腦上的 Lares"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "如果 Windows 阻止更新，Lares 會保持開啟。"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared 以及以 bot- 開頭的 ID 為 Lares 保留。"
@@ -9740,6 +9748,7 @@ msgstr "看板即時更新無法使用。"
 msgid "Live call model"
 msgstr "即時通話模型"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "即時通話"
@@ -10182,6 +10191,7 @@ msgstr "行銷"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10815,6 +10825,10 @@ msgstr "為你的機器人命名"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "名稱和術語（選填）"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "使用你自己的 OpenAI 金鑰進行自然的語音通話。"
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14227,6 +14241,10 @@ msgstr "在你的 {0} 帳號上執行。"
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "當此機器人收到來自這個供應商且通過驗證的訊息時執行。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Windows 更新更安全"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15009,6 +15027,10 @@ msgstr "設定說明"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "設定忙碌中。請稍後再試。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "七個免費團隊，適用於工作、學習和家庭。請查看「+」選單。"
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16145,6 +16167,10 @@ msgstr "隨時開口"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "即時對話。{name} 按分鐘向你的帳戶收費。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "隨處與 Mercury 對話"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

@@ -68,8 +68,8 @@ export const AR_MESSAGES: Record<string, string> = {
   "This update could not be verified. Reinstall Lares from a trusted download.":
     "تعذّر التحقق من هذا التحديث. أعد تثبيت Lares من مصدر تنزيل موثوق.",
   "The update could not be completed. Try again later.": "تعذّر إكمال التحديث. حاول مرة أخرى لاحقًا.",
-  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
-    "أوقف Windows التحديث. نزّل Lares مرة أخرى وشغّله. ستبقى بوتاتك ومحادثاتك محفوظة.",
+  "Windows blocked the update. This version of Lares still works.":
+    "حظر Windows التحديث. ما زال هذا الإصدار من Lares يعمل.",
   "Could not reach the update server.": "تعذّر الوصول إلى خادم التحديثات.",
 
   // Computer access

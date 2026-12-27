@@ -735,7 +735,7 @@ describe("DesktopUpdateController", () => {
 
     expect(await controller.install()).toMatchObject({
       phase: "ready",
-      message: expect.stringContaining("Windows stopped the update."),
+      message: expect.stringContaining("Windows blocked the update."),
     });
     expect(quit).not.toHaveBeenCalled();
     expect(onInstallFailure).toHaveBeenCalledTimes(1);

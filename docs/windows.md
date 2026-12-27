@@ -14,6 +14,7 @@ The Windows release is an x64 installer that runs "This computer" on Docker. It 
 - Windows 10 or 11 on x64, and [Docker Desktop](https://www.docker.com/products/docker-desktop/) with its WSL2 backend. There is no native Windows server: the native stack and its server bundle are Apple silicon only (`nativeStackEligible`), so Windows always uses the Docker Compose stack.
 - Local models: the app does not download or run Ollama on Windows (that is Mac only, `ollama-engine.ts` pins `ollama-darwin.tgz`). Install [Ollama for Windows](https://ollama.com/download/windows) yourself; the stack reaches it on `127.0.0.1:11434`. Ollama for Windows uses NVIDIA GPUs through CUDA and AMD GPUs through ROCm. The model picker (`packages/hardware`) reads NVIDIA through `nvidia-smi` and other adapters through Windows video controller queries.
 - An unsigned installer makes SmartScreen show "Windows protected your PC": click More info, then Run anyway. Signing (below) is what removes this.
+- **Smart App Control** (Windows 11, under Windows Security, App & browser control) blocks unsigned apps with no way to allow a single one. Lares can be installed or updated there only once it is signed, or while the person has Smart App Control off. Turning it off lowers protection for every app, so it is their choice. Current Windows 11 updates let it be turned on again; older ones need Windows reinstalled for that.
 
 ## If setup does not get past Docker
 

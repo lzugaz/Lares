@@ -113,9 +113,7 @@ export function classifyUpdaterFailure(error: unknown): UpdaterFailure {
   if (error instanceof InstallerBlockedError) {
     return {
       kind: "blocked",
-      message: t(
-        "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.",
-      ),
+      message: t("Windows blocked the update. This version of Lares still works."),
     };
   }
   // The release host failing or rate limiting the feed passes; the next check retries it.

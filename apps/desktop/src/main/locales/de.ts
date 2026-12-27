@@ -68,8 +68,8 @@ export const DE_MESSAGES: Record<string, string> = {
     "Dieses Update konnte nicht überprüft werden. Installiere Lares erneut aus einer vertrauenswürdigen Quelle.",
   "The update could not be completed. Try again later.":
     "Das Update konnte nicht abgeschlossen werden. Versuche es später erneut.",
-  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
-    "Windows hat das Update gestoppt. Lade Lares erneut herunter und führe es aus. Deine Bots und Chats bleiben erhalten.",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows hat das Update blockiert. Diese Version von Lares funktioniert weiterhin.",
   "Could not reach the update server.": "Der Update-Server ist nicht erreichbar.",
   "Allow local computer access?": "Zugriff auf den lokalen Computer erlauben?",
   "Allow bots to use this computer?": "Bots die Nutzung dieses Computers erlauben?",

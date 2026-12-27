@@ -27,4 +27,4 @@ Never remove a case, make it optional or publish around it. When someone reports
 
 ## When someone reports it
 
-Ask for the version they have and the exact words of any Windows box. "Lares cannot be closed" is a held file (3 and 4). A Windows security or administrator prompt is the unsigned installer (`docs/windows.md`). Someone who is stuck can run the newest installer over the old one; bots and chats live outside the app folder and are kept.
+Ask for the version they have and the exact words of any Windows box. "Lares cannot be closed" is a held file (3 and 4). A Windows security or administrator prompt is the unsigned installer (`docs/windows.md`); Smart App Control blocks it completely, so downloading it again does not help and only signing fixes it. Otherwise, someone who is stuck can run the newest installer over the old one; bots and chats live outside the app folder and are kept.

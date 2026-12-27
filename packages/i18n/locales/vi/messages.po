@@ -8777,6 +8777,10 @@ msgstr "Ẩn key webhook"
 msgid "High"
 msgstr "Cao"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Giữ phím tắt trong bất kỳ ứng dụng nào, nói điều bạn muốn rồi thả ra."
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "Giữ phím tắt để nói. Thả ra để gửi."
@@ -9517,6 +9521,10 @@ msgstr "Lares chưa được phép dùng máy tính này."
 msgid "Lares on this computer"
 msgstr "Lares trên máy tính này"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares vẫn mở nếu Windows chặn bản cập nhật."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared và các ID bắt đầu bằng bot- được dành riêng cho Lares."
@@ -9739,6 +9747,7 @@ msgstr "Không có cập nhật trực tiếp cho bảng."
 msgid "Live call model"
 msgstr "Mô hình cuộc gọi trực tiếp"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "Cuộc gọi trực tiếp"
@@ -10181,6 +10190,7 @@ msgstr "Marketing"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10814,6 +10824,10 @@ msgstr "Đặt tên trợ lý"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "Tên riêng và thuật ngữ (tuỳ chọn)"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Cuộc gọi thoại tự nhiên bằng khóa OpenAI của riêng bạn."
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14226,6 +14240,10 @@ msgstr "Chạy trên tài khoản {0} của bạn."
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Chạy khi trợ lý này nhận tin nhắn đã xác minh từ nhà cung cấp này."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Cập nhật an toàn hơn trên Windows"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15008,6 +15026,10 @@ msgstr "Trợ giúp thiết lập"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "Thiết lập đang bận. Thử lại sau chốc lát."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "Bảy nhóm miễn phí cho công việc, học tập và gia đình. Xem trong menu +."
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16144,6 +16166,10 @@ msgstr "Nói chuyện bất cứ lúc nào"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "Trò chuyện theo thời gian thực. {name} tính phí vào tài khoản của bạn theo từng phút."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Nói chuyện với Mercury ở mọi nơi"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

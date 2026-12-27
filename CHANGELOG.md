@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- **Windows:** "Restart to update" no longer closes Lares when Windows does not let the update start. Lares stays open, shows Windows' own prompt, and tells you what to do if the update is refused.
+- **Windows:** "Restart to update" no longer closes Lares when Windows does not let the update start. Lares stays open and tells you, and the version you have keeps working.
 
 ## [0.1.14] - 2026-12-26
 

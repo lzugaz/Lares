@@ -8771,6 +8771,10 @@ msgstr "ซ่อน webhook key"
 msgid "High"
 msgstr "สูง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "กดปุ่มลัดค้างไว้ในแอปใดก็ได้ พูดสิ่งที่ต้องการ แล้วปล่อย"
+
 #: apps/web/src/components/computers/AskScreenSettings.tsx
 msgid "Hold the shortcut to talk. Let go to send."
 msgstr "กดปุ่มลัดค้างไว้เพื่อพูด ปล่อยเพื่อส่ง"
@@ -9511,6 +9515,10 @@ msgstr "Lares ยังใช้คอมพิวเตอร์เครื่
 msgid "Lares on this computer"
 msgstr "Lares บนคอมพิวเตอร์เครื่องนี้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares ยังเปิดอยู่หาก Windows หยุดการอัปเดต"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
@@ -9733,6 +9741,7 @@ msgstr "ไม่สามารถอัปเดตบอร์ดแบบส
 msgid "Live call model"
 msgstr "โมเดลการโทรแบบสด"
 
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Live calls"
 msgstr "การโทรแบบสด"
@@ -10175,6 +10184,7 @@ msgstr "การตลาด"
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 #: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -10808,6 +10818,10 @@ msgstr "ตั้งชื่อบอท"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Names and terms (optional)"
 msgstr "ชื่อและคำศัพท์ (ไม่บังคับ)"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "โทรด้วยเสียงอย่างเป็นธรรมชาติด้วยคีย์ OpenAI ของคุณเอง"
 
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
@@ -14220,6 +14234,10 @@ msgstr "ทำงานบนบัญชี {0} ของคุณ"
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "รันเมื่อบอทนี้ได้รับข้อความที่ยืนยันแล้วจากผู้ให้บริการนี้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "อัปเดตบน Windows ปลอดภัยขึ้น"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
 msgid "Sales & CRM"
@@ -15002,6 +15020,10 @@ msgstr "ช่วยเหลือการตั้งค่า"
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Setup is busy. Try again shortly."
 msgstr "การตั้งค่ากำลังทำงานอยู่ ลองอีกครั้งในอีกสักครู่"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "ทีมฟรีเจ็ดทีมสำหรับงาน การเรียน และบ้าน ดูได้ในเมนู +"
 
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
@@ -16138,6 +16160,10 @@ msgstr "คุยได้ทุกเมื่อ"
 #: apps/web/src/pages/settings/LiveCallSettings.tsx
 msgid "Talk in real time. {name} charges your account for each minute."
 msgstr "พูดคุยแบบเรียลไทม์ {name} จะเรียกเก็บเงินจากบัญชีของคุณทุกนาที"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "คุยกับ Mercury ได้ทุกที่"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."

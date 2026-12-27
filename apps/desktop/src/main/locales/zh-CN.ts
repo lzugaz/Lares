@@ -63,8 +63,8 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "This update could not be verified. Reinstall Lares from a trusted download.":
     "无法验证此更新。请从可信来源重新下载并安装 Lares。",
   "The update could not be completed. Try again later.": "无法完成更新。请稍后重试。",
-  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
-    "Windows 阻止了此次更新。请重新下载 Lares 并运行。你的 Bot 和聊天都会保留。",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows 阻止了此次更新。当前版本的 Lares 仍可使用。",
   "Could not reach the update server.": "无法连接更新服务器。",
   "Allow local computer access?": "允许访问本地电脑？",
   "Allow bots to use this computer?": "允许 Bot 使用这台电脑？",
