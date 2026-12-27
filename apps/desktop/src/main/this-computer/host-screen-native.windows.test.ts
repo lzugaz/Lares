@@ -236,6 +236,50 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     );
   }, 90_000);
 
+  // Ten tries of each, so what is reported is how often it truly worked, not one good run.
+  it("completes the simple commands at least nine times in ten", async () => {
+    const tries = 10;
+    const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
+    async function attempt(words: string, worked: () => Promise<boolean>) {
+      const row = (tally[words] ??= { done: 0, step: [], shown: [] });
+      const from = performance.now();
+      const result = await say(words);
+      row.step.push(Math.round(performance.now() - from));
+      try {
+        await seen(words, worked);
+        row.shown.push(Math.round(performance.now() - from));
+        if (result.completed === 1) row.done += 1;
+      } catch (error) {
+        console.log(String(error));
+      }
+    }
+    const notepadOpen = () => windows().some(({ program }) => program === "notepad.exe");
+    await screen.run!(scope, [{ kind: "url", url }], { report: true });
+    await seen("the page", () => frontProgram() === "msedge.exe");
+    for (let index = 0; index < tries; index += 1) {
+      const before = await tabs();
+      await attempt("open a new tab", async () => (await tabs()) === before + 1);
+      await attempt("close the tab", async () => (await tabs()) === before);
+      // Closed each time, so every try is a launch, with the app's own loading in it.
+      try {
+        execFileSync("taskkill.exe", ["/F", "/IM", "notepad.exe"], { stdio: "ignore" });
+      } catch {
+        // None was running.
+      }
+      await seen("Notepad gone", () => !notepadOpen());
+      await attempt("open Notepad", async () => frontProgram() === "notepad.exe");
+      // From another app, so the browser has to be brought back first.
+      const behind = await tabs();
+      await attempt("open up a new tab", async () => (await tabs()) === behind + 1);
+    }
+    for (const [words, { done, step, shown }] of Object.entries(tally))
+      console.log(
+        `tries "${words}": ${done}/${step.length} done; step ms ${step.join(",")}; seen ms ${shown.join(",")}`,
+      );
+    for (const { done, step } of Object.values(tally))
+      expect(done).toBeGreaterThanOrEqual(Math.floor(step.length * 0.9));
+  }, 420_000);
+
   it("says Windows blocked the driver, and keeps doing the rest", async () => {
     expect(driverStarts).toBe(0);
     await expect(screen.observe(scope, "msedge", { front: true })).rejects.toThrow(
