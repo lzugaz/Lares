@@ -10,11 +10,11 @@ import { hkdf } from "@noble/hashes/hkdf";
 import { sha256 } from "@noble/hashes/sha2";
 import { concatBytes, utf8ToBytes } from "@noble/hashes/utils";
 
-export const DH_LENGTH = 32;
-export const TAG_LENGTH = 16;
-export const MAX_NOISE_MESSAGE = 65_535;
+const DH_LENGTH = 32;
+const TAG_LENGTH = 16;
+const MAX_NOISE_MESSAGE = 65_535;
 /** Messages one direction may send on a key. A session reconnects long before the 2^64 the specification allows. */
-export const MAX_NONCE = 2 ** 32;
+const MAX_NONCE = 2 ** 32;
 
 export type RandomBytes = (length: number) => Uint8Array;
 export interface KeyPair {
@@ -65,7 +65,7 @@ const EMPTY = new Uint8Array(0);
 
 type Token = "e" | "s" | "es" | "se" | "ee" | "ss" | "psk";
 
-export interface HandshakeOptions {
+interface HandshakeOptions {
   initiator: boolean;
   prologue: Uint8Array;
   staticKey: KeyPair;
@@ -76,7 +76,7 @@ export interface HandshakeOptions {
   random: RandomBytes;
 }
 
-export interface HandshakeResult {
+interface HandshakeResult {
   send: CipherState;
   receive: CipherState;
   handshakeHash: Uint8Array;

@@ -15,7 +15,7 @@ import {
   RELAY_CLOSE,
 } from "./wire.js";
 
-export type ComputerPath = "direct" | "relay";
+type ComputerPath = "direct" | "relay";
 export type ComputerConnectionState =
   | "idle"
   | ComputerPath
@@ -70,6 +70,16 @@ interface Link {
   socket: WireSocket;
   lastHeard: number;
   ping: ReturnType<typeof setInterval>;
+}
+
+/** The relay's answer when it will not let a phone in. */
+function refusal(text: string): number | undefined {
+  try {
+    const message = JSON.parse(text) as { t?: unknown; code?: unknown };
+    return message.t === "refused" && typeof message.code === "number" ? message.code : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const LAN_ADDRESS = /^(\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})$/;
@@ -217,6 +227,10 @@ export class ComputerConnection {
       };
       socket.onmessage = ({ data }) => {
         if (link) link.lastHeard = Date.now();
+        if (!link && typeof data === "string") {
+          const code = refusal(data);
+          if (code) return fail(code);
+        }
         if (!(data instanceof ArrayBuffer) || data.byteLength > MAX_WIRE_MESSAGE) return;
         const message = new Uint8Array(data);
         if (link) return link.channel.receive(message);

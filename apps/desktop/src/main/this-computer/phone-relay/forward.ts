@@ -4,21 +4,30 @@
  * so a phone cannot pick a host, reach another service, or pass for someone at this computer.
  */
 import http from "node:http";
-import { PHONE_CHANNEL_CLIENT_IP } from "@lares/contracts";
-import { LOCAL_OWNER_KEY_HEADER } from "@lares/core/node/local-owner";
+import {
+  CLIENT_BUILD_HEADER,
+  CLIENT_SURFACE_HEADER,
+  PHONE_CHANNEL_CLIENT_IP,
+  SIGNUP_SURFACE_HEADER,
+} from "@lares/contracts";
 import type { Stream } from "@lares/relay-protocol";
 import { isPhoneRoute } from "@lares/relay-protocol";
 
 const HEAD_TIMEOUT_MS = 15_000;
-export const MAX_PHONE_REQUEST_BYTES = 100 * 1024 * 1024;
+const MAX_PHONE_REQUEST_BYTES = 100 * 1024 * 1024;
 
+// By name, so no header the server treats as proof (the caller's address, the local owner key,
+// the desktop's own tokens) can come from a phone.
 const REQUEST_HEADERS = new Set([
   "accept",
   "authorization",
-  "baggage",
   "content-type",
-  "sentry-trace",
+  "traceparent",
   "x-request-id",
+  CLIENT_BUILD_HEADER,
+  CLIENT_SURFACE_HEADER,
+  SIGNUP_SURFACE_HEADER,
+  "x-lares-space-id",
 ]);
 const RESPONSE_HEADERS_DROPPED = new Set([
   "connection",
@@ -39,14 +48,12 @@ function requestHeaders(raw: unknown): Record<string, string> {
   if (typeof raw !== "object" || raw === null) return headers;
   for (const [name, value] of Object.entries(raw)) {
     const key = name.toLowerCase();
-    const allowed =
-      REQUEST_HEADERS.has(key) || (key.startsWith("x-lares-") && key !== LOCAL_OWNER_KEY_HEADER);
-    if (allowed && typeof value === "string") headers[key] = value;
+    if (REQUEST_HEADERS.has(key) && typeof value === "string") headers[key] = value;
   }
   return headers;
 }
 
-export interface ForwardTarget {
+interface ForwardTarget {
   /** The loopback port of the web server; read per request, since a restart can move it. */
   port: () => number;
   /** True until the phone on this connection has been given its session. */

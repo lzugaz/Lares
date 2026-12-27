@@ -5,15 +5,16 @@
 import { randomBytes } from "node:crypto";
 import { rm } from "node:fs/promises";
 import path from "node:path";
+import { bestEffort } from "@lares/logging";
 import { fromBase64Url, toBase64Url } from "@lares/relay-protocol";
 import type { DeviceTokenCipher } from "../../devices/user-device.js";
 import { readPrivateFile, writePrivateFile } from "../../setup/setup-store.js";
 
-export const PHONE_RELAY_FILE = ".desktop-phone-relay.json";
+const PHONE_RELAY_FILE = ".desktop-phone-relay.json";
 const MAX_BYTES = 64 * 1024;
 export const MAX_RELAY_PHONES = 16;
 
-export interface EnrolledPhone {
+interface EnrolledPhone {
   /** base64url public key the phone proved it holds. */
   key: string;
   sessionId: string;
@@ -82,7 +83,7 @@ export class RelayStore {
         `${JSON.stringify({ sealed: sealed.toString("base64") })}\n`,
       );
     });
-    this.writing = next.catch(() => undefined);
+    this.writing = bestEffort("save phone relay keys", next);
     return next;
   }
 

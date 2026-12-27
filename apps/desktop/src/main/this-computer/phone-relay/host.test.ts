@@ -101,7 +101,13 @@ function phone(overrides: Partial<ComputerConnectionOptions> = {}) {
 const call = (connection: ComputerConnection, path: string, body = "{}") =>
   connection.fetch(new URL(`https://computer.invalid${path}`), {
     method: "POST",
-    headers: { authorization: "Bearer token-1", "x-forwarded-for": "127.0.0.1" },
+    headers: {
+      authorization: "Bearer token-1",
+      "x-forwarded-for": "127.0.0.1",
+      "x-lares-client-ip": "127.0.0.1",
+      "x-lares-local-owner-key": "guess",
+      "x-lares-space-id": "space-1",
+    },
     body,
   });
 
@@ -125,7 +131,11 @@ describe("a paired phone away from home", () => {
     expect(await (await call(connection, "/rpc/threads/send", '{"text":"hi"}')).json()).toEqual({
       text: "hi",
     });
-    expect(requests.at(-1)!.headers["x-forwarded-for"]).toBe(PHONE_CHANNEL_CLIENT_IP);
+    const { headers } = requests.at(-1)!;
+    expect(headers["x-forwarded-for"]).toBe(PHONE_CHANNEL_CLIENT_IP);
+    expect(headers["x-lares-space-id"]).toBe("space-1");
+    expect(headers["x-lares-client-ip"]).toBeUndefined();
+    expect(headers["x-lares-local-owner-key"]).toBeUndefined();
 
     const reply = (await call(connection, "/rpc/threads/subscribe")).body!.getReader();
     expect(await nextText(reply)).toContain("first");
