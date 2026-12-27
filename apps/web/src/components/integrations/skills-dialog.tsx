@@ -21,7 +21,7 @@ import {
 } from "@lares/ui-web";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, LayoutTemplate, X } from "lucide-react";
+import { ChevronLeft, Store, X } from "lucide-react";
 import { useState } from "react";
 import { useSpaceQueries } from "../../lib/query/query";
 import { AgentSkills } from "../../pages/space/KnowledgeSection";
@@ -41,11 +41,11 @@ const NOT_ASSIGNED = new Set<string>();
 /** Your skills in this space, the skills plugins added, and skill packs to browse. */
 export function SkillsDialog({
   onClose,
-  onOpenTemplates,
+  onOpenMarketplace,
   onCreateWithChat,
 }: {
   onClose: () => void;
-  onOpenTemplates?: () => void;
+  onOpenMarketplace?: () => void;
   onCreateWithChat?: () => void;
 }) {
   const { t } = useLingui();
@@ -365,15 +365,15 @@ export function SkillsDialog({
             <Trans>Skills</Trans>
           </DialogTitle>
           <div className="flex items-center gap-2">
-            {!selection && !importing && onOpenTemplates ? (
+            {!selection && !importing && onOpenMarketplace ? (
               <Button
                 variant="ghost"
                 size="sm"
-                data-testid="open-bot-templates"
-                onClick={onOpenTemplates}
+                data-testid="open-marketplace"
+                onClick={onOpenMarketplace}
               >
-                <LayoutTemplate />
-                <Trans>Templates</Trans>
+                <Store />
+                <Trans>Marketplace</Trans>
               </Button>
             ) : null}
             {!selection && !importing ? (

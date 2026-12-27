@@ -625,6 +625,8 @@ export function createRepos(
         /** Adds content in the creation transaction, after the bot and its MEMORY.md exist. */
         seed?: (tx: Prisma.TransactionClient, botId: string) => Promise<void>;
         isolationLevel?: Prisma.TransactionIsolationLevel;
+        /** Creates the bot inside the caller's transaction, such as a team of bots at once. */
+        transaction?: Prisma.TransactionClient;
       },
     ): Promise<Bot> {
       // A reserved preview identity is also an idempotency key if the response is lost.
@@ -658,10 +660,12 @@ export function createRepos(
         process.env.SANDBOX_PROVIDER ?? "docker",
         settings?.computerHost,
       );
-      const inTransaction = <T>(run: (tx: Prisma.TransactionClient) => Promise<T>) =>
-        input.isolationLevel
+      const inTransaction = <T>(run: (tx: Prisma.TransactionClient) => Promise<T>) => {
+        if (input.transaction) return run(input.transaction);
+        return input.isolationLevel
           ? prisma.$transaction(run, { isolationLevel: input.isolationLevel })
           : prisma.$transaction(run);
+      };
       const insertBot = () =>
         inTransaction(async (tx) => {
           await lockSpaceForContentCreation(tx, {

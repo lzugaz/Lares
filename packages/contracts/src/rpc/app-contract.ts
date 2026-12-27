@@ -13,6 +13,7 @@ import { devicesRpc } from "../devices/devices-rpc.js";
 import { integrationsRpc } from "../integrations/integrations-rpc.js";
 import { liveRpc } from "../live/live-rpc.js";
 import { screenHelperRpc } from "../live/screen-helper-rpc.js";
+import { botTeamsRpc } from "../marketplace/bot-teams-rpc.js";
 import { meetingCalendarRpc } from "../meetings/calendar.js";
 import { meetingsRpc } from "../meetings/meetings.js";
 import { modelsRpc } from "../models/models-rpc.js";
@@ -34,6 +35,7 @@ export const appContract = {
   ...devicesRpc,
   ...modelsRpc,
   ...botsRpc,
+  ...botTeamsRpc,
   ...threadsRpc,
   ...meetingsRpc,
   ...meetingCalendarRpc,

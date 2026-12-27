@@ -46,6 +46,7 @@ function renderHeader(mini = false) {
         navigate={noop}
         setNewSpaceOpen={noop}
         openAgentImport={noop}
+        openMarketplace={noop}
         setCreateBotOpen={noop}
       />,
     ),

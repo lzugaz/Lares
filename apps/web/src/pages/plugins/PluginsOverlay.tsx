@@ -35,7 +35,7 @@ import {
   Spinner,
 } from "@lares/ui-web";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Store, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { AccountConnectDialog } from "../../components/integrations/account-connect-dialog";
 import { IntegrationSetup } from "../../components/integrations/IntegrationSetup";
@@ -72,14 +72,14 @@ export function PluginsOverlay({
   onConnectedAppsChange,
   onClose,
   onOpenMcp,
-  onOpenTemplates,
+  onOpenMarketplace,
   onOpenMessaging,
   activeBotId,
 }: {
   onConnectedAppsChange?: (apps: ReturnType<typeof connectedAppMarks>) => void;
   onClose: () => void;
   onOpenMcp?: () => void;
-  onOpenTemplates?: () => void;
+  onOpenMarketplace?: () => void;
   onOpenMessaging?: () => void;
   activeBotId?: string;
 }) {
@@ -506,16 +506,16 @@ export function PluginsOverlay({
                   <ChevronRight />
                 </Button>
               ) : null}
-              {browsing && onOpenTemplates ? (
+              {browsing && onOpenMarketplace ? (
                 <Button
                   variant="ghost"
                   size="lg"
                   className="-my-1 gap-2 px-2.5 text-body text-muted-foreground"
-                  data-testid="open-bot-templates"
-                  onClick={onOpenTemplates}
+                  data-testid="open-marketplace"
+                  onClick={onOpenMarketplace}
                 >
-                  <LayoutTemplate />
-                  <Trans>Templates</Trans>
+                  <Store />
+                  <Trans>Marketplace</Trans>
                 </Button>
               ) : null}
               <AddMenu

@@ -78,6 +78,7 @@ import { createBotRemoval } from "../bots/bot-removal.js";
 import { rosterChangeFor } from "../bots/roster-procedures.js";
 import { createTaughtSkillsService } from "../bots/taught-skills.js";
 import { createMcpServers } from "../integrations/mcp-servers.js";
+import { createMarketplaceSource } from "../marketplace/marketplace-source.js";
 import { createModelConnector, prepareAllowedThinkingLevels } from "../models/model-credentials.js";
 import type { RouterDeps } from "../router.js";
 import { createRoutineAnnouncer } from "../routines/routines.js";
@@ -174,6 +175,7 @@ export function createRouterContext(deps: RouterDeps) {
     },
   });
   const groupRepos = createGroupRepos(deps.prisma);
+  const marketplace = createMarketplaceSource({ fetch: deps.marketplaceFetch });
   const removeBot = createBotRemoval(deps, repos);
   const agentImportServices = createAgentImportServices({
     deps,
@@ -784,6 +786,7 @@ export function createRouterContext(deps: RouterDeps) {
     botModelValidation,
     removeBot,
     agentImportServices,
+    marketplace,
     chatCatalog,
     withServingConnections,
     deploymentDefault,

@@ -296,6 +296,29 @@ async function attachNewestGroupMessage<T extends { thread: { id: string } | nul
   return { ...group, thread: { ...group.thread, messages } };
 }
 
+/**
+ * The group, its members in the given order and its thread, inside the caller's transaction.
+ * The caller holds the space's content-creation lock and has checked the bots.
+ */
+export async function insertGroup(
+  tx: Prisma.TransactionClient,
+  actor: Pick<Actor, "spaceId" | "userId">,
+  input: { name: string; botIds: string[] },
+): Promise<{ groupId: string; threadId: string }> {
+  const group = await tx.chatGroup.create({
+    data: {
+      spaceId: actor.spaceId,
+      userId: actor.userId,
+      name: displayName(input.name, ""),
+    },
+  });
+  await tx.chatGroupMember.createMany({ data: memberRowsInOrder(group.id, input.botIds) });
+  const thread = await tx.thread.create({
+    data: { spaceId: actor.spaceId, groupId: group.id, userId: actor.userId },
+  });
+  return { groupId: group.id, threadId: thread.id };
+}
+
 export function createGroupRepos(prisma: PrismaClient) {
   async function listSpaceGroupsForSpaces(
     spaceIds: string[],
@@ -413,28 +436,12 @@ export function createGroupRepos(prisma: PrismaClient) {
           spaceId: actor.spaceId,
           userId: actor.userId,
         });
-        const group = await tx.chatGroup.create({
-          data: {
-            spaceId: actor.spaceId,
-            userId: actor.userId,
-            name: displayName(input.name, ""),
-          },
-        });
-        await tx.chatGroupMember.createMany({
-          data: memberRowsInOrder(
-            group.id,
-            members.map((member) => member.botId),
-          ),
-        });
-        await tx.thread.create({
-          data: {
-            spaceId: actor.spaceId,
-            groupId: group.id,
-            userId: actor.userId,
-          },
+        const { groupId } = await insertGroup(tx, actor, {
+          name: input.name,
+          botIds: members.map((member) => member.botId),
         });
         const loaded = await tx.chatGroup.findFirstOrThrow({
-          where: { id: group.id },
+          where: { id: groupId },
           include: groupInclude(actor.userId),
         });
         return attachNewestGroupMessage(tx, loaded);

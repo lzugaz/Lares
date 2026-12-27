@@ -511,7 +511,7 @@ it("keeps Close outside the wrapping action group so narrow screens still reach 
   await act(async () =>
     root.render(
       <QueryClientProvider client={client}>
-        <PluginsOverlay onClose={() => {}} onOpenTemplates={() => {}} />
+        <PluginsOverlay onClose={() => {}} onOpenMarketplace={() => {}} />
       </QueryClientProvider>,
     ),
   );
@@ -519,7 +519,7 @@ it("keeps Close outside the wrapping action group so narrow screens still reach 
   const close = host.querySelector('button[aria-label="Close integrations"]');
   expect(close).not.toBeNull();
   const templates = Array.from(host.querySelectorAll("button")).find((button) =>
-    button.textContent?.includes("Templates"),
+    button.textContent?.includes("Marketplace"),
   )!;
   expect(templates.parentElement!.contains(close!)).toBe(false);
   expect(close!.compareDocumentPosition(templates) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

@@ -11,6 +11,26 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.15": [
+    {
+      title: msg`Marketplace`,
+      line: msg`Seven free teams for work, study and home. Look under the + menu.`,
+    },
+    {
+      title: msg`Talk to Mercury anywhere`,
+      line: msg`Hold its shortcut in any app, say what you want and let go.`,
+      opens: "computer",
+    },
+    {
+      title: msg`Live calls`,
+      line: msg`Natural voice calls with your own OpenAI key.`,
+      opens: "voice",
+    },
+    {
+      title: msg`Safer updates on Windows`,
+      line: msg`Lares stays open if Windows stops an update.`,
+    },
+  ],
   "0.1.14": [
     {
       title: msg`Mercury is faster`,

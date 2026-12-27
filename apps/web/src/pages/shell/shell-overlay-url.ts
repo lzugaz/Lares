@@ -26,7 +26,7 @@ export type ShellOverlay =
   | { kind: "settings"; section: SettingsSection; spaceId: string | null }
   | { kind: "integrations" }
   | { kind: "skills" }
-  | { kind: "templates" }
+  | { kind: "marketplace" }
   | { kind: "import" }
   | { kind: "mcp"; serverId?: string }
   | null;
@@ -36,6 +36,8 @@ const OVERLAY_KEYS = [
   "space",
   "integrations",
   "skills",
+  "marketplace",
+  // Links from before bot templates became Marketplace.
   "templates",
   "import",
   "mcp",
@@ -57,7 +59,7 @@ export function readShellOverlay(params: URLSearchParams): ShellOverlay {
   }
   if (params.has("integrations")) return { kind: "integrations" };
   if (params.has("skills")) return { kind: "skills" };
-  if (params.has("templates")) return { kind: "templates" };
+  if (params.has("marketplace") || params.has("templates")) return { kind: "marketplace" };
   if (params.has("import")) return { kind: "import" };
   if (params.has("mcp")) {
     const serverId = params.get("mcp");

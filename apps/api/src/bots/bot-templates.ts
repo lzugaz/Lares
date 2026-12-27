@@ -54,7 +54,13 @@ export async function listBotTemplates(
 }
 
 /** The same plan an agent import writes: instructions, skills, and routines that start paused. */
-export function templatePlan(template: BotTemplate, timezone: string): Built {
+export function templatePlan(
+  template: Pick<
+    BotTemplate,
+    "name" | "description" | "instructions" | "skills" | "routines" | "apps"
+  >,
+  timezone: string,
+): Built {
   const routineInputs = new Map<string, CreateRoutineInputType>();
   const routines = template.routines.map((routine, index) => {
     const id = `routine-${index}`;
@@ -121,7 +127,7 @@ export function templatePlan(template: BotTemplate, timezone: string): Built {
 
 /** Cards for the template's apps that aren't connected yet; apps this server lacks are skipped. */
 export function templateAppCards(
-  template: BotTemplate,
+  template: Pick<BotTemplate, "apps">,
   catalog: ConnectionCatalogItem[],
 ): MessageBlock[] {
   return botTemplateApps(template, catalog)
@@ -170,35 +176,8 @@ export async function createBotFromTemplate<PreparedKey>(
       }
       request.cards = templateAppCards(template, template.apps.length ? await appCatalog() : []);
       const built = templatePlan(template, await savedTimeZone(services.prisma, actor));
-      // A skill an earlier copy of this bot added, still unchanged (perhaps renamed on a clash),
-      // is reused rather than added again; the routines' mentions are pointed at it.
-      const kept = await services.prisma.agentSkill.findMany({
-        where: {
-          AND: [
-            availableInSpace(actor),
-            {
-              OR: template.skills.map((skill) => ({
-                name: { startsWith: skill.name, mode: "insensitive" as const },
-              })),
-            },
-          ],
-        },
-        select: { id: true, name: true, content: true },
-        orderBy: { createdAt: "asc" },
-      });
-      const reused = new Map<string, string>();
-      reusedRows = [];
-      for (const skill of template.skills) {
-        const copy = new RegExp(`^${escapeRegExp(skill.name)}(?:-\\d+)?$`, "i");
-        const row = kept.find(
-          (item) =>
-            copy.test(item.name) && item.content === renameSkillMd(buildSkillMd(skill), item.name),
-        );
-        if (row) {
-          reused.set(skill.name, row.name);
-          reusedRows.push(row);
-        }
-      }
+      const { reused, rows } = await unchangedSkills(services.prisma, actor, template.skills);
+      reusedRows = rows;
       built.plan.skills = built.plan.skills.filter((skill) => !reused.has(skill.id));
       request.selection.skills = built.plan.skills.map((skill) => skill.id);
       for (const [id, routine] of built.routineInputs) {
@@ -212,23 +191,7 @@ export async function createBotFromTemplate<PreparedKey>(
     // An archived bot no longer counts as the template's bot: its record makes way for the new
     // one, in the same transaction, so a failed create leaves the archived bot's record in place.
     beforeWrite: async (tx) => {
-      // A reused skill stays as planned until the bot is written: deleting or editing it waits.
-      if (reusedRows.length) {
-        const locked = await tx.$queryRaw<{ id: string; name: string; content: string }[]>`
-          SELECT id, name, content FROM agent_skills
-          WHERE id IN (${Prisma.join(reusedRows.map((row) => row.id))}) FOR SHARE`;
-        const unchanged = reusedRows.every((row) =>
-          locked.some(
-            (item) => item.id === row.id && item.name === row.name && item.content === row.content,
-          ),
-        );
-        if (!unchanged) {
-          throw new ORPCError("CONFLICT", {
-            message: "A skill this bot uses just changed. Try again.",
-            data: { reason: "skill_changed" },
-          });
-        }
-      }
+      await holdSkills(tx, reusedRows);
       await tx.agentImport.deleteMany({
         where: {
           spaceId: actor.spaceId,
@@ -240,6 +203,67 @@ export async function createBotFromTemplate<PreparedKey>(
     },
   };
   return writeImportedBot(services, actor, request, signal);
+}
+
+type SkillRow = { id: string; name: string; content: string };
+
+/**
+ * Skills an earlier copy added, still unchanged (perhaps renamed on a clash): a new create reuses
+ * them rather than adding them again. `reused` maps each planned name to the row's name.
+ */
+export async function unchangedSkills(
+  prisma: AgentImportServices["prisma"],
+  actor: Actor,
+  skills: BotTemplate["skills"],
+): Promise<{ reused: Map<string, string>; rows: SkillRow[] }> {
+  const reused = new Map<string, string>();
+  const rows: SkillRow[] = [];
+  if (!skills.length) return { reused, rows };
+  const kept = await prisma.agentSkill.findMany({
+    where: {
+      AND: [
+        availableInSpace(actor),
+        {
+          OR: skills.map((skill) => ({
+            name: { startsWith: skill.name, mode: "insensitive" as const },
+          })),
+        },
+      ],
+    },
+    select: { id: true, name: true, content: true },
+    orderBy: { createdAt: "asc" },
+  });
+  for (const skill of skills) {
+    const copy = new RegExp(`^${escapeRegExp(skill.name)}(?:-\\d+)?$`, "i");
+    const row = kept.find(
+      (item) =>
+        copy.test(item.name) && item.content === renameSkillMd(buildSkillMd(skill), item.name),
+    );
+    if (row) {
+      reused.set(skill.name, row.name);
+      rows.push(row);
+    }
+  }
+  return { reused, rows };
+}
+
+/** A reused skill stays as planned until the bot is written: deleting or editing it waits. */
+export async function holdSkills(tx: Prisma.TransactionClient, rows: SkillRow[]): Promise<void> {
+  if (!rows.length) return;
+  const locked = await tx.$queryRaw<SkillRow[]>`
+    SELECT id, name, content FROM agent_skills
+    WHERE id IN (${Prisma.join(rows.map((row) => row.id))}) FOR SHARE`;
+  const unchanged = rows.every((row) =>
+    locked.some(
+      (item) => item.id === row.id && item.name === row.name && item.content === row.content,
+    ),
+  );
+  if (!unchanged) {
+    throw new ORPCError("CONFLICT", {
+      message: "A skill this bot uses just changed. Try again.",
+      data: { reason: "skill_changed" },
+    });
+  }
 }
 
 function escapeRegExp(value: string): string {

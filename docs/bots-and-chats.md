@@ -24,17 +24,45 @@ sign-in or an app to connect.
 > One bot per job works best: an inbox bot, a research bot, a bot for one client. Each keeps its own
 > history and memory, so it gets better at that job over time.
 
-### Start from a template
+## Marketplace
 
-**Bot templates** are ready-made bots for common jobs: a morning briefing, inbox triage, pull
-request reviews, and a weekly digest of topics you follow. Open them with **Templates** in
-**Connect apps** or **Skills**. Each template shows an example of what the bot sends and everything it adds before you
-choose **Create bot**.
+**Marketplace** has ready-made teams and bots. Open it from **+** beside your chats, or from
+**Connect apps** or **Skills**. Looking around adds nothing to your account: each page shows
+everything it will add before you choose **Install** or **Create bot**.
 
-A template adds the bot's instructions, a skill to your library, and a routine that stays paused
+### Teams
+
+A team is two or three bots and a group chat with all of them in it. The first is the lead, the one
+you talk to: a message that names nobody goes to the lead alone, and **@** brings in the others.
+Installing opens the group, where the lead asks a few questions and then starts working.
+
+| Team lead | For                                                                                       |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Fama      | Marketing: plan, write posts, check results. Posts only with your yes.                    |
+| Vulcan    | Coding: build, review, test.                                                              |
+| Argus     | Research: find sources, check facts, write it up with links.                              |
+| Moneta    | Money: track bills and subscriptions, prepare invoices. Never pays; not financial advice. |
+| Minerva   | Studying: explain, quiz, plan revision.                                                   |
+| Janus     | Job search: find openings, tailor your resume truthfully, prepare for interviews.         |
+| Vesta     | Home: meals, shopping lists, family calendar, chores. Orders only with your yes.          |
+
+Installing a team you already have opens it. **Remove** on its page moves its bots and group chat to
+**Archived**, after you confirm; restore the group to get them back. Installing and removing teams is
+in the web and desktop apps; an installed team's chat works everywhere.
+
+Teams are downloaded from the Lares website when you open Marketplace, without an account or any
+identifier. Offline, the ready-made bots still show. A downloaded team can contain only names,
+instructions, skills, paused routines and the names of apps it works with: no keys, servers or code.
+
+### Ready-made bots
+
+Ready-made bots cover common jobs: a morning briefing, inbox triage, pull request reviews, and a
+weekly digest of topics you follow. Each shows an example of what it sends.
+
+Creating one adds the bot's instructions, a skill to your library, and a routine that stays paused
 until you turn it on. Nothing is connected for you: the new chat asks for the apps the bot works
-with, and it still works without them where it can. Creating the same template again opens the bot
-you already made.
+with, and it still works without them where it can. Creating the same one again opens the bot you
+already made.
 
 ## Talk to it
 

@@ -13,7 +13,8 @@ Each bot keeps its own memory, computer and instructions; the group only shares 
 ## Who answers
 
 - By default, a message that doesn't mention a group member reaches every member. Each can choose
-  whether to reply.
+  whether to reply. In a team installed from [Marketplace](./bots-and-chats.md#marketplace), such a
+  message goes to the team's lead alone.
 - Without a mention, a direct reply to a member's message goes only to that member. If you're not
   replying to a member and one or more members are waiting for your answer, the message goes only
   to the member who asked most recently.

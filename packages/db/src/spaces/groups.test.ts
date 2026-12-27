@@ -418,7 +418,7 @@ describe("createGroup", () => {
         findFirstOrThrow: vi.fn(async () => groupRow),
       },
       chatGroupMember: { createMany },
-      thread: { create: vi.fn() },
+      thread: { create: vi.fn(async () => ({ id: "thread-1" })) },
       message: { findMany: vi.fn(async () => []) },
     };
     // The bots come back in a different order than the caller asked for, so the recorded
