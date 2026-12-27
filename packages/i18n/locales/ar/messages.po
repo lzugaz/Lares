@@ -1948,7 +1948,7 @@ msgstr "السماح للهواتف بالاتصال"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "اسمح بالتعرّف على الكلام من الإعدادات، أو اربط مزوّد صوت يدعم تحويل الكلام إلى نص."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "اسمح بالميكروفون في إعدادات الخصوصية على حاسوبك، أو اكتب بدلاً من ذلك."
 
@@ -3598,6 +3598,10 @@ msgstr "اختيار {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "اختر شكل البوت أو لونه، أو ارفع صورة"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "اختر ميكروفونًا"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "تُرسَل الرسائل والملفات وتعليمات البوت
 msgid "Messaging"
 msgstr "المراسلة"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "الميكروفون"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "فشل الميكروفون"
 
@@ -11325,7 +11333,7 @@ msgstr "لا توجد رسائل مع {peerBotName} بعد."
 msgid "No messages yet"
 msgstr "لا توجد رسائل بعد"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "لم يُعثر على ميكروفون. وصّل واحدًا، أو اكتب بدلاً من ذلك."
 
@@ -11438,6 +11446,18 @@ msgstr "لا توجد مهارات تطابق بحثك."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "لا توجد مهارات بعد"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "لا يصل أي صوت من {microphone}. اختر ميكروفونًا آخر، أو اكتب بدلًا من ذلك."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "لا يصل أي صوت من الميكروفون."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "لا يصل أي صوت من الميكروفون. اختر ميكروفونًا آخر، أو اكتب بدلًا من ذلك."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "ملاحظات (اختياري)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "لم يتغير شيء على الشاشة، لذا لم ينجح ذلك."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "لا يوجد هنا ما يحوّل الكلام إلى نص. وصّل مزوّد صوت يدعم النسخ، أو اكتب بدلاً من ذلك."
 
@@ -11673,9 +11693,9 @@ msgstr "لا شيء مجدول"
 msgid "Nothing was done."
 msgstr "لم يتم تنفيذ أي شيء."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "لم يُسمع شيء. تأكد من اختيار الميكروفون الصحيح، أو اكتب بدلاً من ذلك."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "لم يُسمع شيء بوضوح. تحدث من مسافة أقرب أو ارفع مستوى الميكروفون، أو اكتب بدلًا من ذلك."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "ستُحذف المجموعات {names} أيضًا، بما في ذلك 
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "الميكروفون وزر الاتصال متاحان دائمًا، والصوت المدمج يعمل على Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "تعذّر تشغيل الميكروفون. أغلق التطبيقات الأخرى التي تستخدمه، أو اكتب بدلاً من ذلك."
 
@@ -18450,7 +18470,6 @@ msgstr "العمل"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "يكتب ملفًا"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "يكتب صفحة"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "جارٍ تدوين ما قلته"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

@@ -106,3 +106,36 @@ export function audioContextCtor(): (new () => AudioContext) | undefined {
   const host = window as Window & { webkitAudioContext?: typeof AudioContext };
   return host.webkitAudioContext;
 }
+
+const MICROPHONE_KEY = "lares.microphone";
+
+/** The microphone picked after the default one gave no sound; empty for the system's default. */
+export function chosenMicrophone(): string {
+  return globalThis.localStorage?.getItem(MICROPHONE_KEY) ?? "";
+}
+
+export function chooseMicrophone(deviceId: string): void {
+  globalThis.localStorage?.setItem(MICROPHONE_KEY, deviceId);
+}
+
+/** The loudness of what a meter holds, 0 to 1, read as floats: quiet speech is under 1/128. */
+export function loudness(analyser: AnalyserNode, samples: Float32Array<ArrayBuffer>): number {
+  analyser.getFloatTimeDomainData(samples);
+  let sum = 0;
+  for (const sample of samples) sum += sample * sample;
+  return Math.sqrt(sum / samples.length);
+}
+
+/** The microphone as dictation listens to it; `near` is one person close to it. */
+export function openMicrophone(near: boolean): Promise<MediaStream> {
+  const deviceId = near ? chosenMicrophone() : "";
+  return navigator.mediaDevices.getUserMedia({
+    audio: {
+      ...(deviceId ? { deviceId: { ideal: deviceId } } : {}),
+      echoCancellation: true,
+      noiseSuppression: true,
+      // Automatic gain turns the rest of the room up whenever the person is quiet.
+      ...(near ? { autoGainControl: false } : {}),
+    },
+  });
+}

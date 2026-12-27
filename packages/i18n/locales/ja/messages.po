@@ -1948,7 +1948,7 @@ msgstr "スマートフォンからの接続を許可"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "設定で音声認識を許可するか、文字起こしに対応した音声プロバイダを接続してください。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "コンピュータのプライバシー設定でマイクを許可するか、入力してください。"
 
@@ -3598,6 +3598,10 @@ msgstr "{detail} を選択"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "ボットの形や色を選ぶか、画像をアップロード"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "マイクを選択"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "補助モデルまたは予備のモデルがこのプロバイダーを
 msgid "Messaging"
 msgstr "メッセージ"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "マイク"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "マイクのエラー"
 
@@ -11325,7 +11333,7 @@ msgstr "{peerBotName}とのメッセージはまだありません。"
 msgid "No messages yet"
 msgstr "まだメッセージはありません"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "マイクが見つかりません。接続するか、入力してください。"
 
@@ -11438,6 +11446,18 @@ msgstr "検索に一致するスキルはありません。"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "スキルはまだありません"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone}から音が入っていません。別のマイクを選ぶか、入力してください。"
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "マイクから音が入っていません。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "マイクから音が入っていません。別のマイクを選ぶか、入力してください。"
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "メモ（任意）"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "画面に何も変化がなかったため、実行できませんでした。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "ここには音声を文字にできる手段がありません。文字起こしに対応した音声プロバイダを接続するか、入力してください。"
 
@@ -11673,9 +11693,9 @@ msgstr "予定はありません"
 msgid "Nothing was done."
 msgstr "何も実行されませんでした。"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "何も聞こえませんでした。正しいマイクが選ばれているか確認するか、入力してください。"
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "はっきり聞き取れませんでした。マイクに近づくか音量を上げるか、入力してください。"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "グループ{names}も、それぞれのメッセージ、ファイル�
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "マイクと通話ボタンが常に表示され、内蔵の音声が Windows でも使えます。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "マイクを開始できませんでした。マイクを使っているほかのアプリを閉じるか、入力してください。"
 
@@ -18450,7 +18470,6 @@ msgstr "仕事"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "ファイルを書いています"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "ページを書いています"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "話した内容を書き起こしています"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

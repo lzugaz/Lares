@@ -1948,7 +1948,7 @@ msgstr "אפשר חיבור מטלפונים"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "יש לאפשר זיהוי דיבור בהגדרות, או לחבר ספק קול שמתמלל."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "יש לאפשר את המיקרופון בהגדרות הפרטיות של המחשב, או להקליד במקום."
 
@@ -3598,6 +3598,10 @@ msgstr "בחירה ב-{detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "בחירת צורה או צבע לבוט, או העלאת תמונה"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "בחירת מיקרופון"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "הודעות, קבצים, הוראות לבוטים, זיכרונות ו
 msgid "Messaging"
 msgstr "הודעות"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "מיקרופון"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "המיקרופון נכשל"
 
@@ -11325,7 +11333,7 @@ msgstr "עדיין אין הודעות עם {peerBotName}."
 msgid "No messages yet"
 msgstr "עדיין אין הודעות"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "לא נמצא מיקרופון. אפשר לחבר אחד, או להקליד במקום."
 
@@ -11438,6 +11446,18 @@ msgstr "אין מיומנויות שתואמות לחיפוש."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "עדיין אין מיומנויות"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "לא מגיע צליל מ-{microphone}. בחרו מיקרופון אחר, או הקלידו."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "לא מגיע צליל מהמיקרופון."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "לא מגיע צליל מהמיקרופון. בחרו מיקרופון אחר, או הקלידו."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "הערות (אופציונלי)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "שום דבר לא השתנה במסך, ולכן זה לא עבד."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "אין כאן דבר שיכול להפוך דיבור לטקסט. אפשר לחבר ספק קול שמתמלל, או להקליד במקום."
 
@@ -11673,9 +11693,9 @@ msgstr "אין פריטים מתוכננים"
 msgid "Nothing was done."
 msgstr "לא בוצעה שום פעולה."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "לא נשמע דבר. כדאי לבדוק שנבחר המיקרופון הנכון, או להקליד במקום."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "לא נשמע דבר בבירור. דברו קרוב יותר או הגבירו את המיקרופון, או הקלידו."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "גם הקבוצות {names} יימחקו, כולל ההודעות, הק�
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "המיקרופון וכפתור השיחה תמיד זמינים, והקול המובנה עובד ב-Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "לא ניתן היה להפעיל את המיקרופון. אפשר לסגור אפליקציות אחרות שמשתמשות בו, או להקליד במקום."
 
@@ -18450,7 +18470,6 @@ msgstr "עבודה"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "כותב קובץ"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "כותב דף"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "כותב את מה שאמרת"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

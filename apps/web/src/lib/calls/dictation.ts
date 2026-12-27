@@ -18,6 +18,8 @@ import { errorText, voiceAccountErrorText } from "../query/user-error.js";
 import type { SpeechRecognitionLike } from "./dictation-engine.js";
 import {
   audioContextCtor,
+  loudness,
+  openMicrophone,
   recognitionLanguage,
   speechRecognitionCtor,
   transcriptionLanguage,
@@ -25,6 +27,12 @@ import {
   webSpeechAvailable,
   webSpeechNeedsServerFallback,
 } from "./dictation-engine.js";
+import {
+  logHearing,
+  microphoneError,
+  noTranscriberMessage,
+  unheard,
+} from "./dictation-messages.js";
 import { blobToBase64, readTranscriptionBody } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
@@ -43,6 +51,8 @@ export type DictationSnapshot = {
   error?: string;
   /** This attempt was lost, not the microphone: listening again is worth it. */
   retryable?: boolean;
+  /** The microphone gave no sound at all, so choosing another one is what helps. */
+  silentMicrophone?: boolean;
 };
 
 const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
@@ -66,6 +76,8 @@ const PARTIAL_BUDGET_MS = 1_500;
 /** How often a recording nobody has spoken into starts over, so it does not fill with silence. */
 const UNHEARD_RESTART_MS = 2_000;
 const NEAR_LEVEL_FADE = 0.9;
+/** Under this a microphone gives nothing, not even the noise of a quiet room. */
+const FLAT_LEVEL = 0.0001;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
 
 /**
@@ -74,6 +86,8 @@ export const MAX_ENDPOINT_RECORDING_MS = 30_000;
  * an immediate restart turns into a stream of beeps. Back off, then hand the microphone
  * over instead of hammering it.
  */
+export { noTranscriberMessage };
+
 const RESTART_SHORT_SESSION_MS = 400;
 const RESTART_BACKOFF_AFTER = 2;
 const RESTART_BACKOFF_MS = 900;
@@ -106,6 +120,13 @@ export class Dictation {
   private unheardTimer: ReturnType<typeof setTimeout> | undefined;
   /** When a voice was last heard in this turn, for how long it took to act on it. */
   private voiceAt = 0;
+  /** The loudest this turn got, the microphone's name, and how its words were fetched. */
+  private peak = 0;
+  private microphone = "";
+  private transcription: "none" | "ok" | "failed" | "timed-out" = "none";
+  private audioState = "none";
+  /** A turn whose end still has to be written to the desktop log. */
+  private unlogged = false;
   /** Mode of the running session: an endpoint turn reports back even without words. */
   private mode: DictationMode | null = null;
   /** The call's open microphone, kept across turns so no word is lost while it reopens. */
@@ -174,6 +195,16 @@ export class Dictation {
   }
 
   private set(next: DictationSnapshot) {
+    if (next.status === "idle" && this.unlogged) {
+      this.unlogged = false;
+      logHearing({
+        audio: this.audioState,
+        microphone: Boolean(this.microphone),
+        peak: Number(this.peak.toFixed(4)),
+        transcription: this.transcription,
+        sinceVoiceMs: this.voiceAt ? Date.now() - this.voiceAt : null,
+      });
+    }
     this.snapshot = next;
     for (const watcher of [...this.watchers]) watcher(next);
   }
@@ -273,6 +304,11 @@ export class Dictation {
     this.unheardMs = opts.unheardMs;
     this.reportEmpty = Boolean(opts.reportEmpty);
     this.voiceAt = 0;
+    this.peak = 0;
+    this.microphone = "";
+    this.transcription = "none";
+    this.audioState = "none";
+    this.unlogged = this.near;
     this.set({ status: "listening", transcript: "" });
     this.expectVoice();
     const transcribe = Boolean(opts.transcribe);
@@ -464,14 +500,7 @@ export class Dictation {
     }
     for (const track of held?.stream.getTracks() ?? []) track.stop();
     this.held = null;
-    return navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        // Automatic gain turns the rest of the room up whenever the person is quiet.
-        ...(this.near ? { autoGainControl: false } : {}),
-      },
-    });
+    return openMicrophone(this.near);
   }
 
   private async listenRecorder(
@@ -500,6 +529,7 @@ export class Dictation {
       return;
     }
     if (callId !== undefined) this.held = { callId, stream };
+    this.microphone = stream.getAudioTracks?.()[0]?.label ?? "";
     // Without echo cancellation a playing reply would interrupt itself.
     const cancelsEcho = stream.getAudioTracks?.()[0]?.getSettings?.().echoCancellation !== false;
     // Prior text may end the turn on a quiet gap. It is not energy in this recording:
@@ -597,23 +627,20 @@ export class Dictation {
       source.connect(analyser);
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
-      const data = new Uint8Array(analyser.fftSize);
+      this.audioState = ctx.state;
+      const data = new Float32Array(analyser.fftSize);
       const near = this.near;
       const activity = near
         ? createNearVoiceActivity(this.nearLevel)
         : createVoiceActivity(this.callerLevel);
       let interrupts = false;
       this.sampleInput = () => {
+        this.audioState = ctx.state;
         if (this.token !== mine || ctx.state !== "running") return false;
-        analyser.getByteTimeDomainData(data);
-        let sum = 0;
-        for (const sample of data) {
-          const n = (sample - 128) / 128;
-          sum += n * n;
-        }
         this.speechSamples += 1;
         const playing = this.interrupt !== null;
-        const level = Math.sqrt(sum / data.length);
+        const level = loudness(analyser, data);
+        this.peak = Math.max(this.peak, level);
         const heard = activity.hear(level, playing);
         if (heard.speaking && near && !playing)
           this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
@@ -659,7 +686,8 @@ export class Dictation {
         }
         if (endpoint && !this.endpointArmed) {
           unheardFor += ENDPOINT_TICK_MS;
-          if (unheardFor >= UNHEARD_RESTART_MS) {
+          // With a limit on the wait, the whole of it is kept, so no first word is cut.
+          if (unheardFor >= UNHEARD_RESTART_MS && !this.unheardMs) {
             unheardFor = 0;
             restarted = true;
             // Someone who has moved back, or changed microphone, is heard again after a moment.
@@ -827,7 +855,12 @@ export class Dictation {
         this.finish(this.prefix, mine);
         return;
       }
-      this.set({ ...IDLE, error: t`Didn't catch that.`, retryable: true });
+      this.set({
+        ...(this.near
+          ? unheard(this.peak < FLAT_LEVEL, this.microphone)
+          : { ...IDLE, error: t`Didn't catch that.` }),
+        retryable: true,
+      });
       return;
     }
     const blob = new Blob(this.chunks, { type: this.chunks[0]?.type || "audio/webm" });
@@ -848,6 +881,7 @@ export class Dictation {
       const ahead = early ? await early : null;
       if (this.token !== mine) return;
       if (ahead !== null) {
+        this.transcription = "ok";
         this.finish(this.withPrefix(ahead), mine);
         return;
       }
@@ -856,6 +890,7 @@ export class Dictation {
       if (!result) return;
       const { res, body } = result;
       if (this.token !== mine) return;
+      this.transcription = res.ok ? "ok" : "failed";
       if (!res.ok) {
         if (body.code === "AI_CONSENT_REQUIRED") invalidateVoiceConsent();
         const message = voiceAccountErrorText(body) ?? body.error ?? couldNotTranscribe;
@@ -868,6 +903,7 @@ export class Dictation {
       // means the deadline timer fired. Browsers may reject fetch as AbortError
       // instead of signal.reason; surface the timeout either way.
       if (this.token !== mine) return;
+      this.transcription = abort.signal.aborted || isAbortError(error) ? "timed-out" : "failed";
       if (abort.signal.aborted || isAbortError(error)) {
         this.failListening(mine, timedOutMessage, { retryable: true });
         return;
@@ -876,6 +912,11 @@ export class Dictation {
     } finally {
       if (this.transcribeAbort === abort) this.transcribeAbort = null;
     }
+  }
+
+  /** The microphone has given no sound at all since this turn began. */
+  get silent(): boolean {
+    return this.recording && this.peak < FLAT_LEVEL;
   }
 
   /** When a voice was last heard in the latest turn; 0 when none was. */
@@ -896,11 +937,12 @@ export class Dictation {
     const mine = this.token;
     this.unheardTimer = setTimeout(() => {
       if (this.token !== mine || this.endpointArmed || this.snapshot.transcript) return;
+      const state = unheard(this.peak < FLAT_LEVEL, this.microphone);
+      // Logged by the state that follows, not as a plain stop.
+      this.unlogged = false;
       this.stop();
-      this.set({
-        ...IDLE,
-        error: t`Nothing was heard. Check that the right microphone is selected, or type instead.`,
-      });
+      this.unlogged = this.near;
+      this.set(state);
     }, this.unheardMs);
   }
 
@@ -951,23 +993,6 @@ export class Dictation {
     // watches for idle itself.
     else if (mode === "endpoint" || reportEmpty) onFinal?.("");
   }
-}
-
-/** In the desktop app without a system recognizer, only a provider can turn speech into text. */
-export function noTranscriberMessage(): string {
-  return t`Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead.`;
-}
-
-/** A microphone that would not open, with the one thing that fixes it. */
-function microphoneError(error: unknown): string {
-  const name = error instanceof Error ? error.name : "";
-  if (name === "NotFoundError" || name === "OverconstrainedError")
-    return t`No microphone was found. Connect one, or type instead.`;
-  if (name === "NotAllowedError" || name === "SecurityError")
-    return t`Allow the microphone in your computer's privacy settings, or type instead.`;
-  if (name === "NotReadableError")
-    return t`The microphone could not start. Close other apps that use it, or type instead.`;
-  return errorText(error, t`Microphone failed`);
 }
 
 export const dictation = new Dictation();

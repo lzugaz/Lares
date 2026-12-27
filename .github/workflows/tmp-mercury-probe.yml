@@ -31,16 +31,16 @@ jobs:
           tar -xzf driver.tar.gz -C deny agent-desktop.exe
           Write-Host "before: $(& .\deny\agent-desktop.exe --version 2>&1)"
           Write-Host "scan $(Get-Date -f T)"
-          New-CIPolicy -FilePath deny.xml -ScanPath "$work\deny" -Level Hash -UserPEs -Deny -NoShadowCopy | Out-Null
+          New-CIPolicy -FilePath "$work\deny.xml" -ScanPath "$work\deny" -Level Hash -UserPEs -Deny -NoShadowCopy | Out-Null
           Write-Host "merge $(Get-Date -f T)"
-          Merge-CIPolicy -PolicyPaths "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml", "$work\deny.xml" -OutputFilePath merged.xml | Out-Null
-          Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny" | Out-Null
-          Set-RuleOption -FilePath merged.xml -Option 0
-          Set-RuleOption -FilePath merged.xml -Option 6
-          Set-RuleOption -FilePath merged.xml -Option 16
-          Set-RuleOption -FilePath merged.xml -Option 3 -Delete
-          Get-Content merged.xml
-          ConvertFrom-CIPolicy merged.xml policy.cip | Out-Null
+          Merge-CIPolicy -PolicyPaths "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml", "$work\deny.xml" -OutputFilePath "$work\merged.xml" | Out-Null
+          Set-CIPolicyIdInfo -FilePath "$work\merged.xml" -ResetPolicyID -PolicyName "lares-ci-deny" | Out-Null
+          Set-RuleOption -FilePath "$work\merged.xml" -Option 0
+          Set-RuleOption -FilePath "$work\merged.xml" -Option 6
+          Set-RuleOption -FilePath "$work\merged.xml" -Option 16
+          Set-RuleOption -FilePath "$work\merged.xml" -Option 3 -Delete
+          Get-Content "$work\merged.xml"
+          ConvertFrom-CIPolicy "$work\merged.xml" "$work\policy.cip" | Out-Null
           CiTool.exe --update-policy "$work\policy.cip" -json
           Start-Sleep 5
           try { Write-Host "after: $(& .\deny\agent-desktop.exe --version 2>&1)"; Write-Host "NOT BLOCKED"; exit 1 }
@@ -56,6 +56,6 @@ jobs:
         shell: cmd
         run: |
           cd /d %RUNNER_TEMP%\policy
-          powershell -NoProfile -Command "Set-RuleOption -FilePath merged.xml -Option 11 -Delete; ConvertFrom-CIPolicy merged.xml policy2.cip | Out-Null"
+          powershell -NoProfile -Command "Set-RuleOption -FilePath "$work\merged.xml" -Option 11 -Delete; ConvertFrom-CIPolicy merged.xml policy2.cip | Out-Null"
           CiTool.exe --update-policy "%RUNNER_TEMP%\policy\policy2.cip" -json
           powershell -NoProfile -Command "Start-Sleep 5; $ExecutionContext.SessionState.LanguageMode; (New-Object -ComObject Shell.Application).NameSpace('shell:AppsFolder').Items().Count; [Activator]::CreateInstance([type]::GetTypeFromProgID('Shell.Application')).NameSpace('shell:AppsFolder').Items().Count"

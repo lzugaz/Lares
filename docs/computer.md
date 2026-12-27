@@ -124,8 +124,10 @@ clicking it in settings; it must include Command, Control or Alt.
 
 **Hold the shortcut to talk**, on a Mac or Windows. Press it in any app, say what you want, such as
 "open YouTube", and let go: letting go sends. A quick tap leaves the box listening until you
-pause. It needs a way to hear you: the Mac's own speech recognition, or a
-voice provider that transcribes, which Windows always needs. After two minutes held, it stops listening and sends nothing. To
+pause. It needs a way to hear you: the Mac's own speech recognition, the
+[Whisper that comes with a Docker install](./voice-and-calls.md), or a connected voice provider that
+transcribes. A quiet microphone is heard; if one gives no sound at all, the box names it and lets
+you pick another. After two minutes held, it stops listening and sends nothing. To
 tell when you let go, Lares asks the system whether the shortcut's own keys are still down, only
 while you hold them; it reads no other key.
 
@@ -201,7 +203,7 @@ the chat history; the transcript keeps no picture of a shared screen.
 
 Live is the same box by voice, hands free: you talk, and Lares does it on your computer as you go.
 It needs the desktop app on a Mac or Windows and a way to hear you: the Mac's own speech recognition,
-or a voice provider that transcribes. No bot takes part and nothing is written to a chat.
+the Whisper that comes with a Docker install, or a voice provider that transcribes. No bot takes part and nothing is written to a chat.
 
 **It talks back.** With a voice connected in **Settings → Voice**, Mercury answers right
 away, says what it finds while it works, and goes quiet when you speak over it. Say something new to

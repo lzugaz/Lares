@@ -42,6 +42,7 @@ const SAID_AS: Record<string, string[]> = {
   powerpoint: ["Microsoft PowerPoint", "PowerPoint"],
   outlook: ["Microsoft Outlook", "Outlook", "Outlook (classic)"],
   teams: ["Microsoft Teams"],
+  code: ["Visual Studio Code"],
   "vs code": ["Visual Studio Code"],
   vscode: ["Visual Studio Code"],
   "file explorer": ["File Explorer"],

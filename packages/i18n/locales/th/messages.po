@@ -1942,7 +1942,7 @@ msgstr "อนุญาตให้โทรศัพท์เชื่อมต
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "อนุญาตการจดจำเสียงพูดในการตั้งค่า หรือเชื่อมต่อผู้ให้บริการเสียงที่ถอดเสียงเป็นข้อความได้"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "อนุญาตไมโครโฟนในการตั้งค่าความเป็นส่วนตัวของคอมพิวเตอร์ หรือพิมพ์แทน"
 
@@ -3592,6 +3592,10 @@ msgstr "เลือก {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "เลือกรูปทรงหรือสีของบอท หรืออัปโหลดรูปภาพ"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "เลือกไมโครโฟน"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10498,8 +10502,12 @@ msgstr "ข้อความ ไฟล์ คำสั่งของบอท 
 msgid "Messaging"
 msgstr "การรับส่งข้อความ"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "ไมโครโฟนขัดข้อง"
 
@@ -11319,7 +11327,7 @@ msgstr "ยังไม่มีข้อความกับ {peerBotName}"
 msgid "No messages yet"
 msgstr "ยังไม่มีข้อความ"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "ไม่พบไมโครโฟน เชื่อมต่อสักตัว หรือพิมพ์แทน"
 
@@ -11432,6 +11440,18 @@ msgstr "ไม่มีสกิลที่ตรงกับการค้น
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "ยังไม่มีสกิล"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "ไม่มีเสียงจาก {microphone} เลือกไมโครโฟนอื่นหรือพิมพ์แทน"
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "ไม่มีเสียงจากไมโครโฟน"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "ไม่มีเสียงจากไมโครโฟน เลือกตัวอื่นหรือพิมพ์แทน"
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11641,7 +11661,7 @@ msgstr "หมายเหตุ (ไม่บังคับ)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "ไม่มีอะไรเปลี่ยนบนหน้าจอ จึงทำไม่สำเร็จ"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "ที่นี่ไม่มีอะไรแปลงเสียงพูดเป็นข้อความได้ เชื่อมต่อผู้ให้บริการเสียงที่ถอดความได้ หรือพิมพ์แทน"
 
@@ -11667,9 +11687,9 @@ msgstr "ไม่มีกำหนดการ"
 msgid "Nothing was done."
 msgstr "ไม่ได้ทำอะไร"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "ไม่ได้ยินอะไรเลย ตรวจสอบว่าเลือกไมโครโฟนถูกตัว หรือพิมพ์แทน"
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "ไม่ได้ยินอะไรชัดเจน พูดใกล้ขึ้นหรือเพิ่มเสียงไมโครโฟน หรือพิมพ์แทน"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16425,7 +16445,7 @@ msgstr "กลุ่ม {names} จะถูกลบไปด้วย รว�
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "ไมค์และปุ่มโทรมีให้ใช้เสมอ และเสียงในตัวใช้งานได้บน Windows"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "เริ่มไมโครโฟนไม่ได้ ปิดแอปอื่นที่ใช้อยู่ หรือพิมพ์แทน"
 
@@ -18444,7 +18464,6 @@ msgstr "งาน"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18520,6 +18539,11 @@ msgstr "กำลังเขียนไฟล์"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "กำลังเขียนหน้า"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "กำลังเขียนสิ่งที่คุณพูด"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

@@ -161,6 +161,17 @@ export const DESKTOP_ASK_SCREEN_SETTINGS_PAGES = [
 ] as const;
 export type DesktopAskScreenSettingsPage = (typeof DESKTOP_ASK_SCREEN_SETTINGS_PAGES)[number];
 
+/** Levels and states only: never audio, words or device names. */
+export interface DesktopHearingReport {
+  /** The audio context's state, "none" when it never started. */
+  audio: string;
+  microphone: boolean;
+  /** The loudest the turn got, 0 to 1. */
+  peak: number;
+  transcription: "none" | "ok" | "failed" | "timed-out";
+  sinceVoiceMs: number | null;
+}
+
 interface LaresDesktopAskScreen {
   state: () => Promise<DesktopAskScreenState | null>;
   update: (settings: DesktopAskScreenSettings) => Promise<DesktopAskScreenState | null>;
@@ -196,9 +207,13 @@ interface LaresDesktopAskScreen {
   onControl?: (listener: (control: DesktopLiveControl) => void) => () => void;
   /**
    * The box's own page only: speed marks for the app's log. `listening` as the microphone opens;
-   * `first-step` with the time since the speech ended. Absent on older desktop releases.
+   * `first-step` with the time since the speech ended; `heard` with why a turn went as it did.
+   * The box and the Live bar. Absent on older desktop releases.
    */
-  timing?: (mark: "listening" | "first-step", elapsedMs?: number) => Promise<void>;
+  timing?: (
+    mark: "listening" | "first-step" | "heard",
+    detail?: number | DesktopHearingReport,
+  ) => Promise<void>;
   close: () => Promise<void>;
 }
 

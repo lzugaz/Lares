@@ -1949,7 +1949,7 @@ msgstr "允許手機連線"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "請在設定中允許語音辨識，或連接支援轉寫的語音服務。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "請在電腦的隱私權設定中允許使用麥克風，或改用打字。"
 
@@ -3599,6 +3599,10 @@ msgstr "選擇 {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "選擇機器人形狀和顏色，或上傳圖片"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "選擇麥克風"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10505,8 +10509,12 @@ msgstr "輔助模型或備援模型使用它時，會傳送訊息、檔案、機
 msgid "Messaging"
 msgstr "訊息"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "麥克風"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "麥克風失敗"
 
@@ -11326,7 +11334,7 @@ msgstr "還沒有與 {peerBotName} 的訊息。"
 msgid "No messages yet"
 msgstr "還沒有訊息"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "找不到麥克風。請接上一個，或改用打字。"
 
@@ -11439,6 +11447,18 @@ msgstr "沒有符合的技能。"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "尚無技能"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone} 沒有聲音。請選擇其他麥克風，或改用打字。"
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "麥克風沒有聲音。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "麥克風沒有聲音。請選擇其他麥克風，或改用打字。"
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11648,7 +11668,7 @@ msgstr "備註（選填）"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "畫面上沒有任何變化，所以沒有成功。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "這裡沒有可將語音轉成文字的功能。請連接支援轉錄的語音供應商，或改用打字。"
 
@@ -11674,9 +11694,9 @@ msgstr "沒有排定的行程"
 msgid "Nothing was done."
 msgstr "未執行任何操作。"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "什麼都沒聽到。請確認選取了正確的麥克風，或改用打字。"
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "沒有聽清楚任何內容。請靠近一點說話或調高麥克風音量，或改用打字。"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16432,7 +16452,7 @@ msgstr "群組 {names} 也會被刪除，包括其中的訊息、檔案和頁面
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "麥克風和通話按鈕一直都在，內建語音也能在 Windows 上使用。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "麥克風無法啟動。請關閉其他正在使用它的應用程式，或改用打字。"
 
@@ -18451,7 +18471,6 @@ msgstr "工作"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18527,6 +18546,11 @@ msgstr "正在寫入檔案"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "正在撰寫頁面"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "正在記下你說的話"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

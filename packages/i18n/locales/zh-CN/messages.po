@@ -1948,7 +1948,7 @@ msgstr "允许手机连接"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "请在设置中允许语音识别，或连接支持转写的语音提供商。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "请在电脑的隐私设置中允许使用麦克风，或改为打字。"
 
@@ -3598,6 +3598,10 @@ msgstr "选择 {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "选择 Bot 形状和颜色，或上传图片"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "选择麦克风"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "辅助模型或备用模型使用它时，会发送消息、文件、Bot
 msgid "Messaging"
 msgstr "消息"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "麦克风"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "麦克风失败"
 
@@ -11325,7 +11333,7 @@ msgstr "还没有与 {peerBotName} 的消息。"
 msgid "No messages yet"
 msgstr "还没有消息"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "未找到麦克风。请连接一个，或改为打字。"
 
@@ -11438,6 +11446,18 @@ msgstr "没有匹配的技能。"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "暂无技能"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone} 没有声音。请选择其他麦克风，或改为打字。"
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "麦克风没有声音。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "麦克风没有声音。请选择其他麦克风，或改为打字。"
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "备注（可选）"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "屏幕上没有任何变化，因此未成功。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "这里没有可将语音转为文字的功能。请连接支持转写的语音服务商，或改为打字。"
 
@@ -11673,9 +11693,9 @@ msgstr "暂无安排"
 msgid "Nothing was done."
 msgstr "未执行任何操作。"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "什么都没听到。请检查是否选择了正确的麦克风，或改为打字。"
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "没有听清任何内容。请靠近一些说话或调高麦克风音量，或改为打字。"
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "群组 {names} 也会被删除，包括其中的消息、文件和页面
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "麦克风和通话按钮始终可用，内置语音也能在 Windows 上使用。"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "麦克风无法启动。请关闭正在使用它的其他应用，或改为打字。"
 
@@ -18450,7 +18470,6 @@ msgstr "工作"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "正在写入文件"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "正在撰写页面"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "正在记录你说的话"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

@@ -1,7 +1,7 @@
 import type { DesktopAskScreenCapture, DesktopAskScreenComputer } from "@lares/contracts";
 import { newClientId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
-import { Button, Textarea } from "@lares/ui-web";
+import { Button, OptionSelect, Textarea } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Mic, X } from "lucide-react";
@@ -10,11 +10,13 @@ import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
 import { dictation, noTranscriberMessage, webSpeechAvailable } from "../../lib/calls/dictation";
+import { chooseMicrophone, chosenMicrophone } from "../../lib/calls/dictation-engine";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
+import { useMicLevel } from "../live/use-mic-level";
 import { ScreenHelperView } from "../screen-helper/ScreenHelperView";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
 import {
@@ -26,7 +28,7 @@ import { createHeldTalk } from "./held-talk";
 /** Held at least this long, the microphone button is let go of to send. */
 const HOLD_MS = 500;
 /** How long the box listens for a first word before it says it heard none. */
-const UNHEARD_MS = 6_000;
+const UNHEARD_MS = 4_000;
 
 type Voice = Awaited<ReturnType<typeof rpc.voice.status>>;
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
@@ -63,6 +65,9 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const [voiceFix, setVoiceFix] = useState(false);
   const [heard, setHeard] = useState<"idle" | "listening" | "transcribing">("idle");
   const listening = heard !== "idle";
+  const level = useMicLevel(heard === "listening");
+  /** Offered when the microphone in use gave no sound at all. */
+  const [microphones, setMicrophones] = useState<{ value: string; label: string }[]>([]);
   const input = useRef<HTMLTextAreaElement>(null);
   /** What is still to be timed: the microphone opening, then the first step of what was said. */
   const timing = useRef<{ listening: boolean; spokeAt: number }>({ listening: false, spokeAt: 0 });
@@ -101,6 +106,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       setQuestion("");
       setProblem("");
       setVoiceFix(false);
+      setMicrophones([]);
       setCapture(null);
       void ask.take().then(setCapture);
       void ask.computer?.().then((found) => {
@@ -118,7 +124,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const deviceId = computer?.allowed ? computer.deviceId : undefined;
   useEffect(
     () =>
-      dictation.subscribe(({ status, transcript, error }) => {
+      dictation.subscribe(({ status, transcript, error, silentMicrophone }) => {
         setHeard(status);
         if (timing.current.listening && dictation.recording) {
           timing.current.listening = false;
@@ -129,9 +135,18 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
         if (transcript && deviceId !== undefined && !talk.down())
           session.hear(transcript, { deviceId });
         if (error) setProblem(error);
+        if (silentMicrophone) void bestEffort("list the microphones", findMicrophones());
       }),
     [ask, session, deviceId, talk],
   );
+  async function findMicrophones() {
+    const found = await navigator.mediaDevices.enumerateDevices?.();
+    setMicrophones(
+      (found ?? [])
+        .filter((device) => device.kind === "audioinput" && device.label && device.deviceId)
+        .map((device) => ({ value: device.deviceId, label: device.label })),
+    );
+  }
   const stepped = state.steps.length > 0;
   useEffect(() => {
     const { spokeAt } = timing.current;
@@ -199,11 +214,14 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   function startListening(mode: "endpoint" | "hold", status: Voice | undefined) {
     setProblem("");
     setVoiceFix(false);
+    setMicrophones([]);
     if (!status) return setProblem(t`Lares could not be reached to listen. Type instead.`);
     if (!status.transcribe && !webSpeechAvailable()) {
       setVoiceFix(true);
       return setProblem(noTranscriberMessage());
     }
+    // The local transcriber loads while the person is still speaking.
+    if (status.transcribe) void bestEffort("load the transcriber", rpc.voice.warm());
     void dictation.listen({
       mode,
       transcribe: Boolean(status.transcribe),
@@ -266,7 +284,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
               heard === "listening"
                 ? t`Listening. Speak, or type.`
                 : heard === "transcribing"
-                  ? t`Working`
+                  ? t`Writing down what you said`
                   : t`Open Chrome and a new tab`
             }
             className="min-h-16 resize-none pe-11"
@@ -292,7 +310,9 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             size="icon-sm"
             aria-label={listening ? t`Stop listening` : t`Speak`}
             aria-pressed={listening}
-            className={`absolute end-1.5 top-1.5 ${listening ? "bg-primary text-primary-foreground motion-safe:animate-pulse" : "text-muted-foreground"}`}
+            className={`absolute end-1.5 top-1.5 ${listening ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            // Grows with the voice, so the person sees they are heard.
+            style={{ scale: String(1 + level * 0.35) }}
             onPointerDown={(event) => {
               if (event.button) return;
               heldSince.current = listening ? 0 : Date.now();
@@ -344,6 +364,19 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             <Notice tone="error" className="w-full">
               {problem}
             </Notice>
+            {microphones.length > 1 ? (
+              <OptionSelect
+                aria-label={t`Microphone`}
+                size="sm"
+                value={chosenMicrophone() || null}
+                placeholder={t`Choose a microphone`}
+                options={microphones}
+                onValueChange={(id) => {
+                  chooseMicrophone(id);
+                  listen();
+                }}
+              />
+            ) : null}
             {voiceFix && ask.openSettings ? (
               <Button size="sm" onClick={() => openSettings("voice")}>
                 {t`Open settings`}

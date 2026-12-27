@@ -1948,7 +1948,7 @@ msgstr "Cho phép điện thoại kết nối"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Cho phép nhận dạng giọng nói trong Cài đặt, hoặc kết nối một nhà cung cấp giọng nói có phiên âm."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "Cho phép micrô trong cài đặt quyền riêng tư của máy tính, hoặc gõ thay thế."
 
@@ -3598,6 +3598,10 @@ msgstr "Chọn {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Chọn hình dạng, màu cho trợ lý, hoặc tải lên một ảnh"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Chọn micrô"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "Tin nhắn, tệp, chỉ dẫn của trợ lý, bộ nhớ và nội dun
 msgid "Messaging"
 msgstr "Nhắn tin"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Micrô"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Micro gặp lỗi"
 
@@ -11325,7 +11333,7 @@ msgstr "Chưa có tin nhắn nào với {peerBotName}."
 msgid "No messages yet"
 msgstr "Chưa có tin nhắn"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "Không tìm thấy micrô. Hãy cắm một cái hoặc gõ thay thế."
 
@@ -11438,6 +11446,18 @@ msgstr "Không có kỹ năng nào khớp tìm kiếm."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Chưa có kỹ năng"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Không có âm thanh từ {microphone}. Hãy chọn micrô khác hoặc nhập chữ."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Không có âm thanh từ micrô."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Không có âm thanh từ micrô. Hãy chọn micrô khác hoặc nhập chữ."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "Ghi chú (không bắt buộc)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "Màn hình không có gì thay đổi, nên thao tác đó không thành công."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "Ở đây không có gì chuyển được lời nói thành văn bản. Hãy kết nối nhà cung cấp giọng nói có chép lời, hoặc gõ thay thế."
 
@@ -11673,9 +11693,9 @@ msgstr "Chưa có lịch"
 msgid "Nothing was done."
 msgstr "Không có gì được thực hiện."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "Không nghe thấy gì. Kiểm tra xem đã chọn đúng micrô chưa, hoặc gõ thay thế."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Không nghe rõ gì. Hãy nói gần hơn hoặc tăng âm lượng micrô, hoặc nhập chữ."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "Các nhóm {names} cũng sẽ bị xoá, kèm tin nhắn, tệp và tran
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Micrô và nút Gọi luôn có sẵn, và giọng nói tích hợp hoạt động trên Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "Không khởi động được micrô. Đóng các ứng dụng khác đang dùng nó, hoặc gõ thay thế."
 
@@ -18450,7 +18470,6 @@ msgstr "Công việc"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "Đang viết tệp"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Đang viết trang"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Đang chép lại lời bạn nói"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

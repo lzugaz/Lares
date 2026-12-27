@@ -1948,7 +1948,7 @@ msgstr "Telefonların bağlanmasına izin ver"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Ayarlar'da konuşma tanımaya izin ver veya yazıya döken bir ses sağlayıcısı bağla."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "Bilgisayarınızın gizlilik ayarlarından mikrofona izin verin veya yazın."
 
@@ -3598,6 +3598,10 @@ msgstr "{detail} seç"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Bir bot şekli ve rengi seçin veya görüntü yükleyin"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Mikrofon seçin"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "Yardımcı veya yedek bir model onu kullandığında mesajlar, dosyalar,
 msgid "Messaging"
 msgstr "Mesajlaşma"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Mikrofon"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Mikrofon hatası"
 
@@ -11325,7 +11333,7 @@ msgstr "{peerBotName} ile henüz mesaj yok."
 msgid "No messages yet"
 msgstr "Henüz mesaj yok"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "Mikrofon bulunamadı. Bir tane bağlayın veya yazın."
 
@@ -11438,6 +11446,18 @@ msgstr "Aramanla eşleşen beceri yok."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Henüz beceri yok"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone} cihazından ses gelmiyor. Başka bir mikrofon seçin veya yazın."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Mikrofondan ses gelmiyor."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Mikrofondan ses gelmiyor. Başka birini seçin veya yazın."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "Notlar (isteğe bağlı)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "Ekranda hiçbir şey değişmedi, yani işlem olmadı."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "Burada konuşmayı metne dönüştürebilecek bir şey yok. Döküm yapan bir ses sağlayıcısı bağlayın veya yazın."
 
@@ -11673,9 +11693,9 @@ msgstr "Planlanan bir şey yok"
 msgid "Nothing was done."
 msgstr "Hiçbir şey yapılmadı."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "Hiçbir şey duyulmadı. Doğru mikrofonun seçili olduğunu kontrol edin veya yazın."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Net bir şey duyulmadı. Daha yakından konuşun veya mikrofonun sesini açın ya da yazın."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "{names} grupları da mesajları, dosyaları ve sayfalarıyla birlikte si
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Mikrofon ve Ara düğmesi her zaman orada, yerleşik ses de Windows’ta çalışıyor."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "Mikrofon başlatılamadı. Onu kullanan diğer uygulamaları kapatın veya yazın."
 
@@ -18450,7 +18470,6 @@ msgstr "İş"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "Dosya yazılıyor"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Sayfa yazılıyor"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Söyledikleriniz yazıya dökülüyor"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

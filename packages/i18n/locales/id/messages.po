@@ -1942,7 +1942,7 @@ msgstr "Izinkan ponsel terhubung"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Izinkan pengenalan suara di Pengaturan, atau hubungkan penyedia suara yang mendukung transkripsi."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "Izinkan mikrofon di pengaturan privasi komputer Anda, atau ketik saja."
 
@@ -3592,6 +3592,10 @@ msgstr "Pilih {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Pilih bentuk bot, warna, atau unggah gambar"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Pilih mikrofon"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10498,8 +10502,12 @@ msgstr "Pesan, file, instruksi bot, memori, dan konten aplikasi terhubung dikiri
 msgid "Messaging"
 msgstr "Perpesanan"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Mikrofon"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Mikrofon gagal"
 
@@ -11319,7 +11327,7 @@ msgstr "Belum ada pesan dengan {peerBotName}."
 msgid "No messages yet"
 msgstr "Belum ada pesan"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "Mikrofon tidak ditemukan. Sambungkan satu, atau ketik saja."
 
@@ -11432,6 +11440,18 @@ msgstr "Tidak ada keterampilan yang cocok dengan pencarian Anda."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Belum ada keterampilan"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Tidak ada suara dari {microphone}. Pilih mikrofon lain, atau ketik saja."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Tidak ada suara dari mikrofon."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Tidak ada suara dari mikrofon. Pilih mikrofon lain, atau ketik saja."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11641,7 +11661,7 @@ msgstr "Catatan (opsional)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "Tidak ada yang berubah di layar, jadi itu tidak berhasil."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "Tidak ada yang bisa mengubah ucapan menjadi teks di sini. Hubungkan penyedia suara yang bisa mentranskripsi, atau ketik saja."
 
@@ -11667,9 +11687,9 @@ msgstr "Tidak ada jadwal"
 msgid "Nothing was done."
 msgstr "Tidak ada yang dilakukan."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "Tidak terdengar apa pun. Periksa apakah mikrofon yang benar sudah dipilih, atau ketik saja."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Tidak ada yang terdengar jelas. Bicaralah lebih dekat atau naikkan volume mikrofon, atau ketik saja."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16425,7 +16445,7 @@ msgstr "Grup {names} juga akan dihapus, termasuk pesan, file, dan halamannya."
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Mikrofon dan tombol Panggil selalu ada, dan suara bawaan berfungsi di Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "Mikrofon tidak dapat dimulai. Tutup aplikasi lain yang memakainya, atau ketik saja."
 
@@ -18444,7 +18464,6 @@ msgstr "Pekerjaan"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18520,6 +18539,11 @@ msgstr "Menulis file"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Menulis halaman"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Menuliskan ucapan Anda"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

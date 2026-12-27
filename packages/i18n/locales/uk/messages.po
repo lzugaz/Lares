@@ -1943,7 +1943,7 @@ msgstr "Дозволити підключення телефонів"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Дозвольте розпізнавання мовлення в налаштуваннях або під'єднайте постачальника голосу, який транскрибує."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "Дозвольте мікрофон у налаштуваннях конфіденційності комп’ютера або друкуйте."
 
@@ -3593,6 +3593,10 @@ msgstr "Вибрати {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Виберіть форму й колір бота або завантажте зображення"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Виберіть мікрофон"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10499,8 +10503,12 @@ msgstr "Повідомлення, файли, інструкції ботів, �
 msgid "Messaging"
 msgstr "Обмін повідомленнями"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Мікрофон"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Мікрофон не працює"
 
@@ -11320,7 +11328,7 @@ msgstr "З {peerBotName} ще немає повідомлень."
 msgid "No messages yet"
 msgstr "Повідомлень ще немає"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "Мікрофон не знайдено. Під’єднайте його або друкуйте."
 
@@ -11433,6 +11441,18 @@ msgstr "Жодна навичка не збігається з пошуком."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Навичок ще немає"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Від пристрою {microphone} немає звуку. Виберіть інший мікрофон або введіть текст."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Від мікрофона немає звуку."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Від мікрофона немає звуку. Виберіть інший або введіть текст."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11642,7 +11662,7 @@ msgstr "Нотатки (необов'язково)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "На екрані нічого не змінилося, тож це не спрацювало."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "Тут нічим перетворити мовлення на текст. Підключіть голосового провайдера з розшифруванням або друкуйте."
 
@@ -11668,9 +11688,9 @@ msgstr "Нічого не заплановано"
 msgid "Nothing was done."
 msgstr "Нічого не зроблено."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "Нічого не чути. Перевірте, чи вибрано правильний мікрофон, або друкуйте."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Нічого не вдалося чітко почути. Говоріть ближче чи збільште гучність мікрофона або введіть текст."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16426,7 +16446,7 @@ msgstr "Групи {names} теж буде видалено, разом із п�
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Мікрофон і кнопка дзвінка завжди на місці, а вбудований голос працює у Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "Не вдалося запустити мікрофон. Закрийте інші програми, які його використовують, або друкуйте."
 
@@ -18445,7 +18465,6 @@ msgstr "Робота"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18521,6 +18540,11 @@ msgstr "Пише файл"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Пише сторінку"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Записую сказане"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

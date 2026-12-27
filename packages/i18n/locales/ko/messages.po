@@ -1948,7 +1948,7 @@ msgstr "휴대전화 연결 허용"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "설정에서 음성 인식을 허용하거나, 텍스트 변환을 지원하는 음성 서비스를 연결하세요."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "컴퓨터의 개인정보 보호 설정에서 마이크를 허용하거나 직접 입력하세요."
 
@@ -3598,6 +3598,10 @@ msgstr "{detail} 선택"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "봇 모양과 색을 고르거나 이미지를 업로드하세요"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "마이크 선택"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "보조 모델이나 백업 모델이 이 서비스를 사용하면 메�
 msgid "Messaging"
 msgstr "메시징"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "마이크"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "마이크를 사용할 수 없습니다."
 
@@ -11325,7 +11333,7 @@ msgstr "{peerBotName}와의 메시지가 아직 없습니다."
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "마이크를 찾을 수 없습니다. 연결하거나 직접 입력하세요."
 
@@ -11438,6 +11446,18 @@ msgstr "검색과 일치하는 스킬이 없습니다."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "아직 스킬이 없습니다"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone}에서 소리가 들어오지 않습니다. 다른 마이크를 선택하거나 직접 입력하세요."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "마이크에서 소리가 들어오지 않습니다."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "마이크에서 소리가 들어오지 않습니다. 다른 마이크를 선택하거나 직접 입력하세요."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "메모 (선택 사항)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "화면에 아무 변화가 없어 실행되지 않았습니다."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "여기에는 음성을 텍스트로 바꿀 수 있는 것이 없습니다. 받아쓰기를 지원하는 음성 제공업체를 연결하거나 직접 입력하세요."
 
@@ -11673,9 +11693,9 @@ msgstr "예정된 일정 없음"
 msgid "Nothing was done."
 msgstr "아무 작업도 하지 않았습니다."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "아무 소리도 들리지 않았습니다. 올바른 마이크가 선택되어 있는지 확인하거나 직접 입력하세요."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "분명하게 들리지 않았습니다. 더 가까이에서 말하거나 마이크 음량을 높이거나 직접 입력하세요."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "{names} 그룹도 각 그룹의 메시지, 파일, 페이지와 함께 �
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "마이크와 통화 버튼이 항상 표시되고, 기본 음성이 Windows에서도 작동해요."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "마이크를 시작할 수 없습니다. 마이크를 사용하는 다른 앱을 닫거나 직접 입력하세요."
 
@@ -18450,7 +18470,6 @@ msgstr "업무"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "파일 작성 중"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "페이지 작성 중"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "말한 내용을 받아 적는 중"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
+import { dictation } from "../../lib/calls/dictation";
 import { pendingVoiceConsent, subscribeVoiceConsent } from "../../lib/calls/voice-consent";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useSpaceQueries } from "../../lib/query/query";
@@ -57,6 +58,7 @@ function LiveBar({ live }: { live: LiveBridge }) {
 
 /** How long the bar says how a request ended. */
 const RESULT_MS = 2_000;
+const SILENT_MS = 4_000;
 
 function LiveControls({
   engine,
@@ -75,11 +77,18 @@ function LiveControls({
   const work = useSyncExternalStore(helper.subscribe, helper.state);
   const consent = useSyncExternalStore(subscribeVoiceConsent, pendingVoiceConsent);
   const failed = state.phase === "failed";
+  const ears = useSyncExternalStore(
+    (changed) => dictation.subscribe(changed),
+    () => dictation.state.status,
+  );
+  // Live listens until stopped, so a microphone that gives nothing has to be said while it does.
+  const [silent, setSilent] = useState(false);
+  useTimeout(() => setSilent(dictation.silent), ears === "listening" ? SILENT_MS : null);
   // Small unless there is something to read or tap: a reply nobody can say is read here.
   const reading = Boolean(
     work.ask || work.problem || (!spoken && work.text && work.status === "done"),
   );
-  const expanded = reading || Boolean(state.problem || consent);
+  const expanded = reading || Boolean(state.problem || consent || silent);
   useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const level = useMicLevel(!failed && state.phase !== "starting" && state.phase !== "ended");
   const step = work.steps.at(-1);
@@ -106,7 +115,9 @@ function LiveControls({
                 ? work.stopped
                   ? t`Stopped`
                   : t`Done`
-                : t`Listening`;
+                : ears === "transcribing"
+                  ? t`Writing down what you said`
+                  : t`Listening`;
   const openSettings = desktopBridge()?.askScreen?.openSettings;
 
   return (
@@ -130,6 +141,9 @@ function LiveControls({
         </Button>
       </div>
       {state.problem ? <Notice tone="error">{state.problem}</Notice> : null}
+      {silent && !state.problem ? (
+        <Notice tone="error">{t`No sound is coming from the microphone.`}</Notice>
+      ) : null}
       {failed || state.deaf ? (
         <Button
           size="sm"

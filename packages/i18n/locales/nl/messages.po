@@ -1948,7 +1948,7 @@ msgstr "Telefoons toestaan verbinding te maken"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Sta spraakherkenning toe in Instellingen, of koppel een spraakprovider die transcribeert."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Allow the microphone in your computer's privacy settings, or type instead."
 msgstr "Sta de microfoon toe in de privacy-instellingen van je computer, of typ in plaats daarvan."
 
@@ -3598,6 +3598,10 @@ msgstr "{detail} kiezen"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Kies een botvorm, kleur of upload een afbeelding"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Kies een microfoon"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -10504,8 +10508,12 @@ msgstr "Berichten, bestanden, botinstructies, herinneringen en content van gekop
 msgid "Messaging"
 msgstr "Berichten"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Microfoon"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Microfoon mislukt"
 
@@ -11325,7 +11333,7 @@ msgstr "Nog geen berichten met {peerBotName}."
 msgid "No messages yet"
 msgstr "Nog geen berichten"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "No microphone was found. Connect one, or type instead."
 msgstr "Geen microfoon gevonden. Sluit er een aan, of typ in plaats daarvan."
 
@@ -11438,6 +11446,18 @@ msgstr "Geen skills gevonden voor je zoekopdracht."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Nog geen skills"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Er komt geen geluid uit {microphone}. Kies een andere microfoon of typ in plaats daarvan."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Er komt geen geluid uit de microfoon."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Er komt geen geluid uit de microfoon. Kies een andere of typ in plaats daarvan."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11647,7 +11667,7 @@ msgstr "Notities (optioneel)"
 msgid "Nothing changed on screen, so that did not work."
 msgstr "Er veranderde niets op het scherm, dus dat is niet gelukt."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
 msgstr "Niets hier kan spraak in tekst omzetten. Koppel een spraakaanbieder die transcribeert, of typ in plaats daarvan."
 
@@ -11673,9 +11693,9 @@ msgstr "Niets gepland"
 msgid "Nothing was done."
 msgstr "Er is niets gedaan."
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Nothing was heard. Check that the right microphone is selected, or type instead."
-msgstr "Niets gehoord. Controleer of de juiste microfoon is gekozen, of typ in plaats daarvan."
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Er was niets duidelijk te horen. Spreek dichterbij of zet de microfoon harder, of typ in plaats daarvan."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -16431,7 +16451,7 @@ msgstr "De groepen {names} worden ook verwijderd, inclusief hun berichten, besta
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "De microfoon en de belknop zijn er altijd, en de ingebouwde stem werkt op Windows."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "The microphone could not start. Close other apps that use it, or type instead."
 msgstr "De microfoon kon niet starten. Sluit andere apps die hem gebruiken, of typ in plaats daarvan."
 
@@ -18450,7 +18470,6 @@ msgstr "Werk"
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
@@ -18526,6 +18545,11 @@ msgstr "Schrijft een bestand"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Schrijft een pagina"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Wat je zei wordt opgeschreven"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"
