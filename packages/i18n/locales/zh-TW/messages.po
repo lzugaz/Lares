@@ -1229,7 +1229,7 @@ msgstr "以看板管理機器人可處理的工單"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "A message's menu can open a GitHub issue about a bad answer."
-msgstr "可以從訊息選單針對不佳的回答提交 GitHub issue。"
+msgstr "可以從訊息選單針對不佳的回答提交 GitHub 議題。"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
