@@ -146,18 +146,21 @@ export class Room {
   message(socket: RelaySocket, data: string | Uint8Array): void {
     const meta = socket.meta();
     if (meta.role === "gone") return;
-    if (data.length > MAX_WIRE_MESSAGE + PEER_PREFIX) {
-      return this.close(socket, RELAY_CLOSE.tooLarge);
-    }
-    if (this.overBudget(socket, data.length)) return this.close(socket, RELAY_CLOSE.busy);
-    if (meta.role === "pending") return this.authenticate(socket, meta, data);
-    if (meta.role === "computer") return this.fromComputer(data);
+    if (data.length > MAX_WIRE_MESSAGE + PEER_PREFIX) this.close(socket, RELAY_CLOSE.tooLarge);
+    else if (this.overBudget(socket, data.length)) this.close(socket, RELAY_CLOSE.busy);
+    else if (meta.role === "pending") this.authenticate(socket, meta, data);
+    else if (meta.role === "computer") this.fromComputer(data);
+    else this.fromPhone(socket, meta.peer, data);
+  }
+
+  private fromPhone(socket: RelaySocket, peer: number, data: string | Uint8Array) {
     const computer = this.computer();
     if (!computer || typeof data === "string" || data.length > MAX_WIRE_MESSAGE) {
-      return this.close(socket, RELAY_CLOSE.rejected);
+      this.close(socket, RELAY_CLOSE.rejected);
+      return;
     }
     const framed = new Uint8Array(PEER_PREFIX + data.length);
-    new DataView(framed.buffer).setUint32(0, meta.peer);
+    new DataView(framed.buffer).setUint32(0, peer);
     framed.set(data, PEER_PREFIX);
     this.forward(computer, framed);
   }
