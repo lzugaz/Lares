@@ -1,21 +1,8 @@
 appId: dev.uselares.app
 ---
-# Restart without clearing app data, so a dev client's bundler URL stays put.
+# Restart without clearing app data, so the chosen server and session stay.
 - launchApp:
     stopApp: true
 - extendedWaitUntil:
-    visible: "Account|Settings|Sign up for Lares|Sign in to Lares"
-    timeout: 40000
-- runFlow:
-    when:
-      visible: "Account|Settings"
-    commands:
-      - tapOn: "Account|Settings"
-      - scrollUntilVisible:
-          element: "Sign out"
-          direction: DOWN
-          timeout: 15000
-      - tapOn: "Sign out"
-- extendedWaitUntil:
-    visible: "Sign up for Lares|Sign in to Lares"
-    timeout: 20000
+    visible: "Welcome to Lares|Sign in to Lares|Sign up for Lares|Chats"
+    timeout: 60000

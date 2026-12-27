@@ -3,11 +3,12 @@ name: lares-phone
 # Builds the iPhone and Android apps on GitHub's runners, with no Expo or store account.
 # Android is signed when the keystore secrets are set (docs/mobile-release.md), otherwise with a public
 # test key. iOS is an unsigned Simulator build: a build for real iPhones needs an Apple Developer
-# account. Nothing is published.
+# account. The walkthrough runs the iPhone app in Simulators against a test server with made-up
+# content and prints small screenshots into its log. Nothing is published.
 on:
   workflow_dispatch:
   push:
-    branches: ["claude/phone-apps"]
+    branches: ["claude/phone-apps", "claude/phone-simple"]
 
 permissions:
   contents: read
@@ -132,4 +133,88 @@ jobs:
           name: lares-ios-simulator
           path: ${{ runner.temp }}/lares-ios-simulator.zip
           if-no-files-found: error
+          retention-days: 14
+
+  ios-walkthrough:
+    name: iPhone walkthrough (Simulator)
+    runs-on: xcode-27
+    timeout-minutes: 150
+    env:
+      DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
+      MAESTRO_CLI_NO_ANALYTICS: "1"
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: "180000"
+      LARES_SCREENSHOT_EMBEDDED: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workspace
+      - name: Start Postgres and get Maestro
+        run: |
+          set -euo pipefail
+          brew install postgresql@17
+          pg="$(brew --prefix postgresql@17)/bin"
+          "$pg/initdb" -D "$RUNNER_TEMP/pg" -U postgres --auth=trust >/dev/null
+          "$pg/pg_ctl" -D "$RUNNER_TEMP/pg" -o "-p 5432 -k /tmp" -l "$RUNNER_TEMP/pg.log" start
+          curl -fsSL --retry 3 https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Use the newest Xcode on the runner
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)/Contents/Developer"
+      - name: Build the app for the Simulator
+        shell: bash
+        env:
+          CI: "1"
+        run: |
+          set -euo pipefail
+          pnpm --filter @lares/mobile exec expo prebuild --platform ios --clean
+          cd apps/mobile/ios
+          workspace="$(ls -d ./*.xcworkspace | head -1)"
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release \
+            -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/xcodebuild.log" ||
+            { grep -nE "error:|BUILD FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -60; tail -n 60 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
+      - name: Walk through on a small and a large iPhone
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$(find "$PWD/apps/mobile/ios/build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
+          du -sk "$app" | awk '{print "APP_SIZE_KB " $1}'
+          runtime="$(xcrun simctl list runtimes -j | node -p 'JSON.parse(require("fs").readFileSync(0)).runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).identifier')"
+          pick() {
+            xcrun simctl list devicetypes -j | RE="$1" node -p 'const t = JSON.parse(require("fs").readFileSync(0)).devicetypes.filter((d) => new RegExp(process.env.RE).test(d.name)); t.at(-1).identifier'
+          }
+          status=0
+          run() {
+            udid="$(xcrun simctl create "lares-$1" "$2" "$runtime")"
+            xcrun simctl boot "$udid"
+            xcrun simctl bootstatus "$udid" -b >/dev/null
+            xcrun simctl install "$udid" "$app"
+            shift 2
+            SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" pnpm ios:screenshots "$@" || status=1
+            xcrun simctl shutdown "$udid"
+          }
+          size=small; run small "$(pick '^iPhone (1[6-9]e|SE)')"
+          size=large; run large "$(pick '^iPhone 1[6-9] Pro Max$')" -- --section connect --section chats --section thread --section new-chat
+          exit "$status"
+      - name: Print small copies of the screenshots
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/shots" 2>/dev/null || exit 0
+          find . -name '*.png' -not -path '*/.maestro/*' | sort | while read -r shot; do
+            sips -s format jpeg -s formatOptions 40 -Z 700 "$shot" --out "$RUNNER_TEMP/small.jpg" >/dev/null
+            echo "SHOT ${shot#./} $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
+          done
+          # What the screen showed when a section failed.
+          for work in */.maestro/*; do
+            last="$(find "$work" -name 'screenshot-*.png' | sort | tail -1)"
+            [[ -n "$last" ]] || continue
+            sips -s format jpeg -s formatOptions 40 -Z 700 "$last" --out "$RUNNER_TEMP/small.jpg" >/dev/null
+            echo "FAILED ${work} $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: lares-ios-screenshots
+          path: ${{ runner.temp }}/shots
           retention-days: 14

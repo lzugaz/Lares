@@ -1,0 +1,34 @@
+appId: dev.uselares.app
+name: Connect and sign in
+---
+- runFlow: ../subflows/launch-app.yaml
+- assertVisible: "Welcome to Lares"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 01-connect
+- tapOn: "Pair with computer"
+- extendedWaitUntil:
+    visible:
+      id: "pairing-link-input"
+    timeout: 15000
+- tapOn:
+    text: "Don’t Allow|Don't Allow"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-pair
+- tapOn: "Cancel"
+- tapOn: "Use a custom server"
+- extendedWaitUntil:
+    visible:
+      id: "server-address"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 03-server
+- tapOn: "Cancel"
+- runFlow: ../subflows/connect.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 04-sign-in
+- runFlow: ../subflows/enter-credentials.yaml

@@ -1,0 +1,20 @@
+appId: dev.uselares.app
+---
+- runFlow: launch-app.yaml
+- runFlow:
+    when:
+      visible: "Welcome to Lares"
+    commands:
+      - runFlow: connect.yaml
+- runFlow:
+    when:
+      visible: "Sign in to Lares|Sign up for Lares"
+    commands:
+      - runFlow: enter-credentials.yaml
+- openLink: "lares:///"
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible: ".*Researcher.*"
+    timeout: 40000
