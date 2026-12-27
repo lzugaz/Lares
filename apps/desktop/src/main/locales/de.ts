@@ -285,4 +285,9 @@ export const DE_MESSAGES: Record<string, string> = {
     "Beim Drücken des Tastenkürzels das vorderste Fenster ansehen?",
   "Let {bot} use this computer until you stop?":
     "{bot} diesen Computer nutzen lassen, bis du stoppst?",
+  "Always on": "Immer an",
+  "Keep this computer on?": "Diesen Computer eingeschaltet lassen?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Er bleibt bei geschlossenem Deckel wach, solange er am Strom hängt. Wenn du „Immer an“ ausschaltest, wird diese Windows-Einstellung zurückgesetzt.",
+  "Turn On": "Einschalten",
 };

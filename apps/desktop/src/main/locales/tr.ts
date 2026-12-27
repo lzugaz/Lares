@@ -276,4 +276,9 @@ export const TR_MESSAGES: Record<string, string> = {
     "Kısayola bastığınızda öndeki pencereye bakılsın mı?",
   "Let {bot} use this computer until you stop?":
     "Siz durdurana kadar {bot} bu bilgisayarı kullansın mı?",
+  "Always on": "Her zaman açık",
+  "Keep this computer on?": "Bu bilgisayar açık tutulsun mu?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Fişe takılıyken kapağı kapalı olsa da uyanık kalır. Her zaman açık’ı kapatmak bu Windows ayarını eski hâline getirir.",
+  "Turn On": "Aç",
 };

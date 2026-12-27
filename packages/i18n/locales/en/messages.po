@@ -2043,6 +2043,10 @@ msgstr "Always allowed"
 msgid "Always ask"
 msgstr "Always ask"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Always on"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Close voice settings"
 msgid "Close without saving?"
 msgstr "Close without saving?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Closing the lid puts it to sleep."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Could not cancel invitation"
 msgid "Could not cancel invites"
 msgstr "Could not cancel invites"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9431,6 +9440,10 @@ msgstr "Keep everything on this computer"
 msgid "Keep inline"
 msgstr "Keep inline"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -11755,6 +11768,10 @@ msgstr "On a call with {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "On a schedule"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "On battery, closing the lid puts it to sleep."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15544,6 +15561,10 @@ msgstr "Skipped {0}"
 msgid "Skipped {items}"
 msgstr "Skipped {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Sleep or shutting down still stops it."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Slide up to lock"
@@ -15890,6 +15911,10 @@ msgstr "State or region"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17356,6 +17381,14 @@ msgstr "Turn on"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Turn on a shortcut to ask about the window in front."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Turned off: Lares is not allowed to start when you sign in."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Turned off: this computer refused to stay awake."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Turning a routine off also stops what it was doing."
@@ -18352,6 +18385,10 @@ msgstr "Wick can bring you something useful. Choose how often in its settings."
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick checks for you"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows did not allow the lid change. Closing the lid puts it to sleep."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

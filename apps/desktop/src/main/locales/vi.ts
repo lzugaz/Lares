@@ -274,4 +274,9 @@ export const VI_MESSAGES: Record<string, string> = {
     "Xem cửa sổ phía trước khi bạn nhấn phím tắt?",
   "Let {bot} use this computer until you stop?":
     "Cho phép {bot} dùng máy tính này cho đến khi bạn dừng?",
+  "Always on": "Luôn bật",
+  "Keep this computer on?": "Giữ máy tính này luôn bật?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Máy sẽ vẫn thức khi gập nắp miễn là đang cắm điện. Tắt Luôn bật sẽ khôi phục cài đặt Windows đó.",
+  "Turn On": "Bật",
 };

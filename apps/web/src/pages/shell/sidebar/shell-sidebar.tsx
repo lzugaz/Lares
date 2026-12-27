@@ -20,6 +20,7 @@ import { PasskeyOffer } from "../../../components/account/PasskeyOffer";
 import { useUsageHint } from "../../../components/billing/PlanUsage";
 import { useBilling } from "../../../components/billing/SubscriptionGate";
 import { ConfirmDialog } from "../../../components/ConfirmDialog";
+import { AlwaysOnSidebar } from "../../../components/computers/AlwaysOn";
 import { CreateOrganizationDialog } from "../../../components/spaces/CreateOrganizationDialog";
 import { InviteDialog } from "../../../components/spaces/InviteDialog";
 import {
@@ -498,6 +499,7 @@ function ShellSidebarFooter({
           ) : null}
         </div>
       ) : null}
+      <AlwaysOnSidebar mini={mini} />
       <SidebarFooter
         mini={mini}
         privacyMode={me?.privacyMode === true}

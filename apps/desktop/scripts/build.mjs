@@ -69,6 +69,22 @@ await build({
   },
 });
 
+// What the Windows uninstaller runs: launch.ts loads it for `--remove-always-on`.
+await build({
+  absWorkingDir: root,
+  entryPoints: ["src/main/remove-always-on.ts"],
+  outfile: path.join(root, "dist", "remove-always-on.js"),
+  bundle: true,
+  charset: "utf8",
+  platform: "node",
+  format: "esm",
+  target: "node24",
+  banner: {
+    js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);',
+  },
+  external: ["electron"],
+});
+
 // The entry Electron starts: turns on the compile cache, then loads the bundle above.
 await build({
   absWorkingDir: root,

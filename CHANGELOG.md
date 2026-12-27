@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Always on.** A switch at the bottom of the desktop app's sidebar, and in the tray menu, keeps a computer that runs Lares awake and reachable, and starts Lares when you sign in. On Windows it also keeps a plugged-in laptop awake with the lid closed, and puts your setting back when you turn it off.
+
+### Fixed
+
+- Dragging a bot in the sidebar no longer does nothing, or picks up the wrong bot, when the list changes just as you start.
+- An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+
 ## [0.1.15] - 2026-12-27
 
 ### Added

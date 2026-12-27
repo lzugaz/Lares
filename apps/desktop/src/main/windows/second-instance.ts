@@ -1,5 +1,6 @@
 import type { App, BrowserWindow } from "electron";
 import { desktop } from "../desktop-state.js";
+import { BACKGROUND_ARG } from "../system/always-on/start-at-sign-in.js";
 import type { ParsedDeepLink } from "./deep-link.js";
 import { extractDeepLinkFromArgv, navigateWindowToDeepLink, parseDeepLink } from "./deep-link.js";
 
@@ -52,13 +53,16 @@ export function registerDeepLinkHandlers(
   function receive(link: ParsedDeepLink | null) {
     if (desktop.quitting) return;
     const revealed = revealWindow();
-    if (link === null) return;
-    pending = link;
+    if (link !== null) pending = link;
+    // With Always on, Lares runs with no window at all, and launching it again opens one.
     if (!revealed && startupReady && !isOpening()) reopen();
     applyPending();
   }
 
-  app.on("second-instance", (_event, argv) => receive(extractDeepLinkFromArgv(argv)));
+  app.on("second-instance", (_event, argv) => {
+    // A second start at sign-in asks for no window.
+    if (!argv.includes(BACKGROUND_ARG)) receive(extractDeepLinkFromArgv(argv));
+  });
   app.on("open-url", (event, url) => {
     const link = parseDeepLink(url);
     if (link === null) return;

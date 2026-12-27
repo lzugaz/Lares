@@ -59,6 +59,8 @@ import {
   registerSetupIpc,
   showSetupWindow,
 } from "./setup/setup-window.js";
+import { registerAlwaysOn } from "./system/always-on/always-on-ipc.js";
+import { BACKGROUND_ARG } from "./system/always-on/start-at-sign-in.js";
 import { createClipboardHandler } from "./system/clipboard.js";
 import { registerKeepAwake } from "./system/keep-awake-ipc.js";
 import {
@@ -146,6 +148,7 @@ import {
   startAppIcon,
 } from "./windows/app-window.js";
 import { registerDeepLinkSchemes } from "./windows/deep-link.js";
+import { openAtLaunch, takeDeferredOpen } from "./windows/launch-open.js";
 import { registerMenuIpc } from "./windows/menu-ipc.js";
 import { registerDeepLinkHandlers } from "./windows/second-instance.js";
 import { registerWindowControls } from "./windows/window-controls.js";
@@ -462,6 +465,7 @@ function syncHostComputerAccess() {
       appWindowTargets.get(desktop.mainWindow) === desktop.localStack.webUrl(),
   );
   void desktop.userDevices?.select(remoteServerOrigin()).catch(() => undefined);
+  void desktop.alwaysOn?.refresh();
   installApplicationMenu();
 }
 /** Drop the previous app window after the new server is opened and persisted. */
@@ -545,6 +549,15 @@ async function recoverFromCrashedSave(
 }
 function reopenAppWindow(focusComposer = false, afterOpen?: (win: BrowserWindow) => void) {
   if (isSetupSaveInProgress()) return;
+  const deferred = takeDeferredOpen();
+  if (deferred) {
+    void deferred().then(() => {
+      deepLinks?.applyPending();
+      if (focusComposer) focusDesktopComposer(desktop.mainWindow);
+      if (desktop.mainWindow) afterOpen?.(desktop.mainWindow);
+    });
+    return;
+  }
   if (desktop.currentTargetUrl === null) {
     showSetupWindow(desktop.setupError);
     return;
@@ -639,7 +652,8 @@ app.whenReady().then(async () => {
       ),
     restart: () => {
       desktop.quitting = true;
-      app.relaunch();
+      // Asked for from a window, so the new start opens one.
+      app.relaunch({ args: process.argv.slice(1).filter((arg) => arg !== BACKGROUND_ARG) });
       app.quit();
     },
   });
@@ -870,6 +884,7 @@ app.whenReady().then(async () => {
   });
   registerUserDeviceIpc();
   registerKeepAwake(userDataDir);
+  const alwaysOn = registerAlwaysOn(userDataDir);
   handleIpc(
     "desktop.locale.set",
     createLocaleHandler((locale) => writeUiLocale(userDataDir, locale), installApplicationMenu),
@@ -929,38 +944,7 @@ app.whenReady().then(async () => {
   };
   // Register before startup awaits so macOS dock clicks during probe/open are handled.
   deepLinks?.registerActivate();
-  if (target.kind === "setup") {
-    showSetupWindow();
-  } else if (target.source === "saved" && desktop.currentSetup?.mode === "new") {
-    const managedUrl = managedLocalOpenUrl(target.url, desktop.localStack.webUrl());
-    const managedStackReady =
-      managedUrl !== null ? await desktop.localStack.matchesDesiredStack() : false;
-    if (managedStackReady && managedUrl !== null) {
-      await openInitialServer(managedUrl);
-    } else {
-      // Missing, stale, foreign, or owned by another process: reconcile the
-      // app-managed stack before any API or computer traffic is allowed.
-      void desktop.localStack.start();
-      showSetupWindow();
-    }
-  } else if (target.source !== "env") {
-    const reachability = await probeServer(target.url, undefined, desktop.currentSetup?.headers);
-    if (reachability.ok) {
-      // A stack an earlier session left running is taken back when it answers at the saved address.
-      if (target.source === "saved") await desktop.localStack.servesAddress(target.url);
-      await openInitialServer(target.url);
-    } else {
-      showSetupWindow(
-        target.source === "saved"
-          ? t("Could not reconnect to the saved server. {detail}", {
-              detail: reachability.error ?? "",
-            })
-          : (reachability.error ?? null),
-      );
-    }
-  } else {
-    await openInitialServer(target.url);
-  }
+  await openAtLaunch(target, alwaysOn, { probeServer, openServer: openInitialServer });
   deepLinks?.finishStartup();
   startTray();
 });
@@ -968,6 +952,8 @@ app.on("window-all-closed", () => {
   // A hidden session probe (defaultSessionHasOriginData) can be the only window
   // during startup; its teardown must not quit the app.
   if (desktop.liveProbeWindows > 0) return;
+  // With Always on, closing the window leaves Lares in the tray.
+  if (desktop.alwaysOn?.keepsRunning()) return;
   if (process.platform !== "darwin") app.quit();
 });
 app.on("quit", (_event, exitCode) => {

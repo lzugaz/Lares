@@ -262,4 +262,9 @@ export const TH_MESSAGES: Record<string, string> = {
     "คอมพิวเตอร์ของคุณต้องใช้แอปฟรีชื่อ Docker Desktop เพื่อเรียกใช้ Lares ดาวน์โหลด ติดตั้ง และเปิดใช้หนึ่งครั้ง แล้ว Lares จะทำต่อเอง",
   "Look at the window in front when you press the shortcut?": "ดูหน้าต่างที่อยู่ด้านหน้าเมื่อคุณกดปุ่มลัดไหม",
   "Let {bot} use this computer until you stop?": "ให้ {bot} ใช้คอมพิวเตอร์เครื่องนี้จนกว่าคุณจะหยุดหรือไม่",
+  "Always on": "เปิดตลอดเวลา",
+  "Keep this computer on?": "ให้คอมพิวเตอร์เครื่องนี้เปิดอยู่หรือไม่",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "เครื่องจะไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ การปิด “เปิดตลอดเวลา” จะคืนค่าการตั้งค่า Windows นั้น",
+  "Turn On": "เปิด",
 };
