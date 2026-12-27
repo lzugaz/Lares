@@ -1319,14 +1319,12 @@ describe("the built-in Whisper transcription", () => {
     expect(seen[0]?.body).toContain("Systran/faster-whisper-small");
   });
 
-  it("drops a person's running dictation when a newer one arrives", async () => {
+  it("closes the request to the transcriber when the caller gives up", async () => {
     const first = deferred<void>();
-    let requests = 0;
+    const closed = deferred<void>();
     const slow = createServer((_request, response) => {
-      requests += 1;
-      if (requests === 1) return first.resolve();
-      response.setHeader("content-type", "application/json");
-      response.end(JSON.stringify({ text: "newer" }));
+      response.on("close", () => closed.resolve());
+      first.resolve();
     });
     await new Promise<void>((resolve) => slow.listen(0, "127.0.0.1", resolve));
     vi.stubEnv(
@@ -1335,11 +1333,12 @@ describe("the built-in Whisper transcription", () => {
     );
     vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
     try {
-      const dictation = { ...recording, newestWins: true };
-      const older = transcribeVoice(deps, actor, dictation);
+      const abandoned = new AbortController();
+      const result = transcribeVoice(deps, actor, { ...recording, signal: abandoned.signal });
       await first.promise;
-      await expect(transcribeVoice(deps, actor, dictation)).resolves.toEqual({ text: "newer" });
-      await expect(older).resolves.toEqual({ text: "" });
+      abandoned.abort();
+      await expect(result).rejects.toThrow();
+      await closed.promise;
     } finally {
       slow.closeAllConnections();
       await new Promise((resolve) => slow.close(resolve));

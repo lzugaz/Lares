@@ -125,7 +125,7 @@ with no account, key or operator cost. The API runs [sherpa-onnx](https://github
 (Apache-2.0) on the CPU with at most 4 threads: Parakeet TDT 0.6b v3 int8 for the languages it
 covers and Whisper small int8 for the rest. It downloads both from Hugging Face at pinned revisions,
 checks their SHA-256, keeps them in `LARES_SPEECH_MODELS_DIR` (about 1 GB), loads and warms
-Parakeet at start, keeps one dictation at a time per person, and logs where each transcription's
+Parakeet at start, transcribes one recording at a time, skips one whose caller gave up while it waited, and logs where each transcription's
 time went (never the audio or the words). `pnpm perf:speech` times it. Set
 `LARES_LOCAL_TRANSCRIPTION_URL` in `.env` to use your own OpenAI-compatible server instead (it must
 serve `Systran/faster-whisper-small` at `/v1/audio/transcriptions`).

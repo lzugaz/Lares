@@ -16,7 +16,7 @@ interface SpeechModel {
 }
 
 /** Licences and attribution are in NOTICE. */
-const SPEECH_MODELS: Record<SpeechModelId, SpeechModel> = {
+export const SPEECH_MODELS: Record<SpeechModelId, SpeechModel> = {
   // NVIDIA Parakeet TDT 0.6b v3, int8 (CC-BY-4.0). Its cost follows the length of the audio.
   parakeet: {
     repo: "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",

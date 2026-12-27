@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, truncate, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { speechChunks } from "./local-speech-voice.js";
+import { LocalSpeechVoiceProvider, speechChunks } from "./local-speech-voice.js";
 import { readWav } from "./speech-audio.js";
-import { downloadSpeechModel } from "./speech-models.js";
+import { downloadSpeechModel, SPEECH_MODELS, speechModelDir } from "./speech-models.js";
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -62,5 +63,43 @@ describe("speech audio", () => {
     samples.fill(0, 16_000 * 26, 16_000 * 26 + 1_600);
     const chunks = speechChunks(samples);
     expect(chunks.map((chunk) => chunk.length)).toEqual([16_000 * 26 + 800, 16_000 * 14 - 800]);
+  });
+});
+
+describe("local transcription queue", () => {
+  it("never starts a recording whose caller gave up while it waited", async () => {
+    const dir = await folder();
+    const model = speechModelDir(dir, "parakeet");
+    await mkdir(model, { recursive: true });
+    // Sparse files: only their sizes are looked at.
+    for (const file of SPEECH_MODELS.parakeet.files) {
+      await writeFile(path.join(model, file.name), "");
+      await truncate(path.join(model, file.name), file.size);
+    }
+    const started = deferred<void>();
+    const release = deferred<string>();
+    const engine = vi.fn(async () => {
+      started.resolve();
+      return release.promise;
+    });
+    const provider = new LocalSpeechVoiceProvider("whisper", {
+      dir,
+      load: async () => engine,
+      decode: async () => new Float32Array(16_000),
+    });
+    const transcribe = (signal: AbortSignal) =>
+      provider.transcribe(
+        { audio: new Uint8Array(1), mimeType: "audio/wav", apiKey: "", language: "en", signal },
+        { operationId: "o", traceId: "t", spaceId: "s", userId: "u", signal },
+      );
+    const running = transcribe(new AbortController().signal);
+    await started.promise;
+    const abandoned = new AbortController();
+    const waiting = transcribe(abandoned.signal);
+    abandoned.abort();
+    release.resolve("first");
+    await expect(running).resolves.toEqual({ text: "first" });
+    await expect(waiting).rejects.toThrow();
+    expect(engine).toHaveBeenCalledTimes(1);
   });
 });

@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Speech to text on your own computer now takes well under a second for a short command. It uses a faster model (Parakeet, with Whisper for the languages it lacks); installs move over by themselves and keep the old one until the new model has downloaded.
-- A new dictation stops waiting on your previous one, and a call says "Transcribing…" while it turns your words into text.
+- A call says "Transcribing…" while it turns your words into text.
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
 
 ## [0.1.15] - 2026-12-27
