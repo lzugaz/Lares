@@ -12,7 +12,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { MobileMessage } from "../../lib/api/mobile-types";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import type { MobileArtifactTarget } from "../../lib/artifacts/artifact-open";
-import { CallKeyboardContext } from "../../lib/calls/call-keyboard-context";
 import type { ThreadColumnPadding } from "../../lib/thread/scroll/thread-edges";
 import type { PendingAttachment } from "../../lib/thread/send/thread-attachments";
 import type { ArmedQuote } from "../../lib/thread/send/thread-send";
@@ -72,14 +71,11 @@ export function ThreadComposerDock({
   const tokens = mobileTokens();
   const { t } = useLingui();
   const insets = useSafeAreaInsets();
-  const rootOwnsBottom = useContext(CallKeyboardContext);
   // An iPhone window that runs the screen's full height, status bar to home indicator, rests the
   // input on the safe area as system apps do. Other iOS windows (landscape, iPad, one pane of a
   // dual-screen phone) keep it just above the indicator.
   const fullHeightPhone = Platform.OS === "ios" && !Platform.isPad && insets.top > 0;
-  const composerRestingPadding = rootOwnsBottom
-    ? 12
-    : fullHeightPhone
+  const composerRestingPadding = fullHeightPhone
       ? insets.bottom
       : Platform.OS === "ios"
         ? Math.max(insets.bottom - 14, 8)

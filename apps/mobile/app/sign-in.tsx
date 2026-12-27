@@ -57,8 +57,6 @@ import {
 import { initialAuthMode } from "../lib/auth/auth-routing";
 import { passkeySignInAvailable, signInWithPasskey } from "../lib/auth/passkey";
 import { continueWithSso } from "../lib/auth/sso";
-import { CallKeyboardContext } from "../lib/calls/call-keyboard-context";
-import { hasIncomingShare } from "../lib/composer/incoming-share";
 import { FORM_COLUMN_WIDTH } from "../lib/layout/adaptive-layout";
 import { useMobileTokens } from "../lib/native/native";
 import { queryClient, rpcQuery } from "../lib/query/query";
@@ -67,7 +65,6 @@ import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 const CODE_LENGTH = 6;
 
 export default function SignIn() {
-  const call = useContext(CallKeyboardContext);
   const { t } = useLingui();
   const tokens = useMobileTokens();
   const router = useRouter();
@@ -172,7 +169,7 @@ export default function SignIn() {
       </View>
     );
   }
-  if (hasSession) return <Redirect href={hasIncomingShare() ? "/share" : "/"} />;
+  if (hasSession) return <Redirect href="/" />;
   if (!hasServer(apiBase)) return <ConnectComputer />;
 
   const providers = reset ? signInProviders(reset) : [];
@@ -261,9 +258,8 @@ export default function SignIn() {
 
   // Any sign-in can create the account (a code, SSO), so ask the server rather than the form.
   async function openApp() {
-    if (hasIncomingShare()) return router.replace("/share");
-    const me = await fetchFresh(queryClient, rpcQuery("me")).catch(() => null);
-    router.replace(me?.needsSignupSurvey ? "/signup-survey" : "/");
+    await fetchFresh(queryClient, rpcQuery("me")).catch(() => null);
+    router.replace("/");
   }
 
   function startProvider(provider: (typeof providers)[number]) {
@@ -312,7 +308,6 @@ export default function SignIn() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.background }}>
       <KeyboardAvoidingView
-        enabled={!call}
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >

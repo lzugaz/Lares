@@ -49,7 +49,6 @@ import { ChoiceCard } from "../cards/ChoiceCard";
 import { ComputerCard } from "../cards/ComputerCard";
 import { ChangeUndo, isUndoableChange } from "../cards/change-undo";
 import { FeedbackReceiptCard } from "../cards/feedback-receipt-card";
-import { ImportSetupCard } from "../cards/ImportSetupCard";
 import { McpApprovalCard } from "../cards/McpApprovalCard";
 import { OutgoingDraftCard } from "../cards/OutgoingDraftCard";
 import { QuestionActions } from "../cards/QuestionActions";
@@ -260,13 +259,11 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
   separateAnswers,
   canDismiss,
   onAnswer,
-  onOpenComputer,
   onChoiceDismissed,
   onPreviewFile,
   onPreviewImage,
   imageStackMaxWidth,
   peerExchange,
-  onOpenPeerChat,
   actionProps,
   doubleTapSurface = false,
   userBubble,
@@ -293,14 +290,12 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
     remember?: false,
   ) => Promise<void>;
   onOpenBot: (botId: string, name: string) => void;
-  onOpenComputer: (botId: string, name: string) => void;
   onChoiceDismissed?: (question: string) => void;
   /** Opens a file the app can show; other types go to the share sheet. */
   onPreviewFile: (artifactId: string) => void;
   onPreviewImage: MessageRowActions["previewImage"];
   imageStackMaxWidth?: number;
   peerExchange?: PeerExchange;
-  onOpenPeerChat: (peer: { peerBotId: string; peerBotName: string }) => void;
   actionProps: MessageActionProps;
   doubleTapSurface?: boolean;
   userBubble?: UserBubble;
@@ -403,11 +398,6 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
         count={peerExchange?.count ?? 1}
         direction={sent ? "sent" : "received"}
         actionProps={actionProps}
-        onPress={
-          !groupId && botId && peerBotId !== botId
-            ? () => onOpenPeerChat({ peerBotId, peerBotName: peer ?? t`Bot` })
-            : undefined
-        }
       />
     );
   }
@@ -788,10 +778,6 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
   const computerBlocks = message.blocks.filter(
     (block): block is Extract<MessageBlock, { kind: "computer" }> => block.kind === "computer",
   );
-  const setupBlocks = message.blocks.filter(
-    (block): block is Extract<MessageBlock, { kind: "import_setup" }> =>
-      block.kind === "import_setup",
-  );
   return (
     <View style={{ gap: 8, width: "100%" }}>
       {segments.map((segment, index) => (
@@ -822,9 +808,6 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
           block={block}
           botId={computerBotId}
           runId={message.runId}
-          onOpen={
-            computerBotId ? () => onOpenComputer(computerBotId, speaker ?? t`Bot`) : undefined
-          }
           accessibilityActions={actionProps.accessibilityActions}
           onAccessibilityAction={actionProps.onAccessibilityAction}
         />
@@ -835,16 +818,6 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
           botId={cardBotId}
           threadId={message.threadId}
           messageId={message.id}
-          block={block}
-          accessibilityActions={actionProps.accessibilityActions}
-          onAccessibilityAction={actionProps.onAccessibilityAction}
-        />
-      ))}
-      {setupBlocks.map((block, index) => (
-        <ImportSetupCard
-          key={`import-setup-${index}`}
-          botId={cardBotId}
-          botName={speaker}
           block={block}
           accessibilityActions={actionProps.accessibilityActions}
           onAccessibilityAction={actionProps.onAccessibilityAction}

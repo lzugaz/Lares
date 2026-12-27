@@ -15,7 +15,6 @@ export function PeerReceiptLine({
   avatarSet,
   count,
   direction,
-  onPress,
   actionProps,
 }: {
   peerBotId: string;
@@ -24,7 +23,6 @@ export function PeerReceiptLine({
   avatarSet?: BotAvatarSet;
   count: number;
   direction: "sent" | "received";
-  onPress?: () => void;
   actionProps: Pick<
     PressableProps,
     "onLongPress" | "accessibilityActions" | "onAccessibilityAction"
@@ -45,10 +43,7 @@ export function PeerReceiptLine({
       {...actionProps}
       testID="peer-receipt-line"
       accessible
-      accessibilityRole={onPress ? "button" : undefined}
-      disabled={!onPress}
       accessibilityLabel={label}
-      onPress={onPress}
       hitSlop={{ top: 6, bottom: 6 }}
       style={({ pressed }) => [styles.line, { opacity: pressed ? 0.6 : 1 }]}
     >

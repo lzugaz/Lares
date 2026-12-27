@@ -11,16 +11,8 @@ import { InboxSwipeRow } from "../../components/inbox/inbox-swipe-row.ios";
 import { NativeListRowContext } from "../../components/native/native-list-row";
 // Activates the language the row actions are translated into, as the app does at startup.
 import "../i18n/i18n";
-import type { MobileBotSection } from "../api/mobile-types";
 import type { InboxRowAction } from "./inbox-swipe";
-import {
-  applyUnreadOverrides,
-  chatTarget,
-  createLatestQueue,
-  inboxRowActionList,
-  inboxRowActions,
-  unreadOverrideKey,
-} from "./inbox-swipe";
+import { chatTarget, inboxRowActionList, inboxRowActions } from "./inbox-swipe";
 
 const swipe = vi.hoisted(() => ({
   touch: () => {},
@@ -258,174 +250,65 @@ afterEach(() => {
 
 describe("inbox row actions", () => {
   it.each([
-    [{ unread: true, pinned: false }, "read", ["archive", "pin"]],
-    [{ unread: false, pinned: false }, "unread", ["archive", "pin"]],
-    [{ unread: true, pinned: true }, "read", ["archive", "unpin"]],
-    [{ unread: false, pinned: true }, "unread", ["archive", "unpin"]],
-  ] as const)(
-    "offers read state leading and archive, then pin trailing for %o",
-    (chat, leading, trailing) => {
-      expect(inboxRowActions(chat)).toEqual({ leading, trailing });
-      expect(inboxRowActionList(chat)).toEqual([leading, ...trailing]);
-    },
-  );
+    [{ unread: true, pinned: false }, "read", ["pin"]],
+    [{ unread: false, pinned: true }, "unread", ["unpin"]],
+    // Only a bot has notifications to silence.
+    [{ unread: false, pinned: false, notifyOnFinish: true }, "unread", ["pin", "mute"]],
+    [{ unread: true, pinned: true, notifyOnFinish: false }, "read", ["unpin", "unmute"]],
+  ] as const)("offers read state leading, then pin and mute trailing for %o", (chat, first, rest) => {
+    expect(inboxRowActions(chat)).toEqual({ leading: first, trailing: rest });
+    expect(inboxRowActionList(chat)).toEqual([first, ...rest]);
+  });
 
   it("targets bots and groups by their own id", () => {
     expect(chatTarget("bot", "b1")).toEqual({ botId: "b1" });
     expect(chatTarget("group", "g1")).toEqual({ groupId: "g1" });
   });
-
-  it("shows a pending read state over a stale poll and keeps untouched rows", () => {
-    const polled = [
-      { id: "a", unread: false },
-      { id: "b", unread: true },
-    ];
-    expect(applyUnreadOverrides("bot", polled, new Map())).toBe(polled);
-    const shown = applyUnreadOverrides(
-      "bot",
-      polled,
-      new Map([
-        [unreadOverrideKey("bot", "a"), true],
-        [unreadOverrideKey("group", "b"), false],
-      ]),
-    );
-    expect(shown).toEqual([
-      { id: "a", unread: true },
-      { id: "b", unread: true },
-    ]);
-    expect(shown[1]).toBe(polled[1]);
-  });
-});
-
-describe("latest queue", () => {
-  it("runs one request per key and settles after the newest value", async () => {
-    const send = createLatestQueue<number>();
-    const sent: Array<[string, number]> = [];
-    const pending: Array<() => void> = [];
-    const settled = vi.fn();
-    const request = (key: string) => (value: number) => {
-      sent.push([key, value]);
-      return new Promise<void>((resolve) => pending.push(resolve));
-    };
-    const a = send("a", 1, request("a"), settled);
-    void send("a", 2, request("a"), settled);
-    void send("a", 3, request("a"), settled);
-    const b = send("b", 1, request("b"), settled);
-    expect(sent).toEqual([
-      ["a", 1],
-      ["b", 1],
-    ]);
-    pending.shift()!();
-    await vi.waitFor(() => expect(sent).toHaveLength(3));
-    expect(sent[2]).toEqual(["a", 3]);
-    expect(settled).not.toHaveBeenCalled();
-    pending.shift()!();
-    await b;
-    pending.shift()!();
-    await a;
-    expect(settled).toHaveBeenCalledTimes(2);
-  });
-
-  it("settles and rejects when a request fails", async () => {
-    const send = createLatestQueue<boolean>();
-    const settled = vi.fn();
-    await expect(
-      send("a", true, () => Promise.reject(new Error("offline")), settled),
-    ).rejects.toThrow("offline");
-    expect(settled).toHaveBeenCalledTimes(1);
-  });
 });
 
 describe("iOS swipe row", () => {
-  const sections = [
-    { id: "s1", name: "Work" },
-    { id: "s2", name: "Home" },
-  ] as MobileBotSection[];
-
-  function render(
-    row: Partial<InboxSwipeRowProps> & { key?: string } = {},
-    preview: InboxSwipeRowProps["preview"] = { title: "Ada", message: "Hi", avatar: <i /> },
-  ) {
-    const { key = "bot:1", ...props } = row;
+  function render(props: Partial<InboxSwipeRowProps> = {}, width?: number) {
     const activeSwipe: { current: OpenSwipe | null } = { current: null };
     const onAction = vi.fn<(action: InboxRowAction) => void>();
-    const onOrganize = vi.fn<InboxSwipeRowProps["onOrganize"]>();
-    const onEditSection = vi.fn<InboxSwipeRowProps["onEditSection"]>();
-    const onSnooze = vi.fn<NonNullable<InboxSwipeRowProps["onSnooze"]>>();
     const container = document.createElement("div");
     const root = createRoot(container);
     act(() =>
       root.render(
-        <InboxSwipeContext.Provider value={activeSwipe}>
-          <InboxSwipeRow
-            rowKey={key}
-            sections={sections}
-            preview={preview}
-            onAction={onAction}
-            onOrganize={onOrganize}
-            onEditSection={onEditSection}
-            snoozed={false}
-            onSnooze={onSnooze}
-            {...props}
-          >
-            <span>{key}</span>
-          </InboxSwipeRow>
-        </InboxSwipeContext.Provider>,
+        <NativeListRowContext.Provider
+          value={{ modifiers: [{ name: "listRowInsets" } as never], width }}
+        >
+          <InboxSwipeContext.Provider value={activeSwipe}>
+            <InboxSwipeRow onAction={onAction} {...props}>
+              <span>bot:1</span>
+            </InboxSwipeRow>
+          </InboxSwipeContext.Provider>
+        </NativeListRowContext.Provider>,
       ),
     );
-    const find = (selector: string) => container.querySelector<HTMLElement>(selector);
-    const items = find('[data-ui="ContextMenu.Items"]')!;
-    const press = (label: string) =>
-      act(() => items.querySelector<HTMLElement>(`[data-label="${label}"]`)!.click());
-    return {
-      container,
-      find,
-      items,
-      press,
-      activeSwipe,
-      onAction,
-      onOrganize,
-      onEditSection,
-      onSnooze,
-      root,
-    };
+    return { container, activeSwipe, onAction, root };
   }
-
-  const entry = (item: Element) => [
-    item.getAttribute("data-label"),
-    item.getAttribute("data-image") ?? item.getAttribute("data-on"),
-    item.getAttribute("data-role"),
-  ];
-  const entries = (parent: Element) =>
-    Array.from(parent.children)
-      .filter((child) => child.getAttribute("data-ui"))
-      .map(entry);
 
   it("offers native buttons for the revealed actions", () => {
     const { container, onAction, root } = render({ unread: true, pinned: true });
-    expect(container.querySelector('[data-ui="ContextMenu.Trigger"] button')).toBeNull();
     act(() => swipe.start());
-    const buttons = Array.from(
-      container.querySelectorAll<HTMLElement>('[data-ui="ContextMenu.Trigger"] button'),
-    );
+    const buttons = Array.from(container.querySelectorAll<HTMLElement>("button"));
     expect(
       buttons.map((button) => button.querySelector("[data-symbol]")?.getAttribute("data-symbol")),
-    ).toEqual(["checkmark.message.fill", "eye.slash.fill", "pin.slash.fill"]);
-    expect(buttons.every((button) => button.querySelector('[data-ui="Circle"]'))).toBe(true);
+    ).toEqual(["checkmark.message.fill", "pin.slash.fill"]);
     act(() => {
       for (const button of buttons) button.click();
     });
-    expect(onAction.mock.calls).toEqual([["read"], ["archive"], ["unpin"]]);
+    expect(onAction.mock.calls).toEqual([["read"], ["unpin"]]);
     act(() => root.unmount());
   });
 
   it.each([
     [1, "read"],
-    [-1, "archive"],
+    [-1, "pin"],
   ] as const)(
     "reveals the action while dragging in direction %s and commits a full swipe on release",
     (direction, action) => {
-      const { onAction, root } = render({ unread: true });
+      const { onAction, root } = render({ unread: true, notifyOnFinish: true });
       swipe.measure({ nativeEvent: { layout: { width: 300 } } });
 
       act(() => {
@@ -476,13 +359,13 @@ describe("iOS swipe row", () => {
       swipe.start();
       swipe.update({ translationX: -45 });
     });
-    expect(container.querySelector('[data-ui="ContextMenu.Trigger"] button')).not.toBeNull();
+    expect(container.querySelector("button")).not.toBeNull();
     act(() => activeSwipe.current?.close());
     act(() => {
       swipe.update({ translationX: -65 });
       swipe.end({ translationX: -65 }, true);
     });
-    expect(container.querySelector('[data-ui="ContextMenu.Trigger"] button')).toBeNull();
+    expect(container.querySelector("button")).toBeNull();
     expect(swipe.foreground().transform).toEqual([{ translateX: 0 }]);
     expect(onAction).not.toHaveBeenCalled();
     act(() => root.unmount());
@@ -501,165 +384,14 @@ describe("iOS swipe row", () => {
   });
 
   it("joins the native inbox list as one of its rows, sized to its row", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    act(() =>
-      root.render(
-        <NativeListRowContext.Provider
-          value={{ modifiers: [{ name: "listRowInsets" } as never], width: 300 }}
-        >
-          <InboxSwipeRow
-            rowKey="bot:1"
-            sections={sections}
-            preview={{ title: "Ada", message: "Hi", avatar: <i /> }}
-            onAction={vi.fn()}
-            onOrganize={vi.fn()}
-            onEditSection={vi.fn()}
-          >
-            <span>Ada</span>
-          </InboxSwipeRow>
-        </NativeListRowContext.Provider>,
-      ),
-    );
+    const { container, root } = render({}, 300);
     // No list of its own: the row takes the list's row modifiers.
     expect(container.querySelector('[data-ui="List"]')).toBeNull();
     expect(container.querySelector<HTMLElement>('[data-ui="Group"]')?.dataset.rowModifiers).toBe(
       "listRowInsets",
     );
     // Hosted content takes the width the list lays the row out at.
-    const trigger = container.querySelector('[data-ui="ContextMenu.Trigger"]');
-    expect(trigger?.querySelector("[data-width]")?.getAttribute("data-width")).toBe("300");
+    expect(container.querySelector("[data-width]")?.getAttribute("data-width")).toBe("300");
     act(() => root.unmount());
-  });
-
-  it("opens the system context menu with a preview on the same list row as the swipe actions", () => {
-    const { find, root } = render();
-    const menu = find('[data-ui="Group"] > [data-ui="ContextMenu"]');
-    expect(menu?.querySelector('[data-ui="ContextMenu.Trigger"]')?.textContent).toBe("bot:1");
-    expect(menu?.querySelector('[data-ui="ContextMenu.Preview"]')).not.toBeNull();
-    act(() => root.unmount());
-  });
-
-  it("gives the chat row context menu a rectangular hit area", () => {
-    const { find, root } = render();
-    const menu = find('[data-ui="Group"] > [data-ui="ContextMenu"]');
-    expect(JSON.parse(menu?.dataset.modifiers ?? "[]")).toEqual([
-      { name: "contentShape", value: { shape: "rectangle" } },
-    ]);
-    act(() => root.unmount());
-  });
-
-  it("offers read state, pin, notifications, move, then archive and delete last for a bot", () => {
-    const { items, find, root } = render({
-      unread: true,
-      pinned: false,
-      notifyOnFinish: true,
-      sectionId: "s1",
-    });
-    expect(entries(items)).toEqual([
-      ["Mark as Read", "checkmark.message.fill", null],
-      ["Pin", "pin", null],
-      ["Silence notifications", "bell.slash", null],
-      ["Snooze", "moon.zzz", null],
-      ["Move to", "folder", null],
-      ["Archive", "eye.slash", null],
-      ["Delete", "trash", "destructive"],
-    ]);
-    // Menu items keep their titles; only the swipe buttons are icon-only.
-    for (const button of items.querySelectorAll<HTMLElement>("button")) {
-      expect(button.dataset.modifiers ?? "[]").toBe("[]");
-    }
-    expect(entries(find('[data-ui="Menu"][data-label="Move to"]')!)).toEqual([
-      ["Work", "true", null],
-      ["Home", "false", null],
-      ["Unassigned", "false", null],
-      ["New section", "folder.badge.plus", null],
-      ["Rename section", "pencil", null],
-    ]);
-    act(() => root.unmount());
-  });
-
-  it("offers a group's actions without notifications or renaming outside a section", () => {
-    const { items, find, root } = render({ key: "group:1", unread: false, pinned: true });
-    expect(entries(items).map(([label]) => label)).toEqual([
-      "Mark as Unread",
-      "Unpin",
-      "Snooze",
-      "Move to",
-      "Archive",
-      "Delete",
-    ]);
-    expect(items.querySelector('[data-label="Archive"]')?.getAttribute("data-role")).toBeNull();
-    expect(items.querySelector('[data-label="Delete"]')?.getAttribute("data-role")).toBe(
-      "destructive",
-    );
-    expect(entries(find('[data-ui="Menu"][data-label="Move to"]')!)).toEqual([
-      ["Work", "false", null],
-      ["Home", "false", null],
-      ["Unassigned", "true", null],
-      ["New section", "folder.badge.plus", null],
-    ]);
-    act(() => root.unmount());
-  });
-
-  it("snoozes until a preset, or offers Unsnooze while snoozed", () => {
-    const { find, press, onSnooze, root } = render();
-    expect(entries(find('[data-ui="Menu"][data-label="Snooze"]')!).map(([label]) => label)).toEqual(
-      ["1 hour", "3 hours", "Tomorrow", "Next week"],
-    );
-    const before = Date.now();
-    press("1 hour");
-    const until = Date.parse(onSnooze.mock.calls[0]![0]!);
-    expect(until - before).toBeGreaterThanOrEqual(60 * 60 * 1000 - 1000);
-    expect(until - before).toBeLessThanOrEqual(60 * 60 * 1000 + 1000);
-    act(() => root.unmount());
-
-    const snoozed = render({ snoozed: true });
-    expect(snoozed.find('[data-ui="Menu"][data-label="Snooze"]')).toBeNull();
-    snoozed.press("Unsnooze");
-    expect(snoozed.onSnooze).toHaveBeenCalledWith(null);
-    act(() => snoozed.root.unmount());
-  });
-
-  it("runs menu items through the swipe and organize paths", () => {
-    const { press, onAction, onOrganize, onEditSection, root } = render({
-      unread: false,
-      pinned: false,
-      notifyOnFinish: false,
-      sectionId: "s1",
-    });
-    press("Mark as Unread");
-    press("Pin");
-    press("Resume notifications");
-    press("Work");
-    press("Home");
-    press("Unassigned");
-    press("New section");
-    press("Rename section");
-    press("Archive");
-    press("Delete");
-    expect(onAction.mock.calls).toEqual([["unread"], ["pin"], ["archive"], ["delete"]]);
-    // Choosing the current section again changes nothing.
-    expect(onOrganize.mock.calls).toEqual([
-      [{ notifyOnFinish: true }],
-      [{ sectionId: "s2" }],
-      [{ sectionId: null }],
-    ]);
-    expect(onEditSection.mock.calls).toEqual([["create"], ["rename"]]);
-    act(() => root.unmount());
-  });
-
-  it("previews the chat's last message as the server sent it, or says there are none", () => {
-    // The server already stores the preview as plain text; literal marks in it are content.
-    const message = "Run `pnpm test`, then <b>ship</b> *now*";
-    const withMessage = render({}, { title: "Ada", message: ` ${message}\n`, avatar: <i /> });
-    const preview = withMessage.find('[data-ui="ContextMenu.Preview"]')!;
-    expect(
-      Array.from(preview.querySelectorAll('[data-ui="Text"]')).map((text) => text.textContent),
-    ).toEqual(["Ada", message]);
-    act(() => withMessage.root.unmount());
-    const empty = render({}, { title: "Ada", message: "", avatar: <i /> });
-    expect(empty.find('[data-ui="ContextMenu.Preview"]')!.textContent).toBe("AdaNo messages yet");
-    act(() => empty.root.unmount());
   });
 });

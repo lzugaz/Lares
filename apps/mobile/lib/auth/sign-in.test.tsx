@@ -22,7 +22,7 @@ import {
 import { passkeySignInAvailable, signInWithPasskey } from "./passkey";
 import { continueWithSso } from "./sso";
 
-const route = vi.hoisted(() => ({ mode: "in", waiting: false, redirect: vi.fn() }));
+const route = vi.hoisted(() => ({ mode: "in", redirect: vi.fn() }));
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 const server = vi.hoisted(() => ({ base: "https://example.invalid", refocus: () => {} }));
 
@@ -176,7 +176,6 @@ vi.mock("../api/server-sessions", () => ({
   parkedAccounts: () => noParkedAccounts,
   subscribeParkedAccounts: () => () => undefined,
 }));
-vi.mock("../composer/incoming-share", () => ({ hasIncomingShare: () => route.waiting }));
 vi.mock("./sso", () => ({ continueWithSso: vi.fn() }));
 vi.mock("./passkey", () => ({ passkeySignInAvailable: vi.fn(), signInWithPasskey: vi.fn() }));
 vi.mock("../thread/send/unsent-send-warning", () => ({ confirmUnsentSendLoss: vi.fn() }));
@@ -194,7 +193,6 @@ let root: Root;
 
 beforeEach(() => {
   route.mode = "in";
-  route.waiting = false;
   server.base = "https://example.invalid";
   vi.clearAllMocks();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -524,17 +522,6 @@ it("opens the app after code sign-in without server setup", async () => {
   expect(router.replace).toHaveBeenCalledWith("/");
 });
 
-it("asks the signup survey before opening the app", async () => {
-  vi.mocked(passwordResetCapabilities).mockResolvedValue({ ...capabilities, emailCode: true });
-  vi.mocked(rpc).mockResolvedValue({ needsSignupSurvey: true } as never);
-  await render();
-  await type(input("Email")!, "ada@example.test");
-  await press("Continue");
-  await type(input("Code")!, "123456");
-  expect(rpc).toHaveBeenCalledWith("me", undefined, expect.anything());
-  expect(router.replace).toHaveBeenCalledWith("/signup-survey");
-});
-
 function buttonNamed(label: string) {
   return [...host.querySelectorAll("button")].find((button) => button.textContent === label);
 }
@@ -578,19 +565,6 @@ it.each(["in", "up"])("offers passkey sign-in in the provider chooser in %s mode
   expect(button("Sign in with passkey")).toBeUndefined();
   await press("Back");
   expect(button("Continue with passkey")).toBeDefined();
-});
-
-it("asks the signup survey after an external sign-in creates the account", async () => {
-  vi.mocked(passwordResetCapabilities).mockResolvedValue({
-    ...capabilities,
-    passkeyRpId: "example.invalid",
-  });
-  vi.mocked(passkeySignInAvailable).mockResolvedValue(true);
-  vi.mocked(signInWithPasskey).mockResolvedValue(true);
-  vi.mocked(rpc).mockResolvedValue({ needsSignupSurvey: true } as never);
-  await render();
-  await act(async () => buttonNamed("Sign in with passkey")!.click());
-  expect(router.replace).toHaveBeenCalledWith("/signup-survey");
 });
 
 it("hides passkey sign-in where the device or server cannot use it", async () => {
@@ -645,39 +619,6 @@ it("hides a revealed password after switching servers", async () => {
   await act(async () => server.refocus());
   expect(input("Password")!.type).toBe("password");
   expect(input("Password")!.value).toBe("example-password");
-});
-
-it.each(["in", "up"])(
-  "returns to the pending share after password authentication (%s)",
-  async (mode) => {
-    route.mode = mode;
-    route.waiting = true;
-    vi.mocked(signUp).mockResolvedValue({ verificationRequired: false });
-    await render();
-    await type(input("Email")!, "share@example.test");
-    await type(input("Password")!, "test-password-123");
-    await act(async () =>
-      host.querySelector<HTMLButtonElement>('button[data-prominence="primary"]')!.click(),
-    );
-    expect(router.replace).toHaveBeenCalledWith("/share");
-  },
-);
-
-it("returns to the pending share after SSO", async () => {
-  route.waiting = true;
-  vi.mocked(passwordResetCapabilities).mockResolvedValue({ ...capabilities, sso: exampleSso });
-  vi.mocked(continueWithSso).mockResolvedValue(true);
-  await render();
-  await press("Continue with Example");
-  expect(continueWithSso).toHaveBeenCalledWith("sign-in", "oidc");
-  expect(router.replace).toHaveBeenCalledWith("/share");
-});
-
-it("returns an existing session to the pending share", async () => {
-  route.waiting = true;
-  vi.mocked(settledSessionToken).mockResolvedValueOnce("fake-session");
-  await render();
-  expect(route.redirect).toHaveBeenCalledWith("/share");
 });
 
 it("shows Forgot password? when email reset is disabled and explains why", async () => {

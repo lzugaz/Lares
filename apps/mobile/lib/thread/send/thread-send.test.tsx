@@ -8,7 +8,6 @@ import { Alert } from "react-native";
 import { expect, it, vi } from "vitest";
 import { rpc } from "../../api/api";
 import { hapticImpact, hapticSuccess } from "../../native/haptics";
-import { startWorkActivity } from "../../notifications/work-activity";
 import * as feedbackModule from "./thread-feedback";
 
 const navigation = vi.hoisted(() => ({
@@ -32,7 +31,6 @@ vi.mock("../../api/api", () => ({
 vi.mock("../../notifications/live-notifications", () => ({
   resumeLiveNotifications: async () => undefined,
 }));
-vi.mock("../../notifications/focus-prompt", () => ({ cancelFocusPrompt: () => undefined }));
 const { prepareUnsentSends } = vi.hoisted(() => ({
   prepareUnsentSends: vi.fn(async (): Promise<void> => undefined),
 }));
@@ -43,12 +41,9 @@ vi.mock("../../api/session", () => ({
   currentSessionGeneration: () => 1,
   registerSessionDiskCache: () => undefined,
 }));
-vi.mock("../../pages/page-runtime", () => ({ loadPageRuntime: async () => "" }));
-vi.mock("../../notifications/work-activity", () => ({ startWorkActivity: vi.fn() }));
 
 const { useThreadSend } = await import("./thread-send");
 const { deliverSend } = feedbackModule;
-const { offerPageReply } = await import("../../pages/pages");
 
 type Sender = ReturnType<typeof useThreadSend>;
 const card = (id: string, pageId: string): { id: string; role: "bot"; blocks: MessageBlock[] } => ({
@@ -99,16 +94,13 @@ async function chat(
         pendingAttachments: [],
         setPendingAttachments: () => undefined,
         setAttachmentNotice: () => undefined,
-        importingShare: { current: false },
       },
-      mentionBotsRef: { current: [] },
       activeBotId: { current: "bot-1" },
       activeGroupId: { current: undefined },
       isCurrentTarget: () => true,
       refresh: async () => undefined,
       showLatest: () => undefined,
       markCaughtUp: () => undefined,
-      openBotChat: () => undefined,
       shownThreadIdRef: { current: onScreen },
     } as never);
     return null;
@@ -152,11 +144,6 @@ async function chat(
       act(async () => {
         attachmentKey = key;
         root.render(createElement(Harness));
-      }),
-    tapOnPage: (pageId: string, title: string, text: string) =>
-      act(async () => {
-        offerPageReply("bot-1", { text, page: { id: pageId, title } });
-        sender.receivePageReply();
       }),
   };
 }
@@ -225,39 +212,6 @@ it("drops a send whose chat moved between private and shared while it was prepar
   }
 });
 
-it("shows the bots at work outside the app once the server accepts a run", async () => {
-  let delivered!: Parameters<typeof feedbackModule.subscribeDelivered>[0];
-  const subscription = vi
-    .spyOn(feedbackModule, "subscribeDelivered")
-    .mockImplementation((listener) => {
-      delivered = listener;
-      return () => {};
-    });
-  const view = await chat([]);
-  vi.mocked(startWorkActivity).mockClear();
-  try {
-    const payload = { originThreadKey: "bot-1", botTarget: "bot-1", plan: {} };
-    delivered({ payload, spaceId: "space-1" } as never);
-    expect(startWorkActivity).not.toHaveBeenCalled();
-    // From a chat the user has left, too: the card is for when they are elsewhere.
-    navigation.focused = false;
-    delivered({
-      payload,
-      spaceId: "space-1",
-      acceptedRun: { runId: "run-1", taskId: "task-1" },
-    } as never);
-    expect(startWorkActivity).toHaveBeenCalledWith({
-      title: "",
-      spaceId: "space-1",
-      target: { botId: "bot-1" },
-    });
-  } finally {
-    navigation.focused = true;
-    await act(async () => view.root.unmount());
-    subscription.mockRestore();
-  }
-});
-
 it("does not confirm a card answer accepted after navigation leaves the mounted chat", async () => {
   const accept = deferred();
   vi.mocked(rpc).mockReturnValueOnce(accept.promise as never);
@@ -276,69 +230,6 @@ it("does not confirm a card answer accepted after navigation leaves the mounted 
     navigation.focused = true;
     await act(async () => view.root.unmount());
   }
-});
-
-it("sends a page's reply about that page: its card here, else a link, over an earlier pick", async () => {
-  // Two pages in the chat; the older one's reply answers its own card, not the newest page.
-  const twoPages = await chat([card("m1", "p-old"), card("m2", "p-new"), said("m3", "hi")]);
-  await twoPages.tapOnPage("p-old", "Old plan", "Use option B");
-  expect(await twoPages.sent()).toMatchObject({
-    botId: "bot-1",
-    text: "Use option B",
-    replyToMessageId: "m1",
-    fromPage: true,
-    replyQuote: undefined,
-  });
-
-  // A message picked to reply to before the page opened gives way to the page.
-  await act(async () => twoPages.sender().replyToMessage(said("m3", "hi") as never));
-  await twoPages.tapOnPage("p-new", "New plan", "Ship it");
-  expect(await twoPages.sent()).toMatchObject({ replyToMessageId: "m2", fromPage: true });
-  await act(async () => twoPages.root.unmount());
-
-  // The page's card isn't loaded here: the message names the page instead.
-  const noCard = await chat([said("m3", "hi")]);
-  await act(async () => noCard.sender().replyToMessage(said("m3", "hi") as never));
-  await noCard.tapOnPage("p-old", "Q3 [draft]", "Use option B");
-  const linked = await noCard.sent();
-  expect(linked).toMatchObject({ text: "[Q3 \\[draft\\]](page:p-old)\nUse option B" });
-  expect([linked?.replyToMessageId, linked?.fromPage]).toEqual([undefined, undefined]);
-
-  // Once sent, the next message is the user's own again.
-  await act(async () => noCard.sender().composerRef.current?.addReply("just text"));
-  expect(await noCard.sent()).toMatchObject({ text: "just text", fromPage: undefined });
-  await act(async () => noCard.root.unmount());
-});
-
-it("keeps a reply the user picks after the page's reply lands", async () => {
-  const picked = await chat([card("m1", "p-old"), said("m3", "hi")]);
-  await picked.tapOnPage("p-old", "Old plan", "Use option B");
-  await act(async () => picked.sender().replyToMessage(said("m3", "hi") as never));
-  expect(await picked.sent()).toMatchObject({
-    replyToMessageId: "m3",
-    text: "Use option B",
-    fromPage: undefined,
-  });
-  await act(async () => picked.root.unmount());
-});
-
-it("forgets the page once the user clears its reply from the composer", async () => {
-  const cleared = await chat([card("m1", "p-old"), said("m3", "hi")]);
-  await cleared.tapOnPage("p-old", "Old plan", "Use option B");
-  await act(async () => {
-    cleared.sender().composerRef.current?.reset();
-    cleared.sender().composerEmptied();
-    cleared.sender().composerRef.current?.addReply("something else");
-  });
-  const sent = await cleared.sent();
-  expect(sent).toMatchObject({ text: "something else" });
-  expect([sent?.replyToMessageId, sent?.fromPage]).toEqual([undefined, undefined]);
-
-  // Typed after the page's reply, not instead of it, the message still answers the page.
-  await cleared.tapOnPage("p-old", "Old plan", "Use option B");
-  await act(async () => cleared.sender().composerRef.current?.addReply("now"));
-  expect(await cleared.sent()).toMatchObject({ replyToMessageId: "m1", fromPage: true });
-  await act(async () => cleared.root.unmount());
 });
 
 it("drops a picked reply and quotes when the bot moves this person to its other chat", async () => {

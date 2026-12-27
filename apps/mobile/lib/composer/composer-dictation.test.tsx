@@ -85,7 +85,6 @@ let mounted = false;
 function Harness() {
   const [, redraw] = useState(0);
   const dictation = useComposerDictation({
-    disabled: false,
     onWords: (text, final) => {
       words.push({ text, final });
       redraw((n) => n + 1);

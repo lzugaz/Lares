@@ -69,18 +69,11 @@ describe("notDelivered", () => {
     });
     expect(Alert.alert).not.toHaveBeenCalled();
   });
-  it("offers Models settings and cancellation for the missing-model rejection", () => {
+  it("says where to add a model for the missing-model rejection", () => {
     notDelivered(attempt(` ${MODEL_REQUIRED_SEND_ERROR} `));
-    const [title, message, buttons] = vi.mocked(Alert.alert).mock.calls[0]!;
-    expect(title).toBe("Add an AI model to keep chatting");
-    expect(message).toBeUndefined();
-    expect(buttons).toEqual([
-      { text: "Not Now", style: "cancel" },
-      { text: "Add model", onPress: expect.any(Function), isPreferred: true },
+    expect(vi.mocked(Alert.alert).mock.calls[0]).toEqual([
+      "Add a model in Lares on your computer first.",
     ]);
-    expect(router.push).not.toHaveBeenCalled();
-    buttons![1]!.onPress!();
-    expect(router.push).toHaveBeenCalledWith("/(settings)/models");
   });
   it("keeps the existing alert for unrelated errors", () => {
     notDelivered(attempt("Rejected"));

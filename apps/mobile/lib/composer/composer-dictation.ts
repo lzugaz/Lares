@@ -5,9 +5,9 @@ import {
   VOICE_RESPONSE_TIMEOUT_MS,
 } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import { useNavigation, useRouter } from "expo-router";
+import { useNavigation } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, AppState } from "react-native";
+import { Alert, AppState, Linking } from "react-native";
 import { captureApiRequestContext, rpc } from "../api/api";
 import { currentSessionGeneration } from "../api/session";
 import { errorText } from "../api/user-error";
@@ -58,11 +58,8 @@ type Session = {
  * the phone's own recognizer when device voice is on, otherwise the connected voice provider.
  */
 export function useComposerDictation({
-  disabled,
   onWords,
 }: {
-  /** Something else owns the microphone, such as a call. */
-  disabled: boolean;
   /**
    * The words heard so far: called live on-device, and once with `final` after a provider
    * transcribes, so those words are kept even if the box changed while recording.
@@ -70,7 +67,6 @@ export function useComposerDictation({
   onWords: (text: string, final?: boolean) => void;
 }) {
   const { t } = useLingui();
-  const router = useRouter();
   const navigation = useNavigation();
   const [status, setStatus] = useState<ComposerDictationStatus>("idle");
   const session = useRef<Session | null>(null);
@@ -110,9 +106,6 @@ export function useComposerDictation({
     end(mine);
   }
 
-  useEffect(() => {
-    if (disabled) cancel();
-  }, [disabled]);
   useEffect(() => cancel, []);
   // A hidden composer must not keep listening: leaving the chat or the app drops the session
   // and its audio.
@@ -164,19 +157,14 @@ export function useComposerDictation({
       "dictation",
     );
     if (session.current !== mine) return;
-    if (plan.kind === "settings") {
-      end(mine);
-      router.push("/voice");
-      return;
-    }
-    if (plan.kind === "dictation") {
+    if (plan.kind === "settings" || plan.kind === "dictation") {
       end(mine);
       Alert.alert(
         t`Could not dictate`,
-        t`Allow speech recognition in Settings, or connect a voice provider that transcribes.`,
+        t`Allow speech recognition in Settings, or set up voice in Lares on your computer.`,
         [
           { text: t`Not now`, style: "cancel" },
-          { text: t`Open Voice`, onPress: () => router.push("/voice") },
+          { text: t`Open Settings`, onPress: () => void Linking.openSettings() },
         ],
       );
       return;
@@ -265,7 +253,6 @@ export function useComposerDictation({
       session.current.finish();
       return;
     }
-    if (disabled) return;
     // Until the path is chosen, a second tap cancels.
     const mine: Session = {
       cancel: new AbortController(),

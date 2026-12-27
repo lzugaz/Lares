@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import type { InboxSpace } from "../inbox/inbox-spaces";
-import { setSearchInbox } from "./search-inbox";
+import { type InboxSpace, setSearchInbox } from "./search-inbox";
 
 /** Shares the inbox roster with search once a saved or live inbox has supplied the account. */
 export function usePublishSearchInbox(inboxSpaces: readonly InboxSpace[], loaded: boolean) {

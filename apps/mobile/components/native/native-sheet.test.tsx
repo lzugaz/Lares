@@ -7,10 +7,8 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as ErrorModule from "../cards/run-error-sheet-container";
-import type * as OrganizeModule from "../inbox/bot-organize-modal";
 import type * as SheetModule from "./native-sheet";
 
-let BotOrganizeModal: typeof OrganizeModule.BotOrganizeModal;
 let NativeSheet: typeof SheetModule.NativeSheet;
 let useNativeSheet: typeof SheetModule.useNativeSheet;
 let RunErrorSheetContainer: typeof ErrorModule.RunErrorSheetContainer;
@@ -25,7 +23,6 @@ const mocks = vi.hoisted(() => ({
   load: vi.fn(),
   platform: "android",
   sheet: vi.fn(),
-  confirmDelete: vi.fn(),
   modal: vi.fn(),
   keyboardAvoider: vi.fn(),
   viewPositionInWindow: vi.fn(),
@@ -61,15 +58,8 @@ async function loadComponents(gate: Promise<void> = Promise.resolve()) {
     };
   });
   ({ NativeSheet, useNativeSheet } = await import("./native-sheet"));
-  ({ BotOrganizeModal } = await import("../inbox/bot-organize-modal"));
   ({ RunErrorSheetContainer } = await import("../cards/run-error-sheet-container"));
 }
-vi.mock("../../lib/inbox/sections/confirm-delete-section", () => ({
-  confirmDeleteSection: (_section: unknown, confirm: () => void) => {
-    mocks.confirmDelete();
-    confirm();
-  },
-}));
 vi.mock("./native-symbol", () => ({ NativeSymbol: () => null }));
 vi.mock("./native-action-button", () => ({
   NativeActionButton: ({
@@ -347,205 +337,3 @@ describe("native sheet behavior", () => {
   });
 });
 
-describe("inbox organization actions", () => {
-  async function organize(botOverrides = {}, snoozed?: boolean) {
-    const props = {
-      bot: {
-        name: "Sample chat",
-        pinned: false,
-        sectionId: "one",
-        notifyOnFinish: true,
-        ...botOverrides,
-      },
-      sections: [
-        { id: "one", name: "First", position: 0, createdAt: "2026-01-01", updatedAt: "2026-01-01" },
-        {
-          id: "two",
-          name: "Second",
-          position: 1,
-          createdAt: "2026-01-01",
-          updatedAt: "2026-01-01",
-        },
-      ],
-      onClose: vi.fn(),
-      onUpdate: vi.fn().mockResolvedValue(undefined),
-      onCreateSection: vi.fn().mockResolvedValue(undefined),
-      onRenameSection: vi.fn().mockResolvedValue(undefined),
-      onDeleteSection: vi.fn().mockResolvedValue(undefined),
-      onSnooze: snoozed === undefined ? undefined : vi.fn().mockResolvedValue(undefined),
-      snoozed,
-    };
-    const root = await mount(<BotOrganizeModal {...props} />);
-    const click = async (label: string) => {
-      const button = Array.from(root.element.querySelectorAll("button")).find(
-        (button) => button.textContent === label,
-      );
-      expect(button, label).toBeDefined();
-      await act(async () => button?.click());
-    };
-    return { props, root, click };
-  }
-  it.each(["light", "dark"] as const)(
-    "uses an opaque elevated %s organize surface",
-    async (appearance) => {
-      mocks.appearance = appearance;
-      await organize();
-      expect(mocks.sheet.mock.lastCall?.[0].backgroundStyle.backgroundColor).toBe(
-        tokensForAppearance(appearance).card,
-      );
-      expect(mocks.modal).not.toHaveBeenCalled();
-    },
-  );
-  it("waits for preload without flashing a Modal and keeps Cancel working", async () => {
-    const pending = deferred();
-    await loadComponents(pending.promise);
-    const { root, click, props } = await organize();
-    expect(root.element.textContent).toBe("");
-    expect(mocks.modal).not.toHaveBeenCalled();
-    await act(async () => pending.resolve());
-    await click("Cancel");
-    expect(props.onClose).toHaveBeenCalledOnce();
-    expect(mocks.modal).not.toHaveBeenCalled();
-  });
-  it("falls back on import failure with Cancel and request-close intact", async () => {
-    const held = deferred();
-    await loadComponents(held.promise);
-    const { click, props } = await organize();
-    expect(mocks.modal).not.toHaveBeenCalled();
-    await act(async () => held.reject(new Error("Unavailable")));
-    expect(mocks.modal.mock.lastCall?.[0]).toMatchObject({
-      transparent: true,
-      onRequestClose: props.onClose,
-    });
-    await click("Cancel");
-    expect(props.onClose).toHaveBeenCalledOnce();
-  });
-  it.each([
-    ["Pin", { pinned: true }],
-    ["Unpin", { pinned: false }],
-    ["Silence notifications", { notifyOnFinish: false }],
-    ["Resume notifications", { notifyOnFinish: true }],
-    ["Second", { sectionId: "two" }],
-    ["Unassigned", { sectionId: null }],
-  ])("keeps %s working inside the native sheet", async (label, update) => {
-    const { props, click } = await organize({
-      pinned: label === "Unpin",
-      notifyOnFinish: label !== "Resume notifications",
-    });
-    await click(label as string);
-    expect(props.onUpdate).toHaveBeenCalledWith(update);
-    expect(props.onClose).toHaveBeenCalledOnce();
-    expect(mocks.sheet).toHaveBeenCalled();
-    expect(announce).not.toHaveBeenCalled();
-  });
-  it.each([
-    ["Pin", {}],
-    ["Unsnooze", {}],
-  ])("announces a failed %s without closing the sheet", async (label, overrides) => {
-    const { props, root, click } = await organize(
-      overrides,
-      label === "Unsnooze" ? true : undefined,
-    );
-    props.onUpdate.mockRejectedValue(undefined);
-    props.onSnooze?.mockRejectedValue(undefined);
-    await click(label);
-    expect(root.element.textContent).toContain("Could not update chat");
-    expect(announce).toHaveBeenCalledExactlyOnceWith("Could not update chat");
-    expect(props.onClose).not.toHaveBeenCalled();
-  });
-  it("announces a failed section delete with its displayed fallback", async () => {
-    const { props, root, click } = await organize();
-    props.onDeleteSection.mockRejectedValue(undefined);
-    await click("Delete section");
-    expect(root.element.textContent).toContain("Could not delete section");
-    expect(announce).toHaveBeenCalledExactlyOnceWith("Could not delete section");
-    expect(props.onClose).not.toHaveBeenCalled();
-  });
-  it("announces the same failure again on retry and stays silent when the retry succeeds", async () => {
-    const { props, root, click } = await organize();
-    props.onUpdate.mockRejectedValueOnce(undefined).mockRejectedValueOnce(undefined);
-    await click("Pin");
-    await click("Pin");
-    expect(announce.mock.calls).toEqual([["Could not update chat"], ["Could not update chat"]]);
-    await click("Pin");
-    expect(props.onClose).toHaveBeenCalledOnce();
-    expect(root.element.textContent).not.toContain("Could not update chat");
-    expect(announce).toHaveBeenCalledTimes(2);
-  });
-  it("keeps rename inputs and saving connected", async () => {
-    const { props, click, root } = await organize();
-    await click("Rename section");
-    const input = root.element.querySelector("input");
-    expect(input?.value).toBe("First");
-    // Use React's native input setter to exercise the text change event.
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(
-        input,
-        "Updated",
-      );
-      input?.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await click("Save");
-    expect(props.onRenameSection).toHaveBeenCalledWith("one", "Updated");
-  });
-  it("keeps creation inputs reachable and deletion confirmed", async () => {
-    const { props, click, root } = await organize();
-    await click("New section");
-    expect(root.element.querySelector("input")).not.toBeNull();
-    expect(root.element.querySelector("input")?.value).toBe("");
-    await act(async () => {
-      const input = root.element.querySelector("input");
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "New");
-      input?.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await click("Create");
-    expect(props.onCreateSection).toHaveBeenCalledWith("New");
-    const next = await organize();
-    await next.click("Delete section");
-    expect(mocks.confirmDelete).toHaveBeenCalledOnce();
-    expect(next.props.onDeleteSection).toHaveBeenCalledWith("one");
-  });
-  it("presents a native iOS form sheet instead of the custom overlay", async () => {
-    mocks.platform = "ios";
-    await loadComponents();
-    const { props, click } = await organize();
-    expect(mocks.sheet).not.toHaveBeenCalled();
-    const modal = mocks.modal.mock.lastCall?.[0];
-    expect(modal).toMatchObject({
-      presentationStyle: "formSheet",
-      allowSwipeDismissal: true,
-      onRequestClose: props.onClose,
-    });
-    expect(modal.transparent).toBeUndefined();
-    await click("Second");
-    expect(props.onUpdate).toHaveBeenCalledWith({ sectionId: "two" });
-    expect(props.onClose).toHaveBeenCalledOnce();
-  });
-  it("offsets the iOS form sheet by its window position measured when the keyboard shows", async () => {
-    mocks.platform = "ios";
-    await loadComponents();
-    await organize();
-    // The first measurement can fail while the sheet is still being presented.
-    mocks.viewPositionInWindow.mockRejectedValueOnce(new Error("Could not find view for tag"));
-    await act(async () => mocks.keyboardAvoider.mock.lastCall?.[0].onLayout?.());
-    expect(mocks.keyboardAvoider.mock.lastCall?.[0]).toMatchObject({ keyboardVerticalOffset: 0 });
-    mocks.viewPositionInWindow.mockResolvedValueOnce({ x: 0, y: 62, width: 400, height: 938 });
-    await act(async () => mocks.keyboardEvents.get("keyboardWillShow")?.());
-    expect(mocks.viewPositionInWindow).toHaveBeenLastCalledWith(1);
-    expect(mocks.keyboardAvoider.mock.lastCall?.[0]).toMatchObject({
-      behavior: "padding",
-      keyboardVerticalOffset: 62,
-    });
-    expect(mocks.keyboardAvoider.mock.lastCall?.[0].automaticOffset).toBeUndefined();
-  });
-  it("keeps the original fade Modal when native views are unavailable", async () => {
-    mocks.missing = "SlotView";
-    await loadComponents();
-    await organize();
-    expect(mocks.sheet).not.toHaveBeenCalled();
-    expect(mocks.modal.mock.lastCall?.[0]).toMatchObject({
-      transparent: true,
-      animationType: "fade",
-    });
-  });
-});

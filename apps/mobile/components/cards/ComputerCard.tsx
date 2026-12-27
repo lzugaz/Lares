@@ -10,12 +10,11 @@ import { typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import type { ViewProps } from "react-native";
-import { Alert, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { errorText } from "../../lib/api/user-error";
 import { threadCardWidth } from "../../lib/messages/message-presentation";
 import { native, useMobileTokens, useResolvedAppearance } from "../../lib/native/native";
-import { rpcQuery, useSave } from "../../lib/query/query";
-import { useScreenQuery } from "../../lib/query/screen-query";
+import { useSave } from "../../lib/query/query";
 import { useThreadReadOnly } from "../../lib/thread/thread-read-only";
 import { NativeActionButton } from "../native/native-action-button";
 import { NativeSymbol } from "../native/native-symbol";
@@ -28,12 +27,6 @@ const styles = StyleSheet.create({
   summary: { flex: 1, ...typeScale.caption },
   heading: { marginTop: 12, ...typeScale.cardTitle },
   body: { marginTop: 2 },
-  preview: {
-    aspectRatio: 16 / 10,
-    borderRadius: 10,
-    marginTop: 12,
-    width: "100%",
-  },
   actions: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -46,21 +39,19 @@ const styles = StyleSheet.create({
 type ComputerBlock = Extract<MessageBlock, { kind: "computer" }>;
 
 /**
- * A bot's request to use its computer. While it waits it shows the screen and the answers;
+ * A bot's request to use its computer. While it waits it shows the answers;
  * once settled it folds to one line that opens to show what was asked.
  */
 export function ComputerCard({
   block,
   botId,
   runId,
-  onOpen,
   accessibilityActions,
   onAccessibilityAction,
 }: {
   block: ComputerBlock;
   botId?: string;
   runId?: string;
-  onOpen?: () => void;
   accessibilityActions?: ViewProps["accessibilityActions"];
   onAccessibilityAction?: ViewProps["onAccessibilityAction"];
 }) {
@@ -71,7 +62,6 @@ export function ComputerCard({
   const { width: windowWidth } = useWindowDimensions();
   const pending = block.state === TAKEOVER_COMPUTER_PENDING_STATE;
   const [expanded, setExpanded] = useState(false);
-  const image = useComputerPreview(pending && !readOnly && runId ? botId : undefined, runId);
   const label =
     block.state === TAKEOVER_COMPUTER_PENDING_STATE
       ? t`Needs you`
@@ -81,7 +71,6 @@ export function ComputerCard({
           ? t`Done`
           : block.state;
   const open = pending || expanded;
-  const canAct = Boolean(onOpen) && !readOnly;
 
   // An answer that went through stays busy until the card settles, so it cannot be sent twice.
   const releaseSave = useSave({
@@ -147,66 +136,26 @@ export function ComputerCard({
               </ChatMarkdown>
             </View>
           ) : null}
-          {pending && image ? (
-            <Pressable accessible={false} disabled={!canAct} onPress={onOpen}>
-              <Image
-                testID="computer-card-preview"
-                source={{ uri: image }}
-                resizeMode="contain"
-                style={[
-                  styles.preview,
-                  {
-                    backgroundColor: tokens.background,
-                    borderColor: tokens.border,
-                    borderWidth: StyleSheet.hairlineWidth,
-                  },
-                ]}
-              />
-            </Pressable>
-          ) : null}
-          {canAct && onOpen ? (
+          {pending && !readOnly && botId && runId ? (
             <View style={styles.actions}>
-              {pending && botId && runId ? (
-                <>
-                  <NativeActionButton
-                    label={t`Skip`}
-                    prominence="secondary"
-                    size="compact"
-                    busy={releasing}
-                    onPress={() => release("skipped")}
-                  />
-                  <NativeActionButton
-                    label={t`I’m done`}
-                    prominence="secondary"
-                    size="compact"
-                    busy={releasing}
-                    onPress={() => release("done")}
-                  />
-                </>
-              ) : null}
-              <View testID="computer-card-open">
-                <NativeActionButton
-                  label={t`Open computer`}
-                  prominence={pending ? "primary" : "secondary"}
-                  fill={false}
-                  size="compact"
-                  disabled={pending && releasing}
-                  onPress={onOpen}
-                />
-              </View>
+              <NativeActionButton
+                label={t`Skip`}
+                prominence="secondary"
+                size="compact"
+                busy={releasing}
+                onPress={() => release("skipped")}
+              />
+              <NativeActionButton
+                label={t`I’m done`}
+                prominence="secondary"
+                size="compact"
+                busy={releasing}
+                onPress={() => release("done")}
+              />
             </View>
           ) : null}
         </>
       ) : null}
     </View>
   );
-}
-
-/** A still of the bot's screen while the card waits, read again when the app returns. */
-function useComputerPreview(botId: string | undefined, runId: string | undefined) {
-  // A still is only worth keeping while the card shows it.
-  const read = { ...rpcQuery("computer/preview", { botId: botId ?? "", runId }), gcTime: 0 };
-  const preview = useScreenQuery(read, { enabled: Boolean(botId) });
-  // A card that turns read-only or moves to another run never keeps the earlier screen.
-  return (botId && preview.data?.image) || null;
 }

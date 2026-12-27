@@ -4,38 +4,19 @@ import { ALLOW_ANY_SITE_ANSWER } from "@lares/contracts";
 import { approvalMenuAnswers, isApprovalAskBlock } from "@lares/core";
 import { allowEverySiteLabel } from "@lares/i18n/approval-action";
 import { routineApprovalActionLabel } from "@lares/i18n/routine-approval";
-import { bestEffort } from "@lares/logging/best-effort";
 import { typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
-import { useRouter } from "expo-router";
 import type { TextProps } from "react-native";
 import { Alert, Text, View } from "react-native";
-import { selectedSpaceId } from "../../lib/api/api";
 import { errorText } from "../../lib/api/user-error";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { plainAskTitle } from "../../lib/cards/ask-title";
 import { useResolvedAppearance } from "../../lib/native/native";
-import { queryClient, rpcQuery } from "../../lib/query/query";
 import { NativeSymbol } from "../native/native-symbol";
-
-const APPROVAL_SETTINGS = "approval-settings";
-
-/** The card's answers save to the Space's own approvals when it keeps its own. */
-async function openApprovalSettings(router: ReturnType<typeof useRouter>) {
-  const spaceId = selectedSpaceId();
-  const overrides = await bestEffort(
-    "read the Space's own settings",
-    queryClient.fetchQuery(rpcQuery("spaceSettings/overrides")),
-  );
-  router.push({
-    pathname: "/approvals",
-    params: spaceId && overrides?.includes("confirmations") ? { spaceId } : {},
-  });
-}
 
 /**
  * An ask card's title. A pending approval has a menu beside it with a routine's Always allow,
- * every site on a fetch, and the approval settings.
+ * every site on a fetch.
  */
 export function AskTitle({
   block,
@@ -55,7 +36,8 @@ export function AskTitle({
     onAnswer &&
     block.status !== "answered" &&
     !block.instructionUpdate &&
-    isApprovalAskBlock(block);
+    isApprovalAskBlock(block) &&
+    approvalMenuAnswers(block).length > 0;
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 4 }}>
       <Text
@@ -81,29 +63,21 @@ function ApprovalMenu({
   onAnswer: (answer: string) => Promise<void>;
 }) {
   const { t } = useLingui();
-  const router = useRouter();
   const appearance = useResolvedAppearance();
   const tokens = mobileTokens();
-  const items = [
-    ...approvalMenuAnswers(block).map((id) => ({
-      id,
-      title:
-        id === ALLOW_ANY_SITE_ANSWER
-          ? allowEverySiteLabel()
-          : (routineApprovalActionLabel(id) ?? ""),
-    })),
-    { id: APPROVAL_SETTINGS, title: t`Approval settings…` },
-  ];
+  const items = approvalMenuAnswers(block).map((id) => ({
+    id,
+    title:
+      id === ALLOW_ANY_SITE_ANSWER ? allowEverySiteLabel() : (routineApprovalActionLabel(id) ?? ""),
+  }));
   return (
     <MenuView
       actions={items}
       colorScheme={appearance}
       onPressAction={({ nativeEvent }) =>
-        nativeEvent.event === APPROVAL_SETTINGS
-          ? void openApprovalSettings(router)
-          : onAnswer(nativeEvent.event).catch((error: unknown) =>
-              Alert.alert(t`Could not submit answer`, errorText(error, t`Please try again.`)),
-            )
+        onAnswer(nativeEvent.event).catch((error: unknown) =>
+          Alert.alert(t`Could not submit answer`, errorText(error, t`Please try again.`)),
+        )
       }
     >
       <View
