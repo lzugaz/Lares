@@ -724,7 +724,7 @@ it.each([undefined, "pending", "answered"] as const)(
   },
 );
 
-it("keeps Allow once the one primary approval, without adding a selection state", async () => {
+it("keeps Approve the one primary answer, without adding a selection state", async () => {
   await act(async () =>
     root.render(
       <AskActions
@@ -742,9 +742,8 @@ it("keeps Allow once the one primary approval, without adding a selection state"
   expect(actions.map((button) => button.getAttribute("data-prominence"))).toEqual([
     "primary",
     "secondary",
-    "secondary",
   ]);
-  expect(actions.map((button) => button.getAttribute("data-selected"))).toEqual([null, null, null]);
+  expect(actions.map((button) => button.getAttribute("data-selected"))).toEqual([null, null]);
 });
 
 it("only marks question options selected after an answer exists, and keeps just the chosen one", async () => {

@@ -491,14 +491,7 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
           ) : (
             <>
               {askBlock.text ? (
-                <AskTitle
-                  block={askBlock}
-                  muted={answeredQuestion}
-                  textProps={actionProps}
-                  onAnswer={
-                    canAnswer && onAnswer ? (answer) => onAnswer(message, answer) : undefined
-                  }
-                />
+                <AskTitle block={askBlock} muted={answeredQuestion} textProps={actionProps} />
               ) : null}
               {askBlock.routineUpdate ? (
                 <RoutineApprovalDetail review={askBlock.routineUpdate} />
@@ -562,7 +555,6 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
               ) : question && canAnswer ? null : canAnswer && onAnswer ? (
                 <AskActions
                   actions={askBlock.actions}
-                  site={askBlock.site}
                   approval={isApprovalAskBlock(askBlock)}
                   instructions={askBlock.instructionUpdate?.after}
                   routineUpdate={Boolean(askBlock.routineUpdate)}

@@ -1,10 +1,5 @@
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@lares/contracts";
-import {
-  approvalMenuAnswers,
-  askOptionLetter,
-  inlineCustomAskAnswer,
-  resolveAskChoice,
-} from "@lares/core";
+import { ALLOW_ANY_SITE_ANSWER, BOT_INSTRUCTIONS_MAX_LENGTH } from "@lares/contracts";
+import { askOptionLetter, inlineCustomAskAnswer, resolveAskChoice } from "@lares/core";
 import { routineApprovalActionLabel } from "@lares/i18n/routine-approval";
 import { typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
@@ -50,7 +45,6 @@ const styles = StyleSheet.create({
 
 export function AskActions({
   actions,
-  site,
   approval,
   instructions,
   routineUpdate,
@@ -62,7 +56,6 @@ export function AskActions({
   onAccessibilityAction,
 }: {
   actions: AskAction[];
-  site?: string;
   approval: boolean;
   instructions?: string;
   routineUpdate?: boolean;
@@ -93,18 +86,18 @@ export function AskActions({
   // An approval's answers stack at one width; a phone has no room for three in a row.
   const stacked = approval && !routineUpdate && instructions === undefined;
   const row = approval && !stacked;
-  // These sit in the menu beside the card's title (AskTitle).
-  const menuAnswers = approvalMenuAnswers({ routineUpdate, actions });
+  // The phone answers a request once. Standing rules are made and undone on the computer.
+  const offered = approval
+    ? actions.filter((action) => action.id !== "always" && action.id !== ALLOW_ANY_SITE_ANSWER)
+    : actions;
   const displayActions =
     instructions !== undefined
-      ? actions.flatMap((action) =>
+      ? offered.flatMap((action) =>
           action.id === "allow"
             ? [action, { id: "edit", label: editing ? t`Cancel` : t`Edit` }]
             : [action],
         )
-      : actions;
-
-  const inlineActions = displayActions.filter((action) => !menuAnswers.includes(action.id));
+      : offered;
 
   async function submit(answer: string) {
     if (disabled || submitting) return;
@@ -139,7 +132,7 @@ export function AskActions({
           gap: approval ? 6 : 8,
         }}
       >
-        {inlineActions.map((action) => {
+        {displayActions.map((action) => {
           const emphasized = action.id === "allow";
           if (instructions !== undefined)
             return (
@@ -171,7 +164,7 @@ export function AskActions({
             );
           const label =
             (routineUpdate && routineApprovalActionLabel(action.id)) ||
-            askActionLabel(action, { approval, site });
+            askActionLabel(action, { approval });
           if (approval)
             return (
               <NativeActionButton
