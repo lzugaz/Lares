@@ -243,7 +243,7 @@ describe("connect-time model check", () => {
   it("skips a model the catalog cannot resolve", async () => {
     const fetchImpl = vi.fn<typeof fetch>();
     await verifyModelServesAgents(
-      { provider: "anthropic", id: "fixture-unknown-model", apiKey },
+      { provider: "cloudflare-workers-ai", id: "fixture-unknown-model", apiKey },
       { fetch: fetchImpl },
     );
     expect(fetchImpl).not.toHaveBeenCalled();

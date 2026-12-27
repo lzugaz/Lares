@@ -300,4 +300,9 @@ export const PL_MESSAGES: Record<string, string> = {
     "Na tym komputerze jest otwarta inna kopia Lares. Zakończ ją ikoną przy zegarze, a potem otwórz Lares ponownie.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares nie mógł skopiować Twoich ustawień z innej kopii na tym komputerze. Zamknij ją, zwolnij miejsce na dysku, a potem otwórz Lares ponownie.",
+  "Always on": "Zawsze włączone",
+  "Keep this computer on?": "Pozostawić ten komputer włączony?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Będzie działać przy zamkniętej pokrywie, dopóki jest podłączony do prądu. Wyłączenie opcji Zawsze włączone przywraca to ustawienie systemu Windows.",
+  "Turn On": "Włącz",
 };

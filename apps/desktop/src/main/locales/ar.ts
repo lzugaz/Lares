@@ -285,4 +285,9 @@ export const AR_MESSAGES: Record<string, string> = {
     "هناك نسخة أخرى من Lares مفتوحة على هذا الكمبيوتر. أنهِها من الأيقونة القريبة من الساعة، ثم افتح Lares مرة أخرى.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "تعذّر على Lares نسخ إعداداتك من النسخة الأخرى على هذا الكمبيوتر. أغلقها وأخلِ مساحة على القرص، ثم افتح Lares مرة أخرى.",
+  "Always on": "التشغيل الدائم",
+  "Keep this computer on?": "إبقاء هذا الكمبيوتر قيد التشغيل؟",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "سيبقى مستيقظًا والغطاء مغلق ما دام موصولاً بالكهرباء. إيقاف التشغيل الدائم يعيد إعداد Windows هذا إلى ما كان عليه.",
+  "Turn On": "تشغيل",
 };

@@ -1,3 +1,4 @@
+import { useTimeout } from "@lares/chat-ui/hooks";
 import type { Bot, BotSection, Group, Me, Space, ThreadSnapshot } from "@lares/contracts";
 import type { RosterDropAction, RosterDropTarget } from "@lares/core/bot-sections";
 import { lastMessageTime } from "@lares/core/bot-sections";
@@ -29,6 +30,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import type { PointerEvent } from "react";
 import { useState } from "react";
 import { IconTooltip } from "../../../components/IconTooltip";
 import {
@@ -37,6 +39,7 @@ import {
   rosterWorkStatusLabel,
 } from "../../../lib/chat/roster-status";
 import type { BotsSidebarDensity } from "../../../lib/preferences/bots-sidebar-density-pref";
+import { useEventListener } from "../../../lib/use-event-listener";
 import type { ChatMenuState } from "../chat/chat-context-menu";
 import { ChatMenu } from "../chat/chat-context-menu";
 import { useRedrawAtMidnight } from "../chat/use-redraw-at-midnight";
@@ -99,8 +102,11 @@ export function SidebarRoster({
 }) {
   useRedrawAtMidnight();
   const { t } = useLingui();
-  // A new message re-sorts the list; rows wait where they are while one is dragged or its menu is open.
-  const held = Boolean(draggedBotId || chatMenu.menu);
+  const pressed = usePressedRow();
+  // A new message re-sorts the list; rows wait where they are while one is pressed, dragged or has
+  // its menu open. Pressed counts because the browser only picks what to drag once the pointer
+  // moves, from whatever is under the press by then, and a click needs the same row to the end.
+  const held = Boolean(pressed.current || draggedBotId || chatMenu.menu);
   const [shownGroups, setShownGroups] = useState(sidebarGroups);
   if (!held && shownGroups !== sidebarGroups) setShownGroups(sidebarGroups);
   return (
@@ -521,6 +527,7 @@ export function SidebarRoster({
                   <div
                     key={`${item.kind}:${item.chat.id}`}
                     className="group/row relative"
+                    onPointerDown={pressed.onPointerDown}
                     style={{
                       opacity: item.kind === "bot" && draggedBotId === item.chat.id ? 0.55 : 1,
                     }}
@@ -589,6 +596,36 @@ export function SidebarRoster({
       })}
     </>
   );
+}
+
+/** Whether the primary button or a finger is still down on a row. Never delays its click. */
+function usePressedRow() {
+  const [pressed, setPressed] = useState(false);
+  const [releasing, setReleasing] = useState(false);
+  const release = () => {
+    if (pressed) setReleasing(true);
+  };
+  // A started drag cancels the pointer; dragend covers it if the list was remounted meanwhile.
+  useEventListener(window, "pointerup", release);
+  useEventListener(window, "pointercancel", release);
+  useEventListener(window, "dragend", release);
+  useEventListener(window, "blur", release);
+  // A turn later, so the click that follows pointerup still lands on the row where it was pressed.
+  useTimeout(
+    () => {
+      setPressed(false);
+      setReleasing(false);
+    },
+    releasing ? 0 : null,
+  );
+  return {
+    current: pressed,
+    onPointerDown: (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      setPressed(true);
+      setReleasing(false);
+    },
+  };
 }
 
 /** A space section header's name as one phrase, for accessible labels. */

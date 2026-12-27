@@ -400,6 +400,7 @@ function Home({ embedded, onSelectSpace, onShareSelect }: InboxPaneProps & { emb
         collapsed,
         undefined,
         snoozeNow,
+        true,
       );
     // Pins sit above the list as tiles, as on desktop.
     const otherSpaces = shownSpaces.filter((space) => space.id !== me?.spaceId);

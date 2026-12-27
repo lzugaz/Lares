@@ -2043,6 +2043,10 @@ msgstr "Altijd toegestaan"
 msgid "Always ask"
 msgstr "Altijd vragen"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Altijd aan"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Steminstellingen sluiten"
 msgid "Close without saving?"
 msgstr "Sluiten zonder opslaan?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Als je het deksel sluit, gaat hij slapen."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Uitnodiging annuleren mislukt"
 msgid "Could not cancel invites"
 msgstr "Uitnodigingen annuleren mislukt"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9436,6 +9445,10 @@ msgstr "Alles op deze computer houden"
 msgid "Keep inline"
 msgstr "In de tekst laten"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Houd de stekker erin en het deksel open. Het deksel sluiten, slaapstand, afsluiten of een lege accu stoppen hem wel."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10393,6 +10406,7 @@ msgstr "Mercury is sneller"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury denkt lastige verzoeken goed door en gaat veel langer door."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11760,6 +11774,10 @@ msgstr "In gesprek met {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Op een schema"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Op de accu gaat hij slapen als je het deksel sluit."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15554,6 +15572,10 @@ msgstr "{0} overgeslagen"
 msgid "Skipped {items}"
 msgstr "{items} overgeslagen"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Slaapstand of afsluiten stopt hem wel."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Schuif omhoog om te vergrendelen"
@@ -15900,6 +15922,10 @@ msgstr "Provincie of regio"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Blijft wakker met het deksel dicht zolang de stekker erin zit. Slaapstand, afsluiten of een lege accu stoppen hem wel."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17366,6 +17392,14 @@ msgstr "Aanzetten"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Zet een sneltoets aan om te vragen over het voorste venster."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Uitgezet: Lares mag niet starten wanneer je inlogt."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Uitgezet: deze computer weigerde wakker te blijven."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Een routine uitzetten stopt ook waar die mee bezig was."
@@ -18362,6 +18396,10 @@ msgstr "Wick kan met iets nuttigs komen. Kies hoe vaak in de instellingen van Wi
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick controleert het voor je"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows liet de dekselinstelling niet wijzigen. Als je het deksel sluit, gaat hij slapen."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

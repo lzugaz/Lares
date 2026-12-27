@@ -193,7 +193,7 @@ export async function verifyCatalogProviderApiKey(
 }
 
 /**
- * List models for a catalog provider whose registry base URL is pinned.
+ * List models for a catalog provider at its pinned address.
  * Caller-supplied URLs stay on `probeOpenAiCompatibleModels`, which still
  * rejects public hosts unless the deployment opens that gate.
  */
@@ -205,10 +205,18 @@ export async function probeCatalogProviderModels(
   const baseUrl = catalogProviderProbeBaseUrl(input.provider);
   if (!baseUrl) throw new ConnectionSetupError("This provider cannot be tested without saving.");
   await verifyCatalogProviderApiKey(input, fetchImpl, signal);
-  return probeOpenAiCompatibleModels({ baseUrl, apiKey: input.apiKey }, fetchImpl, signal, {
-    allowPublic: true,
-    catalogProbe: true,
-  });
+  const protocol = modelProviderDefinition(canonicalPiProviderId(input.provider))?.modelList
+    ?.protocol;
+  return probeOpenAiCompatibleModels(
+    {
+      baseUrl,
+      apiKey: input.apiKey,
+      ...(protocol === "anthropic-messages" ? { apiProtocol: protocol } : {}),
+    },
+    fetchImpl,
+    signal,
+    { allowPublic: true, catalogProbe: true, google: protocol === "google" },
+  );
 }
 
 /** Wire protocols whose registry base URL also serves GET {base}/models. */
@@ -287,7 +295,8 @@ function buildPiCatalog(): PiCatalogEntry[] {
       oauth,
     });
     const providerModels = provider.getModels();
-    const probeBaseUrl = pinnedCatalogProbeBaseUrl(provider.id, providerModels);
+    const probeBaseUrl =
+      definition?.modelList?.url ?? pinnedCatalogProbeBaseUrl(provider.id, providerModels);
     if (probeBaseUrl) catalogProbeBaseUrls.set(provider.id, probeBaseUrl);
     catalogBaseUrls.set(
       provider.id,

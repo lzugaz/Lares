@@ -288,4 +288,9 @@ export const PT_BR_MESSAGES: Record<string, string> = {
     "Há outra cópia do Lares aberta neste computador. Encerre-a pelo ícone perto do relógio e abra o Lares novamente.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "O Lares não conseguiu copiar suas configurações da outra cópia neste computador. Feche-a, libere espaço em disco e abra o Lares novamente.",
+  "Always on": "Sempre ligado",
+  "Keep this computer on?": "Manter este computador ligado?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Ele continuará ativo com a tampa fechada enquanto estiver na tomada. Desativar Sempre ligado restaura essa configuração do Windows.",
+  "Turn On": "Ativar",
 };

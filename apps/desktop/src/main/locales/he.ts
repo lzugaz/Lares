@@ -278,4 +278,9 @@ export const HE_MESSAGES: Record<string, string> = {
     "עותק אחר של Lares פתוח במחשב הזה. צאו ממנו דרך הסמל שליד השעון, ואז פתחו את Lares שוב.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares לא הצליחה להעתיק את ההגדרות שלכם מהעותק האחר במחשב הזה. סגרו אותו, פנו מקום בדיסק, ואז פתחו את Lares שוב.",
+  "Always on": "תמיד פעיל",
+  "Keep this computer on?": "להשאיר את המחשב הזה פעיל?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "הוא יישאר ער כשהמכסה סגור, כל עוד הוא מחובר לחשמל. כיבוי 'תמיד פעיל' מחזיר את הגדרת Windows הזו.",
+  "Turn On": "הפעלה",
 };

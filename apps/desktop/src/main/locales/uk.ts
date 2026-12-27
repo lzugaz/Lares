@@ -282,4 +282,9 @@ export const UK_MESSAGES: Record<string, string> = {
     "На цьому комп’ютері відкрито іншу копію Lares. Закрийте її через значок біля годинника, а потім знову відкрийте Lares.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares не вдалося скопіювати ваші налаштування з іншої копії на цьому комп’ютері. Закрийте її, звільніть місце на диску та знову відкрийте Lares.",
+  "Always on": "Завжди увімкнено",
+  "Keep this computer on?": "Не вимикати цей комп’ютер?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Він не засинатиме із закритою кришкою, поки під’єднаний до мережі. Вимкнення «Завжди увімкнено» поверне цей параметр Windows.",
+  "Turn On": "Увімкнути",
 };

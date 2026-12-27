@@ -2043,6 +2043,10 @@ msgstr "Zawsze dozwolone"
 msgid "Always ask"
 msgstr "Zawsze pytaj"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Zawsze włączone"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Zamknij ustawienia głosu"
 msgid "Close without saving?"
 msgstr "Zamknąć bez zapisywania?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Zamknięcie pokrywy usypia komputer."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Nie udało się anulować zaproszenia"
 msgid "Could not cancel invites"
 msgstr "Nie udało się anulować zaproszeń"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9436,6 +9445,10 @@ msgstr "Zachowaj wszystko na tym komputerze"
 msgid "Keep inline"
 msgstr "Zostaw w wiadomości"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Zostaw go podłączonego do prądu z otwartą pokrywą. Zamknięcie pokrywy, uśpienie, wyłączenie lub pusta bateria i tak go zatrzymają."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10393,6 +10406,7 @@ msgstr "Mercury jest szybszy"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury przemyśla trudne prośby i pracuje znacznie dłużej."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11760,6 +11774,10 @@ msgstr "Rozmowa z {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Według harmonogramu"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Na baterii zamknięcie pokrywy usypia komputer."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15554,6 +15572,10 @@ msgstr "Pominięto {0}"
 msgid "Skipped {items}"
 msgstr "Pominięto: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Uśpienie lub wyłączenie i tak go zatrzyma."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Przesuń w górę, aby zablokować"
@@ -15900,6 +15922,10 @@ msgstr "Stan lub region"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Działa przy zamkniętej pokrywie, dopóki jest podłączony do prądu. Uśpienie, wyłączenie lub pusta bateria i tak go zatrzymają."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17366,6 +17392,14 @@ msgstr "Włącz"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Włącz skrót, aby pytać o okno na pierwszym planie."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Wyłączono: Lares nie może uruchamiać się po zalogowaniu."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Wyłączono: ten komputer odmówił pozostania w stanie czuwania."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Wyłączenie rutyny zatrzymuje też to, co właśnie robiła."
@@ -18362,6 +18396,10 @@ msgstr "Wick może podsunąć coś przydatnego. Wybierz, jak często, w jego ust
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick sprawdza za Ciebie"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "System Windows nie pozwolił zmienić ustawienia pokrywy. Zamknięcie pokrywy usypia komputer."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

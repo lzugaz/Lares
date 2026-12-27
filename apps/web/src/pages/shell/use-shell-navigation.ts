@@ -1,6 +1,6 @@
 import type { Bot, ChatAlert, Group } from "@lares/contracts";
 import { externalConversationAsksPath } from "@lares/contracts";
-import { chatSnoozed } from "@lares/core";
+import { chatSnoozed, hasChatRow } from "@lares/core";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import type { NavigateFunction, NavigateOptions, To } from "react-router-dom";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -105,13 +105,13 @@ export function openChatAlert(
 
 /** The chat to land on: the first one in the list, so not a snoozed one while any other is listed. */
 export function firstThreadRoute(
-  bots: readonly Pick<Bot, "id" | "snoozedUntil">[],
+  bots: readonly Pick<Bot, "id" | "snoozedUntil" | "listedUnderGroupId">[],
   groups: readonly Pick<Group, "id" | "snoozedUntil">[],
   now = Date.now(),
 ): string {
   const listed = <T extends { snoozedUntil?: string | null }>(chats: readonly T[]) =>
     chats.find((chat) => !chatSnoozed(chat, now));
-  const bot = listed(bots);
+  const bot = listed(bots.filter(hasChatRow));
   if (bot) return `/app/${bot.id}`;
   const group = listed(groups);
   if (group) return `/app/g/${group.id}`;

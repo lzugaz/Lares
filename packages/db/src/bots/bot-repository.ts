@@ -61,6 +61,7 @@ import {
   isPrivateBot,
   memberVisibleWhere,
 } from "./member-threads.js";
+import { teamGroupsByThread, teamRecordSelect } from "./team-rows.js";
 
 function isBotCreateConflict(error: unknown, clientId?: string): boolean {
   if (!isUniqueViolation(error)) return false;
@@ -303,6 +304,7 @@ export function createRepos(
             select: { id: true, reads: readStateFor(userId) },
           },
           runs: viewerActiveRuns(userId),
+          agentImports: teamRecordSelect,
         },
         orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
       });
@@ -312,6 +314,7 @@ export function createRepos(
       assistantId,
     ).map(withViewerThread);
     const bots = await withNewestThreadMessages(prisma, await withLatestBotRuns(prisma, rows), 1);
+    const teamGroups = await teamGroupsByThread(prisma, bots);
     return bots.map((bot) => {
       if (!bot.thread) throw new IsolationError("Bot is missing its thread");
       const activeRun = primaryActiveRun(bot.runs);
@@ -336,6 +339,7 @@ export function createRepos(
         updatedAt: rosterUpdatedAt(bot.thread.messages[0], bot.updatedAt).toISOString(),
         lastMessageAt: (bot.thread.messages[0]?.createdAt ?? bot.createdAt).toISOString(),
         conversationMode: conversationModeOf(bot),
+        listedUnderGroupId: teamGroups.get(bot.thread.id) ?? null,
       };
     });
   }
@@ -361,6 +365,7 @@ export function createRepos(
           },
           runs: viewerActiveRuns(actor.userId),
           computer: { select: { scope: true } },
+          agentImports: teamRecordSelect,
         },
         orderBy: [{ pinned: "desc" }, { position: "asc" }, { createdAt: "asc" }],
       });
@@ -396,8 +401,9 @@ export function createRepos(
         : [];
     const callsByThread = new Map(callMessages.map((message) => [message.threadId, message]));
     const profile = options.botId && bots[0]?.avatarSetPinned ? bots[0] : undefined;
-    const [{ previews, newestAt, visibleAt }, avatarOwner] = await Promise.all([
+    const [{ previews, newestAt, visibleAt }, teamGroups, avatarOwner] = await Promise.all([
       botThreadPreviews(prisma, threadIds),
+      teamGroupsByThread(prisma, bots),
       profile &&
         prisma.user.findUnique({
           where: { id: profile.userId },
@@ -419,6 +425,7 @@ export function createRepos(
         ...mapped,
         lastMessageAt: (visibleAt.get(mapped.threadId) ?? bot.createdAt).toISOString(),
         isAssistant: bot.id === assistantId,
+        listedUnderGroupId: teamGroups.get(mapped.threadId) ?? null,
         threadStatus: threadRunStatus(bot.runs, mapped.threadId),
         canChangeConversationMode: bot.userId === actor.userId || spaceOwner,
         ...(options.botId !== undefined && {
@@ -906,16 +913,10 @@ export function createRepos(
           return tx.bot.update({
             where: { id: botId },
             data: { computerId: computer.id },
-            include: { thread: { include: { reads: readStateFor(actor.userId) } }, computer: true },
           });
         }),
       );
-      if (isPrivateBot(updated)) return viewerBot(actor, updated.id);
-      return {
-        ...mapBot(updated),
-        ...botHistory(updated),
-        isAssistant: updated.id === (await assistantBotId(prisma, actor.userId)),
-      };
+      return viewerBot(actor, updated.id);
     },
   };
 }

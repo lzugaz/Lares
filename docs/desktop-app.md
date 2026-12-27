@@ -38,8 +38,54 @@ you. **Settings → Computers → Keep this computer awake while bots are workin
 - The display can still turn off and lock.
 - Closing a laptop lid or choosing **Sleep** still puts the computer to sleep, and so can a low
   battery. Some Linux desktops don't let apps delay sleep.
-- It only holds while the app is running. On Windows and Linux, closing the window quits the app.
+- It only holds while the app is running. On Windows and Linux, closing the window quits the app,
+  unless **Always on** is on.
 - It does not wake a sleeping computer for a scheduled routine.
+
+## Always on
+
+When Lares runs on **This computer**, the **Always on** switch at the bottom of the sidebar keeps it
+reachable. It is also in the tray menu and in **Settings → Computers**, and is off until you turn it
+on. It opens no network access: [Phone access](./self-host-clients.md) and what the server listens on stay
+as they were.
+
+While it is on:
+
+- The computer does not go to sleep on its own, whether or not a bot is working. The screen can
+  still turn off and lock.
+- Closing the window leaves Lares in the tray (Mac: in the menu bar) instead of quitting it.
+- Lares starts when you sign in to the computer, without opening a window, and starts its local
+  server. It does not start before someone signs in, so after a restart you need to sign in once.
+- **Windows:** closing the lid does nothing while the computer is plugged in. Lares asks before it
+  changes this the first time. It sets **When I close the lid → Plugged in** to **Do nothing** on
+  the power plan in use, and on another plan you switch to. The battery setting is never changed, so
+  a closed laptop on battery goes to sleep. Turning the switch off, or uninstalling Lares, puts your
+  own value back, unless you have changed it since. Updating Lares changes nothing. Quitting Lares
+  leaves the lid setting as it is until you turn the switch off.
+- **Mac and Linux:** keep the lid open. Closing it puts the computer to sleep. A Mac stays awake
+  with the lid closed only with an external display, keyboard and power connected.
+
+It still stops when you choose **Sleep**, shut down, or the battery runs out, so keep the computer
+plugged in. If Windows or macOS refuses the hold or the start at sign-in, the switch turns itself
+off and says why. If a policy or permission stops the lid change, the switch stays on and says that
+closing the lid puts the computer to sleep.
+
+On Windows, `powercfg /requests` (in an administrator terminal) lists **Lares: Always on** while the
+switch is on.
+
+**Modern Standby** (most newer Windows laptops; `powercfg /a` lists **Standby (S0 Low Power
+Idle)**):
+
+- **Plugged in,** Lares asks Windows to keep the system running, and Windows honors that for as
+  long as the request is held.
+- **On battery,** Windows drops that request five minutes after the computer's sleep timeout, so it
+  can go into standby and stop answering even with the lid open. Nothing an app does prevents this.
+- **Lid closed:** some Modern Standby laptops are reported to go into standby although the lid is
+  set to **Do nothing**. Check yours once: close the lid while plugged in and try to reach Lares
+  from another device after half an hour.
+
+The Microsoft Store package keeps only the hold: it does not start at sign-in or change the lid
+setting.
 
 ## Let bots use this computer
 

@@ -268,4 +268,9 @@ export const TH_MESSAGES: Record<string, string> = {
     "มี Lares อีกชุดหนึ่งเปิดอยู่บนคอมพิวเตอร์เครื่องนี้ ออกจากแอปนั้นผ่านไอคอนใกล้นาฬิกา แล้วเปิด Lares อีกครั้ง",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares คัดลอกการตั้งค่าของคุณจากอีกชุดหนึ่งบนคอมพิวเตอร์เครื่องนี้ไม่ได้ ปิดแอปนั้น เพิ่มพื้นที่ว่างในดิสก์ แล้วเปิด Lares อีกครั้ง",
+  "Always on": "เปิดตลอดเวลา",
+  "Keep this computer on?": "ให้คอมพิวเตอร์เครื่องนี้เปิดอยู่หรือไม่",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "เครื่องจะไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ การปิด “เปิดตลอดเวลา” จะคืนค่าการตั้งค่า Windows นั้น",
+  "Turn On": "เปิด",
 };

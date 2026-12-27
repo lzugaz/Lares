@@ -289,4 +289,9 @@ export const NL_MESSAGES: Record<string, string> = {
     "Er is een andere kopie van Lares geopend op deze computer. Sluit die af via het pictogram bij de klok en open Lares daarna opnieuw.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares kon je instellingen niet overnemen uit de andere kopie op deze computer. Sluit die, maak schijfruimte vrij en open Lares daarna opnieuw.",
+  "Always on": "Altijd aan",
+  "Keep this computer on?": "Deze computer aan laten staan?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Hij blijft wakker met het deksel dicht zolang de stekker erin zit. Als je Altijd aan uitzet, wordt die Windows-instelling hersteld.",
+  "Turn On": "Aanzetten",
 };

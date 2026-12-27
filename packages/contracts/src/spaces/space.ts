@@ -32,6 +32,7 @@ export const SpaceBotSchema = ListedBotSchema.pick({
   updatedAt: true,
   lastMessageAt: true,
   conversationMode: true,
+  listedUnderGroupId: true,
 });
 export type SpaceBot = z.infer<typeof SpaceBotSchema>;
 

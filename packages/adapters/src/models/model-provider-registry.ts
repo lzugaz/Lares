@@ -61,6 +61,23 @@ export interface ModelProviderDefinition {
   reviewModel?: string;
   /** What a new subscription sign-in runs, where the plan covers a stronger model than a key. */
   subscriptionModel?: { id: string; thinkingLevel: ThinkingLevel };
+  /**
+   * Where this provider lists its models. A provider left out is listed at its registry URL
+   * when that is one OpenAI-style HTTPS endpoint.
+   */
+  modelList?: {
+    /** The address `/models` hangs off. */
+    url?: string;
+    /** How the list is read; left out, the OpenAI way. */
+    protocol?: "anthropic-messages" | "google";
+    /**
+     * How a subscription sign-in learns its models; left out, it keeps the built-in list.
+     * `token` lists with the sign-in itself. `account` reads the ids the sign-in recorded.
+     * `deployment-key` adds what the deployment's own key lists, for a provider that does
+     * not let a sign-in ask.
+     */
+    subscription?: "token" | "account" | "deployment-key";
+  };
   /** Bundled or live-listed ids the provider refuses agent runs for every new account. */
   unservedModels?: readonly string[];
   /** A read-only authenticated endpoint that tells a rejected key from a valid one. */
@@ -251,10 +268,16 @@ export const modelProviders = {
   anthropic: {
     recommendedModel: "claude-haiku-5-5",
     reviewModel: "claude-haiku-5-5",
-    subscriptionModel: { id: "claude-opus-5-5", thinkingLevel: "low" },
+    subscriptionModel: { id: "claude-opus-5-6", thinkingLevel: "low" },
     subscriptionName: subscriptionNames.anthropic.message,
     subscriptionNameId: subscriptionNames.anthropic.id,
-    deployment: { keyEnv: "ANTHROPIC_API_KEY", defaultModel: "claude-sonnet-5-5" },
+    deployment: { keyEnv: "ANTHROPIC_API_KEY", defaultModel: "claude-sonnet-5-6" },
+    modelList: {
+      url: "https://api.anthropic.com/v1",
+      protocol: "anthropic-messages",
+      // Anthropic keeps subscription tokens for its own apps.
+      subscription: "deployment-key",
+    },
     signIn: {
       mode: "auth-url",
       loginLabel: "Sign in with Claude",
@@ -266,6 +289,7 @@ export const modelProviders = {
   },
   google: {
     recommendedModel: "gemini-4-hydrogen",
+    modelList: { url: "https://generativelanguage.googleapis.com/v1beta", protocol: "google" },
     // "No longer available to new users" (the 2.5 family).
     unservedModels: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"],
     keyCheck: {
@@ -285,20 +309,33 @@ export const modelProviders = {
     recommendedModel: "openai/gpt-oss-120b",
     unservedModels: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
   },
-  minimax: { recommendedModel: "MiniMax-M3", unservedModels: ["MiniMax-M2.7"] },
-  "minimax-cn": { recommendedModel: "MiniMax-M3" },
-  mistral: { recommendedModel: "mistral-large-latest" },
+  minimax: {
+    recommendedModel: "MiniMax-M3",
+    unservedModels: ["MiniMax-M2.7"],
+    modelList: { url: "https://api.minimax.io/anthropic/v1", protocol: "anthropic-messages" },
+  },
+  "minimax-cn": {
+    recommendedModel: "MiniMax-M3",
+    modelList: { url: "https://api.minimaxi.com/anthropic/v1", protocol: "anthropic-messages" },
+  },
+  mistral: {
+    recommendedModel: "mistral-large-latest",
+    modelList: { url: "https://api.mistral.ai/v1" },
+  },
   moonshotai: { recommendedModel: "kimi-k3.1-pro" },
   "moonshotai-cn": { recommendedModel: "kimi-k3.1-pro" },
   "kimi-coding": { recommendedModel: "k3.1-pro" },
   zai: { recommendedModel: "glm-5.4" },
   "zai-coding-cn": { recommendedModel: "glm-5.4" },
-  "vercel-ai-gateway": { recommendedModel: "anthropic/claude-haiku-5.5" },
+  "vercel-ai-gateway": {
+    recommendedModel: "anthropic/claude-haiku-5.5",
+    modelList: { url: "https://ai-gateway.vercel.sh/v1" },
+  },
   "cloudflare-ai-gateway": { recommendedModel: "claude-haiku-5-5" },
   opencode: { recommendedModel: "claude-haiku-5-5" },
   "opencode-go": { recommendedModel: "claude-haiku-5-5" },
   huggingface: { recommendedModel: "deepseek-ai/DeepSeek-V4.1-Flash" },
-  baseten: { recommendedModel: "deepseek-ai/DeepSeek-V4.1-Flash" },
+  baseten: { recommendedModel: "deepseek-ai/DeepSeek-V4.1-Flash-1214" },
   nvidia: { recommendedModel: "minimaxai/minimax-m3.1-flash" },
   "qwen-token-plan": { recommendedModel: "deepseek-v4.1-flash" },
   "qwen-token-plan-cn": { recommendedModel: "deepseek-v4.1-flash" },
@@ -306,6 +343,7 @@ export const modelProviders = {
   "qwen-token-plan-individual-cn": { recommendedModel: "deepseek-v4.1-flash" },
   "github-copilot": {
     recommendedModel: "claude-sonnet-5.5",
+    modelList: { subscription: "account" },
     // "Not available for integrator", the Copilot integration the registry identifies as.
     unservedModels: ["gemini-3.7-flash", "grok-4.5", "mai-code-1-flash-picker"],
     signIn: {
@@ -317,6 +355,7 @@ export const modelProviders = {
   },
   xai: {
     recommendedModel: "grok-4.7",
+    modelList: { subscription: "token" },
     signIn: {
       mode: "device-code",
       loginLabel: "Sign in with SuperGrok or X Premium",

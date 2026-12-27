@@ -295,4 +295,9 @@ export const ID_MESSAGES: Record<string, string> = {
     "Salinan Lares lain sedang terbuka di komputer ini. Keluar dari salinan itu lewat ikon di dekat jam, lalu buka Lares lagi.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares tidak dapat menyalin pengaturan Anda dari salinan lain di komputer ini. Tutup salinan itu, kosongkan ruang disk, lalu buka Lares lagi.",
+  "Always on": "Selalu aktif",
+  "Keep this computer on?": "Biarkan komputer ini tetap menyala?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Komputer tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mematikan Selalu aktif mengembalikan pengaturan Windows tersebut.",
+  "Turn On": "Aktifkan",
 };

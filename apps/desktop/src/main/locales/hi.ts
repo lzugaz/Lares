@@ -277,4 +277,9 @@ export const HI_MESSAGES: Record<string, string> = {
     "इस कंप्यूटर पर Lares की एक और कॉपी खुली है। घड़ी के पास वाले आइकन से उसे बंद करें, फिर Lares दोबारा खोलें।",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares इस कंप्यूटर पर मौजूद दूसरी कॉपी से आपकी सेटिंग कॉपी नहीं कर सका। उसे बंद करें, डिस्क में जगह खाली करें, फिर Lares दोबारा खोलें।",
+  "Always on": "हमेशा चालू",
+  "Keep this computer on?": "इस कंप्यूटर को चालू रखें?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "प्लग इन रहने पर यह ढक्कन बंद होने पर भी जागता रहेगा। हमेशा चालू को बंद करने पर Windows की वह सेटिंग पहले जैसी हो जाएगी।",
+  "Turn On": "चालू करें",
 };

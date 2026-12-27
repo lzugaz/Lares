@@ -289,4 +289,9 @@ export const JA_MESSAGES: Record<string, string> = {
     "このコンピューターで別の Lares が開いています。時計の近くのアイコンからそれを終了してから、Lares をもう一度開いてください。",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "このコンピューターにある別の Lares から設定をコピーできませんでした。そちらを閉じ、ディスクの空き容量を増やしてから、Lares をもう一度開いてください。",
+  "Always on": "常時オン",
+  "Keep this computer on?": "このコンピュータをオンのままにしますか？",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "電源に接続している間は、ふたを閉じてもスリープしません。常時オンをオフにすると、この Windows の設定は元に戻ります。",
+  "Turn On": "オンにする",
 };

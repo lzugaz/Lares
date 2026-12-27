@@ -267,4 +267,9 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "這台電腦上還開著另一個 Lares。請從時鐘旁的圖示結束它，然後重新開啟 Lares。",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares 無法從這台電腦上的另一份複本複製你的設定。請關閉它並釋放磁碟空間，然後重新開啟 Lares。",
+  "Always on": "永遠開啟",
+  "Keep this computer on?": "讓這台電腦保持開啟？",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "接上電源時，闔上蓋子它仍會保持喚醒。關閉「永遠開啟」後，該 Windows 設定會恢復原狀。",
+  "Turn On": "開啟",
 };
