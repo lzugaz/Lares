@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "応答"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "画面で回答してください。"
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "ファイルを保存できませんでした"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "グループを保存できませんでした"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "ライブ通話を保存できませんでした"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9689,6 +9697,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "ボードのリアルタイム更新は利用できません。"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "ライブ通話のモデル"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "ライブ通話"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "このコンピュータでは Live を開始できませんでした。"
@@ -9704,6 +9720,14 @@ msgstr "テーブルのライブ更新は利用できません。"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "ライブアップデート設定"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "ライブ音声に接続できませんでした。"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "ライブ音声が切断されました。"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16057,6 +16081,10 @@ msgstr "編集するには操作権を取得してください"
 msgid "Talk anytime"
 msgstr "いつでも話せる"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "リアルタイムで会話できます。{name}はあなたのアカウントに分単位で課金します。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "ボットがパソコンを操作する間、話しかけられます。"
@@ -17680,6 +17708,10 @@ msgstr "自分のntfyサーバーを使う"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "自分のサブスクリプションまたはAPIキーを使用"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "通常の音声を使う"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

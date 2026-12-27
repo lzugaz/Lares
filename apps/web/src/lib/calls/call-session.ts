@@ -1,4 +1,4 @@
-import type { BotAvatarSet, GroupMember, ThreadMessage, ThreadSnapshot } from "@lares/contracts";
+import type { GroupMember, ThreadMessage, ThreadSnapshot } from "@lares/contracts";
 import type { GroupCallReply } from "@lares/core";
 import {
   CALL_DUPLEX_GUARD_MS,
@@ -31,25 +31,39 @@ import {
 } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import { t } from "@lingui/core/macro";
-import { useSyncExternalStore } from "react";
 import { reportClientError } from "../platform/monitoring";
 import { rpc } from "../query/rpc.js";
 import { errorText } from "../query/user-error";
 import { watchCallThread } from "./call-feed.js";
 import { createCallIdentity } from "./call-identity.js";
 import { callAutoLanguage } from "./call-language-preference.js";
+import { createLiveVoice } from "./call-live.js";
 import { pickUp } from "./call-pickup.js";
 import { replyHeldByTool, thenSay } from "./call-sentences.js";
-import type { CallState } from "./call-state.js";
+import type { CallState, StartCall } from "./call-state.js";
+import { replaceState, set, state } from "./call-store.js";
 import { dictation, usesServerDictation } from "./dictation.js";
 import { noteScreenShareEvent, stopScreenShare } from "./screen-share.js";
 import { speaker } from "./tts.js";
 
 export { SIGNED_IN_USER_KEY } from "./call-identity.js";
+export { getSnapshot, subscribe, useCallConnectedAt, useCallSession } from "./call-store.js";
 export type { CallState };
 
-let state: CallState | null = null;
 const session = createCallIdentity(() => endCallSignedOut());
+/** Carries the call when a live speech service does. */
+const live = createLiveVoice({
+  state: () => state,
+  set,
+  thread: () => thread,
+  botEnded: () => ending.current.kind === "bot_ended",
+  hangUp: () => endCall(),
+  track: (id, request) => {
+    const release = callSends.track(id, request);
+    void request.finally(release);
+  },
+});
+let liveChannel = "";
 /** Shared by every message this call sends, so the thread can group one call's exchange. */
 let callId = "";
 /** Cancels the ringing of a call that is hung up before it picks up. */
@@ -137,7 +151,6 @@ const groupSpeech = createGroupReplyQueue(sayGroupReply);
 /** The runs the latest turn woke in a group, and the ones the caller cut off. */
 let groupRunIds = new Set<string>();
 const droppedRunIds = new Set<string>();
-const watchers = new Set<() => void>();
 
 callAutoLanguage.subscribe(() => {
   chosenAutoLanguage = callAutoLanguage.get();
@@ -148,52 +161,7 @@ callAutoLanguage.subscribe(() => {
   }
 });
 
-export function subscribe(watcher: () => void): () => void {
-  watchers.add(watcher);
-  return () => {
-    watchers.delete(watcher);
-  };
-}
-
-export function getSnapshot(): CallState | null {
-  return state;
-}
-
-/** When this device's call connected, while it is the given one. */
-export function useCallConnectedAt(forCallId: string): number | null {
-  const select = () => (state?.callId === forCallId ? state.connectedAt : null);
-  return useSyncExternalStore(subscribe, select, select);
-}
-
-export function useCallSession(): CallState | null {
-  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-}
-
-function emit() {
-  for (const watcher of [...watchers]) watcher();
-}
-
-function set(patch: Partial<CallState>) {
-  if (!state) return;
-  state = { ...state, ...patch };
-  emit();
-}
-
-export function startCall(call: {
-  botId: string;
-  botName: string;
-  botColor?: string;
-  botAvatarSet?: BotAvatarSet;
-  group?: CallState["group"];
-  transcribe?: boolean;
-  /** Transcribe while the caller speaks: the transcriber runs here and costs nothing. */
-  partials?: boolean;
-  autoLanguage?: boolean;
-  /** The bot called and the user picked up: no ringing, and the bot speaks first. */
-  answered?: { callId: string; opening: string };
-  /** The chat the call was placed from; a turn after the bot moves this person elsewhere ends it. */
-  threadId?: string;
-}): void {
+export function startCall(call: StartCall): void {
   if (session.isLeaving()) return;
   endCall();
   prepareCallAudio();
@@ -213,8 +181,8 @@ export function startCall(call: {
   micFailures = 0;
   acknowledging = false;
   saidSinceTurn = false;
-  // Loads the speech models while the call rings, so the first turn does not wait for them.
-  void bestEffort("warm the local speech models", rpc.voice.warm());
+  const carried = call.group ? undefined : call.live;
+  liveChannel = carried?.channel ?? "";
   autoLanguage = call.autoLanguage ?? callAutoLanguage.get();
   chosenAutoLanguage = autoLanguage;
   spokenMemory.clear();
@@ -229,7 +197,7 @@ export function startCall(call: {
   finishedRunIds.clear();
   dropGroupReplies();
   droppedRunIds.clear();
-  state = {
+  replaceState({
     botId: call.botId,
     group: call.group,
     botName: call.botName,
@@ -245,7 +213,46 @@ export function startCall(call: {
     exchanges: [],
     transcribing: false,
     callId,
-  };
+    ...(carried ? { live: "on" as const, normalVoice: carried.normalVoice } : {}),
+  });
+  if (!carried) attachNormalVoice(call.botId);
+  watchThread(callChat(call));
+  const ringing = new AbortController();
+  pickup = ringing;
+  const ringingCallId = callId;
+  const opening = call.answered?.opening.trim() ?? "";
+  void pickUp(ringing.signal, { ring: !call.answered }).then(() => {
+    if (ringing.signal.aborted || !state || callId !== ringingCallId) return;
+    if (state.live) {
+      void live.connect({ channel: liveChannel, signal: ringing.signal, opening });
+      return;
+    }
+    pickup = null;
+    if (!opening) {
+      set({ phase: "listening", connectedAt: Date.now() });
+      void listen();
+      return;
+    }
+    // The bot opens the call; its speech ending hands the turn to the user.
+    set({
+      phase: "thinking",
+      connectedAt: Date.now(),
+      exchanges: [{ role: "bot", text: opening }],
+    });
+    spokenMemory.remember(opening);
+    openingPending = true;
+    void speaker.speak(opening, { botId: call.botId, callId }).catch(() => {
+      if (callId !== ringingCallId) return;
+      openingPending = false;
+      void listen();
+    });
+  });
+}
+
+/** Listens and speaks with the normal voice: transcribed turns, spoken replies. */
+function attachNormalVoice(botId: string) {
+  // Loads the speech models while the call rings, so the first turn does not wait for them.
+  void bestEffort("warm the local speech models", rpc.voice.warm());
   unsubSpeech = speaker.subscribe((speech) => {
     if (!state || state.phase === "ringing") return;
     if (openingPending && speech.status === "idle") openingPending = false;
@@ -305,34 +312,19 @@ export function startCall(call: {
       if (heard.retryable) micFailed();
     }
   });
-  watchThread(callChat(call));
-  emit();
-  const ringing = new AbortController();
-  pickup = ringing;
-  const ringingCallId = callId;
-  const opening = call.answered?.opening.trim() ?? "";
-  void pickUp(ringing.signal, { ring: !call.answered }).then(() => {
-    if (ringing.signal.aborted || !state || callId !== ringingCallId) return;
-    pickup = null;
-    if (!opening) {
-      set({ phase: "listening", connectedAt: Date.now() });
-      void listen();
-      return;
-    }
-    // The bot opens the call; its speech ending hands the turn to the user.
-    set({
-      phase: "thinking",
-      connectedAt: Date.now(),
-      exchanges: [{ role: "bot", text: opening }],
-    });
-    spokenMemory.remember(opening);
-    openingPending = true;
-    void speaker.speak(opening, { botId: call.botId, callId }).catch(() => {
-      if (callId !== ringingCallId) return;
-      openingPending = false;
-      void listen();
-    });
-  });
+}
+
+/** Carries on the same call with the normal voice after a live one failed. */
+export function switchToNormalVoice(): void {
+  if (state?.live !== "failed") return;
+  prepareCallAudio();
+  // What the live voice already said or showed is never read out again.
+  for (const message of thread?.messages ?? []) {
+    if (message.role === "bot") spokenMessageIds.add(message.id);
+  }
+  set({ live: undefined, phase: "listening", caption: "" });
+  attachNormalVoice(state.botId);
+  void listen();
 }
 
 export function prepareCallAudio(): void {
@@ -343,6 +335,7 @@ export function endCall(): void {
   // A caller hang-up closes the call server-side, which files the marker and the wrap-up
   // run. The bot's own end_call already did that, so only tell the server when it did not.
   // A group has no one bot to file the hang-up with, so its call just ends on this device.
+  live.close();
   if (state && !state.group && ending.current.kind !== "bot_ended") {
     const { botId, connectedAt } = state;
     const closingCallId = callId;
@@ -364,6 +357,7 @@ export function endCall(): void {
 
 /** Stops the call on this device only. */
 function dropCall(): void {
+  live.reset();
   stopScreenShare();
   pickup?.abort();
   pickup = null;
@@ -400,10 +394,7 @@ function dropCall(): void {
   spokenMemory.clear();
   replySpeech.clear();
   streamRunId = null;
-  if (state) {
-    state = null;
-    emit();
-  }
+  if (state) replaceState(null);
 }
 
 /** Set once the session changed under this page; a pending sign-out then reloads instead. */
@@ -434,6 +425,10 @@ export function toggleMute(): void {
   if (!state) return;
   const muted = !state.muted;
   set({ muted });
+  if (state.live) {
+    live.mute(muted);
+    return;
+  }
   if (muted) {
     pendingTranscript = undefined;
     dictation.stop("cancel");
@@ -477,7 +472,8 @@ function watchThread(chat: ReturnType<typeof callChat>) {
       if (event.type !== "thread.call.ended" || event.payload.callId !== callId) return;
       if (ending.current.kind === "bot_ended") return;
       ending.botEnded();
-      speakFarewell(event.payload);
+      if (state?.live) live.farewell();
+      else speakFarewell(event.payload);
     },
   });
   feed = { controller, load: load.load };
@@ -772,6 +768,10 @@ function watchInterim(text: string) {
  * card's phase indicator is the only feedback, so nothing talks over the caller.
  */
 function reactToThread() {
+  if (state?.live) {
+    live.react();
+    return;
+  }
   // Nothing is spoken before the call picks up, or over the bot's opening.
   if (!state || state.phase === "ringing" || openingPending) return;
   // The bot already said goodbye: neither its marker nor the work it files after it is spoken.

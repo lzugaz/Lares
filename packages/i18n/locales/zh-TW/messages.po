@@ -2120,6 +2120,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "接聽"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "請在螢幕上回答。"
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5838,6 +5842,10 @@ msgstr "無法儲存檔案"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "無法儲存群組"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "無法儲存即時通話設定"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9690,6 +9698,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "看板即時更新無法使用。"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "即時通話模型"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "即時通話"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "無法在這台電腦上啟動 Live。"
@@ -9705,6 +9721,14 @@ msgstr "表格即時更新無法使用。"
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "即時更新設定"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "即時語音無法連線。"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "即時語音已中斷。"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16058,6 +16082,10 @@ msgstr "接管控制後才能編輯"
 msgid "Talk anytime"
 msgstr "隨時開口"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "即時對話。{name} 按分鐘向你的帳戶收費。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "機器人操作電腦時，你可以直接對它說話。"
@@ -17681,6 +17709,10 @@ msgstr "使用我自己的 ntfy 伺服器"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "使用我的訂閱或 API 金鑰"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "使用一般語音"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

@@ -76,7 +76,7 @@ import {
 import { useSpaceEpoch } from "./shell/space-switch";
 import { StartupPrompts } from "./shell/startup-prompts";
 import { useActiveChat } from "./shell/use-active-chat";
-import { inCallWith, useBotCall } from "./shell/use-bot-call";
+import { inCallWith, liveCallOption, useBotCall } from "./shell/use-bot-call";
 import { useBrowserNotifications } from "./shell/use-browser-notifications";
 import { usePaletteActions } from "./shell/use-palette-actions";
 import { useReportedUiLocale } from "./shell/use-reported-ui-locale";
@@ -843,6 +843,7 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
         bots={bots}
         transcribe={voiceStatus ? Boolean(voiceStatus.transcribe) : undefined}
         partials={voiceStatus?.liveTranscription}
+        live={liveCallOption(voiceStatus)}
         onAnswered={(botId) => navigate(`/app/${botId}`)}
       />
 

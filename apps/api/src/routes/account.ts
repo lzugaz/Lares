@@ -68,6 +68,7 @@ import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";
 import type { BillingService } from "../billing/billing.js";
+import { liveCallRoutes } from "../calls/live-call-routes.js";
 import {
   disconnectVoiceCredential,
   effectiveVoiceStatus,
@@ -102,6 +103,7 @@ const defaultAutoReviewPreference = { enabled: true, skipApprovals: false };
 
 export function accountRoutes(ctx: RouterContext) {
   const { deps, os, authed } = ctx;
+  const liveVoice = liveCallRoutes(ctx);
   const releaseFreshness = createReleaseFreshness({ revision: deps.env?.gitSha });
   const preferencesChanged = (userId: string) =>
     deps.events.publishSpaceChange?.(accountPreferencesChangesScope(userId), "preferences");
@@ -744,9 +746,13 @@ export function accountRoutes(ctx: RouterContext) {
       catalog: authed.voice.catalog.handler(async ({ context }) =>
         accountVoiceCatalog(deps, context.actor),
       ),
-      status: authed.voice.status.handler(async ({ context, input }) => {
-        return effectiveVoiceStatus(deps, context.actor, input?.scope);
-      }),
+      status: authed.voice.status.handler(async ({ context, input }) =>
+        liveVoice.status(
+          context.actor,
+          await effectiveVoiceStatus(deps, context.actor, input?.scope),
+          input?.scope,
+        ),
+      ),
       credentials: authed.voice.credentials.handler(async ({ context, input }) => {
         const target = await voicePreferenceTarget(deps.prisma, context.actor, input?.scope);
         const [rows, preferences] = await Promise.all([
@@ -819,7 +825,7 @@ export function accountRoutes(ctx: RouterContext) {
           ),
         );
         await preferencesChanged(context.actor.userId);
-        return toVoiceStatus(cred);
+        return liveVoice.status(context.actor, toVoiceStatus(cred), input.scope);
       }),
       setSpeechModel: authed.voice.setSpeechModel.handler(async ({ context, input }) => {
         const credential = await updateVoiceSpeechModel(deps, context.actor, {
@@ -867,6 +873,7 @@ export function accountRoutes(ctx: RouterContext) {
       prepare: authed.voice.prepare.handler(async ({ context, input }) =>
         prepareVoice(deps, context.actor, { ...input, signal: context.signal }),
       ),
+      ...liveVoice.handlers,
     },
   };
 }

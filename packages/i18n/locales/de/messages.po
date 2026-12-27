@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Annehmen"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "Beantworte es auf dem Bildschirm."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "Datei konnte nicht gespeichert werden"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Gruppe konnte nicht gespeichert werden"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Live-Anrufe konnten nicht gespeichert werden"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9689,6 +9697,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Live-Updates des Boards sind nicht verfügbar."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Modell für Live-Anrufe"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Live-Anrufe"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live konnte auf diesem Computer nicht gestartet werden."
@@ -9704,6 +9720,14 @@ msgstr "Live-Updates der Tabelle sind nicht verfügbar."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Einstellungen für Live-Updates"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "Live-Sprache konnte keine Verbindung herstellen."
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "Live-Sprache wurde getrennt."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16057,6 +16081,10 @@ msgstr "Übernimm die Steuerung zum Bearbeiten"
 msgid "Talk anytime"
 msgstr "Jederzeit sprechen"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Sprich in Echtzeit. {name} berechnet deinem Konto jede Minute."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "Sprich, während ein Bot an deinem Computer arbeitet."
@@ -17680,6 +17708,10 @@ msgstr "Eigenen ntfy-Server verwenden"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "Mein Abonnement oder meinen API-Schlüssel verwenden"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Normale Stimme verwenden"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

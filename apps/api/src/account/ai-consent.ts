@@ -293,6 +293,15 @@ export async function aiConsentStatus(
       );
     }
   }
+  // Named when one is about to start, and in the full list an approval is checked against.
+  if (uses.includes("voice") && (query.liveCall || (!query.uses && !query.voiceOperation))) {
+    const owner = await deps.prisma.user.findUnique({
+      where: { id: actor.userId },
+      select: { liveCallProvider: true },
+    });
+    if (owner?.liveCallProvider)
+      add(aiRecipient({ provider: owner.liveCallProvider, use: "voice" }));
+  }
   if (memory)
     add(
       aiRecipient({

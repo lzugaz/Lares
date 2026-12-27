@@ -1,4 +1,5 @@
 import type { VoiceAccountErrorCode } from "@lares/contracts";
+import type { AdapterContext } from "./types.js";
 
 export interface VoiceInfo {
   id: string;
@@ -39,6 +40,8 @@ export interface VoiceCapabilities {
   languages?: boolean;
   /** The provider can hold a live speech-to-speech session; see `openRealtimeSession`. */
   realtime?: boolean;
+  /** A browser can join such a session directly; see `openLiveCall`. */
+  liveCall?: boolean;
 }
 
 /** A function the realtime model may call during a session. */
@@ -85,6 +88,45 @@ export interface RealtimeVoiceSession {
   close(): Promise<void>;
 }
 
+/**
+ * What a live call reports. The caller's browser carries the audio; only text and control
+ * reach the server.
+ */
+export type LiveCallEvent =
+  | Extract<RealtimeVoiceEvent, { type: "speech_started" | "tool_call" | "closed" }>
+  /** The caller's finished words. */
+  | { type: "heard"; text: string }
+  /**
+   * The model's finished line. `report` marks a line it said because `instruct` asked for it,
+   * and `interrupted` one the caller cut off.
+   */
+  | { type: "said"; text: string; report: boolean; interrupted: boolean }
+  /**
+   * The model finished a reply. Every `heard` and `tool_call` of that turn came before it;
+   * `spoke` says whether it said anything aloud.
+   */
+  | { type: "turn_done"; spoke: boolean };
+
+export interface LiveCallRequest {
+  apiKey: string;
+  model?: string;
+  voiceId?: string;
+  instructions: string;
+  tools: RealtimeVoiceTool[];
+  /** The browser's WebRTC session description. */
+  offer: string;
+  onEvent: (event: LiveCallEvent) => void;
+  signal?: AbortSignal;
+}
+
+/** A live call the browser is connected to and the server controls. */
+export interface LiveCall extends Pick<RealtimeVoiceSession, "instruct" | "toolResult" | "close"> {
+  /** Names the call to the provider, so any server process can end it. */
+  ref: string;
+  /** The session description the browser completes its connection with. */
+  answer: string;
+}
+
 export interface VoiceVerifyResult {
   ok: boolean;
   message?: string;
@@ -116,4 +158,12 @@ export interface VoiceTranscribeRequest {
    */
   language?: string;
   signal?: AbortSignal;
+}
+
+/** What a voice provider adds when it can hold live calls. */
+export interface LiveCalling {
+  /** Starts a live call a browser joins over WebRTC. The key stays on the server. */
+  openLiveCall?(request: LiveCallRequest, context: AdapterContext): Promise<LiveCall>;
+  /** Ends a live call by its `ref`, for a process that does not hold it. */
+  endLiveCall?(apiKey: string, ref: string, context: AdapterContext): Promise<void>;
 }

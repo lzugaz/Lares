@@ -2113,6 +2113,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "รับสาย"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "ตอบบนหน้าจอ"
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5831,6 +5835,10 @@ msgstr "บันทึกไฟล์ไม่ได้"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "บันทึกกลุ่มไม่สำเร็จ"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "บันทึกการโทรแบบสดไม่ได้"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9683,6 +9691,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "ไม่สามารถอัปเดตบอร์ดแบบสดได้"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "โมเดลการโทรแบบสด"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "การโทรแบบสด"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "เริ่ม Live บนคอมพิวเตอร์เครื่องนี้ไม่ได้"
@@ -9698,6 +9714,14 @@ msgstr "การอัปเดตตารางแบบสดใช้งา
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "การตั้งค่าอัปเดตแบบสด"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "เชื่อมต่อเสียงแบบสดไม่ได้"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "เสียงแบบสดถูกตัดการเชื่อมต่อ"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16051,6 +16075,10 @@ msgstr "รับการควบคุมเพื่อแก้ไข"
 msgid "Talk anytime"
 msgstr "คุยได้ทุกเมื่อ"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "พูดคุยแบบเรียลไทม์ {name} จะเรียกเก็บเงินจากบัญชีของคุณทุกนาที"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "พูดคุยได้ขณะที่บอตทำงานบนคอมพิวเตอร์ของคุณ"
@@ -17674,6 +17702,10 @@ msgstr "ใช้เซิร์ฟเวอร์ ntfy ของฉันเอ
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "ใช้การสมัครใช้งานหรือ API key ของฉัน"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "ใช้เสียงปกติ"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Live calls with your bots.** Turn them on in Settings, Voice, with your own OpenAI key: the bot answers right away and stops when you talk over it. OpenAI charges your account for each minute. The free built-in voice stays the default.
+
 ## [0.1.14] - 2026-12-26
 
 ### Changed

@@ -1,6 +1,8 @@
 import type {
   AdapterContext,
   AdapterDescriptor,
+  LiveCall,
+  LiveCallRequest,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
   SpeechClip,
@@ -23,6 +25,7 @@ import {
   voiceRequestError,
 } from "../../../voice/voice-http.js";
 import type { VoiceProviderDefinition } from "../../../voice/voice-provider-descriptor.js";
+import { endOpenAILiveCall, OPENAI_LIVE_CALL, openOpenAILiveCall } from "./openai-live-call.js";
 import { openOpenAIRealtimeSession } from "./openai-realtime.js";
 
 const API = "https://api.openai.com/v1";
@@ -51,7 +54,13 @@ export class OpenAIVoiceProvider implements VoiceProvider {
       id: "openai",
       contractVersion: "1",
       adapterVersion: "0.1.0",
-      capabilities: { catalog: true, synthesize: true, transcribe: true, realtime: true },
+      capabilities: {
+        catalog: true,
+        synthesize: true,
+        transcribe: true,
+        realtime: true,
+        liveCall: true,
+      },
     };
   }
 
@@ -163,6 +172,14 @@ export class OpenAIVoiceProvider implements VoiceProvider {
   ): Promise<RealtimeVoiceSession> {
     return openOpenAIRealtimeSession(request, context);
   }
+
+  openLiveCall(request: LiveCallRequest, context: AdapterContext): Promise<LiveCall> {
+    return openOpenAILiveCall(request, context);
+  }
+
+  endLiveCall(apiKey: string, ref: string, context: AdapterContext): Promise<void> {
+    return endOpenAILiveCall(apiKey, ref, context);
+  }
 }
 
 export const openaiVoice: VoiceProviderDefinition = {
@@ -171,6 +188,7 @@ export const openaiVoice: VoiceProviderDefinition = {
     name: "OpenAI",
     description: "Simple TTS plus Whisper-class transcription. Reuse an OpenAI key.",
     transcribe: true,
+    liveCall: OPENAI_LIVE_CALL,
   },
   create: () => new OpenAIVoiceProvider(),
 };

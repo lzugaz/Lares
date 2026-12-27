@@ -13,6 +13,13 @@ export function inCallWith(call: CallState | null, chat: CallChat): boolean {
     : Boolean(chat.bot) && call.botId === chat.bot?.id;
 }
 
+/** How a call with one bot is carried when the person turned live calls on. */
+export function liveCallOption(voiceStatus: VoiceStatus | null | undefined) {
+  return voiceStatus?.liveCall
+    ? { channel: voiceStatus.liveCall.channel, normalVoice: voiceStatus.ready }
+    : undefined;
+}
+
 /** The call in progress, and calling a bot or group from the chat. */
 export function useBotCall({
   voiceStatus,
@@ -24,7 +31,7 @@ export function useBotCall({
   const call = useCallSession();
   /** Calls a bot, or opens voice settings first when no voice is connected. */
   function callBot(bot: Bot) {
-    if (!voiceStatus?.ready) {
+    if (!voiceStatus?.ready && !voiceStatus?.liveCall) {
       openVoiceSettings();
       return;
     }
@@ -36,6 +43,7 @@ export function useBotCall({
       transcribe: voiceStatus ? Boolean(voiceStatus.transcribe) : undefined,
       partials: voiceStatus?.liveTranscription,
       threadId: bot.threadId,
+      live: liveCallOption(voiceStatus),
     });
   }
   /** Calls every bot of a group chat: they answer one after another, each in its own voice. */
