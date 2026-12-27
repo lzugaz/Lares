@@ -1,11 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares कैमरे का उपयोग करता है ताकि आप बॉट को भेजे जाने वाले संदेश में फ़ोटो जोड़ सकें।",
-    "NSPhotoLibraryUsageDescription": "Lares आपकी फ़ोटो लाइब्रेरी का उपयोग करता है ताकि आप बॉट को भेजे जाने वाले संदेश में इमेज जोड़ सकें।",
-    "NSPhotoLibraryAddUsageDescription": "Lares आर्टिफ़ैक्ट से डाउनलोड की गई फ़ोटो और वीडियो को आपकी फ़ोटो लाइब्रेरी में सहेजता है।",
+    "NSCameraUsageDescription": "Lares आपके कंप्यूटर का पेयरिंग कोड स्कैन करने और संदेश में फ़ोटो जोड़ने के लिए कैमरे का उपयोग करता है।",
+    "NSPhotoLibraryUsageDescription": "Lares आपकी फ़ोटो लाइब्रेरी का उपयोग करता है ताकि आप संदेश में तस्वीरें जोड़ सकें।",
+    "NSPhotoLibraryAddUsageDescription": "Lares आपके डाउनलोड किए गए फ़ोटो और वीडियो आपकी फ़ोटो लाइब्रेरी में सहेजता है।",
     "NSLocalNetworkUsageDescription": "Lares आपके लोकल नेटवर्क पर सेल्फ़-होस्टेड Lares सर्वर से कनेक्ट होता है।",
-    "NSMicrophoneUsageDescription": "Lares आपके बॉट्स के साथ वॉइस कॉल के लिए माइक्रोफ़ोन का उपयोग करता है।",
-    "NSSpeechRecognitionUsageDescription": "Lares वॉइस कॉल के दौरान आपकी आवाज़ को संदेशों में बदलता है।",
-    "NSFaceIDUsageDescription": "Lares को Face ID का उपयोग करने दें।"
+    "NSMicrophoneUsageDescription": "जब आप संदेश बोलकर लिखवाते हैं, तब Lares माइक्रोफ़ोन का उपयोग करता है।",
+    "NSSpeechRecognitionUsageDescription": "Lares आपकी बोली को आपके संदेश के टेक्स्ट में बदलता है।"
   }
 }

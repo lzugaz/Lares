@@ -25,14 +25,13 @@ describe("iOS permission prompts", () => {
         ios: Record<string, string>;
       }
     ).ios;
-    // Prompts the config plugins add (microphone, speech, Face ID) sit beside the app's own.
+    // Prompts the config plugins add (microphone, speech) sit beside the app's own.
     const prompts = [
       ...Object.keys(config.expo.ios?.infoPlist ?? {}).filter((key) =>
         key.endsWith("UsageDescription"),
       ),
       "NSMicrophoneUsageDescription",
       "NSSpeechRecognitionUsageDescription",
-      "NSFaceIDUsageDescription",
     ];
     for (const key of prompts) expect(messages[key]?.trim(), key).toBeTruthy();
   });

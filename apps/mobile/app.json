@@ -20,34 +20,32 @@
         }
       ],
       "expo-router",
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       [
         "expo-audio",
         {
           "enableBackgroundPlayback": false,
-          "microphonePermission": "Lares uses the microphone for voice calls with your bots."
+          "microphonePermission": "Lares uses the microphone when you dictate a message."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "speechRecognitionPermission": "Lares turns your speech into messages during voice calls.",
-          "microphonePermission": "Lares uses the microphone for voice calls with your bots."
+          "speechRecognitionPermission": "Lares turns your speech into the text of your message.",
+          "microphonePermission": "Lares uses the microphone when you dictate a message."
         }
       ],
       "expo-localization",
       [
         "expo-media-library",
         {
-          "savePhotosPermission": "Lares saves photos and videos you download from Artifacts to your photo library.",
+          "savePhotosPermission": "Lares saves photos and videos you download to your photo library.",
           "granularPermissions": []
-        }
-      ],
-      [
-        "expo-calendar",
-        {
-          "calendarPermission": "Allow Lares to read and add events in calendars you choose for your bots.",
-          "remindersPermission": "Allow Lares to create and complete reminders in lists you choose for your bots."
         }
       ],
       "@react-native-vector-icons/ionicons",
@@ -61,54 +59,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Lares uses your photo library so you can attach images to a bot message.",
-          "cameraPermission": "Lares uses the camera so you can attach photos to a bot message.",
-          "microphonePermission": "Lares uses the microphone for voice calls with your bots."
-        }
-      ],
-      "./plugins/with-share-extension",
-      [
-        "expo-sharing",
-        {
-          "ios": {
-            "enabled": true,
-            "appGroupId": "group.dev.uselares.app",
-            "activationRule": {
-              "supportsText": true,
-              "supportsWebUrlWithMaxCount": 1,
-              "supportsImageWithMaxCount": 10,
-              "supportsFileWithMaxCount": 10
-            }
-          },
-          "android": {
-            "enabled": true,
-            "singleShareMimeTypes": [
-              "text/*",
-              "image/*",
-              "audio/*",
-              "video/mp4",
-              "application/pdf",
-              "application/json",
-              "application/zip"
-            ],
-            "multipleShareMimeTypes": [
-              "image/*",
-              "audio/*",
-              "video/mp4",
-              "application/pdf",
-              "application/json",
-              "application/zip"
-            ]
-          }
+          "photosPermission": "Lares uses your photo library so you can attach images to a message.",
+          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
+          "microphonePermission": "Lares uses the microphone when you dictate a message."
         }
       ],
       "./plugins/with-worklets-headers",
       "./plugins/with-lan-cleartext",
       "./plugins/with-android-no-gwp-asan",
       "./plugins/with-agent-notifications",
-      "./plugins/with-app-intents",
-      "./plugins/with-alternate-app-icons",
-      "./plugins/with-apple-watch",
       "expo-apple-authentication"
     ],
     "locales": {
@@ -142,14 +101,18 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSCameraUsageDescription": "Lares uses the camera so you can attach photos to a bot message.",
-        "NSPhotoLibraryUsageDescription": "Lares uses your photo library so you can attach images to a bot message.",
+        "NSCameraUsageDescription": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
+        "NSPhotoLibraryUsageDescription": "Lares uses your photo library so you can attach images to a message.",
         "NSLocalNetworkUsageDescription": "Lares connects to a self-hosted Lares server on your local network.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
-        "UIBackgroundModes": ["voip", "audio", "remote-notification"],
-        "NSUserActivityTypes": ["INSendMessageIntent"],
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSUserActivityTypes": [
+          "INSendMessageIntent"
+        ],
         "CFBundleDisplayName": "Lares"
       },
       "entitlements": {
@@ -158,7 +121,9 @@
       }
     },
     "android": {
-      "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+      ],
       "package": "dev.uselares.app",
       "versionCode": 1,
       "softwareKeyboardLayoutMode": "resize",
@@ -180,31 +145,6 @@
           "experimental": {
             "ios": {
               "appExtensions": [
-                {
-                  "targetName": "LaresWatch",
-                  "bundleIdentifier": "dev.uselares.app.watchkitapp",
-                  "entitlements": {
-                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
-                  }
-                },
-                {
-                  "targetName": "LaresWatchComplications",
-                  "bundleIdentifier": "dev.uselares.app.watchkitapp.complications",
-                  "entitlements": {
-                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
-                  }
-                },
-                {
-                  "targetName": "LaresWidgets",
-                  "bundleIdentifier": "dev.uselares.app.widgets"
-                },
-                {
-                  "targetName": "expo-sharing-extension",
-                  "bundleIdentifier": "dev.uselares.app.expo-sharing-extension",
-                  "entitlements": {
-                    "com.apple.security.application-groups": ["group.dev.uselares.app"]
-                  }
-                },
                 {
                   "targetName": "AgentNotifications",
                   "bundleIdentifier": "dev.uselares.app.notifications",

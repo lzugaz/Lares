@@ -11,9 +11,7 @@ import { Alert, AppState, Linking } from "react-native";
 import { captureApiRequestContext, rpc } from "../api/api";
 import { currentSessionGeneration } from "../api/session";
 import { errorText } from "../api/user-error";
-import { resolveVoiceCallPlan } from "../calls/voice-call-entry";
 import { deviceLanguage, getActiveUiLocale } from "../i18n/i18n";
-import { loadDeviceVoiceEnabled } from "../voice/device-voice";
 import * as dictation from "../voice/dictation";
 import { ensureVoiceConsent } from "../voice/voice";
 import { microphonePermission, recordClip, transcribeClip } from "../voice/voice-clip";
@@ -54,8 +52,7 @@ type Session = {
 };
 
 /**
- * Tap to dictate into the message box, tap again to stop. It takes the same path a call would:
- * the phone's own recognizer when device voice is on, otherwise the connected voice provider.
+ * Tap to dictate into the message box, tap again to stop.
  */
 export function useComposerDictation({
   onWords,
@@ -148,16 +145,11 @@ export function useComposerDictation({
   }
 
   async function start(mine: Session) {
-    const plan = await resolveVoiceCallPlan(
-      {
-        loadDeviceVoiceEnabled,
-        dictationAvailable: dictation.available,
-        loadVoiceStatus: () => rpc("voice/status"),
-      },
-      "dictation",
-    );
+    // A connected voice provider transcribes; otherwise the phone's own recognizer does.
+    const { transcribe } = await rpc("voice/status");
+    const onDevice = !transcribe && (await dictation.available());
     if (session.current !== mine) return;
-    if (plan.kind === "settings" || plan.kind === "dictation") {
+    if (!transcribe && !onDevice) {
       end(mine);
       Alert.alert(
         t`Could not dictate`,
@@ -169,7 +161,7 @@ export function useComposerDictation({
       );
       return;
     }
-    if (plan.kind === "provider" && plan.transcribe) {
+    if (transcribe) {
       const requestContext = await captureApiRequestContext();
       if (session.current !== mine) return;
       await ensureVoiceConsent(requestContext);
@@ -217,7 +209,7 @@ export function useComposerDictation({
       return;
     }
     const lang = recognitionLocaleTag(getActiveUiLocale(), await deviceLanguage());
-    // The plan above already asked for speech recognition, so the microphone is next.
+    // Speech recognition is already allowed, so the microphone is next.
     if (!(await goLive(mine))) return;
     // A stop tap while the recognizer is still loading lands once it has started.
     let stopRequested = false;

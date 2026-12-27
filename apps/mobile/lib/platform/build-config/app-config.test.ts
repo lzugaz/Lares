@@ -107,7 +107,7 @@ describe("mobile app config", () => {
     expect(appConfig(context(config))).toBe(config);
   });
 
-  it("moves iOS bundle ID, team ID, share app group, and EAS extensions, and detaches upstream Expo defaults when no project ID is given", () => {
+  it("moves iOS bundle ID, team ID, and EAS extensions, and detaches upstream Expo defaults when no project ID is given", () => {
     vi.stubEnv("LARES_IOS_BUNDLE_ID", "com.example.lares");
     vi.stubEnv("LARES_APPLE_TEAM_ID", "TEAM123456");
     const upstream: ExpoConfig = {
@@ -116,13 +116,6 @@ describe("mobile app config", () => {
       ios: { bundleIdentifier: "dev.uselares.app", supportsTablet: true },
       plugins: [
         "expo-router",
-        [
-          "expo-sharing",
-          {
-            ios: { enabled: true, appGroupId: "group.dev.uselares.app" },
-            android: { enabled: true },
-          },
-        ],
       ],
       extra: {
         ...config.extra,
@@ -133,15 +126,12 @@ describe("mobile app config", () => {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "LaresWidgets",
-                    bundleIdentifier: "dev.uselares.app.widgets",
+                    targetName: "AgentNotifications",
+                    bundleIdentifier: "dev.uselares.app.notifications",
                   },
                   {
-                    targetName: "expo-sharing-extension",
-                    bundleIdentifier: "dev.uselares.app.expo-sharing-extension",
-                    entitlements: {
-                      "com.apple.security.application-groups": ["group.dev.uselares.app"],
-                    },
+                    targetName: "OtherOwnExtension",
+                    bundleIdentifier: "dev.uselares.app.OtherOwnExtension",
                   },
                   {
                     targetName: "OtherExt",
@@ -172,32 +162,21 @@ describe("mobile app config", () => {
       },
       plugins: [
         "expo-router",
-        [
-          "expo-sharing",
-          {
-            ios: { enabled: true, appGroupId: "group.com.example.lares" },
-            android: { enabled: true },
-          },
-        ],
       ],
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.lares",
         eas: {
           build: {
             experimental: {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "LaresWidgets",
-                    bundleIdentifier: "com.example.lares.widgets",
+                    targetName: "AgentNotifications",
+                    bundleIdentifier: "com.example.lares.notifications",
                   },
                   {
-                    targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.example.lares.expo-sharing-extension",
-                    entitlements: {
-                      "com.apple.security.application-groups": ["group.com.example.lares"],
-                    },
+                    targetName: "OtherOwnExtension",
+                    bundleIdentifier: "com.example.lares.OtherOwnExtension",
                   },
                   {
                     targetName: "OtherExt",
@@ -303,7 +282,6 @@ describe("mobile app config", () => {
       },
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.lares",
         eas: {
           projectId: "own-project",
           build: {
