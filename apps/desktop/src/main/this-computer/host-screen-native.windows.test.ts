@@ -240,14 +240,26 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
   it("completes the simple commands at least nine times in ten", async () => {
     const tries = 10;
     const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
-    async function attempt(words: string, worked: () => Promise<boolean>) {
+    /** The browser's own count, from its window title: "Page and 2 more pages - …". */
+    const pages = () => {
+      const title = browsers()[0]?.title ?? "";
+      return Number(/ and (\d+) more pages?/.exec(title)?.[1] ?? 0) + 1;
+    };
+    async function attempt(words: string, worked: () => boolean) {
       tally[words] ??= { done: 0, step: [], shown: [] };
       const row = tally[words];
       const from = performance.now();
       const result = await say(words);
       row.step.push(Math.round(performance.now() - from));
       try {
-        await seen(words, worked);
+        // Asked often, so the time is the action's and not the asking's.
+        await pollUntil(async () => worked(), {
+          intervalMs: 10,
+          timeoutMs: 5_000,
+          onTimeout: () => {
+            throw new Error(`Never saw ${words}: ${pages()} tabs, ${frontProgram()} in front`);
+          },
+        });
         row.shown.push(Math.round(performance.now() - from));
         if (result.completed === 1) row.done += 1;
       } catch (error) {
@@ -258,9 +270,9 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     await screen.run!(scope, [{ kind: "url", url }], { report: true });
     await seen("the page", () => frontProgram() === "msedge.exe");
     for (let index = 0; index < tries; index += 1) {
-      const before = await tabs();
-      await attempt("open a new tab", async () => (await tabs()) === before + 1);
-      await attempt("close the tab", async () => (await tabs()) === before);
+      const before = pages();
+      await attempt("open a new tab", () => pages() === before + 1);
+      await attempt("close the tab", () => pages() === before);
       // Closed each time, so every try is a launch, with the app's own loading in it.
       try {
         execFileSync("taskkill.exe", ["/F", "/IM", "notepad.exe"], { stdio: "ignore" });
@@ -268,10 +280,10 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
         // None was running.
       }
       await seen("Notepad gone", () => !notepadOpen());
-      await attempt("open Notepad", async () => frontProgram() === "notepad.exe");
+      await attempt("open Notepad", () => frontProgram() === "notepad.exe");
       // From another app, so the browser has to be brought back first.
-      const behind = await tabs();
-      await attempt("open up a new tab", async () => (await tabs()) === behind + 1);
+      const behind = pages();
+      await attempt("open up a new tab", () => pages() === behind + 1);
     }
     for (const [words, { done, step, shown }] of Object.entries(tally))
       console.log(
