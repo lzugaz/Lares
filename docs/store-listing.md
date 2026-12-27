@@ -43,7 +43,10 @@ Lares is a Win32 desktop app built with Electron. It starts and stops its own se
 
 ## Privacy policy
 
-Partner Center asks for a URL, and none ships with this repository that is written as a privacy policy. Publish one before submitting. It must say what the app sends and to whom: your chats to the model provider you connect, downloads of Docker images from ghcr.io and of models from Ollama, and anything an integration you connect receives.
+Partner Center asks for a URL. Use `https://www.uselares.dev/privacy/`, which is built from
+[privacy.md](./privacy.md). Read it first, settle the points in
+[windows.md](./windows.md#before-the-privacy-page-goes-live), and publish the website before
+submitting.
 
 ## Notes for certification
 
@@ -88,7 +91,7 @@ At least one PNG of 1366 by 768 or larger. Take these from a Windows install wit
 - **Testers cannot run Docker.** Test machines may not allow virtualization. Without a working test server and account, expect a refusal for not being able to test.
 - **Downloads and runs code.** Policy 10.2.2 limits downloaded code that changes what the app does. Lares pulls its server as Docker images of the same version, bots write and run code inside containers, and with permission run things on the PC. Say so plainly in the notes if asked.
 - **Depends on other software.** Allowed when the description says so at the start. Do not move the Docker line.
-- **Privacy policy.** Missing or not matching what the app does is a common refusal.
+- **Privacy policy.** Missing or not matching what the app does is a common refusal. Keep the page in step with the app.
 - **Control of the computer.** Screen control and commands on the PC are off until the user allows them. A reviewer may still question them.
 - **Certification kit warnings.** "Blocked executables" lists Electron's own files. It is optional and applies to Windows in S mode.
 
