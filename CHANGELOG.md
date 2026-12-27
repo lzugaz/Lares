@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Your computer, from anywhere.** In the desktop app, turn on Phone access, Away from home, and scan the code once. The phone app then reaches your computer at home or away, end to end encrypted, with no other app to install. The computer has to be on and awake.
+
 ## [0.1.17] - 2026-12-28
 
 ### Added
