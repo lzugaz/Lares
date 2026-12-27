@@ -16,7 +16,13 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { StoreDataProblem } from "./store-data.js";
-import { bringDataOver, inUse, STORE_DATA_FOLDER, useStoreData } from "./store-data.js";
+import {
+  bringDataOver,
+  bringStoreDataBack,
+  inUse,
+  STORE_DATA_FOLDER,
+  useDataFolder,
+} from "./store-data.js";
 
 let home: string;
 let source: string;
@@ -128,9 +134,76 @@ describe("bringing the normal app's data over", () => {
   });
 });
 
+const STORE = { platform: "win32", store: true } as const;
+const NORMAL = { platform: "win32", store: false } as const;
+
+describe("the normal app after the Store copy", () => {
+  it("takes the keys only the Store copy holds, keeping both folders", () => {
+    write(source, "setup.json", "not set up");
+    write(target, "stack/.env", "ENCRYPTION_KEY=store");
+    const before = snapshot(target);
+    const app = fakeApp();
+    expect(useDataFolder(app, () => false, NORMAL)).toBeNull();
+    expect(app.getPath("userData")).toBe(source);
+    expect(readFileSync(path.join(source, "stack/.env"), "utf8")).toBe("ENCRYPTION_KEY=store");
+    expect(existsSync(path.join(source, "setup.json"))).toBe(false);
+    expect(readFileSync(path.join(`${source}.before-store-copy`, "setup.json"), "utf8")).toBe(
+      "not set up",
+    );
+    expect(snapshot(target)).toEqual(before);
+  });
+
+  it("fills a folder that does not exist yet", () => {
+    write(target, "stack/.env");
+    mkdirSync(path.dirname(source), { recursive: true });
+    expect(bringStoreDataBack(target, source)).toBe("copied");
+    expect(readdirSync(path.dirname(source))).toEqual(["Lares"]);
+  });
+
+  it("changes nothing when it has keys of its own, or the Store copy has none", () => {
+    write(source, "stack/.env", "ENCRYPTION_KEY=mine");
+    write(target, "stack/.env", "ENCRYPTION_KEY=store");
+    expect(bringStoreDataBack(target, source)).toBe("kept");
+    expect(readFileSync(path.join(source, "stack/.env"), "utf8")).toBe("ENCRYPTION_KEY=mine");
+    rmSync(path.join(target, "stack"), { recursive: true });
+    rmSync(path.join(source, "stack"), { recursive: true });
+    expect(bringStoreDataBack(target, source)).toBe("kept");
+    expect(existsSync(path.join(source, "stack"))).toBe(false);
+  });
+
+  it("leaves its folder as it was when the copy fails", () => {
+    write(source, "setup.json");
+    write(target, "stack/.env");
+    const fail = () => {
+      throw new Error("disk full");
+    };
+    expect(() => bringStoreDataBack(target, source, fail)).toThrow("disk full");
+    expect(readdirSync(path.dirname(source))).toEqual(["Lares"]);
+    expect(readdirSync(source)).toEqual(["setup.json"]);
+  });
+
+  it("waits while the Store copy is open", () => {
+    write(target, "stack/.env");
+    const app = fakeApp();
+    expect(useDataFolder(app, (dir) => dir === target, NORMAL)).toBe("other-copy-open");
+    expect(app.getPath("userData")).not.toBe(source);
+    expect(existsSync(source)).toBe(false);
+    rmSync(app.getPath("userData"), { recursive: true });
+  });
+
+  it("leaves other systems and development runs alone", () => {
+    write(target, "stack/.env");
+    const held = () => true;
+    expect(useDataFolder(fakeApp(), held, { platform: "darwin", store: false })).toBeNull();
+    expect(useDataFolder({ ...fakeApp(), isPackaged: false }, held, NORMAL)).toBeNull();
+  });
+});
+
 function fakeApp() {
   const paths: Record<string, string> = { home, userData: source };
   return {
+    isPackaged: true,
+    commandLine: { hasSwitch: () => false },
     getPath: (name: "home" | "userData") => paths[name]!,
     setPath: (name: "userData", value: string) => {
       paths[name] = value;
@@ -142,7 +215,7 @@ describe("the Store build's data folder", () => {
   it("is outside AppData and holds the copied data", () => {
     write(source, "stack/.env");
     const app = fakeApp();
-    expect(useStoreData(app, () => false)).toBeNull();
+    expect(useDataFolder(app, () => false, STORE)).toBeNull();
     expect(app.getPath("userData")).toBe(target);
     expect(existsSync(path.join(target, "stack/.env"))).toBe(true);
   });
@@ -154,7 +227,7 @@ describe("the Store build's data folder", () => {
     if (problem === "copy-failed") write(path.dirname(source), path.basename(source));
     else write(source, "stack/.env");
     const app = fakeApp();
-    expect(useStoreData(app, () => held)).toBe(problem);
+    expect(useDataFolder(app, () => held, STORE)).toBe(problem);
     expect(app.getPath("userData")).not.toBe(source);
     expect(app.getPath("userData")).not.toBe(target);
     expect(existsSync(target)).toBe(false);

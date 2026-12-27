@@ -1,6 +1,7 @@
 // The Microsoft Store build keeps its data outside AppData. Windows keeps what a Store app adds
 // there in a private folder and deletes it on uninstall, and Lares's data holds the key to
-// everything in the Docker volumes (`stack/.env`).
+// everything in the Docker volumes (`stack/.env`). The two Windows builds share those volumes,
+// so whichever opens second takes over the other's data.
 import {
   closeSync,
   copyFileSync,
@@ -128,9 +129,28 @@ function renameWhenFree(from: string, to: string) {
 }
 
 /**
- * On the first start, brings the normal app's data over to `target`. Nothing is ever written to
- * `source`, an existing `target` is never touched, and `target` appears only once complete.
- * Throws when something could not be copied, leaving no `target`.
+ * Copies `source` beside `target` and hands the complete copy to `place`. Nothing is ever
+ * written to `source`. Throws when something could not be copied, leaving nothing behind.
+ */
+function stageCopy(
+  source: string,
+  target: string,
+  copyFile: Copy["copyFile"],
+  place: (staging: string) => "kept" | "copied",
+) {
+  removeAbandonedCopies(target);
+  const staging = `${target}${STAGING_MARK}${process.pid}`;
+  try {
+    copyTree({ source, target, copyFile }, source, staging, []);
+    return place(staging);
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
+}
+
+/**
+ * On the first start, brings the normal app's data over to `target`. An existing `target` is
+ * never touched, and `target` appears only once complete.
  */
 export function bringDataOver(
   source: string,
@@ -139,17 +159,44 @@ export function bringDataOver(
 ): "kept" | "copied" | "fresh" {
   if (existsSync(target)) return "kept";
   if (!existsSync(source)) return "fresh";
-  removeAbandonedCopies(target);
-  const staging = `${target}${STAGING_MARK}${process.pid}`;
-  try {
-    copyTree({ source, target, copyFile }, source, staging, []);
+  return stageCopy(source, target, copyFile, (staging) => {
     // Another start of this app may have finished first; its copy stands.
     if (existsSync(target)) return "kept";
     renameWhenFree(staging, target);
     return "copied";
-  } finally {
-    rmSync(staging, { recursive: true, force: true });
-  }
+  });
+}
+
+const holdsKeys = (dataDir: string) => existsSync(path.join(dataDir, "stack", ".env"));
+
+/** Where the normal app's folder goes when the Store copy's data takes its place. */
+function setAsideName(dataDir: string) {
+  let name = `${dataDir}.before-store-copy`;
+  for (let n = 2; existsSync(name); n += 1) name = `${dataDir}.before-store-copy-${n}`;
+  return name;
+}
+
+/**
+ * For the normal app after the Store copy set up this computer: takes that data when only the
+ * Store copy holds the keys. The folder it replaces is kept beside it, whole.
+ */
+export function bringStoreDataBack(
+  storeDir: string,
+  normalDir: string,
+  copyFile: Copy["copyFile"] = copyFileSync,
+): "kept" | "copied" {
+  if (holdsKeys(normalDir) || !holdsKeys(storeDir)) return "kept";
+  return stageCopy(storeDir, normalDir, copyFile, (staging) => {
+    const aside = existsSync(normalDir) ? setAsideName(normalDir) : undefined;
+    if (aside) renameWhenFree(normalDir, aside);
+    try {
+      renameWhenFree(staging, normalDir);
+    } catch (error) {
+      if (aside) renameWhenFree(aside, normalDir);
+      throw error;
+    }
+    return "copied";
+  });
 }
 
 /** Chromium keeps `lockfile` open for writing by no one else while an app runs on a folder. */
@@ -169,25 +216,44 @@ const openToWrite = (file: string) => openSync(file, "r+");
 
 export type StoreDataProblem = "other-copy-open" | "copy-failed";
 
-interface StoreApp {
+interface WindowsApp {
+  isPackaged: boolean;
+  commandLine: { hasSwitch(name: string): boolean };
   getPath(name: "home" | "userData"): string;
   setPath(name: "userData", value: string): void;
 }
 
+interface Host {
+  platform: NodeJS.Platform;
+  store: boolean;
+}
+
+const thisHost = (): Host => ({ platform: process.platform, store: Boolean(process.windowsStore) });
+
 /**
- * Points the Store build at its data folder. Must run before anything reads `userData`. When it
- * cannot, `userData` becomes a throwaway folder and the caller must say why and quit, so that
- * an empty data folder never takes the place of the person's own.
+ * Settles which data this start uses. Must run before anything reads `userData`. When it cannot,
+ * `userData` becomes a throwaway folder and the caller must say why and quit, so that an empty
+ * data folder never takes the place of the person's own.
  */
-export function useStoreData(app: StoreApp, held = inUse): StoreDataProblem | null {
-  const normal = app.getPath("userData");
-  const target = path.join(app.getPath("home"), STORE_DATA_FOLDER);
+export function useDataFolder(
+  app: WindowsApp,
+  held = inUse,
+  host = thisHost(),
+): StoreDataProblem | null {
+  if (host.platform !== "win32") return null;
+  // A development or test run has a folder of its own.
+  if (!host.store && (!app.isPackaged || app.commandLine.hasSwitch("user-data-dir"))) return null;
+  const own = app.getPath("userData");
+  const storeDir = path.join(app.getPath("home"), STORE_DATA_FOLDER);
+  const other = host.store ? own : storeDir;
   let problem: StoreDataProblem = "other-copy-open";
   // Two apps on the same Docker stack would fight over it.
-  if (!held(normal)) {
+  if (!held(other)) {
     try {
-      bringDataOver(normal, target);
-      app.setPath("userData", target);
+      if (host.store) {
+        bringDataOver(own, storeDir);
+        app.setPath("userData", storeDir);
+      } else if (!held(own)) bringStoreDataBack(storeDir, own); // A running copy has settled it.
       return null;
     } catch (error) {
       console.error("Could not copy the Lares data folder", error);

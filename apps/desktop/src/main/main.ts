@@ -59,7 +59,7 @@ import {
   registerSetupIpc,
   showSetupWindow,
 } from "./setup/setup-window.js";
-import { useStoreData } from "./store/store-data.js";
+import { useDataFolder } from "./store/store-data.js";
 import { explainStoreDataProblem } from "./store/store-data-problem.js";
 import { createClipboardHandler } from "./system/clipboard.js";
 import { registerKeepAwake } from "./system/keep-awake-ipc.js";
@@ -154,7 +154,7 @@ import { registerWindowControls } from "./windows/window-controls.js";
 import { isMcpOAuthServerId, mcpOAuthPartition } from "./windows/window-open.js";
 
 process.setSourceMapsEnabled(true);
-const storeDataProblem = process.windowsStore ? useStoreData(app) : null;
+const storeDataProblem = useDataFolder(app);
 installDesktopEarlyErrorReporting();
 const PERFORMANCE_USER_DATA = process.env.LARES_PERFORMANCE_USER_DATA;
 /** Test hook: where the app-managed stack answers. Mode `new` still requires loopback. */

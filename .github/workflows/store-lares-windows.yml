@@ -73,6 +73,19 @@ jobs:
             echo "::warning::The STORE_* variables are not all set, so this package cannot be uploaded to Partner Center."
           fi
           node apps/desktop/scripts/build-store.mjs
+      # Only for the check: the two builds hand data to each other, so it needs this code's installer.
+      - name: Package the normal installer to test against
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pnpm --filter @lares/desktop exec electron-builder --win nsis --x64 --publish never -c.directories.output=out/check-installer
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-store-check-installer
+          path: apps/desktop/out/check-installer/Lares-Setup-*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - name: Keep the package to upload in Partner Center
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -100,6 +113,10 @@ jobs:
         with:
           name: lares-store
           path: store
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-store-check-installer
+          path: new
       - name: Download the normal app's last release
         shell: bash
         env:
@@ -117,7 +134,7 @@ jobs:
             built.file = path.resolve("store", built.file.split(/[\\/]/).pop());
             fs.writeFileSync(file, JSON.stringify(built));
           '
-          node apps/desktop/scripts/check-store-package.mjs store old/Lares-Setup-*.exe
+          node apps/desktop/scripts/check-store-package.mjs store old/Lares-Setup-*.exe new/Lares-Setup-*.exe
       - name: Run the Windows App Certification Kit
         if: ${{ !cancelled() }}
         continue-on-error: true

@@ -116,9 +116,10 @@ Later versions: run the workflow for the release tag and upload the new package 
 ### Both versions on one computer
 
 - On the first start of the Store version, when `.lares-desktop` does not exist and `%APPDATA%\Lares` does, it copies that folder without caches and lock files. The original is never changed, and an existing `.lares-desktop` is never overwritten. If the copy fails, the app says so and quits, and nothing half copied stays behind.
-- Both use the same Docker project and volumes. The Store version refuses to start while the normal one is open. The normal one cannot know about the Store version, so do not open it while the Store version runs.
+- Both use the same Docker project and volumes, so each refuses to start while the other is open.
 - After the first start the two folders go their own ways. Settings changed in one do not show in the other.
-- **Do not install the Store version first and the normal one later** on a computer that uses This computer. The normal version would make a new `stack\.env` with other passwords and keys, and could not open the existing data. Copy `%USERPROFILE%\.lares-desktop` to `%APPDATA%\Lares` before opening it.
+- **Store version first, normal one later:** when `%APPDATA%\Lares` has no `stack\.env` and `.lares-desktop` does, the normal version copies `.lares-desktop` in, so it opens the same data. A folder it already had is kept as `Lares.before-store-copy`. When both have a `stack\.env`, nothing changes. Installers released before the Store package do not do this: with those, copy the folder by hand before opening them.
+- The other way round is not covered: if `.lares-desktop` already exists without a `stack\.env` and This computer is set up later with the normal version, the Store version does not take it over. Keep using the normal one, or remove `.lares-desktop` so it is copied again.
 - Uninstalling either version keeps its data folder and the Docker volumes. Removing `.lares-desktop` by hand removes the keys to the data.
 
 ## Left to do

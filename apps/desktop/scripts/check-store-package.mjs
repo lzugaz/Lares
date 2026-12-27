@@ -2,7 +2,7 @@
 // Run by store-lares-windows. It installs a test certificate and deletes Lares's data, so it
 // refuses to run anywhere but CI.
 //
-//   node check-store-package.mjs <out/store> <Lares-Setup.exe of the last release>
+//   node check-store-package.mjs <out/store> <Setup.exe of the last release> <Setup.exe of this code>
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -21,9 +21,9 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { SCREEN_DRIVER_RELEASES } from "../src/main/this-computer/screen-driver-releases.ts";
 
-const [outFolder, installer] = process.argv.slice(2);
-if (!outFolder || !installer || process.env.CI !== "true") {
-  console.error("Usage (CI only): check-store-package.mjs <out/store> <Lares-Setup.exe>");
+const [outFolder, installer, newInstaller] = process.argv.slice(2);
+if (!outFolder || !installer || !newInstaller || process.env.CI !== "true") {
+  console.error("Usage (CI only): check-store-package.mjs <out/store> <old> <new>");
   process.exit(2);
 }
 const built = JSON.parse(readFileSync(path.join(outFolder, "store-package.json"), "utf8"));
@@ -360,6 +360,44 @@ log(`fresh data folder: ${JSON.stringify(readdirSync(storeData))}`);
 await stop(fromStore);
 uninstall();
 check(existsSync(path.join(storeData, "Local State")), "uninstalling kept the fresh data");
+
+// 9. The Store copy first, the normal app later: the keys it made go to the normal app.
+rmSync(storeData, { recursive: true, force: true });
+rmSync(normalData, { recursive: true, force: true });
+write(storeData, "setup.json", `${JSON.stringify({ mode: "existing", serverUrl: ORIGIN })}\n`);
+write(storeData, "stack/.env", "ENCRYPTION_KEY=made-with-the-store-copy\n");
+// Before the Store app starts: the installer closes any running Lares.
+execFileSync(path.resolve(newInstaller), ["/S"]);
+install();
+const startNormalApp = () =>
+  spawn(path.join(normalApp, "Lares.exe"), [], { detached: true, stdio: "ignore" }).unref();
+beat = undefined;
+startStoreApp();
+await until(() => beat, 180_000, "The Store app did not open its own data.");
+startNormalApp();
+const refusal = () => fromInstaller().find((each) => each.title === "Lares can't start yet");
+await until(refusal, 90_000, "The normal app did not say the Store copy is open.");
+screenshot("store-copy-open");
+const why = windowText(refusal().id);
+check(why.includes("Another copy of Lares is open"), `the normal app says why: ${why}`);
+check(!existsSync(path.join(normalData, "stack")), "and takes nothing while it is open");
+await stop(fromInstaller);
+await stop(fromStore);
+const storeFiles = snapshot(storeData);
+beat = undefined;
+startNormalApp();
+await until(() => beat, 180_000, "The normal app never loaded the Store copy's server.");
+check(
+  readFileSync(path.join(normalData, "stack/.env"), "utf8") ===
+    readFileSync(path.join(storeData, "stack/.env"), "utf8"),
+  "the normal app has the keys made with the Store copy",
+);
+await stop(fromInstaller);
+check(
+  JSON.stringify(snapshot(storeData)) === JSON.stringify(storeFiles),
+  "the Store copy's folder is untouched",
+);
+uninstall();
 
 log("passed");
 process.exit(0);
