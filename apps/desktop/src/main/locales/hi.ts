@@ -67,6 +67,8 @@ export const HI_MESSAGES: Record<string, string> = {
     "इस अपडेट की पुष्टि नहीं हो सकी। किसी भरोसेमंद डाउनलोड से Lares को फिर से इंस्टॉल करें।",
   "The update could not be completed. Try again later.":
     "अपडेट पूरा नहीं हो सका। बाद में फिर से कोशिश करें।",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows ने अपडेट को ब्लॉक कर दिया। Lares का यह वर्शन अब भी काम करता है।",
   "Could not reach the update server.": "अपडेट सर्वर तक नहीं पहुँच सके।",
   "Allow local computer access?": "लोकल कंप्यूटर एक्सेस की अनुमति दें?",
   "Allow bots to use this computer?": "बॉट को इस कंप्यूटर का इस्तेमाल करने दें?",

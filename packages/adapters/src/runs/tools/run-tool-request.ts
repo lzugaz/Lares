@@ -825,10 +825,7 @@ function uncheckedPress(why: UncheckedPress): { error: string } {
  */
 const OWNER_SETTINGS = ["model", "thinkingLevel", "voice", "readAloud", ...BOT_SETTING_ARGS];
 
-/**
- * Everything a bot may change on itself. Credentials, access, approvals and turning tools back
- * on stay in Settings.
- */
+// All a bot may change on itself; credentials, access, approvals and re-enabling tools are not here.
 const OWN_FIELDS = new Set([
   ...OWNER_SETTINGS,
   "name",
@@ -841,6 +838,7 @@ const OWN_FIELDS = new Set([
   "use_attached_image",
   "notifyOnFinish",
   "dailyCheckIns",
+  "checkInLevel",
   "notify_on_finish",
   "bot_id",
 ]);
@@ -894,6 +892,7 @@ async function prepareOwnBotUpdate(
       color: true,
       notifyOnFinish: true,
       dailyCheckIns: true,
+      checkInLevel: true,
       modelProvider: true,
       modelId: true,
       thinkingLevel: true,

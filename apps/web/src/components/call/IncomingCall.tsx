@@ -67,6 +67,7 @@ export function IncomingCall({
   bots,
   transcribe,
   partials,
+  live,
   onAnswered,
 }: {
   bots: readonly (Pick<Bot, "id" | "name" | "color" | "avatarSet" | "incomingCall"> & {
@@ -74,6 +75,7 @@ export function IncomingCall({
   })[];
   transcribe?: boolean;
   partials?: boolean;
+  live?: { channel: string; normalVoice: boolean };
   onAnswered: (botId: string) => void;
 }) {
   const { t } = useLingui();
@@ -192,6 +194,7 @@ export function IncomingCall({
         autoLanguage: callAutoLanguage.get(),
         answered: { callId: call.callId, opening: answered.opening },
         threadId: bot.threadId,
+        live,
       });
       onAnswered(bot.id);
     } catch (cause) {

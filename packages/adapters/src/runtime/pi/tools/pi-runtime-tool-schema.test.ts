@@ -2,15 +2,13 @@ import type { ToolCall } from "@earendil-works/pi-ai";
 import { validateToolArguments } from "@earendil-works/pi-ai/utils/validation";
 import {
   FLEET_TOOL_NAMES,
+  SCRATCHPAD_NOTES_MAX_LENGTH,
   TICKET_COMMENT_MAX_LENGTH,
   TICKET_DESCRIPTION_MAX_LENGTH,
   TICKET_TITLE_MAX_LENGTH,
 } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
-import {
-  SCRATCHPAD_NOTES_MAX_LENGTH,
-  SCRATCHPAD_TITLE_MAX_LENGTH,
-} from "../../../tasks/scratchpad-tools.js";
+import { SCRATCHPAD_TITLE_MAX_LENGTH } from "../../../tasks/scratchpad-tools.js";
 import { builtinAgentTools } from "../../../tools/builtin.tool-definition.js";
 import { lazyCatalogTools, parseConnectorToolArgs } from "../../../tools/lazy-tool-catalog.js";
 import {

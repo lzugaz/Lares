@@ -216,7 +216,7 @@ export function selectBuiltinToolsForRun(options: {
   computerAvailable?: boolean;
   graphicalToolsAllowed: boolean;
   computerScreenshotAllowed?: boolean;
-  /** Page browser tools need a graphical computer (Chrome), not model vision. */
+  /** Page browser tools need a computer with a browser, not model vision. */
   pageBrowserAllowed?: boolean;
   groupId: string | null;
   trigger: string;

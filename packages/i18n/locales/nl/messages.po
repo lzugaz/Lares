@@ -276,7 +276,8 @@ msgid "{0} TB"
 msgstr "{0} TB"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0}, gepauzeerd tot je hem aanzet"
 
@@ -536,6 +537,11 @@ msgstr "{daysBehind, plural, one {Deze server loopt # dag achter op {latestRelea
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} is niet geïnstalleerd op deze computer."
+
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} van {total} stappen"
 
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
@@ -1044,7 +1050,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1067,7 +1073,7 @@ msgstr "**12 nieuw sinds 8:00**\n"
 "**Lage prioriteit**: 7 nieuwsbrieven en meldingen"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1090,7 +1096,7 @@ msgstr "**2 pull requests wachten op je**\n"
 "Ziet er goed uit. Voorgestelde review: goedkeuren."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1113,7 +1119,7 @@ msgstr "**Deze week**\n"
 "Niets nieuws over batterijrecycling."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1204,6 +1210,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Een botinstelling om in een paar korte berichten te antwoorden, zoals bij sms'en, zonder tussenstappen in de chat"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Een browser voor bots"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Een rustigere chat"
 
@@ -1249,7 +1259,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Eén agenda voor records met een datum, routines en vergaderingen"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "Een wekelijks overzicht van wat er veranderde bij onderwerpen die je volgt"
 
@@ -1728,7 +1738,8 @@ msgid "Address line 2"
 msgstr "Adresregel 2"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "Bevat"
 
@@ -2110,6 +2121,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Opnemen"
 
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Answer it on screen."
+msgstr "Beantwoord het op het scherm."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -2284,6 +2299,7 @@ msgid "Approve once"
 msgstr "Eenmalig goedkeuren"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Keur het goed of weiger het op het scherm."
@@ -2580,9 +2596,10 @@ msgstr "Buitenshuis"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2707,6 +2724,10 @@ msgstr "Beste kwaliteit"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Better calls"
 msgstr "Betere gesprekken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Grotere dingen krijgen een plan en je ziet hoe ver het is."
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -2858,12 +2879,6 @@ msgstr "Botinstellingen"
 msgid "Bot style"
 msgstr "Botstijl"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "Botsjablonen"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "Bottoken"
@@ -2881,6 +2896,8 @@ msgstr "Beide"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -2891,6 +2908,10 @@ msgstr "Bots"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Bots and browser automation"
 msgstr "Bots en browserautomatisering"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Bots en groepen staan op volgorde zoals sms-berichten."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
@@ -2914,6 +2935,10 @@ msgstr "Bots kunnen elke geïmporteerde login gebruiken totdat je de Bots-instel
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Bots in elke space zonder eigen aanbieder gebruiken hem niet meer."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Bots op je computer gebruiken nu je eigen Chrome of Edge, in een apart venster."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -3438,7 +3463,6 @@ msgstr "Chat met je bots vanuit andere apps."
 msgid "ChatGPT subscription"
 msgstr "ChatGPT-abonnement"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Chats"
@@ -3815,6 +3839,7 @@ msgstr "Clientgeheim (optioneel)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
@@ -3830,10 +3855,6 @@ msgstr "Sluiten"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close {name}"
 msgstr "{name} sluiten"
-
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "Botsjablonen sluiten"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
@@ -3859,6 +3880,10 @@ msgstr "Afbeeldingsvoorbeeld sluiten"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "Integraties sluiten"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "Marktplaats sluiten"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4326,11 +4351,11 @@ msgstr "Gekoppeld"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4956,7 +4981,7 @@ msgid "Could not create space"
 msgstr "Space aanmaken mislukt"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "Bot aanmaken mislukt"
 
@@ -5170,6 +5195,10 @@ msgstr "Connector installeren mislukt"
 msgid "Could not install plugin"
 msgstr "Plugin installeren mislukt"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "Kon het team niet installeren"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5230,6 +5259,7 @@ msgstr "Bot laden mislukt"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "Bots laden mislukt"
 
@@ -5416,7 +5446,6 @@ msgstr "Skill laden mislukt"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "Sjablonen laden mislukt"
 
@@ -5427,6 +5456,10 @@ msgstr "De desktop kon niet worden geladen. Dit apparaat kan de scherm-URL niet 
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "Log laden mislukt."
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "Kon het team niet laden"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5514,7 +5547,7 @@ msgstr "Bericht openen mislukt"
 msgid "Could not open security settings. Try again."
 msgstr "De beveiligingsinstellingen konden niet worden geopend. Probeer het opnieuw."
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "Bot openen mislukt"
 
@@ -5680,6 +5713,10 @@ msgstr "Kan het item niet verwijderen"
 msgid "Could not remove the server"
 msgstr "De server verwijderen mislukt"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "Kon het team niet verwijderen"
+
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -5815,6 +5852,10 @@ msgstr "Bestand kan niet worden opgeslagen"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Groep opslaan mislukt"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Live gesprekken konden niet worden opgeslagen"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -6139,6 +6180,7 @@ msgstr "Dat kon niet worden getranscribeerd."
 msgid "Could not try again"
 msgstr "Opnieuw proberen mislukt"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Bijwerken mislukt"
@@ -6452,7 +6494,7 @@ msgid "Create an app password"
 msgstr "App-wachtwoord maken"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "Bot aanmaken"
 
@@ -6517,7 +6559,7 @@ msgstr "Maakt een afbeelding"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -7350,6 +7392,10 @@ msgstr "Klaar"
 msgid "Done clears what you copied from the clipboard."
 msgstr "“Klaar” wist wat je naar het klembord hebt gekopieerd."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Klaar."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Omlaag"
@@ -7429,6 +7475,10 @@ msgstr "Concept klaar"
 #: apps/mobile/app/page-review.tsx
 msgid "Draft revision"
 msgstr "Conceptrevisie"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Slepen in {app}"
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
@@ -8139,6 +8189,10 @@ msgstr "Rond het verbinden in de browser af en vernieuw daarna deze pagina."
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Rond het verbinden af in de browser. Blijft de verbinding in afwachting, kies dan Opnieuw verbinden."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Doel afronden"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Rond het af in je browser."
@@ -8171,9 +8225,17 @@ msgstr "Voltooid."
 msgid "Finishing MCP connection…"
 msgstr "MCP-verbinding afronden…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "Eerste bericht"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Opgelost: een zoekopdracht wordt opnieuw geprobeerd als de zoekdienst bezet is."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Opgelost: het negeert mensen die in de buurt praten, antwoordt sneller en blijft open."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
@@ -8190,6 +8252,10 @@ msgstr "Opgelost: prijsbewaking leest meer winkels en prijzen zoals 1.299."
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Opgelost: vragen met een schermafbeelding komen nu aan."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Opgelost: bijwerken loopt niet meer vast omdat Lares niet kan worden gesloten."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -8408,6 +8474,11 @@ msgstr "Naar {detail} gaan"
 msgid "Go to bot"
 msgstr "Naar bot"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Doelen"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "Goede snelheid"
@@ -8470,6 +8541,10 @@ msgstr "Grok Bot"
 msgid "Group"
 msgstr "Groep"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "Groepschat"
+
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
 msgstr "Groepsnaam"
@@ -8531,6 +8606,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Hang eerst op en voer daarna de code op het scherm in."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Hang op en voer daarna de code op het scherm in."
@@ -8701,6 +8777,14 @@ msgstr "Webhooksleutel verbergen"
 msgid "High"
 msgstr "Hoog"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Houd de sneltoets ingedrukt in een willekeurige app, zeg wat je wilt en laat los."
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Houd de sneltoets ingedrukt om te praten. Laat los om te verzenden."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Houd ingedrukt om te praten"
@@ -8795,6 +8879,10 @@ msgstr "https://example.com/mcp"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Dat is me niet gelukt."
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
@@ -8966,7 +9054,7 @@ msgid "Inbox & email"
 msgstr "Postvak IN & e-mail"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "Inbox sorteren"
 
@@ -8997,6 +9085,7 @@ msgstr "Inkomend gesprek"
 msgid "Input"
 msgstr "Invoer"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9024,7 +9113,12 @@ msgstr "Installeer de gratis ntfy-app en abonneer je op je privéonderwerp door 
 msgid "Install update"
 msgstr "Update installeren"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "Installeren…"
 
@@ -9046,7 +9140,7 @@ msgstr "Instructiegeschiedenis"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9177,6 +9271,10 @@ msgstr "Geïsoleerd"
 msgid "Isolated preview: no access to your account"
 msgstr "Geïsoleerd voorbeeld: geen toegang tot je account"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Het antwoordt meteen, praat tijdens het werk en stopt als jij praat."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
 msgstr "De app kan:"
@@ -9184,6 +9282,10 @@ msgstr "De app kan:"
 #: apps/mobile/app/new-space.tsx
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Het kon niet worden geopend. Probeer het opnieuw vanuit de zijbalk."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Hij kijkt zelf opnieuw, blijft het volgen en laat het weten als er iets verandert."
 
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
@@ -9193,6 +9295,10 @@ msgstr "Misschien is hij verwijderd, of is hij van iemand anders."
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Het opent zonder inloggen. Start de Lares-app opnieuw om het te openen."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "Hij begint terwijl je model nog schrijft. Houd de microfoonknop ingedrukt om te praten."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
@@ -9206,6 +9312,10 @@ msgstr "Item"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "Items"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "De bots en de groepschat gaan naar het archief, waar je ze kunt herstellen."
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9411,6 +9521,10 @@ msgstr "Lares mag deze computer nog niet gebruiken."
 msgid "Lares on this computer"
 msgstr "Lares op deze computer"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares blijft open als Windows een update tegenhoudt."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared en ID's die met bot- beginnen zijn gereserveerd voor Lares."
@@ -9465,6 +9579,10 @@ msgstr "Laya, op deze computer"
 msgid "Layout"
 msgstr "Indeling"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "Aanvoerder"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
 msgstr "Leren van gesprekken"
@@ -9503,6 +9621,10 @@ msgstr "Verlaten…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Links"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Minder vaak"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -9621,6 +9743,15 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Live bordupdates zijn niet beschikbaar."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Model voor live gesprekken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Live gesprekken"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live kon niet starten op deze computer."
@@ -9636,6 +9767,14 @@ msgstr "Live updates van tabellen zijn niet beschikbaar."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Instellingen voor live updates"
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice couldn't connect."
+msgstr "Live spraak kon geen verbinding maken."
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice disconnected."
+msgstr "De verbinding met live spraak is verbroken."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -9757,10 +9896,11 @@ msgstr "Spraakanbieders laden…"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -9833,6 +9973,10 @@ msgstr "Lang indrukken om vast te zetten of naar een sectie te verplaatsen"
 #: apps/mobile/components/inbox/inbox-rows.tsx
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Lang indrukken om vast te zetten, te verplaatsen of meldingen te dempen"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Lange taken"
 
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
@@ -10041,6 +10185,18 @@ msgstr "Markdown-tabel"
 msgid "Marketing"
 msgstr "Marketing"
 
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "Marktplaats"
+
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
 msgstr "Max"
@@ -10219,6 +10375,18 @@ msgstr "Noemt: {mentions}"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury"
 msgstr "Mercury"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury kan in elke app op Windows klikken, slepen en typen."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury is sneller"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury denkt lastige verzoeken goed door en gaat veel langer door."
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -10497,6 +10665,7 @@ msgstr "Maandelijks op de 1e"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10518,10 +10687,18 @@ msgstr "Meer goedkeuringsopties"
 msgid "More apps"
 msgstr "Meer apps"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Vaker"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Ochtendbriefing"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Muis en toetsenbord"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -10648,6 +10825,10 @@ msgstr "Geef je bot een naam"
 msgid "Names and terms (optional)"
 msgstr "Namen en termen (optioneel)"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Natuurlijke spraakgesprekken met je eigen OpenAI-sleutel."
+
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Heeft een koppeling nodig"
@@ -10728,6 +10909,10 @@ msgstr "Heeft je goedkeuring nodig"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Vereist: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Nooit"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -10906,6 +11091,10 @@ msgstr "Nieuw ticket"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "Nieuwe variabele"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "Nieuwste chat bovenaan"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -11283,6 +11472,7 @@ msgid "None or other"
 msgstr "Geen of andere"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Normaal"
@@ -11417,6 +11607,7 @@ msgstr "Werkt niet"
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 msgid "Notes"
 msgstr "Notities"
 
@@ -11573,6 +11764,10 @@ msgstr "op dag {day} om {time}"
 msgid "On hold · {clock}"
 msgstr "In de wacht · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Doe ik."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "op de 1e om {time}"
@@ -11595,6 +11790,7 @@ msgid "On this computer"
 msgstr "Op deze computer"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Een momentje."
 
@@ -11696,8 +11892,9 @@ msgstr "Alleen jij ziet dit. Bewerk of verwijder alles."
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -11963,6 +12160,10 @@ msgstr "Organisatie-opties"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Organisatie-instellingen"
+
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Organisaties"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
@@ -12299,6 +12500,7 @@ msgstr "{name} pauzeren"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12309,6 +12511,7 @@ msgid "Paused until you turn it on"
 msgstr "Gepauzeerd tot je het inschakelt"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "Gepauzeerd terwijl je je computer gebruikt"
 
@@ -12346,6 +12549,11 @@ msgstr "Persoonlijk"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Persoonlijk toegangstoken"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Persoonlijke assistent"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12553,7 +12761,7 @@ msgid "Post comment"
 msgstr "Opmerking plaatsen"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "PR-reviewer"
 
@@ -12728,6 +12936,11 @@ msgstr "Profiel"
 #: packages/i18n/src/import-need.ts
 msgid "Program: {name}"
 msgstr "Programma: {name}"
+
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Voortgang van {0}"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -12988,6 +13201,10 @@ msgstr "Recente betalingen"
 msgid "Recent servers"
 msgstr "Recente servers"
 
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Onlangs gedaan"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Recommended"
@@ -13207,6 +13424,7 @@ msgstr "Externe MCP-server"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13281,6 +13499,7 @@ msgstr "{name} verwijderen"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "{name} verwijderen?"
 
@@ -13400,6 +13619,10 @@ msgstr "Deze opgeslagen sessie verwijderen?"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "Webhook verwijderen"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "Verwijderen…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13734,6 +13957,10 @@ msgstr "Je werkruimte herstellen"
 msgid "Restoring…"
 msgstr "Bezig met herstellen…"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Hervatten"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
 msgid "Resume notifications"
@@ -13763,12 +13990,13 @@ msgstr "Meldingen hervatten"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13827,7 +14055,7 @@ msgid "Reviewer notes"
 msgstr "Notities van beoordelaar"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "Beoordeelt pull requests die op je wachten"
 
@@ -14011,6 +14239,10 @@ msgstr "Draait op je {0}-account."
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Draait wanneer deze bot een geverifieerd bericht van deze aanbieder ontvangt."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Veiligere updates op Windows"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -14469,10 +14701,6 @@ msgstr "Sectie-acties voor {name}"
 msgid "Section name"
 msgstr "Sectienaam"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Secties"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Beveiliging"
@@ -14799,6 +15027,10 @@ msgstr "Installatiehulp"
 msgid "Setup is busy. Try again shortly."
 msgstr "De installatie is bezig. Probeer het zo nog eens."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "Zeven gratis teams voor werk, studie en thuis. Kijk in het +-menu."
+
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -14933,6 +15165,10 @@ msgstr "Sneltoets"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Tonen"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "‘{detail}’ tonen"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
@@ -15230,7 +15466,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "Skill"
 
@@ -15432,7 +15669,7 @@ msgid "Sorted by {column}, descending"
 msgstr "Gesorteerd op {column}, aflopend"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "Sorteert nieuwe e-mail en schrijft conceptantwoorden"
 
@@ -15908,6 +16145,10 @@ msgstr "Tabel om naar te koppelen"
 msgid "Tables"
 msgstr "Tabellen"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Tabellen, Board en de andere Labs-pagina’s openen naast je chats."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -15921,6 +16162,14 @@ msgstr "Neem de besturing over om te bewerken"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk anytime"
 msgstr "Altijd praten"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Praat in realtime. {name} brengt elke minuut in rekening op je account."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Overal met Mercury praten"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
@@ -15968,6 +16217,14 @@ msgstr "Team"
 msgid "Team Computer"
 msgstr "Teamcomputer"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "Teams"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "Teams konden niet worden geladen."
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "Technische details"
@@ -15983,13 +16240,6 @@ msgstr "Vertel me de nieuwe prijs en link naar de productpagina."
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
 msgstr "Sjabloon"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
-msgstr "Sjablonen"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Terminal"
@@ -16557,6 +16807,10 @@ msgstr "Deze notitie is gewijzigd"
 msgid "This note no longer exists"
 msgstr "Deze notitie bestaat niet meer"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Hiervoor is je goedkeuring nodig."
+
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx
 #: apps/mobile/lib/pages/page-card.tsx
@@ -16717,12 +16971,16 @@ msgstr "Deze abonnementsaanmelding is nog niet beschikbaar in Lares. Gebruik een
 msgid "This table was deleted or is not shared with you."
 msgstr "Deze tabel is verwijderd of niet met je gedeeld."
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "Dit team is net bijgewerkt. Bekijk het opnieuw."
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "Dit sjabloon is niet meer beschikbaar."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Dit sjabloon is net bijgewerkt. Bekijk het opnieuw."
 
@@ -16883,6 +17141,7 @@ msgstr "Toolmachtigingen"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Tools"
 
@@ -16891,8 +17150,12 @@ msgstr "Tools"
 msgid "Tools for your bot."
 msgstr "Hulpmiddelen voor je bot."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Tools in de zijbalk"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "Onderwerpradar"
 
@@ -16944,7 +17207,7 @@ msgstr "Transcriptiemodel"
 msgid "Transcription request timed out."
 msgstr "Er is een time-out opgetreden bij het transcriptieverzoek."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Het transcriptieantwoord is te groot."
 
@@ -17537,6 +17800,10 @@ msgstr "Mijn eigen ntfy-server gebruiken"
 msgid "Use my subscription or API key"
 msgstr "Mijn abonnement of API-sleutel gebruiken"
 
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Normale stem gebruiken"
+
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."
 msgstr "Gebruik Beveiligde invoer voor wachtwoorden."
@@ -18078,6 +18345,18 @@ msgstr "Wie het kan starten"
 msgid "Who can view"
 msgstr "Wie kan kijken"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick kan met iets nuttigs komen. Kies hoe vaak in de instellingen van Wick."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick controleert het voor je"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows-updates"
+
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
 msgstr "Intrekken"
@@ -18136,7 +18415,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Werkt zolang deze telefoon op hetzelfde wifinetwerk zit als je computer."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "Werkt met"
 
@@ -18170,6 +18449,11 @@ msgstr "Schrijf wat deze routine moet doen."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Typ wat je nodig hebt. Het antwoord komt in deze chat."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Stuurt jou eerst een bericht"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"
@@ -18356,7 +18640,7 @@ msgid "Your data"
 msgstr "Je gegevens"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "Je dag in één oogopslag, elke doordeweekse ochtend"
 

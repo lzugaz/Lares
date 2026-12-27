@@ -550,12 +550,18 @@ describe("another page under /app whose code is still loading", () => {
   });
 
   it("moves off a path the shell stands in for", async () => {
-    await openApp("/app/board");
+    await openApp("/app");
     expect(window.location.pathname).toBe("/app/home");
-    act(() => void shell.navigate("/app/board"));
-    expect(window.location.pathname).toBe("/app/board");
+    act(() => void shell.navigate("/app"));
+    expect(window.location.pathname).toBe("/app");
     await rosterSignal();
     expect(window.location.pathname).toBe("/app/home");
+  });
+
+  it("stays on an app the shell shows in the chat's place", async () => {
+    await openApp("/app/board");
+    await rosterSignal();
+    expect(window.location.pathname).toBe("/app/board");
   });
 });
 

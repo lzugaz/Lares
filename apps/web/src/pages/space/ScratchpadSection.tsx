@@ -1,5 +1,5 @@
 import type { ConversationMode, ScratchpadItem } from "@lares/contracts";
-import { shownOpenWork } from "@lares/core";
+import { isGoal, shownOpenWork } from "@lares/core";
 import { writeSaved } from "@lares/core/query";
 import {
   Button,
@@ -36,7 +36,9 @@ export function ScratchpadSection({
   const queryClient = useQueryClient();
   const list = queries.scratchpad.list.queryOptions({ input: { botId } });
   // The bot edits its open work as it runs, so every open refreshes behind the cached list.
-  const items = useQuery({ ...list, refetchOnMount: "always" }).data ?? NO_ITEMS;
+  const saved = useQuery({ ...list, refetchOnMount: "always" }).data ?? NO_ITEMS;
+  // Goals have a section of their own.
+  const items = saved.filter((item) => !isGoal(item));
   const [showAll, setShowAll] = useState(false);
   const [adding, setAdding] = useState(false);
   // Long open work pushes Settings down the page, so it can be folded; the choice is kept on this device.

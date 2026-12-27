@@ -1,5 +1,5 @@
 import type { Bot, BotSection, Group, Me, Space } from "@lares/contracts";
-import { chatSnoozed } from "@lares/core";
+import { chatSnoozed, newestChatsFirst } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
 import type { RefObject } from "react";
 import { useMemo, useState } from "react";
@@ -81,7 +81,7 @@ export function useSidebarView({
       sidebarGroupsForSpaces(
         sidebarSpaces,
         mini ? "" : searchQuery,
-        { pinned: t`Pinned`, unassigned: t`Unassigned` },
+        { pinned: t`Pinned`, assistant: t`Personal assistant`, unassigned: t`Unassigned` },
         now,
       ),
     [sidebarSpaces, searchQuery, mini, t, now],
@@ -94,10 +94,10 @@ export function useSidebarView({
   useDesktopBadge(userId ? unreadChatCount : 0);
   useDesktopRecentBots(sidebarSpaces, userId, now, openSpaceChat);
   const snoozed: SnoozedChat[] = sidebarSpaces.flatMap((space) => [
-    ...space.bots
+    ...newestChatsFirst(space.bots)
       .filter((chat) => chatSnoozed(chat, now))
       .map((chat) => ({ kind: "bot" as const, chat })),
-    ...space.groups
+    ...newestChatsFirst(space.groups)
       .filter((chat) => chatSnoozed(chat, now))
       .map((chat) => ({ kind: "group" as const, chat })),
   ]);

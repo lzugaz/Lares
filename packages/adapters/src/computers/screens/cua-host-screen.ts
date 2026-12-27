@@ -5,7 +5,12 @@ import {
   getDefaultEnvironment,
   StdioClientTransport,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
-import type { HostScreen, HostScreenAction, HostScreenObservation } from "./host-screen.js";
+import type {
+  HostScreen,
+  HostScreenAction,
+  HostScreenMark,
+  HostScreenObservation,
+} from "./host-screen.js";
 import {
   actThenObserve,
   boundedHostScreenTree,
@@ -34,6 +39,8 @@ export interface CuaHostScreenOptions {
   permissions: () => Promise<void>;
   /** This app's own process. Driving it could answer its own approval cards. */
   selfPid: number;
+  /** Absent where nothing can be drawn over the screen. */
+  mark?: HostScreenMark;
   idleMs?: number;
 }
 
@@ -52,6 +59,7 @@ interface CuaWindow {
   layer?: number;
   is_on_screen?: boolean;
   z_index?: number | null;
+  bounds?: { x: number; y: number; width: number; height: number };
 }
 
 interface Target {
@@ -59,7 +67,11 @@ interface Target {
   pid: number;
   windowId: number;
   title?: string;
+  bounds?: CuaWindow["bounds"];
 }
+
+/** The driver's delete is Backspace, as on a Mac keyboard. */
+const driverKey = (key: string) => (key.toLowerCase() === "backspace" ? "delete" : key);
 
 const LAUNCH_WAIT_MS = 4_000;
 
@@ -110,6 +122,8 @@ export function createCuaHostScreen(
   let active = 0;
   // The latest snapshot per window: element numbers in actions refer to it.
   const snapshots = new Map<number, string>();
+  // The size of the latest picture per window: points in actions are its pixels.
+  const pictures = new Map<number, { width: number; height: number }>();
 
   function release() {
     const current = client;
@@ -227,13 +241,19 @@ export function createCuaHostScreen(
       throw new HostScreenError(
         `${app.name} is open but shows no window. Ask the user to open one, then try again.`,
       );
-    return { name: app.name, pid, windowId: window.window_id, title: window.title };
+    return {
+      name: app.name,
+      pid,
+      windowId: window.window_id,
+      title: window.title,
+      ...(window.bounds ? { bounds: window.bounds } : {}),
+    };
   }
 
   async function observeTarget(
     found: Target,
     signal: AbortSignal,
-    query?: string,
+    { query, picture = true }: { query?: string; picture?: boolean } = {},
   ): Promise<HostScreenObservation> {
     const result = await call(
       "get_window_state",
@@ -243,6 +263,8 @@ export function createCuaHostScreen(
         max_elements: HOST_SCREEN_MAX_ELEMENTS,
         max_image_dimension: HOST_SCREEN_MAX_IMAGE_DIMENSION,
         ...(query ? { query } : {}),
+        // Taking, shrinking and sending a picture nobody looks at slows every step.
+        ...(picture ? {} : { include_screenshot: false }),
       },
       signal,
     );
@@ -260,6 +282,7 @@ export function createCuaHostScreen(
         : found.title;
     const image = result.content?.find((block) => block.type === "image" && block.data);
     const size = imageSize(structured);
+    if (size) pictures.set(found.windowId, size);
     return {
       app: found.name,
       ...(title ? { title } : {}),
@@ -327,9 +350,10 @@ export function createCuaHostScreen(
       case "key": {
         const element_token = token(found, action.element);
         const target = { pid: found.pid, ...(element_token ? { element_token } : {}) };
+        const key = driverKey(action.key);
         if (action.modifiers?.length)
-          await call("hotkey", { ...target, keys: [...action.modifiers, action.key] }, signal);
-        else await call("press_key", { ...target, key: action.key }, signal);
+          await call("hotkey", { ...target, keys: [...action.modifiers, key] }, signal);
+        else await call("press_key", { ...target, key }, signal);
         return;
       }
       case "scroll": {
@@ -350,6 +374,40 @@ export function createCuaHostScreen(
       case "menu":
         await call("invoke_menu", { ...window, path: action.path }, signal);
         return;
+      case "drag":
+        await call(
+          "drag",
+          {
+            ...window,
+            from_x: action.x,
+            from_y: action.y,
+            to_x: action.toX,
+            to_y: action.toY,
+          },
+          signal,
+        );
+        return;
+      case "mark": {
+        const picture = pictures.get(found.windowId);
+        const { bounds } = found;
+        if (
+          !options.mark ||
+          action.x === undefined ||
+          action.y === undefined ||
+          !picture ||
+          !bounds
+        )
+          throw new HostScreenError(
+            `Take a picture of ${found.name}, then mark a point in it with x and y.`,
+          );
+        return options.mark(
+          {
+            x: bounds.x + (action.x * bounds.width) / picture.width,
+            y: bounds.y + (action.y * bounds.height) / picture.height,
+          },
+          { label: action.label, shape: action.shape },
+        );
+      }
       case "wait":
         await sleep(action.ms, undefined, { signal });
         return;
@@ -379,7 +437,7 @@ export function createCuaHostScreen(
       switch (step.kind) {
         case "key":
           for (let time = 0; time < (step.times ?? 1); time += 1)
-            await press(step.key === "backspace" ? "delete" : step.key, step.modifiers);
+            await press(driverKey(step.key), step.modifiers);
           return;
         case "type":
           await call("type_text", { pid, text: step.text }, signal);
@@ -398,17 +456,24 @@ export function createCuaHostScreen(
   return {
     front,
     async observe(scope, app, observeOptions) {
-      return observeTarget(await target(app, scope.signal), scope.signal, observeOptions?.query);
+      return observeTarget(await target(app, scope.signal), scope.signal, {
+        query: observeOptions?.query,
+        picture: observeOptions?.image,
+      });
     },
-    act(scope, app, actions) {
+    act(scope, app, actions, actOptions) {
       // Find the front window again each time: the last action may have closed the one it
       // acted on or opened another, like File > New replacing an Open panel.
       return actThenObserve(
         scope.signal,
         actions,
         async (action) => perform(await target(app, scope.signal), action, scope.signal),
-        async () => observeTarget(await target(app, scope.signal), scope.signal),
-        scope.guard,
+        // Whoever watches asks for a picture when the rows are not enough.
+        async () =>
+          observeTarget(await target(app, scope.signal), scope.signal, {
+            picture: !actOptions?.front,
+          }),
+        { guard: scope.guard, look: actOptions?.observe },
       );
     },
     async close() {

@@ -14,6 +14,8 @@ import {
   COMPUTER_USE_INSTRUCTION,
   dockerComputerToolInstruction,
   hostComputerInstruction,
+  noComputerInstruction,
+  OWN_WINDOW_BROWSER_INSTRUCTION,
   PRIVATE_WORKSPACE_INSTRUCTION,
   persistentComputerInstruction,
 } from "./run-instructions.prompt.js";
@@ -35,8 +37,15 @@ export async function loadComputerInstructions(
   const { computerAvailable, computerKind, computerMode, graphical, storedComputer } =
     parts.computer;
   if (!computerAvailable)
-    return { hostEnvironment: undefined, computerInstruction: "", workspaceInstruction: "" };
-  const { disabledBuiltinTools, graphicalToolsAllowed } = parts.capabilities;
+    return {
+      hostEnvironment: undefined,
+      computerInstruction: noComputerInstruction(
+        parts.tools.privacyMode ? "privacy" : parts.records.computerOff ? "private" : "none",
+      ),
+      workspaceInstruction: "",
+    };
+  const { disabledBuiltinTools, graphicalToolsAllowed, pageBrowserAllowed, pageBrowserOnly } =
+    parts.capabilities;
   const { tools } = parts.tools;
   const baseComputerInstruction = persistentComputerInstruction({
     heldForTakeover,
@@ -74,6 +83,7 @@ export async function loadComputerInstructions(
       : dockerToolInstruction
         ? `${baseComputerInstruction} ${dockerToolInstruction}`
         : baseComputerInstruction,
+    pageBrowserOnly && pageBrowserAllowed && OWN_WINDOW_BROWSER_INSTRUCTION,
     !sandboxKindCapabilities(computerKind).nativeShell && shellProxyInstruction,
     diskNoteInstruction(storedComputer),
   ]

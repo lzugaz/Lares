@@ -271,6 +271,8 @@ describePostgres("group sidebar previews (PostgreSQL)", () => {
       preview: alpha.preview,
       unread: alpha.unread,
       updatedAt: alpha.updatedAt,
+      // The message's own time, not the last change to the group.
+      lastMessageAt: "2026-01-01T00:00:39.000Z",
     });
     expect(rowCount).toBeLessThanOrEqual(1);
   });

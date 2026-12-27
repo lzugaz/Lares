@@ -11,6 +11,7 @@ import type {
 import {
   ASSISTANT_AVATAR,
   canonicalPiProviderId,
+  checkInLevelOf,
   DEFAULT_NEW_BOT_AVATAR_SET,
   disabledBuiltinToolSet,
   InstructionVersionSchema,
@@ -122,6 +123,7 @@ function mapBot(
     teamChatRules?: string;
     crossSpaceCommunication?: boolean;
     dailyCheckIns?: boolean;
+    checkInLevel?: string;
     fleetManagement?: boolean;
     replyMode?: string;
     disabledBuiltinTools?: string[];
@@ -172,6 +174,7 @@ function mapBot(
     teamChatRules: bot.teamChatRules ?? "",
     crossSpaceCommunication: bot.crossSpaceCommunication ?? true,
     dailyCheckIns: bot.dailyCheckIns ?? true,
+    checkInLevel: checkInLevelOf(bot.checkInLevel),
     fleetManagement: bot.fleetManagement ?? true,
     replyMode: bot.replyMode === "messages" ? "messages" : "chat",
     // Stored lists may name a tool that no longer exists; settings resend what they read.
@@ -291,6 +294,7 @@ export function createRepos(
           pinned: true,
           sectionId: true,
           updatedAt: true,
+          createdAt: true,
           parentBotId: true,
           conversationMode: true,
           thread: { select: { id: true, reads: readStateFor(userId) } },
@@ -330,6 +334,7 @@ export function createRepos(
         threadStatus: threadRunStatus(bot.runs, bot.thread.id),
         runErrorId: rosterRunErrorId(bot.thread.runs[0], activeRun),
         updatedAt: rosterUpdatedAt(bot.thread.messages[0], bot.updatedAt).toISOString(),
+        lastMessageAt: (bot.thread.messages[0]?.createdAt ?? bot.createdAt).toISOString(),
         conversationMode: conversationModeOf(bot),
       };
     });
@@ -391,7 +396,7 @@ export function createRepos(
         : [];
     const callsByThread = new Map(callMessages.map((message) => [message.threadId, message]));
     const profile = options.botId && bots[0]?.avatarSetPinned ? bots[0] : undefined;
-    const [{ previews, newestAt }, avatarOwner] = await Promise.all([
+    const [{ previews, newestAt, visibleAt }, avatarOwner] = await Promise.all([
       botThreadPreviews(prisma, threadIds),
       profile &&
         prisma.user.findUnique({
@@ -412,6 +417,7 @@ export function createRepos(
       );
       return {
         ...mapped,
+        lastMessageAt: (visibleAt.get(mapped.threadId) ?? bot.createdAt).toISOString(),
         isAssistant: bot.id === assistantId,
         threadStatus: threadRunStatus(bot.runs, mapped.threadId),
         canChangeConversationMode: bot.userId === actor.userId || spaceOwner,
@@ -593,6 +599,7 @@ export function createRepos(
         instructions: string;
         notifyOnFinish: boolean;
         dailyCheckIns?: boolean;
+        checkInLevel?: string;
         fleetManagement?: boolean;
         replyMode?: string;
         conversationMode?: ConversationMode;
@@ -618,6 +625,8 @@ export function createRepos(
         /** Adds content in the creation transaction, after the bot and its MEMORY.md exist. */
         seed?: (tx: Prisma.TransactionClient, botId: string) => Promise<void>;
         isolationLevel?: Prisma.TransactionIsolationLevel;
+        /** Creates the bot inside the caller's transaction, such as a team of bots at once. */
+        transaction?: Prisma.TransactionClient;
       },
     ): Promise<Bot> {
       // A reserved preview identity is also an idempotency key if the response is lost.
@@ -651,10 +660,12 @@ export function createRepos(
         process.env.SANDBOX_PROVIDER ?? "docker",
         settings?.computerHost,
       );
-      const inTransaction = <T>(run: (tx: Prisma.TransactionClient) => Promise<T>) =>
-        input.isolationLevel
+      const inTransaction = <T>(run: (tx: Prisma.TransactionClient) => Promise<T>) => {
+        if (input.transaction) return run(input.transaction);
+        return input.isolationLevel
           ? prisma.$transaction(run, { isolationLevel: input.isolationLevel })
           : prisma.$transaction(run);
+      };
       const insertBot = () =>
         inTransaction(async (tx) => {
           await lockSpaceForContentCreation(tx, {
@@ -721,6 +732,7 @@ export function createRepos(
               instructions: input.instructions,
               notifyOnFinish: input.notifyOnFinish,
               dailyCheckIns: input.dailyCheckIns,
+              checkInLevel: input.checkInLevel,
               fleetManagement: input.fleetManagement,
               replyMode: input.replyMode,
               conversationMode: input.conversationMode,

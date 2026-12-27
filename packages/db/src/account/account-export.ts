@@ -1,8 +1,10 @@
 import type { AccountExportManifest, AccountExportRecord } from "@lares/contracts";
 import {
+  checkInLevelOf,
   PageIconColorSchema,
   ReplyQuotesSchema,
   RoutineEventFiltersSchema,
+  ScratchpadStepsSchema,
 } from "@lares/contracts";
 import { assistantBotId } from "../bots/assistant.js";
 import { conversationModeOf } from "../bots/member-threads.js";
@@ -195,6 +197,7 @@ async function* spaceRecords(
       teamChatRules: bot.teamChatRules,
       crossSpaceCommunication: bot.crossSpaceCommunication,
       dailyCheckIns: bot.dailyCheckIns,
+      checkInLevel: checkInLevelOf(bot.checkInLevel),
       fleetManagement: bot.fleetManagement,
       avatarSetPinned: bot.avatarSetPinned,
       replyMode: bot.replyMode === "messages" ? "messages" : "chat",
@@ -572,6 +575,7 @@ async function* spaceRecords(
       title: item.title,
       status: item.status,
       notes: item.notes,
+      steps: ScratchpadStepsSchema.catch([]).parse(item.steps),
       createdAt: iso(item.createdAt),
       updatedAt: iso(item.updatedAt),
     };

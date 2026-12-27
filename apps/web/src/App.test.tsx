@@ -56,7 +56,9 @@ vi.mock("./lib/query/rpc", () => ({
 vi.mock("./components/billing/SubscriptionGate", () => ({
   SubscriptionGate: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("./pages/Shell", () => ({ ShellPage: () => <div>Shell</div> }));
+vi.mock("./pages/Shell", () => ({
+  ShellPage: ({ page }: { page?: ReactNode }) => <div>Shell{page}</div>,
+}));
 vi.mock("./components/call/CallLayout", async () => {
   const { Outlet } = await import("react-router-dom");
   return { CallLayout: () => <Outlet /> };
@@ -120,8 +122,8 @@ it("waits for Labs before leaving a board link, and loads its chunk only once en
   );
   try {
     await act(async () => root.render(render()));
-    // Falling through to the chat now would lose the address before Labs says whether it is on.
-    expect(container.textContent).toBe("");
+    // Falling through to the chat now would lose the address, and the board could not open below.
+    expect(container.textContent).toBe("Shell");
     expect(capability.screen).toHaveBeenCalledExactlyOnceWith({ screen: "board", surface: "web" });
     expect(capability.boardLoaded).not.toHaveBeenCalled();
     capability.loaded = true;
@@ -131,7 +133,7 @@ it("waits for Labs before leaving a board link, and loads its chunk only once en
       await flush();
     });
     expect(capability.boardLoaded).toHaveBeenCalledOnce();
-    expect(container.textContent).toBe("Board page");
+    expect(container.textContent).toBe("ShellBoard page");
     capability.enabled = false;
     await act(async () => {
       root.render(render());

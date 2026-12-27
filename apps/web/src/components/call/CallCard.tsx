@@ -7,6 +7,7 @@ import type { CallState } from "../../lib/calls/call-session";
 import {
   endCall,
   setCallMinimized,
+  switchToNormalVoice,
   toggleMute,
   toggleTranscript,
   useCallSession,
@@ -51,9 +52,11 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
   if (!call || call.minimized) return null;
   const onBotScreen = call.group ? groupId === call.group.id : botId === call.botId;
   const ringing = call.phase === "ringing";
+  const failed = call.live === "failed";
   const thinking = call.phase !== "speaking" && (call.phase === "thinking" || call.transcribing);
-  const activity =
-    call.phase === "speaking"
+  const activity = failed
+    ? ""
+    : call.phase === "speaking"
       ? t`Speaking`
       : call.phase === "thinking" || call.transcribing
         ? t`Thinking`
@@ -79,7 +82,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
           <ChevronDown />
         </Button>
         <span className="flex-1" />
-        {!ringing && <SpeechRateButton />}
+        {!ringing && !call.live && <SpeechRateButton />}
         <Button
           variant="ghost"
           size="icon"
@@ -148,7 +151,7 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
               />
             ))}
           </div>
-        ) : !ringing ? (
+        ) : !ringing && !failed ? (
           <div className="flex h-7 items-center gap-[4px]" aria-hidden="true">
             {BARS.map((height, index) => (
               <span
@@ -192,11 +195,20 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
           ) : null}
         </div>
       ) : call.caption ? (
-        <p className="mb-4 text-center text-body text-muted-foreground" dir="auto">
+        <p
+          role={failed ? "alert" : undefined}
+          className="mb-4 text-center text-body text-muted-foreground"
+          dir="auto"
+        >
           {call.caption}
         </p>
       ) : null}
 
+      {failed && call.normalVoice ? (
+        <Button variant="secondary" className="mb-4 self-center" onClick={switchToNormalVoice}>
+          {t`Use normal voice`}
+        </Button>
+      ) : null}
       <ScreenShareStatus className="mb-4" />
       <div className="flex items-center justify-center gap-3">
         <Button

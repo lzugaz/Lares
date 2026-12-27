@@ -99,7 +99,7 @@ describe("Lares Windows release workflow", () => {
   it("publishes only from a tag, once the server images exist, without waiting for the Mac build", () => {
     const publish = workflow.jobs.publish;
     expect(publish?.if).toBe("github.ref_type == 'tag'");
-    expect(publish?.needs).toEqual(["build", "server-images"]);
+    expect(publish?.needs).toEqual(["build", "update-check", "server-images"]);
     expect(source).toContain("publish-release.mjs windows release-files");
     expect(source).toContain("group: publish-lares-release-${{ github.ref }}");
   });

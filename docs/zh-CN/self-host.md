@@ -9,8 +9,6 @@ Lares 需要持续运行的后端服务，不是静态网站。
 
 选择一种一键部署方式。
 
-- [部署到 DigitalOcean](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy)（推荐链接），创建预装 Lares 的 Droplet。
-- [部署到 Railway](https://railway.com/new/template/lares-template)（[设置指南（英文）](../../infra/railway/README.md)）
 - [部署到 Render](https://render.com/deploy?repo=https://github.com/lzugaz/Lares)（[设置指南（英文）](../../infra/render/README.md)）
 
 ## 准备条件

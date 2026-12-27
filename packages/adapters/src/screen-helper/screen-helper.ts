@@ -1,39 +1,18 @@
 import { randomUUID } from "node:crypto";
-import type {
-  AgentRunRequest,
-  AgentRuntime,
-  AgentRuntimeEvent,
-  RealtimeFanout,
-} from "@lares/adapter-kit";
+import type { AgentRunRequest } from "@lares/adapter-kit";
 import type {
   ScreenHelperEvent,
   ScreenHelperInput,
   ScreenHelperProblem,
   ScreenHelperStep,
 } from "@lares/contracts";
-import { AI_CONSENT_REQUIRED } from "@lares/contracts";
-import type { ActionApprovalRule } from "@lares/core";
-import {
-  MISSING_MODEL_RUN_ERROR,
-  matchScreenCommand,
-  PrivacyModeError,
-  resolveActionApprovalDetail,
-  screenWebAddress,
-} from "@lares/core";
-import type { PrismaClient } from "@lares/db";
-import { listApprovalRules, memberHasModelAccess, recordUsage } from "@lares/db";
+import { leadingScreenCommand, matchScreenRequest, screenWebAddress } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import { z } from "zod";
 import { internalAgentToolResult, terminatingToolResult } from "../approvals/approval-effect.js";
 import { HOST_COMPUTER_DEVICE_ID } from "../computers/host/host-computer-device.js";
 import type { HostComputerRequest } from "../computers/host/host-computer-protocol.js";
-import {
-  hasScreenControl,
-  USER_COMPUTER_ACT_TOOL,
-  USER_COMPUTER_OBSERVE_TOOL,
-  userComputerAppName,
-} from "../computers/host/user-computer-tools.js";
-import type { UserDeviceGateway } from "../computers/host/user-device-protocol.js";
+import { hasScreenControl, userComputerAppName } from "../computers/host/user-computer-tools.js";
 import type {
   HostScreenActResult,
   HostScreenApps,
@@ -48,79 +27,71 @@ import {
   hostScreenAction,
   hostScreenStep,
 } from "../computers/screens/host-screen.js";
-import {
-  DISCONNECTED_MESSAGE,
-  UserDeviceOfflineError,
-} from "../devices/transport/desktop-forwarding.js";
 import { liveActionPasses } from "../live/live-judge.js";
-import { HostedModelCreditsRequiredError } from "../models/credits/model-credit-observer.js";
 import { modelAcceptsImageInput } from "../models/model-vision.js";
 import {
   SCREEN_HELPER_BAD_STEPS,
   SCREEN_HELPER_LOOK_FIRST,
   SCREEN_HELPER_QUESTION_INSTRUCTIONS,
+  screenHelperAlreadyRan,
+  screenHelperEarlier,
   screenHelperInstructions,
   screenHelperMissingApps,
+  screenHelperRequest,
+  screenHelperRowChanges,
 } from "./screen-helper.prompt.js";
 import {
   SCREEN_HELPER_ACT_TOOL,
   SCREEN_HELPER_LOOK_TOOL,
   SCREEN_HELPER_QUESTION_TOOLS,
+  SCREEN_HELPER_QUICK_TOOLS,
   SCREEN_HELPER_STEPS_TOOL,
+  SCREEN_HELPER_TAKE_TIME,
   SCREEN_HELPER_TOOLS,
   SCREEN_HELPER_USE_COMPUTER_TOOL,
 } from "./screen-helper.tool-definition.js";
 import { askInHelper } from "./screen-helper-ask.js";
+import type { Computer } from "./screen-helper-computer.js";
+import {
+  connection,
+  HELPER_ID,
+  HelperDeclined,
+  HelperStopped,
+  ScreenUnread,
+  stopped,
+} from "./screen-helper-computer.js";
+import { canDoDirectly, doDirectly } from "./screen-helper-direct.js";
+import { beginsWith, createEarlySteps } from "./screen-helper-early.js";
 import { actionsRisk, stepsNeedTap } from "./screen-helper-gate.js";
+import type { Scope, ScreenHelperDeps } from "./screen-helper-model.js";
+import {
+  approvalFor,
+  modelFor,
+  quickModel,
+  thinkingModel,
+  usageRecorder,
+} from "./screen-helper-model.js";
+import { createShownRows } from "./screen-helper-rows.js";
 import { shownActions, shownStep } from "./screen-helper-steps.js";
 
-/** Requests to the computer carry this in place of a bot: no bot takes part. */
-const HELPER_ID = "screen-helper";
-const MAX_TOOL_CALLS = 20;
-const MAX_REPLY_TOKENS = 2_048;
-/** Names the model is given; a longer list is mostly things nobody asks for. */
-const MAX_LISTED_APPS = 150;
-
-export interface ScreenHelperDeps {
-  prisma: PrismaClient;
-  devices?: Pick<UserDeviceGateway, "connected" | "request">;
-  runtime: AgentRuntime;
-  realtime: RealtimeFanout;
-  /** The model the person chose for themselves; no bot is involved. */
-  resolveModel: (scope: { userId: string; spaceId: string }) => Promise<AgentRunRequest["model"]>;
-  billingEnabled?: boolean;
-}
-
-type Scope = { userId: string; spaceId: string };
-
-/** Ends a request with a problem the box has words, and often a button, for. */
-class HelperStopped extends Error {
-  constructor(
-    readonly problem: ScreenHelperProblem,
-    readonly detail?: string,
-  ) {
-    super(problem);
-  }
-}
-class HelperDeclined extends Error {}
-/** One window could not be read or used; the model is told and may go on another way. */
-class ScreenUnread extends Error {}
+/** Enough for a long task; Esc, the mouse or a word ends one sooner. */
+const MAX_TOOL_CALLS = 80;
+/** Keeps a long task quick and affordable: past this, windows read long ago are dropped. */
+const CONTEXT_TOKENS = 64_000;
+/** Rows sent along with a request; a fuller window is read when the model asks for it. */
+const MAX_WINDOW_CHARS = 16_000;
+/** A request that starts by using what is on screen needs the window read whatever comes next. */
+const USES_WINDOW =
+  /^(?:(?:please|now|and|then|ok(?:ay)?|can you|could you)[,\s]+)*(?:click|tap|press|select|choose|pick|play|tick|check|fill|highlight|drag|double|right)\b/i;
 
 /** A tool's answer when it finished the request and the model has nothing to add. */
 const FINISHED = Symbol("finished");
 
-const FROM_COMPUTER: Record<string, ScreenHelperProblem> = {
-  permission: "permission",
-  locked: "locked",
-  setup: "setup",
-  "no-window": "no_window",
-  "no-field": "no_field",
-  "not-opened": "not_opened",
-};
-
-function stopped(failure: HostScreenFailure): HelperStopped {
-  const problem = failure.problem && FROM_COMPUTER[failure.problem];
-  return new HelperStopped(problem ?? "failed", problem ? undefined : failure.error);
+/** The model asked to think this one through; it starts over with thinking on and its notes. */
+class TakeTime extends Error {
+  constructor(readonly notes: string) {
+    super("take time");
+  }
 }
 
 /** Events in the order they happen, from work that keeps running while they are read. */
@@ -210,7 +181,8 @@ async function doRequest(
   ]);
   const usable = device?.deviceId === deviceId && hasScreenControl(device.platform);
   const platform = device?.platform === "darwin" ? "darwin" : "win32";
-  const plain = matchScreenCommand(input.text, platform);
+  // Steps already taken are never repeated blindly, so work that goes on is the model's.
+  const plain = input.continuing ? null : matchScreenRequest(input.text, platform);
   if (!usable || !deps.devices) {
     // A question about the picture needs no control of the computer.
     if (plain || !input.picture) throw new HelperStopped("computer");
@@ -226,100 +198,17 @@ async function doRequest(
     );
     if (!allowed) throw new HelperDeclined();
   };
-  if (plain) {
-    const steps = plain.steps.map((step): HostScreenStep => ({ ...step }));
-    if (asks || plain.confirm) await confirm(steps.map(shownStep));
-    for (const step of steps) emit({ type: "step", step: shownStep(step) });
-    const result = await computer<HostScreenRunResult>({ method: "screenRun", steps });
-    if ("error" in result) throw stopped(result);
-    if (!("missing" in result)) return { type: "done" };
-    // The name may be short for something installed, which the model can tell from the list.
-    return useComputer(deps, scope, input, {
-      computer,
-      confirm,
-      emit,
-      signal,
-      platform,
-      asks,
-    }).catch((error) => {
-      if (error instanceof HelperStopped && error.problem === "model")
-        throw new HelperStopped("not_installed", result.missing.join(", "));
-      throw error;
-    });
-  }
-  return useComputer(deps, scope, input, { computer, confirm, emit, signal, platform, asks });
-}
-
-/** The person's own rules for screen tools hold here too: a block refuses, "ask first" asks. */
-async function approvalFor(prisma: PrismaClient, scope: Scope): Promise<boolean> {
-  const rules = (await listApprovalRules(prisma, scope)) as ActionApprovalRule[];
-  const decisions = [USER_COMPUTER_ACT_TOOL, USER_COMPUTER_OBSERVE_TOOL].map(
-    (toolName) => resolveActionApprovalDetail({ toolName, rules }).decision,
-  );
-  if (decisions.includes("deny")) throw new HelperStopped("blocked");
-  return decisions.includes("ask");
-}
-
-type ScreenRequest = HostComputerRequest extends infer Request
-  ? Request extends { method: "screenRun" | "screenApps" | "screenObserve" | "screenAct" }
-    ? Omit<Request, "botId" | "runId">
-    : never
-  : never;
-type Computer = <T>(request: ScreenRequest) => Promise<T>;
-
-function connection(
-  devices: Pick<UserDeviceGateway, "request">,
-  userId: string,
-  deviceId: string,
-  signal: AbortSignal,
-): Computer {
-  return async <T>(request: ScreenRequest) => {
-    let result: { value: T } | undefined;
-    const full = { ...request, botId: HELPER_ID } as HostComputerRequest;
-    try {
-      for await (const value of devices.request<T>(userId, full, signal, deviceId))
-        result = { value };
-    } catch (error) {
-      signal.throwIfAborted();
-      const message = error instanceof Error ? error.message : "";
-      if (error instanceof UserDeviceOfflineError || message === DISCONNECTED_MESSAGE)
-        throw new HelperStopped("computer");
-      if (request.method === "screenObserve" || request.method === "screenAct")
-        throw new ScreenUnread(message);
-      // It was connected a moment ago, so this is a desktop app from before these requests.
-      getLogger().warn("screen_helper.computer_refused", { error });
-      throw new HelperStopped("update");
-    }
-    if (!result) throw new HelperStopped("computer");
-    return result.value;
-  };
-}
-
-async function modelFor(deps: ScreenHelperDeps, scope: Scope): Promise<AgentRunRequest["model"]> {
-  if (deps.billingEnabled && !(await memberHasModelAccess(deps.prisma, scope)))
-    throw new HelperStopped("model_access");
-  try {
-    const model = await deps.resolveModel(scope);
-    return {
-      ...model,
-      thinkingLevel: "off",
-      maxTokens: Math.min(model.maxTokens ?? MAX_REPLY_TOKENS, MAX_REPLY_TOKENS),
-    };
-  } catch (error) {
-    if (error instanceof PrivacyModeError) throw new HelperStopped("privacy");
-    if (error instanceof HostedModelCreditsRequiredError) throw new HelperStopped("model_access");
-    const message = error instanceof Error ? error.message : "";
-    if (message === MISSING_MODEL_RUN_ERROR) throw new HelperStopped("model");
-    if (message === AI_CONSENT_REQUIRED) throw new HelperStopped("model_consent");
-    getLogger().warn("screen_helper.model_unavailable", { error });
-    throw new HelperStopped("model_failed");
-  }
-}
-
-function usageRecorder(deps: ScreenHelperDeps, scope: Scope, id: string) {
-  return async (event: Extract<AgentRuntimeEvent, { type: "usage" }>) => {
-    await recordUsage(deps.prisma, event, { ...scope, operationId: id, operationKind: "answer" });
-  };
+  const work = { computer, confirm, emit, signal, platform, asks } as const;
+  if (!plain || !(await canDoDirectly(plain, computer)))
+    return useComputer(deps, scope, input, work);
+  const result = await doDirectly(plain, work);
+  if (result.finished) return { type: "done" };
+  // What was named isn't plainly there, so the model works out what was meant and goes on.
+  return useComputer(deps, scope, input, { ...work, done: result }).catch((error) => {
+    if (error instanceof HelperStopped && error.problem === "model" && result.missing)
+      throw new HelperStopped("not_installed", result.missing.join(", "));
+    throw error;
+  });
 }
 
 /** One turn on the person's model. A stop thrown by a tool ends it at once. */
@@ -327,20 +216,25 @@ async function runModel(
   deps: ScreenHelperDeps,
   scope: Scope,
   input: ScreenHelperInput,
-  turn: Pick<AgentRunRequest, "instructions" | "tools" | "model" | "currentTurnImages"> & {
+  turn: Pick<
+    AgentRunRequest,
+    "instructions" | "tools" | "model" | "currentTurnImages" | "onToolArguments"
+  > & {
     id: string;
+    prompt?: string;
     execute: (name: string, args: Record<string, unknown>) => Promise<unknown>;
   },
   emit: Emit,
   outer: AbortSignal,
 ): Promise<ScreenHelperEvent> {
-  const { id, execute, ...request } = turn;
+  const { id, prompt, execute, ...request } = turn;
   const halt = new AbortController();
   const signal = AbortSignal.any([outer, halt.signal]);
   const onUsage = usageRecorder(deps, scope, id);
   let reason: unknown;
   let finished = false;
   let text = "";
+  let turns = 0;
   try {
     for await (const event of deps.runtime.run(
       {
@@ -348,12 +242,13 @@ async function runModel(
         botId: HELPER_ID,
         threadId: id,
         runId: id,
-        prompt: input.text,
-        history: (input.earlier ?? []).flatMap(({ asked, answered }) => [
-          { role: "user" as const, content: asked },
-          ...(answered ? [{ role: "assistant" as const, content: answered }] : []),
+        prompt: prompt ?? input.text,
+        history: (input.earlier ?? []).flatMap((turn) => [
+          { role: "user" as const, content: screenHelperEarlier(turn) },
+          ...(turn.answered ? [{ role: "assistant" as const, content: turn.answered }] : []),
         ]),
         wrapUpAfterToolCalls: MAX_TOOL_CALLS,
+        contextBudgetTokens: CONTEXT_TOKENS,
         allowSilentEmpty: true,
         usageOperationKind: "answer",
         onUsage,
@@ -364,7 +259,11 @@ async function runModel(
             finished = true;
             return terminatingToolResult("done", {});
           } catch (error) {
-            if (error instanceof HelperStopped || error instanceof HelperDeclined) {
+            if (
+              error instanceof HelperStopped ||
+              error instanceof HelperDeclined ||
+              error instanceof TakeTime
+            ) {
               reason = error;
               halt.abort();
             }
@@ -375,12 +274,16 @@ async function runModel(
       { ...scope, operationId: id, traceId: id, signal },
     )) {
       if (event.type === "usage" && !event.accounted) await onUsage(event);
-      if (event.type === "turn") text = "";
+      if (event.type === "turn") {
+        turns += 1;
+        text = "";
+      }
       if (event.type === "text") {
         text += event.text;
         emit({ type: "text", text });
       }
-      if (event.type === "done" && event.text) text = event.text;
+      // The run's own text holds every turn's; the last turn's is the answer.
+      if (event.type === "done" && event.text && !turns) text ||= event.text;
     }
   } catch (error) {
     outer.throwIfAborted();
@@ -401,7 +304,7 @@ async function answerQuestion(
   emit: Emit,
   signal: AbortSignal,
 ) {
-  const model = await modelFor(deps, scope);
+  const model = quickModel(await modelFor(deps, scope));
   if (!modelAcceptsImageInput(model.provider, model.id, model.acceptsImages))
     throw new HelperStopped("no_pictures");
   return runModel(
@@ -431,31 +334,27 @@ async function answerQuestion(
 }
 
 const lookArgs = z.object({
-  app: z.string(),
+  app: z.string().optional().catch(undefined),
   query: z.string().trim().min(1).max(200).optional().catch(undefined),
   picture: z.boolean().optional().catch(undefined),
 });
 const lastArg = z.boolean().optional().catch(undefined);
 const actArgs = z.object({
   last: lastArg,
-  app: z.string(),
+  app: z.string().optional().catch(undefined),
   actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS),
 });
 /** Models write addresses the way people do, so they are read the same way. */
+const stepArg = z.preprocess((value) => {
+  if (typeof value !== "object" || value === null) return value;
+  const step = value as Record<string, unknown>;
+  if (step.kind === "url" && typeof step.url === "string")
+    return { ...step, url: screenWebAddress(step.url) };
+  return step.kind === "scroll" ? { amount: 3, ...step } : step;
+}, hostScreenStep);
 const stepsArgs = z.object({
   last: lastArg,
-  steps: z
-    .array(
-      z.preprocess((value) => {
-        if (typeof value !== "object" || value === null) return value;
-        const step = value as Record<string, unknown>;
-        if (step.kind === "url" && typeof step.url === "string")
-          return { ...step, url: screenWebAddress(step.url) };
-        return step.kind === "scroll" ? { amount: 3, ...step } : step;
-      }, hostScreenStep),
-    )
-    .min(1)
-    .max(HOST_SCREEN_MAX_STEPS),
+  steps: z.array(stepArg).min(1).max(HOST_SCREEN_MAX_STEPS),
 });
 
 async function useComputer(
@@ -470,27 +369,130 @@ async function useComputer(
     platform: "darwin" | "win32";
     /** The person's rules ask before every action. */
     asks: boolean;
+    /** What was already done for this request without the model. */
+    done?: { did: ScreenHelperStep[]; front?: string };
   },
 ): Promise<ScreenHelperEvent> {
-  const { computer, confirm, emit, signal } = work;
-  const [model, apps] = await Promise.all([
+  const { computer, confirm, signal } = work;
+  /** Everything done so far, for a task that starts over with thinking on. */
+  const did: ScreenHelperStep[] = [];
+  const emit: Emit = (event) => {
+    if (event.type === "step" && event.step.kind !== "look") did.push(event.step);
+    work.emit(event);
+  };
+  // What plainly opens something starts now, while the model is still being found.
+  const lead =
+    work.asks || input.continuing || work.done
+      ? null
+      : leadingScreenCommand(input.text, work.platform);
+  const [opened, chosen, apps] = await Promise.all([
+    openLead(),
     modelFor(deps, scope),
     computer<HostScreenApps | HostScreenFailure>({ method: "screenApps" }),
   ]);
+  const model = quickModel(chosen);
   if ("error" in apps) throw stopped(apps);
+  const { installed } = apps;
+  // Names only: a window's title is written by whatever page or file is open in it.
+  const openApps = [
+    ...new Set([
+      // It may have opened after the windows were listed.
+      ...(opened?.front ? [opened.front] : []),
+      ...apps.windows.map((window) => window.app),
+    ]),
+  ].slice(0, 30);
+  /** The app the last steps left in front, which a look or an action means unless it names one. */
+  let frontApp = opened?.front ?? apps.windows[0]?.app;
   const id = `${HELPER_ID}:${randomUUID()}`;
   const acceptsImages = modelAcceptsImageInput(model.provider, model.id, model.acceptsImages);
   // The latest look at each app, which is what element numbers and the gate go by.
   const seen = new Map<string, HostScreenObservation>();
+  /** What the model read last of each window. */
+  let shownRows = createShownRows();
+  let early = earlySteps();
 
-  function windowResult(app: string, observation: HostScreenObservation, note: string) {
+  /** Null when nothing opened: the model then reads the whole request itself. */
+  async function openLead() {
+    if (work.done?.did.length) return work.done;
+    if (!lead) return null;
+    const steps = lead.steps.map((step): HostScreenStep => ({ ...step }));
+    for (const step of steps) emit({ type: "step", step: shownStep(step) });
+    const result = await computer<HostScreenRunResult>({
+      method: "screenRun",
+      steps,
+      report: true,
+    });
+    if ("missing" in result) return null;
+    if ("error" in result) throw stopped(result);
+    return { front: result.front, did: steps.map(shownStep) };
+  }
+
+  /** The window in front as rows, for a request that will need them. */
+  async function frontWindow(): Promise<HostScreenObservation | null> {
+    if (!frontApp) return null;
+    try {
+      const observation = await computer<HostScreenObservation>({
+        method: "screenObserve",
+        app: frontApp,
+        image: false,
+        front: true,
+      });
+      remember(frontApp, observation);
+      return { ...observation, image: undefined };
+    } catch (error) {
+      if (error instanceof ScreenUnread) return null;
+      throw error;
+    }
+  }
+
+  function remember(app: string, observation: HostScreenObservation) {
     seen.set(app.toLowerCase(), observation);
+    // The computer may know it by its program's name, and the model uses either.
+    seen.set(observation.app.toLowerCase(), observation);
+  }
+
+  /** Runs what is already certain of a do_steps call while the model writes the rest of it. */
+  function earlySteps() {
+    return createEarlySteps({
+      accept(written) {
+        if (work.asks) return null;
+        const step = stepArg.safeParse(written);
+        if (!step.success) return null;
+        const context = { asked: input.text, sawScreen: seen.size > 0 };
+        return stepsNeedTap([step.data], context) ? null : step.data;
+      },
+      async run(step) {
+        const before = did.length;
+        emit({ type: "step", step: shownStep(step) });
+        const result = await computer<HostScreenRunResult>({
+          method: "screenRun",
+          steps: [step],
+          report: true,
+        });
+        if ("missing" in result || "error" in result) did.length = before;
+        else frontApp = result.front ?? frontApp;
+        return result;
+      },
+    });
+  }
+
+  function windowResult(
+    app: string,
+    observation: HostScreenObservation,
+    note: string,
+    reading: "whole" | "changes" | "part" = "whole",
+  ) {
+    remember(app, observation);
     const image = acceptsImages ? observation.image : undefined;
     const details = { app: observation.app, title: observation.title };
+    const changes = reading === "changes" ? shownRows.changes(observation) : null;
+    if (reading === "part") shownRows.forget(observation.app);
+    else if (!changes) shownRows.whole(observation);
+    const rows = changes ? screenHelperRowChanges(changes) : observation.tree;
     return internalAgentToolResult({
       kind: "agent_tool_result" as const,
       content: [
-        { type: "text" as const, text: `${note}${JSON.stringify(details)}\n${observation.tree}` },
+        { type: "text" as const, text: `${note}${JSON.stringify(details)}\n${rows}` },
         ...(image ? [{ type: "image" as const, data: image.data, mimeType: image.mimeType }] : []),
       ],
       details,
@@ -498,23 +500,58 @@ async function useComputer(
   }
 
   async function doSteps(args: Record<string, unknown>) {
+    const begun = await early.take();
+    const ran = begun.steps.length;
     const parsed = stepsArgs.safeParse(args);
+    const again = () => ({ error: screenHelperAlreadyRan(begun.steps.map(shownStep)) });
     if (!parsed.success)
-      return { error: `${SCREEN_HELPER_BAD_STEPS}${z.prettifyError(parsed.error)}` };
+      return ran
+        ? again()
+        : { error: `${SCREEN_HELPER_BAD_STEPS}${z.prettifyError(parsed.error)}` };
     const { steps, last } = parsed.data;
-    if (work.asks || stepsNeedTap(steps, { asked: input.text, sawScreen: seen.size > 0 }))
-      await confirm(steps.map(shownStep));
-    for (const step of steps) emit({ type: "step", step: shownStep(step) });
-    const result = await computer<HostScreenRunResult>({ method: "screenRun", steps });
-    if ("missing" in result) return { error: screenHelperMissingApps(result.missing) };
+    if (!beginsWith(steps, begun.steps)) return again();
+    const rest = steps.slice(ran);
+    // A step that failed for a reply that was lost gets this call's own try.
+    const failed = begun.halted ? undefined : begun.failed;
+    const result = failed ?? (await runRest(rest, last));
+    if ("missing" in result) return { error: screenHelperMissingApps(result.missing, ran) };
     if ("error" in result && result.problem !== "no-field" && result.problem !== "no-window")
       throw stopped(result);
-    return last && !("error" in result) ? FINISHED : result;
+    const completed = ran + result.completed;
+    if ("error" in result) return { ...result, completed };
+    if (last) return FINISHED;
+    const front = result.front ?? begun.front;
+    frontApp = front ?? frontApp;
+    const opens = steps.some((step) => step.kind === "open" || step.kind === "url");
+    const window = opens && front ? await frontWindow() : null;
+    return window && front
+      ? windowResult(front, window, `completed ${completed}; now in front:\n`)
+      : { ...result, completed };
+  }
+
+  /** The steps of a finished call that did not run while it was being written. */
+  async function runRest(
+    steps: HostScreenStep[],
+    last: boolean | undefined,
+  ): Promise<HostScreenRunResult> {
+    if (!steps.length) return { completed: 0 };
+    if (work.asks || stepsNeedTap(steps, { asked: input.text, sawScreen: seen.size > 0 }))
+      await confirm(steps.map(shownStep));
+    const before = did.length;
+    for (const step of steps) emit({ type: "step", step: shownStep(step) });
+    const result = await computer<HostScreenRunResult>({
+      method: "screenRun",
+      steps,
+      ...(last ? {} : { report: true }),
+    });
+    // What did not work is still to be done, should the task start over.
+    if ("missing" in result || "error" in result) did.length = before;
+    return result;
   }
 
   async function look(args: Record<string, unknown>) {
     const parsed = lookArgs.safeParse(args);
-    const app = parsed.success ? userComputerAppName(parsed.data.app) : "";
+    const app = parsed.success ? userComputerAppName(parsed.data.app ?? frontApp ?? "") : "";
     if (!parsed.success || !app) return { error: SCREEN_HELPER_LOOK_FIRST };
     const { query, picture } = parsed.data;
     emit({ type: "step", step: { kind: "look", app } });
@@ -522,10 +559,16 @@ async function useComputer(
       method: "screenObserve",
       app,
       image: picture === true && acceptsImages,
+      front: true,
       ...(query ? { query } : {}),
     });
     // The Mac driver always takes one; it is dropped unless asked for.
-    return windowResult(app, picture ? observation : { ...observation, image: undefined }, "");
+    return windowResult(
+      app,
+      picture ? observation : { ...observation, image: undefined },
+      "",
+      query ? "part" : "whole",
+    );
   }
 
   async function act(args: Record<string, unknown>) {
@@ -533,7 +576,7 @@ async function useComputer(
     if (!parsed.success)
       return { error: `${SCREEN_HELPER_BAD_STEPS}${z.prettifyError(parsed.error)}` };
     const { actions, last } = parsed.data;
-    const app = userComputerAppName(parsed.data.app);
+    const app = userComputerAppName(parsed.data.app ?? frontApp ?? "");
     const observation = seen.get(app.toLowerCase());
     if (!app || !observation) return { error: SCREEN_HELPER_LOOK_FIRST };
     const shown = shownActions(app, actions, observation.tree);
@@ -553,45 +596,86 @@ async function useComputer(
           },
         )));
     if (!runs) await confirm(shown);
+    const before = did.length;
     for (const step of shown) emit({ type: "step", step });
-    const result = await computer<HostScreenActResult>({ method: "screenAct", app, actions });
+    const result = await computer<HostScreenActResult>({
+      method: "screenAct",
+      app,
+      actions,
+      front: true,
+      // Nobody reads the window after the last action, so the person need not wait for it.
+      ...(last ? { observe: false } : {}),
+    });
     if (last && !result.error) return FINISHED;
+    if (result.error) did.length = Math.min(did.length, before + result.completed);
     const note = `completed ${result.completed} of ${actions.length}${
       result.error ? `; stopped: ${result.error}` : ""
     }\n`;
     return result.observation
-      ? windowResult(app, { ...result.observation, image: undefined }, note)
+      ? windowResult(app, { ...result.observation, image: undefined }, note, "changes")
       : { result: note };
   }
 
-  return runModel(
-    deps,
-    scope,
-    input,
-    {
-      id,
-      model,
-      tools: SCREEN_HELPER_TOOLS,
-      instructions: screenHelperInstructions({
-        platform: work.platform,
-        front: apps.windows[0]?.app,
-        // Names only: a window's title is written by whatever page or file is open in it.
-        windows: [...new Set(apps.windows.map((window) => window.app))].slice(0, 30),
-        installed: apps.installed.slice(0, MAX_LISTED_APPS),
-      }),
-      execute: async (name, args) => {
-        try {
-          if (name === SCREEN_HELPER_STEPS_TOOL) return await doSteps(args);
-          if (name === SCREEN_HELPER_LOOK_TOOL) return await look(args);
-          if (name === SCREEN_HELPER_ACT_TOOL) return await act(args);
-        } catch (error) {
-          if (error instanceof ScreenUnread) return { error: error.message };
-          throw error;
-        }
-        return { error: `There is no tool named ${name}.` };
+  async function attempt(hard?: TakeTime): Promise<ScreenHelperEvent> {
+    const reads = hard || opened || USES_WINDOW.test(input.text);
+    const window = reads ? await frontWindow() : null;
+    const rows = window && window.tree.length <= MAX_WINDOW_CHARS ? window : null;
+    // A task that starts over has read nothing yet, and finishes nothing the last try began.
+    shownRows = createShownRows();
+    if (rows) shownRows.whole(rows);
+    const steps = earlySteps();
+    early = steps;
+    return runModel(
+      deps,
+      scope,
+      input,
+      {
+        id: hard ? `${HELPER_ID}:${randomUUID()}` : id,
+        model: hard ? thinkingModel(chosen) : model,
+        prompt: screenHelperRequest({
+          asked: input.text,
+          done: hard ? [...(work.done?.did ?? []), ...did] : opened?.did,
+          notes: hard?.notes,
+          continuing: input.continuing,
+          front: frontApp,
+          open: openApps,
+          ...(rows
+            ? { window: `${JSON.stringify({ app: rows.app, title: rows.title })}\n${rows.tree}` }
+            : {}),
+        }),
+        tools: hard ? SCREEN_HELPER_TOOLS : SCREEN_HELPER_QUICK_TOOLS,
+        instructions: screenHelperInstructions({
+          platform: work.platform,
+          installed,
+          hard: Boolean(hard),
+        }),
+        onToolArguments: ({ reply, name, json }) =>
+          steps.written({ reply, json: name === SCREEN_HELPER_STEPS_TOOL ? json : "" }),
+        execute: async (name, args) => {
+          try {
+            if (name === SCREEN_HELPER_STEPS_TOOL) return await doSteps(args);
+            // Steps left over from a reply that was lost: the model does not know they ran.
+            const left = await early.take();
+            if (left.steps.length)
+              return { error: screenHelperAlreadyRan(left.steps.map(shownStep)) };
+            if (name === SCREEN_HELPER_LOOK_TOOL) return await look(args);
+            if (name === SCREEN_HELPER_ACT_TOOL) return await act(args);
+          } catch (error) {
+            if (error instanceof ScreenUnread) return { error: error.message };
+            throw error;
+          }
+          if (name === SCREEN_HELPER_TAKE_TIME.name && !hard)
+            throw new TakeTime(typeof args.notes === "string" ? args.notes : "");
+          return { error: `There is no tool named ${name}.` };
+        },
       },
-    },
-    emit,
-    signal,
-  );
+      emit,
+      signal,
+    ).finally(steps.stop);
+  }
+
+  return attempt().catch((error) => {
+    if (error instanceof TakeTime) return attempt(error);
+    throw error;
+  });
 }

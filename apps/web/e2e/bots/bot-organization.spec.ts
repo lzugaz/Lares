@@ -110,125 +110,66 @@ test("deleting a section keeps its bots and groups", async ({ page }, testInfo) 
   await expect(sidebar.getByRole("button", { name: /^Review room/ })).toBeVisible();
   await captureScreenshot(page, testInfo, "section-deleted");
 });
-test("bots can be reordered by drag or keyboard and keep that order", async ({ page }) => {
-  const stamp = Date.now();
-  await signup(page, `bot-reorder-${stamp}@lares.test`, "password12", "Bot Order");
-  await completeOnboarding(page);
-  await page.goto("/app");
-  await page.waitForURL(/\/app\/[^/]+$/);
 
-  const assistantId = activeBotId(page);
-  const first = await rpc<{ id: string }>(page, "bots/create", {
-    name: "First",
-    description: "",
-    instructions: "",
-    notifyOnFinish: true,
-    computerMode: "team",
-  });
-  const alpha = await rpc<{ id: string }>(page, "bots/create", {
-    name: "Alpha",
-    description: "",
-    instructions: "",
-    notifyOnFinish: true,
-    computerMode: "team",
-  });
-  const beta = await rpc<{ id: string }>(page, "bots/create", {
-    name: "Beta",
-    description: "",
-    instructions: "",
-    notifyOnFinish: true,
-    computerMode: "team",
-  });
+test("the chat with the newest message is on top, and moves up without a reload", async ({
+  page,
+}, testInfo) => {
+  await signup(page, `newest-first-${Date.now()}@lares.test`, "password12", "Newest First");
+  await completeOnboarding(page);
+  const create = (name: string) =>
+    rpc<{ id: string }>(page, "bots/create", { name, computerMode: "team" });
+  const [first, alpha, beta] = [await create("First"), await create("Alpha"), await create("Beta")];
+  const filed = await create("Filed");
+  await rpc(page, "botSections/create", { botId: filed.id, name: "Projects" });
+  await rpc(page, "groups/create", { name: "Review room", botIds: [first.id, alpha.id] });
   await page.reload();
 
   const sidebar = page.locator("aside").first();
-  const rows = sidebar.locator("[data-roster-bot-id]");
-  const order = () =>
-    rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-roster-bot-id")));
-  await expect.poll(order).toEqual([assistantId, first.id, alpha.id, beta.id]);
+  const list = sidebar.locator('[data-sidebar-group="unassigned"]');
+  const row = (id: string) => sidebar.locator(`[data-roster-bot-id="${id}"]`);
+  const order = async () =>
+    await list
+      .locator("[data-roster-time]")
+      .evaluateAll((times) =>
+        times.map((time) => time.closest("button")?.querySelector("[dir=auto]")?.textContent),
+      );
+  // Without messages, the newest chat leads, bots and groups together.
+  await expect.poll(order).toEqual(["Review room", "Beta", "Alpha", "First"]);
+  await expect(sidebar.locator("[data-roster-bot-name]").first()).toHaveText("Wick");
 
-  let releaseStaleList!: () => void;
-  let markStaleListReady!: () => void;
-  let markStaleListDelivered!: () => void;
-  const staleListReady = new Promise<void>((resolve) => {
-    markStaleListReady = resolve;
-  });
-  const staleListDelivered = new Promise<void>((resolve) => {
-    markStaleListDelivered = resolve;
-  });
-  const staleListGate = new Promise<void>((resolve) => {
-    releaseStaleList = resolve;
-  });
-  let interceptedList = false;
-  await page.route("**/rpc/spaces/list", async (route) => {
-    if (interceptedList) {
-      await route.continue();
-      return;
-    }
-    interceptedList = true;
-    const staleResponse = await route.fetch();
-    markStaleListReady();
-    await staleListGate;
-    await route.fulfill({ response: staleResponse });
-    markStaleListDelivered();
-  });
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await staleListReady;
+  await row(first.id).click();
+  await expect(page.getByPlaceholder("Message First")).toBeVisible();
+  const composer = page.locator('textarea[name="chat-message"]');
+  await composer.fill("Hello there");
+  await composer.press("Enter");
+  await expect.poll(order).toEqual(["First", "Review room", "Beta", "Alpha"]);
 
-  const reorderSaved = page.waitForResponse(
-    (response) => response.url().includes("/rpc/bots/reorder") && response.ok(),
-  );
-  await sidebar
-    .locator(`[data-roster-bot-id="${beta.id}"]`)
-    .dragTo(sidebar.locator(`[data-roster-bot-id="${first.id}"]`));
-  await reorderSaved;
-  releaseStaleList();
-  await staleListDelivered;
-  await expect.poll(order).toEqual([assistantId, beta.id, first.id, alpha.id]);
+  // A message sent from another device arrives over the live signal. Rows wait for an open menu.
+  await row(beta.id).click({ button: "right" });
+  await expect(page.getByRole("menuitem", { name: "Pin", exact: true })).toBeVisible();
+  const reread = page.waitForResponse(async (response) => {
+    if (!response.url().includes("/rpc/spaces/list")) return false;
+    return (await response.text()).includes("From my phone");
+  });
+  await rpc(page, "threads/send", { botId: alpha.id, text: "From my phone" });
+  await reread;
+  expect(await order()).toEqual(["First", "Review room", "Beta", "Alpha"]);
+  await page.keyboard.press("Escape");
+  await expect.poll(order).toEqual(["Alpha", "First", "Review room", "Beta"]);
+  await sidebar.locator("[data-roster-bot-name]").first().scrollIntoViewIfNeeded();
+  await page.mouse.move(1, 1);
+  await captureScreenshot(page, testInfo, "sidebar-newest-first");
+
+  // A settings change is no message, and a drop on a neighbour leaves the order alone.
+  await rpc(page, "bots/update", { botId: beta.id, description: "Reviews drafts" });
+  await row(beta.id).dragTo(row(alpha.id));
   await page.reload();
-  await expect.poll(order).toEqual([assistantId, beta.id, first.id, alpha.id]);
+  await expect.poll(order).toEqual(["Alpha", "First", "Review room", "Beta"]);
 
-  const betaRow = sidebar.locator(`[data-roster-bot-id="${beta.id}"]`);
-  await betaRow.focus();
-  await page.keyboard.press("Alt+ArrowDown");
-  await expect.poll(order).toEqual([assistantId, first.id, beta.id, alpha.id]);
-  await page.reload();
-  await expect.poll(order).toEqual([assistantId, first.id, beta.id, alpha.id]);
-
-  let releaseRejectedReorder!: () => void;
-  let markRejectedReorderStarted!: () => void;
-  const rejectedReorderStarted = new Promise<void>((resolve) => {
-    markRejectedReorderStarted = resolve;
-  });
-  const rejectReorder = new Promise<void>((resolve) => {
-    releaseRejectedReorder = resolve;
-  });
-  await page.route(
-    "**/rpc/bots/reorder",
-    async (route) => {
-      markRejectedReorderStarted();
-      await rejectReorder;
-      await route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
-    },
-    { times: 1 },
-  );
-  await sidebar
-    .locator(`[data-roster-bot-id="${alpha.id}"]`)
-    .dragTo(sidebar.locator(`[data-roster-bot-id="${first.id}"]`));
-  await rejectedReorderStarted;
-
-  const queuedReorderSaved = page.waitForResponse(
-    (response) => response.url().includes("/rpc/bots/reorder") && response.ok(),
-  );
-  await sidebar
-    .locator(`[data-roster-bot-id="${beta.id}"]`)
-    .dragTo(sidebar.locator(`[data-roster-bot-id="${first.id}"]`));
-  releaseRejectedReorder();
-  await queuedReorderSaved;
-  // Only the later drag is replayed over the saved order; the rejected one is dropped.
-  await expect.poll(order).toEqual([assistantId, beta.id, first.id, alpha.id]);
-  await page.reload();
-  await expect.poll(order).toEqual([assistantId, beta.id, first.id, alpha.id]);
+  // A drop on a section still files the bot there.
+  const projects = sidebar.locator('[data-sidebar-group^="section:"]');
+  await row(beta.id).dragTo(projects.getByRole("button", { name: "Collapse Projects" }));
+  await expect(projects.locator("[data-roster-bot-name]")).toHaveText(["Filed", "Beta"]);
 });
 
 test("chat composer controls are vertically centered", async ({ page }, testInfo) => {

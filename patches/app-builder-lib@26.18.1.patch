@@ -1,0 +1,58 @@
+diff --git a/templates/nsis/include/extractAppPackage.nsh b/templates/nsis/include/extractAppPackage.nsh
+index f5470bf..d4e1a28 100644
+--- a/templates/nsis/include/extractAppPackage.nsh
++++ b/templates/nsis/include/extractAppPackage.nsh
+@@ -98,6 +98,13 @@
+   Pop $R0
+   SetOutPath $R0
+ 
++  # The uninstaller removes all of the old app or none of it.
++  Var /GLOBAL oldAppRemains
++  StrCpy $oldAppRemains "false"
++  ${if} ${FileExists} "$appExe"
++    StrCpy $oldAppRemains "true"
++  ${endIf}
++
+   # Retry counter
+   StrCpy $R1 0
+ 
+@@ -112,7 +119,9 @@
+     ${if} $R1 < 5
+       # Try copying a few times before asking for a user action.
+       Goto RetryExtract7za
+-    ${else}
++    ${elseif} $oldAppRemains == "true"
++      # Without the old app, the error only means another program is using the folder, and the
++      # extraction below needs no answer.
+       MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDRETRY IDCANCEL AbortExtract7za
+     ${endIf}
+ 
+diff --git a/templates/nsis/include/installUtil.nsh b/templates/nsis/include/installUtil.nsh
+index 4736774..c0121d6 100644
+--- a/templates/nsis/include/installUtil.nsh
++++ b/templates/nsis/include/installUtil.nsh
+@@ -216,7 +216,23 @@ Function uninstallOldVersion
+     IntOp $R5 $R5 + 1
+ 
+     ${if} $R5 > 5
+-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY OneMoreAttempt
++      # The old uninstaller keeps failing, so do without it: move the old app aside. This
++      # process may have been started inside that folder, which would keep it from moving.
++      SetOutPath $PLUGINSDIR
++      RMDir /r "$installationDir.replaced"
++      ClearErrors
++      Rename "$installationDir" "$installationDir.replaced"
++      ${if} ${Errors}
++      ${andIf} ${FileExists} "$appExe"
++        # Another program holds one of its files, and the uninstaller put the rest back.
++        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(appCannotBeClosed)" /SD IDCANCEL IDRETRY OneMoreAttempt
++        # The app closed for this update; open the version that is still there.
++        Exec '"$appExe"'
++        SetErrorLevel 2
++        Quit
++      ${endIf}
++      ClearErrors
++      StrCpy $R0 0
+       Return
+     ${endIf}
+ 

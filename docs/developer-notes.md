@@ -111,8 +111,6 @@ For an agent-assisted install, use [SETUP_PROMPT.md](../SETUP_PROMPT.md).
 
 Choose a one-click deployment option.
 
-- [Deploy on DigitalOcean](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy) (referral link)
-- [Deploy on Railway](https://railway.com/new/template/lares-template) ([setup guide](../infra/railway/README.md))
 - [Deploy on Render](https://render.com/deploy?repo=https://github.com/lzugaz/Lares) ([setup guide](../infra/render/README.md))
 
 Bots stay on when the backend runs on a server. Use the same installer on a VPS with 2 vCPUs and

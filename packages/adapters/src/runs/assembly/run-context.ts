@@ -306,6 +306,8 @@ export interface RunComputerContext {
   /** False when the resolved computer provider cannot start a computer (e.g. SANDBOX_PROVIDER=none). */
   available: boolean;
   graphical: boolean;
+  /** The page tools drive a window on the user's own screen (see SandboxKindCapabilities). */
+  pageBrowserOnly: boolean;
   graphicalToolsAllowed: boolean;
   pageBrowserAllowed: boolean;
   /** Screenshots reach some model: this run's, a computer model, or a checkpoint resolver. */

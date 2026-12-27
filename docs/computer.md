@@ -94,20 +94,66 @@ on a connected server before its first command there too, unless a Block rule re
 in this space** covers the rest of that space, in any chat. Bots use your apps only in chats you
 start with your own bots, never from routines or other people's messages.
 
+### Browsing on your own computer
+
+When bots run on this computer (**Use this computer**, or **Use this Mac**), they browse in a
+separate window of Chrome, or of Edge if Chrome isn't installed. The window opens the first time a
+bot needs a page.
+
+- It has its own profile. It starts signed out everywhere and never uses your everyday browser's
+  sign-ins, history or saved passwords. Bots that share a Team Computer share this profile.
+- When a site needs a sign-in, a code, a CAPTCHA or a card, the bot asks you to do it in that
+  window. You stay signed in there for next time.
+- The bot fills the cart and goes through the checkout, but the click that pays waits for your
+  approval.
+- Turning off access closes the window. Removing the computer deletes its profile.
+
+Some shops block automated browsers. If one does, finish that step yourself in the window.
+
 ### Do things from anywhere
 
 **Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
-opens a small box above your other windows. Type what you want, or press the microphone and say it,
-and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
-takes part and nothing is written to a chat. The box shows each step and the result, and puts itself
-away when there is nothing to read. **Stop** or **Esc** ends the work. Choose another shortcut by
+opens a small box above your other windows. Type what you want, or press the microphone and say it
+(hold it and let go to send, or press Enter, to skip the wait for silence), and Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
+takes part and nothing is written to a chat. The box shows each step and the result, and stays
+open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. Choose another shortcut by
 clicking it in settings; it must include Command, Control or Alt.
 
+**Hold the shortcut to talk**, on a Mac or Windows. Press it in any app, say what you want, such as
+"open YouTube", and let go: the box opens already listening, and letting go sends. A quick tap only
+opens the box and sends nothing. It needs a way to hear you: the Mac's own speech recognition, or a
+voice provider that transcribes. After two minutes held, it stops listening and sends nothing. To
+tell when you let go, Lares asks the system whether the shortcut's own keys are still down, only
+while you hold them; it reads no other key.
+
 **Plain commands need no model** and run at once: open or switch to an app, open a website, new, close or reopen a tab, close or minimize a window, type text, press keys, copy, paste
-and similar, and scroll, alone or joined with "and". They are recognized in English, and only when
-that is clearly all you said. Everything else goes to the model you chose for yourself, which reads
+and similar, and scroll, search the web or a site such as YouTube, click something by its name, play or open the
+first, second or last video or search result, and run commands in a terminal or in the terminal of a
+code editor. Join them with "and": "open YouTube and click the first video", "open VS Code and run
+npm install and npm test". They are recognized in English, and only when that is clearly all you
+said; if what you named is not plainly on the screen, your model takes over from there. Everything else goes to the model you chose for yourself, which reads
 the window's text first and takes a picture only when it needs one.
+
+**It starts before your model has finished.** When a request takes several steps, each one runs as
+soon as your model has written it and begun the next. A step that needs your approval waits for it,
+and so does everything after that step. A model that runs on your computer or network is loaded and
+given its instructions when the box opens, so your first request does not wait for that; a hosted
+model is asked nothing until you ask for something.
+
+**On Windows it uses the real mouse and keyboard** in the window in front: click, double click, right
+click, drag, scroll and type. Move the mouse or press a key yourself and it pauses, then goes on
+once you have stopped; **Esc** ends the work from any app. Ask "show me where" and it points at the
+place on the screen instead of clicking. When an app does not say which field has the keyboard, it
+pastes the text and puts back what you had copied.
+
+**Long or tricky requests** get time to think first: "compare this board in three shops and put the
+prices in a sheet". Mercury works through the parts one after another, checks each one and tells you
+what it could not do. It stops after 80 moves and says how far it got; say "go on" to continue. How
+well this goes depends on the model you chose. Anything that may send, buy, delete or sign still
+waits for your tap, and so does opening an address you did not name once it has read your screen.
+
+**Commands for a terminal** are shown exactly as they will run, and wait for one **Approve**.
 
 **It asks first** in the box, with **Approve** and **Skip**, before a button that sends, posts, buys,
 deletes, signs or discards; before Return, Delete and unusual shortcuts; before a web address the
@@ -143,13 +189,18 @@ Live is the same box by voice, hands free: you talk, and Lares does it on your c
 It needs the desktop app on a Mac or Windows and a way to hear you: the Mac's own speech recognition,
 or a voice provider that transcribes. No bot takes part and nothing is written to a chat.
 
+**It talks back.** With a voice connected in **Settings → Voice**, Mercury answers right
+away, says what it finds while it works, and goes quiet when you speak over it. Say something new to
+change what it is doing.
+
 **Start it** with **Live** in the box, or turn on **Live** in **Settings → Computers** and press its
 shortcut (**Cmd+Shift+L**, **Ctrl+Shift+L** on Windows). Lares asks once: **Let Lares use this
 computer until you stop?** A small pill then stays on top of your other windows, showing whether it
 is listening or what it is doing, and **Stop**. It grows only when there is something to read or
 tap, and you can drag it. It doesn't take focus, so you stay in the window you were using.
 
-**Talking.** Each request is heard when you pause. A new request stops the work in hand, and talking
+**Talking.** Each request is heard when you pause: soon after a plain command or a finished
+sentence, a little later when your last words sound unfinished. A new request stops the work in hand, and talking
 over a spoken reply stops it. Replies are spoken when a voice is connected and shown otherwise.
 
 **What asks first** is the same as in the box. Speech never answers **Approve** or **Skip**.

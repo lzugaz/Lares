@@ -8,6 +8,8 @@ const LIVE_TAKEN_OVER_MESSAGE =
 interface LiveControls {
   /** Watches over the running Live session; null while Live is off. */
   current(): Takeover | null;
+  /** Acting in front of the person moves their own pointer, as on Windows. */
+  sharesPointer: boolean;
   /** Called around a batch that presses Escape, which would otherwise end Live. */
   pressingEscape<T>(action: () => Promise<T>): Promise<T>;
 }
@@ -27,9 +29,9 @@ export function liveHostScreen(
     ...(apps && { apps: (scope) => apps(scope) }),
     ...(run && {
       // The person asked for these steps themselves just now, so they are not a takeover either.
-      run: (scope, steps) => {
+      run: (scope, steps, options) => {
         const takeover = controls.current();
-        const all = () => run(scope, steps);
+        const all = () => run(scope, steps, options);
         const during = () => (takeover ? takeover.during(all) : all());
         return steps.some((step) => step.kind === "key" && isEscape(step.key))
           ? controls.pressingEscape(during)
@@ -37,11 +39,12 @@ export function liveHostScreen(
       },
     }),
     observe: (scope, app, options) => screen.observe(scope, app, options),
-    act(scope, app, actions) {
+    act(scope, app, actions, options) {
+      const hands = options?.front === true && controls.sharesPointer;
       const takeover = controls.current();
       const before = takeover?.takeovers();
       const during = <T>(action: () => Promise<T>) =>
-        takeover ? takeover.during(action) : action();
+        takeover ? takeover.during(action, { hands }) : action();
       const run = () =>
         during(() =>
           screen.act(
@@ -58,6 +61,7 @@ export function liveHostScreen(
             },
             app,
             actions,
+            options,
           ),
         );
       const escapes = actions.some((action) => action.kind === "key" && isEscape(action.key));

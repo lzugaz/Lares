@@ -1,15 +1,15 @@
 import type { ConnectorTool } from "@lares/adapter-kit";
 import {
+  MAX_SCRATCHPAD_STEPS,
+  SCRATCHPAD_NOTES_MAX_LENGTH,
+  SCRATCHPAD_STEP_MAX_LENGTH,
   TICKET_COMMENT_MAX_LENGTH,
   TICKET_DESCRIPTION_MAX_LENGTH,
   TICKET_PRIORITIES,
   TICKET_STATUSES,
   TICKET_TITLE_MAX_LENGTH,
 } from "@lares/contracts";
-import {
-  SCRATCHPAD_NOTES_MAX_LENGTH,
-  SCRATCHPAD_TITLE_MAX_LENGTH,
-} from "../tasks/scratchpad-tools.js";
+import { SCRATCHPAD_TITLE_MAX_LENGTH } from "../tasks/scratchpad-tools.js";
 import { SCHEDULE_TIMING_FIELDS } from "./schedule-tools.js";
 
 const scheduleCreateProperties = {
@@ -220,7 +220,7 @@ export const workTools: ConnectorTool[] = [
   {
     name: "scratchpad_add",
     description:
-      "Add an open-work item to this bot's scratchpad. Use for todos or parked work that should outlive this turn. Not a reminder or schedule.",
+      "Add an open-work item to this bot's scratchpad. Use for todos, goals or parked work that should outlive this turn. Not a reminder or schedule.",
     inputSchema: {
       type: "object",
       properties: {
@@ -239,13 +239,26 @@ export const workTools: ConnectorTool[] = [
           maxLength: SCRATCHPAD_NOTES_MAX_LENGTH,
           description: "Optional notes.",
         },
+        steps: {
+          type: "array",
+          maxItems: MAX_SCRATCHPAD_STEPS,
+          description: "A goal's plan, in order; the user sees its progress.",
+          items: {
+            type: "object",
+            properties: {
+              title: { type: "string", maxLength: SCRATCHPAD_STEP_MAX_LENGTH },
+              done: { type: "boolean" },
+            },
+            required: ["title"],
+          },
+        },
       },
       required: ["title"],
     },
   },
   {
     name: "scratchpad_update",
-    description: "Update a scratchpad item's title, status, or notes.",
+    description: "Update a scratchpad item's title, status, notes, or a goal's steps.",
     inputSchema: {
       type: "object",
       properties: {
@@ -256,6 +269,19 @@ export const workTools: ConnectorTool[] = [
           type: "string",
           maxLength: SCRATCHPAD_NOTES_MAX_LENGTH,
           description: "Replaces the current notes.",
+        },
+        steps: {
+          type: "array",
+          maxItems: MAX_SCRATCHPAD_STEPS,
+          description: "Replaces the whole plan; send every step.",
+          items: {
+            type: "object",
+            properties: {
+              title: { type: "string", maxLength: SCRATCHPAD_STEP_MAX_LENGTH },
+              done: { type: "boolean" },
+            },
+            required: ["title"],
+          },
         },
       },
       required: ["itemId"],

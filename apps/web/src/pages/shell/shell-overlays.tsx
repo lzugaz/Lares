@@ -2,9 +2,11 @@ import type { Bot, BotAvatarSet, LabFeature, Me, Space } from "@lares/contracts"
 import { parseLabs, withLab } from "@lares/contracts";
 import type { connectedAppMarks } from "@lares/core";
 import { chatThreadKey } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import type { RefObject } from "react";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { lazyOverlay } from "../../components/ErrorBoundary";
 import { WhatsNewOnUpdate } from "../../components/whats-new/WhatsNewDialog";
 import { authClient } from "../../lib/auth/auth";
@@ -29,9 +31,9 @@ const PluginsOverlay = lazyOverlay(() =>
 const SkillsDialog = lazyOverlay(() =>
   import("../../components/integrations/skills-dialog").then((module) => module.SkillsDialog),
 );
-const BotTemplatesDialog = lazyOverlay(() =>
-  import("../../components/bot-templates/bot-templates-dialog").then(
-    (module) => module.BotTemplatesDialog,
+const MarketplaceDialog = lazyOverlay(() =>
+  import("../../components/marketplace/marketplace-dialog").then(
+    (module) => module.MarketplaceDialog,
   ),
 );
 const AgentImportDialog = lazyOverlay(() =>
@@ -41,7 +43,7 @@ const McpServersOverlay = lazyOverlay(() =>
   import("../integrations/McpServersOverlay").then((module) => module.McpServersOverlay),
 );
 
-/** The integrations, skills, bot templates, import and MCP overlays the URL opens. */
+/** The integrations, skills, marketplace, import and MCP overlays the URL opens. */
 export function AppOverlays({
   overlay,
   setOverlay,
@@ -53,6 +55,7 @@ export function AppOverlays({
   messagingEnabled,
   onConnectedAppsChange,
   onOpenBot,
+  refreshBots,
 }: {
   overlay: ShellOverlay;
   setOverlay: (next: ShellOverlay) => void;
@@ -65,9 +68,12 @@ export function AppOverlays({
   messagingEnabled: boolean;
   onConnectedAppsChange: (apps: ReturnType<typeof connectedAppMarks>) => void;
   onOpenBot: (bot: Bot) => void;
+  /** Reads the sidebar's bots and groups again, archived ones too when asked. */
+  refreshBots: (includeArchived?: boolean) => Promise<void>;
 }) {
   const { t } = useLingui();
-  const openTemplates = () => setOverlay({ kind: "templates" });
+  const navigate = useNavigate();
+  const openMarketplace = () => setOverlay({ kind: "marketplace" });
   const activeDraftKey = activeGroupId
     ? `group:${activeGroupId}`
     : activeBot
@@ -97,7 +103,7 @@ export function AppOverlays({
           activeBotId={activeBotId}
           onClose={() => setOverlay(null)}
           onOpenMcp={() => setOverlay({ kind: "mcp" })}
-          onOpenTemplates={openTemplates}
+          onOpenMarketplace={openMarketplace}
           onOpenMessaging={
             messagingEnabled
               ? () => setOverlay({ kind: "settings", section: "messaging", spaceId: null })
@@ -108,7 +114,7 @@ export function AppOverlays({
       {overlay?.kind === "skills" ? (
         <SkillsDialog
           onClose={() => setOverlay(null)}
-          onOpenTemplates={openTemplates}
+          onOpenMarketplace={openMarketplace}
           onCreateWithChat={
             activeDraftKey
               ? () => {
@@ -119,9 +125,17 @@ export function AppOverlays({
           }
         />
       ) : null}
-      {overlay?.kind === "templates" ? (
-        <BotTemplatesDialog
+      {overlay?.kind === "marketplace" ? (
+        <MarketplaceDialog
           onClose={() => setOverlay(null)}
+          onOpenGroup={(groupId) => {
+            setOverlay(null);
+            // The route needs the new group and its bots in the sidebar first.
+            void bestEffort("refresh before opening a team", refreshBots()).then(() =>
+              navigate(`/app/g/${groupId}`),
+            );
+          }}
+          onRemoved={() => void bestEffort("refresh after removing a team", refreshBots(true))}
           onOpenBot={(bot) => {
             setOverlay(null);
             onOpenBot(bot);

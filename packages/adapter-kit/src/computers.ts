@@ -218,6 +218,8 @@ export interface SandboxKindCapabilities {
   nativeShell: boolean;
   /** The computer is the user's own machine, which costs nothing and owns its own lifetime. */
   runsOnUserMachine: boolean;
+  /** The page tools drive a browser window of their own here, without the rest of the screen. */
+  pageBrowserOnly?: boolean;
   /** The computer runs on the machine the server runs on, so privacy mode may use it. */
   runsLocally?: boolean;
   screen: { width: number; height: number };

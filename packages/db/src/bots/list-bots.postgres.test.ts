@@ -236,8 +236,14 @@ describePostgres("listBots sidebar previews (PostgreSQL)", () => {
     expect(byName.get("Peer")).toMatchObject({
       preview: "Message 23",
       updatedAt: peerUpdatedAt,
+      // Work between bots stays out of the chat, so it does not move the chat up the list.
+      lastMessageAt: atSeq(23),
     });
-    expect(byName.get("Short")).toMatchObject({ preview: "Message 4", updatedAt: shortUpdatedAt });
+    expect(byName.get("Short")).toMatchObject({
+      preview: "Message 4",
+      updatedAt: shortUpdatedAt,
+      lastMessageAt: shortUpdatedAt,
+    });
     // A relay's reply is the bot's own answer; telling it apart needs the receipt's sealed intent.
     expect(byName.get("Relay")).toMatchObject({
       preview: "Peer chatter 2",

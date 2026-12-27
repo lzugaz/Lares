@@ -95,6 +95,7 @@ import type {
 } from "./stores.js";
 import type { AdapterContext, AdapterDescriptor } from "./types.js";
 import type {
+  LiveCalling,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
   SpeechClip,
@@ -805,7 +806,7 @@ export interface BillingProvider {
   customerForPayment(paymentId: string): Promise<string | null>;
 }
 
-export interface VoiceProvider {
+export interface VoiceProvider extends LiveCalling {
   describe(): AdapterDescriptor<VoiceCapabilities>;
   verify(apiKey: string, context: AdapterContext): Promise<VoiceVerifyResult>;
   /**

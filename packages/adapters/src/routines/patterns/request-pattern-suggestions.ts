@@ -40,6 +40,7 @@ function patternBotEligibility(now: Date): Prisma.BotWhereInput {
   return {
     archivedAt: null,
     dailyCheckIns: true,
+    checkInLevel: { not: "less" },
     space: { deletingAt: null, pausedAt: null },
     runs: {
       none: {

@@ -76,6 +76,23 @@ describe("agent-desktop host screen", () => {
     expect(calls).toContainEqual(["screenshot", "--window-id", "w-8"]);
   });
 
+  it("lists the windows once for calls right after each other, and again once something acts", async () => {
+    const { screen, calls } = cli();
+    const lists = () => calls.filter(([name]) => name === "list-windows").length;
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
+    await screen.front.windows(scope.signal);
+    await screen.observe(scope, "Notepad", { image: false });
+    expect(lists()).toBe(1);
+    await screen.act(scope, "Notepad", [{ kind: "set", element: 1, value: "list-windows" }], {
+      observe: false,
+    });
+    await screen.front.windows(scope.signal);
+    expect(lists()).toBe(2);
+    now.mockReturnValue(1_050);
+    await screen.front.windows(scope.signal);
+    expect(lists()).toBe(3);
+  });
+
   it("narrows rows to a query without letting it read as a flag", async () => {
     const { screen, calls } = cli({
       find: () =>
@@ -334,6 +351,52 @@ describe("agent-desktop host screen", () => {
     await expect(screen.observe(scope, "notepad")).rejects.toThrow(
       "Screen control stopped responding. Try again.",
     );
+  });
+});
+
+describe("in front of the person who asked", () => {
+  const bounds = { x: 100, y: 50, width: 1760, height: 896 };
+  const windows = [{ ...notepad[1]!, bounds }];
+  const front = { front: true };
+
+  it("uses the mouse at a point of the last picture", async () => {
+    const { screen, acted } = cli({ "list-windows": () => ok(windows) });
+    const early = await screen.act(scope, "notepad", [{ kind: "click", x: 10, y: 10 }], front);
+    expect(early.error).toMatch(/picture/);
+    await screen.observe(scope, "notepad", front);
+    const result = await screen.act(
+      scope,
+      "notepad",
+      [
+        { kind: "click", x: 440, y: 224, button: "right" },
+        { kind: "drag", x: 0, y: 0, toX: 440, toY: 224 },
+      ],
+      front,
+    );
+    // The picture is half the window's size, so points double and move by where it is.
+    expect(result.completed).toBe(2);
+    expect(acted()).toEqual([
+      ["focus-window", "--window-id", "w-8"],
+      ["--headed", "mouse-click", "--xy=980,498", "--button", "right", "--count", "1"],
+      ["focus-window", "--window-id", "w-8"],
+      ["--headed", "drag", "--from-xy=100,50", "--to-xy=980,498"],
+    ]);
+  });
+
+  it("types where the cursor is and presses Return for each line break", async () => {
+    const { screen, acted } = cli({
+      "list-windows": () => ok(windows),
+      find: () =>
+        ok({ match: { ref_id: "@s1:e4" }, matches: [{ ref_id: "@s1:e4", role: "textfield" }] }),
+    });
+    const result = await screen.act(scope, "notepad", [{ kind: "type", text: "a\nb\n" }], front);
+    expect(result.error).toBeUndefined();
+    expect(acted().filter(([, name]) => name === "type" || name === "press")).toEqual([
+      ["--headed", "type", "--", "@s1:e4", "a"],
+      ["--headed", "press", "--window-id", "w-8", "--", "return"],
+      ["--headed", "type", "--", "@s1:e4", "b"],
+      ["--headed", "press", "--window-id", "w-8", "--", "return"],
+    ]);
   });
 });
 

@@ -49,6 +49,10 @@ export function shownActions(
         return [{ kind: "key", app, detail: combo(action.key, action.modifiers) }];
       case "scroll":
         return [{ kind: "scroll", app, detail: action.direction }];
+      case "drag":
+        return [{ kind: "drag", app }];
+      case "mark":
+        return [{ kind: "point", app, detail: action.label }];
       case "menu":
         return [{ kind: "menu", app, detail: clip(action.path.join(" › ")) }];
       default:

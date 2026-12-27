@@ -7,6 +7,11 @@ import { recordKeepingInstruction } from "../tools/linked-tables.prompt.js";
 import type { UserComputerState } from "../tools/run-tools-user-computer.js";
 import { DESKTOP_HELD_FOR_TAKEOVER_MESSAGE } from "../turn/takeover-resume.prompt.js";
 import { replyGuidanceForOfferedTools } from "./run-replies.prompt.js";
+import {
+  assistantRoleInstruction,
+  keepWatchingInstruction,
+  selfCheckingInstruction,
+} from "./self-checking.prompt.js";
 
 /** Added to the turn prompt when the user spoke this message on a live voice call. */
 const VOICE_CALL_BASE_INSTRUCTION =
@@ -27,6 +32,22 @@ export const COMPUTER_USE_INSTRUCTION =
 export const PRIVATE_WORKSPACE_INSTRUCTION =
   "This entire computer workspace is your private home. Relative file paths and shell working directories start at its root.";
 
+/** The bot's browser when its computer is the user's own. */
+export const OWN_WINDOW_BROWSER_INSTRUCTION =
+  "You do have a browser: the page tools open Chrome or Edge in a separate window on the user's screen, with a profile of its own that starts signed out of everything and stays signed in once the user signs in there. Never open a browser with commands instead, and never read the user's own browser profile. When a site needs a sign-in, a code, a CAPTCHA or a payment card, leave that page open, ask the user with ask_user to do it in that window, then take a new snapshot and continue. fill_secret, fill_code, fill_card and fill_pay_token do not work in it. For shopping, open the shop, choose the options, fill the cart and go through the checkout up to the final button yourself.";
+
+/** Why a run has no computer, so the bot can say what to change instead of claiming it never can. */
+export function noComputerInstruction(reason: "privacy" | "private" | "none"): string {
+  const why = {
+    privacy:
+      "privacy mode is on and this bot's computer runs somewhere else. The user can turn privacy mode off in Settings",
+    private:
+      "bots with private chats get no computer until the member's own is set up, and never while bots run on the user's own computer. The user can open the bot's computer panel in this chat, choose a sandbox computer in Settings > Computers, or ask a bot without private chats",
+    none: "this server runs without bot computers. The person who runs it can set them up",
+  }[reason];
+  return `You have no computer or browser in this chat because ${why}. If a task needs one, say that in one sentence instead of describing steps you would take, and do the rest with the tools you have.`;
+}
+
 /** Where commands run when the computer is a host with its own shell rather than a sandbox. */
 export function hostComputerInstruction(
   computerKind: string | undefined,
@@ -35,7 +56,7 @@ export function hostComputerInstruction(
   const shell = `Home: ${JSON.stringify(host.home)}. Shell: ${JSON.stringify(host.shell)}. The shell tool executes commands with that shell. Use its native syntax, paths and installed tools; do not assume Linux or bash.`;
   return computerKind === "wuying"
     ? `Commands run on a Windows cloud computer. ${shell} Files outside the bot workspace can be accessed through commands. The screen shows the Windows desktop; use the graphical tools for apps without a command line.`
-    : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; graphical screen control is unavailable.`;
+    : `Commands run on the user's ${host.platform} computer with their account permissions. ${shell} Local files outside the bot workspace can be accessed through commands. App launching is available through OS commands; controlling the windows of those apps is not.`;
 }
 
 /** Cap the roster so a large Space cannot flood the prompt. */
@@ -272,7 +293,7 @@ function scratchpadClause(disabled?: ReadonlySet<string>): string | undefined {
  * the item keeps the routine's id so closing the loop cancels it and a later turn sees it.
  */
 const FOLLOW_UP_INSTRUCTION =
-  "Do not wait to be asked about open loops. When something is left open until a known time, or the user is waiting on an outcome or has an event that matters to them (a reply, an interview, an appointment), you may schedule_create one one-shot follow-up for then (the day after an event, a few days after a wait began, at a sociable hour) that checks the scratchpad item and stays silent if it is done, and record the follow-up's routineId in that item's notes. At most one follow-up per item. When it fires, send one short, natural check-in about it, not a reminder notice. When the item is resolved, complete it and schedule_cancel its follow-up. Never follow up on something the user declined. Never create a routine the user did not agree to; if they agree to one you suggested, schedule_create it.";
+  "Do not wait to be asked about open loops. When something is left open until a known time, or the user is waiting on an outcome or has an event that matters to them (a reply, an interview, an appointment), you may schedule_create one one-shot follow-up for then (the day after an event, a few days after a wait began, at a sociable hour) that checks the scratchpad item and stays silent if it is done, and record the follow-up's routineId in that item's notes. At most one follow-up per item. When it fires, send one short, natural check-in about it, not a reminder notice. When the item is resolved, complete it and schedule_cancel its follow-up. Never follow up on something the user declined. Never create any other routine the user did not agree to; if they agree to one you suggested, schedule_create it.";
 
 /** "Do this forever" is either a rule to keep or work to repeat; the user learns which. */
 function lastingRequestSentence(disabled?: ReadonlySet<string>): string {
@@ -356,11 +377,17 @@ function toolUsageLine(parts: {
   pageBrowserAllowed: boolean;
   disabledBuiltinTools?: ReadonlySet<string>;
   followUpsOffered?: boolean;
+  personalAssistant?: boolean;
 }): string {
   const disabled = parts.disabledBuiltinTools;
   const clauses = [
     pageWorkClause(parts.pageBrowserAllowed, disabled),
     webLookupClause(disabled),
+    builtinOffered(disabled, "web_search") || builtinOffered(disabled, "web_fetch")
+      ? selfCheckingInstruction({
+          browser: parts.pageBrowserAllowed && builtinOffered(disabled, "browser_navigate"),
+        })
+      : undefined,
     ...secretGuidance(disabled),
     builtinOffered(disabled, "ask_user")
       ? 'Asked for something, do it now, in this reply. Use what you already know about the user, and make a reasonable attempt before asking, even when details only the user knows are missing: give a real first version with your assumptions stated or placeholders for those details. Ask first only when the answers would change most of the work, and then everything in one ask_user card. When you would end your reply asking the user to choose, call ask_user with the two to four best options instead of listing them in text; never use it for an optional offer to do more. A message that narrows or corrects what you are working on ("under $100", "for my dad") means redo it that way now, not ask again or put it in a routine.'
@@ -369,7 +396,9 @@ function toolUsageLine(parts: {
       ? "Use connect_app when a task needs data or actions in an app you cannot reach (to send email, read a calendar), or the user asks to connect one, instead of saying you cannot or asking them to do it by hand; then wait for them."
       : undefined,
     scratchpadClause(disabled),
-    parts.followUpsOffered ? FOLLOW_UP_INSTRUCTION : undefined,
+    parts.followUpsOffered
+      ? `${FOLLOW_UP_INSTRUCTION} ${keepWatchingInstruction(Boolean(parts.personalAssistant))}`
+      : undefined,
     builtinOffered(disabled, "request_takeover")
       ? "Use request_takeover when the user must provide protected input or human judgment, or operate the screen."
       : undefined,
@@ -486,6 +515,10 @@ export function userTurnInstructions(parts: {
   userComputer?: UserComputerState;
   /** The run can add table rows; `link` when it can also link a table. */
   recordTables?: { link: boolean };
+  /** The run is the personal assistant's, outside any group. */
+  personalAssistant?: boolean;
+  /** Nobody is waiting on the run, so it may say nothing. */
+  silentReplyAllowed?: boolean;
   /** The run is the personal assistant's and was offered shopping_status. */
   shopping?: boolean;
 }): (string | undefined)[] {
@@ -507,6 +540,17 @@ export function userTurnInstructions(parts: {
     parts.taskCatalogInstruction,
     parts.workspaceInstruction,
     parts.recordTables ? recordKeepingInstruction(parts.recordTables.link) : undefined,
+    parts.personalAssistant
+      ? assistantRoleInstruction({
+          goals: ["scratchpad_add", "scratchpad_update"].every((name) =>
+            builtinOffered(parts.disabledBuiltinTools, name),
+          ),
+          helpers:
+            Boolean(parts.backgroundHelpersAllowed) &&
+            builtinOffered(parts.disabledBuiltinTools, "run_subagent"),
+          silent: Boolean(parts.silentReplyAllowed),
+        })
+      : undefined,
     parts.shopping ? SHOPPING_INSTRUCTION : undefined,
     parts.agentEnvironmentInstruction,
     "A bot and a subagent are different. Never use both for the same request.",
@@ -519,7 +563,7 @@ export function userTurnInstructions(parts: {
     offeredBuiltinClause(
       parts.disabledBuiltinTools,
       "update_bot",
-      `update_bot reads and changes your own settings: name (chat header and list label), description (the one-line public summary teammates see), private instructions (how you do your job), avatar, notifyOnFinish, dailyCheckIns (switch it off, and schedule_cancel your pending follow-ups, when the user asks you to stop checking in or following up), model, thinkingLevel (how hard you reason; a standing request to think harder, or to answer faster, is a request to change it), readAloud, voice, replyMode, team chat listening and rules, memoryScope, and disableTools to turn built-in tools off. With bot_id it changes the name, description, color, picture (artifact_id), notifications and those settings of another bot in this space, plus its computer; set_child_instructions and set_child_bot_model change its instructions and model${builtinOffered(parts.disabledBuiltinTools, "list_fleet") ? ", and list_fleet with its bot_id reads its settings" : ""}. Call update_bot with no fields to read your own, for example when asked which model you run. Change a setting only when the user asks for that change. ${lastingRequestSentence(parts.disabledBuiltinTools)} When you have no instructions yet and your job becomes clear, set your name, description and instructions yourself. Never claim a change without the tool. Pass color for a hex or encoded shape, artifact_id for an image in this space, or use_attached_image when they attached a picture on this message.`,
+      `update_bot reads and changes your own settings: name (chat header and list label), description (the one-line public summary teammates see), private instructions (how you do your job), avatar, notifyOnFinish, dailyCheckIns (switch it off, and schedule_cancel your pending follow-ups, when the user asks you to stop checking in or following up), checkInLevel (less, normal or more: how often you message them first), model, thinkingLevel (how hard you reason; a standing request to think harder, or to answer faster, is a request to change it), readAloud, voice, replyMode, team chat listening and rules, memoryScope, and disableTools to turn built-in tools off. With bot_id it changes the name, description, color, picture (artifact_id), notifications and those settings of another bot in this space, plus its computer; set_child_instructions and set_child_bot_model change its instructions and model${builtinOffered(parts.disabledBuiltinTools, "list_fleet") ? ", and list_fleet with its bot_id reads its settings" : ""}. Call update_bot with no fields to read your own, for example when asked which model you run. Change a setting only when the user asks for that change. ${lastingRequestSentence(parts.disabledBuiltinTools)} When you have no instructions yet and your job becomes clear, set your name, description and instructions yourself. Never claim a change without the tool. Pass color for a hex or encoded shape, artifact_id for an image in this space, or use_attached_image when they attached a picture on this message.`,
     ),
     offeredBuiltinClause(
       parts.disabledBuiltinTools,

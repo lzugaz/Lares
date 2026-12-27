@@ -134,6 +134,8 @@ export interface DesktopAskScreenState extends DesktopAskScreenSettings {
   registered: boolean;
   /** macOS asks before an app may read other windows; elsewhere it never does. */
   screenAccess: "granted" | "needed" | "not-required";
+  /** Holding the shortcut talks. Absent on older desktop releases. */
+  holdToTalk?: boolean;
 }
 
 /** What the box shows when it opens. The picture is a JPEG data URL held in memory only. */
@@ -165,6 +167,16 @@ interface LaresDesktopAskScreen {
   take: () => Promise<DesktopAskScreenCapture | null>;
   /** The box's own page only: fires each time the shortcut opens it. */
   onShow: (listener: () => void) => () => void;
+  /**
+   * The box's own page only: whether the shortcut that opened it is still held down. Absent on
+   * older desktop releases.
+   */
+  held?: () => Promise<boolean>;
+  /**
+   * The box's own page only: the held shortcut was let go of; `send` unless it was only a tap.
+   * Absent on older desktop releases.
+   */
+  onRelease?: (listener: (send: boolean) => void) => () => void;
   /** The box's own page only: shows that chat in the full app. */
   openChat: (target: { botId: string } | { groupId: string }) => Promise<void>;
   /**
@@ -174,6 +186,13 @@ interface LaresDesktopAskScreen {
   computer?: () => Promise<DesktopAskScreenComputer | null>;
   /** The box and the Live bar: opens a page of Settings in the full app. */
   openSettings?: (page: DesktopAskScreenSettingsPage) => Promise<void>;
+  /**
+   * The box's own page only: while true, Esc stops the work from any app, and the person's mouse
+   * or keyboard pauses it. Absent on older desktop releases.
+   */
+  working?: (active: boolean) => Promise<void>;
+  /** The box's own page only. */
+  onControl?: (listener: (control: DesktopLiveControl) => void) => () => void;
   close: () => Promise<void>;
 }
 
@@ -196,8 +215,11 @@ export interface DesktopLiveStart {
   deviceId: string | null;
 }
 
-/** `paused`: the person took the mouse or keyboard back. `stop`: Esc was pressed twice. */
-export type DesktopLiveControl = "paused" | "stop";
+/**
+ * `paused`: the person took the mouse or keyboard back. `resumed`: they have let go of them
+ * again. `stop`: Esc was pressed twice, or once for the Mercury box.
+ */
+export type DesktopLiveControl = "paused" | "resumed" | "stop";
 
 interface LaresDesktopLive {
   state: () => Promise<DesktopLiveState | null>;

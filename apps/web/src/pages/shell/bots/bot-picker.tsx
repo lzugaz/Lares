@@ -9,7 +9,7 @@ import {
   CommandSeparator,
 } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Import, Info, Lock, Plus, Users } from "lucide-react";
+import { Import, Info, Lock, Plus, Store, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { IconTooltip } from "../../../components/IconTooltip";
 
@@ -18,6 +18,7 @@ export function BotCreatePicker({
   createLocked = false,
   onCreateBot,
   onImportAgent,
+  onOpenMarketplace,
   onOpenBot,
   onCreateGroup,
   onCreateSpace,
@@ -28,6 +29,8 @@ export function BotCreatePicker({
   onCreateBot: () => void;
   /** The other way to get a bot: bring one over from another assistant. */
   onImportAgent: () => void;
+  /** Ready-made bots and teams. */
+  onOpenMarketplace: () => void;
   onOpenBot: (botId: string) => void;
   onCreateGroup: () => void;
   onCreateSpace: () => void;
@@ -41,6 +44,7 @@ export function BotCreatePicker({
   }, [bots, needle]);
   const createLabel = t`New bot`;
   const importLabel = t`Import an agent`;
+  const marketplaceLabel = t`Marketplace`;
   const terms = needle.split(/\s+/);
   const showCreate =
     !needle ||
@@ -50,6 +54,12 @@ export function BotCreatePicker({
   const showImport =
     !needle ||
     [importLabel.toLowerCase(), "import an agent"].some((label) =>
+      terms.every((part) => label.includes(part)),
+    );
+
+  const showMarketplace =
+    !needle ||
+    [marketplaceLabel.toLowerCase(), "marketplace"].some((label) =>
       terms.every((part) => label.includes(part)),
     );
 
@@ -102,6 +112,19 @@ export function BotCreatePicker({
                   <Import size={16} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 {importLabel}
+              </CommandItem>
+            ) : null}
+            {showMarketplace ? (
+              <CommandItem
+                value="marketplace"
+                data-testid="create-marketplace"
+                onSelect={() => onOpenMarketplace()}
+                className="gap-2"
+              >
+                <span className="flex size-[22px] shrink-0 items-center justify-center">
+                  <Store size={16} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                {marketplaceLabel}
               </CommandItem>
             ) : null}
             <CommandItem

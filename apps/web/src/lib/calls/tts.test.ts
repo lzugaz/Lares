@@ -126,6 +126,22 @@ describe("Speaker", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("says a call's stock line from what was rendered ahead", async () => {
+    stubAudio((audio) => {
+      queueMicrotask(() => audio.onended?.());
+      return Promise.resolve();
+    });
+    const speaker = new Speaker();
+    vi.spyOn(
+      speaker as unknown as { prepare: (text: string) => Promise<string[]> },
+      "prepare",
+    ).mockImplementation(async (text) => [text]);
+    speaker.prepareLines(["On it."], "live-1");
+    await speaker.queue("On it.", { callId: "live-1" });
+    await speaker.queue("On it.", { callId: "live-1" });
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
   it("says queued text after what is playing, rendering it meanwhile, without a gap", async () => {
     let finish: () => void = () => undefined;
     stubAudio((audio) => {

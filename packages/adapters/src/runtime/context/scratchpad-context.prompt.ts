@@ -10,3 +10,10 @@ export function scratchpadParkedNote(count: number): string {
 export function scratchpadMoreItemsNote(count: number): string {
   return `\n…and ${count} more. Call scratchpad_list to see the rest.`;
 }
+
+/** A goal's plan on one line. */
+export function scratchpadStepsNote(steps: readonly { title: string; done: boolean }[]): string {
+  if (!steps.length) return "";
+  const plan = steps.map((step) => `[${step.done ? "x" : " "}] ${step.title}`).join("; ");
+  return `Goal, steps: ${plan}.`;
+}

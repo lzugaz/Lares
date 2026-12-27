@@ -6,7 +6,11 @@ import { BotCreationLockedError, claimAssistant, createRepos, isUniqueViolation 
 import { getLogger } from "@lares/logging";
 import { startHourlySweep } from "../http/hourly-sweep.js";
 import { ASSISTANT_BOT } from "./first-bot.js";
-import { FIRST_BOT_PROFILE, LEGACY_ASSISTANT_NAME } from "./first-bot.prompt.js";
+import {
+  FIRST_BOT_PROFILE,
+  isStockAssistantInstructions,
+  LEGACY_ASSISTANT_NAME,
+} from "./first-bot.prompt.js";
 
 const BATCH = 100;
 
@@ -145,7 +149,7 @@ async function startingAssistantId(
         bot.spawnKey === FIRST_BOT_SPAWN_KEY &&
         (bot.name === LEGACY_ASSISTANT_NAME ||
           bot.description === FIRST_BOT_PROFILE.description ||
-          bot.instructions === FIRST_BOT_PROFILE.instructions ||
+          isStockAssistantInstructions(bot.instructions) ||
           bot.memoryDocuments.some((doc) => doc.content.split("\n")[0] === seed)),
     ) ?? bots.find((bot) => bot.name.toLowerCase() === LEGACY_ASSISTANT_NAME.toLowerCase());
   return found?.id ?? null;

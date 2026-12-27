@@ -19,6 +19,7 @@ export function useChatRead({
   activeGroup,
   setBots,
   setGroups,
+  now,
 }: {
   rpc: ReturnType<typeof createSpaceRpc>;
   active: Bot | undefined;
@@ -26,6 +27,7 @@ export function useChatRead({
   activeGroup: Group | undefined;
   setBots: Dispatch<SetStateAction<Bot[]>>;
   setGroups: Dispatch<SetStateAction<Group[]>>;
+  now: number;
 }) {
   const manuallyUnread = useRef(new Set<string>());
   const [markedUnread, setMarkedUnread] = useState<{ visit: number; messageId: string } | null>(
@@ -245,6 +247,14 @@ export function useChatRead({
       : undefined;
   const unreadAfterSeq = readBoundary?.visit === readVisit.current.visit ? readBoundary.seq : null;
 
+  // A chat that wakes while it is open is already seen: read it, which ends the snooze.
+  const chat = active ?? activeGroup;
+  const openChatWoke = chat ? chatWoke(chat, now) : false;
+  useEffect(() => {
+    if (!openChatWoke) return;
+    if (groupId) markGroupReadOnReply(groupId);
+    else if (active) markBotReadIfVisible(active.id);
+  }, [openChatWoke]);
   return {
     clearReadBoundary,
     markBotRead,

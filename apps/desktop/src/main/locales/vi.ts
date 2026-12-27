@@ -67,6 +67,8 @@ export const VI_MESSAGES: Record<string, string> = {
     "Không xác minh được bản cập nhật này. Hãy cài lại Lares từ nguồn tải tin cậy.",
   "The update could not be completed. Try again later.":
     "Không hoàn tất được bản cập nhật. Thử lại sau.",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows đã chặn bản cập nhật. Phiên bản Lares này vẫn hoạt động.",
   "Could not reach the update server.": "Không kết nối được máy chủ cập nhật.",
   "Allow local computer access?": "Cho phép truy cập máy tính cục bộ?",
   "Allow bots to use this computer?": "Cho phép trợ lý dùng máy tính này?",

@@ -63,6 +63,7 @@ import {
   ScratchpadItemSchema,
   ScratchpadItemStatusSchema,
   ScratchpadItemTitle,
+  ScratchpadStepsSchema,
 } from "./scratchpad.js";
 
 const memoryConnectionVersion = z.string().regex(/^[a-f0-9]{64}$/);
@@ -250,6 +251,7 @@ export const botsRpc = {
           title: ScratchpadItemTitle.optional(),
           status: ScratchpadItemStatusSchema.optional(),
           notes: z.string().max(4_000).optional(),
+          steps: ScratchpadStepsSchema.optional(),
         }),
       )
       .output(ScratchpadItemSchema),

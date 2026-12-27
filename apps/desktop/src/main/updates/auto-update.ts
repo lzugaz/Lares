@@ -3,6 +3,7 @@ import { t } from "../i18n.js";
 import { reportDesktopError } from "../system/monitoring.js";
 import { SignatureUnreachableError } from "./linux-update-signature.js";
 import { UpdateCancelledError } from "./unsigned-mac-install.js";
+import { InstallerBlockedError } from "./windows-installer.js";
 
 /** Long enough that a cold launch is never competing with the update feed for bandwidth. */
 export const LAUNCH_CHECK_DELAY_MS = 8_000;
@@ -35,6 +36,9 @@ export interface SelfInstaller {
   install: (options: { relaunch: boolean; quit: boolean }) => Promise<void>;
 }
 
+/** Starts the downloaded installer. Rejects when it is not running, and Lares then stays open. */
+export type InstallerStart = (downloadedFile: string) => Promise<void>;
+
 /** Long enough for Squirrel.Mac to stage a local download, short enough that quitting never hangs. */
 export const INSTALL_BEFORE_QUIT_TIMEOUT_MS = 30_000;
 
@@ -66,6 +70,7 @@ export type UpdaterFailure =
   | { kind: "read-only"; message: string }
   | { kind: "disk-full"; message: string }
   | { kind: "signature"; message: string }
+  | { kind: "blocked"; message: string }
   | { kind: "other"; message: string };
 
 const NO_RELEASES = [
@@ -104,6 +109,12 @@ export function classifyUpdaterFailure(error: unknown): UpdaterFailure {
   // while an HTTP error answer stays a fault so a broken release URL is still reported.
   if (error instanceof SignatureUnreachableError && error.status === undefined) {
     return { kind: "offline", message: null };
+  }
+  if (error instanceof InstallerBlockedError) {
+    return {
+      kind: "blocked",
+      message: t("Windows blocked the update. This version of Lares still works."),
+    };
   }
   // The release host failing or rate limiting the feed passes; the next check retries it.
   if (transientHttpStatus(error)) return { kind: "offline", message: null };
@@ -349,6 +360,8 @@ export class DesktopUpdateController {
   private installStarted = false;
   /** The feed payload of the offered update, which the self-installer reads its file from. */
   private offered: unknown = null;
+  /** The installer the updater downloaded, for `startInstaller`. */
+  private downloadedFile: string | null = null;
   private quitInstallSettled: (() => void) | null = null;
   private readonly listeners = new Set<(state: DesktopUpdateState) => void>();
 
@@ -359,6 +372,8 @@ export class DesktopUpdateController {
     private readonly onInstallFailure?: () => void,
     private readonly verifyDownload?: DownloadVerifier,
     private readonly selfInstaller?: SelfInstaller,
+    /** Where set, replaces the updater's own start of the installer, which quits without looking. */
+    private readonly installer?: { start: InstallerStart; quit: () => void },
   ) {
     this.current = initialUpdateState(environment);
   }
@@ -385,7 +400,7 @@ export class DesktopUpdateController {
     if (event.type === "failed") {
       const failure = classifyUpdaterFailure(event.error);
       this.lastCheckWasOffline = failure.kind === "offline";
-      if (failure.kind === "signature" || failure.kind === "other")
+      if (failure.kind === "signature" || failure.kind === "blocked" || failure.kind === "other")
         reportDesktopError(event.error, "desktop.update", { "update.failure": failure.kind });
     }
     if (
@@ -445,6 +460,7 @@ export class DesktopUpdateController {
             });
             return;
           }
+          this.downloadedFile = downloadedFileFrom(payload);
           if (this.verifyDownload === undefined) {
             this.push({ type: "downloaded", version });
             return;
@@ -609,6 +625,11 @@ export class DesktopUpdateController {
     try {
       if (this.selfInstaller !== undefined) {
         await this.selfInstaller.install({ relaunch: true, quit: true });
+      } else if (this.installer !== undefined && this.downloadedFile !== null) {
+        await this.installer.start(this.downloadedFile);
+        // Quitting must not start it a second time.
+        updater.autoInstallOnAppQuit = false;
+        this.installer.quit();
       } else {
         updater.quitAndInstall();
       }

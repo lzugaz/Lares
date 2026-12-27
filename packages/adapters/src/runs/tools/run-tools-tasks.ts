@@ -126,6 +126,7 @@ export const taskTools: ToolHandlers = {
       title: String(args.title ?? ""),
       status: args.status ? String(args.status) : undefined,
       notes: args.notes !== undefined ? String(args.notes) : undefined,
+      steps: args.steps,
     });
     return call.finish(withOneShotNote(ctx, created));
   },
@@ -141,6 +142,7 @@ export const taskTools: ToolHandlers = {
       title: args.title !== undefined ? String(args.title) : undefined,
       status: args.status !== undefined ? String(args.status) : undefined,
       notes: args.notes !== undefined ? String(args.notes) : undefined,
+      steps: args.steps,
     });
     return call.finish(updated);
   },

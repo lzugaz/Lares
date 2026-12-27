@@ -38,6 +38,14 @@ export const VoiceCatalogEntrySchema = z.object({
   speechModels: z.boolean().optional(),
   /** A voice id can be typed, because a model's voices may be missing from its listing. */
   freeformVoice: z.boolean().optional(),
+  /** The provider can hold live calls: the models it suggests, and what the offer must carry. */
+  liveCall: z
+    .object({
+      defaultModel: z.string(),
+      models: z.array(z.string()),
+      channel: z.string(),
+    })
+    .optional(),
 });
 export type VoiceCatalogEntry = z.infer<typeof VoiceCatalogEntrySchema>;
 
@@ -85,5 +93,16 @@ export const VoiceStatusSchema = z.object({
   liveTranscription: z.boolean().optional(),
   provider: z.string().nullable(),
   voiceId: z.string(),
+  /** Set when the account turned live calls on and the provider for them is connected. */
+  liveCall: z
+    .object({
+      provider: z.string(),
+      /** Empty uses the provider's default. */
+      model: z.string(),
+      channel: z.string(),
+    })
+    .optional(),
+  /** The account's live call setting, whether or not its provider is still connected. */
+  liveCallChoice: z.object({ provider: z.string(), model: z.string() }).optional(),
 });
 export type VoiceStatus = z.infer<typeof VoiceStatusSchema>;

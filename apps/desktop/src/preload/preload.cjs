@@ -48,9 +48,17 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     update: (settings) => ipcRenderer.invoke("desktop.askScreen.update", settings),
     take: () => ipcRenderer.invoke("desktop.askScreen.take"),
     onShow: subscribe("desktop.askScreen.show"),
+    held: () => ipcRenderer.invoke("desktop.askScreen.held"),
+    onRelease: (listener) => {
+      const handler = (_event, send) => listener(send);
+      ipcRenderer.on("desktop.askScreen.release", handler);
+      return () => ipcRenderer.off("desktop.askScreen.release", handler);
+    },
     openChat: (target) => ipcRenderer.invoke("desktop.askScreen.openChat", target),
     computer: () => ipcRenderer.invoke("desktop.askScreen.computer"),
     openSettings: (page) => ipcRenderer.invoke("desktop.askScreen.openSettings", page),
+    working: (active) => ipcRenderer.invoke("desktop.askScreen.working", active),
+    onControl: subscribe("desktop.askScreen.control"),
     close: () => ipcRenderer.invoke("desktop.askScreen.close"),
   },
   // Working the screen is a macOS and Windows feature.

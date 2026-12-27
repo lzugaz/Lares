@@ -1,12 +1,13 @@
+import type { QuietGap } from "@lares/core";
 import {
   cancelResponseBody,
   combineTranscript,
+  createNearVoiceActivity,
   createVoiceActivity,
   endOfTurnSilenceMs,
   isAbortError,
-  MAX_TRANSCRIPTION_RESPONSE_BYTES,
   normalizedTranscript,
-  readJsonObjectWithin,
+  quietFor,
   recognitionLocaleTag,
   speechLocaleTag,
   VOICE_RESPONSE_TIMEOUT_MS,
@@ -18,6 +19,7 @@ import { desktopBridge } from "../platform/desktop.js";
 import { selectedSpaceId, withSpaceHeaders } from "../query/rpc.js";
 import { errorText, voiceAccountErrorText } from "../query/user-error.js";
 import { DesktopSpeechRecognition } from "./desktop-speech.js";
+import { blobToBase64, readTranscriptionBody } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
 export type DictationMode = "hold" | "endpoint";
@@ -52,6 +54,10 @@ const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
 const WEB_SPEECH_SILENCE_MS = 1_200;
 const WEB_SPEECH_FINISHED_MS = 800;
 const ENDPOINT_TICK_MS = 80;
+/** Each result came after its words, so a whole request needs only this long without another. */
+const WEB_SPEECH_WHOLE_MS = 400;
+/** How long a recognizer that was told to stop has to hand over the last words. */
+const WEB_SPEECH_LAST_WORDS_MS = 1_500;
 /** Silence that starts transcribing a finished-sounding turn before it has formally ended. */
 const EARLY_TRANSCRIBE_MS = 320;
 /** How much new speech a running caption waits for before it is transcribed again. */
@@ -60,6 +66,7 @@ const PARTIAL_EVERY_MS = 1_500;
 const PARTIAL_BUDGET_MS = 1_500;
 /** How often a recording nobody has spoken into starts over, so it does not fill with silence. */
 const UNHEARD_RESTART_MS = 2_000;
+const NEAR_LEVEL_FADE = 0.9;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
 /** Web Speech codes that mean the cloud recognizer cannot be used. */
 const WEB_SPEECH_SERVICE_ERRORS = new Set([
@@ -190,11 +197,20 @@ export class Dictation {
   /** Set while listening over a reply: only a voice that stands calls it and starts the turn. */
   private interrupt: (() => void) | null = null;
   /** Whether this recording may be transcribed before it ends. */
-  private partials = false;
+  private partials: boolean | "pause" = false;
+  private near = false;
+  /** How loud the person is with `near`, which leaves the microphone's own gain off. */
+  private nearLevel: number | undefined;
   /** Words carried into this recording from the recognizer that handed over to it. */
   private prefix = "";
   /** The turn transcribed ahead of its end; stale once the caller speaks again. */
-  private early: { voiced: number; text: Promise<string | null> } | null = null;
+  private early: {
+    voiced: number;
+    text: Promise<string | null>;
+    said: string;
+    whole: boolean;
+  } | null = null;
+  private complete: ((text: string) => boolean) | null = null;
   private partialAbort: AbortController | null = null;
   /** Readings holding a voice in this recording. */
   private voiced = 0;
@@ -218,6 +234,12 @@ export class Dictation {
   /** A recorder still acquiring its track or capturing, not flushing its last audio. */
   get recordingOrStarting(): boolean {
     return this.recording || (!this.media && this.snapshot.status === "listening");
+  }
+
+  /** A reply starts while already listening: only a voice that stands over it counts now. */
+  playbackStarted(onVoice: () => void): void {
+    // Whoever is already speaking keeps their turn.
+    if (this.mode === "endpoint" && !this.endpointArmed) this.interrupt = onVoice;
   }
 
   /** The reply stopped on its own: keep listening, now to anyone who speaks. */
@@ -290,12 +312,19 @@ export class Dictation {
     callId?: string;
     transcribe?: boolean;
     autoLanguage?: boolean;
-    /** A fixed quiet gap; without one it follows how finished the turn sounds. */
-    endpointMs?: number;
+    /** The quiet gap; without one it follows how finished the turn sounds. */
+    endpointMs?: QuietGap;
     /** Listen over a playing reply, and call this once the caller clearly speaks. */
     onVoice?: () => void;
-    /** Transcribe as the caller speaks; only for a transcriber that costs nothing to repeat. */
-    partials?: boolean;
+    /**
+     * Transcribe as the caller speaks, or only from each pause; only for a transcriber that
+     * costs nothing to repeat.
+     */
+    partials?: boolean | "pause";
+    /** Hear only the person at the microphone, not others talking in the room. */
+    near?: boolean;
+    /** Whether these words are a whole request already, so the quiet gap need not run out. */
+    complete?: (text: string) => boolean;
     onFinal: (text: string) => void;
   }): Promise<void> {
     this.stop("replace");
@@ -312,7 +341,9 @@ export class Dictation {
     this.onFinal = opts.onFinal;
     this.mode = opts.mode;
     this.interrupt = opts.onVoice ?? null;
-    this.partials = Boolean(opts.partials);
+    this.partials = opts.partials ?? false;
+    this.near = Boolean(opts.near);
+    this.complete = opts.complete ?? null;
     this.set({ status: "listening", transcript: "" });
     const transcribe = Boolean(opts.transcribe);
     // Desktop system speech is a fallback for an unconfigured transcription provider.
@@ -334,7 +365,7 @@ export class Dictation {
 
   private listenWebSpeech(
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     mine: number,
     transcribe: boolean,
     spaceId: string | null,
@@ -376,7 +407,7 @@ export class Dictation {
           if (!live || this.token !== mine) return;
           this.finish(this.snapshot.transcript, mine);
         },
-        endpointMs ??
+        (this.complete?.(transcript) ? WEB_SPEECH_WHOLE_MS : quietFor(endpointMs, transcript)) ??
           (/[.!?。！？]$/u.test(transcript) ? WEB_SPEECH_FINISHED_MS : WEB_SPEECH_SILENCE_MS),
       );
     };
@@ -468,7 +499,7 @@ export class Dictation {
     rec: SpeechRecognitionLike,
     mine: number,
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     spaceId: string | null,
   ) {
     const recognized = normalizedTranscript(this.snapshot.transcript);
@@ -501,14 +532,19 @@ export class Dictation {
     for (const track of held?.stream.getTracks() ?? []) track.stop();
     this.held = null;
     return navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true },
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        // Automatic gain turns the rest of the room up whenever the person is quiet.
+        ...(this.near ? { autoGainControl: false } : {}),
+      },
     });
   }
 
   private async listenRecorder(
     mine: number,
     mode: DictationMode,
-    endpointMs: number | undefined,
+    endpointMs: QuietGap | undefined,
     spaceId: string | null,
     autoLanguage = false,
   ) {
@@ -614,7 +650,7 @@ export class Dictation {
     request: { mine: number; spaceId: string | null; autoLanguage: boolean },
     turn: {
       endpoint: boolean;
-      endpointMs: number | undefined;
+      endpointMs: QuietGap | undefined;
       cancelsEcho: boolean;
       restart: () => void;
     },
@@ -631,7 +667,10 @@ export class Dictation {
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
       const data = new Uint8Array(analyser.fftSize);
-      const activity = createVoiceActivity(this.callerLevel);
+      const near = this.near;
+      const activity = near
+        ? createNearVoiceActivity(this.nearLevel)
+        : createVoiceActivity(this.callerLevel);
       let interrupts = false;
       this.sampleInput = () => {
         if (this.token !== mine || ctx.state !== "running") return false;
@@ -645,7 +684,9 @@ export class Dictation {
         const playing = this.interrupt !== null;
         const level = Math.sqrt(sum / data.length);
         const heard = activity.hear(level, playing);
-        if (heard.speaking && !playing)
+        if (heard.speaking && near && !playing)
+          this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
+        else if (heard.speaking && !near && !playing)
           this.callerLevel = (this.callerLevel ?? level) * 0.9 + level * 0.1;
         interrupts = heard.interrupts && turn.cancelsEcho;
         // Over a reply a voice counts only once it has stood long enough to cut it off.
@@ -688,6 +729,8 @@ export class Dictation {
           if (unheardFor >= UNHEARD_RESTART_MS) {
             unheardFor = 0;
             restarted = true;
+            // Someone who has moved back, or changed microphone, is heard again after a moment.
+            if (near && this.nearLevel) this.nearLevel *= NEAR_LEVEL_FADE;
             turn.restart();
           }
           return;
@@ -698,7 +741,7 @@ export class Dictation {
             this.voiced += 1;
             this.early = null;
             sinceCaption += ENDPOINT_TICK_MS;
-            if (this.partials && sinceCaption >= PARTIAL_EVERY_MS && !this.partialAbort) {
+            if (this.partials === true && sinceCaption >= PARTIAL_EVERY_MS && !this.partialAbort) {
               sinceCaption = 0;
               if (captionMs < PARTIAL_BUDGET_MS) {
                 const from = Date.now();
@@ -713,15 +756,26 @@ export class Dictation {
           silentFor += ENDPOINT_TICK_MS;
           if (this.partials && silentFor >= EARLY_TRANSCRIBE_MS && !this.early) {
             this.partialAbort?.abort();
-            this.early = { voiced: this.voiced, text: this.transcribeSoFar(request) };
+            const early = {
+              voiced: this.voiced,
+              text: this.transcribeSoFar(request),
+              said: "",
+              whole: false,
+            };
+            this.early = early;
+            void early.text.then((text) => {
+              if (!text) return;
+              early.said = this.withPrefix(text);
+              early.whole = Boolean(this.complete?.(early.said));
+            });
           }
           const gap =
-            turn.endpointMs ??
+            quietFor(turn.endpointMs, this.early?.said ?? "") ??
             endOfTurnSilenceMs({
               text: this.snapshot.transcript,
               voicedMs: this.voiced * ENDPOINT_TICK_MS,
             });
-          if (silentFor < gap) return;
+          if (silentFor < gap && !this.early?.whole) return;
         }
         this.stopVad();
         try {
@@ -891,9 +945,20 @@ export class Dictation {
     }
   }
 
-  submitHold() {
+  /** `lastWords` lets the on-device recognizer catch up before the turn is delivered. */
+  submitHold({ lastWords = false } = {}) {
     if (this.media && this.media.state !== "inactive") {
       this.media.stop();
+      return;
+    }
+    if (lastWords && this.recognition && this.mode === "hold") {
+      const mine = this.token;
+      // Its end delivers the turn; the timer is for one that never says it has ended.
+      this.silenceTimer = setTimeout(
+        () => this.finish(this.snapshot.transcript, mine),
+        WEB_SPEECH_LAST_WORDS_MS,
+      );
+      this.recognition.stop();
       return;
     }
     this.finish(this.snapshot.transcript, this.token);
@@ -926,22 +991,6 @@ export class Dictation {
     // watches for idle itself.
     else if (mode === "endpoint") onFinal?.("");
   }
-}
-
-async function blobToBase64(blob: Blob): Promise<string> {
-  const buffer = await blob.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
-
-function readTranscriptionBody(response: Response, signal: AbortSignal) {
-  return readJsonObjectWithin<{ text?: string; error?: string; code?: string }>(response, {
-    maxBytes: MAX_TRANSCRIPTION_RESPONSE_BYTES,
-    tooLargeMessage: t`Transcription response is too large.`,
-    signal,
-  });
 }
 
 export const dictation = new Dictation();

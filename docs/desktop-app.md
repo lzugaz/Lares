@@ -56,6 +56,9 @@ files.
   signs out, resets its password or signs out everywhere. Signing back in to the same account
   restores it without asking again.
 
+Bots that run on this computer browse in their own Chrome or Edge window. See
+[Browsing on your own computer](./computer.md#browsing-on-your-own-computer).
+
 Either way, the app asks **Allow bots to use this computer?** before access is granted. See
 [The bot's computer](./computer.md#use-your-own-computer).
 

@@ -33,11 +33,10 @@ test(
     await settings.getByRole("button", { name: "Close user settings" }).click();
     await expect(settings).toBeHidden();
 
-    const rail = page.getByTestId("app-rail");
-    await expect(rail.getByRole("link", { name: "Chats" })).toHaveAttribute("aria-current", "page");
-    await rail.getByRole("link", { name: "Board" }).click();
+    const apps = page.getByTestId("sidebar-apps");
+    await apps.getByRole("link", { name: "Board" }).click();
     await expect(page).toHaveURL(/\/app\/board$/);
-    await expect(rail.getByRole("link", { name: "Board" })).toHaveAttribute("aria-current", "page");
+    await expect(apps.getByRole("link", { name: "Board" })).toHaveAttribute("aria-current", "page");
     await expect(page.getByTestId("board-columns")).toBeVisible();
     await expect(page.getByText("No tickets yet", { exact: true })).toBeVisible();
     const board = page.getByTestId("board-columns");
@@ -142,7 +141,7 @@ test("board hides finished work and can archive and restore a ticket", async ({
   await boardLab.click();
   await expect(boardLab).toBeEnabled();
   await settings.getByRole("button", { name: "Close user settings" }).click();
-  await page.getByTestId("app-rail").getByRole("link", { name: "Board" }).click();
+  await page.getByTestId("sidebar-apps").getByRole("link", { name: "Board" }).click();
 
   const title = "Review daily intake";
   await page.getByRole("button", { name: "New ticket", exact: true }).click();

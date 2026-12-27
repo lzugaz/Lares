@@ -31,6 +31,13 @@ function setup() {
       userModelCredential: { findMany: vi.fn(async () => []) },
       secret: { findMany: vi.fn(async () => []), findFirst: vi.fn(async () => null) },
       bot: { findMany: vi.fn(async () => []) },
+      user: {
+        findUnique: vi.fn(
+          async (): Promise<{ liveCallProvider: string | null }> => ({
+            liveCallProvider: null,
+          }),
+        ),
+      },
       routine: { findMany: vi.fn(async () => []) },
       userVoicePreference: {
         findFirst: vi.fn(async () => ({ credential: { provider: "openai" }, voiceId: "alloy" })),
@@ -352,6 +359,16 @@ describe("consent grants", () => {
       }),
     );
   });
+});
+
+it("names the live call provider once one is about to be used", async () => {
+  const { deps, actor } = setup();
+  vi.mocked(deps.prisma.user.findUnique).mockResolvedValue({ liveCallProvider: "xai" } as never);
+
+  const normal = await aiConsentStatus(deps, actor, { uses: ["voice"] });
+  const live = await aiConsentStatus(deps, actor, { uses: ["voice"], liveCall: true });
+
+  expect(live.recipients.length).toBe(normal.recipients.length + 1);
 });
 
 it("discloses the self-hosted voice origin without its encrypted key", async () => {

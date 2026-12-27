@@ -8,6 +8,7 @@ export const desktopComputer: ComputerProviderDefinition = {
     inPlaceUpdate: false,
     nativeShell: true,
     runsOnUserMachine: true,
+    pageBrowserOnly: true,
     runsLocally: true,
     screen: DEFAULT_COMPUTER_SCREEN,
     serverHomeMount: "never",

@@ -103,6 +103,7 @@ import type { PiSessionHandle, PiSessionRecorder } from "./pi-session.js";
 import { PiJsonlSessionRecorder } from "./pi-session.js";
 import { conversationSessionId, reliableModelStream } from "./stream/pi-runtime-stream.js";
 import { withPiThinkingActivity } from "./stream/pi-thinking-activity.js";
+import { withToolArguments } from "./stream/pi-tool-arguments.js";
 import {
   COMPUTER_MODE_TOOLS,
   computerTarget,
@@ -506,6 +507,7 @@ export class PiAgentRuntime implements AgentRuntime {
         let wrapUpIgnored = false;
         let wrapUpSent = false;
         let budgetWarned = false;
+        let writtenReplies = 0;
         // Whether ending now would leave the user nothing: no text shown, no tools run, and the run
         // may not stay silent. Such a run answers with the empty-response text, so an empty model
         // reply is repeated first.
@@ -527,7 +529,8 @@ export class PiAgentRuntime implements AgentRuntime {
             if (hasCurrentImages && !target.model.input.includes("image")) {
               throw new Error(MODEL_IMAGE_INPUT_ERROR);
             }
-            return withPiThinkingActivity(
+            const { onToolArguments } = request;
+            const modelStream = withPiThinkingActivity(
               reliableModelStream(
                 target.models,
                 target.model,
@@ -574,6 +577,17 @@ export class PiAgentRuntime implements AgentRuntime {
               ),
               setThinking,
             );
+            return onToolArguments
+              ? withToolArguments(
+                  modelStream,
+                  () => (writtenReplies += 1),
+                  (call) =>
+                    onToolArguments({
+                      ...call,
+                      name: toolsByAgentName.get(call.name)?.name ?? call.name,
+                    }),
+                )
+              : modelStream;
           },
           onContextLimit: (contextWindow) => {
             const target = resizeRuntimeTarget(activeStreamTarget, contextWindow);

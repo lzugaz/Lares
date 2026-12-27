@@ -81,6 +81,8 @@ export * from "./integrations/vault-import.js";
 export * from "./integrations/vault-items.js";
 export * from "./labs.js";
 export * from "./live/screen-helper-rpc.js";
+export * from "./marketplace/bot-team.js";
+export * from "./marketplace/bot-teams-rpc.js";
 export * from "./meetings/calendar.js";
 export * from "./meetings/meetings.js";
 export * from "./models/deployment-model.js";

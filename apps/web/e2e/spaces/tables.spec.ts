@@ -26,11 +26,32 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await expect(settings.getByTestId("lab-tables-toggle")).toBeChecked();
   await settings.getByRole("button", { name: "Close user settings" }).click();
 
-  const rail = page.getByTestId("app-rail");
-  await rail.getByRole("link", { name: "Tables" }).click();
+  const apps = page.getByTestId("sidebar-apps");
+  await apps.getByRole("link", { name: "Tables" }).click();
   await expect(page).toHaveURL(/\/app\/tables$/);
   await expect(page.getByText("No tables yet", { exact: true })).toBeVisible();
+  // The page takes the chat's place beside the sidebar, and the chat comes back from there.
+  await expect(apps.getByRole("link", { name: "Tables" })).toHaveAttribute("aria-current", "page");
   await captureScreenshot(page, testInfo, "tables-empty");
+  await page
+    .getByTestId("bots-sidebar")
+    .getByRole("button", { name: /^Planner/ })
+    .click();
+  await expect(page).toHaveURL(botUrl);
+  await expect(page.getByPlaceholder("Message Planner")).toBeVisible();
+  await page.reload();
+  await apps.getByRole("link", { name: "Tables" }).click();
+  await page.reload();
+  await expect(page).toHaveURL(/\/app\/tables$/);
+  await expect(page.getByText("No tables yet", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await captureScreenshot(page, testInfo, "tables-phone");
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await captureScreenshot(page, testInfo, "sidebar-apps-phone");
+  await apps.getByRole("link", { name: "Tables" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   await page.getByRole("button", { name: "New table", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "New table" });
@@ -54,6 +75,13 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.reload();
   await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
 
+  // Escape leaves the cell as it was.
+  await grid.getByLabel("Company").first().fill("Not this");
+  await grid.getByLabel("Company").first().press("Escape");
+  await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
+  await page.reload();
+  await expect(grid.getByLabel("Company").first()).toHaveValue("Acme Corp");
+
   // A second client's edit shows up here without a reload.
   const other = await browser.newContext({ storageState: await page.context().storageState() });
   const peer = await other.newPage();
@@ -72,6 +100,12 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await page.getByLabel("Value").fill("birch");
   await expect(grid.getByLabel("Company")).toHaveCount(1);
   await captureScreenshot(page, testInfo, "tables-filtered");
+  // Another column's filter runs the condition it shows.
+  await page.getByLabel("Column", { exact: true }).click();
+  await page.getByRole("option", { name: "Applied" }).click();
+  await page.getByLabel("Value").fill("2026-03-09");
+  await expect(grid.getByLabel("Company")).toHaveCount(1);
+  await expect(grid.getByLabel("Company")).toHaveValue("Birch");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /^Filter/ }).click();
   await page.getByRole("button", { name: "Remove filter" }).click();
@@ -113,6 +147,22 @@ test("tables are made, edited in the grid, shared with bots and updated live", a
   await captureScreenshot(page, testInfo, "tables-bot-settings");
   await unlink.click();
   await expect(unlink).toHaveCount(0);
+  await page.goto(new URL("/app/tables", botUrl).toString());
+
+  // A table longer than one request answers is read on.
+  await page.getByRole("button", { name: "New table", exact: true }).click();
+  await dialog.getByLabel("Name", { exact: true }).fill("Long");
+  await dialog.getByLabel("Import a CSV file (optional)").setInputFiles({
+    name: "long.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(`Item\n${Array.from({ length: 620 }, (_, i) => `Row ${i}`).join("\n")}\n`),
+  });
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(grid.getByLabel("Item")).toHaveCount(200);
+  for (const count of [400, 600, 620]) {
+    await page.getByRole("button", { name: "Show more" }).click();
+    await expect(grid.getByLabel("Item")).toHaveCount(count);
+  }
   await page.goto(new URL("/app/tables", botUrl).toString());
 
   await page.setViewportSize({ width: 390, height: 800 });
