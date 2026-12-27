@@ -281,4 +281,10 @@ export const TR_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Fişe takılıyken kapağı kapalı olsa da uyanık kalır. Her zaman açık’ı kapatmak bu Windows ayarını eski hâline getirir.",
   "Turn On": "Aç",
+  "The Microsoft Store updates Lares.": "Lares'i Microsoft Store günceller.",
+  "Lares can't start yet": "Lares henüz başlatılamıyor",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Bu bilgisayarda Lares'in başka bir kopyası açık. Saatin yanındaki simgeden ondan çıkın, sonra Lares'i yeniden açın.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares, ayarlarınızı bu bilgisayardaki diğer kopyadan kopyalayamadı. O kopyayı kapatın, diskte yer açın, sonra Lares'i yeniden açın.",
 };

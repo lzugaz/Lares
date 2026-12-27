@@ -5,11 +5,8 @@ import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import type { HostScreen } from "@lares/adapters/host-screen";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import {
-  createDesktopHostScreen,
-  SCREEN_DRIVER_RELEASES,
-  screenDriverInstaller,
-} from "./host-screen.js";
+import { createDesktopHostScreen, screenDriverInstaller } from "./host-screen.js";
+import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
 
 const scope = { botId: "bot-1", signal: new AbortController().signal };
 

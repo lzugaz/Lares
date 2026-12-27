@@ -281,4 +281,10 @@ export const UK_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Він не засинатиме із закритою кришкою, поки під’єднаний до мережі. Вимкнення «Завжди увімкнено» поверне цей параметр Windows.",
   "Turn On": "Увімкнути",
+  "The Microsoft Store updates Lares.": "Lares оновлюється через Microsoft Store.",
+  "Lares can't start yet": "Lares поки не може запуститися",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "На цьому комп’ютері відкрито іншу копію Lares. Закрийте її через значок біля годинника, а потім знову відкрийте Lares.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares не вдалося скопіювати ваші налаштування з іншої копії на цьому комп’ютері. Закрийте її, звільніть місце на диску та знову відкрийте Lares.",
 };

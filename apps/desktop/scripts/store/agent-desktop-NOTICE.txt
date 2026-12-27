@@ -1,0 +1,6 @@
+This folder holds agent-desktop, used for screen control on Windows.
+
+agent-desktop, from https://github.com/vercel-labs/agent-desktop
+Copyright the agent-desktop authors.
+Licensed under the Apache License, Version 2.0 (LICENSE in this folder).
+It is the unmodified release build.

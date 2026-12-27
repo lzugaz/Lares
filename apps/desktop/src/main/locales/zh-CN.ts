@@ -263,4 +263,10 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "接通电源时，合上盖子它也会保持唤醒。关闭“始终开启”后，该 Windows 设置会恢复原样。",
   "Turn On": "开启",
+  "The Microsoft Store updates Lares.": "Lares 由 Microsoft Store 更新。",
+  "Lares can't start yet": "Lares 暂时无法启动",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "此电脑上还打开着另一个 Lares。请通过时钟旁的图标退出它，然后重新打开 Lares。",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares 无法从此电脑上的另一个副本复制你的设置。请关闭它并释放磁盘空间，然后重新打开 Lares。",
 };

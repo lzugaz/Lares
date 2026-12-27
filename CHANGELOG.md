@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - **Always on.** A switch at the bottom of the desktop app's sidebar, and in the tray menu, keeps a computer that runs Lares awake and reachable, and starts Lares when you sign in. On Windows it also keeps a plugged-in laptop awake with the lid closed, and puts your setting back when you turn it off.
+- **Windows:** a Microsoft Store package of the desktop app can be built. The Store signs it, so Smart App Control does not block it. The installer works as before.
 
 ### Fixed
 

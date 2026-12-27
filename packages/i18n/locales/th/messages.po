@@ -8451,6 +8451,11 @@ msgstr "อีเวนต์ Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "อิชชูบน GitHub เป็นสาธารณะ วางเฉพาะสิ่งที่คุณต้องการแชร์ และบอกว่าคำตอบมีอะไรผิด"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -13789,6 +13794,11 @@ msgstr "ตอบกลับ {replyToAddress}…"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Replying to {replyName}"
 msgstr "กำลังตอบกลับ {replyName}"
+
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "รายงานคำตอบนี้"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"

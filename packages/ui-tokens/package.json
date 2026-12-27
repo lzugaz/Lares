@@ -14,7 +14,8 @@
     "test": "vitest run --root ../.. packages/ui-tokens/src",
     "generate": "tsx src/generate-css.ts",
     "export:brand": "node scripts/export-brand.ts",
-    "export:app-icons": "node scripts/export-app-icons.ts"
+    "export:app-icons": "node scripts/export-app-icons.ts",
+    "export:store-tiles": "node scripts/export-store-tiles.ts"
   },
   "devDependencies": {
     "sharp": "0.35.5",

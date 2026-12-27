@@ -279,4 +279,10 @@ export const VI_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Máy sẽ vẫn thức khi gập nắp miễn là đang cắm điện. Tắt Luôn bật sẽ khôi phục cài đặt Windows đó.",
   "Turn On": "Bật",
+  "The Microsoft Store updates Lares.": "Microsoft Store sẽ cập nhật Lares.",
+  "Lares can't start yet": "Lares chưa thể khởi động",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Một bản Lares khác đang mở trên máy tính này. Thoát bản đó từ biểu tượng gần đồng hồ, rồi mở lại Lares.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares không thể sao chép cài đặt của bạn từ bản khác trên máy tính này. Hãy đóng bản đó, giải phóng dung lượng đĩa, rồi mở lại Lares.",
 };

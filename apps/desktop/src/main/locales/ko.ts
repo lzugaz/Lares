@@ -280,4 +280,10 @@ export const KO_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "전원이 연결되어 있는 동안에는 덮개를 닫아도 절전 모드로 전환되지 않습니다. 항상 켜기를 끄면 해당 Windows 설정이 원래대로 돌아갑니다.",
   "Turn On": "켜기",
+  "The Microsoft Store updates Lares.": "Microsoft Store에서 Lares를 업데이트합니다.",
+  "Lares can't start yet": "아직 Lares를 시작할 수 없습니다",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "이 컴퓨터에 다른 Lares가 열려 있습니다. 시계 옆의 아이콘에서 종료한 다음 Lares를 다시 여세요.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "이 컴퓨터의 다른 Lares에서 설정을 복사하지 못했습니다. 그 앱을 닫고 디스크 공간을 확보한 다음 Lares를 다시 여세요.",
 };
