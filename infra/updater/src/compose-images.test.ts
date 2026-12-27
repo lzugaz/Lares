@@ -196,7 +196,8 @@ describe("the images compose file", () => {
     );
   });
 
-  it("runs Whisper on a pinned image with no published port, reached only over the speech network", () => {
+  // compat-shim(after v0.23.0): answers transcription until the api has its own models.
+  it("keeps the previous transcriber on a pinned image, reached only over the speech network", () => {
     const whisper = compose.services.whisper;
     expect(whisper?.image).toMatch(/speaches:[\d.]+-cpu@sha256:[0-9a-f]{64}/);
     expect(whisper?.ports).toBeUndefined();
@@ -206,9 +207,10 @@ describe("the images compose file", () => {
       .filter(([, service]) => service.networks?.includes("models"))
       .map(([name]) => name);
     expect(sharing).toEqual(["whisper"]);
-    expect(compose.services.api?.environment?.LARES_LOCAL_TRANSCRIPTION_URL).toContain(
+    expect(compose.services.api?.environment?.LARES_PREVIOUS_TRANSCRIPTION_URL).toBe(
       "http://whisper:8000/v1",
     );
+    expect(compose.services.api?.environment?.LARES_SPEECH_MODELS_DIR).toBe("/data/speech-models");
     // Kept loaded between requests, on the Mac too.
     expect(whisper?.environment?.WHISPER__TTL).toBe("-1");
     const mac = readFileSync(

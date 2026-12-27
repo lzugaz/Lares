@@ -1,3 +1,4 @@
+import { bestEffort } from "@lares/logging/best-effort";
 // Bot voice on a Mac: Kokoro-82M on the CPU, served by Kokoro-FastAPI in its own VM of the
 // computer runtime and published on loopback only. The same image and digest as the Compose
 // stack; the model is part of the image, so nothing else is fetched. Transcription runs the
@@ -24,8 +25,15 @@ export const WHISPER_CONTAINER = "lares-whisper";
 export const WHISPER_IMAGE =
   "ghcr.io/speaches-ai/speaches:0.8.3-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8";
 
+/** The file the API writes in the models folder once every speech model is downloaded. */
+export const SPEECH_MODELS_DIRECTORY = "speech-models";
+export const SPEECH_MODELS_READY = "ready";
+
 /**
- * Bot transcription on a Mac: Whisper small, which the server downloads when the API first asks
+ * compat-shim(after v0.23.0): the transcriber of earlier releases. It runs only where it already
+ * exists and only until the API's own models are downloaded; then it is removed.
+ *
+ * Whisper small, which the server downloads when the API first asks
  * (about 500 MB, kept in the VM while it exists), so the VM needs a route out only for that.
  * The API asks for the model, and downloads it when the server lacks it.
  */
@@ -40,6 +48,17 @@ export const WHISPER_VM: HelperVm = {
     WHISPER__TTL: "-1",
     WHISPER__COMPUTE_TYPE: "int8",
   },
-  download: "Downloading the Whisper transcriber (about 1 GB, once).",
+  download: null,
   failure: "The Whisper transcriber could not be started",
 };
+
+/** Its model and image are the old download; a failure leaves them for the next start. */
+export async function removePreviousTranscriber(run: (args: string[]) => Promise<unknown>) {
+  for (const args of [
+    ["stop", "--time", "10", WHISPER_VM.container],
+    ["rm", WHISPER_VM.container],
+    ["image", "rm", WHISPER_VM.image],
+  ]) {
+    await bestEffort("remove the previous transcriber", run(args));
+  }
+}

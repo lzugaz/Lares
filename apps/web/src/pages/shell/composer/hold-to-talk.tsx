@@ -6,7 +6,7 @@ import { ArrowUp, ChevronUp, Lock, Mic, Trash2 } from "lucide-react";
 import type { PointerEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconTooltip } from "../../../components/IconTooltip";
-import { dictation } from "../../../lib/calls/dictation";
+import { dictation, transcriptionLanguage } from "../../../lib/calls/dictation";
 import { rpc } from "../../../lib/query/rpc.js";
 
 /** How far the finger travels up before the recording locks hands-free. */
@@ -88,7 +88,10 @@ export function useHoldToTalk({
       setRecording(next);
       // The model loads while the person speaks, not after.
       if (transcribe)
-        void bestEffort("warm the transcriber", rpc.voice.warm({ listeningOnly: true }));
+        void bestEffort(
+          "warm the transcriber",
+          rpc.voice.warm({ listeningOnly: true, language: transcriptionLanguage() }),
+        );
       void dictation.listen({
         mode: "hold",
         transcribe,

@@ -1,4 +1,5 @@
 import {
+  localTranscriber,
   WHISPER_VOICE_PROVIDER_ID,
   WhisperVoiceProvider,
   whisperTranscriptionUrl,
@@ -62,21 +63,27 @@ export function warmTranscriber(load: () => Promise<unknown>): Promise<void> {
 /** Downloads and loads the local transcriber when the API starts, so no one waits for it. */
 export async function warmLocalTranscriber(
   signal: AbortSignal,
-  provider = new WhisperVoiceProvider({ baseUrl: whisperTranscriptionUrl() }),
-  enabled = whisperTranscriptionUrl() !== undefined,
+  env: NodeJS.ProcessEnv = process.env,
 ) {
-  if (!enabled) return;
   const context = { operationId: "voice-warm", traceId: "voice-warm", spaceId: "", userId: "" };
-  await retry(
-    () =>
-      warmTranscriber(() =>
-        provider.transcribe(
-          { audio: silentWav(), mimeType: "audio/wav", language: "en", apiKey: "" },
-          { ...context, signal },
-        ),
-      ),
-    { attempts: STARTUP_ATTEMPTS, delayMs: STARTUP_RETRY_MS, retryable: () => true, signal },
-  );
+  const builtIn = localTranscriber(env);
+  const server = whisperTranscriptionUrl(env);
+  if (!builtIn && !server) return;
+  const load = builtIn
+    ? () => builtIn.prepare(signal, env.LARES_PREVIOUS_SPEECH_CACHE_DIR?.trim() || undefined)
+    : () =>
+        warmTranscriber(() =>
+          new WhisperVoiceProvider({ baseUrl: server }).transcribe(
+            { audio: silentWav(), mimeType: "audio/wav", language: "en", apiKey: "" },
+            { ...context, signal },
+          ),
+        );
+  await retry(load, {
+    attempts: STARTUP_ATTEMPTS,
+    delayMs: STARTUP_RETRY_MS,
+    retryable: () => true,
+    signal,
+  });
 }
 
 /**
@@ -86,7 +93,7 @@ export async function warmLocalTranscriber(
 export async function warmVoice(
   deps: VoiceDeps,
   actor: Actor,
-  { listeningOnly = false }: { listeningOnly?: boolean } = {},
+  { listeningOnly = false, language }: { listeningOnly?: boolean; language?: string } = {},
 ) {
   const context = voiceContext(actor, AbortSignal.timeout(SPEAK_TIMEOUT_MS));
   const local = async (operation: "synthesize" | "transcribe") => {
@@ -106,7 +113,12 @@ export async function warmVoice(
   ]);
   const listen = () =>
     recognition?.provider.transcribe?.(
-      { audio: silentWav(), mimeType: "audio/wav", language: "en", apiKey: recognition.apiKey },
+      {
+        audio: silentWav(),
+        mimeType: "audio/wav",
+        language: language ?? "en",
+        apiKey: recognition.apiKey,
+      },
       context,
     ) ?? Promise.resolve();
   await Promise.all([

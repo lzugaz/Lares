@@ -235,10 +235,17 @@ export const modelsRpc = {
   voice: {
     /**
      * Loads the speech models that run on the server, before a call or a microphone press needs
-     * them. `listeningOnly` leaves the voice that speaks alone.
+     * them. `listeningOnly` leaves the voice that speaks alone; `language` picks the transcriber.
      */
     warm: oc
-      .input(z.object({ listeningOnly: z.boolean().optional() }).optional())
+      .input(
+        z
+          .object({
+            listeningOnly: z.boolean().optional(),
+            language: z.string().max(35).optional(),
+          })
+          .optional(),
+      )
       .output(z.object({ ok: z.literal(true) })),
     catalog: oc.output(z.array(VoiceCatalogEntrySchema)),
     status: oc.input(settingsScopeInput.optional()).output(VoiceStatusSchema),
