@@ -54,17 +54,12 @@ import { preferencesChanges } from "../../lib/query/space-changes";
 import { useBoundSpaceId, useSpaceRpc } from "../../lib/query/space-rpc";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
-import { isComposingKey } from "../shell/shell-shortcuts";
+import { blurOnEnter } from "./blur-on-enter";
+import { LiveCallSettings } from "./LiveCallSettings";
 import { SpeechOnlyNote } from "./SpeechOnlyNote";
 import { useVoiceSample } from "./use-voice-sample";
 import { VoiceModelConnectionActions } from "./voice-model-connection-actions";
 import { voiceProviderOptions } from "./voice-provider-options";
-
-function blurOnEnter(event: React.KeyboardEvent<HTMLInputElement>) {
-  if (event.key !== "Enter" || isComposingKey(event.nativeEvent)) return;
-  event.preventDefault();
-  event.currentTarget.blur();
-}
 
 export function VoiceSettingsOverlay({
   onClose,
@@ -942,6 +937,7 @@ export function VoiceSettingsOverlay({
               }
             />
           ) : null}
+          {scope === "account" ? <LiveCallSettings disabled={busy} /> : null}
           {scope === "account" ? (
             <SettingsSwitchRow
               label={t`Detect call language automatically`}

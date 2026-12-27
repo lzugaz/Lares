@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Trả lời"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "Trả lời trên màn hình."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "Không thể lưu tệp"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Không lưu được nhóm"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Không thể lưu cuộc gọi trực tiếp"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9693,6 +9701,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Không có cập nhật trực tiếp cho bảng."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Mô hình cuộc gọi trực tiếp"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Cuộc gọi trực tiếp"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Không thể khởi động Live trên máy tính này."
@@ -9708,6 +9724,14 @@ msgstr "Cập nhật bảng trực tiếp không khả dụng."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Cài đặt cập nhật trực tiếp"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "Không thể kết nối giọng nói trực tiếp."
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "Giọng nói trực tiếp đã ngắt kết nối."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16061,6 +16085,10 @@ msgstr "Nhận quyền điều khiển để chỉnh sửa"
 msgid "Talk anytime"
 msgstr "Nói chuyện bất cứ lúc nào"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Trò chuyện theo thời gian thực. {name} tính phí vào tài khoản của bạn theo từng phút."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "Nói chuyện trong khi bot thao tác trên máy tính của bạn."
@@ -17684,6 +17712,10 @@ msgstr "Dùng máy chủ ntfy của riêng tôi"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "Dùng gói đăng ký hoặc API key của tôi"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Dùng giọng nói thường"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

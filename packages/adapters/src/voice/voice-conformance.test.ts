@@ -354,6 +354,9 @@ describe.each(kinds)("%s voice conformance", (kind) => {
     expect(described.capabilities.transcribe).toBe(definition.catalog.transcribe);
     expect(typeof provider.transcribe === "function").toBe(definition.catalog.transcribe);
     expect(Boolean(described.capabilities.languages)).toBe(Boolean(definition.catalog.languages));
+    expect(Boolean(described.capabilities.liveCall)).toBe(Boolean(definition.catalog.liveCall));
+    expect(typeof provider.openLiveCall === "function").toBe(Boolean(definition.catalog.liveCall));
+    expect(typeof provider.endLiveCall === "function").toBe(Boolean(definition.catalog.liveCall));
   });
 
   it.skipIf(definition.transcribeOnly)(

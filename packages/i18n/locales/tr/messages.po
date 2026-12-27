@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Yanıtla"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "Ekrandan yanıtlayın."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "Dosya kaydedilemedi"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Grup kaydedilemedi"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Canlı aramalar kaydedilemedi"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9693,6 +9701,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Canlı pano güncellemeleri kullanılamıyor."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Canlı arama modeli"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Canlı aramalar"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live bu bilgisayarda başlatılamadı."
@@ -9708,6 +9724,14 @@ msgstr "Canlı tablo güncellemeleri kullanılamıyor."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Canlı güncelleme ayarları"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "Canlı sese bağlanılamadı."
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "Canlı ses bağlantısı kesildi."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16061,6 +16085,10 @@ msgstr "Düzenlemek için kontrolü devralın"
 msgid "Talk anytime"
 msgstr "İstediğin zaman konuş"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Gerçek zamanlı konuşun. {name} her dakika için hesabınızdan ücret alır."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "Bot bilgisayarınızda çalışırken konuşun."
@@ -17684,6 +17712,10 @@ msgstr "Kendi ntfy sunucumu kullan"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "Aboneliğimi veya API anahtarımı kullan"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Normal sesi kullan"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

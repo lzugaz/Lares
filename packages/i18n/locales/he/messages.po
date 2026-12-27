@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "תשובה"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "יש לענות על המסך."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "לא ניתן לשמור את הקובץ"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "לא ניתן לשמור את הקבוצה"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "לא ניתן היה לשמור את השיחות החיות"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9693,6 +9701,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "עדכונים חיים של הלוח אינם זמינים."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "מודל לשיחות חיות"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "שיחות חיות"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "לא ניתן להפעיל את Live במחשב הזה."
@@ -9708,6 +9724,14 @@ msgstr "עדכוני טבלאות בזמן אמת אינם זמינים."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "הגדרות עדכונים חיים"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "לא ניתן היה לחבר את הקול החי."
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "הקול החי התנתק."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16061,6 +16085,10 @@ msgstr "קבל שליטה כדי לערוך"
 msgid "Talk anytime"
 msgstr "לדבר בכל רגע"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "דברו בזמן אמת. {name} מחייב את החשבון שלכם על כל דקה."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "דברו בזמן שבוט עובד על המחשב שלכם."
@@ -17684,6 +17712,10 @@ msgstr "להשתמש בשרת ntfy שלי"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "שימוש במנוי או במפתח API שלי"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "להשתמש בקול הרגיל"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

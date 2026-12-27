@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "कॉल उठाएँ"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "इसका जवाब स्क्रीन पर दें।"
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "फ़ाइल सहेजी नहीं जा सकी"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "समूह सहेजा नहीं जा सका"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "लाइव कॉल सहेजे नहीं जा सके"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9693,6 +9701,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "बोर्ड के लाइव अपडेट उपलब्ध नहीं हैं।"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "लाइव कॉल मॉडल"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "लाइव कॉल"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "इस कंप्यूटर पर Live शुरू नहीं हो सका।"
@@ -9708,6 +9724,14 @@ msgstr "तालिका के लाइव अपडेट उपलब्�
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "लाइव अपडेट सेटिंग्स"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "लाइव आवाज़ कनेक्ट नहीं हो सकी।"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "लाइव आवाज़ डिस्कनेक्ट हो गई।"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16061,6 +16085,10 @@ msgstr "संपादित करने के लिए नियंत्�
 msgid "Talk anytime"
 msgstr "कभी भी बात करें"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "रीयल टाइम में बात करें। {name} हर मिनट का शुल्क आपके खाते से लेता है।"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "बोलिए, जबकि बॉट आपके कंप्यूटर पर काम करता है।"
@@ -17684,6 +17712,10 @@ msgstr "मेरा अपना ntfy सर्वर इस्तेमाल 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "मेरा सब्सक्रिप्शन या API कुंजी उपयोग करें"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "सामान्य आवाज़ का उपयोग करें"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."

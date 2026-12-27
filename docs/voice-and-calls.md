@@ -80,6 +80,33 @@ To stop bots from ringing you, turn off **Bots can call me** in **Settings → V
 default. You can still call them. A server operator can turn bot calls off for everyone with
 `PHONE_CALLS_ENABLED=false`, which hides the switch.
 
+## Live calls
+
+A live call uses a speech-to-speech service, so the bot answers right away and stops the moment
+you talk over it. It is off until you turn it on, and it is not free: **the provider charges your
+own account for each minute**, on top of what your bot's model costs for the work it does.
+
+1. Connect **OpenAI** in **Settings → Voice** with your own **API key**.
+2. Turn on **Live calls**. **Live call model** suggests the provider's models; leave it empty for
+   the default, or type another model's id.
+3. Call a bot as usual. The first time, Lares asks before sharing your voice with the provider.
+
+The live voice gets the bot's name, its instructions and the recent chat. It has one tool: it hands
+anything that needs doing to the bot, says it is on it, and tells you the result when the bot has
+it. The bot's tools, approvals, memory and spending limits work as they do in chat. Approvals and
+codes are never given by voice: while one is waiting, answer it on screen.
+
+Your audio goes straight from the browser to the provider. Your key stays on your server, which
+opens the call and controls it. The call ends when you hang up or close the page, after a few
+minutes with nobody speaking, and after 30 minutes at the latest. You can have one live call at a
+time.
+
+If it cannot connect or drops, the call says so and offers **Use normal voice**, which carries on
+the same call. Lares never switches to a paid service on its own.
+
+Live calls work on web and desktop, with one bot. Group calls, calls a bot makes to a business,
+and the mobile app use the normal voice. With privacy mode on, live calls are unavailable.
+
 ## Get a notification, text or call when a bot needs you
 
 A bot can reach you when it needs you and the chat may not be open: an approval, a question, or a

@@ -879,6 +879,9 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["voice/models", { provider: "openrouter" }],
       ["voice/prepare", { text: "Nope" }],
       ["voice/setSpeechModel"],
+      ["voice/setLiveCall", { provider: null, model: "" }],
+      ["voice/startLiveCall", { botId: "missing-bot", callId: "call", offer: "sdp" }],
+      ["voice/endLiveCall", { botId: "missing-bot", ref: "missing-call" }],
       ["analytics/screen"],
       ["analytics/modelSignInStep"],
       ["aiConsent/status"],
@@ -1223,6 +1226,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["artifacts/get", { botId: ownerBot.id, artifactId: ownerArtifact.id }],
       ["export/bot", { botId: ownerBot.id }],
       ["voice/prepare", { text: "stolen speech", botId: ownerBot.id }],
+      ["voice/startLiveCall", { botId: ownerBot.id, callId: "stolen", offer: "sdp" }],
+      ["voice/endLiveCall", { botId: ownerBot.id, ref: "stolen-call" }],
     ];
     await Promise.all(
       botIdCalls.map(([procedure, input]) => expectDenied(app, intruder, procedure, input)),

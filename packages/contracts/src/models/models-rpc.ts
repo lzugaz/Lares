@@ -318,5 +318,38 @@ export const modelsRpc = {
         }),
       )
       .output(z.object({ ready: z.boolean(), utterances: z.array(z.string()) })),
+    /** Turns live calls on with a connected provider, or off with a null one. */
+    setLiveCall: oc
+      .input(z.object({ provider: z.string().min(1).nullable(), model: z.string().max(64) }))
+      .output(VoiceStatusSchema),
+    /** Starts a live call with the caller's own bot; the key stays on the server. */
+    startLiveCall: oc
+      .input(
+        z.object({
+          botId: Id,
+          callId: z
+            .string()
+            .min(1)
+            .max(64)
+            .regex(/^[^:]+$/),
+          /** The browser's WebRTC session description. */
+          offer: z.string().min(1).max(64_000),
+          /** What the bot says first on a call it placed. */
+          opening: z.string().max(2000).optional(),
+        }),
+      )
+      .output(z.object({ answer: z.string(), ref: z.string() })),
+    endLiveCall: oc
+      .input(
+        z.object({
+          botId: Id,
+          ref: z
+            .string()
+            .min(1)
+            .max(200)
+            .regex(/^[\w-]+$/),
+        }),
+      )
+      .output(z.object({ ok: z.literal(true) })),
   },
 };

@@ -33,6 +33,11 @@ const REALTIME_VOICES = new Set([
   "verse",
 ]);
 
+/** The chosen voice where the realtime models speak it, else their default. */
+export function realtimeVoice(voiceId: string | undefined): string {
+  return voiceId && REALTIME_VOICES.has(voiceId) ? voiceId : DEFAULT_VOICE;
+}
+
 interface ServerEvent {
   type?: string;
   delta?: string;
@@ -82,8 +87,7 @@ export function openOpenAIRealtimeSession(
   for (const signal of signals) signal.addEventListener("abort", onAbort, { once: true });
 
   const language = voiceLanguageHint(request.language);
-  const voice =
-    request.voiceId && REALTIME_VOICES.has(request.voiceId) ? request.voiceId : DEFAULT_VOICE;
+  const voice = realtimeVoice(request.voiceId);
 
   const session: RealtimeVoiceSession = {
     appendAudio: (audio) => send({ type: "input_audio_buffer.append", audio }),

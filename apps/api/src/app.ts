@@ -116,6 +116,7 @@ import { createBillingService } from "./billing/billing.js";
 import { mountBillingRoutes } from "./billing/billing-webhook.js";
 import { mountBotAccess, prepareMcpAuthorization } from "./bot-access/public-api-routes.js";
 import { mountBotAvatarFiles } from "./bots/bot-avatar-file.js";
+import { createLiveCalls } from "./calls/live-call.js";
 import { configuredSpeechSummary } from "./calls/speech-summary.js";
 import { mountVoiceHttpRoutes } from "./calls/voice.js";
 import { startHomeRetention } from "./computers/home-retention.js";
@@ -665,7 +666,9 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       enabled: (spaceId) => meetings.enabled(spaceId),
     });
   const pluginMarketplace = createPluginMarketplace(pluginMarketplaceRead);
+  const liveCalls = createLiveCalls();
   const routerDeps: RouterDeps = {
+    liveCalls,
     phoneCalls: phoneCalls.service,
     organizationLoginBrowser: await organizationLoginBrowser(env.encryptionKey),
     // The server's own screen is independent of a routine's paired-computer approval.
@@ -960,7 +963,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
         // Abort boot waits and run claims first; ordinary requests still finish.
         shutdown.abort();
         // Aborted runs and live phone calls hand themselves back while realtime is still open.
-        const runsStopped = Promise.all([runs?.stop(), phoneCalls.drain()]);
+        const runsStopped = Promise.all([runs?.stop(), phoneCalls.drain(), liveCalls.closeAll()]);
         // The next release polls for chat messages now; replies from turns still running send.
         await messagingRuntime?.stopReceiving();
         await options.connectionsClosed;

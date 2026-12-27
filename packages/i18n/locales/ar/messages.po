@@ -2119,6 +2119,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "رد"
 
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Answer it on screen."
+msgstr "أجب على الشاشة."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -5837,6 +5841,10 @@ msgstr "تعذّر حفظ الملف"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "تعذّر حفظ المجموعة"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "تعذّر حفظ المكالمات المباشرة"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -9693,6 +9701,14 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "التحديثات المباشرة للوحة غير متاحة."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "نموذج المكالمات المباشرة"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "المكالمات المباشرة"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "تعذّر بدء Live على هذا الكمبيوتر."
@@ -9708,6 +9724,14 @@ msgstr "تحديثات الجداول المباشرة غير متاحة."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "إعدادات التحديث المباشر"
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice couldn't connect."
+msgstr "تعذّر الاتصال بالصوت المباشر."
+
+#: apps/web/src/lib/calls/call-session.ts
+msgid "Live voice disconnected."
+msgstr "انقطع الصوت المباشر."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -16061,6 +16085,10 @@ msgstr "تولَّ التحكم للتحرير"
 msgid "Talk anytime"
 msgstr "تحدّث في أي وقت"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "تحدّث في الوقت الفعلي. يحاسبك {name} على كل دقيقة."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
 msgstr "تحدّث بينما يعمل البوت على حاسوبك."
@@ -17684,6 +17712,10 @@ msgstr "استخدام خادم ntfy الخاص بي"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use my subscription or API key"
 msgstr "استخدام اشتراكي أو مفتاح API"
+
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "استخدام الصوت العادي"
 
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."
