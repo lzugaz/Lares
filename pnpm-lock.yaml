@@ -519,8 +519,8 @@ importers:
         specifier: 58.0.16
         version: 58.0.16(expo@58.1.2)(react-native@0.88.2(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       expo-crypto:
-        specifier: 58.0.7
-        version: 58.0.7(expo@58.1.2)
+        specifier: 58.0.9
+        version: 58.0.9(expo@58.1.2)
       expo-document-picker:
         specifier: 58.0.5
         version: 58.0.5(expo@58.1.2)
@@ -8742,8 +8742,8 @@ packages:
       expo: '*'
       react-native: '*'
 
-  expo-crypto@58.0.7:
-    resolution: {integrity: sha512-g+4i4UpqQ5jNy1VPRvVVvr9aIdh8WwvxbpwL2ntiSESDRsXyVSeb8JM6tHVdC3b9J2nGxjtrhrsaWOo0jbSxlA==}
+  expo-crypto@58.0.9:
+    resolution: {integrity: sha512-+3IFQfHZKpGBxdtKQuCGB24HfnL7ZPq1HAVTjlO5LXwu+cqt4dvgRIDrCs07HPMj+a+ZRQnVrKDbXoo1Yq+PxQ==}
     peerDependencies:
       expo: '*'
 
@@ -21647,7 +21647,7 @@ snapshots:
       - supports-color
       - typescript
 
-  expo-crypto@58.0.7(expo@58.1.2):
+  expo-crypto@58.0.9(expo@58.1.2):
     dependencies:
       expo: 58.1.2(5a172f6bb9428aab5aeb20f81e164c0e)
 

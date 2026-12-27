@@ -1,6 +1,7 @@
 /** The paired computers this phone holds keys for, and a connection to each one in use. */
 import type { PairingComputer } from "@lares/contracts";
 import { computerOrigin } from "@lares/contracts";
+import { bestEffort } from "@lares/logging/best-effort";
 import type { ComputerConnectionState, ComputerTarget, WireSocket } from "@lares/relay-protocol";
 import {
   ComputerConnection,
@@ -52,7 +53,7 @@ function connect(saved: SavedComputer, pairingSecret?: Uint8Array): ComputerConn
     onAddresses: (lan) => {
       saved.lan = lan;
       // Before pairing finishes there is nothing to update yet.
-      if (!pairing.has(origin)) void save(saved).catch(() => undefined);
+      if (!pairing.has(origin)) void bestEffort("remember the computer's address", save(saved));
     },
   });
 }
