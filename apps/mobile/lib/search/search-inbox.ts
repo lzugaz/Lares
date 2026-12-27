@@ -67,7 +67,7 @@ export function subscribeSearchInbox(listener: () => void): () => void {
 }
 
 /** The session and server a request started in, so its answer can be matched to them. */
-export type SearchInboxSession = { generation: number; apiBase: string };
+type SearchInboxSession = { generation: number; apiBase: string };
 
 export function searchInboxSession(): SearchInboxSession {
   return { generation: currentSessionGeneration(), apiBase: currentApiBase() };

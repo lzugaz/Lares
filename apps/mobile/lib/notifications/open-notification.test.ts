@@ -41,14 +41,7 @@ function rootWithChatStack(routes: NavigationState["routes"]): NavigationState {
     key: "app-stack",
     index: routes.length - 1,
     routeKeySeq: routes.length,
-    routeNames: [
-      "index",
-      "thread",
-      "group-thread",
-      "settings",
-      "new-chat",
-      "new-bot",
-    ],
+    routeNames: ["index", "thread", "group-thread", "settings", "new-chat", "new-bot"],
     routes,
   };
   return {

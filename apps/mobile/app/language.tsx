@@ -1,4 +1,5 @@
 import { APP_LOCALE_LABELS, reportUiLocale } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { SettingsGroup, SettingsRow } from "../components/settings/settings-group";
@@ -25,16 +26,20 @@ export default function Language() {
     save: async (code: UiLocale, send) => {
       await setUiLocale(code);
       // Emails follow the app's language too; a failure leaves the next app start to save it.
-      void reportUiLocale(getActiveUiLocale, (locale) =>
-        send("preferences/update", { locale }),
-      ).catch(() => undefined);
+      void bestEffort(
+        "Save the language for emails",
+        reportUiLocale(getActiveUiLocale, (locale) => send("preferences/update", { locale })),
+      );
       // Native notification copy follows the locale, but a failure there must
       // not read as a failed language change: the choice is already applied.
-      await resumeLiveNotifications(
-        currentApiBase(),
-        await loadSessionToken(),
-        selectedSpaceId() ?? "",
-      ).catch(() => undefined);
+      await bestEffort(
+        "Restart live notifications in the new language",
+        resumeLiveNotifications(
+          currentApiBase(),
+          await loadSessionToken(),
+          selectedSpaceId() ?? "",
+        ),
+      );
     },
   });
   const saving = change.pending;

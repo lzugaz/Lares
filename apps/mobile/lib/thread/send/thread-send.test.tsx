@@ -46,7 +46,10 @@ const { useThreadSend } = await import("./thread-send");
 const { deliverSend } = feedbackModule;
 
 type Sender = ReturnType<typeof useThreadSend>;
-const card = (id: string, pageId: string): { id: string; role: "bot"; blocks: MessageBlock[] } => ({
+const _card = (
+  id: string,
+  pageId: string,
+): { id: string; role: "bot"; blocks: MessageBlock[] } => ({
   id,
   role: "bot",
   blocks: [{ kind: "page", pageId, version: 1, title: `Page ${pageId}` }],

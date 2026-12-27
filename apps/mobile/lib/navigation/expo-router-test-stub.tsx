@@ -44,16 +44,13 @@ export const useRouter = vi.fn(() => router);
 export const useNavigationContainerRef = vi.fn(() => navigationRef);
 export const useNavigation = vi.fn(() => navigation);
 export const useLocalSearchParams = vi.fn((): Record<string, string | undefined> => ({}));
-export const useGlobalSearchParams = vi.fn((): Record<string, string | undefined> => ({}));
 export const usePathname = vi.fn(() => "/");
-export const useSegments = vi.fn((): string[] => []);
 export const useIsFocused = vi.fn(() => true);
 export const useRoute = vi.fn(() => ({ key: "route", name: "index", params: {} }));
 const allowRemoval = vi.fn();
-export const usePreventRemove = vi.fn(() => allowRemoval);
 
 /** Runs while mounted, and again when the callback changes, as on a focused screen. */
-export function useFocusEffect(effect: () => undefined | void | (() => void)) {
+export function useFocusEffect(effect: () => undefined | undefined | (() => void)) {
   useEffect(effect, [effect]);
 }
 
@@ -82,12 +79,9 @@ const fakes = [
   useNavigationContainerRef,
   useNavigation,
   useLocalSearchParams,
-  useGlobalSearchParams,
   usePathname,
-  useSegments,
   useIsFocused,
   useRoute,
-  usePreventRemove,
   allowRemoval,
   Redirect,
 ];

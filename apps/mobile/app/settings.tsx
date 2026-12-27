@@ -1,5 +1,5 @@
 import { AI_PRIVACY_URL } from "@lares/contracts";
-import { accountDisplay, APP_LOCALE_LABELS } from "@lares/core";
+import { APP_LOCALE_LABELS, accountDisplay } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";

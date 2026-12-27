@@ -1,4 +1,4 @@
-import type { Artifact, RpcInput, RpcOutput } from "@lares/contracts";
+import type { Artifact, RpcInput } from "@lares/contracts";
 import { rpc } from "../api/api";
 import type { MobileArtifactTarget } from "./artifact-open";
 
@@ -9,8 +9,6 @@ import type { MobileArtifactTarget } from "./artifact-open";
  * of their own.
  */
 export const ARTIFACT_DOWNLOAD_TIMEOUT_MS = 120_000;
-
-export type MobileArtifactSummary = RpcOutput<"artifacts/listSpace">["items"][number];
 
 export function listSpaceArtifacts(input: RpcInput<"artifacts/listSpace">) {
   return rpc("artifacts/listSpace", input);

@@ -255,10 +255,13 @@ describe("inbox row actions", () => {
     // Only a bot has notifications to silence.
     [{ unread: false, pinned: false, notifyOnFinish: true }, "unread", ["pin", "mute"]],
     [{ unread: true, pinned: true, notifyOnFinish: false }, "read", ["unpin", "unmute"]],
-  ] as const)("offers read state leading, then pin and mute trailing for %o", (chat, first, rest) => {
-    expect(inboxRowActions(chat)).toEqual({ leading: first, trailing: rest });
-    expect(inboxRowActionList(chat)).toEqual([first, ...rest]);
-  });
+  ] as const)(
+    "offers read state leading, then pin and mute trailing for %o",
+    (chat, first, rest) => {
+      expect(inboxRowActions(chat)).toEqual({ leading: first, trailing: rest });
+      expect(inboxRowActionList(chat)).toEqual([first, ...rest]);
+    },
+  );
 
   it("targets bots and groups by their own id", () => {
     expect(chatTarget("bot", "b1")).toEqual({ botId: "b1" });

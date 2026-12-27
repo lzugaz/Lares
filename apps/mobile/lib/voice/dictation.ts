@@ -39,7 +39,7 @@ const FATAL_ERRORS = new Set([
 /** Recoverable errors that indicate failure if the last empty attempt still has one. */
 const TRANSIENT_ERRORS = new Set(["client", "busy", "network", "unknown", "too-many-requests"]);
 
-export type DictationGiveUp = "idle" | "failed";
+type DictationGiveUp = "idle" | "failed";
 
 type ResultEvent = { isFinal: boolean; results: { transcript: string }[] };
 type ErrorEvent = { error?: string };

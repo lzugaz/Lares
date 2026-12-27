@@ -178,18 +178,13 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
   const { snap, composingBots, showingSaved } = history;
   const needsModel = uploadConfig?.needsModel;
 
-  const {
-    mentionBots,
-    mentionGroups,
-    rosterSource,
-    refreshMentionBots,
-    refreshMentionRoster,
-  } = useThreadBots({
-    botId,
-    groupId,
-    name,
-    activeBotId,
-  });
+  const { mentionBots, mentionGroups, rosterSource, refreshMentionBots, refreshMentionRoster } =
+    useThreadBots({
+      botId,
+      groupId,
+      name,
+      activeBotId,
+    });
   // Until the chat's own roster arrives, the bot as the inbox last loaded it.
   const inboxBot = useInboxBot(botId);
   const currentBot =
@@ -368,8 +363,10 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     [router],
   );
 
-  const { runError, normalizedRunError, retry, detailsOpen, setDetailsOpen } =
-    useThreadRunError(snap?.run, { botId, groupId, userId, isCurrentTarget });
+  const { runError, normalizedRunError, retry, detailsOpen, setDetailsOpen } = useThreadRunError(
+    snap?.run,
+    { botId, groupId, userId, isCurrentTarget },
+  );
 
   // Event actions read the latest committed screen state without invalidating settled rows.
   const jump = useCallback(

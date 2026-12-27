@@ -1,10 +1,9 @@
 import { IOS_APP_STORE_URL } from "@lares/contracts";
-import { useQuery } from "@tanstack/react-query";
 import * as Application from "expo-application";
 import { Linking, Platform } from "react-native";
 import { queryClient } from "../query/query";
 
-export const OFFICIAL_BUNDLE_ID = "dev.uselares.app";
+const OFFICIAL_BUNDLE_ID = "dev.uselares.app";
 const STORE_LOOKUP_URL = "https://itunes.apple.com/lookup";
 
 /** True when dotted version `latest` is ahead of `current`; false when either is unreadable. */
@@ -61,24 +60,6 @@ export async function fetchStoreListing(bundleId: string): Promise<StoreListing 
   return typeof result?.version === "string"
     ? { version: result.version, url: validStoreUrl(result.trackViewUrl) }
     : null;
-}
-
-/** Whether the App Store has a newer native build with a usable listing. iOS only. */
-export function useStoreUpdateAvailable(): boolean {
-  const bundleId = Platform.OS === "ios" ? Application.applicationId : null;
-  const installed = Application.nativeApplicationVersion;
-  const { data } = useQuery(
-    {
-      queryKey: storeListingKey(bundleId),
-      queryFn: () => fetchStoreListing(bundleId ?? ""),
-      enabled: Boolean(bundleId && installed),
-      staleTime: 60 * 60_000,
-    },
-    queryClient,
-  );
-  return Boolean(
-    data && installed && listingUrl(bundleId, data) && isNewerVersion(data.version, installed),
-  );
 }
 
 export function openStoreListing(): void {

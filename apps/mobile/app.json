@@ -107,12 +107,8 @@
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
-        "UIBackgroundModes": [
-          "remote-notification"
-        ],
-        "NSUserActivityTypes": [
-          "INSendMessageIntent"
-        ],
+        "UIBackgroundModes": ["remote-notification"],
+        "NSUserActivityTypes": ["INSendMessageIntent"],
         "CFBundleDisplayName": "Lares"
       },
       "entitlements": {
@@ -121,9 +117,7 @@
       }
     },
     "android": {
-      "blockedPermissions": [
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
-      ],
+      "blockedPermissions": ["android.permission.READ_MEDIA_VISUAL_USER_SELECTED"],
       "package": "dev.uselares.app",
       "versionCode": 1,
       "softwareKeyboardLayoutMode": "resize",

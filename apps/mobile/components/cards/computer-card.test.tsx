@@ -88,11 +88,7 @@ const button = (label: string) =>
 const releases = () => mocks.rpc.mock.calls.filter(([path]) => path === "computer/release");
 
 async function render() {
-  await act(async () =>
-    root.render(
-      <ComputerCard block={block} botId="bot-1" runId="run-1" />,
-    ),
-  );
+  await act(async () => root.render(<ComputerCard block={block} botId="bot-1" runId="run-1" />));
 }
 
 it("sends one answer for a double tap, staying busy after it", async () => {

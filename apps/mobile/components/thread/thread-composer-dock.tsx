@@ -4,7 +4,7 @@ import { typeScale } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { useContext, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Image, Platform, Pressable, Text, TextInput, View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated";
@@ -76,10 +76,10 @@ export function ThreadComposerDock({
   // dual-screen phone) keep it just above the indicator.
   const fullHeightPhone = Platform.OS === "ios" && !Platform.isPad && insets.top > 0;
   const composerRestingPadding = fullHeightPhone
-      ? insets.bottom
-      : Platform.OS === "ios"
-        ? Math.max(insets.bottom - 14, 8)
-        : Math.max(insets.bottom + 12, 24);
+    ? insets.bottom
+    : Platform.OS === "ios"
+      ? Math.max(insets.bottom - 14, 8)
+      : Math.max(insets.bottom + 12, 24);
   // Hands the composer from the keyboard to the safe area as the keyboard moves, so it never
   // dips into the home indicator and then jumps back up.
   const composerKeyboardPadding = useAnimatedStyle(() => ({

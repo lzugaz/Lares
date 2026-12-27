@@ -336,4 +336,3 @@ describe("native sheet behavior", () => {
     expect(mocks.styles.at(-1)).toEqual({ maxHeight: 852, height: undefined });
   });
 });
-

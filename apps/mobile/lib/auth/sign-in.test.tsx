@@ -9,16 +9,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import SignIn from "../../app/sign-in";
 import { rpc } from "../api/api";
 import type * as Endpoint from "../api/endpoint";
-import { settledSessionToken } from "../api/session";
 import type { NativeActionButtonProps } from "../native/native-controls";
 import { confirmUnsentSendLoss } from "../thread/send/unsent-send-warning";
-import {
-  passwordResetCapabilities,
-  sendSignInCode,
-  signIn,
-  signInWithCode,
-  signUp,
-} from "./api-auth";
+import { passwordResetCapabilities, sendSignInCode, signIn, signInWithCode } from "./api-auth";
 import { passkeySignInAvailable, signInWithPasskey } from "./passkey";
 import { continueWithSso } from "./sso";
 

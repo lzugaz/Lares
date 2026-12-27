@@ -136,14 +136,11 @@ function Chats() {
   useSpaceChanges("preferences", loadBots, shown);
   useEffect(() => onInboxChanged(() => void refreshBots().catch(() => undefined)), [refreshBots]);
 
-  const { pending, run } = useChatActions(loadBots);
+  const { overrides: pending, run } = useChatActions(loadBots);
   const chatSpaces = useMemo(
     () =>
       me
-        ? [
-            { id: me.spaceId, bots, groups },
-            ...spaces.filter((space) => space.id !== me.spaceId),
-          ]
+        ? [{ id: me.spaceId, bots, groups }, ...spaces.filter((space) => space.id !== me.spaceId)]
         : [],
     [me, bots, groups, spaces],
   );
@@ -292,7 +289,11 @@ function Chats() {
     <Text style={styles.empty}>{t`No results`}</Text>
   ) : (
     <View style={styles.empty}>
-      <NativeActionButton label={t`New chat`} fill={false} onPress={() => router.push("/new-chat")} />
+      <NativeActionButton
+        label={t`New chat`}
+        fill={false}
+        onPress={() => router.push("/new-chat")}
+      />
     </View>
   );
 
@@ -322,7 +323,12 @@ function Chats() {
             indicatorStyle={appearance === "dark" ? "white" : "black"}
             keyboardShouldPersistTaps="handled"
             contentInsetAdjustmentBehavior="automatic"
-            contentContainerStyle={{ flexGrow: 1, paddingBottom: insets.bottom + 16 }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              paddingLeft: insets.left,
+              paddingRight: insets.right,
+              paddingBottom: insets.bottom + 16,
+            }}
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={() => void refreshBots()} />
             }

@@ -18,7 +18,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import type { ThreadComposerHandle } from "../../../components/composer/thread-composer";
 import { currentApiBase, rpc, selectedSpaceId } from "../../api/api";
-import type { MobileBot, MobileMessage, MobileSnapshot } from "../../api/mobile-types";
+import type { MobileMessage, MobileSnapshot } from "../../api/mobile-types";
 import { currentSessionGeneration, loadSessionToken } from "../../api/session";
 import { errorText } from "../../api/user-error";
 import { subscribeComposerOffer } from "../../composer/composer-offer";
@@ -80,12 +80,8 @@ export function useThreadSend({
   const { t } = useLingui();
   const router = useRouter();
   const navigation = useNavigation();
-  const {
-    attachmentKey,
-    pendingAttachments,
-    setPendingAttachments,
-    setAttachmentNotice,
-  } = attachments;
+  const { attachmentKey, pendingAttachments, setPendingAttachments, setAttachmentNotice } =
+    attachments;
   const { setError } = feedback;
   const composerRef = useRef<ThreadComposerHandle>(null);
   const [replyTarget, setReplyTarget] = useState<MobileMessage | null>(null);
@@ -227,8 +223,7 @@ export function useThreadSend({
               typedText,
             )
           : typedText,
-        replyPreview:
-          sentQuotes[0]?.text ?? (replyTarget ? previewMessageText(replyTarget) : null),
+        replyPreview: sentQuotes[0]?.text ?? (replyTarget ? previewMessageText(replyTarget) : null),
         initialBotTarget,
         botTarget,
         groupTarget,
@@ -264,7 +259,7 @@ export function useThreadSend({
   }
 
   function afterDelivered(attempt: SendAttempt) {
-    const { initialBotTarget, botTarget, groupTarget, reroutedToGroup, plan } = attempt.payload;
+    const { botTarget, groupTarget, reroutedToGroup, plan } = attempt.payload;
     const generation = currentSessionGeneration();
     const apiBase = currentApiBase();
     const spaceId = selectedSpaceId();

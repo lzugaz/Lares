@@ -1,18 +1,10 @@
-import { Host, List, Spacer } from "@expo/ui/swift-ui";
+import { Host, List } from "@expo/ui/swift-ui";
 import type { ViewModifier } from "@expo/ui/swift-ui/modifiers";
-import {
-  frame,
-  ignoreSafeArea,
-  listRowInsets,
-  listSectionMargins,
-  listStyle,
-} from "@expo/ui/swift-ui/modifiers";
+import { ignoreSafeArea, listStyle } from "@expo/ui/swift-ui/modifiers";
 import type { ReactNode, Ref } from "react";
 import type { ColorValue } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFloatingHeaderInset } from "../../lib/layout/floating-header";
 import { useResolvedAppearance } from "../../lib/native/native";
-import { iosAtLeast } from "../../lib/native/native-controls";
 
 /**
  * A SwiftUI list (inset grouped by default) filling a screen under the floating header.
@@ -62,26 +54,4 @@ export function NativeInsetList({
       </List>
     </Host>
   );
-}
-
-/**
- * The first section's top (flush on iOS 26, then the floating header's height when there is one)
- * and the last section's footer, which keeps the last row above the home indicator.
- */
-export function useInsetListEdges() {
-  const headerInset = useFloatingHeaderInset();
-  const { bottom } = useSafeAreaInsets();
-  return {
-    footer: <Spacer modifiers={[frame({ height: bottom })]} />,
-    modifiers: iosAtLeast(26) ? [listSectionMargins({ edges: "top", length: 0 })] : undefined,
-    header:
-      headerInset > 0 ? (
-        <Spacer
-          modifiers={[
-            frame({ height: headerInset }),
-            listRowInsets({ top: 0, leading: 0, bottom: 0, trailing: 0 }),
-          ]}
-        />
-      ) : undefined,
-  };
 }

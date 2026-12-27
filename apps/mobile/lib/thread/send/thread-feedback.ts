@@ -432,11 +432,7 @@ export function sendWaitingMessages(force = false): Promise<void> {
             return config!.request(proc, body, options, attempt.spaceId);
           }) as typeof rpc;
           if (!memoryOnly.has(attempt)) await config.disk.hydrate(attempt);
-          const seq = await deliverSend(
-            attempt.payload,
-            attempt,
-            request,
-          );
+          const seq = await deliverSend(attempt.payload, attempt, request);
           // The retry under the new session gets the same seq back for the same nonce.
           if (stale()) {
             requeue(attempt);

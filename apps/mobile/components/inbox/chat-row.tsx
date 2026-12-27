@@ -24,7 +24,7 @@ import { DragSafePressable } from "../ui/drag-safe-pressable";
 const FALLBACK_COLOR = botColors[3];
 const AVATAR_SIZE = 52;
 
-export function ChatAvatar({ item, size }: { item: ChatListItem; size: number }) {
+function ChatAvatar({ item, size }: { item: ChatListItem; size: number }) {
   return item.kind === "bot" ? (
     <BotAvatar
       color={item.chat.color || FALLBACK_COLOR}

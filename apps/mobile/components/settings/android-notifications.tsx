@@ -1,3 +1,4 @@
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect } from "expo-router";
@@ -33,10 +34,10 @@ export function AndroidNotifications() {
 
   useEffect(() => {
     if (Platform.OS !== "android") return;
-    void getLiveNotificationSettings()
-      .then(setSettings)
-      .catch(() => undefined)
-      .finally(() => setReady(true));
+    void bestEffort(
+      "Read notification settings",
+      getLiveNotificationSettings().then(setSettings),
+    ).finally(() => setReady(true));
   }, []);
 
   // Allowing notifications in system settings leaves this screen mounted, so re-read on return.
@@ -45,11 +46,12 @@ export function AndroidNotifications() {
       if (Platform.OS !== "android") return;
       let active = true;
       const read = () => {
-        void Notifications.getPermissionsAsync()
-          .then((permission) => {
+        void bestEffort(
+          "Read the notification permission",
+          Notifications.getPermissionsAsync().then((permission) => {
             if (active) setBlocked(permission.status === "denied");
-          })
-          .catch(() => undefined);
+          }),
+        );
       };
       read();
       const subscription = AppState.addEventListener("change", (state) => {

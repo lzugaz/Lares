@@ -26,14 +26,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { ScrollViewInstance, TextInputInstance, ViewStyle } from "react-native";
-import {
-  AppState,
-  Pressable,
-  Text,
-  TextInput,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { AppState, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useComposerDictation } from "../../lib/composer/composer-dictation";
 import type { ComposerDraftScope } from "../../lib/composer/composer-draft";
 import { readComposerDraft, writeComposerDraft } from "../../lib/composer/composer-draft";
@@ -389,10 +382,7 @@ export function ThreadComposer({
   // Lines the controls up with a single line of text; under the text they center on each other.
   const pillInset = stacked ? 0 : (lineHeight - composerPillStyle.height) / 2;
 
-  const canSend =
-    Boolean(draft.trim()) ||
-    attachmentIds.length > 0 ||
-    replyQuotes.length > 0;
+  const canSend = Boolean(draft.trim()) || attachmentIds.length > 0 || replyQuotes.length > 0;
   useEffect(() => {
     if (!sendAfterDictation || recording) return;
     setSendAfterDictation(false);
@@ -696,7 +686,12 @@ export function ThreadComposer({
                 style={{ marginBottom: pillInset }}
               >
                 <View style={composerPillStyle}>
-                  <NativeSymbol ios="mic" android="mic-outline" size={18} color={tokens.foreground} />
+                  <NativeSymbol
+                    ios="mic"
+                    android="mic-outline"
+                    size={18}
+                    color={tokens.foreground}
+                  />
                 </View>
               </Pressable>
               {sendButton}

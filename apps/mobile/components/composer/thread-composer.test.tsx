@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import { buildComposerMentionOptions } from "@lares/core";
 import { MAX_FONT_SCALE } from "@lares/ui-tokens";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { act, Children, createElement, createRef, isValidElement, useMemo } from "react";
@@ -460,7 +459,7 @@ describe("thread composer isolation", () => {
     return [...container.querySelectorAll<HTMLButtonElement>('button[aria-label^="@"]')];
   }
   /** The accessibilityRole the composer passed to a rendered button's Pressable. */
-  function roleOf(button: HTMLElement) {
+  function _roleOf(button: HTMLElement) {
     // The mocked Pressable does not forward its role to the DOM, so read its React props.
     const fiberKey = Object.keys(button).find((key) => key.startsWith("__reactFiber$"));
     const fiber = (button as unknown as Record<string, { return: { memoizedProps: object } }>)[

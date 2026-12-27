@@ -114,9 +114,7 @@ describe("mobile app config", () => {
       ...config,
       owner: "upstream",
       ios: { bundleIdentifier: "dev.uselares.app", supportsTablet: true },
-      plugins: [
-        "expo-router",
-      ],
+      plugins: ["expo-router"],
       extra: {
         ...config.extra,
         eas: {
@@ -160,9 +158,7 @@ describe("mobile app config", () => {
         appleTeamId: "TEAM123456",
         associatedDomains: ["webcredentials:app.example.com"],
       },
-      plugins: [
-        "expo-router",
-      ],
+      plugins: ["expo-router"],
       extra: {
         ...passkeys.extra,
         eas: {

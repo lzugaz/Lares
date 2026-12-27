@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 
 import { deferred } from "@lares/core/test-async";
-import { act, Suspense, startTransition, use, useLayoutEffect } from "react";
+import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { PickedAttachment } from "../../composer/pick-attachments";
-import { pickDocuments, readDroppedFiles } from "../../composer/pick-attachments";
+import { pickDocuments } from "../../composer/pick-attachments";
 import { useThreadAttachments } from "./thread-attachments";
 
 const sessionCaches = vi.hoisted(() => [] as Array<() => void>);

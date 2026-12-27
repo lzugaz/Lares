@@ -214,7 +214,7 @@ describe("useRosterSignals", () => {
 
   it("reopens for a newly selected Space, ignoring the old stream's late signals", async () => {
     await act(async () => root.render(<Harness enabled onChange={vi.fn()} />));
-    const old = streams[0]!;
+    const _old = streams[0]!;
     await act(async () => {
       for (const listener of spaceSelection) listener();
     });

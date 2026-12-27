@@ -50,7 +50,9 @@ export function InboxSwipeRow({
     <SwipeActions modifiers={nativeRow.modifiers}>
       <NativeRowContent width={nativeRow.width}>{children}</NativeRowContent>
       <SwipeActions.Actions edge="leading">{swipeButton(actions.leading)}</SwipeActions.Actions>
-      <SwipeActions.Actions edge="trailing">{actions.trailing.map(swipeButton)}</SwipeActions.Actions>
+      <SwipeActions.Actions edge="trailing">
+        {actions.trailing.map(swipeButton)}
+      </SwipeActions.Actions>
     </SwipeActions>
   );
 }

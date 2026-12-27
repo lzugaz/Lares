@@ -767,8 +767,7 @@ describe("scoped mobile outbox", () => {
       plan: resolveComposerSendPlan({ text, mentions, hasAttachments: true }),
     };
     const attempt = feedback.sendAttempt(sendPayload);
-    const deliver = () =>
-      deliverSend(sendPayload, attempt, request as unknown as typeof rpc);
+    const deliver = () => deliverSend(sendPayload, attempt, request as unknown as typeof rpc);
     request.mockRejectedValueOnce(new Error("Upload failed"));
     await expect(deliver()).rejects.toThrow("Upload failed");
     expect(request.mock.calls.map(([proc]) => proc)).toEqual(["artifacts/create"]);
@@ -997,7 +996,7 @@ describe("scoped mobile outbox", () => {
           .dispatchEvent(new MouseEvent("contextmenu", { bubbles: true })),
       );
       if (os === "ios") {
-        const [options, choose] = vi.mocked(showIOSActionSheet).mock.calls.at(-1)!;
+        const [options, _choose] = vi.mocked(showIOSActionSheet).mock.calls.at(-1)!;
         expect(options.options).toEqual(["Delete", "Cancel"]);
         expect(options.message).toBe("Add a model in Lares on your computer first.");
         expect(options.cancelButtonIndex).toBe(1);

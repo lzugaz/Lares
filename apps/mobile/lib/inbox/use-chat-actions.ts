@@ -1,3 +1,4 @@
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
@@ -36,14 +37,14 @@ export function withPendingChanges(
 /** Read state, pin and mute for one chat of the list. */
 export function useChatActions(reload: () => Promise<unknown>) {
   const { t } = useLingui();
-  const [pending, setPending] = useState<ReadonlyMap<string, Pending>>(() => new Map());
+  const [overrides, setOverrides] = useState<ReadonlyMap<string, Pending>>(() => new Map());
   const run = useCallback(
     async (item: ChatListItem, action: InboxRowAction) => {
       const change = changeFor(action);
       const session = currentSessionGeneration();
       const spaceId = item.spaceId ?? selectedSpaceId() ?? undefined;
       const target = chatTarget(item.kind, item.chat.id);
-      setPending((current) =>
+      setOverrides((current) =>
         new Map(current).set(item.key, { ...current.get(item.key), ...change }),
       );
       try {
@@ -54,9 +55,12 @@ export function useChatActions(reload: () => Promise<unknown>) {
             target,
           );
           if (action === "read") {
-            await dismissThreadNotifications(
-              "threadId" in item.chat ? { threadId: item.chat.threadId } : target,
-            ).catch(() => undefined);
+            await bestEffort(
+              "Clear a read chat's notifications",
+              dismissThreadNotifications(
+                "threadId" in item.chat ? { threadId: item.chat.threadId } : target,
+              ),
+            );
           }
         } else {
           await chatRpc(spaceId, `${item.kind}s/update`, { ...target, ...change });
@@ -79,7 +83,7 @@ export function useChatActions(reload: () => Promise<unknown>) {
         if (session === currentSessionGeneration())
           Alert.alert(t`Could not update chat`, errorText(error, t`Try again.`));
       } finally {
-        setPending((current) => {
+        setOverrides((current) => {
           const next = new Map(current);
           next.delete(item.key);
           return next;
@@ -88,5 +92,5 @@ export function useChatActions(reload: () => Promise<unknown>) {
     },
     [reload, t],
   );
-  return { pending, run };
+  return { overrides, run };
 }
