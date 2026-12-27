@@ -283,4 +283,9 @@ export const JA_MESSAGES: Record<string, string> = {
     "ショートカットを押したときに手前のウィンドウを見ますか？",
   "Let {bot} use this computer until you stop?":
     "停止するまで {bot} にこのコンピュータの使用を許可しますか？",
+  "Always on": "常時オン",
+  "Keep this computer on?": "このコンピュータをオンのままにしますか？",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "電源に接続している間は、ふたを閉じてもスリープしません。常時オンをオフにすると、この Windows の設定は元に戻ります。",
+  "Turn On": "オンにする",
 };

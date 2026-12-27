@@ -2043,6 +2043,10 @@ msgstr "Sempre permitido"
 msgid "Always ask"
 msgstr "Sempre perguntar"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Sempre ligado"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Fechar configurações de voz"
 msgid "Close without saving?"
 msgstr "Fechar sem salvar?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Fechar a tampa suspende o computador."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Não foi possível cancelar o convite"
 msgid "Could not cancel invites"
 msgstr "Não foi possível cancelar os convites"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9431,6 +9440,10 @@ msgstr "Manter tudo neste computador"
 msgid "Keep inline"
 msgstr "Manter no texto"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Mantenha na tomada e com a tampa aberta. Fechar a tampa, suspender, desligar ou bateria descarregada ainda o interrompem."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10388,6 +10401,7 @@ msgstr "O Mercury está mais rápido"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "O Mercury pensa bem nos pedidos difíceis e continua trabalhando por muito mais tempo."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11755,6 +11769,10 @@ msgstr "Em chamada com {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Em um horário agendado"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Na bateria, fechar a tampa suspende o computador."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15544,6 +15562,10 @@ msgstr "{0} ignorado"
 msgid "Skipped {items}"
 msgstr "Ignorados: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Suspender ou desligar ainda o interrompe."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Deslize para cima para travar"
@@ -15890,6 +15912,10 @@ msgstr "Estado ou região"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Continua ativo com a tampa fechada enquanto está na tomada. Suspender, desligar ou bateria descarregada ainda o interrompem."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17356,6 +17382,14 @@ msgstr "Ativar"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Ative um atalho para perguntar sobre a janela em primeiro plano."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Desativado: o Lares não tem permissão para iniciar quando você entra."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Desativado: este computador se recusou a ficar ativo."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Desligar uma rotina também interrompe o que ela estava fazendo."
@@ -18352,6 +18386,10 @@ msgstr "O Wick pode trazer algo útil. Escolha com que frequência nas configura
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "O Wick confere para você"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "O Windows não permitiu alterar a tampa. Fechá-la suspende o computador."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

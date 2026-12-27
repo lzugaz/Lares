@@ -426,7 +426,7 @@ describe("Pi model catalog", () => {
       expect(listPiCatalog().find((entry) => entry.provider === provider)?.catalogProbe).toBe(true);
     }
     expect(catalogProviderProbeBaseUrl("openai-compatible")).toBeNull();
-    expect(catalogProviderProbeBaseUrl("anthropic")).toBeNull();
+    expect(catalogProviderProbeBaseUrl("anthropic")).toBe("https://api.anthropic.com/v1");
     expect(catalogProviderProbeBaseUrl("cloudflare-workers-ai")).toBeNull();
     expect(
       listPiCatalog().find((entry) => entry.provider === "cloudflare-workers-ai")?.catalogProbe,

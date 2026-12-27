@@ -84,6 +84,11 @@ contextBridge.exposeInMainWorld("laresDesktop", {
       },
     },
   }),
+  alwaysOn: {
+    state: () => ipcRenderer.invoke("desktop.alwaysOn.state"),
+    update: (enabled) => ipcRenderer.invoke("desktop.alwaysOn.update", enabled),
+    onChange: subscribe("desktop.alwaysOn.changed"),
+  },
   keepAwake: {
     state: () => ipcRenderer.invoke("desktop.keepAwake.state"),
     update: (enabled) => ipcRenderer.invoke("desktop.keepAwake.update", enabled),

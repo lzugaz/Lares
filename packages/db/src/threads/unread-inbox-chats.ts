@@ -1,5 +1,6 @@
 import { GROUP_MEMBER_MIN } from "@lares/contracts";
 import { GUEST_ROLE } from "../billing/billing.js";
+import { teamGroupForThread } from "../bots/team-rows.js";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { runAsSystem } from "../database/row-security.js";
@@ -10,6 +11,8 @@ const unreadInboxChat = Prisma.sql`r.unread
     -- A snoozed chat leaves the inbox until it wakes, so it doesn't count either.
     AND (r."snoozedUntil" IS NULL OR r."snoozedUntil" <= now())
     AND t."externalConversationId" IS NULL
+    -- A team member listed under its group has no row of its own.
+    AND NOT EXISTS (${teamGroupForThread})
     AND (
       EXISTS (SELECT 1 FROM bots b WHERE b.id = t."botId"
         AND b."spaceId" = t."spaceId" AND b."archivedAt" IS NULL

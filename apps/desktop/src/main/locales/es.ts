@@ -296,4 +296,9 @@ export const ES_MESSAGES: Record<string, string> = {
     "¿Mirar la ventana que tienes delante al pulsar el atajo?",
   "Let {bot} use this computer until you stop?":
     "¿Permitir que {bot} use este ordenador hasta que lo detengas?",
+  "Always on": "Siempre encendido",
+  "Keep this computer on?": "¿Mantener este equipo encendido?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Seguirá activo con la tapa cerrada mientras esté enchufado. Al desactivar Siempre encendido se restaura ese ajuste de Windows.",
+  "Turn On": "Activar",
 };
