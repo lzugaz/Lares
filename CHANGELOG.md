@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+- New models from your provider show up without waiting for a Lares update, and Claude Sonnet 5.6, Claude Opus 5.6 and GPT-6.3 Astra are in the built-in list. Saved choices of the retired Claude Sonnet 4.5 move to Claude Sonnet 5.5.
 
 ## [0.1.15] - 2026-12-27
 

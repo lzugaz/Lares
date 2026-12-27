@@ -172,7 +172,7 @@ describe("resolveRuntimeModel", () => {
       id: "openai/gpt-6-luna",
     });
     expect(resolved.provider).toBe("anthropic");
-    expect(resolved.model).toBeUndefined();
+    expect(resolved.model?.baseUrl).toBe("https://api.anthropic.com");
   });
 
   it("does not treat a stringified null as a catalog model", () => {
