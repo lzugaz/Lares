@@ -1,4 +1,4 @@
-import { bestEffort } from "@lares/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import { resolveRunMediaSources } from "../../media/media-sources.js";
 import { hostedMediaWithinAllowance } from "../../media/media-usage.js";
 import { isMeetingChat, recentChatMeetings } from "../../meetings/meeting-chat.js";
@@ -115,6 +115,12 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
   });
   if (!(await turnMayStillStart(hold, { connected }))) return;
   const fallbacks = await loadModelFallbacks(hold, { records, model, capabilities });
+  if (capabilities.voiceCall) {
+    getLogger().info("call.turn_ready", {
+      "run.id": hold.runId,
+      "call.setup_ms": Date.now() - hold.executionStartedAt.getTime(),
+    });
+  }
   return {
     saved,
     records,

@@ -133,6 +133,8 @@ export interface ReplyState {
   midTurnUserTexts: string[];
   midTurnProgressCount: number;
   turnStartedAtMs: number;
+  /** A call's first spoken sentence has been timed. */
+  firstSentenceLogged?: boolean;
   /** A message from the person mid-task starts a fresh budget from here (see "steered"). */
   progressBudgetStart: number;
   /** The first interim message after one may answer the person at once. */
