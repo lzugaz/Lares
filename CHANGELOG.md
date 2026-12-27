@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Windows:** a Microsoft Store package of the desktop app can be built. The Store signs it, so Smart App Control does not block it. The installer works as before.
+
 ## [0.1.15] - 2026-12-27
 
 ### Added

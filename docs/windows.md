@@ -88,6 +88,39 @@ Microsoft's Trusted Signing (now also called Artifact Signing) costs about $9.99
 
 What to expect from any signing route: it replaces "Unknown publisher" with the signer's name. A new certificate has no reputation yet, so SmartScreen may still show a warning for a short time until enough people have installed it.
 
+## Microsoft Store
+
+The Store package is a second package of the same app. The NSIS installer above does not change. Microsoft signs what the Store delivers, so Smart App Control accepts it without a certificate of your own.
+
+`.github/workflows/store-lares-windows.yml` builds it on every `v*` tag, on a push that touches it and by hand. It keeps `Lares-Store-<version>.appx` in the `lares-store` artifact, then installs a test-signed copy on Windows and runs the Windows App Certification Kit. To build it on a Windows machine: `pnpm --filter @lares/desktop pack:store` (output in `apps/desktop/out/store`).
+
+### First submission
+
+1. Register as a developer in [Partner Center](https://partner.microsoft.com/dashboard) and create a new MSIX or PWA app. Reserve the name **Lares**. If it is taken, reserve another and set `build.appx.displayName` in `apps/desktop/package.json` to exactly that name.
+2. Under **Product management**, **Product identity**, copy the three values into the repository's variables (Settings, Secrets and variables, Actions, Variables). They are not secrets.
+   - `STORE_IDENTITY_NAME`: Package/Identity/Name
+   - `STORE_PUBLISHER`: Package/Identity/Publisher, starting with `CN=`
+   - `STORE_PUBLISHER_NAME`: Package/Properties/PublisherDisplayName
+3. Run the workflow and download the `lares-store` artifact. Without the variables the package has placeholders, and Partner Center refuses it.
+4. In the submission, upload the `.appx` under **Packages** and paste the listing from [store-listing.md](./store-listing.md). Answer the `runFullTrust` question and fill **Notes for certification** from the same file. Read its list of what could get the app refused before you submit.
+
+Later versions: run the workflow for the release tag and upload the new package in a new submission. The Store version is the app version with the first number raised by one and a `0` added (0.1.15 is `1.1.15.0`), because the Store does not accept a version that starts with 0 and keeps the fourth number for itself.
+
+### How the Store build differs
+
+- **Data** is in `%USERPROFILE%\.lares-desktop`, not `%APPDATA%\Lares`. Windows keeps what a Store app adds under AppData in a private folder and deletes it on uninstall, and that would take `stack\.env` with the `ENCRYPTION_KEY` for the data in Docker's volumes.
+- **Updates** come from the Store. The app has no update button that does anything, and it never downloads an installer.
+- **Screen control** uses the pinned `agent-desktop.exe` inside the package (Apache-2.0, licence beside it) and downloads nothing.
+- **Pages installed as apps** are not offered: their shortcuts would point into a folder that changes with every update.
+
+### Both versions on one computer
+
+- On the first start of the Store version, when `.lares-desktop` does not exist and `%APPDATA%\Lares` does, it copies that folder without caches and lock files. The original is never changed, and an existing `.lares-desktop` is never overwritten. If the copy fails, the app says so and quits, and nothing half copied stays behind.
+- Both use the same Docker project and volumes. The Store version refuses to start while the normal one is open. The normal one cannot know about the Store version, so do not open it while the Store version runs.
+- After the first start the two folders go their own ways. Settings changed in one do not show in the other.
+- **Do not install the Store version first and the normal one later** on a computer that uses This computer. The normal version would make a new `stack\.env` with other passwords and keys, and could not open the existing data. Copy `%USERPROFILE%\.lares-desktop` to `%APPDATA%\Lares` before opening it.
+- Uninstalling either version keeps its data folder and the Docker volumes. Removing `.lares-desktop` by hand removes the keys to the data.
+
 ## Left to do
 
 - Run the installer on a real Windows machine; this was only built and checked for YAML and tests on Linux.
