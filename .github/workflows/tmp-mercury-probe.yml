@@ -16,11 +16,13 @@ jobs:
           $PSVersionTable.PSVersion
           (Get-CimInstance Win32_OperatingSystem).Caption
           Get-ChildItem "$env:windir\schemas\CodeIntegrity\ExamplePolicies"
-          if (Test-Path "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml") { Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml" | Select-String -Pattern "<Option>|<Signer |FriendlyName" | Select-Object -First 60 }
+          Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml" | Select-String -Pattern "<Option>" | ForEach-Object { $_.Line }
           Get-Command CiTool.exe
       - name: An unsigned program, then a policy that denies it
+        timeout-minutes: 4
         shell: powershell
         run: |
+          $ProgressPreference = 'SilentlyContinue'
           $ErrorActionPreference = 'Stop'
           Set-Location $env:RUNNER_TEMP
           Invoke-WebRequest https://github.com/vercel-labs/agent-desktop/releases/download/v1.0.2/agent-desktop-v1.0.2-x86_64-pc-windows-msvc.tar.gz -OutFile d.tar.gz
@@ -29,17 +31,38 @@ jobs:
           .\agent-desktop.exe --version
           New-Item -ItemType Directory deny | Out-Null
           Copy-Item agent-desktop.exe deny\
+          Write-Host "hashing"
+          $hash = (Get-AppLockerFileInformation -Path "$env:RUNNER_TEMP\deny\agent-desktop.exe").Hash.HashDataString -replace '^0x', ''
+          Write-Host "hash $hash"
+          [xml]$xml = Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
+          $text = Get-Content -Raw "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml"
+          Write-Host $text
+      - name: A policy that denies it, the CI way
+        timeout-minutes: 8
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:RUNNER_TEMP
+          Write-Host "rule $(Get-Date -f T)"
           $rules = New-CIPolicyRule -DriverFilePath "$env:RUNNER_TEMP\deny\agent-desktop.exe" -Level Hash -Deny
+          Write-Host "merge $(Get-Date -f T) $($rules.Count)"
           Copy-Item "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml" policy.xml
           Merge-CIPolicy -OutputFilePath merged.xml -PolicyPaths policy.xml -Rules $rules | Out-Null
+          Write-Host "options $(Get-Date -f T)"
           Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny"
           Set-RuleOption -FilePath merged.xml -Option 0
           Set-RuleOption -FilePath merged.xml -Option 16
           Set-RuleOption -FilePath merged.xml -Option 3 -Delete
           Set-RuleOption -FilePath merged.xml -Option 6
+          Get-Content merged.xml
+          Write-Host "convert $(Get-Date -f T)"
           ConvertFrom-CIPolicy merged.xml policy.cip | Out-Null
+          Write-Host "apply $(Get-Date -f T)"
           CiTool.exe --update-policy "$env:RUNNER_TEMP\policy.cip" -json
+          Write-Host "applied $(Get-Date -f T)"
       - name: What the policy does
+        if: always()
+        timeout-minutes: 3
         shell: pwsh
         run: |
           Set-Location $env:RUNNER_TEMP
