@@ -85,9 +85,10 @@ On an always-on computer, you can explicitly turn on **Phone access** in desktop
 - **Same network**: binds only the web proxy port on your LAN (`0.0.0.0`) so phones on the same
   Wi-Fi can reach `http://<LAN-IP>:<port>` over plain HTTP. The API, database, Docker supervisor,
   and host computer services remain loopback-only. Works only on the local network.
-- **Away from home**: keeps the local web proxy on `127.0.0.1` and allowlists an `https://` address
+- **Away from home**: the phone connects through an end-to-end encrypted [relay](./phone-relay.md), or
+  directly on your home network. The web proxy stays on `127.0.0.1`. Under **Advanced**, an `https://` address
   you already route to that loopback port (for example `tailscale serve --bg <port>` or your own
-  HTTPS reverse proxy).
+  HTTPS reverse proxy) can be used instead.
 
 Once enabled, choose **Pair phone** to generate a single-use QR code and `lares://pair` link
 (valid for 5 minutes, hashed at rest, and scoped to your signed-in account). Scan the QR code on

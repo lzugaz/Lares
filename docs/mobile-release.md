@@ -88,10 +88,10 @@ signed upload yet: `lares-phone` stops at an unsigned Simulator build.
 Choose a bundle identifier that is yours, for example `com.example.lares`. Under **Certificates, Identifiers &
 Profiles → Identifiers**, register two App IDs:
 
-| App ID                              | Capabilities to tick                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| `com.example.lares`                 | Push Notifications, Communication Notifications, Time Sensitive Notifications, Sign in with Apple |
-| `com.example.lares.notifications`   | Communication Notifications                                                               |
+| App ID                            | Capabilities to tick                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `com.example.lares`               | Push Notifications, Communication Notifications, Time Sensitive Notifications, Sign in with Apple |
+| `com.example.lares.notifications` | Communication Notifications                                                                       |
 
 The second one is the notification extension that shows a bot's name and face on a notification. Note your 10-character
 Team ID. Add Associated Domains to the first App ID only if the build sets `EXPO_PUBLIC_API_URL`.
@@ -123,13 +123,13 @@ that certificate. The certificate and profiles expire after a year. Keep `dist.k
 
 ### Repository secrets
 
-| Secret                                             | Needed for | Value                                  |
-| -------------------------------------------------- | ---------- | -------------------------------------- |
-| `APPLE_TEAM_ID`                                    | both       | Your Team ID                           |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID`                      | both       | From the API key page                  |
-| `ASC_PRIVATE_KEY`                                  | both       | Contents of the `.p8` file             |
-| `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`     | manual     | `dist.p12` as base64, and its password |
-| `IOS_PROFILE_BASE64`, `IOS_NOTIFY_PROFILE_BASE64`  | manual     | The two profiles as base64             |
+| Secret                                            | Needed for | Value                                  |
+| ------------------------------------------------- | ---------- | -------------------------------------- |
+| `APPLE_TEAM_ID`                                   | both       | Your Team ID                           |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID`                     | both       | From the API key page                  |
+| `ASC_PRIVATE_KEY`                                 | both       | Contents of the `.p8` file             |
+| `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`    | manual     | `dist.p12` as base64, and its password |
+| `IOS_PROFILE_BASE64`, `IOS_NOTIFY_PROFILE_BASE64` | manual     | The two profiles as base64             |
 
 The bundle identifier and the Expo project ID are not secrets; repository variables will do.
 
@@ -169,22 +169,17 @@ your `EXPO_ACCESS_TOKEN`.
 
 ## Reaching your computer away from home
 
-There is no relay. The phone talks straight to the address you gave it, so a phone paired on your home Wi-Fi stops
-reaching the computer when it leaves. The app then says it cannot reach the computer; notifications still arrive, but
-opening a chat does not load. In the desktop app, **Phone access → Away from home** expects an `https://` address that
-you already route to the computer.
+In the desktop app, turn on **Settings → Computers → Phone access → Away from home** and scan the code with the
+app. The phone talks to the computer directly on your home network and through [the relay](./phone-relay.md)
+elsewhere, end to end encrypted. No second app, router change or domain. The computer has to be on, awake, online
+and running Lares. A build that ships this needs the relay deployed and its address set
+([Run your own, or deploy the project's](./phone-relay.md#run-your-own-or-deploy-the-projects)), and a new native
+build, because it adds `expo-crypto`.
 
-| Way                                                   | Cost                        | Safety                                                                                              |
-| ----------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) (`tailscale serve`) | Free personal plan          | Best: only your own signed-in devices can connect. The phone runs the Tailscale app.                 |
-| Tailscale Funnel                                      | Free personal plan          | Public address. Anyone can reach the sign-in page, so close sign-ups.                               |
-| Cloudflare Tunnel                                     | A domain (yearly fee)       | Public address, no open ports. Close sign-ups; an access proxy adds a second lock.                  |
-| Your own reverse proxy and router port forwarding     | A domain, your upkeep       | Exposes your home address and whatever you fail to patch.                                           |
-| Run the server on a rented host instead               | Monthly fee                 | Always on, but your data lives on that host rather than your computer.                              |
-
-For any public address, limit accounts with [`SIGNUP_ALLOWLIST`](./self-host-accounts.md) and use a strong password.
-An access proxy that needs a header works with the app's **Server → Headers**. The app refuses plain `http://` to a
-public address.
+Under **Advanced** you can instead give an `https://` address you already route to the computer, for example with
+[Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) or your own reverse proxy. A public address
+lets anyone reach the sign-in page: limit accounts with [`SIGNUP_ALLOWLIST`](./self-host-accounts.md) and use a
+strong password. The app refuses plain `http://` to a public address.
 
 ## Release
 
