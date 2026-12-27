@@ -275,4 +275,10 @@ export const KO_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?": "단축키를 누를 때 맨 앞 창을 볼까요?",
   "Let {bot} use this computer until you stop?":
     "중지할 때까지 {bot}이(가) 이 컴퓨터를 사용하도록 허용할까요?",
+  "The Microsoft Store updates Lares.": "Microsoft Store에서 Lares를 업데이트합니다.",
+  "Lares can't start yet": "아직 Lares를 시작할 수 없습니다",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "이 컴퓨터에 다른 Lares가 열려 있습니다. 시계 옆의 아이콘에서 종료한 다음 Lares를 다시 여세요.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "이 컴퓨터의 다른 Lares에서 설정을 복사하지 못했습니다. 그 앱을 닫고 디스크 공간을 확보한 다음 Lares를 다시 여세요.",
 };

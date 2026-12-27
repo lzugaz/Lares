@@ -282,4 +282,10 @@ export const RU_MESSAGES: Record<string, string> = {
     "Смотреть на переднее окно при нажатии сочетания клавиш?",
   "Let {bot} use this computer until you stop?":
     "Разрешить боту {bot} пользоваться этим компьютером, пока вы его не остановите?",
+  "The Microsoft Store updates Lares.": "Lares обновляется через Microsoft Store.",
+  "Lares can't start yet": "Lares пока не может запуститься",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "На этом компьютере открыта другая копия Lares. Закройте её через значок рядом с часами, затем снова откройте Lares.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares не удалось перенести настройки из другой копии на этом компьютере. Закройте её, освободите место на диске и снова откройте Lares.",
 };

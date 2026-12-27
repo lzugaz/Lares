@@ -262,4 +262,10 @@ export const TH_MESSAGES: Record<string, string> = {
     "คอมพิวเตอร์ของคุณต้องใช้แอปฟรีชื่อ Docker Desktop เพื่อเรียกใช้ Lares ดาวน์โหลด ติดตั้ง และเปิดใช้หนึ่งครั้ง แล้ว Lares จะทำต่อเอง",
   "Look at the window in front when you press the shortcut?": "ดูหน้าต่างที่อยู่ด้านหน้าเมื่อคุณกดปุ่มลัดไหม",
   "Let {bot} use this computer until you stop?": "ให้ {bot} ใช้คอมพิวเตอร์เครื่องนี้จนกว่าคุณจะหยุดหรือไม่",
+  "The Microsoft Store updates Lares.": "Microsoft Store เป็นผู้อัปเดต Lares",
+  "Lares can't start yet": "ยังเริ่ม Lares ไม่ได้",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "มี Lares อีกชุดหนึ่งเปิดอยู่บนคอมพิวเตอร์เครื่องนี้ ออกจากแอปนั้นผ่านไอคอนใกล้นาฬิกา แล้วเปิด Lares อีกครั้ง",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares คัดลอกการตั้งค่าของคุณจากอีกชุดหนึ่งบนคอมพิวเตอร์เครื่องนี้ไม่ได้ ปิดแอปนั้น เพิ่มพื้นที่ว่างในดิสก์ แล้วเปิด Lares อีกครั้ง",
 };

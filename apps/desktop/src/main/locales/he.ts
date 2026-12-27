@@ -272,4 +272,10 @@ export const HE_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?":
     "להסתכל על החלון הקדמי כשלוחצים על קיצור המקשים?",
   "Let {bot} use this computer until you stop?": "לאפשר ל-{bot} להשתמש במחשב הזה עד לעצירה?",
+  "The Microsoft Store updates Lares.": "Microsoft Store מעדכנת את Lares.",
+  "Lares can't start yet": "אי אפשר להפעיל את Lares עדיין",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "עותק אחר של Lares פתוח במחשב הזה. צאו ממנו דרך הסמל שליד השעון, ואז פתחו את Lares שוב.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares לא הצליחה להעתיק את ההגדרות שלכם מהעותק האחר במחשב הזה. סגרו אותו, פנו מקום בדיסק, ואז פתחו את Lares שוב.",
 };

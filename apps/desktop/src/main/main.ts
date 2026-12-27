@@ -59,6 +59,8 @@ import {
   registerSetupIpc,
   showSetupWindow,
 } from "./setup/setup-window.js";
+import { useStoreData } from "./store/store-data.js";
+import { explainStoreDataProblem } from "./store/store-data-problem.js";
 import { createClipboardHandler } from "./system/clipboard.js";
 import { registerKeepAwake } from "./system/keep-awake-ipc.js";
 import {
@@ -96,8 +98,8 @@ import { prepareHostComputer } from "./this-computer/host-computer.js";
 import type { ScreenPermissionApi } from "./this-computer/host-screen.js";
 import {
   createDesktopHostScreen,
+  desktopScreenDriver,
   hasScreenPermissions,
-  screenDriverInstaller,
   screenDriverRelease,
 } from "./this-computer/host-screen.js";
 import * as own from "./this-computer/local-owner.js";
@@ -126,9 +128,9 @@ import {
 } from "./this-computer/stop-local-stack.js";
 import type { ElectronAutoUpdater } from "./updates/auto-update.js";
 import { DesktopUpdateController } from "./updates/auto-update.js";
-import { installedBundleVersion } from "./updates/installed-version.js";
 import { verifyDownloadedLinuxUpdate } from "./updates/linux-update-signature.js";
 import { createUnsignedMacInstaller } from "./updates/unsigned-mac-installer.js";
+import { readUpdaterEnvironment } from "./updates/updater-environment.js";
 import { registerWhatsNewIpc } from "./updates/whats-new.js";
 import { createWindowsInstallerStart } from "./updates/windows-installer.js";
 import { applicationMenuInstaller, followUpdateState } from "./windows/app-menu.js";
@@ -152,6 +154,7 @@ import { registerWindowControls } from "./windows/window-controls.js";
 import { isMcpOAuthServerId, mcpOAuthPartition } from "./windows/window-open.js";
 
 process.setSourceMapsEnabled(true);
+const storeDataProblem = process.windowsStore ? useStoreData(app) : null;
 installDesktopEarlyErrorReporting();
 const PERFORMANCE_USER_DATA = process.env.LARES_PERFORMANCE_USER_DATA;
 /** Test hook: where the app-managed stack answers. Mode `new` still requires loopback. */
@@ -163,13 +166,7 @@ let monitoringTargetUrl: string | undefined;
 let stopMonitoringSession: (() => void) | undefined;
 const appOpener = createAppOpener(openAppOnce);
 const reportsErrors = desktopReportsErrors(app.isPackaged);
-const updaterEnvironment = {
-  // A `--dir` build has no update feed to read.
-  packaged: app.isPackaged && existsSync(path.join(process.resourcesPath, "app-update.yml")),
-  version: app.getVersion(),
-  disabled: process.env.LARES_DISABLE_AUTO_UPDATE === "1",
-  installedVersion: process.platform === "darwin" ? installedBundleVersion : undefined,
-};
+const updaterEnvironment = readUpdaterEnvironment();
 let hostScreen: HostScreen | undefined;
 markOnce("rk:main:module-evaluated");
 chooseLinuxKeyring();
@@ -570,7 +567,9 @@ const deepLinks = hasSingleInstanceLock
 if (!hasSingleInstanceLock) app.quit();
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) return;
-  if (app.isPackaged) registerDeepLinkSchemes(app);
+  if (storeDataProblem) return explainStoreDataProblem(storeDataProblem);
+  // The Store package's manifest declares its links.
+  if (app.isPackaged && !process.windowsStore) registerDeepLinkSchemes(app);
   installSessionPermissions(session.defaultSession, permissionTarget, floatingTarget);
   const userDataDir = app.getPath("userData");
   startDesktopLocale(
@@ -652,7 +651,9 @@ app.whenReady().then(async () => {
     screenDriver &&
     createDesktopHostScreen({
       platform: process.platform,
-      driver: screenDriverInstaller({
+      driver: desktopScreenDriver({
+        fromStore: process.windowsStore === true,
+        resourcesPath: process.resourcesPath,
         dir: path.join(userDataDir, "screen-driver", "bin"),
         fetch: (url) => net.fetch(url),
         release: screenDriver,

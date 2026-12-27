@@ -283,4 +283,10 @@ export const NL_MESSAGES: Record<string, string> = {
     "Naar het voorste venster kijken wanneer je de sneltoets indrukt?",
   "Let {bot} use this computer until you stop?":
     "{bot} deze computer laten gebruiken tot je stopt?",
+  "The Microsoft Store updates Lares.": "De Microsoft Store werkt Lares bij.",
+  "Lares can't start yet": "Lares kan nog niet starten",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Er is een andere kopie van Lares geopend op deze computer. Sluit die af via het pictogram bij de klok en open Lares daarna opnieuw.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares kon je instellingen niet overnemen uit de andere kopie op deze computer. Sluit die, maak schijfruimte vrij en open Lares daarna opnieuw.",
 };

@@ -1,0 +1,136 @@
+name: store-lares-windows
+
+# Builds the Microsoft Store package (.appx) of the desktop app and keeps it as a workflow artifact
+# for the maintainer to upload in Partner Center (docs/windows.md). It publishes nothing, and is
+# separate from release-lares-windows so the normal installer is untouched.
+#
+# The package is then installed on real Windows: a copy signed with a certificate only that runner
+# trusts has to start, copy an existing data folder without changing it, and keep the data when it
+# is uninstalled.
+#
+# The repository variables STORE_IDENTITY_NAME, STORE_PUBLISHER and STORE_PUBLISHER_NAME hold what
+# Partner Center shows. Without them the package has placeholders and can only be tested.
+on:
+  push:
+    tags: ["v*"]
+    branches: ["**"]
+    paths:
+      - ".github/workflows/store-lares-windows.yml"
+      - "apps/desktop/assets/appx/**"
+      - "apps/desktop/package.json"
+      - "apps/desktop/scripts/build-store.mjs"
+      - "apps/desktop/scripts/check-store-*"
+      - "apps/desktop/scripts/store/**"
+      - "apps/desktop/src/main/main.ts"
+      - "apps/desktop/src/main/store/**"
+      - "apps/desktop/src/main/this-computer/screen-driver-releases.ts"
+      - "apps/desktop/src/main/page-apps/page-apps-support.ts"
+      - "apps/desktop/src/main/updates/auto-update.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-lares-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the Store package
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the database client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
+      - name: Build the web app and the Electron app
+        shell: bash
+        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build
+        env:
+          LARES_ALLOW_DEV_SECRETS: "1"
+      - name: Package for the Store
+        shell: bash
+        env:
+          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STORE_IDENTITY_NAME" || -z "$STORE_PUBLISHER" || -z "$STORE_PUBLISHER_NAME" ]]; then
+            echo "::warning::The STORE_* variables are not all set, so this package cannot be uploaded to Partner Center."
+          fi
+          node apps/desktop/scripts/build-store.mjs
+      - name: Keep the package to upload in Partner Center
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lares-store
+          path: |
+            apps/desktop/out/store/*.appx
+            apps/desktop/out/store/store-package.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  check:
+    name: Install and run it
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lares-store
+          path: store
+      - name: Download the normal app's last release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern "Lares-Setup-*.exe" --dir old
+      - name: Install, start, copy data and uninstall
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The paths the build wrote were on the other runner.
+          node -e '
+            const fs = require("node:fs"), path = require("node:path");
+            const file = "store/store-package.json";
+            const built = JSON.parse(fs.readFileSync(file, "utf8"));
+            built.file = path.resolve("store", built.file.split(/[\\/]/).pop());
+            fs.writeFileSync(file, JSON.stringify(built));
+          '
+          node apps/desktop/scripts/check-store-package.mjs store old/Lares-Setup-*.exe
+      - name: Run the Windows App Certification Kit
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $signed = "$PWD/store-check/Lares-Store-test-signed.appx"
+          if (-not (Test-Path $signed)) { Write-Host 'No signed package to certify.'; exit 0 }
+          Get-AppxPackage -Name '*Lares*' | Remove-AppxPackage
+          ./apps/desktop/scripts/check-store-certification.ps1 -Package $signed -Report "$PWD/store-check/appcert.xml"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: store-check
+          path: |
+            store-check/*.png
+            store-check/*.xml
+          if-no-files-found: ignore
+          retention-days: 14

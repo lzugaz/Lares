@@ -279,4 +279,10 @@ export const AR_MESSAGES: Record<string, string> = {
     "هل تريد النظر إلى النافذة الأمامية عند الضغط على الاختصار؟",
   "Let {bot} use this computer until you stop?":
     "هل تريد السماح لـ {bot} باستخدام هذا الكمبيوتر إلى أن توقفه؟",
+  "The Microsoft Store updates Lares.": "يتولى Microsoft Store تحديث Lares.",
+  "Lares can't start yet": "يتعذّر بدء Lares الآن",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "هناك نسخة أخرى من Lares مفتوحة على هذا الكمبيوتر. أنهِها من الأيقونة القريبة من الساعة، ثم افتح Lares مرة أخرى.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "تعذّر على Lares نسخ إعداداتك من النسخة الأخرى على هذا الكمبيوتر. أغلقها وأخلِ مساحة على القرص، ثم افتح Lares مرة أخرى.",
 };

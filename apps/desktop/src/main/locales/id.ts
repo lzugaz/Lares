@@ -289,4 +289,10 @@ export const ID_MESSAGES: Record<string, string> = {
     "Lihat jendela terdepan saat Anda menekan pintasan?",
   "Let {bot} use this computer until you stop?":
     "Izinkan {bot} menggunakan komputer ini sampai Anda menghentikannya?",
+  "The Microsoft Store updates Lares.": "Microsoft Store memperbarui Lares.",
+  "Lares can't start yet": "Lares belum bisa dimulai",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Salinan Lares lain sedang terbuka di komputer ini. Keluar dari salinan itu lewat ikon di dekat jam, lalu buka Lares lagi.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares tidak dapat menyalin pengaturan Anda dari salinan lain di komputer ini. Tutup salinan itu, kosongkan ruang disk, lalu buka Lares lagi.",
 };
