@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
 - Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
 - The Changelog link opens the release notes on the Lares website instead of GitHub.

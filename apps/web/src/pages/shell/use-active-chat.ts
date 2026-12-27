@@ -1,5 +1,5 @@
 import type { Bot, Group } from "@lares/contracts";
-import { chatSnoozed, chatUserBubbleColors } from "@lares/core";
+import { chatSnoozed, chatUserBubbleColors, hasChatRow } from "@lares/core";
 import type { ReactNode } from "react";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { ChatTarget } from "../../lib/query/query";
@@ -44,7 +44,7 @@ export function useActiveChat({
       ? undefined
       : (bots.find((b) => b.id === (botId ?? routeChat?.botId)) ??
         // With no chat named, open one that's in the list, not a snoozed one.
-        bots.find((b) => !chatSnoozed(b, now)) ??
+        bots.find((b) => hasChatRow(b) && !chatSnoozed(b, now)) ??
         bots[0]);
   const userBubble = useMemo(
     () => (active ? chatUserBubbleColors(active.color, active.id) : undefined),

@@ -89,6 +89,15 @@ function BotProfileScreen() {
           style={styles.edit}
           onPress={() => router.push({ pathname: "/bot-settings", params: { botId } })}
         />
+        {/* A team member has no row in the chat list, so this is the way to its own chat. */}
+        {bot?.listedUnderGroupId ? (
+          <NativeActionButton
+            label={t`Message`}
+            prominence="secondary"
+            style={styles.edit}
+            onPress={() => router.push({ pathname: "/thread", params: { botId, name } })}
+          />
+        ) : null}
       </View>
       <SettingsGroup>
         <SettingsRow
