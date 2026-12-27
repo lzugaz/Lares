@@ -11,6 +11,7 @@ import {
   liveCatalogEntry,
   ProviderCatalogCache,
   providerLiveCatalogsForSpace,
+  providerLiveListsModel,
   savedCatalogSelections,
 } from "./pi-live-catalog.js";
 import { isChatModelId } from "./pi-live-model.js";
@@ -196,6 +197,59 @@ describe("live catalog merge and execution", () => {
     expect(result.model?.baseUrl).toBe("https://api.openai.com/v1");
     expect(result.model?.contextWindow).toBeGreaterThan(0);
     expect(result.model?.maxTokens).toBeGreaterThan(0);
+  });
+  it("runs a new Claude version on the closest earlier card of its line", () => {
+    const resolve = (id: string) => resolveRuntimeModel({ provider: "anthropic", id });
+    const card = resolve("claude-opus-5-5").model!;
+    const next = resolve("claude-opus-9-1");
+    expect(next.hasCardCeiling).toBe(true);
+    expect(next.model).toEqual({ ...card, id: "claude-opus-9-1", name: "Claude Opus 9.1" });
+    // A version between two cards never takes the later one's request rules.
+    expect(resolve("claude-opus-4-9").model?.compat).toEqual(
+      resolve("claude-opus-4-8").model?.compat,
+    );
+    // Older than every card, or not a Claude model id: nothing safe to run it with.
+    expect(resolve("claude-opus-3-1").model).toBeUndefined();
+    expect(resolve("not-a-claude").model).toBeUndefined();
+    // A new line runs on the newest rules, but claims no limits or image input.
+    const line = resolve("claude-newline-9");
+    expect(line.hasCardCeiling).toBe(false);
+    expect(line.model).toMatchObject({
+      name: "Claude Newline 9",
+      input: ["text"],
+      contextWindow: DEFAULT_MODEL_CONTEXT_WINDOW,
+      compat: { forceAdaptiveThinking: true },
+    });
+  });
+  it("keeps running a saved model while its list cannot be read", async () => {
+    const saved = { provider: "anthropic", userPreferences: [{ modelId: "claude-opus-9-1" }] };
+    const none = { findMany: async () => [] };
+    const prisma = {
+      secret: { findFirst: async () => ({ id: "secret-test", ciphertext: "cipher" }) },
+      userModelCredential: { findMany: async () => [saved] },
+      bot: none,
+      routine: none,
+      userModelRoleChoice: none,
+      spaceModelRoleChoice: none,
+      deploymentSettings: { findFirst: async () => null },
+    } as unknown as Parameters<typeof providerLiveListsModel>[0];
+    const probe = vi.fn();
+    const lists = (modelId: string) =>
+      providerLiveListsModel(
+        prisma,
+        {
+          load: async () =>
+            JSON.stringify({ type: "oauth", access: "sk-ant-oat01-old", refresh: "r", expires: 1 }),
+        },
+        "user-test",
+        "secret-test",
+        "anthropic",
+        modelId,
+        new ProviderCatalogCache({ enabled: true, probe }),
+      );
+    await expect(lists("claude-opus-9-1")).resolves.toBe(true);
+    await expect(lists("claude-opus-9-2")).resolves.toBe(false);
+    expect(probe).not.toHaveBeenCalled();
   });
   it("keeps a saved live-only model after retirement and preserves unrelated ordering", () => {
     const selected = new Set([`${provider}:${added}`]);

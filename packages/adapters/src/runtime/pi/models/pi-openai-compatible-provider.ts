@@ -688,7 +688,11 @@ type OpenAiCompatibleListInput = {
   headers?: Record<string, string>;
   apiProtocol?: ModelApiProtocol;
 };
-type OpenAiCompatibleListOptions = OpenAiCompatibleUrlPolicy & { catalogProbe?: boolean };
+type OpenAiCompatibleListOptions = OpenAiCompatibleUrlPolicy & {
+  catalogProbe?: boolean;
+  /** Set by a catalog provider's own definition, so unlike custom headers it may authorize. */
+  authHeaders?: Record<string, string>;
+};
 
 export async function probeOpenAiCompatibleModels(
   input: OpenAiCompatibleListInput,
@@ -741,6 +745,7 @@ async function listOpenAiCompatibleModels(
     } else if (input.apiKey?.trim()) {
       headers.Authorization = `Bearer ${input.apiKey.trim()}`;
     }
+    Object.assign(headers, opts?.authHeaders);
     const safeFetch = createOpenAiCompatibleFetch(fetchImpl, undefined, {
       ...opts,
       headers: input.headers,

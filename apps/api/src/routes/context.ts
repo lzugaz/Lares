@@ -241,6 +241,10 @@ export function createRouterContext(deps: RouterDeps) {
         actor,
         auth,
         deps.providerCatalog ?? providerCatalogCache,
+        {
+          onExpiredToken: (secretId, provider) =>
+            refreshExpiredCredential(actor, secretId, provider),
+        },
       ),
     ]);
     const codexMerged = live.size > 0 ? applyCodexLiveCatalog(available, auth, live) : available;

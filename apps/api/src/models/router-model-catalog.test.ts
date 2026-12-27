@@ -698,4 +698,67 @@ describe("API-key live model catalog", () => {
       );
     },
   );
+
+  const bundled = listPiCatalog()
+    .filter((entry) => entry.provider === "anthropic")
+    .map((entry) => entry.id);
+  const signIn = (expires: number) =>
+    JSON.stringify({ type: "oauth", access: "sk-ant-oat01-fake", refresh: "fake", expires });
+
+  it.each([
+    ["an API key", "sk-ant-api03-fake", "sk-ant-api03-fake"],
+    ["a Claude subscription", signIn(Date.now() + 60_000), "sk-ant-oat01-fake"],
+    ["an expired Claude subscription", signIn(1), undefined],
+  ])("offers a Claude model newer than the bundled list to %s", async (_name, secret, token) => {
+    const newer = "claude-opus-9-1";
+    const [unlisted, ...listed] = bundled;
+    expect(bundled).not.toContain(newer);
+    const probe = vi.fn(async () => [...listed, newer]);
+    const refreshExpiredModelCredential = vi.fn();
+    const none = { findMany: vi.fn(async () => []) };
+    const deps = {
+      prisma: {
+        userModelCredential: {
+          findMany: vi.fn(async () => [
+            { id: "credential-test", provider: "anthropic", secretId: "s", userPreferences: [] },
+          ]),
+        },
+        userModelPreference: none,
+        secret: { findMany: vi.fn(async () => [{ id: "s", ciphertext: "fake-ciphertext" }]) },
+        bot: none,
+        routine: none,
+        userModelRoleChoice: none,
+        spaceModelRoleChoice: none,
+        deploymentSettings: { findFirst: vi.fn(async () => null) },
+      },
+      secrets: { load: vi.fn(async () => secret) },
+      providerCatalog: new adapters.ProviderCatalogCache({ enabled: true, probe }),
+      refreshExpiredModelCredential,
+      env: { agentRuntime: "pi", defaultProvider: "fake", defaultModel: "fake" },
+    } as unknown as RouterDeps;
+    const actor = {
+      userId: "user-test",
+      spaceId: "space-test",
+      email: "user@example.test",
+      isDeploymentOwner: false,
+    } satisfies Actor;
+    const client = createRouterClient(createRouter(deps), { context: { actor } as never });
+    const claude = (await client.models.list()).filter((entry) => entry.provider === "anthropic");
+    const found = claude.find((entry) => entry.id === newer);
+    if (!token) {
+      expect(found).toBeUndefined();
+      expect(probe).not.toHaveBeenCalled();
+      expect(refreshExpiredModelCredential).toHaveBeenCalledWith(actor, "s", "anthropic");
+      return;
+    }
+    expect(found).toMatchObject({ label: "Claude Opus 9.1", images: true, reasoning: true });
+    expect(found?.thinkingLevels).toContain("high");
+    expect(probe).toHaveBeenCalledWith(
+      { provider: "anthropic", apiKey: token },
+      undefined,
+      expect.any(AbortSignal),
+    );
+    // Only a key's list retires models; a subscription keeps every bundled one.
+    expect(claude.some((entry) => entry.id === unlisted)).toBe(token.includes("oat"));
+  });
 });

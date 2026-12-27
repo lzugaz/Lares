@@ -5,6 +5,7 @@ import type { SecretStore } from "@lares/adapter-kit";
 import type { ModelSettings, ThinkingLevel } from "@lares/contracts";
 import { canonicalPiProviderId, MediaModelRoleSchema } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
+import { modelProviderDefinition } from "../../../models/model-provider-registry.js";
 import { parseModelSecret } from "../../../models/model-secret.js";
 import type { ModelCredentialAuthKind } from "./pi-catalog-availability.js";
 import { LiveCatalogCache, liveModelCatalogEnabled } from "./pi-live-cache.js";
@@ -81,7 +82,7 @@ export function liveCatalogEntry(
     ...entry,
     id,
     recommended: isRecommendedCatalogModel(provider, id),
-    label: catalogModelLabel(id),
+    label: catalogModelLabel(id, sibling.name),
     live: true,
     reasoning: model.reasoning,
     // Only a model set to think gets levels, borrowed from its closest listed sibling.
@@ -92,6 +93,15 @@ export function liveCatalogEntry(
     contextWindow: model.contextWindow,
     maxTokens: model.maxTokens,
   };
+}
+
+/** Whether this kind of credential can read the provider's own model list. */
+function readsModelList(provider: string, kind: ModelCredentialAuthKind | "disconnected") {
+  if (!catalogProviderProbeBaseUrl(provider)) return false;
+  return (
+    kind === "api_key" ||
+    (kind === "oauth" && modelProviderDefinition(provider)?.modelList?.signIn === true)
+  );
 }
 
 /** Credential slots, including per-model overrides, use the same selection as execution. */
@@ -109,7 +119,7 @@ export function applyProviderLiveCatalog(
       override === undefined
         ? auth.secretIdByProvider?.[provider]
         : auth.secretIdByModel?.[provider]?.[id];
-    const ids = kind === "api_key" && secret ? live.get(secret) : undefined;
+    const ids = kind && readsModelList(provider, kind) && secret ? live.get(secret) : undefined;
     if (!ids || !secret) return undefined;
     const key = `${provider}:${secret}`;
     if (!trusted.has(key))
@@ -143,6 +153,9 @@ export function applyProviderLiveCatalog(
   // Explicitly filter retired entries before the overlay; absence otherwise means fallback.
   const retained = base.filter((entry) => {
     if (!entry.catalogProbe) return true;
+    // A subscription's list only adds: a model it leaves out may still be covered by the plan.
+    const kind = auth.byModel[entry.provider]?.[entry.id] ?? auth.byProvider[entry.provider];
+    if (kind === "oauth") return true;
     const ids = effective(entry.provider, entry.id);
     return !ids || ids.has(entry.id) || selected.has(`${entry.provider}:${entry.id}`);
   });
@@ -216,20 +229,20 @@ export async function providerLiveCatalogsForSpace(
   scope: { userId: string; spaceId: string },
   auth: CatalogSpaceAuth,
   cache: ProviderCatalogCache,
+  opts?: { onExpiredToken?: (secretId: string, provider: string) => void },
 ): Promise<Map<string, string[]>> {
   if (!cache.enabled) return new Map();
   const slots = new Map<string, string>();
-  for (const provider of Object.keys(auth.byProvider)) {
-    if (auth.byProvider[provider] === "api_key" && catalogProviderProbeBaseUrl(provider)) {
+  for (const [provider, kind] of Object.entries(auth.byProvider)) {
+    if (kind && readsModelList(provider, kind)) {
       const id = auth.secretIdByProvider?.[provider];
       if (id) slots.set(id, provider);
     }
   }
   for (const [provider, models] of Object.entries(auth.byModel)) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
     for (const [model, kind] of Object.entries(models ?? {})) {
       const id = auth.secretIdByModel?.[provider]?.[model];
-      if (kind === "api_key" && id) slots.set(id, provider);
+      if (kind && readsModelList(provider, kind) && id) slots.set(id, provider);
     }
   }
   const out = new Map<string, string[]>();
@@ -242,7 +255,9 @@ export async function providerLiveCatalogsForSpace(
     rows.map(async (row) => {
       const provider = slots.get(row.id);
       if (!provider) return;
-      const ids = await readSecretCatalog(cache, secrets, provider, row);
+      const ids = await readSecretCatalog(cache, secrets, provider, row, () =>
+        opts?.onExpiredToken?.(row.id, provider),
+      );
       if (ids) out.set(row.id, ids);
     }),
   );
@@ -257,6 +272,7 @@ function readSecretCatalog(
   secrets: Pick<SecretStore, "load">,
   provider: string,
   row: { id: string; ciphertext: string },
+  onExpiredToken?: () => void,
 ): Promise<string[] | undefined> {
   return cache.read({
     provider,
@@ -264,7 +280,13 @@ function readSecretCatalog(
     version: createHash("sha256").update(row.ciphertext).digest("hex"),
     apiKey: async () => {
       const secret = parseModelSecret(await secrets.load(row.ciphertext, row.id));
-      return secret.kind === "api_key" ? secret.key : undefined;
+      if (secret.kind === "api_key") return secret.key;
+      if (secret.kind !== "oauth" || secret.reconnectRequired || !readsModelList(provider, "oauth"))
+        return undefined;
+      if (secret.credential.expires > Date.now()) return secret.credential.access;
+      // Only the runtime's locked refresh writes tokens. The new token is a new cache entry.
+      onExpiredToken?.();
+      return undefined;
     },
   });
 }
@@ -315,8 +337,8 @@ export async function providerLiveListsModel(
   );
   if (!row) return false;
   const ids = await readSecretCatalog(cache, secrets, provider, row);
-  if (!ids) return false;
-  if (ids.includes(modelId)) return true;
+  // A saved model keeps running while the list cannot be read, such as on an expired sign-in.
+  if (ids?.includes(modelId)) return true;
   const selections = await readOnce(reads, `selections:${userId}`, () =>
     savedCatalogSelections(prisma, userId),
   );

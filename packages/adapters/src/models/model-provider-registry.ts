@@ -1,5 +1,6 @@
 import type { MediaGenerationProvider, ModelUsageLookup } from "@lares/adapter-kit";
 import type {
+  ModelApiProtocol,
   ModelCatalogEntry,
   ModelOAuthSignInMode,
   ModelRoutingField,
@@ -69,6 +70,18 @@ export interface ModelProviderDefinition {
     headers(apiKey: string): Record<string, string>;
     rejection(response: Response, signal: AbortSignal): Promise<string | undefined>;
   };
+  /**
+   * Where the provider lists its models, when the registry's base URL does not serve an
+   * OpenAI-style list. Without it, only providers on an OpenAI protocol are asked.
+   */
+  modelList?: {
+    baseUrl: string;
+    apiProtocol: ModelApiProtocol;
+    /** `token` is an API key, or a subscription's access token with `signIn`. */
+    headers(token: string): Record<string, string>;
+    /** A subscription sign-in can read the list too. */
+    signIn?: true;
+  };
   /** A connection needs host configuration beyond an API key. */
   requiresHostConfiguration?: true;
   /** A deployment-wide key operators set in the environment, and the model it runs. */
@@ -133,6 +146,12 @@ export interface ModelProviderDefinition {
 const bearer = (apiKey: string) => ({ Authorization: `Bearer ${apiKey}` });
 const unauthorized = async (response: Response) =>
   response.status === 401 || response.status === 403 ? MODEL_KEY_REJECTED_ERROR : undefined;
+
+/** A subscription's token, signed in or pasted as a key, is a bearer; an API key has its own header. */
+const anthropicHeaders = (token: string): Record<string, string> =>
+  token.startsWith("sk-ant-oat")
+    ? { ...bearer(token), "anthropic-beta": "oauth-2025-04-20" }
+    : { "x-api-key": token };
 
 const openAIImages: MediaModelList = {
   defaultModel: OPENAI_IMAGE_MODELS[0]!,
@@ -249,6 +268,12 @@ export const modelProviders = {
   parallel: { displayName: "Parallel Search", chatless: true, webSearch: {} },
   keenable: { displayName: "Keenable Search", chatless: true, webSearch: {} },
   anthropic: {
+    modelList: {
+      baseUrl: "https://api.anthropic.com/v1",
+      apiProtocol: "anthropic-messages",
+      headers: anthropicHeaders,
+      signIn: true,
+    },
     recommendedModel: "claude-haiku-5-5",
     reviewModel: "claude-haiku-5-5",
     subscriptionModel: { id: "claude-opus-5-5", thinkingLevel: "low" },

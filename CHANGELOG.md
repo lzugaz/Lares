@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **New Claude models show up when Anthropic releases them.** With an Anthropic key or a Claude subscription, the model list now comes from your account, so a new model no longer waits for a Lares update.
+
 ## [0.1.15] - 2026-12-27
 
 ### Added

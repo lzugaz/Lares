@@ -65,6 +65,42 @@ describe("catalog provider authentication", () => {
     },
   );
 
+  it.each([
+    ["sk-ant-api03-fixture", { "x-api-key": "sk-ant-api03-fixture" }],
+    [
+      "sk-ant-oat01-fixture",
+      { authorization: "Bearer sk-ant-oat01-fixture", "anthropic-beta": "oauth-2025-04-20" },
+    ],
+  ])("lists every page of Claude models with %s", async (apiKey, auth) => {
+    const seen: Headers[] = [];
+    const urls: string[] = [];
+    const models = await probeCatalogProviderModels(
+      { provider: "anthropic", apiKey },
+      async (input, init) => {
+        urls.push(String(input));
+        seen.push(new Headers(init?.headers));
+        return Response.json(
+          urls.length === 1
+            ? { data: [{ id: "claude-opus-9-1" }], has_more: true, last_id: "claude-opus-9-1" }
+            : { data: [{ id: "claude-haiku-4-5-20251001" }], has_more: false },
+        );
+      },
+    );
+    // The registry's undated alias of a listed snapshot is served too.
+    expect(models).toEqual(["claude-opus-9-1", "claude-haiku-4-5-20251001", "claude-haiku-4-5"]);
+    expect(urls).toEqual([
+      "https://api.anthropic.com/v1/models",
+      "https://api.anthropic.com/v1/models?after_id=claude-opus-9-1",
+    ]);
+    for (const headers of seen) {
+      expect(Object.fromEntries(headers)).toMatchObject({
+        "anthropic-version": "2023-06-01",
+        ...auth,
+      });
+      expect(headers.has("x-api-key")).toBe("x-api-key" in auth);
+    }
+  });
+
   it("raises a refused key and an untestable provider as setup errors", async () => {
     await expect(
       probeCatalogProviderModels(
@@ -426,7 +462,8 @@ describe("Pi model catalog", () => {
       expect(listPiCatalog().find((entry) => entry.provider === provider)?.catalogProbe).toBe(true);
     }
     expect(catalogProviderProbeBaseUrl("openai-compatible")).toBeNull();
-    expect(catalogProviderProbeBaseUrl("anthropic")).toBeNull();
+    expect(catalogProviderProbeBaseUrl("anthropic")).toBe("https://api.anthropic.com/v1");
+    expect(catalogProviderProbeBaseUrl("minimax")).toBeNull();
     expect(catalogProviderProbeBaseUrl("cloudflare-workers-ai")).toBeNull();
     expect(
       listPiCatalog().find((entry) => entry.provider === "cloudflare-workers-ai")?.catalogProbe,

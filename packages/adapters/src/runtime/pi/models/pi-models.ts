@@ -205,10 +205,35 @@ export async function probeCatalogProviderModels(
   const baseUrl = catalogProviderProbeBaseUrl(input.provider);
   if (!baseUrl) throw new ConnectionSetupError("This provider cannot be tested without saving.");
   await verifyCatalogProviderApiKey(input, fetchImpl, signal);
+  const list = modelProviderDefinition(canonicalPiProviderId(input.provider))?.modelList;
+  if (list) {
+    const ids = await probeOpenAiCompatibleModels(
+      { baseUrl, apiProtocol: list.apiProtocol },
+      fetchImpl,
+      signal,
+      {
+        allowPublic: true,
+        catalogProbe: true,
+        authHeaders: list.headers(input.apiKey.trim()),
+      },
+    );
+    return withBundledAliases(input.provider, ids);
+  }
   return probeOpenAiCompatibleModels({ baseUrl, apiKey: input.apiKey }, fetchImpl, signal, {
     allowPublic: true,
     catalogProbe: true,
   });
+}
+
+/** A list that names only dated snapshots still serves the undated alias the registry carries. */
+function withBundledAliases(provider: string, ids: string[]): string[] {
+  const served = new Set(ids);
+  for (const id of ids) {
+    const alias = id.replace(/-\d{8}$/, "");
+    if (listPiCatalog().some((entry) => entry.provider === provider && entry.id === alias))
+      served.add(alias);
+  }
+  return [...served];
 }
 
 /** Wire protocols whose registry base URL also serves GET {base}/models. */
@@ -287,7 +312,8 @@ function buildPiCatalog(): PiCatalogEntry[] {
       oauth,
     });
     const providerModels = provider.getModels();
-    const probeBaseUrl = pinnedCatalogProbeBaseUrl(provider.id, providerModels);
+    const probeBaseUrl =
+      definition?.modelList?.baseUrl ?? pinnedCatalogProbeBaseUrl(provider.id, providerModels);
     if (probeBaseUrl) catalogProbeBaseUrls.set(provider.id, probeBaseUrl);
     catalogBaseUrls.set(
       provider.id,
