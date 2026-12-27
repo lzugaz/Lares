@@ -81,7 +81,7 @@ export class RelayRoom extends DurableObject<Env> {
     const socket = this.adapt(server);
     socket.setMeta({ role: "gone" });
     await this.room.join(socket, role === "computer" ? "computer" : "phone");
-    return new Response(null, { status: 101, webSocket: client });
+    return new Response(null, { status: 101, webSocket: client } as ResponseInit);
   }
 
   override webSocketMessage(socket: WebSocket, data: string | ArrayBuffer) {
