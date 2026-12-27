@@ -37,6 +37,7 @@ describe("Lares Mac release workflow", () => {
     const all = {
       CSC_LINK: "certificate",
       CSC_KEY_PASSWORD: "password",
+      CSC_INSTALLER_LINK: "installer certificate",
       APPLE_API_KEY_ID: "key",
       APPLE_API_ISSUER: "issuer",
       APPLE_API_KEY_P8: "p8",

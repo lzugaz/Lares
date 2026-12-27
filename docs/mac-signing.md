@@ -1,8 +1,8 @@
 # Signing the Mac app
 
-Without an Apple Developer account, the Mac release is ad-hoc signed: a downloaded copy is blocked until the person opens System Settings, Privacy & Security, and clicks Open Anyway. With the five secrets below, `release-lares-mac` signs the app and the `.pkg` with your certificates and has Apple check them (notarization), so the download opens normally.
+Without an Apple Developer account, the Mac release is ad-hoc signed: a downloaded copy is blocked until the person opens System Settings, Privacy & Security, and clicks Open Anyway. With the six secrets below, `release-lares-mac` signs the app and the `.pkg` with your certificates and has Apple check them (notarization), so the download opens normally.
 
-Until all five are set, releases keep working as they do now. If only some are set, the Mac build stops and names the missing ones.
+Until all six are set, releases keep working as they do now. If only some are set, the Mac build stops and names the missing ones.
 
 ## What you need
 
@@ -10,18 +10,19 @@ Membership in the [Apple Developer Program](https://developer.apple.com/programs
 
 ## Set it up once
 
-1. **Certificates.** In Xcode, open Settings, Accounts, sign in, choose your team and click Manage Certificates. Use **+** to add a **Developer ID Application** certificate and a **Developer ID Installer** certificate. The first signs the app, the second the `.pkg`.
-2. **Export them.** In Keychain Access, under My Certificates, select both, choose File, Export Items, save them as one `.p12` file and pick a password. Keep a private backup of this file.
+1. **Certificates.** You need a **Developer ID Application** certificate, which signs the app, and a **Developer ID Installer** certificate, which signs the `.pkg`. On a Mac, open Xcode, Settings, Accounts, choose your team, click Manage Certificates and add both with **+**. Without a Mac, make a key and a signing request for each with OpenSSL and upload them on [Apple's certificate page](https://developer.apple.com/account/resources/certificates/add). Apple refuses a request that was already used, so each certificate needs its own key.
+2. **Export them.** Save each certificate with its key as its own `.p12` file, both with the same password. Keychain Access does this under My Certificates. With OpenSSL 3, `pkcs12 -export` needs `-certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg sha1`, or macOS cannot read the file. Keep a private backup.
 3. **Notarization key.** In App Store Connect, open Users and Access, Integrations, and create a **Team key** with the Developer role. Download the `.p8` file (it can be downloaded once) and note the Key ID and the Issuer ID.
 4. **Add the secrets.** In the GitHub repository, open Settings, Secrets and variables, Actions, and add:
 
-   | Secret                         | Value                                                                        |
-   | ------------------------------ | ---------------------------------------------------------------------------- |
-   | `DESKTOP_MAC_CSC_LINK`         | The `.p12` file as base64. `base64 -i certificates.p12 \| pbcopy` copies it. |
-   | `DESKTOP_MAC_CSC_KEY_PASSWORD` | The password you picked in step 2                                            |
-   | `APPLE_API_KEY_ID`             | The Key ID                                                                   |
-   | `APPLE_API_ISSUER`             | The Issuer ID                                                                |
-   | `APPLE_API_KEY_P8`             | The whole text of the `.p8` file                                             |
+   | Secret                           | Value                                 |
+   | -------------------------------- | ------------------------------------- |
+   | `DESKTOP_MAC_CSC_LINK`           | The Application `.p12` file as base64 |
+   | `DESKTOP_MAC_INSTALLER_CSC_LINK` | The Installer `.p12` file as base64   |
+   | `DESKTOP_MAC_CSC_KEY_PASSWORD`   | The password of both files            |
+   | `APPLE_API_KEY_ID`               | The Key ID                            |
+   | `APPLE_API_ISSUER`               | The Issuer ID                         |
+   | `APPLE_API_KEY_P8`               | The whole text of the `.p8` file      |
 
 5. **Try it.** Run `release-lares-mac` by hand from the Actions tab. It signs, notarizes and checks everything but publishes nothing.
 

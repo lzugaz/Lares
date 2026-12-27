@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const REQUIRED = [
   "CSC_LINK",
   "CSC_KEY_PASSWORD",
+  "CSC_INSTALLER_LINK",
   "APPLE_API_KEY_ID",
   "APPLE_API_ISSUER",
   "APPLE_API_KEY_P8",
