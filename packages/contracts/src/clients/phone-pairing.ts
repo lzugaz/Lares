@@ -3,11 +3,13 @@ import { isPrivateNetworkHost, normalizeServerUrl } from "./network-host.js";
 export const PHONE_PAIRING_CODE_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
 export const MAX_PAIRED_DEVICE_NAME_LENGTH = 80;
 
-export type DesktopPhoneAccessMode = "off" | "lan" | "https";
+export type DesktopPhoneAccessMode = "off" | "lan" | "relay" | "https";
 
 export type DesktopPhoneAccessConfig =
   | { mode: "off" }
   | { mode: "lan" }
+  /** Away from home through the relay; `relayUrl` only when the person runs their own. */
+  | { mode: "relay"; relayUrl?: string }
   | { mode: "https"; origin: string };
 
 export interface DesktopPhoneAccessState {
@@ -18,6 +20,8 @@ export interface DesktopPhoneAccessState {
   lanOrigin: string | null;
   /** Saved HTTPS origin when configured for away-from-home access. */
   httpsOrigin: string | null;
+  /** The relay in use when the person set their own, else null. Absent on older releases. */
+  relayUrl?: string | null;
   /** Loopback port the managed web server listens on, for an HTTPS reverse proxy or tunnel. */
   localPort: number;
 }
@@ -27,6 +31,103 @@ export interface LaresDesktopPhoneAccess {
   state: () => Promise<DesktopPhoneAccessState | null>;
   /** Saves the explicit access mode and restarts the local stack so bind/origin changes apply. */
   update: (config: DesktopPhoneAccessConfig) => Promise<DesktopPhoneAccessState | null>;
+  /** The pairing link for a server pairing `code`, in relay mode. Absent on older releases. */
+  relayPairingLink?: (code: string) => Promise<string | null>;
+  /** Drops a relay phone's connections and forgets its key; every phone without `sessionId`. */
+  revoke?: (sessionId?: string) => Promise<void>;
+}
+
+/**
+ * The relay Lares uses unless the person sets their own. A placeholder until the project's relay
+ * is deployed (`docs/phone-relay.md`).
+ */
+export const DEFAULT_PHONE_RELAY_URL = "wss://relay.lares.invalid";
+
+/** The address a computer's caller is recorded under when it came through the encrypted channel. */
+export const PHONE_CHANNEL_CLIENT_IP = "192.0.2.1";
+
+const RELAY_HOST_SUFFIX = ".relay.lares.invalid";
+const ROOM_ID = /^[0-9a-f]{40}$/;
+const BASE64URL_32_BYTES = /^[A-Za-z0-9_-]{43}$/;
+
+/**
+ * The server address the phone app files a computer under when it was paired for away from home.
+ * `.invalid` never resolves, so a request the app's transport did not catch goes nowhere.
+ */
+export function computerOrigin(roomId: string): string {
+  return `https://${roomId}${RELAY_HOST_SUFFIX}`;
+}
+
+export function computerRoomId(serverOrigin: string): string | null {
+  try {
+    const { protocol, hostname } = new URL(serverOrigin);
+    const roomId = hostname.slice(0, -RELAY_HOST_SUFFIX.length);
+    return protocol === "https:" && hostname.endsWith(RELAY_HOST_SUFFIX) && ROOM_ID.test(roomId)
+      ? roomId
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A relay address: `wss://` anywhere, `ws://` only on a private network. Origin only. */
+export function normalizeRelayUrl(input: string): string | null {
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  let url: URL;
+  try {
+    url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `wss://${trimmed}`);
+  } catch {
+    return null;
+  }
+  const scheme = url.protocol === "https:" ? "wss:" : url.protocol;
+  if (scheme !== "wss:" && !(scheme === "ws:" && isPrivateNetworkHost(url.hostname))) return null;
+  if (!url.hostname || url.username || url.password || url.search || url.hash) return null;
+  return url.pathname === "/" || url.pathname === "" ? `${scheme}//${url.host}` : null;
+}
+
+/** What a relay pairing code tells the phone about the computer, beside the server's code. */
+export interface PairingComputer {
+  relayUrl: string;
+  roomId: string;
+  /** base64url of the computer's long-term public key. */
+  key: string;
+  /** base64url of the one-time secret mixed into the pairing handshake. */
+  secret: string;
+  /** `host:port` on the home network. */
+  lan: string[];
+}
+
+export function buildRelayPairingUrl(code: string, computer: PairingComputer): string {
+  const params = new URLSearchParams({
+    server: computerOrigin(computer.roomId),
+    code,
+    relay: computer.relayUrl,
+    key: computer.key,
+    secret: computer.secret,
+  });
+  for (const address of computer.lan) params.append("lan", address);
+  return `lares://pair?${params.toString()}`;
+}
+
+export function parsePairingComputer(params: {
+  server: string;
+  relay: string;
+  key: string;
+  secret: string;
+  lan: readonly string[];
+}): PairingComputer | null {
+  const roomId = computerRoomId(params.server);
+  const relayUrl = normalizeRelayUrl(params.relay);
+  if (!roomId || !relayUrl) return null;
+  if (!BASE64URL_32_BYTES.test(params.key) || !BASE64URL_32_BYTES.test(params.secret)) return null;
+  return {
+    relayUrl,
+    roomId,
+    key: params.key,
+    secret: params.secret,
+    lan: params.lan.filter((entry) => /^[0-9.]{7,15}:\d{1,5}$/.test(entry)).slice(0, 3),
+  };
 }
 
 export interface PairedPhoneSession {
@@ -47,7 +148,7 @@ export interface PhonePairingListResponse {
 }
 
 type ParsedPhonePairingUrl =
-  | { ok: true; server: string; code: string }
+  | { ok: true; server: string; code: string; computer?: PairingComputer }
   | { ok: false; reason: "invalid-url" | "insecure-http" | "invalid-code" };
 
 /** Validates an explicit HTTPS origin for away-from-home phone access (no credentials, path, or query). */
@@ -126,8 +227,15 @@ export function parsePhonePairingUrl(input: string): ParsedPhonePairingUrl {
   if (parsed.protocol !== "lares:" || parsed.hostname.toLowerCase() !== "pair") {
     return { ok: false, reason: "invalid-url" };
   }
-  return parsePhonePairingParams(
-    parsed.searchParams.get("server") ?? "",
-    parsed.searchParams.get("code") ?? "",
-  );
+  const server = parsed.searchParams.get("server") ?? "";
+  const result = parsePhonePairingParams(server, parsed.searchParams.get("code") ?? "");
+  if (!result.ok || !parsed.searchParams.has("relay")) return result;
+  const computer = parsePairingComputer({
+    server,
+    relay: parsed.searchParams.get("relay") ?? "",
+    key: parsed.searchParams.get("key") ?? "",
+    secret: parsed.searchParams.get("secret") ?? "",
+    lan: parsed.searchParams.getAll("lan"),
+  });
+  return computer ? { ...result, computer } : { ok: false, reason: "invalid-url" };
 }

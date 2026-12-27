@@ -5,6 +5,7 @@ packages:
   - "infra/sandboxes/supervisor"
   - "infra/updater"
   - "research/*"
+  - "relay"
 
 engineStrict: true
 strictPeerDependencies: false
