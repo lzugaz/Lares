@@ -63,7 +63,10 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 /** The certification kit refuses a tile of 200 KB or more, which the icon's grain reaches. */
 async function save(name: string, data: Buffer) {
-  const small = data.length < 200_000 ? data : await sharp(data).median(5).png({ palette: true, dither: 0 }).toBuffer();
+  const small =
+    data.length < 200_000
+      ? data
+      : await sharp(data).median(5).png({ palette: true, dither: 0 }).toBuffer();
   await writeFile(`${out}${name}`, small);
 }
 
