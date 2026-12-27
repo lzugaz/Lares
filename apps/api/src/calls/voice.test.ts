@@ -10,7 +10,6 @@ import * as db from "@lares/db";
 import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { Hono } from "hono";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { deferred } from "../../../../packages/core/src/primitives/async.test-support.js";
 import { isVoiceProviderFailure } from "../voice/http-errors.js";
 import type { VoiceDeps } from "./voice.js";
 import {
@@ -1320,7 +1319,7 @@ describe("the built-in Whisper transcription", () => {
   });
 
   it("drops a person's running dictation when a newer one arrives", async () => {
-    const first = deferred<void>();
+    const first = Promise.withResolvers<void>();
     let requests = 0;
     const slow = createServer((_request, response) => {
       requests += 1;
@@ -1391,7 +1390,7 @@ describe("the built-in Whisper transcription", () => {
 
 describe("warming the transcriber", () => {
   it("loads once, however often the microphone is pressed", async () => {
-    const loaded = deferred<void>();
+    const loaded = Promise.withResolvers<void>();
     const load = vi.fn(() => loaded.promise);
     const first = warmTranscriber(load);
     const second = warmTranscriber(load);
