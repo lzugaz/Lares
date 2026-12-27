@@ -1,6 +1,7 @@
-import { isPrivateNetworkHost } from "@lares/contracts";
+import { computerRoomId, isPrivateNetworkHost } from "@lares/contracts";
 import { cancelResponseBody, readBoundedJsonResponse, withAbort } from "@lares/core";
 import { t } from "@lingui/core/macro";
+import { computerFetch } from "../computer/transport";
 import { DEFAULT_API, HAS_DEFAULT_SERVER, LOCAL_API } from "./server-config";
 
 export const API_PROBE_TIMEOUT_MS = 8_000;
@@ -40,6 +41,8 @@ export function normalizeApiBase(input: string): EndpointResult {
 }
 
 export function displayApiHost(url: string) {
+  // A computer paired for away from home has no address worth reading.
+  if (computerRoomId(url)) return t`Your computer`;
   try {
     const parsed = new URL(url);
     return parsed.host;
@@ -75,7 +78,7 @@ function publicHttpMessage() {
 
 export async function probeApiBase(
   input: string,
-  fetchImpl: typeof fetch = fetch,
+  fetchImpl: typeof fetch = computerFetch,
   headers: Record<string, string> = {},
 ): Promise<EndpointResult> {
   const parsed = normalizeApiBase(input);
