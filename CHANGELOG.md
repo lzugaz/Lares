@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+- The Changelog link opens the release notes on the Lares website instead of GitHub.
 
 ## [0.1.15] - 2026-12-27
 
