@@ -1226,6 +1226,10 @@ msgstr "Wynik polecenia"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Tablica kanban ze zgłoszeniami, nad którymi mogą pracować Twoje boty"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Menu wiadomości pozwala otworzyć zgłoszenie na GitHubie o złej odpowiedzi."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Do korzystania z Lares wymagana jest subskrypcja."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Wspólny kalendarz rekordów z datami, rutyn i spotkań"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Oczekująca aktualizacja jest zastępowana, gdy wyjdzie nowsza."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "Zawsze pytaj"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Zawsze włączone"
 
@@ -2947,6 +2956,10 @@ msgstr "Boty na Twoim komputerze używają teraz Twojego Chrome lub Edge w osobn
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Boty przypominają, gdy potrzebują Twojej odpowiedzi."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Boty zostają pod wskaźnikiem, gdy pasek boczny się zmienia."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "Zostaw go podłączonego do prądu z otwartą pokrywą. Zamknięcie pokr
 msgid "Keep memories"
 msgstr "Zachowaj wspomnienia"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Ten komputer nie zasypia, a Lares pozostaje dostępny. Przełącznik jest na pasku bocznym."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Nie usypiaj tego komputera, gdy boty pracują"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "Odpowiedź do {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Zgłoś tę odpowiedź"
@@ -15926,6 +15944,10 @@ msgstr "Status"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Działa przy zamkniętej pokrywie, dopóki jest podłączony do prądu. Uśpienie, wyłączenie lub pusta bateria i tak go zatrzymają."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Stabilniejsze przeciąganie"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Kroki"
@@ -15993,6 +16015,10 @@ msgstr "Zatrzymano."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Zapisane w postaci zaszyfrowanej"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Od razu do najnowszej aktualizacji"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

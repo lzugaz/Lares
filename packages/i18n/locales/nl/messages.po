@@ -1226,6 +1226,10 @@ msgstr "De uitvoer van een commando"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Een kanbanbord met tickets waar je bots aan kunnen werken"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Via het menu van een bericht kun je een GitHub-issue over een slecht antwoord openen."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Je hebt een abonnement nodig om Lares te gebruiken."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Eén agenda voor records met een datum, routines en vergaderingen"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Een wachtende update wordt vervangen als er een nieuwere uitkomt."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "Altijd vragen"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Altijd aan"
 
@@ -2947,6 +2956,10 @@ msgstr "Bots op je computer gebruiken nu je eigen Chrome of Edge, in een apart v
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Bots herinneren je eraan als ze je antwoord nodig hebben."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Bots blijven onder je aanwijzer als de zijbalk verandert."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "Houd de stekker erin en het deksel open. Het deksel sluiten, slaapstand,
 msgid "Keep memories"
 msgstr "Herinneringen bewaren"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Houd deze computer wakker en Lares bereikbaar. De schakelaar staat in de zijbalk."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Deze computer wakker houden terwijl bots werken"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "Antwoord aan {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Dit antwoord melden"
@@ -15926,6 +15944,10 @@ msgstr "Status"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Blijft wakker met het deksel dicht zolang de stekker erin zit. Slaapstand, afsluiten of een lege accu stoppen hem wel."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Stabieler slepen"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Stappen"
@@ -15993,6 +16015,10 @@ msgstr "Gestopt."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Versleuteld opgeslagen"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Meteen naar de nieuwste update"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

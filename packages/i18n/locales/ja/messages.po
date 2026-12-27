@@ -1226,6 +1226,10 @@ msgstr "コマンドの出力"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "ボットが取り組めるチケットのかんばんボード"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "メッセージのメニューから、よくない回答について GitHub の Issue を開けます。"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Laresを利用するにはサブスクリプションが必要です。"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "日付付きのレコード、ルーティン、会議をまとめて確認できるカレンダー"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "新しいアップデートが出ると、待機中のアップデートが置き換わります。"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "常に確認"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "常時オン"
 
@@ -2947,6 +2956,10 @@ msgstr "パソコン上のボットが、お使いの Chrome や Edge を専用�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "返事が必要なとき、ボットがお知らせします。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "サイドバーが変わっても、ボットはポインターの下から動きません。"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "電源に接続し、ふたを開けたままにしてください。ふ
 msgid "Keep memories"
 msgstr "メモリを保持"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "このコンピューターをスリープさせず、Lares に接続できる状態を保ちます。スイッチはサイドバーにあります。"
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "ボットの作業中はこのコンピュータをスリープさせない"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "{replyName}に返信中"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "この返信を報告"
@@ -15926,6 +15944,10 @@ msgstr "ステータス"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "電源に接続している間は、ふたを閉じてもスリープしません。スリープ、シャットダウン、バッテリー切れでは停止します。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "より安定したドラッグ"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "手順"
@@ -15993,6 +16015,10 @@ msgstr "停止しました。"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "暗号化して保存済み"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "最新のアップデートへ直接"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

@@ -1220,6 +1220,10 @@ msgstr "ผลลัพธ์ของคำสั่ง"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "กระดาน kanban ของตั๋วที่บอททำงานได้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "เมนูของข้อความเปิด issue บน GitHub เกี่ยวกับคำตอบที่ไม่ดีได้"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1251,6 +1255,10 @@ msgstr "ต้องสมัครใช้งานเพื่อใช้ La
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "ปฏิทินที่รวมระเบียนที่ระบุวันที่ รูทีน และการประชุมไว้ด้วยกัน"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "อัปเดตที่รออยู่จะถูกแทนที่เมื่อมีอัปเดตใหม่กว่า"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2038,6 +2046,7 @@ msgid "Always ask"
 msgstr "ถามทุกครั้ง"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "เปิดตลอดเวลา"
 
@@ -2941,6 +2950,10 @@ msgstr "บอทบนคอมพิวเตอร์ของคุณใช
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "บอทจะเตือนคุณเมื่อต้องการคำตอบจากคุณ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "บอทยังอยู่ใต้ตัวชี้เมื่อแถบด้านข้างเปลี่ยนไป"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9448,6 +9461,10 @@ msgstr "เสียบปลั๊กและเปิดฝาไว้ ก�
 msgid "Keep memories"
 msgstr "เก็บความจำไว้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "ให้คอมพิวเตอร์เครื่องนี้ตื่นอยู่และเข้าถึง Lares ได้เสมอ สวิตช์อยู่ในแถบด้านข้าง"
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "ไม่ให้คอมพิวเตอร์เครื่องนี้พักเครื่องขณะที่บอตทำงาน"
@@ -13796,6 +13813,7 @@ msgid "Replying to {replyName}"
 msgstr "กำลังตอบกลับ {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "รายงานคำตอบนี้"
@@ -15920,6 +15938,10 @@ msgstr "สถานะ"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "ไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ แต่การสลีป การปิดเครื่อง หรือแบตเตอรี่หมดยังทำให้หยุดได้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "การลากที่เสถียรขึ้น"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "ขั้นตอน"
@@ -15987,6 +16009,10 @@ msgstr "หยุดแล้ว"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "จัดเก็บแบบเข้ารหัสแล้ว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "ไปยังอัปเดตล่าสุดทันที"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

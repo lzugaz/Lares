@@ -1226,6 +1226,10 @@ msgstr "명령 출력"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "봇이 작업할 수 있는 티켓의 칸반 보드"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "메시지 메뉴에서 잘못된 답변에 대한 GitHub 이슈를 열 수 있습니다."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Lares를 사용하려면 구독이 필요합니다."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "날짜가 지정된 레코드, 자동 실행, 회의를 한곳에서 보는 캘린더"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "더 새로운 업데이트가 나오면 대기 중인 업데이트가 교체됩니다."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "항상 묻기"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "항상 켜기"
 
@@ -2947,6 +2956,10 @@ msgstr "컴퓨터의 봇이 이제 사용자의 Chrome이나 Edge를 별도 창�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "봇이 답변이 필요할 때 알려 줍니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "사이드바가 바뀌어도 봇이 포인터 아래에 그대로 있습니다."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "전원을 연결하고 덮개를 열어 두세요. 덮개 닫기, 절전
 msgid "Keep memories"
 msgstr "기억은 유지"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "이 컴퓨터를 깨어 있게 하고 Lares에 계속 연결할 수 있게 합니다. 스위치는 사이드바에 있습니다."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "봇이 작업하는 동안 이 컴퓨터를 깨어 있게 유지"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "{replyName}에게 답장 중"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "이 답변 신고"
@@ -15926,6 +15944,10 @@ msgstr "상태"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "전원이 연결되어 있으면 덮개를 닫아도 깨어 있습니다. 절전, 종료 또는 배터리 방전 시에는 멈춥니다."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "더 안정적인 드래그"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "실행 단계"
@@ -15993,6 +16015,10 @@ msgstr "중지되었습니다."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "암호화해 저장"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "최신 업데이트로 바로"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

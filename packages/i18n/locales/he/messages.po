@@ -1226,6 +1226,10 @@ msgstr "פלט של פקודה"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "לוח קנבן של כרטיסים שהבוטים שלך יכולים לעבוד עליהם"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "מתפריט ההודעה אפשר לפתוח דיווח ב-GitHub על תשובה גרועה."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "נדרש מנוי כדי להשתמש ב-Lares."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "לוח שנה אחד לרשומות עם תאריך, לרוטינות ולפגישות"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "עדכון שממתין מוחלף כשיוצא עדכון חדש יותר."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "לשאול תמיד"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "תמיד פעיל"
 
@@ -2947,6 +2956,10 @@ msgstr "בוטים במחשב שלך משתמשים עכשיו ב-Chrome או ב
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "הבוטים מזכירים לך כשהם צריכים את תשובתך."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "הבוטים נשארים מתחת לסמן כשסרגל הצד משתנה."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "השאירו אותו מחובר לחשמל עם מכסה פתוח. סג
 msgid "Keep memories"
 msgstr "שמירת הזיכרונות"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "המחשב הזה נשאר ער ו-Lares נשאר זמין. המתג נמצא בסרגל הצד."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "להשאיר את המחשב הזה ער בזמן שהבוטים עובדים"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "תשובה ל-{replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "דיווח על התשובה"
@@ -15926,6 +15944,10 @@ msgstr "סטטוס"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "נשאר ער כשהמכסה סגור, כל עוד הוא מחובר לחשמל. מצב שינה, כיבוי או סוללה ריקה עדיין עוצרים אותו."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "גרירה יציבה יותר"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "שלבים"
@@ -15993,6 +16015,10 @@ msgstr "נעצר."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "נשמר מוצפן"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "ישר לעדכון החדש ביותר"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

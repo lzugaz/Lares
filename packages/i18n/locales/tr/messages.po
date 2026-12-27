@@ -1226,6 +1226,10 @@ msgstr "Bir komutun çıktısı"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Botlarının üzerinde çalışabileceği taleplerden oluşan bir kanban panosu"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Bir mesajın menüsünden kötü bir yanıt hakkında GitHub kaydı açabilirsiniz."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Lares'yu kullanmak için abonelik gerekir."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Tarihli kayıtları, rutinleri ve toplantıları bir araya getiren takvim"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Daha yenisi çıktığında bekleyen güncelleme değiştirilir."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "Her zaman sor"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Her zaman açık"
 
@@ -2947,6 +2956,10 @@ msgstr "Bilgisayarındaki botlar artık Chrome veya Edge tarayıcını kendi pen
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Botlar yanıtınıza ihtiyaç duyduğunda size hatırlatır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Kenar çubuğu değiştiğinde botlar imlecinizin altında kalır."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "Fişe takılı ve kapağı açık tutun. Kapağı kapatmak, uyku, kapatm
 msgid "Keep memories"
 msgstr "Hafızayı koru"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Bu bilgisayarı uyanık, Lares'i erişilebilir tutar. Anahtar kenar çubuğunda."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Botlar çalışırken bu bilgisayarı uyanık tut"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "{replyName} kişisine yanıt veriliyor"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Bu yanıtı bildir"
@@ -15926,6 +15944,10 @@ msgstr "Durum"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Fişe takılıyken kapağı kapalı olsa da uyanık kalır. Uyku, kapatma veya boş pil yine de durdurur."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Daha kararlı sürükleme"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Adımlar"
@@ -15993,6 +16015,10 @@ msgstr "Durduruldu."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Şifreli saklanıyor"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Doğrudan en yeni güncellemeye"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

@@ -1226,6 +1226,10 @@ msgstr "Kết quả đầu ra của một lệnh"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Bảng kanban các ticket để trợ lý của bạn xử lý"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Menu của tin nhắn có thể mở một issue GitHub về câu trả lời không tốt."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Cần có gói đăng ký để dùng Lares."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Lịch chung cho các bản ghi có ngày, tác vụ định kỳ và cuộc họp"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Bản cập nhật đang chờ được thay thế khi có bản mới hơn."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "Luôn hỏi"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Luôn bật"
 
@@ -2947,6 +2956,10 @@ msgstr "Bot trên máy tính của bạn nay dùng Chrome hoặc Edge của bạ
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Bot nhắc bạn khi cần câu trả lời của bạn."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Bot vẫn ở dưới con trỏ khi thanh bên thay đổi."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "Hãy cắm điện và để nắp mở. Gập nắp, chế độ ngủ,
 msgid "Keep memories"
 msgstr "Giữ bộ nhớ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Giữ máy tính này luôn thức và Lares luôn truy cập được. Công tắc nằm ở thanh bên."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Giữ máy tính này thức khi bot đang làm việc"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "Đang trả lời {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Báo cáo câu trả lời này"
@@ -15926,6 +15944,10 @@ msgstr "Trạng thái"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Vẫn thức khi gập nắp miễn là đang cắm điện. Chế độ ngủ, tắt máy hoặc hết pin vẫn làm máy dừng."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Kéo ổn định hơn"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Các bước"
@@ -15993,6 +16015,10 @@ msgstr "Đã dừng."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Được lưu mã hoá"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Đến thẳng bản cập nhật mới nhất"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

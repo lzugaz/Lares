@@ -11,6 +11,25 @@ export interface Highlight {
 
 /** What the desktop app shows once after updating to a version. Add an entry at each release. */
 const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
+  "0.1.16": [
+    {
+      title: msg`Always on`,
+      line: msg`Keep this computer awake and Lares reachable. The switch is in the sidebar.`,
+      opens: "computer",
+    },
+    {
+      title: msg`Straight to the newest update`,
+      line: msg`A waiting update is replaced when a newer one comes out.`,
+    },
+    {
+      title: msg`Steadier dragging`,
+      line: msg`Bots stay under your pointer when the sidebar changes.`,
+    },
+    {
+      title: msg`Report this reply`,
+      line: msg`A message's menu can open a GitHub issue about a bad answer.`,
+    },
+  ],
   "0.1.15": [
     {
       title: msg`Marketplace`,

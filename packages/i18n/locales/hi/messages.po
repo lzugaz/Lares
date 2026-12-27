@@ -1226,6 +1226,10 @@ msgstr "कमांड का आउटपुट"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "टिकटों का एक कानबान बोर्ड, जिन पर आपके बॉट काम कर सकते हैं"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "मैसेज के मेन्यू से खराब जवाब के बारे में GitHub issue खोला जा सकता है।"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Lares का उपयोग करने के लिए सब्स�
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "तारीख वाले रिकॉर्ड, रूटीन्स और मीटिंग के लिए एक कैलेंडर"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "नया अपडेट आने पर इंतज़ार कर रहा अपडेट बदल दिया जाता है।"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "हमेशा पूछें"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "हमेशा चालू"
 
@@ -2947,6 +2956,10 @@ msgstr "आपके कंप्यूटर पर बॉट अब आपक�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "जब बॉट को आपके जवाब की ज़रूरत होती है, तो वे आपको याद दिलाते हैं।"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "साइडबार बदलने पर भी बॉट आपके पॉइंटर के नीचे रहते हैं।"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "इसे प्लग इन और ढक्कन खुला रख
 msgid "Keep memories"
 msgstr "मेमोरी रखें"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "इस कंप्यूटर को जगा हुआ और Lares को उपलब्ध रखें। स्विच साइडबार में है।"
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "बॉट काम कर रहे हों तो इस कंप्यूटर को जगाए रखें"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "{replyName} को जवाब दे रहे हैं"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "इस जवाब की रिपोर्ट करें"
@@ -15926,6 +15944,10 @@ msgstr "स्थिति"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "प्लग इन रहने पर ढक्कन बंद होने पर भी जागता रहता है। स्लीप, बंद करने या बैटरी खत्म होने पर यह फिर भी रुक जाता है।"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "ज़्यादा स्थिर ड्रैगिंग"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "चरण"
@@ -15993,6 +16015,10 @@ msgstr "रोक दिया गया।"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "एन्क्रिप्टेड रूप में संग्रहीत"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "सीधे सबसे नए अपडेट पर"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

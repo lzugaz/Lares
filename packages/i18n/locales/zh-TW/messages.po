@@ -1227,6 +1227,10 @@ msgstr "命令的輸出"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "以看板管理機器人可處理的工單"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "可以從訊息選單針對不佳的回答提交 GitHub issue。"
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1258,6 +1262,10 @@ msgstr "使用 Lares 需要訂閱。"
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "在同一個行事曆檢視有日期的記錄、例行任務和會議"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "有更新的版本時，等待中的更新會被取代。"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2045,6 +2053,7 @@ msgid "Always ask"
 msgstr "一律詢問"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "永遠開啟"
 
@@ -2948,6 +2957,10 @@ msgstr "你電腦上的機器人現在會在獨立視窗中使用你的 Chrome �
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "機器人需要你回覆時會提醒你。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "側邊欄變動時，機器人仍停在指標下方。"
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9455,6 +9468,10 @@ msgstr "請保持接上電源並打開蓋子。闔上蓋子、睡眠、關機或
 msgid "Keep memories"
 msgstr "保留記憶"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "讓這台電腦保持喚醒、Lares 隨時可用。開關在側邊欄。"
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "機器人工作時讓此電腦保持喚醒"
@@ -13803,6 +13820,7 @@ msgid "Replying to {replyName}"
 msgstr "正在回覆 {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "檢舉這則回覆"
@@ -15927,6 +15945,10 @@ msgstr "狀態"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "接上電源時，闔上蓋子仍保持喚醒。睡眠、關機或電量耗盡仍會讓它停止。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "拖曳更穩定"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "步驟"
@@ -15994,6 +16016,10 @@ msgstr "已停止。"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "已加密儲存"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "直接更新到最新版本"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

@@ -1220,6 +1220,10 @@ msgstr "Output perintah"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Papan kanban berisi tiket yang dapat dikerjakan oleh bot Anda"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Menu pesan dapat membuka issue GitHub tentang jawaban yang buruk."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1251,6 +1255,10 @@ msgstr "Langganan diperlukan untuk menggunakan Lares."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Satu kalender untuk rekaman bertanggal, rutinitas, dan rapat"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Pembaruan yang menunggu diganti saat ada yang lebih baru."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2038,6 +2046,7 @@ msgid "Always ask"
 msgstr "Selalu tanyakan"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Selalu aktif"
 
@@ -2941,6 +2950,10 @@ msgstr "Bot di komputer Anda kini memakai Chrome atau Edge Anda, di jendela ters
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Bot mengingatkan Anda saat membutuhkan jawaban Anda."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Bot tetap di bawah penunjuk saat bilah sisi berubah."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9448,6 +9461,10 @@ msgstr "Biarkan tersambung ke listrik dengan penutup terbuka. Menutup penutup, m
 msgid "Keep memories"
 msgstr "Pertahankan memori"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Jaga komputer ini tetap aktif dan Lares tetap terjangkau. Tombolnya ada di bilah sisi."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Jaga komputer ini tetap aktif saat bot bekerja"
@@ -13796,6 +13813,7 @@ msgid "Replying to {replyName}"
 msgstr "Membalas {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Laporkan balasan ini"
@@ -15920,6 +15938,10 @@ msgstr "Status"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mode tidur, mematikan, atau baterai habis tetap menghentikannya."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Penyeretan lebih stabil"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Langkah"
@@ -15987,6 +16009,10 @@ msgstr "Dihentikan."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Disimpan terenkripsi"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Langsung ke pembaruan terbaru"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

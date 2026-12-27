@@ -1226,6 +1226,10 @@ msgstr "Вывод команды"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "Канбан-доска с тикетами, над которыми могут работать ваши боты"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "Через меню сообщения можно создать обращение на GitHub о плохом ответе."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "Для использования Lares нужна подписка."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Единый календарь для записей с датами, процедур и встреч"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "Ожидающее обновление заменяется, когда выходит более новое."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "Всегда спрашивать"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Всегда включён"
 
@@ -2947,6 +2956,10 @@ msgstr "Боты на вашем компьютере теперь исполь�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "Боты напоминают, когда им нужен ваш ответ."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "Боты остаются под указателем, когда боковая панель меняется."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "Держите его подключённым к сети с откры
 msgid "Keep memories"
 msgstr "Сохранить память"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Компьютер не засыпает, а Lares остаётся доступен. Переключатель — на боковой панели."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "Не переводить компьютер в сон, пока боты работают"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "Ответ: {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "Пожаловаться на ответ"
@@ -15926,6 +15944,10 @@ msgstr "Статус"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Не засыпает с закрытой крышкой, пока подключён к сети. Сон, выключение или разряженный аккумулятор всё равно его остановят."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "Более надёжное перетаскивание"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Шаги"
@@ -15993,6 +16015,10 @@ msgstr "Остановлено."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "Хранится в зашифрованном виде"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "Сразу к новейшему обновлению"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

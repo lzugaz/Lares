@@ -1226,6 +1226,10 @@ msgstr "مخرجات أمر"
 msgid "A kanban board of tickets your bots can work on"
 msgstr "لوحة كانبان بتذاكر يمكن لبوتاتك العمل عليها"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A message's menu can open a GitHub issue about a bad answer."
+msgstr "يمكن لقائمة الرسالة فتح بلاغ على GitHub بشأن إجابة سيئة."
+
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "A model approves routine actions and asks you about the rest."
@@ -1257,6 +1261,10 @@ msgstr "يلزم اشتراك لاستخدام Lares."
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "تقويم موحّد للسجلات المؤرخة والروتينات والاجتماعات"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A waiting update is replaced when a newer one comes out."
+msgstr "يُستبدل التحديث المنتظر عند صدور تحديث أحدث."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/marketplace/bot-template-copy.ts
@@ -2044,6 +2052,7 @@ msgid "Always ask"
 msgstr "السؤال دائمًا"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "التشغيل الدائم"
 
@@ -2947,6 +2956,10 @@ msgstr "تستخدم البوتات على حاسوبك الآن Chrome أو Edg
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
 msgstr "تذكّرك البوتات عندما تحتاج إلى ردّك."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots stay under your pointer when the sidebar changes."
+msgstr "تبقى البوتات تحت المؤشر عندما يتغير الشريط الجانبي."
 
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
@@ -9454,6 +9467,10 @@ msgstr "أبقِه موصولاً بالكهرباء والغطاء مفتوح. 
 msgid "Keep memories"
 msgstr "الاحتفاظ بالذكريات"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "أبقِ هذا الكمبيوتر مستيقظًا وLares متاحًا. المفتاح في الشريط الجانبي."
+
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
 msgstr "إبقاء هذا الكمبيوتر مستيقظًا أثناء عمل البوتات"
@@ -13802,6 +13819,7 @@ msgid "Replying to {replyName}"
 msgstr "الرد على {replyName}"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 msgid "Report this reply"
 msgstr "الإبلاغ عن هذا الرد"
@@ -15926,6 +15944,10 @@ msgstr "الحالة"
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "يبقى مستيقظًا والغطاء مغلق ما دام موصولاً بالكهرباء. السكون أو إيقاف التشغيل أو نفاد البطارية توقفه رغم ذلك."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Steadier dragging"
+msgstr "سحب أكثر ثباتًا"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "الخطوات"
@@ -15993,6 +16015,10 @@ msgstr "تم الإيقاف."
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Stored encrypted"
 msgstr "مخزَّن مشفّرًا"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Straight to the newest update"
+msgstr "مباشرةً إلى أحدث تحديث"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
