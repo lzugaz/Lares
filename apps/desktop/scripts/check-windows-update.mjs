@@ -6,7 +6,7 @@
 //
 // `updates`: the update installs, replaces the old app and opens by itself.
 // `blocked`: Windows cannot run the update, so Lares stays open and says so.
-import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import http from "node:http";
@@ -103,21 +103,36 @@ const server = http.createServer((request, response) => {
   });
 });
 
-function report(problem) {
+// Never blocks, because the app talks to this process meanwhile.
+function powershell(script) {
+  return new Promise((resolve) => {
+    execFile(
+      "powershell",
+      ["-NoProfile", "-Command", script],
+      { timeout: 60_000 },
+      (_error, stdout) => resolve(stdout),
+    );
+  });
+}
+
+/** The installer opens the new app itself, so it does not get this check's address to report to. */
+async function reopened() {
+  const running = await powershell(
+    "Get-CimInstance Win32_Process -Filter \"Name='Lares.exe'\" | % CommandLine",
+  );
+  return running.includes(" --updated");
+}
+
+async function report(problem) {
   console.error(`::error::${problem}`);
   const evidence = path.resolve("update-check");
   mkdirSync(evidence, { recursive: true });
-  const powershell = (script) =>
-    spawnSync("powershell", ["-NoProfile", "-Command", script], {
-      encoding: "utf8",
-      timeout: 60_000,
-    }).stdout;
   console.error(
-    powershell(
+    await powershell(
       "Get-CimInstance Win32_Process | ? { $_.Name -match 'lares|elevate|uninst|Un_|WerFault' } | % { \"$($_.ProcessId) $($_.CommandLine)\" }",
     ),
   );
-  powershell(
+  await powershell(
     `Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save('${path.join(evidence, `${mode}.png`)}')`,
   );
   process.exit(1);
@@ -125,15 +140,15 @@ function report(problem) {
 
 async function until(done, limit, problem) {
   const end = Date.now() + limit;
-  while (!done()) {
-    if (Date.now() > end) report(problem);
+  while (!(await done())) {
+    if (Date.now() > end) await report(problem);
     await delay(500);
   }
 }
 
 await new Promise((resolve) => server.listen(PORT, "127.0.0.1", resolve));
 execFileSync(path.resolve(installed), ["/S"]);
-if (!existsSync(exe)) report("The installer did not install Lares.");
+if (!existsSync(exe)) await report("The installer did not install Lares.");
 writeFileSync(oldAppMarker, "Gone once the update has replaced this folder.");
 writeFileSync(
   path.join(appDir, "resources", "app-update.yml"),
@@ -148,16 +163,30 @@ await until(() => seen.pressed, START_LIMIT_MS, "Lares never offered Restart to 
 
 if (mode === "updates") {
   await until(
-    () => seen.pages > 1 && !existsSync(oldAppMarker),
+    async () => !existsSync(oldAppMarker) && (await reopened()),
     UPDATE_LIMIT_MS,
     "Restart to update closed Lares and the new version did not open.",
   );
+  log("the new version opened");
+  await delay(STAYS_OPEN_MS);
+  if (!(await reopened())) await report("The new version opened and closed again.");
 } else {
-  await until(() => seen.result !== null, UPDATE_LIMIT_MS, "Lares did not answer the button.");
-  if (!seen.result.message) report("Lares did not say that Windows stopped the update.");
+  await until(
+    async () => {
+      if (seen.result !== null) return true;
+      // Windows says no in a box of its own; close it as a person would.
+      await powershell(
+        "Start-Sleep 3; Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('{ESC}')",
+      );
+      return seen.result !== null;
+    },
+    UPDATE_LIMIT_MS,
+    "Lares did not answer the button.",
+  );
+  if (!seen.result.message) await report("Lares did not say that Windows stopped the update.");
   await delay(STAYS_OPEN_MS);
   if (Date.now() - seen.lastBeat > 5_000 || seen.pages !== 1 || !existsSync(oldAppMarker)) {
-    report("Lares closed although the update could not start.");
+    await report("Lares closed although the update could not start.");
   }
 }
 log("passed");
