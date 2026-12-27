@@ -60,6 +60,11 @@ export const BotSchema = z.object({
   defaultAvatarSet: BotAvatarSetSchema.optional(),
   notifyOnFinish: z.boolean(),
   pinned: z.boolean(),
+  /**
+   * The team group that stands in the chat list for this bot, which then has no row, unread
+   * count or dot of its own. Absent from older servers.
+   */
+  listedUnderGroupId: Id.nullable().optional(),
   /** The viewer's personal assistant, which leads their list. Absent from older servers. */
   isAssistant: z.boolean().optional(),
   sectionId: Id.nullable(),

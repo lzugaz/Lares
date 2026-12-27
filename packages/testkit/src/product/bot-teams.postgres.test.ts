@@ -2,10 +2,10 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { ComposioConnector, FakeComposioClient } from "@lares/adapters";
-import type { BotTeamListing, BotTeamPreview, Group, MessageBlock } from "@lares/contracts";
+import type { Bot, BotTeamListing, BotTeamPreview, Group, MessageBlock } from "@lares/contracts";
 import { BOT_TEMPLATE_CHANGED } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
-import { createDb } from "@lares/db";
+import { countUnreadInboxChats, createDb } from "@lares/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { sessionCookieHeader } from "../index.js";
 import { asSystem } from "../system-db.js";
@@ -110,6 +110,15 @@ describeIntegration("bot teams", () => {
     // Nothing runs for the person before they write.
     expect(await db.run.count({ where: { userId: owner.userId } })).toBe(0);
 
+    // The group alone has a row; every member is still listed for mentions, pickers and search.
+    const rows = () => rpc<Bot[]>(app, cookie, "bots/list");
+    const listedUnder = async () => (await rows()).map((bot) => bot.listedUnderGroupId);
+    expect(await listedUnder()).toEqual([first.groupId, first.groupId, first.groupId]);
+    const unread = () => countUnreadInboxChats(db, owner);
+    await db.threadRead.updateMany({ where: { userId: owner.userId }, data: { unread: true } });
+    // Only the group counts, though each member's chat holds an unread setup checklist.
+    expect(await unread()).toBe(1);
+
     // A message that names nobody goes to the lead alone; a named member still answers.
     await rpc(app, cookie, "threads/send", { groupId: first.groupId, text: "A coffee cart" });
     await rpc(app, cookie, "threads/send", { groupId: first.groupId, text: "@Analyst hello" });
@@ -122,6 +131,14 @@ describeIntegration("bot teams", () => {
 
     const listed = await rpc<List>(app, cookie, "botTeams/list");
     expect(listed.teams.find((item) => item.id === "fama")?.groupId).toBe(first.groupId);
+
+    // Group work leaves members without a row; a message of their own gives one.
+    expect(await listedUnder()).toEqual([first.groupId, first.groupId, first.groupId]);
+    await rpc(app, cookie, "threads/send", { botId: bots[1]!.id, text: "Just you" });
+    expect(await listedUnder()).toEqual([first.groupId, null, first.groupId]);
+    // A deleted group gives the rest back.
+    await rpc(app, cookie, "groups/remove", { groupId: first.groupId });
+    expect(await listedUnder()).toEqual([null, null, null]);
   });
 
   it("removes a team by archiving it, and installs it again from the same skills", async () => {

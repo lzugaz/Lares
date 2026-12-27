@@ -10401,6 +10401,7 @@ msgstr "더 빨라진 Mercury"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury가 까다로운 요청을 깊이 생각하고 훨씬 오래 작업합니다."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts

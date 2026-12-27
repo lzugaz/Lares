@@ -15,12 +15,30 @@ it("stops ringing immediately on abort and releases a late microphone grant", as
     "AudioContext",
     class {
       currentTime = 0;
+      sampleRate = 8_000;
+      state = "running";
       destination = {};
-      createOscillator() {
-        return { frequency: { value: 0 }, connect: vi.fn(), start: vi.fn(), stop: stopTone };
+      createBuffer(_channels: number, length: number) {
+        const data = new Float32Array(length);
+        return { getChannelData: () => data };
+      }
+      createBufferSource() {
+        const source = {
+          onended: () => undefined,
+          connect: vi.fn(),
+          start: vi.fn(),
+          stop: () => {
+            stopTone();
+            source.onended();
+          },
+        };
+        return source;
       }
       createGain() {
-        return { gain: { value: 0, setValueAtTime: vi.fn() }, connect: vi.fn() };
+        return {
+          gain: { setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() },
+          connect: vi.fn(),
+        };
       }
       close = close;
     },
