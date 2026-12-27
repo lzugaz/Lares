@@ -1,7 +1,8 @@
+import { hasChatRow } from "@lares/core";
 import * as Notifications from "expo-notifications";
 
 type InboxChats = {
-  bots: readonly { unread?: boolean }[];
+  bots: readonly { unread?: boolean; listedUnderGroupId?: string | null }[];
   groups: readonly { unread?: boolean }[];
 };
 
@@ -13,7 +14,7 @@ export function unreadChatCount(spaces: readonly InboxChats[]): number {
   return spaces.reduce(
     (count, space) =>
       count +
-      space.bots.filter((bot) => bot.unread).length +
+      space.bots.filter((bot) => bot.unread && hasChatRow(bot)).length +
       space.groups.filter((group) => group.unread).length,
     0,
   );

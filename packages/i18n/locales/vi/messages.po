@@ -10388,6 +10388,7 @@ msgstr "Mercury nhanh hơn"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury suy nghĩ kỹ các yêu cầu khó và làm việc lâu hơn nhiều."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
