@@ -109,8 +109,6 @@ bash install-images.sh
 
 ワンクリックでデプロイするには、次のサービスを使えます。
 
-- [DigitalOcean にデプロイ](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy)（紹介リンク）
-- [Railway にデプロイ](https://railway.com/new/template/lares-template)（[セットアップガイド](../infra/railway/README.md)）
 - [Render にデプロイ](https://render.com/deploy?repo=https://github.com/lzugaz/Lares)（[セットアップガイド](../infra/render/README.md)）
 
 バックエンドをサーバーで動かすと、ボットは常に稼働し続けます。VPS でも同じインストーラーを使い、

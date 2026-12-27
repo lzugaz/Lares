@@ -24,6 +24,7 @@ Rules a check cannot hold. `pnpm checks`, `pnpm lint`, typecheck and the PR meta
 - Clients never poll: read once, then re-read when the server publishes a content-free signal on a narrow topic over `notifications.subscribe` after the write commits. Reconnect, focus and foreground are the catch-up.
 - Migrations must keep working with the previous release's code (it runs alongside during deploys). Drop a column or table in a migration whose first line is `-- deferred`, and make a dropped column nullable or defaulted while it waits; rename by add, backfill, switch, then deferred drop. Code kept only for the previous release carries `compat-shim(after vX.Y.Z)`.
 - A refusal the caller caused is a domain error extending `ClientError` from `@lares/core`; let it propagate.
+- Before changing the desktop updater, the installer, how Lares quits or a process it starts, follow `.agents/skills/desktop-updates/SKILL.md`. "Restart to update" must never leave someone without the app.
 - Treat auth, secrets, sandbox boundaries, host commands and integrations as security-sensitive.
 - Model-facing text lives in `*.prompt.ts` and `*.tool-definition.ts` (`docs/prompts.md`). A prompt change is a general improvement, concise, and adds nothing per-run to the cached prefix. Say in the PR whether you ran an eval (`pnpm test:evals:compare`).
 - Judge natural-language output with an LLM and a versioned rubric, never keywords.

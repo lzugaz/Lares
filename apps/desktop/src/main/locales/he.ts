@@ -66,6 +66,8 @@ export const HE_MESSAGES: Record<string, string> = {
     "לא ניתן היה לאמת את העדכון הזה. יש להתקין מחדש את Lares מהורדה מהימנה.",
   "The update could not be completed. Try again later.":
     "לא ניתן היה להשלים את העדכון. כדאי לנסות שוב מאוחר יותר.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windows עצר את העדכון. יש להוריד שוב את Lares ולהפעיל אותו. הבוטים והצ׳אטים שלך יישמרו.",
   "Could not reach the update server.": "לא ניתן היה להתחבר לשרת העדכונים.",
   "Allow local computer access?": "לאפשר גישה למחשב המקומי?",
   "Allow bots to use this computer?": "לאפשר לבוטים להשתמש במחשב הזה?",

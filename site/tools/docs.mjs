@@ -1,10 +1,10 @@
 // Static /docs and /updates pages, rendered at build time from ../docs and ../CHANGELOG.md, so the
-// Markdown in the repository is the only copy of the text. No client JavaScript.
+// Markdown in the repository is the only copy of the text. Only /updates has a script: public/updates.js.
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
-import { ownReleases } from "./own-releases.mjs";
+import { isUnreleased, latestRelease, ownReleases } from "./own-releases.mjs";
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SITE, "..");
@@ -180,7 +180,7 @@ function mark() {
     .replace("</symbol>", "</svg>");
 }
 
-function page({ path, title, description, css, current, nav, navLabel, main }) {
+function page({ path, title, description, css, current, nav, navLabel, main, script }) {
   const link = (href, label) =>
     `<a href="${href}"${current === href ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<!doctype html>
@@ -197,7 +197,7 @@ function page({ path, title, description, css, current, nav, navLabel, main }) {
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${ORIGIN}${path}">
 <meta property="og:image" content="${ORIGIN}/og.png">
-<link rel="stylesheet" href="${css}">
+<link rel="stylesheet" href="${css}">${script ? `\n<script src="${script}" defer></script>` : ""}
 </head>
 <body class="doc-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -221,7 +221,7 @@ function page({ path, title, description, css, current, nav, navLabel, main }) {
 }
 
 /** Every page, keyed by output file name, plus the images they use. */
-function buildPages(css) {
+function buildPages(css, latest) {
   const images = new Map();
   const pages = new Map();
   const meta = new Map(SLUGS.map((slug) => [slug, guideMeta(slug)]));
@@ -278,6 +278,8 @@ function buildPages(css) {
 
   const list = ownReleases(releases());
   const changelog = resolve(ROOT, "CHANGELOG.md");
+  const forVersion = (version) =>
+    `data-version="${version}"${isUnreleased(version, latest) ? " hidden" : ""}`;
   const entries = list
     .map(({ version, date, body }) => {
       // Each release repeats "Added" and "Fixed"; their ids would collide on one page.
@@ -288,7 +290,7 @@ function buildPages(css) {
       const when = date
         ? `<p class="doc-date"><time datetime="${date}">${longDate(date)}</time></p>`
         : "";
-      return `<section class="release"><h2 id="v${version}">Version ${version}</h2>${when}${html}</section>`;
+      return `<section class="release" ${forVersion(version)}><h2 id="v${version}">Version ${version}</h2>${when}${html}</section>`;
     })
     .join("");
   pages.set(
@@ -299,9 +301,10 @@ function buildPages(css) {
       description: "What changed in each release of Lares.",
       css,
       current: "/updates/",
-      nav: `<ul>${list.map(({ version }) => `<li><a href="#v${version}">${version}</a></li>`).join("")}</ul>`,
+      nav: `<ul>${list.map(({ version }) => `<li ${forVersion(version)}><a href="#v${version}">${version}</a></li>`).join("")}</ul>`,
       navLabel: "Versions",
       main: `<h1>Updates</h1>${entries}`,
+      script: "/updates.js",
     }),
   );
 
@@ -319,20 +322,20 @@ export function docsPages() {
     config: () => ({
       build: { rolldownOptions: { input: { main: "index.html", docs: "src/docs.css" } } },
     }),
-    generateBundle(_options, bundle) {
+    async generateBundle(_options, bundle) {
       const css = Object.keys(bundle).find((name) => /(^|\/)docs-[\w-]+\.css$/.test(name));
       if (!css) throw new Error("The docs stylesheet was not built");
-      const { pages, images } = buildPages(`/${css}`);
+      const { pages, images } = buildPages(`/${css}`, await latestRelease(REPO));
       for (const [fileName, source] of pages) this.emitFile({ type: "asset", fileName, source });
       for (const [fileName, file] of images) {
         this.emitFile({ type: "asset", fileName, source: readFileSync(file) });
       }
     },
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? "").split("?")[0];
         if (!/^\/(docs|updates|sitemap\.xml)(\/|$)/.test(path)) return next();
-        const { pages, images } = buildPages("/src/docs.css");
+        const { pages, images } = buildPages("/src/docs.css", await latestRelease(REPO));
         const name = path.slice(1).replace(/\/$/, "");
         const image = images.get(name);
         if (image) return res.end(readFileSync(image));

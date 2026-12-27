@@ -68,6 +68,8 @@ export const UK_MESSAGES: Record<string, string> = {
     "Не вдалося перевірити це оновлення. Перевстановіть Lares з перевіреного джерела.",
   "The update could not be completed. Try again later.":
     "Не вдалося завершити оновлення. Спробуйте пізніше.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windows зупинила оновлення. Завантажте Lares ще раз і запустіть. Ваші боти й чати збережуться.",
   "Could not reach the update server.": "Не вдалося зв'язатися із сервером оновлень.",
   "Allow local computer access?": "Дозволити доступ до локального комп'ютера?",
   "Allow bots to use this computer?": "Дозволити ботам використовувати цей комп'ютер?",

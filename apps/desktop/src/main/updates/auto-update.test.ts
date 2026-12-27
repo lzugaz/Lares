@@ -14,8 +14,10 @@ import {
   updaterSupport,
 } from "./auto-update.js";
 import { SignatureUnreachableError } from "./linux-update-signature.js";
+import { InstallerBlockedError } from "./windows-installer.js";
 
 vi.mock("../system/monitoring.js", () => ({ reportDesktopError: vi.fn() }));
+vi.mock("electron", () => ({ shell: {} }));
 
 const NOW = "2026-08-22T12:00:00.000Z";
 const packaged = { packaged: true, version: "0.1.0" };
@@ -704,6 +706,51 @@ describe("DesktopUpdateController", () => {
     expect(await controller.install()).toMatchObject({ phase: "ready", message: null });
     expect(fake.updater.quitAndInstall).toHaveBeenCalledTimes(3);
     expect(fake.updater.downloadUpdate).toHaveBeenCalledTimes(1);
+  });
+
+  it("quits only once the Windows installer is running, and stays open when it is blocked", async () => {
+    let fake: ReturnType<typeof fakeUpdater>;
+    fake = fakeUpdater({
+      checkForUpdates: vi.fn(async () => {
+        fake.emit("update-available", { version: "0.2.0" });
+      }),
+      downloadUpdate: vi.fn(async () => {
+        fake.emit("update-downloaded", { version: "0.2.0", downloadedFile: "C:\\setup.exe" });
+      }),
+    });
+    const quit = vi.fn();
+    const onInstallFailure = vi.fn();
+    const start = vi.fn(async () => Promise.reject(new InstallerBlockedError("blocked")));
+    const controller = new DesktopUpdateController(
+      packaged,
+      async () => fake.updater,
+      clock,
+      onInstallFailure,
+      undefined,
+      undefined,
+      { start, quit },
+    );
+    await controller.check(false);
+    await vi.waitFor(() => expect(controller.state().phase).toBe("ready"));
+
+    expect(await controller.install()).toMatchObject({
+      phase: "ready",
+      message: expect.stringContaining("Windows stopped the update."),
+    });
+    expect(quit).not.toHaveBeenCalled();
+    expect(onInstallFailure).toHaveBeenCalledTimes(1);
+
+    const running = deferred<void>();
+    start.mockImplementation(() => running.promise as Promise<never>);
+    const installing = controller.install();
+    await vi.waitFor(() => expect(start).toHaveBeenCalledTimes(2));
+    expect(quit).not.toHaveBeenCalled();
+    running.resolve();
+    expect(await installing).toMatchObject({ phase: "ready", message: null });
+    expect(start).toHaveBeenLastCalledWith("C:\\setup.exe");
+    expect(quit).toHaveBeenCalledTimes(1);
+    expect(fake.updater.quitAndInstall).not.toHaveBeenCalled();
+    expect(fake.updater.autoInstallOnAppQuit).toBe(false);
   });
 
   it("reports asynchronous installation errors and permits retry", async () => {

@@ -130,6 +130,7 @@ import { installedBundleVersion } from "./updates/installed-version.js";
 import { verifyDownloadedLinuxUpdate } from "./updates/linux-update-signature.js";
 import { createUnsignedMacInstaller } from "./updates/unsigned-mac-installer.js";
 import { registerWhatsNewIpc } from "./updates/whats-new.js";
+import { createWindowsInstallerStart } from "./updates/windows-installer.js";
 import { applicationMenuInstaller, followUpdateState } from "./windows/app-menu.js";
 import { createAppOpener } from "./windows/app-opener.js";
 import {
@@ -591,6 +592,9 @@ app.whenReady().then(async () => {
       ? (update) => verifyDownloadedLinuxUpdate(update, (url, signal) => net.fetch(url, { signal }))
       : undefined,
     process.platform === "darwin" ? createUnsignedMacInstaller() : undefined,
+    process.platform === "win32"
+      ? { start: createWindowsInstallerStart(), quit: () => app.quit() }
+      : undefined,
   );
   followUpdateState(() => installApplicationMenu());
   desktop.desktopUpdater.subscribe((update) => prefetchForUpdate(desktop.localStack, update));

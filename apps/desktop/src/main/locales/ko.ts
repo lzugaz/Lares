@@ -68,6 +68,8 @@ export const KO_MESSAGES: Record<string, string> = {
     "이 업데이트를 확인할 수 없습니다. 신뢰할 수 있는 다운로드에서 Lares를 다시 설치하세요.",
   "The update could not be completed. Try again later.":
     "업데이트를 완료할 수 없습니다. 나중에 다시 시도하세요.",
+  "Windows stopped the update. Download Lares again and run it. Your bots and chats are kept.":
+    "Windows가 업데이트를 중단했습니다. Lares를 다시 다운로드하여 실행하세요. 봇과 채팅은 그대로 유지됩니다.",
   "Could not reach the update server.": "업데이트 서버에 연결할 수 없습니다.",
   "Allow local computer access?": "로컬 컴퓨터 접근을 허용할까요?",
   "Allow bots to use this computer?": "봇이 이 컴퓨터를 사용하도록 허용할까요?",
