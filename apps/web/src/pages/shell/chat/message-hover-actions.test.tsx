@@ -93,6 +93,18 @@ it("copies the message id without showing it", async () => {
   expect(container.textContent).not.toContain("m1");
 });
 
+it("reports a reply on a GitHub issue page without putting its text in the address", async () => {
+  const open = vi.spyOn(window, "open").mockReturnValue(null);
+  await click(document.querySelector<HTMLButtonElement>('button[aria-label="More"]'));
+  await click(menuItem("Report this reply"));
+
+  const url = new URL(String(open.mock.calls[0]?.[0]));
+  expect(`${url.origin}${url.pathname}`).toBe("https://github.com/lzugaz/lares/issues/new");
+  expect(url.searchParams.get("body")).toContain("public");
+  expect(decodeURIComponent(url.href)).not.toContain("Answer text");
+  open.mockRestore();
+});
+
 it("offers the message for manual copying when copying fails", async () => {
   stubExecCommand(() => false);
   await click(document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]'));

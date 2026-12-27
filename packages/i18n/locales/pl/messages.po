@@ -8448,6 +8448,11 @@ msgstr "Zdarzenie Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Zgłoszenia na GitHubie są publiczne. Wklej tylko to, co chcesz udostępnić, i napisz, co było nie tak z odpowiedzią."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -13778,6 +13783,11 @@ msgstr "Odpowiedz do {replyToAddress}…"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Replying to {replyName}"
 msgstr "Odpowiedź do {replyName}"
+
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Zgłoś tę odpowiedź"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"

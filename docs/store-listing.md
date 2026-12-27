@@ -16,7 +16,7 @@ You choose the AI model. Run one on your own computer with Ollama, which you ins
 
 Bots can browse, work with files and run commands inside Docker containers. With your permission they can also use apps and a browser on your computer. Some steps ask for your approval first.
 
-Lares uses generative AI. Answers can be wrong or unsuitable, so check what matters. To report a problem or unsuitable content, open an issue at https://github.com/lzugaz/lares/issues.
+Lares uses generative AI. Answers can be wrong or unsuitable, so check what matters. To report a reply, open the menu on it and choose Report this reply. That opens a GitHub issue for you to fill in and send.
 
 Lares is open source under the Apache 2.0 license.
 
@@ -66,8 +66,9 @@ downloads the Lares server images and starts them.
 The app contains agent-desktop.exe (Apache-2.0), used only when the user turns on screen control.
 It downloads no other Windows program. The Microsoft Store updates it.
 
-Generative AI: bots answer with the AI model the user connects. To report content, use
-https://github.com/lzugaz/lares/issues.
+Generative AI: bots answer with the AI model the user connects. To report content, open the
+"More" menu on any bot reply and choose "Report this reply". It opens a new issue on the
+project's GitHub page in the browser. Nothing from the chat is sent; the person writes the report.
 ```
 
 ## Screenshots
@@ -83,7 +84,7 @@ At least one PNG of 1366 by 768 or larger. Take these from a Windows install wit
 
 ## What could get it refused
 
-- **No in-app way to report AI content.** Policy 11.16 (live generative AI) asks for a way to report unsuitable output to the developer and to act on reports. Lares's feedback tool reaches the people who run the server, which for most users is themselves. The link in the description may not be enough. Adding a "Report this reply" action is the safe fix. Also answer yes to the generative AI question in Partner Center.
+- **Reporting AI content.** Policy 11.16 (live generative AI) asks for a way to report unsuitable output to the developer and to act on reports. Every bot reply has "Report this reply", which opens a public GitHub issue and needs a GitHub account. Watch those issues and act on them. A tester may still ask for a private way to report. Also answer yes to the generative AI question in Partner Center.
 - **Testers cannot run Docker.** Test machines may not allow virtualization. Without a working test server and account, expect a refusal for not being able to test.
 - **Downloads and runs code.** Policy 10.2.2 limits downloaded code that changes what the app does. Lares pulls its server as Docker images of the same version, bots write and run code inside containers, and with permission run things on the PC. Say so plainly in the notes if asked.
 - **Depends on other software.** Allowed when the description says so at the start. Do not move the Docker line.
