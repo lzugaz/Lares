@@ -25,17 +25,21 @@
     "playwright-core": "1.64.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
     "@lares/adapters": "workspace:*",
     "@lares/contracts": "workspace:*",
     "@lares/core": "workspace:*",
     "@lares/logging": "workspace:*",
+    "@lares/relay": "workspace:*",
+    "@lares/relay-protocol": "workspace:*",
     "@lares/ui-tokens": "workspace:*",
+    "@playwright/test": "1.64.1",
+    "@types/ws": "8.18.2",
     "electron": "45.2.3",
     "electron-builder": "26.18.1",
     "esbuild": "0.28.2",
     "typescript": "7.0.2",
     "vitest": "5.1.0",
+    "ws": "8.23.1",
     "yaml": "2.9.1"
   },
   "build": {

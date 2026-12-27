@@ -157,6 +157,9 @@ export const ipcChannels = {
   "desktop.pageApps.open": appPage<Desktop["pageApps"]["open"]>(false),
   "desktop.pageApps.uninstall": appPage<Desktop["pageApps"]["uninstall"]>(false),
   "desktop.passkeys.rpIds": appPage<Desktop["passkeys"]["rpIds"]>([]),
+  "desktop.phoneAccess.relayPairingLink":
+    appPage<NonNullable<Desktop["phoneAccess"]["relayPairingLink"]>>(null),
+  "desktop.phoneAccess.revoke": appPage<NonNullable<Desktop["phoneAccess"]["revoke"]>>(undefined),
   "desktop.phoneAccess.state": appPage<Desktop["phoneAccess"]["state"]>(null),
   "desktop.phoneAccess.update": appPage<Desktop["phoneAccess"]["update"]>(null),
   "desktop.server.change": appPage<Desktop["server"]["change"]>(undefined),

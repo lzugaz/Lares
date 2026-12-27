@@ -117,6 +117,7 @@ import { defaultSleep } from "./this-computer/native-stack-processes.js";
 import { OllamaEngine } from "./this-computer/ollama-engine.js";
 import { clearOfWindows } from "./this-computer/own-windows.js";
 import { registerPhoneAccessIpc } from "./this-computer/phone-access.js";
+import { createPhoneRelayService } from "./this-computer/phone-relay/electron.js";
 import { fitScreenPicture } from "./this-computer/screen-picture.js";
 import { saveHostChoice } from "./this-computer/stack-capability.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
@@ -896,7 +897,7 @@ app.whenReady().then(async () => {
     createClipboardHandler(permissionTarget, (text) => clipboard.writeText(text)),
   );
   handleIpc("desktop.passkeys.rpIds", () => passkeyRpIds);
-  registerPhoneAccessIpc(userStackDir);
+  registerPhoneAccessIpc(userStackDir, createPhoneRelayService(userStackDir));
   registerPageApps(userDataDir);
   handleIpc("desktop.monitoring.enabled", () => reportsErrors);
   registerMenuIpc(() => installApplicationMenu());

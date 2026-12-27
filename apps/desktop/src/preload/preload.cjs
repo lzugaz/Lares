@@ -144,6 +144,8 @@ contextBridge.exposeInMainWorld("laresDesktop", {
   phoneAccess: {
     state: () => ipcRenderer.invoke("desktop.phoneAccess.state"),
     update: (config) => ipcRenderer.invoke("desktop.phoneAccess.update", config),
+    relayPairingLink: (code) => ipcRenderer.invoke("desktop.phoneAccess.relayPairingLink", code),
+    revoke: (sessionId) => ipcRenderer.invoke("desktop.phoneAccess.revoke", sessionId),
   },
   // Only macOS ships a system recognizer helper; elsewhere dictation keeps its provider path.
   ...(process.platform === "darwin"

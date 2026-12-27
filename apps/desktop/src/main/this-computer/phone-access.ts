@@ -2,12 +2,19 @@ import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import type { DesktopPhoneAccessConfig, DesktopPhoneAccessState } from "@lares/contracts";
-import { normalizeHttpsOrigin } from "@lares/contracts";
+import {
+  buildRelayPairingUrl,
+  normalizeHttpsOrigin,
+  normalizeRelayUrl,
+  PHONE_PAIRING_CODE_PATTERN,
+} from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import { desktop } from "../desktop-state.js";
+import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import { isManagedComputerRequest } from "./computer-access.js";
+import type { PhoneRelayService } from "./phone-relay/service.js";
 
 const STACK_PHONE_ACCESS_FILE = ".desktop-phone-access.json";
 const MAX_PHONE_ACCESS_BYTES = 1024;
@@ -23,9 +30,14 @@ interface PhoneAccessStackEnv {
 
 export function parsePhoneAccessConfig(value: unknown): DesktopPhoneAccessConfig | null {
   if (typeof value !== "object" || value === null) return null;
-  const { mode, origin } = value as Record<string, unknown>;
+  const { mode, origin, relayUrl } = value as Record<string, unknown>;
   if (mode === "off") return { mode: "off" };
   if (mode === "lan") return { mode: "lan" };
+  if (mode === "relay") {
+    if (relayUrl === undefined || relayUrl === "") return { mode: "relay" };
+    const custom = typeof relayUrl === "string" ? normalizeRelayUrl(relayUrl) : null;
+    return custom ? { mode: "relay", relayUrl: custom } : null;
+  }
   if (mode === "https" && typeof origin === "string") {
     const normalized = normalizeHttpsOrigin(origin);
     if (normalized) return { mode: "https", origin: normalized };
@@ -132,7 +144,8 @@ export function phoneAccessStackEnv(
     webBind: "127.0.0.1",
     extraAuthOrigins: [],
     allowedHosts: [],
-    pairingEnabled: false,
+    // Through the relay the web server stays on loopback: the app itself takes the phone's calls.
+    pairingEnabled: config.mode === "relay",
   };
 }
 
@@ -151,6 +164,7 @@ export function buildPhoneAccessState(input: {
     reachableOrigin,
     lanOrigin,
     httpsOrigin,
+    ...(input.config.mode === "relay" ? { relayUrl: input.config.relayUrl ?? null } : {}),
     localPort,
   };
 }
@@ -220,7 +234,7 @@ export async function nativePhoneAccessMatches(
   return appliedIdentity === phoneAccessStackIdentity(await readPhoneAccessConfig(deps.stackDir));
 }
 
-export function registerPhoneAccessIpc(stackDir: string) {
+export function registerPhoneAccessIpc(stackDir: string, relay: PhoneRelayService) {
   let pendingUpdate: Promise<unknown> = Promise.resolve();
   const readState = async () => {
     const config = await readPhoneAccessConfig(stackDir);
@@ -236,6 +250,8 @@ export function registerPhoneAccessIpc(stackDir: string) {
     }
     return state;
   };
+  const syncRelay = async () => relay.apply(await readPhoneAccessConfig(stackDir));
+  void bestEffort("start phone access", syncRelay());
   const applyStart = async () => {
     let started = await desktop.localStack.start();
     // If start() joined an earlier attempt that read the previous config, start once more.
@@ -247,21 +263,39 @@ export function registerPhoneAccessIpc(stackDir: string) {
   handleIpc("desktop.phoneAccess.state", async (event) =>
     isManagedComputerRequest(event) ? readState() : null,
   );
+  handleIpc("desktop.phoneAccess.relayPairingLink", async (event, code) => {
+    if (!isManagedComputerRequest(event) || typeof code !== "string") return null;
+    if (!PHONE_PAIRING_CODE_PATTERN.test(code)) return null;
+    const computer = await relay.offerPairing();
+    return computer ? buildRelayPairingUrl(code, computer) : null;
+  });
+  handleIpc("desktop.phoneAccess.revoke", async (event, sessionId) => {
+    if (!isManagedComputerRequest(event)) return;
+    await relay.revoke(typeof sessionId === "string" && sessionId ? sessionId : undefined);
+  });
   handleIpc("desktop.phoneAccess.update", (event, rawConfig) => {
     if (!isManagedComputerRequest(event)) return Promise.resolve(null);
     const runUpdate = async () => {
       const parsed = parsePhoneAccessConfig(rawConfig);
       if (!parsed) throw new Error("Invalid phone access settings.");
       const previous = await readPhoneAccessConfig(stackDir);
+      if (parsed.mode === "relay" && !(await relay.available())) {
+        throw new Error(t("Away from home needs this computer’s keychain to keep its keys."));
+      }
       await writePhoneAccessConfig(stackDir, parsed);
+      // Turning it off cuts phones off before anything else can fail.
+      if (parsed.mode !== "relay") await syncRelay();
       const started = await applyStart();
       if (started.phase !== "ready") {
         await bestEffort(
           "restore previous phone access config",
-          writePhoneAccessConfig(stackDir, previous).then(() => applyStart()),
+          writePhoneAccessConfig(stackDir, previous)
+            .then(() => applyStart())
+            .then(syncRelay),
         );
         throw new Error(started.message ?? "Could not restart the local server.");
       }
+      await syncRelay();
       return readState();
     };
     const run = pendingUpdate.then(runUpdate, runUpdate);
