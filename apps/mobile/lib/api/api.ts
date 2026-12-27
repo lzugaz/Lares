@@ -23,6 +23,7 @@ import {
   rememberMobileAvatarSnapshot,
   syncMobileAvatarSession,
 } from "../bots/logo-avatar-activity";
+import { computerFetch } from "../computer/transport";
 import { resumeLiveNotifications } from "../notifications/live-notifications";
 import { reportMobileError } from "../platform/monitoring";
 import { promptAiConsent, promptPageRevisionConsent } from "../settings/ai-consent";
@@ -532,7 +533,7 @@ export async function sendAsSession(
     const response = await withAbort(
       // Not fetchServer: it reads the headers configured for the current server, and after
       // a switch those belong to the new one — only the record still carries this server's.
-      fetch(url, {
+      computerFetch(url, {
         method: "POST",
         // Reject redirects where supported; native fetch also needs response validation below.
         redirect: "error",

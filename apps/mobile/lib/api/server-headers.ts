@@ -1,5 +1,6 @@
 import { parseServerHeaders } from "@lares/contracts";
 import * as SecureStore from "expo-secure-store";
+import { computerFetch } from "../computer/transport";
 
 const SERVER_HEADERS_KEY = "lares.server_headers";
 
@@ -64,7 +65,7 @@ export function fetchServer(
   input: Parameters<typeof fetch>[0],
   init: RequestInit,
   apiBase: string,
-  fetchImpl: typeof fetch = fetch,
+  fetchImpl: typeof fetch = computerFetch,
 ): ReturnType<typeof fetch> {
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
   const extra = Object.entries(serverHeadersForUrl(url, apiBase));

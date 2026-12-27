@@ -1,4 +1,9 @@
-import { parsePhonePairingParams, parsePhonePairingUrl } from "@lares/contracts";
+import type { PairingComputer } from "@lares/contracts";
+import {
+  parsePairingComputer,
+  parsePhonePairingParams,
+  parsePhonePairingUrl,
+} from "@lares/contracts";
 import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
 import { useCameraPermissions } from "expo-camera";
@@ -41,7 +46,14 @@ export default function PairScreen() {
   const { t } = useLingui();
   const tokens = useMobileTokens();
   const router = useRouter();
-  const params = useLocalSearchParams<{ server?: string | string[]; code?: string | string[] }>();
+  const params = useLocalSearchParams<{
+    server?: string | string[];
+    code?: string | string[];
+    relay?: string | string[];
+    key?: string | string[];
+    secret?: string | string[];
+    lan?: string | string[];
+  }>();
   const linkServer = singleParam(params.server);
   const linkCode = singleParam(params.code);
   const fromLink = Boolean(linkServer || linkCode);
@@ -82,8 +94,25 @@ export default function PairScreen() {
     announceToScreenReader(message);
   }
 
+  const linkRelay = singleParam(params.relay);
+  const linkComputer = linkRelay
+    ? parsePairingComputer({
+        server: linkServer,
+        relay: linkRelay,
+        key: singleParam(params.key),
+        secret: singleParam(params.secret),
+        lan: [params.lan ?? []].flat(),
+      })
+    : null;
+  const linkResult = () => {
+    const result = parsePhonePairingParams(linkServer, linkCode);
+    if (!result.ok || !linkRelay) return result;
+    return linkComputer
+      ? { ...result, computer: linkComputer }
+      : ({ ok: false, reason: "invalid-url" } as const);
+  };
   const parsed = fromLink
-    ? parsePhonePairingParams(linkServer, linkCode)
+    ? linkResult()
     : pastedLink.trim()
       ? parsePhonePairingUrl(pastedLink)
       : null;
@@ -97,7 +126,7 @@ export default function PairScreen() {
       : null;
 
   const connect = useSave({
-    save: async (target: { server: string; code: string }) => {
+    save: async (target: { server: string; code: string; computer?: PairingComputer }) => {
       setError(null);
       if (!(await confirmUnsentSendLoss("server-switch"))) {
         return false;
@@ -109,6 +138,7 @@ export default function PairScreen() {
         await pairWithDesktopServer({
           server: target.server,
           code: target.code,
+          computer: target.computer,
           deviceName: defaultPhoneDeviceName(),
           signal: controller.signal,
         });
@@ -125,6 +155,7 @@ export default function PairScreen() {
   });
   const busy = connect.pending;
 
+  const computer = parsed?.ok ? parsed.computer : undefined;
   const isPlainHttp = parsed?.ok ? parsed.server.startsWith("http://") : false;
 
   return (
@@ -194,7 +225,7 @@ export default function PairScreen() {
                 setError(null);
               }}
               onSubmitEditing={() => {
-                if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
+                if (parsed?.ok) connect.run(parsed);
               }}
               placeholder="lares://pair?…"
               placeholderTextColor={tokens.mutedForeground}
@@ -220,7 +251,11 @@ export default function PairScreen() {
               }}
             >
               <Text style={{ color: tokens.mutedForeground, fontSize: 13 }}>
-                {isPlainHttp ? t`Local network (HTTP)` : t`Encrypted connection (HTTPS)`}
+                {computer
+                  ? t`Encrypted end to end`
+                  : isPlainHttp
+                    ? t`Local network (HTTP)`
+                    : t`Encrypted connection (HTTPS)`}
               </Text>
               <Text
                 testID="pairing-server-address"
@@ -230,9 +265,11 @@ export default function PairScreen() {
                 {displaySavedServer(parsed.server)}
               </Text>
               <Text style={{ color: tokens.mutedForeground, fontSize: 13, marginTop: 4 }}>
-                {isPlainHttp
-                  ? t`Works while this phone is on the same Wi-Fi network as your computer.`
-                  : t`Connects to your computer over HTTPS.`}
+                {computer
+                  ? t`Works from anywhere while your computer is awake.`
+                  : isPlainHttp
+                    ? t`Works while this phone is on the same Wi-Fi network as your computer.`
+                    : t`Connects to your computer over HTTPS.`}
               </Text>
             </View>
           ) : null}
@@ -248,7 +285,7 @@ export default function PairScreen() {
               disabled={busy || !parsed?.ok}
               label={busy ? t`Connecting…` : t`Connect`}
               onPress={() => {
-                if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
+                if (parsed?.ok) connect.run(parsed);
               }}
             />
           ) : null}

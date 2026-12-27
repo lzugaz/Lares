@@ -17,7 +17,6 @@ import { useAccountDeletion } from "../components/settings/account-deletion";
 import { AndroidNotifications } from "../components/settings/android-notifications";
 import { SettingsGroup, SettingsLabel, SettingsRow } from "../components/settings/settings-group";
 import { currentApiBase } from "../lib/api/api";
-import { displaySavedServer } from "../lib/api/endpoint";
 import { errorText } from "../lib/api/user-error";
 import {
   getCachedAppearancePreference,
@@ -26,6 +25,7 @@ import {
 } from "../lib/appearance/appearance";
 import { signOut } from "../lib/auth/api-auth";
 import { replaceWithSignIn } from "../lib/auth/auth-routing";
+import { useServerLabel } from "../lib/computer/status";
 import { useUiLocale } from "../lib/i18n/i18n";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { native, useThemedStyles } from "../lib/native/native";
@@ -36,6 +36,7 @@ import { useScreenQuery } from "../lib/query/screen-query";
 import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 
 export default function Settings() {
+  const serverLabel = useServerLabel(currentApiBase());
   const sideInsets = useSideInsets();
   const router = useRouter();
   const { t } = useLingui();
@@ -97,11 +98,11 @@ export default function Settings() {
         <SettingsGroup>
           <SettingsRow
             accessibilityLabel={t`Computer`}
-            accessibilityValue={{ text: displaySavedServer(currentApiBase()) }}
+            accessibilityValue={{ text: serverLabel }}
             chevron="right"
             onPress={() => router.push("/server")}
             title={t`Computer`}
-            value={displaySavedServer(currentApiBase())}
+            value={serverLabel}
           />
           {Platform.OS === "ios" ? (
             <SettingsRow
