@@ -91,7 +91,7 @@
     "expo-apple-authentication": "58.0.3",
     "zod": "4.6.7",
     "@lares/relay-protocol": "workspace:*",
-    "expo-crypto": "58.0.7"
+    "expo-crypto": "58.0.9"
   },
   "devDependencies": {
     "@lingui/babel-plugin-lingui-macro": "6.12.0",
