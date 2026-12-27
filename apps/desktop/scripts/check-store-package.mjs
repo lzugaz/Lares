@@ -232,9 +232,13 @@ beat = undefined;
 const opened = Date.now();
 startStoreApp();
 await until(() => beat, 180_000, "The Store app never loaded the saved server's page.");
-const first = requests.find((each) => each.at >= opened && each.url === "/");
-check(Boolean(first), "the Store app's window loaded the server from the copied setup");
-check(first?.cookie.includes("lares-normal=1"), "the window kept the normal app's session cookie");
+// The app first asks whether the server is there, without cookies. The window's own load has them.
+const loads = requests.filter((each) => each.at >= opened && each.url === "/");
+check(loads.length > 0, "the Store app's window loaded the server from the copied setup");
+check(
+  loads.some((each) => each.cookie.includes("lares-normal=1")),
+  "the window kept the normal app's session cookie",
+);
 await delay(30_000);
 check(fromStore().length > 0 && Date.now() - beat.at < 5000, "the app was still running after 30s");
 check(
