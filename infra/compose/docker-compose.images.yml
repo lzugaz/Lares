@@ -440,7 +440,7 @@ services:
 
   # Bot transcription: Whisper small (MIT, about 480 MB, multilingual) on the CPU, through the open
   # source Speaches server. No account or key, no published port: only the api and worker reach it
-  # (the speech network has no route out). It downloads the model once, on first use, through the
+  # (the speech network has no route out). It downloads the model once, when the API first starts, through the
   # models network that only it joins, and keeps it in the whisper-cache volume.
   whisper:
     image: ${WHISPER_IMAGE:-ghcr.io/speaches-ai/speaches:0.8.3-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8}

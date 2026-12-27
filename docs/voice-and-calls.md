@@ -8,9 +8,9 @@ Lares speaks with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) by default
 (Apache 2.0), 82-million-parameter voice that runs on your own computer, with no account or key.
 It listens with [Whisper](https://github.com/openai/whisper) small (MIT, multilingual), also on
 your own computer. The Docker stack and the Mac app each run both servers for you, reachable only
-from this computer, so hold-to-talk, calls and voice notes work with nothing leaving it. The
-first transcription downloads Whisper's model (about 500 MB, once) and waits for it; the model
-then stays loaded, using about 0.5 GB of memory. Nothing else is used unless you connect it.
+from this computer, so hold-to-talk, calls and voice notes work with nothing leaving it. Lares
+downloads Whisper's model when it first starts (about 500 MB, once) and loads it on every start;
+the model stays loaded, using about 0.5 GB of memory. Nothing else is used unless you connect it.
 
 To use another voice, open **Settings → Voice**, pick a **Connect …** provider and add its
 **API key**. To go back, disconnect it, or choose **Kokoro**:

@@ -17,6 +17,7 @@ import {
   serializeOpenAiCompatibleVoiceSecret,
   VoiceProviderUnavailableError,
   voiceCatalogEntry,
+  WHISPER_VOICE_PROVIDER_ID,
 } from "@lares/adapters";
 import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@lares/contracts";
 import {
@@ -56,6 +57,7 @@ import { builtinVoice } from "../voice/builtin-voice.js";
 import { hasCredentialVoiceConsent } from "../voice/credential-consent.js";
 import type { DeploymentVoice } from "../voice/deployment-config.js";
 import { hasDeploymentVoiceConsent } from "../voice/deployment-consent.js";
+import { timedDictation } from "../voice/dictation-turns.js";
 import {
   decodeAudioBase64,
   optionalString,
@@ -854,9 +856,12 @@ export async function transcribeVoice(
     language?: string;
     callId?: string;
     signal?: AbortSignal;
+    /** Dictation: a person's newer recording makes this one not worth finishing. */
+    newestWins?: boolean;
   },
 ) {
   input.signal?.throwIfAborted();
+  const startedAt = performance.now();
   const loaded = await loadDefaultVoiceCredential(
     deps,
     actor,
@@ -880,22 +885,34 @@ export async function transcribeVoice(
   if (input.audio.byteLength === 0 || input.audio.byteLength > MAX_TRANSCRIBE_BYTES) {
     throw new ORPCError("BAD_REQUEST", { message: "That recording is empty or too large." });
   }
-  return withSpeechCost(deps, { ...actor, callId: input.callId }, loaded, TRANSCRIBE, () =>
-    withVoiceConnection(loaded.cred.provider, loaded.linked, () =>
-      provider.transcribe!(
-        {
-          audio: input.audio,
-          model: loaded.deployment
-            ? deps.env?.deploymentVoice?.pricing.transcribe.model
-            : undefined,
-          mimeType: input.mimeType || "audio/webm",
-          language: input.language,
-          apiKey: loaded.apiKey,
-          signal: input.signal,
-        },
-        voiceContext(actor, input.signal),
+  // Only the local transcriber: stopping a paid request would leave its cost unsettled.
+  const local = loaded.cred.provider === WHISPER_VOICE_PROVIDER_ID;
+  return timedDictation(
+    {
+      userId: input.newestWins && local ? actor.userId : undefined,
+      provider: loaded.cred.provider,
+      bytes: input.audio.byteLength,
+      startedAt,
+      signal: input.signal,
+    },
+    (signal) =>
+      withSpeechCost(deps, { ...actor, callId: input.callId }, loaded, TRANSCRIBE, () =>
+        withVoiceConnection(loaded.cred.provider, loaded.linked, () =>
+          provider.transcribe!(
+            {
+              audio: input.audio,
+              model: loaded.deployment
+                ? deps.env?.deploymentVoice?.pricing.transcribe.model
+                : undefined,
+              mimeType: input.mimeType || "audio/webm",
+              language: input.language,
+              apiKey: loaded.apiKey,
+              signal,
+            },
+            voiceContext(actor, signal),
+          ),
+        ),
       ),
-    ),
   );
 }
 
@@ -965,6 +982,7 @@ export function mountVoiceHttpRoutes(
           language,
           callId: optionalString(body.callId)?.slice(0, 200),
           signal: c.req.raw.signal,
+          newestWins: true,
         }),
       );
       // A silent or unusable clip reaches the client as no words, with no error to report.

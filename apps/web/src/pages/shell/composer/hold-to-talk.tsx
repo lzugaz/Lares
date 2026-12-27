@@ -1,4 +1,5 @@
 import { useNow, useTimeout } from "@lares/chat-ui/hooks";
+import { bestEffort } from "@lares/logging/best-effort";
 import { Button, cn } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { ArrowUp, ChevronUp, Lock, Mic, Trash2 } from "lucide-react";
@@ -6,6 +7,7 @@ import type { PointerEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconTooltip } from "../../../components/IconTooltip";
 import { dictation } from "../../../lib/calls/dictation";
+import { rpc } from "../../../lib/query/rpc.js";
 
 /** How far the finger travels up before the recording locks hands-free. */
 export const LOCK_DISTANCE_PX = 64;
@@ -84,6 +86,9 @@ export function useHoldToTalk({
       const next = { locked, startedAt: Date.now() };
       recordingRef.current = next;
       setRecording(next);
+      // The model loads while the person speaks, not after.
+      if (transcribe)
+        void bestEffort("warm the transcriber", rpc.voice.warm({ listeningOnly: true }));
       void dictation.listen({
         mode: "hold",
         transcribe,

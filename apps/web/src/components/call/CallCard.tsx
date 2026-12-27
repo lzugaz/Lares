@@ -58,11 +58,13 @@ export function CallCard({ onSettings }: { onSettings: () => void }) {
     ? ""
     : call.phase === "speaking"
       ? t`Speaking`
-      : call.phase === "thinking" || call.transcribing
+      : call.phase === "thinking"
         ? t`Thinking`
-        : call.muted
-          ? t`Muted`
-          : t`Listening`;
+        : call.transcribing
+          ? t`Transcribing…`
+          : call.muted
+            ? t`Muted`
+            : t`Listening`;
   return (
     <CallWindow
       onKeyDown={(event) => onKey(event.nativeEvent)}

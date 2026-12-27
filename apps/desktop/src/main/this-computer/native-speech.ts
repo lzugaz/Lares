@@ -25,7 +25,7 @@ export const WHISPER_IMAGE =
   "ghcr.io/speaches-ai/speaches:0.8.3-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8";
 
 /**
- * Bot transcription on a Mac: Whisper small, which the server downloads on first use
+ * Bot transcription on a Mac: Whisper small, which the server downloads when the API first asks
  * (about 500 MB, kept in the VM while it exists), so the VM needs a route out only for that.
  * The API asks for the model, and downloads it when the server lacks it.
  */

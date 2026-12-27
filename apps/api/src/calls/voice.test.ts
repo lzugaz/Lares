@@ -10,6 +10,7 @@ import * as db from "@lares/db";
 import { createLogger, createTestSink, installLogger } from "@lares/logging";
 import { Hono } from "hono";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../../packages/core/src/primitives/async.test-support.js";
 import { isVoiceProviderFailure } from "../voice/http-errors.js";
 import type { VoiceDeps } from "./voice.js";
 import {
@@ -32,6 +33,7 @@ import {
   voiceCredentialServer,
 } from "./voice.js";
 import { transcribeInboundVoice } from "./voice-inbound.js";
+import { warmTranscriber } from "./voice-warm.js";
 
 describe("toVoiceStatus", () => {
   it("treats a saved key without a voice as configured but not ready", () => {
@@ -1317,6 +1319,33 @@ describe("the built-in Whisper transcription", () => {
     expect(seen[0]?.body).toContain("Systran/faster-whisper-small");
   });
 
+  it("drops a person's running dictation when a newer one arrives", async () => {
+    const first = deferred<void>();
+    let requests = 0;
+    const slow = createServer((_request, response) => {
+      requests += 1;
+      if (requests === 1) return first.resolve();
+      response.setHeader("content-type", "application/json");
+      response.end(JSON.stringify({ text: "newer" }));
+    });
+    await new Promise<void>((resolve) => slow.listen(0, "127.0.0.1", resolve));
+    vi.stubEnv(
+      "LARES_LOCAL_TRANSCRIPTION_URL",
+      `http://127.0.0.1:${(slow.address() as AddressInfo).port}/v1`,
+    );
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    try {
+      const dictation = { ...recording, newestWins: true };
+      const older = transcribeVoice(deps, actor, dictation);
+      await first.promise;
+      await expect(transcribeVoice(deps, actor, dictation)).resolves.toEqual({ text: "newer" });
+      await expect(older).resolves.toEqual({ text: "" });
+    } finally {
+      slow.closeAllConnections();
+      await new Promise((resolve) => slow.close(resolve));
+    }
+  });
+
   it("also transcribes for a connection that only speaks, such as Kokoro or Cartesia", async () => {
     localServer();
     const deps = {
@@ -1357,5 +1386,18 @@ describe("the built-in Whisper transcription", () => {
     await expect(
       persistVoiceCredential(deps, actor, { provider: "whisper", plaintext: "" } as never),
     ).rejects.toThrow("Unknown voice provider.");
+  });
+});
+
+describe("warming the transcriber", () => {
+  it("loads once, however often the microphone is pressed", async () => {
+    const loaded = deferred<void>();
+    const load = vi.fn(() => loaded.promise);
+    const first = warmTranscriber(load);
+    const second = warmTranscriber(load);
+    loaded.resolve();
+    await Promise.all([first, second]);
+    await warmTranscriber(load);
+    expect(load).toHaveBeenCalledTimes(1);
   });
 });
