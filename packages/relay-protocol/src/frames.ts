@@ -1,6 +1,6 @@
 /** What travels inside the encrypted channel: many requests sharing one connection. */
 export const FRAME = { head: 1, data: 2, end: 3, reset: 4, window: 5, note: 6 } as const;
-export type FrameType = (typeof FRAME)[keyof typeof FRAME];
+type FrameType = (typeof FRAME)[keyof typeof FRAME];
 
 export interface Frame {
   type: FrameType;

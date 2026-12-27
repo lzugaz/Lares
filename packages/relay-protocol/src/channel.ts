@@ -9,10 +9,10 @@ import {
 } from "./frames.js";
 import type { CipherState } from "./noise.js";
 
-export const MAX_STREAMS = 64;
+const MAX_STREAMS = 64;
 const MAX_HEAD_BYTES = 16 * 1024;
 /** Small writes (a streaming reply) wait this long to share one message with their neighbours. */
-export const BATCH_MS = 30;
+const BATCH_MS = 30;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -162,7 +162,7 @@ export class Stream {
   }
 }
 
-export interface ChannelOptions {
+interface ChannelOptions {
   send: CipherState;
   receive: CipherState;
   /** Puts one encrypted message on the wire, in order. */

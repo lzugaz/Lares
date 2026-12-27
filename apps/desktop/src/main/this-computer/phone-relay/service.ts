@@ -1,12 +1,13 @@
 /** Runs the computer's endpoint while the setting is Away from home, and ends it when it is not. */
 import type { DesktopPhoneAccessConfig, PairingComputer } from "@lares/contracts";
 import { DEFAULT_PHONE_RELAY_URL } from "@lares/contracts";
+import { bestEffort } from "@lares/logging";
 import type { PhoneHostOptions } from "./host.js";
 import { PhoneHost } from "./host.js";
 import type { RelayStore } from "./store.js";
 import { newRelayIdentity } from "./store.js";
 
-export interface PhoneRelayDeps {
+interface PhoneRelayDeps {
   store: RelayStore;
   webPort: PhoneHostOptions["webPort"];
   lanAddresses: PhoneHostOptions["lanAddresses"];
@@ -26,7 +27,7 @@ export class PhoneRelayService {
 
   private run<T>(task: () => Promise<T>): Promise<T> {
     const result = this.queue.then(task, task);
-    this.queue = result.catch(() => undefined);
+    this.queue = bestEffort("phone relay change", result);
     return result;
   }
 

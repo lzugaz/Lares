@@ -25,7 +25,7 @@ import { forwardStream } from "./forward.js";
 import type { RelayIdentity } from "./store.js";
 import { MAX_RELAY_PHONES } from "./store.js";
 
-export const PAIRING_OFFER_MS = 5 * 60_000;
+const PAIRING_OFFER_MS = 5 * 60_000;
 const HANDSHAKE_MS = 10_000;
 const MAX_SESSIONS = 16;
 const PING_MS = 55_000;
@@ -274,7 +274,9 @@ export class PhoneHost {
     }
     this.listener.on("error", () => undefined);
     this.listener.on("connection", (socket: ServerSocket, request) => {
-      if (!isHomeAddress(request.socket.remoteAddress ?? "")) return socket.terminate();
+      // Its own limit, so a noisy device on the network cannot crowd out phones on the relay.
+      const crowded = (this.listener?.clients.size ?? 0) > MAX_SESSIONS / 2;
+      if (crowded || !isHomeAddress(request.socket.remoteAddress ?? "")) return socket.terminate();
       const session = this.session(
         (data) => socket.send(data),
         () => socket.close(),
@@ -349,7 +351,10 @@ export class PhoneHost {
       return;
     }
     const { t, nonce, peer } = message;
-    if (t === "challenge" && typeof nonce === "string") {
+    if (t === "refused") {
+      // Closing it here starts the usual backoff.
+      socket.onclose?.(new CloseEvent("close"));
+    } else if (t === "challenge" && typeof nonce === "string") {
       const { roomSecret } = this.options.identity;
       socket.send(JSON.stringify(signRoomChallenge(roomSecret, this.roomId, nonce)));
     } else if (t === "ready") {

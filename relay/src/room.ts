@@ -95,9 +95,18 @@ export class Room {
     return true;
   }
 
+  /**
+   * A refusal at the door is also said in a message: a close sent before the platform has finished
+   * opening the socket may never reach the other side.
+   */
+  private refuse(socket: RelaySocket, code: number) {
+    socket.send(JSON.stringify({ t: "refused", code }));
+    this.drop(socket, code);
+  }
+
   /** `socket` is already one of `host.sockets()`, marked `gone` until this accepts it. */
   async join(socket: RelaySocket, kind: "computer" | "phone"): Promise<void> {
-    if (!(await this.allow(kind))) return this.drop(socket, RELAY_CLOSE.busy);
+    if (!(await this.allow(kind))) return this.refuse(socket, RELAY_CLOSE.busy);
     const now = this.host.now();
     if (kind === "computer") {
       const pending = this.withRole("pending");
@@ -111,9 +120,11 @@ export class Room {
     const computer = this.computer();
     if (!computer) {
       await this.host.wakeAt(now + LIMITS.idleMs);
-      return this.drop(socket, RELAY_CLOSE.computerOffline);
+      return this.refuse(socket, RELAY_CLOSE.computerOffline);
     }
-    if (this.withRole("phone").length >= LIMITS.phones) return this.drop(socket, RELAY_CLOSE.busy);
+    if (this.withRole("phone").length >= LIMITS.phones) {
+      return this.refuse(socket, RELAY_CLOSE.busy);
+    }
     let peer = 0;
     while (peer === 0 || this.phone(peer)) {
       peer = new DataView(this.host.random(4).slice().buffer).getUint32(0);

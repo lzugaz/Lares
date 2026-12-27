@@ -5,7 +5,7 @@ import { bytesToHex, concatBytes, hexToBytes, utf8ToBytes } from "@noble/hashes/
 
 export const PROTOCOL = "lares-phone/1";
 export const HANDSHAKE_MODE = { session: 1, pair: 2 } as const;
-export type HandshakeMode = keyof typeof HANDSHAKE_MODE;
+type HandshakeMode = keyof typeof HANDSHAKE_MODE;
 
 /** Largest WebSocket message either side or the relay accepts. */
 export const MAX_WIRE_MESSAGE = 64 * 1024;

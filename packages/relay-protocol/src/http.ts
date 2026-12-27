@@ -1,12 +1,12 @@
 /** A `fetch` answered over one stream of the channel, shaped like the platform's Response. */
 import type { Stream } from "./channel.js";
 
-export interface RequestHead {
+interface RequestHead {
   method: string;
   path: string;
   headers: Record<string, string>;
 }
-export interface ResponseHead {
+interface ResponseHead {
   status: number;
   headers: Record<string, string>;
 }
