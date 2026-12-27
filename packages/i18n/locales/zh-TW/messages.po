@@ -2120,7 +2120,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "接聽"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "請在螢幕上回答。"
 
@@ -2298,6 +2298,7 @@ msgid "Approve once"
 msgstr "核准一次"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "請在螢幕上核准或拒絕。"
@@ -8588,6 +8589,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "請先結束通話，再輸入螢幕上的驗證碼。"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "請結束通話，再輸入螢幕上的驗證碼。"
@@ -9726,11 +9728,11 @@ msgstr "表格即時更新無法使用。"
 msgid "Live update settings"
 msgstr "即時更新設定"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "即時語音無法連線。"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "即時語音已中斷。"
 

@@ -2114,7 +2114,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Відповідь"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "Відповідайте на екрані."
 
@@ -2292,6 +2292,7 @@ msgid "Approve once"
 msgstr "Схвалити один раз"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Схваліть або відхиліть це на екрані."
@@ -8582,6 +8583,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Спершу покладіть слухавку, потім введіть код на екрані."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Покладіть слухавку, потім введіть код на екрані."
@@ -9720,11 +9722,11 @@ msgstr "Оновлення таблиць наживо недоступні."
 msgid "Live update settings"
 msgstr "Налаштування живих оновлень"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "Не вдалося під’єднати живий голос."
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "Живий голос від’єднано."
 

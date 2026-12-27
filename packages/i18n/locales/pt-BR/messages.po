@@ -2119,7 +2119,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Resposta"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "Responda na tela."
 
@@ -2297,6 +2297,7 @@ msgid "Approve once"
 msgstr "Aprovar uma vez"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Aprove ou negue na tela."
@@ -8587,6 +8588,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Desligue primeiro e depois digite o código na tela."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Desligue e depois digite o código na tela."
@@ -9725,11 +9727,11 @@ msgstr "As atualizações ao vivo das tabelas não estão disponíveis."
 msgid "Live update settings"
 msgstr "Configurações de atualização ao vivo"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "Não foi possível conectar a voz ao vivo."
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "A voz ao vivo foi desconectada."
 

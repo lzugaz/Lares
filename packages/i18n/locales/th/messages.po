@@ -2113,7 +2113,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "รับสาย"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "ตอบบนหน้าจอ"
 
@@ -2291,6 +2291,7 @@ msgid "Approve once"
 msgstr "อนุมัติครั้งเดียว"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "อนุมัติหรือปฏิเสธบนหน้าจอ"
@@ -8581,6 +8582,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "วางสายก่อน แล้วจึงกรอกรหัสที่แสดงบนหน้าจอ"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "วางสาย แล้วจึงกรอกรหัสที่แสดงบนหน้าจอ"
@@ -9719,11 +9721,11 @@ msgstr "การอัปเดตตารางแบบสดใช้งา
 msgid "Live update settings"
 msgstr "การตั้งค่าอัปเดตแบบสด"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "เชื่อมต่อเสียงแบบสดไม่ได้"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "เสียงแบบสดถูกตัดการเชื่อมต่อ"
 

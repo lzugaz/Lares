@@ -2119,7 +2119,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "応答"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "画面で回答してください。"
 
@@ -2297,6 +2297,7 @@ msgid "Approve once"
 msgstr "今回のみ承認"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "画面で承認または拒否してください。"
@@ -8587,6 +8588,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "先に通話を終了してから、画面に表示されたコードを入力してください。"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "通話を終了してから、画面に表示されたコードを入力してください。"
@@ -9725,11 +9727,11 @@ msgstr "テーブルのライブ更新は利用できません。"
 msgid "Live update settings"
 msgstr "ライブアップデート設定"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "ライブ音声に接続できませんでした。"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "ライブ音声が切断されました。"
 

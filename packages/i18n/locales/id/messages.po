@@ -2113,7 +2113,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Jawab"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "Jawab di layar."
 
@@ -2291,6 +2291,7 @@ msgid "Approve once"
 msgstr "Setujui sekali"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Setujui atau tolak di layar."
@@ -8581,6 +8582,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Tutup panggilan terlebih dahulu, lalu masukkan kode di layar."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Tutup panggilan, lalu masukkan kode di layar."
@@ -9719,11 +9721,11 @@ msgstr "Pembaruan tabel langsung tidak tersedia."
 msgid "Live update settings"
 msgstr "Pengaturan pembaruan langsung"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "Suara langsung tidak dapat tersambung."
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "Suara langsung terputus."
 

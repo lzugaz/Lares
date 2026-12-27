@@ -2119,7 +2119,7 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "कॉल उठाएँ"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Answer it on screen."
 msgstr "इसका जवाब स्क्रीन पर दें।"
 
@@ -2297,6 +2297,7 @@ msgid "Approve once"
 msgstr "एक बार अनुमोदित करें"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "स्क्रीन पर अनुमोदित या अस्वीकार करें।"
@@ -8587,6 +8588,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "पहले कॉल समाप्त करें, फिर स्क्रीन पर कोड डालें।"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "कॉल समाप्त करें, फिर स्क्रीन पर कोड डालें।"
@@ -9725,11 +9727,11 @@ msgstr "तालिका के लाइव अपडेट उपलब्�
 msgid "Live update settings"
 msgstr "लाइव अपडेट सेटिंग्स"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice couldn't connect."
 msgstr "लाइव आवाज़ कनेक्ट नहीं हो सकी।"
 
-#: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 msgid "Live voice disconnected."
 msgstr "लाइव आवाज़ डिस्कनेक्ट हो गई।"
 
