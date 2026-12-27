@@ -17,7 +17,7 @@ Node 22 or newer.
 
 ## Docs and Updates
 
-`/docs/`, `/updates/` and `/privacy/` (from `../docs/privacy.md`) are plain HTML, rendered by `tools/docs.mjs` from `../docs` and
+`/docs/` and `/updates/` are plain HTML, rendered by `tools/docs.mjs` from `../docs` and
 `../CHANGELOG.md`, so edit the Markdown there. `/updates/` hides versions newer than the latest GitHub release;
 `public/updates.js` shows them once they are out, without a new build. A guide is published only when
 it is listed in `GUIDES` in that file; links to anything else go to GitHub. A broken link or anchor in a

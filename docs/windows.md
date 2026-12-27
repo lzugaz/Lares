@@ -124,7 +124,7 @@ Later versions: run the workflow for the release tag and upload the new package 
 
 ### Before the privacy page goes live
 
-[privacy.md](./privacy.md) is built into the website at `/privacy/`, and merging it to `main` publishes it. It describes the code, not decisions only the owner can make:
+[privacy.md](./privacy.md) is not on the website yet: the owner approves its text first, and the Store submission waits for its address. It describes the code, not decisions only the owner can make:
 
 - Whether you run a Lares server for others. The page assumes you do not. If you do, say who you are, what you keep, for how long, and how to ask for deletion.
 - Whether the website host counts visits (Cloudflare Web Analytics is allowed by `site/public/_headers`). The page says it "may".
