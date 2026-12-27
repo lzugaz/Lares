@@ -1,55 +1,32 @@
 name: win-update-check
-# Builds this branch's Windows installer and runs it over 0.1.8 in the ways an update got stuck.
+# Installs a published version, updates it to the latest release the way the app's updater does, and records whether it survives.
 on:
   push:
     branches: ["claude/win-update-check"]
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: windows-2025
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm db:generate
-        env:
-          DATABASE_URL: postgres://lares:lares@127.0.0.1:5433/lares
-      - shell: bash
-        run: pnpm --filter @lares/web build && pnpm --filter @lares/desktop build && node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json && pnpm --filter @lares/desktop exec electron-builder --win --x64 --publish never -c.win.verifyUpdateCodeSignature=false
-        env:
-          LARES_ALLOW_DEV_SECRETS: "1"
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: setup
-          path: apps/desktop/out/Lares-Setup-*.exe
-          compression-level: 0
-          retention-days: 3
   update:
-    needs: build
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        how: [normal, broken-uninstaller, folder-in-use, file-in-use, file-released]
+        from: ["0.1.11", "0.1.12"]
+        how: [button, started-by-lares, file-in-use]
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: setup
+      - uses: actions/checkout@v5
       - name: Update and watch
         shell: pwsh
         env:
           HOW: ${{ matrix.how }}
+          FROM: ${{ matrix.from }}
         run: |
           $ErrorActionPreference = 'Continue'
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $base = 'https://github.com/lzugaz/Lares/releases/download'
+          function Get-Setup($v) { curl.exe -sSL -o "$env:RUNNER_TEMP\setup-$v.exe" "$base/v$v/Lares-Setup-$v.exe" }
           function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
             $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
             $i = New-Object Drawing.Bitmap $b.Width, $b.Height
             $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0, 0, 0, 0, $i.Size)
@@ -59,33 +36,33 @@ jobs:
           }
           function State($label) {
             "== $label $(Get-Date -Format HH:mm:ss)"
-            Get-Process Lares*, Un_* -ErrorAction SilentlyContinue | % { "running: $($_.Name) '$($_.MainWindowTitle)'" } | sort -Unique
-            if (Test-Path $exe) { "installed: $((Get-Item $exe).VersionInfo.ProductVersion)" } else { "installed: none" }
-            "folders: " + ((Get-ChildItem "$env:LOCALAPPDATA\Programs" | % Name) -join ', ')
+            Get-CimInstance Win32_Process | ? { $_.Name -match 'Lares|elevate' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Substring(0, [Math]::Min(220, "$($_.ProcessId) $($_.Name) $($_.CommandLine)".Length)) }
+            $x = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe -ErrorAction SilentlyContinue | select -First 1
+            if ($x) { "installed: $($x.FullName) $($x.VersionInfo.ProductVersion)" }
           }
-          $dir = "$env:LOCALAPPDATA\Programs\lares"; $exe = "$dir\Lares.exe"
-          curl.exe -sSL -o "$env:RUNNER_TEMP\old.exe" https://github.com/lzugaz/Lares/releases/download/v0.1.8/Lares-Setup-0.1.8.exe
-          Start-Process "$env:RUNNER_TEMP\old.exe" '/S' -Wait
-          New-Item -ItemType Directory -Force "$env:APPDATA\Lares" | Out-Null; 'keep' | Set-Content "$env:APPDATA\Lares\marker.txt"
-          Start-Process $exe; Start-Sleep 8
-          "server up"
-          State 'before'
-          if ($env:HOW -eq 'broken-uninstaller') { Copy-Item C:\Windows\System32\find.exe "$dir\Uninstall Lares.exe" -Force }
+          Get-Setup $env:FROM
+          Start-Process "$env:RUNNER_TEMP\setup-$($env:FROM).exe" '/S' -Wait
+          $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Lares.exe | select -First 1).FullName
+          $dir = Split-Path $exe
+          $log = "$env:RUNNER_TEMP\page.txt"
+          Start-Process node "$env:GITHUB_WORKSPACE\.github\win-update-server.mjs", $log -WindowStyle Hidden -RedirectStandardError "$env:RUNNER_TEMP\node.txt"
+          foreach ($t in 1..30) { curl.exe -s -o NUL http://127.0.0.1:45999/; if ($LASTEXITCODE -eq 0) { "server up"; break }; Start-Sleep 1 }
+          Get-Content "$env:RUNNER_TEMP\node.txt"
           if ($env:HOW -eq 'folder-in-use') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory "$dir\resources" -WindowStyle Hidden }
-          if ($env:HOW -match '^file') { $held = [IO.File]::Open("$dir\resources\app.asar", 'Open', 'Read', 'Read') }
-          $setup = (Get-ChildItem Lares-Setup-*.exe).FullName
-          # The app's updater starts the installer from inside the app's own folder.
-          Start-Process $setup '--updated', '--force-run' -WorkingDirectory $dir
-          foreach ($t in 1..12) { Start-Sleep 5; if ((Get-Process Lares -ErrorAction SilentlyContinue) -and -not (Get-Process Lares-Setup* -ErrorAction SilentlyContinue)) { break } }
-          State 'after'; Shot "$env:HOW"
-          if ($env:HOW -match '^file') {
-            if ($env:HOW -eq 'file-released') { $held.Close() }
-            $shell = New-Object -ComObject WScript.Shell
-            "focused: " + $shell.AppActivate((Get-Process Lares-Setup*).Id)
-            Start-Sleep 1
-            if ($env:HOW -eq 'file-released') { $shell.SendKeys('{ENTER}') } else { $shell.SendKeys('{ESC}') }
-            Start-Sleep 30
-            State 'after answering'; Shot "$env:HOW-answered"
-          }
-          "data kept: " + (Get-Content "$env:APPDATA\Lares\marker.txt")
+          Get-ChildItem "$env:USERPROFILE\Desktop\Lares.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lares.lnk" -ErrorAction SilentlyContinue | % { "shortcut starts in: " + (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).WorkingDirectory }
+          # Stands in for Docker Desktop: a program that outlives Lares and inherited its folder, or did not.
+          if ($env:HOW -eq 'started-by-lares') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $dir -WindowStyle Hidden }
+          if ($env:HOW -eq 'started-elsewhere') { Start-Process powershell '-NoProfile -Command Start-Sleep 600' -WorkingDirectory $env:USERPROFILE -WindowStyle Hidden }
+          if ($env:HOW -eq 'file-in-use') { $held = [IO.File]::Open("$dir\resources\stack\docker-compose.images.yml", 'Open', 'Read', 'Read') }
+          $env:LARES_WEB_URL = 'http://127.0.0.1:45999'
+          Start-Process $exe
+          foreach ($t in 1..60) { Start-Sleep 2; if ((Get-Content $log -Raw -ErrorAction SilentlyContinue) -match 'pressing') { break } }
+          Get-Content $log
+          foreach ($t in 1..8) { Start-Sleep 9; State "pressed +$($t * 9)s"; Get-CimInstance Win32_Process | ? { $_.Name -match 'setup|installer|uninst|Un_' } | % { "$($_.ProcessId) $($_.Name) $($_.CommandLine)" } }
+          Shot "$env:HOW-after"
+          "== page"; Get-Content $log
+          "== install folder"; Get-ChildItem $dir | % { "$($_.Length) $($_.Name)" }
+          Get-ChildItem "$env:LOCALAPPDATA\lares-updater" -Recurse | % { "$($_.Length) $($_.FullName)" }
+          "== event log"
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error', 'Windows Error Reporting', 'Application Hang'; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue | ? Message -match 'Lares' | select -First 6 | % { $_.TimeCreated; $_.Message }
           exit 0
