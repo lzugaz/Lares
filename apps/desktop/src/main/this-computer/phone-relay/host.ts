@@ -5,6 +5,7 @@
  */
 import { randomBytes } from "node:crypto";
 import type { PairingComputer } from "@lares/contracts";
+import { bestEffort } from "@lares/logging";
 import {
   Channel,
   HANDSHAKE_MODE,
@@ -31,6 +32,8 @@ const MAX_SESSIONS = 16;
 const PING_MS = 55_000;
 const RETRY_MIN_MS = 1_000;
 const RETRY_MAX_MS = 60_000;
+/** How soon a session ended elsewhere cuts a connected phone off. */
+const CHECK_MS = 45_000;
 
 export interface PhoneHostOptions {
   identity: RelayIdentity;
@@ -41,6 +44,9 @@ export interface PhoneHostOptions {
   save: (identity: RelayIdentity) => Promise<void>;
   /** The server's session id for a token it just issued. */
   sessionIdOf: (token: string) => Promise<string | null>;
+  /** True only when the server says the session no longer exists, never when it cannot be asked. */
+  sessionGone: (token: string) => Promise<boolean>;
+  checkMs?: number;
   now?: () => number;
   /** Where the home network listener binds; null turns it off. */
   lanHost?: string | null;
@@ -71,6 +77,7 @@ export class PhoneHost {
   private listener: WebSocketServer | null = null;
   private retry: ReturnType<typeof setTimeout> | undefined;
   private ping: ReturnType<typeof setInterval> | undefined;
+  private checks: ReturnType<typeof setInterval> | undefined;
   private delay = RETRY_MIN_MS;
   private stopped = false;
   private heard = 0;
@@ -87,12 +94,31 @@ export class PhoneHost {
   async start(): Promise<void> {
     if (this.options.lanHost !== null) await this.listen();
     this.connectRelay();
+    this.checks = setInterval(() => {
+      const connected = new Set(
+        [...this.sessions].filter((s) => s.confirmed && !s.pairing).map((s) => s.key),
+      );
+      for (const key of connected) void this.check(key);
+    }, this.options.checkMs ?? CHECK_MS);
+  }
+
+  /** A session ended from a browser, by a password reset or on the server takes the key with it. */
+  private async check(key: string) {
+    const find = () => this.options.identity.phones.find((phone) => phone.key === key);
+    const phone = find();
+    if (!phone) return;
+    const { sessionId, token } = phone;
+    if (!(await this.options.sessionGone(token))) return;
+    // A password change on the phone may have given it a new session while the server was asked.
+    if (this.stopped || find()?.token !== token) return;
+    await bestEffort("revoke a phone whose session ended", this.revoke(sessionId));
   }
 
   stop() {
     this.stopped = true;
     clearTimeout(this.retry);
     clearInterval(this.ping);
+    clearInterval(this.checks);
     this.offer = null;
     for (const session of [...this.sessions]) this.end(session);
     this.relay?.close();
@@ -209,6 +235,7 @@ export class PhoneHost {
         // A phone that never finishes pairing is not kept.
         if (pairing) session.timer = setTimeout(() => this.end(session), 60_000);
         channel.note({ lan: this.lan() });
+        if (!pairing) void this.check(session.key);
       },
       onStream: (stream) => {
         if (!session.confirmed) return stream.reset();
@@ -228,18 +255,18 @@ export class PhoneHost {
     status: number,
     headers: Record<string, string | string[] | undefined>,
   ) {
-    const token = headers["set-auth-token"];
+    const header = headers["set-auth-token"];
     const ok = status >= 200 && status < 300;
     if (session.pairing) {
       if (path !== PAIRING_EXCHANGE_PATH || !ok) return;
-    } else if (!ok || typeof token !== "string") return;
-    const sessionId =
-      typeof token === "string" ? await this.options.sessionIdOf(decodeURIComponent(token)) : null;
+    } else if (!ok || typeof header !== "string") return;
+    const token = typeof header === "string" ? decodeURIComponent(header) : "";
+    const sessionId = token ? await this.options.sessionIdOf(token) : null;
     if (!sessionId || !this.sessions.has(session)) throw new Error("Could not enrol the phone");
     const { identity } = this.options;
     identity.phones = [
       ...identity.phones.filter((phone) => phone.key !== session.key),
-      { key: session.key, sessionId },
+      { key: session.key, sessionId, token },
     ].slice(-MAX_RELAY_PHONES);
     await this.options.save(identity);
     if (session.pairing) {
