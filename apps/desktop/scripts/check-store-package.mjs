@@ -86,8 +86,13 @@ const fromStore = () => processes().filter((each) => each.path?.includes("\\Wind
 const fromInstaller = () => processes().filter((each) => each.path?.startsWith(normalApp));
 
 async function stop(list) {
-  for (const { id } of list())
-    powershell(`Stop-Process -Id ${id} -Force -ErrorAction SilentlyContinue`);
+  for (const { id } of list()) {
+    try {
+      process.kill(id);
+    } catch {
+      // A child that ended with its parent.
+    }
+  }
   await until(() => list().length === 0, 30_000, "Lares did not stop.");
   await delay(2000);
 }
@@ -213,7 +218,9 @@ check(said.includes("Another copy of Lares is open"), `it says why: ${said}`);
 check(!existsSync(storeData), "with the normal app open, no data folder was made");
 await stop(fromStore);
 for (const { id } of fromInstaller())
-  powershell(`(Get-Process -Id ${id} -ErrorAction SilentlyContinue).CloseMainWindow() | Out-Null`);
+  powershell(
+    `$p = Get-Process -Id ${id} -ErrorAction SilentlyContinue; if ($p) { $p.CloseMainWindow() | Out-Null }; exit 0`,
+  );
 await delay(10_000);
 await stop(fromInstaller);
 write(normalData, "Cache/not-to-be-copied", "a cache\n");
