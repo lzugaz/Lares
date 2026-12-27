@@ -18,6 +18,8 @@ interface EnrolledPhone {
   /** base64url public key the phone proved it holds. */
   key: string;
   sessionId: string;
+  /** The phone's session token, sealed with the rest, to ask the server whether it still exists. */
+  token: string;
 }
 
 export interface RelayIdentity {

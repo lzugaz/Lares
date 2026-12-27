@@ -12,6 +12,7 @@ interface PhoneRelayDeps {
   webPort: PhoneHostOptions["webPort"];
   lanAddresses: PhoneHostOptions["lanAddresses"];
   sessionIdOf: PhoneHostOptions["sessionIdOf"];
+  sessionGone: PhoneHostOptions["sessionGone"];
 }
 
 export class PhoneRelayService {

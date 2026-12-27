@@ -13,6 +13,7 @@ import type { ComputerConnectionOptions, WireSocket } from "@lares/relay-protoco
 import { ComputerConnection, fromBase64Url, generateKeyPair } from "@lares/relay-protocol";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PhoneHost } from "./host.js";
+import { sessionLookup } from "./session-check.js";
 import type { RelayIdentity } from "./store.js";
 import { newRelayIdentity } from "./store.js";
 
@@ -28,6 +29,9 @@ let pushEvent: (text: string) => void;
 let requests: { path: string; headers: http.IncomingHttpHeaders }[];
 const connections: ComputerConnection[] = [];
 let lanHost: string | null;
+/** Sessions the stand-in server still knows, and whether it answers at all. */
+let ended: boolean;
+let down: boolean;
 
 async function startHost() {
   const next = new PhoneHost({
@@ -37,7 +41,8 @@ async function startHost() {
     lanAddresses: () => ["127.0.0.1"],
     lanHost,
     save: async () => undefined,
-    sessionIdOf: async (token) => `session-of-${token}`,
+    checkMs: 50,
+    ...sessionLookup(() => `http://127.0.0.1:${(api.address() as AddressInfo).port}`),
   });
   await next.start();
   await pollUntil(async () => next.relayConnected, POLL);
@@ -46,6 +51,8 @@ async function startHost() {
 
 beforeEach(async () => {
   requests = [];
+  ended = false;
+  down = false;
   lanHost = null;
   relay = await startNodeRelay();
   api = http.createServer(async (request, response) => {
@@ -53,7 +60,16 @@ beforeEach(async () => {
     const chunks: Buffer[] = [];
     for await (const chunk of request) chunks.push(chunk);
     const body = Buffer.concat(chunks).toString();
-    if (request.url === "/api/auth/phone-pairing/exchange") {
+    if (
+      request.url === "/api/auth/get-session?disableRefresh=true" ||
+      request.url === "/api/auth/get-session"
+    ) {
+      if (down) response.writeHead(503).end("null");
+      else
+        response
+          .writeHead(200, { "content-type": "application/json" })
+          .end(JSON.stringify(ended ? null : { session: { id: "session-of-token-1" } }));
+    } else if (request.url === "/api/auth/phone-pairing/exchange") {
       response.writeHead(200, { "set-auth-token": "token-1", "set-cookie": "a=b" }).end("{}");
     } else if (request.url === "/rpc/threads/subscribe") {
       response.writeHead(200, { "content-type": "text/event-stream" });
@@ -126,12 +142,14 @@ const nextText = async (reader: ReadableStreamDefaultReader<Uint8Array>) =>
 describe("a paired phone away from home", () => {
   it("pairs, sends a message, streams a reply and moves a file both ways", async () => {
     const connection = await paired();
-    expect(identity.phones).toEqual([{ key: expect.any(String), sessionId: "session-of-token-1" }]);
+    expect(identity.phones).toEqual([
+      { key: expect.any(String), sessionId: "session-of-token-1", token: "token-1" },
+    ]);
 
     expect(await (await call(connection, "/rpc/threads/send", '{"text":"hi"}')).json()).toEqual({
       text: "hi",
     });
-    const { headers } = requests.at(-1)!;
+    const { headers } = requests.findLast((request) => request.path === "/rpc/threads/send")!;
     expect(headers["x-forwarded-for"]).toBe(PHONE_CHANNEL_CLIENT_IP);
     expect(headers["x-lares-space-id"]).toBe("space-1");
     expect(headers["x-lares-client-ip"]).toBeUndefined();
@@ -193,6 +211,29 @@ describe("a paired phone away from home", () => {
     expect(identity.phones).toEqual([]);
   });
 
+  it("is cut off when its session ends on the server, but not while the server is down", async () => {
+    const connection = await paired();
+    const live = (await call(connection, "/rpc/threads/subscribe")).body!.getReader();
+    await live.read();
+
+    const lookups = () => requests.filter((r) => r.path.startsWith("/api/auth/get-session")).length;
+    const askedTwiceMore = async () => {
+      const before = lookups();
+      await pollUntil(async () => lookups() >= before + 2, POLL);
+    };
+    down = true;
+    ended = true;
+    await askedTwiceMore();
+    expect(identity.phones).toHaveLength(1);
+    // Nothing listening at all says nothing about the session either.
+    expect(await sessionLookup(() => "http://127.0.0.1:1").sessionGone("token-1")).toBe(false);
+
+    down = false;
+    await expect(live.read()).rejects.toThrow("Network request failed");
+    await pollUntil(async () => identity.phones.length === 0, POLL);
+    await expect(call(connection, "/rpc/me")).rejects.toThrow("Network request failed");
+  });
+
   it("says when the relay is unavailable", async () => {
     const connection = await paired({ timings: { relayMs: 500 } });
     host.stop();
@@ -222,7 +263,10 @@ describe("refused", () => {
       const url = { pathname: path, search: "", href: path } as URL;
       expect((await connection.fetch(url, { method: "POST" })).status, path).toBe(403);
     }
-    expect(requests.slice(before).every((request) => request.path === "/rpc/me")).toBe(true);
+    const forwarded = requests
+      .slice(before)
+      .filter((r) => !r.path.startsWith("/api/auth/get-session"));
+    expect(forwarded.every((request) => request.path === "/rpc/me")).toBe(true);
   });
 
   it("anything but pairing before the phone has its session", async () => {
