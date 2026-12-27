@@ -276,6 +276,6 @@ test("the box says what is missing instead of staying silent", async ({ page }, 
   // Connected since; nobody speaks.
   transcribe = true;
   await page.reload();
-  await expect(page.getByText(/Nothing was heard/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/No sound is coming from/)).toBeVisible({ timeout: 20_000 });
   await captureScreenshot(page, testInfo, "ask-screen-nothing-heard");
 });
