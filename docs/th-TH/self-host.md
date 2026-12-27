@@ -10,8 +10,6 @@
 
 เลือกวิธี deploy แบบคลิกเดียว
 
-- [deploy บน DigitalOcean](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy) (ลิงก์แนะนำ) เพื่อสร้าง Droplet ที่ติดตั้ง Lares ไว้แล้ว
-- [deploy บน Railway](https://railway.com/new/template/lares-template) ([คู่มือการตั้งค่า](../../infra/railway/README.md))
 - [deploy บน Render](https://render.com/deploy?repo=https://github.com/lzugaz/Lares) ([คู่มือการตั้งค่า](../../infra/render/README.md))
 
 ## สิ่งที่ต้องมี

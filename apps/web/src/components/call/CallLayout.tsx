@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useSpaceQueries } from "../../lib/query/query";
+import { liveCallOption } from "../../pages/shell/use-bot-call";
 import { CallCard, CallReturnBar } from "./CallCard";
 import { IncomingCall } from "./IncomingCall";
 import { useIncomingCalls } from "./use-incoming-calls";
@@ -32,6 +33,7 @@ export function CallLayout() {
         bots={calls}
         transcribe={voiceStatus ? Boolean(voiceStatus.transcribe) : undefined}
         partials={voiceStatus?.liveTranscription}
+        live={liveCallOption(voiceStatus)}
         onAnswered={(botId) => navigate(`/app/${botId}`)}
       />
     </div>

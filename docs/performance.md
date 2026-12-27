@@ -77,6 +77,15 @@ Switching back to a cached chat has a 100 ms budget. Typing and resizing each ha
 GitHub-hosted Ubuntu runner, writes the table to the job summary, and keeps the JSON report as an
 artifact. Desktop and mobile are not on the scorecard yet.
 
+## Mercury
+
+`pnpm perf:screen-helper` shows where the time goes in a request to Mercury: when the first step is
+shown and takes effect, what the model spends reading and writing, the check on a step, and the
+computer's own work. The helper, the agent runtime and the Windows driver adapter are the real
+ones. The model's speed, each driver command's time and the apps are simulated at the rates written
+at the top of the script, so compare two versions with it rather than reading it as a stopwatch on
+a real computer. `--timeline` lists every stage, and `--json` prints the numbers.
+
 ## Mobile
 
 `pnpm perf:mobile-stack` starts a disposable Postgres and the offline local API, then seeds a paid

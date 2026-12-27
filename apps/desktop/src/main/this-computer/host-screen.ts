@@ -11,7 +11,7 @@ import {
   createAgentDesktopHostScreen,
 } from "@lares/adapters/agent-desktop-host-screen";
 import { createCuaHostScreen, cuaDriverConnector } from "@lares/adapters/cua-host-screen";
-import type { HostScreen } from "@lares/adapters/host-screen";
+import type { HostScreen, HostScreenMark, HostScreenScope } from "@lares/adapters/host-screen";
 import { HostScreenError } from "@lares/adapters/host-screen";
 import type { HostScreenFront } from "@lares/adapters/host-screen-steps";
 import { hostScreenSteps } from "@lares/adapters/host-screen-steps";
@@ -190,6 +190,8 @@ export function createDesktopHostScreen(options: {
   /** A locked screen hides every window, so apps opened behind it show none. */
   locked: () => boolean;
   fitImage?: AgentDesktopHostScreenOptions["fitImage"];
+  mark?: HostScreenMark;
+  clearOfOwnWindows?: AgentDesktopHostScreenOptions["clearOfOwnWindows"];
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
   apps?: InstalledApps;
@@ -207,6 +209,8 @@ export function createDesktopHostScreen(options: {
       run: agentDesktopCli({ command: options.driver, home: options.home }),
       selfPid: process.pid,
       fitImage: options.fitImage,
+      clearOfOwnWindows: options.clearOfOwnWindows,
+      mark: options.mark,
     });
   else return undefined;
   const unlocked = () => {
@@ -217,22 +221,25 @@ export function createDesktopHostScreen(options: {
     apps: options.apps ?? installedApps(options.platform),
     openPage: options.openPage,
   });
+  /** Windows names a window's program, "chrome", where a person says "Google Chrome". */
+  const named = async (scope: HostScreenScope, app: string, how?: { front?: boolean }) =>
+    how?.front && options.platform === "win32" ? steps.programOf(app, scope.signal) : app;
   return {
     apps: async (scope) => {
       unlocked();
       return steps.apps(scope);
     },
-    run: async (scope, wanted) => {
+    run: async (scope, wanted, runOptions) => {
       unlocked();
-      return steps.run(scope, wanted);
+      return steps.run(scope, wanted, runOptions);
     },
     observe: async (scope, app, observeOptions) => {
       unlocked();
-      return screen.observe(scope, app, observeOptions);
+      return screen.observe(scope, await named(scope, app, observeOptions), observeOptions);
     },
-    act: async (scope, app, actions) => {
+    act: async (scope, app, actions, actOptions) => {
       unlocked();
-      return screen.act(scope, app, actions);
+      return screen.act(scope, await named(scope, app, actOptions), actions, actOptions);
     },
     close: () => screen.close(),
   };

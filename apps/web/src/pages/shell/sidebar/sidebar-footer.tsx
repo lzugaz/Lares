@@ -1,11 +1,5 @@
-import type {
-  NavLink,
-  SwitchableAccount,
-  WorkspaceAppDescriptor,
-  WorkspaceAppId,
-} from "@lares/contracts";
+import type { NavLink, SwitchableAccount } from "@lares/contracts";
 import { CHANGELOG_URL } from "@lares/contracts";
-import { workspaceAppLabel } from "@lares/i18n/workspace-apps";
 import {
   AppMarkStack,
   Button,
@@ -18,7 +12,6 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import {
   BookOpen,
   Building2,
-  Calendar,
   Check,
   ChevronRight,
   Download,
@@ -28,16 +21,12 @@ import {
   Link2,
   Lock,
   LogOut,
-  Mail,
   Plug,
   Plus,
   Power,
   ScrollText,
   Server,
   Settings,
-  Sheet,
-  SquareKanban,
-  Table2,
   UserPlus,
   UserRound,
 } from "lucide-react";
@@ -59,8 +48,6 @@ type Props = {
   onOpenChange: (open: boolean) => void;
   onIntegrations: () => void;
   onSkills: () => void;
-  workspaceApps?: readonly WorkspaceAppDescriptor[];
-  onWorkspaceApp?: (app: WorkspaceAppDescriptor) => void;
   links?: NavLink[];
   onLink?: (link: NavLink) => void;
   onArtifacts: () => void;
@@ -107,8 +94,6 @@ export function SidebarFooter({
   onOpenChange,
   onIntegrations,
   onSkills,
-  workspaceApps = [],
-  onWorkspaceApp,
   links = [],
   onLink,
   onArtifacts,
@@ -268,34 +253,6 @@ export function SidebarFooter({
                 <Trans>Pages shared with you</Trans>
               </Button>
             ) : null}
-            {/* From md up the rail opens workspace apps, so only the phone drawer lists them here. */}
-            {onWorkspaceApp
-              ? workspaceApps.map((app) => {
-                  const id = app.id as WorkspaceAppId;
-                  return (
-                    <Button
-                      key={app.id}
-                      variant="ghost"
-                      size="lg"
-                      className="w-full justify-start gap-2.5 font-normal md:hidden"
-                      onClick={() => onWorkspaceApp(app)}
-                    >
-                      {id === "mail" ? (
-                        <Mail className="text-muted-foreground" strokeWidth={1.75} />
-                      ) : id === "calendar" ? (
-                        <Calendar className="text-muted-foreground" strokeWidth={1.75} />
-                      ) : id === "board" ? (
-                        <SquareKanban className="text-muted-foreground" strokeWidth={1.75} />
-                      ) : id === "tables" ? (
-                        <Sheet className="text-muted-foreground" strokeWidth={1.75} />
-                      ) : (
-                        <Table2 className="text-muted-foreground" strokeWidth={1.75} />
-                      )}
-                      {workspaceAppLabel(id)}
-                    </Button>
-                  );
-                })
-              : null}
             {links.map((link) => (
               <Button
                 key={link.id}

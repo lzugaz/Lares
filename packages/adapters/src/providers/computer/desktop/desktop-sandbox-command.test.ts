@@ -102,14 +102,20 @@ describe("desktop command execution", () => {
   );
 
   it("only hosts commands in the desktop app or a local development process", () => {
-    const node = { ...process.versions, electron: undefined };
+    const node: Partial<NodeJS.ProcessVersions> = { ...process.versions, electron: undefined };
     const electron = { ...process.versions, electron: "38.0.0" };
     const refused = "SANDBOX_PROVIDER=desktop runs bot commands directly on this host";
-    expect(() => assertHostCommandsAllowed({ NODE_ENV: "production" }, node)).toThrow(refused);
-    expect(() => assertHostCommandsAllowed({}, node)).toThrow(refused);
+    expect(() =>
+      assertHostCommandsAllowed({ NODE_ENV: "production" }, node as NodeJS.ProcessVersions),
+    ).toThrow(refused);
+    expect(() => assertHostCommandsAllowed({}, node as NodeJS.ProcessVersions)).toThrow(refused);
     expect(() => assertHostCommandsAllowed({ NODE_ENV: "production" }, electron)).not.toThrow();
-    expect(() => assertHostCommandsAllowed({ NODE_ENV: "development" }, node)).not.toThrow();
-    expect(() => assertHostCommandsAllowed({ NODE_ENV: "test" }, node)).not.toThrow();
+    expect(() =>
+      assertHostCommandsAllowed({ NODE_ENV: "development" }, node as NodeJS.ProcessVersions),
+    ).not.toThrow();
+    expect(() =>
+      assertHostCommandsAllowed({ NODE_ENV: "test" }, node as NodeJS.ProcessVersions),
+    ).not.toThrow();
   });
 
   it("leaves the desktop app's own bridge free to build the provider", () => {

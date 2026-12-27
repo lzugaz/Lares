@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 import { globSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { createApp } from "@lares/api/app";
 import { loadRootEnv } from "@lares/core/node/load-root-env";
@@ -220,6 +220,12 @@ async function main() {
       pluginMarketplaceRead: marketplace.index,
       integrationsCatalogUrl: "https://catalog.example.test/",
       userDevices,
+      // Team files come from the repository, as the website would serve them.
+      marketplaceFetch: async (input) =>
+        new Response(
+          await readFile(path.join("site/public/marketplace", path.basename(String(input)))),
+          { headers: { "content-type": "application/json" } },
+        ),
     });
     let activeRequests = 0;
     const requestWaiters = new Set<() => void>();

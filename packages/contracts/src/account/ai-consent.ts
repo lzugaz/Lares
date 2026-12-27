@@ -15,6 +15,8 @@ export const AiConsentQuerySchema = z
     uses: z.array(AiDataUseSchema).optional(),
     /** A speech operation narrows consent to the recipient that receives its input. */
     voiceOperation: z.enum(["synthesize", "transcribe"]).optional(),
+    /** A live call is about to start, so its provider is named too. */
+    liveCall: z.boolean().optional(),
     /** Which copy of the member's settings names the recipients; omitted means the one that applies. */
     settingsScope: SettingsScopeSchema.optional(),
   })

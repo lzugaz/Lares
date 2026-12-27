@@ -68,6 +68,7 @@ import {
   resolveGroupSendAttachments,
   resolveSendAttachments,
 } from "../content/artifacts.js";
+import { teamLeadBotId } from "../marketplace/team-records.js";
 import { pickReplyQuotes, verifiedQuote } from "./reply-quotes.js";
 import type { ImageAdmissionRun } from "./thread-image-admission.js";
 import { assertThreadImageInput } from "./thread-image-admission.js";
@@ -916,6 +917,10 @@ export async function sendThreadMessage(
       const memberBotIds = members.map((member) => member.botId);
       const mentionTargets = splitMentionTargets(input.mentions);
       let { botIds: targetBotIds, namesNobody } = groupSendTargets(members, input, repliedBotId);
+      // An installed team has a lead: a message that names nobody goes to them alone.
+      const leadBotId = namesNobody
+        ? await teamLeadBotId(tx, actor, target.groupId, memberBotIds)
+        : undefined;
       const { blocks: attachmentBlocks, artifacts } = await resolveGroupSendAttachments(
         { prisma: tx, maxAttachmentsPerMessage: deps.maxAttachmentsPerMessage },
         actor,
@@ -968,6 +973,10 @@ export async function sendThreadMessage(
         targetBotIds = [asking.botId];
         namesNobody = false;
         activeRuns = activeRuns.filter((run) => run.botId === asking.botId);
+      } else if (leadBotId) {
+        targetBotIds = [leadBotId];
+        namesNobody = false;
+        activeRuns = activeRuns.filter((run) => run.botId === leadBotId);
       }
       if (input.imageHandling === "confirm") {
         for (const botId of targetBotIds) {

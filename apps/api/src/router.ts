@@ -59,9 +59,11 @@ import type { BoardEvents, PrismaClient, ThreadEvents } from "@lares/db";
 import type { BillingService } from "./billing/billing.js";
 import type { CreditCode } from "./billing/credit-codes.js";
 import { apiKeysRoutes } from "./bot-access/api-key-routes.js";
+import type { LiveCalls } from "./calls/live-call.js";
 import type { VoiceDeps } from "./calls/voice.js";
 import type { AppEnv } from "./env.js";
 import { screenHelperRoutes } from "./live/screen-helper-routes.js";
+import { botTeamRoutes } from "./marketplace/bot-team-routes.js";
 import { meetingCalendarRoutes } from "./meetings/calendar/calendar-routes.js";
 import type { createMeetingAnswers } from "./meetings/meeting-answers.js";
 import { meetingRoutes } from "./meetings/meeting-routes.js";
@@ -162,6 +164,8 @@ export interface RouterDeps {
   planLimits?: PlanLimitsReader;
   /** HTTP transport for model connection checks and catalog probes. */
   modelConnectionFetch?: typeof fetch;
+  /** Test-only stand-in for the website that serves Marketplace team files. */
+  marketplaceFetch?: typeof fetch;
   /** One real request proving a newly keyed model can serve agents; absent skips it. */
   modelConnectionCheck?: typeof verifyModelServesAgents;
   /** Site icons for links; defaults to the per-process cache that fetches them. */
@@ -212,6 +216,8 @@ export interface RouterDeps {
     spaceId: string;
     botId: string;
   }) => Promise<AgentRunRequest["model"]>;
+  /** The live calls this process controls, so shutdown can end them. */
+  liveCalls?: LiveCalls;
   env: {
     deploymentVoice?: NonNullable<VoiceDeps["env"]>["deploymentVoice"];
     /** Domain of bots' email addresses; unset when this server receives no email. */
@@ -270,6 +276,7 @@ export function createRouter(deps: RouterDeps) {
     ...organizationsRoutes(ctx),
     ...modelsRoutes(ctx),
     ...botsRoutes(ctx),
+    ...botTeamRoutes(ctx),
     ...botAvatarRoutes(ctx),
     ...threadsRoutes(ctx),
     ...computerRoutes(ctx),

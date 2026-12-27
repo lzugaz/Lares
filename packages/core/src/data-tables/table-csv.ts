@@ -5,7 +5,7 @@ import type {
   NewDataTableColumn,
 } from "@lares/contracts";
 import { DATA_TABLE_LIMITS } from "@lares/contracts";
-import { isEmptyTableCell } from "./table-cells.js";
+import { isEmptyTableCell, validDateOnly } from "./table-cells.js";
 
 /** RFC 4180 records: quoted fields, doubled quotes, CRLF or LF, an optional BOM. */
 export function parseCsv(input: string): string[][] {
@@ -46,11 +46,13 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function inferType(values: readonly string[]): DataTableColumnType {
   const filled = values.map((value) => value.trim()).filter(Boolean);
   if (filled.length === 0) return "text";
-  if (filled.every((value) => /^-?\d+(\.\d+)?$/.test(value))) return "number";
+  // "02134" and long account numbers are text: as numbers they would lose digits.
+  if (filled.every((value) => /^-?(?:0|[1-9]\d{0,14})(?:\.\d+)?$/.test(value))) return "number";
   if (filled.every((value) => /^(true|false)$/i.test(value))) return "checkbox";
-  if (filled.every((value) => /^\d{4}-\d{2}-\d{2}$/.test(value))) return "date";
+  if (filled.every((value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && validDateOnly(value)))
+    return "date";
   if (filled.every((value) => EMAIL.test(value))) return "email";
-  if (filled.every((value) => /^https?:\/\/\S+$/.test(value))) return "url";
+  if (filled.every((value) => /^https?:\/\/\S+$/.test(value) && URL.canParse(value))) return "url";
   if (values.some((value) => value.length > 200 || value.includes("\n"))) return "long_text";
   return "text";
 }

@@ -39,7 +39,6 @@ import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { spaceChanged } from "../../lib/query/space-changes";
 import { errorText } from "../../lib/query/user-error";
-import { useAppRail } from "../shell/app-rail";
 import { BoardColumns, TicketTable } from "./board-views";
 import { useTicketPriorityLabels } from "./ticket-priority";
 import { useTicketStatusLabels } from "./ticket-status";
@@ -49,8 +48,6 @@ type TicketChange = Pick<Ticket, "id"> &
 
 export function BoardPage() {
   const { t } = useLingui();
-  // From md up the rail holds the window controls and the way back to chats.
-  const rail = useAppRail();
   const [params, setParams] = useSearchParams();
   const view = params.get("view") === "table" ? "table" : "kanban";
   const filter = params.get("tickets");
@@ -96,7 +93,7 @@ export function BoardPage() {
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden bg-background text-foreground">
       <header className="app-drag flex flex-wrap items-center gap-2 border-b py-3 pl-3 pr-[calc(0.75rem+var(--window-controls))] sm:gap-3 sm:pl-4">
-        {desktopBridge() ? <WindowChrome className={rail ? "md:hidden" : undefined} /> : null}
+        {desktopBridge() ? <WindowChrome className="md:hidden" /> : null}
         <div className="flex min-w-fit flex-1 items-center gap-1">
           <IconTooltip label={t`Back`}>
             <Link
@@ -105,7 +102,7 @@ export function BoardPage() {
               className={buttonVariants({
                 variant: "ghost",
                 size: "icon",
-                className: `app-no-drag text-muted-foreground ${rail ? "md:hidden" : ""}`,
+                className: "app-no-drag text-muted-foreground md:hidden",
               })}
             >
               <ChevronLeft />

@@ -1,7 +1,8 @@
 import * as z from "zod";
 import { PageIconColorSchema, PageSourceSchema, PageTitleSchema } from "../artifacts/pages.js";
-import { BotSchema } from "../bots/bot.js";
+import { BotSchema, CheckInLevelSchema } from "../bots/bot.js";
 import { BotAvatarSetSchema } from "../bots/bot-avatar.js";
+import { ScratchpadStepsSchema } from "../bots/scratchpad.js";
 import { ConversationModeSchema, Id, IsoDate, ReplyModeSchema } from "../ids.js";
 import { RoutineEventFiltersSchema, RoutineSchema } from "../routines/routine.js";
 import { ReplyQuotesSchema, ThreadMessageSchema } from "../threads/thread-message.js";
@@ -106,6 +107,7 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     teamChatRules: z.string(),
     crossSpaceCommunication: z.boolean(),
     dailyCheckIns: z.boolean().default(true),
+    checkInLevel: CheckInLevelSchema.default("normal"),
     fleetManagement: z.boolean(),
     avatarSetPinned: z.boolean().optional(),
     replyMode: ReplyModeSchema.default("chat"),
@@ -268,6 +270,7 @@ export const AccountExportRecordSchema = z.discriminatedUnion("type", [
     title: z.string(),
     status: z.string(),
     notes: z.string(),
+    steps: ScratchpadStepsSchema.default([]),
     createdAt: IsoDate,
     updatedAt: IsoDate,
   }),

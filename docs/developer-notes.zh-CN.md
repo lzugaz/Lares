@@ -105,8 +105,6 @@ bash install-images.sh
 
 选择一种一键部署方式。
 
-- [部署到 DigitalOcean](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy)（推荐链接）
-- [部署到 Railway](https://railway.com/new/template/lares-template)（[设置指南](../infra/railway/README.md)）
 - [部署到 Render](https://render.com/deploy?repo=https://github.com/lzugaz/Lares)（[设置指南](../infra/render/README.md)）
 
 后端在服务器上运行时，机器人可以持续在线。在 2 vCPU、4 GB 内存的 VPS 上使用同一个安装脚本，

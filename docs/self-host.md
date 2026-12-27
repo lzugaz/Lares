@@ -10,8 +10,6 @@ English | [简体中文](./zh-CN/self-host.md)
 
 Choose a one-click deployment option.
 
-- [Deploy on DigitalOcean](https://marketplace.digitalocean.com/apps/lares?refcode=de7fd0239eb7&action=deploy) (referral link) to create a Droplet with Lares preinstalled.
-- [Deploy on Railway](https://railway.com/new/template/lares-template) ([setup guide](../infra/railway/README.md))
 - [Deploy on Render](https://render.com/deploy?repo=https://github.com/lzugaz/Lares) ([setup guide](../infra/render/README.md))
 
 ## What you need

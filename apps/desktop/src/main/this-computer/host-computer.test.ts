@@ -82,6 +82,7 @@ describe("desktop local computer consent", () => {
       root: path.join(root, "computers"),
       hostname: "0.0.0.0",
       token: computer.connection.token,
+      browser: expect.anything(),
     });
     expect(computer.connection.token).not.toBe(previous.token);
     const saved = JSON.parse(await readFile(path.join(root, "host-computer.json"), "utf8"));

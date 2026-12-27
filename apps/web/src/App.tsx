@@ -535,7 +535,7 @@ function SessionApp() {
               >
                 <Route path="/app/ask-screen" element={<AskScreenPage />} />
                 <Route path="/app/live" element={<LivePage />} />
-                <Route element={<AppRailLayout apps={workspaceApps} />}>
+                <Route element={<AppRailLayout />}>
                   <Route
                     element={
                       <SideViewProvider>
@@ -546,70 +546,88 @@ function SessionApp() {
                     <Route path="/app" element={<ShellPage />} />
                     <Route path="/app/g/:groupId" element={<ShellPage />} />
                     <Route path="/app/:botId" element={<ShellPage />} />
-                  </Route>
-                  <Route element={<CallLayout />}>
                     <Route
                       path="/app/mail"
                       element={
-                        <LabRoute enabled={mailEnabled}>
-                          <MailPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={mailEnabled}>
+                              <MailPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
-                  </Route>
-                  <Route element={<CallLayout />}>
                     <Route
                       path="/app/calendar"
                       element={
-                        <LabRoute enabled={calendarEnabled}>
-                          <CalendarPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={calendarEnabled}>
+                              <CalendarPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
-                  </Route>
-                  <Route element={<CallLayout />}>
                     <Route
                       path="/app/board"
                       element={
-                        <LabRoute enabled={boardEnabled}>
-                          <BoardPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={boardEnabled}>
+                              <BoardPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
-                  </Route>
-                  <Route element={<CallLayout />}>
                     <Route
                       path="/app/collections"
                       element={
-                        <LabRoute enabled={collectionsEnabled}>
-                          <CollectionsPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={collectionsEnabled}>
+                              <CollectionsPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
                     <Route
                       path="/app/collections/:collectionId"
                       element={
-                        <LabRoute enabled={collectionsEnabled}>
-                          <CollectionsPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={collectionsEnabled}>
+                              <CollectionsPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
-                  </Route>
-                  <Route element={<CallLayout />}>
                     <Route
                       path="/app/tables"
                       element={
-                        <LabRoute enabled={tablesEnabled}>
-                          <TablesPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={tablesEnabled}>
+                              <TablesPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
                     <Route
                       path="/app/tables/:tableId"
                       element={
-                        <LabRoute enabled={tablesEnabled}>
-                          <TablesPage />
-                        </LabRoute>
+                        <ShellPage
+                          page={
+                            <LabRoute enabled={tablesEnabled}>
+                              <TablesPage />
+                            </LabRoute>
+                          }
+                        />
                       }
                     />
                   </Route>

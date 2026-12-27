@@ -6,11 +6,8 @@ const COLOR = "#f97316";
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
-/** The page the click-through overlay shows: a ring or an arrow, and the bot's few words. */
-export function liveOverlayUrl(
-  mark: HostScreenPoint,
-  size: { width: number; height: number },
-): string {
+/** One ring or arrow, and the bot's few words beside it. */
+function drawn(mark: HostScreenPoint, size: { width: number; height: number }): string {
   const x = Math.round((mark.x / 1000) * size.width);
   const y = Math.round((mark.y / 1000) * size.height);
   // The label sits on whichever side of the mark has room.
@@ -22,12 +19,20 @@ export function liveOverlayUrl(
       : `<div class="ring" style="left:${x - RING / 2}px;top:${y - RING / 2}px"></div>`;
   const offset = mark.shape === "arrow" ? 76 : RING / 2 + 8;
   const label = `<div class="label" style="${left ? "right" : "left"}:${(left ? size.width - x : x) + 8}px;${top ? "bottom" : "top"}:${(top ? size.height - y : y) + offset}px">${escapeHtml(mark.label)}</div>`;
+  return `${shape}${label}`;
+}
+
+/** The page the click-through overlay shows. */
+export function liveOverlayUrl(
+  marks: readonly HostScreenPoint[],
+  size: { width: number; height: number },
+): string {
   const html = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>
 html,body{margin:0;overflow:hidden;background:transparent}
 svg,div{position:absolute}
 .ring{width:${RING}px;height:${RING}px;box-sizing:border-box;border:5px solid ${COLOR};border-radius:50%;box-shadow:0 0 0 2px #fff}
 .label{font:600 14px system-ui,sans-serif;color:#fff;background:#1c1917;border-radius:8px;padding:6px 10px;white-space:nowrap}
-</style>${shape}${label}`;
+</style>${marks.map((mark) => drawn(mark, size)).join("")}`;
   return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
 }
 

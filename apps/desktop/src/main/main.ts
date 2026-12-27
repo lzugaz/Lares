@@ -14,7 +14,6 @@ import {
   clipboard,
   desktopCapturer,
   dialog,
-  nativeImage,
   net,
   powerMonitor,
   session,
@@ -116,7 +115,9 @@ import { nativeStackEligible, readServerBundle } from "./this-computer/mac-runti
 import { NativeStackController, prefetchForUpdate } from "./this-computer/native-stack.js";
 import { defaultSleep } from "./this-computer/native-stack-processes.js";
 import { OllamaEngine } from "./this-computer/ollama-engine.js";
+import { clearOfWindows } from "./this-computer/own-windows.js";
 import { registerPhoneAccessIpc } from "./this-computer/phone-access.js";
+import { fitScreenPicture } from "./this-computer/screen-picture.js";
 import { saveHostChoice } from "./this-computer/stack-capability.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
 import {
@@ -129,6 +130,7 @@ import { installedBundleVersion } from "./updates/installed-version.js";
 import { verifyDownloadedLinuxUpdate } from "./updates/linux-update-signature.js";
 import { createUnsignedMacInstaller } from "./updates/unsigned-mac-installer.js";
 import { registerWhatsNewIpc } from "./updates/whats-new.js";
+import { createWindowsInstallerStart } from "./updates/windows-installer.js";
 import { applicationMenuInstaller, followUpdateState } from "./windows/app-menu.js";
 import { createAppOpener } from "./windows/app-opener.js";
 import {
@@ -590,6 +592,9 @@ app.whenReady().then(async () => {
       ? (update) => verifyDownloadedLinuxUpdate(update, (url, signal) => net.fetch(url, { signal }))
       : undefined,
     process.platform === "darwin" ? createUnsignedMacInstaller() : undefined,
+    process.platform === "win32"
+      ? { start: createWindowsInstallerStart(), quit: () => app.quit() }
+      : undefined,
   );
   followUpdateState(() => installApplicationMenu());
   desktop.desktopUpdater.subscribe((update) => prefetchForUpdate(desktop.localStack, update));
@@ -656,15 +661,10 @@ app.whenReady().then(async () => {
       permissions: screenPermissions,
       openPage: (url) => shell.openExternal(url),
       locked: () => powerMonitor.getSystemIdleState(1) === "locked",
-      fitImage: (png, maxDimension) => {
-        const image = nativeImage.createFromBuffer(png);
-        const { width, height } = image.getSize();
-        if (!width || !height) return undefined;
-        const fitted = image.resize(
-          width >= height ? { width: maxDimension } : { height: maxDimension },
-        );
-        return { png: fitted.toPNG(), ...fitted.getSize() };
-      },
+      mark: live.mark,
+      clearOfOwnWindows: (work) =>
+        clearOfWindows([desktop.askScreenWindow, desktop.liveWindow], work),
+      fitImage: fitScreenPicture,
     });
   hostScreen = desktop.hostScreen = driven && live.screen(driven);
   desktop.userDevices = createUserDeviceAccess({

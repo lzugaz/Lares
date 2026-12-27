@@ -14,3 +14,18 @@ export function shownOpenWork<T extends { status: string }>(
     ? [...open, ...items.filter((item) => item.status === "parked")]
     : open.slice(0, OPEN_WORK_PREVIEW_COUNT);
 }
+
+type MaybeGoal = { steps?: readonly unknown[] };
+
+/** Open work with a plan is a goal, shown with its progress instead of among the plain items. */
+export function isGoal(item: MaybeGoal): boolean {
+  return Boolean(item.steps?.length);
+}
+
+/** Goals in progress first, then the paused ones. */
+export function orderedGoals<T extends { status: string }>(goals: readonly T[]): T[] {
+  return [
+    ...goals.filter((goal) => goal.status !== "parked"),
+    ...goals.filter((goal) => goal.status === "parked"),
+  ];
+}

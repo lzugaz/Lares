@@ -125,6 +125,7 @@ export function writeSavedInbox(
           unread,
           snoozedUntil,
           pinned,
+          isAssistant,
           spaceId,
           status,
           sectionId,
@@ -132,6 +133,7 @@ export function writeSavedInbox(
           notifyOnFinish,
           threadId,
           updatedAt,
+          lastMessageAt,
         }) =>
           ({
             id,
@@ -141,6 +143,7 @@ export function writeSavedInbox(
             unread,
             snoozedUntil,
             pinned,
+            isAssistant,
             spaceId,
             status,
             sectionId,
@@ -148,6 +151,7 @@ export function writeSavedInbox(
             notifyOnFinish,
             threadId,
             updatedAt,
+            lastMessageAt,
           }) as MobileBot,
       ),
       groups: navigation.current.groups.slice(0, SAVED_INBOX_ROWS).map(
@@ -162,6 +166,7 @@ export function writeSavedInbox(
           spaceId,
           sectionId,
           updatedAt,
+          lastMessageAt,
         }) =>
           ({
             id,
@@ -174,6 +179,7 @@ export function writeSavedInbox(
             pinned,
             spaceId,
             updatedAt,
+            lastMessageAt,
           }) as MobileGroup,
       ),
       botSections: navigation.current.botSections.slice(0, SAVED_INBOX_ROWS),

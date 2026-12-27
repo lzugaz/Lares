@@ -104,6 +104,11 @@ export function BotContextCards({
   function createWork(title: string) {
     if (title && !busy) change.run({ kind: "create", title });
   }
+  function goalProgress(steps: readonly { done: boolean }[]) {
+    const done = steps.filter((step) => step.done).length;
+    const total = steps.length;
+    return t`${done} of ${total} steps`;
+  }
   const heading = { color: tokens.mutedForeground, fontSize: 12, fontWeight: "500" as const };
   const card = { backgroundColor: native.fill, borderRadius: 12, padding: 16, gap: 12 };
   return (
@@ -172,6 +177,11 @@ export function BotContextCards({
                   >
                     {item.title}
                   </Text>
+                  {item.steps?.length ? (
+                    <Text style={{ color: tokens.mutedForeground, fontSize: 12, marginTop: 4 }}>
+                      {goalProgress(item.steps)}
+                    </Text>
+                  ) : null}
                   {item.notes ? (
                     <Text style={{ color: tokens.mutedForeground, fontSize: 12, marginTop: 4 }}>
                       {item.notes}

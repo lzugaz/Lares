@@ -80,6 +80,7 @@ export * from "./computers/home-versions.js";
 export * from "./computers/page-source-feed.js";
 export * from "./computers/screen-command.js";
 export * from "./computers/screen-reconnect.js";
+export * from "./computers/screen-request.js";
 export * from "./data-tables/table-bot-access.js";
 export * from "./data-tables/table-cells.js";
 export * from "./data-tables/table-csv.js";

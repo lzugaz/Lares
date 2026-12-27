@@ -26,4 +26,27 @@ export interface CallState {
   transcribing: boolean;
   /** Which call card in the chat is this one, while it runs. */
   callId: string;
+  /** Set while a live speech service carries the call, and left `failed` when it cannot. */
+  live?: "on" | "failed";
+  /** The normal voice can take over a live call that failed. */
+  normalVoice?: boolean;
 }
+
+/** Who to call, and how the call is carried. */
+export type StartCall = {
+  botId: string;
+  botName: string;
+  botColor?: string;
+  botAvatarSet?: BotAvatarSet;
+  group?: CallState["group"];
+  transcribe?: boolean;
+  /** Transcribe while the caller speaks: the transcriber runs here and costs nothing. */
+  partials?: boolean;
+  autoLanguage?: boolean;
+  /** The bot called and the user picked up: no ringing, and the bot speaks first. */
+  answered?: { callId: string; opening: string };
+  /** The chat the call was placed from; a turn after the bot moves this person elsewhere ends it. */
+  threadId?: string;
+  /** Carry the call over the live speech service the person turned on. */
+  live?: { channel: string; normalVoice: boolean };
+};

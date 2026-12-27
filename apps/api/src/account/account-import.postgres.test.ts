@@ -58,6 +58,7 @@ function sourceRecords(): AccountExportRecord[] {
       teamChatRules: "",
       crossSpaceCommunication: false,
       dailyCheckIns: false,
+      checkInLevel: "less",
       fleetManagement: false,
       replyMode: "messages",
       createdAt: at,
@@ -87,6 +88,7 @@ function sourceRecords(): AccountExportRecord[] {
       teamChatRules: "",
       crossSpaceCommunication: false,
       dailyCheckIns: false,
+      checkInLevel: "less",
       fleetManagement: true,
       replyMode: "chat",
       createdAt: at,
@@ -276,6 +278,7 @@ function sourceRecords(): AccountExportRecord[] {
       title: "Follow up",
       status: "open",
       notes: "",
+      steps: [{ title: "Call the shop", done: true }],
       createdAt: at,
       updatedAt: at,
     },
@@ -540,11 +543,14 @@ describePostgres("account import (PostgreSQL)", () => {
 
     const group = await system.chatGroup.findFirstOrThrow({
       where: { spaceId },
-      include: { members: true, thread: { include: { messages: true } } },
+      include: {
+        members: { orderBy: { createdAt: "asc" } },
+        thread: { include: { messages: true } },
+      },
     });
-    expect(group.members.map((member) => member.botId).sort()).toEqual(
-      [child.id, parent.id].sort(),
-    );
+    // The first member answers a message to no one, so their order comes across.
+    expect(group.members.map((member) => member.botId)).toEqual([child.id, parent.id]);
+    expect(new Set(group.members.map((member) => member.createdAt.getTime())).size).toBe(2);
     expect(group.thread?.messages.map((message) => message.blocks)).toEqual([
       [{ kind: "text", text: "hello crew" }],
     ]);

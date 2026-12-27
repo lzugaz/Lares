@@ -1275,6 +1275,25 @@ describe("Dictation web speech", () => {
     return { transcript, isFinal: true };
   }
 
+  it.each([
+    ["the recognizer ends", true],
+    ["it never says it ended", false],
+  ])("waits for the last words of a hold until %s", async (_name, ends) => {
+    vi.useFakeTimers();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({ mode: "hold", onFinal });
+    said(instances[0], "open");
+    dictation.submitHold({ lastWords: true });
+    expect(instances[0]?.stop).toHaveBeenCalledOnce();
+    said(instances[0], "open YouTube");
+    expect(onFinal).not.toHaveBeenCalled();
+    if (ends) instances[0]?.onend?.();
+    else await vi.advanceTimersByTimeAsync(1_500);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("open YouTube");
+    vi.useRealTimers();
+  });
+
   it("listens in the language the app is set to", async () => {
     vi.stubGlobal("localStorage", {
       getItem: (key: string) => (key === "lares.uiLocale" ? "nl" : null),
@@ -1340,6 +1359,32 @@ describe("Dictation web speech", () => {
     await dictation.listen({ mode: "hold", onFinal: () => undefined });
 
     expect(instances[0]?.lang).toBe("it-IT");
+  });
+
+  it("sends a whole request soon, and otherwise asks how long these words need", async () => {
+    vi.useFakeTimers();
+    const onFinal = vi.fn();
+    const options = {
+      mode: "endpoint" as const,
+      endpointMs: (text: string) => (text.endsWith("and") ? 1_200 : 900),
+      complete: (text: string) => text === "open mail",
+      onFinal,
+    };
+    const dictation = new Dictation();
+    await dictation.listen(options);
+    said(instances.at(-1), "open mail");
+    await vi.advanceTimersByTimeAsync(300);
+    // More words right after it make it another request.
+    said(instances.at(-1), "open mail and");
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(onFinal).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(onFinal).toHaveBeenCalledWith("open mail and");
+
+    await dictation.listen(options);
+    said(instances.at(-1), "open mail");
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onFinal).toHaveBeenLastCalledWith("open mail");
   });
 
   it("rides out a pause in the middle of a sentence", async () => {
@@ -2353,6 +2398,22 @@ describe("Dictation on a call", () => {
     dictation.release();
   });
 
+  it("hears a voice over a reply that starts while it already listens to the person nearby", async () => {
+    vi.useFakeTimers();
+    const { level } = stubCallMic();
+    const onVoice = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({ mode: "endpoint", transcribe: true, near: true, onFinal: vi.fn() });
+    await vi.advanceTimersByTimeAsync(400);
+    dictation.playbackStarted(onVoice);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onVoice).not.toHaveBeenCalled();
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(400);
+    expect(onVoice).toHaveBeenCalledOnce();
+    dictation.release();
+  });
+
   it("keeps the microphone open between a call's turns and starts on the pause early", async () => {
     vi.useFakeTimers();
     const { level, fetchMock } = stubCallMic();
@@ -2378,6 +2439,54 @@ describe("Dictation on a call", () => {
       expect(fetchMock).toHaveBeenCalledTimes(turn);
     }
     expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledOnce();
+    dictation.release();
+  });
+
+  it("ends a request while others talk further away, asking for its words at the pause", async () => {
+    vi.useFakeTimers();
+    const { level, fetchMock } = stubCallMic();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "endpoint",
+      transcribe: true,
+      near: true,
+      partials: "pause",
+      onFinal,
+    });
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledWith({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
+    });
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(2_400);
+    expect(fetchMock).not.toHaveBeenCalled();
+    level.current = 0.06;
+    await vi.advanceTimersByTimeAsync(480);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(onFinal).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(600);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("hello");
+    expect(fetchMock).toHaveBeenCalledOnce();
+    dictation.release();
+  });
+
+  it("ends at once when the words so far are already a whole request", async () => {
+    vi.useFakeTimers();
+    const { level } = stubCallMic();
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "endpoint",
+      transcribe: true,
+      partials: "pause",
+      complete: (text) => text === "hello",
+      onFinal,
+    });
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(2_400);
+    level.current = 0;
+    await vi.advanceTimersByTimeAsync(560);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("hello");
     dictation.release();
   });
 });

@@ -203,7 +203,6 @@ test("the box works the computer itself, asks first, and hands over only when to
     { kind: "open", app: "Google Chrome" },
     { kind: "key", key: "t", modifiers: ["cmd"] },
   ]);
-  await expect.poll(() => fixture(page, (live) => live.calls.at(-1))).toBe("closeBox");
 
   await box.fill("press enter");
   await box.press("Enter");
@@ -211,6 +210,11 @@ test("the box works the computer itself, asks first, and hands over only when to
   await captureScreenshot(page, testInfo, "screen-helper-asks");
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(page.getByText("Nothing was done.")).toBeVisible();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  // Only the person closes the box; it stayed open after the requests above.
+  await expect
+    .poll(() => fixture(page, (live) => live.calls.filter((call) => call === "closeBox")))
+    .toHaveLength(1);
   expect(await deviceRequests(page, "screenRun")).toHaveLength(ran);
   expect(chats).toEqual([]);
 

@@ -270,7 +270,8 @@ msgid "{0} TB"
 msgstr "{0} TB"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0} หยุดชั่วคราวจนกว่าจะเปิดใช้"
 
@@ -530,6 +531,11 @@ msgstr "{daysBehind, plural, other {เซิร์ฟเวอร์นี้�
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "{detail} is not installed on this computer."
 msgstr "ไม่ได้ติดตั้ง {detail} บนคอมพิวเตอร์เครื่องนี้"
+
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{done} จาก {total} ขั้นตอน"
 
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
@@ -1038,7 +1044,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1061,7 +1067,7 @@ msgstr "**ใหม่ 12 รายการตั้งแต่ 8:00**\n"
 "**ความสำคัญต่ำ**: จดหมายข่าวและการแจ้งเตือน 7 รายการ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1084,7 +1090,7 @@ msgstr "**มี pull request 2 รายการรอให้คุณรี
 "ดูเรียบร้อยดี แนะนำการรีวิว: อนุมัติ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1107,7 +1113,7 @@ msgstr "**สัปดาห์นี้**\n"
 "ไม่มีข่าวใหม่เรื่องการรีไซเคิลแบตเตอรี่"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1198,6 +1204,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "การตั้งค่าบอทให้ตอบเป็นข้อความสั้น ๆ ไม่กี่ข้อความเหมือนส่งข้อความหากัน โดยไม่แสดงขั้นตอนการทำงานในแชท"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "เบราว์เซอร์สำหรับบอท"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "แชตที่สบายตาขึ้น"
 
@@ -1243,7 +1253,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "ปฏิทินที่รวมระเบียนที่ระบุวันที่ รูทีน และการประชุมไว้ด้วยกัน"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "สรุปรายสัปดาห์ของสิ่งที่เปลี่ยนแปลงในหัวข้อที่ติดตาม"
 
@@ -1722,7 +1732,8 @@ msgid "Address line 2"
 msgstr "ที่อยู่ 2"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "สิ่งที่จะเพิ่ม"
 
@@ -2104,6 +2115,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "รับสาย"
 
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Answer it on screen."
+msgstr "ตอบบนหน้าจอ"
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -2278,6 +2293,7 @@ msgid "Approve once"
 msgstr "อนุมัติครั้งเดียว"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "อนุมัติหรือปฏิเสธบนหน้าจอ"
@@ -2574,9 +2590,10 @@ msgstr "นอกบ้าน"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2701,6 +2718,10 @@ msgstr "คุณภาพดีที่สุด"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Better calls"
 msgstr "การโทรที่ดีขึ้น"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "เรื่องใหญ่จะมีแผน และคุณดูได้ว่าคืบหน้าไปแค่ไหน"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -2852,12 +2873,6 @@ msgstr "การตั้งค่าบอต"
 msgid "Bot style"
 msgstr "สไตล์ของบอท"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "เทมเพลตบอท"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "โทเค็นของบอต"
@@ -2875,6 +2890,8 @@ msgstr "ทั้งสอง"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -2885,6 +2902,10 @@ msgstr "บอท"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Bots and browser automation"
 msgstr "บอทและการทำงานอัตโนมัติของเบราว์เซอร์"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "บอทและกลุ่มเรียงลำดับเหมือนข้อความ SMS"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
@@ -2908,6 +2929,10 @@ msgstr "บอทใช้ข้อมูลเข้าสู่ระบบท
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "บอทในทุกสเปซที่ไม่มีผู้ให้บริการของตัวเองจะหยุดใช้ผู้ให้บริการนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "บอทบนคอมพิวเตอร์ของคุณใช้ Chrome หรือ Edge ของคุณในหน้าต่างแยกได้แล้ว"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -3432,7 +3457,6 @@ msgstr "แชทกับบอทจากแอปอื่น ๆ ได้"
 msgid "ChatGPT subscription"
 msgstr "การสมัครใช้งาน ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "แชท"
@@ -3809,6 +3833,7 @@ msgstr "Client secret (ไม่บังคับ)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
@@ -3824,10 +3849,6 @@ msgstr "ปิด"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close {name}"
 msgstr "ปิด {name}"
-
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "ปิดเทมเพลตบอท"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
@@ -3853,6 +3874,10 @@ msgstr "ปิดตัวอย่างรูปภาพ"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "ปิดอินทิเกรชัน"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "ปิดมาร์เก็ตเพลส"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4320,11 +4345,11 @@ msgstr "เชื่อมต่อแล้ว"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4950,7 +4975,7 @@ msgid "Could not create space"
 msgstr "สร้างสเปซไม่สำเร็จ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "สร้างบอทไม่สำเร็จ"
 
@@ -5164,6 +5189,10 @@ msgstr "ติดตั้งคอนเนกเตอร์ไม่สำเ
 msgid "Could not install plugin"
 msgstr "ติดตั้งปลั๊กอินไม่สำเร็จ"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "ติดตั้งทีมไม่ได้"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5224,6 +5253,7 @@ msgstr "โหลดบอทไม่สำเร็จ"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "โหลดบอทไม่สำเร็จ"
 
@@ -5410,7 +5440,6 @@ msgstr "โหลดสกิลไม่สำเร็จ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "โหลดเทมเพลตไม่สำเร็จ"
 
@@ -5421,6 +5450,10 @@ msgstr "โหลดเดสก์ท็อปไม่สำเร็จ อ�
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "โหลดบันทึกไม่สำเร็จ"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "โหลดทีมไม่ได้"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5508,7 +5541,7 @@ msgstr "เปิดข้อความไม่สำเร็จ"
 msgid "Could not open security settings. Try again."
 msgstr "เปิดการตั้งค่าความปลอดภัยไม่สำเร็จ ลองอีกครั้ง"
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "เปิดบอทไม่สำเร็จ"
 
@@ -5674,6 +5707,10 @@ msgstr "นำรายการออกไม่สำเร็จ"
 msgid "Could not remove the server"
 msgstr "นำเซิร์ฟเวอร์ออกไม่สำเร็จ"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "นำทีมออกไม่ได้"
+
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -5809,6 +5846,10 @@ msgstr "บันทึกไฟล์ไม่ได้"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "บันทึกกลุ่มไม่สำเร็จ"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "บันทึกการโทรแบบสดไม่ได้"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -6133,6 +6174,7 @@ msgstr "ถอดเสียงไม่สำเร็จ"
 msgid "Could not try again"
 msgstr "ลองอีกครั้งไม่สำเร็จ"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "อัปเดตไม่สำเร็จ"
@@ -6446,7 +6488,7 @@ msgid "Create an app password"
 msgstr "สร้างรหัสผ่านสำหรับแอป"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "สร้างบอท"
 
@@ -6511,7 +6553,7 @@ msgstr "กำลังสร้างรูปภาพ"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -7344,6 +7386,10 @@ msgstr "เสร็จสิ้น"
 msgid "Done clears what you copied from the clipboard."
 msgstr "การกดเสร็จสิ้นจะล้างสิ่งที่คุณคัดลอกออกจากคลิปบอร์ด"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "เสร็จแล้ว"
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "ลง"
@@ -7423,6 +7469,10 @@ msgstr "ฉบับร่างพร้อมแล้ว"
 #: apps/mobile/app/page-review.tsx
 msgid "Draft revision"
 msgstr "ร่างฉบับแก้ไข"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "ลากใน {app}"
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
@@ -8133,6 +8183,10 @@ msgstr "เชื่อมต่อให้เสร็จในเบราว
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "เชื่อมต่อให้เสร็จในเบราว์เซอร์ หากการเชื่อมต่อยังรอดำเนินการ ให้เลือกเชื่อมต่อใหม่"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "จบเป้าหมาย"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "ทำต่อให้เสร็จในเบราว์เซอร์"
@@ -8165,9 +8219,17 @@ msgstr "เสร็จสิ้น"
 msgid "Finishing MCP connection…"
 msgstr "กำลังเชื่อมต่อ MCP…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "ข้อความแรก"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "แก้ไขแล้ว: ค้นหาซ้ำอีกครั้งเมื่อบริการค้นหาไม่ว่าง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "แก้ไขแล้ว: ไม่สนใจเสียงคนคุยกันใกล้ ๆ ตอบเร็วขึ้น และเปิดค้างไว้"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
@@ -8184,6 +8246,10 @@ msgstr "แก้ไขแล้ว: การติดตามราคาอ�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "แก้ไขแล้ว: คำถามที่แนบภาพหน้าจอส่งได้แล้ว"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "แก้ไขแล้ว: การอัปเดตไม่ค้างเพราะปิด Lares ไม่ได้อีกต่อไป"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -8402,6 +8468,11 @@ msgstr "ไปที่ {detail}"
 msgid "Go to bot"
 msgstr "ไปที่บอท"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "เป้าหมาย"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "ความเร็วดี"
@@ -8464,6 +8535,10 @@ msgstr "Grok Bot"
 msgid "Group"
 msgstr "กลุ่ม"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "แชทกลุ่ม"
+
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
 msgstr "ชื่อกลุ่ม"
@@ -8525,6 +8600,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "วางสายก่อน แล้วจึงกรอกรหัสที่แสดงบนหน้าจอ"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "วางสาย แล้วจึงกรอกรหัสที่แสดงบนหน้าจอ"
@@ -8695,6 +8771,14 @@ msgstr "ซ่อน webhook key"
 msgid "High"
 msgstr "สูง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "กดปุ่มลัดค้างไว้ในแอปใดก็ได้ พูดสิ่งที่ต้องการ แล้วปล่อย"
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "กดปุ่มลัดค้างไว้เพื่อพูด ปล่อยเพื่อส่ง"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "กดค้างเพื่อพูด"
@@ -8789,6 +8873,10 @@ msgstr "https://example.com/mcp"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "ทำสิ่งนั้นไม่ได้"
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
@@ -8960,7 +9048,7 @@ msgid "Inbox & email"
 msgstr "กล่องจดหมายและอีเมล"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "คัดกรองกล่องจดหมาย"
 
@@ -8991,6 +9079,7 @@ msgstr "สายเรียกเข้า"
 msgid "Input"
 msgstr "อินพุต"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9018,7 +9107,12 @@ msgstr "ติดตั้งแอป ntfy ฟรี แล้วสมัค�
 msgid "Install update"
 msgstr "ติดตั้งอัปเดต"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "กำลังติดตั้ง…"
 
@@ -9040,7 +9134,7 @@ msgstr "ประวัติคำสั่ง"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9171,6 +9265,10 @@ msgstr "แยกส่วน"
 msgid "Isolated preview: no access to your account"
 msgstr "ตัวอย่างแบบแยกส่วน: ไม่มีสิทธิ์เข้าถึงบัญชีของคุณ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "ตอบทันที พูดระหว่างทำงาน และหยุดเมื่อคุณพูด"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
 msgstr "แอปนี้สามารถ:"
@@ -9178,6 +9276,10 @@ msgstr "แอปนี้สามารถ:"
 #: apps/mobile/app/new-space.tsx
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "เปิดไม่สำเร็จ ลองอีกครั้งจากแถบด้านข้าง"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "ตรวจดูซ้ำเอง คอยติดตามต่อ และบอกคุณเมื่อมีอะไรเปลี่ยน"
 
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
@@ -9187,6 +9289,10 @@ msgstr "อาจถูกลบไปแล้ว หรือเป็นข�
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "เปิดได้โดยไม่ต้องลงชื่อเข้าใช้ รีสตาร์ทแอป Lares เพื่อเปิด"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "เริ่มทำงานตั้งแต่โมเดลยังเขียนอยู่ กดปุ่มไมโครโฟนค้างไว้เพื่อพูด"
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
@@ -9200,6 +9306,10 @@ msgstr "รายการ"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "รายการ"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "bot และแชทกลุ่มของทีมจะย้ายไปที่เก็บถาวร ซึ่งคุณกู้คืนได้"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9405,6 +9515,10 @@ msgstr "Lares ยังใช้คอมพิวเตอร์เครื่
 msgid "Lares on this computer"
 msgstr "Lares บนคอมพิวเตอร์เครื่องนี้"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares ยังเปิดอยู่หาก Windows หยุดการอัปเดต"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared และ ID ที่ขึ้นต้นด้วย bot- ถูกสงวนไว้สำหรับ Lares"
@@ -9459,6 +9573,10 @@ msgstr "Laya บนคอมพิวเตอร์เครื่องนี�
 msgid "Layout"
 msgstr "เค้าโครง"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "หัวหน้า"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
 msgstr "เรียนรู้จากบทสนทนา"
@@ -9497,6 +9615,10 @@ msgstr "กำลังออก…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "ซ้าย"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "น้อยลง"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -9615,6 +9737,15 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "ไม่สามารถอัปเดตบอร์ดแบบสดได้"
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "โมเดลการโทรแบบสด"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "การโทรแบบสด"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "เริ่ม Live บนคอมพิวเตอร์เครื่องนี้ไม่ได้"
@@ -9630,6 +9761,14 @@ msgstr "การอัปเดตตารางแบบสดใช้งา
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "การตั้งค่าอัปเดตแบบสด"
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice couldn't connect."
+msgstr "เชื่อมต่อเสียงแบบสดไม่ได้"
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice disconnected."
+msgstr "เสียงแบบสดถูกตัดการเชื่อมต่อ"
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -9751,10 +9890,11 @@ msgstr "กำลังโหลดผู้ให้บริการเสี
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -9827,6 +9967,10 @@ msgstr "กดค้างเพื่อปักหมุดหรือย้
 #: apps/mobile/components/inbox/inbox-rows.tsx
 msgid "Long press to pin, move, or silence notifications"
 msgstr "กดค้างเพื่อปักหมุด ย้าย หรือปิดการแจ้งเตือน"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "งานที่ใช้เวลานาน"
 
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
@@ -10035,6 +10179,18 @@ msgstr "ตาราง Markdown"
 msgid "Marketing"
 msgstr "การตลาด"
 
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "มาร์เก็ตเพลส"
+
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
 msgstr "สูงสุด"
@@ -10213,6 +10369,18 @@ msgstr "เมนชัน: {mentions}"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury"
 msgstr "Mercury"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury คลิก ลาก และพิมพ์ในแอปใดก็ได้บน Windows"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury เร็วขึ้น"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury คิดคำขอที่ซับซ้อนอย่างรอบคอบและทำงานต่อได้นานขึ้นมาก"
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -10491,6 +10659,7 @@ msgstr "ทุกวันที่ 1 ของเดือน"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10512,10 +10681,18 @@ msgstr "ตัวเลือกการอนุมัติเพิ่มเ
 msgid "More apps"
 msgstr "แอปเพิ่มเติม"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "บ่อยขึ้น"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "บทสรุปประจำเช้า"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "เมาส์และคีย์บอร์ด"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -10642,6 +10819,10 @@ msgstr "ตั้งชื่อบอท"
 msgid "Names and terms (optional)"
 msgstr "ชื่อและคำศัพท์ (ไม่บังคับ)"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "โทรด้วยเสียงอย่างเป็นธรรมชาติด้วยคีย์ OpenAI ของคุณเอง"
+
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "ต้องการการเชื่อมต่อ"
@@ -10722,6 +10903,10 @@ msgstr "ต้องการการอนุมัติจากคุณ"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "ต้องการ: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "ไม่เลย"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -10900,6 +11085,10 @@ msgstr "ตั๋วใหม่"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "ตัวแปรใหม่"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "แชทล่าสุดอยู่บนสุด"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -11277,6 +11466,7 @@ msgid "None or other"
 msgstr "ไม่มีหรืออื่นๆ"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "ปกติ"
@@ -11411,6 +11601,7 @@ msgstr "ไม่ทำงาน"
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 msgid "Notes"
 msgstr "หมายเหตุ"
 
@@ -11567,6 +11758,10 @@ msgstr "วันที่ {day} เวลา {time}"
 msgid "On hold · {clock}"
 msgstr "พักสาย · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "กำลังทำให้เลย"
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "วันที่ 1 เวลา {time}"
@@ -11589,6 +11784,7 @@ msgid "On this computer"
 msgstr "ในคอมพิวเตอร์เครื่องนี้"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "สักครู่"
 
@@ -11690,8 +11886,9 @@ msgstr "มีแค่คุณที่เห็นสิ่งนี้ แ�
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -11957,6 +12154,10 @@ msgstr "ตัวเลือกองค์กร"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "การตั้งค่าองค์กร"
+
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "องค์กร"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
@@ -12293,6 +12494,7 @@ msgstr "หยุด {name} ชั่วคราว"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12303,6 +12505,7 @@ msgid "Paused until you turn it on"
 msgstr "หยุดชั่วคราวจนกว่าคุณจะเปิดใช้งาน"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "หยุดชั่วคราวขณะที่คุณใช้คอมพิวเตอร์"
 
@@ -12340,6 +12543,11 @@ msgstr "ส่วนตัว"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Personal access token"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "ผู้ช่วยส่วนตัว"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12547,7 +12755,7 @@ msgid "Post comment"
 msgstr "โพสต์ความคิดเห็น"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "ผู้รีวิว PR"
 
@@ -12722,6 +12930,11 @@ msgstr "โปรไฟล์"
 #: packages/i18n/src/import-need.ts
 msgid "Program: {name}"
 msgstr "โปรแกรม: {name}"
+
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "ความคืบหน้าของ {0}"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -12982,6 +13195,10 @@ msgstr "การชำระเงินล่าสุด"
 msgid "Recent servers"
 msgstr "เซิร์ฟเวอร์ล่าสุด"
 
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "เพิ่งทำเสร็จ"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Recommended"
@@ -13201,6 +13418,7 @@ msgstr "เซิร์ฟเวอร์ MCP ระยะไกล"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13275,6 +13493,7 @@ msgstr "นำ {name} ออก"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "นำ {name} ออกไหม?"
 
@@ -13394,6 +13613,10 @@ msgstr "นำเซสชันที่บันทึกไว้นี้อ
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "นำ webhook ออก"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "นำออก…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13728,6 +13951,10 @@ msgstr "กำลังคืนค่าพื้นที่ทำงาน"
 msgid "Restoring…"
 msgstr "กำลังคืนค่า…"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "ทำต่อ"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
 msgid "Resume notifications"
@@ -13757,12 +13984,13 @@ msgstr "เปิดการแจ้งเตือนอีกครั้ง
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13821,7 +14049,7 @@ msgid "Reviewer notes"
 msgstr "บันทึกของผู้ตรวจสอบ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "รีวิว pull request ที่รอคุณอยู่"
 
@@ -14005,6 +14233,10 @@ msgstr "ทำงานบนบัญชี {0} ของคุณ"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "รันเมื่อบอทนี้ได้รับข้อความที่ยืนยันแล้วจากผู้ให้บริการนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "อัปเดตบน Windows ปลอดภัยขึ้น"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -14463,10 +14695,6 @@ msgstr "การทำงานของส่วน {name}"
 msgid "Section name"
 msgstr "ชื่อส่วน"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "ส่วนต่างๆ"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "ความปลอดภัย"
@@ -14793,6 +15021,10 @@ msgstr "ช่วยเหลือการตั้งค่า"
 msgid "Setup is busy. Try again shortly."
 msgstr "การตั้งค่ากำลังทำงานอยู่ ลองอีกครั้งในอีกสักครู่"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "ทีมฟรีเจ็ดทีมสำหรับงาน การเรียน และบ้าน ดูได้ในเมนู +"
+
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -14927,6 +15159,10 @@ msgstr "แป้นลัด"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "แสดง"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "แสดง “{detail}”"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
@@ -15224,7 +15460,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "สกิล"
 
@@ -15426,7 +15663,7 @@ msgid "Sorted by {column}, descending"
 msgstr "เรียงตาม {column} จากมากไปน้อย"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "คัดแยกอีเมลใหม่และสร้างฉบับร่างการตอบกลับ"
 
@@ -15902,6 +16139,10 @@ msgstr "ตารางที่จะลิงก์ไป"
 msgid "Tables"
 msgstr "ตาราง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "ตาราง บอร์ด และหน้าอื่นๆ ของ Labs เปิดข้างแชทของคุณ"
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -15915,6 +16156,14 @@ msgstr "รับการควบคุมเพื่อแก้ไข"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk anytime"
 msgstr "คุยได้ทุกเมื่อ"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "พูดคุยแบบเรียลไทม์ {name} จะเรียกเก็บเงินจากบัญชีของคุณทุกนาที"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "คุยกับ Mercury ได้ทุกที่"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
@@ -15962,6 +16211,14 @@ msgstr "ทีม"
 msgid "Team Computer"
 msgstr "คอมพิวเตอร์ของทีม"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "ทีม"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "โหลดทีมไม่ได้"
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "รายละเอียดเทคนิค"
@@ -15976,13 +16233,6 @@ msgstr "บอกราคาใหม่และแนบลิงก์หน
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
-msgstr "เทมเพลต"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
 msgstr "เทมเพลต"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
@@ -16551,6 +16801,10 @@ msgstr "โน้ตนี้มีการเปลี่ยนแปลง"
 msgid "This note no longer exists"
 msgstr "โน้ตนี้ไม่มีอยู่แล้ว"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "ขั้นตอนนี้ต้องได้รับการอนุมัติจากคุณ"
+
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx
 #: apps/mobile/lib/pages/page-card.tsx
@@ -16711,12 +16965,16 @@ msgstr "การเข้าสู่ระบบด้วยการสมั
 msgid "This table was deleted or is not shared with you."
 msgstr "ตารางนี้ถูกลบแล้วหรือไม่ได้แชร์กับคุณ"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "ทีมนี้เพิ่งอัปเดต โปรดตรวจอีกครั้ง"
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "เทมเพลตนี้ไม่พร้อมใช้งานแล้ว"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "เทมเพลตนี้เพิ่งอัปเดต ให้ตรวจสอบอีกครั้ง"
 
@@ -16877,6 +17135,7 @@ msgstr "สิทธิ์ของเครื่องมือ"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "เครื่องมือ"
 
@@ -16885,8 +17144,12 @@ msgstr "เครื่องมือ"
 msgid "Tools for your bot."
 msgstr "เครื่องมือสำหรับบอท"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "เครื่องมือในแถบด้านข้าง"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "ติดตามหัวข้อ"
 
@@ -16938,7 +17201,7 @@ msgstr "โมเดลสำหรับถอดเสียง"
 msgid "Transcription request timed out."
 msgstr "คำขอถอดเสียงหมดเวลา"
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "คำตอบของการถอดเสียงมีขนาดใหญ่เกินไป"
 
@@ -17531,6 +17794,10 @@ msgstr "ใช้เซิร์ฟเวอร์ ntfy ของฉันเอ
 msgid "Use my subscription or API key"
 msgstr "ใช้การสมัครใช้งานหรือ API key ของฉัน"
 
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "ใช้เสียงปกติ"
+
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."
 msgstr "ใช้การป้อนข้อมูลแบบป้องกันสำหรับรหัสผ่าน"
@@ -18072,6 +18339,18 @@ msgstr "ใครเริ่มได้บ้าง"
 msgid "Who can view"
 msgstr "ใครดูได้บ้าง"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick นำเรื่องที่เป็นประโยชน์มาบอกคุณได้ เลือกความถี่ได้ในการตั้งค่าของ Wick"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick ตรวจดูให้คุณ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "การอัปเดตบน Windows"
+
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
 msgstr "ถอนการอนุญาต"
@@ -18130,7 +18409,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "ใช้งานได้เมื่อโทรศัพท์เครื่องนี้อยู่บนเครือข่าย Wi-Fi เดียวกับคอมพิวเตอร์ของคุณ"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "ทำงานร่วมกับ"
 
@@ -18164,6 +18443,11 @@ msgstr "เขียนว่ารูทีนนี้ควรทำอะไ
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "พิมพ์สิ่งที่คุณต้องการ บอตจะตอบในแชทนี้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "ส่งข้อความหาคุณก่อน"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"
@@ -18350,7 +18634,7 @@ msgid "Your data"
 msgstr "ข้อมูลของคุณ"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "ภาพรวมของวันในหน้าเดียว ทุกเช้าวันธรรมดา"
 

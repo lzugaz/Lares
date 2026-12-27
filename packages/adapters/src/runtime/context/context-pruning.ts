@@ -23,6 +23,10 @@ const PAGE_STATE_TOOL_NAMES = new Set([
   "browser_act",
   "computer_observe",
   "computer_act",
+  // Mercury's own tools; connected tools always carry a prefix.
+  "do_steps",
+  "look",
+  "act",
 ]);
 const DEFAULT_PAGE_STATE_RESULTS_TO_KEEP = 3;
 /**

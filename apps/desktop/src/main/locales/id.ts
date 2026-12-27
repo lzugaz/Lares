@@ -71,6 +71,8 @@ export const ID_MESSAGES: Record<string, string> = {
     "Pembaruan ini tidak dapat diverifikasi. Pasang ulang Lares dari unduhan tepercaya.",
   "The update could not be completed. Try again later.":
     "Pembaruan tidak dapat diselesaikan. Coba lagi nanti.",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows memblokir pembaruan. Versi Lares ini tetap berfungsi.",
   "Could not reach the update server.": "Tidak dapat menjangkau server pembaruan.",
 
   // Computer access

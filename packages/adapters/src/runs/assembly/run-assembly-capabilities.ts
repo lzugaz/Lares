@@ -1,6 +1,6 @@
 import type { AgentRunRequest } from "@lares/adapter-kit";
 import type { MessageBlock } from "@lares/contracts";
-import { APP_USAGE_TODAY, disabledBuiltinToolSet } from "@lares/contracts";
+import { APP_USAGE_TODAY } from "@lares/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   chatAppConnectNote,
@@ -26,6 +26,7 @@ import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect
 import { appendOutsideText, taskPromptIsOutside } from "../../approvals/review-target-sources.js";
 import { isPersonalAssistant } from "../../billing/shopping-status.js";
 import { loadGroupContext } from "../../bots/group-handoff.js";
+import { inAnotherGroup } from "../../bots/group-post.js";
 import { USER_CLOUD_AGENT_KEY_PREFIX } from "../../cloud-agents/cloud-agent-factory.js";
 import { recordComputerDisk } from "../../computers/computer-disk.js";
 import { routineSleepNotAfter, scheduleComputerSleep } from "../../computers/computer-idle.js";
@@ -110,6 +111,7 @@ import type { ConnectedRun, RunRecords, SavedTurn } from "./run-assembly-records
 import { runBrowserRouting } from "./run-browser-routing.js";
 import { lazyRunComputer } from "./run-computer.js";
 import { BOT_DIRECTORY_LIMIT } from "./run-instructions.prompt.js";
+import { resolvePageBrowser } from "./run-page-browser.js";
 import { runReplyMode } from "./run-replies.prompt.js";
 import { createRunTrustLoaders } from "./run-trust.js";
 
@@ -611,8 +613,8 @@ export async function resolveRunCapabilities(
     modelSeesImages ||
     Boolean(computerModel || savedComputerMode);
   const graphicalToolsAllowed = graphical && acceptsImages && !heldForTakeover;
-  const pageBrowserAllowed = graphical && browser.describe().capabilities.page && !heldForTakeover;
-  const disabledBuiltinTools = disabledBuiltinToolSet(bot.disabledBuiltinTools);
+  const pageBrowser = resolvePageBrowser({ ...parts, browser, heldForTakeover, bot });
+  const { disabledBuiltinTools } = pageBrowser;
   // A live call says the reply as it is written, which needs chat mode's visible text.
   const replyMode =
     voiceCall && !callEndRun
@@ -712,8 +714,7 @@ export async function resolveRunCapabilities(
     computerAvailable,
     graphicalToolsAllowed,
     computerScreenshotAllowed: graphical && !heldForTakeover,
-    pageBrowserAllowed,
-    disabledBuiltinTools,
+    ...pageBrowser,
     replyMode,
     emailName,
     botEmail,
@@ -782,6 +783,7 @@ export async function selectRunTools(
     paymentWalletEnabled,
     phoneAppUsage,
     sourceMessage,
+    turnedOffTools,
     userComputerScreen,
     userComputerShell,
     voiceCall,
@@ -812,18 +814,7 @@ export async function selectRunTools(
           orderBy: { createdAt: "asc" },
           take: BOT_DIRECTORY_LIMIT,
         });
-  // Another group the bot belongs to, which post_to_group can post into.
-  const otherGroups = await deps.prisma.chatGroup.findMany({
-    where: {
-      spaceId: run.spaceId,
-      archivedAt: null,
-      thread: { isNot: null },
-      members: { some: { botId: bot.id } },
-      ...(conversationThread.groupId ? { id: { not: conversationThread.groupId } } : {}),
-    },
-    select: { id: true },
-    take: 1,
-  });
+  const personalAssistant = await isPersonalAssistant(deps.prisma, run.userId, bot);
   const builtins = [
     ...selectBuiltinToolsForRun({
       ticketBoardEnabled,
@@ -871,12 +862,12 @@ export async function selectRunTools(
       voiceCall,
       // Every member already got a message that names nobody, so a handoff only repeats it.
       disabledBuiltinTools: groupReplyOptional
-        ? [...(bot.disabledBuiltinTools ?? []), "handoff_to_bot"]
-        : bot.disabledBuiltinTools,
+        ? [...(turnedOffTools ?? []), "handoff_to_bot"]
+        : turnedOffTools,
       fleetManagement: bot.fleetManagement,
       createBotsAllowed: await mayCreateBots(deps.prisma, run),
       hasTeammates: teammates.length > 0,
-      hasGroups: otherGroups.length > 0,
+      hasGroups: await inAnotherGroup(deps.prisma, bot, conversationThread.groupId),
       privateChat: Boolean(privateMemberUserId),
       followUpFromUser: sourceMessage?.role === "user",
       userComputer: userComputerShell,
@@ -887,7 +878,7 @@ export async function selectRunTools(
       emailClaimable: Boolean(deps.inboundEmailDomain) && !emailName && run.userId === bot.userId,
       emailSend: Boolean(deps.email),
       privacyMode,
-      personalAssistant: await isPersonalAssistant(deps.prisma, run.userId, bot),
+      personalAssistant,
     }).filter(
       (tool) => tool.name !== "run_subagent" || backgroundHelpersAllowed({ trigger: run.trigger }),
     ),
@@ -980,6 +971,7 @@ export async function selectRunTools(
   const approvedEffectReplays = createApprovedEffectReplayQueue(approvedEffects);
   return {
     privacyMode,
+    personalAssistant,
     teammates,
     myChatsAllowed,
     strategicBuiltins,

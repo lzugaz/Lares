@@ -43,6 +43,7 @@
     "perf:compare": "tsx packages/testkit/src/performance/compare-performance.ts",
     "perf:mobile-stack": "tsx packages/testkit/src/performance/mobile-stack.ts",
     "bench:page-browser": "tsx packages/testkit/src/cli/page-browser-bench.ts",
+    "perf:screen-helper": "tsx packages/testkit/src/performance/screen-helper-performance.ts",
     "perf:web-chat": "tsx packages/testkit/src/performance/web-chat-performance.ts",
     "compose:up": "docker compose --env-file .env -f infra/compose/docker-compose.yml up --build",
     "compose:down": "docker compose --env-file .env -f infra/compose/docker-compose.yml down",

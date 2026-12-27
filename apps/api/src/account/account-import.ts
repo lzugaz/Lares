@@ -766,7 +766,12 @@ class AccountImporter implements ArchiveSink {
         const botIds = [...new Set(record.botIds.flatMap((botId) => space.ids.get(botId) ?? []))];
         if (botIds.length)
           await prisma.chatGroupMember.createMany({
-            data: botIds.map((botId) => ({ groupId: id, botId })),
+            // Members keep their order by time added, and the first answers a message to no one.
+            data: botIds.map((botId, index) => ({
+              groupId: id,
+              botId,
+              createdAt: new Date(Date.parse(record.createdAt) + index),
+            })),
           });
         const thread = await prisma.thread.create({ data: { spaceId, groupId: id, userId } });
         space.groupThreads.set(record.id, thread.id);
@@ -1060,6 +1065,7 @@ class AccountImporter implements ArchiveSink {
             title: record.title,
             status: record.status,
             notes: record.notes,
+            steps: record.steps,
             createdAt: new Date(record.createdAt),
             updatedAt: new Date(record.updatedAt),
           },
@@ -1170,6 +1176,7 @@ class AccountImporter implements ArchiveSink {
               : { avatarSetPinned: record.avatarSetPinned }),
             crossSpaceCommunication: record.crossSpaceCommunication,
             dailyCheckIns: record.dailyCheckIns,
+            checkInLevel: record.checkInLevel,
             replyMode: record.replyMode,
             createdAt: new Date(record.createdAt),
           },

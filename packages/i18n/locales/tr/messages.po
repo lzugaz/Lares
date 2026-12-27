@@ -276,7 +276,8 @@ msgid "{0} TB"
 msgstr "{0} TB"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0}, sen açana kadar duraklatılmış durumda"
 
@@ -536,6 +537,11 @@ msgstr "{daysBehind, plural, one {Bu sunucu {latestRelease} sürümünün # gün
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "{detail} is not installed on this computer."
 msgstr "{detail} bu bilgisayarda yüklü değil."
+
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "{total} adımdan {done} tamam"
 
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
@@ -1044,7 +1050,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1067,7 +1073,7 @@ msgstr "**8:00'den beri 12 yeni e-posta**\n"
 "**Düşük öncelik**: 7 bülten ve bildirim"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1090,7 +1096,7 @@ msgstr "**Seni bekleyen 2 çekme isteği var**\n"
 "İyi görünüyor. Önerilen inceleme: onayla."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1113,7 +1119,7 @@ msgstr "**Bu hafta**\n"
 "Pil geri dönüşümünde yeni bir şey yok."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1204,6 +1210,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Botun, mesajlaşır gibi birkaç kısa mesajla yanıt vermesini ve çalışma adımlarını sohbetin dışında tutmasını sağlayan bir bot ayarı"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Botlar için tarayıcı"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Daha sakin bir sohbet"
 
@@ -1249,7 +1259,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Tarihli kayıtları, rutinleri ve toplantıları bir araya getiren takvim"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "Takip ettiğin konulardaki değişikliklerin haftalık özeti"
 
@@ -1728,7 +1738,8 @@ msgid "Address line 2"
 msgstr "Adres satırı 2"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "Eklenecekler"
 
@@ -2110,6 +2121,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Yanıtla"
 
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Answer it on screen."
+msgstr "Ekrandan yanıtlayın."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -2284,6 +2299,7 @@ msgid "Approve once"
 msgstr "Bir kez onayla"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Ekranda onayla veya reddet."
@@ -2580,9 +2596,10 @@ msgstr "Ev dışından"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2707,6 +2724,10 @@ msgstr "En iyi kalite"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Better calls"
 msgstr "Daha iyi aramalar"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Büyük işlerin bir planı olur ve ne kadar ilerlediğini görebilirsin."
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -2858,12 +2879,6 @@ msgstr "Bot ayarları"
 msgid "Bot style"
 msgstr "Bot stili"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "Bot şablonları"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "Bot belirteci"
@@ -2881,6 +2896,8 @@ msgstr "İkisi de"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -2891,6 +2908,10 @@ msgstr "Botlar"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Bots and browser automation"
 msgstr "Botlar ve tarayıcı otomasyonu"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Botlar ve gruplar kısa mesajlar gibi sıralanır."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
@@ -2914,6 +2935,10 @@ msgstr "Botlar, içe aktarılan her girişi sen Botlar ayarını değiştirene k
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Kendi sağlayıcısı olmayan tüm Alanlardaki botlar onu kullanmayı bırakır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Bilgisayarındaki botlar artık Chrome veya Edge tarayıcını kendi penceresinde kullanıyor."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -3438,7 +3463,6 @@ msgstr "Botlarınla diğer uygulamalardan sohbet et."
 msgid "ChatGPT subscription"
 msgstr "ChatGPT aboneliği"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Sohbetler"
@@ -3815,6 +3839,7 @@ msgstr "İstemci gizli anahtarı (isteğe bağlı)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
@@ -3830,10 +3855,6 @@ msgstr "Kapat"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close {name}"
 msgstr "{name} dosyasını kapat"
-
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "Bot şablonlarını kapat"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
@@ -3859,6 +3880,10 @@ msgstr "Görsel önizlemesini kapat"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "Entegrasyonları kapat"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "Pazar yerini kapat"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4326,11 +4351,11 @@ msgstr "Bağlı"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4956,7 +4981,7 @@ msgid "Could not create space"
 msgstr "Alan oluşturulamadı"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "Bot oluşturulamadı"
 
@@ -5170,6 +5195,10 @@ msgstr "Bağlayıcı kurulamadı"
 msgid "Could not install plugin"
 msgstr "Eklenti kurulamadı"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "Ekip yüklenemedi"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5230,6 +5259,7 @@ msgstr "Bot yüklenemedi"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "Botlar yüklenemedi"
 
@@ -5416,7 +5446,6 @@ msgstr "Beceri yüklenemedi"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "Şablonlar yüklenemedi"
 
@@ -5427,6 +5456,10 @@ msgstr "Masaüstü yüklenemedi. Bu cihaz ekran URL'sine erişemiyor."
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "Günlük yüklenemedi."
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "Ekip açılamadı"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5514,7 +5547,7 @@ msgstr "Mesaj açılamadı"
 msgid "Could not open security settings. Try again."
 msgstr "Güvenlik ayarları açılamadı. Tekrar dene."
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "Bot açılamadı"
 
@@ -5680,6 +5713,10 @@ msgstr "Öğe kaldırılamadı"
 msgid "Could not remove the server"
 msgstr "Sunucu kaldırılamadı"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "Ekip kaldırılamadı"
+
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -5815,6 +5852,10 @@ msgstr "Dosya kaydedilemedi"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Grup kaydedilemedi"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Canlı aramalar kaydedilemedi"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -6139,6 +6180,7 @@ msgstr "Bu yazıya dökülemedi."
 msgid "Could not try again"
 msgstr "Yeniden denenemedi"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Güncellenemedi"
@@ -6452,7 +6494,7 @@ msgid "Create an app password"
 msgstr "Uygulama şifresi oluştur"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "Bot oluştur"
 
@@ -6517,7 +6559,7 @@ msgstr "Görsel oluşturuluyor"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -7350,6 +7392,10 @@ msgstr "Bitti"
 msgid "Done clears what you copied from the clipboard."
 msgstr "«Bitti», panoya kopyaladığını temizler."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Bitti."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Aşağı"
@@ -7429,6 +7475,10 @@ msgstr "Taslak hazır"
 #: apps/mobile/app/page-review.tsx
 msgid "Draft revision"
 msgstr "Revizyon taslağı"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "{app} içinde sürükle"
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
@@ -8139,6 +8189,10 @@ msgstr "Bağlantıyı tarayıcıda tamamla, sonra bu sayfayı yenile."
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Bağlanmayı tarayıcıda tamamla. Bağlantı beklemede kalırsa Yeniden bağlan'ı seç."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Hedefi bitir"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Tarayıcınızda tamamlayın."
@@ -8171,9 +8225,17 @@ msgstr "Tamamlandı."
 msgid "Finishing MCP connection…"
 msgstr "MCP bağlantısı tamamlanıyor…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "İlk mesaj"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Düzeltildi: arama hizmeti meşgulken arama yeniden denenir."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Düzeltildi: yakında konuşanları dikkate almaz, daha hızlı yanıt verir ve açık kalır."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
@@ -8190,6 +8252,10 @@ msgstr "Düzeltildi: fiyat takibi daha fazla mağazayı ve 1.299 gibi fiyatları
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Düzeltildi: Ekran görüntülü sorular artık gönderiliyor."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Düzeltildi: Lares kapatılamadığı için güncelleme artık takılmıyor."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -8408,6 +8474,11 @@ msgstr "{detail} adresine git"
 msgid "Go to bot"
 msgstr "Bota git"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Hedefler"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "İyi hız"
@@ -8470,6 +8541,10 @@ msgstr "Grok Bot"
 msgid "Group"
 msgstr "Grup"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "Grup sohbeti"
+
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
 msgstr "Grup adı"
@@ -8531,6 +8606,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Önce aramayı sonlandır, sonra kodu ekrana gir."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Aramayı sonlandır, sonra kodu ekrana gir."
@@ -8701,6 +8777,14 @@ msgstr "Webhook anahtarını gizle"
 msgid "High"
 msgstr "Yüksek"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Herhangi bir uygulamada kısayolunu basılı tutun, istediğinizi söyleyin ve bırakın."
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Konuşmak için kısayolu basılı tutun. Göndermek için bırakın."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Konuşmak için basılı tut"
@@ -8795,6 +8879,10 @@ msgstr "https://example.com/mcp"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Bunu yapamadım."
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
@@ -8966,7 +9054,7 @@ msgid "Inbox & email"
 msgstr "Gelen kutusu ve e-posta"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "Gelen kutusu ayıklama"
 
@@ -8997,6 +9085,7 @@ msgstr "Gelen arama"
 msgid "Input"
 msgstr "Girdi"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9024,7 +9113,12 @@ msgstr "Ücretsiz ntfy uygulamasını yükleyin ve bu kodu tarayarak ya da bağl
 msgid "Install update"
 msgstr "Güncellemeyi yükle"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "Yüklü"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "Yükleniyor…"
 
@@ -9046,7 +9140,7 @@ msgstr "Talimat geçmişi"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9177,6 +9271,10 @@ msgstr "Yalıtılmış"
 msgid "Isolated preview: no access to your account"
 msgstr "Yalıtılmış önizleme: hesabına erişimi yok"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Hemen yanıtlar, çalışırken konuşur ve sen konuşunca susar."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
 msgstr "Şunları yapabilir:"
@@ -9184,6 +9282,10 @@ msgstr "Şunları yapabilir:"
 #: apps/mobile/app/new-space.tsx
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Açılamadı. Kenar çubuğundan tekrar dene."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Kendisi yeniden bakar, izlemeyi sürdürür ve bir şey değişince sana söyler."
 
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
@@ -9193,6 +9295,10 @@ msgstr "Silinmiş veya başka birine ait olabilir."
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Oturum açmadan açılır. Açmak için Lares uygulamasını yeniden başlatın."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "Modelin hâlâ yazarken başlar. Konuşmak için mikrofon düğmesini basılı tut."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
@@ -9206,6 +9312,10 @@ msgstr "Öğe"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "Öğeler"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "Botları ve grup sohbeti Arşiv’e taşınır; oradan geri getirebilirsiniz."
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9411,6 +9521,10 @@ msgstr "Lares henüz bu bilgisayarı kullanamaz."
 msgid "Lares on this computer"
 msgstr "Bu bilgisayardaki Lares"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Windows bir güncellemeyi durdurursa Lares açık kalır."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared ve bot- ile başlayan kimlikler Lares için ayrılmıştır."
@@ -9465,6 +9579,10 @@ msgstr "Laya, bu bilgisayarda"
 msgid "Layout"
 msgstr "Düzen"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "Lider"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
 msgstr "Sohbetlerden öğren"
@@ -9503,6 +9621,10 @@ msgstr "Ayrılıyor…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Sol"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Daha seyrek"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -9621,6 +9743,15 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Canlı pano güncellemeleri kullanılamıyor."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Canlı arama modeli"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Canlı aramalar"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Live bu bilgisayarda başlatılamadı."
@@ -9636,6 +9767,14 @@ msgstr "Canlı tablo güncellemeleri kullanılamıyor."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Canlı güncelleme ayarları"
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice couldn't connect."
+msgstr "Canlı sese bağlanılamadı."
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice disconnected."
+msgstr "Canlı ses bağlantısı kesildi."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -9757,10 +9896,11 @@ msgstr "Ses sağlayıcıları yükleniyor…"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -9833,6 +9973,10 @@ msgstr "Sabitlemek veya bir bölüme taşımak için uzun bas"
 #: apps/mobile/components/inbox/inbox-rows.tsx
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Sabitlemek, taşımak veya bildirimleri sessize almak için uzun bas"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Uzun görevler"
 
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
@@ -10041,6 +10185,18 @@ msgstr "Markdown tablosu"
 msgid "Marketing"
 msgstr "Pazarlama"
 
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "Pazar yeri"
+
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
 msgstr "Maksimum"
@@ -10219,6 +10375,18 @@ msgstr "Bahsedilenler: {mentions}"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury"
 msgstr "Mercury"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury, Windows'ta her uygulamada tıklayabilir, sürükleyebilir ve yazabilir."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury daha hızlı"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury zor istekleri iyice düşünür ve çok daha uzun süre çalışır."
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -10497,6 +10665,7 @@ msgstr "Her ayın 1'inde"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10518,10 +10687,18 @@ msgstr "Diğer onay seçenekleri"
 msgid "More apps"
 msgstr "Daha fazla uygulama"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Daha sık"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Sabah özeti"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Fare ve klavye"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -10648,6 +10825,10 @@ msgstr "Botuna isim ver"
 msgid "Names and terms (optional)"
 msgstr "Adlar ve terimler (isteğe bağlı)"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Kendi OpenAI anahtarınızla doğal sesli aramalar."
+
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Bağlantı gerekiyor"
@@ -10728,6 +10909,10 @@ msgstr "Onayınız gerekiyor"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Gerekenler: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Hiçbir zaman"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -10906,6 +11091,10 @@ msgstr "Yeni talep"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "Yeni değişken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "En yeni sohbet en üstte"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -11283,6 +11472,7 @@ msgid "None or other"
 msgstr "Yok veya diğer"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Normal"
@@ -11417,6 +11607,7 @@ msgstr "Çalışmıyor"
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 msgid "Notes"
 msgstr "Notlar"
 
@@ -11573,6 +11764,10 @@ msgstr "{day} günü saat {time}"
 msgid "On hold · {clock}"
 msgstr "Beklemede · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Hemen yapıyorum."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "ayın 1'inde saat {time}"
@@ -11595,6 +11790,7 @@ msgid "On this computer"
 msgstr "Bu bilgisayarda"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Bir saniye."
 
@@ -11696,8 +11892,9 @@ msgstr "Bunu yalnızca siz görürsünüz. Her şeyi düzenleyebilir veya silebi
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -11963,6 +12160,10 @@ msgstr "Kuruluş seçenekleri"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Kuruluş ayarları"
+
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Kuruluşlar"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
@@ -12299,6 +12500,7 @@ msgstr "Duraklat: {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12309,6 +12511,7 @@ msgid "Paused until you turn it on"
 msgstr "Siz açana kadar duraklatıldı"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "Bilgisayarınızı kullanırken duraklatıldı"
 
@@ -12346,6 +12549,11 @@ msgstr "Kişisel"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Kişisel erişim token'ı"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Kişisel asistan"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12553,7 +12761,7 @@ msgid "Post comment"
 msgstr "Yorumu gönder"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "PR inceleyici"
 
@@ -12728,6 +12936,11 @@ msgstr "Profil"
 #: packages/i18n/src/import-need.ts
 msgid "Program: {name}"
 msgstr "Program: {name}"
+
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "{0} ilerlemesi"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -12988,6 +13201,10 @@ msgstr "Son ödemeler"
 msgid "Recent servers"
 msgstr "Son sunucular"
 
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Son yapılanlar"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Recommended"
@@ -13207,6 +13424,7 @@ msgstr "Uzak MCP sunucusu"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13281,6 +13499,7 @@ msgstr "{name} kaldır"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "{name} kaldırılsın mı?"
 
@@ -13400,6 +13619,10 @@ msgstr "Bu kayıtlı oturum kaldırılsın mı?"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "Webhook'u kaldır"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "Kaldır…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13734,6 +13957,10 @@ msgstr "Çalışma alanın geri yükleniyor"
 msgid "Restoring…"
 msgstr "Geri yükleniyor…"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Sürdür"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
 msgid "Resume notifications"
@@ -13763,12 +13990,13 @@ msgstr "Bildirimleri sürdür"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13827,7 +14055,7 @@ msgid "Reviewer notes"
 msgstr "İnceleyici notları"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "Seni bekleyen çekme isteklerini inceler"
 
@@ -14011,6 +14239,10 @@ msgstr "{0} hesabında çalışır."
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Bu bot bu sağlayıcıdan doğrulanmış bir mesaj aldığında çalışır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Windows'ta daha güvenli güncellemeler"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -14469,10 +14701,6 @@ msgstr "{name} bölümü işlemleri"
 msgid "Section name"
 msgstr "Bölüm adı"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Bölümler"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Güvenlik"
@@ -14799,6 +15027,10 @@ msgstr "Kurulum yardımı"
 msgid "Setup is busy. Try again shortly."
 msgstr "Kurulum meşgul. Birazdan tekrar dene."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "İş, ders ve ev için yedi ücretsiz ekip. + menüsüne bakın."
+
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -14933,6 +15165,10 @@ msgstr "Kısayol"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Göster"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "“{detail}” öğesini göster"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
@@ -15230,7 +15466,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "Beceri"
 
@@ -15432,7 +15669,7 @@ msgid "Sorted by {column}, descending"
 msgstr "{column} sütununa göre sıralandı, azalan"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "Yeni e-postaları ayıklar ve yanıt taslaklarını hazırlar"
 
@@ -15908,6 +16145,10 @@ msgstr "Bağlanacak tablo"
 msgid "Tables"
 msgstr "Tablolar"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Tablolar, Pano ve diğer Labs sayfaları sohbetlerinin yanında açılır."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -15921,6 +16162,14 @@ msgstr "Düzenlemek için kontrolü devralın"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk anytime"
 msgstr "İstediğin zaman konuş"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Gerçek zamanlı konuşun. {name} her dakika için hesabınızdan ücret alır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Mercury ile her yerden konuşun"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
@@ -15968,6 +16217,14 @@ msgstr "Takım"
 msgid "Team Computer"
 msgstr "Takım Bilgisayarı"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "Ekipler"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "Ekipler yüklenemedi."
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "Teknik ayrıntılar"
@@ -15983,13 +16240,6 @@ msgstr "Bana yeni fiyatı söyle ve ürün sayfasının bağlantısını ekle."
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
 msgstr "Şablon"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
-msgstr "Şablonlar"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Terminal"
@@ -16557,6 +16807,10 @@ msgstr "Bu not değişti"
 msgid "This note no longer exists"
 msgstr "Bu not artık yok"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Bunun için onayın gerekiyor."
+
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx
 #: apps/mobile/lib/pages/page-card.tsx
@@ -16717,12 +16971,16 @@ msgstr "Bu abonelik girişi Lares'da henüz kullanılamıyor. Bir dağıtım kim
 msgid "This table was deleted or is not shared with you."
 msgstr "Bu tablo silindi veya sizinle paylaşılmıyor."
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "Bu ekip az önce güncellendi. Yeniden göz atın."
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "Bu şablon artık kullanılamıyor."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Bu şablon az önce güncellendi. Tekrar göz at."
 
@@ -16883,6 +17141,7 @@ msgstr "Araç izinleri"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Araçlar"
 
@@ -16891,8 +17150,12 @@ msgstr "Araçlar"
 msgid "Tools for your bot."
 msgstr "Botun için araçlar."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Araçlar kenar çubuğunda"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "Konu takibi"
 
@@ -16944,7 +17207,7 @@ msgstr "Transkripsiyon modeli"
 msgid "Transcription request timed out."
 msgstr "Transkripsiyon isteği zaman aşımına uğradı."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Transkripsiyon yanıtı çok büyük."
 
@@ -17537,6 +17800,10 @@ msgstr "Kendi ntfy sunucumu kullan"
 msgid "Use my subscription or API key"
 msgstr "Aboneliğimi veya API anahtarımı kullan"
 
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Normal sesi kullan"
+
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."
 msgstr "Parolalar için Korumalı giriş'i kullan."
@@ -18078,6 +18345,18 @@ msgstr "Kimler başlatabilir"
 msgid "Who can view"
 msgstr "Kimler görebilir"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick sana yararlı bir şey getirebilir. Ne sıklıkta olacağını ayarlarından seç."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick senin için kontrol eder"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Windows güncellemeleri"
+
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
 msgstr "Geri çek"
@@ -18136,7 +18415,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Bu telefon bilgisayarınızla aynı Wi-Fi ağına bağlıyken çalışır."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "Uyumlu uygulamalar"
 
@@ -18170,6 +18449,11 @@ msgstr "Bu rutinin ne yapması gerektiğini yaz."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "İhtiyacınızı yazın. Yanıt bu sohbette gelir."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Sana önce o yazar"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"
@@ -18356,7 +18640,7 @@ msgid "Your data"
 msgstr "Verilerin"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "Her hafta içi sabahı, gününe kısa bir bakış"
 

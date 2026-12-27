@@ -6,6 +6,84 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-27
+
+### Added
+
+- **Marketplace.** Ready-made bots now sit in Marketplace, under **+**, together with seven free teams for marketing, coding, research, money, studying, job search and home. A team is a few bots and a group chat with a lead you talk to. Look inside first: nothing is added until you choose Install, routines start paused, and you can remove a team later. Installing teams is on web and desktop.
+- **Talk to Mercury from any app.** Hold the Mercury shortcut, say what you want, such as "open YouTube", and let go. Tap it to open the box as before. Works in the desktop app on Mac and Windows.
+- **Live calls with your bots.** Turn them on in Settings, Voice, with your own OpenAI key: the bot answers right away and stops when you talk over it. OpenAI charges your account for each minute. The free built-in voice stays the default.
+
+### Fixed
+
+- **Windows:** "Restart to update" no longer closes Lares when Windows does not let the update start. Lares stays open and tells you, and the version you have keeps working.
+
+## [0.1.14] - 2026-12-26
+
+### Changed
+
+- **Labs pages sit in the sidebar.** Mail, Calendar, Board, CRM and Tables are listed above your chats and open beside them, so the list stays in view.
+- **Mercury starts sooner.** When a request takes several steps, the first ones run while your model is still writing the rest. A step that needs your approval, and every step after it, still waits for you.
+- **Mercury has your own model ready.** Opening the box or starting Live loads a model that runs on your computer or network and has it read its instructions while you talk. Models you pay for are not asked ahead.
+- **Less for your model to read.** After a click or a key, it gets only what changed in the window, which saves the most time with a model on your own computer.
+- **Mercury answers sooner after you stop talking.** A plain command such as "open Chrome" and a finished sentence end your turn faster, and an unfinished one such as "open the…" gets more time.
+- **Hold the microphone button to talk** and let go to send, or press Enter while Mercury listens. Neither waits for silence.
+- **Less waiting on your computer.** Mercury no longer reads the window after its last action, takes no picture on a Mac unless it needs one, and starts fewer helper processes on Windows.
+
+### Fixed
+
+- **Chats sort like text messages.** In the sidebar and the mobile inbox, the chat with the newest message is on top of its list, bots and groups together, and moves up when a message is sent or arrives. This replaces dragging chats into an order of your own; you can still drag a bot into a section or a group.
+
+## [0.1.13] - 2026-12-26
+
+### Added
+
+- **Goals.** Tell Wick about something big, such as a trip or a move, and it makes a plan, starts on the first step and shows its progress in its panel. You can tick steps yourself.
+- **Goals keep notes.** Wick writes what it found and decided into a goal's notes. You can correct them, and it goes by your version.
+- **Wick keeps watching.** When tickets are not on sale yet or something is sold out, Wick sets up its own check, tells you when that changes and then stops. Other bots offer to.
+- **Wick can speak up first.** Now and then it offers one useful thing it noticed, during the day where you are. **Writes to you first** in its settings sets how often: never, less often, normal or more often.
+- **Personal assistant has its own heading** in the sidebar.
+- **Wick's panel shows what it did lately and what it remembers** without opening its settings.
+
+### Changed
+
+- **Bots check for themselves.** They read prices, dates and availability at the source before answering, and no longer tell you to check again.
+- **Check-ins do some work.** They can look things up and update a goal before writing to you. They still cannot send, buy or book anything, and they wait for daytime.
+- **Wick stays free to talk.** Longer research goes to a helper in the background, and the result comes back to the same chat.
+- **A new account's first chat starts with something done** instead of setup.
+
+### Fixed
+
+- **On Windows, all of the Chats button in the left bar takes clicks.** The strip that drags the window covered most of it.
+
+## [0.1.12] - 2026-12-25
+
+### Added
+
+- **Live talks naturally.** Mercury says it is on it right away, says each sentence as soon as it is written, tells you when something needs your approval, and goes quiet the moment you talk over it. If your connected voice is slow, your computer's own voice steps in.
+- **Mercury handles long and tricky tasks.** It can take 80 moves instead of 20. A request with many parts, or one that needs comparing or working out, gets time to think, notes on what it has found, and a check after each part. Simple requests stay as quick as before.
+
+- **Bots have a browser when they run on your computer.** "Use this computer" used to leave every bot without one. They now open the Chrome or Edge you already have, in a separate window and profile that never touches your own. Sign in once in that window and it stays signed in. A bot can fill a cart, but the button that pays waits for your approval.
+- **Mercury uses your mouse and keyboard on Windows.** It clicks, double clicks, right clicks, drags, scrolls and types in any app, including places on the screen that have no name.
+- **Mercury does much more without waiting for a model.** "Open YouTube and click the first video", "search YouTube for cats", "click Sign in" and "open VS Code and run npm install and npm test" start right away. Terminal commands are shown once for you to approve.
+- **Mercury makes room for you.** Use your mouse or keyboard and it pauses, then goes on when you stop. Esc ends the work from any app.
+- **Mercury can show you where something is** by marking it on the screen.
+
+### Changed
+
+- **A bot without a computer or browser says why** and what to turn on.
+- **Mercury starts sooner.** When what you said is already a whole request it begins at once instead of waiting to hear if you go on, and it opens apps and sites while you are still talking. Live now also ignores people talking further away.
+- **A pause no longer costs Mercury what it learned.** When you use your mouse in the middle of a long task, it goes on with what it had found out. A cough or an "okay" no longer replaces the task under way.
+
+## [0.1.11] - 2026-12-25
+
+### Fixed
+
+- **Windows updates finish by themselves** when the old version's uninstaller fails, instead of stopping at "Lares cannot be closed". When another program really is using one of Lares' files, cancelling opens the version you had.
+- **Mercury stays open** after each request, so you can ask for the next one. Close it with the new **×** button or Esc.
+- **Mercury hears you, not the room.** People talking further away, a television or a fan no longer keep it listening after you have finished.
+- **Mercury answers sooner.** It starts turning your words into text the moment you pause, its box opens without waiting for a screenshot it does not need, and openings such as "um" or "I want you to" no longer send a simple command to the model.
+
 ## [0.1.10] - 2026-12-25
 
 ### Fixed
@@ -21,6 +99,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Gemini through a custom endpoint can use tools** again after its first tool call.
 - **Product cards no longer link to some stores' search pages.**
 - **Waiting on you** drops a failed chat once you have read it, and shows the newest items when there are more than 50.
+- **Importing a CSV keeps codes whole.** Zip codes such as 02134 and long account numbers stay as text instead of losing digits.
+- **Table filters show the right rows.** A filter on an unchecked box includes rows nobody ticked, a day matches cells that also have a time, and changing a filter's column runs the condition it shows.
+- **Editing a table cell.** Escape now cancels the edit instead of saving it, and text in a number cell shows an error instead of emptying the cell. Links to tables with more than 100 rows show and offer up to 500.
+- **Show more in a long table keeps working** past 500 rows, where it used to end in an error.
+- **An imported account keeps the order of a group's members,** so the same bot answers a message to no one in particular.
+- **Tags in CRM can be typed.** The comma and space vanished as you typed, so a second tag was impossible. A new record no longer starts with what you left in another list, and lists show up to 500 records instead of 200.
+- **Send to** in Mercury stops listening before it hands your request to a bot.
 
 ## [0.1.9] - 2026-12-24
 

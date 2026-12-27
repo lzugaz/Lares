@@ -45,6 +45,23 @@ export const hostScreenAction = z.discriminatedUnion("kind", [
     path: z.array(z.string().min(1).max(200)).min(1).max(8),
   }),
   z.object({ kind: z.literal("wait"), ms: z.number().int().min(0).max(5_000) }),
+  /** The next two only exist in front of the person, who asked for them. */
+  z.object({
+    kind: z.literal("drag"),
+    x: coordinate,
+    y: coordinate,
+    toX: coordinate,
+    toY: coordinate,
+  }),
+  /** Draws a mark on the person's screen to show them something; it touches nothing. */
+  z.object({
+    kind: z.literal("mark"),
+    element: element.optional(),
+    x: coordinate.optional(),
+    y: coordinate.optional(),
+    label: z.string().trim().min(1).max(60),
+    shape: z.enum(["ring", "arrow"]).optional(),
+  }),
 ]);
 export type HostScreenAction = z.infer<typeof hostScreenAction>;
 
@@ -76,6 +93,12 @@ export const hostScreenStep = z.discriminatedUnion("kind", [
 export type HostScreenStep = z.infer<typeof hostScreenStep>;
 export const HOST_SCREEN_MAX_STEPS = 8;
 
+/**
+ * The person asked for this and is watching: their mouse and keyboard may be used, and an app
+ * goes by the name it is installed under as well as its program's.
+ */
+const front = z.boolean().optional();
+
 const pointCoordinate = z.number().int().min(0).max(1_000);
 
 export const hostScreenMethods = {
@@ -90,10 +113,21 @@ export const hostScreenMethods = {
     query: z.string().trim().min(1).max(200).optional(),
     /** False leaves the picture out where taking one costs time. */
     image: z.boolean().optional(),
+    front,
   },
   screenApps: {},
-  screenRun: { steps: z.array(hostScreenStep).min(1).max(HOST_SCREEN_MAX_STEPS) },
-  screenAct: { app, actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS) },
+  screenRun: {
+    steps: z.array(hostScreenStep).min(1).max(HOST_SCREEN_MAX_STEPS),
+    /** Waits for what the last step opened and says which app is in front after it. */
+    report: z.boolean().optional(),
+  },
+  screenAct: {
+    app,
+    actions: z.array(hostScreenAction).min(1).max(HOST_SCREEN_MAX_ACTIONS),
+    front,
+    /** False when nobody will read the window afterwards. */
+    observe: z.boolean().optional(),
+  },
 };
 
 /** One app window: what the model sees and the numbered elements it can act on. */
@@ -137,7 +171,7 @@ export interface HostScreenFailure {
 }
 
 export type HostScreenRunResult =
-  | { completed: number }
+  | { completed: number; front?: string }
   /** The apps a step named that are not installed. Nothing ran. */
   | { completed: 0; missing: string[] }
   /** Why the next step did not complete. Steps after it were not attempted. */
@@ -158,20 +192,27 @@ export interface HostScreenPoint {
   shape?: "ring" | "arrow";
 }
 
+/** Draws a mark at a spot on the screen, in the screen driver's own coordinates. */
+export type HostScreenMark = (
+  at: { x: number; y: number },
+  mark: Pick<HostScreenPoint, "label" | "shape">,
+) => Promise<void>;
+
 /**
  * Drives apps on the person's own computer without taking their pointer, keyboard focus, or
- * front window. One implementation per platform driver; the server never sees which.
+ * front window, except with `front`. One implementation per platform driver; the server never sees which.
  */
 export interface HostScreen {
   observe(
     scope: HostScreenScope,
     app: string,
-    options?: { query?: string; image?: boolean },
+    options?: { query?: string; image?: boolean; front?: boolean },
   ): Promise<HostScreenObservation>;
   act(
     scope: HostScreenScope,
     app: string,
     actions: readonly HostScreenAction[],
+    options?: { front?: boolean; observe?: boolean },
   ): Promise<HostScreenActResult>;
   /** Installed apps and open windows. */
   apps?(scope: HostScreenScope): Promise<HostScreenApps>;
@@ -179,7 +220,11 @@ export interface HostScreen {
    * Runs steps in front of the person, who asked for them and is watching: apps come forward and
    * keys go to the window in front.
    */
-  run?(scope: HostScreenScope, steps: readonly HostScreenStep[]): Promise<HostScreenRunResult>;
+  run?(
+    scope: HostScreenScope,
+    steps: readonly HostScreenStep[],
+    options?: { report?: boolean },
+  ): Promise<HostScreenRunResult>;
   /** Absent where nothing can be drawn over the screen. */
   point?(point: HostScreenPoint): Promise<void>;
   close(): Promise<void>;
@@ -217,14 +262,15 @@ export function boundedHostScreenTree(tree: string, truncated: boolean): string 
 
 /**
  * Runs actions in order until one is refused, then looks at the window. Actions that ran stay
- * counted even when that look fails, so the bot never repeats them blindly.
+ * counted even when that look fails, so the bot never repeats them blindly. Without `look` it is left out unless an
+ * action was refused.
  */
 export async function actThenObserve(
   signal: AbortSignal,
   actions: readonly HostScreenAction[],
   perform: (action: HostScreenAction) => Promise<void>,
   observe: () => Promise<HostScreenObservation>,
-  guard?: HostScreenScope["guard"],
+  { guard, look = true }: { guard?: HostScreenScope["guard"]; look?: boolean } = {},
 ): Promise<HostScreenActResult> {
   let completed = 0;
   let error: string | undefined;
@@ -239,6 +285,7 @@ export async function actThenObserve(
     }
     completed += 1;
   }
+  if (!look && !error) return { completed };
   // Let the app redraw before the look that shows the result.
   await sleep(300, undefined, { signal });
   try {

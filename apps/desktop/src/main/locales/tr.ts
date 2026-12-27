@@ -68,6 +68,8 @@ export const TR_MESSAGES: Record<string, string> = {
     "Bu güncelleme doğrulanamadı. Lares’yu güvenilir bir indirmeden yeniden yükleyin.",
   "The update could not be completed. Try again later.":
     "Güncelleme tamamlanamadı. Daha sonra yeniden deneyin.",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows güncellemeyi engelledi. Lares'in bu sürümü çalışmaya devam ediyor.",
   "Could not reach the update server.": "Güncelleme sunucusuna ulaşılamadı.",
   "Allow local computer access?": "Yerel bilgisayara erişime izin verilsin mi?",
   "Allow bots to use this computer?": "Botların bu bilgisayarı kullanmasına izin verilsin mi?",

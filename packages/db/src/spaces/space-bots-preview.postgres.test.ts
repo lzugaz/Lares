@@ -257,6 +257,15 @@ describePostgres("cross-space bot sidebar previews (PostgreSQL)", () => {
       })),
     ).toEqual(expected);
     expect(rowCount).toBe(MESSAGE_BOTS.length);
+    const [ada] = listed;
+    expect(ada?.lastMessageAt).toBe(expected[0]?.updatedAt);
+    // Settings writes move an empty chat's updatedAt; it is listed by its creation.
+    const empty = listed.find((bot) => bot.name === EMPTY_BOT.name);
+    const { createdAt } = await asSystem(prisma).bot.findUniqueOrThrow({
+      where: { id: empty!.id },
+      select: { createdAt: true },
+    });
+    expect(empty?.lastMessageAt).toBe(createdAt.toISOString());
   });
 
   it("reads no messages when the member has no other spaces", async () => {

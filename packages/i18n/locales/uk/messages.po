@@ -271,7 +271,8 @@ msgid "{0} TB"
 msgstr "{0} ТБ"
 
 #. placeholder {0}: schedule(routine.crons)
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "{0}, paused until you turn it on"
 msgstr "{0}, призупинено, доки ви не ввімкнете"
 
@@ -531,6 +532,11 @@ msgstr "{daysBehind, plural, one {Цей сервер відстає на # де
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "{detail} is not installed on this computer."
 msgstr "Застосунок {detail} не встановлено на цьому комп’ютері."
+
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "{done} of {total} steps"
+msgstr "Кроки: {done} з {total}"
 
 #: apps/mobile/lib/api/server-menu.ts
 msgid "{email} on {server}"
@@ -1039,7 +1045,7 @@ msgid "@{name}"
 msgstr "@{name}"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**12 new since 8:00**\n"
 "\n"
 "**Reply needed**\n"
@@ -1062,7 +1068,7 @@ msgstr "**12 нових із 8:00**\n"
 "**Низький пріоритет**: 7 розсилок і сповіщень"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**2 pull requests are waiting on you**\n"
 "\n"
 "**#482 Add retry to webhook delivery**\n"
@@ -1085,7 +1091,7 @@ msgstr "**2 pull-запити чекають на вас**\n"
 "Виглядає добре. Рекомендований відгук: схвалити."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**This week**\n"
 "\n"
 "**Open-source AI agents**\n"
@@ -1108,7 +1114,7 @@ msgstr "**Цього тижня**\n"
 "Про переробку батарей нічого нового."
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "**Thursday**\n"
 "\n"
 "**Calendar**\n"
@@ -1199,6 +1205,10 @@ msgid "A bot setting to reply in a few short messages, like texting, with its wo
 msgstr "Налаштування бота, щоб він відповідав кількома короткими повідомленнями, як у листуванні, а хід роботи не показував у чаті"
 
 #: apps/web/src/components/whats-new/catalog.ts
+msgid "A browser for bots"
+msgstr "Браузер для ботів"
+
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "A calmer chat"
 msgstr "Спокійніший чат"
 
@@ -1244,7 +1254,7 @@ msgid "A unified calendar of dated records, routines, and meetings"
 msgstr "Єдиний календар для записів із датами, рутин і зустрічей"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "A weekly digest of what changed on topics you follow"
 msgstr "Тижневий дайджест змін у темах, за якими ви стежите"
 
@@ -1723,7 +1733,8 @@ msgid "Address line 2"
 msgstr "Адреса, рядок 2"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Adds"
 msgstr "Додає"
 
@@ -2105,6 +2116,10 @@ msgctxt "incoming call"
 msgid "Answer"
 msgstr "Відповідь"
 
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Answer it on screen."
+msgstr "Відповідайте на екрані."
+
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Answered"
@@ -2279,6 +2294,7 @@ msgid "Approve once"
 msgstr "Схвалити один раз"
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Approve or deny it on screen."
 msgstr "Схваліть або відхиліть це на екрані."
@@ -2575,9 +2591,10 @@ msgstr "Поза домом"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/settings/SettingsPageHeader.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
@@ -2702,6 +2719,10 @@ msgstr "Найкраща якість"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Better calls"
 msgstr "Кращі дзвінки"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bigger things get a plan, and you can see how far along it is."
+msgstr "Для великих справ складається план, і видно, як він просувається."
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -2853,12 +2874,6 @@ msgstr "Налаштування бота"
 msgid "Bot style"
 msgstr "Стиль бота"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-#: apps/web/src/pages/shell/use-palette-actions.ts
-msgid "Bot templates"
-msgstr "Шаблони ботів"
-
 #: apps/web/src/pages/settings/TelegramBotConnect.tsx
 msgid "Bot token"
 msgstr "Токен бота"
@@ -2876,6 +2891,8 @@ msgstr "Обидва"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -2886,6 +2903,10 @@ msgstr "Боти"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Bots and browser automation"
 msgstr "Боти й автоматизація браузера"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots and groups sort like text messages."
+msgstr "Боти й групи впорядковані як текстові повідомлення."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/model-disconnect.ts
@@ -2909,6 +2930,10 @@ msgstr "Боти можуть користуватися кожним імпор
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
 msgstr "Боти в кожному просторі без власного постачальника перестануть його використовувати."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots on your computer now use your Chrome or Edge, in a window of their own."
+msgstr "Боти на вашому комп’ютері тепер використовують ваш Chrome або Edge в окремому вікні."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Bots remind you when they need your answer."
@@ -3433,7 +3458,6 @@ msgstr "Спілкуйтеся з ботами з інших застосунк�
 msgid "ChatGPT subscription"
 msgstr "Підписка ChatGPT"
 
-#: apps/web/src/pages/shell/app-rail.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Chats"
 msgstr "Чати"
@@ -3810,6 +3834,7 @@ msgstr "Секрет клієнта (необов'язково)"
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
@@ -3825,10 +3850,6 @@ msgstr "Закрити"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close {name}"
 msgstr "Закрити {name}"
-
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
-msgid "Close bot templates"
-msgstr "Закрити шаблони ботів"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Close chart"
@@ -3854,6 +3875,10 @@ msgstr "Закрити перегляд зображення"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Close integrations"
 msgstr "Закрити інтеграції"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Close marketplace"
+msgstr "Закрити маркетплейс"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Close MCP servers"
@@ -4321,11 +4346,11 @@ msgstr "Під'єднано"
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/mobile/lib/cards/app-connect.ts
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -4951,7 +4976,7 @@ msgid "Could not create space"
 msgstr "Не вдалося створити простір"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not create the bot"
 msgstr "Не вдалося створити бота"
 
@@ -5165,6 +5190,10 @@ msgstr "Не вдалося встановити конектор"
 msgid "Could not install plugin"
 msgstr "Не вдалося встановити плагін"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not install the team"
+msgstr "Не вдалося встановити команду"
+
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -5225,6 +5254,7 @@ msgstr "Не вдалося завантажити бота"
 
 #: apps/mobile/app/index.tsx
 #: apps/mobile/lib/inbox/use-inbox.ts
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
 msgid "Could not load bots"
 msgstr "Не вдалося завантажити ботів"
 
@@ -5411,7 +5441,6 @@ msgstr "Не вдалося завантажити навичку"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/bot-templates.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "Could not load templates"
 msgstr "Не вдалося завантажити шаблони"
 
@@ -5422,6 +5451,10 @@ msgstr "Не вдалося завантажити робочий стіл. Це
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not load the log."
 msgstr "Не вдалося завантажити журнал."
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not load the team"
+msgstr "Не вдалося завантажити команду"
 
 #: apps/mobile/app/artifact.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
@@ -5509,7 +5542,7 @@ msgstr "Не вдалося відкрити повідомлення"
 msgid "Could not open security settings. Try again."
 msgstr "Не вдалося відкрити налаштування безпеки. Спробуйте ще раз."
 
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Could not open the bot"
 msgstr "Не вдалося відкрити бота"
 
@@ -5675,6 +5708,10 @@ msgstr "Не вдалося вилучити елемент"
 msgid "Could not remove the server"
 msgstr "Не вдалося вилучити сервер"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Could not remove the team"
+msgstr "Не вдалося вилучити команду"
+
 #: apps/mobile/components/integrations/use-connection-actions.ts
 #: apps/web/src/pages/model-settings/providers-section.tsx
 #: apps/web/src/pages/plugins/use-plugin-connections.ts
@@ -5810,6 +5847,10 @@ msgstr "Не вдалося зберегти файл"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Не вдалося зберегти групу"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Could not save live calls"
+msgstr "Не вдалося зберегти живі дзвінки"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -6134,6 +6175,7 @@ msgstr "Не вдалося це транскрибувати."
 msgid "Could not try again"
 msgstr "Не вдалося повторити"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Could not update"
 msgstr "Не вдалося оновити"
@@ -6447,7 +6489,7 @@ msgid "Create an app password"
 msgstr "Створити пароль додатка"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "Create bot"
 msgstr "Створити бота"
 
@@ -6512,7 +6554,7 @@ msgstr "Створює зображення"
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/new-organization.tsx
 #: apps/mobile/app/new-space.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
@@ -7345,6 +7387,10 @@ msgstr "Готово"
 msgid "Done clears what you copied from the clipboard."
 msgstr "«Готово» очищує те, що ви скопіювали з буфера обміну."
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Done."
+msgstr "Готово."
+
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Down"
 msgstr "Униз"
@@ -7424,6 +7470,10 @@ msgstr "Чернетка готова"
 #: apps/mobile/app/page-review.tsx
 msgid "Draft revision"
 msgstr "Підготувати виправлення"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Drag in {app}"
+msgstr "Перетягнути в {app}"
 
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Drag, drop, or paste an image"
@@ -8134,6 +8184,10 @@ msgstr "Завершіть під'єднання в браузері, потім
 msgid "Finish connecting in the browser. If the connection stays pending, select Reconnect."
 msgstr "Завершіть під'єднання в браузері. Якщо з'єднання досі очікує, виберіть «Під'єднати знову»."
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Finish goal"
+msgstr "Завершити ціль"
+
 #: apps/web/src/components/integrations/provider-sign-in-dialog.tsx
 msgid "Finish in your browser."
 msgstr "Завершіть у браузері."
@@ -8166,9 +8220,17 @@ msgstr "Завершено."
 msgid "Finishing MCP connection…"
 msgstr "Завершуємо з'єднання MCP…"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "First message"
+msgstr "Перше повідомлення"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: a search tries again when the search service is busy."
 msgstr "Виправлено: пошук повторюється, якщо служба пошуку зайнята."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: it ignores people talking nearby, answers sooner and stays open."
+msgstr "Виправлено: не реагує на розмови поруч, відповідає швидше й залишається відкритим."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: it now starts when you press Live."
@@ -8185,6 +8247,10 @@ msgstr "Виправлено: відстеження цін читає біль�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Fixed: questions with a screenshot now go through."
 msgstr "Виправлено: запитання зі знімком екрана тепер надсилаються."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Fixed: updating no longer gets stuck on “Lares cannot be closed”."
+msgstr "Виправлено: оновлення більше не зависає через те, що Lares не вдається закрити."
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -8403,6 +8469,11 @@ msgstr "Перейти на {detail}"
 msgid "Go to bot"
 msgstr "Перейти до бота"
 
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Goals"
+msgstr "Цілі"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Good speed"
 msgstr "Хороша швидкість"
@@ -8465,6 +8536,10 @@ msgstr "Grok Bot"
 msgid "Group"
 msgstr "Група"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Group chat"
+msgstr "Груповий чат"
+
 #: apps/mobile/app/group-settings.tsx
 msgid "Group name"
 msgstr "Назва групи"
@@ -8526,6 +8601,7 @@ msgid "Hang up first, then enter the code on screen."
 msgstr "Спершу покладіть слухавку, потім введіть код на екрані."
 
 #: apps/mobile/lib/calls/call-session.ts
+#: apps/web/src/lib/calls/call-live.ts
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Hang up, then enter the code on screen."
 msgstr "Покладіть слухавку, потім введіть код на екрані."
@@ -8696,6 +8772,14 @@ msgstr "Сховати ключ вебхука"
 msgid "High"
 msgstr "Високий"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Hold its shortcut in any app, say what you want and let go."
+msgstr "Утримуйте сполучення клавіш у будь-якій програмі, скажіть, що потрібно, і відпустіть."
+
+#: apps/web/src/components/computers/AskScreenSettings.tsx
+msgid "Hold the shortcut to talk. Let go to send."
+msgstr "Утримуйте сполучення клавіш, щоб говорити. Відпустіть, щоб надіслати."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Hold to talk"
 msgstr "Утримуйте, щоб говорити"
@@ -8790,6 +8874,10 @@ msgstr "https://example.com/mcp"
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "I couldn't do that."
+msgstr "Не вдалося це зробити."
 
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
@@ -8961,7 +9049,7 @@ msgid "Inbox & email"
 msgstr "Вхідні та пошта"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Inbox triage"
 msgstr "Розбір вхідних"
 
@@ -8992,6 +9080,7 @@ msgstr "Вхідний виклик"
 msgid "Input"
 msgstr "Вхідні дані"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/pages/PageAppButton.tsx
 #: apps/web/src/pages/PageAppPage.tsx
 msgid "Install"
@@ -9019,7 +9108,12 @@ msgstr "Установіть безкоштовний застосунок ntfy 
 msgid "Install update"
 msgstr "Встановити оновлення"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Installed"
+msgstr "Встановлено"
+
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Installing…"
 msgstr "Встановлюємо…"
 
@@ -9041,7 +9135,7 @@ msgstr "Історія інструкцій"
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/instruction-settings.tsx
@@ -9172,6 +9266,10 @@ msgstr "Ізольовано"
 msgid "Isolated preview: no access to your account"
 msgstr "Ізольований перегляд: без доступу до вашого облікового запису"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It answers right away, talks while it works and stops when you speak."
+msgstr "Відповідає одразу, говорить під час роботи й замовкає, коли говорите ви."
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "It can:"
 msgstr "Він уміє:"
@@ -9179,6 +9277,10 @@ msgstr "Він уміє:"
 #: apps/mobile/app/new-space.tsx
 msgid "It could not be opened. Try again from the sidebar."
 msgstr "Не вдалося відкрити. Спробуйте ще раз із бічної панелі."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It looks again itself, keeps watching and tells you when something changes."
+msgstr "Він сам перевіряє ще раз, стежить далі й повідомляє, коли щось змінюється."
 
 #: apps/web/src/components/pages/PageViewHost.tsx
 #: apps/web/src/pages/PageAppPage.tsx
@@ -9188,6 +9290,10 @@ msgstr "Можливо, його видалено або він належить
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Він відкривається без входу. Перезапустіть застосунок Lares, щоб відкрити його."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It starts while your model is still writing. Hold the microphone button to talk."
+msgstr "Він починає, поки модель ще пише. Утримуйте кнопку мікрофона, щоб говорити."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "It stopped before it was done. Try again."
@@ -9201,6 +9307,10 @@ msgstr "Елемент"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
 msgstr "Елементи"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Its bots and group chat move to Archived, where you can restore them."
+msgstr "Боти й груповий чат команди перемістяться в архів, звідки їх можна відновити."
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -9406,6 +9516,10 @@ msgstr "Lares ще не може використовувати цей комп�
 msgid "Lares on this computer"
 msgstr "Lares на цьому комп’ютері"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Lares stays open if Windows stops an update."
+msgstr "Lares залишається відкритим, якщо Windows зупиняє оновлення."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "lares-shared and IDs starting with bot- are reserved for Lares."
 msgstr "lares-shared та ідентифікатори, що починаються з bot-, зарезервовані для Lares."
@@ -9460,6 +9574,10 @@ msgstr "Laya, на цьому комп'ютері"
 msgid "Layout"
 msgstr "Макет"
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Lead"
+msgstr "Ведучий"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Learn from conversations"
 msgstr "Вчитися з розмов"
@@ -9498,6 +9616,10 @@ msgstr "Виходимо…"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Left"
 msgstr "Залишилось"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Less often"
+msgstr "Рідше"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Let a bot see your screen during a call."
@@ -9616,6 +9738,15 @@ msgstr "Live"
 msgid "Live board updates are unavailable."
 msgstr "Живі оновлення дошки недоступні."
 
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live call model"
+msgstr "Модель для живих дзвінків"
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Live calls"
+msgstr "Живі дзвінки"
+
 #: apps/web/src/pages/live/live-deps.ts
 msgid "Live could not start on this computer."
 msgstr "Не вдалося запустити Live на цьому комп’ютері."
@@ -9631,6 +9762,14 @@ msgstr "Оновлення таблиць наживо недоступні."
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live update settings"
 msgstr "Налаштування живих оновлень"
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice couldn't connect."
+msgstr "Не вдалося під’єднати живий голос."
+
+#: apps/web/src/lib/calls/call-live.ts
+msgid "Live voice disconnected."
+msgstr "Живий голос від’єднано."
 
 #: apps/mobile/app/(settings)/general.tsx
 msgid "Live working status"
@@ -9752,10 +9891,11 @@ msgstr "Завантажуємо постачальників голосу…"
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/integration-plugins.tsx
 #: apps/mobile/components/thread/thread-list-controls.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/PageLoading.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -9828,6 +9968,10 @@ msgstr "Довге натискання, щоб закріпити або пер
 #: apps/mobile/components/inbox/inbox-rows.tsx
 msgid "Long press to pin, move, or silence notifications"
 msgstr "Довге натискання, щоб закріпити, перемістити або вимкнути сповіщення"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Long tasks"
+msgstr "Довгі завдання"
 
 #: apps/web/src/components/tables/table-labels.ts
 msgid "Long text"
@@ -10036,6 +10180,18 @@ msgstr "Таблиця Markdown"
 msgid "Marketing"
 msgstr "Маркетинг"
 
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/integrations.tsx
+#: apps/mobile/app/(settings)/skills.tsx
+#: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/plugins/PluginsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-picker.tsx
+#: apps/web/src/pages/shell/use-palette-actions.ts
+msgid "Marketplace"
+msgstr "Маркетплейс"
+
 #: packages/i18n/src/thinking-level.ts
 msgid "Max"
 msgstr "Макс."
@@ -10214,6 +10370,18 @@ msgstr "Згадки: {mentions}"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury"
 msgstr "Mercury"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury can click, drag and type in any app on Windows."
+msgstr "Mercury може клацати, перетягувати й друкувати в будь-якій програмі Windows."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury is faster"
+msgstr "Mercury став швидшим"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury thinks tricky requests through and keeps going much longer."
+msgstr "Mercury обмірковує складні прохання й працює значно довше."
 
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
@@ -10492,6 +10660,7 @@ msgstr "Щомісяця 1-го числа"
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
@@ -10513,10 +10682,18 @@ msgstr "Більше варіантів схвалення"
 msgid "More apps"
 msgstr "Більше застосунків"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "More often"
+msgstr "Частіше"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Morning briefing"
 msgstr "Ранкове зведення"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mouse and keyboard"
+msgstr "Миша та клавіатура"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -10643,6 +10820,10 @@ msgstr "Назвіть свого бота"
 msgid "Names and terms (optional)"
 msgstr "Назви й терміни (необов'язково)"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Natural voice calls with your own OpenAI key."
+msgstr "Природні голосові дзвінки з вашим ключем OpenAI."
+
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Потрібне підключення"
@@ -10723,6 +10904,10 @@ msgstr "Потрібне ваше схвалення"
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
 msgstr "Потрібно: {names}"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Never"
+msgstr "Ніколи"
 
 #: apps/mobile/components/settings/approval-settings-rows.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
@@ -10901,6 +11086,10 @@ msgstr "Нова заявка"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "New variable"
 msgstr "Нова змінна"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Newest chat on top"
+msgstr "Найновіший чат угорі"
 
 #: apps/mobile/lib/pages/page-review-comments.tsx
 msgid "Newest comments"
@@ -11278,6 +11467,7 @@ msgid "None or other"
 msgstr "Немає або інша"
 
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: apps/web/src/pages/space/ticket-priority.ts
 msgid "Normal"
 msgstr "Звичайний"
@@ -11412,6 +11602,7 @@ msgstr "Не працює"
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/pages/space/Calendar.tsx
 #: apps/web/src/pages/space/Collections.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 msgid "Notes"
 msgstr "Нотатки"
 
@@ -11568,6 +11759,10 @@ msgstr "у день {day} о {time}"
 msgid "On hold · {clock}"
 msgstr "На утриманні · {clock}"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "On it."
+msgstr "Уже роблю."
+
 #: packages/i18n/src/cron.ts
 msgid "on the 1st at {time}"
 msgstr "1-го числа о {time}"
@@ -11590,6 +11785,7 @@ msgid "On this computer"
 msgstr "На цьому комп'ютері"
 
 #: apps/web/src/lib/calls/call-session.ts
+#: apps/web/src/pages/live/live-deps.ts
 msgid "One moment."
 msgstr "Секунду."
 
@@ -11691,8 +11887,9 @@ msgstr "Це бачите лише ви. Можна змінити або вид
 #: apps/mobile/components/cards/ImportSetupCard.tsx
 #: apps/mobile/components/computers/bot-computers.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
@@ -11958,6 +12155,10 @@ msgstr "Параметри організації"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Налаштування організації"
+
+#: apps/web/src/pages/shell/app-rail.tsx
+msgid "Organizations"
+msgstr "Організації"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Organizing your bots"
@@ -12294,6 +12495,7 @@ msgstr "Призупинити {name}"
 
 #: apps/mobile/lib/routines/routine.ts
 #: apps/web/src/pages/routines/RoutineList.tsx
+#: apps/web/src/pages/space/GoalsSection.tsx
 #: packages/i18n/src/import-need.ts
 #: packages/i18n/src/routine-approval.ts
 msgid "Paused"
@@ -12304,6 +12506,7 @@ msgid "Paused until you turn it on"
 msgstr "Призупинено, доки ви не ввімкнете"
 
 #: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Paused while you use your computer"
 msgstr "Призупинено, поки ви користуєтеся комп’ютером"
 
@@ -12341,6 +12544,11 @@ msgstr "Особисте"
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Personal access token"
 msgstr "Особистий токен доступу"
+
+#: apps/mobile/lib/inbox/inbox-spaces.ts
+#: apps/web/src/pages/shell/sidebar/use-sidebar-view.ts
+msgid "Personal assistant"
+msgstr "Особистий помічник"
 
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
@@ -12548,7 +12756,7 @@ msgid "Post comment"
 msgstr "Опублікувати коментар"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "PR reviewer"
 msgstr "Рев’юер PR"
 
@@ -12723,6 +12931,11 @@ msgstr "Профіль"
 #: packages/i18n/src/import-need.ts
 msgid "Program: {name}"
 msgstr "Програма: {name}"
+
+#. placeholder {0}: goal.title
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Progress on {0}"
+msgstr "Поступ: {0}"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -12983,6 +13196,10 @@ msgstr "Недавні платежі"
 msgid "Recent servers"
 msgstr "Недавні сервери"
 
+#: apps/web/src/pages/space/RecentWorkSection.tsx
+msgid "Recently done"
+msgstr "Нещодавно зроблено"
+
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Recommended"
@@ -13202,6 +13419,7 @@ msgstr "Віддалений сервер MCP"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/settings/TrustedLinkSitesSettings.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -13276,6 +13494,7 @@ msgstr "Вилучити {name}"
 #: apps/mobile/app/routine.tsx
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Remove {name}?"
 msgstr "Вилучити {name}?"
 
@@ -13395,6 +13614,10 @@ msgstr "Вилучити цей збережений сеанс?"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove webhook"
 msgstr "Вилучити вебхук"
+
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "Remove…"
+msgstr "Вилучити…"
 
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
@@ -13729,6 +13952,10 @@ msgstr "Відновлюємо ваш робочий простір"
 msgid "Restoring…"
 msgstr "Відновлюємо…"
 
+#: apps/web/src/pages/space/GoalsSection.tsx
+msgid "Resume"
+msgstr "Відновити"
+
 #: apps/mobile/components/inbox/bot-organize-modal.tsx
 #: apps/mobile/components/inbox/chat-menu-items.ios.tsx
 msgid "Resume notifications"
@@ -13758,12 +13985,13 @@ msgstr "Відновити сповіщення"
 #: apps/mobile/components/vault/credential-provider-vault.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 #: apps/web/src/components/vault/VaultItemActivity.tsx
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/auth/AdminDefaultsPage.tsx
@@ -13822,7 +14050,7 @@ msgid "Reviewer notes"
 msgstr "Нотатки рев'юера"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Reviews pull requests waiting on you"
 msgstr "Перевіряє pull-запити, що чекають на вас"
 
@@ -14006,6 +14234,10 @@ msgstr "Працює на вашому обліковому записі {0}."
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Запускається, коли цей бот отримує перевірене повідомлення від цього постачальника."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Safer updates on Windows"
+msgstr "Безпечніші оновлення у Windows"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-category-messages.ts
@@ -14464,10 +14696,6 @@ msgstr "Дії з розділом для {name}"
 msgid "Section name"
 msgstr "Назва розділу"
 
-#: apps/web/src/pages/shell/app-rail.tsx
-msgid "Sections"
-msgstr "Розділи"
-
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Security"
 msgstr "Безпека"
@@ -14794,6 +15022,10 @@ msgstr "Довідка з налаштування"
 msgid "Setup is busy. Try again shortly."
 msgstr "Налаштування зайняті. Спробуйте трохи згодом."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Seven free teams for work, study and home. Look under the + menu."
+msgstr "Сім безкоштовних команд для роботи, навчання та дому. Вони в меню «+»."
+
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -14928,6 +15160,10 @@ msgstr "Скорочення"
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Show"
 msgstr "Показати"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Show “{detail}”"
+msgstr "Показати «{detail}»"
 
 #. placeholder {0}: image.name
 #: apps/web/src/pages/shell/chat/image-gallery.tsx
@@ -15225,7 +15461,8 @@ msgid "sk-…"
 msgstr "sk-…"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
+#: apps/web/src/components/marketplace/team-detail.tsx
 msgid "Skill"
 msgstr "Навичка"
 
@@ -15427,7 +15664,7 @@ msgid "Sorted by {column}, descending"
 msgstr "Сортування за {column}, за спаданням"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Sorts new email and drafts the replies"
 msgstr "Сортує нову пошту й готує чернетки відповідей"
 
@@ -15903,6 +16140,10 @@ msgstr "Таблиця для посилання"
 msgid "Tables"
 msgstr "Таблиці"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tables, Board and the other Labs pages open beside your chats."
+msgstr "Таблиці, дошка та інші сторінки Labs відкриваються поруч із чатами."
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -15916,6 +16157,14 @@ msgstr "Візьміть керування, щоб редагувати"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk anytime"
 msgstr "Говоріть будь-коли"
+
+#: apps/web/src/pages/settings/LiveCallSettings.tsx
+msgid "Talk in real time. {name} charges your account for each minute."
+msgstr "Розмовляйте в реальному часі. {name} стягує плату з вашого облікового запису за кожну хвилину."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Talk to Mercury anywhere"
+msgstr "Говоріть із Mercury звідусіль"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Talk while a bot works your computer."
@@ -15963,6 +16212,14 @@ msgstr "Команда"
 msgid "Team Computer"
 msgstr "Командний комп'ютер"
 
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams"
+msgstr "Команди"
+
+#: apps/web/src/components/marketplace/marketplace-dialog.tsx
+msgid "Teams could not be loaded."
+msgstr "Не вдалося завантажити команди."
+
 #: apps/mobile/components/cards/run-error-sheet.tsx
 msgid "Technical details"
 msgstr "Технічні подробиці"
@@ -15978,13 +16235,6 @@ msgstr "Повідом нову ціну та додай посилання на
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Template"
 msgstr "Шаблон"
-
-#: apps/mobile/app/(settings)/integrations.tsx
-#: apps/mobile/app/(settings)/skills.tsx
-#: apps/web/src/components/integrations/skills-dialog.tsx
-#: apps/web/src/pages/plugins/PluginsOverlay.tsx
-msgid "Templates"
-msgstr "Шаблони"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Terminal"
@@ -16552,6 +16802,10 @@ msgstr "Цю нотатку змінено"
 msgid "This note no longer exists"
 msgstr "Цієї нотатки більше немає"
 
+#: apps/web/src/pages/live/live-deps.ts
+msgid "This one needs your approval."
+msgstr "Для цього потрібне ваше схвалення."
+
 #: apps/mobile/app/page-review.tsx
 #: apps/mobile/app/page.tsx
 #: apps/mobile/lib/pages/page-card.tsx
@@ -16712,12 +16966,16 @@ msgstr "Цей вхід за підпискою поки недоступний 
 msgid "This table was deleted or is not shared with you."
 msgstr "Цю таблицю видалено або вона недоступна вам."
 
+#: apps/web/src/components/marketplace/team-detail.tsx
+msgid "This team was just updated. Check it again."
+msgstr "Цю команду щойно оновили. Перегляньте її ще раз."
+
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
 msgstr "Цей шаблон більше недоступний."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Цей шаблон щойно оновлено. Перевірте його знову."
 
@@ -16878,6 +17136,7 @@ msgstr "Дозволи інструментів"
 
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+#: apps/web/src/pages/shell/sidebar/sidebar-apps.tsx
 msgid "Tools"
 msgstr "Інструменти"
 
@@ -16886,8 +17145,12 @@ msgstr "Інструменти"
 msgid "Tools for your bot."
 msgstr "Інструменти для вашого бота."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Tools in the sidebar"
+msgstr "Інструменти на бічній панелі"
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Topic watch"
 msgstr "Стеження за темою"
 
@@ -16939,7 +17202,7 @@ msgstr "Модель транскрипції"
 msgid "Transcription request timed out."
 msgstr "Час очікування запиту транскрипції вичерпано."
 
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription response is too large."
 msgstr "Відповідь транскрипції завелика."
 
@@ -17532,6 +17795,10 @@ msgstr "Використати мій власний сервер ntfy"
 msgid "Use my subscription or API key"
 msgstr "Використати мою підписку або ключ API"
 
+#: apps/web/src/components/call/CallCard.tsx
+msgid "Use normal voice"
+msgstr "Використати звичайний голос"
+
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Use Protected input for passwords."
 msgstr "Для паролів використовуйте захищене введення."
@@ -18073,6 +18340,18 @@ msgstr "Хто може її запустити"
 msgid "Who can view"
 msgstr "Хто може переглядати"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick can bring you something useful. Choose how often in its settings."
+msgstr "Wick може підказати щось корисне. Як часто, виберіть у його налаштуваннях."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Wick checks for you"
+msgstr "Wick перевіряє за вас"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Windows updates"
+msgstr "Оновлення Windows"
+
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
 msgstr "Відкликати"
@@ -18131,7 +18410,7 @@ msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Працює, доки цей телефон і комп’ютер підключені до тієї самої мережі Wi-Fi."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
-#: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
+#: apps/web/src/components/marketplace/parts.tsx
 msgid "Works with"
 msgstr "Працює з"
 
@@ -18165,6 +18444,11 @@ msgstr "Напишіть, що має робити ця рутина."
 #: apps/web/src/components/tour/FirstRunTour.tsx
 msgid "Write what you need. It answers in this chat."
 msgstr "Напишіть, що вам потрібно. Відповідь прийде в цей чат."
+
+#: apps/web/src/components/whats-new/catalog.ts
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Writes to you first"
+msgstr "Пише вам першим"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing {subject}"
@@ -18351,7 +18635,7 @@ msgid "Your data"
 msgstr "Ваші дані"
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
-#: apps/web/src/components/bot-templates/bot-template-copy.ts
+#: apps/web/src/components/marketplace/bot-template-copy.ts
 msgid "Your day at a glance, every weekday morning"
 msgstr "Ваш день з висоти пташиного лету, щоранку в будні"
 

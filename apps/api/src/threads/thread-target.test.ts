@@ -69,6 +69,7 @@ describe("queued run supersession", () => {
         // A worker claimed run-claimed after the read, so only run-old is still queued.
         updateManyAndReturn: vi.fn(async () => [{ id: "run-old", taskId: "task-old" }]),
       },
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn(async () => []) },
       task: { update: vi.fn().mockResolvedValue({ id: "task-1" }), updateMany: vi.fn() },
       secret: { deleteMany: vi.fn(async () => ({ count: 1 })) },
@@ -118,6 +119,7 @@ describe("reaction messages", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([]),
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue({ id: "parent" }),
         findUnique: vi.fn(
@@ -244,6 +246,7 @@ describe("reaction turns", () => {
           data.nextMessageSeq ? { nextMessageSeq: 9 } : { nextEventSeq: 4 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi
           .fn()
@@ -704,6 +707,7 @@ describe("threadSnapshot", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([]),
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn().mockResolvedValue([]) },
       event: { findFirst: vi.fn().mockResolvedValue({ seq: 8 }), findMany: findManyEvents },
       run: { findFirst: botRunFindFirst(runs), findMany: groupRunFindMany({ active: runs }) },
@@ -760,6 +764,7 @@ describe("threadSnapshot", () => {
         spaceMember: { count: vi.fn().mockResolvedValue(1) },
         $executeRaw: vi.fn(async () => 0),
         $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+        agentImport: { findMany: async () => [] },
         message: { findMany: vi.fn().mockResolvedValue([]) },
         event: {
           findFirst: vi.fn().mockResolvedValue({ seq: 4 }),
@@ -849,6 +854,7 @@ describe("threadSnapshot", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn().mockResolvedValue([]) },
       event: {
         findFirst: vi.fn().mockResolvedValue(null),
@@ -930,6 +936,7 @@ describe("threadSnapshot", () => {
               spaceMember: { count: vi.fn().mockResolvedValue(1) },
               $executeRaw: vi.fn(async () => 0),
               $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+              agentImport: { findMany: async () => [] },
               message: { findMany: vi.fn().mockResolvedValue([]) },
               event: {
                 findFirst: vi.fn().mockResolvedValue(null),
@@ -979,6 +986,7 @@ describe("threadSnapshot", () => {
                 spaceMember: { count: vi.fn().mockResolvedValue(1) },
                 $executeRaw: vi.fn(async () => 0),
                 $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+                agentImport: { findMany: async () => [] },
                 message: { findMany: vi.fn().mockResolvedValue([]) },
                 event: {
                   findFirst: vi.fn().mockResolvedValue(null),
@@ -1043,6 +1051,7 @@ describe("threadSnapshot", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn().mockResolvedValue([]) },
       event: {
         findFirst: vi.fn().mockResolvedValue(null),
@@ -1462,6 +1471,7 @@ describe("threadSnapshot", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn().mockResolvedValue([]) },
       event: {
         findFirst: vi.fn().mockResolvedValue({ seq: 12 }),
@@ -1517,6 +1527,7 @@ describe("threadSnapshot", () => {
       spaceMember: { count: vi.fn().mockResolvedValue(1) },
       $executeRaw: vi.fn(async () => 0),
       $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn().mockResolvedValue([]) },
       event: {
         findFirst: vi.fn().mockResolvedValue({ seq: 12 }),
@@ -1654,6 +1665,7 @@ function groupPrisma(findManyRuns: ReturnType<typeof groupRunFindMany>) {
     spaceMember: { count: vi.fn().mockResolvedValue(1) },
     $executeRaw: vi.fn(async () => 0),
     $queryRaw: vi.fn().mockResolvedValue([{ id: "thread-1" }]),
+    agentImport: { findMany: async () => [] },
     message: { findMany: vi.fn().mockResolvedValue([]) },
     event: {
       findFirst: vi.fn().mockResolvedValue(null),
@@ -1693,6 +1705,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           create: vi.fn().mockResolvedValue({
             id: "msg-1",
@@ -1744,6 +1757,7 @@ describe("sendThreadMessage", () => {
         },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -1852,6 +1866,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -1916,6 +1931,7 @@ describe("sendThreadMessage", () => {
       },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -2022,6 +2038,7 @@ describe("sendThreadMessage", () => {
   it("replays every answered waiting run from a free-text send receipt", async () => {
     const enqueue = vi.fn().mockResolvedValue(undefined);
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: {
         findUnique: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -2133,6 +2150,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -2210,6 +2228,7 @@ describe("sendThreadMessage", () => {
       },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -2339,6 +2358,7 @@ describe("sendThreadMessage", () => {
           $executeRaw: vi.fn(async () => 0),
           $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
           thread: { update: vi.fn().mockResolvedValue({ nextMessageSeq: 4, nextEventSeq: 5 }) },
+          agentImport: { findMany: async () => [] },
           message: {
             create: vi.fn().mockResolvedValue({ id: "msg-new", seq: 3 }),
             findMany: vi.fn().mockResolvedValue([ask]),
@@ -2388,6 +2408,7 @@ describe("sendThreadMessage", () => {
           },
         };
         const prisma = {
+          agentImport: { findMany: async () => [] },
           message: { findUnique: vi.fn().mockResolvedValue(null) },
           $transaction: vi.fn(async (work: (client: typeof tx) => unknown) => work(tx)),
         } as unknown as PrismaClient;
@@ -2461,6 +2482,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -2498,6 +2520,7 @@ describe("sendThreadMessage", () => {
       event: { create: vi.fn().mockResolvedValue({ seq: 2, threadId: "thread-1" }) },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -2556,6 +2579,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           create: vi.fn().mockResolvedValue({
             id: "msg-1",
@@ -2609,6 +2633,7 @@ describe("sendThreadMessage", () => {
         },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -2743,6 +2768,7 @@ describe("sendThreadMessage", () => {
           .mockResolvedValueOnce({ nextMessageSeq: 2 })
           .mockResolvedValueOnce({ nextEventSeq: 3 }),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -2776,6 +2802,7 @@ describe("sendThreadMessage", () => {
       task: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -2840,6 +2867,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           create: vi.fn().mockResolvedValue({
             id: "msg-1",
@@ -2882,6 +2910,7 @@ describe("sendThreadMessage", () => {
         },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -2943,6 +2972,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -2998,6 +3028,7 @@ describe("sendThreadMessage", () => {
       $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3041,6 +3072,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -3099,6 +3131,7 @@ describe("sendThreadMessage", () => {
       $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3154,6 +3187,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           create: vi.fn().mockResolvedValue({
             id: "msg-1",
@@ -3214,6 +3248,7 @@ describe("sendThreadMessage", () => {
         $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -3349,6 +3384,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -3391,6 +3427,7 @@ describe("sendThreadMessage", () => {
       },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3454,6 +3491,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: 2 } : { nextEventSeq: 3 },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         create: vi.fn().mockResolvedValue({
           id: "msg-1",
@@ -3507,6 +3545,7 @@ describe("sendThreadMessage", () => {
       },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3570,6 +3609,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findMany: vi.fn().mockResolvedValue([]),
         create: vi.fn().mockResolvedValue({
@@ -3622,6 +3662,7 @@ describe("sendThreadMessage", () => {
       },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3676,6 +3717,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findMany: vi.fn().mockResolvedValue([]),
         create: vi.fn().mockResolvedValue({
@@ -3742,6 +3784,7 @@ describe("sendThreadMessage", () => {
       $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3788,6 +3831,7 @@ describe("sendThreadMessage", () => {
   });
   it("rejects a quote excerpt without a reply target", async () => {
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(),
     } as unknown as PrismaClient;
@@ -3824,6 +3868,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue({
           id: "parent",
@@ -3856,6 +3901,7 @@ describe("sendThreadMessage", () => {
       steeringMessage: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -3924,6 +3970,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue(null),
         update: vi.fn(),
@@ -3953,6 +4000,7 @@ describe("sendThreadMessage", () => {
     // Who to tell about the message: Ada's teammate.
     const members = vi.fn().mockResolvedValue([{ userId: "user-1" }, { userId: "user-2" }]);
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       spaceMember: { findMany: members },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
@@ -4000,6 +4048,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue(null),
         update: vi.fn(),
@@ -4027,6 +4076,7 @@ describe("sendThreadMessage", () => {
       steeringMessage: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -4068,6 +4118,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           findFirst: vi.fn().mockResolvedValue({
             id: "parent",
@@ -4100,6 +4151,7 @@ describe("sendThreadMessage", () => {
         steeringMessage: { create: vi.fn() },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -4153,6 +4205,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         // The parent was deleted (or paged out) between arming and send.
         findFirst: vi.fn().mockResolvedValue(null),
@@ -4182,6 +4235,7 @@ describe("sendThreadMessage", () => {
       steeringMessage: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -4246,6 +4300,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           findFirst: vi.fn().mockResolvedValue({
             id: "parent",
@@ -4283,6 +4338,7 @@ describe("sendThreadMessage", () => {
         steeringMessage: { create: vi.fn() },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -4362,6 +4418,7 @@ describe("sendThreadMessage", () => {
             data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
           ),
         },
+        agentImport: { findMany: async () => [] },
         message: {
           findFirst: vi.fn().mockResolvedValue({
             id: "parent",
@@ -4394,6 +4451,7 @@ describe("sendThreadMessage", () => {
         steeringMessage: { create: vi.fn() },
       };
       const prisma = {
+        agentImport: { findMany: async () => [] },
         message: { findUnique: vi.fn().mockResolvedValue(null) },
         $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
       } as unknown as PrismaClient;
@@ -4453,6 +4511,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue({
           id: "parent",
@@ -4490,6 +4549,7 @@ describe("sendThreadMessage", () => {
       steeringMessage: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -4547,6 +4607,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue({
           id: "parent",
@@ -4579,6 +4640,7 @@ describe("sendThreadMessage", () => {
       steeringMessage: { create: vi.fn() },
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -4621,6 +4683,7 @@ describe("sendThreadMessage", () => {
           data.nextMessageSeq ? { nextMessageSeq: ++messageSeq } : { nextEventSeq: ++eventSeq },
         ),
       },
+      agentImport: { findMany: async () => [] },
       message: {
         findFirst: vi.fn().mockResolvedValue({
           id: "parent",
@@ -4667,6 +4730,7 @@ describe("sendThreadMessage", () => {
       $queryRaw: vi.fn().mockResolvedValue([{ id: "group-1" }]),
     };
     const prisma = {
+      agentImport: { findMany: async () => [] },
       message: { findUnique: vi.fn().mockResolvedValue(null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     } as unknown as PrismaClient;
@@ -4757,6 +4821,7 @@ describe("stopThreadRuns", () => {
       thread: {
         update: vi.fn(async () => ({ nextEventSeq: ++nextEventSeq })),
       },
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn(async () => []) },
       run: {
         findMany: vi.fn().mockResolvedValue([]),
@@ -4894,6 +4959,7 @@ describe("stopThreadRuns", () => {
       thread: {
         update: vi.fn(async () => ({ nextEventSeq: ++nextEventSeq })),
       },
+      agentImport: { findMany: async () => [] },
       message: { findMany: vi.fn(async () => []) },
       run: {
         findMany: vi.fn().mockResolvedValue([
@@ -5164,6 +5230,7 @@ describe("helper snapshot settlement", () => {
         spaceMember: { count: vi.fn().mockResolvedValue(1) },
         $executeRaw: vi.fn(async () => 0),
         $queryRaw: vi.fn().mockResolvedValue([]),
+        agentImport: { findMany: async () => [] },
         message: { findMany: vi.fn().mockResolvedValue([]) },
         event: {
           findFirst: vi.fn().mockResolvedValue({ seq: 2 }),

@@ -1,6 +1,7 @@
 import type { ConnectorTool } from "@lares/adapter-kit";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
+  CheckInLevelSchema,
   ComputerModeSchema,
   MAX_MORE_ASK_QUESTIONS,
   MemoryScopeSchema,
@@ -128,6 +129,7 @@ function builtinParameters(tool: ConnectorTool) {
       use_attached_image: Type.Optional(Type.Boolean()),
       notifyOnFinish: Type.Optional(Type.Boolean()),
       dailyCheckIns: Type.Optional(Type.Boolean()),
+      checkInLevel: Type.Optional(stringEnum(CheckInLevelSchema.options, {})),
       model: Type.Optional(Type.String()),
       thinkingLevel: Type.Optional(stringEnum(ThinkingLevelSchema.options, {})),
       readAloud: Type.Optional(Type.Boolean()),
@@ -472,6 +474,7 @@ export function prepareFleetArguments(
     if (argumentGiven(raw[key])) out[key] = raw[key];
   }
   if (argumentGiven(raw.dailyCheckIns)) out.dailyCheckIns = raw.dailyCheckIns;
+  if (argumentGiven(raw.checkInLevel)) out.checkInLevel = raw.checkInLevel;
   const notify = raw.notifyOnFinish ?? raw.notify_on_finish;
   if (argumentGiven(notify)) out.notifyOnFinish = notify;
   // The read pager's offset is a number; the handler validates it.

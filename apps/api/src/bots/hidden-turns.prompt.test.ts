@@ -50,10 +50,10 @@ describe("hidden turn prompts", () => {
     expect(noName).not.toContain("first name");
   });
 
-  it("asks a new account's assistant for a name and work, not for a job", () => {
+  it("asks a new account's assistant for a name and a first task, not for a job", () => {
     const input = { userName: "Ada", spaceName: null, firstBot: true };
     const prompt = botIntroPrompt({ ...input, disabledBuiltinTools: [] });
-    expect(prompt).toContain("asks what to call them and what they do");
+    expect(prompt).toContain("asks what to call them and what they would like off their plate");
     expect(prompt).toContain("Call ask_user right away");
     expect(prompt).not.toContain("what they want you for");
     expect(prompt).not.toContain("update_bot");

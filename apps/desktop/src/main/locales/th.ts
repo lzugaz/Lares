@@ -64,6 +64,8 @@ export const TH_MESSAGES: Record<string, string> = {
   "This update could not be verified. Reinstall Lares from a trusted download.":
     "ตรวจสอบการอัปเดตนี้ไม่สำเร็จ โปรดติดตั้ง Lares ใหม่จากแหล่งดาวน์โหลดที่เชื่อถือได้",
   "The update could not be completed. Try again later.": "ทำการอัปเดตไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+  "Windows blocked the update. This version of Lares still works.":
+    "Windows บล็อกการอัปเดต Lares เวอร์ชันนี้ยังใช้งานได้",
   "Could not reach the update server.": "เข้าถึงเซิร์ฟเวอร์อัปเดตไม่สำเร็จ",
   "Allow local computer access?": "อนุญาตให้เข้าถึงคอมพิวเตอร์ในเครื่องไหม",
   "Allow bots to use this computer?": "อนุญาตให้บอทใช้คอมพิวเตอร์เครื่องนี้ไหม",

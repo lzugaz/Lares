@@ -72,6 +72,8 @@ export const PL_MESSAGES: Record<string, string> = {
     "Nie udało się zweryfikować aktualizacji. Zainstaluj Lares ponownie z zaufanego źródła.",
   "The update could not be completed. Try again later.":
     "Nie udało się dokończyć aktualizacji. Spróbuj ponownie później.",
+  "Windows blocked the update. This version of Lares still works.":
+    "System Windows zablokował aktualizację. Ta wersja Lares nadal działa.",
   "Could not reach the update server.": "Nie udało się połączyć z serwerem aktualizacji.",
 
   // Computer access
