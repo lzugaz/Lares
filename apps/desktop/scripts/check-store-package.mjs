@@ -92,6 +92,13 @@ async function stop(list) {
   await delay(2000);
 }
 
+/** The words in a process's window, read as a screen reader would. */
+function windowText(id) {
+  return powershell(
+    `Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; $w = [System.Windows.Automation.AutomationElement]::FromHandle((Get-Process -Id ${id}).MainWindowHandle); ($w.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | % { $_.Current.Name } | ? { $_ }) -join ' | '`,
+  );
+}
+
 function screenshot(name) {
   try {
     powershell(
@@ -201,6 +208,8 @@ await until(
   "The Store app did not say the other copy is open.",
 );
 screenshot("other-copy-open");
+const said = windowText(fromStore().find((each) => each.title === "Lares can't start yet").id);
+check(said.includes("Another copy of Lares is open"), `it says why: ${said}`);
 check(!existsSync(storeData), "with the normal app open, no data folder was made");
 await stop(fromStore);
 for (const { id } of fromInstaller())
@@ -294,8 +303,8 @@ await until(
   60_000,
   "The packaged screen driver did not run.",
 );
-const said = readFileSync(answer, "utf8").trim();
-check(said.includes("1.0.2"), `the packaged screen driver runs: ${said.slice(0, 120)}`);
+const version = readFileSync(answer, "utf8").trim();
+check(version.includes("1.0.2"), `the packaged screen driver runs: ${version.slice(0, 120)}`);
 
 // 6. A second start keeps the folder it has.
 await stop(fromStore);
