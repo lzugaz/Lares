@@ -242,6 +242,18 @@ interface LaresDesktopLive {
   onControl: (listener: (control: DesktopLiveControl) => void) => () => void;
 }
 
+export type DesktopAlwaysOnState = {
+  enabled: boolean;
+  /**
+   * What closing the lid does while the switch is on and the computer is plugged in: `kept`
+   * awake, `sleeps`, `refused` when the system would not allow the change, or `none` without one.
+   */
+  lid: "kept" | "sleeps" | "refused" | "none";
+  onBattery: boolean;
+  /** Why the switch turned itself off. */
+  problem: "hold" | "signIn" | null;
+};
+
 export interface LaresDesktop {
   /** Absent on older desktop releases and where the screen cannot be worked. */
   live?: LaresDesktopLive;
@@ -252,6 +264,13 @@ export interface LaresDesktop {
     /** Null unless Lares runs on this computer, where staying awake lets bots finish. */
     state: () => Promise<{ enabled: boolean } | null>;
     update: (enabled: boolean) => Promise<{ enabled: boolean } | null>;
+  };
+  /** Absent on older desktop releases. */
+  alwaysOn?: {
+    /** Null unless Lares runs on this computer. */
+    state: () => Promise<DesktopAlwaysOnState | null>;
+    update: (enabled: boolean) => Promise<DesktopAlwaysOnState | null>;
+    onChange: (listener: () => void) => () => void;
   };
   /** Optional for older desktop releases. Returns false when the native write is refused. */
   clipboard?: {

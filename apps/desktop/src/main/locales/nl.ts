@@ -283,4 +283,9 @@ export const NL_MESSAGES: Record<string, string> = {
     "Naar het voorste venster kijken wanneer je de sneltoets indrukt?",
   "Let {bot} use this computer until you stop?":
     "{bot} deze computer laten gebruiken tot je stopt?",
+  "Always on": "Altijd aan",
+  "Keep this computer on?": "Deze computer aan laten staan?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Hij blijft wakker met het deksel dicht zolang de stekker erin zit. Als je Altijd aan uitzet, wordt die Windows-instelling hersteld.",
+  "Turn On": "Aanzetten",
 };

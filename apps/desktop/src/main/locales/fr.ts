@@ -282,4 +282,9 @@ export const FR_MESSAGES: Record<string, string> = {
     "Regarder la fenêtre au premier plan quand vous appuyez sur le raccourci ?",
   "Let {bot} use this computer until you stop?":
     "Laisser {bot} utiliser cet ordinateur jusqu’à ce que vous l’arrêtiez ?",
+  "Always on": "Toujours actif",
+  "Keep this computer on?": "Laisser cet ordinateur allumé ?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Il restera actif capot fermé tant qu’il est branché. Désactiver Toujours actif rétablit ce réglage Windows.",
+  "Turn On": "Activer",
 };

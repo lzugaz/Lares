@@ -282,4 +282,9 @@ export const RU_MESSAGES: Record<string, string> = {
     "Смотреть на переднее окно при нажатии сочетания клавиш?",
   "Let {bot} use this computer until you stop?":
     "Разрешить боту {bot} пользоваться этим компьютером, пока вы его не остановите?",
+  "Always on": "Всегда включён",
+  "Keep this computer on?": "Не выключать этот компьютер?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Он не будет засыпать с закрытой крышкой, пока подключён к сети. Если отключить «Всегда включён», этот параметр Windows вернётся в прежнее состояние.",
+  "Turn On": "Включить",
 };

@@ -2043,6 +2043,10 @@ msgstr "हमेशा अनुमत"
 msgid "Always ask"
 msgstr "हमेशा पूछें"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "हमेशा चालू"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "आवाज़ सेटिंग्स बंद करें"
 msgid "Close without saving?"
 msgstr "बिना सहेजे बंद करें?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "ढक्कन बंद करने पर यह स्लीप में चला जाता है।"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "आमंत्रण रद्द नहीं हो सका"
 msgid "Could not cancel invites"
 msgstr "आमंत्रण रद्द नहीं हो सके"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9431,6 +9440,10 @@ msgstr "सब कुछ इसी कंप्यूटर पर रखें"
 msgid "Keep inline"
 msgstr "इनलाइन रखें"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "इसे प्लग इन और ढक्कन खुला रखें। ढक्कन बंद करने, स्लीप, बंद करने या बैटरी खत्म होने पर यह रुक जाता है।"
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -11755,6 +11768,10 @@ msgstr "{name} के साथ कॉल पर"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "शेड्यूल पर"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "बैटरी पर, ढक्कन बंद करने से यह स्लीप में चला जाता है।"
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15544,6 +15561,10 @@ msgstr "{0} को छोड़ा गया"
 msgid "Skipped {items}"
 msgstr "छोड़े गए: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "स्लीप या बंद करने पर यह फिर भी रुक जाता है।"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "लॉक करने के लिए ऊपर खिसकाएँ"
@@ -15890,6 +15911,10 @@ msgstr "राज्य या क्षेत्र"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "स्थिति"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "प्लग इन रहने पर ढक्कन बंद होने पर भी जागता रहता है। स्लीप, बंद करने या बैटरी खत्म होने पर यह फिर भी रुक जाता है।"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17356,6 +17381,14 @@ msgstr "चालू करें"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "सामने वाली विंडो के बारे में पूछने के लिए शॉर्टकट चालू करें।"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "बंद हो गया: साइन इन करने पर Lares को शुरू होने की अनुमति नहीं है।"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "बंद हो गया: इस कंप्यूटर ने जागते रहने से मना कर दिया।"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "रूटीन बंद करने से उसका चल रहा काम भी रुक जाता है।"
@@ -18352,6 +18385,10 @@ msgstr "Wick आपके लिए कुछ उपयोगी ला सक�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick आपके लिए जाँच करता है"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows ने ढक्कन का बदलाव नहीं होने दिया। ढक्कन बंद करने पर यह स्लीप में चला जाता है।"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

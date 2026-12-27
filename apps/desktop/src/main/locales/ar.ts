@@ -279,4 +279,9 @@ export const AR_MESSAGES: Record<string, string> = {
     "هل تريد النظر إلى النافذة الأمامية عند الضغط على الاختصار؟",
   "Let {bot} use this computer until you stop?":
     "هل تريد السماح لـ {bot} باستخدام هذا الكمبيوتر إلى أن توقفه؟",
+  "Always on": "التشغيل الدائم",
+  "Keep this computer on?": "إبقاء هذا الكمبيوتر قيد التشغيل؟",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "سيبقى مستيقظًا والغطاء مغلق ما دام موصولاً بالكهرباء. إيقاف التشغيل الدائم يعيد إعداد Windows هذا إلى ما كان عليه.",
+  "Turn On": "تشغيل",
 };
