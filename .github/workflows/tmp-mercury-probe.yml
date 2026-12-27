@@ -1,0 +1,57 @@
+name: tmp-mercury-probe
+on:
+  push:
+    branches: [claude/mercury-works]
+    paths: [.github/workflows/tmp-mercury-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Facts
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          Get-ChildItem "$env:windir\schemas\CodeIntegrity\ExamplePolicies"
+          if (Test-Path "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml") { Get-Content "$env:windir\schemas\CodeIntegrity\ExamplePolicies\SmartAppControl.xml" | Select-String -Pattern "<Option>|<Signer |FriendlyName" | Select-Object -First 60 }
+          Get-Command CiTool.exe
+      - name: An unsigned program, then a policy that denies it
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location $env:RUNNER_TEMP
+          Invoke-WebRequest https://github.com/vercel-labs/agent-desktop/releases/download/v1.0.2/agent-desktop-v1.0.2-x86_64-pc-windows-msvc.tar.gz -OutFile d.tar.gz
+          tar -xzf d.tar.gz agent-desktop.exe
+          Get-AuthenticodeSignature .\agent-desktop.exe | Format-List Status
+          .\agent-desktop.exe --version
+          New-Item -ItemType Directory deny | Out-Null
+          Copy-Item agent-desktop.exe deny\
+          $rules = New-CIPolicyRule -DriverFilePath "$env:RUNNER_TEMP\deny\agent-desktop.exe" -Level Hash -Deny
+          Copy-Item "$env:windir\schemas\CodeIntegrity\ExamplePolicies\AllowAll.xml" policy.xml
+          Merge-CIPolicy -OutputFilePath merged.xml -PolicyPaths policy.xml -Rules $rules | Out-Null
+          Set-CIPolicyIdInfo -FilePath merged.xml -ResetPolicyID -PolicyName "lares-ci-deny"
+          Set-RuleOption -FilePath merged.xml -Option 0
+          Set-RuleOption -FilePath merged.xml -Option 16
+          Set-RuleOption -FilePath merged.xml -Option 3 -Delete
+          Set-RuleOption -FilePath merged.xml -Option 6
+          ConvertFrom-CIPolicy merged.xml policy.cip | Out-Null
+          CiTool.exe --update-policy "$env:RUNNER_TEMP\policy.cip" -json
+      - name: What the policy does
+        shell: pwsh
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          Set-Content probe.cjs @'
+          const { execFile, spawn } = require("node:child_process");
+          try {
+            const c = execFile(process.argv[2], ["--version"], (e, o) => console.log("callback", e && e.code, e && e.syscall, e && e.message, o));
+            c.on("error", (e) => console.log("error event", e.code, e.syscall));
+          } catch (e) { console.log("thrown", e.code, e.errno, e.syscall, e.message); }
+          '@
+          node probe.cjs "$env:RUNNER_TEMP\agent-desktop.exe"
+          $ps = "$env:windir\System32\WindowsPowerShell\v1.0\powershell.exe"
+          & $ps -NoProfile -NonInteractive -Command '$ExecutionContext.SessionState.LanguageMode'
+          & $ps -NoProfile -NonInteractive -Command '$ErrorActionPreference=''Stop''; $s = [Activator]::CreateInstance([Type]::GetTypeFromProgID(''Shell.Application'')); $s.NameSpace(''shell:AppsFolder'').Items().Count'
+          exit 0
