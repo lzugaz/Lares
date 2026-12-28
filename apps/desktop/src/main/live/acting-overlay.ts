@@ -1,8 +1,8 @@
 import { bestEffort, getLogger } from "@lares/logging";
 import type { BrowserWindow, Display } from "electron";
 import { screen } from "electron";
+import { actingOverlayUrl } from "./acting-page.js";
 import { overlayWindow } from "./live-marks.js";
-import { actingOverlayUrl } from "./live-overlay.js";
 
 /** A task that says nothing for this long was lost, and its frame goes with it. */
 const LOST_AFTER_MS = 2 * 60_000;
