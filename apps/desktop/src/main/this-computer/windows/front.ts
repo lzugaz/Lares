@@ -82,6 +82,8 @@ function character(unit: string): KeyInput[] {
 interface WindowsFrontOptions {
   /** Bound when first asked for, so nothing of Windows loads until then. */
   system: () => WindowsSystem;
+  /** Absent in tests that stand in for Windows. */
+  atAddressBar?: () => boolean;
   /** This app's own process, whose windows are never driven. */
   selfPid: number;
   /** Runs pointer input with this app's own windows out of the pointer's way. */
@@ -248,6 +250,7 @@ export function windowsFront(options: WindowsFrontOptions): HostScreenFront {
 
   return {
     verifies: true,
+    ...(options.atAddressBar ? { atAddressBar: options.atAddressBar } : {}),
     windows: async () => list(),
     focus,
     async perform(window, step, signal) {

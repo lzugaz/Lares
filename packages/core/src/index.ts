@@ -60,6 +60,7 @@ export * from "./calls/group-call.js";
 export * from "./calls/screen-share-frames.js";
 export * from "./calls/screen-share-gate.js";
 export * from "./calls/screen-share-hold.js";
+export * from "./calls/send-word.js";
 export * from "./calls/speech-feed.js";
 export * from "./calls/speech-locale.js";
 export * from "./calls/speech-rate.js";

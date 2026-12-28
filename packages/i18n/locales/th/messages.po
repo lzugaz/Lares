@@ -79,6 +79,11 @@ msgstr "{0, plural, other {เพจ # หน้า}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, other {รหัสผ่านและคีย์ # รายการ}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, other {# ผลลัพธ์}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -7981,8 +7986,8 @@ msgid "Listening"
 msgstr "กำลังฟัง"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "กำลังฟัง พูดหรือพิมพ์ได้เลย"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "กำลังฟัง พูดว่า “{sendWord}” หรือหยุดสักครู่"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -9406,6 +9411,10 @@ msgstr "ไม่รีเซ็ต"
 msgid "No results"
 msgstr "ไม่มีผลลัพธ์"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "ยังไม่พบผลลัพธ์"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "ยังไม่มีรูทีน"
@@ -9727,6 +9736,10 @@ msgstr "ออฟไลน์"
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "ความคิดเห็นก่อนหน้า"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "ข้อความที่เก่ากว่า"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -12111,10 +12124,6 @@ msgstr "ค้นหาอาร์ติแฟกต์"
 msgid "Search artifacts…"
 msgstr "ค้นหาอาร์ติแฟกต์…"
 
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
-msgid "Search bots"
-msgstr "ค้นหาบอท"
-
 #: apps/web/src/pages/shell/command-palette.tsx
 msgid "Search bots, actions, and settings"
 msgstr "ค้นหาบอท การทำงาน และการตั้งค่า"
@@ -12123,6 +12132,10 @@ msgstr "ค้นหาบอท การทำงาน และการต�
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "ค้นหาตามโดเมน"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "ค้นหาในแชต"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -12259,6 +12272,11 @@ msgstr "เลือกแล้ว"
 msgid "Self-hosted"
 msgstr "โฮสต์เอง"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "ส่ง"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
@@ -12362,8 +12380,14 @@ msgstr "กำลังส่ง…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
+msgstr "ส่งแล้ว"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
 msgstr "ส่งแล้ว"
 
 #: packages/i18n/src/routine-approval.ts

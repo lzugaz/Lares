@@ -177,7 +177,7 @@ export function ScreenHelperView({
         <p className="text-body text-muted-foreground">{t`Stopped`}</p>
       ) : status === "done" ? (
         <p className="text-body text-muted-foreground">
-          {state.declined ? t`Nothing was done.` : t`Done`}
+          {state.declined ? t`Nothing was done.` : state.unchecked ? t`Sent` : t`Done`}
         </p>
       ) : null}
     </>

@@ -85,6 +85,11 @@ msgstr "{0, plural, other {# trang}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, other {# mật khẩu và khóa}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, other {# kết quả}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -7987,8 +7992,8 @@ msgid "Listening"
 msgstr "Đang nghe"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Đang nghe. Hãy nói hoặc gõ."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Đang nghe. Nói “{sendWord}” hoặc ngừng một chút."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -9412,6 +9417,10 @@ msgstr "Không đặt lại"
 msgid "No results"
 msgstr "Không có kết quả"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Chưa có kết quả"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Chưa có tác vụ định kỳ"
@@ -9733,6 +9742,10 @@ msgstr "Ngoại tuyến"
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Bình luận cũ hơn"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Tin nhắn cũ hơn"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -12117,10 +12130,6 @@ msgstr "Tìm tác phẩm"
 msgid "Search artifacts…"
 msgstr "Tìm tác phẩm…"
 
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
-msgid "Search bots"
-msgstr "Tìm trợ lý"
-
 #: apps/web/src/pages/shell/command-palette.tsx
 msgid "Search bots, actions, and settings"
 msgstr "Tìm trợ lý, thao tác và cài đặt"
@@ -12129,6 +12138,10 @@ msgstr "Tìm trợ lý, thao tác và cài đặt"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Tìm theo tên miền"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Tìm trong các cuộc trò chuyện"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -12265,6 +12278,11 @@ msgstr "Đã chọn"
 msgid "Self-hosted"
 msgstr "Tự lưu trữ"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "gửi"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
@@ -12368,9 +12386,15 @@ msgstr "Đang gửi…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Đã gửi"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Đã gửi."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

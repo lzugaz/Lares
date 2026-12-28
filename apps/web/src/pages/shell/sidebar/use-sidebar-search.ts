@@ -1,7 +1,7 @@
 import { useTimeout } from "@lares/chat-ui/hooks";
 import type { SearchHit } from "@lares/contracts";
 import { SEARCH_QUERY_MAX_LENGTH } from "@lares/contracts";
-import { sliceWellFormed } from "@lares/core";
+import { searchHitListKey, sliceWellFormed } from "@lares/core";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ActivityListFilters } from "../../../lib/activity-list-filters";
 import { emptyActivityFilters } from "../../../lib/activity-list-filters";
@@ -24,6 +24,9 @@ export function useSidebarSearch({
     request: object;
     hits: SearchHit[];
     error: string | null;
+    nextCursor: string | null;
+    /** The request for older messages: in flight, or why it failed. */
+    more?: "loading" | { error: string };
   } | null>(null);
   const [searchAttempt, setSearchAttempt] = useState(0);
   const activityMode = activityModePreference.use();
@@ -69,16 +72,52 @@ export function useSidebarSearch({
           { signal: abort.signal },
         )
         .then((result) => {
-          if (!abort.signal.aborted) setSearchResult({ request, hits: result.hits, error: null });
+          if (!abort.signal.aborted)
+            setSearchResult({
+              request,
+              hits: result.hits,
+              error: null,
+              nextCursor: result.nextCursor ?? null,
+            });
         })
         .catch((error: unknown) => {
           if (!abort.signal.aborted)
-            setSearchResult({ request, hits: [], error: errorText(error) });
+            setSearchResult({ request, hits: [], error: errorText(error), nextCursor: null });
         });
     },
     request ? 200 : null,
     request,
   );
+
+  function loadMoreHits() {
+    const abort = searchAbort.current;
+    const cursor = currentResult?.nextCursor;
+    if (!abort || !request || !cursor || currentResult.more === "loading") return;
+    const update = (next: (result: NonNullable<typeof searchResult>) => typeof searchResult) =>
+      setSearchResult((result) => (result?.request === request ? next(result) : result));
+    update((result) => ({ ...result, more: "loading" }));
+    void rpc.search
+      .query(
+        { q: sliceWellFormed(request.query, SEARCH_QUERY_MAX_LENGTH), cursor },
+        { signal: abort.signal },
+      )
+      .then((page) => {
+        if (abort.signal.aborted) return;
+        update((result) => {
+          const shown = new Set(result.hits.map(searchHitListKey));
+          return {
+            ...result,
+            hits: [...result.hits, ...page.hits.filter((hit) => !shown.has(searchHitListKey(hit)))],
+            nextCursor: page.nextCursor ?? null,
+            more: undefined,
+          };
+        });
+      })
+      .catch((error: unknown) => {
+        if (!abort.signal.aborted)
+          update((result) => ({ ...result, more: { error: errorText(error) } }));
+      });
+  }
 
   function jumpToSearchHit(hit: SearchHit) {
     setQuery("");
@@ -100,6 +139,10 @@ export function useSidebarSearch({
     searchHits: currentResult?.hits ?? [],
     searchLoading: request !== null && currentResult === null,
     searchError: currentResult?.error ?? null,
+    hasMoreHits: Boolean(currentResult?.nextCursor),
+    loadingMoreHits: currentResult?.more === "loading",
+    moreHitsError: typeof currentResult?.more === "object" ? currentResult.more.error : null,
+    loadMoreHits,
     retrySearch: () => setSearchAttempt((attempt) => attempt + 1),
     showSpaceSearch,
     jumpToSearchHit,

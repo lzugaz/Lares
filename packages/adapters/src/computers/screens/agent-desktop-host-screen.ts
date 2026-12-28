@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { rm } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pollUntil } from "@lares/core/retry";
+import { bestEffort } from "@lares/logging";
 import { getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
 import type {
   HostScreen,
@@ -37,6 +38,8 @@ export interface AgentDesktopHostScreenOptions {
   selfPid: number;
   /** Absent where nothing can be drawn over the screen. */
   mark?: HostScreenMark;
+  /** Where an action clicks or types; never waited on. */
+  pointer?: (spot: { x: number; y: number }, click: boolean) => void;
   /** Runs physical input with this app's own windows out of the pointer's way. */
   clearOfOwnWindows?: <T>(work: () => Promise<T>) => Promise<T>;
   /** Shrinks a PNG so its long edge is at most `maxDimension`. */
@@ -693,6 +696,21 @@ export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOpti
     }
   }
 
+  /** Shows where an action lands, beside the action rather than before it. */
+  function showAt(found: Target, action: HostScreenAction, signal: AbortSignal) {
+    const show = options.pointer;
+    if (!show || (action.kind !== "click" && action.kind !== "type")) return;
+    const click = action.kind === "click";
+    const element = action.element === undefined ? undefined : ref(found, action.element);
+    if (element)
+      void bestEffort(
+        "show where Mercury is working",
+        centre(found.name, element, signal).then((spot) => show(spot, click)),
+      );
+    else if (action.kind === "click" && action.x !== undefined && action.y !== undefined)
+      show(onScreen(found, action.x, action.y), click);
+  }
+
   /** What `perform` refuses or can only do unseen, done with the person's mouse and keyboard. */
   async function performByHand(found: Target, action: HostScreenAction, signal: AbortSignal) {
     const run = (...args: string[]) => call(found.name, args, signal);
@@ -792,6 +810,7 @@ export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOpti
         actions,
         async (action) => {
           const found = await target(app, scope.signal, byHand);
+          if (byHand) showAt(found, action, scope.signal);
           if (byHand) await clear(() => performByHand(found, action, scope.signal));
           else await perform(found, action, scope.signal);
         },

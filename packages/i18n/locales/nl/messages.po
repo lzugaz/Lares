@@ -85,6 +85,11 @@ msgstr "{0, plural, one {# pagina} other {# pagina's}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# wachtwoord of sleutel} other {# wachtwoorden en sleutels}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# resultaat} other {# resultaten}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -7987,8 +7992,8 @@ msgid "Listening"
 msgstr "Luistert"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Aan het luisteren. Spreek of typ."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Ik luister. Zeg ‘{sendWord}’ of wacht even."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -9412,6 +9417,10 @@ msgstr "Niet resetten"
 msgid "No results"
 msgstr "Geen resultaten"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Nog geen resultaten"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Nog geen routines"
@@ -9733,6 +9742,10 @@ msgstr "Offline"
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Oudere opmerkingen"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Oudere berichten"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -12117,10 +12130,6 @@ msgstr "Artefacten zoeken"
 msgid "Search artifacts…"
 msgstr "Artefacten zoeken…"
 
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
-msgid "Search bots"
-msgstr "Bots zoeken"
-
 #: apps/web/src/pages/shell/command-palette.tsx
 msgid "Search bots, actions, and settings"
 msgstr "Bots, acties en instellingen zoeken"
@@ -12129,6 +12138,10 @@ msgstr "Bots, acties en instellingen zoeken"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Zoeken op domein"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Chats doorzoeken"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -12265,6 +12278,11 @@ msgstr "Geselecteerd"
 msgid "Self-hosted"
 msgstr "Zelf gehost"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "verstuur"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
@@ -12368,9 +12386,15 @@ msgstr "Bezig met verzenden…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Verzonden"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Verzonden."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

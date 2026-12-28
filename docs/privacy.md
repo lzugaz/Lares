@@ -55,6 +55,8 @@ These requests send no chats or files. The service that receives one sees your n
 - Setting up Lares on your computer downloads its parts from GitHub's container registry, and local
   models from the Ollama registry when you choose one. Screen control, voice and some Mac parts are
   downloaded from GitHub, and the speech-to-text model from Hugging Face.
+- On Windows, **Set up Docker for me** downloads Docker Desktop's installer from Docker
+  (desktop.docker.com), only after you agree. Docker's own terms apply to Docker Desktop.
 - The Marketplace downloads its list from uselares.dev, without your account or any identifier.
 - Plugin catalogs are read from GitHub.
 - A server may ask GitHub whether it is out of date.

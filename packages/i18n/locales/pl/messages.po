@@ -85,6 +85,11 @@ msgstr "{0, plural, one {# strona} few {# strony} many {# stron} other {# strony
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# hasło lub klucz} few {# hasła i klucze} many {# haseł i kluczy} other {# hasła i klucza}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -7987,8 +7992,8 @@ msgid "Listening"
 msgstr "Nasłuchiwanie"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Słucham. Mów lub pisz."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Słucham. Powiedz „{sendWord}” lub zrób pauzę."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -9412,6 +9417,10 @@ msgstr "Bez resetu"
 msgid "No results"
 msgstr "Brak wyników"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Na razie brak wyników"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Brak rutyn"
@@ -9733,6 +9742,10 @@ msgstr "Offline"
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Starsze komentarze"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Starsze wiadomości"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -12117,10 +12130,6 @@ msgstr "Szukaj artefaktów"
 msgid "Search artifacts…"
 msgstr "Szukaj artefaktów…"
 
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
-msgid "Search bots"
-msgstr "Szukaj botów"
-
 #: apps/web/src/pages/shell/command-palette.tsx
 msgid "Search bots, actions, and settings"
 msgstr "Szukaj botów, działań i ustawień"
@@ -12129,6 +12138,10 @@ msgstr "Szukaj botów, działań i ustawień"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Szukaj według domeny"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Szukaj w czatach"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -12265,6 +12278,11 @@ msgstr "Wybrano"
 msgid "Self-hosted"
 msgstr "Własny serwer"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "wyślij"
+
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/cards/PhoneCallCard.tsx
@@ -12368,9 +12386,15 @@ msgstr "Wysyłanie…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Wysłano"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Wysłano."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

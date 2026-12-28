@@ -14,6 +14,14 @@ contextBridge.exposeInMainWorld("laresSetup", {
   save: (setup) => ipcRenderer.invoke("desktop.setup.save", setup),
   quit: () => ipcRenderer.invoke("desktop.setup.quit"),
   openLink: (link) => ipcRenderer.invoke("desktop.setup.openLink", link),
+  docker: {
+    state: () => ipcRenderer.invoke("desktop.setup.docker.state"),
+    start: () => ipcRenderer.invoke("desktop.setup.docker.start"),
+    cancel: () => ipcRenderer.invoke("desktop.setup.docker.cancel"),
+    onChange: (listener) => {
+      ipcRenderer.on("desktop.setup.docker.changed", (_event, state) => listener(state));
+    },
+  },
   stack: {
     state: () => ipcRenderer.invoke("desktop.setup.stack.state"),
     start: () => ipcRenderer.invoke("desktop.setup.stack.start"),

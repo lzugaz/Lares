@@ -267,9 +267,12 @@ export function contentRoutes(ctx: RouterContext) {
       }),
     },
     search: {
-      query: authed.search.query.handler(async ({ context, input }) => ({
-        hits: await querySpaceSearch(deps.prisma, context.actor, input.q, context.signal),
-      })),
+      query: authed.search.query.handler(({ context, input }) =>
+        querySpaceSearch(deps.prisma, context.actor, input.q, {
+          cursor: input.cursor,
+          signal: context.signal,
+        }),
+      ),
     },
     links: {
       favicon: authed.links.favicon.handler(async ({ input }) => favicons.favicon(input.origin)),

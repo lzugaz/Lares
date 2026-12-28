@@ -54,6 +54,7 @@ const GW_OWNER = 4;
 const GA_ROOTOWNER = 3;
 const GWL_EXSTYLE = -20;
 const WS_EX_TOPMOST = 0x8;
+const WS_EX_TRANSPARENT = 0x20;
 const WS_EX_TOOLWINDOW = 0x80;
 const WS_EX_APPWINDOW = 0x40000;
 const SW_MINIMIZE = 6;
@@ -237,6 +238,8 @@ function bind(): WindowsSystem {
         const title = text((buffer, max) => GetWindowTextW(handle, buffer, max) as number);
         if (!title) return true;
         const style = Number(GetWindowLongPtrW(handle, GWL_EXSTYLE));
+        // A click passes through it, so it is a frame or a mark, never a window to work in.
+        if (style & WS_EX_TRANSPARENT) return true;
         const cloaked = Buffer.alloc(4);
         DwmGetWindowAttribute(handle, DWMWA_CLOAKED, cloaked, 4);
         found.push({

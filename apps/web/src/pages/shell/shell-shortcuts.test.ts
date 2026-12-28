@@ -173,7 +173,7 @@ describe("shellShortcut", () => {
     expect(shellShortcut(keyEvent({ key: "ArrowLeft", altKey: true }), windowsBrowser)).toBeNull();
   });
 
-  it("finds in the chat, searches bots and jumps to the first nine in the desktop app", () => {
+  it("finds in the chat, searches chats and jumps to the first nine in the desktop app", () => {
     expect(shellShortcut(keyEvent({ key: "f", metaKey: true }), macApp)).toEqual({
       type: "find",
     });
@@ -187,9 +187,10 @@ describe("shellShortcut", () => {
       shellShortcut(keyEvent({ key: "F", ctrlKey: true, shiftKey: true }), windowsApp),
     ).toEqual({ type: "search" });
     expect(shellShortcut(keyEvent({ key: "f", ctrlKey: true }), macApp)).toBeNull();
+    // No browser keeps this chord, so searching every chat works on the web too.
     expect(
       shellShortcut(keyEvent({ key: "F", metaKey: true, shiftKey: true }), macBrowser),
-    ).toBeNull();
+    ).toEqual({ type: "search" });
     expect(shellShortcut(keyEvent({ key: "1", metaKey: true }), macApp)).toEqual({
       type: "bot",
       index: 0,
