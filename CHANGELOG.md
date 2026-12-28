@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Search finds any message in your chats with every bot and group, newest first, with the words marked. Choose a result to open the chat at that message. Older matches load on request, and Japanese, Chinese and Thai are found from inside a sentence.
 - **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
+- **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
+- **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
+
+### Fixed
+
+- **A page opens in the tab you are on.** On Windows, Mercury gives a page a new tab only when you ask for one, or when Lares itself is in the tab.
+- **Done means done.** Mercury waits for an app or page to show before it says Done, and says when it did not. After typing, scrolling or a key press it cannot check, it says "Sent".
 
 ## [0.1.16] - 2026-12-28
 

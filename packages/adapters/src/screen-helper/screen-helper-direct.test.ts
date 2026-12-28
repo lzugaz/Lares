@@ -87,7 +87,8 @@ describe("requests done without a model", () => {
     const terminal = `${CODE}\n    - [90] textfield "Terminal 1, pwsh" (focused)`;
     const on = work([CODE, CODE, terminal], { front: "Code" });
     expect(await canDoDirectly(said, on.computer)).toBe(true);
-    expect(await doDirectly(said, on)).toEqual({ finished: true });
+    // Commands run out of sight, so the box says they were sent.
+    expect(await doDirectly(said, on)).toEqual({ finished: true, unchecked: true });
     expect(on.asked).toHaveLength(1);
     expect(on.asked[0]!.at(-1)).toMatchObject({ kind: "type", detail: "git status\nnpm test\n" });
     expect(acted(on.requests).at(-1)).toEqual([

@@ -9811,8 +9811,8 @@ msgid "Listening"
 msgstr "Ouvindo"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Ouvindo. Fale ou digite."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Ouvindo. Diga “{sendWord}” ou faça uma pausa."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14908,6 +14908,11 @@ msgstr "Auto-hospedado"
 msgid "Self-hosting guide"
 msgstr "Guia de auto-hospedagem"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "enviar"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15022,9 +15027,15 @@ msgstr "Enviando…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Enviado"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Enviado."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

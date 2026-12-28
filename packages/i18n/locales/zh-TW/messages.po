@@ -9812,8 +9812,8 @@ msgid "Listening"
 msgstr "聆聽中"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "正在聆聽。請說話或打字。"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "正在聆聽。說「{sendWord}」或停頓一下。"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14909,6 +14909,11 @@ msgstr "自行託管"
 msgid "Self-hosting guide"
 msgstr "自架指南"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "傳送"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15023,9 +15028,15 @@ msgstr "正在傳送…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "已傳送"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "已傳送。"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

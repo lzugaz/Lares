@@ -51,13 +51,21 @@ describe("plain screen commands", () => {
   });
 
   it("opens pages in the browser that was named", () => {
-    expect(steps("go to youtube")).toEqual([{ kind: "url", url: "https://www.youtube.com/" }]);
-    expect(steps("open github.com/lares")).toEqual([
-      { kind: "url", url: "https://github.com/lares" },
+    expect(steps("go to youtube")).toEqual([
+      { kind: "url", url: "https://www.youtube.com/", currentTab: true },
     ]);
-    const inChrome = [{ kind: "url", url: "https://www.youtube.com/", browser: "Google Chrome" }];
+    expect(steps("open github.com/lares")).toEqual([
+      { kind: "url", url: "https://github.com/lares", currentTab: true },
+    ]);
+    const inChrome = [
+      { kind: "url", url: "https://www.youtube.com/", browser: "Google Chrome", currentTab: true },
+    ];
     expect(steps("open youtube in chrome")).toEqual(inChrome);
-    expect(steps("open chrome and open a new tab and go to youtube")).toEqual(inChrome);
+    // A new tab only where one was asked for.
+    const [{ currentTab: _, ...inNewTab }] = inChrome as [(typeof inChrome)[number]];
+    expect(steps("open chrome and open a new tab and go to youtube")).toEqual([inNewTab]);
+    for (const words of ["open youtube in a new tab", "open a new tab and go to youtube"])
+      expect(steps(words), words).toEqual([{ kind: "url", url: "https://www.youtube.com/" }]);
   });
 
   it("types what was said, word for word", () => {
@@ -162,7 +170,7 @@ describe("plain screen commands", () => {
   it("starts on the part of a longer request that plainly opens something", () => {
     const lead = leadingScreenCommand("Open up YouTube and click on the first video", "win32");
     expect(lead).toEqual({
-      steps: [{ kind: "url", url: "https://www.youtube.com/" }],
+      steps: [{ kind: "url", url: "https://www.youtube.com/", currentTab: true }],
       said: "Open up YouTube",
       rest: "click on the first video",
     });

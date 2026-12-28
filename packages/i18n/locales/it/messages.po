@@ -9805,8 +9805,8 @@ msgid "Listening"
 msgstr "In ascolto"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "In ascolto. Parla o scrivi."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "In ascolto. Di’ «{sendWord}» o fai una pausa."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14902,6 +14902,11 @@ msgstr "Self-hosted"
 msgid "Self-hosting guide"
 msgstr "Guida al self-hosting"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "invia"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15016,9 +15021,15 @@ msgstr "Invio…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Inviato"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Inviato."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

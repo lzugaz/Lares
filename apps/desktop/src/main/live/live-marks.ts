@@ -5,6 +5,27 @@ import { liveOverlayUrl } from "./live-overlay.js";
 
 const SHOWN_MS = 5_000;
 
+/** A see-through window over a display that takes no click and no focus, and no capture shows. */
+export function overlayWindow(display: Display): BrowserWindow {
+  const win = new Window({
+    ...display.bounds,
+    frame: false,
+    transparent: true,
+    hasShadow: false,
+    resizable: false,
+    movable: false,
+    focusable: false,
+    skipTaskbar: true,
+    show: false,
+    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true },
+  });
+  win.setIgnoreMouseEvents(true);
+  win.setAlwaysOnTop(true, "screen-saver");
+  win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  win.setContentProtection(true);
+  return win;
+}
+
 /** Marks drawn over the person's screen for a few seconds. They never take a click. */
 export function createScreenMarks(platform: NodeJS.Platform) {
   let overlay: BrowserWindow | null = null;
@@ -21,23 +42,8 @@ export function createScreenMarks(platform: NodeJS.Platform) {
   async function draw(display: Display, marks: HostScreenPoint[]) {
     clear();
     shown = { display: display.id, marks };
-    const win = new Window({
-      ...display.bounds,
-      frame: false,
-      transparent: true,
-      hasShadow: false,
-      resizable: false,
-      movable: false,
-      focusable: false,
-      skipTaskbar: true,
-      show: false,
-      webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true },
-    });
+    const win = overlayWindow(display);
     overlay = win;
-    win.setIgnoreMouseEvents(true);
-    win.setAlwaysOnTop(true, "screen-saver");
-    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-    win.setContentProtection(true);
     await win.loadURL(liveOverlayUrl(marks, display.bounds));
     if (overlay !== win || win.isDestroyed()) return;
     win.showInactive();
