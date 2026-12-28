@@ -1,8 +1,7 @@
 // Builds the Microsoft Store package (.appx) of the desktop app, into out/store. The NSIS installer
 // is built without this script and is not changed by it. Build the web and desktop apps first.
 //
-// Partner Center shows the three values; none is secret. Unset, placeholders make a test package
-// that cannot be uploaded: STORE_IDENTITY_NAME, STORE_PUBLISHER, STORE_PUBLISHER_NAME.
+// The identity is build.appx in package.json, exactly as Partner Center shows it. None is secret.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -23,17 +22,8 @@ if (process.platform !== "win32") throw new Error("The Store package is built on
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "out", "store");
 const require = createRequire(import.meta.url);
-const { version } = require("../package.json");
-
-const PLACEHOLDERS = {
-  STORE_IDENTITY_NAME: "Lares.Placeholder",
-  STORE_PUBLISHER: "CN=Lares-Placeholder",
-  STORE_PUBLISHER_NAME: "Lares Placeholder",
-};
-const value = (name) => process.env[name]?.trim() || PLACEHOLDERS[name];
-const identity = value("STORE_IDENTITY_NAME");
-const publisher = value("STORE_PUBLISHER");
-const publisherName = value("STORE_PUBLISHER_NAME");
+const { version, build } = require("../package.json");
+const { identityName, publisher, publisherDisplayName, displayName } = build.appx;
 
 // The Store wants a.b.c.0 and no leading zero, so the major version goes up by one: 0.1.15 is
 // 1.1.15.0, and every later release stays higher. The app itself keeps its own version.
@@ -76,9 +66,6 @@ execFileSync(
     "--publish",
     "never",
     `-c.directories.output=${out}`,
-    `-c.appx.identityName=${identity}`,
-    `-c.appx.publisher=${publisher}`,
-    `-c.appx.publisherDisplayName=${publisherName}`,
   ],
   { cwd: root, stdio: "inherit", env: { ...process.env, CSC_IDENTITY_AUTO_DISCOVERY: "false" } },
 );
@@ -108,6 +95,15 @@ const manifest = readFileSync(manifestFile, "utf8");
 const versioned = manifest.replace(/(<Identity\b[^>]*?\bVersion=")[^"]+"/, `$1${storeVersion}"`);
 if (!versioned.includes(`Version="${storeVersion}"`))
   throw new Error("The manifest has no version.");
+// Partner Center refuses the upload when any of these differs from the reserved app.
+for (const expected of [
+  `Name="${identityName}"`,
+  `Publisher="${publisher}"`,
+  `<PublisherDisplayName>${publisherDisplayName}</PublisherDisplayName>`,
+  `<DisplayName>${displayName}</DisplayName>`,
+]) {
+  if (!versioned.includes(expected)) throw new Error(`The manifest lacks ${expected}.`);
+}
 writeFileSync(manifestFile, versioned);
 
 const tiles = path.join(out, "tiles");
@@ -131,11 +127,8 @@ tool("makeappx.exe", ["pack", "/o", "/d", content, "/p", appx]);
 rmSync(tiles, { recursive: true, force: true });
 rmSync(content, { recursive: true, force: true });
 
-const placeholder = identity === PLACEHOLDERS.STORE_IDENTITY_NAME;
 writeFileSync(
   path.join(out, "store-package.json"),
-  `${JSON.stringify({ file: appx, identity, publisher, version: storeVersion, placeholder }, null, 2)}\n`,
+  `${JSON.stringify({ file: appx, identity: identityName, publisher, version: storeVersion }, null, 2)}\n`,
 );
-console.log(
-  `Store package ${storeVersion}${placeholder ? " (placeholder identity)" : ""}: ${appx}`,
-);
+console.log(`Store package ${storeVersion}: ${appx}`);

@@ -138,7 +138,10 @@
     },
     "appx": {
       "applicationId": "Lares",
-      "displayName": "Lares",
+      "identityName": "ugaz.uselares",
+      "publisher": "CN=F6537916-A076-4B7A-AB75-4309F894D224",
+      "publisherDisplayName": "ugaz",
+      "displayName": "uselares",
       "backgroundColor": "#E2DDD3",
       "capabilities": [
         "runFullTrust",
