@@ -45,6 +45,7 @@ import { loadSavedInbox } from "../lib/inbox/saved-chats";
 import { useChatActions, withPendingChanges } from "../lib/inbox/use-chat-actions";
 import { useInbox } from "../lib/inbox/use-inbox";
 import { useInboxDay } from "../lib/inbox/use-inbox-day";
+import { useLoadRetry } from "../lib/inbox/use-load-retry";
 import { native, useResolvedAppearance, useThemedStyles } from "../lib/native/native";
 import { iosAtLeast } from "../lib/native/native-controls";
 import { useHeaderSearch } from "../lib/navigation/screen-header";
@@ -133,6 +134,11 @@ function Chats() {
 
   const shown = hasSession && focused;
   useRosterSignals(loadBots, shown);
+  // A refused load is not retried: asking again would only be refused again.
+  useLoadRetry(
+    shown && (loadFailure?.kind === "offline" || loadFailure?.kind === "server"),
+    loadBots,
+  );
   useSpaceChanges("preferences", loadBots, shown);
   useEffect(() => onInboxChanged(() => void refreshBots().catch(() => undefined)), [refreshBots]);
 
