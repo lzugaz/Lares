@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "औसत"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "घर से बाहर"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "“घर से बाहर” अभी उपलब्ध नहीं है। इस कंप्यूटर का इंटरनेट कनेक्शन जाँचें और बाद में फिर कोशिश करें।"
 
@@ -2814,6 +2810,10 @@ msgstr "सर्वर बदलें"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "बदलावों की सूची"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "फ़ोन के जुड़ने का तरीका बदलने पर उन्हें दोबारा पेयर करना होगा।"
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7299,10 +7299,6 @@ msgstr "अपग्रेड कैसे करें"
 msgid "How will you use Lares?"
 msgstr "आप Lares का उपयोग कैसे करेंगे?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "HTTPS सर्वर का पता"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "HTTPS URL"
@@ -7812,6 +7808,10 @@ msgstr "बॉट काम कर रहे हों तो इस कंप�
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "टूल परिणाम पूरे रखें"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "कुछ भी रिले से होकर नहीं जाता।"
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9800,6 @@ msgstr "OAuth क्लाइंट सीक्रेट (वैकल्पि
 msgid "OAuth connection failed"
 msgstr "OAuth कनेक्शन विफल"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10536,10 +10535,6 @@ msgstr "फ़ोन"
 msgid "Phone access"
 msgstr "फ़ोन की पहुँच"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "फ़ोन की पहुँच का मोड"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "फ़ोन कॉल"
@@ -10561,8 +10556,12 @@ msgid "Phone pairing QR code"
 msgstr "फ़ोन पेयरिंग का QR कोड"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "जब तक यह कंप्यूटर चालू है, फ़ोन कहीं से भी एन्क्रिप्टेड रूप से कनेक्ट होते हैं।"
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "जब तक यह कंप्यूटर जाग रहा है, फ़ोन घर पर सीधे और बाहर एन्क्रिप्टेड रिले के ज़रिए जुड़ते हैं।"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "फ़ोन आपके अपने HTTPS पते से जुड़ते हैं।"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11289,7 @@ msgstr "रिपोर्ट किए गए और छोड़े गए आ
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11969,8 @@ msgid "Same model for every bot"
 msgstr "हर बॉट के लिए एक ही मॉडल"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "उसी नेटवर्क पर"
+msgid "Same network only"
+msgstr "केवल एक ही नेटवर्क"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15776,6 +15776,10 @@ msgstr "आपके दूसरे स्पेस निजी रहते �
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "आपका अपना AI"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "आपका अपना HTTPS पता"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

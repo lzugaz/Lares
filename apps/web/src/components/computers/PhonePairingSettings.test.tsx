@@ -15,8 +15,6 @@ const toastSuccess = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
 const copyText = vi.hoisted(() => vi.fn(async () => true));
 
-let currentToggleChange: ((next: string[]) => void) | undefined;
-
 vi.mock("@lares/ui-web", () => ({
   SectionHeading: ({ children }: { children?: ReactNode }) => <h3>{children}</h3>,
   toast: { success: toastSuccess, error: toastError },
@@ -30,41 +28,31 @@ vi.mock("@lares/ui-web", () => ({
     <input {...props} />
   ),
   FieldError: ({ children }: { children?: ReactNode }) => <p role="alert">{children}</p>,
-  ToggleGroup: ({
-    children,
-    value,
-    onValueChange,
-    "aria-label": ariaLabel,
-  }: {
-    children?: ReactNode;
-    value?: string[];
-    onValueChange?: (next: string[]) => void;
-    "aria-label"?: string;
-  }) => {
-    currentToggleChange = onValueChange;
-    return (
-      <fieldset aria-label={ariaLabel} data-value={value?.[0] ?? ""}>
-        {children}
-      </fieldset>
-    );
-  },
-  ToggleGroupItem: ({
-    value,
-    children,
+  cn: (...classes: unknown[]) => classes.filter(Boolean).join(" "),
+  Label: ({ htmlFor, children, ...props }: ComponentProps<"label">) => (
+    <label htmlFor={htmlFor} {...props}>
+      {children}
+    </label>
+  ),
+  Switch: ({
+    checked,
+    onCheckedChange,
     disabled,
+    "aria-labelledby": labelledBy,
   }: {
-    value: string;
-    children?: ReactNode;
+    checked?: boolean;
+    onCheckedChange?: (next: boolean) => void;
     disabled?: boolean;
+    "aria-labelledby"?: string;
   }) => (
     <button
       type="button"
-      data-toggle-value={value}
+      role="switch"
+      aria-checked={checked}
+      aria-labelledby={labelledBy}
       disabled={disabled}
-      onClick={() => currentToggleChange?.([value])}
-    >
-      {children}
-    </button>
+      onClick={() => onCheckedChange?.(!checked)}
+    />
   ),
   Dialog: ({ open, children }: { open: boolean; children?: ReactNode }) =>
     open ? <div role="dialog">{children}</div> : null,
@@ -112,6 +100,39 @@ describe("PhonePairingSettings", () => {
     revokePairedPhone.mockReset().mockResolvedValue(undefined);
     revokeAllPairedPhones.mockReset().mockResolvedValue(undefined);
   });
+
+  function switchNamed(name: string) {
+    return [...container.querySelectorAll<HTMLButtonElement>("[role='switch']")].find(
+      (control) =>
+        document.getElementById(control.getAttribute("aria-labelledby")!)?.textContent === name,
+    )!;
+  }
+
+  function buttonNamed(name: string) {
+    return [...container.querySelectorAll("button")].find((button) => button.textContent === name);
+  }
+
+  async function click(control: HTMLButtonElement) {
+    await act(async () => {
+      control.click();
+    });
+    await act(async () => {
+      await flush();
+    });
+  }
+
+  async function show() {
+    await act(async () => {
+      root.render(
+        <I18nProvider i18n={i18n}>
+          <PhonePairingSettings />
+        </I18nProvider>,
+      );
+    });
+    await act(async () => {
+      await flush();
+    });
+  }
 
   afterEach(() => {
     act(() => root.unmount());
@@ -180,15 +201,8 @@ describe("PhonePairingSettings", () => {
       await flush();
     });
 
-    // Switch to Same network.
-    const lanButton = container.querySelector("[data-toggle-value='lan']") as HTMLButtonElement;
-    expect(lanButton).not.toBeNull();
-    await act(async () => {
-      lanButton.click();
-    });
-    await act(async () => {
-      await flush();
-    });
+    // A desktop without the relay: on means the same network.
+    await click(switchNamed("Allow phones to connect"));
     expect(update).toHaveBeenCalledWith({ mode: "lan" });
 
     // Open Pair phone dialog and verify QR code renders.
@@ -218,13 +232,7 @@ describe("PhonePairingSettings", () => {
     expect(revokePairedPhone).toHaveBeenCalledWith("sess-1");
 
     // Turning access off revokes all paired phones and resets to loopback-only.
-    const offButton = container.querySelector("[data-toggle-value='off']") as HTMLButtonElement;
-    await act(async () => {
-      offButton.click();
-    });
-    await act(async () => {
-      await flush();
-    });
+    await click(switchNamed("Allow phones to connect"));
     expect(revokeAllPairedPhones).toHaveBeenCalledTimes(1);
     expect(update).toHaveBeenLastCalledWith({ mode: "off" });
   });
@@ -281,7 +289,33 @@ describe("PhonePairingSettings", () => {
     expect(revokePairedPhone).toHaveBeenCalledWith("sess-1");
   });
 
-  it("says in words when Away from home cannot be turned on, and disconnects nobody", async () => {
+  it.each(["lan", "https"] as const)("leaves a saved %s choice as it is", async (mode) => {
+    const origin = mode === "lan" ? "http://192.168.1.25:45173" : "https://mac.example.test";
+    const update = vi.fn(async () => null);
+    setDesktop({
+      state: async () => ({
+        mode,
+        reachableOrigin: origin,
+        lanOrigin: "http://192.168.1.25:45173",
+        httpsOrigin: mode === "https" ? origin : null,
+        localPort: 45173,
+      }),
+      update,
+      relayPairingLink: async () => null,
+    });
+    await show();
+    expect(switchNamed("Allow phones to connect").getAttribute("aria-checked")).toBe("true");
+    expect(switchNamed("Same network only").getAttribute("aria-checked")).toBe(
+      String(mode === "lan"),
+    );
+    expect(Boolean(buttonNamed("Remove"))).toBe(mode === "https");
+    expect(buttonNamed("Advanced")!.getAttribute("aria-expanded")).toBe("true");
+    expect(container.textContent).toContain("means pairing them again");
+    expect(update).not.toHaveBeenCalled();
+    expect(revokeAllPairedPhones).not.toHaveBeenCalled();
+  });
+
+  it("offers Same network only when the relay does not answer, and disconnects nobody", async () => {
     const state: DesktopPhoneAccessState = {
       mode: "off",
       reachableOrigin: null,
@@ -289,31 +323,18 @@ describe("PhonePairingSettings", () => {
       httpsOrigin: null,
       localPort: 45173,
     };
-    setDesktop({
-      state: async () => state,
-      update: async () => ({ ...state, problem: "relay-unreachable" }),
-      relayPairingLink: async () => null,
-    });
-    await act(async () => {
-      root.render(
-        <I18nProvider i18n={i18n}>
-          <PhonePairingSettings />
-        </I18nProvider>,
-      );
-    });
-    await act(async () => {
-      await flush();
-    });
-    await act(async () => {
-      container.querySelector<HTMLButtonElement>("button[data-toggle-value='relay']")!.click();
-    });
-    await act(async () => {
-      await flush();
-    });
-    expect(toastError).toHaveBeenCalledWith(
-      expect.stringContaining("Away from home is not available right now."),
+    const update = vi.fn(async (config) =>
+      config.mode === "relay" ? { ...state, problem: "relay-unreachable" as const } : state,
     );
+    setDesktop({ state: async () => state, update, relayPairingLink: async () => null });
+    await show();
+    await click(switchNamed("Allow phones to connect"));
+    expect(update).toHaveBeenCalledWith({ mode: "relay" });
+    expect(container.textContent).toContain("Away from home is not available right now.");
     expect(toastSuccess).not.toHaveBeenCalled();
     expect(revokeAllPairedPhones).not.toHaveBeenCalled();
+
+    await click(buttonNamed("Same network only")!);
+    expect(update).toHaveBeenLastCalledWith({ mode: "lan" });
   });
 });
