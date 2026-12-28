@@ -92,6 +92,8 @@ Developer Program account (paid, yearly) and no Expo account. Until the workflow
    app record exists. It is safe to run again.
 4. In **App Store Connect → Apps → + → New App**, create the record for `dev.uselares.app`: platform iOS, a name, a
    primary language and any SKU. Apple has no API for this step.
+   Ours is **Lares: AI Team** (Apple ID 6852989634, SKU `lares-ios`), because the name Lares was taken in the store.
+   Under the icon the app is still called Lares (`CFBundleDisplayName`).
 5. Run the workflow in **upload** mode, on the branch to build. It stops if the app record is missing, numbers the build
    one above the last upload, archives, signs and uploads.
 

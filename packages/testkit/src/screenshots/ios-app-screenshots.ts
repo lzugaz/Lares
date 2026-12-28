@@ -187,6 +187,8 @@ async function captureSections(input: {
         screenshots: await publishShots(work, path.join(outDir, section.id)).catch(() => []),
         error: await describeFailure(work),
       });
+      // Every other section needs this one's session, and would only wait for it in vain.
+      if (section.id === "connect") break;
     } finally {
       clearTimeout(push);
     }
