@@ -3,6 +3,9 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 import { captureScreenshot, completeOnboarding, signup } from "../helpers/helpers";
 
+// These count what reached the one emulated computer, so they take turns.
+test.describe.configure({ mode: "default" });
+
 const JPEG = "/9j/4AAQSkZJRgABAQEASABIAAD/2Q==";
 
 interface LiveFixture {
