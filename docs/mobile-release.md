@@ -79,76 +79,31 @@ and review account on a physical device.
 
 ## TestFlight with GitHub Actions, without a Mac
 
-This is what it takes to put your own build of the iPhone app on your phone through TestFlight, with an Apple Developer
-Program account (paid, yearly), GitHub's macOS runners and a free Expo account. No workflow in this repository does the
-signed upload yet: `lares-phone` stops at an unsigned Simulator build.
+The `lares-testflight` workflow is started by hand (**Actions → lares-testflight → Run workflow**). It needs an Apple
+Developer Program account (paid, yearly) and no Expo account. Until the workflow is on `main`, GitHub does not offer it.
 
-### In Apple's developer site
+1. In **App Store Connect → Users and Access → Integrations**, create a team API key with the **Admin** role and
+   download the `.p8` file (offered once). Signing is Apple's cloud signing, which only Account Holder and Admin may use,
+   so there is no certificate or profile to make.
+2. Add the repository secrets `ASC_KEY_ID`, `ASC_PRIVATE_KEY` (the whole `.p8` file) and `APPLE_API_ISSUER` (the Issuer
+   ID on the same page).
+3. Run the workflow in **register** mode. It checks the key, creates the App IDs `dev.uselares.app` and
+   `dev.uselares.app.notifications` with their capabilities if they are missing, and prints the Team ID and whether the
+   app record exists. It is safe to run again.
+4. In **App Store Connect → Apps → + → New App**, create the record for `dev.uselares.app`: platform iOS, a name, a
+   primary language and any SKU. Apple has no API for this step.
+5. Run the workflow in **upload** mode, on the branch to build. It stops if the app record is missing, numbers the build
+   one above the last upload, archives, signs and uploads.
 
-Choose a bundle identifier that is yours, for example `com.example.lares`. Under **Certificates, Identifiers &
-Profiles → Identifiers**, register two App IDs:
+Both modes work for the bundle identifier `dev.uselares.app` only. A fork changes it in `scripts/release/app-store-connect.mjs`
+and `apps/mobile/app.json`.
 
-| App ID                            | Capabilities to tick                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `com.example.lares`               | Push Notifications, Communication Notifications, Time Sensitive Notifications, Sign in with Apple |
-| `com.example.lares.notifications` | Communication Notifications                                                                       |
+**Export compliance.** `app.json` sets `usesNonExemptEncryption` to `false`: the app encrypts only with standard
+protocols (HTTPS through iOS), so App Store Connect asks nothing per build. Whoever owns the account is responsible for
+that answer and should check it again if the app gains its own encryption.
 
-The second one is the notification extension that shows a bot's name and face on a notification. Note your 10-character
-Team ID. Add Associated Domains to the first App ID only if the build sets `EXPO_PUBLIC_API_URL`.
-
-In **App Store Connect → Apps → +**, create the app record: platform iOS, a name, a language, the first bundle
-identifier and any SKU. An upload is refused until this record exists.
-
-### Signing
-
-Pick one of two ways. Both use a team API key from **App Store Connect → Users and Access → Integrations**: download the
-`.p8` file (offered once) and note its Key ID and the Issuer ID.
-
-**Automatic (nothing to make by hand).** Create the key with the **Admin** role. Apple signs with a certificate it keeps
-for you, and `xcodebuild` makes the profiles itself. Apple requires Account Holder or Admin for this; an App Manager or
-Developer key fails with a cloud signing permission error.
-
-**Manual (a narrower key).** Create the key with the **App Manager** role, which can upload and manage TestFlight, and
-make the certificate and profiles yourself. On any computer with OpenSSL:
-
-```sh
-openssl req -new -newkey rsa:2048 -nodes -keyout dist.key -out dist.csr -subj "/CN=Lares distribution"
-# Certificates → + → Apple Distribution, upload dist.csr, download distribution.cer
-openssl x509 -inform der -in distribution.cer -out distribution.pem
-openssl pkcs12 -export -legacy -inkey dist.key -in distribution.pem -out dist.p12
-```
-
-Then, under **Profiles → +**, make one **App Store Connect** distribution profile for each of the two App IDs, both with
-that certificate. The certificate and profiles expire after a year. Keep `dist.key` and `dist.p12` private.
-
-### Repository secrets
-
-| Secret                                            | Needed for | Value                                  |
-| ------------------------------------------------- | ---------- | -------------------------------------- |
-| `APPLE_TEAM_ID`                                   | both       | Your Team ID                           |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID`                     | both       | From the API key page                  |
-| `ASC_PRIVATE_KEY`                                 | both       | Contents of the `.p8` file             |
-| `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`    | manual     | `dist.p12` as base64, and its password |
-| `IOS_PROFILE_BASE64`, `IOS_NOTIFY_PROFILE_BASE64` | manual     | The two profiles as base64             |
-
-The bundle identifier and the Expo project ID are not secrets; repository variables will do.
-
-### What the job runs
-
-On a macOS runner with a released Xcode (App Store Connect refuses builds from a beta):
-
-1. Set `LARES_IOS_BUNDLE_ID`, `LARES_APPLE_TEAM_ID` and, for push, `LARES_EXPO_PROJECT_ID` and `LARES_EXPO_OWNER`.
-2. Give the build a number higher than the last upload (`expo.ios.buildNumber` in `app.json`, for example the run
-   number), then `pnpm --filter @lares/mobile exec expo prebuild --platform ios --clean`.
-3. `xcodebuild archive` with `-destination generic/platform=iOS` and `DEVELOPMENT_TEAM`. Automatic signing adds
-   `-allowProvisioningUpdates -authenticationKeyPath <p8> -authenticationKeyID <id>
-   -authenticationKeyIssuerID <issuer>`. Manual signing first imports `dist.p12` into a temporary keychain and copies the
-   profiles to `~/Library/MobileDevice/Provisioning Profiles`, and names each target's profile.
-4. `xcodebuild -exportArchive` with an export options file (`method` `app-store-connect`, `destination` `upload`) and the
-   same key.
-
-In TestFlight, add yourself as an internal tester; internal builds need no review and appear a few minutes after Apple
-processes them. Testers outside your App Store Connect team need a Beta App Review. A build expires after 90 days.
+**Push notifications** are off in these builds: they need an Expo project and an APNs key (below), and the app asks for
+no push token without a project ID.
 
 ## Push notifications for a server on your own computer
 
