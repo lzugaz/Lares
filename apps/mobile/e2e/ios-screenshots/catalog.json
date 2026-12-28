@@ -50,5 +50,12 @@
     "flow": "flows/appearance.yaml",
     "screens": ["index", "thread", "settings"],
     "textSize": "accessibility-large"
+  },
+  {
+    "id": "store",
+    "title": "App Store",
+    "flow": "flows/store.yaml",
+    "screens": ["index", "thread", "group-thread", "new-chat", "new-bot"],
+    "seed": "store"
   }
 ]

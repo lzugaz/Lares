@@ -7,6 +7,11 @@ name: lares-phone
 # content and prints small screenshots into its log. Nothing is published.
 on:
   workflow_dispatch:
+    inputs:
+      store:
+        description: Take only the App Store pictures
+        type: boolean
+        default: false
   push:
     branches: ["claude/phone-apps", "claude/phone-simple"]
 
@@ -20,6 +25,7 @@ concurrency:
 jobs:
   android:
     name: Android app
+    if: ${{ !inputs.store }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -84,6 +90,7 @@ jobs:
 
   ios:
     name: iPhone app (Simulator)
+    if: ${{ !inputs.store }}
     # The sheet and fold layout modules use iOS 27.1 APIs, which older Xcodes cannot compile.
     runs-on: xcode-27
     timeout-minutes: 120
@@ -179,6 +186,8 @@ jobs:
             { grep -nE "error:|BUILD FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -60; tail -n 60 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
       - name: Walk through on a small and a large iPhone
         shell: bash
+        env:
+          STORE: ${{ inputs.store }}
         run: |
           set -euo pipefail
           app="$(find "$PWD/apps/mobile/ios/build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
@@ -191,23 +200,50 @@ jobs:
           }
           # Once, before a Simulator competes for the machine: pnpm has a 30 second limit on its own start.
           pnpm --filter @lares/db generate
+          # The store pictures show the time they were "sent": put the clock just after 9:41.
+          if [[ "$STORE" == "true" ]]; then
+            offset=$(( (11 - 10#$(date -u +%H) + 36) % 24 - 12 ))
+            zone="Etc/GMT"
+            if (( offset > 0 )); then zone="Etc/GMT-$offset"; elif (( offset < 0 )); then zone="Etc/GMT+$(( -offset ))"; fi
+            sudo ln -sfn "/var/db/timezone/zoneinfo/$zone" /etc/localtime
+            date
+          fi
           status=0
           run() {
             udid="$(xcrun simctl create "lares-$1" "$2" "$runtime")"
             xcrun simctl boot "$udid"
             xcrun simctl bootstatus "$udid" -b >/dev/null
             xcrun simctl install "$udid" "$app"
+            if [[ "$STORE" == "true" ]]; then
+              xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 \
+                --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4
+            fi
             shift 2
             SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-app-screenshots.ts "$@" || status=1
             xcrun simctl shutdown "$udid"
           }
+          if [[ "$STORE" == "true" ]]; then
+            size=store; run store "$(pick '^iPhone [0-9]+ Pro Max$')" -- --section store
+            pnpm --filter @lares/testkit exec playwright install chromium
+            ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-store-headlines.ts "$RUNNER_TEMP/shots/store/store" "$RUNNER_TEMP/store"
+            exit "$status"
+          fi
           size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"
           size=large; large="$(pick '^iPhone [0-9]+ Pro Max$')"; run large "$large" -- --section connect --section chats --section thread --section new-chat --section dark
           exit "$status"
       - name: Print small copies of the screenshots
         if: always()
         shell: bash
+        env:
+          STORE: ${{ inputs.store }}
         run: |
+          # The store pictures are read for cut-off words, so they are printed larger.
+          if [[ "$STORE" == "true" && -d "$RUNNER_TEMP/store" ]]; then
+            for shot in "$RUNNER_TEMP"/store/*/*.png; do
+              sips -s format jpeg -s formatOptions 60 -Z 1400 "$shot" --out "$RUNNER_TEMP/small.jpg" >/dev/null
+              echo "SHOT ${shot#"$RUNNER_TEMP"/} $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
+            done
+          fi
           cd "$RUNNER_TEMP/shots" 2>/dev/null || exit 0
           find . -name '*.png' -not -path '*/.maestro/*' | sort | while read -r shot; do
             sips -s format jpeg -s formatOptions 40 -Z 700 "$shot" --out "$RUNNER_TEMP/small.jpg" >/dev/null
@@ -227,3 +263,10 @@ jobs:
           name: lares-ios-screenshots
           path: ${{ runner.temp }}/shots
           retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ inputs.store }}
+        with:
+          name: lares-store-pictures
+          path: ${{ runner.temp }}/store
+          if-no-files-found: error
+          retention-days: 90

@@ -16,6 +16,7 @@ import type { IosGallerySection } from "./ios-screenshot-gallery.js";
 import { renderIosScreenshotGallery } from "./ios-screenshot-gallery.js";
 import { assertPublishConfigured, publishIosGallery } from "./ios-screenshot-publish.js";
 import { ensureUser, seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
+import { seedIosStoreFixture } from "./ios-store-seed.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const CATALOG_DIR = path.join(ROOT, "apps", "mobile", "e2e", "ios-screenshots");
@@ -48,9 +49,14 @@ async function main() {
       `Unknown section ${unknown.join(", ")}. Choose from: ${catalog.map((section) => section.id).join(", ")}`,
     );
   }
-  const sections = requested.length
-    ? catalog.filter((section) => requested.includes(section.id))
-    : catalog;
+  // A section with its own seed runs only by name, and not beside sections that need the other.
+  const sections = catalog.filter((section) =>
+    requested.length ? requested.includes(section.id) : !section.seed,
+  );
+  const store = sections.some((section) => section.seed === "store");
+  if (store && sections.some((section) => !section.seed)) {
+    throw new Error("Run the store section on its own");
+  }
 
   const serverUrl = requiredEnv("DATABASE_URL");
   // The seeder writes encrypted messages, so it shares the local API's keys.
@@ -89,6 +95,24 @@ async function main() {
   try {
     if (!embedded) await pointAppAtMetro(udid, metroPort);
     await firstLaunch(udid, outDir);
+    if (store) {
+      const chats = await seedIosStoreFixture({ apiUrl, databaseUrl, email, password });
+      await captureSections({
+        sections,
+        udid,
+        outDir,
+        env: {
+          LARES_SCREENSHOT_SERVER: apiUrl,
+          LARES_SCREENSHOT_EMAIL: email,
+          LARES_SCREENSHOT_PASSWORD: password,
+          LARES_STORE_TASK_BOT_ID: chats.taskBotId,
+          LARES_STORE_GROUP_ID: chats.groupId,
+          LARES_STORE_APPROVAL_BOT_ID: chats.approvalBotId,
+          LARES_STORE_TABLE_BOT_ID: chats.tableBotId,
+        },
+      });
+      return;
+    }
     const fixture = await seedIosScreenshotFixture({
       apiUrl,
       databaseUrl,

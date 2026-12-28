@@ -12,6 +12,8 @@ export interface IosScreenshotSection {
   textSize?: "accessibility-large";
   /** Deliver a bot's notification to the simulator while the flow runs. */
   notify?: true;
+  /** Its own made-up chats, for a run that asks for this section by name. */
+  seed?: "store";
 }
 
 const SECTION_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -53,7 +55,10 @@ export async function loadIosScreenshotCatalog(
     ) {
       throw new Error(`Section ${id} needs the screens it captures`);
     }
-    const { appearance, textSize, notify } = record;
+    const { appearance, textSize, notify, seed } = record;
+    if (seed !== undefined && seed !== "store") {
+      throw new Error(`Section ${id} has an unknown seed`);
+    }
     if (notify !== undefined && notify !== true) {
       throw new Error(`Section ${id} has an unknown notify value`);
     }
@@ -63,7 +68,7 @@ export async function loadIosScreenshotCatalog(
     if (textSize !== undefined && textSize !== "accessibility-large") {
       throw new Error(`Section ${id} has an unknown text size`);
     }
-    sections.push({ id, title: title.trim(), flow, screens, appearance, textSize, notify });
+    sections.push({ id, title: title.trim(), flow, screens, appearance, textSize, notify, seed });
   }
   return sections;
 }
