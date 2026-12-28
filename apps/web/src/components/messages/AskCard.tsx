@@ -38,6 +38,7 @@ import type { RpcClient } from "../../lib/query/rpc";
 import { rpc as selectedSpaceRpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { BuiCard } from "../ai/primitives";
+import { AskDetail } from "./AskDetail";
 import { AskQuestions } from "./AskQuestions";
 import { OptionRow } from "./OptionRow";
 import { RoutineApprovalDetail } from "./RoutineApprovalDetail";
@@ -378,16 +379,7 @@ function PromptAskCard({
       ) : block.receipt ? (
         <AskReceiptView receipt={block.receipt} />
       ) : block.detail ? (
-        <pre
-          data-testid="ask-detail"
-          className={
-            block.detailFormat === "text"
-              ? "mt-3 max-h-72 overflow-auto whitespace-pre-wrap break-words font-sans text-body-lg leading-[1.5] text-foreground"
-              : "mt-2.5 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-background px-3 py-2 font-mono text-body-sm leading-[1.6] text-foreground"
-          }
-        >
-          {block.detail}
-        </pre>
+        <AskDetail detail={block.detail} prose={block.detailFormat === "text"} />
       ) : null}
       {block.instructionUpdate && editing && canAnswer && !answered ? (
         <form

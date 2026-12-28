@@ -1,19 +1,30 @@
 import type { AutoReviewResult } from "@lares/adapter-kit";
+import { deadlineSignal } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import type { AutoReviewChecker } from "./auto-review.js";
+import { autoReviewTimeoutMs } from "./auto-review.js";
 import { AUTO_REVIEW_FAILURE_REASONS, autoReviewFailureCode } from "./auto-review-failures.js";
 
 /** Whose choice a reviewer is: the deployment's, the member's own, or one of their backups. */
 export type AutoReviewCheckerRole = "default" | "member" | "backup";
 
-export type AutoReviewCandidate = AutoReviewChecker & { role: AutoReviewCheckerRole };
+export type AutoReviewCandidate = AutoReviewChecker & {
+  role: AutoReviewCheckerRole;
+  /** A last resort on the connection serving the run; its failure never replaces the earlier one. */
+  fallback?: true;
+};
+
+/** Each checker has its own timeout; this bounds them together, leaving room for three slow ones. */
+const REVIEW_TIMEOUTS_PER_CALL = 3;
 
 /** A deliberate ask is final. Only unavailable checkers advance to an ordered backup. */
 export async function reviewWithBackups(
   candidates: AutoReviewCandidate[],
-  review: (candidate: AutoReviewCandidate) => Promise<AutoReviewResult>,
+  review: (candidate: AutoReviewCandidate, signal: AbortSignal) => Promise<AutoReviewResult>,
   signal: AbortSignal,
+  totalMs = autoReviewTimeoutMs() * REVIEW_TIMEOUTS_PER_CALL,
 ): Promise<AutoReviewResult> {
+  const bounded = deadlineSignal(totalMs, signal);
   let result: AutoReviewResult = {
     decision: "error",
     model: "unavailable",
@@ -21,7 +32,7 @@ export async function reviewWithBackups(
   };
   const seen = new Set<string>();
   for (const candidate of candidates) {
-    if (signal.aborted) break;
+    if (bounded.aborted) break;
     const key = JSON.stringify([
       candidate.provider,
       candidate.model,
@@ -33,7 +44,7 @@ export async function reviewWithBackups(
     seen.add(key);
     const earlier = seen.size > 1 ? result : undefined;
     try {
-      result = await review(candidate);
+      result = await review(candidate, bounded);
     } catch (error) {
       // A cancelled run is not a checker failure.
       if (signal.aborted) break;
@@ -53,7 +64,7 @@ export async function reviewWithBackups(
     }
     if (result.decision !== "error") return result;
     // The owner can act on why their own choice failed, not on why the fallback did.
-    if (candidate.included && earlier) result = earlier;
+    if ((candidate.included || candidate.fallback) && earlier) result = earlier;
   }
   return result;
 }

@@ -121,6 +121,7 @@ export * from "./threads/events.js";
 export * from "./threads/external-conversations.js";
 export * from "./threads/history.js";
 export * from "./threads/message-blocks.js";
+export * from "./threads/message-model.js";
 export * from "./threads/reactions.js";
 export * from "./threads/screen-share.js";
 export * from "./threads/search.js";

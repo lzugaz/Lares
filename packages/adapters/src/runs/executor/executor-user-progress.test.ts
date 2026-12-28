@@ -960,7 +960,9 @@ describe("notes that can't be posted as messages", () => {
     const lines = progress(append)
       .filter((event) => event.type === "thread.progress")
       .map((event) => event.payload as { text?: string; activity?: boolean });
-    expect(lines).toContainEqual({ text: "Reading march.csv", activity: true });
+    expect(lines).toContainEqual(
+      expect.objectContaining({ text: "Reading march.csv", activity: true }),
+    );
   });
 
   const updateTurn = async (

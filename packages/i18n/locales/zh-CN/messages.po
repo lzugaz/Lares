@@ -791,6 +791,30 @@ msgstr "{owner} 的 {peer} 想要连接到你的 Bot"
 msgid "{picked} of {total}"
 msgstr "{picked}/{total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} 无法登录。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} 无法登录。现在使用另一个账号。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} 没有响应。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} 没有响应。现在使用另一个账号。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} 已达到上限。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} 已达到上限。现在使用另一个账号。"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15212,7 +15236,9 @@ msgid "Show {label}"
 msgstr "显示 {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "显示全部"
@@ -15236,6 +15262,11 @@ msgstr "显示密钥"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "显示键盘"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "收起"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

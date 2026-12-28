@@ -791,6 +791,30 @@ msgstr "{peer} von {owner} möchte sich mit deinem Bot verbinden"
 msgid "{picked} of {total}"
 msgstr "{picked} von {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} konnte sich nicht anmelden. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} konnte sich nicht anmelden. Jetzt wird ein anderes Konto verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} hat nicht geantwortet. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} hat nicht geantwortet. Jetzt wird ein anderes Konto verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} hat sein Limit erreicht. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} hat sein Limit erreicht. Jetzt wird ein anderes Konto verwendet."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15212,7 +15236,9 @@ msgid "Show {label}"
 msgstr "{label} anzeigen"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Alle anzeigen"
@@ -15236,6 +15262,11 @@ msgstr "Schlüssel anzeigen"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "Tastatur anzeigen"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Weniger anzeigen"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

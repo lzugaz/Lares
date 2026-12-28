@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Each bot reply shows which model wrote it, and a working bot shows the model it is on.
+- When a bot moves to another model or account because of a limit or a failure, the chat says so.
 - **Windows:** a Microsoft Store package of the desktop app can be built. The Store signs it, so Smart App Control does not block it. The installer works as before.
 - **Always on.** A switch at the bottom of the desktop app's sidebar, and in the tray menu, keeps a computer that runs Lares awake and reachable, and starts Lares when you sign in. On Windows it also keeps a plugged-in laptop awake with the lid closed, and puts your setting back when you turn it off.
 
@@ -19,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Speech to text on your own computer now takes well under a second for a short command. It uses a faster model (Parakeet, with Whisper for the languages it lacks); installs move over by themselves and keep the old one until the new model has downloaded.
 - A call says "Transcribing…" while it turns your words into text.
+- Opening a chat with unread replies no longer leaves the end of the last one behind the message box.
+- In Auto, when the approval model can't answer (for example its account reached its limit), the bot's action is checked on the connection that is running the reply, and the check no longer spends its time thinking. You are still asked when no model can check it.
+- A long command on an approval card starts collapsed, with a way to show all of it.
 - Dragging a bot in the sidebar no longer does nothing, or picks up the wrong bot, when the list changes just as you start.
 - A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
 - Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.

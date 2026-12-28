@@ -785,6 +785,30 @@ msgstr "{peer} ของ {owner} ต้องการเชื่อมต่�
 msgid "{picked} of {total}"
 msgstr "{picked} จาก {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} ลงชื่อเข้าใช้ไม่ได้ ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} ลงชื่อเข้าใช้ไม่ได้ ตอนนี้ใช้บัญชีอื่น"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} ไม่ตอบ ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} ไม่ตอบ ตอนนี้ใช้บัญชีอื่น"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} ใช้งานถึงขีดจำกัดแล้ว ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} ใช้งานถึงขีดจำกัดแล้ว ตอนนี้ใช้บัญชีอื่น"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15206,7 +15230,9 @@ msgid "Show {label}"
 msgstr "แสดง {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "แสดงทั้งหมด"
@@ -15230,6 +15256,11 @@ msgstr "แสดงคีย์"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "แสดงคีย์บอร์ด"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "แสดงน้อยลง"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

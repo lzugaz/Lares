@@ -3,6 +3,7 @@ import type {
   BotAvatarSet,
   ComputerReleaseReason,
   LoginFieldInput,
+  MessageModel,
   MessageReaction,
   ThreadMessage,
 } from "@lares/contracts";
@@ -18,6 +19,7 @@ import {
   peerExchangeLines,
   projectBotMentions,
   projectMessageReactions,
+  repeatedModelMessageIds,
   separateAskAnswers,
   timeSeparatorIds,
   unreadDividerMessageId,
@@ -43,6 +45,7 @@ import {
 } from "react";
 import { ActiveBotGlyph } from "../../../components/ai/CollaborationMarker";
 import { VoiceChatCard } from "../../../components/call/VoiceChatCard";
+import { ModelName } from "../../../components/messages/ModelName";
 import {
   isDetachedRange,
   lastSelectedText,
@@ -94,6 +97,7 @@ export const Transcript = memo(function Transcript({
   running,
   waiting,
   workingBots,
+  workingModel,
   workingRoutine,
   onCallBack,
   onLoadOlder,
@@ -142,6 +146,7 @@ export const Transcript = memo(function Transcript({
   /** What a paused run is waiting for this person to do. */
   waiting?: "approval" | "answer" | "takeover" | null;
   workingBots: GroupAvatarMember[];
+  workingModel?: MessageModel;
   workingRoutine?: string;
   /** Calls the bot back from a missed call in the transcript. */
   onCallBack?: () => void;
@@ -314,6 +319,10 @@ export const Transcript = memo(function Transcript({
   );
   const shownItems = showTail ? items.slice(-FIRST_FRAME_ROWS) : items;
   const continuedSenderIds = continuedSenderMessageIds(shownItems, separatorIds, unreadDividerId);
+  const quietModelIds = repeatedModelMessageIds(
+    shownItems.flatMap((item) => (item.kind === "voiceChat" ? [] : [item.message])),
+    continuedSenderIds,
+  );
   const step = liveActivityStep(messages);
   const workingLabel = step
     ? activityStepLabel(step)
@@ -600,6 +609,12 @@ export const Transcript = memo(function Transcript({
     }
   }, [messages, running, showTail, scrollRef, snapToEnd]);
 
+  // The read boundary arrives after the chat has opened at its end, and the divider it adds
+  // would otherwise push the latest reply's last line behind the composer.
+  useLayoutEffect(() => {
+    if (unreadDividerId && following.current) snapToEnd();
+  }, [unreadDividerId, snapToEnd]);
+
   useLayoutEffect(() => {
     const button = jumpButtonRef.current;
     if (atEnd && button && document.activeElement === button) {
@@ -803,6 +818,7 @@ export const Transcript = memo(function Transcript({
                         onOpenPeerMessages={onOpenPeerMessages}
                         peerExchange={exchanges.lines.get(message.id)}
                         hideSenderLabel={continuedSenderIds.has(message.id)}
+                        hideModel={quietModelIds.has(message.id)}
                         onAnswer={onAnswer}
                         speakerName={
                           peerReceipt
@@ -848,7 +864,11 @@ export const Transcript = memo(function Transcript({
           !messages.some(
             (message) => message.id.startsWith("progress:") && liveMessageComposing(message.blocks),
           ) ? (
-            <ActiveBotGlyph bots={workingBots} label={workingLabel} />
+            <ActiveBotGlyph
+              bots={workingBots}
+              label={workingLabel}
+              model={workingModel ? <ModelName model={workingModel} /> : undefined}
+            />
           ) : null}
           {!running && waiting ? (
             <p role="status" className="px-1 text-body-sm text-muted-foreground">

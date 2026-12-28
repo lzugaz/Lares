@@ -11,7 +11,7 @@ import type {
   AgentRuntime,
   AgentRuntimeEvent,
 } from "@lares/adapter-kit";
-import { abortableDelay, pollUntil } from "@lares/core";
+import { abortableDelay, modelSwitchReason, pollUntil } from "@lares/core";
 import { bestEffort, getLogger } from "@lares/logging";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { isTerminatingReplyResult, terminatingReplyText } from "../../approvals/approval-effect.js";
@@ -152,7 +152,13 @@ export function acpAgentRuntime(
         backup.id,
         backup.connectionId,
       );
-      await request.onModelChange?.(model.provider, model.id, false, model);
+      await request.onModelChange?.(
+        model.provider,
+        model.id,
+        false,
+        model,
+        modelSwitchReason(failure instanceof Error ? failure.message : String(failure)),
+      );
       yield* runtime.run({ ...request, model, fallbackModels: rest }, context);
     },
   };

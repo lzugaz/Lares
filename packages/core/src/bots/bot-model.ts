@@ -203,7 +203,7 @@ function catalogEntry(
 }
 
 /** A catalog label without its "Vendor: " prefix, as the model lists title their rows. */
-function shortModelName(label: string | undefined) {
+export function shortModelName(label: string | undefined) {
   return label?.match(/^[^:]+: (.+)$/)?.[1] ?? label;
 }
 
