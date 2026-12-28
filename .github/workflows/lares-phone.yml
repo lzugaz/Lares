@@ -168,10 +168,12 @@ jobs:
           set -euo pipefail
           pnpm --filter @lares/mobile exec expo prebuild --platform ios --clean
           cd apps/mobile/ios
+          # Signed for the Simulator only: an unsigned app has no keychain, so it cannot keep a sign-in.
           workspace="$(ls -d ./*.xcworkspace | head -1)"
           xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release \
             -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/xcodebuild.log" ||
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/xcodebuild.log" ||
             { grep -nE "error:|BUILD FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -60; tail -n 60 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
       - name: Walk through on a small and a large iPhone
         shell: bash
