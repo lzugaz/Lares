@@ -2532,4 +2532,26 @@ describe("Dictation on a call", () => {
     expect(onFinal).toHaveBeenCalledExactlyOnceWith("hello");
     dictation.release();
   });
+
+  it('ends at once on "send" said after the request, and leaves the word out', async () => {
+    vi.useFakeTimers();
+    const { level } = stubCallMic("open YouTube, send.");
+    const onFinal = vi.fn();
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "endpoint",
+      transcribe: true,
+      partials: "pause",
+      sendWords: ["send"],
+      // A long pause would otherwise be waited out.
+      endpointMs: () => 5_000,
+      onFinal,
+    });
+    level.current = 0.3;
+    await vi.advanceTimersByTimeAsync(2_400);
+    level.current = 0;
+    await vi.advanceTimersByTimeAsync(560);
+    expect(onFinal).toHaveBeenCalledExactlyOnceWith("open YouTube");
+    dictation.release();
+  });
 });

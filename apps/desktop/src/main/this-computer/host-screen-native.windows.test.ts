@@ -215,6 +215,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
   it("completes the simple commands at least nine times in ten", async () => {
     const tries = 10;
     const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
+    const browserTitle = () => browsers()[0]?.title ?? "";
     async function attempt(words: string, worked: () => boolean) {
       tally[words] ??= { done: 0, step: [], shown: [] };
       const row = tally[words];
@@ -251,6 +252,15 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
       }
       await seen("Notepad gone", () => !notepadOpen());
       await attempt("open Notepad", () => frontProgram() === "notepad.exe");
+      // A page takes the tab in use, unless a new one is asked for.
+      const open = tabs();
+      await attempt("open YouTube", () => tabs() === open && /youtube/i.test(browserTitle()));
+      await attempt(
+        "open YouTube in a new tab",
+        () => tabs() === open + 1 && /youtube/i.test(browserTitle()),
+      );
+      await attempt("close the tab", () => tabs() === open);
+      await screen.run!(scope, [{ kind: "url", url, currentTab: true }]);
       // From another app, so the browser has to be brought back first.
       const behind = tabs();
       await attempt("open up a new tab", () => tabs() === behind + 1);
