@@ -131,6 +131,36 @@ describePostgres.each([false, true])(
       expect(await found("ที่สำนัก")).toEqual([thai]);
     });
 
+    it("keeps a full page of messages beside many name matches", async () => {
+      await system(async () => {
+        for (let index = 0; index < 12; index++)
+          await db.prisma.routine.create({
+            data: {
+              spaceId,
+              botId: id("shared"),
+              userId,
+              name: `tapir check ${index}`,
+              prompt: "tapir",
+              crons: ["0 9 * * *"],
+              timezone: "UTC",
+            },
+          });
+      });
+      for (let index = 0; index < 20; index++)
+        await say(threads.shared!, text(`tapir note ${index}`));
+      const { hits } = await search("tapir");
+      expect(hits.filter((hit) => hit.kind === "routine")).toHaveLength(8);
+      expect(hits.filter((hit) => hit.kind === "message")).toHaveLength(20);
+    });
+
+    it("finds a product card by its title", async () => {
+      const card = await say(threads.shared!, {
+        kind: "products",
+        items: [{ title: "Quokka travel mug", href: "https://shop.example/mug", images: [] }],
+      });
+      expect(await found("travel mug")).toEqual([card]);
+    });
+
     it("pages through every match once, the words as typed first", async () => {
       const apart = await say(threads.shared!, text("lemur and then a budget"));
       const exact: string[] = [];

@@ -89,7 +89,7 @@ interface Position {
   after?: { at: number; id: string };
 }
 
-export const SEARCH_START = "0";
+const SEARCH_START = "0";
 
 function parseCursor(cursor: string): Position {
   const [tier, at, ...id] = cursor.split(":");

@@ -80,8 +80,8 @@ export function historySearchText(blocks: Prisma.JsonValue): string {
 }
 
 /**
- * What a person can read in the chat, which is all their search matches: message text and the
- * names of attachments. Tool steps, progress and subagent work are left out.
+ * What a person can read in the chat, which is all their search matches: message text, the
+ * names of attachments and the titles of product cards. Tool steps, progress and subagent work are left out.
  */
 export function chatSearchText(blocks: Prisma.JsonValue): string {
   return objectBlocks(blocks)
@@ -89,6 +89,10 @@ export function chatSearchText(blocks: Prisma.JsonValue): string {
       if (block.kind === "subagent") return [];
       if (block.kind === "file" || block.kind === "image")
         return typeof block.name === "string" ? [block.name] : [];
+      if (block.kind === "products")
+        return Array.isArray(block.items)
+          ? block.items.flatMap((item) => (typeof item?.title === "string" ? [item.title] : []))
+          : [];
       return conversationText(block);
     })
     .join("\n");
@@ -98,4 +102,4 @@ export function chatSearchText(blocks: Prisma.JsonValue): string {
  * `chatSearchText` of an unencrypted message in SQL, as the JSON text Postgres renders. Mirrors
  * the expression of messages_chat_search_trgm_idx. A sealed block yields nothing.
  */
-export const CHAT_SEARCH_TEXT = Prisma.sql`(jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "text" || @.kind == "channel_message" || @.kind == "bot_message_received" || @.kind == "bot_message_sent" || @.kind == "handoff").text')::text || jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "file" || @.kind == "image").name')::text)`;
+export const CHAT_SEARCH_TEXT = Prisma.sql`(jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "text" || @.kind == "channel_message" || @.kind == "bot_message_received" || @.kind == "bot_message_sent" || @.kind == "handoff").text')::text || jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "file" || @.kind == "image").name')::text || jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "products").items[*].title')::text)`;

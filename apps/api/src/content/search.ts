@@ -2,10 +2,13 @@ import type { Actor, SearchHit } from "@lares/contracts";
 import { displayName, escapeSearchWildcards, snippetAroundMatch } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { LISTED_ARTIFACT, memberVisibleWhere, Prisma, routineActorVisibleWhere } from "@lares/db";
-import { openableGroupIdsOf, SEARCH_START, searchMessages } from "./message-search.js";
+import { openableGroupIdsOf, searchMessages } from "./message-search.js";
 
+/** Candidates read per name match query. */
 const SEARCH_LIMIT = 25;
-/** Cap name matches so content hits (messages/files/links/routines) keep most of the budget. */
+/** File and routine name matches together: few, so messages are always on the first page. */
+const NAME_HIT_LIMIT = 8;
+/** Bot and group name matches, each. */
 const CONVERSATION_HIT_LIMIT = 5;
 /** Messages per page. */
 const MESSAGE_PAGE = 20;
@@ -141,12 +144,7 @@ export async function querySpaceSearch(
     );
   }
 
-  const contentBudget = Math.max(0, SEARCH_LIMIT - conversationHits.length);
-  const withMessagesLeft = () => ({
-    hits: [...conversationHits, ...contentHits],
-    nextCursor: SEARCH_START,
-  });
-  const full = () => contentHits.length >= contentBudget;
+  const full = () => contentHits.length >= NAME_HIT_LIMIT;
 
   signal?.throwIfAborted();
   const artifacts = await prisma.artifact.findMany({
@@ -186,88 +184,86 @@ export async function querySpaceSearch(
         messageId: message.id,
         seq: message.seq,
       },
-      contentBudget,
+      NAME_HIT_LIMIT,
     );
   }
 
-  if (full()) return withMessagesLeft();
-
-  signal?.throwIfAborted();
-  const groupArtifacts = await prisma.artifact.findMany({
-    where: {
-      spaceId: actor.spaceId,
-      groupId: { in: openableGroupIds },
-      name: { contains: likeQuery, mode: "insensitive" },
-      ...LISTED_ARTIFACT,
-    },
-    include: { group: { select: { name: true } } },
-    take: SEARCH_LIMIT,
-  });
-  const groupArtifactMessages = await findArtifactMessages(
-    prisma,
-    actor,
-    groupArtifacts.flatMap((artifact) =>
-      artifact.groupId && artifact.group ? [{ id: artifact.id, targetId: artifact.groupId }] : [],
-    ),
-    "group",
-  );
-  for (const artifact of groupArtifacts) {
-    if (!artifact.groupId || !artifact.group) continue;
-    const message = groupArtifactMessages.get(artifact.id);
-    if (!message) continue;
-    pushInto(
-      contentHits,
-      {
-        kind: "file",
-        groupId: artifact.groupId,
-        groupName: artifact.group.name,
-        title: artifact.name,
-        snippet: `${artifact.mimeType}, ${artifact.size} bytes`,
-        artifactId: artifact.id,
-        messageId: message.id,
-        seq: message.seq,
+  if (!full()) {
+    signal?.throwIfAborted();
+    const groupArtifacts = await prisma.artifact.findMany({
+      where: {
+        spaceId: actor.spaceId,
+        groupId: { in: openableGroupIds },
+        name: { contains: likeQuery, mode: "insensitive" },
+        ...LISTED_ARTIFACT,
       },
-      contentBudget,
+      include: { group: { select: { name: true } } },
+      take: SEARCH_LIMIT,
+    });
+    const groupArtifactMessages = await findArtifactMessages(
+      prisma,
+      actor,
+      groupArtifacts.flatMap((artifact) =>
+        artifact.groupId && artifact.group ? [{ id: artifact.id, targetId: artifact.groupId }] : [],
+      ),
+      "group",
     );
+    for (const artifact of groupArtifacts) {
+      if (!artifact.groupId || !artifact.group) continue;
+      const message = groupArtifactMessages.get(artifact.id);
+      if (!message) continue;
+      pushInto(
+        contentHits,
+        {
+          kind: "file",
+          groupId: artifact.groupId,
+          groupName: artifact.group.name,
+          title: artifact.name,
+          snippet: `${artifact.mimeType}, ${artifact.size} bytes`,
+          artifactId: artifact.id,
+          messageId: message.id,
+          seq: message.seq,
+        },
+        NAME_HIT_LIMIT,
+      );
+    }
   }
 
-  if (full()) return withMessagesLeft();
-
-  signal?.throwIfAborted();
-  const routines = await prisma.routine.findMany({
-    where: {
-      spaceId: actor.spaceId,
-      OR: [
-        { name: { contains: likeQuery, mode: "insensitive" } },
-        { prompt: { contains: likeQuery, mode: "insensitive" } },
-      ],
-      bot: { archivedAt: null },
-      // As each bot's routine list shows them: never another member's private routines.
-      AND: [routineActorVisibleWhere(actor.userId)],
-    },
-    include: { bot: { select: { name: true } } },
-    take: SEARCH_LIMIT,
-  });
-  for (const routine of routines) {
-    pushInto(
-      contentHits,
-      {
-        kind: "routine",
-        botId: routine.botId,
-        botName: routine.bot.name,
-        title: routine.name,
-        snippet: snippetAroundMatch(routine.prompt, query),
-        routineId: routine.id,
+  if (!full()) {
+    signal?.throwIfAborted();
+    const routines = await prisma.routine.findMany({
+      where: {
+        spaceId: actor.spaceId,
+        OR: [
+          { name: { contains: likeQuery, mode: "insensitive" } },
+          { prompt: { contains: likeQuery, mode: "insensitive" } },
+        ],
+        bot: { archivedAt: null },
+        // As each bot's routine list shows them: never another member's private routines.
+        AND: [routineActorVisibleWhere(actor.userId)],
       },
-      contentBudget,
-    );
+      include: { bot: { select: { name: true } } },
+      take: SEARCH_LIMIT,
+    });
+    for (const routine of routines) {
+      pushInto(
+        contentHits,
+        {
+          kind: "routine",
+          botId: routine.botId,
+          botName: routine.bot.name,
+          title: routine.name,
+          snippet: snippetAroundMatch(routine.prompt, query),
+          routineId: routine.id,
+        },
+        NAME_HIT_LIMIT,
+      );
+    }
   }
-
-  if (full()) return withMessagesLeft();
 
   const messages = await searchMessages(prisma, actor, query, {
     groupIds: openableGroupIds,
-    limit: Math.min(MESSAGE_PAGE, contentBudget - contentHits.length),
+    limit: MESSAGE_PAGE,
     signal,
   });
   return {
