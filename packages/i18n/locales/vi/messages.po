@@ -17309,6 +17309,7 @@ msgstr "Tổng"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "Theo dõi liên hệ, giao dịch, dự án và các danh sách tuỳ chỉnh do trợ lý của bạn cập nhật"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "Đang chuyển thành chữ…"

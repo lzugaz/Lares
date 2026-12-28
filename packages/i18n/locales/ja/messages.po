@@ -17309,6 +17309,7 @@ msgstr "合計"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "ボットが最新の状態に保つ連絡先、商談、プロジェクト、カスタムリストを管理"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "文字起こし中…"

@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- On a computer with 16 GB of memory or more, or any Apple silicon Mac, speech to text on your own computer now takes well under a second for a short command. It uses a faster model (Parakeet, with Whisper for the languages it lacks); installs move over by themselves and keep the old one until the new model has downloaded. Smaller Windows and Linux computers keep the previous one.
+- A call says "Transcribing…" while it turns your words into text.
 - **Mercury hears quiet microphones.** Speech is judged against the room's own noise, so a quiet microphone no longer leaves the box on "Listening". It shows when it is writing down what you said, and says when a microphone gives no sound.
 - **Mercury no longer does nothing without saying why.** When it cannot hear you, cannot find a browser, or a step changes nothing, the box and the Live bar say so.
 - **A new tab goes to your browser.** "Open a new tab" and the other tab commands now reach the browser from any app, and a new tab opens the browser when it is closed.

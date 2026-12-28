@@ -1,12 +1,12 @@
 import type { VoiceProvider, VoiceUsage } from "@lares/adapter-kit";
 import type { VoiceCatalogEntry } from "@lares/contracts";
-import { whisperTranscriptionUrl } from "../providers/voice/openai-compatible/whisper-voice.js";
+import { localTranscriptionAvailable } from "./local-transcription.js";
 import type { VoiceConnectionFields, VoiceProviderOptions } from "./voice-provider-descriptor.js";
 import type { VoiceProviderId } from "./voice-providers.js";
 import { knownVoiceProvider, voiceProviders } from "./voice-providers.js";
 
 export function listVoiceCatalog(options: VoiceProviderOptions = {}): VoiceCatalogEntry[] {
-  const local = whisperTranscriptionUrl() !== undefined;
+  const local = localTranscriptionAvailable();
   return Object.entries(voiceProviders).flatMap(([id, provider]) =>
     (provider.available?.() ?? true) && (provider.listed?.(options) ?? true)
       ? [

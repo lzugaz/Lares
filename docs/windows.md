@@ -136,5 +136,5 @@ Later versions: run the workflow for the release tag and upload the new package 
 
 - Run the installer on a real Windows machine; this was only built and checked for YAML and tests on Linux.
 - Have the app offer to download Ollama on Windows, or ship the Windows Ollama build like the Mac one.
-- Check the voice (Kokoro) and transcription (Whisper) services and the page-app launchers on Windows.
+- Check the voice (Kokoro) and transcription (Parakeet) and the page-app launchers on Windows.
 - Add the Windows download to the website.

@@ -120,21 +120,32 @@ operator can locate its pending row without transcript, audio or credentials in 
 
 ## Local speech and transcription
 
-The Docker stack and the Mac app run two servers on the computer, with no account, key or operator
-cost: Kokoro for speech and Whisper small for transcription (Speaches, MIT, serving
-`Systran/faster-whisper-small` on the CPU). The stack sets `LARES_LOCAL_SPEECH_URL` and
-`LARES_LOCAL_TRANSCRIPTION_URL` to them; set either in `.env` to use your own
-OpenAI-compatible server instead (the transcription one must serve `Systran/faster-whisper-small`
-at `/v1/audio/transcriptions`), or leave one unset on a stack that runs none.
+The Docker stack and the Mac app speak with Kokoro in its own server, with no account, key or
+operator cost. What transcribes depends on the memory the server sees: the computer's, or its
+container's limit when lower. `LARES_TRANSCRIPTION_ENGINE=builtin` or `server` overrides it.
 
-Whisper transcribes whenever the member's connection, the deployment default or the allowance
+- **About 7 GB or more:** the API runs [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+  (Apache-2.0) on the CPU with at most 4 threads: Parakeet TDT 0.6b v3 int8 for the languages it
+  covers and Whisper small int8 for the rest, downloaded from Hugging Face at pinned revisions,
+  checked by SHA-256 and kept in `LARES_SPEECH_MODELS_DIR` (about 1 GB). Each loaded model is a
+  child process, so freeing it returns its memory. Under 12 GB only one is loaded, and none after
+  15 minutes unused; loading again takes about 2 seconds, started when the microphone is pressed.
+- **Less:** the `whisper` service (Speaches) transcribes as in 0.1.15.
+
+The API transcribes one recording at a time, skips one whose caller gave up while it waited, and
+logs where each transcription's time went (never the audio or the words). `pnpm perf:speech` times
+it. Set `LARES_LOCAL_TRANSCRIPTION_URL` in `.env` to use your own OpenAI-compatible server instead
+(it must serve `Systran/faster-whisper-small` at `/v1/audio/transcriptions`).
+
+The computer transcribes whenever the member's connection, the deployment default or the allowance
 leaves nothing that can: nothing connected, or a connection that only speaks. A connection that
-transcribes but fails is never replaced silently. Neither server needs consent, because audio
+transcribes but fails is never replaced silently. Neither needs consent, because audio
 stays on the computer.
 
-In Docker the `whisper` service listens only on the internal `speech` network and publishes no
-port. It also joins the `models` network, which only it uses, to download its model from Hugging
-Face on first use (the API asks the server to fetch it) into the `whisper-cache` volume; block that network's egress after the first
-download if you need to. The Mac app downloads the same image (about 1 GB) in the background after
-the first launch. `KOKORO_MEMORY_LIMIT` (default 3 GB) caps the voice server, which uses about 2 GB. `WHISPER_MEMORY_LIMIT` (default 2 GB) caps its memory; the loaded small model uses about 0.5 GB. Privacy mode does
+In Docker the `whisper` service listens only on the internal `speech` network. Where the API
+transcribes, the service answers until the new models are downloaded, so an offline install keeps
+working, and its model is then deleted; the Mac app removes its VM and image at the next start.
+The API's default memory limit is 8 GB (`LARES_API_MEMORY_LIMIT`), a ceiling rather than a
+reservation; a limit under 7 GB selects the `whisper` service.
+`KOKORO_MEMORY_LIMIT` (default 3 GB) caps the voice server, which uses about 2 GB. `WHISPER_MEMORY_LIMIT` (default 2 GB) caps the previous transcriber. Privacy mode does
 not gate voice, so voice works in it, with local or online providers alike.

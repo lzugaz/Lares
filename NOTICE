@@ -40,6 +40,18 @@ launcher of Open Source Skydive,
 https://github.com/PansaLegrand/open-source-skydive, Copyright 2026 Open Source
 Skydive contributors, used under the Apache License, Version 2.0.
 
+Built-in speech to text runs on sherpa-onnx (Apache License, Version 2.0,
+https://github.com/k2-fsa/sherpa-onnx) with ONNX Runtime (MIT License), and
+reads voice notes with ogg-opus-decoder (MIT License), which includes libopus
+(BSD 3-Clause License). On first start it downloads two models, which are not
+part of this repository: NVIDIA Parakeet TDT 0.6b v3
+(https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), Copyright NVIDIA
+Corporation, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), converted to ONNX and quantized
+to int8 by the sherpa-onnx project; and OpenAI Whisper small (MIT License),
+converted and quantized by the same project. The server image also includes
+Debian's ffmpeg package (GNU GPL), run as a separate program.
+
 Lares is a modified version of Rakazo (https://github.com/elie222/rakazo),
 Copyright Rakazo contributors, used under the Apache License, Version 2.0.
 Files changed for Lares are recorded in this repository's git history, which

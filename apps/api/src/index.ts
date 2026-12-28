@@ -12,6 +12,7 @@ import { bestEffort, SERVICE_NAMES } from "@lares/logging";
 import { createRootLogger } from "@lares/logging/axiom";
 import { watchEventLoopStalls } from "@lares/logging/event-loop";
 import { createApp } from "./app.js";
+import { warmLocalTranscriber } from "./calls/voice-warm.js";
 import { loadEnv } from "./env.js";
 import { RUN_DRAIN_SIGNAL, trackConnections } from "./http/drain.js";
 import { inboundOnly } from "./http/inbound-ingress.js";
@@ -28,6 +29,8 @@ try {
     },
   );
   void bestEffort("warm plugin marketplace", warmPluginMarketplace());
+  const stopping = new AbortController();
+  void bestEffort("warm the local transcriber", warmLocalTranscriber(stopping.signal));
   const server = serve({ fetch: app.fetch, port: env.port, hostname: env.apiHost }, () => {
     logger.info("api listening", { "http.host": env.apiHost, "http.port": env.port });
   });
@@ -64,6 +67,7 @@ try {
       return stopped;
     }
     stopStallWatch();
+    stopping.abort();
     stopped = (async () => {
       const connectionsClosed = Promise.all([drain(20_000), drainIngress?.(20_000)]).then(
         () => undefined,
