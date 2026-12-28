@@ -11,6 +11,7 @@ import { rpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { Notice } from "../Notice";
 import { SettingsGroup, SettingsRow, SettingsSwitchRow } from "../settings/SettingsRows";
+import { AlwaysOnSettings } from "./AlwaysOn";
 import { AskScreenSettings } from "./AskScreenSettings";
 import { KeepAwakeSettings } from "./KeepAwakeSettings";
 import { LiveSettings } from "./LiveSettings";
@@ -128,6 +129,7 @@ export function ComputerDeviceSettings() {
           }
         />
       ) : null}
+      <AlwaysOnSettings />
       <KeepAwakeSettings />
       <AskScreenSettings />
       <LiveSettings />

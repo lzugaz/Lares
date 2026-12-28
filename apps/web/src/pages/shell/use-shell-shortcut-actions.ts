@@ -1,5 +1,5 @@
 import type { Bot, BotSection, Group } from "@lares/contracts";
-import { chatSnoozed, groupBotsForSidebar } from "@lares/core";
+import { chatSnoozed, groupBotsForSidebar, hasChatRow } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -76,7 +76,7 @@ export function useShellShortcutActions({
   const cycleBots = useMemo(
     () =>
       groupBotsForSidebar(
-        bots.filter((bot) => !chatSnoozed(bot, snoozeNow)),
+        bots.filter((bot) => hasChatRow(bot) && !chatSnoozed(bot, snoozeNow)),
         botSections,
       ).flatMap((group) => group.bots),
     [bots, botSections, snoozeNow],

@@ -9,7 +9,9 @@ enableCompileCache();
 // A page installed as its own app is a copy of Lares carrying its page's config on macOS, and
 // Lares started by the app's launcher with `--page-app=<id>` elsewhere (this file is not
 // bundled, so page-app.ts checks the id).
-if (
+// The Windows uninstaller takes back what Always on changed.
+if (process.argv.includes("--remove-always-on")) await import("./remove-always-on.js");
+else if (
   existsSync(path.join(process.resourcesPath, "page-app.json")) ||
   (process.platform !== "darwin" && process.argv.some((each) => each.startsWith("--page-app=")))
 )

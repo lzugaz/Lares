@@ -2041,6 +2041,10 @@ msgstr "Selalu diizinkan"
 msgid "Always ask"
 msgstr "Selalu tanyakan"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Selalu aktif"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3944,6 +3948,10 @@ msgstr "Tutup pengaturan suara"
 msgid "Close without saving?"
 msgstr "Tutup tanpa menyimpan?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Menutup penutup membuatnya tidur."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4758,6 +4766,7 @@ msgstr "Tidak dapat membatalkan undangan"
 msgid "Could not cancel invites"
 msgstr "Tidak dapat membatalkan undangan"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8455,6 +8464,11 @@ msgstr "Event Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Isu GitHub bersifat publik. Tempel hanya yang ingin Anda bagikan, dan jelaskan apa yang salah pada balasan tersebut."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9438,6 +9452,10 @@ msgstr "Simpan semuanya di komputer ini"
 msgid "Keep inline"
 msgstr "Pertahankan sebaris"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Biarkan tersambung ke listrik dengan penutup terbuka. Menutup penutup, mode tidur, mematikan, atau baterai habis tetap menghentikannya."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10402,6 +10420,7 @@ msgstr "Mercury lebih cepat"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury memikirkan permintaan rumit dan terus bekerja jauh lebih lama."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11809,6 +11828,10 @@ msgstr "Dalam panggilan dengan {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Sesuai jadwal"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Saat memakai baterai, menutup penutup membuatnya tidur."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13834,6 +13857,11 @@ msgstr "Balas ke {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Membalas {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Laporkan balasan ini"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Laporkan pemeriksaan yang tidak berubah"
@@ -15599,6 +15627,10 @@ msgstr "{0} dilewati"
 msgid "Skipped {items}"
 msgstr "{items} dilewati"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Mode tidur atau mematikan tetap menghentikannya."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Geser ke atas untuk mengunci"
@@ -15945,6 +15977,10 @@ msgstr "Negara bagian atau wilayah"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mode tidur, mematikan, atau baterai habis tetap menghentikannya."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17421,6 +17457,14 @@ msgstr "Aktifkan"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Aktifkan pintasan untuk bertanya tentang jendela di depan."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Dimatikan: Lares tidak diizinkan berjalan saat Anda masuk."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Dimatikan: komputer ini menolak tetap terjaga."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Mematikan rutinitas juga menghentikan yang sedang dikerjakannya."
@@ -18421,6 +18465,10 @@ msgstr "Wick memeriksa untuk Anda"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
 msgstr "Windows memblokir pembantu pembaca layar, misalnya dengan Smart App Control, sehingga Lares tidak dapat membaca atau mengklik di dalam jendela. Membuka aplikasi dan tab, mengetik, dan menggulir tetap berfungsi."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows tidak mengizinkan perubahan penutup. Menutup penutup membuatnya tidur."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

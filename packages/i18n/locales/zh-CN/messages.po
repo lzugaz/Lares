@@ -2047,6 +2047,10 @@ msgstr "始终允许"
 msgid "Always ask"
 msgstr "始终询问"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "始终开启"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3950,6 +3954,10 @@ msgstr "关闭语音设置"
 msgid "Close without saving?"
 msgstr "不保存就关闭？"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "合上盖子会让电脑进入睡眠。"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4764,6 +4772,7 @@ msgstr "无法取消邀请"
 msgid "Could not cancel invites"
 msgstr "无法取消邀请"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8461,6 +8470,11 @@ msgstr "Git 事件"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub 议题是公开的。请只粘贴你愿意分享的内容，并说明回复哪里有问题。"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9444,6 +9458,10 @@ msgstr "将一切保留在这台电脑上"
 msgid "Keep inline"
 msgstr "保留在正文中"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "请保持接通电源并打开盖子。合上盖子、睡眠、关机或电量耗尽仍会让它停止。"
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10408,6 +10426,7 @@ msgstr "Mercury 更快了"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury 会仔细思考棘手的请求，并能持续工作更久。"
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11815,6 +11834,10 @@ msgstr "正在与 {name} 通话"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "按计划"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "使用电池时，合上盖子会让电脑进入睡眠。"
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13840,6 +13863,11 @@ msgstr "回复 {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "正在回复 {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "举报此回复"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "报告无变化的检查"
@@ -15605,6 +15633,10 @@ msgstr "已跳过 {0}"
 msgid "Skipped {items}"
 msgstr "已跳过 {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "睡眠或关机仍会让它停止。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "上滑锁定"
@@ -15951,6 +15983,10 @@ msgstr "州/省/地区"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "状态"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "接通电源时，合上盖子也保持唤醒。睡眠、关机或电量耗尽仍会让它停止。"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17427,6 +17463,14 @@ msgstr "开启"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "开启快捷键，就最前面的窗口提问。"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "已关闭：不允许 Lares 在登录时启动。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "已关闭：这台电脑拒绝保持唤醒。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "关闭例行任务时，正在进行的工作也会停止。"
@@ -18427,6 +18471,10 @@ msgstr "Wick 替你核实"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
 msgstr "Windows 阻止了屏幕读取组件（例如通过 Smart App Control），因此 Lares 无法读取或点击窗口内部。打开应用和标签页、打字和滚动仍然可用。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows 不允许更改盖子设置。合上盖子会让电脑进入睡眠。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

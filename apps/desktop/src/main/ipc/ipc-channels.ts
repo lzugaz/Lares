@@ -114,6 +114,8 @@ type Desktop = { [Key in keyof LaresDesktop]-?: NonNullable<LaresDesktop[Key]> }
  * copies the preloads unbundled. `ipc-channels.test.ts` fails when the three disagree.
  */
 export const ipcChannels = {
+  "desktop.alwaysOn.state": appPage<Desktop["alwaysOn"]["state"]>(null),
+  "desktop.alwaysOn.update": appPage<Desktop["alwaysOn"]["update"]>(null),
   "desktop.appIcon.get": appPageLive<Desktop["appIcon"]["get"]>(),
   "desktop.appIcon.set": appPage<Desktop["appIcon"]["set"]>(false),
   "desktop.askScreen.close": askBox<Desktop["askScreen"]["close"]>(undefined),

@@ -2041,6 +2041,10 @@ msgstr "อนุญาตเสมอแล้ว"
 msgid "Always ask"
 msgstr "ถามทุกครั้ง"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "เปิดตลอดเวลา"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3944,6 +3948,10 @@ msgstr "ปิดการตั้งค่าเสียง"
 msgid "Close without saving?"
 msgstr "ปิดโดยไม่บันทึกหรือไม่"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "เมื่อปิดฝาเครื่องจะสลีป"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4758,6 +4766,7 @@ msgstr "ยกเลิกคำเชิญไม่สำเร็จ"
 msgid "Could not cancel invites"
 msgstr "ยกเลิกคำเชิญไม่สำเร็จ"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8455,6 +8464,11 @@ msgstr "อีเวนต์ Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "อิชชูบน GitHub เป็นสาธารณะ วางเฉพาะสิ่งที่คุณต้องการแชร์ และบอกว่าคำตอบมีอะไรผิด"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9438,6 +9452,10 @@ msgstr "เก็บทุกอย่างไว้บนคอมพิวเ
 msgid "Keep inline"
 msgstr "คงเป็นข้อความ"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "เสียบปลั๊กและเปิดฝาไว้ การปิดฝา การสลีป การปิดเครื่อง หรือแบตเตอรี่หมดยังทำให้หยุดได้"
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10402,6 +10420,7 @@ msgstr "Mercury เร็วขึ้น"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury คิดคำขอที่ซับซ้อนอย่างรอบคอบและทำงานต่อได้นานขึ้นมาก"
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11809,6 +11828,10 @@ msgstr "กำลังโทรคุยกับ {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "ตามตารางเวลา"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "เมื่อใช้แบตเตอรี่ การปิดฝาจะทำให้เครื่องสลีป"
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13834,6 +13857,11 @@ msgstr "ตอบกลับ {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "กำลังตอบกลับ {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "รายงานคำตอบนี้"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "รายงานการตรวจสอบที่ไม่มีการเปลี่ยนแปลง"
@@ -15599,6 +15627,10 @@ msgstr "ข้าม {0} แล้ว"
 msgid "Skipped {items}"
 msgstr "ข้าม {items} แล้ว"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "การสลีปหรือปิดเครื่องยังทำให้หยุดได้"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "เลื่อนขึ้นเพื่อล็อก"
@@ -15945,6 +15977,10 @@ msgstr "จังหวัดหรือภูมิภาค"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "สถานะ"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "ไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ แต่การสลีป การปิดเครื่อง หรือแบตเตอรี่หมดยังทำให้หยุดได้"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17421,6 +17457,14 @@ msgstr "เปิด"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "เปิดใช้ปุ่มลัดเพื่อถามเกี่ยวกับหน้าต่างที่อยู่ด้านหน้า"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "ปิดแล้ว: Lares ไม่ได้รับอนุญาตให้เริ่มทำงานเมื่อคุณลงชื่อเข้าใช้"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "ปิดแล้ว: คอมพิวเตอร์เครื่องนี้ไม่ยอมให้ป้องกันการสลีป"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "การปิดกิจวัตรจะหยุดงานที่กำลังทำอยู่ด้วย"
@@ -18421,6 +18465,10 @@ msgstr "Wick ตรวจดูให้คุณ"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
 msgstr "Windows บล็อกตัวช่วยอ่านหน้าจอ เช่น ด้วย Smart App Control ดังนั้น Lares จึงอ่านหรือคลิกภายในหน้าต่างไม่ได้ แต่การเปิดแอปและแท็บ การพิมพ์ และการเลื่อนยังใช้ได้"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows ไม่อนุญาตให้เปลี่ยนการตั้งค่าฝา เมื่อปิดฝาเครื่องจะสลีป"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

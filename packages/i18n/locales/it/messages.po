@@ -2041,6 +2041,10 @@ msgstr "Sempre consentito"
 msgid "Always ask"
 msgstr "Chiedi sempre"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Sempre acceso"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3944,6 +3948,10 @@ msgstr "Chiudi impostazioni voce"
 msgid "Close without saving?"
 msgstr "Chiudere senza salvare?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Chiudendo il coperchio va in sospensione."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4758,6 +4766,7 @@ msgstr "Impossibile annullare l'invito"
 msgid "Could not cancel invites"
 msgstr "Impossibile annullare gli inviti"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8455,6 +8464,11 @@ msgstr "Evento Git"
 msgid "GitHub APK"
 msgstr "APK GitHub"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Le segnalazioni su GitHub sono pubbliche. Incolla solo ciò che vuoi condividere e spiega cosa non andava nella risposta."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9438,6 +9452,10 @@ msgstr "Tieni tutto su questo computer"
 msgid "Keep inline"
 msgstr "Mantieni in linea"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Tienilo collegato alla corrente con il coperchio aperto. Chiudere il coperchio, sospensione, spegnimento o batteria scarica lo fermano comunque."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10402,6 +10420,7 @@ msgstr "Mercury è più veloce"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury riflette sulle richieste difficili e continua a lavorare molto più a lungo."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11809,6 +11828,10 @@ msgstr "In chiamata con {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Secondo una pianificazione"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "A batteria, chiudendo il coperchio va in sospensione."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13834,6 +13857,11 @@ msgstr "Rispondi a {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Risposta a {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Segnala questa risposta"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Segnala controlli invariati"
@@ -15599,6 +15627,10 @@ msgstr "Saltato {0}"
 msgid "Skipped {items}"
 msgstr "Saltati {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Sospensione o spegnimento lo fermano comunque."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Scorri verso l'alto per bloccare"
@@ -15945,6 +15977,10 @@ msgstr "Stato o regione"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Stato"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Resta attivo con il coperchio chiuso finché è collegato alla corrente. Sospensione, spegnimento o batteria scarica lo fermano comunque."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17421,6 +17457,14 @@ msgstr "Attiva"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Attiva una scorciatoia per chiedere informazioni sulla finestra in primo piano."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Disattivato: Lares non è autorizzato ad avviarsi all’accesso."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Disattivato: questo computer ha rifiutato di restare attivo."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Disattivare una routine ferma anche ciò che stava facendo."
@@ -18421,6 +18465,10 @@ msgstr "Wick controlla per te"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
 msgstr "Windows ha bloccato il componente che legge lo schermo, ad esempio con Smart App Control, quindi Lares non può leggere né fare clic nelle finestre. Aprire app e schede, scrivere e scorrere funzionano ancora."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows non ha consentito la modifica del coperchio. Chiudendolo il computer va in sospensione."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

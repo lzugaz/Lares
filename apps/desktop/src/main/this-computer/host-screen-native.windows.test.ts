@@ -13,11 +13,8 @@ import { launchDetached } from "@lares/adapters/installed-apps";
 import { matchScreenCommand } from "@lares/core";
 import { pollUntil } from "@lares/core/retry";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import {
-  createDesktopHostScreen,
-  SCREEN_DRIVER_RELEASES,
-  screenDriverInstaller,
-} from "./host-screen.js";
+import { createDesktopHostScreen, screenDriverInstaller } from "./host-screen.js";
+import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
 import { windowsSystem } from "./windows/system.js";
 
 const scope = { botId: "bot-1", signal: new AbortController().signal };

@@ -5,6 +5,8 @@ import type { SecretStore } from "@lares/adapter-kit";
 import type { ModelSettings, ThinkingLevel } from "@lares/contracts";
 import { canonicalPiProviderId, MediaModelRoleSchema } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
+import { modelProviderDefinition } from "../../../models/model-provider-registry.js";
+import type { StoredModelSecret } from "../../../models/model-secret.js";
 import { parseModelSecret } from "../../../models/model-secret.js";
 import type { ModelCredentialAuthKind } from "./pi-catalog-availability.js";
 import { LiveCatalogCache, liveModelCatalogEnabled } from "./pi-live-cache.js";
@@ -58,7 +60,7 @@ export function trustedProviderModels(provider: string, ids: readonly string[]):
   const live = new Set(ids);
   return (
     live.size > 0 &&
-    bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4)
+    bundled.filter((entry) => listsModel(live, entry.id)).length >= Math.ceil(bundled.length / 4)
   );
 }
 
@@ -94,6 +96,11 @@ export function liveCatalogEntry(
   };
 }
 
+/** Anthropic lists dated ids only, so a dated id stands for its alias too. */
+function listsModel(ids: ReadonlySet<string>, id: string): boolean {
+  return ids.has(id) || [...ids].some((listed) => listed.replace(/-\d{8}$/, "") === id);
+}
+
 /** Credential slots, including per-model overrides, use the same selection as execution. */
 export function applyProviderLiveCatalog(
   base: readonly PiCatalogEntry[],
@@ -109,7 +116,7 @@ export function applyProviderLiveCatalog(
       override === undefined
         ? auth.secretIdByProvider?.[provider]
         : auth.secretIdByModel?.[provider]?.[id];
-    const ids = kind === "api_key" && secret ? live.get(secret) : undefined;
+    const ids = kind && secret && connectionLists(provider, kind) ? live.get(secret) : undefined;
     if (!ids || !secret) return undefined;
     const key = `${provider}:${secret}`;
     if (!trusted.has(key))
@@ -144,19 +151,33 @@ export function applyProviderLiveCatalog(
   const retained = base.filter((entry) => {
     if (!entry.catalogProbe) return true;
     const ids = effective(entry.provider, entry.id);
-    return !ids || ids.has(entry.id) || selected.has(`${entry.provider}:${entry.id}`);
+    return !ids || listsModel(ids, entry.id) || selected.has(`${entry.provider}:${entry.id}`);
   });
   return overlayLiveCatalog(retained, retained, (entry) => entry, additions);
 }
+
+/** A key to list with, or the ids a sign-in already recorded. */
+type ListingAccess = { apiKey: string; addsOnly?: true } | { ids: readonly string[] };
 
 export type ProviderCatalogCredential = {
   provider: string;
   secretId: string;
   version: string;
-  apiKey: () => Promise<string | undefined>;
+  access: () => Promise<ListingAccess | undefined>;
 };
 
-/** API-key policy over the same cache lifecycle as Codex. No raw key enters cache identity. */
+/** A provider's subscription sign-ins list models too, each the way its descriptor says. */
+function subscriptionListing(provider: string) {
+  return modelProviderDefinition(provider)?.modelList?.subscription;
+}
+
+/** Whether this kind of connection to the provider has a list of its own. */
+function connectionLists(provider: string, kind: ModelCredentialAuthKind | "disconnected") {
+  if (!catalogProviderProbeBaseUrl(provider)) return false;
+  return kind === "api_key" || (kind === "oauth" && subscriptionListing(provider) !== undefined);
+}
+
+/** Provider listing policy over the same cache lifecycle as Codex. No raw key enters cache identity. */
 export class ProviderCatalogCache {
   private readonly cache: LiveCatalogCache<string>;
   private readonly probe: typeof probeCatalogProviderModels;
@@ -197,12 +218,20 @@ export class ProviderCatalogCache {
     return this.cache.read(
       `${credential.provider}:${credential.secretId}:${credential.version}`,
       async (signal) => {
-        const apiKey = await credential.apiKey();
-        if (!apiKey || signal.aborted) return { attempted: true, models: undefined };
-        const ids = await this.probe({ provider: credential.provider, apiKey }, undefined, signal);
+        const access = await credential.access();
+        // Nothing was asked, so nothing failed: the next read may have something to ask with.
+        if (!access || signal.aborted) return { attempted: false };
+        const { provider } = credential;
+        const ids =
+          "ids" in access
+            ? [...access.ids]
+            : await this.probe({ provider, apiKey: access.apiKey }, undefined, signal);
+        if (!trustedProviderModels(provider, ids)) return { attempted: true, models: undefined };
+        if (!("apiKey" in access && access.addsOnly)) return { attempted: true, models: ids };
+        const bundled = listPiCatalog().filter((entry) => entry.provider === provider);
         return {
           attempted: true,
-          models: trustedProviderModels(credential.provider, ids) ? ids : undefined,
+          models: [...new Set([...bundled.map((entry) => entry.id), ...ids])],
         };
       },
       waitMs,
@@ -220,16 +249,15 @@ export async function providerLiveCatalogsForSpace(
   if (!cache.enabled) return new Map();
   const slots = new Map<string, string>();
   for (const provider of Object.keys(auth.byProvider)) {
-    if (auth.byProvider[provider] === "api_key" && catalogProviderProbeBaseUrl(provider)) {
+    if (connectionLists(provider, auth.byProvider[provider]!)) {
       const id = auth.secretIdByProvider?.[provider];
       if (id) slots.set(id, provider);
     }
   }
   for (const [provider, models] of Object.entries(auth.byModel)) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
     for (const [model, kind] of Object.entries(models ?? {})) {
       const id = auth.secretIdByModel?.[provider]?.[model];
-      if (kind === "api_key" && id) slots.set(id, provider);
+      if (kind && connectionLists(provider, kind) && id) slots.set(id, provider);
     }
   }
   const out = new Map<string, string[]>();
@@ -251,7 +279,7 @@ export async function providerLiveCatalogsForSpace(
 
 export const providerCatalogCache = new ProviderCatalogCache();
 
-/** Cache identity is the secret id plus a ciphertext hash; the key is decrypted only to probe. */
+/** Cache identity is the secret id plus a ciphertext hash; the secret is decrypted only to list. */
 function readSecretCatalog(
   cache: ProviderCatalogCache,
   secrets: Pick<SecretStore, "load">,
@@ -262,11 +290,35 @@ function readSecretCatalog(
     provider,
     secretId: row.id,
     version: createHash("sha256").update(row.ciphertext).digest("hex"),
-    apiKey: async () => {
-      const secret = parseModelSecret(await secrets.load(row.ciphertext, row.id));
-      return secret.kind === "api_key" ? secret.key : undefined;
-    },
+    access: async () =>
+      listingAccess(provider, parseModelSecret(await secrets.load(row.ciphertext, row.id))),
   });
+}
+
+/** What a connection can learn its models with, if anything. */
+function listingAccess(provider: string, secret: StoredModelSecret): ListingAccess | undefined {
+  if (secret.kind === "api_key") return { apiKey: secret.key };
+  if (secret.kind !== "oauth" || secret.reconnectRequired) return undefined;
+  const { credential } = secret;
+  switch (subscriptionListing(provider)) {
+    case "token":
+      // The listing never refreshes a sign-in; the next run does.
+      return credential.expires > Date.now() ? { apiKey: credential.access } : undefined;
+    case "account": {
+      const ids = (credential as { availableModelIds?: unknown }).availableModelIds;
+      return Array.isArray(ids)
+        ? { ids: ids.filter((id): id is string => typeof id === "string") }
+        : undefined;
+    }
+    case "deployment-key": {
+      const keyEnv = modelProviderDefinition(provider)?.deployment?.keyEnv;
+      const apiKey = keyEnv ? process.env[keyEnv]?.trim() : undefined;
+      // Another account's list only adds: it says nothing about what this plan lost.
+      return apiKey ? { apiKey, addsOnly: true } : undefined;
+    }
+    default:
+      return undefined;
+  }
 }
 
 /**

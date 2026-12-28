@@ -919,6 +919,7 @@ export function mountVoiceHttpRoutes(
     if (raw === null) return c.json({ error: "Request body is too large." }, 413);
     const body = parseVoiceRequestBody(raw);
     try {
+      const startedAt = Date.now();
       const clip = await runAsTenant(actor, () =>
         synthesizeVoice(deps, actor, {
           text: String((body as { text?: unknown }).text ?? ""),
@@ -933,6 +934,7 @@ export function mountVoiceHttpRoutes(
           ),
         }),
       );
+      getLogger().info("voice.speak_done", { "voice.ms": Date.now() - startedAt });
       // Copy into a fresh ArrayBuffer-backed view: DOM-lib BodyInit rejects
       // Uint8Array<ArrayBufferLike> since TS 5.7.
       return new Response(new Uint8Array(clip.bytes), {
@@ -958,6 +960,7 @@ export function mountVoiceHttpRoutes(
     const language = optionalString((body as { language?: unknown }).language);
     try {
       const audio = decodeAudioBase64(audioBase64);
+      const startedAt = Date.now();
       const result = await runAsTenant(actor, () =>
         transcribeVoice(deps, actor, {
           audio,
@@ -967,6 +970,10 @@ export function mountVoiceHttpRoutes(
           signal: c.req.raw.signal,
         }),
       );
+      getLogger().info("voice.transcribe_done", {
+        "voice.ms": Date.now() - startedAt,
+        bytes: audio.byteLength,
+      });
       // A silent or unusable clip reaches the client as no words, with no error to report.
       if (!result.text.trim())
         getLogger().info("voice transcript empty", { bytes: audio.byteLength });

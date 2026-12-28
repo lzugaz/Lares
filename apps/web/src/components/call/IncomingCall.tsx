@@ -14,50 +14,12 @@ import {
   startCall,
   useCallSession,
 } from "../../lib/calls/call-session";
+import { playCallSound } from "../../lib/calls/call-sound-player";
+import { INCOMING_RING } from "../../lib/calls/call-tones";
 import { rpc, selectedSpaceId } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
 import { CallWindow } from "./CallWindow";
-
-/** Two short rising tones every two seconds: an incoming ring, unlike the outgoing ringback. */
-function startRingtone(): () => void {
-  const Context =
-    globalThis.AudioContext ??
-    (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Context) return () => undefined;
-  let context: AudioContext;
-  try {
-    context = new Context();
-  } catch {
-    return () => undefined;
-  }
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-  gain.gain.value = 0;
-  oscillator.connect(gain);
-  gain.connect(context.destination);
-  const ring = () => {
-    const at = context.currentTime + 0.05;
-    for (const offset of [0, 0.5]) {
-      oscillator.frequency.setValueAtTime(659, at + offset);
-      gain.gain.setValueAtTime(0.08, at + offset);
-      oscillator.frequency.setValueAtTime(784, at + offset + 0.18);
-      gain.gain.setValueAtTime(0, at + offset + 0.36);
-    }
-  };
-  ring();
-  const timer = setInterval(ring, 2000);
-  oscillator.start();
-  return () => {
-    clearInterval(timer);
-    try {
-      oscillator.stop();
-    } catch {
-      // Already stopped.
-    }
-    void context.close().catch(() => undefined);
-  };
-}
 
 /**
  * The bot is calling: rings until the user answers, declines, or
@@ -112,10 +74,13 @@ export function IncomingCall({
   useTimeout(() => setNow(Date.now()), untilExpiry, `${callId}:${expiresAt}`);
 
   useEffect(() => {
-    if (!callId) return;
-    setError(null);
-    return startRingtone();
+    if (callId) setError(null);
   }, [callId]);
+  // Answering or declining silences the ring at once, before the server has replied.
+  useEffect(() => {
+    if (!callId || busy) return;
+    return playCallSound(INCOMING_RING, { loop: true });
+  }, [callId, busy]);
 
   const notification = useRef<Notification | null>(null);
   useEffect(() => {

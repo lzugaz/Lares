@@ -1152,13 +1152,17 @@ describe("createStreamingRedactor", () => {
   });
 
   it("does not emit a high surrogate when the secret hold window would split an emoji pair", () => {
-    const redactor = createStreamingRedactor(["abcdefghij"]); // length 10
-    const high = "\uD83D";
-    const low = "\uDE00";
-    // The hold-window cut lands between high and low; the pair must stay buffered together.
-    expect(redactor.push(`x${high}${low}abcdefgh`)).toBe("x");
-    expect(redactor.push("ij done")).toBe("😀[redacted]");
-    expect(redactor.finish()).toBe(" done");
+    // A value that could start at the pair's second half puts the cut between the two.
+    const redactor = createStreamingRedactor(["\uDE00abc"]);
+    expect(redactor.push("x\uD83D\uDE00")).toBe("x");
+    expect(redactor.push("zz") + redactor.finish()).toBe("\uD83D\uDE00zz");
+  });
+
+  it("holds back only an end that begins a value, so a short reply streams", () => {
+    const redactor = createStreamingRedactor([`sk-fake-${"x".repeat(160)}`]);
+    expect(redactor.push("Sure thing. ")).toBe("Sure thing. ");
+    expect(redactor.push("Your key starts sk-fa")).toBe("Your key starts ");
+    expect(redactor.push("ncy, I think.") + redactor.finish()).toBe("sk-fancy, I think.");
   });
 
   it("replaces an orphaned high surrogate at end of stream", () => {

@@ -63,6 +63,24 @@ describe("updaterSupport", () => {
     expect(updaterSupport({ ...packaged, disabled: true }).supported).toBe(false);
   });
 
+  it("leaves a Microsoft Store build to the Store, with nothing to restart or download", async () => {
+    const environment = { ...packaged, store: true };
+    expect(updaterSupport(environment)).toEqual({
+      supported: false,
+      reason: "The Microsoft Store updates Lares.",
+    });
+    const load = vi.fn();
+    const controller = new DesktopUpdateController(environment, load, clock);
+    for (const state of [await controller.check(true), await controller.install()]) {
+      expect(state).toMatchObject({
+        phase: "unsupported",
+        availableVersion: null,
+        message: "The Microsoft Store updates Lares.",
+      });
+    }
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("starts unsupported builds in a state that explains itself", () => {
     const state = initialUpdateState({ packaged: false, version: "0.1.0" });
     expect(state).toMatchObject({ phase: "unsupported", currentVersion: "0.1.0" });

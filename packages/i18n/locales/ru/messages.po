@@ -2047,6 +2047,10 @@ msgstr "Всегда разрешено"
 msgid "Always ask"
 msgstr "Всегда спрашивать"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Всегда включён"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3950,6 +3954,10 @@ msgstr "Закрыть настройки голоса"
 msgid "Close without saving?"
 msgstr "Закрыть без сохранения?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Если закрыть крышку, компьютер уснёт."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4764,6 +4772,7 @@ msgstr "Не удалось отменить приглашение"
 msgid "Could not cancel invites"
 msgstr "Не удалось отменить приглашения"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8461,6 +8470,11 @@ msgstr "Git-событие"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Обращения на GitHub видны всем. Вставьте только то, чем готовы поделиться, и напишите, что не так с ответом."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9444,6 +9458,10 @@ msgstr "Хранить всё на этом компьютере"
 msgid "Keep inline"
 msgstr "Оставить в тексте"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Держите его подключённым к сети с открытой крышкой. Закрытие крышки, сон, выключение или разряженный аккумулятор всё равно его остановят."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10408,6 +10426,7 @@ msgstr "Mercury стал быстрее"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury обдумывает сложные просьбы и работает гораздо дольше."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11815,6 +11834,10 @@ msgstr "Звонок с {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "По расписанию"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "От аккумулятора: если закрыть крышку, компьютер уснёт."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13840,6 +13863,11 @@ msgstr "Ответить на адрес {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Ответ: {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Пожаловаться на ответ"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Сообщать о проверках без изменений"
@@ -15605,6 +15633,10 @@ msgstr "Пропущен {0}"
 msgid "Skipped {items}"
 msgstr "Пропущен {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Сон или выключение всё равно его остановят."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Проведите вверх, чтобы закрепить"
@@ -15951,6 +15983,10 @@ msgstr "Штат или регион"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Статус"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Не засыпает с закрытой крышкой, пока подключён к сети. Сон, выключение или разряженный аккумулятор всё равно его остановят."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17427,6 +17463,14 @@ msgstr "Включить"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Включите сочетание клавиш, чтобы спрашивать об окне на переднем плане."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Выключено: Lares не разрешено запускаться при входе в систему."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Выключено: этот компьютер отказался не засыпать."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Отключение сценария останавливает и то, что он делал."
@@ -18427,6 +18471,10 @@ msgstr "Wick проверяет за вас"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
 msgstr "Windows заблокировала средство чтения экрана, например из-за Smart App Control, поэтому Lares не может читать и нажимать внутри окон. Открытие приложений и вкладок, ввод текста и прокрутка по-прежнему работают."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows не разрешила изменить действие крышки. Если закрыть её, компьютер уснёт."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
