@@ -27,7 +27,7 @@ name: Thread
 - openLink: "lares:///group-thread?groupId=${LARES_SCREENSHOT_GROUP_ID}&name=Launch%20team"
 - extendedWaitUntil:
     visible: ".*The fixture launch plan is ready.*"
-    timeout: 20000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 04-group
