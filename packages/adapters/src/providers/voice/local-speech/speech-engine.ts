@@ -48,6 +48,8 @@ export const loadSherpaEngine: LoadSpeechEngine = async (id, dir) => {
       });
     }
     const stream = recognizer.createStream();
+    // Japanese or Chinese speech needs more tokens a second than the default 6 allows.
+    if (id === "whisper") stream.setOption("max_tokens_per_second", "16");
     stream.acceptWaveform({ sampleRate: SPEECH_SAMPLE_RATE, samples });
     return (await recognizer.decodeAsync(stream)).text.trim();
   };

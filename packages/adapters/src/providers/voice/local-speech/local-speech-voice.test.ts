@@ -139,10 +139,10 @@ describe("speech audio", () => {
   );
 
   it("cuts a long recording where it is quiet", () => {
-    const samples = new Float32Array(16_000 * 40).fill(0.5);
-    samples.fill(0, 16_000 * 26, 16_000 * 26 + 1_600);
+    const samples = new Float32Array(16_000 * 20).fill(0.5);
+    samples.fill(0, 16_000 * 12, 16_000 * 12 + 1_600);
     const chunks = speechChunks(samples);
-    expect(chunks.map((chunk) => chunk.length)).toEqual([16_000 * 26 + 800, 16_000 * 14 - 800]);
+    expect(chunks.map((chunk) => chunk.length)).toEqual([16_000 * 12 + 800, 16_000 * 8 - 800]);
   });
 });
 

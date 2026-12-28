@@ -2,6 +2,7 @@
 declare module "sherpa-onnx-node" {
   interface OfflineStream {
     acceptWaveform(wave: { sampleRate: number; samples: Float32Array }): void;
+    setOption(key: string, value: string): void;
   }
   class OfflineRecognizer {
     static createAsync(config: object): Promise<OfflineRecognizer>;

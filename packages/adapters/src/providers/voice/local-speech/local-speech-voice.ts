@@ -26,8 +26,11 @@ export const SPEECH_MODELS_READY = "ready";
 const PARAKEET_LANGUAGES = new Set(
   "bg cs da de el en es et fi fr hr hu it lt lv mt nl pl pt ro ru sk sl sv uk".split(" "),
 );
-/** Whisper reads at most 30 seconds, and memory grows with a longer run of either model. */
-const MAX_CHUNK_SAMPLES = 28 * SPEECH_SAMPLE_RATE;
+/**
+ * The longest piece given to a model. Both keep the memory their longest run took: 28 second
+ * pieces left the process at 3.4 GB, too near the API's 4 GB limit.
+ */
+const MAX_CHUNK_SAMPLES = 14 * SPEECH_SAMPLE_RATE;
 const CUT_SEARCH_SAMPLES = 4 * SPEECH_SAMPLE_RATE;
 const NOT_READY = "The speech model is still downloading. Try again in a few minutes.";
 /** The download the Speaches server of earlier releases kept. */

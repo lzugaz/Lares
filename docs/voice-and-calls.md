@@ -11,7 +11,7 @@ It listens with [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-td
 [Whisper](https://github.com/openai/whisper) small (MIT) for the other languages, also on your own
 computer. Hold-to-talk, calls and voice notes work with nothing leaving it. Lares downloads both
 models when it first starts (about 1 GB, once), keeps Parakeet loaded, and loads Whisper only when
-someone speaks a language that needs it. Together they use up to about 2 GB of memory. Nothing else
+someone speaks a language that needs it. Together they use up to about 3 GB of memory. Nothing else
 is used unless you connect it.
 
 To use another voice, open **Settings → Voice**, pick a **Connect …** provider and add its
