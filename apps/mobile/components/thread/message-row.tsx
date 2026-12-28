@@ -10,7 +10,6 @@ import type { ChildBotBlock, PeerExchange } from "@lares/core";
 import {
   blocksWithoutQuoteComments,
   canMarkMessageUnread,
-  canPinMessage,
   copyableMessageText,
   isMidTurnCardMessage,
   isPeerReceiptBlocks,
@@ -18,7 +17,6 @@ import {
   reportReplyUrl,
   selectableMessageText,
   skippableMessageImages,
-  speechFromBlocks,
 } from "@lares/core";
 import { imageSkipActionLabel, skippedImageLabel } from "@lares/i18n/image-skip";
 import { bestEffort } from "@lares/logging/best-effort";
@@ -69,11 +67,9 @@ export type MessageRowActions = {
   select: (text: string) => void;
   startSelection: (message: MobileMessage) => void;
   toggleSelection: (message: MobileMessage) => void;
-  speak: (message: MobileMessage) => void;
   react: (message: MobileMessage, reaction: MessageReaction) => Promise<boolean>;
   markUnread: (message: MobileMessage) => void;
   skipImage: (input: { messageId: string; artifactId: string }) => void;
-  setPin: (input: { messageId: string; pinned: boolean }) => void;
   answer: (
     message: MobileMessage,
     answer: string,
@@ -82,7 +78,6 @@ export type MessageRowActions = {
     remember?: false,
   ) => Promise<void>;
   openBot: (id: string, name: string) => void;
-  openComputer: (id: string, name: string) => void;
   previewFile: (artifactId: string) => void;
   previewImage: (
     target: ImageArtifactPreviewTarget,
@@ -90,7 +85,6 @@ export type MessageRowActions = {
   ) => void;
   jump: (messageId: string) => void;
   dismissChoice: (messageId: string, question: string) => void;
-  openPeerChat: (peer: { peerBotId: string; peerBotName: string }) => void;
   layout: (messageId: string, y: number, index: number) => void;
 };
 
@@ -107,7 +101,6 @@ type MessageRowProps = {
   members?: MobileSnapshot["members"];
   readOnly: boolean;
   canSkipImage?: boolean;
-  onCall: boolean;
   canAnswer: boolean;
   separateAnswers?: ReadonlySet<MessageBlock>;
   canDismiss: boolean;
@@ -116,7 +109,6 @@ type MessageRowProps = {
   headerAdjacent: boolean;
   unreadDivider: boolean;
   markedUnread: boolean;
-  pinned?: boolean;
   /** Someone else in a shared space wrote this message. */
   authorName?: string;
   replyAuthor: string;
@@ -153,7 +145,6 @@ export const MessageRow = memo(function MessageRow({
   members,
   readOnly,
   canSkipImage,
-  onCall,
   canAnswer,
   separateAnswers,
   canDismiss,
@@ -162,7 +153,6 @@ export const MessageRow = memo(function MessageRow({
   headerAdjacent,
   unreadDivider,
   markedUnread,
-  pinned,
   authorName,
   replyAuthor,
   replyFallbackText,
@@ -223,17 +213,12 @@ export const MessageRow = memo(function MessageRow({
       !message.id.startsWith("progress:") &&
       hasQuotableText(message.role, message.blocks);
     const includeReact = !readOnly && canReactToThreadMessage(message);
-    // The call already reads replies aloud; a second voice would talk over it.
-    const includeSpeak =
-      message.role === "bot" && !onCall && Boolean(speechFromBlocks(message.blocks));
     const includeSelect = messageText.trim().length > 0;
     const includeSelectMessages = canSelectMessage(message);
-    const includeCopyId = canMarkMessageUnread(message);
     // Any sent message can be marked unread; the next open starts New at the first reply from it.
     const includeUnread = !readOnly && !markedUnread && canMarkMessageUnread(message);
     const reply = () => actions.reply(message);
     const quote = () => actions.quote(message);
-    const speakMessage = () => actions.speak(message);
     const select = () =>
       actions.select(
         message.role === "user" || isMidTurnCardMessage(message.blocks)
@@ -245,7 +230,6 @@ export const MessageRow = memo(function MessageRow({
       const text = copyableMessageText(message);
       if (text) void Clipboard.setStringAsync(text).catch(() => undefined);
     };
-    const copyId = () => void bestEffort("copy message id", Clipboard.setStringAsync(message.id));
     const react = (reaction: MessageReaction) => actions.react(message, reaction);
     const reportAction =
       message.role === "bot" && !message.id.startsWith("progress:")
@@ -264,15 +248,6 @@ export const MessageRow = memo(function MessageRow({
     const copyCode = () => {
       if (codeBlocks[0]) void Clipboard.setStringAsync(codeBlocks[0]).catch(() => undefined);
     };
-    const pinAction =
-      pinned !== undefined && (pinned || canPinMessage(message))
-        ? {
-            name: pinned ? ("unpin" as const) : ("pin" as const),
-            text: pinned ? t`Unpin message` : t`Pin message`,
-            icon: pinned ? ("pin-outline" as const) : ("pin" as const),
-            onPress: () => actions.setPin({ messageId: message.id, pinned: !pinned }),
-          }
-        : undefined;
     const imageActions = skippableMessageImages(message, !readOnly && canSkipImage === true).map(
       (image) => ({
         name: `skipImage:${image.artifactId}`,
@@ -283,7 +258,6 @@ export const MessageRow = memo(function MessageRow({
     const menuActions = [
       ...(!readOnly ? [{ name: "reply", text: t`Reply`, onPress: reply }] : []),
       ...(includeUnread ? [{ name: "unread", text: t`Mark as unread`, onPress: markUnread }] : []),
-      ...(pinAction ? [pinAction] : []),
       ...(includeQuote ? [{ name: "quote", text: t`Quote`, onPress: quote }] : []),
       ...(includeReact
         ? [
@@ -303,13 +277,11 @@ export const MessageRow = memo(function MessageRow({
             },
           ]
         : []),
-      ...(includeSpeak ? [{ name: "speak", text: t`Speak message`, onPress: speakMessage }] : []),
       ...(includeSelect ? [{ name: "select", text: t`Select text`, onPress: select }] : []),
       { name: "copy", text: t`Copy`, onPress: copy },
       ...(includeSelectMessages
         ? [{ name: "selectMessages", text: t`Select messages`, onPress: selectMessages }]
         : []),
-      ...(includeCopyId ? [{ name: "copyId", text: t`Copy id`, onPress: copyId }] : []),
       ...(codeBlocks.length === 1
         ? [{ name: "copyCode", text: t`Copy code`, onPress: copyCode }]
         : []),
@@ -322,23 +294,18 @@ export const MessageRow = memo(function MessageRow({
         copy: t`Copy`,
         react: t`React`,
         quote: t`Quote`,
-        speak: t`Speak message`,
         select: t`Select text`,
         selectMessages: t`Select messages`,
         unread: t`Mark as unread`,
-        copyId: t`Copy id`,
       },
-      pin: pinAction,
       reactions: MESSAGE_REACTIONS,
       include: {
         reply: !readOnly,
         quote: includeQuote,
         react: includeReact,
-        speak: includeSpeak,
         select: includeSelect,
         selectMessages: includeSelectMessages,
         unread: includeUnread,
-        copyId: includeCopyId,
       },
     });
     menu.push(...imageActions.map(({ name, text }) => ({ id: name, title: text })));
@@ -371,7 +338,6 @@ export const MessageRow = memo(function MessageRow({
                   },
                 ]
               : []),
-            ...(pinAction ? [pinAction] : []),
             ...(includeQuote
               ? [
                   {
@@ -406,26 +372,6 @@ export const MessageRow = memo(function MessageRow({
                   },
                 ]
               : []),
-            ...(includeSpeak
-              ? [
-                  {
-                    name: "speak",
-                    text: t`Speak message`,
-                    icon: "volume-high-outline" as const,
-                    onPress: speakMessage,
-                  },
-                ]
-              : []),
-            ...(includeCopyId
-              ? [
-                  {
-                    name: "copyId",
-                    text: t`Copy id`,
-                    icon: "finger-print-outline" as const,
-                    onPress: copyId,
-                  },
-                ]
-              : []),
             ...(reportAction ? [{ ...reportAction, icon: "flag-outline" as const }] : []),
           ],
         ],
@@ -455,14 +401,11 @@ export const MessageRow = memo(function MessageRow({
         }
         if (id === "reply") reply();
         if (id === "copy") copy();
-        if (id === "copyId") copyId();
         if (id === "quote") quote();
-        if (id === "speak") speakMessage();
         if (id === "select") select();
         if (id === "selectMessages") selectMessages();
         if (id === "unread") markUnread();
         if (id === reportAction?.name) reportAction.onPress();
-        if (id === pinAction?.name) pinAction.onPress();
       },
       actionProps: {
         onLongPress: Platform.OS === "ios" ? undefined : openSheet,
@@ -479,10 +422,8 @@ export const MessageRow = memo(function MessageRow({
     message,
     actions,
     markedUnread,
-    pinned,
     readOnly,
     canSkipImage,
-    onCall,
     colorScheme,
     t,
     locale,
@@ -600,13 +541,11 @@ export const MessageRow = memo(function MessageRow({
                   canDismiss={canDismiss}
                   onAnswer={actions.answer}
                   onOpenBot={actions.openBot}
-                  onOpenComputer={actions.openComputer}
                   onChoiceDismissed={onChoiceDismissed}
                   onPreviewFile={actions.previewFile}
                   onPreviewImage={actions.previewImage}
                   imageStackMaxWidth={layout.menuMaxWidth - selectionInset}
                   peerExchange={peerExchange}
-                  onOpenPeerChat={actions.openPeerChat}
                   actionProps={actionProps}
                   doubleTapSurface={Boolean(likeMessage)}
                   onHelperToggle={actions.helperToggle}

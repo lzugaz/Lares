@@ -1791,6 +1791,8 @@ model Run {
   browserEgressDeviceId String?
   // Original run for delegated work; authorization is recovered from its user message.
   delegatedFromRunId   String?
+  // The run whose bot messages led to this one, so one request's bot traffic can be capped.
+  helpRootRunId        String?
   checkpoint           String?
   clientNonce          String?
   sourceMessageId      String?
@@ -1821,6 +1823,7 @@ model Run {
   @@index([status, leaseExpiresAt])
   @@index([status, updatedAt, id])
   @@index([spaceId, botId])
+  @@index([helpRootRunId])
   @@index([botId, leaseFence])
   @@index([botId, createdAt])
   @@index([taskId])

@@ -300,4 +300,39 @@ export const ID_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Komputer tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mematikan Selalu aktif mengembalikan pengaturan Windows tersebut.",
   "Turn On": "Aktifkan",
+  "Checking the download…": "Memeriksa unduhan…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktop tidak dapat diunduh. Periksa koneksi internet Anda, lalu coba lagi.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop adalah program terpisah dari Docker, Inc., dengan ketentuannya sendiri. Gratis untuk penggunaan pribadi dan perusahaan kecil.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker meminta Anda menyetujui ketentuannya di jendelanya sendiri.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker sedang dipasang. Lares akan melanjutkan setelah selesai.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Pemasang Docker tidak selesai. Coba lagi, atau unduh Docker Desktop dan jalankan sendiri.",
+  "Download and install": "Unduh dan pasang",
+  "Downloading Docker Desktop…": "Mengunduh Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Memasang Docker Desktop. Ini bisa memakan waktu beberapa menit…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares dapat menyiapkan Docker Desktop, aplikasi gratis yang dibutuhkannya, untuk Anda.",
+  "Not now": "Nanti saja",
+  "Read Docker’s terms": "Baca ketentuan Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Mulai ulang komputer Anda, lalu buka Lares. Penyiapan berlanjut sendiri.",
+  "Set up Docker for me": "Siapkan Docker untuk saya",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "Unduhannya sekitar 600 MB. Windows mungkin meminta izin, dan Anda mungkin perlu memulai ulang komputer.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "Unduhan tidak ditandatangani oleh Docker, jadi Lares menghapusnya tanpa menjalankannya. Unduh Docker Desktop sendiri.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "Ruang disk kosong tidak cukup. Kosongkan setidaknya {size}, lalu coba lagi.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "Virtualisasi dimatikan. Aktifkan di pengaturan BIOS atau UEFI komputer Anda, lalu coba lagi.",
+  "Waiting for Windows to allow it…": "Menunggu izin dari Windows…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows tidak memberi izin. Coba lagi dan pilih Ya, atau minta administrator komputer ini.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker memerlukan WSL di Windows, atau versi yang lebih baru. Jalankan wsl --install di PowerShell sebagai administrator, lalu mulai ulang komputer Anda.",
 };

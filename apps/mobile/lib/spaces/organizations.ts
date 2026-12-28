@@ -31,13 +31,6 @@ export function organizationSwitchEpoch(): number {
   return switchEpoch;
 }
 
-export function subscribeOrganizationSwitch(listener: () => void): () => void {
-  switchListeners.add(listener);
-  return () => {
-    switchListeners.delete(listener);
-  };
-}
-
 function noteOrganizationSwitch(): void {
   switchEpoch += 1;
   for (const listener of [...switchListeners]) listener();
@@ -69,7 +62,7 @@ export function activeOrganization(list: OrganizationList | undefined): Organiza
   return activeOrganizationForSpace(list, selectedSpaceId());
 }
 
-export function refreshOrganizations(): Promise<void> {
+function refreshOrganizations(): Promise<void> {
   return queryClient.invalidateQueries({
     predicate: (query) => query.queryKey[3] === "organizations/list",
   });
@@ -90,16 +83,6 @@ export function refreshOrganizationReads(): Promise<void> {
   });
 }
 
-/** Another organization has an unread chat. */
-export function otherOrganizationHasUnread(list: OrganizationList | undefined): boolean {
-  const active = activeOrganization(list);
-  return (
-    list?.organizations.some(
-      (organization) => organization.id !== active?.id && organization.hasUnread === true,
-    ) ?? false
-  );
-}
-
 /** On a roster signal, someone in several organizations re-reads which ones have unread chats. */
 export function refreshOrganizationUnread(): Promise<void> {
   return queryClient.invalidateQueries({
@@ -116,7 +99,7 @@ export function organizationSwitchActions(list: OrganizationList | undefined): M
 }
 
 /** Every organization row, the active one checked, even when it is the only one. */
-export function organizationActions(list: OrganizationList | undefined): MenuAction[] {
+function organizationActions(list: OrganizationList | undefined): MenuAction[] {
   if (!list) return [];
   const active = activeOrganization(list);
   return list.organizations.map((organization) => {
@@ -130,15 +113,6 @@ export function organizationActions(list: OrganizationList | undefined): MenuAct
       ...(unread ? { image: "circle.fill" as const, titleColor: tokens.unread } : {}),
     };
   });
-}
-
-export function organizationForAction(
-  list: OrganizationList | undefined,
-  action: string,
-): Organization | undefined {
-  if (!action.startsWith(ORGANIZATION_ACTION_PREFIX)) return undefined;
-  const id = action.slice(ORGANIZATION_ACTION_PREFIX.length);
-  return list?.organizations.find((organization) => organization.id === id);
 }
 
 function returnHome(): void {

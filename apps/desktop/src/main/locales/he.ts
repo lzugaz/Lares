@@ -283,4 +283,39 @@ export const HE_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "הוא יישאר ער כשהמכסה סגור, כל עוד הוא מחובר לחשמל. כיבוי 'תמיד פעיל' מחזיר את הגדרת Windows הזו.",
   "Turn On": "הפעלה",
+  "Checking the download…": "בודקים את ההורדה…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "לא ניתן היה להוריד את Docker Desktop. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop הוא תוכנה נפרדת של Docker, Inc.‎, עם תנאים משלה. הוא חינמי לשימוש אישי ולחברות קטנות.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker יבקש מכם לאשר את התנאים בחלון משלו.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker כבר בהתקנה. Lares ימשיך כשהיא תסתיים.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "תוכנית ההתקנה של Docker לא הושלמה. נסו שוב, או הורידו את Docker Desktop והפעילו אותו בעצמכם.",
+  "Download and install": "הורדה והתקנה",
+  "Downloading Docker Desktop…": "מורידים את Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "מתקינים את Docker Desktop. זה יכול להימשך כמה דקות…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares יכול להגדיר בשבילכם את Docker Desktop, אפליקציה חינמית שהוא צריך.",
+  "Not now": "לא עכשיו",
+  "Read Docker’s terms": "קריאת התנאים של Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "הפעילו מחדש את המחשב ואז פתחו את Lares. ההגדרה תמשיך מעצמה.",
+  "Set up Docker for me": "הגדירו את Docker בשבילי",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "גודל ההורדה כ-600 MB. ייתכן ש-Windows יבקש אישור, וייתכן שתצטרכו להפעיל מחדש את המחשב.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "ההורדה לא הייתה חתומה על ידי Docker, ולכן Lares מחק אותה בלי להפעיל אותה. הורידו את Docker Desktop בעצמכם.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "אין מספיק מקום פנוי בדיסק. פנו לפחות {size} ונסו שוב.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "הווירטואליזציה כבויה. הפעילו אותה בהגדרות BIOS או UEFI של המחשב ונסו שוב.",
+  "Waiting for Windows to allow it…": "ממתינים לאישור של Windows…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows לא נתן אישור. נסו שוב ובחרו «כן», או פנו למנהל המחשב.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker צריך את WSL ב-Windows, או גרסה חדשה יותר שלו. הריצו wsl --install ב-PowerShell כמנהל מערכת, ואז הפעילו מחדש את המחשב.",
 };

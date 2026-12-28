@@ -1,10 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { lazy, Suspense } from "react";
 import type { TextInputProps } from "react-native";
 import {
   KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -12,47 +10,7 @@ import {
   View,
 } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
-import { isNameDialogAvailable } from "../../lib/native/name-dialog-available";
 import { useThemedStyles } from "../../lib/native/native";
-
-const ComposeNameDialog = lazy(() => import("./name-dialog-compose"));
-
-export type NameDialogProps = {
-  draft: string;
-  error: string | null;
-  saving: boolean;
-  onChange: (value: string) => void;
-  onSave: (value: string) => void;
-  onClose: () => void;
-};
-
-export function NameDialog(props: NameDialogProps) {
-  const fallback = <FallbackNameDialog {...props} />;
-  if (Platform.OS !== "android" || !isNameDialogAvailable()) return fallback;
-  return (
-    <Suspense fallback={null}>
-      <ComposeNameDialog {...props} />
-    </Suspense>
-  );
-}
-
-function FallbackNameDialog({ draft, error, saving, onChange, onSave, onClose }: NameDialogProps) {
-  const { t } = useLingui();
-  return (
-    <TextFieldDialog
-      title={t`Edit name`}
-      label={t`Name`}
-      submitLabel={t`Save`}
-      value={draft}
-      error={error}
-      saving={saving}
-      input={{ autoComplete: "name", maxLength: 80, selectTextOnFocus: true }}
-      onChange={onChange}
-      onSubmit={onSave}
-      onClose={onClose}
-    />
-  );
-}
 
 /** A single-field dialog for platforms without a system text prompt. */
 export function TextFieldDialog({

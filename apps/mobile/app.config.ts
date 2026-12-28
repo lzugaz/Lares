@@ -8,27 +8,24 @@ const EXPO_PROJECT_ID = /^[A-Za-z0-9-]+$/;
 export default ({ config }: ConfigContext): ExpoConfig => {
   if (RELEASE_PROFILES.has(process.env.EAS_BUILD_PROFILE ?? "")) {
     const apiUrl = process.env.EXPO_PUBLIC_API_URL;
-    if (!apiUrl) {
-      throw new Error(
-        "EXPO_PUBLIC_API_URL must be set in the EAS production environment before building a release.",
-      );
-    }
-
-    let parsed: URL;
-    try {
-      parsed = new URL(apiUrl);
-    } catch {
-      throw new Error("EXPO_PUBLIC_API_URL must be a valid URL.");
-    }
-    if (parsed.protocol !== "https:") {
-      throw new Error("EXPO_PUBLIC_API_URL must use HTTPS for production builds.");
+    // Without one the app has no default server, and its first screen offers to pair a computer.
+    if (apiUrl) {
+      let parsed: URL;
+      try {
+        parsed = new URL(apiUrl);
+      } catch {
+        throw new Error("EXPO_PUBLIC_API_URL must be a valid URL.");
+      }
+      if (parsed.protocol !== "https:") {
+        throw new Error("EXPO_PUBLIC_API_URL must use HTTPS for production builds.");
+      }
     }
   }
 
   let result = config as ExpoConfig;
 
   // Self-signed iOS builds use their own bundle id and team. Config plugins derive extension ids
-  // from ios.bundleIdentifier, and EAS appExtensions and the share extension's app group follow.
+  // from ios.bundleIdentifier, and EAS appExtensions follow.
   const ownBundleId = env("LARES_IOS_BUNDLE_ID");
   if (ownBundleId && !BUNDLE_ID.test(ownBundleId)) {
     throw new Error("LARES_IOS_BUNDLE_ID must be a reverse-DNS bundle identifier.");
@@ -46,10 +43,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const prevBundleId = result.ios?.bundleIdentifier;
   const movedOffUpstreamBundle = Boolean(ownBundleId && ownBundleId !== prevBundleId);
   if (ownBundleId || ownTeamId) {
-    const appGroup = ownBundleId ? `group.${ownBundleId}` : undefined;
     const rewrittenEas =
-      ownBundleId && prevBundleId && appGroup
-        ? rewriteEasIosAppExtensions(result.extra, prevBundleId, ownBundleId, appGroup)
+      ownBundleId && prevBundleId
+        ? rewriteEasIosAppExtensions(result.extra, prevBundleId, ownBundleId)
         : undefined;
     result = {
       ...result,
@@ -58,24 +54,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         ...(ownBundleId ? { bundleIdentifier: ownBundleId } : {}),
         ...(ownTeamId ? { appleTeamId: ownTeamId } : {}),
       },
-      ...(appGroup && result.plugins
-        ? {
-            plugins: result.plugins.map((plugin) =>
-              Array.isArray(plugin) && plugin[0] === "expo-sharing"
-                ? [plugin[0], { ...plugin[1], ios: { ...plugin[1]?.ios, appGroupId: appGroup } }]
-                : plugin,
-            ),
-          }
-        : {}),
-      ...(appGroup
-        ? {
-            extra: {
-              ...result.extra,
-              iosAppGroup: appGroup,
-              ...(rewrittenEas ? { eas: rewrittenEas } : {}),
-            },
-          }
-        : {}),
+      ...(rewrittenEas ? { extra: { ...result.extra, eas: rewrittenEas } } : {}),
     };
   }
 
@@ -170,12 +149,11 @@ function env(name: string): string | undefined {
   return value || undefined;
 }
 
-/** Moves EAS's iOS extension bundle IDs and share app group onto a self-signed bundle ID. */
+/** Moves EAS's iOS extension bundle IDs onto a self-signed bundle ID. */
 function rewriteEasIosAppExtensions(
   extra: Record<string, unknown> | undefined,
   prevBundleId: string,
   ownBundleId: string,
-  appGroup: string,
 ): Record<string, unknown> | undefined {
   const eas = asRecord(extra?.eas);
   const build = asRecord(eas?.build);
@@ -185,43 +163,15 @@ function rewriteEasIosAppExtensions(
     return undefined;
   }
   const prevPrefix = `${prevBundleId}.`;
-  const prevAppGroup = `group.${prevBundleId}`;
   const appExtensions = ios.appExtensions.map((entry) => {
     const ext = asRecord(entry);
-    if (!ext) return entry;
-    const bundleIdentifier =
-      typeof ext.bundleIdentifier === "string" && ext.bundleIdentifier.startsWith(prevPrefix)
-        ? `${ownBundleId}${ext.bundleIdentifier.slice(prevBundleId.length)}`
-        : ext.bundleIdentifier;
-    const entitlements = asRecord(ext.entitlements);
-    const groups = entitlements?.["com.apple.security.application-groups"];
-    const nextEntitlements =
-      entitlements && Array.isArray(groups)
-        ? {
-            ...entitlements,
-            "com.apple.security.application-groups": groups.map((group) =>
-              group === prevAppGroup ? appGroup : group,
-            ),
-          }
-        : ext.entitlements;
-    return {
-      ...ext,
-      ...(bundleIdentifier !== undefined ? { bundleIdentifier } : {}),
-      ...(nextEntitlements !== undefined ? { entitlements: nextEntitlements } : {}),
-    };
+    const id = ext?.bundleIdentifier;
+    if (!ext || typeof id !== "string" || !id.startsWith(prevPrefix)) return entry;
+    return { ...ext, bundleIdentifier: `${ownBundleId}${id.slice(prevBundleId.length)}` };
   });
   return {
     ...eas,
-    build: {
-      ...build,
-      experimental: {
-        ...experimental,
-        ios: {
-          ...ios,
-          appExtensions,
-        },
-      },
-    },
+    build: { ...build, experimental: { ...experimental, ios: { ...ios, appExtensions } } },
   };
 }
 

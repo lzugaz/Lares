@@ -1,215 +1,143 @@
-import { BOT_NAME_MAX_LENGTH, memberLimits } from "@lares/contracts";
-import { chooseSpaceId, newBotLook, newBotLookInput } from "@lares/core";
+import { BOT_DESCRIPTION_MAX_LENGTH, BOT_NAME_MAX_LENGTH } from "@lares/contracts";
+import { newBotLook, newBotLookInput } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";
+import { AccessibilityInfo, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { BotAvatar } from "../components/bots/bot-avatar";
-import { BotLookPicker } from "../components/bots/bot-look-picker";
 import { NativeActionButton } from "../components/native/native-action-button";
-import { cancelHeaderOptions } from "../components/native/sheet-header";
-import { MenuPicker } from "../components/ui/menu-picker";
-import { selectedSpaceId } from "../lib/api/api";
 import { errorText } from "../lib/api/user-error";
+import { mobileTokens } from "../lib/appearance/appearance";
 import type { InboxBotOutcome } from "../lib/inbox/create-inbox-bot";
-import { askForModelBeforeFirstBot, createInboxBot } from "../lib/inbox/create-inbox-bot";
-import { openChatFromInbox } from "../lib/inbox/inbox-changes";
+import { createInboxBot } from "../lib/inbox/create-inbox-bot";
 import { useSideInsets } from "../lib/layout/side-insets";
-import { native, useMobileTokens } from "../lib/native/native";
-import { rpcQuery, useSave } from "../lib/query/query";
-import { useScreenQuery } from "../lib/query/screen-query";
+import { native, useThemedStyles } from "../lib/native/native";
+import { useSave } from "../lib/query/query";
 
 type NewBotInput = Parameters<typeof createInboxBot>[0]["input"];
 
-const NO_SPACES: never[] = [];
-
-/** Names a new bot and picks its look before creating it, as web's New bot dialog does. */
+/** A new bot: its name and one line about its job. Creating it opens its chat. */
 export default function NewBot() {
   const sideInsets = useSideInsets();
+  const styles = useThemedStyles(createStyles);
   const { t } = useLingui();
-  const tokens = useMobileTokens();
   const router = useRouter();
-  const params = useLocalSearchParams<{ spaceId?: string }>();
-  const spacesRead = useScreenQuery(rpcQuery("spaces/list"));
-  const spaces = spacesRead.data?.spaces ?? NO_SPACES;
-  const spacesReady = spacesRead.data !== undefined || spacesRead.isError;
-  const [spaceId, setSpaceId] = useState(() => params.spaceId ?? selectedSpaceId() ?? undefined);
-  useEffect(() => {
-    const available = spacesRead.data?.spaces ?? [];
-    if (available.length === 0) return;
-    setSpaceId((current) => chooseSpaceId(current, available, spacesRead.data?.current.id));
-  }, [spacesRead.data]);
-  const { botsLocked } = memberLimits(
-    useScreenQuery(rpcQuery("spacePolicy/get", undefined, spaceId)).data,
-  );
   const [name, setName] = useState("");
-  const [look, setLook] = useState(newBotLook);
+  const [job, setJob] = useState("");
+  const [look] = useState(newBotLook);
   // Once the screen is gone, a creation still in flight must not open the chat.
   const gone = useRef(false);
-  // Set with the Create tap: the header's Cancel can still be the one rendered before it.
-  const started = useRef(false);
-  // Create waits for the check made as the screen opened, so the model prompt shows once.
-  const modelCheck = useRef<Promise<boolean>>(Promise.resolve(false));
-  const trimmed = name.trim();
-  // The Space the bot is created in, kept from the Create tap so a later switch leaves it shown.
-  const tappedIn = useRef<string | undefined>(undefined);
-  const createdIn = tappedIn.current ?? spaceId ?? selectedSpaceId() ?? undefined;
-  const creation = useSave({
-    // The bot's onboarding and focus prompt still reach its Space after another is selected.
-    target: createdIn ? { scope: "space", spaceId: createdIn } : undefined,
-    save: async (input: NewBotInput, send): Promise<InboxBotOutcome | "asked"> => {
-      let outcome: InboxBotOutcome | "asked" | undefined;
-      try {
-        // That check is asking for a model and closing the screen.
-        outcome = (await modelCheck.current)
-          ? "asked"
-          : await createInboxBot({
-              input,
-              openChat: (href) => {
-                if (gone.current) return;
-                router.dismiss();
-                if (!openChatFromInbox(href)) router.push(href);
-              },
-              send,
-              // The chat opens in the Space the bot was written to.
-              spaceId: createdIn,
-            });
-        return outcome;
-      } finally {
-        // Cleared here, not in onFailed, which a save no longer shown skips.
-        if (outcome !== "created") started.current = false;
-        // A failed create is tried again in the Space selected then.
-        if (outcome === undefined) tappedIn.current = undefined;
-      }
-    },
-    // A model is needed first, or the account or space changed: nothing is left to do here.
-    onSaved: (outcome) => {
-      if (outcome === "needsModel" || outcome === "stale") router.back();
-    },
-    closesScreen: true,
-  });
-  const pending = creation.pending;
-  const failure = creation.error;
-  const error = failure ? errorText(failure, t`Could not create bot`) : null;
-
-  // Create keeps focus after a failure, so speak it. A retry that fails again is a new Error.
-  useEffect(() => {
-    if (error) AccessibilityInfo.announceForAccessibility(error);
-  }, [failure, error]);
-
   useEffect(
     () => () => {
       gone.current = true;
     },
     [],
   );
-
+  const [needsModel, setNeedsModel] = useState(false);
+  const creation = useSave({
+    save: (input: NewBotInput, send): Promise<InboxBotOutcome> =>
+      createInboxBot({
+        input,
+        send,
+        openChat: (href) => {
+          if (gone.current) return;
+          router.dismissTo("/");
+          router.push(href);
+        },
+      }),
+    // A first bot with no model yet stays on this screen, which says where to set one up.
+    onSaved: (outcome) => {
+      if (outcome === "stale") router.back();
+      else setNeedsModel(outcome === "needsModel");
+    },
+  });
+  const trimmed = name.trim();
+  const error = needsModel
+    ? t`Add a model in Lares on your computer first.`
+    : creation.error
+      ? errorText(creation.error, t`Could not create bot`)
+      : null;
+  // Create keeps focus after a failure, so speak it.
   useEffect(() => {
-    // Wait for the space list to reconcile the selection, so the check targets the form's space.
-    if (spacesRead.isLoading) return;
-    if (spacesRead.data && spaces.length > 0 && !spaces.some((space) => space.id === spaceId)) {
-      return;
-    }
-    let cancelled = false;
-    // A first bot needs a model; ask before the form is filled in rather than after.
-    modelCheck.current = askForModelBeforeFirstBot(spaceId, () => !cancelled && !gone.current);
-    void modelCheck.current.then((asked) => {
-      if (asked && !cancelled && !gone.current) router.back();
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [spaceId, spaces, spacesRead.data, spacesRead.isLoading, router]);
-
-  // Android's Back would close the screen mid-create, like the Cancel it replaces.
-  useEffect(() => {
-    if (!pending) return;
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => true);
-    return () => subscription.remove();
-  }, [pending]);
+    if (error) AccessibilityInfo.announceForAccessibility(error);
+  }, [error]);
 
   function create() {
-    if (!trimmed || !spacesReady || botsLocked) return;
-    started.current = true;
-    tappedIn.current = createdIn;
-    creation.run({ name: trimmed, ...newBotLookInput(look) });
+    if (!trimmed || creation.pending) return;
+    creation.run({ name: trimmed, description: job.trim(), ...newBotLookInput(look) });
   }
 
   return (
-    <>
-      <Stack.Screen
-        options={{
-          ...cancelHeaderOptions(t`Cancel`, () => {
-            if (!started.current) router.back();
-          }),
-          gestureEnabled: !pending,
-        }}
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={[styles.screen, sideInsets]}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Stack.Screen options={{ title: t`New bot` }} />
+      <View style={styles.avatar}>
+        <BotAvatar color={look.color} identity={look.id} size={88} />
+      </View>
+      <TextInput
+        testID="bot-name"
+        autoFocus
+        accessibilityLabel={t`Name`}
+        placeholder={t`Name`}
+        placeholderTextColor={native.tertiaryLabel}
+        value={name}
+        onChangeText={setName}
+        maxLength={BOT_NAME_MAX_LENGTH}
+        autoCapitalize="words"
+        autoCorrect={false}
+        editable={!creation.pending}
+        returnKeyType="next"
+        style={styles.field}
       />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={[{ flex: 1, backgroundColor: tokens.background }, sideInsets]}
-        contentContainerStyle={{ padding: 24 }}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={{ alignItems: "center", marginTop: 8, marginBottom: 24 }}>
-          <BotAvatar color={look.color} identity={look.id} size={96} />
-        </View>
-        {spaces.length > 1 ? (
-          <View style={{ marginBottom: 20 }}>
-            <MenuPicker
-              label={t`Space`}
-              choices={spaces.map((space) => ({ key: space.id, label: space.name }))}
-              value={spaceId ?? ""}
-              onChange={setSpaceId}
-              disabled={pending}
-            />
-          </View>
-        ) : null}
-        <TextInput
-          autoFocus
-          accessibilityLabel={t`Name`}
-          value={name}
-          onChangeText={setName}
-          maxLength={BOT_NAME_MAX_LENGTH}
-          autoCapitalize="words"
-          autoCorrect={false}
-          editable={!pending}
-          placeholder={t`Name your Bot`}
-          placeholderTextColor={tokens.mutedForeground}
-          returnKeyType="done"
-          onSubmitEditing={create}
-          style={{
-            height: 56,
-            borderRadius: 11,
-            backgroundColor: native.fill,
-            color: tokens.foreground,
-            fontSize: 22,
-            fontWeight: "600",
-            textAlign: "center",
-            paddingHorizontal: 14,
-          }}
-        />
-        <View style={{ marginTop: 24 }}>
-          <BotLookPicker
-            value={look.color}
-            identity={look.id}
-            disabled={pending}
-            onChange={(color) => setLook((current) => ({ ...current, color }))}
-          />
-        </View>
-        {error ? (
-          <Text accessibilityRole="alert" style={{ color: tokens.destructive, marginTop: 16 }}>
-            {error}
-          </Text>
-        ) : null}
-        <NativeActionButton
-          fill
-          label={pending ? t`Creating…` : t`Create`}
-          disabled={!trimmed || pending || !spacesReady || botsLocked}
-          onPress={create}
-          style={{ marginTop: 28, borderRadius: 28 }}
-        />
-      </ScrollView>
-    </>
+      <TextInput
+        testID="bot-job"
+        accessibilityLabel={t`What is its job?`}
+        placeholder={t`What is its job?`}
+        placeholderTextColor={native.tertiaryLabel}
+        value={job}
+        onChangeText={setJob}
+        maxLength={BOT_DESCRIPTION_MAX_LENGTH}
+        editable={!creation.pending}
+        returnKeyType="done"
+        onSubmitEditing={create}
+        style={styles.field}
+      />
+      {error ? (
+        <Text accessibilityRole="alert" style={styles.error}>
+          {error}
+        </Text>
+      ) : null}
+      <NativeActionButton
+        fill
+        label={creation.pending ? t`Creating…` : t`Create`}
+        disabled={!trimmed || creation.pending}
+        onPress={create}
+        style={styles.button}
+      />
+    </ScrollView>
   );
+}
+
+function createStyles() {
+  const tokens = mobileTokens();
+  return StyleSheet.create({
+    screen: { flex: 1, backgroundColor: tokens.background },
+    content: { padding: 20, gap: 12 },
+    avatar: { alignItems: "center", paddingVertical: 8 },
+    field: {
+      minHeight: 52,
+      borderRadius: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 14,
+      backgroundColor: native.fill,
+      color: native.label,
+      fontSize: 17,
+    },
+    error: { color: tokens.destructive, fontSize: 15 },
+    button: { marginTop: 8, borderRadius: 28 },
+  });
 }

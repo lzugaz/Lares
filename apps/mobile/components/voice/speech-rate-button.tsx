@@ -7,7 +7,7 @@ import {
   saveSpeechRate,
   speechRate,
   subscribeSpeechRate,
-} from "../../lib/calls/speech-rate-preference";
+} from "../../lib/media/speech-rate-preference";
 
 export function SpeechRateButton({ color, borderColor }: { color: string; borderColor?: string }) {
   const { t } = useLingui();

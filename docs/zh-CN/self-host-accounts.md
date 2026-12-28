@@ -239,7 +239,7 @@ docker compose --env-file .env -f docker-compose.images.yml exec api \
 ```bash
 # iOS 和 macOS 桌面应用（dev.lares.desktop）：<Apple Team ID>.<bundle id>，逗号分隔。
 # 通过 /.well-known/apple-app-site-association 提供。
-PASSKEY_APPLE_APP_IDS=ABCDE12345.com.lares.app,ABCDE12345.dev.lares.desktop
+PASSKEY_APPLE_APP_IDS=ABCDE12345.dev.uselares.app,ABCDE12345.dev.lares.desktop
 # Android：应用签名证书的 SHA-256 指纹，逗号分隔。
 # 通过 /.well-known/assetlinks.json 提供，并作为通行密钥 origin 接受。
 PASSKEY_ANDROID_CERT_SHA256=AA:BB:...:FF

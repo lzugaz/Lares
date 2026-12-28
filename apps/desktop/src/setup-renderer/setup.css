@@ -372,6 +372,25 @@ html[data-platform="darwin"] .titlebar {
   border-color: var(--muted-foreground);
 }
 
+.stack-hint p {
+  margin: 0 0 8px;
+}
+
+.text-link {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /* Last so it wins over the flex layouts above at equal specificity. */
 [hidden] {
   display: none;

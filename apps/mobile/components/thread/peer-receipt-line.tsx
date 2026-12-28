@@ -15,7 +15,7 @@ export function PeerReceiptLine({
   avatarSet,
   count,
   direction,
-  onPress,
+  asks,
   actionProps,
 }: {
   peerBotId: string;
@@ -24,7 +24,8 @@ export function PeerReceiptLine({
   avatarSet?: BotAvatarSet;
   count: number;
   direction: "sent" | "received";
-  onPress?: () => void;
+  /** The message asked for something back. */
+  asks?: boolean;
   actionProps: Pick<
     PressableProps,
     "onLongPress" | "accessibilityActions" | "onAccessibilityAction"
@@ -37,18 +38,19 @@ export function PeerReceiptLine({
     count > 1
       ? t`${plural(count, { one: `# message with ${peer}`, other: `# messages with ${peer}` })}`
       : direction === "sent"
-        ? t`Messaged ${peer}`
-        : t`Message from ${peer}`;
+        ? asks
+          ? t`Asked ${peer} for help`
+          : t`Messaged ${peer}`
+        : asks
+          ? t`${peer} asked for help`
+          : t`Message from ${peer}`;
   const parts = splitPeerLabel(label, peerBotName);
   return (
     <Pressable
       {...actionProps}
       testID="peer-receipt-line"
       accessible
-      accessibilityRole={onPress ? "button" : undefined}
-      disabled={!onPress}
       accessibilityLabel={label}
-      onPress={onPress}
       hitSlop={{ top: 6, bottom: 6 }}
       style={({ pressed }) => [styles.line, { opacity: pressed ? 0.6 : 1 }]}
     >

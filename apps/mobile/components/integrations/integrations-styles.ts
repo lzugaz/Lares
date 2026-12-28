@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { native } from "../../lib/native/native";
 
-export const LOGO_SIZE = 32;
+const LOGO_SIZE = 32;
 
 /** Styles shared by the integrations screen and its parts. */
 export function createIntegrationsStyles() {

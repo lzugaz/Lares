@@ -2,14 +2,14 @@ import type { Routine, RoutineEventTrigger } from "@lares/contracts";
 import { formatCron, formatRoutineEnd } from "@lares/core";
 import { cronLabels } from "@lares/i18n/cron";
 import { routineEventFilterText, routineMessageTriggerLabel } from "@lares/i18n/routine-event";
-import { ph, t } from "@lingui/core/macro";
+import { t } from "@lingui/core/macro";
 import { dateLocaleForUi, getActiveUiLocale } from "../i18n/i18n";
 
 /** Triggers set up on web. Mobile lists them and can remove them; of these it adds only a webhook. */
-export type RoutineWebTrigger = "webhookEnabled" | "githubEnabled" | "messageProvider" | "watch";
+type RoutineWebTrigger = "webhookEnabled" | "githubEnabled" | "messageProvider" | "watch";
 
 /** The routine's web-only triggers with their names, in the order the routine lists them. */
-export function routineWebTriggers(
+function routineWebTriggers(
   routine: Pick<Routine, RoutineWebTrigger>,
 ): Array<{ key: RoutineWebTrigger; label: string }> {
   return [
@@ -95,13 +95,6 @@ export function routineRowDetail(routine: Routine, deviceTimeZone: string | unde
   ]
     .filter(Boolean)
     .join(", ");
-}
-
-/** A list row's name for screen readers, with whether its switch is on. */
-export function routineRowLabel(routine: Routine): string {
-  return routine.active
-    ? t`${ph({ name: routine.name })}, On`
-    : t`${ph({ name: routine.name })}, Off`;
 }
 
 /** The device's IANA time zone, or undefined when the runtime can't tell. */

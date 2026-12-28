@@ -1,14 +1,12 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { MenuView } from "@expo/ui/community/menu";
 import { useTimeout } from "@lares/chat-ui/hooks";
-import type { AgentSkillCatalogEntry } from "@lares/contracts";
 import type {
   buildComposerMentionOptions,
   ComposerMention,
   ComposerMentionBinding,
   ComposerMentionQuery,
   ComposerMentionRange,
-  SlashActionId,
 } from "@lares/core";
 import {
   bindComposerMention,
@@ -17,43 +15,28 @@ import {
   composerMentionSegments,
   composerMentionsForPrompt,
   composerSelectedMentions,
-  composerSlashOptions,
-  composerSlashQuery,
   filterComposerMentionTargets,
-  removeComposerSlashQuery,
   resolveComposerMentionBackspace,
   resolveComposerMentionEdit,
   resolveMentionPickerKey,
   serializeComposerPrompt,
-  truncateSlashDescription,
 } from "@lares/core";
 import { MAX_FONT_SCALE } from "@lares/ui-tokens";
-import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { ScrollViewInstance, TextInputInstance, ViewStyle } from "react-native";
-import {
-  AppState,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { AppState, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useComposerDictation } from "../../lib/composer/composer-dictation";
 import type { ComposerDraftScope } from "../../lib/composer/composer-draft";
 import { readComposerDraft, writeComposerDraft } from "../../lib/composer/composer-draft";
 import { useComposerHardwareEnterPreference } from "../../lib/composer/composer-enter-to-send-preference";
-import type { ComposerModel } from "../../lib/composer/composer-model";
 import { useMobileTokens, useResolvedAppearance } from "../../lib/native/native";
 import type { ComposerSnapshot, ReplyQuoteInput } from "../../lib/thread/send/thread-feedback";
 import { GlassSurface } from "../native/glass-surface";
 import { NativeSymbol } from "../native/native-symbol";
 import { ComposerKeyboard } from "./composer-keyboard";
 import { ComposerMentionPicker } from "./composer-mention-picker";
-import { ModelChip, TrailingControls } from "./composer-model-chip";
 import { DictationBar } from "./dictation-bar";
 
 type NativeEdit = {
@@ -87,48 +70,35 @@ type ThreadComposerProps = {
   /** Where the unsent text is kept; without it the draft lives only while mounted. */
   draftScope?: ComposerDraftScope;
   onMentionRequested?: () => void;
-  agentSkills: AgentSkillCatalogEntry[];
   composerMentionTargets: ReturnType<typeof buildComposerMentionOptions>;
   composerPrompt: string;
   replyTargetId?: string;
   replyQuotes: ReplyQuoteInput[];
   attachmentIds: string[];
-  botId?: string;
-  onCall: boolean;
   sending: boolean;
   styles: { composerFill: ViewStyle };
   attachActions: MenuAction[];
   attachFrom: (source: string) => void;
   send: () => Promise<void>;
-  startVoiceCall: () => Promise<void>;
-  onSlashAction: (action: SlashActionId) => void;
   /** The composer holds no text: the last of it was deleted or sent. */
   onEmptied?: () => void;
-  /** The chat's model, shown in the box when the person turned the model picker on. */
-  model?: ComposerModel;
 };
 
 export function ThreadComposer({
   ref,
   draftScope,
   onMentionRequested,
-  agentSkills,
   composerMentionTargets,
   composerPrompt,
   replyTargetId,
   replyQuotes,
   attachmentIds,
-  botId,
-  onCall,
   sending,
   styles,
   attachActions,
   attachFrom,
   send,
-  startVoiceCall,
-  onSlashAction,
   onEmptied,
-  model,
 }: ThreadComposerProps) {
   const tokens = useMobileTokens();
   // A mention is plain text in the link blue; it turns bold while a backspace has it selected.
@@ -146,14 +116,11 @@ export function ThreadComposer({
   const [draft, setDraft] = useState(saved.text);
   const [emptyRow, setEmptyRow] = useState<{ scale: number; height: number }>();
   const emptyRowHeight = emptyRow?.scale === textScale ? emptyRow.height : undefined;
-  // Text past one line moves the model, dictation and send to a row under it until the box empties.
-  const [wrapped, setWrapped] = useState(false);
   const draftRef = useRef(saved.text);
   const nativeSelection = useRef({ start: saved.text.length, end: saved.text.length });
   const completedSelection = useRef<number | null>(null);
   const [selection, setSelection] = useState<{ start: number; end: number }>();
   const [mentionQuery, setMentionQuery] = useState<ComposerMentionQuery | null>(null);
-  const [slashQuery, setSlashQuery] = useState<ComposerMentionQuery | null>(null);
   const [mentionBindings, setMentionBindings] = useState(saved.bindings);
   const bindingsRef = useRef(saved.bindings);
   const selectionHistory = useRef<ComposerMentionRange[]>([]);
@@ -168,7 +135,6 @@ export function ThreadComposer({
     bindingsRef.current = next;
     setMentionBindings(next);
   }
-  const [selectedSkill, setSelectedSkill] = useState<AgentSkillCatalogEntry | null>(null);
   // Dictated words follow the text that was there when the mic opened. Once someone edits the
   // box meanwhile, later words are dropped instead of overwriting the edit.
   const dictatedBase = useRef<string | null>(null);
@@ -185,7 +151,6 @@ export function ThreadComposer({
     dictated.current = next;
     draftRef.current = next;
     setDraft(next);
-    if (!next) setWrapped(false);
     const end = next.length;
     pendingNativeEdit.current = null;
     nativeSelection.current = { start: end, end };
@@ -193,9 +158,8 @@ export function ThreadComposer({
     completedSelection.current = null;
     setSelection(nativeSelection.current);
     setMentionQuery(null);
-    setSlashQuery(null);
   }
-  const dictation = useComposerDictation({ disabled: onCall, onWords: showDictation });
+  const dictation = useComposerDictation({ onWords: showDictation });
   const recording = dictation.status !== "idle";
   function toggleDictation() {
     if (dictation.status === "idle") {
@@ -244,9 +208,9 @@ export function ThreadComposer({
   }, []);
   useImperativeHandle(ref, () => ({
     snapshot: () => ({
-      promptText: serializeComposerPrompt(draft, selectedSkill),
-      mentions: composerMentionsForPrompt(draft, selectedSkill, mentionBindings),
-      skill: selectedSkill,
+      promptText: serializeComposerPrompt(draft, null),
+      mentions: composerMentionsForPrompt(draft, null, mentionBindings),
+      skill: null,
       replyTargetId,
       replyQuotes,
       attachmentIds,
@@ -258,20 +222,16 @@ export function ThreadComposer({
       inputRef.current?.clear();
       draftRef.current = "";
       setDraft("");
-      setWrapped(false);
       nativeSelection.current = { start: 0, end: 0 };
       completedSelection.current = null;
       setSelection({ start: 0, end: 0 });
       setMentionQuery(null);
-      setSlashQuery(null);
-      setSelectedSkill(null);
       updateBindings([]);
       selectMention(null);
       selectionHistory.current = [];
       pendingNativeEdit.current = null;
     },
     insert: (text) => {
-      setSlashQuery(null);
       setMentionQuery(null);
       // A delayed selection must not replay the edit from before the share.
       pendingNativeEdit.current = null;
@@ -280,7 +240,6 @@ export function ThreadComposer({
       setDraft(draftRef.current);
     },
     addReply: (text) => {
-      setSlashQuery(null);
       setMentionQuery(null);
       const current = draftRef.current;
       draftRef.current = current.trim() ? `${current.trimEnd()} ${text}` : text;
@@ -301,32 +260,14 @@ export function ThreadComposer({
       MENTION_PICKER_MAX_ROWS,
     );
   }, [composerMentionTargets, mentionQuery]);
-  function slashActionLabel(id: SlashActionId) {
-    switch (id) {
-      case "chat-settings":
-        return t`Chat Settings`;
-      case "settings-general":
-        return t`Settings: General`;
-      case "settings-usage":
-        return t`Settings: Usage`;
-    }
-  }
-  const { skills: slashSkillOptions, actions: slashActionOptions } =
-    slashQuery !== null && mentionQuery === null
-      ? composerSlashOptions(slashQuery, agentSkills, (action) => slashActionLabel(action.id))
-      : { skills: [], actions: [] };
   const pickerScroll = useRef<ScrollViewInstance>(null);
   const pickerRowOffsets = useRef<number[]>([]);
   const [pickerIndex, setPickerIndex] = useState<number | null>(null);
-  const optionCount = mentionOptions.length || slashSkillOptions.length + slashActionOptions.length;
+  const optionCount = mentionOptions.length;
   const activePickerIndex =
     pickerIndex === null ? null : clampMentionHighlightIndex(pickerIndex, optionCount);
 
   function updatePickerQueries(value: string, start: number, end = start) {
-    // One skill per message: a chosen skill keeps the slash menu closed.
-    const nextSlash = selectedSkill
-      ? null
-      : composerSlashQuery(value, start, end, bindingsRef.current);
     // A mention selected by a backspace is waiting to be deleted, not re-picked.
     const nextMention =
       selectedMentionRef.current !== null
@@ -338,11 +279,10 @@ export function ThreadComposer({
             [...composerMentionTargets, ...composerSelectedMentions(bindingsRef.current)],
             bindingsRef.current,
           );
-    if (!samePickerQuery(mentionQuery, nextMention) || !samePickerQuery(slashQuery, nextSlash)) {
+    if (!samePickerQuery(mentionQuery, nextMention)) {
       setPickerIndex(null);
     }
     if (nextMention) onMentionRequested?.();
-    setSlashQuery(nextSlash);
     setMentionQuery(nextMention);
   }
 
@@ -401,8 +341,6 @@ export function ThreadComposer({
     updateBindings(resolved.bindings);
     draftRef.current = resolved.text;
     setDraft(resolved.text);
-    // An emptied box goes back to one row even when its height did not change on the way.
-    if (!resolved.text) setWrapped(false);
     completedSelection.current = null;
     return resolved;
   }
@@ -423,32 +361,6 @@ export function ThreadComposer({
     inputRef.current?.focus();
   }
 
-  /** Takes the `/query` out of the draft, keeping the words and mentions around it. */
-  function removeSlashQuery(): boolean {
-    if (!slashQuery) return false;
-    const next = removeComposerSlashQuery(draftRef.current, slashQuery, bindingsRef.current);
-    draftRef.current = next.text;
-    setDraft(next.text);
-    if (!next.text) setWrapped(false);
-    nativeSelection.current = { start: next.caret, end: next.caret };
-    completedSelection.current = null;
-    setSelection(nativeSelection.current);
-    updateBindings(next.bindings);
-    selectMention(null);
-    selectionHistory.current = [];
-    pendingNativeEdit.current = null;
-    setSlashQuery(null);
-    return true;
-  }
-
-  function insertSkill(skill: AgentSkillCatalogEntry) {
-    if (removeSlashQuery()) setSelectedSkill(skill);
-  }
-
-  function runSlashAction(action: SlashActionId) {
-    if (removeSlashQuery()) onSlashAction(action);
-  }
-
   const composerPillStyle = {
     width: 32,
     height: 32,
@@ -463,18 +375,14 @@ export function ThreadComposer({
   // button centre on it: the bar can grow past 44 (font scale, Android text metrics), and a fixed
   // bottom margin would leave them high.
   const singleLineHeight = 22 * textScale;
-  const multiLineThreshold = singleLineHeight * 1.5;
   const lineHeight = Math.max(44, emptyRowHeight ?? 22 + singleLineHeight);
+  const multiLineThreshold = singleLineHeight * 1.5;
   // While dictating, the recording controls take a row under the text.
-  const stacked = recording || (Boolean(model) && Boolean(draft) && wrapped);
+  const stacked = recording;
   // Lines the controls up with a single line of text; under the text they center on each other.
   const pillInset = stacked ? 0 : (lineHeight - composerPillStyle.height) / 2;
 
-  const canSend =
-    Boolean(draft.trim()) ||
-    selectedSkill !== null ||
-    attachmentIds.length > 0 ||
-    replyQuotes.length > 0;
+  const canSend = Boolean(draft.trim()) || attachmentIds.length > 0 || replyQuotes.length > 0;
   useEffect(() => {
     if (!sendAfterDictation || recording) return;
     setSendAfterDictation(false);
@@ -500,11 +408,7 @@ export function ThreadComposer({
     switch (action.type) {
       case "complete": {
         const mention = mentionOptions[action.index];
-        const skill = slashSkillOptions[action.index];
-        const slashAction = slashActionOptions[action.index - slashSkillOptions.length];
         if (mention) insertMention(mention);
-        else if (skill) insertSkill(skill);
-        else if (slashAction) runSlashAction(slashAction.id);
         break;
       }
       case "move":
@@ -514,7 +418,6 @@ export function ThreadComposer({
       case "dismiss":
         completedSelection.current = nativeSelection.current.start;
         setMentionQuery(null);
-        setSlashQuery(null);
         break;
       case "send":
         if (!sendBlocked) sendOrFinish();
@@ -558,94 +461,6 @@ export function ThreadComposer({
           }}
           onPick={insertMention}
         />
-      ) : null}
-      {slashSkillOptions.length || slashActionOptions.length ? (
-        <ScrollView
-          ref={pickerScroll}
-          testID="slash-picker"
-          keyboardShouldPersistTaps="handled"
-          style={{
-            flexGrow: 0,
-            flexShrink: 1,
-            marginTop: 12,
-            borderRadius: 14,
-            borderWidth: 1,
-            borderColor: tokens.border,
-            backgroundColor: tokens.card,
-            overflow: "hidden",
-          }}
-        >
-          {slashSkillOptions.map((skill, index) => (
-            <Pressable
-              accessibilityRole="button"
-              key={skill.id}
-              accessibilityLabel={t`Skill ${ph({ name: skill.name })}`}
-              onPress={() => insertSkill(skill)}
-              accessibilityState={{ selected: index === activePickerIndex }}
-              onLayout={(event) => {
-                pickerRowOffsets.current[index] = event.nativeEvent.layout.y;
-              }}
-              style={{
-                flexDirection: "row",
-                alignItems: "flex-start",
-                gap: 10,
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-                backgroundColor: index === activePickerIndex ? tokens.muted : undefined,
-              }}
-            >
-              <NativeSymbol
-                ios="cube"
-                android="cube-outline"
-                size={16}
-                color={tokens.mutedForeground}
-              />
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: tokens.foreground, fontSize: 14 }}>{skill.name}</Text>
-                <Text
-                  numberOfLines={1}
-                  style={{ color: tokens.mutedForeground, fontSize: 12.5, marginTop: 2 }}
-                >
-                  {truncateSlashDescription(skill.description)}
-                </Text>
-              </View>
-            </Pressable>
-          ))}
-          {slashActionOptions.map((action, index) => (
-            <Pressable
-              accessibilityRole="button"
-              key={action.id}
-              accessibilityLabel={slashActionLabel(action.id)}
-              onPress={() => runSlashAction(action.id)}
-              accessibilityState={{
-                selected: slashSkillOptions.length + index === activePickerIndex,
-              }}
-              onLayout={(event) => {
-                pickerRowOffsets.current[slashSkillOptions.length + index] =
-                  event.nativeEvent.layout.y;
-              }}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 10,
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-                backgroundColor:
-                  slashSkillOptions.length + index === activePickerIndex ? tokens.muted : undefined,
-              }}
-            >
-              <NativeSymbol
-                ios="gearshape"
-                android="settings-outline"
-                size={16}
-                color={tokens.mutedForeground}
-              />
-              <Text style={{ color: tokens.foreground, fontSize: 14 }}>
-                {slashActionLabel(action.id)}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
       ) : null}
       <GlassSurface
         shape="roundedRectangle"
@@ -699,7 +514,7 @@ export function ThreadComposer({
             onHardwareKey={(event) => onHardwareKey(event.nativeEvent.key)}
             style={{
               flex: stacked ? undefined : 1,
-              // Room for the text comes first; the model chip shrinks instead.
+              // Room for the text comes first.
               minWidth: stacked ? undefined : 96,
               flexDirection: "row",
               flexWrap: "wrap",
@@ -707,57 +522,6 @@ export function ThreadComposer({
               gap: 6,
             }}
           >
-            {selectedSkill ? (
-              <View
-                testID="skill-chip"
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 6,
-                  backgroundColor: tokens.muted,
-                  borderRadius: 999,
-                  paddingHorizontal: 10,
-                  paddingVertical: 5,
-                  maxWidth: "100%",
-                }}
-              >
-                <NativeSymbol
-                  ios="cube"
-                  android="cube-outline"
-                  size={13}
-                  color={tokens.mutedForeground}
-                />
-                <Text
-                  numberOfLines={1}
-                  style={{ color: tokens.foreground, fontSize: 13, flexShrink: 1 }}
-                >
-                  {selectedSkill.name}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Remove skill ${ph({ name: selectedSkill.name })}`}
-                  hitSlop={8}
-                  onPress={() => {
-                    setSelectedSkill(null);
-                    setSlashQuery(
-                      composerSlashQuery(
-                        draftRef.current,
-                        nativeSelection.current.start,
-                        nativeSelection.current.end,
-                        bindingsRef.current,
-                      ),
-                    );
-                  }}
-                >
-                  <NativeSymbol
-                    ios="xmark"
-                    android="close"
-                    size={12}
-                    color={tokens.mutedForeground}
-                  />
-                </Pressable>
-              </View>
-            ) : null}
             <Pressable
               accessible={false}
               onLayout={(event) => {
@@ -778,7 +542,7 @@ export function ThreadComposer({
                 paddingVertical: 11,
               }}
             >
-              {!draft && !selectedSkill ? (
+              {!draft ? (
                 <Text
                   numberOfLines={1}
                   importantForAccessibility="no"
@@ -856,25 +620,7 @@ export function ThreadComposer({
                   updatePickerQueries(draftRef.current, next.start, next.end);
                 }}
                 accessibilityLabel={composerPrompt}
-                onKeyPress={(event) => {
-                  if (
-                    event.nativeEvent.key === "Backspace" &&
-                    draft.length === 0 &&
-                    selectedSkill !== null
-                  ) {
-                    setSelectedSkill(null);
-                  }
-                }}
                 keyboardAppearance={colorScheme}
-                // Tracked even before a model chip loads, so a long restored draft stacks once it does.
-                onContentSizeChange={(event) => {
-                  // The stacked layout gives the text more width, so it stays until the box
-                  // empties; going back as soon as the text fits would flip between the two.
-                  if (!draftRef.current) setWrapped(false);
-                  else if (event.nativeEvent.contentSize.height > multiLineThreshold) {
-                    setWrapped(true);
-                  }
-                }}
                 multiline
                 scrollEnabled
                 textAlignVertical="top"
@@ -924,58 +670,32 @@ export function ThreadComposer({
               {sendButton}
             </DictationBar>
           ) : (
-            <TrailingControls stacked={stacked}>
-              {model ? (
-                <ModelChip
-                  model={model}
-                  // A mark beside the text; its name and thinking once the controls sit under it.
-                  full={stacked}
-                  style={{ marginBottom: pillInset }}
-                />
-              ) : null}
-              {onCall ? null : (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Dictate`}
-                  hitSlop={pillHitSlop}
-                  onPress={toggleDictation}
-                  style={{ marginBottom: pillInset }}
-                >
-                  <View style={composerPillStyle}>
-                    <NativeSymbol
-                      ios="mic"
-                      android="mic-outline"
-                      size={18}
-                      color={tokens.foreground}
-                    />
-                  </View>
-                </Pressable>
-              )}
-              {!canSend && botId && !onCall ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Call`}
-                  hitSlop={pillHitSlop}
-                  onPress={() => void startVoiceCall()}
-                  style={{ marginBottom: pillInset }}
-                >
-                  <GlassSurface
-                    tint={tokens.primary}
-                    style={composerPillStyle}
-                    fallbackStyle={{ backgroundColor: tokens.primary }}
-                  >
-                    <NativeSymbol
-                      ios="waveform"
-                      android="pulse-outline"
-                      size={15}
-                      color={tokens.primaryForeground}
-                    />
-                  </GlassSurface>
-                </Pressable>
-              ) : (
-                sendButton
-              )}
-            </TrailingControls>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "flex-end",
+                justifyContent: "flex-end",
+                columnGap: 12,
+              }}
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t`Dictate`}
+                hitSlop={pillHitSlop}
+                onPress={toggleDictation}
+                style={{ marginBottom: pillInset }}
+              >
+                <View style={composerPillStyle}>
+                  <NativeSymbol
+                    ios="mic"
+                    android="mic-outline"
+                    size={18}
+                    color={tokens.foreground}
+                  />
+                </View>
+              </Pressable>
+              {sendButton}
+            </View>
           )}
         </View>
       </GlassSurface>

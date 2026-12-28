@@ -81,21 +81,17 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-it("offers Always allow only when the approval card does", async () => {
+it("offers Approve and Decline, never a standing rule", async () => {
   const actions = [
     { id: "allow", label: "Allow once" },
     { id: "always", label: "Always allow this tool" },
     { id: "deny", label: "Deny" },
   ];
-  const show = (shown: typeof actions) =>
-    act(async () =>
-      root.render(<AskActions actions={shown} approval onAnswer={async () => undefined} />),
-    );
-  const labels = () => [...container.querySelectorAll("button")].map((item) => item.textContent);
-  await show(actions);
-  expect(labels()).toEqual(["Allow once", "Always allow this tool", "Deny"]);
-  await show(actions.filter((action) => action.id !== "always"));
-  expect(labels()).toEqual(["Allow once", "Deny"]);
+  await act(async () =>
+    root.render(<AskActions actions={actions} approval onAnswer={async () => undefined} />),
+  );
+  const labels = [...container.querySelectorAll("button")].map((item) => item.textContent);
+  expect(labels).toEqual(["Approve", "Decline"]);
 });
 
 it("lists a question's options as rows and marks the chosen one", async () => {

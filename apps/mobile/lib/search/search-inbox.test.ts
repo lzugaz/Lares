@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import type { InboxSpace } from "../inbox/inbox-spaces";
+import type { InboxSpace } from "./search-inbox";
 import {
   getSearchInbox,
   isSearchInboxSession,

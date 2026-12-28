@@ -4,7 +4,6 @@ import { useLingui } from "@lingui/react/macro";
 import { Alert, Image, Platform, Pressable, Text, View } from "react-native";
 import type { UserBubble } from "../../lib/messages/user-bubble";
 import { withUserBubble } from "../../lib/messages/user-bubble";
-import { openModelSettings } from "../../lib/models/model-settings";
 import { showIOSActionSheet } from "../../lib/native/ios-action-sheet";
 import { useMobileTokens } from "../../lib/native/native";
 import type { SendAttempt } from "../../lib/thread/send/thread-feedback";
@@ -48,7 +47,6 @@ export function FailedSendBubble({
 
   function showActions(manage = true) {
     const actions = [
-      ...(modelRequired ? [{ text: t`Add model`, onPress: openModelSettings }] : []),
       ...(attempt.imageConfirmation
         ? [
             {
@@ -68,10 +66,12 @@ export function FailedSendBubble({
         ? [{ text: t`Try again`, onPress: onRetry }]
         : [{ text: t`Delete`, style: "destructive" as const, onPress: onDelete }]),
     ];
-    // No header for a missing-model failure: Add model says it, and once connected it's stale.
+    // A missing model is set up on the computer, so the alert says where.
     // A file choice must not suggest the model will understand the picture.
     const message = isModelRequiredSendError(attempt.error)
-      ? undefined
+      ? modelRequired
+        ? t`Add a model in Lares on your computer first.`
+        : undefined
       : attempt.imageConfirmation
         ? [attempt.error, t`The bot can use the file but won't see the picture.`]
             .filter(Boolean)

@@ -4,13 +4,16 @@ import path from "node:path";
 import type { DesktopSetupLink } from "@lares/contracts";
 
 export function isDesktopSetupLink(value: unknown): value is DesktopSetupLink {
-  return value === "docker-download" || value === "docker-open";
+  return value === "docker-download" || value === "docker-open" || value === "docker-terms";
 }
 
+export const DOCKER_TERMS_URL =
+  "https://www.docker.com/legal/docker-subscription-service-agreement/";
+
 /**
- * Docker Desktop's official installer for this machine, so the browser downloads it directly
- * and the person never has to pick a build. The app itself never installs anything; Linux has
- * no single installer, so it gets the Docker Engine install guide.
+ * Docker Desktop's official installer for this machine, so nobody has to pick a build. Setup
+ * links to it, and on Windows can fetch and run it itself (`docker-setup/`). Linux has no single
+ * installer, so it gets the Docker Engine install guide.
  */
 export function dockerDownloadUrl(platform: string, arch: string): string {
   const cpu = arch === "arm64" ? "arm64" : "amd64";

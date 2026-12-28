@@ -39,7 +39,7 @@ const OPEN_DISTANCE = 24;
 const MAX_OVERSHOOT = 24;
 const DIRECTION = I18nManager.isRTL ? -1 : 1;
 const READ_FILL = PlatformColor("systemBlue");
-const ARCHIVE_FILL = PlatformColor("systemRed");
+const MUTE_FILL = PlatformColor("systemIndigo");
 const PIN_FILL = PlatformColor("systemGray3");
 const ACTION_INK = PlatformColor("whiteColor");
 
@@ -149,7 +149,7 @@ export function InboxSwipeContent({
       }
       const distance = offset.value;
       if (armed.value) {
-        scheduleOnRN(activate, distance > 0 ? leading : actions.trailing[0]);
+        scheduleOnRN(activate, distance > 0 ? leading : actions.trailing[0]!);
         return;
       }
       const towardCenter = Math.sign(resting.value) * translationX * DIRECTION < -OPEN_DISTANCE;
@@ -195,7 +195,7 @@ export function InboxSwipeContent({
                 key={action}
                 action={action}
                 label={i18n._(INBOX_ROW_ACTIONS[action].label)}
-                fill={action === "archive" ? ARCHIVE_FILL : PIN_FILL}
+                fill={action === "mute" || action === "unmute" ? MUTE_FILL : PIN_FILL}
                 offset={offset}
                 armed={armed}
                 edge="end"
@@ -241,10 +241,6 @@ function SwipeActionButton({
   onPress: () => void;
 }) {
   const { systemImage } = INBOX_ROW_ACTIONS[action];
-  const icon =
-    systemImage === "eye.slash" || systemImage === "pin" || systemImage === "pin.slash"
-      ? (`${systemImage}.fill` as const)
-      : systemImage;
   const direction = edge === "start" ? 1 : -1;
   const position = index * ACTION_STEP;
   const restingCenter = ACTION_INSET + ACTION_DIAMETER / 2;
@@ -277,7 +273,7 @@ function SwipeActionButton({
             >
               <Circle modifiers={[foregroundStyle(fill)]} />
               <Image
-                systemName={icon}
+                systemName={systemImage}
                 modifiers={[font({ size: 24, weight: "semibold" }), foregroundStyle(ACTION_INK)]}
               />
             </ZStack>

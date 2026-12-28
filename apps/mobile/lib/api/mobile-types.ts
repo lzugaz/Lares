@@ -4,7 +4,6 @@ import type {
   ComputerStatus,
   Group,
   Me,
-  ModelCatalogEntry,
   ModelCredential,
   Space,
   SpaceNavigation,
@@ -68,7 +67,6 @@ export type MobileMe = Pick<
   | "privacyMode"
   | "privacyDefaultModelOnline"
 >;
-export type MobileModel = ModelCatalogEntry;
 /** Shared DTO includes headerNames only; header values remain in the server secret. */
 export type MobileModelCredential = ModelCredential;
 /** Live progress and streaming rows are shown before they have a seq, thread, or time. */

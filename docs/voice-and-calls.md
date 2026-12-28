@@ -107,8 +107,8 @@ time.
 If it cannot connect or drops, the call says so and offers **Use normal voice**, which carries on
 the same call. Lares never switches to a paid service on its own.
 
-Live calls work on web and desktop, with one bot. Group calls, calls a bot makes to a business,
-and the mobile app use the normal voice. With privacy mode on, live calls are unavailable.
+Live calls work on web and desktop, with one bot. Group calls and calls a bot makes to a business
+use the normal voice. The phone app has no calls; it can dictate a message. With privacy mode on, live calls are unavailable.
 
 ## Get a notification, text or call when a bot needs you
 

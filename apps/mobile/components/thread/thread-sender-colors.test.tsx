@@ -119,10 +119,8 @@ function Bubble(props: Partial<BubbleProps> & Pick<BubbleProps, "message">) {
       canDismiss={false}
       onAnswer={async () => undefined}
       onOpenBot={() => undefined}
-      onOpenComputer={() => undefined}
       onPreviewFile={() => undefined}
       onPreviewImage={() => undefined}
-      onOpenPeerChat={() => undefined}
       actionProps={{}}
       {...props}
     />
@@ -207,27 +205,6 @@ it.each(["text", "image"] as const)(
     }
   },
 );
-
-it("keeps the bot name when opening a computer without a sender label", () => {
-  const opened: string[][] = [];
-  renderToStaticMarkup(
-    <Bubble
-      botId="bot-a"
-      botName="Sender"
-      bots={[]}
-      showBotSenderName={false}
-      message={{
-        id: "message",
-        role: "bot",
-        botId: "bot-a",
-        blocks: [{ kind: "computer", state: "ready", text: "" }],
-      }}
-      onOpenComputer={(...args) => opened.push(args)}
-      actionProps={{}}
-    />,
-  );
-  expect(opened).toEqual([["bot-a", "Sender"]]);
-});
 
 it.each(["text", "image"] as const)(
   "shows another person's %s message as received with their name",

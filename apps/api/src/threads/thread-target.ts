@@ -7,6 +7,7 @@ import type {
 import {
   cancelThreadRuns,
   finishThreadStop,
+  helpRunsOf,
   isStopMessage,
   notifyMemberMessage,
   wakeRun,
@@ -734,11 +735,13 @@ export async function sendThreadMessage(
           nativeCalendarDeviceDigest: input.nativeCalendarDeviceDigest,
         });
         // A bare "stop" from the owner while work is active is the Stop button, not a reply.
-        const stopping =
-          activeRuns.length > 0 &&
-          !routineRuns.length &&
-          !input.replyQuotes &&
-          isStopMessage(input);
+        const saysStop = !routineRuns.length && !input.replyQuotes && isStopMessage(input);
+        // Help asked from this chat can outlive the turn that asked for it.
+        const helping =
+          saysStop && !activeRuns.length
+            ? await helpRunsOf(tx, { spaceId: actor.spaceId, threadId: target.threadId })
+            : [];
+        const stopping = saysStop && (activeRuns.length > 0 || helping.length > 0);
         if (input.noModel && !stopping) {
           throw new ORPCError("BAD_REQUEST", { message: MODEL_REQUIRED_SEND_ERROR });
         }
@@ -801,6 +804,30 @@ export async function sendThreadMessage(
             },
           });
           return { message, runs: answered, routineRuns, eventSeq: event.seq };
+        }
+        if (stopping && !activeRuns.length) {
+          const event = await appendEventInTransaction(tx, {
+            spaceId: actor.spaceId,
+            threadId: target.threadId,
+            botId: target.botId,
+            type: "thread.message.created",
+            payload: {
+              messageId: message.id,
+              seq: message.seq,
+              role: "user",
+              blocks,
+              author,
+              callId,
+              // The stopped help is the receipt a retry of this send replays.
+              runIds: helping.map((run) => run.id),
+              replyToMessageId,
+              replyQuote,
+              replyQuotes,
+              replyPreview,
+            },
+          });
+          const stop = await cancelThreadRuns(actor, target)(tx);
+          return { message, runs: helping, routineRuns, eventSeq: event.seq, stop };
         }
         const holdingRuns = stopping
           ? activeRuns

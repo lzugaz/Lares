@@ -1,0 +1,14 @@
+appId: dev.uselares.app
+name: Chats
+---
+- runFlow: ../subflows/signed-in.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 01-chats
+- swipe:
+    from:
+      text: ".*Writer.*"
+    direction: LEFT
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-chats-swipe

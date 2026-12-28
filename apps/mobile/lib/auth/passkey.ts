@@ -15,7 +15,7 @@ import {
 import { authResponseErrorText, errorText, sessionSaveErrorText } from "../api/user-error";
 import { passwordResetCapabilities } from "./api-auth";
 
-export type MobilePasskey = { id: string; name: string | null; createdAt: string };
+type MobilePasskey = { id: string; name: string | null; createdAt: string };
 
 type CreationOptions = Parameters<typeof NativePasskeys.create>[0];
 type RequestOptions = Parameters<typeof NativePasskeys.get>[0];

@@ -285,4 +285,39 @@ export const VI_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Máy sẽ vẫn thức khi gập nắp miễn là đang cắm điện. Tắt Luôn bật sẽ khôi phục cài đặt Windows đó.",
   "Turn On": "Bật",
+  "Checking the download…": "Đang kiểm tra tệp tải về…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Không thể tải Docker Desktop. Hãy kiểm tra kết nối internet rồi thử lại.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop là một chương trình riêng của Docker, Inc., có điều khoản riêng. Miễn phí cho mục đích cá nhân và công ty nhỏ.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker sẽ yêu cầu bạn chấp nhận điều khoản trong cửa sổ của nó.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker đang được cài đặt. Lares sẽ tiếp tục khi cài xong.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Trình cài đặt Docker chưa hoàn tất. Hãy thử lại, hoặc tải Docker Desktop và tự chạy.",
+  "Download and install": "Tải về và cài đặt",
+  "Downloading Docker Desktop…": "Đang tải Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Đang cài đặt Docker Desktop. Việc này có thể mất vài phút…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares có thể thiết lập giúp bạn Docker Desktop, một ứng dụng miễn phí mà Lares cần.",
+  "Not now": "Để sau",
+  "Read Docker’s terms": "Đọc điều khoản của Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Khởi động lại máy tính rồi mở Lares. Quá trình thiết lập sẽ tự tiếp tục.",
+  "Set up Docker for me": "Thiết lập Docker giúp tôi",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "Dung lượng tải về khoảng 600 MB. Windows có thể yêu cầu quyền và bạn có thể cần khởi động lại máy tính.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "Tệp tải về không được Docker ký, nên Lares đã xóa mà không chạy. Hãy tự tải Docker Desktop.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "Không đủ dung lượng ổ đĩa trống. Hãy giải phóng ít nhất {size} rồi thử lại.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "Tính năng ảo hóa đang tắt. Hãy bật trong cài đặt BIOS hoặc UEFI của máy tính rồi thử lại.",
+  "Waiting for Windows to allow it…": "Đang chờ Windows cho phép…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows không cấp quyền. Hãy thử lại và chọn Có, hoặc nhờ quản trị viên của máy tính này.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker cần WSL trên Windows, hoặc phiên bản mới hơn. Hãy chạy wsl --install trong PowerShell với quyền quản trị viên, rồi khởi động lại máy tính.",
 };

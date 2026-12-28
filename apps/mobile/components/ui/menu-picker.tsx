@@ -12,7 +12,7 @@ import {
 import { NativeSymbol } from "../native/native-symbol";
 import { Chevron } from "./row-accessories";
 
-export type MenuPickerChoice = {
+type MenuPickerChoice = {
   key: string;
   label: string;
   /** An action shown in red, such as removing the item the row picks for. */
@@ -22,7 +22,7 @@ export type MenuPickerChoice = {
 };
 
 /** Native choice menu shared by rows with different layouts. */
-export function MenuPickerMenu({
+function MenuPickerMenu({
   label,
   choices,
   value,

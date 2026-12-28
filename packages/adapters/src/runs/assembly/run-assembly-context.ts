@@ -59,6 +59,7 @@ import {
   seedIntroEffectOccurrences,
 } from "./run-context.js";
 import {
+  BOT_DIRECTORY_LIMIT,
   connectedPluginsInstruction,
   taughtSkillsInstruction,
   userComputerTurnInstruction,
@@ -591,7 +592,14 @@ export async function buildTurnPrompt(
       ? undefined
       : await loadBotGroupDirectory(deps.prisma, run);
   const botDirectory =
-    [renderBotDirectory(parts.tools.teammates, parts.tools.strategicBuiltins), groupDirectory]
+    [
+      renderBotDirectory(
+        parts.tools.teammates.slice(0, BOT_DIRECTORY_LIMIT),
+        parts.tools.strategicBuiltins,
+        { more: parts.tools.teammates.length > BOT_DIRECTORY_LIMIT },
+      ),
+      groupDirectory,
+    ]
       .filter(Boolean)
       .join("\n\n") || undefined;
   return {

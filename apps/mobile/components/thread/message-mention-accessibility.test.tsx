@@ -98,10 +98,8 @@ function Bubble(props: Partial<BubbleProps> & Pick<BubbleProps, "message">) {
       canDismiss={false}
       onAnswer={async () => undefined}
       onOpenBot={() => undefined}
-      onOpenComputer={() => undefined}
       onPreviewFile={() => undefined}
       onPreviewImage={() => undefined}
-      onOpenPeerChat={() => undefined}
       actionProps={{}}
       {...props}
     />

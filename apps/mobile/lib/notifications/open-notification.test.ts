@@ -41,16 +41,7 @@ function rootWithChatStack(routes: NavigationState["routes"]): NavigationState {
     key: "app-stack",
     index: routes.length - 1,
     routeKeySeq: routes.length,
-    routeNames: [
-      "index",
-      "thread",
-      "group-thread",
-      "(settings)",
-      "share",
-      "new-bot",
-      "new-group",
-      "new-space",
-    ],
+    routeNames: ["index", "thread", "group-thread", "settings", "new-chat", "new-bot"],
     routes,
   };
   return {
@@ -70,7 +61,7 @@ function settingsSheet(
 ): NavigationState["routes"][number] {
   const routes = pages.map((page) => (typeof page === "string" ? { name: page, key: page } : page));
   return {
-    name: "(settings)",
+    name: "settings",
     key,
     state: {
       stale: false,
@@ -150,7 +141,7 @@ describe("opening a notification tap", () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
-  it.each([...["new-bot", "new-group", "new-space"].map((name) => ({ name, key: name }))])(
+  it.each([...["new-bot", "new-chat"].map((name) => ({ name, key: name }))])(
     "opens above $key without removing it",
     async (screen) => {
       vi.mocked(snapshotSessionToken).mockResolvedValue(signedIn);
@@ -172,28 +163,6 @@ describe("opening a notification tap", () => {
       );
     },
   );
-
-  it("opens a notification above the protected share picker with ordinary chat parameters", async () => {
-    vi.mocked(snapshotSessionToken).mockResolvedValue(signedIn);
-    navigation.getRootState.mockReturnValue(
-      rootWithChatStack([
-        { name: "index", key: "inbox" },
-        { name: "share", key: "share" },
-      ]),
-    );
-
-    await expect(openNotificationResponse(tap("tap-over-share"))).resolves.toBe(true);
-
-    expect(navigation.dispatch).not.toHaveBeenCalled();
-    expect(router.dismissTo).not.toHaveBeenCalled();
-    expect(router.push).toHaveBeenCalledExactlyOnceWith(
-      {
-        pathname: "/thread",
-        params: { botId: "bot-1", threadId: "thread-1" },
-      },
-      { dangerouslySingular: threadRouteId },
-    );
-  });
 
   it("keeps the open chat screen for a new delivery and makes Back return to the list", async () => {
     vi.mocked(snapshotSessionToken).mockResolvedValue(signedIn);

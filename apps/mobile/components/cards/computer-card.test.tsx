@@ -88,20 +88,13 @@ const button = (label: string) =>
 const releases = () => mocks.rpc.mock.calls.filter(([path]) => path === "computer/release");
 
 async function render() {
-  await act(async () =>
-    root.render(
-      <ComputerCard block={block} botId="bot-1" runId="run-1" onOpen={() => undefined} />,
-    ),
-  );
+  await act(async () => root.render(<ComputerCard block={block} botId="bot-1" runId="run-1" />));
 }
 
-it("shows the waiting screen and sends one answer for a double tap, staying busy after it", async () => {
+it("sends one answer for a double tap, staying busy after it", async () => {
   const answer = deferred<unknown>();
-  mocks.rpc.mockImplementation(async (path: string) =>
-    path === "computer/preview" ? { image: "data:image/png;base64,AAAA" } : answer.promise,
-  );
+  mocks.rpc.mockImplementation(async () => answer.promise);
   await render();
-  await vi.waitFor(() => expect(container.querySelector("img")).not.toBeNull());
   await act(async () => {
     button("Skip")?.click();
     button("Skip")?.click();
@@ -113,8 +106,7 @@ it("shows the waiting screen and sends one answer for a double tap, staying busy
 });
 
 it("says why an answer failed and offers it again", async () => {
-  mocks.rpc.mockImplementation(async (path: string) => {
-    if (path === "computer/preview") return { image: null };
+  mocks.rpc.mockImplementation(async () => {
     throw new Error("offline");
   });
   await render();
@@ -135,7 +127,6 @@ it("folds a settled request to its plain text, not the markdown source", async (
         }}
         botId="bot-1"
         runId="run-1"
-        onOpen={() => undefined}
       />,
     ),
   );

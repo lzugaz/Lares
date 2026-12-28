@@ -10,8 +10,7 @@ desktop, choose **Board** under **Tools** at the top of the sidebar. In the iOS 
 Settings.
 
 On web and desktop, select **New ticket**, enter a **Title**, choose a bot under **Owner**, and
-select **Create**. On mobile, you can view tickets and change their status, but can't create
-tickets from the board.
+select **Create**. The phone app has no board.
 
 Tickets move through **To do**, **In progress**, **In review**, **Blocked**, **Done** and
 **Won't do**. Each has a title, description, owner, priority and comments. You (and your bots) can

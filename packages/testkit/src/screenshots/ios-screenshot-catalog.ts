@@ -7,6 +7,11 @@ export interface IosScreenshotSection {
   flow: string;
   /** App routes this section captures, e.g. "thread" for app/thread.tsx. */
   screens: string[];
+  /** The simulator's look while this section runs; the light default otherwise. */
+  appearance?: "dark";
+  textSize?: "accessibility-large";
+  /** Deliver a bot's notification to the simulator while the flow runs. */
+  notify?: true;
 }
 
 const SECTION_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -48,7 +53,17 @@ export async function loadIosScreenshotCatalog(
     ) {
       throw new Error(`Section ${id} needs the screens it captures`);
     }
-    sections.push({ id, title: title.trim(), flow, screens });
+    const { appearance, textSize, notify } = record;
+    if (notify !== undefined && notify !== true) {
+      throw new Error(`Section ${id} has an unknown notify value`);
+    }
+    if (appearance !== undefined && appearance !== "dark") {
+      throw new Error(`Section ${id} has an unknown appearance`);
+    }
+    if (textSize !== undefined && textSize !== "accessibility-large") {
+      throw new Error(`Section ${id} has an unknown text size`);
+    }
+    sections.push({ id, title: title.trim(), flow, screens, appearance, textSize, notify });
   }
   return sections;
 }

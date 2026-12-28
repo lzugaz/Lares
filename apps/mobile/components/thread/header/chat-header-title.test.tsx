@@ -5,41 +5,25 @@ import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { MobileBot } from "../../../lib/api/mobile-types";
-import type { InboxSpace } from "../../../lib/inbox/inbox-spaces";
+import type { InboxSpace } from "../../../lib/search/search-inbox";
 import { setSearchInbox } from "../../../lib/search/search-inbox";
 import type { ChatTitle } from "./chat-header-title";
 import { ChatHeaderTitle, publishChatTitle } from "./chat-header-title";
 
-const push = vi.hoisted(() => vi.fn());
 vi.mock("react-native", () => ({
-  Pressable: ({
+  View: ({
     children,
-    disabled,
+    accessibilityRole,
     accessibilityLabel,
-    accessibilityHint,
-    onPress,
   }: {
     children?: ReactNode;
-    disabled?: boolean;
+    accessibilityRole?: string;
     accessibilityLabel?: string;
-    accessibilityHint?: string;
-    onPress?: () => void;
   }) =>
-    createElement(
-      "button",
-      {
-        type: "button",
-        disabled,
-        "aria-label": accessibilityLabel,
-        "aria-description": accessibilityHint,
-        onClick: onPress,
-      },
-      children,
-    ),
+    createElement("div", { role: accessibilityRole, "aria-label": accessibilityLabel }, children),
 }));
 const navigation = vi.hoisted(() => ({ focused: true }));
 vi.mock("expo-router", () => ({
-  useRouter: () => ({ push }),
   useNavigation: () => ({ isFocused: () => navigation.focused }),
 }));
 vi.mock("../../../lib/bots/avatar-life", () => ({
@@ -95,7 +79,6 @@ let root: Root;
 let container: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  push.mockClear();
   navigation.focused = true;
   setSearchInbox([]);
   container = document.createElement("div");
@@ -112,12 +95,11 @@ const published = (color: string): ChatTitle => ({
   status: undefined,
   composing: false,
   name: "Helper",
-  opens: { pathname: "/bot-profile", params: { botId: "bot-1", name: "Helper" } },
 });
 const avatar = () => container.querySelector("i");
 const name = () => container.querySelector("b");
 const seats = () => container.querySelector("s");
-const button = () => container.querySelector("button")!;
+const header = () => container.querySelector('[role="header"]')!;
 
 it("draws the inbox's bot from the route alone, before the chat publishes anything", () => {
   setSearchInbox(inbox([helper]));
@@ -126,8 +108,7 @@ it("draws the inbox's bot from the route alone, before the chat publishes anythi
   expect(avatar()?.getAttribute("data-status")).toBe("running");
   expect(name()?.textContent).toBe("Helper");
   expect(name()?.getAttribute("data-placeholder")).toBe("false");
-  expect(button().getAttribute("aria-label")).toBe("Helper");
-  expect(button().getAttribute("aria-description")).toBe("Profile");
+  expect(header().getAttribute("aria-label")).toBe("Helper");
 });
 
 it("hands the avatar its route's focus, so a chat covered by another screen stops its avatar", () => {
@@ -145,13 +126,13 @@ it("reserves the avatar for an unknown bot and marks a missing name as a placeho
   expect(avatar()?.getAttribute("data-color")).toBe("slot");
   expect(name()?.textContent).toBe("Bot");
   expect(name()?.getAttribute("data-placeholder")).toBe("true");
-  expect(button().getAttribute("aria-label")).toBe("Bot");
+  expect(header().getAttribute("aria-label")).toBe("Bot");
 });
 
 it("uses the same safe fallback as the visible title for an opaque name", () => {
   render({ groupId: "group-opaque", name: "__opaque_fixture__" });
   expect(name()?.textContent).toBe("Group");
-  expect(button().getAttribute("aria-label")).toBe("Group");
+  expect(header().getAttribute("aria-label")).toBe("Group");
 });
 
 it("shows what the open chat publishes, in the same title", () => {
@@ -161,41 +142,8 @@ it("shows what the open chat publishes, in the same title", () => {
     clear = publishChatTitle("thread-1", published("#FF781C"));
   });
   expect(avatar()?.getAttribute("data-color")).toBe("#FF781C");
-  act(() => button().click());
-  expect(push).toHaveBeenCalledWith({
-    pathname: "/bot-profile",
-    params: { botId: "bot-1", name: "Helper" },
-  });
   act(() => clear());
   expect(avatar()?.getAttribute("data-color")).toBe("slot");
-});
-
-it("opens a one-to-one chat's bot profile from its title, not the chat's settings", () => {
-  render({ botId: "bot-1", name: "Helper" });
-  act(() => button().click());
-  expect(push).toHaveBeenCalledWith({
-    pathname: "/bot-profile",
-    params: { botId: "bot-1", name: "Helper" },
-  });
-});
-
-it("opens group settings with a visible group mark before members load, and keeps a read-only chat inert", () => {
-  render({ groupId: "group-1", name: "Team" });
-  expect(avatar()).toBeNull();
-  expect(seats()?.getAttribute("data-members")).toBe("");
-  expect(button().getAttribute("aria-label")).toBe("Team");
-  expect(button().getAttribute("aria-description")).toBe("Group settings");
-  act(() => button().click());
-  expect(push).toHaveBeenCalledWith({
-    pathname: "/group-settings",
-    params: { groupId: "group-1" },
-  });
-  render({ botId: "bot-1", name: "Helper", readOnly: "1" });
-  expect(button().disabled).toBe(true);
-  expect(button().getAttribute("aria-label")).toBe("Helper");
-  expect(button().getAttribute("aria-description")).toBeNull();
-  act(() => button().click());
-  expect(push).toHaveBeenCalledTimes(1);
 });
 
 it("keeps each screen's title its own, even for two screens of the same chat", () => {
@@ -246,7 +194,6 @@ it("seats a group's members from the inbox on the first frame, then from the ope
       composing: false,
       name: "Team",
       members: [member("b3"), member("b2"), member("b1")],
-      opens: { pathname: "/group-settings", params: { groupId: "group-1" } },
     });
   });
   expect(seats()?.getAttribute("data-members")).toBe("b3,b2,b1");
@@ -262,7 +209,6 @@ it("keeps the inbox's seats while the open chat hasn't loaded its members", () =
       status: undefined,
       composing: false,
       name: "Team",
-      opens: null,
     });
   });
   expect(seats()?.getAttribute("data-members")).toBe("b1");

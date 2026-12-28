@@ -145,7 +145,7 @@ function seatArt(
   member: SeatMember,
   size: number,
   key: string,
-  page: { background: string; foreground: string },
+  _page: { background: string; foreground: string },
 ): SeatArt {
   const parsed = mobileBotAvatarPresentation(member.color, member.botId ?? member.name);
   const r = size / 2;
