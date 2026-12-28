@@ -2067,6 +2067,10 @@ msgstr "Immer erlaubt"
 msgid "Always ask"
 msgstr "Immer fragen"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Immer an"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3966,6 +3970,10 @@ msgstr "Stimmeinstellungen schließen"
 msgid "Close without saving?"
 msgstr "Ohne Speichern schließen?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Zuklappen versetzt ihn in den Ruhezustand."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4780,6 +4788,7 @@ msgstr "Einladung konnte nicht zurückgezogen werden"
 msgid "Could not cancel invites"
 msgstr "Einladungen konnten nicht zurückgezogen werden"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8472,6 +8481,11 @@ msgstr "Git-Ereignis"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub-Issues sind öffentlich. Füge nur ein, was du teilen möchtest, und beschreibe, was an der Antwort falsch war."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9454,6 +9468,10 @@ msgstr "Alles auf diesem Computer behalten"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "Im Text lassen"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Lass ihn am Strom und den Deckel offen. Zuklappen, Ruhezustand, Herunterfahren oder ein leerer Akku stoppen ihn trotzdem."
 
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -11781,6 +11799,10 @@ msgstr "Im Gespräch mit {name}"
 msgid "On a schedule"
 msgstr "Nach Zeitplan"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Im Akkubetrieb versetzt Zuklappen ihn in den Ruhezustand."
+
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
 msgstr "am {day}. um {time}"
@@ -13804,6 +13826,11 @@ msgstr "Antwort an {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Antwort an {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Diese Antwort melden"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Unveränderte Prüfungen melden"
@@ -15576,6 +15603,10 @@ msgstr "{0} übersprungen"
 msgid "Skipped {items}"
 msgstr "{items} übersprungen"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Ruhezustand oder Herunterfahren stoppt ihn trotzdem."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Zum Sperren nach oben schieben"
@@ -15922,6 +15953,10 @@ msgstr "Bundesland oder Region"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Status"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Bleibt bei geschlossenem Deckel wach, solange er am Strom hängt. Ruhezustand, Herunterfahren oder ein leerer Akku stoppen ihn trotzdem."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17388,6 +17423,14 @@ msgstr "Einschalten"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Aktiviere ein Tastenkürzel, um nach dem vordersten Fenster zu fragen."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Ausgeschaltet: Lares darf beim Anmelden nicht starten."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Ausgeschaltet: Dieser Computer ließ sich nicht wach halten."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Eine Routine auszuschalten stoppt auch, was sie gerade tat."
@@ -18384,6 +18427,10 @@ msgstr "Wick kann sich mit etwas Nützlichem melden. Wie oft, legst du in seinen
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick prüft für dich nach"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows hat die Deckel-Einstellung nicht zugelassen. Zuklappen versetzt ihn in den Ruhezustand."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

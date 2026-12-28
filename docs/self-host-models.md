@@ -51,6 +51,13 @@ block is not offered there and a saved choice is ignored. Calls the operator pay
 deployment's approval checker, keep using the environment's keys. Messaging apps with open signup
 are turned on at startup only when the environment configures a model.
 
+Between releases, new models appear in the picker from each provider's own model list: OpenAI-style
+providers, Anthropic, Google, Mistral, MiniMax and Vercel AI Gateway with an API key, and ChatGPT,
+GitHub Copilot and SuperGrok sign-ins. Lists are cached on the server and a failed read keeps the
+built-in list. Anthropic keeps subscription tokens for its own apps, so a Claude sign-in gets new
+models from the list `ANTHROPIC_API_KEY` returns when you set it, and otherwise with the next
+release.
+
 `LARES_LIVE_MODEL_CATALOG=off` (or `false`, `0`, `no`) disables provider and Codex live catalog probing; the default is on, and an unrecognized value stops the API at startup.
 
 ## Approvals

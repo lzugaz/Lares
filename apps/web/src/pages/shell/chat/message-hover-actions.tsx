@@ -5,6 +5,7 @@ import {
   canPinMessage,
   copyableMessageText,
   formatTimeSeparator,
+  reportReplyUrl,
   skippableMessageImages,
 } from "@lares/core";
 import { imageSkipActionLabel, imageSkipFailedLabel } from "@lares/i18n/image-skip";
@@ -24,6 +25,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import {
   Check,
   Copy,
+  Flag,
   Hash,
   ImageOff,
   MessageSquareDot,
@@ -149,6 +151,11 @@ function MessageActions({
     void copy(text).then((ok) => {
       if (ok) setCopiedText(text);
     });
+  }
+
+  function reportReply() {
+    const hint = t`GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply.`;
+    window.open(reportReplyUrl(hint), "_blank", "noopener,noreferrer");
   }
 
   function copyMessageId() {
@@ -281,6 +288,12 @@ function MessageActions({
               <DropdownMenuItem onClick={copyMessageId}>
                 <Hash size={14} strokeWidth={1.7} />
                 <Trans>Copy id</Trans>
+              </DropdownMenuItem>
+            ) : null}
+            {message.role === "bot" ? (
+              <DropdownMenuItem onClick={reportReply}>
+                <Flag size={14} strokeWidth={1.7} />
+                <Trans>Report this reply</Trans>
               </DropdownMenuItem>
             ) : null}
           </DropdownMenuContent>

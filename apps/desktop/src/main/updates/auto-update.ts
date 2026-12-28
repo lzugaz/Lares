@@ -14,6 +14,8 @@ export interface UpdaterEnvironment {
   packaged: boolean;
   version: string;
   disabled?: boolean;
+  /** The Microsoft Store's package, which only the Store may update. */
+  store?: boolean;
   /**
    * Reads the version of the app on disk, which another install (another account, a manual
    * download) can replace while this one runs. When set, the app installs updates just before
@@ -43,6 +45,9 @@ export type InstallerStart = (downloadedFile: string) => Promise<void>;
 export const INSTALL_BEFORE_QUIT_TIMEOUT_MS = 30_000;
 
 export function updaterSupport(env: UpdaterEnvironment): { supported: boolean; reason: string } {
+  if (env.store === true) {
+    return { supported: false, reason: t("The Microsoft Store updates Lares.") };
+  }
   if (env.disabled === true) {
     return { supported: false, reason: t("Automatic updates are turned off for this install.") };
   }

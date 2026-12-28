@@ -2067,6 +2067,10 @@ msgstr "常に許可済み"
 msgid "Always ask"
 msgstr "常に確認"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "常時オン"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3966,6 +3970,10 @@ msgstr "音声設定を閉じる"
 msgid "Close without saving?"
 msgstr "保存せずに閉じますか？"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "ふたを閉じるとスリープします。"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4780,6 +4788,7 @@ msgstr "招待を取り消せませんでした"
 msgid "Could not cancel invites"
 msgstr "招待をキャンセルできませんでした"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8472,6 +8481,11 @@ msgstr "Gitイベント"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub の Issue は公開されます。共有してよい内容だけを貼り付けて、返信の問題点を書いてください。"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9454,6 +9468,10 @@ msgstr "すべてをこのコンピュータ内に保つ"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "テキストのまま"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "電源に接続し、ふたを開けたままにしてください。ふたを閉じる、スリープ、シャットダウン、バッテリー切れでは停止します。"
 
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -11781,6 +11799,10 @@ msgstr "{name}と通話中"
 msgid "On a schedule"
 msgstr "スケジュール"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "バッテリー使用中は、ふたを閉じるとスリープします。"
+
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
 msgstr "{day}日 {time}"
@@ -13804,6 +13826,11 @@ msgstr "{replyToAddress}に返信…"
 msgid "Replying to {replyName}"
 msgstr "{replyName}に返信中"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "この返信を報告"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "変更なしの確認を報告"
@@ -15576,6 +15603,10 @@ msgstr "{0}をスキップしました"
 msgid "Skipped {items}"
 msgstr "{items}をスキップしました"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "スリープやシャットダウンをすると停止します。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "上にスライドしてロック"
@@ -15922,6 +15953,10 @@ msgstr "都道府県・地域"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "ステータス"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "電源に接続している間は、ふたを閉じてもスリープしません。スリープ、シャットダウン、バッテリー切れでは停止します。"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17388,6 +17423,14 @@ msgstr "オンにする"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "ショートカットをオンにして、手前のウィンドウについて質問できます。"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "オフになりました：サインイン時の Lares の起動が許可されていません。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "オフになりました：このコンピュータはスリープの防止を拒否しました。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "ルーティンをオフにすると、実行中の作業も止まります。"
@@ -18384,6 +18427,10 @@ msgstr "Wick が役立つことを知らせてくれます。頻度は Wick の�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick が代わりに確認"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows がふたの設定の変更を許可しませんでした。ふたを閉じるとスリープします。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

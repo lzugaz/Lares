@@ -133,6 +133,7 @@ export function registerDesktopTrayQuickAsk(
     const menu: MenuItemConstructorOptions[] = [
       { label: t("Quick Ask"), click: () => reveal(true) },
       { label: t("Open Lares"), click: () => reveal(false) },
+      ...alwaysOnItem(),
       ...(isMac
         ? [
             {
@@ -192,6 +193,24 @@ export function registerDesktopTrayQuickAsk(
       });
     }
     tray.setContextMenu(contextMenu);
+  }
+
+  function alwaysOnItem(): MenuItemConstructorOptions[] {
+    const state = desktop.alwaysOn?.current();
+    if (!state) return [];
+    return [
+      {
+        label: t("Always on"),
+        type: "checkbox",
+        checked: state.enabled,
+        click: () =>
+          void bestEffort(
+            "change Always on",
+            // Electron has already ticked the box; redraw it from what happened.
+            Promise.resolve(desktop.alwaysOn?.set(!state.enabled)).finally(refreshMenu),
+          ),
+      },
+    ];
   }
 
   handleIpc(
@@ -254,6 +273,10 @@ export function registerDesktopTrayQuickAsk(
           tray = undefined;
           clearRecentBots();
         });
+        const detachAlwaysOn = desktop.alwaysOn?.subscribe(() => refreshMenu());
+        app.once("will-quit", () => detachAlwaysOn?.());
+        // Windows and Linux have no dock icon to open a closed window from.
+        if (!isMac) tray.on("click", () => reveal(false));
         tray.setToolTip("Lares");
         if (isMac) updateUnreadTitle();
         refreshMenu();

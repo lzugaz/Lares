@@ -2,6 +2,7 @@ import type { HostScreen } from "@lares/adapters/host-screen";
 import type { DesktopSetup } from "@lares/contracts";
 import type { BrowserWindow, WebContents } from "electron";
 import type { UserDeviceAccess } from "./devices/user-device.js";
+import type { AlwaysOn } from "./system/always-on/always-on.js";
 import type { prepareHostComputer } from "./this-computer/host-computer.js";
 import type { StackController } from "./this-computer/local-stack.js";
 import type { DesktopUpdateController } from "./updates/auto-update.js";
@@ -28,6 +29,7 @@ export const desktop = {
   hostComputer: undefined,
   hostScreen: undefined,
   userDevices: undefined,
+  alwaysOn: undefined,
 } as {
   mainWindow: BrowserWindow | null;
   /**
@@ -59,6 +61,7 @@ export const desktop = {
   /** This computer's screen driver, where there is one. */
   hostScreen: HostScreen | undefined;
   userDevices: UserDeviceAccess | undefined;
+  alwaysOn: (AlwaysOn & { subscribe: (listener: () => void) => () => void }) | undefined;
 };
 
 export const appWindowTargets = new WeakMap<BrowserWindow, string>();

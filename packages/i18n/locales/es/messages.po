@@ -2067,6 +2067,10 @@ msgstr "Siempre permitido"
 msgid "Always ask"
 msgstr "Preguntar siempre"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Siempre encendido"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3966,6 +3970,10 @@ msgstr "Cerrar configuración de voz"
 msgid "Close without saving?"
 msgstr "¿Cerrar sin guardar?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Al cerrar la tapa se suspende."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4780,6 +4788,7 @@ msgstr "No se pudo cancelar la invitación"
 msgid "Could not cancel invites"
 msgstr "No se pudieron cancelar las invitaciones"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8472,6 +8481,11 @@ msgstr "Evento de Git"
 msgid "GitHub APK"
 msgstr "APK de GitHub"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Las incidencias de GitHub son públicas. Pega solo lo que quieras compartir y di qué fallaba en la respuesta."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9454,6 +9468,10 @@ msgstr "Mantener todo en este ordenador"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "Mantener en el texto"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Mantenlo enchufado y con la tapa abierta. Cerrar la tapa, suspender, apagar o quedarse sin batería lo detienen igualmente."
 
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -11781,6 +11799,10 @@ msgstr "En una llamada con {name}"
 msgid "On a schedule"
 msgstr "Con un horario"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Con batería, al cerrar la tapa se suspende."
+
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
 msgstr "el día {day} a las {time}"
@@ -13804,6 +13826,11 @@ msgstr "Responder a {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Respondiendo a {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Denunciar esta respuesta"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Informar de comprobaciones sin cambios"
@@ -15576,6 +15603,10 @@ msgstr "Se omitió {0}"
 msgid "Skipped {items}"
 msgstr "Omitidos: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Suspender o apagar lo detiene igualmente."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Desliza hacia arriba para bloquear"
@@ -15922,6 +15953,10 @@ msgstr "Estado o región"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Estado"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Sigue activo con la tapa cerrada mientras está enchufado. Suspender, apagar o quedarse sin batería lo detienen igualmente."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17388,6 +17423,14 @@ msgstr "Activar"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Activa un atajo para preguntar sobre la ventana que tienes delante."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Desactivado: Lares no tiene permiso para abrirse al iniciar sesión."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Desactivado: este equipo se negó a permanecer activo."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Desactivar una rutina también detiene lo que estaba haciendo."
@@ -18384,6 +18427,10 @@ msgstr "Wick puede traerte algo útil. Elige con qué frecuencia en sus ajustes.
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick lo comprueba por ti"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows no permitió cambiar el ajuste de la tapa. Al cerrarla se suspende."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

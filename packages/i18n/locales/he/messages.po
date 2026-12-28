@@ -2067,6 +2067,10 @@ msgstr "מאושר תמיד"
 msgid "Always ask"
 msgstr "לשאול תמיד"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "תמיד פעיל"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3966,6 +3970,10 @@ msgstr "סגירת הגדרות הקול"
 msgid "Close without saving?"
 msgstr "לסגור בלי לשמור?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "סגירת המכסה מעבירה אותו למצב שינה."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4780,6 +4788,7 @@ msgstr "לא ניתן לבטל את ההזמנה"
 msgid "Could not cancel invites"
 msgstr "לא ניתן לבטל את ההזמנות"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8472,6 +8481,11 @@ msgstr "אירוע Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "דיווחים ב-GitHub גלויים לכולם. הדביקו רק את מה שתרצו לשתף, וציינו מה היה לא בסדר בתשובה."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9454,6 +9468,10 @@ msgstr "השאר הכול במחשב הזה"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Keep inline"
 msgstr "השארה בטקסט"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "השאירו אותו מחובר לחשמל עם מכסה פתוח. סגירת המכסה, מצב שינה, כיבוי או סוללה ריקה עדיין עוצרים אותו."
 
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
@@ -11781,6 +11799,10 @@ msgstr "בשיחה עם {name}"
 msgid "On a schedule"
 msgstr "לפי תזמון"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "בסוללה, סגירת המכסה מעבירה אותו למצב שינה."
+
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
 msgstr "ביום {day} בשעה {time}"
@@ -13804,6 +13826,11 @@ msgstr "תשובה אל {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "תשובה ל-{replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "דיווח על התשובה"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "דיווח על בדיקות ללא שינויים"
@@ -15576,6 +15603,10 @@ msgstr "דולגו: {0}"
 msgid "Skipped {items}"
 msgstr "דולגו: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "מצב שינה או כיבוי עדיין עוצרים אותו."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "החלקה למעלה לנעילה"
@@ -15922,6 +15953,10 @@ msgstr "מחוז או אזור"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "סטטוס"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "נשאר ער כשהמכסה סגור, כל עוד הוא מחובר לחשמל. מצב שינה, כיבוי או סוללה ריקה עדיין עוצרים אותו."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17388,6 +17423,14 @@ msgstr "הפעלה"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "הפעילו קיצור דרך כדי לשאול על החלון שלפניכם."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "כובה: ל-Lares אין הרשאה לעלות בעת הכניסה."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "כובה: המחשב הזה סירב להישאר ער."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "כיבוי שגרה עוצר גם את מה שהיא עשתה."
@@ -18384,6 +18427,10 @@ msgstr "Wick יכול להביא לך משהו שימושי. אפשר לבחור
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick בודק בשבילך"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows לא אפשרה לשנות את הגדרת המכסה. סגירתו מעבירה את המחשב למצב שינה."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

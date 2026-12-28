@@ -42,9 +42,21 @@ export function withModelCapabilities(
   return { ...withImages, reasoning: settings.reasoning };
 }
 
+/** A model id without its release date, then without its version numbers. */
+const dateless = (id: string) => id.replace(/-(?:\d{4}-\d{2}-\d{2}|\d{4,8}|latest)$/, "");
+const versionless = (id: string) => dateless(id).replace(/\d+(?:[.-]\d+)*/g, "#");
+
+/** How many leading characters two ids share. */
+function sharedPrefix(left: string, right: string): number {
+  let n = 0;
+  while (n < left.length && left[n] === right[n]) n++;
+  return n;
+}
+
 /**
  * A deterministic fallback shared by listing and execution; never changes provider or host.
- * `sameFamily` is true only for a date/alias variant whose limits came from a matching card.
+ * Another version of a listed line takes its nearest card's limits and protocol (the newest one
+ * not above it, else the oldest), so `sameFamily` is true for it and for a date or alias variant.
  */
 export function resolveLiveModelSibling(
   models: Models,
@@ -52,27 +64,19 @@ export function resolveLiveModelSibling(
   id: string,
 ): { model: Model<Api>; sameFamily: boolean } | undefined {
   if (!isChatModelId(id)) return undefined;
-  const siblings =
-    models
-      .getProvider?.(provider)
-      ?.getModels()
-      .filter((model) =>
-        ["openai-completions", "openai-responses", "openai-codex-responses"].includes(model.api),
-      ) ?? [];
-  const urls = new Set(siblings.map((model) => model.baseUrl));
-  if (urls.size !== 1 || siblings.length === 0) return undefined;
-  const url = new URL(siblings[0]!.baseUrl);
-  if (url.protocol !== "https:" || url.username || url.password || /[{}]/.test(url.href))
-    return undefined;
-  const prefixLength = (other: string) => {
-    let n = 0;
-    while (n < id.length && id[n] === other[n]) n++;
-    return n;
-  };
-  const sibling = [...siblings].sort((a, b) => prefixLength(b.id) - prefixLength(a.id))[0]!;
-  // Only a date/alias variant proves the same family and its capabilities.
-  const family = (value: string) => value.replace(/-(?:\d{4}-\d{2}-\d{2}|\d{4,8}|latest)$/, "");
-  const sameFamily = family(id) === family(sibling.id);
+  const listed = models.getProvider?.(provider)?.getModels() ?? [];
+  const byVersion = (a: string, b: string) =>
+    dateless(a).localeCompare(dateless(b), "en", { numeric: true });
+  const line = listed
+    .filter((model) => versionless(model.id) === versionless(id))
+    .sort((a, b) => byVersion(a.id, b.id));
+  const family =
+    listed.find((model) => dateless(model.id) === dateless(id)) ??
+    line.findLast((model) => byVersion(model.id, id) <= 0) ??
+    line[0];
+  const sibling = family ?? closestModel(listed, id);
+  if (!sibling || !usableBaseUrl(sibling.baseUrl)) return undefined;
+  const sameFamily = family !== undefined;
   return {
     sameFamily,
     model: {
@@ -88,6 +92,29 @@ export function resolveLiveModelSibling(
         : Math.min(sibling.maxTokens, REASONING_MODEL_MAX_TOKENS),
     },
   };
+}
+
+/**
+ * For an id of no listed line, only the protocol matters. A provider with one address has one
+ * answer. A gateway with several takes the maker's prefix ("claude-"), else its OpenAI address.
+ */
+function closestModel(listed: readonly Model<Api>[], id: string): Model<Api> | undefined {
+  const closest = (candidates: readonly Model<Api>[]) =>
+    [...candidates].sort((a, b) => sharedPrefix(id, b.id) - sharedPrefix(id, a.id))[0];
+  const oneAddress = (candidates: readonly Model<Api>[]) =>
+    new Set(candidates.map((model) => model.baseUrl)).size === 1;
+  if (oneAddress(listed)) return closest(listed);
+  const best = closest(listed);
+  if (best && /[-/]/.test(id.slice(0, sharedPrefix(id, best.id)))) return best;
+  const openAi = listed.filter((model) => model.api.startsWith("openai-"));
+  return oneAddress(openAi) ? closest(openAi) : undefined;
+}
+
+/** A registry address a key may be sent to. Azure fills its own in from the connection. */
+function usableBaseUrl(baseUrl: string): boolean {
+  if (/[{}]/.test(baseUrl) || !URL.canParse(baseUrl)) return false;
+  const url = new URL(baseUrl);
+  return url.protocol === "https:" && !url.username && !url.password;
 }
 
 /** A deterministic fallback shared by listing and execution; never changes provider or host. */
