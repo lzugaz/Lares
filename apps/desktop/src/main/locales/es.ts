@@ -307,4 +307,39 @@ export const ES_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Seguirá activo con la tapa cerrada mientras esté enchufado. Al desactivar Siempre encendido se restaura ese ajuste de Windows.",
   "Turn On": "Activar",
+  "Checking the download…": "Comprobando la descarga…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "No se pudo descargar Docker Desktop. Revisa tu conexión a internet e inténtalo de nuevo.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop es un programa aparte de Docker, Inc., con sus propias condiciones. Es gratuito para uso personal y empresas pequeñas.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker te pide aceptar sus condiciones en su propia ventana.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker ya se está instalando. Lares continuará cuando termine.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "El instalador de Docker no terminó. Inténtalo de nuevo, o descarga Docker Desktop y ejecútalo tú.",
+  "Download and install": "Descargar e instalar",
+  "Downloading Docker Desktop…": "Descargando Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Instalando Docker Desktop. Puede tardar varios minutos…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares puede configurar por ti Docker Desktop, una app gratuita que necesita.",
+  "Not now": "Ahora no",
+  "Read Docker’s terms": "Leer las condiciones de Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Reinicia la computadora y abre Lares. La configuración continúa sola.",
+  "Set up Docker for me": "Configurar Docker por mí",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "La descarga pesa unos 600 MB. Puede que Windows pida permiso y que tengas que reiniciar la computadora.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "La descarga no estaba firmada por Docker, así que Lares la borró sin ejecutarla. Descarga Docker Desktop tú.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "No hay suficiente espacio libre en el disco. Libera al menos {size} e inténtalo de nuevo.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "La virtualización está desactivada. Actívala en la configuración BIOS o UEFI de tu computadora e inténtalo de nuevo.",
+  "Waiting for Windows to allow it…": "Esperando que Windows lo permita…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows no dio permiso. Inténtalo de nuevo y elige Sí, o pídeselo a quien administra esta computadora.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker necesita WSL en Windows, o una versión más nueva. Ejecuta wsl --install en PowerShell como administrador y reinicia la computadora.",
 };

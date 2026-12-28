@@ -16,6 +16,18 @@ The Windows release is an x64 installer that runs "This computer" on Docker. It 
 - An unsigned installer makes SmartScreen show "Windows protected your PC": click More info, then Run anyway. Signing (below) is what removes this.
 - **Smart App Control** (Windows 11, under Windows Security, App & browser control) blocks unsigned apps with no way to allow a single one. Lares can be installed or updated there only once it is signed, or while the person has Smart App Control off. Turning it off lowers protection for every app, so it is their choice. Current Windows 11 updates let it be turned on again; older ones need Windows reinstalled for that.
 
+## Set up Docker for me
+
+When Docker is missing, setup in the installer build offers to install it (`this-computer/docker-setup/`). The Store build does not, because its listing promises to download no other Windows program.
+
+- It runs only after a screen that says what Docker Desktop is, links its terms and gives the size. Lares never passes `--accept-license`: Docker asks for that itself.
+- It downloads from `desktop.docker.com` over HTTPS and refuses any redirect, into `docker-setup` in the app's data folder, which is emptied before and after.
+- It runs the file only if Windows finds its signature valid and its signer's name and organization are `Docker Inc`. The file is held open against writes from the check to the start. If Docker renames its signer, setup refuses the file and offers the download link.
+- With a working WSL it installs for this account only (`install --user --quiet`), which needs no administrator. Without one it installs for all users (`install --quiet`), so Windows asks for permission and the installer can add WSL, usually followed by a restart.
+- **Cancel** stops the download or the check. A running installer is left to finish, also when Lares is closed.
+
+winget was not used: it may be missing, reports progress only as console text, and would have us accept package agreements for the person.
+
 ## If setup does not get past Docker
 
 Setup looks for Docker again by itself. **Check again** looks at once.

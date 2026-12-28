@@ -287,4 +287,39 @@ export const TR_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Fişe takılıyken kapağı kapalı olsa da uyanık kalır. Her zaman açık’ı kapatmak bu Windows ayarını eski hâline getirir.",
   "Turn On": "Aç",
+  "Checking the download…": "İndirilen dosya denetleniyor…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktop indirilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop, Docker, Inc. şirketinin kendi koşulları olan ayrı bir programıdır. Kişisel kullanım ve küçük şirketler için ücretsizdir.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker, koşullarını kabul etmenizi kendi penceresinde ister.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker zaten kuruluyor. Kurulum bitince Lares devam eder.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Docker yükleyicisi tamamlanmadı. Yeniden deneyin ya da Docker Desktop’ı indirip kendiniz çalıştırın.",
+  "Download and install": "İndir ve kur",
+  "Downloading Docker Desktop…": "Docker Desktop indiriliyor…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Docker Desktop kuruluyor. Bu birkaç dakika sürebilir…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares, ihtiyaç duyduğu ücretsiz uygulama Docker Desktop’ı sizin için kurabilir.",
+  "Not now": "Şimdi değil",
+  "Read Docker’s terms": "Docker’ın koşullarını oku",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Bilgisayarınızı yeniden başlatıp Lares’i açın. Kurulum kendiliğinden devam eder.",
+  "Set up Docker for me": "Docker’ı benim için kur",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "İndirme yaklaşık 600 MB. Windows izin isteyebilir ve bilgisayarınızı yeniden başlatmanız gerekebilir.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "İndirilen dosya Docker tarafından imzalanmamıştı, bu yüzden Lares onu çalıştırmadan sildi. Docker Desktop’ı kendiniz indirin.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "Diskte yeterli boş alan yok. En az {size} yer açıp yeniden deneyin.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "Sanallaştırma kapalı. Bilgisayarınızın BIOS veya UEFI ayarlarından açıp yeniden deneyin.",
+  "Waiting for Windows to allow it…": "Windows’un izin vermesi bekleniyor…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows izin vermedi. Yeniden deneyip Evet’i seçin ya da bu bilgisayarın yöneticisine başvurun.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker için Windows’ta WSL ya da daha yeni bir sürümü gerekir. PowerShell’i yönetici olarak açıp wsl --install çalıştırın, sonra bilgisayarınızı yeniden başlatın.",
 };

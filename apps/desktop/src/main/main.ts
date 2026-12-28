@@ -96,6 +96,7 @@ import {
   stackExists,
   writeStackChoice,
 } from "./this-computer/docker-move.js";
+import { windowsDockerHost } from "./this-computer/docker-setup/windows.js";
 import { prepareHostComputer } from "./this-computer/host-computer.js";
 import type { ScreenPermissionApi } from "./this-computer/host-screen.js";
 import {
@@ -813,6 +814,7 @@ app.whenReady().then(async () => {
       platform: process.platform,
       env: process.env,
       launchDockerApp: (binary) => launchDockerApp(process.platform, binary),
+      wslReady: windowsDockerHost(process.env, runDocker).wslReady,
     });
   const useStack = async (selected: StackChoice) => {
     const bundle = selected === "native" ? serverBundle : null;

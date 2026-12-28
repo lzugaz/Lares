@@ -290,4 +290,39 @@ export const AR_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "سيبقى مستيقظًا والغطاء مغلق ما دام موصولاً بالكهرباء. إيقاف التشغيل الدائم يعيد إعداد Windows هذا إلى ما كان عليه.",
   "Turn On": "تشغيل",
+  "Checking the download…": "جارٍ التحقق من الملف الذي نُزّل…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "تعذّر تنزيل Docker Desktop. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop برنامج منفصل من شركة Docker, Inc.، وله شروطه الخاصة. وهو مجاني للاستخدام الشخصي وللشركات الصغيرة.",
+  "Docker asks you to accept its terms in its own window.":
+    "سيطلب منك Docker قبول شروطه في نافذته الخاصة.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "يجري تثبيت Docker بالفعل. سيتابع Lares عند انتهائه.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "لم يكتمل مثبّت Docker. أعد المحاولة، أو نزّل Docker Desktop وشغّله بنفسك.",
+  "Download and install": "تنزيل وتثبيت",
+  "Downloading Docker Desktop…": "جارٍ تنزيل Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "جارٍ تثبيت Docker Desktop. قد يستغرق ذلك عدة دقائق…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "يمكن لـ Lares أن يُعدّ لك Docker Desktop، وهو تطبيق مجاني يحتاجه.",
+  "Not now": "ليس الآن",
+  "Read Docker’s terms": "قراءة شروط Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "أعد تشغيل الكمبيوتر ثم افتح Lares. سيستمر الإعداد من تلقاء نفسه.",
+  "Set up Docker for me": "إعداد Docker نيابةً عني",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "حجم التنزيل نحو 600 MB. قد يطلب Windows إذنك، وقد تحتاج إلى إعادة تشغيل الكمبيوتر.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "الملف الذي نُزّل غير موقّع من Docker، لذلك حذفه Lares دون تشغيله. نزّل Docker Desktop بنفسك بدلًا من ذلك.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "لا توجد مساحة خالية كافية على القرص. وفّر {size} على الأقل ثم أعد المحاولة.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "المحاكاة الافتراضية متوقفة. فعّلها من إعدادات BIOS أو UEFI في الكمبيوتر ثم أعد المحاولة.",
+  "Waiting for Windows to allow it…": "في انتظار سماح Windows…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "لم يمنح Windows الإذن. أعد المحاولة واختر «نعم»، أو اطلب ذلك من مسؤول هذا الكمبيوتر.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "يحتاج Docker إلى WSL في Windows أو إلى إصدار أحدث منه. شغّل wsl --install في PowerShell كمسؤول، ثم أعد تشغيل الكمبيوتر.",
 };

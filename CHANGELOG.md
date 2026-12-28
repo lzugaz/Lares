@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Windows: Set up Docker for me.** When Docker is missing, setup can now download Docker Desktop from Docker, check that Docker signed it, install it, start it and carry on by itself. It asks first, you still accept Docker's own terms, and the download link is still there. The Microsoft Store version keeps the link only.
 - Search finds any message in your chats with every bot and group, newest first, with the words marked. Choose a result to open the chat at that message. Older matches load on request, and Japanese, Chinese and Thai are found from inside a sentence.
 - **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
 - **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.

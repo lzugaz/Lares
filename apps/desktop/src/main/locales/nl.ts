@@ -294,4 +294,39 @@ export const NL_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Hij blijft wakker met het deksel dicht zolang de stekker erin zit. Als je Altijd aan uitzet, wordt die Windows-instelling hersteld.",
   "Turn On": "Aanzetten",
+  "Checking the download…": "Download controleren…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktop kon niet worden gedownload. Controleer je internetverbinding en probeer het opnieuw.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop is een apart programma van Docker, Inc., met eigen voorwaarden. Het is gratis voor persoonlijk gebruik en kleine bedrijven.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker vraagt je in een eigen venster om de voorwaarden te accepteren.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker wordt al geïnstalleerd. Lares gaat verder als dat klaar is.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Het installatieprogramma van Docker is niet voltooid. Probeer het opnieuw, of download Docker Desktop en voer het zelf uit.",
+  "Download and install": "Downloaden en installeren",
+  "Downloading Docker Desktop…": "Docker Desktop downloaden…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Docker Desktop installeren. Dit kan enkele minuten duren…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares kan Docker Desktop, een gratis app die het nodig heeft, voor je instellen.",
+  "Not now": "Niet nu",
+  "Read Docker’s terms": "De voorwaarden van Docker lezen",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Start je computer opnieuw op en open dan Lares. De installatie gaat vanzelf verder.",
+  "Set up Docker for me": "Docker voor mij instellen",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "De download is ongeveer 600 MB. Windows kan om toestemming vragen en misschien moet je je computer opnieuw opstarten.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "De download was niet door Docker ondertekend, dus heeft Lares hem verwijderd zonder hem uit te voeren. Download Docker Desktop zelf.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "Er is niet genoeg vrije schijfruimte. Maak minstens {size} vrij en probeer het opnieuw.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "Virtualisatie staat uit. Zet het aan in de BIOS- of UEFI-instellingen van je computer en probeer het opnieuw.",
+  "Waiting for Windows to allow it…": "Wachten op toestemming van Windows…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows gaf geen toestemming. Probeer het opnieuw en kies Ja, of vraag de beheerder van deze computer.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker heeft in Windows WSL nodig, of een nieuwere versie. Voer wsl --install uit in PowerShell als administrator en start dan je computer opnieuw op.",
 };

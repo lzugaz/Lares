@@ -273,4 +273,39 @@ export const TH_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "เครื่องจะไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ การปิด “เปิดตลอดเวลา” จะคืนค่าการตั้งค่า Windows นั้น",
   "Turn On": "เปิด",
+  "Checking the download…": "กำลังตรวจสอบไฟล์ที่ดาวน์โหลด…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "ดาวน์โหลด Docker Desktop ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop เป็นโปรแกรมแยกต่างหากจาก Docker, Inc. ซึ่งมีข้อกำหนดของตัวเอง ใช้ฟรีสำหรับการใช้งานส่วนตัวและบริษัทขนาดเล็ก",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker จะขอให้คุณยอมรับข้อกำหนดในหน้าต่างของ Docker เอง",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "กำลังติดตั้ง Docker อยู่แล้ว Lares จะทำต่อเมื่อติดตั้งเสร็จ",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "ตัวติดตั้ง Docker ทำงานไม่เสร็จ ลองอีกครั้ง หรือดาวน์โหลด Docker Desktop แล้วเรียกใช้เอง",
+  "Download and install": "ดาวน์โหลดและติดตั้ง",
+  "Downloading Docker Desktop…": "กำลังดาวน์โหลด Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "กำลังติดตั้ง Docker Desktop อาจใช้เวลาหลายนาที…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares ตั้งค่า Docker Desktop ซึ่งเป็นแอปฟรีที่ต้องใช้ ให้คุณได้",
+  "Not now": "ไว้ก่อน",
+  "Read Docker’s terms": "อ่านข้อกำหนดของ Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "รีสตาร์ตคอมพิวเตอร์แล้วเปิด Lares การตั้งค่าจะทำต่อเอง",
+  "Set up Docker for me": "ตั้งค่า Docker ให้ฉัน",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "ขนาดดาวน์โหลดประมาณ 600 MB Windows อาจขออนุญาต และคุณอาจต้องรีสตาร์ตคอมพิวเตอร์",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "ไฟล์ที่ดาวน์โหลดไม่มีลายเซ็นของ Docker Lares จึงลบโดยไม่เรียกใช้ โปรดดาวน์โหลด Docker Desktop เอง",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "พื้นที่ว่างในดิสก์ไม่พอ เพิ่มพื้นที่ว่างอย่างน้อย {size} แล้วลองอีกครั้ง",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "ระบบเสมือน (virtualization) ปิดอยู่ เปิดในการตั้งค่า BIOS หรือ UEFI ของคอมพิวเตอร์แล้วลองอีกครั้ง",
+  "Waiting for Windows to allow it…": "กำลังรอ Windows อนุญาต…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows ไม่ได้ให้อนุญาต ลองอีกครั้งแล้วเลือก “ใช่” หรือขอผู้ดูแลคอมพิวเตอร์เครื่องนี้",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker ต้องใช้ WSL ใน Windows หรือรุ่นที่ใหม่กว่า เรียกใช้ wsl --install ใน PowerShell ด้วยสิทธิ์ผู้ดูแลระบบ แล้วรีสตาร์ตคอมพิวเตอร์",
 };
