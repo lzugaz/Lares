@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "Always ask"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Always on"
 
@@ -7549,6 +7550,10 @@ msgstr "Each member gets their own chat and computer."
 msgid "Each name can be used once."
 msgstr "Each name can be used once."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Each reply shows the AI model it came from."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Earlier revision"
@@ -8128,6 +8133,10 @@ msgstr "Fast"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Faster"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Faster speech to text"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "It looks again itself, keeps watching and tells you when something chang
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "It may have been deleted, or it belongs to someone else."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "It opens apps and tabs in a moment, and it hears quiet microphones."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "It opens without signing in. Restart the Lares app to open it."
@@ -9490,6 +9503,10 @@ msgstr "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting d
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Keep memories"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Keep this computer awake and Lares reachable. The switch is in the sidebar."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury is faster"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury thinks tricky requests through and keeps going much longer."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury works on Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "Security code"
 msgid "See original post"
 msgstr "See original post"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "See which model wrote it"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "Your voice provider is out of credit."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Your voice provider key was rejected."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Your words show up much sooner on computers with enough memory."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

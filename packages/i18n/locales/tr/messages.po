@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "Her zaman sor"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Her zaman açık"
 
@@ -7549,6 +7550,10 @@ msgstr "Her üyenin kendi sohbeti ve bilgisayarı olur."
 msgid "Each name can be used once."
 msgstr "Her ad yalnızca bir kez kullanılabilir."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Her yanıt, geldiği yapay zekâ modelini gösterir."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Önceki revizyon"
@@ -8128,6 +8133,10 @@ msgstr "Hızlı"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Daha hızlı"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Daha hızlı konuşmadan metne"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "Kendisi yeniden bakar, izlemeyi sürdürür ve bir şey değişince sana
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Silinmiş veya başka birine ait olabilir."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Uygulamaları ve sekmeleri anında açar, kısık mikrofonları da duyar."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Oturum açmadan açılır. Açmak için Lares uygulamasını yeniden başlatın."
@@ -9490,6 +9503,10 @@ msgstr "Fişe takılı ve kapağı açık tutun. Kapağı kapatmak, uyku, kapatm
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Hafızayı koru"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Bu bilgisayarı uyanık, Lares'i erişilebilir tutar. Anahtar kenar çubuğunda."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury daha hızlı"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury zor istekleri iyice düşünür ve çok daha uzun süre çalışır."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury Windows'ta çalışıyor"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "Güvenlik kodu"
 msgid "See original post"
 msgstr "Orijinal gönderiyi gör"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Hangi modelin yazdığını görün"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "Ses sağlayıcınızın kredisi bitti."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Ses sağlayıcınız anahtarı reddetti."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Yeterli belleği olan bilgisayarlarda sözleriniz çok daha çabuk görünür."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

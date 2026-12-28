@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "Всегда спрашивать"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Всегда включён"
 
@@ -7549,6 +7550,10 @@ msgstr "У каждого участника свой чат и компьюте
 msgid "Each name can be used once."
 msgstr "Каждое имя можно использовать только один раз."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "В каждом ответе указана модель ИИ, которая его написала."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Более ранняя версия"
@@ -8128,6 +8133,10 @@ msgstr "Быстро"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Быстрее"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Более быстрое распознавание речи"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "Он сам проверяет снова, продолжает след
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Возможно, она удалена или принадлежит другому человеку."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Он мгновенно открывает приложения и вкладки и слышит тихие микрофоны."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Он открывается без входа. Перезапустите приложение Lares, чтобы открыть его."
@@ -9490,6 +9503,10 @@ msgstr "Держите его подключённым к сети с откры
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Сохранить память"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Компьютер не засыпает, а Lares остаётся доступен. Переключатель — на боковой панели."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury стал быстрее"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury обдумывает сложные просьбы и работает гораздо дольше."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury работает в Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "Код безопасности"
 msgid "See original post"
 msgstr "Открыть исходный пост"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Видно, какая модель написала"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "У вашего голосового провайдера закончи
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Ваш голосовой провайдер отклонил ключ."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Ваши слова появляются намного раньше на компьютерах с достаточным объёмом памяти."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

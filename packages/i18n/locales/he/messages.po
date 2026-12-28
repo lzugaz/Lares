@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "לשאול תמיד"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "תמיד פעיל"
 
@@ -7549,6 +7550,10 @@ msgstr "כל חבר מקבל צ׳אט ומחשב משלו."
 msgid "Each name can be used once."
 msgstr "ניתן להשתמש בכל שם פעם אחת בלבד."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "כל תשובה מציגה את מודל ה-AI שכתב אותה."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "גרסה קודמת"
@@ -8128,6 +8133,10 @@ msgstr "מהיר"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "מהיר יותר"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "המרת דיבור לטקסט מהירה יותר"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "הוא בודק שוב בעצמו, ממשיך לעקוב ומעדכן כ
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "ייתכן שהוא נמחק או שהוא שייך למישהו אחר."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "הוא פותח אפליקציות וכרטיסיות תוך רגע, ושומע גם מיקרופונים חלשים."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "הוא נפתח ללא התחברות. הפעל מחדש את אפליקציית Lares כדי לפתוח אותו."
@@ -9490,6 +9503,10 @@ msgstr "השאירו אותו מחובר לחשמל עם מכסה פתוח. סג
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "שמירת הזיכרונות"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "המחשב הזה נשאר ער ו-Lares נשאר זמין. המתג נמצא בסרגל הצד."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury מהיר יותר"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury חושב לעומק על בקשות מורכבות וממשיך לעבוד הרבה יותר זמן."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury עובד ב-Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "קוד אבטחה"
 msgid "See original post"
 msgstr "הצגת הפוסט המקורי"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "רואים איזה מודל כתב"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "לספק הקול שלך נגמר הקרדיט."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "ספק הקול שלך דחה את המפתח."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "המילים שלך מופיעות הרבה יותר מהר במחשבים עם מספיק זיכרון."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

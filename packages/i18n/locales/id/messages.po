@@ -2066,6 +2066,7 @@ msgid "Always ask"
 msgstr "Selalu tanyakan"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Selalu aktif"
 
@@ -7543,6 +7544,10 @@ msgstr "Setiap anggota mendapatkan obrolan dan komputernya sendiri."
 msgid "Each name can be used once."
 msgstr "Setiap nama hanya dapat digunakan sekali."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Setiap balasan menampilkan model AI asalnya."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Revisi sebelumnya"
@@ -8122,6 +8127,10 @@ msgstr "Cepat"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Lebih cepat"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Ucapan ke teks lebih cepat"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9337,6 +9346,10 @@ msgstr "Ia memeriksa ulang sendiri, terus memantau, dan memberi tahu Anda saat a
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Mungkin sudah dihapus, atau milik orang lain."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Aplikasi dan tab terbuka dalam sekejap, dan mikrofon yang pelan tetap terdengar."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Terbuka tanpa masuk. Mulai ulang aplikasi Lares untuk membukanya."
@@ -9484,6 +9497,10 @@ msgstr "Biarkan tersambung ke listrik dengan penutup terbuka. Menutup penutup, m
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Pertahankan memori"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Jaga komputer ini tetap aktif dan Lares tetap terjangkau. Tombolnya ada di bilah sisi."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10443,6 +10460,10 @@ msgstr "Mercury lebih cepat"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury memikirkan permintaan rumit dan terus bekerja jauh lebih lama."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury berfungsi di Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14829,6 +14850,10 @@ msgstr "Kode keamanan"
 msgid "See original post"
 msgstr "Lihat postingan asli"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Lihat model yang menulisnya"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18952,6 +18977,10 @@ msgstr "Kredit penyedia suara Anda habis."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Kunci penyedia suara Anda ditolak."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Kata-kata Anda muncul jauh lebih cepat di komputer dengan memori yang cukup."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

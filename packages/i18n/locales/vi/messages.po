@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "Luôn hỏi"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Luôn bật"
 
@@ -7549,6 +7550,10 @@ msgstr "Mỗi thành viên có hội thoại và máy tính riêng."
 msgid "Each name can be used once."
 msgstr "Mỗi tên chỉ dùng được một lần."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Mỗi câu trả lời hiển thị mô hình AI đã viết ra nó."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Bản sửa trước"
@@ -8128,6 +8133,10 @@ msgstr "Nhanh"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Nhanh hơn"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Chuyển giọng nói thành văn bản nhanh hơn"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "Wick tự xem lại, tiếp tục theo dõi và báo cho bạn khi có t
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Có thể nó đã bị xoá, hoặc thuộc về người khác."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Mở ứng dụng và thẻ trong chốc lát, và nghe được cả micrô nhỏ tiếng."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Nó mở mà không cần đăng nhập. Hãy khởi động lại ứng dụng Lares để mở."
@@ -9490,6 +9503,10 @@ msgstr "Hãy cắm điện và để nắp mở. Gập nắp, chế độ ngủ,
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Giữ bộ nhớ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Giữ máy tính này luôn thức và Lares luôn truy cập được. Công tắc nằm ở thanh bên."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury nhanh hơn"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury suy nghĩ kỹ các yêu cầu khó và làm việc lâu hơn nhiều."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury hoạt động trên Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "Mã bảo mật"
 msgid "See original post"
 msgstr "Xem bài đăng gốc"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Xem mô hình nào đã viết"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "Nhà cung cấp giọng nói của bạn đã hết tín dụng."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Key của nhà cung cấp giọng nói bị từ chối."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Lời bạn nói hiện ra sớm hơn nhiều trên máy tính có đủ bộ nhớ."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

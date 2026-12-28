@@ -2073,6 +2073,7 @@ msgid "Always ask"
 msgstr "一律詢問"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "永遠開啟"
 
@@ -7550,6 +7551,10 @@ msgstr "每位成員都會擁有自己的聊天與電腦。"
 msgid "Each name can be used once."
 msgstr "每個名稱只能使用一次。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "每則回覆都會顯示它來自哪個 AI 模型。"
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "較早版本"
@@ -8129,6 +8134,10 @@ msgstr "快速"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "更快"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "語音轉文字更快"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9344,6 +9353,10 @@ msgstr "它會自己再次查看、持續關注，有變化就告訴你。"
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "它可能已被刪除，或屬於其他人。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "它能瞬間開啟應用程式和分頁，也能聽清音量較小的麥克風。"
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "無需登入即可開啟。請重新啟動 Lares 應用程式來開啟。"
@@ -9491,6 +9504,10 @@ msgstr "請保持接上電源並打開蓋子。闔上蓋子、睡眠、關機或
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "保留記憶"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "讓這台電腦保持喚醒、Lares 隨時可用。開關在側邊欄。"
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10450,6 +10467,10 @@ msgstr "Mercury 更快了"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury 會仔細思考棘手的要求，並能持續工作更久。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury 可在 Windows 上使用"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14836,6 +14857,10 @@ msgstr "安全碼"
 msgid "See original post"
 msgstr "查看原始貼文"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "查看由哪個模型撰寫"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18959,6 +18984,10 @@ msgstr "你的語音供應商額度已用完。"
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "你的語音供應商拒絕了該金鑰。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "在記憶體充足的電腦上，你說的話會更快顯示出來。"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

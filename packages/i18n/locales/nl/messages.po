@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "Altijd vragen"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "Altijd aan"
 
@@ -7549,6 +7550,10 @@ msgstr "Elk lid krijgt een eigen chat en computer."
 msgid "Each name can be used once."
 msgstr "Elke naam kan maar één keer worden gebruikt."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Elk antwoord toont het AI-model waar het vandaan komt."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Eerdere revisie"
@@ -8128,6 +8133,10 @@ msgstr "Snel"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "Sneller"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Snellere spraak naar tekst"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "Hij kijkt zelf opnieuw, blijft het volgen en laat het weten als er iets 
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Misschien is hij verwijderd, of is hij van iemand anders."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Het opent apps en tabbladen in een oogwenk en hoort ook zachte microfoons."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Het opent zonder inloggen. Start de Lares-app opnieuw om het te openen."
@@ -9490,6 +9503,10 @@ msgstr "Houd de stekker erin en het deksel open. Het deksel sluiten, slaapstand,
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Herinneringen bewaren"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Houd deze computer wakker en Lares bereikbaar. De schakelaar staat in de zijbalk."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury is sneller"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury denkt lastige verzoeken goed door en gaat veel langer door."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury werkt op Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "Beveiligingscode"
 msgid "See original post"
 msgstr "Oorspronkelijk bericht bekijken"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Zie welk model het schreef"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18958,6 +18983,10 @@ msgstr "Je spraakaanbieder heeft geen tegoed meer."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Je spraakaanbieder heeft de sleutel geweigerd."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Je woorden verschijnen veel eerder op computers met genoeg geheugen."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

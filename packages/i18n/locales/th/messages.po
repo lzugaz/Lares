@@ -2066,6 +2066,7 @@ msgid "Always ask"
 msgstr "ถามทุกครั้ง"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "เปิดตลอดเวลา"
 
@@ -7543,6 +7544,10 @@ msgstr "สมาชิกแต่ละคนจะมีแชทและค
 msgid "Each name can be used once."
 msgstr "แต่ละชื่อใช้ได้ครั้งเดียว"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "แต่ละคำตอบแสดงโมเดล AI ที่เขียน"
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "ฉบับแก้ไขก่อนหน้า"
@@ -8122,6 +8127,10 @@ msgstr "เร็ว"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "เร็วขึ้น"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "แปลงเสียงเป็นข้อความเร็วขึ้น"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9337,6 +9346,10 @@ msgstr "ตรวจดูซ้ำเอง คอยติดตามต่�
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "อาจถูกลบไปแล้ว หรือเป็นของผู้อื่น"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "เปิดแอปและแท็บได้ในพริบตา และได้ยินไมโครโฟนที่เสียงเบา"
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "เปิดได้โดยไม่ต้องลงชื่อเข้าใช้ รีสตาร์ทแอป Lares เพื่อเปิด"
@@ -9484,6 +9497,10 @@ msgstr "เสียบปลั๊กและเปิดฝาไว้ ก�
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "เก็บความจำไว้"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "ให้คอมพิวเตอร์เครื่องนี้ตื่นอยู่และเข้าถึง Lares ได้เสมอ สวิตช์อยู่ในแถบด้านข้าง"
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10443,6 +10460,10 @@ msgstr "Mercury เร็วขึ้น"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury คิดคำขอที่ซับซ้อนอย่างรอบคอบและทำงานต่อได้นานขึ้นมาก"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury ใช้งานได้บน Windows"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14829,6 +14850,10 @@ msgstr "รหัสความปลอดภัย"
 msgid "See original post"
 msgstr "ดูโพสต์ต้นฉบับ"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "ดูว่าโมเดลใดเป็นผู้เขียน"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18952,6 +18977,10 @@ msgstr "เครดิตของผู้ให้บริการเสี
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "key ของผู้ให้บริการเสียงถูกปฏิเสธ"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "คำพูดของคุณแสดงเร็วขึ้นมากบนคอมพิวเตอร์ที่มีหน่วยความจำเพียงพอ"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
