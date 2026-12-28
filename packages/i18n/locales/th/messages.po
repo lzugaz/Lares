@@ -984,6 +984,10 @@ msgstr "7 วัน"
 msgid "A bit of everything"
 msgstr "ครบทุกด้าน"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A bot can ask a better placed bot for help, and the chat shows it."
+msgstr "บอตขอความช่วยเหลือจากบอตที่เหมาะกว่าได้ และแชตจะแสดงให้เห็น"
+
 #: apps/web/src/pages/settings/BotCallsSetting.tsx
 msgid "A bot can ring you in the app."
 msgstr "บอทสามารถโทรหาคุณในแอปได้"
@@ -1015,6 +1019,10 @@ msgstr "โมเดลอนุมัติการทำงานของร
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A product's price"
 msgstr "ราคาสินค้า"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A red frame and its own pointer show what it does on your screen."
+msgstr "กรอบสีแดงและตัวชี้ของมันเองแสดงสิ่งที่มันทำบนหน้าจอของคุณ"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2422,6 +2430,10 @@ msgstr "ให้บอทโทรหาฉันได้"
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
 msgstr "บอทใช้ข้อมูลเข้าสู่ระบบที่นำเข้าแต่ละรายการได้ จนกว่าจะเปลี่ยนการตั้งค่าบอทของรายการนั้น"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots help each other"
+msgstr "บอตช่วยเหลือกัน"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
@@ -6673,6 +6685,10 @@ msgstr "การเงิน"
 #: apps/web/src/components/pages/PagesList.tsx
 msgid "Find a page"
 msgstr "ค้นหาหน้า"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Find anything said in any chat and jump straight to it."
+msgstr "ค้นหาทุกอย่างที่พูดไว้ในแชตใดก็ได้ แล้วไปยังจุดนั้นทันที"
 
 #: apps/web/src/pages/shell/chat/chat-find-bar.tsx
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
@@ -12151,6 +12167,10 @@ msgstr "ค้นหาตามโดเมน"
 msgid "Search chats"
 msgstr "ค้นหาในแชต"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Search every message"
+msgstr "ค้นหาทุกข้อความ"
+
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
 msgstr "ค้นหา integrations.sh"
@@ -15163,6 +15183,10 @@ msgstr "กระเป๋าเงิน"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch"
 msgstr "ติดตาม"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Watch Mercury work"
+msgstr "ดู Mercury ทำงาน"
 
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch price"

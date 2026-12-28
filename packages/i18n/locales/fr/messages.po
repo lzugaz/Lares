@@ -990,6 +990,10 @@ msgstr "7 jours"
 msgid "A bit of everything"
 msgstr "Un peu de tout"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A bot can ask a better placed bot for help, and the chat shows it."
+msgstr "Un bot peut demander de l’aide à un bot mieux placé, et la discussion l’indique."
+
 #: apps/web/src/pages/settings/BotCallsSetting.tsx
 msgid "A bot can ring you in the app."
 msgstr "Un bot peut vous appeler dans l'application."
@@ -1021,6 +1025,10 @@ msgstr "Un modèle approuve les actions courantes et vous consulte pour le reste
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A product's price"
 msgstr "Le prix d’un produit"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A red frame and its own pointer show what it does on your screen."
+msgstr "Un cadre rouge et son propre pointeur montrent ce qu’il fait sur votre écran."
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2428,6 +2436,10 @@ msgstr "Les bots peuvent m'appeler"
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
 msgstr "Les bots peuvent utiliser chaque identifiant importé jusqu’à ce que vous modifiiez son réglage Bots."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots help each other"
+msgstr "Les bots s’entraident"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
@@ -6679,6 +6691,10 @@ msgstr "Finance"
 #: apps/web/src/components/pages/PagesList.tsx
 msgid "Find a page"
 msgstr "Trouver une page"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Find anything said in any chat and jump straight to it."
+msgstr "Retrouvez tout ce qui a été dit dans une discussion et allez-y directement."
 
 #: apps/web/src/pages/shell/chat/chat-find-bar.tsx
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
@@ -12157,6 +12173,10 @@ msgstr "Rechercher par domaine"
 msgid "Search chats"
 msgstr "Rechercher dans les discussions"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Search every message"
+msgstr "Cherchez dans tous les messages"
+
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
 msgstr "Rechercher sur integrations.sh"
@@ -15169,6 +15189,10 @@ msgstr "Portefeuille"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch"
 msgstr "Suivre"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Watch Mercury work"
+msgstr "Regardez Mercury travailler"
 
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch price"

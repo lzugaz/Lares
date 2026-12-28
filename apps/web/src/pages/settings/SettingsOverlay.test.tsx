@@ -138,6 +138,9 @@ vi.mock("../../components/computers/ComputerDeviceSettings", () => ({
     queryFn: async () => ({ devices: [], phones: pairedPhones.current }),
   }),
 }));
+vi.mock("../../components/computers/PhonePairingSettings", () => ({
+  PhonePairingSettings: () => <div data-testid="phone-pairing" />,
+}));
 vi.mock("../../components/computers/ComputersUnavailableHint", () => ({
   computersAreUnavailable: () => false,
 }));
@@ -399,6 +402,7 @@ it("offers Computers once the account has a cloud computer, with its size and pa
     );
     expect(some.container.querySelector('[data-testid="cloud-computers"]')).not.toBeNull();
     expect(some.container.querySelector('[data-testid="computer-devices"]')).not.toBeNull();
+    expect(some.container.querySelector('[data-testid="phone-pairing"]')).not.toBeNull();
   } finally {
     cloudComputerSize.current = false;
     await some.cleanup();

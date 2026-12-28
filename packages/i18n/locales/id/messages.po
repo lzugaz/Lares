@@ -984,6 +984,10 @@ msgstr "7 hari"
 msgid "A bit of everything"
 msgstr "Sedikit dari semuanya"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A bot can ask a better placed bot for help, and the chat shows it."
+msgstr "Bot dapat meminta bantuan bot yang lebih cocok, dan obrolan menampilkannya."
+
 #: apps/web/src/pages/settings/BotCallsSetting.tsx
 msgid "A bot can ring you in the app."
 msgstr "Bot dapat menelepon Anda di aplikasi."
@@ -1015,6 +1019,10 @@ msgstr "Model menyetujui tindakan rutin dan menanyakan sisanya kepada Anda."
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A product's price"
 msgstr "Harga produk"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A red frame and its own pointer show what it does on your screen."
+msgstr "Bingkai merah dan penunjuknya sendiri menampilkan apa yang dilakukannya di layar Anda."
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2422,6 +2430,10 @@ msgstr "Bot boleh menelepon saya"
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
 msgstr "Bot dapat menggunakan setiap info masuk yang diimpor hingga Anda mengubah pengaturan Bot-nya."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots help each other"
+msgstr "Bot saling membantu"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
@@ -6673,6 +6685,10 @@ msgstr "Keuangan"
 #: apps/web/src/components/pages/PagesList.tsx
 msgid "Find a page"
 msgstr "Cari halaman"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Find anything said in any chat and jump straight to it."
+msgstr "Temukan apa pun yang dikatakan di obrolan mana pun dan langsung buka."
 
 #: apps/web/src/pages/shell/chat/chat-find-bar.tsx
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
@@ -12151,6 +12167,10 @@ msgstr "Cari berdasarkan domain"
 msgid "Search chats"
 msgstr "Cari di chat"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Search every message"
+msgstr "Cari di semua pesan"
+
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
 msgstr "Cari integrations.sh"
@@ -15163,6 +15183,10 @@ msgstr "Dompet"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch"
 msgstr "Pantau"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Watch Mercury work"
+msgstr "Lihat Mercury bekerja"
 
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch price"

@@ -991,6 +991,10 @@ msgstr "7 天"
 msgid "A bit of everything"
 msgstr "什麼都做一點"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A bot can ask a better placed bot for help, and the chat shows it."
+msgstr "機器人可以向更合適的機器人求助，聊天中會顯示出來。"
+
 #: apps/web/src/pages/settings/BotCallsSetting.tsx
 msgid "A bot can ring you in the app."
 msgstr "機器人可以在應用程式中打給你。"
@@ -1022,6 +1026,10 @@ msgstr "由模型核准例行操作，其餘的再詢問你。"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A product's price"
 msgstr "商品價格"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "A red frame and its own pointer show what it does on your screen."
+msgstr "紅色邊框和它自己的指標會顯示它在你螢幕上的操作。"
 
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
@@ -2429,6 +2437,10 @@ msgstr "允許機器人打給我"
 #: packages/i18n/src/vault.ts
 msgid "Bots can use each imported login until you change its Bots setting."
 msgstr "在你變更每筆匯入登入資訊的機器人設定之前，機器人都可以使用它。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Bots help each other"
+msgstr "機器人互相幫助"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
@@ -6680,6 +6692,10 @@ msgstr "財務"
 #: apps/web/src/components/pages/PagesList.tsx
 msgid "Find a page"
 msgstr "尋找頁面"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Find anything said in any chat and jump straight to it."
+msgstr "尋找任何聊天中說過的內容，並直接跳到那裡。"
 
 #: apps/web/src/pages/shell/chat/chat-find-bar.tsx
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
@@ -12158,6 +12174,10 @@ msgstr "依網域搜尋"
 msgid "Search chats"
 msgstr "搜尋聊天"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Search every message"
+msgstr "搜尋所有訊息"
+
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
 msgstr "搜尋 integrations.sh"
@@ -15170,6 +15190,10 @@ msgstr "錢包"
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch"
 msgstr "追蹤"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Watch Mercury work"
+msgstr "看著 Mercury 工作"
 
 #: apps/web/src/pages/shell/chat/watch-price-button.tsx
 msgid "Watch price"

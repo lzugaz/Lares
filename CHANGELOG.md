@@ -6,20 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-28
+
 ### Added
 
+- **Connect a phone.** **Phone access** is back in **Settings → Computers** of the desktop app: choose **Same network**, press **Pair phone** and scan the code with the phone's camera. The phone app is still in private testing.
 - **Bots ask each other for help.** A bot now knows when another of your bots in the same space is better placed for a task, asks it on its own, and the chat shows "Asked … for help". Turn it off per bot with **Ask other bots for help** in its settings.
+- **Windows: Set up Docker for me.** When Docker is missing, setup can now download Docker Desktop from Docker, check that Docker signed it, install it, start it and carry on by itself. It asks first, you still accept Docker's own terms, and the download link is still there. The Microsoft Store version keeps the link only.
+- **Search every message.** Search finds any message in your chats with every bot and group, newest first, with the words marked. Choose a result to open the chat at that message. Older matches load on request, and Japanese, Chinese and Thai are found from inside a sentence.
+- **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
+- **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
+- **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
 
 ### Changed
 
 - **Stop now also stops the help.** Stopping a chat, with the button or by sending "stop", stops the work it asked other bots to do.
 - Help between bots goes at most three bots deep, and one request can only start a limited number of bot messages, so bots cannot keep each other busy.
 - Bots are told about up to 20 other bots, with one short line for each, which leaves more room for the conversation on small models.
-- **Windows: Set up Docker for me.** When Docker is missing, setup can now download Docker Desktop from Docker, check that Docker signed it, install it, start it and carry on by itself. It asks first, you still accept Docker's own terms, and the download link is still there. The Microsoft Store version keeps the link only.
-- Search finds any message in your chats with every bot and group, newest first, with the words marked. Choose a result to open the chat at that message. Older matches load on request, and Japanese, Chinese and Thai are found from inside a sentence.
-- **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
-- **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
-- **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
 
 ### Fixed
 
