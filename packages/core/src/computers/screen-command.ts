@@ -12,7 +12,8 @@ type ScreenKeyModifier = "cmd" | "shift" | "option" | "ctrl";
 export type ScreenCommandStep =
   /** An app by the name it is installed under; the computer resolves it, never a path. */
   | { kind: "open"; app: string }
-  | { kind: "url"; url: string; browser?: string }
+  /** `currentTab` goes there in the tab in use; without it the page gets a tab of its own. */
+  | { kind: "url"; url: string; browser?: string; currentTab?: boolean }
   | {
       kind: "key";
       key: string;
@@ -105,6 +106,7 @@ const IN_BROWSER = new RegExp(
   `^(.+?),?\\s+(?:in|on|using|with)\\s+(?:a\\s+|the\\s+)?(${BROWSER_NAME})(?:\\s+browser)?$`,
   "i",
 );
+const NEW_PLACE = /^(.+?),?\s+in\s+(?:a\s+|another\s+)?new\s+(?:browser\s+)?(?:tab|window)$/i;
 const APP_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .&'’+()-]{0,59}$/u;
 /** Words that mean the rest is not an app's name: "open my last file", "open a chat with Sam". */
 const NOT_AN_APP = new Set(
@@ -371,17 +373,30 @@ function site(name: string): string | null {
 function open(text: string): Routed | null {
   const match = OPEN.exec(text);
   const visit = VISIT.exec(text)?.[1];
-  const target = (match?.[2] ?? visit)?.replace(/^(?:the\s+)/i, "").trim();
+  let target = (match?.[2] ?? visit)?.replace(/^(?:the\s+)/i, "").trim();
   if (!target) return null;
+  const newPlace = NEW_PLACE.exec(target)?.[1];
+  target = newPlace ?? target;
+  const page = (url: string, browser?: string): Routed => ({
+    steps: [
+      {
+        kind: "url",
+        url,
+        ...(browser ? { browser } : {}),
+        ...(newPlace ? {} : { currentTab: true }),
+      },
+    ],
+  });
   const verb = squash(match?.[1] ?? "").toLowerCase();
   const inBrowser = IN_BROWSER.exec(target);
   if (inBrowser && !verb.startsWith("switch")) {
     const url = site(inBrowser[1]!);
-    return url ? { steps: [{ kind: "url", url, browser: browserNamed(inBrowser[2]!)! }] } : null;
+    return url ? page(url, browserNamed(inBrowser[2]!)!) : null;
   }
   const url = verb.startsWith("switch") ? null : site(target);
-  if (url) return { steps: [{ kind: "url", url }] };
-  if (!match) return null;
+  if (url) return page(url);
+  // Only a page can be asked for in a new tab.
+  if (!match || newPlace) return null;
   const name = target.replace(/\s+(?:app|application|program)$/i, "");
   const browser = browserNamed(name.replace(/\s+browser$/i, ""));
   if (browser) return { steps: [{ kind: "open", app: browser }] };
@@ -476,7 +491,11 @@ function joinPages(steps: ScreenCommandStep[], mac: boolean): ScreenCommandStep[
       step = plain;
     }
     if (step.kind === "url") {
-      if (isNewTab(joined.at(-1), mac)) joined.pop();
+      if (isNewTab(joined.at(-1), mac)) {
+        joined.pop();
+        const { currentTab: _, ...fresh } = step;
+        step = fresh;
+      }
       const before = joined.at(-1);
       if (
         before?.kind === "open" &&

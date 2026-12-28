@@ -4,7 +4,7 @@ import { matchScreenRequest } from "./screen-request.js";
 const parts = (text: string) => matchScreenRequest(text, "win32");
 const page = (url: string, browser?: string) => ({
   kind: "steps",
-  steps: [{ kind: "url", url, ...(browser ? { browser } : {}) }],
+  steps: [{ kind: "url", url, ...(browser ? { browser } : {}), currentTab: true }],
   confirm: false,
 });
 const FIRST_VIDEO = { kind: "pick", what: "video", index: 0 };

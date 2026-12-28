@@ -75,6 +75,8 @@ export const hostScreenStep = z.discriminatedUnion("kind", [
     kind: z.literal("url"),
     url: z.url({ protocol: /^https?$/ }).max(2_000),
     browser: app.optional(),
+    /** In the tab the person is on, rather than a new one. */
+    currentTab: z.boolean().optional(),
   }),
   z.object({
     kind: z.literal("key"),

@@ -136,7 +136,10 @@ and similar, and scroll, search the web or a site such as YouTube, click somethi
 first, second or last video or search result, and run commands in a terminal or in the terminal of a
 code editor. Join them with "and": "open YouTube and click the first video", "open VS Code and run
 npm install and npm test". They are recognized in English, and only when that is clearly all you
-said; if what you named is not plainly on the screen, your model takes over from there. Everything else goes to the model you chose for yourself, which reads
+said; if what you named is not plainly on the screen, your model takes over from there. On Windows a page opens in the tab you are on; say "in a new
+tab" for another one. A tab showing Lares is never replaced. Before typing an address Mercury checks
+that the keyboard is in the browser's address bar. On a Mac a page still opens in a new tab.
+Everything else goes to the model you chose for yourself, which reads
 the window's text first and takes a picture only when it needs one.
 
 **Tab commands go to a browser.** "Open a new tab" goes to the browser you used last, even from

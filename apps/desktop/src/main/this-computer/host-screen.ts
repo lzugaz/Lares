@@ -23,6 +23,7 @@ import {
 } from "@lares/adapters/installed-apps";
 import type { ScreenDriverRelease } from "./screen-driver-releases.js";
 import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
+import { focusIsAddressBar } from "./windows/address-bar.js";
 import { windowsFront } from "./windows/front.js";
 import { readStartMenu } from "./windows/start-menu.js";
 import { windowsSystem } from "./windows/system.js";
@@ -214,6 +215,7 @@ export function createDesktopHostScreen(options: {
     // Lists and drives windows itself; the downloaded driver only reads and clicks their rows.
     front = windowsFront({
       system,
+      ...(options.system ? {} : { atAddressBar: focusIsAddressBar }),
       selfPid: process.pid,
       clearOfOwnWindows: options.clearOfOwnWindows,
     });

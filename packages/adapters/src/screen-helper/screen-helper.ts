@@ -349,7 +349,12 @@ const stepArg = z.preprocess((value) => {
   if (typeof value !== "object" || value === null) return value;
   const step = value as Record<string, unknown>;
   if (step.kind === "url" && typeof step.url === "string")
-    return { ...step, url: screenWebAddress(step.url) };
+    return {
+      ...step,
+      url: screenWebAddress(step.url),
+      // A new tab only where one was asked for, as a key press before this step.
+      currentTab: step.currentTab ?? true,
+    };
   return step.kind === "scroll" ? { amount: 3, ...step } : step;
 }, hostScreenStep);
 const stepsArgs = z.object({
