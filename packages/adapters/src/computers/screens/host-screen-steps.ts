@@ -169,7 +169,12 @@ export function hostScreenSteps(options: {
       return `${windows[0]?.id} ${windows.length} ${windows[0]?.title}`;
     };
     // A reload can leave all of that as it was, as can moving between two empty tabs.
-    const tells = front.verifies && step.key !== "r" && !BLANK_TAB.test(target.title ?? "");
+    // Without a title there is nothing to tell by.
+    const tells =
+      front.verifies &&
+      step.key !== "r" &&
+      Boolean(target.title) &&
+      !BLANK_TAB.test(target.title ?? "");
     const before = tells ? await sight() : "";
     await front.perform(target, step, signal);
     if (!tells) return;

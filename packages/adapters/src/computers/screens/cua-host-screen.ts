@@ -428,6 +428,7 @@ export function createCuaHostScreen(
 
   const front: HostScreenFront = {
     windows: frontWindows,
+    verifies: true,
     async perform(window: FrontWindow, step: FrontStep, signal) {
       const pid = Number(window.id);
       const press = (key: string, modifiers: readonly string[] = []) =>
