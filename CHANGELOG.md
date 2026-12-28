@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Windows: Set up Docker for me.** When Docker is missing, setup can now download Docker Desktop from Docker, check that Docker signed it, install it, start it and carry on by itself. It asks first, you still accept Docker's own terms, and the download link is still there. The Microsoft Store version keeps the link only.
+
 ## [0.1.16] - 2026-12-28
 
 ### Added

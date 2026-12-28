@@ -282,4 +282,39 @@ export const HI_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "प्लग इन रहने पर यह ढक्कन बंद होने पर भी जागता रहेगा। हमेशा चालू को बंद करने पर Windows की वह सेटिंग पहले जैसी हो जाएगी।",
   "Turn On": "चालू करें",
+  "Checking the download…": "डाउनलोड की जाँच हो रही है…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktop डाउनलोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें, फिर दोबारा कोशिश करें।",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop, Docker, Inc. का एक अलग प्रोग्राम है, जिसकी अपनी शर्तें हैं। निजी इस्तेमाल और छोटी कंपनियों के लिए यह मुफ़्त है।",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker अपनी विंडो में आपसे उसकी शर्तें स्वीकार करने को कहता है।",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker पहले से इंस्टॉल हो रहा है। पूरा होने पर Lares आगे बढ़ेगा।",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Docker का इंस्टॉलर पूरा नहीं हुआ। दोबारा कोशिश करें, या Docker Desktop डाउनलोड करके खुद चलाएँ।",
+  "Download and install": "डाउनलोड और इंस्टॉल करें",
+  "Downloading Docker Desktop…": "Docker Desktop डाउनलोड हो रहा है…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Docker Desktop इंस्टॉल हो रहा है। इसमें कुछ मिनट लग सकते हैं…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares आपके लिए Docker Desktop सेट अप कर सकता है, जो इसे चाहिए वाला एक मुफ़्त ऐप है।",
+  "Not now": "अभी नहीं",
+  "Read Docker’s terms": "Docker की शर्तें पढ़ें",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "अपना कंप्यूटर रीस्टार्ट करें, फिर Lares खोलें। सेटअप अपने आप आगे बढ़ेगा।",
+  "Set up Docker for me": "मेरे लिए Docker सेट अप करें",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "डाउनलोड लगभग 600 MB का है। Windows अनुमति माँग सकता है, और आपको कंप्यूटर रीस्टार्ट करना पड़ सकता है।",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "डाउनलोड पर Docker के हस्ताक्षर नहीं थे, इसलिए Lares ने उसे चलाए बिना हटा दिया। इसके बजाय Docker Desktop खुद डाउनलोड करें।",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "डिस्क में पर्याप्त खाली जगह नहीं है। कम से कम {size} खाली करें, फिर दोबारा कोशिश करें।",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "वर्चुअलाइज़ेशन बंद है। अपने कंप्यूटर की BIOS या UEFI सेटिंग में इसे चालू करें, फिर दोबारा कोशिश करें।",
+  "Waiting for Windows to allow it…": "Windows की अनुमति का इंतज़ार है…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows ने अनुमति नहीं दी। दोबारा कोशिश करें और हाँ चुनें, या इस कंप्यूटर के एडमिनिस्ट्रेटर से कहें।",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker को Windows में WSL या उसका नया वर्शन चाहिए। PowerShell को एडमिनिस्ट्रेटर के रूप में खोलकर wsl --install चलाएँ, फिर कंप्यूटर रीस्टार्ट करें।",
 };

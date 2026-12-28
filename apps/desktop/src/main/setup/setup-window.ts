@@ -4,16 +4,20 @@ import type { DesktopReachability, DesktopSetup } from "@lares/contracts";
 import { parseServerHeaders } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import type { Session } from "electron";
-import { app, BrowserWindow, screen, shell } from "electron";
+import { app, BrowserWindow, net, screen, shell } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopDirection, desktopLocale, desktopMessages, t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import {
+  DOCKER_TERMS_URL,
   dockerDownloadUrl,
   isDesktopSetupLink,
   launchDockerApp,
   resolveDockerBinary,
+  runDocker,
 } from "../this-computer/docker-cli.js";
+import { DockerSetup } from "../this-computer/docker-setup/install.js";
+import { windowsDockerHost } from "../this-computer/docker-setup/windows.js";
 import type { LeftBehindStop } from "../this-computer/stop-local-stack.js";
 import type { createAppOpener } from "../windows/app-opener.js";
 import { markOnce, windowIcon } from "../windows/app-window.js";
@@ -332,6 +336,25 @@ export function registerSetupIpc({
     }
   }
 
+  // An x64 build under Rosetta or Windows' emulation still needs the ARM installer.
+  const dockerArch = () => (app.runningUnderARM64Translation ? "arm64" : process.arch);
+  const dockerSetup = new DockerSetup({
+    offered: process.platform === "win32" && !process.windowsStore,
+    directory: path.join(userDataDir, "docker-setup"),
+    arch: dockerArch(),
+    fetch: (url, init) => net.fetch(url, { ...init, bypassCustomProtocolHandlers: true }),
+    host: windowsDockerHost(process.env, runDocker),
+    onState: (state) => {
+      if (desktop.setupWindow !== null && !desktop.setupWindow.isDestroyed()) {
+        desktop.setupWindow.webContents.send("desktop.setup.docker.changed", state);
+      }
+    },
+  });
+  app.on("before-quit", () => dockerSetup.cancel());
+  handleIpc("desktop.setup.docker.state", () => dockerSetup.state());
+  handleIpc("desktop.setup.docker.start", () => dockerSetup.start());
+  handleIpc("desktop.setup.docker.cancel", () => dockerSetup.cancel());
+
   handleIpc("desktop.setup.quit", () => {
     app.quit();
   });
@@ -342,9 +365,11 @@ export function registerSetupIpc({
       if (binary !== null) await launchDockerApp(process.platform, binary);
       return;
     }
-    // An x64 build under Rosetta still needs the Apple silicon installer.
-    const arch = app.runningUnderARM64Translation ? "arm64" : process.arch;
-    await shell.openExternal(dockerDownloadUrl(process.platform, arch));
+    await shell.openExternal(
+      link === "docker-terms"
+        ? DOCKER_TERMS_URL
+        : dockerDownloadUrl(process.platform, dockerArch()),
+    );
   });
   handleIpc("desktop.setup.stack.state", () => desktop.localStack.state());
   handleIpc("desktop.setup.stack.start", async () => {
