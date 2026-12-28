@@ -15,8 +15,8 @@ import {
   HOST_SCREEN_MAX_ELEMENTS,
   HOST_SCREEN_MAX_IMAGE_DIMENSION,
   HostScreenError,
+  SCREEN_DRIVER_BLOCKED_MESSAGE,
 } from "./host-screen.js";
-import type { FrontStep, FrontWindow, HostScreenFront } from "./host-screen-steps.js";
 
 /** The JSON envelope every agent-desktop command prints. */
 export interface AgentDesktopEnvelope {
@@ -45,9 +45,6 @@ export interface AgentDesktopHostScreenOptions {
     maxDimension: number,
   ) => { png: Buffer; width: number; height: number } | undefined;
 }
-
-export const SCREEN_DRIVER_BLOCKED_MESSAGE =
-  "Windows stopped screen control from starting on this computer. Security settings such as Smart App Control can block it; ask the user to check them.";
 
 interface AgentDesktopWindow {
   id: string;
@@ -133,28 +130,32 @@ export function agentDesktopCli(options: {
   return async (args, signal) => {
     const command = await options.command();
     return new Promise((resolve, reject) => {
-      execFile(
-        command,
-        args,
-        {
-          env: { ...getDefaultEnvironment(), AGENT_DESKTOP_HOME: options.home },
-          signal,
-          timeout: 60_000,
-          maxBuffer: 64 * 1024 * 1024,
-          windowsHide: true,
-          encoding: "utf8",
-        },
-        (error, stdout) => {
-          if (signal.aborted) return reject(signal.reason);
-          const envelope = parseEnvelope(stdout);
-          if (envelope) return resolve(envelope);
-          reject(
-            error?.syscall?.startsWith("spawn")
-              ? new HostScreenError(SCREEN_DRIVER_BLOCKED_MESSAGE, "setup")
-              : (error ?? new Error("no envelope")),
-          );
-        },
-      );
+      const blocked = () => new HostScreenError(SCREEN_DRIVER_BLOCKED_MESSAGE, "blocked");
+      try {
+        execFile(
+          command,
+          args,
+          {
+            env: { ...getDefaultEnvironment(), AGENT_DESKTOP_HOME: options.home },
+            signal,
+            timeout: 60_000,
+            maxBuffer: 64 * 1024 * 1024,
+            windowsHide: true,
+            encoding: "utf8",
+          },
+          (error, stdout) => {
+            if (signal.aborted) return reject(signal.reason);
+            const envelope = parseEnvelope(stdout);
+            if (envelope) return resolve(envelope);
+            reject(
+              error?.syscall?.startsWith("spawn") ? blocked() : (error ?? new Error("no envelope")),
+            );
+          },
+        );
+      } catch {
+        // Windows refusing a program by policy is thrown at once rather than reported later.
+        reject(blocked());
+      }
     });
   };
 }
@@ -173,9 +174,7 @@ function parseEnvelope(stdout: string): AgentDesktopEnvelope | undefined {
  * `front` is set: they never move the pointer, type through the keyboard, or bring a window
  * forward, so gestures that only exist as physical input are refused with a way around them.
  */
-export function createAgentDesktopHostScreen(
-  options: AgentDesktopHostScreenOptions,
-): HostScreen & { front: HostScreenFront } {
+export function createAgentDesktopHostScreen(options: AgentDesktopHostScreenOptions): HostScreen {
   const close = new AbortController();
   // The latest snapshot per window: element numbers in actions refer to it.
   const snapshots = new Map<string, string>();
@@ -776,57 +775,7 @@ export function createAgentDesktopHostScreen(
     }
   }
 
-  /** Steps the person asked for and is watching, so these may use their keyboard. */
-  async function performInFront(window: FrontWindow, step: FrontStep, signal: AbortSignal) {
-    const scope = ["--window-id", window.id];
-    const run = (...args: string[]) => call(window.app, args, signal);
-    switch (step.kind) {
-      case "key":
-        return pressKeys({ name: window.app, windowId: window.id }, step, signal);
-      case "type":
-        return typeText({ name: window.app, windowId: window.id }, step.text, signal);
-      case "scroll":
-        return perform(
-          { name: window.app, windowId: window.id },
-          { kind: "scroll", direction: step.direction, amount: step.amount },
-          signal,
-        );
-      case "window":
-        // The driver holds back Alt+F4 unless told it is meant; the app still asks to save.
-        if (step.action === "close")
-          await run("--headed", "press", ...scope, "--force", "--", "alt+f4");
-        else await run("minimize", ...scope);
-        return;
-    }
-  }
-
-  const front: HostScreenFront = {
-    async windows(signal) {
-      return (await listWindows("", signal)).flatMap((window) =>
-        window.pid === options.selfPid ||
-        window.accessible === false ||
-        window.visible === false ||
-        !window.title
-          ? []
-          : [
-              {
-                id: window.id,
-                app: appName(window),
-                title: window.title,
-                programs: [appName(window).toLowerCase()],
-                ...(window.minimized ? { minimized: true } : {}),
-              },
-            ],
-      );
-    },
-    async focus(window, signal) {
-      await call(window.app, ["focus-window", "--window-id", window.id], signal);
-    },
-    perform: performInFront,
-  };
-
   return {
-    front,
     async observe(scope, app, observeOptions) {
       const { query, image, front } = observeOptions ?? {};
       return observeTarget(await target(app, scope.signal, front), scope.signal, {

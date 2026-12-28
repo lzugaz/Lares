@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import type { AgentDesktopEnvelope } from "./agent-desktop-host-screen.js";
+import { agentDesktopCli, createAgentDesktopHostScreen } from "./agent-desktop-host-screen.js";
 import {
-  agentDesktopCli,
-  createAgentDesktopHostScreen,
+  HOST_SCREEN_MAX_ELEMENTS,
+  HostScreenError,
   SCREEN_DRIVER_BLOCKED_MESSAGE,
-} from "./agent-desktop-host-screen.js";
-import { HOST_SCREEN_MAX_ELEMENTS, HostScreenError } from "./host-screen.js";
+} from "./host-screen.js";
 
 const scope = { botId: "bot-1", signal: new AbortController().signal };
 const notepad = [
@@ -80,16 +80,17 @@ describe("agent-desktop host screen", () => {
     const { screen, calls } = cli();
     const lists = () => calls.filter(([name]) => name === "list-windows").length;
     const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
-    await screen.front.windows(scope.signal);
-    await screen.observe(scope, "Notepad", { image: false });
+    const look = () => screen.observe(scope, "Notepad", { image: false });
+    await look();
+    await look();
     expect(lists()).toBe(1);
     await screen.act(scope, "Notepad", [{ kind: "set", element: 1, value: "list-windows" }], {
       observe: false,
     });
-    await screen.front.windows(scope.signal);
+    await look();
     expect(lists()).toBe(2);
     now.mockReturnValue(1_050);
-    await screen.front.windows(scope.signal);
+    await look();
     expect(lists()).toBe(3);
   });
 

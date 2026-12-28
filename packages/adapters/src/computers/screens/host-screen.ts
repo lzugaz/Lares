@@ -1,6 +1,9 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 
+/** Said as it is wherever the screen driver was needed and could not be started. */
+export const SCREEN_DRIVER_BLOCKED_MESSAGE =
+  "Windows stopped screen control from starting on this computer. Security settings such as Smart App Control can block it; ask the user to check them.";
 export const HOST_SCREEN_MAX_ACTIONS = 24;
 /** Tree text the model reads per window; the driver walks at most this many elements. */
 export const HOST_SCREEN_MAX_TREE_CHARS = 40_000;
@@ -81,6 +84,11 @@ export const hostScreenStep = z.discriminatedUnion("kind", [
       .max(4)
       .optional(),
     times: z.number().int().min(1).max(10).optional(),
+    /**
+     * A tab command, so it only ever goes to a browser: "open" opens the usual one when none is
+     * open, "only" says there is none.
+     */
+    inBrowser: z.enum(["open", "only"]).optional(),
   }),
   z.object({ kind: z.literal("type"), text: z.string().min(1).max(10_000) }),
   z.object({
@@ -158,8 +166,16 @@ type HostScreenProblem =
   /** macOS has not allowed screen control. */
   | "permission"
   | "locked"
-  /** The screen driver could not be fetched or started. */
+  /** The screen driver could not be fetched. */
   | "setup"
+  /** The system refused to start the screen driver. */
+  | "blocked"
+  /** The window belongs to a program running as administrator, which takes no input. */
+  | "admin"
+  | "not-front"
+  | "no-browser"
+  /** The step was sent and nothing on the screen changed. */
+  | "no-effect"
   | "no-window"
   | "no-field"
   | "not-opened";

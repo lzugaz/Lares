@@ -4,7 +4,8 @@
  * Real: the helper, its gate, the agent runtime with its HTTP streaming, the step runner and the
  * Windows driver adapter. Simulated: the model server's speed (it reads and writes at a set rate,
  * and like a local server keeps the last prompt so an unchanged beginning is not read again), the
- * link to the computer, how long each driver command takes, and the apps themselves.
+ * link to the computer, how long each driver command and each call into Windows takes, and the
+ * apps themselves.
  *
  *   pnpm perf:screen-helper [--json]
  */
@@ -19,6 +20,7 @@ import {
   runScreenHelper,
 } from "@lares/adapters";
 import { createAgentDesktopHostScreen } from "@lares/adapters/agent-desktop-host-screen";
+import type { HostScreenFront } from "@lares/adapters/host-screen-steps";
 import { hostScreenSteps } from "@lares/adapters/host-screen-steps";
 
 interface ModelSpeed {
@@ -34,6 +36,8 @@ const SPEEDS: Record<string, ModelSpeed> = {
 };
 const LINK_MS = 4;
 const COMMAND_START_MS = 25;
+/** Listing, raising and typing are calls into Windows from inside the app. */
+const NATIVE_MS = 2;
 const COMMAND_WORK_MS: Record<string, number> = {
   "list-windows": 12,
   snapshot: 90,
@@ -162,8 +166,32 @@ function computer(marks: (what: string, ms?: number) => void) {
   }));
   for (const name of ["Notepad", "Settings"])
     installed.unshift({ name, launch: name, programs: [name.toLowerCase()] });
+  const native = async (what: string) => {
+    await sleep(NATIVE_MS);
+    marks(`native ${what}`, NATIVE_MS);
+  };
+  const front: HostScreenFront = {
+    verifies: true,
+    async windows() {
+      await native("list-windows");
+      return windows.map(({ id, app_name, title }) => {
+        const app = app_name.replace(/\.exe$/, "");
+        return { id, app, title, programs: [app] };
+      });
+    },
+    async focus(window) {
+      await native("focus-window");
+      windows = windows.toSorted((a, b) => Number(b.id === window.id) - Number(a.id === window.id));
+    },
+    async perform(_window, step) {
+      await native(step.kind === "key" ? "press" : step.kind);
+      if (step.kind === "scroll") page += 1;
+      else touched += 1;
+      redrawn = Date.now() + REDRAW_MS;
+    },
+  };
   const steps = hostScreenSteps({
-    front: driver.front,
+    front,
     apps: {
       list: async () => installed as never,
       start: async (launch: unknown) =>
@@ -332,7 +360,7 @@ async function measure(
 }
 
 /** The first command that changes something the person can see. */
-const VISIBLE = /^driver (?:press|click|type|focus-window|mouse-|scroll)|^window opens/;
+const VISIBLE = /^(?:driver|native) (?:press|click|type|focus-window|mouse-|scroll)|^window opens/;
 const LOOKS = /^driver (?:list-windows|snapshot|find|screenshot)$/;
 
 function summary(timeline: Mark[]) {

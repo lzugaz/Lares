@@ -15,10 +15,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Tap the Mercury shortcut and just talk.** The box opens already listening and acts when you pause. Typing or Esc stops the listening, and holding the shortcut to talk works as before.
 - Calls have a new, softer ring, a matching ringback, short connect and end sounds, and a faint tap while an answer is still coming.
 
 ### Fixed
 
+- **Mercury hears quiet microphones.** Speech is judged against the room's own noise, so a quiet microphone no longer leaves the box on "Listening". It shows when it is writing down what you said, and says when a microphone gives no sound.
+- **Mercury no longer does nothing without saying why.** When it cannot hear you, cannot find a browser, or a step changes nothing, the box and the Live bar say so.
+- **A new tab goes to your browser.** "Open a new tab" and the other tab commands now reach the browser from any app, and a new tab opens the browser when it is closed.
+- **Windows:** opening apps and tabs, typing, scrolling and closing windows no longer depend on a downloaded helper that Windows security settings can block.
 - Opening a chat with unread replies no longer leaves the end of the last one behind the message box.
 - In Auto, when the approval model can't answer (for example its account reached its limit), the bot's action is checked on the connection that is running the reply, and the check no longer spends its time thinking. You are still asked when no model can check it.
 - A long command on an approval card starts collapsed, with a way to show all of it.

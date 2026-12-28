@@ -47,7 +47,8 @@ function setup(
   const engine = createLiveEngine({
     helper,
     stopWords: ["stop"],
-    begin: async () => (options.refused?.() ? { problem: "Not allowed" } : { deviceId: "pc" }),
+    begin: async () =>
+      options.refused?.() ? { problem: "Not allowed", deaf: false } : { deviceId: "pc" },
     ears: {
       interim: true,
       listen: ({ onFinal, onVoice, endpointMs }) => {
@@ -180,11 +181,11 @@ describe("a Live session in the bar", () => {
     let refused = true;
     const { engine, calls } = setup({ refused: () => refused });
     await engine.start();
-    expect(engine.state()).toEqual({ phase: "failed", problem: "Not allowed" });
+    expect(engine.state()).toEqual({ phase: "failed", problem: "Not allowed", deaf: false });
     expect(calls).toEqual(["release"]);
     refused = false;
     await engine.start();
-    expect(engine.state()).toEqual({ phase: "listening", problem: "" });
+    expect(engine.state()).toEqual({ phase: "listening", problem: "", deaf: false });
   });
 
   it("listens again after an attempt that was lost", async () => {

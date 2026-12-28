@@ -67,6 +67,37 @@ describe("createNearVoiceActivity", () => {
     expect(activity.hear(0.06).speaking).toBe(true);
   });
 
+  const heard = (levels: number[]) => {
+    const activity = createNearVoiceActivity();
+    return levels.map((level) => activity.hear(level).speaking);
+  };
+  /** Syllables and the dips between them. */
+  const talk = (level: number) => [level, level * 0.8, level * 0.7, level * 0.9];
+
+  it("hears quiet speech on a microphone without gain in a quiet room", () => {
+    for (const level of [0.003, 0.008, 0.015]) {
+      const readings = heard([0.0003, 0.0004, ...talk(level), 0.0003, 0.0003]);
+      expect(readings.slice(2, 6), String(level)).toEqual([true, true, true, true]);
+      expect(readings.slice(-2)).toEqual([false, false]);
+    }
+  });
+
+  it("hears someone already speaking from their first pause between words", () => {
+    expect(heard([...talk(0.008), 0.0004, ...talk(0.008)]).slice(-4)).not.toContain(false);
+  });
+
+  it("does not take quieter talk behind the person for them", () => {
+    const readings = heard([0.0005, ...talk(0.06), ...talk(0.012)]);
+    expect(readings.slice(-4)).toEqual([false, false, false, false]);
+  });
+
+  it("starts nothing on a steady fan or on silence", () => {
+    expect(heard(Array.from({ length: 50 }, () => 0.008)).slice(1)).not.toContain(true);
+    expect(heard(Array.from({ length: 50 }, (_, index) => (index % 3) * 0.0003))).not.toContain(
+      true,
+    );
+  });
+
   it("stops hearing a fan that was switched on", () => {
     const activity = createNearVoiceActivity();
     expect(activity.hear(0.03).speaking).toBe(true);

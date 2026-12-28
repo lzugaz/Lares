@@ -412,7 +412,8 @@ test("sign-in, spawn, and stop work in the shell", async ({ page }, testInfo) =>
   });
   page.on("requestfailed", (request) => {
     // Leaving a page closes its live streams and can cancel a voice or messaging status read the shell starts again.
-    // Refetching can replace in-flight account, skill and waiting reads.
+    // Refetching can replace in-flight account, skill and waiting reads, and switching chats drops
+    // the model list a reply's model name was reading.
     const pathname = new URL(request.url()).pathname;
     if (
       (pathname === "/rpc/notifications/subscribe" ||
@@ -420,6 +421,7 @@ test("sign-in, spawn, and stop work in the shell", async ({ page }, testInfo) =>
         pathname === "/rpc/me" ||
         pathname === "/rpc/agentSkills/list" ||
         pathname === "/rpc/messaging/status" ||
+        pathname === "/rpc/models/list" ||
         pathname === "/rpc/voice/status" ||
         pathname === "/rpc/waiting/list") &&
       request.failure()?.errorText === "net::ERR_ABORTED"

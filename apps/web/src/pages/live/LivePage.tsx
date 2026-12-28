@@ -1,3 +1,4 @@
+import { useTimeout } from "@lares/chat-ui/hooks";
 import { Button } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -5,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
+import { dictation } from "../../lib/calls/dictation";
 import { pendingVoiceConsent, subscribeVoiceConsent } from "../../lib/calls/voice-consent";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useSpaceQueries } from "../../lib/query/query";
@@ -54,6 +56,10 @@ function LiveBar({ live }: { live: LiveBridge }) {
   );
 }
 
+/** How long the bar says how a request ended. */
+const RESULT_MS = 2_000;
+const SILENT_MS = 4_000;
+
 function LiveControls({
   engine,
   helper,
@@ -71,14 +77,26 @@ function LiveControls({
   const work = useSyncExternalStore(helper.subscribe, helper.state);
   const consent = useSyncExternalStore(subscribeVoiceConsent, pendingVoiceConsent);
   const failed = state.phase === "failed";
+  const ears = useSyncExternalStore(
+    (changed) => dictation.subscribe(changed),
+    () => dictation.state.status,
+  );
+  // Live listens until stopped, so a microphone that gives nothing has to be said while it does.
+  const [silent, setSilent] = useState(false);
+  useTimeout(() => setSilent(dictation.silent), ears === "listening" ? SILENT_MS : null);
   // Small unless there is something to read or tap: a reply nobody can say is read here.
   const reading = Boolean(
     work.ask || work.problem || (!spoken && work.text && work.status === "done"),
   );
-  const expanded = reading || Boolean(state.problem || consent);
+  const expanded = reading || Boolean(state.problem || consent || silent);
   useEffect(() => void onExpand(expanded), [expanded, onExpand]);
   const level = useMicLevel(!failed && state.phase !== "starting" && state.phase !== "ended");
   const step = work.steps.at(-1);
+  // How a request ended is said for a moment, then the bar is back to listening.
+  const ended = work.status === "done" || work.stopped;
+  const [told, setTold] = useState<typeof work | null>(null);
+  useTimeout(() => setTold(work), ended ? RESULT_MS : null, work);
+  const result = ended && told !== work;
   const doing = work.ask
     ? t`Waiting for your approval`
     : state.phase === "starting"
@@ -87,11 +105,19 @@ function LiveControls({
         ? t`Could not start`
         : state.phase === "paused"
           ? t`Paused while you use your computer`
-          : state.phase === "working"
-            ? step
-              ? words.step(step)
-              : t`Working`
-            : t`Listening`;
+          : state.deaf
+            ? t`Not listening`
+            : state.phase === "working"
+              ? step
+                ? words.step(step)
+                : t`Working`
+              : result
+                ? work.stopped
+                  ? t`Stopped`
+                  : t`Done`
+                : ears === "transcribing"
+                  ? t`Writing down what you said`
+                  : t`Listening`;
   const openSettings = desktopBridge()?.askScreen?.openSettings;
 
   return (
@@ -115,8 +141,15 @@ function LiveControls({
         </Button>
       </div>
       {state.problem ? <Notice tone="error">{state.problem}</Notice> : null}
-      {failed ? (
-        <Button size="sm" className="self-end" onClick={() => void engine.start()}>
+      {silent && !state.problem ? (
+        <Notice tone="error">{t`No sound is coming from the microphone.`}</Notice>
+      ) : null}
+      {failed || state.deaf ? (
+        <Button
+          size="sm"
+          className="self-end"
+          onClick={() => (failed ? void engine.start() : engine.listenAgain())}
+        >
           {t`Try again`}
         </Button>
       ) : null}

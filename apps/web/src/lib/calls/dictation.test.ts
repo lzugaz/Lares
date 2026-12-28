@@ -576,8 +576,8 @@ describe("Dictation recorder fallback", () => {
     const level = { current: 0.6 };
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + level.current * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(level.current);
       }
     }
     class FakeContext {
@@ -675,8 +675,8 @@ describe("Dictation recorder fallback", () => {
     ["a context whose resume failed", 160, "suspended", true],
   ])("transcribes %s", async (_label, elapsed, state, speechOrFailure) => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
-    let level = 128;
-    const read = vi.fn((data: Uint8Array) => data.fill(level));
+    let level = 0;
+    const read = vi.fn((data: Float32Array) => data.fill(level));
     vi.stubGlobal(
       "AudioContext",
       class {
@@ -690,7 +690,7 @@ describe("Dictation recorder fallback", () => {
           return { connect() {} };
         }
         createAnalyser() {
-          return { fftSize: 2048, getByteTimeDomainData: read };
+          return { fftSize: 2048, getFloatTimeDomainData: read };
         }
         close() {
           return Promise.resolve();
@@ -703,7 +703,7 @@ describe("Dictation recorder fallback", () => {
     const dictation = new Dictation();
     await dictation.listen({ mode: "hold", transcribe: true, onFinal });
     await vi.advanceTimersByTimeAsync(elapsed);
-    if (state === "running" && speechOrFailure) level = 200;
+    if (state === "running" && speechOrFailure) level = 0.56;
     dictation.submitHold();
     await vi.waitFor(() => expect(onFinal).toHaveBeenCalledWith("hello"));
     expect(fetchMock).toHaveBeenCalledOnce();
@@ -716,8 +716,8 @@ describe("Dictation recorder fallback", () => {
     const level = { current: 0 };
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + level.current * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(level.current);
       }
     }
     class FakeContext {
@@ -781,8 +781,8 @@ describe("Dictation recorder fallback", () => {
     const level = { current: 0.6 };
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + level.current * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(level.current);
       }
     }
     class FakeContext {
@@ -849,8 +849,7 @@ describe("Dictation recorder fallback", () => {
         createAnalyser() {
           return {
             fftSize: 2048,
-            getByteTimeDomainData: (data: Uint8Array) =>
-              data.fill(Math.round(128 + loudness * 127)),
+            getFloatTimeDomainData: (data: Float32Array) => data.fill(loudness),
           };
         }
         close() {
@@ -905,8 +904,8 @@ describe("Dictation recorder fallback", () => {
     const level = { current: 0.6 };
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + level.current * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(level.current);
       }
     }
     class FakeContext {
@@ -988,8 +987,8 @@ describe("Dictation recorder fallback", () => {
       const level = { current: 0.6 };
       class FakeAnalyser {
         fftSize = 2048;
-        getByteTimeDomainData(data: Uint8Array) {
-          data.fill(Math.round(128 + level.current * 127));
+        getFloatTimeDomainData(data: Float32Array) {
+          data.fill(level.current);
         }
       }
       class FakeContext {
@@ -1059,8 +1058,8 @@ describe("Dictation recorder fallback", () => {
   it("reports an empty final when the endpoint recorder captured no audio", async () => {
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(200);
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(0.56);
       }
     }
     class FakeContext {
@@ -1142,6 +1141,51 @@ describe("Dictation recorder fallback", () => {
   });
 });
 
+describe("Dictation that opens itself", () => {
+  it.each([
+    ["a microphone that gives no sound", 0, /no sound is coming/i, true],
+    ["sound that is no speech", 0.001, /nothing was heard clearly/i, undefined],
+  ])("says when %s was all it heard in time", async (_label, level, message, silent) => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn();
+    stubRecorderFallback(fetchMock);
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "running";
+        createMediaStreamSource() {
+          return { connect() {} };
+        }
+        createAnalyser() {
+          return {
+            fftSize: 2048,
+            getFloatTimeDomainData: (data: Float32Array) => data.fill(level),
+          };
+        }
+        close() {
+          return Promise.resolve();
+        }
+      },
+    );
+    const dictation = new Dictation();
+    await dictation.listen({
+      mode: "hold",
+      transcribe: true,
+      unheardMs: 6_000,
+      onFinal: () => undefined,
+    });
+    // Held keys wait as long as the person holds them; a tap starts the wait.
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(dictation.state.status).not.toBe("idle");
+    dictation.awaitPause();
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(dictation.state.status).toBe("idle");
+    expect(dictation.state.error).toMatch(message);
+    expect(dictation.state.silentMicrophone).toBe(silent);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
 describe("dictation engine choice", () => {
   it("uses Web Speech when the browser implements it", () => {
     vi.stubGlobal("window", { SpeechRecognition: class {} });
@@ -1184,8 +1228,8 @@ describe("dictation engine choice", () => {
           createAnalyser() {
             return {
               fftSize: 2048,
-              getByteTimeDomainData(data: Uint8Array) {
-                data.fill(128);
+              getFloatTimeDomainData(data: Float32Array) {
+                data.fill(0);
               },
             };
           }
@@ -1563,8 +1607,8 @@ describe("Dictation web speech", () => {
         createAnalyser() {
           return {
             fftSize: 2048,
-            getByteTimeDomainData(data: Uint8Array) {
-              data.fill(200);
+            getFloatTimeDomainData(data: Float32Array) {
+              data.fill(0.56);
             },
           };
         }
@@ -1815,8 +1859,8 @@ describe("Dictation web speech", () => {
     const level = { current: 0.6 };
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + level.current * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(level.current);
       }
     }
     class FakeContext {
@@ -2056,8 +2100,8 @@ describe("Dictation web speech", () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(128);
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(0);
       }
     }
     class FakeContext {
@@ -2155,8 +2199,8 @@ describe("Dictation web speech", () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     class FakeAnalyser {
       fftSize = 2048;
-      getByteTimeDomainData(data: Uint8Array) {
-        data.fill(Math.round(128 + loudness * 127));
+      getFloatTimeDomainData(data: Float32Array) {
+        data.fill(loudness);
       }
     }
     class FakeContext {
@@ -2344,8 +2388,7 @@ describe("Dictation on a call", () => {
         createAnalyser() {
           return {
             fftSize: 2048,
-            getByteTimeDomainData: (data: Uint8Array) =>
-              data.fill(Math.round(128 + level.current * 127)),
+            getFloatTimeDomainData: (data: Float32Array) => data.fill(level.current),
           };
         }
         close() {

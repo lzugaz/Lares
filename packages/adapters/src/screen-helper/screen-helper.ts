@@ -440,7 +440,9 @@ async function useComputer(
       remember(frontApp, observation);
       return { ...observation, image: undefined };
     } catch (error) {
-      if (error instanceof ScreenUnread) return null;
+      // Read ahead of need: what the request then asks for may not use the window at all.
+      const blocked = error instanceof HelperStopped && error.problem === "screen_blocked";
+      if (error instanceof ScreenUnread || blocked) return null;
       throw error;
     }
   }

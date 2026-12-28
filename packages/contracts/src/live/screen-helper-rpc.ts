@@ -40,6 +40,14 @@ export const ScreenHelperProblem = z.enum([
   "no_window",
   "no_field",
   "not_opened",
+  /** Windows would not start the program that reads windows. */
+  "screen_blocked",
+  /** The window runs as administrator and takes no input. */
+  "admin_window",
+  "not_front",
+  "no_browser",
+  /** The step was sent and nothing on the screen changed. */
+  "no_effect",
   "not_installed",
   /** An approval rule blocks using this computer. */
   "blocked",
