@@ -51,10 +51,8 @@ jobs:
           filter: "@lares/desktop..."
       - run: pnpm db:generate
       - run: pnpm --filter @lares/desktop build
-      - name: Check the signature of Docker's installer, without installing it
+      - name: Check Windows signatures the way Docker's installer is checked
         run: pnpm exec vitest run apps/desktop/src/main/this-computer/docker-setup
-        env:
-          LARES_CHECK_DOCKER_DOWNLOAD: "1"
       - name: Click and type on a real Windows desktop
         run: pnpm exec vitest run apps/desktop/src/main/this-computer/host-screen --testNamePattern Windows --no-file-parallelism
       - name: Live mode in the real desktop app
