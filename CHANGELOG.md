@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Opening a chat with unread replies no longer leaves the end of the last one behind the message box.
 - In Auto, when the approval model can't answer (for example its account reached its limit), the bot's action is checked on the connection that is running the reply, and the check no longer spends its time thinking. You are still asked when no model can check it.
 - A long command on an approval card starts collapsed, with a way to show all of it.
 - Dragging a bot in the sidebar no longer does nothing, or picks up the wrong bot, when the list changes just as you start.

@@ -706,3 +706,12 @@ it("stays at the newest message when the chat narrows beside a panel", () => {
   });
   expect(scrollTo).toHaveBeenCalled();
 });
+
+it("stays at the end when the unread divider arrives after the chat has opened", () => {
+  const props = baseProps(history());
+  render(props);
+  const { scrollTo } = measuredTranscript({});
+  scrollTo.mockClear();
+  render({ ...props, unreadAfterSeq: 0 });
+  expect(scrollTo).toHaveBeenCalledWith({ top: expect.any(Number), behavior: "auto" });
+});

@@ -609,6 +609,12 @@ export const Transcript = memo(function Transcript({
     }
   }, [messages, running, showTail, scrollRef, snapToEnd]);
 
+  // The read boundary arrives after the chat has opened at its end, and the divider it adds
+  // would otherwise push the latest reply's last line behind the composer.
+  useLayoutEffect(() => {
+    if (unreadDividerId && following.current) snapToEnd();
+  }, [unreadDividerId, snapToEnd]);
+
   useLayoutEffect(() => {
     const button = jumpButtonRef.current;
     if (atEnd && button && document.activeElement === button) {
