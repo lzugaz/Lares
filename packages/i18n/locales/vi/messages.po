@@ -2961,10 +2961,6 @@ msgstr "Bot nhắc bạn khi cần câu trả lời của bạn."
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "Bot bắt đầu nói sớm hơn và cuộc gọi có nhạc chuông mới."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "Bot vẫn ở dưới con trỏ khi thanh bên thay đổi."
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "Bot lưu dữ liệu vào đây"
@@ -11059,6 +11055,14 @@ msgstr "Tin nhắn mới"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "Các thao tác mới trên di động sẽ không gửi dữ liệu tới các dịch vụ này. Các lượt chạy đang diễn ra và tác vụ định kỳ vẫn tiếp tục cho tới khi bạn dừng."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "Mô hình mới từ nhà cung cấp của bạn xuất hiện mà không cần cập nhật Lares."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "Mô hình mới sớm hơn"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "Việc đang mở mới"
@@ -15952,10 +15956,6 @@ msgstr "Trạng thái"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Vẫn thức khi gập nắp miễn là đang cắm điện. Chế độ ngủ, tắt máy hoặc hết pin vẫn làm máy dừng."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "Kéo ổn định hơn"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"

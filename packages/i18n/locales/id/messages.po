@@ -2955,10 +2955,6 @@ msgstr "Bot mengingatkan Anda saat membutuhkan jawaban Anda."
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "Bot mulai berbicara lebih cepat, dan panggilan punya nada dering baru."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "Bot tetap di bawah penunjuk saat bilah sisi berubah."
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "Bot yang menyimpan data di sini"
@@ -11053,6 +11049,14 @@ msgstr "Pesan baru"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "Tindakan seluler baru tidak akan mengirim data ke layanan ini. Eksekusi yang sedang berjalan dan rutinitas akan terus berlanjut hingga Anda menghentikannya."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "Model baru dari penyedia Anda muncul tanpa pembaruan Lares."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "Model baru lebih cepat"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "Item pekerjaan terbuka baru"
@@ -15946,10 +15950,6 @@ msgstr "Status"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mode tidur, mematikan, atau baterai habis tetap menghentikannya."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "Penyeretan lebih stabil"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"

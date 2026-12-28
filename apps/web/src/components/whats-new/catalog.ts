@@ -18,16 +18,17 @@ const WHATS_NEW: Readonly<Record<string, readonly Highlight[]>> = {
       opens: "computer",
     },
     {
+      title: msg`New models sooner`,
+      line: msg`New models from your provider show up without a Lares update.`,
+      opens: "models",
+    },
+    {
       title: msg`Quicker calls`,
       line: msg`Bots start talking sooner, and calls have a new ring.`,
     },
     {
       title: msg`Straight to the newest update`,
       line: msg`A waiting update is replaced when a newer one comes out.`,
-    },
-    {
-      title: msg`Steadier dragging`,
-      line: msg`Bots stay under your pointer when the sidebar changes.`,
     },
     {
       title: msg`Report this reply`,

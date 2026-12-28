@@ -283,15 +283,15 @@ export const JA_MESSAGES: Record<string, string> = {
     "ショートカットを押したときに手前のウィンドウを見ますか？",
   "Let {bot} use this computer until you stop?":
     "停止するまで {bot} にこのコンピュータの使用を許可しますか？",
-  "Always on": "常時オン",
-  "Keep this computer on?": "このコンピュータをオンのままにしますか？",
-  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
-    "電源に接続している間は、ふたを閉じてもスリープしません。常時オンをオフにすると、この Windows の設定は元に戻ります。",
-  "Turn On": "オンにする",
   "The Microsoft Store updates Lares.": "Lares は Microsoft Store が更新します。",
   "Lares can't start yet": "Lares をまだ起動できません",
   "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
     "このコンピューターで別の Lares が開いています。時計の近くのアイコンからそれを終了してから、Lares をもう一度開いてください。",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "このコンピューターにある別の Lares から設定をコピーできませんでした。そちらを閉じ、ディスクの空き容量を増やしてから、Lares をもう一度開いてください。",
+  "Always on": "常時オン",
+  "Keep this computer on?": "このコンピュータをオンのままにしますか？",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "電源に接続している間は、ふたを閉じてもスリープしません。常時オンをオフにすると、この Windows の設定は元に戻ります。",
+  "Turn On": "オンにする",
 };

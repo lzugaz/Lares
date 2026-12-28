@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **macOS:** the app is signed and checked by Apple, so a new download opens without the Open Anyway step. After this update, macOS may ask once more for permissions you already gave.
 - Calls have a new, softer ring, a matching ringback, short connect and end sounds, and a faint tap while an answer is still coming.
 
 ### Fixed
@@ -24,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
 - Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+- New models from your provider show up without waiting for a Lares update, and Claude Sonnet 5.6, Claude Opus 5.6 and GPT-6.3 Astra are in the built-in list. Saved choices of the retired Claude Sonnet 4.5 move to Claude Sonnet 5.5.
 - The Changelog link opens the release notes on the Lares website instead of GitHub.
 
 ## [0.1.15] - 2026-12-27

@@ -2961,10 +2961,6 @@ msgstr "봇이 답변이 필요할 때 알려 줍니다."
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "봇이 더 빨리 말하기 시작하고, 통화 벨소리가 새로워졌습니다."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "사이드바가 바뀌어도 봇이 포인터 아래에 그대로 있습니다."
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "여기에 기록을 저장하는 봇"
@@ -11059,6 +11055,14 @@ msgstr "새 메시지"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "새 모바일 작업은 이 서비스들로 데이터를 보내지 않습니다. 이미 진행 중인 실행과 자동 실행은 직접 중지할 때까지 계속됩니다."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "Lares를 업데이트하지 않아도 제공업체의 새 모델이 표시됩니다."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "새 모델을 더 빨리"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "새 진행 작업"
@@ -15952,10 +15956,6 @@ msgstr "상태"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "전원이 연결되어 있으면 덮개를 닫아도 깨어 있습니다. 절전, 종료 또는 배터리 방전 시에는 멈춥니다."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "더 안정적인 드래그"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"

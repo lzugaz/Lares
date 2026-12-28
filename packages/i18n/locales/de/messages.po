@@ -2961,10 +2961,6 @@ msgstr "Bots erinnern dich, wenn sie deine Antwort brauchen."
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "Bots sprechen früher los, und Anrufe haben einen neuen Klingelton."
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "Bots bleiben unter dem Mauszeiger, wenn sich die Seitenleiste ändert."
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "Bots, die hier Einträge speichern"
@@ -11059,6 +11055,14 @@ msgstr "Neue Nachrichten"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "Neue mobile Aktionen senden keine Daten an diese Dienste. Laufende Ausführungen und Routinen laufen weiter, bis du sie stoppst."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "Neue Modelle deines Anbieters erscheinen ohne Lares-Update."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "Neue Modelle früher"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "Neuer offener Arbeitspunkt"
@@ -15952,10 +15956,6 @@ msgstr "Status"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "Bleibt bei geschlossenem Deckel wach, solange er am Strom hängt. Ruhezustand, Herunterfahren oder ein leerer Akku stoppen ihn trotzdem."
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "Zuverlässigeres Ziehen"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"

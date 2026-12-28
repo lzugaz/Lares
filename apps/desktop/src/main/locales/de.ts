@@ -285,15 +285,15 @@ export const DE_MESSAGES: Record<string, string> = {
     "Beim Drücken des Tastenkürzels das vorderste Fenster ansehen?",
   "Let {bot} use this computer until you stop?":
     "{bot} diesen Computer nutzen lassen, bis du stoppst?",
-  "Always on": "Immer an",
-  "Keep this computer on?": "Diesen Computer eingeschaltet lassen?",
-  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
-    "Er bleibt bei geschlossenem Deckel wach, solange er am Strom hängt. Wenn du „Immer an“ ausschaltest, wird diese Windows-Einstellung zurückgesetzt.",
-  "Turn On": "Einschalten",
   "The Microsoft Store updates Lares.": "Der Microsoft Store aktualisiert Lares.",
   "Lares can't start yet": "Lares kann noch nicht starten",
   "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
     "Auf diesem Computer ist eine andere Kopie von Lares geöffnet. Beende sie über das Symbol bei der Uhr und öffne Lares dann erneut.",
   "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
     "Lares konnte deine Einstellungen nicht aus der anderen Kopie auf diesem Computer übernehmen. Schließe sie, schaffe freien Speicherplatz und öffne Lares dann erneut.",
+  "Always on": "Immer an",
+  "Keep this computer on?": "Diesen Computer eingeschaltet lassen?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Er bleibt bei geschlossenem Deckel wach, solange er am Strom hängt. Wenn du „Immer an“ ausschaltest, wird diese Windows-Einstellung zurückgesetzt.",
+  "Turn On": "Einschalten",
 };

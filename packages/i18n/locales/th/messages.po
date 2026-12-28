@@ -2955,10 +2955,6 @@ msgstr "บอทจะเตือนคุณเมื่อต้องกา
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "บอทเริ่มพูดเร็วขึ้น และการโทรมีเสียงเรียกเข้าใหม่"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "บอทยังอยู่ใต้ตัวชี้เมื่อแถบด้านข้างเปลี่ยนไป"
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "บอทที่บันทึกข้อมูลไว้ที่นี่"
@@ -11053,6 +11049,14 @@ msgstr "ข้อความใหม่"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "การทำรายการใหม่บนมือถือจะไม่ส่งข้อมูลไปยังบริการเหล่านี้ การรันที่กำลังดำเนินอยู่และรูทีนจะยังคงทำงานต่อไปจนกว่าจะหยุด"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "โมเดลใหม่จากผู้ให้บริการของคุณแสดงขึ้นโดยไม่ต้องอัปเดต Lares"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "โมเดลใหม่เร็วขึ้น"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "รายการงานใหม่ที่ยังไม่เสร็จ"
@@ -15946,10 +15950,6 @@ msgstr "สถานะ"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "ไม่เข้าสู่โหมดสลีปแม้ปิดฝาขณะเสียบปลั๊กอยู่ แต่การสลีป การปิดเครื่อง หรือแบตเตอรี่หมดยังทำให้หยุดได้"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "การลากที่เสถียรขึ้น"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"

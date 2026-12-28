@@ -2961,10 +2961,6 @@ msgstr "机器人需要你回复时会提醒你。"
 msgid "Bots start talking sooner, and calls have a new ring."
 msgstr "机器人更快开口说话，通话也有了新铃声。"
 
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Bots stay under your pointer when the sidebar changes."
-msgstr "侧栏变化时，机器人仍停在指针下方。"
-
 #: apps/web/src/components/tables/linked-bots-menu.tsx
 msgid "Bots that save records here"
 msgstr "在此保存记录的机器人"
@@ -11059,6 +11055,14 @@ msgstr "新消息"
 msgid "New mobile actions won't send data to these services. Runs already in progress and routines keep going until you stop them."
 msgstr "新的手机端操作不会向这些服务发送数据。正在执行的任务和例行任务会继续，直到你将其停止。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models from your provider show up without a Lares update."
+msgstr "无需更新 Lares，提供商的新模型就会显示。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "New models sooner"
+msgstr "更早用上新模型"
+
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "New open-work item"
 msgstr "新建待办事项"
@@ -15952,10 +15956,6 @@ msgstr "状态"
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
 msgstr "接通电源时，合上盖子也保持唤醒。睡眠、关机或电量耗尽仍会让它停止。"
-
-#: apps/web/src/components/whats-new/catalog.ts
-msgid "Steadier dragging"
-msgstr "拖动更稳定"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
