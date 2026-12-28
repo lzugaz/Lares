@@ -179,9 +179,11 @@ jobs:
           set -euo pipefail
           app="$(find "$PWD/apps/mobile/ios/build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
           du -sk "$app" | awk '{print "APP_SIZE_KB " $1}'
-          runtime="$(xcrun simctl list runtimes -j | node -p 'JSON.parse(require("fs").readFileSync(0)).runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).identifier')"
+          # The newest iOS runtime, and only the iPhones it runs.
+          xcrun simctl list runtimes -j > "$RUNNER_TEMP/runtimes.json"
+          runtime="$(node -p 'require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).identifier')"
           pick() {
-            xcrun simctl list devicetypes -j | RE="$1" node -p 'const t = JSON.parse(require("fs").readFileSync(0)).devicetypes.filter((d) => new RegExp(process.env.RE).test(d.name)); t.at(-1).identifier'
+            RE="$1" node -p 'const phones = require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).supportedDeviceTypes.filter((d) => new RegExp(process.env.RE).test(d.name)).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })); if (!phones.length) throw new Error("No iPhone matches " + process.env.RE); phones.at(-1).identifier'
           }
           status=0
           run() {
@@ -193,8 +195,8 @@ jobs:
             SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" pnpm ios:screenshots "$@" || status=1
             xcrun simctl shutdown "$udid"
           }
-          size=small; run small "$(pick '^iPhone (1[6-9]e|SE)')"
-          size=large; run large "$(pick '^iPhone 1[6-9] Pro Max$')" -- --section connect --section chats --section thread --section new-chat --section dark
+          size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"
+          size=large; large="$(pick '^iPhone [0-9]+ Pro Max$')"; run large "$large" -- --section connect --section chats --section thread --section new-chat --section dark
           exit "$status"
       - name: Print small copies of the screenshots
         if: always()
