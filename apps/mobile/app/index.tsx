@@ -28,6 +28,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AwayBrief } from "../components/inbox/away-brief";
 import { BotOrganizeModal } from "../components/inbox/bot-organize-modal";
 import { ActivitySection } from "../components/inbox/inbox-activity";
 import { InboxErrorState } from "../components/inbox/inbox-error-state";
@@ -164,13 +165,17 @@ export function HomeSession({
     subscribeOrganizationSwitch,
     organizationSwitchEpoch,
   );
+  const key = `${generation}:${ready}:${organizationEpoch}`;
   return (
-    <Home
-      key={`${generation}:${ready}:${organizationEpoch}`}
-      embedded={embedded}
-      onSelectSpace={onSelectSpace}
-      onShareSelect={onShareSelect}
-    />
+    <>
+      <Home
+        key={key}
+        embedded={embedded}
+        onSelectSpace={onSelectSpace}
+        onShareSelect={onShareSelect}
+      />
+      {onShareSelect ? null : <AwayBrief key={`away:${key}`} />}
+    </>
   );
 }
 

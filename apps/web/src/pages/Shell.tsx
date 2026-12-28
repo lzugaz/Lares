@@ -654,7 +654,7 @@ function SpaceShell({ sidebarScrollRef, page }: ShellProps) {
           if (active) void refreshThread(active.id);
         }}
       />
-      <StartupPrompts userId={userId} me={bootstrapMe} setMe={setBootstrapMe} />
+      <StartupPrompts {...{ userId, openSpaceChat }} me={bootstrapMe} setMe={setBootstrapMe} />
       <ShellSidebar
         scrollRef={sidebarScrollRef}
         isMobile={isMobileSidebar}

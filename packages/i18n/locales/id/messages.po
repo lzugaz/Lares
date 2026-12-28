@@ -2112,6 +2112,12 @@ msgstr "Alat integrasi"
 msgid "An MCP event"
 msgstr "Peristiwa MCP"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "dan {0} lainnya"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4270,6 +4276,7 @@ msgstr "Hubungkan {0}"
 msgid "Connect {app}"
 msgstr "Hubungkan {app}"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "Hubungkan {detail}"
@@ -7331,6 +7338,7 @@ msgstr "Disk terisi {percent}%"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7338,6 +7346,7 @@ msgstr "Disk terisi {percent}%"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7405,6 +7414,7 @@ msgstr "Selesai"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7424,6 +7434,7 @@ msgstr "Selesai"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8104,8 +8115,10 @@ msgstr "gagal"
 msgid "Failed"
 msgstr "Gagal"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Gagal"
@@ -8678,6 +8691,7 @@ msgstr "Haptik"
 msgid "Hardware keyboard"
 msgstr "Keyboard fisik"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "Ada pertanyaan"
@@ -10916,6 +10930,7 @@ msgstr "Nama dan istilah (opsional)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "Panggilan suara alami dengan kunci OpenAI Anda sendiri."
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Perlu koneksi"
@@ -10981,16 +10996,24 @@ msgstr "Perlu pengambilalihan"
 msgid "Needs you"
 msgstr "Membutuhkan Anda"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "Perlu Anda masuk"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "Perlu Anda ambil alih"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
+msgstr "Perlu persetujuan Anda"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
 msgstr "Perlu persetujuan Anda"
 
 #: packages/i18n/src/import-need.ts
@@ -16209,6 +16232,11 @@ msgstr "Ringkasan"
 msgid "Summaries and facts"
 msgstr "Ringkasan dan fakta"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "Ringkasan saat Anda kembali"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "Minggu"
@@ -18291,6 +18319,7 @@ msgstr "Menunggu persetujuan Anda"
 msgid "Waiting for your provider"
 msgstr "Menunggu penyedia Anda"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "Menunggu balasan Anda"
@@ -18524,6 +18553,11 @@ msgstr "Sumber pembayaran bot Anda."
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "LLM mana yang digunakan bot Anda."
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "Selagi Anda pergi"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"

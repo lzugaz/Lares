@@ -24,6 +24,10 @@ sign-in or an app to connect.
 > One bot per job works best: an inbox bot, a research bot, a bot for one client. Each keeps its own
 > history and memory, so it gets better at that job over time.
 
+## While you were away
+
+When you come back after at least three hours, a card lists what **Needs your OK**, what **Failed** and what got **Done** since you left, across your spaces. Tap a line to open its chat. It shows only your own work and chats you have not read, and nothing when nothing happened. Turn it off in Settings with **Summary when you come back**.
+
 ## Marketplace
 
 **Marketplace** has ready-made teams and bots. Open it from **+** beside your chats, or from

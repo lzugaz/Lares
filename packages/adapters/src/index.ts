@@ -339,7 +339,7 @@ export {
 export * from "./runs/lifecycle/work-activity.js";
 export { REPLY_WAITING_INSTRUCTIONS } from "./runs/waiting/reply-judge.prompt.js";
 export { waitingPath } from "./runs/waiting/waiting-reminders.js";
-export { waitingStates } from "./runs/waiting/waiting-state.js";
+export { type WaitingState, waitingStates } from "./runs/waiting/waiting-state.js";
 export * from "./runs/wakeups/background-job-handlers.js";
 export * from "./runs/wakeups/job-reconciler.js";
 export * from "./runs/wakeups/run-wakeup.js";

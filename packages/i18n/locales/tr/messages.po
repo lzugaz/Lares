@@ -2118,6 +2118,12 @@ msgstr "Bir entegrasyon aracı"
 msgid "An MCP event"
 msgstr "Bir MCP olayı"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "ve {0} tane daha"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4276,6 +4282,7 @@ msgstr "{0} bağla"
 msgid "Connect {app}"
 msgstr "{app} bağla"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "{detail} bağla"
@@ -7337,6 +7344,7 @@ msgstr "Disk %{percent} dolu"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7344,6 +7352,7 @@ msgstr "Disk %{percent} dolu"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7411,6 +7420,7 @@ msgstr "Bitti"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7430,6 +7440,7 @@ msgstr "Bitti"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8110,8 +8121,10 @@ msgstr "başarısız"
 msgid "Failed"
 msgstr "Başarısız"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Başarısız"
@@ -8684,6 +8697,7 @@ msgstr "Dokunsal geri bildirim"
 msgid "Hardware keyboard"
 msgstr "Donanım klavyesi"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "Bir sorusu var"
@@ -10922,6 +10936,7 @@ msgstr "Adlar ve terimler (isteğe bağlı)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "Kendi OpenAI anahtarınızla doğal sesli aramalar."
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Bağlantı gerekiyor"
@@ -10987,16 +11002,24 @@ msgstr "Devralma bekliyor"
 msgid "Needs you"
 msgstr "Seni bekliyor"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "Oturum açmanız gerekiyor"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "Kontrolü devralmanız gerekiyor"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
+msgstr "Onayınız gerekiyor"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
 msgstr "Onayınız gerekiyor"
 
 #: packages/i18n/src/import-need.ts
@@ -16215,6 +16238,11 @@ msgstr "Özetler"
 msgid "Summaries and facts"
 msgstr "Özetler ve bilgiler"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "Döndüğünüzde özet"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "Pazar"
@@ -18297,6 +18325,7 @@ msgstr "Onayınız bekleniyor"
 msgid "Waiting for your provider"
 msgstr "Sağlayıcın bekleniyor"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "Yanıtınız bekleniyor"
@@ -18530,6 +18559,11 @@ msgstr "Botlarının ödemeyi nereden yaptığı."
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "Botlarının hangi LLM'leri kullandığı."
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "Siz yokken"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"

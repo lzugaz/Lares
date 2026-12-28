@@ -2118,6 +2118,12 @@ msgstr "Một công cụ tích hợp"
 msgid "An MCP event"
 msgstr "Một sự kiện MCP"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "và {0} mục khác"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4276,6 +4282,7 @@ msgstr "Kết nối {0}"
 msgid "Connect {app}"
 msgstr "Kết nối {app}"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "Kết nối {detail}"
@@ -7337,6 +7344,7 @@ msgstr "Đĩa đã đầy {percent}%"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7344,6 +7352,7 @@ msgstr "Đĩa đã đầy {percent}%"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7411,6 +7420,7 @@ msgstr "Xong"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7430,6 +7440,7 @@ msgstr "Xong"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8110,8 +8121,10 @@ msgstr "thất bại"
 msgid "Failed"
 msgstr "Thất bại"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Thất bại"
@@ -8684,6 +8697,7 @@ msgstr "Rung phản hồi"
 msgid "Hardware keyboard"
 msgstr "Bàn phím vật lý"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "Có câu hỏi"
@@ -10922,6 +10936,7 @@ msgstr "Tên riêng và thuật ngữ (tuỳ chọn)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "Cuộc gọi thoại tự nhiên bằng khóa OpenAI của riêng bạn."
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Cần kết nối"
@@ -10987,17 +11002,25 @@ msgstr "Cần tiếp quản"
 msgid "Needs you"
 msgstr "Cần bạn"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "Cần bạn đăng nhập"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "Cần bạn tiếp quản"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
 msgstr "Cần bạn phê duyệt"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
+msgstr "Cần bạn đồng ý"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -16215,6 +16238,11 @@ msgstr "Tóm tắt"
 msgid "Summaries and facts"
 msgstr "Tóm tắt và dữ kiện"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "Tóm tắt khi bạn quay lại"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "Chủ Nhật"
@@ -18297,6 +18325,7 @@ msgstr "Đang chờ bạn phê duyệt"
 msgid "Waiting for your provider"
 msgstr "Đang chờ nhà cung cấp của bạn"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "Đang chờ bạn trả lời"
@@ -18530,6 +18559,11 @@ msgstr "Nguồn thanh toán cho trợ lý của bạn."
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "Các LLM mà trợ lý của bạn dùng."
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "Trong lúc bạn đi vắng"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"

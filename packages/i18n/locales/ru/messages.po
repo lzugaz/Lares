@@ -2118,6 +2118,12 @@ msgstr "Инструмент интеграции"
 msgid "An MCP event"
 msgstr "Событие MCP"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "и ещё {0}"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4276,6 +4282,7 @@ msgstr "Подключить {0}"
 msgid "Connect {app}"
 msgstr "Подключить {app}"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "Подключить {detail}"
@@ -7337,6 +7344,7 @@ msgstr "Диск заполнен на {percent}%"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7344,6 +7352,7 @@ msgstr "Диск заполнен на {percent}%"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7411,6 +7420,7 @@ msgstr "Готово"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7430,6 +7440,7 @@ msgstr "Готово"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8110,8 +8121,10 @@ msgstr "неуспешный"
 msgid "Failed"
 msgstr "Ошибка"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Ошибка"
@@ -8684,6 +8697,7 @@ msgstr "Тактильный отклик"
 msgid "Hardware keyboard"
 msgstr "Аппаратная клавиатура"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "Есть вопрос"
@@ -10922,6 +10936,7 @@ msgstr "Имена и термины (необязательно)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "Естественные голосовые звонки с вашим ключом OpenAI."
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Нужно подключение"
@@ -10987,17 +11002,25 @@ msgstr "Нужно взять управление"
 msgid "Needs you"
 msgstr "Требуется ваше участие"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "Нужно, чтобы вы вошли"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "Нужно, чтобы вы взяли управление"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
 msgstr "Нужно ваше одобрение"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
+msgstr "Нужно ваше согласие"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -16215,6 +16238,11 @@ msgstr "Сводки"
 msgid "Summaries and facts"
 msgstr "Сводки и факты"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "Сводка при возвращении"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "воскресенье"
@@ -18297,6 +18325,7 @@ msgstr "Ждёт вашего одобрения"
 msgid "Waiting for your provider"
 msgstr "Ожидание вашего поставщика"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "Ждёт вашего ответа"
@@ -18530,6 +18559,11 @@ msgstr "Откуда ваши боты платят."
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "Какие LLM используют ваши боты."
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "Пока вас не было"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"

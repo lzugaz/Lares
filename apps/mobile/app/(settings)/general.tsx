@@ -231,6 +231,16 @@ export default function General() {
       />
     );
 
+  const awaySwitch =
+    me?.chatPreferences?.awayBrief === undefined ? null : (
+      <SettingsSwitch
+        label={t`Summary when you come back`}
+        value={me.chatPreferences.awayBrief}
+        disabled={chatSaveDisabled}
+        onChange={(awayBrief) => chatSave.run({ awayBrief })}
+      />
+    );
+
   return (
     <SafeAreaView edges={["bottom"]} style={styles.screen}>
       <ScrollView
@@ -319,6 +329,7 @@ export default function General() {
               }
             />
             {soundSwitch}
+            {awaySwitch}
             {hasLiveUpdateSettings() ? (
               <SettingsRow
                 accessibilityRole="button"
@@ -333,9 +344,10 @@ export default function General() {
             />
             {notificationError ? <Text style={styles.error}>{notificationError}</Text> : null}
           </SettingsGroup>
-        ) : soundSwitch ? (
+        ) : soundSwitch || awaySwitch ? (
           <SettingsGroup accessibilityLabel={t`Notifications`} label={t`Notifications`}>
             {soundSwitch}
+            {awaySwitch}
           </SettingsGroup>
         ) : null}
 

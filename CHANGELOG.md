@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
 - **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
 - **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
+- **While you were away.** When you come back after a few hours, one short card shows what needs your OK, what failed and what got done since you left. Each line opens its chat, and once you have seen it, it does not come back on your other devices. Turn it off in Settings.
 
 ### Fixed
 

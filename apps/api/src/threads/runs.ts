@@ -78,6 +78,25 @@ export function activityNotificationsEnabled(
   return groupId !== null || notifyOnFinish;
 }
 
+/**
+ * Runs in chats the person can open: never another member's private chat, nor a direct chat the
+ * bot's current mode hides.
+ */
+export function openRunWhere(userId: string) {
+  return {
+    thread: memberVisibleWhere(userId),
+    AND: [
+      {
+        OR: [
+          { thread: { groupId: { not: null } } },
+          { thread: { memberUserId: null }, bot: { conversationMode: { not: "private" } } },
+          { thread: { memberUserId: userId }, bot: { conversationMode: "private" } },
+        ],
+      },
+    ],
+  } satisfies Prisma.RunWhereInput;
+}
+
 export async function listSpaceRuns(
   prisma: PrismaClient,
   actor: Actor,
@@ -93,18 +112,7 @@ export async function listSpaceRuns(
     where: {
       spaceId: actor.spaceId,
       bot: { archivedAt: null },
-      // Another member's private chat never shows up in anyone else's activity, nor a direct
-      // chat the bot's current mode hides.
-      thread: memberVisibleWhere(actor.userId),
-      AND: [
-        {
-          OR: [
-            { thread: { groupId: { not: null } } },
-            { thread: { memberUserId: null }, bot: { conversationMode: { not: "private" } } },
-            { thread: { memberUserId: actor.userId }, bot: { conversationMode: "private" } },
-          ],
-        },
-      ],
+      ...openRunWhere(actor.userId),
       trigger: { notIn: [...ACTIVITY_HIDDEN_TRIGGERS] },
       status: { in: statuses },
       ...(filter === "recent"

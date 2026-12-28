@@ -8,23 +8,10 @@ import { ActivitySection } from "../../space/ActivityList";
 
 const NONE: WaitingEntry[] = [];
 
-/** Everything a bot needs the person for, across their Spaces. Hidden when nothing does. */
-export function WaitingList({
-  toggledSections,
-  onToggleSection,
-  onOpen,
-}: {
-  toggledSections: ReadonlySet<string>;
-  onToggleSection: (key: string) => void;
-  onOpen: (entry: WaitingEntry) => void;
-}) {
+/** What a bot is waiting on the person for, in a few words. */
+export function useWaitingNeedLabel() {
   const { t } = useLingui();
-  const queries = useSpaceQueries();
-  const entries =
-    useQuery(queries.waiting.list.queryOptions({ refetchOnWindowFocus: "always" })).data?.entries ??
-    NONE;
-  if (!entries.length) return null;
-  const need = ({ need, detail }: WaitingEntry) => {
+  return ({ need, detail }: WaitingEntry) => {
     switch (need) {
       case "approval":
         return t`Needs your approval`;
@@ -42,6 +29,25 @@ export function WaitingList({
         return t`Failed`;
     }
   };
+}
+
+/** Everything a bot needs the person for, across their Spaces. Hidden when nothing does. */
+export function WaitingList({
+  toggledSections,
+  onToggleSection,
+  onOpen,
+}: {
+  toggledSections: ReadonlySet<string>;
+  onToggleSection: (key: string) => void;
+  onOpen: (entry: WaitingEntry) => void;
+}) {
+  const { t } = useLingui();
+  const queries = useSpaceQueries();
+  const entries =
+    useQuery(queries.waiting.list.queryOptions({ refetchOnWindowFocus: "always" })).data?.entries ??
+    NONE;
+  const need = useWaitingNeedLabel();
+  if (!entries.length) return null;
   return (
     <div data-testid="waiting-list">
       <ActivitySection

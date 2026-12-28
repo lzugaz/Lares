@@ -51,6 +51,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         ...chatPreferencesSelect,
         notificationSounds: true,
         botCalls: true,
+        awayBrief: true,
         labs: true,
         privacyMode: true,
         signupSurvey: { select: { userId: true } },

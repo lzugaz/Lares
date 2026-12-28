@@ -15,7 +15,7 @@ const WaitingNeedSchema = z.enum([
 ]);
 export type WaitingNeed = z.infer<typeof WaitingNeedSchema>;
 
-const WaitingEntrySchema = z.object({
+export const WaitingEntrySchema = z.object({
   id: Id,
   need: WaitingNeedSchema,
   /** The question, app name or error; empty for approvals, whose card says what they do. */

@@ -2112,6 +2112,12 @@ msgstr "Uno strumento di integrazione"
 msgid "An MCP event"
 msgstr "Un evento MCP"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "e altri {0}"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4270,6 +4276,7 @@ msgstr "Connetti {0}"
 msgid "Connect {app}"
 msgstr "Connetti {app}"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "Collega {detail}"
@@ -7331,6 +7338,7 @@ msgstr "Disco pieno al {percent}%"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7338,6 +7346,7 @@ msgstr "Disco pieno al {percent}%"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7405,6 +7414,7 @@ msgstr "Fatto"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7424,6 +7434,7 @@ msgstr "Fatto"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8104,8 +8115,10 @@ msgstr "non riuscito"
 msgid "Failed"
 msgstr "Non riuscito"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "Non riuscito"
@@ -8678,6 +8691,7 @@ msgstr "Feedback aptico"
 msgid "Hardware keyboard"
 msgstr "Tastiera fisica"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "Ha una domanda"
@@ -10916,6 +10930,7 @@ msgstr "Nomi e termini (facoltativo)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "Chiamate vocali naturali con la tua chiave OpenAI."
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "Serve un collegamento"
@@ -10981,17 +10996,25 @@ msgstr "Richiede presa di controllo"
 msgid "Needs you"
 msgstr "Ha bisogno di te"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "Serve il tuo accesso"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "Serve che tu prenda il controllo"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
 msgstr "Serve la tua approvazione"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
+msgstr "Serve il tuo OK"
 
 #: packages/i18n/src/import-need.ts
 msgid "Needs: {names}"
@@ -16209,6 +16232,11 @@ msgstr "Riepiloghi"
 msgid "Summaries and facts"
 msgstr "Riepiloghi e fatti"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "Riepilogo al tuo ritorno"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "Domenica"
@@ -18291,6 +18319,7 @@ msgstr "In attesa della tua approvazione"
 msgid "Waiting for your provider"
 msgstr "In attesa del tuo provider"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "In attesa della tua risposta"
@@ -18524,6 +18553,11 @@ msgstr "Da dove pagano i tuoi bot."
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "Quali LLM usano i tuoi bot."
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "Mentre non c'eri"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"

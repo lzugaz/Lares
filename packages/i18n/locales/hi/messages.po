@@ -2118,6 +2118,12 @@ msgstr "एक इंटीग्रेशन टूल"
 msgid "An MCP event"
 msgstr "एक MCP इवेंट"
 
+#. placeholder {0}: part.more
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "and {0} more"
+msgstr "और {0}"
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "And {more} more"
@@ -4276,6 +4282,7 @@ msgstr "{0} कनेक्ट करें"
 msgid "Connect {app}"
 msgstr "{app} कनेक्ट करें"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Connect {detail}"
 msgstr "{detail} कनेक्ट करें"
@@ -7337,6 +7344,7 @@ msgstr "डिस्क {percent}% भरी है"
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/computers/computer-update-progress.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
 #: apps/web/src/components/account/PasskeyOffer.tsx
@@ -7344,6 +7352,7 @@ msgstr "डिस्क {percent}% भरी है"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 #: apps/web/src/pages/shell/computers/computer-panel.tsx
 msgid "Dismiss"
@@ -7411,6 +7420,7 @@ msgstr "पूर्ण"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/mobile/components/cards/ImportSetupCard.tsx
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/messages/select-text-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/mobile/components/thread/routine-event-row.tsx
@@ -7430,6 +7440,7 @@ msgstr "पूर्ण"
 #: apps/web/src/components/vault/VaultImport.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 #: apps/web/src/pages/shell/bots/import-setup-card.tsx
@@ -8110,8 +8121,10 @@ msgstr "असफल"
 msgid "Failed"
 msgstr "असफल"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Failed"
 msgstr "विफल"
@@ -8684,6 +8697,7 @@ msgstr "हैप्टिक्स"
 msgid "Hardware keyboard"
 msgstr "हार्डवेयर कीबोर्ड"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Has a question"
 msgstr "एक सवाल है"
@@ -10922,6 +10936,7 @@ msgstr "नाम और शब्द (वैकल्पिक)"
 msgid "Natural voice calls with your own OpenAI key."
 msgstr "आपकी अपनी OpenAI कुंजी से स्वाभाविक वॉइस कॉल।"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs a connection"
 msgstr "कनेक्शन चाहिए"
@@ -10987,16 +11002,24 @@ msgstr "नियंत्रण लेना ज़रूरी"
 msgid "Needs you"
 msgstr "आपकी ज़रूरत है"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to sign in"
 msgstr "आपका साइन इन चाहिए"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs you to take over"
 msgstr "आपको नियंत्रण लेना होगा"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Needs your approval"
+msgstr "आपकी मंज़ूरी चाहिए"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "Needs your OK"
 msgstr "आपकी मंज़ूरी चाहिए"
 
 #: packages/i18n/src/import-need.ts
@@ -16215,6 +16238,11 @@ msgstr "सारांश"
 msgid "Summaries and facts"
 msgstr "सारांश और तथ्य"
 
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+msgid "Summary when you come back"
+msgstr "वापस आने पर सारांश"
+
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "रविवार"
@@ -18297,6 +18325,7 @@ msgstr "आपकी मंज़ूरी का इंतज़ार"
 msgid "Waiting for your provider"
 msgstr "आपके प्रोवाइडर की प्रतीक्षा"
 
+#: apps/mobile/components/inbox/away-brief.tsx
 #: apps/web/src/pages/shell/sidebar/waiting-list.tsx
 msgid "Waiting for your reply"
 msgstr "आपके जवाब का इंतज़ार है"
@@ -18530,6 +18559,11 @@ msgstr "आपके बॉट कहाँ से भुगतान करत�
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Which LLMs your bots use."
 msgstr "आपके बॉट कौन से LLM उपयोग करते हैं।"
+
+#: apps/mobile/components/inbox/away-brief.tsx
+#: apps/web/src/pages/shell/away-brief.tsx
+msgid "While you were away"
+msgstr "जब आप दूर थे"
 
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Who can open this page"
