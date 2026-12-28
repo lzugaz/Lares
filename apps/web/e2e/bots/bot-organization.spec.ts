@@ -160,6 +160,10 @@ test("the chat with the newest message is on top, and moves up without a reload"
   await page.mouse.move(1, 1);
   await captureScreenshot(page, testInfo, "sidebar-newest-first");
 
+  // Both ends of a drag must stay in view. If the list scrolls between the press and the first
+  // move, the browser drags whichever row has slid under the pointer, so give it all the rows.
+  await page.setViewportSize({ width: 1280, height: 900 });
+
   // A settings change is no message, and a drop on a neighbour leaves the order alone.
   await rpc(page, "bots/update", { botId: beta.id, description: "Reviews drafts" });
   await row(beta.id).dragTo(row(alpha.id));
