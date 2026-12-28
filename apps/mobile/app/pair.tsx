@@ -1,11 +1,22 @@
 import { parsePhonePairingParams, parsePhonePairingUrl } from "@lares/contracts";
+import { bestEffort } from "@lares/logging/best-effort";
 import { useLingui } from "@lingui/react/macro";
+import { useCameraPermissions } from "expo-camera";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Linking,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NativeActionButton } from "../components/native/native-action-button";
 import { cancelHeaderOptions } from "../components/native/sheet-header";
+import { PairingScanner } from "../components/pairing/pairing-scanner";
 import { displaySavedServer } from "../lib/api/endpoint";
 import { errorText } from "../lib/api/user-error";
 import { pairWithDesktopServer } from "../lib/auth/phone-pairing";
@@ -39,6 +50,17 @@ export default function PairScreen() {
   const [error, setError] = useState<string | null>(null);
   const active = useRef(true);
   const pairingAbort = useRef<AbortController | null>(null);
+
+  // Scanning comes first; pasting is chosen, or all that is left without a camera.
+  const [permission, requestPermission] = useCameraPermissions();
+  const [pasting, setPasting] = useState(false);
+  const [noCamera, setNoCamera] = useState(false);
+  const askCamera = !fromLink && permission?.status === "undetermined";
+  useEffect(() => {
+    if (askCamera) void bestEffort("ask for the camera", requestPermission());
+  }, [askCamera]);
+  const denied = permission?.status === "denied";
+  const paste = pasting || denied || noCamera;
 
   useEffect(() => {
     return () => {
@@ -129,42 +151,63 @@ export default function PairScreen() {
           keyboardShouldPersistTaps="handled"
         >
           {!fromLink ? (
-            <>
-              <View style={{ gap: 8 }}>
-                <Text style={{ color: tokens.mutedForeground, fontSize: 14, lineHeight: 20 }}>
-                  {t`Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead.`}
-                </Text>
-                <Text style={{ color: tokens.mutedForeground, fontSize: 14, lineHeight: 20 }}>
-                  {t`In the Lares desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below.`}
-                </Text>
-              </View>
-              <TextInput
-                testID="pairing-link-input"
-                accessibilityLabel={t`Pairing link`}
-                autoCapitalize="none"
-                autoComplete="off"
-                autoCorrect={false}
-                editable={!busy}
-                onChangeText={(value) => {
-                  setPastedLink(value);
-                  setError(null);
-                }}
-                onSubmitEditing={() => {
-                  if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
-                }}
-                placeholder="lares://pair?…"
-                placeholderTextColor={tokens.mutedForeground}
-                returnKeyType="go"
-                style={{
-                  backgroundColor: tokens.muted,
-                  borderRadius: 13,
-                  padding: 16,
-                  color: tokens.foreground,
-                  fontSize: 16,
-                }}
-                value={pastedLink}
+            <Text style={{ color: tokens.mutedForeground, fontSize: 14, lineHeight: 20 }}>
+              {t`In the Lares desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below.`}
+            </Text>
+          ) : null}
+
+          {!fromLink && !paste && permission?.granted && !pastedLink ? (
+            <PairingScanner
+              onLink={(link) => {
+                setPastedLink(link);
+                setError(null);
+                announceToScreenReader(t`Code scanned`);
+              }}
+              onUnavailable={() => setNoCamera(true)}
+            />
+          ) : null}
+
+          {!fromLink && denied ? (
+            <View style={{ gap: 8 }}>
+              <Text style={{ color: tokens.foreground, fontSize: 14, lineHeight: 20 }}>
+                {t`Camera access is off.`}
+              </Text>
+              <NativeActionButton
+                label={t`Open Settings`}
+                prominence="secondary"
+                size="compact"
+                onPress={() => void bestEffort("open settings", Linking.openSettings())}
               />
-            </>
+            </View>
+          ) : null}
+
+          {!fromLink && paste ? (
+            <TextInput
+              testID="pairing-link-input"
+              accessibilityLabel={t`Pairing link`}
+              autoCapitalize="none"
+              autoComplete="off"
+              autoCorrect={false}
+              editable={!busy}
+              onChangeText={(value) => {
+                setPastedLink(value);
+                setError(null);
+              }}
+              onSubmitEditing={() => {
+                if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
+              }}
+              placeholder="lares://pair?…"
+              placeholderTextColor={tokens.mutedForeground}
+              returnKeyType="go"
+              style={{
+                backgroundColor: tokens.muted,
+                borderRadius: 13,
+                padding: 16,
+                color: tokens.foreground,
+                fontSize: 16,
+              }}
+              value={pastedLink}
+            />
           ) : null}
 
           {parsed?.ok ? (
@@ -200,13 +243,29 @@ export default function PairScreen() {
             </Text>
           ) : null}
 
-          <NativeActionButton
-            disabled={busy || !parsed?.ok}
-            label={busy ? t`Connecting…` : t`Connect`}
-            onPress={() => {
-              if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
-            }}
-          />
+          {paste || parsed ? (
+            <NativeActionButton
+              disabled={busy || !parsed?.ok}
+              label={busy ? t`Connecting…` : t`Connect`}
+              onPress={() => {
+                if (parsed?.ok) connect.run({ server: parsed.server, code: parsed.code });
+              }}
+            />
+          ) : null}
+
+          {!fromLink && !denied && !noCamera ? (
+            <NativeActionButton
+              disabled={busy}
+              label={paste || pastedLink ? t`Scan QR code` : t`Paste a link instead`}
+              prominence="secondary"
+              onPress={() => {
+                const scan = paste || Boolean(pastedLink);
+                setPasting(!scan);
+                setPastedLink("");
+                setError(null);
+              }}
+            />
+          ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

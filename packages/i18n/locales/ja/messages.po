@@ -2612,6 +2612,10 @@ msgstr "通話、音声入力、返信の読み上げ。"
 msgid "Camera"
 msgstr "カメラ"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "カメラへのアクセスがオフです。"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "サインインせずに閲覧できます"
@@ -2896,6 +2900,14 @@ msgstr "アップデートを確認"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "状況を確認してください。"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "パソコンがスリープしておらず Lares が開いていること、このスマートフォンが同じ Wi-Fi に接続していること、設定で Lares にローカルネットワークの使用が許可されていること、ファイアウォールがブロックしていないことを確認してください。"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "パソコンがスリープしておらず Lares が実行中で、このスマートフォンがオンラインであることを確認してください。"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3327,6 +3339,10 @@ msgstr "{host}からのコード"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "テスト通知のコード"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "コードを読み取りました"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9864,10 +9880,6 @@ msgstr "{codeHost}から送られたコードのみを入力してください�
 msgid "Only enter a code {host} sent you."
 msgstr "{host} から送られたコードだけを入力してください。"
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "お使いのコンピューターでローカルに実行しているLares専用です。サーバーを使用している場合は、前の画面でそのアドレスを入力してください。"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "自分のみ"
@@ -10039,6 +10051,7 @@ msgstr "写真 {0}/{1} を開く"
 msgid "Open settings"
 msgstr "設定を開く"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "「設定」を開く"
@@ -10398,6 +10411,10 @@ msgstr "パスワードが一致しません"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "支払い期限超過"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "代わりにリンクを貼り付ける"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10889,6 +10906,10 @@ msgstr "プルリクエスト"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "プルリクエスト"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "QR コードスキャナー"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12073,6 +12094,10 @@ msgstr "「はい」か「いいえ」、または文章で答えてください
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "QR コードを読み取るか{app}を開き、10分以内に<0>{code}</0>を<1>{address}</1>に送信してください。"
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "QR コードをスキャン"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

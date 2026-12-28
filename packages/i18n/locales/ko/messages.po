@@ -2612,6 +2612,10 @@ msgstr "통화, 받아쓰기, 답장 소리 내어 읽기."
 msgid "Camera"
 msgstr "카메라"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "카메라 접근이 꺼져 있습니다."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "로그인 없이 볼 수 있음"
@@ -2896,6 +2900,14 @@ msgstr "업데이트 확인"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "확인해 주세요."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "컴퓨터가 켜져 있고 Lares가 열려 있는지, 휴대폰이 같은 Wi-Fi에 있는지, 휴대폰 설정에서 Lares의 로컬 네트워크 사용이 허용되었는지, 방화벽이 차단하지 않는지 확인하세요."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "컴퓨터가 켜져 있고 Lares가 실행 중이며 휴대폰이 온라인인지 확인하세요."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3327,6 +3339,10 @@ msgstr "{host}의 코드"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "테스트 알림의 코드"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "코드를 스캔했습니다"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9864,10 +9880,6 @@ msgstr "{codeHost}에서 보낸 코드만 입력하세요."
 msgid "Only enter a code {host} sent you."
 msgstr "{host}에서 보낸 코드만 입력하세요."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "컴퓨터에서 로컬로 실행 중인 Lares 전용입니다. 서버를 사용하는 경우 이전 화면에서 서버 주소를 입력하세요."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "나만"
@@ -10039,6 +10051,7 @@ msgstr "사진 {0}/{1} 열기"
 msgid "Open settings"
 msgstr "설정 열기"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "설정 열기"
@@ -10398,6 +10411,10 @@ msgstr "비밀번호가 일치하지 않습니다"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "연체"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "대신 링크 붙여넣기"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10889,6 +10906,10 @@ msgstr "풀 리퀘스트"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "풀 리퀘스트"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "QR 코드 스캐너"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12073,6 +12094,10 @@ msgstr "예 또는 아니요로 답하거나 문장으로 답해 주세요."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "QR 코드를 스캔하거나 {app} 앱을 열어 10분 이내에 <0>{code}</0> 코드를 <1>{address}</1> 주소로 보내세요."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "QR 코드 스캔"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

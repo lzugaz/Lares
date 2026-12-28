@@ -2606,6 +2606,10 @@ msgstr "การโทร การพิมพ์ด้วยเสียง �
 msgid "Camera"
 msgstr "กล้อง"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "ปิดการเข้าถึงกล้องอยู่"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "ดูได้โดยไม่ต้องเข้าสู่ระบบ"
@@ -2890,6 +2894,14 @@ msgstr "ตรวจสอบการอัปเดต"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "ตรวจสอบสถานการณ์"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "ตรวจสอบว่าคอมพิวเตอร์เปิดอยู่และเปิด Lares ไว้ โทรศัพท์อยู่ใน Wi-Fi เดียวกัน อนุญาตให้ Lares ใช้เครือข่ายภายในในการตั้งค่าโทรศัพท์ และไม่มีไฟร์วอลล์บล็อกอยู่"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "ตรวจสอบว่าคอมพิวเตอร์เปิดอยู่ Lares กำลังทำงาน และโทรศัพท์ออนไลน์อยู่"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3321,6 +3333,10 @@ msgstr "รหัสจาก {host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "รหัสจากการแจ้งเตือนทดสอบ"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "สแกนโค้ดแล้ว"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9858,10 +9874,6 @@ msgstr "กรอกเฉพาะรหัสที่ {codeHost} ส่งใ
 msgid "Only enter a code {host} sent you."
 msgstr "กรอกเฉพาะรหัสที่ {host} ส่งให้เท่านั้น"
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "สำหรับ Lares ที่รันอยู่บนคอมพิวเตอร์ของคุณเท่านั้น หากคุณใช้เซิร์ฟเวอร์ ให้ป้อนที่อยู่ของเซิร์ฟเวอร์ในหน้าจอก่อนหน้าแทน"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "เฉพาะฉัน"
@@ -10033,6 +10045,7 @@ msgstr "เปิดรูปภาพที่ {0} จาก {1}"
 msgid "Open settings"
 msgstr "เปิดการตั้งค่า"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "เปิดการตั้งค่า"
@@ -10392,6 +10405,10 @@ msgstr "รหัสผ่านไม่ตรงกัน"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "เกินกำหนดชำระ"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "วางลิงก์แทน"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10883,6 +10900,10 @@ msgstr "pull request"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull request"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "ตัวสแกนคิวอาร์โค้ด"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12067,6 +12088,10 @@ msgstr "ตอบใช่หรือไม่ หรือตอบเป็�
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "สแกนโค้ดหรือเปิด {app} เพื่อส่ง <0>{code}</0> ไปยัง <1>{address}</1> ภายใน 10 นาที"
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "สแกนคิวอาร์โค้ด"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

@@ -2613,6 +2613,10 @@ msgstr "通話、語音輸入和朗讀回覆。"
 msgid "Camera"
 msgstr "相機"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "相機存取權已關閉。"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "無需登入即可檢視"
@@ -2897,6 +2901,14 @@ msgstr "檢查更新"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "匯報近況。"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "請確認電腦未休眠且 Lares 已開啟，手機與電腦在同一個 Wi-Fi，手機設定中允許 Lares 使用區域網路，且沒有防火牆阻擋。"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "請確認電腦未休眠且 Lares 正在執行，手機已連上網路。"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3328,6 +3340,10 @@ msgstr "來自 {host} 的驗證碼"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "測試通知中的代碼"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "已掃描條碼"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9865,10 +9881,6 @@ msgstr "僅輸入 {codeHost} 傳給你的驗證碼。"
 msgid "Only enter a code {host} sent you."
 msgstr "僅輸入 {host} 傳給你的驗證碼。"
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "僅適用於在你的電腦上本機執行的 Lares。如果你使用伺服器，請改在上一個畫面輸入其位址。"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "僅限我"
@@ -10040,6 +10052,7 @@ msgstr "開啟第 {0} 張照片，共 {1} 張"
 msgid "Open settings"
 msgstr "開啟設定"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "打開設定"
@@ -10399,6 +10412,10 @@ msgstr "兩次密碼不一致"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "付款逾期"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "改為貼上連結"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10890,6 +10907,10 @@ msgstr "pull request"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull request"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "QR Code 掃描器"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12074,6 +12095,10 @@ msgstr "回答是或否，或一句話說明。"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "掃描 QR 碼或開啟 {app}，在 10 分鐘內將 <0>{code}</0> 傳送到 <1>{address}</1>。"
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "掃描 QR Code"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

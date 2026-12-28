@@ -2612,6 +2612,10 @@ msgstr "Cuộc gọi, đọc chính tả và đọc to câu trả lời."
 msgid "Camera"
 msgstr "Máy ảnh"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "Quyền truy cập camera đang tắt."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Có thể xem mà không cần đăng nhập"
@@ -2896,6 +2900,14 @@ msgstr "Kiểm tra cập nhật"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "Ghé xem."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "Kiểm tra xem máy tính đang bật và Lares đang mở, điện thoại cùng mạng Wi-Fi, Lares được phép dùng mạng cục bộ trong cài đặt điện thoại và không bị tường lửa chặn."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "Kiểm tra xem máy tính đang bật, Lares đang chạy và điện thoại đang trực tuyến."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3327,6 +3339,10 @@ msgstr "Mã từ {host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "Mã từ thông báo thử"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "Đã quét mã"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9864,10 +9880,6 @@ msgstr "Chỉ nhập mã do {codeHost} gửi cho bạn."
 msgid "Only enter a code {host} sent you."
 msgstr "Chỉ nhập mã do {host} gửi cho bạn."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Chỉ dành cho Lares chạy cục bộ trên máy tính của bạn. Nếu bạn dùng máy chủ, hãy nhập địa chỉ của máy chủ ở màn hình trước."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "Chỉ mình tôi"
@@ -10039,6 +10051,7 @@ msgstr "Mở ảnh {0}/{1}"
 msgid "Open settings"
 msgstr "Mở cài đặt"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "Mở Cài đặt"
@@ -10398,6 +10411,10 @@ msgstr "Mật khẩu không khớp"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "Quá hạn"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "Dán liên kết thay thế"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10889,6 +10906,10 @@ msgstr "pull request"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull request"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "Trình quét mã QR"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12073,6 +12094,10 @@ msgstr "Nói có hoặc không, hoặc trả lời bằng một câu."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "Quét mã hoặc mở {app} để gửi <0>{code}</0> đến <1>{address}</1> trong vòng 10 phút."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "Quét mã QR"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

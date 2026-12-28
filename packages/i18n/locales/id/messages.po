@@ -2606,6 +2606,10 @@ msgstr "Panggilan, dikte, dan balasan dibacakan dengan lantang."
 msgid "Camera"
 msgstr "Kamera"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "Akses kamera mati."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Dapat melihat tanpa masuk"
@@ -2890,6 +2894,14 @@ msgstr "Periksa pembaruan"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "Lapor masuk."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "Pastikan komputer Anda aktif dengan Lares terbuka, ponsel ini di Wi-Fi yang sama, Lares diizinkan memakai jaringan lokal di pengaturan ponsel, dan tidak ada firewall yang memblokirnya."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "Pastikan komputer Anda aktif dengan Lares berjalan dan ponsel ini daring."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3321,6 +3333,10 @@ msgstr "Kode dari {host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "Kode dari notifikasi uji"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "Kode dipindai"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9858,10 +9874,6 @@ msgstr "Hanya masukkan kode yang dikirimkan {codeHost} kepada Anda."
 msgid "Only enter a code {host} sent you."
 msgstr "Hanya masukkan kode yang dikirimkan {host} kepada Anda."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Hanya untuk Lares yang berjalan secara lokal di komputer Anda. Jika Anda menggunakan server, masukkan alamatnya di layar sebelumnya."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "Hanya saya"
@@ -10033,6 +10045,7 @@ msgstr "Buka foto {0} dari {1}"
 msgid "Open settings"
 msgstr "Buka pengaturan"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "Buka Pengaturan"
@@ -10392,6 +10405,10 @@ msgstr "Kata sandi tidak cocok"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "Lewat jatuh tempo"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "Tempel tautan saja"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10883,6 +10900,10 @@ msgstr "pull request"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull request"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "Pemindai kode QR"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12067,6 +12088,10 @@ msgstr "Jawab ya atau tidak, atau jawab dalam satu kalimat."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "Pindai kode QR atau buka {app} untuk mengirim <0>{code}</0> ke <1>{address}</1> dalam waktu 10 menit."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "Pindai kode QR"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

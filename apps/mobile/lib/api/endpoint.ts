@@ -1,6 +1,7 @@
 import { isPrivateNetworkHost } from "@lares/contracts";
 import { cancelResponseBody, readBoundedJsonResponse, withAbort } from "@lares/core";
 import { t } from "@lingui/core/macro";
+import { reachHelp } from "./reach-help";
 import { DEFAULT_API, HAS_DEFAULT_SERVER, LOCAL_API } from "./server-config";
 
 export const API_PROBE_TIMEOUT_MS = 8_000;
@@ -114,7 +115,7 @@ export async function probeApiBase(
     }
     return parsed;
   } catch {
-    return { ok: false, error: t`Could not reach that server` };
+    return { ok: false, error: `${t`Could not reach that server`}. ${reachHelp(parsed.url)}` };
   } finally {
     clearTimeout(timer);
   }

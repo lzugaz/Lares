@@ -137,6 +137,8 @@ jobs:
 
   ios-walkthrough:
     name: iPhone walkthrough (Simulator)
+    # Manual only: it holds a Mac runner for more than an hour.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: xcode-27
     timeout-minutes: 150
     env:
@@ -187,6 +189,8 @@ jobs:
           pick() {
             RE="$1" node -p 'const phones = require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).supportedDeviceTypes.filter((d) => new RegExp(process.env.RE).test(d.name)).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })); if (!phones.length) throw new Error("No iPhone matches " + process.env.RE); phones.at(-1).identifier'
           }
+          # Once, before a Simulator competes for the machine: pnpm has a 30 second limit on its own start.
+          pnpm --filter @lares/db generate
           status=0
           run() {
             udid="$(xcrun simctl create "lares-$1" "$2" "$runtime")"
@@ -194,7 +198,7 @@ jobs:
             xcrun simctl bootstatus "$udid" -b >/dev/null
             xcrun simctl install "$udid" "$app"
             shift 2
-            SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" pnpm ios:screenshots "$@" || status=1
+            SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-app-screenshots.ts "$@" || status=1
             xcrun simctl shutdown "$udid"
           }
           size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"

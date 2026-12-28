@@ -2607,6 +2607,10 @@ msgstr "Виклики, диктування й читання відповід�
 msgid "Camera"
 msgstr "Камера"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "Доступ до камери вимкнено."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Можна переглядати без входу"
@@ -2891,6 +2895,14 @@ msgstr "Перевірити оновлення"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "Заходьте."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "Перевірте, що комп’ютер не спить і Lares відкрито, телефон у тій самій мережі Wi-Fi, Lares дозволено доступ до локальної мережі в налаштуваннях телефона і його не блокує брандмауер."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "Перевірте, що комп’ютер не спить, Lares запущено, а телефон у мережі."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3322,6 +3334,10 @@ msgstr "Код із {host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "Код із тестового сповіщення"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "Код відскановано"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9859,10 +9875,6 @@ msgstr "Вводьте лише код, який надіслав {codeHost}."
 msgid "Only enter a code {host} sent you."
 msgstr "Вводьте лише код, який надіслав {host}."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Лише для Lares, запущеного локально на вашому комп'ютері. Якщо ви користуєтеся сервером, натомість введіть його адресу на попередньому екрані."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "Лише я"
@@ -10034,6 +10046,7 @@ msgstr "Відкрити фото {0} з {1}"
 msgid "Open settings"
 msgstr "Відкрити налаштування"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "Відкрити Параметри"
@@ -10393,6 +10406,10 @@ msgstr "Паролі не збігаються"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "Прострочено"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "Вставити посилання"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10884,6 +10901,10 @@ msgstr "pull-запит"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull-запит"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "Сканер QR-кодів"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12068,6 +12089,10 @@ msgstr "Скажіть «так» або «ні» чи дайте відпові
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "Відскануйте код або відкрийте {app}, щоб надіслати <0>{code}</0> на <1>{address}</1> протягом 10 хвилин."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "Сканувати QR-код"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

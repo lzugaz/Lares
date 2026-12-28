@@ -22,9 +22,18 @@ name: New chat
     timeout: 3000
 - takeScreenshot: 02-new-bot
 - tapOn: "Create"
+# A loaded runner can outlast the server's transaction limit; the sheet then says so. Ask once more.
+- extendedWaitUntil:
+    visible: "Message Gardener|Could not reach the server"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Could not reach the server"
+    commands:
+      - tapOn: "Create"
 - extendedWaitUntil:
     visible: "Message Gardener"
-    timeout: 45000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 03-new-bot-chat
@@ -37,9 +46,18 @@ name: New chat
     timeout: 3000
 - takeScreenshot: 04-new-group
 - tapOn: "Create group"
+# A loaded runner can outlast the server's transaction limit; the sheet then says so. Ask once more.
+- extendedWaitUntil:
+    visible: ".*Message.*|Could not reach the server"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Could not reach the server"
+    commands:
+      - tapOn: "Create group"
 - extendedWaitUntil:
     visible: ".*Message.*"
-    timeout: 45000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 05-new-group-chat

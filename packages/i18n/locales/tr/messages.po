@@ -2612,6 +2612,10 @@ msgstr "Aramalar, dikte ve sesli okunan yanıtlar."
 msgid "Camera"
 msgstr "Kamera"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "Kamera erişimi kapalı."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Oturum açmadan görüntüleyebilir"
@@ -2896,6 +2900,14 @@ msgstr "Güncellemeleri kontrol et"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "Durum bildir."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "Bilgisayarınızın uyanık ve Lares’in açık olduğunu, telefonun aynı Wi-Fi ağında olduğunu, telefon ayarlarında Lares’in yerel ağı kullanabildiğini ve güvenlik duvarının engellemediğini kontrol edin."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "Bilgisayarınızın uyanık ve Lares’in çalışır durumda olduğunu, telefonun çevrimiçi olduğunu kontrol edin."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3327,6 +3339,10 @@ msgstr "{host} kodu"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "Test bildirimindeki kod"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "Kod tarandı"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9864,10 +9880,6 @@ msgstr "Yalnızca {codeHost} tarafından gönderilen kodu gir."
 msgid "Only enter a code {host} sent you."
 msgstr "Yalnızca {host} tarafından gönderilen bir kodu gir."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Yalnızca bilgisayarında yerel olarak çalışan Lares için. Bir sunucu kullanıyorsan bunun yerine adresini önceki ekrana gir."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "Yalnızca ben"
@@ -10039,6 +10051,7 @@ msgstr "Fotoğrafı aç ({0}/{1})"
 msgid "Open settings"
 msgstr "Ayarları aç"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "Ayarlar’ı aç"
@@ -10398,6 +10411,10 @@ msgstr "Parolalar eşleşmiyor"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "Gecikmiş"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "Bunun yerine bağlantı yapıştır"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10889,6 +10906,10 @@ msgstr "çekme isteği"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Çekme isteği"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "QR kod tarayıcı"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12073,6 +12094,10 @@ msgstr "Evet ya da hayır de veya bir cümleyle yanıtla."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "10 dakika içinde <0>{code}</0> kodunu <1>{address}</1> adresine göndermek için QR kodunu tarayın veya {app} uygulamasını açın."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "QR kodu tara"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

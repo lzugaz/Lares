@@ -42,6 +42,14 @@
       ],
       "expo-localization",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
+          "microphonePermission": "Lares uses the microphone when you dictate a message.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
         "expo-media-library",
         {
           "savePhotosPermission": "Lares saves photos and videos you download to your photo library.",
