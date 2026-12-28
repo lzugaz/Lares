@@ -164,7 +164,8 @@ for (const scale of [1, 1.5]) {
       );
       expect(drawn.ratio).toBe(scale);
       expect(drawn.canvas).toBe(Math.round(drawn.width * scale));
-      expect(captured).toEqual({ r: 255, g: 255, b: 255 });
+      // White but for the scaling of the capture: the wine red would be far off.
+      expect(Math.min(captured.r, captured.g, captured.b)).toBeGreaterThan(240);
       expect(unprotected.g).toBeLessThan(150);
       expect(clicks).toHaveLength(2);
       expect(perCall).toBeLessThan(5);
