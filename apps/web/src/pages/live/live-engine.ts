@@ -57,7 +57,7 @@ export interface LiveDeps {
     stop(): void;
     /** Whether Lares can be heard, from a voice the microphone can tell from the person's. */
     subscribe(listener: (playing: boolean) => void): () => void;
-    words: Record<"onIt" | "oneMoment" | "done" | "approval" | "failed", string>;
+    words: Record<"onIt" | "oneMoment" | "done" | "sent" | "approval" | "failed", string>;
     ready: boolean;
   };
   desktop: {
