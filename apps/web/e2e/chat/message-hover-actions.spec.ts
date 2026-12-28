@@ -168,7 +168,8 @@ test("message hover shows actions under the message; reply links to parent", asy
   });
   await page.getByRole("button", { name: /Day-to-day work/ }).click();
   const botText = page.getByText(/Got it\./);
-  await expect(botText).toBeVisible({ timeout: 20_000 });
+  // The sidebar can show the same reply as a preview.
+  await expect(transcript.getByText(/Got it\./)).toBeVisible({ timeout: 20_000 });
   const botRow = transcript.locator(`[data-message-id]`).filter({ has: botText }).first();
   await expect(botRow).toBeVisible();
   await expectRailAtRest(page, botRow);
@@ -384,7 +385,9 @@ test.describe("touch message actions", () => {
     });
     await page.getByRole("button", { name: /Day-to-day work/ }).click();
     const botText = page.getByText(/Got it\./);
-    await expect(botText).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("transcript").getByText(/Got it\./)).toBeVisible({
+      timeout: 20_000,
+    });
     const row = page
       .getByTestId("transcript")
       .locator("[data-message-id]")
@@ -441,7 +444,9 @@ test("a reaction receipt refreshes live work and exposes Stop", async ({ page },
   });
   await page.getByRole("button", { name: /Day-to-day work/ }).click();
   const botText = page.getByText(/Got it\./);
-  await expect(botText).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId("transcript").getByText(/Got it\./)).toBeVisible({
+    timeout: 20_000,
+  });
   const row = page
     .getByTestId("transcript")
     .locator("[data-message-id]")
