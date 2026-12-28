@@ -1437,6 +1437,7 @@ msgstr "將新增"
 msgid "Admin"
 msgstr "管理員"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -2165,6 +2166,14 @@ msgstr "平均值"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "不在家"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "「不在家」目前無法使用。請檢查這部電腦的網路連線，稍後再試。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "外出連線需要這台電腦的鑰匙圈來儲存金鑰。"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3431,6 +3440,10 @@ msgstr "撰寫郵件"
 msgid "Computer"
 msgstr "電腦"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "電腦已睡眠或離線"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3662,10 +3675,18 @@ msgstr "已連線"
 msgid "Connected {0}"
 msgstr "已連線 {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "已直接連線"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "從 {0} 連線"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "已透過 Lares 連線"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6259,6 +6280,10 @@ msgstr "已啟用例行任務「{name}」"
 msgid "Encrypted connection (HTTPS)"
 msgstr "加密連線 (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "端對端加密"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6313,6 +6338,10 @@ msgstr "請輸入 1 到 {MAX_MODEL_MAX_TOKENS} 之間的整數作為最大輸出
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "請輸入 1 到 1000 之間的整數作為影像限制。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "請輸入 wss:// 位址"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10533,6 +10562,10 @@ msgid "Phone pairing QR code"
 msgstr "手機配對 QR 碼"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "只要這台電腦保持喚醒，手機即可從任何地方加密連線。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "連上同一個 Wi-Fi 網路的手機可以透過未加密的 HTTP 連線。"
 
@@ -11236,6 +11269,14 @@ msgstr "已拒絕"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "正在拒絕…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "中繼位址"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "中繼無法使用"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12107,6 +12148,10 @@ msgstr "使用連上同一個 Wi-Fi 網路的手機掃描。這組碼只能使�
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "用手機掃描，即可透過 HTTPS 連線。這組碼只能使用一次，5 分鐘後失效。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "用手機掃描。此代碼只能使用一次，5 分鐘後到期。"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15485,6 +15530,10 @@ msgid "Working…"
 msgstr "處理中…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "只要電腦保持喚醒，任何地方都能使用。"
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "手機和電腦連上同一個 Wi-Fi 網路時即可使用。"
 
@@ -15657,6 +15706,7 @@ msgstr "你的變更尚未儲存。請檢查網路連線。"
 msgid "Your city or area"
 msgstr "你所在的城市或地區"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "你的電腦"

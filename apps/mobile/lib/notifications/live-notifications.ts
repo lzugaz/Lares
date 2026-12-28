@@ -1,3 +1,4 @@
+import { computerRoomId } from "@lares/contracts";
 import { t } from "@lingui/core/macro";
 import { requireNativeModule } from "expo-modules-core";
 import * as Notifications from "expo-notifications";
@@ -142,6 +143,8 @@ export async function resumeLiveNotifications(
   if (!nativeNotifications || !token) return false;
   const parsed = normalizeApiBase(endpoint);
   if (!parsed.ok || apiBaseWarning(parsed.url)) return false;
+  // Android's own poller cannot open the encrypted channel; push still arrives.
+  if (computerRoomId(parsed.url)) return false;
   const headers = nativeServerHeaders(parsed.url);
   if (mutedBotId && nativeNotifications.resumeAfterMute) {
     await nativeNotifications.resumeAfterMute(

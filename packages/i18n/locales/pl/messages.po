@@ -1436,6 +1436,7 @@ msgstr "Zawiera"
 msgid "Admin"
 msgstr "Administrator"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -2164,6 +2165,14 @@ msgstr "Średnia"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "Poza domem"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "Opcja „Poza domem” jest teraz niedostępna. Sprawdź połączenie tego komputera z internetem i spróbuj ponownie później."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Dostęp spoza domu wymaga pęku kluczy tego komputera do przechowywania kluczy."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3430,6 +3439,10 @@ msgstr "Napisz wiadomość"
 msgid "Computer"
 msgstr "Komputer"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Komputer uśpiony lub offline"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3674,18 @@ msgstr "Połączono"
 msgid "Connected {0}"
 msgstr "Połączono {0}"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Połączono bezpośrednio"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Połączono z adresu {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Połączono przez Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6279,10 @@ msgstr "Włączono rutynę \"{name}\""
 msgid "Encrypted connection (HTTPS)"
 msgstr "Szyfrowane połączenie (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Szyfrowanie od końca do końca"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6337,10 @@ msgstr "Wpisz liczbę całkowitą od 1 do {MAX_MODEL_MAX_TOKENS} jako maksymaln�
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Wpisz liczbę całkowitą od 1 do 1000 jako limit obrazów."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Wpisz adres wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10561,10 @@ msgid "Phone pairing QR code"
 msgstr "Kod QR do sparowania telefonu"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Telefony łączą się z dowolnego miejsca, z szyfrowaniem, gdy ten komputer nie jest uśpiony."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Telefony w tej samej sieci Wi-Fi mogą połączyć się przez nieszyfrowany protokół HTTP."
 
@@ -11235,6 +11268,14 @@ msgstr "Odrzucono"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Odrzucanie…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Adres przekaźnika"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Przekaźnik niedostępny"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12147,10 @@ msgstr "Zeskanuj kod telefonem podłączonym do tej samej sieci Wi-Fi. Kod jest 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Zeskanuj kod telefonem, aby połączyć się przez HTTPS. Kod jest jednorazowy i wygasa po 5 minutach."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Zeskanuj telefonem. Kod działa raz i wygasa za 5 minut."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15529,10 @@ msgid "Working…"
 msgstr "Praca w toku…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Działa z dowolnego miejsca, gdy komputer nie jest uśpiony."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Działa, gdy ten telefon jest w tej samej sieci Wi-Fi co Twój komputer."
 
@@ -15656,6 +15705,7 @@ msgstr "Twoje zmiany nie zostały zapisane. Sprawdź połączenie."
 msgid "Your city or area"
 msgstr "Twoje miasto lub okolica"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Twój komputer"

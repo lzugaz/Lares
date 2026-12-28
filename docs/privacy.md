@@ -77,6 +77,16 @@ email addresses removed.
 A server can also be set to send detailed traces of bot work to a collector. They include what was
 said only if its operator turns that on as well.
 
+## Using your phone away from home
+
+This is off until you turn on **Away from home** under Phone access. Your phone and computer then
+meet at a relay that the Lares project runs on Cloudflare, at relay.uselares.dev. It passes their
+messages along end to end encrypted: neither the project nor Cloudflare can read them, and they are
+not stored. The relay does see the network addresses of the computer and the phone, when they
+connect, and the size and timing of the messages. At home the phone connects to the computer
+directly, though the computer stays connected to the relay while the setting is on. You can enter
+the address of your own relay instead.
+
 ## Phone notifications
 
 On phones, notifications travel through Expo's push service and Apple's or Google's. They can

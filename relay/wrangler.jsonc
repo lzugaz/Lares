@@ -1,0 +1,16 @@
+// The project's relay. Deployed by hand or by Cloudflare's Git build, both described in
+// docs/phone-relay.md. To run your own, delete `routes`, `workers_dev` and `preview_urls`.
+{
+  "name": "lares-relay",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-01",
+  // Creates the DNS record and certificate on the first deploy.
+  "routes": [{ "pattern": "relay.uselares.dev", "custom_domain": true }],
+  // Only the custom domain answers, so a rate-limiting rule on it cannot be walked around.
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RelayRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RelayRoom"] }],
+  // Request URLs carry a room id; keep them out of the account's logs.
+  "observability": { "enabled": false }
+}

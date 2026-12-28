@@ -7,7 +7,18 @@ vi.mock("../notifications/live-notifications.js", () => ({
   stopLiveNotifications: vi.fn(async () => undefined),
 }));
 vi.mock("../settings/ai-consent", () => ({ promptAiConsent: vi.fn() }));
+// The encrypted channel has its own tests; here only what is sent through it matters.
+const computer = vi.hoisted(() => ({
+  fetch: vi.fn(),
+  finish: vi.fn(async () => undefined),
+  cancel: vi.fn(),
+}));
+vi.mock("../computer/connections", () => ({
+  fetchFromComputer: computer.fetch,
+  beginComputerPairing: () => computer,
+}));
 
+import { computerOrigin } from "@lares/contracts";
 import * as SecureStore from "expo-secure-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { currentApiBase } from "../api/api.js";
@@ -84,6 +95,36 @@ describe("mobile phone pairing", () => {
       code: VALID_CODE,
       deviceName: "iPhone",
     });
+  });
+
+  it("sends every request of an away-from-home pairing through the computer's channel", async () => {
+    const roomId = "a".repeat(40);
+    const server = computerOrigin(roomId);
+    computer.fetch.mockImplementation(async (url: URL) =>
+      url.pathname === "/rpc/health"
+        ? new Response(JSON.stringify({ json: { ok: true } }))
+        : new Response("{}", { headers: { "set-auth-token": "relay-token.sig" } }),
+    );
+    // The address never resolves, so anything sent around the channel fails.
+    vi.stubGlobal("fetch", async () => {
+      throw new TypeError("Network request failed");
+    });
+
+    await pairWithDesktopServer({
+      server,
+      code: VALID_CODE,
+      computer: {
+        relayUrl: "wss://relay.example.test",
+        roomId,
+        key: "k".repeat(43),
+        secret: "s".repeat(43),
+        lan: [],
+      },
+    });
+
+    expect(currentApiBase()).toBe(server);
+    expect(await loadSessionToken()).toBe("relay-token.sig");
+    expect(computer.finish).toHaveBeenCalledOnce();
   });
 
   it("rejects public plain HTTP and invalid codes before making any network request", async () => {

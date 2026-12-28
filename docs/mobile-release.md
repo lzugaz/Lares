@@ -100,9 +100,10 @@ Developer Program account (paid, yearly) and no Expo account. Until the workflow
 Both modes work for the bundle identifier `dev.uselares.app` only. A fork changes it in `scripts/release/app-store-connect.mjs`
 and `apps/mobile/app.json`.
 
-**Export compliance.** `app.json` sets `usesNonExemptEncryption` to `false`: the app encrypts only with standard
-protocols (HTTPS through iOS), so App Store Connect asks nothing per build. Whoever owns the account is responsible for
-that answer and should check it again if the app gains its own encryption.
+**Export compliance.** The app encrypts with its own code when it reaches a computer away from home, besides HTTPS
+through iOS, so `app.json` no longer answers Apple's encryption question. App Store Connect shows **Missing Compliance**
+on each new build until the account owner answers it under TestFlight. The app uses standard published algorithms
+(X25519, ChaCha20-Poly1305, SHA-256). The owner is responsible for the answer and for any report it calls for.
 
 **Push notifications** are off in these builds: they need an Expo project and an APNs key (below), and the app asks for
 no push token without a project ID.
@@ -126,22 +127,16 @@ your `EXPO_ACCESS_TOKEN`.
 
 ## Reaching your computer away from home
 
-There is no relay. The phone talks straight to the address you gave it, so a phone paired on your home Wi-Fi stops
-reaching the computer when it leaves. The app then says it cannot reach the computer; notifications still arrive, but
-opening a chat does not load. In the desktop app, **Phone access → Away from home** expects an `https://` address that
-you already route to the computer.
+In the desktop app, turn on **Settings → Computers → Phone access → Away from home** and scan the code with the
+app. The phone talks to the computer directly on your home network and through [the relay](./phone-relay.md)
+elsewhere, end to end encrypted. No second app, router change or domain. The computer has to be on, awake, online
+and running Lares. It needs [the relay deployed](./phone-relay.md#deploy-the-projects-relay) and a new native
+build, because it adds `expo-crypto`.
 
-| Way                                                                                       | Cost                  | Safety                                                                               |
-| ----------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
-| [Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) (`tailscale serve`) | Free personal plan    | Best: only your own signed-in devices can connect. The phone runs the Tailscale app. |
-| Tailscale Funnel                                                                          | Free personal plan    | Public address. Anyone can reach the sign-in page, so close sign-ups.                |
-| Cloudflare Tunnel                                                                         | A domain (yearly fee) | Public address, no open ports. Close sign-ups; an access proxy adds a second lock.   |
-| Your own reverse proxy and router port forwarding                                         | A domain, your upkeep | Exposes your home address and whatever you fail to patch.                            |
-| Run the server on a rented host instead                                                   | Monthly fee           | Always on, but your data lives on that host rather than your computer.               |
-
-For any public address, limit accounts with [`SIGNUP_ALLOWLIST`](./self-host-accounts.md) and use a strong password.
-An access proxy that needs a header works with the app's **Server → Headers**. The app refuses plain `http://` to a
-public address.
+Under **Advanced** you can instead give an `https://` address you already route to the computer, for example with
+[Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) or your own reverse proxy. A public address
+lets anyone reach the sign-in page: limit accounts with [`SIGNUP_ALLOWLIST`](./self-host-accounts.md) and use a
+strong password. The app refuses plain `http://` to a public address.
 
 ## Release
 

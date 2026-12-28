@@ -1436,6 +1436,7 @@ msgstr "Будет добавлено"
 msgid "Admin"
 msgstr "Администратор"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
@@ -2164,6 +2165,14 @@ msgstr "Среднее"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home"
 msgstr "Вне дома"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "«Вне дома» сейчас недоступно. Проверьте подключение этого компьютера к интернету и повторите попытку позже."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Для доступа вне дома нужна связка ключей этого компьютера, чтобы хранить ключи."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -3430,6 +3439,10 @@ msgstr "Написать письмо"
 msgid "Computer"
 msgstr "Компьютер"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Computer asleep or offline"
+msgstr "Компьютер спит или не в сети"
+
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 #: packages/i18n/src/computer-preview.ts
 msgid "Computer failed to boot"
@@ -3661,10 +3674,18 @@ msgstr "Подключено"
 msgid "Connected {0}"
 msgstr "{0} подключён"
 
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected directly"
+msgstr "Подключено напрямую"
+
 #. placeholder {0}: phone.ipAddress
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Connected from {0}"
 msgstr "Подключение с {0}"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Connected through Lares"
+msgstr "Подключено через Lares"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 msgid "Connected."
@@ -6258,6 +6279,10 @@ msgstr "Включена задача «{name}»"
 msgid "Encrypted connection (HTTPS)"
 msgstr "Зашифрованное соединение (HTTPS)"
 
+#: apps/mobile/app/pair.tsx
+msgid "Encrypted end to end"
+msgstr "Сквозное шифрование"
+
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 msgid "End call"
@@ -6312,6 +6337,10 @@ msgstr "Введите целое число от 1 до {MAX_MODEL_MAX_TOKENS} 
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Enter a whole number from 1 to 1000 for the image limit."
 msgstr "Введите целое число от 1 до 1000 для лимита изображений."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Enter a wss:// address"
+msgstr "Введите адрес wss://"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Enter an HTTPS URL"
@@ -10532,6 +10561,10 @@ msgid "Phone pairing QR code"
 msgstr "QR-код для привязки телефона"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect from anywhere, encrypted, while this computer is awake."
+msgstr "Телефоны подключаются откуда угодно с шифрованием, пока этот компьютер не спит."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
 msgstr "Телефоны в той же сети Wi-Fi могут подключаться по HTTP без шифрования."
 
@@ -11235,6 +11268,14 @@ msgstr "Отклонено"
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "Rejecting…"
 msgstr "Отклонение…"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Relay address"
+msgstr "Адрес ретранслятора"
+
+#: apps/mobile/lib/computer/status.ts
+msgid "Relay unavailable"
+msgstr "Ретранслятор недоступен"
 
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 #: apps/web/src/lib/platform/client-update.ts
@@ -12106,6 +12147,10 @@ msgstr "Отсканируйте код телефоном, подключённ
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone to connect over HTTPS. This code works once and expires in 5 minutes."
 msgstr "Отсканируйте код телефоном, чтобы подключиться по HTTPS. Код одноразовый и действует 5 минут."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Scan with your phone. This code works once and expires in 5 minutes."
+msgstr "Отсканируйте телефоном. Код действует один раз и истекает через 5 минут."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -15484,6 +15529,10 @@ msgid "Working…"
 msgstr "Выполняется…"
 
 #: apps/mobile/app/pair.tsx
+msgid "Works from anywhere while your computer is awake."
+msgstr "Работает откуда угодно, пока компьютер не спит."
+
+#: apps/mobile/app/pair.tsx
 msgid "Works while this phone is on the same Wi-Fi network as your computer."
 msgstr "Работает, пока телефон подключён к той же сети Wi-Fi, что и компьютер."
 
@@ -15656,6 +15705,7 @@ msgstr "Изменения не сохранены. Проверьте подк�
 msgid "Your city or area"
 msgstr "Ваш город или район"
 
+#: apps/mobile/lib/api/endpoint.ts
 #: packages/i18n/src/computer-list.ts
 msgid "Your computer"
 msgstr "Ваш компьютер"

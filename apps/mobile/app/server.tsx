@@ -25,6 +25,7 @@ import type { SavedServer } from "../lib/api/saved-servers";
 import { savedServers } from "../lib/api/saved-servers";
 import { serverHeaders } from "../lib/api/server-headers";
 import { errorText } from "../lib/api/user-error";
+import { computerFetch } from "../lib/computer/transport";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { announceToScreenReader } from "../lib/native/announce";
 import { useMobileTokens, useResolvedAppearance } from "../lib/native/native";
@@ -88,7 +89,7 @@ export default function ServerScreen() {
         fail(errorText(headerError));
         return;
       }
-      const probed = await probeApiBase(target ? target.apiBase : draft, fetch, headers);
+      const probed = await probeApiBase(target ? target.apiBase : draft, computerFetch, headers);
       if (!active.current) return;
       if (!probed.ok) {
         fail(probed.error);

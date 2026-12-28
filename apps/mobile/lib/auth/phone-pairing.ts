@@ -1,3 +1,4 @@
+import type { PairingComputer } from "@lares/contracts";
 import { PHONE_PAIRING_CODE_PATTERN } from "@lares/contracts";
 import { t } from "@lingui/core/macro";
 import type { PendingSignOut } from "../api/api";
@@ -19,6 +20,7 @@ import {
   tokenFromAuthResponse,
 } from "../api/session";
 import { authResponseErrorText, sessionSaveErrorText } from "../api/user-error";
+import { computerFetch } from "../computer/transport";
 
 function headersForServer(apiBase: string): Record<string, string> {
   const active = serverHeaders(apiBase);
@@ -45,7 +47,24 @@ export async function pairWithDesktopServer(input: {
   code: string;
   deviceName?: string;
   signal?: AbortSignal;
+  /** Present for a code made for away from home. */
+  computer?: PairingComputer;
 }): Promise<{ server: string }> {
+  if (!input.computer) return exchangePairingCode(input);
+  const { beginComputerPairing } = await import("../computer/connections");
+  const computer = beginComputerPairing(input.computer);
+  try {
+    return await exchangePairingCode(input, computer.finish);
+  } finally {
+    computer.cancel();
+  }
+}
+
+async function exchangePairingCode(
+  input: { server: string; code: string; deviceName?: string; signal?: AbortSignal },
+  /** Keeps a paired computer's keys, once the server has given this phone a session. */
+  keepComputer?: () => Promise<void>,
+): Promise<{ server: string }> {
   const normalized = normalizeApiBase(input.server);
   if (!normalized.ok) throw new Error(normalized.error);
   const code = input.code.trim();
@@ -55,7 +74,7 @@ export async function pairWithDesktopServer(input: {
   if (input.signal?.aborted) throw new Error(t`Could not continue`);
 
   const targetHeaders = headersForServer(normalized.url);
-  const probed = await probeApiBase(normalized.url, fetch, targetHeaders);
+  const probed = await probeApiBase(normalized.url, computerFetch, targetHeaders);
   if (!probed.ok) throw new Error(probed.error);
   if (input.signal?.aborted) throw new Error(t`Could not continue`);
 
@@ -99,6 +118,7 @@ export async function pairWithDesktopServer(input: {
   }
   const token = tokenFromAuthResponse(response, body);
   if (!token) throw new Error(t`Pairing did not return a session`);
+  await keepComputer?.();
 
   if (input.signal?.aborted) {
     await revokeStrandedToken(probed.url, token, exchangeHeaders);

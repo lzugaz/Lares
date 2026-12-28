@@ -90,7 +90,9 @@
     "react-native-webview": "14.0.1",
     "react-native-worklets": "0.13.0",
     "expo-apple-authentication": "58.0.3",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@lares/relay-protocol": "workspace:*",
+    "expo-crypto": "58.0.9"
   },
   "devDependencies": {
     "@lingui/babel-plugin-lingui-macro": "6.12.0",

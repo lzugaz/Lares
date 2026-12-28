@@ -1,3 +1,4 @@
+import { buildRelayPairingUrl, parsePhonePairingUrl } from "@lares/contracts";
 import { describe, expect, it } from "vitest";
 import { scannedPairingLink } from "./pairing-scan";
 
@@ -14,5 +15,17 @@ describe("scannedPairingLink", () => {
     ]) {
       expect(scannedPairingLink(other)).toBeNull();
     }
+  });
+
+  it("reads the longer away-from-home code whole", () => {
+    const computer = {
+      relayUrl: "wss://relay.example.test",
+      roomId: "a".repeat(40),
+      key: "k".repeat(43),
+      secret: "s".repeat(43),
+      lan: ["192.168.100.200:54321"],
+    };
+    const link = scannedPairingLink(buildRelayPairingUrl("c".repeat(43), computer))!;
+    expect(parsePhonePairingUrl(link)).toMatchObject({ ok: true, computer });
   });
 });
