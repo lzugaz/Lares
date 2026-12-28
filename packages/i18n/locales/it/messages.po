@@ -15179,7 +15179,9 @@ msgid "Show {label}"
 msgstr "Mostra {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Mostra tutto"
@@ -15203,6 +15205,11 @@ msgstr "Mostra chiave"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "Mostra tastiera"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Mostra meno"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

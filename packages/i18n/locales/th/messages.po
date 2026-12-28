@@ -15179,7 +15179,9 @@ msgid "Show {label}"
 msgstr "แสดง {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "แสดงทั้งหมด"
@@ -15203,6 +15205,11 @@ msgstr "แสดงคีย์"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "แสดงคีย์บอร์ด"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "แสดงน้อยลง"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

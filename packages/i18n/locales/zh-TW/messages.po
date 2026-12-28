@@ -15186,7 +15186,9 @@ msgid "Show {label}"
 msgstr "顯示 {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "顯示全部"
@@ -15210,6 +15212,11 @@ msgstr "顯示金鑰"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "顯示鍵盤"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "顯示較少"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

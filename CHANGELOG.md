@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- In Auto, when the approval model can't answer (for example its account reached its limit), the bot's action is checked on the connection that is running the reply, and the check no longer spends its time thinking. You are still asked when no model can check it.
+- A long command on an approval card starts collapsed, with a way to show all of it.
 - A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
 - Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.
 - An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
