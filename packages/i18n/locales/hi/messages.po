@@ -787,6 +787,11 @@ msgstr "{owner} का {peer} {named} से कनेक्ट होना च
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{owner} का {peer} आपके बॉट से कनेक्ट होना चाहता है"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} ने मदद माँगी"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{total} में से {picked}"
@@ -2450,6 +2455,11 @@ msgstr "बॉट से संशोधन करवाएँ"
 msgid "Ask first"
 msgstr "पहले पूछें"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "दूसरे बॉट से मदद माँगें"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "बॉट से सवाल पूछना"
@@ -2462,6 +2472,11 @@ msgstr "रूटीन सेट करने के लिए चैट मे
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "मदद के लिए अपने सर्वर एडमिनिस्ट्रेटर से पूछें, या पासवर्ड रीसेट चालू करने के लिए सर्वर पर ईमेल प्रोवाइडर कॉन्फ़िगर करें।"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "{peer} से मदद माँगी"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

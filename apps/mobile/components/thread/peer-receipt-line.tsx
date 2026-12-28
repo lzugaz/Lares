@@ -15,6 +15,7 @@ export function PeerReceiptLine({
   avatarSet,
   count,
   direction,
+  asks,
   onPress,
   actionProps,
 }: {
@@ -24,6 +25,8 @@ export function PeerReceiptLine({
   avatarSet?: BotAvatarSet;
   count: number;
   direction: "sent" | "received";
+  /** The message asked for something back. */
+  asks?: boolean;
   onPress?: () => void;
   actionProps: Pick<
     PressableProps,
@@ -37,8 +40,12 @@ export function PeerReceiptLine({
     count > 1
       ? t`${plural(count, { one: `# message with ${peer}`, other: `# messages with ${peer}` })}`
       : direction === "sent"
-        ? t`Messaged ${peer}`
-        : t`Message from ${peer}`;
+        ? asks
+          ? t`Asked ${peer} for help`
+          : t`Messaged ${peer}`
+        : asks
+          ? t`${peer} asked for help`
+          : t`Message from ${peer}`;
   const parts = splitPeerLabel(label, peerBotName);
   return (
     <Pressable

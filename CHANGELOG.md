@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Bots ask each other for help.** A bot now knows when another of your bots in the same space is better placed for a task, asks it on its own, and the chat shows "Asked … for help". Turn it off per bot with **Ask other bots for help** in its settings.
+
+### Changed
+
+- **Stop now also stops the help.** Stopping a chat, with the button or by sending "stop", stops the work it asked other bots to do.
+- Help between bots goes at most three bots deep, and one request can only start a limited number of bot messages, so bots cannot keep each other busy.
+- Bots are told about up to 20 other bots, with one short line for each, which leaves more room for the conversation on small models.
+
 ## [0.1.16] - 2026-12-28
 
 ### Added

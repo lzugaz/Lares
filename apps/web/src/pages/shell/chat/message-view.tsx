@@ -11,6 +11,7 @@ import { consecutiveImageRun } from "@lares/contracts";
 import type { ChildBotBlock, PeerExchange } from "@lares/core";
 import {
   blocksWithoutQuoteComments,
+  isHelpAsk,
   isPeerReceiptBlocks,
   isToolActivityBlock,
   messageAuthorName,
@@ -447,8 +448,12 @@ export const MessageView = memo(function MessageView({
               count > 1
                 ? t`${plural(count, { one: `# message with ${peer}`, other: `# messages with ${peer}` })}`
                 : sent
-                  ? t`Messaged ${peer}`
-                  : t`Message from ${peer}`;
+                  ? isHelpAsk(block.intent)
+                    ? t`Asked ${peer} for help`
+                    : t`Messaged ${peer}`
+                  : isHelpAsk(block.intent)
+                    ? t`${peer} asked for help`
+                    : t`Message from ${peer}`;
             return (
               <CollaborationMarker
                 key={i}

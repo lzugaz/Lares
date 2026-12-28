@@ -4,6 +4,7 @@ import { isAttachmentAudioMimeType } from "@lares/contracts";
 import type { ChildBotBlock, PeerExchange } from "@lares/core";
 import {
   isApprovalAskBlock,
+  isHelpAsk,
   isQuestionAskBlock,
   messagingProviderLabel,
   selectedAskActionLabel,
@@ -406,6 +407,7 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
         avatarSet={peerBot?.avatarSet ?? peerMember?.avatarSet}
         count={peerExchange?.count ?? 1}
         direction={sent ? "sent" : "received"}
+        asks={isHelpAsk(peerMessage.intent)}
         actionProps={actionProps}
         onPress={
           !groupId && botId && peerBotId !== botId

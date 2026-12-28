@@ -1,6 +1,11 @@
 import type { JobPublisher, SandboxProvider } from "@lares/adapter-kit";
 import type { Actor, MessageBlock } from "@lares/contracts";
-import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@lares/core";
+import {
+  ACTIVE_RUN_STATUSES,
+  BACKGROUND_HELPER_TRIGGER,
+  parseMessagingCommand,
+  runStatusSources,
+} from "@lares/core";
 import type { Prisma, PrismaClient, ThreadEvents } from "@lares/db";
 import {
   appendEventInTransaction,
@@ -22,6 +27,7 @@ import { cancelComputerRunWork } from "../../computers/computer-idle.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import { toComputerRef } from "../../computers/screens/computer-support.js";
 import { wakeRun } from "../wakeups/wake-run.js";
+import { helpRunsOf } from "./help-runs.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */
 export function isStopMessage(input: { text?: string; artifactIds?: string[] }) {
@@ -39,7 +45,10 @@ export function stoppedRoutineNote(routineName: string) {
  * switched-off routine or check-in still has going (with a routine, a run of the chat itself
  * must be that routine's); or the work a Live session's spoken requests started.
  */
-type StopScope = string | { routineId?: string; runIds: string[] } | { liveSessionId: string };
+type StopScope =
+  | string
+  | { routineId?: string; runIds: string[]; keepFollowUps?: boolean }
+  | { liveSessionId: string };
 
 type StopTarget =
   | { kind: "bot"; botId: string; threadId: string }
@@ -75,6 +84,34 @@ export async function stopThreadRuns(
   );
   await finishThreadStop(deps, actor, target, stop);
   return stop;
+}
+
+/** Stops the other bots' work this chat asked for, each in its own chat. */
+async function stopHelpRuns(
+  deps: Parameters<typeof stopThreadRuns>[0],
+  spaceId: string,
+  threadId: string,
+) {
+  const tried = new Set<string>();
+  // Again until nothing new: a helper may have asked on while it was being stopped.
+  for (;;) {
+    const runs = (await helpRunsOf(deps.prisma, { spaceId, threadId })).filter(
+      (run) => !tried.has(run.id),
+    );
+    if (!runs.length) return;
+    for (const run of runs) tried.add(run.id);
+    for (const chat of new Set(runs.map((run) => run.threadId))) {
+      const inChat = runs.filter((run) => run.threadId === chat);
+      const [first] = inChat;
+      if (!first) continue;
+      await stopThreadRuns(
+        deps,
+        { spaceId, userId: first.userId },
+        { kind: "bot", botId: first.botId, threadId: chat },
+        { runIds: inChat.map((run) => run.id), keepFollowUps: true },
+      );
+    }
+  }
 }
 
 /**
@@ -155,8 +192,15 @@ export function cancelThreadRuns(
         });
     const ids = cancelled.map((run) => run.id);
     if (!selected) await clearEndedRunState(tx, ids);
+    // A bot stopped as someone's helper still answers what was typed to it meanwhile, unless
+    // another run of that chat is already there to read it.
     const followUpsWaiting =
-      !scope &&
+      (!scope ||
+        (selected?.keepFollowUps === true &&
+          !(await tx.run.findFirst({
+            where: { threadId: target.threadId, status: { in: [...ACTIVE_RUN_STATUSES] } },
+            select: { id: true },
+          })))) &&
       (await keepUnreadFollowUps(tx, { threadId: target.threadId, botIds, stopped: cancelled }));
     if (liveSessionId) {
       // Spoken words still queued end with the session.
@@ -264,6 +308,8 @@ export function cancelThreadRuns(
     }
     return {
       continuationRunIds,
+      // Only a whole-chat Stop also stops the help the chat asked other bots for.
+      stopHelp: !scope,
       runIds: ids,
       computers,
       leases,
@@ -290,8 +336,10 @@ export async function finishThreadStop(
     eventSeq,
     stoppedHelpers,
     continuationRunIds,
+    stopHelp,
   }: Awaited<ReturnType<ReturnType<typeof cancelThreadRuns>>>,
 ) {
+  if (stopHelp) await stopHelpRuns(deps, actor.spaceId, target.threadId);
   for (const runId of continuationRunIds) await wakeRun(deps.jobs, runId);
   if (eventSeq !== null) {
     // The events are durable; subscribers refetch from their persisted cursor.
