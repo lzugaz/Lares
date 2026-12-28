@@ -105,9 +105,6 @@
       "buildNumber": "1",
       "supportsTablet": true,
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
-      "config": {
-        "usesNonExemptEncryption": false
-      },
       "infoPlist": {
         "NSCameraUsageDescription": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
         "NSPhotoLibraryUsageDescription": "Lares uses your photo library so you can attach images to a message.",

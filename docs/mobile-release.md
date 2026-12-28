@@ -100,9 +100,10 @@ Developer Program account (paid, yearly) and no Expo account. Until the workflow
 Both modes work for the bundle identifier `dev.uselares.app` only. A fork changes it in `scripts/release/app-store-connect.mjs`
 and `apps/mobile/app.json`.
 
-**Export compliance.** `app.json` sets `usesNonExemptEncryption` to `false`: the app encrypts only with standard
-protocols (HTTPS through iOS), so App Store Connect asks nothing per build. Whoever owns the account is responsible for
-that answer and should check it again if the app gains its own encryption.
+**Export compliance.** The app encrypts with its own code when it reaches a computer away from home, besides HTTPS
+through iOS, so `app.json` no longer answers Apple's encryption question. App Store Connect shows **Missing Compliance**
+on each new build until the account owner answers it under TestFlight. The app uses standard published algorithms
+(X25519, ChaCha20-Poly1305, SHA-256). The owner is responsible for the answer and for any report it calls for.
 
 **Push notifications** are off in these builds: they need an Expo project and an APNs key (below), and the app asks for
 no push token without a project ID.
@@ -130,8 +131,7 @@ In the desktop app, turn on **Settings → Computers → Phone access → Away f
 app. The phone talks to the computer directly on your home network and through [the relay](./phone-relay.md)
 elsewhere, end to end encrypted. No second app, router change or domain. The computer has to be on, awake, online
 and running Lares. It needs [the relay deployed](./phone-relay.md#deploy-the-projects-relay) and a new native
-build, because it adds `expo-crypto`. That build also encrypts with its own code, not only HTTPS through iOS:
-check the export compliance answer above again before shipping it.
+build, because it adds `expo-crypto`.
 
 Under **Advanced** you can instead give an `https://` address you already route to the computer, for example with
 [Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) or your own reverse proxy. A public address
