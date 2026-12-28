@@ -385,7 +385,9 @@ test.describe("touch message actions", () => {
     });
     await page.getByRole("button", { name: /Day-to-day work/ }).click();
     const botText = page.getByText(/Got it\./);
-    await expect(botText).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("transcript").getByText(/Got it\./)).toBeVisible({
+      timeout: 20_000,
+    });
     const row = page
       .getByTestId("transcript")
       .locator("[data-message-id]")
@@ -442,7 +444,9 @@ test("a reaction receipt refreshes live work and exposes Stop", async ({ page },
   });
   await page.getByRole("button", { name: /Day-to-day work/ }).click();
   const botText = page.getByText(/Got it\./);
-  await expect(botText).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId("transcript").getByText(/Got it\./)).toBeVisible({
+    timeout: 20_000,
+  });
   const row = page
     .getByTestId("transcript")
     .locator("[data-message-id]")
