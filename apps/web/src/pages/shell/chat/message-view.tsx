@@ -244,31 +244,38 @@ export const MessageView = memo(function MessageView({
   const hasReplyText = message.blocks.some(
     (block) => block.kind === "text" || block.kind === "progress",
   );
-  const footer = peerReceipt ? null : (
-    <>
-      <MessageReactionChips reactions={reactions} align={align} />
-      <MessageHoverActions
-        message={message}
-        align={align}
-        speakerName={speakerName ?? author?.name}
-        modelLabel={
-          !hideModel && message.role === "bot" && message.model && hasReplyText ? (
-            <ModelName model={message.model} />
-          ) : undefined
-        }
-        onReply={onReply}
-        onMarkUnread={onMarkUnread}
-        markedUnread={markedUnread}
-        skipImageTarget={meId && message.author?.id === meId ? artifactTarget : undefined}
-        onReact={onReact}
-        speech={
-          voiceReady && !isLive && canReadAloud && message.role !== "user"
-            ? { speaking, disabled: callHoldsSpeaker && !speaking, onSpeak: () => onSpeak(message) }
-            : undefined
-        }
-      />
-    </>
-  );
+  // A model switch is a line of the chat, not a message to act on.
+  const switchNotice = message.blocks.every((block) => block.kind === "meta" && block.modelSwitch);
+  const footer =
+    peerReceipt || switchNotice ? null : (
+      <>
+        <MessageReactionChips reactions={reactions} align={align} />
+        <MessageHoverActions
+          message={message}
+          align={align}
+          speakerName={speakerName ?? author?.name}
+          modelLabel={
+            !hideModel && message.role === "bot" && message.model && hasReplyText ? (
+              <ModelName model={message.model} />
+            ) : undefined
+          }
+          onReply={onReply}
+          onMarkUnread={onMarkUnread}
+          markedUnread={markedUnread}
+          skipImageTarget={meId && message.author?.id === meId ? artifactTarget : undefined}
+          onReact={onReact}
+          speech={
+            voiceReady && !isLive && canReadAloud && message.role !== "user"
+              ? {
+                  speaking,
+                  disabled: callHoldsSpeaker && !speaking,
+                  onSpeak: () => onSpeak(message),
+                }
+              : undefined
+          }
+        />
+      </>
+    );
   const messageContext = (
     <>
       {hideSenderLabel ? null : speakerName ? (
@@ -475,7 +482,7 @@ export const MessageView = memo(function MessageView({
           if (block.kind === "meta") {
             if (block.modelSwitch) {
               return (
-                <p key={i} className="py-1 text-center text-body-sm text-muted-foreground">
+                <p key={i} className="pt-1 pb-4 text-center text-body-sm text-muted-foreground">
                   <ModelSwitchLine change={block.modelSwitch} />
                 </p>
               );

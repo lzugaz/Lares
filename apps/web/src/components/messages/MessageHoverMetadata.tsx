@@ -35,7 +35,7 @@ export function MessageHoverMetadata({
     <div className={`flex items-center gap-2 ${align === "start" ? "" : "justify-end"}`}>
       <span
         data-testid="message-model"
-        className="mt-0.5 ms-1 truncate text-caption text-muted-foreground"
+        className="mt-0.5 ms-1 min-w-0 truncate text-caption text-muted-foreground [@media(hover:none)]:order-last"
       >
         {label}
       </span>
