@@ -122,15 +122,12 @@ Later versions: run the workflow for the release tag and upload the new package 
 - The other way round is not covered: if `.lares-desktop` already exists without a `stack\.env` and This computer is set up later with the normal version, the Store version does not take it over. Keep using the normal one, or remove `.lares-desktop` so it is copied again.
 - Uninstalling either version keeps its data folder and the Docker volumes. Removing `.lares-desktop` by hand removes the keys to the data.
 
-### Before the privacy page goes live
+### Privacy page
 
-[privacy.md](./privacy.md) is not on the website yet: the owner approves its text first, and the Store submission waits for its address. It describes the code, not decisions only the owner can make:
+[privacy.md](./privacy.md) is published at `https://www.uselares.dev/privacy/`. Keep it in step with the app, and change it before you:
 
-- Whether you run a Lares server for others. The page assumes you do not. If you do, say who you are, what you keep, for how long, and how to ask for deletion.
-- Whether the website host counts visits (Cloudflare Web Analytics is allowed by `site/public/_headers`). The page says it "may".
-- Whether a public GitHub issue is enough as the only contact. Some privacy laws expect a private one.
-- Whether the app's mobile consent screen should link this page. It links `docs/ai-data-sharing-review.md`, an internal review note.
-- README says Lares sends nothing unless you set up an integration. Built-in web search and the Marketplace do connect out, as the page says.
+- run a Lares server for others: say who you are, what you keep, for how long, and how to ask for deletion.
+- offer another contact than public GitHub issues. Some privacy laws expect a private one.
 
 ## Left to do
 
