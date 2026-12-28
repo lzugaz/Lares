@@ -1,4 +1,4 @@
-import { execFile, execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import type { Server } from "node:http";
 import { createServer } from "node:http";
@@ -6,7 +6,6 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { promisify } from "node:util";
 import type { HostScreen, HostScreenStep } from "@lares/adapters/host-screen";
 import { SCREEN_DRIVER_BLOCKED_MESSAGE } from "@lares/adapters/host-screen";
 import { launchDetached } from "@lares/adapters/installed-apps";
@@ -22,18 +21,6 @@ const PAGE = `<!doctype html><title>LaresPage</title>
 <input autofocus oninput="document.title = 'typed ' + this.value">
 <div style="height:8000px"></div>
 <script>onscroll = () => { document.title = 'scrolled'; };</script>`;
-const COUNT_TABS = `
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$tab = New-Object System.Windows.Automation.PropertyCondition(
-  [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-  [System.Windows.Automation.ControlType]::TabItem)
-$total = 0
-foreach ($handle in $env:LARES_WINDOWS -split ',') {
-  $window = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr][long]$handle)
-  $total += $window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tab).Count
-}
-$total`;
-
 // Drives a real browser on CI's Windows runner, with the downloaded driver unable to start.
 describe.runIf(process.platform === "win32" && process.env.CI)("Windows without the driver", () => {
   let dir: string;
@@ -60,17 +47,15 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     return windows().find((window) => window.handle === front)?.program;
   };
 
-  /** Asked of Windows' own accessibility tree, apart from anything under test. */
-  async function tabs(): Promise<number> {
-    const handles = browsers().map((window) => window.handle);
-    if (!handles.length) return 0;
-    const { stdout } = await promisify(execFile)(
-      "powershell.exe",
-      ["-NoProfile", "-NonInteractive", "-Command", COUNT_TABS],
-      { env: { ...process.env, LARES_WINDOWS: handles.join(",") } },
+  /**
+   * The browsers' own count, from their window titles: "Page and 2 more pages - …". Windows'
+   * accessibility tree counted tabs that were not there.
+   */
+  const tabs = () =>
+    browsers().reduce(
+      (total, { title }) => total + 1 + Number(/ and (\d+) more pages?/.exec(title)?.[1] ?? 0),
+      0,
     );
-    return Number(stdout.trim());
-  }
 
   async function seen<T>(what: string, look: () => T | Promise<T>) {
     await pollUntil(async () => Boolean(await look()), {
@@ -84,15 +69,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     });
   }
 
-  /** A browser builds its accessibility tree on first asking, so the count settles. */
   async function tabCount(expected: number) {
-    let last = -1;
-    await seen(`${expected} tabs`, async () => {
-      last = await tabs();
-      return last === expected;
-    }).catch((error) => {
-      throw new Error(`${error.message} (counted ${last})`);
-    });
+    await seen(`${expected} tabs`, () => tabs() === expected);
   }
 
   /** What the box does with these words: the same routing, then the same steps. */
@@ -184,8 +162,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
   it("opens a new tab with the browser in front, behind, minimized and closed", async () => {
     await say("open Microsoft Edge");
     await seen("Edge in front", () => frontProgram() === "msedge.exe");
-    await seen("a tab", async () => (await tabs()) >= 1);
-    const start = await tabs();
+    await seen("a tab", () => tabs() >= 1);
+    const start = tabs();
 
     await expect(say("open up a new tab")).resolves.toEqual({ completed: 1 });
     await tabCount(start + 1);
@@ -216,7 +194,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     });
     await expect(say("open up a new tab")).resolves.toEqual({ completed: 1 });
     await seen("a browser again", () => browsers().length === 1);
-    await seen("its tab", async () => (await tabs()) >= 1);
+    await seen("its tab", () => tabs() >= 1);
   }, 180_000);
 
   it("types into a page and scrolls it", async () => {
@@ -237,11 +215,6 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
   it("completes the simple commands at least nine times in ten", async () => {
     const tries = 10;
     const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
-    /** The browser's own count, from its window title: "Page and 2 more pages - …". */
-    const pages = () => {
-      const title = browsers()[0]?.title ?? "";
-      return Number(/ and (\d+) more pages?/.exec(title)?.[1] ?? 0) + 1;
-    };
     async function attempt(words: string, worked: () => boolean) {
       tally[words] ??= { done: 0, step: [], shown: [] };
       const row = tally[words];
@@ -254,7 +227,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
           intervalMs: 10,
           timeoutMs: 5_000,
           onTimeout: () => {
-            throw new Error(`Never saw ${words}: ${pages()} tabs, ${frontProgram()} in front`);
+            throw new Error(`Never saw ${words}: ${tabs()} tabs, ${frontProgram()} in front`);
           },
         });
         row.shown.push(Math.round(performance.now() - from));
@@ -267,9 +240,9 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     await screen.run!(scope, [{ kind: "url", url }], { report: true });
     await seen("the page", () => frontProgram() === "msedge.exe");
     for (let index = 0; index < tries; index += 1) {
-      const before = pages();
-      await attempt("open a new tab", () => pages() === before + 1);
-      await attempt("close the tab", () => pages() === before);
+      const before = tabs();
+      await attempt("open a new tab", () => tabs() === before + 1);
+      await attempt("close the tab", () => tabs() === before);
       // Closed each time, so every try is a launch, with the app's own loading in it.
       try {
         execFileSync("taskkill.exe", ["/F", "/IM", "notepad.exe"], { stdio: "ignore" });
@@ -279,8 +252,8 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
       await seen("Notepad gone", () => !notepadOpen());
       await attempt("open Notepad", () => frontProgram() === "notepad.exe");
       // From another app, so the browser has to be brought back first.
-      const behind = pages();
-      await attempt("open up a new tab", () => pages() === behind + 1);
+      const behind = tabs();
+      await attempt("open up a new tab", () => tabs() === behind + 1);
     }
     for (const [words, { done, step, shown }] of Object.entries(tally))
       console.log(
