@@ -96,13 +96,13 @@ The Store package is a second package of the same app. The NSIS installer above 
 
 ### First submission
 
-1. Register as a developer in [Partner Center](https://partner.microsoft.com/dashboard) and create a new MSIX or PWA app. Reserve the name **Lares**. If it is taken, reserve another and set `build.appx.displayName` in `apps/desktop/package.json` to exactly that name.
-2. Under **Product management**, **Product identity**, copy the three values into the repository's variables (Settings, Secrets and variables, Actions, Variables). They are not secrets.
-   - `STORE_IDENTITY_NAME`: Package/Identity/Name
-   - `STORE_PUBLISHER`: Package/Identity/Publisher, starting with `CN=`
-   - `STORE_PUBLISHER_NAME`: Package/Properties/PublisherDisplayName
-3. Run the workflow and download the `lares-store` artifact. Without the variables the package has placeholders, and Partner Center refuses it.
-4. In the submission, upload the `.appx` under **Packages** and paste the listing from [store-listing.md](./store-listing.md). Answer the `runFullTrust` question and fill **Notes for certification** from the same file. Read its list of what could get the app refused before you submit.
+1. The app is reserved in [Partner Center](https://partner.microsoft.com/dashboard) as **uselares**. Its identity is `build.appx` in `apps/desktop/package.json`, copied exactly from **Product management**, **Product identity**. A fork needs its own reservation and values. They are not secrets.
+   - `identityName`: Package/Identity/Name
+   - `publisher`: Package/Identity/Publisher, starting with `CN=`
+   - `publisherDisplayName`: Package/Properties/PublisherDisplayName
+   - `displayName`: the reserved name. Windows also shows it in the Start menu.
+2. Run the workflow and download the `lares-store` artifact.
+3. In the submission, upload the `.appx` under **Packages** and paste the listing from [store-listing.md](./store-listing.md). Answer the `runFullTrust` question and fill **Notes for certification** from the same file. Read its list of what could get the app refused before you submit.
 
 Later versions: run the workflow for the release tag and upload the new package in a new submission. The Store version is the app version with the first number raised by one and a `0` added (0.1.15 is `1.1.15.0`), because the Store does not accept a version that starts with 0 and keeps the fourth number for itself.
 

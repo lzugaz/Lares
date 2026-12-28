@@ -8,8 +8,7 @@ name: store-lares-windows
 # trusts has to start, copy an existing data folder without changing it, and keep the data when it
 # is uninstalled.
 #
-# The repository variables STORE_IDENTITY_NAME, STORE_PUBLISHER and STORE_PUBLISHER_NAME hold what
-# Partner Center shows. Without them the package has placeholders and can only be tested.
+# The Store identity is build.appx in apps/desktop/package.json.
 on:
   push:
     tags: ["v*"]
@@ -62,17 +61,7 @@ jobs:
         env:
           LARES_ALLOW_DEV_SECRETS: "1"
       - name: Package for the Store
-        shell: bash
-        env:
-          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
-          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
-          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$STORE_IDENTITY_NAME" || -z "$STORE_PUBLISHER" || -z "$STORE_PUBLISHER_NAME" ]]; then
-            echo "::warning::The STORE_* variables are not all set, so this package cannot be uploaded to Partner Center."
-          fi
-          node apps/desktop/scripts/build-store.mjs
+        run: node apps/desktop/scripts/build-store.mjs
       # Only for the check: the two builds hand data to each other, so it needs this code's installer.
       - name: Package the normal installer to test against
         shell: bash
@@ -143,7 +132,7 @@ jobs:
         run: |
           $signed = "$PWD/store-check/Lares-Store-test-signed.appx"
           if (-not (Test-Path $signed)) { Write-Host 'No signed package to certify.'; exit 0 }
-          Get-AppxPackage -Name '*Lares*' | Remove-AppxPackage
+          Get-AppxPackage -Name 'ugaz.uselares' | Remove-AppxPackage
           ./apps/desktop/scripts/check-store-certification.ps1 -Package $signed -Report "$PWD/store-check/appcert.xml"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() }}
