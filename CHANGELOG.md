@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Each bot reply shows which model wrote it, and a working bot shows the model it is on.
+- When a bot moves to another model or account because of a limit or a failure, the chat says so.
+
 ### Changed
 
 - Calls have a new, softer ring, a matching ringback, short connect and end sounds, and a faint tap while an answer is still coming.

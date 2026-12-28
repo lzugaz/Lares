@@ -791,6 +791,30 @@ msgstr "{peer} של {owner} רוצה להתחבר לבוט שלך"
 msgid "{picked} of {total}"
 msgstr "{picked} מתוך {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} לא הצליח להתחבר. כעת בשימוש {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} לא הצליח להתחבר. כעת בשימוש חשבון אחר."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} לא ענה. כעת בשימוש {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} לא ענה. כעת בשימוש חשבון אחר."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} הגיע למגבלה. כעת בשימוש {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} הגיע למגבלה. כעת בשימוש חשבון אחר."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"

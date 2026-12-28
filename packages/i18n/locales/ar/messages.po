@@ -791,6 +791,30 @@ msgstr "يريد {peer} التابع لـ {owner} الاتصال ببوتك"
 msgid "{picked} of {total}"
 msgstr "{picked} من {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "تعذّر على {previous} تسجيل الدخول. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "تعذّر على {previous} تسجيل الدخول. يُستخدم الآن حساب آخر."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "لم يستجب {previous}. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "لم يستجب {previous}. يُستخدم الآن حساب آخر."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "بلغ {previous} حدّه. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "بلغ {previous} حدّه. يُستخدم الآن حساب آخر."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"

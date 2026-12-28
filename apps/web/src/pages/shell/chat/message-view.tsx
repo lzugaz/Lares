@@ -30,6 +30,7 @@ import { ArtifactFileCard } from "../../../components/messages/ArtifactFileCard"
 import { AskCard } from "../../../components/messages/AskCard";
 import { CloudAgentCard } from "../../../components/messages/CloudAgentCard";
 import { McpAppCard } from "../../../components/messages/McpAppCard";
+import { ModelName, ModelSwitchLine } from "../../../components/messages/ModelName";
 import { OutgoingDraftCard } from "../../../components/messages/OutgoingDraftCard";
 import { SubagentCard } from "../../../components/messages/SubagentCard";
 import {
@@ -89,6 +90,7 @@ export const MessageView = memo(function MessageView({
   onOpenPeerMessages,
   peerExchange,
   hideSenderLabel,
+  hideModel,
   speakerName,
   memberName,
   peerBot,
@@ -139,6 +141,8 @@ export const MessageView = memo(function MessageView({
   /** The adjacent receipts represented by this peer line. */
   peerExchange?: PeerExchange;
   hideSenderLabel?: boolean;
+  /** A following message from the same sender and model carries the label instead. */
+  hideModel?: boolean;
   speakerName?: string;
   memberName?: (botId: string | undefined) => string | undefined;
   peerBot: (
@@ -237,6 +241,9 @@ export const MessageView = memo(function MessageView({
     message.blocks.some((block) => block.kind === "feedback_receipt" || block.kind === "products");
   const peerReceipt = isPeerReceiptBlocks(message.blocks);
   const align = message.role === "user" ? "end" : "start";
+  const hasReplyText = message.blocks.some(
+    (block) => block.kind === "text" || block.kind === "progress",
+  );
   const footer = peerReceipt ? null : (
     <>
       <MessageReactionChips reactions={reactions} align={align} />
@@ -244,6 +251,11 @@ export const MessageView = memo(function MessageView({
         message={message}
         align={align}
         speakerName={speakerName ?? author?.name}
+        modelLabel={
+          !hideModel && message.role === "bot" && message.model && hasReplyText ? (
+            <ModelName model={message.model} />
+          ) : undefined
+        }
         onReply={onReply}
         onMarkUnread={onMarkUnread}
         markedUnread={markedUnread}
@@ -461,6 +473,13 @@ export const MessageView = memo(function MessageView({
             return <RoutineEventRow key={i} block={block} botId={message.botId} rpc={rpc} />;
           }
           if (block.kind === "meta") {
+            if (block.modelSwitch) {
+              return (
+                <p key={i} className="py-1 text-center text-body-sm text-muted-foreground">
+                  <ModelSwitchLine change={block.modelSwitch} />
+                </p>
+              );
+            }
             return (
               <div
                 key={i}

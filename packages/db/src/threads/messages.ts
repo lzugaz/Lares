@@ -382,7 +382,7 @@ export async function createThreadMessageInTransaction(
     data: { nextMessageSeq: { increment: 1 } },
     select: { nextMessageSeq: true, spaceId: true },
   });
-  await assertRunCanWriteHistory(tx, input.runId, {
+  const run = await assertRunCanWriteHistory(tx, input.runId, {
     allowCancelled: input.allowCancelledRun,
     lease: input.lease,
   });
@@ -420,6 +420,10 @@ export async function createThreadMessageInTransaction(
         replyQuote: input.replyQuote,
         ...(input.replyQuotes ? { replyQuotes: input.replyQuotes } : {}),
         runId: input.runId,
+        // The run records the model it is on now, which a switch updates before the reply.
+        ...(input.role === "bot" && run?.modelProvider && run.modelId
+          ? { modelProvider: run.modelProvider, modelId: run.modelId }
+          : {}),
         clientNonce: input.clientNonce,
         nativeCalendarSessionId: input.nativeCalendarSessionId,
         nativeCalendarDeviceDigest: input.nativeCalendarDeviceDigest,
@@ -501,6 +505,8 @@ export async function assertRunCanWriteHistory(
       userId: string;
       leaseOwner: string | null;
       sourceMessageId: string | null;
+      modelProvider?: string | null;
+      modelId?: string | null;
     }
   | undefined
 > {
@@ -517,6 +523,8 @@ export async function assertRunCanWriteHistory(
       leaseOwner: true,
       leaseFence: true,
       sourceMessageId: true,
+      modelProvider: true,
+      modelId: true,
     },
   });
   if (!run || (run.status === "cancelled" && !options?.allowCancelled)) {

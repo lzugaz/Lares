@@ -2,6 +2,7 @@ import type { HistoryToolStep, MessageBlock } from "@lares/contracts";
 import {
   callIdFromClientNonce,
   isBackgroundRunTrigger,
+  messageModel,
   redactSecrets,
   splitToolHistory,
 } from "@lares/core";
@@ -276,6 +277,7 @@ export async function persistMessageInTransaction(
     allowCancelledRun,
     lease,
   });
+  const model = messageModel(message);
   const event = await appendEventInTransaction(tx, {
     spaceId: run.spaceId,
     threadId: run.threadId,
@@ -288,6 +290,7 @@ export async function persistMessageInTransaction(
       messageId: message.id,
       role,
       blocks,
+      ...(model ? { model } : {}),
       // A reply to a spoken turn belongs on that call's card as soon as it shows.
       callId:
         callIdFromClientNonce(clientNonce) ??

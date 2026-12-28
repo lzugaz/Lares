@@ -66,6 +66,7 @@ import { AskBlock } from "./ask-block";
 import { AskDetailText } from "./ask-detail-text";
 import { McpAppCard } from "./mcp-app-card";
 import type { MessageRowActions } from "./message-row";
+import { withMessageModel } from "./model-name";
 import { PeerReceiptLine } from "./peer-receipt-line";
 import { ProductsBlockView } from "./products-block";
 import { RoutineEventRows } from "./routine-event-row";
@@ -173,7 +174,9 @@ export function hasSenderLabelContent(message: { blocks: MessageBlock[] }): bool
   return splitMessageBlocks(message.blocks, isOwnCardBlock).some(pieceShowsSender);
 }
 
-function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
+const MessageBubbleBody = withMessageModel(MessageBubblePieces);
+
+function MessageBubblePieces(props: ComponentProps<typeof MessageBubbleContent>) {
   const { message } = props;
   const pieces = splitMessageBlocks(message.blocks, isOwnCardBlock);
   if (pieces[0] === message.blocks) return <MessageBubbleContent {...props} />;

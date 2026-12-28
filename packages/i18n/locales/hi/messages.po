@@ -791,6 +791,30 @@ msgstr "{owner} का {peer} आपके बॉट से कनेक्ट �
 msgid "{picked} of {total}"
 msgstr "{total} में से {picked}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} साइन इन नहीं कर सका। अब {next} इस्तेमाल हो रहा है।"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} साइन इन नहीं कर सका। अब दूसरा खाता इस्तेमाल हो रहा है।"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} ने जवाब नहीं दिया। अब {next} इस्तेमाल हो रहा है।"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} ने जवाब नहीं दिया। अब दूसरा खाता इस्तेमाल हो रहा है।"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} की सीमा पूरी हो गई। अब {next} इस्तेमाल हो रहा है।"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} की सीमा पूरी हो गई। अब दूसरा खाता इस्तेमाल हो रहा है।"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"

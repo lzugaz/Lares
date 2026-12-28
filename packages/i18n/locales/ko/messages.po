@@ -791,6 +791,30 @@ msgstr "{owner}님의 {peer}이(가) 내 봇에 연결하려고 합니다"
 msgid "{picked} of {total}"
 msgstr "{picked}/{total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous}이(가) 로그인하지 못했습니다. 이제 {next}을(를) 사용합니다."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous}이(가) 로그인하지 못했습니다. 이제 다른 계정을 사용합니다."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous}이(가) 응답하지 않았습니다. 이제 {next}을(를) 사용합니다."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous}이(가) 응답하지 않았습니다. 이제 다른 계정을 사용합니다."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous}이(가) 한도에 도달했습니다. 이제 {next}을(를) 사용합니다."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous}이(가) 한도에 도달했습니다. 이제 다른 계정을 사용합니다."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"

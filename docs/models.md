@@ -41,6 +41,9 @@ If you connect more than one account for a provider, you do not need to list the
 limit or its sign-in is refused, the bot carries on with the same model on your next account, before
 it tries a backup model. An account you chose for a particular bot is never swapped.
 
+Each reply names the model that wrote it, and a working bot names the model it is on. When a bot
+moves to another model or account, the chat says so in one line.
+
 Each model has a **Thinking** level, from **Minimal** to **Max**. Higher thinking is slower and
 costs more, and helps on hard, multi-step work.
 

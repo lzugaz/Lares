@@ -791,6 +791,30 @@ msgstr "{peer} von {owner} möchte sich mit deinem Bot verbinden"
 msgid "{picked} of {total}"
 msgstr "{picked} von {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} konnte sich nicht anmelden. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} konnte sich nicht anmelden. Jetzt wird ein anderes Konto verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} hat nicht geantwortet. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} hat nicht geantwortet. Jetzt wird ein anderes Konto verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} hat sein Limit erreicht. Jetzt wird {next} verwendet."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} hat sein Limit erreicht. Jetzt wird ein anderes Konto verwendet."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"

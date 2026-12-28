@@ -785,6 +785,30 @@ msgstr "{peer} ของ {owner} ต้องการเชื่อมต่�
 msgid "{picked} of {total}"
 msgstr "{picked} จาก {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} ลงชื่อเข้าใช้ไม่ได้ ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} ลงชื่อเข้าใช้ไม่ได้ ตอนนี้ใช้บัญชีอื่น"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} ไม่ตอบ ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} ไม่ตอบ ตอนนี้ใช้บัญชีอื่น"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} ใช้งานถึงขีดจำกัดแล้ว ตอนนี้ใช้ {next}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} ใช้งานถึงขีดจำกัดแล้ว ตอนนี้ใช้บัญชีอื่น"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
