@@ -19,6 +19,7 @@ import { deviceName } from "../devices/user-device.js";
 import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { remoteServerOrigin } from "../windows/app-window.js";
+import { createActingOverlay } from "./acting-overlay.js";
 import { createBoxWatch } from "./box-watch.js";
 import { startLiveCapture } from "./live-capture.js";
 import { keyboardIdleSeconds } from "./live-keyboard.js";
@@ -65,13 +66,15 @@ export function createLive(deps: {
   let barOrigin: string | null = null;
   let running: Running | null = null;
   const marks = createScreenMarks(platform);
-  const boxWatch = createBoxWatch(keyIdleSeconds);
+  const acting = createActingOverlay(platform);
+  const boxWatch = createBoxWatch(keyIdleSeconds, acting.set);
 
   const sendBar = (channel: "desktop.live.frame" | "desktop.live.control", value: string) => {
     if (bar && !bar.isDestroyed()) bar.webContents.send(channel, value);
   };
 
   function stop() {
+    acting.set(false);
     if (!running) return;
     running.stopCapture();
     clearInterval(running.sampler);
@@ -281,7 +284,9 @@ export function createLive(deps: {
     typeof botName === "string" && botName.length <= BOT_NAME_MAX_LENGTH ? begin(botName) : null,
   );
   handleIpc("desktop.live.working", (_event, active) => {
-    if (typeof active === "boolean") running?.takeover.setWorking(active);
+    if (typeof active !== "boolean" || !running) return;
+    running.takeover.setWorking(active);
+    acting.set(active);
   });
   handleIpc("desktop.live.expand", (_event, expanded) => {
     if (typeof expanded === "boolean") expand(expanded);
@@ -291,6 +296,7 @@ export function createLive(deps: {
 
   return {
     mark: marks.at,
+    pointer: acting.point,
     /** The screen driver as bots reach it, with the person's takeover in front of it. */
     screen: (inner: HostScreen) =>
       liveHostScreen(

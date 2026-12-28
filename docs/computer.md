@@ -116,7 +116,10 @@ Some shops block automated browsers. If one does, finish that step yourself in t
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
 opens a small box above your other windows, already listening. Say what you want, or type it: typing
 stops the listening, and so does **Esc**. A pause ends what you said (press Enter to skip the wait),
-and so does saying "send" after it: "open YouTube, send".
+and so does saying "send" after it: "open YouTube, send". While
+Mercury works, a wine-red frame runs round that screen and a pointer of its own goes where it
+clicks or types (on a Mac, only for points it picked in a picture). Neither takes a click or shows
+in Mercury's own screenshots.
 The microphone button starts it again; hold it and let go to send. Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
 takes part and nothing is written to a chat. The box shows each step and the result, and stays
 open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. If nothing is heard in a few

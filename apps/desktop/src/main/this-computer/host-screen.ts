@@ -191,6 +191,8 @@ export function createDesktopHostScreen(options: {
   locked: () => boolean;
   fitImage?: AgentDesktopHostScreenOptions["fitImage"];
   mark?: HostScreenMark;
+  /** Where an action clicks or types, for what shows it; never waited on. */
+  pointer?: (spot: { x: number; y: number }, click: boolean) => void;
   clearOfOwnWindows?: AgentDesktopHostScreenOptions["clearOfOwnWindows"];
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
@@ -206,6 +208,7 @@ export function createDesktopHostScreen(options: {
       connect: async () =>
         cuaDriverConnector({ command: await options.driver(), home: options.home })(),
       permissions: () => ensureScreenPermissions(options.permissions),
+      pointer: options.pointer,
       selfPid: process.pid,
     });
     screen = mac;
@@ -231,6 +234,7 @@ export function createDesktopHostScreen(options: {
       fitImage: options.fitImage,
       clearOfOwnWindows: options.clearOfOwnWindows,
       mark: options.mark,
+      pointer: options.pointer,
     });
   } else return undefined;
   const unlocked = () => {

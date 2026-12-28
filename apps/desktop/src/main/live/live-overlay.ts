@@ -44,3 +44,33 @@ function arrowPath(left: boolean, top: boolean): string {
   const stepY = top ? -24 : 24;
   return `M${tail.x} ${tail.y}L${tip.x} ${tip.y}M${tip.x + stepX} ${tip.y}L${tip.x} ${tip.y}L${tip.x} ${tip.y + stepY}`;
 }
+
+/** The site's wine red. */
+const WINE = "#a8233d";
+
+/**
+ * Mercury's frame and pointer while it works. `mercury(x, y, click)` moves the pointer there, in
+ * the page's own pixels; the page does the gliding, so nothing waits for it.
+ */
+export function actingOverlayUrl(): string {
+  const html = `<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+#frame{position:fixed;inset:0;box-shadow:inset 0 0 0 3px ${WINE},inset 0 0 26px ${WINE}59}
+#at{position:fixed;left:0;top:0;width:0;height:0;display:none;transition:transform .28s cubic-bezier(.3,.9,.3,1.08)}
+svg{position:absolute;left:-4px;top:-3px;transform-origin:4px 3px;filter:drop-shadow(0 2px 3px #0006)}
+#ripple{position:absolute;left:-18px;top:-18px;width:36px;height:36px;box-sizing:border-box;border:3px solid ${WINE};border-radius:50%;opacity:0}
+.click svg{animation:tilt .36s ease-out}
+.click #ripple{animation:ripple .46s ease-out}
+@keyframes tilt{35%{transform:rotate(-16deg) scale(.86)}70%{transform:rotate(6deg)}}
+@keyframes ripple{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){#at{transition:none}.click svg,.click #ripple{animation:none}}
+</style><div id="frame"></div><div id="at"><div id="ripple"></div><svg width="30" height="34" viewBox="0 0 30 34"><path d="M4 3Q4 1 6 2L26 15Q28 17 25 18L16 19L11 29Q9 31 8 28Z" fill="${WINE}" stroke="#fdf6ec" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="27" r="2.5" fill="${WINE}" stroke="#fdf6ec" stroke-width="1.5"/></svg></div><script>
+function mercury(x,y,click){
+const at=document.getElementById("at");
+if(at.style.display!=="block"){at.style.display="block";at.style.transform="translate("+innerWidth/2+"px,"+innerHeight/2+"px)";at.getBoundingClientRect()}
+at.style.transform="translate("+x+"px,"+y+"px)";
+at.classList.remove("click");
+if(click){at.getBoundingClientRect();at.classList.add("click")}
+}</script>`;
+  return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+}
