@@ -12,6 +12,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setLabs } from "../../../lib/bootstrap";
 import { subscribeComposerOffer } from "../../../lib/composer/composer-draft";
+import { rpc } from "../../../lib/query/rpc";
 
 vi.mock("../../../lib/query/rpc", () => {
   const rpc = {
@@ -37,6 +38,7 @@ vi.mock("../../../lib/query/rpc", () => {
       browserEgress: vi.fn(async () => ({ available: false, setting: null })),
       emailAddress: vi.fn(async () => null),
       get: vi.fn(async () => bot),
+      list: vi.fn(async (): Promise<Array<{ id: string }>> => []),
     },
   };
   return {
@@ -255,6 +257,23 @@ describe("BotSettings rarely changed settings", () => {
     await flush();
     expect(onSave).toHaveBeenLastCalledWith({ replyMode: "messages" });
     setLabs([]);
+  });
+});
+
+describe("BotSettings asking other bots", () => {
+  it("offers the switch once there is another bot, and turns only that tool off", async () => {
+    const onSave = vi.fn<(patch: SavePatch) => Promise<void>>(async () => undefined);
+    vi.mocked(rpc.bots.list).mockResolvedValueOnce([{ id: "other" }] as never);
+    await renderSettings(onSave, { ...bot, disabledBuiltinTools: [] });
+    const toggle = container.querySelector<HTMLButtonElement>('[id$="-ask-bots"]')!;
+    expect(toggle.getAttribute("aria-checked")).toBe("true");
+    await act(async () => toggle.click());
+    await flush();
+    expect(onSave).toHaveBeenLastCalledWith(
+      expect.objectContaining({ disabledBuiltinTools: ["message_bot"] }),
+    );
+    // One control for it: the tools list does not repeat it.
+    expect(container.querySelector('[data-testid="bot-settings-tools"]')).toBeNull();
   });
 });
 

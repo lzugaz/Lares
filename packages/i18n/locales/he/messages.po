@@ -611,6 +611,11 @@ msgstr "{peer} של {owner} רוצה להתחבר אל {agent}"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} של {owner} רוצה להתחבר לבוט שלך"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} ביקש עזרה"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} מתוך {total}"
@@ -1991,6 +1996,10 @@ msgstr "בקשת עריכה מהבוט"
 msgid "Ask first"
 msgstr "לשאול קודם"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "לבקש עזרה מבוטים אחרים"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "לשאול את הבוט שאלות"
@@ -1999,6 +2008,11 @@ msgstr "לשאול את הבוט שאלות"
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "אפשר לבקש עזרה ממנהל השרת, או להגדיר ספק אימייל בשרת כדי לאפשר איפוס סיסמה."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "התבקשה עזרה מ-{peer}"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

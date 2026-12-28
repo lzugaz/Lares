@@ -611,6 +611,11 @@ msgstr "{peer} de {owner} souhaite se connecter à {agent}"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} de {owner} souhaite se connecter à votre bot"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} a demandé de l'aide"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} sur {total}"
@@ -1991,6 +1996,10 @@ msgstr "Demander une révision au bot"
 msgid "Ask first"
 msgstr "Demander d’abord"
 
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "Demander de l'aide aux autres bots"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "Poser des questions au bot"
@@ -1999,6 +2008,11 @@ msgstr "Poser des questions au bot"
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Demandez de l’aide à l’administrateur de votre serveur, ou configurez un fournisseur d’e-mail sur le serveur pour activer la réinitialisation des mots de passe."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "Aide demandée à {peer}"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

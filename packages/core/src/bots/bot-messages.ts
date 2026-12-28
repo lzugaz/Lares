@@ -16,8 +16,25 @@ export const BOT_MESSAGE_TOO_LONG = `message exceeds the ${BOT_MESSAGE_MAX_LENGT
  */
 export const BOT_MESSAGE_MAX_HOPS = 100;
 
+/** How many asks deep help can go: a helper's helper's helper asks nobody. */
+export const HELP_MAX_DEPTH = 3;
+
+/**
+ * How many bot turns one person's message (or routine run) can start by messaging, however they
+ * branch: asks and their answers. Only the automatic return of an answer goes past it.
+ */
+export const HELP_MAX_RUNS = 30;
+
+/** A teammate's job takes one line of this length in the directory. */
+export const BOT_DIRECTORY_JOB_MAX_LENGTH = 100;
+
 /** Cap total description characters across the rendered teammate directory. */
 export const BOT_DIRECTORY_DESCRIPTIONS_MAX_LENGTH = 8_000;
+
+/** A message that wants something back, shown as asking for help. */
+export function isHelpAsk(intent: BotMessageIntent | undefined): boolean {
+  return intent === "request" || intent === "question";
+}
 
 export interface BotAddress {
   id: string;
