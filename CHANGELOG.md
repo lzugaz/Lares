@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-28
+
 ### Added
 
 - Each bot reply shows which model wrote it, and a working bot shows the model it is on.

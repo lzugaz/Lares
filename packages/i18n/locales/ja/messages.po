@@ -2072,6 +2072,7 @@ msgid "Always ask"
 msgstr "常に確認"
 
 #: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
 msgid "Always on"
 msgstr "常時オン"
 
@@ -7549,6 +7550,10 @@ msgstr "各メンバーに専用のチャットとコンピューターが用意
 msgid "Each name can be used once."
 msgstr "各名前は一度だけ使用できます。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "各返信に、それを書いた AI モデルが表示されます。"
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "以前の改訂版"
@@ -8128,6 +8133,10 @@ msgstr "高速"
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Faster"
 msgstr "より高速"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "音声の文字起こしが高速に"
 
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
@@ -9343,6 +9352,10 @@ msgstr "自分で確認し直し、見守り続け、変化があれば知らせ
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "削除されたか、別のユーザーのページの可能性があります。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "アプリやタブをすぐに開き、音の小さいマイクも聞き取ります。"
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "サインインせずに開きます。開くには Lares アプリを再起動してください。"
@@ -9490,6 +9503,10 @@ msgstr "電源に接続し、ふたを開けたままにしてください。ふ
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "メモリを保持"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "このコンピューターをスリープさせず、Lares に接続できる状態を保ちます。スイッチはサイドバーにあります。"
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -10449,6 +10466,10 @@ msgstr "Mercury が高速に"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury は難しい依頼をよく考え、ずっと長く作業を続けます。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury が Windows で動作"
 
 #: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -14835,6 +14856,10 @@ msgstr "セキュリティコード"
 msgid "See original post"
 msgstr "元の投稿を表示"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "どのモデルが書いたか分かる"
+
 #: apps/mobile/lib/collections/crm-sheets.tsx
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -18959,6 +18984,10 @@ msgstr "音声プロバイダーのクレジットが不足しています。"
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "音声プロバイダーのキーが拒否されました。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "十分なメモリのあるコンピューターでは、話した言葉がずっと早く表示されます。"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
