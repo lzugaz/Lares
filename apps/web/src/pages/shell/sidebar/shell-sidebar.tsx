@@ -39,7 +39,7 @@ import { switchOrganization, useOrganizations } from "../../../lib/spaces/organi
 import { useWorkspaceApps } from "../../../lib/use-lab";
 import { workspaceAppAt } from "../../../lib/workspace-app-path";
 import { ActivityList } from "../../space/ActivityList";
-import { SpaceSearchResults } from "../../space/SpaceSearch";
+import { focusFirstSearchResult, SpaceSearchResults } from "../../space/SpaceSearch";
 import { useAppRail } from "../app-rail";
 import type { ChatMenuState } from "../chat/chat-context-menu";
 import type { Panel } from "../right-panel-state";
@@ -160,6 +160,10 @@ export function ShellSidebar({
     searchLoading,
     searchError,
     retrySearch,
+    hasMoreHits,
+    loadingMoreHits,
+    moreHitsError,
+    loadMoreHits,
     showSpaceSearch,
     jumpToSearchHit,
     activityMode,
@@ -247,6 +251,11 @@ export function ShellSidebar({
                 else setQuery(e.target.value);
               }}
               onKeyDown={(event) => {
+                if (event.key === "ArrowDown" && showSpaceSearch) {
+                  event.preventDefault();
+                  focusFirstSearchResult();
+                  return;
+                }
                 if (
                   event.key !== "Escape" ||
                   event.nativeEvent.isComposing ||
@@ -298,6 +307,12 @@ export function ShellSidebar({
               loading={searchLoading}
               error={searchError}
               onRetry={retrySearch}
+              query={query}
+              more={
+                hasMoreHits
+                  ? { loading: loadingMoreHits, error: moreHitsError, onLoad: loadMoreHits }
+                  : undefined
+              }
               onSelect={(hit) => jumpToSearchHit(hit)}
               chatMenu={chatMenu}
             />

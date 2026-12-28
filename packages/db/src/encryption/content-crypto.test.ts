@@ -143,24 +143,34 @@ describe("blind index tokens", () => {
       for (const query of ["API", "A 署", "署，A", "𠮷"]) expect(pairQuery(query)).toEqual([]);
     });
 
+    it("pairs Japanese and Thai, marks included", () => {
+      const { indexed } = indexes("明日のミーティングは สวัสดีครับ");
+      for (const query of ["ミーティング", "のミ", "สดีค", "ครับ"])
+        expect(indexed).toEqual(expect.arrayContaining(pairQuery(query)));
+      expect(pairQuery("สวัสดี").length).toBeGreaterThan(3);
+    });
+
     it("keeps the long Han and number counterexample to 11 added pair tokens", () => {
       const text = Array.from({ length: 12_000 }, (_, index) => `中${100_000 + index}`).join("");
       const { legacy, indexed } = indexes(text);
       expect(text).toHaveLength(84_000);
       expect(legacy).toHaveLength(13);
-      expect(indexed).toHaveLength(24);
+      // 11 pairs, and the mark that pairs cover every spaceless script.
+      expect(indexed).toHaveLength(25);
       expect(indexed).toEqual(expect.arrayContaining(legacy));
       expect(indexed).toEqual(expect.arrayContaining(pairQuery("9中")));
     });
 
     it("bounds the added tokens for many distinct pairs and keeps legacy tokens after the cap", () => {
-      const chars = Array.from({ length: 514 }, (_, index) => String.fromCodePoint(0x4e00 + index));
+      const chars = Array.from({ length: 2050 }, (_, index) =>
+        String.fromCodePoint(0x4e00 + index),
+      );
       const { legacy, indexed } = indexes(`${chars.join("")} searchable`);
-      expect(indexed).toHaveLength(legacy.length + 512);
+      expect(indexed).toHaveLength(legacy.length + 2048 + 1);
       expect(indexed).toEqual(expect.arrayContaining(legacy));
-      expect(indexed).toEqual(expect.arrayContaining(pairQuery(chars.slice(511, 513).join(""))));
-      expect(indexed).not.toEqual(expect.arrayContaining(pairQuery(chars.slice(512).join(""))));
-      expect(pairQuery(chars.join(""))).toHaveLength(512);
+      expect(indexed).toEqual(expect.arrayContaining(pairQuery(chars.slice(2047, 2049).join(""))));
+      expect(indexed).not.toEqual(expect.arrayContaining(pairQuery(chars.slice(2048).join(""))));
+      expect(pairQuery(chars.join(""))).toHaveLength(2048);
     });
   });
 });
