@@ -185,6 +185,23 @@ jobs:
           compgen -G 'apps/desktop/out/*.dmg' > /dev/null
           compgen -G 'apps/desktop/out/*.pkg' > /dev/null
           cp "$bundle" "$RUNNER_TEMP/server-bundle/server-bundle.json" apps/desktop/out/
+      # The server bundle runs under the app's own binary, so the hardened runtime must let it
+      # load the bundle's native speech library.
+      - name: Check the app can load the speech library from the server bundle
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          app="$PWD/apps/desktop/out/mac-universal/Lares.app"
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xf "apps/desktop/out/lares-server-darwin-arm64-$RELEASE_VERSION.tar.xz" -C "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP/unpacked/lares-server/packages/adapters"
+          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/Lares" -e '
+            const sherpa = require("sherpa-onnx-node");
+            if (typeof sherpa.OfflineRecognizer?.createAsync !== "function") process.exit(1);
+            console.log("sherpa-onnx loaded");
+          '
       - name: Keep the files for the release job
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
