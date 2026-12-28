@@ -223,9 +223,13 @@ jobs:
             xcrun simctl shutdown "$udid"
           }
           if [[ "$STORE" == "true" ]]; then
-            size=store; run store "$(pick '^iPhone [0-9]+ Pro Max$')" -- --section store
             pnpm --filter @lares/testkit exec playwright install chromium
-            ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-store-headlines.ts "$RUNNER_TEMP/shots/store/store" "$RUNNER_TEMP/store"
+            # The size App Store Connect requires first, then the optional larger one.
+            for wanted in "6.3 ^iPhone [0-9]+ Pro$" "6.9 ^iPhone [0-9]+ Pro Max$"; do
+              size="${wanted%% *}"
+              run "$size" "$(pick "${wanted#* }")" -- --section store
+              ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-store-headlines.ts "$RUNNER_TEMP/shots/$size/store" "$RUNNER_TEMP/store/$size" || status=1
+            done
             exit "$status"
           fi
           size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"
@@ -239,7 +243,7 @@ jobs:
         run: |
           # The store pictures are read for cut-off words, so they are printed larger.
           if [[ "$STORE" == "true" && -d "$RUNNER_TEMP/store" ]]; then
-            for shot in "$RUNNER_TEMP"/store/*/*.png; do
+            for shot in "$RUNNER_TEMP"/store/*/*/*.png; do
               sips -s format jpeg -s formatOptions 60 -Z 1400 "$shot" --out "$RUNNER_TEMP/small.jpg" >/dev/null
               echo "SHOT ${shot#"$RUNNER_TEMP"/} $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
             done

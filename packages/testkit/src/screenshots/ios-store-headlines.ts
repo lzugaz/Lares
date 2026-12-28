@@ -6,9 +6,8 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 import { PNG } from "pngjs";
 
-/** The size App Store Connect takes for the 6.9 inch iPhone. */
-const WIDTH = 1320;
-const HEIGHT = 2868;
+/** The sizes App Store Connect takes: the 6.3 inch iPhone it requires, and the 6.9 inch one. */
+const SIZES = ["1206x2622", "1320x2868"];
 
 const HEADLINES: Record<string, string> = {
   "01-chats": "All your bots in one list",
@@ -36,21 +35,22 @@ await mkdir(path.join(out, "plain"), { recursive: true });
 await mkdir(path.join(out, "headline"), { recursive: true });
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+  const page = await browser.newPage();
   for (const [name, headline] of Object.entries(HEADLINES)) {
     const shot = await readFile(path.join(shots, `${name}.png`));
     const { width, height } = PNG.sync.read(shot);
-    if (width !== WIDTH || height !== HEIGHT) {
-      throw new Error(`${name} is ${width}x${height}, not ${WIDTH}x${HEIGHT}`);
+    if (!SIZES.includes(`${width}x${height}`)) {
+      throw new Error(`${name} is ${width}x${height}, not one of ${SIZES.join(", ")}`);
     }
+    await page.setViewportSize({ width, height });
     await writeFile(path.join(out, "plain", `${name}.png`), opaque(shot));
     await page.setContent(`<!doctype html><style>
 @font-face { font-family: brand; src: url(data:font/woff2;base64,${font.toString("base64")}); }
-body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; background: #EFEBE3;
+body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #EFEBE3;
   display: flex; flex-direction: column; align-items: center; }
-h1 { margin: 0; height: 520px; padding: 0 90px; display: flex; align-items: center;
-  font: 700 128px/1.05 brand; color: #A8233D; text-align: center; text-wrap: balance; }
-img { width: 1060px; border-radius: 120px; border: 14px solid #1B1A18; }
+h1 { margin: 0; height: 39.4vw; padding: 0 6.8vw; display: flex; align-items: center;
+  font: 700 9.7vw/1.05 brand; color: #A8233D; text-align: center; text-wrap: balance; }
+img { width: 80.3vw; border-radius: 9.1vw; border: 1.06vw solid #1B1A18; }
 </style><h1>${headline}</h1><img src="data:image/png;base64,${shot.toString("base64")}">`);
     await page.evaluate(() => document.fonts.ready);
     await writeFile(path.join(out, "headline", `${name}.png`), opaque(await page.screenshot()));
