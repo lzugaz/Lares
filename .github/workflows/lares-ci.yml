@@ -129,7 +129,7 @@ jobs:
       # Tests per shard, one number for each, so shards take about equally long rather than hold
       # equally many tests. Playwright scales them when tests are added; recount from the job
       # logs when one shard runs well past the others, or the number of shards changes.
-      PWTEST_SHARD_WEIGHTS: "58:54:54:46:46:45:73:34:41:40:22"
+      PWTEST_SHARD_WEIGHTS: "57:54:41:48:54:43:54:53:39:42:28"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
