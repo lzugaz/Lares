@@ -1,11 +1,12 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readdir, rm, truncate, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, truncate, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { deferred } from "@lares/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LocalSpeechVoiceProvider, speechChunks } from "./local-speech-voice.js";
-import { readWav } from "./speech-audio.js";
+import { decodeSpeechAudio, MAX_SPEECH_SECONDS, readWav } from "./speech-audio.js";
 import { downloadSpeechModel, SPEECH_MODELS, speechModelDir } from "./speech-models.js";
 
 const dirs: string[] = [];
@@ -58,6 +59,85 @@ describe("speech audio", () => {
     expect(readWav(Buffer.from("OggS not a wave file"))).toBeNull();
   });
 
+  const wavHeader = (rate: number, channels: number, bytes: number) => {
+    const wav = Buffer.alloc(44 + bytes);
+    wav.write("RIFF", 0);
+    wav.writeUInt32LE(36 + bytes, 4);
+    wav.write("WAVEfmt ", 8);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(channels, 22);
+    wav.writeUInt32LE(rate, 24);
+    wav.writeUInt16LE(16, 34);
+    wav.write("data", 36);
+    wav.writeUInt32LE(bytes, 40);
+    return wav;
+  };
+
+  it("refuses a header that would size a huge allocation, and a recording past the limit", () => {
+    expect(() => readWav(wavHeader(1, 1, 2))).toThrow(/could not be read/);
+    expect(() => readWav(wavHeader(16_000, 500, 1_000))).toThrow(/could not be read/);
+    const long = wavHeader(8_000, 1, (MAX_SPEECH_SECONDS + 1) * 16_000);
+    expect(() => readWav(long)).toThrow(/longer than 10 minutes/);
+  });
+
+  const hasFfmpeg = (() => {
+    try {
+      execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+
+  it.skipIf(!hasFfmpeg)("opens no playlist or file list that names another file", async () => {
+    const dir = await folder();
+    const secret = path.join(dir, "secret.wav");
+    await writeFile(secret, wavHeader(16_000, 1, 32_000));
+    const hls = `#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXTINF:1,\nfile://${secret}\n#EXT-X-ENDLIST\n`;
+    await expect(decodeSpeechAudio(Buffer.from(hls))).rejects.toThrow();
+    const list = `ffconcat version 1.0\nfile ${secret}\n`;
+    await expect(decodeSpeechAudio(Buffer.from(list))).rejects.toThrow(/not on whitelist/);
+  });
+
+  const encoded = async (name: string, seconds: number) => {
+    const file = path.join(await folder(), name);
+    execFileSync(
+      "ffmpeg",
+      [
+        "-f",
+        "lavfi",
+        "-i",
+        `sine=frequency=300:duration=${seconds}`,
+        "-c:a",
+        name.endsWith(".m4a") ? "aac" : "libopus",
+        "-b:a",
+        "8k",
+        file,
+      ],
+      { stdio: "ignore" },
+    );
+    return readFile(file);
+  };
+
+  it.skipIf(!hasFfmpeg)("decodes voice notes and phone recordings to 16 kHz", async () => {
+    for (const name of ["note.ogg", "call.webm", "memo.m4a"]) {
+      const samples = await decodeSpeechAudio(await encoded(name, 3));
+      expect(samples.length / 16_000).toBeCloseTo(3, 0);
+    }
+  });
+
+  it.skipIf(!hasFfmpeg)(
+    "refuses a small file that decodes to more than the limit",
+    async () => {
+      for (const name of ["note.ogg", "call.webm"]) {
+        const bytes = await encoded(name, MAX_SPEECH_SECONDS + 30);
+        await expect(decodeSpeechAudio(bytes)).rejects.toThrow(/longer than 10 minutes/);
+      }
+    },
+    60_000,
+  );
+
   it("cuts a long recording where it is quiet", () => {
     const samples = new Float32Array(16_000 * 40).fill(0.5);
     samples.fill(0, 16_000 * 26, 16_000 * 26 + 1_600);
@@ -101,5 +181,25 @@ describe("local transcription queue", () => {
     await expect(running).resolves.toEqual({ text: "first" });
     await expect(waiting).rejects.toThrow();
     expect(engine).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("while no model is downloaded", () => {
+  it("says so when the previous transcriber cannot answer either", async () => {
+    const provider = new LocalSpeechVoiceProvider("whisper", {
+      dir: await folder(),
+      previous: {
+        transcribe: async () => {
+          throw new Error("404 model not found");
+        },
+      } as never,
+    });
+    const signal = new AbortController().signal;
+    await expect(
+      provider.transcribe(
+        { audio: new Uint8Array(1), mimeType: "audio/wav", apiKey: "" },
+        { operationId: "o", traceId: "t", spaceId: "s", userId: "u", signal },
+      ),
+    ).rejects.toThrow(/still downloading/);
   });
 });

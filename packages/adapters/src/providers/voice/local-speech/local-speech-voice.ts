@@ -11,6 +11,7 @@ import type {
   VoiceTranscribeRequest,
   VoiceVerifyResult,
 } from "@lares/adapter-kit";
+import { ClientError } from "@lares/core";
 import { bestEffort } from "@lares/logging";
 import { decodeSpeechAudio, SPEECH_SAMPLE_RATE } from "./speech-audio.js";
 import type { LoadSpeechEngine, SpeechEngine } from "./speech-engine.js";
@@ -101,8 +102,16 @@ export class LocalSpeechVoiceProvider implements VoiceProvider {
     const language = request.language?.trim().split(/[-_]/)[0]?.toLowerCase() ?? "";
     const model = await this.available(language);
     if (!model) {
-      if (!this.options.previous?.transcribe) throw new Error(NOT_READY);
-      return this.options.previous.transcribe(request, context);
+      const notReady = (cause?: unknown) =>
+        new ClientError("SERVICE_UNAVAILABLE", NOT_READY, undefined, { cause });
+      if (!this.options.previous?.transcribe) throw notReady();
+      try {
+        return await this.options.previous.transcribe(request, context);
+      } catch (error) {
+        signal.throwIfAborted();
+        // A fresh install has the previous server but no model in it.
+        throw notReady(error);
+      }
     }
     const samples = await (this.options.decode ?? decodeSpeechAudio)(request.audio, signal);
     const engine = await this.engine(model);
