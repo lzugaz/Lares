@@ -294,4 +294,9 @@ export const PL_MESSAGES: Record<string, string> = {
     "Patrzeć na okno na wierzchu po naciśnięciu skrótu?",
   "Let {bot} use this computer until you stop?":
     "Pozwolić botowi {bot} używać tego komputera, dopóki go nie zatrzymasz?",
+  "Always on": "Zawsze włączone",
+  "Keep this computer on?": "Pozostawić ten komputer włączony?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Będzie działać przy zamkniętej pokrywie, dopóki jest podłączony do prądu. Wyłączenie opcji Zawsze włączone przywraca to ustawienie systemu Windows.",
+  "Turn On": "Włącz",
 };

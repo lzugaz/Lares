@@ -295,4 +295,9 @@ export const IT_MESSAGES: Record<string, string> = {
     "Guardare la finestra in primo piano quando premi la scorciatoia?",
   "Let {bot} use this computer until you stop?":
     "Consentire a {bot} di usare questo computer finché non lo fermi?",
+  "Always on": "Sempre acceso",
+  "Keep this computer on?": "Tenere acceso questo computer?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Resterà attivo con il coperchio chiuso finché è collegato alla corrente. Disattivando Sempre acceso l’impostazione di Windows torna com’era.",
+  "Turn On": "Attiva",
 };

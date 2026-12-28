@@ -272,4 +272,9 @@ export const HE_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?":
     "להסתכל על החלון הקדמי כשלוחצים על קיצור המקשים?",
   "Let {bot} use this computer until you stop?": "לאפשר ל-{bot} להשתמש במחשב הזה עד לעצירה?",
+  "Always on": "תמיד פעיל",
+  "Keep this computer on?": "להשאיר את המחשב הזה פעיל?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "הוא יישאר ער כשהמכסה סגור, כל עוד הוא מחובר לחשמל. כיבוי 'תמיד פעיל' מחזיר את הגדרת Windows הזו.",
+  "Turn On": "הפעלה",
 };

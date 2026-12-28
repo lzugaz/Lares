@@ -271,4 +271,9 @@ export const HI_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?": "शॉर्टकट दबाने पर सामने की विंडो देखें?",
   "Let {bot} use this computer until you stop?":
     "जब तक आप न रोकें, {bot} को इस कंप्यूटर का उपयोग करने दें?",
+  "Always on": "हमेशा चालू",
+  "Keep this computer on?": "इस कंप्यूटर को चालू रखें?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "प्लग इन रहने पर यह ढक्कन बंद होने पर भी जागता रहेगा। हमेशा चालू को बंद करने पर Windows की वह सेटिंग पहले जैसी हो जाएगी।",
+  "Turn On": "चालू करें",
 };

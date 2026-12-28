@@ -275,4 +275,9 @@ export const KO_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?": "단축키를 누를 때 맨 앞 창을 볼까요?",
   "Let {bot} use this computer until you stop?":
     "중지할 때까지 {bot}이(가) 이 컴퓨터를 사용하도록 허용할까요?",
+  "Always on": "항상 켜기",
+  "Keep this computer on?": "이 컴퓨터를 계속 켜 둘까요?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "전원이 연결되어 있는 동안에는 덮개를 닫아도 절전 모드로 전환되지 않습니다. 항상 켜기를 끄면 해당 Windows 설정이 원래대로 돌아갑니다.",
+  "Turn On": "켜기",
 };

@@ -289,4 +289,9 @@ export const ID_MESSAGES: Record<string, string> = {
     "Lihat jendela terdepan saat Anda menekan pintasan?",
   "Let {bot} use this computer until you stop?":
     "Izinkan {bot} menggunakan komputer ini sampai Anda menghentikannya?",
+  "Always on": "Selalu aktif",
+  "Keep this computer on?": "Biarkan komputer ini tetap menyala?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Komputer tetap terjaga dengan penutup tertutup selama tersambung ke listrik. Mematikan Selalu aktif mengembalikan pengaturan Windows tersebut.",
+  "Turn On": "Aktifkan",
 };

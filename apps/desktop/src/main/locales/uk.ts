@@ -276,4 +276,9 @@ export const UK_MESSAGES: Record<string, string> = {
     "Переглядати переднє вікно, коли ви натискаєте сполучення клавіш?",
   "Let {bot} use this computer until you stop?":
     "Дозволити боту {bot} користуватися цим комп’ютером, доки ви не зупините?",
+  "Always on": "Завжди увімкнено",
+  "Keep this computer on?": "Не вимикати цей комп’ютер?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Він не засинатиме із закритою кришкою, поки під’єднаний до мережі. Вимкнення «Завжди увімкнено» поверне цей параметр Windows.",
+  "Turn On": "Увімкнути",
 };

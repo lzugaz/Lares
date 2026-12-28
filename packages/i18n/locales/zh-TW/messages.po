@@ -2044,6 +2044,10 @@ msgstr "一律允許"
 msgid "Always ask"
 msgstr "一律詢問"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "永遠開啟"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3943,6 +3947,10 @@ msgstr "關閉語音設定"
 msgid "Close without saving?"
 msgstr "不儲存就關閉？"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "闔上蓋子會讓電腦進入睡眠。"
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4757,6 +4765,7 @@ msgstr "無法取消邀請"
 msgid "Could not cancel invites"
 msgstr "無法取消邀請"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -9432,6 +9441,10 @@ msgstr "將一切保留在這台電腦上"
 msgid "Keep inline"
 msgstr "保留在內文中"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "請保持接上電源並打開蓋子。闔上蓋子、睡眠、關機或電量耗盡仍會讓它停止。"
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -11757,6 +11770,10 @@ msgstr "正在與 {name} 通話"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "依排程"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "使用電池時，闔上蓋子會讓電腦進入睡眠。"
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -15546,6 +15563,10 @@ msgstr "已跳過 {0}"
 msgid "Skipped {items}"
 msgstr "已跳過 {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "睡眠或關機仍會讓它停止。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "向上滑動以鎖定"
@@ -15892,6 +15913,10 @@ msgstr "州或地區"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "狀態"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "接上電源時，闔上蓋子仍保持喚醒。睡眠、關機或電量耗盡仍會讓它停止。"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17358,6 +17383,14 @@ msgstr "開啟"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "開啟快速鍵，針對最前方的視窗提問。"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "已關閉：不允許 Lares 在登入時啟動。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "已關閉：這台電腦拒絕保持喚醒。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "關閉例行工作時，正在進行的工作也會停止。"
@@ -18354,6 +18387,10 @@ msgstr "Wick 可以主動帶來有用的內容。在它的設定中選擇頻率�
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick 替你查證"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows 不允許變更蓋子設定。闔上蓋子會讓電腦進入睡眠。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
