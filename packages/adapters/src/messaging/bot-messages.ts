@@ -8,6 +8,11 @@ import {
   botMessageWaitingText,
   buildBotMessageWakePrompt,
   clampBotMessage,
+  HELP_BUDGET_SPENT,
+  HELP_MAX_DEPTH,
+  HELP_MAX_RUNS,
+  HELP_TOO_DEEP,
+  isHelpAsk,
   isQuietPeerRequest,
   isQuietPeerUpdate,
   isToolActivityBlock,
@@ -268,6 +273,17 @@ export async function messageBot(
       sourceContext.intent === "request" ||
       sourceContext.intent === "question") &&
     sourceContext?.fromBotId === target.id;
+  const isAsk = isHelpAsk(intent);
+  const depth = sourceContext?.helpDepth ?? 0;
+  if (isAsk && depth >= HELP_MAX_DEPTH && !returnsToSender) {
+    return { ok: false as const, error: HELP_TOO_DEEP };
+  }
+  // A reply hands the work back up a level; anything else stays at the sender's.
+  const helpDepth = isAsk
+    ? depth + 1
+    : sourceContext?.fromBotId === target.id
+      ? Math.max(0, depth - 1)
+      : depth;
   if (botMessageHopExhausted(hop) && !returnsToSender) {
     return {
       ok: false as const,
@@ -351,10 +367,17 @@ export async function messageBot(
                   ? "waiting_input"
                   : "running",
           },
-          select: { id: true },
+          select: { id: true, helpRootRunId: true },
         });
         if (!senderStillRunning)
           return { ok: false as const, error: "source run is no longer active" };
+
+        const helpRootRunId = senderStillRunning.helpRootRunId ?? run.id;
+        if (
+          !returnsToSender &&
+          (await tx.run.count({ where: { spaceId: run.spaceId, helpRootRunId } })) >= HELP_MAX_RUNS
+        )
+          return { ok: false as const, error: HELP_BUDGET_SPENT };
 
         // Re-read the target inside the transaction: it can be archived between
         // resolving it above and committing here.
@@ -396,6 +419,7 @@ export async function messageBot(
           hop,
           intent,
           returnToMessageId: outbound.id,
+          helpDepth,
         };
         // An interim update's link must not mask the original request the result answers.
         const repliesToRequest =
@@ -445,6 +469,7 @@ export async function messageBot(
             status: "queued",
             trigger: "bot_message",
             sourceMessageId: inbound.id,
+            helpRootRunId,
           },
           select: { id: true },
         });

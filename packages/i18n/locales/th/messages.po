@@ -786,6 +786,11 @@ msgstr "{peer} ของ {owner} ต้องการเชื่อมต่�
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} ของ {owner} ต้องการเชื่อมต่อกับบอทของคุณ"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} ขอความช่วยเหลือ"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} จาก {total}"
@@ -2449,6 +2454,11 @@ msgstr "ให้บอทแก้ไข"
 msgid "Ask first"
 msgstr "ถามก่อน"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "ขอความช่วยเหลือจากบอทอื่น"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "ถามคำถามบอท"
@@ -2461,6 +2471,11 @@ msgstr "ขอให้บอทนี้ตั้งค่ารูทีนใ
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "ขอความช่วยเหลือจากผู้ดูแลเซิร์ฟเวอร์ หรือตั้งค่าผู้ให้บริการอีเมลบนเซิร์ฟเวอร์เพื่อเปิดใช้การรีเซ็ตรหัสผ่าน"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "ขอให้ {peer} ช่วย"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

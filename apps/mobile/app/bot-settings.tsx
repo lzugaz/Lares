@@ -151,6 +151,15 @@ function BotSettings() {
   const fleet = useBotSetting(botId, "fleetManagement", bot?.fleetManagement ?? true, {
     onFailed: saveFailed,
   });
+  const disabledTools = useBotSetting(
+    botId,
+    "disabledBuiltinTools",
+    bot?.disabledBuiltinTools ?? [],
+    { onFailed: saveFailed },
+  );
+  const asksBots = !disabledTools.value.includes("message_bot");
+  const botsQuery = useScreenQuery(rpcQuery("bots/list"));
+  const hasOtherBots = (botsQuery.data ?? []).some((other) => other.id !== botId);
   const replyMode = useBotSetting(botId, "replyMode", bot?.replyMode ?? "chat", {
     onFailed: saveFailed,
   });
@@ -168,6 +177,7 @@ function BotSettings() {
     crossSpace.pending ||
     fleet.pending ||
     replyMode.pending ||
+    disabledTools.pending ||
     conversationMode.pending;
 
   // The form starts from the bot as read; a later read moves only the fields not edited since.
@@ -745,6 +755,19 @@ function BotSettings() {
                   dailyCheckIns.set(value);
                 }}
               />
+              {hasOtherBots || !asksBots ? (
+                <SettingsSwitch
+                  label={t`Ask other bots for help`}
+                  value={asksBots}
+                  disabled={saving.pending}
+                  onChange={(value) => {
+                    if (!botId) return;
+                    setError(null);
+                    const others = disabledTools.value.filter((name) => name !== "message_bot");
+                    disabledTools.set(value ? others : [...others, "message_bot"]);
+                  }}
+                />
+              ) : null}
               {changed?.crossSpaceCommunication ? (
                 <SettingsSwitch
                   label={t`Allow cross-space bot communication`}

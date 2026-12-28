@@ -793,6 +793,11 @@ msgstr "{owner} 的 {peer} 想要連線到 {named}"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{owner} 的 {peer} 想要連線到你的機器人"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} 請求協助"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked}/{total}"
@@ -2456,6 +2461,11 @@ msgstr "請機器人修改"
 msgid "Ask first"
 msgstr "先詢問"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "向其他機器人求助"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "向機器人提問"
@@ -2468,6 +2478,11 @@ msgstr "在聊天中請此機器人設定一個例行任務。"
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "請向伺服器管理員尋求協助，或在伺服器上設定電子郵件服務商以啟用密碼重設。"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "已向 {peer} 求助"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

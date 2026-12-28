@@ -787,6 +787,11 @@ msgstr "{peer} від {owner} хоче під'єднатися до {named}"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} від {owner} хоче під'єднатися до вашого бота"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} просить про допомогу"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} з {total}"
@@ -2450,6 +2455,11 @@ msgstr "Попросіть бота переглянути"
 msgid "Ask first"
 msgstr "Спершу питати"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "Просити допомоги в інших ботів"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "Ставте ботові запитання"
@@ -2462,6 +2472,11 @@ msgstr "Попросіть цього бота в чаті налаштуват�
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Зверніться по допомогу до адміністратора сервера або налаштуйте постачальника пошти на сервері, щоб увімкнути скидання пароля."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "Попросили про допомогу {peer}"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

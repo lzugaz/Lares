@@ -792,6 +792,11 @@ msgstr "{peer} của {owner} muốn kết nối với {named}"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} của {owner} muốn kết nối với trợ lý của bạn"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} đã nhờ giúp đỡ"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} trong {total}"
@@ -2455,6 +2460,11 @@ msgstr "Nhờ trợ lý sửa lại"
 msgid "Ask first"
 msgstr "Hỏi trước"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "Nhờ bot khác giúp đỡ"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "Đặt câu hỏi cho trợ lý"
@@ -2467,6 +2477,11 @@ msgstr "Nhờ Trợ lý này trong hội thoại để thiết lập một tác 
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Hãy nhờ quản trị viên máy chủ hỗ trợ, hoặc cấu hình nhà cung cấp email trên máy chủ để bật tính năng đặt lại mật khẩu."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "Đã nhờ {peer} giúp"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"

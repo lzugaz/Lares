@@ -821,7 +821,7 @@ export async function selectRunTools(
           },
           select: { id: true, name: true, description: true },
           orderBy: { createdAt: "asc" },
-          take: BOT_DIRECTORY_LIMIT,
+          take: BOT_DIRECTORY_LIMIT + 1,
         });
   const personalAssistant = await isPersonalAssistant(deps.prisma, run.userId, bot);
   const builtins = [

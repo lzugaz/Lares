@@ -2,6 +2,7 @@ import type { MessagingInboundMessage } from "@lares/adapter-kit";
 import {
   cancelThreadRuns,
   finishThreadStop,
+  helpRunsOf,
   linkedChatThread,
   ownerStopKey,
   STOPPED_BY_MESSAGE_NOTE,
@@ -94,17 +95,19 @@ export async function stopOwnerWork(
       { idempotencyKey: key, kind: "dm", identityId: identity.id, body: "Nothing is running." },
     ]);
     if (receipt.length === 0) return null;
+    const helping = await helpRunsOf(tx, { spaceId: identity.spaceId, threadId: thread.id });
     const stop = await cancelThreadRuns(identity, target, { botId: identity.botId })(tx);
-    if (stop.runIds.length) {
+    const stopped = stop.runIds.length > 0 || helping.length > 0;
+    if (stopped) {
       await tx.messagingOutbound.update({
         where: { idempotencyKey: key },
         data: { body: STOPPED_BY_MESSAGE_NOTE },
       });
     }
-    return stop;
+    return { ...stop, stopped };
   }, THREAD_LOCK_TRANSACTION_OPTIONS);
   await deps.delivery.send([{ identityId: identity.id }]);
-  if (stop?.runIds.length || stop?.continuationRunIds.length)
+  if (stop?.stopped || stop?.continuationRunIds.length)
     await finishThreadStop(deps, identity, target, stop);
 }
 
