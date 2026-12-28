@@ -302,7 +302,8 @@ function LayoutContent() {
                   options={{
                     title: t`Pair with computer`,
                     presentation: Platform.OS === "ios" ? "formSheet" : "card",
-                    sheetAllowedDetents: [0.6, 1],
+                    // Full height: the camera would push the paste button off a half sheet.
+                    sheetAllowedDetents: [1],
                     sheetGrabberVisible: true,
                   }}
                 />
