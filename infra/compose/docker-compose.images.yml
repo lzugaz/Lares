@@ -146,12 +146,14 @@ x-app-environment: &app-environment # Runtime
   LARES_LOOPBACK_HOST: host.docker.internal
   # Kokoro, the voice every member has until they connect another (the kokoro service below).
   LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
-  # The transcriber every member has until they connect a provider that transcribes: Parakeet, or
-  # Whisper for the languages it lacks, run by the api and kept in the appdata volume. Set
-  # LARES_LOCAL_TRANSCRIPTION_URL to use your own speech server instead.
+  # The transcriber every member has until they connect a provider that transcribes. With about
+  # 7 GB of memory or more the api runs Parakeet (Whisper for the languages it lacks) and keeps the
+  # models in the appdata volume; below that the whisper service below transcribes.
+  # LARES_TRANSCRIPTION_ENGINE=builtin or server overrides that. LARES_LOCAL_TRANSCRIPTION_URL
+  # names your own speech server instead.
   LARES_LOCAL_TRANSCRIPTION_URL: ${LARES_LOCAL_TRANSCRIPTION_URL:-}
+  LARES_TRANSCRIPTION_ENGINE: ${LARES_TRANSCRIPTION_ENGINE:-}
   LARES_SPEECH_MODELS_DIR: /data/speech-models
-  # compat-shim(after v0.23.0): the previous transcriber answers until the models are downloaded.
   LARES_PREVIOUS_TRANSCRIPTION_URL: http://whisper:8000/v1
   LARES_LOCAL_VISION_MODELS:
   LARES_LOCAL_REASONING_MODELS:
@@ -666,7 +668,7 @@ services:
     cap_drop:
       - ALL
     pids_limit: 256
-    mem_limit: ${LARES_API_MEMORY_LIMIT:-4g}
+    mem_limit: ${LARES_API_MEMORY_LIMIT:-8g}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:

@@ -6,13 +6,14 @@ Talk to your bots instead of typing, have them read replies aloud, or call them.
 
 Lares speaks with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) by default: an open
 (Apache 2.0), 82-million-parameter voice that runs on your own computer, with no account or key.
-It listens with [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)
-(CC-BY-4.0), which covers 25 European languages, and with
-[Whisper](https://github.com/openai/whisper) small (MIT) for the other languages, also on your own
-computer. Hold-to-talk, calls and voice notes work with nothing leaving it. Lares downloads both
-models when it first starts (about 1 GB, once), keeps Parakeet loaded, and loads Whisper only when
-someone speaks a language that needs it. Together they use up to about 3 GB of memory. Nothing else
-is used unless you connect it.
+It listens on your own computer too, so hold-to-talk, calls and voice notes work with nothing
+leaving it. With about 7 GB of memory or more for Lares (Docker on a 16 GB computer, or any Apple
+silicon Mac) it uses [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)
+(CC-BY-4.0) for 25 European languages and [Whisper](https://github.com/openai/whisper) small (MIT)
+for the others, downloaded once (about 1 GB). Under 12 GB it holds one of the two at a time and
+frees it after 15 minutes without use; pressing the microphone loads it again. With less than about
+7 GB the Docker stack keeps transcribing with Whisper small in its own server, which is slower.
+Nothing else is used unless you connect it.
 
 To use another voice, open **Settings → Voice**, pick a **Connect …** provider and add its
 **API key**. To go back, disconnect it, or choose **Kokoro**:

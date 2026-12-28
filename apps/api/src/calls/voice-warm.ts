@@ -1,8 +1,8 @@
 import {
   localTranscriber,
+  transcriptionServerUrl,
   WHISPER_VOICE_PROVIDER_ID,
   WhisperVoiceProvider,
-  whisperTranscriptionUrl,
 } from "@lares/adapters";
 import type { Actor } from "@lares/contracts";
 import { retry } from "@lares/core";
@@ -67,7 +67,7 @@ export async function warmLocalTranscriber(
 ) {
   const context = { operationId: "voice-warm", traceId: "voice-warm", spaceId: "", userId: "" };
   const builtIn = localTranscriber(env);
-  const server = whisperTranscriptionUrl(env);
+  const server = transcriptionServerUrl(env);
   if (!builtIn && !server) return;
   const load = builtIn
     ? () => builtIn.prepare(signal, env.LARES_PREVIOUS_SPEECH_CACHE_DIR?.trim() || undefined)
@@ -128,7 +128,8 @@ export async function warmVoice(
         context,
       ),
     recognition &&
-      (recognition.cred.provider === WHISPER_VOICE_PROVIDER_ID
+      // The built-in engine only loads on silence, and must load again after being freed.
+      (recognition.cred.provider === WHISPER_VOICE_PROVIDER_ID && !localTranscriber()
         ? warmTranscriber(listen)
         : listen()),
   ]);

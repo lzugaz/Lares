@@ -164,8 +164,12 @@ describe("local transcription queue", () => {
     });
     const provider = new LocalSpeechVoiceProvider("whisper", {
       dir,
-      load: async () => engine,
-      decode: async () => new Float32Array(16_000),
+      load: async () => ({
+        transcribe: engine,
+        close: async () => {},
+        closed: new Promise(() => {}),
+      }),
+      decode: async () => new Float32Array(16_000).fill(0.1),
     });
     const transcribe = (signal: AbortSignal) =>
       provider.transcribe(
@@ -201,5 +205,67 @@ describe("while no model is downloaded", () => {
         { operationId: "o", traceId: "t", spaceId: "s", userId: "u", signal },
       ),
     ).rejects.toThrow(/still downloading/);
+  });
+});
+
+describe("a computer short of memory", () => {
+  const downloaded = async () => {
+    const dir = await folder();
+    for (const id of ["parakeet", "whisper"] as const) {
+      const model = speechModelDir(dir, id);
+      await mkdir(model, { recursive: true });
+      for (const file of SPEECH_MODELS[id].files) {
+        await writeFile(path.join(model, file.name), "");
+        await truncate(path.join(model, file.name), file.size);
+      }
+    }
+    return dir;
+  };
+  const run = async (options: { holdsOne: boolean; idleMs?: number }) => {
+    const events: string[] = [];
+    const provider = new LocalSpeechVoiceProvider("whisper", {
+      ...options,
+      dir: await downloaded(),
+      decode: async () => new Float32Array(16_000).fill(0.1),
+      load: async (id) => {
+        events.push(`load ${id}`);
+        return {
+          transcribe: async () => id,
+          close: async () => void events.push(`free ${id}`),
+          closed: new Promise<void>(() => {}),
+        };
+      },
+    });
+    const say = (language: string) => {
+      const signal = new AbortController().signal;
+      return provider.transcribe(
+        { audio: new Uint8Array(1), mimeType: "audio/wav", apiKey: "", language },
+        { operationId: "o", traceId: "t", spaceId: "s", userId: "u", signal },
+      );
+    };
+    return { events, say };
+  };
+
+  it("frees one model before loading the other", async () => {
+    const { events, say } = await run({ holdsOne: true });
+    await say("en");
+    await say("ja");
+    expect(events).toEqual(["load parakeet", "free parakeet", "load whisper"]);
+  });
+
+  it("keeps both where there is room", async () => {
+    const { events, say } = await run({ holdsOne: false, idleMs: 5 });
+    await say("en");
+    await say("ja");
+    await say("en");
+    expect(events).toEqual(["load parakeet", "load whisper"]);
+  });
+
+  it("frees an unused model, and loads it again when asked", async () => {
+    const { events, say } = await run({ holdsOne: true, idleMs: 20 });
+    await say("en");
+    await vi.waitFor(() => expect(events).toContain("free parakeet"));
+    await expect(say("en")).resolves.toEqual({ text: "parakeet" });
+    expect(events).toEqual(["load parakeet", "free parakeet", "load parakeet"]);
   });
 });

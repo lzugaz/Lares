@@ -107,8 +107,8 @@ jobs:
           cache-to: type=gha,mode=max,scope=pr-${{ github.event.pull_request.number }}-${{ matrix.name }}
           provenance: false
           sbom: false
-      # Voice runs inside the API, so the built image must transcribe within the API's memory
-      # limit. No secrets: the models are public and cached between runs.
+      # Voice runs inside the API, so the built image must transcribe, and one model must hold
+      # under 3 GB. No secrets: the models are public and cached between runs.
       - name: Restore the speech models
         if: matrix.name == 'app'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -124,7 +124,8 @@ jobs:
           set -euo pipefail
           mkdir -p speech-models
           sudo chown -R 1000:1000 speech-models
-          docker run --rm --memory 4g --memory-swap 4g \
+          docker run --rm --memory 8g --memory-swap 8g \
+            -e LARES_TRANSCRIPTION_ENGINE=builtin \
             -e LARES_SPEECH_MODELS_DIR=/models -v "$PWD/speech-models:/models" \
             -v "$PWD/infra/compose/check-speech:/check:ro" \
             -v "$PWD/infra/compose/check-speech/check-speech.ts:/app/apps/api/check-speech.ts:ro" \

@@ -196,8 +196,8 @@ describe("the images compose file", () => {
     );
   });
 
-  // compat-shim(after v0.23.0): answers transcription until the api has its own models.
-  it("keeps the previous transcriber on a pinned image, reached only over the speech network", () => {
+  // Transcribes on computers short of memory, and elsewhere until the api has its models.
+  it("runs the Whisper server on a pinned image, reached only over the speech network", () => {
     const whisper = compose.services.whisper;
     expect(whisper?.image).toMatch(/speaches:[\d.]+-cpu@sha256:[0-9a-f]{64}/);
     expect(whisper?.ports).toBeUndefined();

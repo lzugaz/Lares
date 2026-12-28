@@ -41,6 +41,7 @@ interface SpeechState {
   engines: Map<SpeechModelId, Promise<SpeechEngine>>;
   /** One transcription at a time: they would only slow each other on the same cores. */
   queue: Promise<unknown>;
+  idle?: NodeJS.Timeout;
 }
 const states = new Map<string, SpeechState>();
 
@@ -49,6 +50,9 @@ interface LocalSpeechOptions {
   dir: string;
   /** The server earlier releases ran; it covers until the model is downloaded. */
   previous?: VoiceProvider;
+  /** Where memory is short: one model at a time, and none after `idleMs` without a recording. */
+  holdsOne?: boolean;
+  idleMs?: number;
   load?: LoadSpeechEngine;
   decode?: typeof decodeSpeechAudio;
 }
@@ -82,13 +86,12 @@ export class LocalSpeechVoiceProvider implements VoiceProvider {
   }
 
   /**
-   * At start: fetches what is missing, loads and warms the fast model, and then drops the old
-   * download, which nothing needs once both models are on disk.
+   * At start: fetches what is missing, loads the fast model, and then drops the old download,
+   * which nothing needs once both models are on disk.
    */
   async prepare(signal: AbortSignal, previousCache?: string): Promise<void> {
     await downloadSpeechModel(this.options.dir, "parakeet", signal);
-    const engine = await this.engine("parakeet");
-    await this.queued(() => engine(new Float32Array(SPEECH_SAMPLE_RATE), "en"), signal);
+    await this.queued(() => this.engine("parakeet"), signal);
     await downloadSpeechModel(this.options.dir, "whisper", signal);
     // Tells the desktop app that the previous release's server is no longer needed.
     await writeFile(path.join(this.options.dir, SPEECH_MODELS_READY), "");
@@ -117,10 +120,15 @@ export class LocalSpeechVoiceProvider implements VoiceProvider {
       }
     }
     const samples = await (this.options.decode ?? decodeSpeechAudio)(request.audio, signal);
-    const engine = await this.engine(model);
+    // Silence is how a call or a pressed microphone asks for the model to be loaded.
+    if (samples.every((sample) => sample === 0)) {
+      await this.queued(() => this.engine(model), signal);
+      return { text: "" };
+    }
     const texts: string[] = [];
     for (const chunk of speechChunks(samples)) {
-      texts.push(await this.queued(() => engine(chunk, language), signal));
+      const work = async () => (await this.engine(model)).transcribe(chunk, language);
+      texts.push(await this.queued(work, signal));
     }
     return { text: texts.filter(Boolean).join(" ") };
   }
@@ -143,20 +151,53 @@ export class LocalSpeechVoiceProvider implements VoiceProvider {
     return state;
   }
 
-  private engine(id: SpeechModelId): Promise<SpeechEngine> {
+  /** Only called from the queue, so no model is taken away mid-transcription. */
+  private async engine(id: SpeechModelId): Promise<SpeechEngine> {
     const { engines } = this.state();
+    if (this.options.holdsOne) {
+      for (const other of engines.keys()) if (other !== id) await this.unload(other);
+    }
     let engine = engines.get(id);
     if (!engine) {
       const load = this.options.load ?? loadSherpaEngine;
-      engine = load(id, speechModelDir(this.options.dir, id));
-      engines.set(id, engine);
-      // A failed load is tried again by the next request.
-      engine.catch(() => engines.delete(id));
+      const loading = load(id, speechModelDir(this.options.dir, id));
+      engine = loading;
+      engines.set(id, loading);
+      const forget = () => {
+        if (engines.get(id) === loading) engines.delete(id);
+      };
+      // A failed load, or an engine that died, is started again by the next request.
+      void loading.then((loaded) => loaded.closed.then(forget), forget);
     }
     return engine;
   }
 
-  /** A request given up while it waits never starts; one already running takes under a second. */
+  private async unload(id: SpeechModelId) {
+    const { engines } = this.state();
+    const engine = engines.get(id);
+    engines.delete(id);
+    if (engine)
+      await bestEffort(
+        "free a speech model",
+        engine.then((loaded) => loaded.close()),
+      );
+  }
+
+  private unloadWhenIdle() {
+    const { idleMs, holdsOne } = this.options;
+    if (!holdsOne || !idleMs) return;
+    const state = this.state();
+    clearTimeout(state.idle);
+    state.idle = setTimeout(() => {
+      const free = async () => {
+        for (const id of state.engines.keys()) await this.unload(id);
+      };
+      state.queue = state.queue.then(free);
+    }, idleMs);
+    state.idle.unref();
+  }
+
+  /** A request given up while it waits never starts. */
   private queued<T>(work: () => Promise<T>, signal: AbortSignal): Promise<T> {
     const state = this.state();
     const result = state.queue.then(() => {
@@ -164,7 +205,7 @@ export class LocalSpeechVoiceProvider implements VoiceProvider {
       return work();
     });
     // The next one runs whether or not this one failed.
-    const settled = () => {};
+    const settled = () => this.unloadWhenIdle();
     state.queue = result.then(settled, settled);
     return result;
   }
