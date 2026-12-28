@@ -13,7 +13,14 @@ export type ScreenCommandStep =
   /** An app by the name it is installed under; the computer resolves it, never a path. */
   | { kind: "open"; app: string }
   | { kind: "url"; url: string; browser?: string }
-  | { kind: "key"; key: string; modifiers?: ScreenKeyModifier[]; times?: number }
+  | {
+      kind: "key";
+      key: string;
+      modifiers?: ScreenKeyModifier[];
+      times?: number;
+      /** A tab command: "open" opens a browser when none is, "only" says there is none. */
+      inBrowser?: "open" | "only";
+    }
   | { kind: "type"; text: string }
   | { kind: "scroll"; direction: "up" | "down" | "left" | "right"; amount: number }
   | { kind: "window"; action: "close" | "minimize" };
@@ -32,7 +39,7 @@ const DEFAULT_SCROLL = 3;
 const MAX_REPEAT = 10;
 
 const PREFIX =
-  /^(?:(?:please|pls|ok(?:ay)?|now|just|can you|could you|would you|will you|um+|uh+|hey|hi|so|well|al ?right|go ahead and|(?:i want|i need|i'd like) you to)[,.]?\s+)+/i;
+  /^(?:(?:please|pls|ok(?:ay)?|now|just|can you|could you|would you|will you|um+|uh+|hey|hi|mercury|so|well|al ?right|go ahead and|(?:i want|i need|i'd like) you to)[,.]?\s+)+/i;
 const SUFFIX = /(?:[,]?\s+(?:please|for me|right now|now|thanks|thank you))+$/i;
 const TRAILING = /[\s.!?,;]+$/;
 const THEN = /\s*(?:,?\s*\b(?:and\s+then|then|after\s+that)\b|;)\s*/i;
@@ -156,6 +163,24 @@ const QUIET_KEYS = new Set(
   "escape tab space up down left right home end pageup pagedown".split(" "),
 );
 
+const ASK_FOR = "(?:(?:open(?:\\s+up)?|make|create|give)(?:\\s+me)?\\s+)";
+/** Commands for a browser's tabs: what may open a browser, and what needs one already open. */
+const TAB_SHORTCUTS: [phrase: string, key: string, inBrowser: "open" | "only"][] = [
+  [`${ASK_FOR}?(?:a\\s+|another\\s+)?new\\s+(?:browser\\s+)?tab`, "mod+t", "open"],
+  [`${ASK_FOR}(?:a|another)\\s+(?:browser\\s+)?tab`, "mod+t", "open"],
+  ["close\\s+(?:the\\s+|this\\s+|that\\s+)?(?:current\\s+|browser\\s+)?tab", "mod+w", "only"],
+  [
+    "(?:re-?open|restore)\\s+(?:the\\s+|my\\s+)?(?:last\\s+)?(?:closed\\s+)?tab|undo\\s+close\\s+tab",
+    "mod+shift+t",
+    "only",
+  ],
+  ["(?:(?:go|switch)\\s+to\\s+(?:the\\s+)?)?next\\s+tab", "ctrl+tab", "only"],
+  ["(?:(?:go|switch)\\s+to\\s+(?:the\\s+)?)?previous\\s+tab", "ctrl+shift+tab", "only"],
+  ["(?:reload|refresh)(?:\\s+(?:the|this)\\s+(?:page|tab))?", "mod+r", "only"],
+];
+/** "A new Chrome tab" names the browser between the words for the tab. */
+const NAMED_TAB = new RegExp(`^(.*\\bnew\\s+)(${BROWSER_NAME})(?:\\s+browser)?\\s+tab(.*)$`, "i");
+
 const SCROLL = /^scroll(?:\s+the\s+(?:page|window))?\s+(up|down|left|right)(?:\s+(.+))?$/i;
 const SCROLL_END =
   /^(?:scroll|go|jump)\s+(?:all\s+the\s+way\s+)?to\s+the\s+(?:very\s+)?(top|bottom)(?:\s+of\s+the\s+page)?$/i;
@@ -163,35 +188,34 @@ const SCROLL_END =
 const IT = "(?:\\s+(?:it|that|this|them|the\\s+(?:text|selection)))?";
 type Combo = { key: string; modifiers: ScreenKeyModifier[] };
 /** `mod` is Command on a Mac and Control elsewhere. */
-const SHORTCUTS: { phrase: RegExp; mac: string; other: string }[] = (
-  [
-    ["select\\s+(?:all|everything)", "mod+a"],
-    [`copy${IT}`, "mod+c"],
-    [`cut${IT}`, "mod+x"],
-    [`paste${IT}(?:\\s+here)?`, "mod+v"],
-    [`undo${IT}`, "mod+z"],
-    [`redo${IT}`, "mod+shift+z", "ctrl+y"],
-    ["save(?:\\s+(?:it|this|(?:the|this)\\s+(?:file|document)|(?:my\\s+)?changes))?", "mod+s"],
-    ["(?:open\\s+(?:up\\s+)?|make\\s+|create\\s+)?(?:a\\s+|another\\s+)?new\\s+tab", "mod+t"],
-    ["open\\s+(?:up\\s+)?(?:a|another)\\s+tab", "mod+t"],
-    ["close\\s+(?:the\\s+|this\\s+)?(?:current\\s+)?tab", "mod+w"],
+const SHORTCUTS: { phrase: RegExp; mac: string; other: string; inBrowser?: "open" | "only" }[] = [
+  ...(
     [
-      "(?:re-?open|restore)\\s+(?:the\\s+|my\\s+)?(?:last\\s+)?(?:closed\\s+)?tab|undo\\s+close\\s+tab",
-      "mod+shift+t",
-    ],
-    ["(?:go\\s+to\\s+(?:the\\s+)?)?next\\s+tab", "ctrl+tab"],
-    ["(?:go\\s+to\\s+(?:the\\s+)?)?previous\\s+tab", "ctrl+shift+tab"],
-    ["(?:open\\s+(?:up\\s+)?)?(?:a\\s+|another\\s+)?new\\s+window", "mod+n"],
-    ["(?:reload|refresh)(?:\\s+(?:the|this)\\s+page)?", "mod+r"],
-    ["zoom\\s+in", "mod+="],
-    ["zoom\\s+out", "mod+-"],
-    ["go\\s+back(?:\\s+(?:a|one)\\s+page)?", "cmd+[", "option+left"],
-    ["go\\s+forward(?:\\s+(?:a|one)\\s+page)?", "cmd+]", "option+right"],
-  ] satisfies [string, string, string?][]
-).map(([phrase, mac, other]) => ({
-  phrase: new RegExp(`^(?:${phrase})$`, "i"),
-  mac: mac.replace("mod", "cmd"),
-  other: (other ?? mac).replace("mod", "ctrl"),
+      ["select\\s+(?:all|everything)", "mod+a"],
+      [`copy${IT}`, "mod+c"],
+      [`cut${IT}`, "mod+x"],
+      [`paste${IT}(?:\\s+here)?`, "mod+v"],
+      [`undo${IT}`, "mod+z"],
+      [`redo${IT}`, "mod+shift+z", "ctrl+y"],
+      ["save(?:\\s+(?:it|this|(?:the|this)\\s+(?:file|document)|(?:my\\s+)?changes))?", "mod+s"],
+      ["(?:open\\s+(?:up\\s+)?)?(?:a\\s+|another\\s+)?new\\s+window", "mod+n"],
+      ["zoom\\s+in", "mod+="],
+      ["zoom\\s+out", "mod+-"],
+      ["go\\s+back(?:\\s+(?:a|one)\\s+page)?", "cmd+[", "option+left"],
+      ["go\\s+forward(?:\\s+(?:a|one)\\s+page)?", "cmd+]", "option+right"],
+    ] satisfies [string, string, string?][]
+  ).map(([phrase, mac, other]) => ({ phrase, mac, other: other ?? mac })),
+  ...TAB_SHORTCUTS.map(([phrase, key, inBrowser]) => ({
+    phrase,
+    mac: key,
+    other: key,
+    inBrowser,
+  })),
+].map((shortcut) => ({
+  ...shortcut,
+  phrase: new RegExp(`^(?:${shortcut.phrase})$`, "i"),
+  mac: shortcut.mac.replace("mod", "cmd"),
+  other: shortcut.other.replace("mod", "ctrl"),
 }));
 
 function combo(text: string): Combo {
@@ -372,22 +396,26 @@ function open(text: string): Routed | null {
   return { steps: [{ kind: "open", app: name }] };
 }
 
+function shortcutStep(found: (typeof SHORTCUTS)[number], mac: boolean): ScreenCommandStep {
+  const step = keyStep(combo(mac ? found.mac : found.other));
+  return found.inBrowser && step.kind === "key" ? { ...step, inBrowser: found.inBrowser } : step;
+}
+
 function shortcut(text: string, mac: boolean): Routed | null {
+  const named = NAMED_TAB.exec(text);
+  if (named) return shortcut(`${named[1]}tab${named[3]} in ${named[2]}`, mac);
   if (/^close\s+(?:the\s+|this\s+)?(?:current\s+)?window$/i.test(text))
     return { steps: [{ kind: "window", action: "close" }] };
   if (/^minimi[sz]e(?:\s+(?:it|(?:the|this)\s+window))?$/i.test(text))
     return { steps: [{ kind: "window", action: "minimize" }] };
   const found = SHORTCUTS.find((entry) => entry.phrase.test(text));
-  if (found) return { steps: [keyStep(combo(mac ? found.mac : found.other))] };
+  if (found) return { steps: [shortcutStep(found, mac)] };
   // "Open a new tab in Chrome" is two steps said as one.
   const inBrowser = IN_BROWSER.exec(text);
   const inner = inBrowser && SHORTCUTS.find((entry) => entry.phrase.test(inBrowser[1]!));
   return inner
     ? {
-        steps: [
-          { kind: "open", app: browserNamed(inBrowser[2]!)! },
-          keyStep(combo(mac ? inner.mac : inner.other)),
-        ],
+        steps: [{ kind: "open", app: browserNamed(inBrowser[2]!)! }, shortcutStep(inner, mac)],
       }
     : null;
 }
@@ -438,7 +466,15 @@ function isNewTab(step: ScreenCommandStep | undefined, mac: boolean) {
 /** "Open Chrome, open a new tab and go to example.com" is one page opened in Chrome. */
 function joinPages(steps: ScreenCommandStep[], mac: boolean): ScreenCommandStep[] {
   const joined: ScreenCommandStep[] = [];
-  for (const step of steps) {
+  /** The app an earlier step named, if it is not a browser: its own tabs are meant. */
+  let other = false;
+  for (let step of steps) {
+    if (step.kind === "open") other = !Object.values(BROWSERS).includes(step.app);
+    else if (step.kind === "url") other = false;
+    else if (other && step.kind === "key" && step.inBrowser) {
+      const { inBrowser: _, ...plain } = step;
+      step = plain;
+    }
     if (step.kind === "url") {
       if (isNewTab(joined.at(-1), mac)) joined.pop();
       const before = joined.at(-1);

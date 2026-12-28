@@ -11,7 +11,7 @@ import {
 const steps = (text: string, platform: "darwin" | "win32" = "win32") =>
   matchScreenCommand(text, platform)?.steps;
 const chrome = { kind: "open", app: "Google Chrome" };
-const newTab = { kind: "key", key: "t", modifiers: ["ctrl"] };
+const newTab = { kind: "key", key: "t", modifiers: ["ctrl"], inBrowser: "open" };
 
 describe("plain screen commands", () => {
   it("opens a browser and a new tab, however it is joined", () => {
@@ -27,8 +27,27 @@ describe("plain screen commands", () => {
       expect(steps(text), text).toEqual([chrome, newTab]);
     expect(steps("open chrome and open new tab", "darwin")).toEqual([
       chrome,
-      { kind: "key", key: "t", modifiers: ["cmd"] },
+      { kind: "key", key: "t", modifiers: ["cmd"], inBrowser: "open" },
     ]);
+  });
+
+  it("keeps tab commands for a browser, however they are said", () => {
+    for (const text of [
+      "open up a new tab",
+      "open me a new tab",
+      "open a new tab for me",
+      "open a new browser tab",
+      "Mercury, open up a new tab",
+      "Hey Mercury, new tab.",
+    ])
+      expect(steps(text), text).toEqual([newTab]);
+    expect(steps("open a new Chrome tab")).toEqual([chrome, newTab]);
+    for (const text of ["close the tab", "reopen the closed tab", "next tab", "reload"])
+      expect(steps(text), text).toMatchObject([{ inBrowser: "only" }]);
+    // An app that is not a browser was named, so the keys are for it.
+    expect(steps("open Visual Studio Code and close the tab")?.[1]).not.toHaveProperty("inBrowser");
+    for (const text of ["a new tab is nice", "open up a new tabloid"])
+      expect(steps(text) ?? [], text).not.toContainEqual(newTab);
   });
 
   it("opens pages in the browser that was named", () => {

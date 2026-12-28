@@ -1972,6 +1972,10 @@ msgstr "Cho phép điện thoại kết nối"
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Cho phép nhận dạng giọng nói trong Cài đặt, hoặc kết nối một nhà cung cấp giọng nói có phiên âm."
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "Cho phép micrô trong cài đặt quyền riêng tư của máy tính, hoặc gõ thay thế."
+
 #: apps/mobile/app/(settings)/this-phone.tsx
 msgid "Allow usage access"
 msgstr "Cho phép truy cập mức sử dụng"
@@ -3622,6 +3626,10 @@ msgstr "Chọn {detail}"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Chọn hình dạng, màu cho trợ lý, hoặc tải lên một ảnh"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Chọn micrô"
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
@@ -7172,6 +7180,10 @@ msgstr "Ý bạn là <0>{emailSuggestion}</0>?"
 msgid "Didn't catch that."
 msgstr "Chưa nghe rõ."
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "Chưa nghe rõ. Thử lại hoặc gõ thay thế."
+
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
 msgstr "Tắt một công cụ"
@@ -7410,6 +7422,7 @@ msgstr "Xong"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -9544,6 +9557,10 @@ msgstr "Ngôn ngữ"
 msgid "Lares"
 msgstr "Lares"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "Không kết nối được với Lares để nghe. Hãy gõ thay thế."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -9767,10 +9784,13 @@ msgid "List view"
 msgstr "Dạng danh sách"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "Đang nghe"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "Đang nghe. Hãy nói hoặc gõ."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -10531,8 +10551,12 @@ msgstr "Tin nhắn, tệp, chỉ dẫn của trợ lý, bộ nhớ và nội dun
 msgid "Messaging"
 msgstr "Nhắn tin"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Micrô"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Micro gặp lỗi"
 
@@ -11250,6 +11274,10 @@ msgstr "Không có trợ lý"
 msgid "No bots match"
 msgstr "Không có trợ lý nào khớp"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "Không có trình duyệt nào đang mở."
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "Chưa kết nối ứng dụng hội thoại nào"
@@ -11347,6 +11375,10 @@ msgstr "Chưa có tin nhắn nào với {peerBotName}."
 #: apps/mobile/lib/search/search-sheet.ts
 msgid "No messages yet"
 msgstr "Chưa có tin nhắn"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "Không tìm thấy micrô. Hãy cắm một cái hoặc gõ thay thế."
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -11457,6 +11489,18 @@ msgstr "Không có kỹ năng nào khớp tìm kiếm."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Chưa có kỹ năng"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Không có âm thanh từ {microphone}. Hãy chọn micrô khác hoặc nhập chữ."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Không có âm thanh từ micrô."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Không có âm thanh từ micrô. Hãy chọn micrô khác hoặc nhập chữ."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -11574,6 +11618,10 @@ msgstr "Không có trong danh mục của Lares"
 msgid "Not in the plugin catalog"
 msgstr "Không có trong danh mục tiện ích mở rộng"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "Không nghe"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -11658,6 +11706,14 @@ msgstr "Ghi chú"
 msgid "Notes (optional)"
 msgstr "Ghi chú (không bắt buộc)"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "Màn hình không có gì thay đổi, nên thao tác đó không thành công."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "Ở đây không có gì chuyển được lời nói thành văn bản. Hãy kết nối nhà cung cấp giọng nói có chép lời, hoặc gõ thay thế."
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "Không có gì đang chờ bạn ở đây."
@@ -11679,6 +11735,10 @@ msgstr "Chưa có lịch"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "Không có gì được thực hiện."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Không nghe rõ gì. Hãy nói gần hơn hoặc tăng âm lượng micrô, hoặc nhập chữ."
 
 #: apps/mobile/app/(settings)/memory.tsx
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
@@ -12072,6 +12132,7 @@ msgid "Open photo {0} of {1}"
 msgstr "Mở ảnh {0}/{1}"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "Mở cài đặt"
@@ -16012,6 +16073,8 @@ msgstr "Hãy dừng máy tính trước."
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "Đã dừng"
 
@@ -16384,6 +16447,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "Máy chủ này không có giọng đó, nên đã dùng {served} thay thế."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "Cửa sổ đó đang chạy với quyền quản trị, và Windows không cho ứng dụng khác điều khiển nó."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "Ứng dụng không mở được."
 
@@ -16450,6 +16517,10 @@ msgstr "Các nhóm {names} cũng sẽ bị xoá, kèm tin nhắn, tệp và tran
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "Micrô và nút Gọi luôn có sẵn, và giọng nói tích hợp hoạt động trên Windows."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "Không khởi động được micrô. Đóng các ứng dụng khác đang dùng nó, hoặc gõ thay thế."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -18429,6 +18500,10 @@ msgstr "Wick có thể gợi ý điều hữu ích cho bạn. Chọn tần suấ
 msgid "Wick checks for you"
 msgstr "Wick kiểm tra giúp bạn"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "Windows đã chặn trình hỗ trợ đọc màn hình, ví dụ bằng Smart App Control, nên Lares không thể đọc hay bấm bên trong cửa sổ. Mở ứng dụng và thẻ, gõ và cuộn vẫn hoạt động."
+
 #: apps/web/src/components/computers/AlwaysOn.tsx
 msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
 msgstr "Windows không cho phép thay đổi cài đặt nắp. Gập nắp sẽ đưa máy vào chế độ ngủ."
@@ -18436,6 +18511,10 @@ msgstr "Windows không cho phép thay đổi cài đặt nắp. Gập nắp sẽ
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "Cập nhật trên Windows"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "Windows không đưa cửa sổ đó ra phía trước. Hãy bấm vào nó rồi thử lại."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -18546,6 +18625,11 @@ msgstr "Đang viết tệp"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Đang viết trang"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Đang chép lại lời bạn nói"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"

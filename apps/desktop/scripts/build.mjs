@@ -69,6 +69,22 @@ await build({
   },
 });
 
+// Reads the Start menu on its own thread; only Windows starts it.
+await build({
+  absWorkingDir: root,
+  entryPoints: ["src/main/this-computer/windows/start-menu.worker.ts"],
+  outfile: path.join(root, "dist", "start-menu.js"),
+  bundle: true,
+  charset: "utf8",
+  platform: "node",
+  format: "esm",
+  target: "node24",
+  banner: {
+    js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);',
+  },
+  external: ["koffi"],
+});
+
 // What the Windows uninstaller runs: launch.ts loads it for `--remove-always-on`.
 await build({
   absWorkingDir: root,

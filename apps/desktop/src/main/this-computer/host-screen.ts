@@ -16,9 +16,16 @@ import { HostScreenError } from "@lares/adapters/host-screen";
 import type { HostScreenFront } from "@lares/adapters/host-screen-steps";
 import { hostScreenSteps } from "@lares/adapters/host-screen-steps";
 import type { InstalledApps } from "@lares/adapters/installed-apps";
-import { macInstalledApps, windowsInstalledApps } from "@lares/adapters/installed-apps";
+import {
+  launchDetached,
+  macInstalledApps,
+  windowsInstalledApps,
+} from "@lares/adapters/installed-apps";
 import type { ScreenDriverRelease } from "./screen-driver-releases.js";
 import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
+import { windowsFront } from "./windows/front.js";
+import { readStartMenu } from "./windows/start-menu.js";
+import { windowsSystem } from "./windows/system.js";
 
 export const SCREEN_LOCKED_MESSAGE =
   "The user's screen is locked, so their apps can't be seen or used. Ask them to unlock it, then try again.";
@@ -162,7 +169,10 @@ async function renameSoon(from: string, to: string) {
 /** The apps this computer lists as installed, which are the only ones a request can open. */
 function installedApps(platform: NodeJS.Platform): InstalledApps {
   return platform === "win32"
-    ? windowsInstalledApps({ systemRoot: process.env.SystemRoot ?? "C:\\Windows" })
+    ? windowsInstalledApps({
+        systemRoot: process.env.SystemRoot ?? "C:\\Windows",
+        read: readStartMenu,
+      })
     : macInstalledApps({
         roots: ["/Applications", "/System/Applications", path.join(homedir(), "Applications")],
       });
@@ -184,16 +194,35 @@ export function createDesktopHostScreen(options: {
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
   apps?: InstalledApps;
+  /** Windows only: what stands in for Windows itself in tests. */
+  system?: typeof windowsSystem;
 }): HostScreen | undefined {
-  let screen: HostScreen & { front: HostScreenFront };
-  if (options.platform === "darwin")
-    screen = createCuaHostScreen({
+  let screen: HostScreen;
+  let front: HostScreenFront;
+  let openBrowser: (() => Promise<void>) | undefined;
+  if (options.platform === "darwin") {
+    const mac = createCuaHostScreen({
       connect: async () =>
         cuaDriverConnector({ command: await options.driver(), home: options.home })(),
       permissions: () => ensureScreenPermissions(options.permissions),
       selfPid: process.pid,
     });
-  else if (options.platform === "win32")
+    screen = mac;
+    front = mac.front;
+  } else if (options.platform === "win32") {
+    const system = options.system ?? windowsSystem;
+    // Lists and drives windows itself; the downloaded driver only reads and clicks their rows.
+    front = windowsFront({
+      system,
+      selfPid: process.pid,
+      clearOfOwnWindows: options.clearOfOwnWindows,
+    });
+    openBrowser = async () => {
+      const browser = system().defaultBrowser();
+      // With no browser chosen, Windows names its own picker, which opens nothing by itself.
+      if (browser && !/\\openwith\.exe$/i.test(browser)) await launchDetached(browser, []);
+      else await options.openPage("https://www.google.com/");
+    };
     screen = createAgentDesktopHostScreen({
       run: agentDesktopCli({ command: options.driver, home: options.home }),
       selfPid: process.pid,
@@ -201,14 +230,15 @@ export function createDesktopHostScreen(options: {
       clearOfOwnWindows: options.clearOfOwnWindows,
       mark: options.mark,
     });
-  else return undefined;
+  } else return undefined;
   const unlocked = () => {
     if (options.locked()) throw new HostScreenError(SCREEN_LOCKED_MESSAGE, "locked");
   };
   const steps = hostScreenSteps({
-    front: screen.front,
+    front,
     apps: options.apps ?? installedApps(options.platform),
     openPage: options.openPage,
+    openBrowser,
   });
   /** Windows names a window's program, "chrome", where a person says "Google Chrome". */
   const named = async (scope: HostScreenScope, app: string, how?: { front?: boolean }) =>

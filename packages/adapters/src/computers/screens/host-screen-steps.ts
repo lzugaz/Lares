@@ -30,6 +30,8 @@ export interface HostScreenFront {
   focus?(window: FrontWindow, signal: AbortSignal): Promise<void>;
   /** Sends one step to a window. */
   perform(window: FrontWindow, step: FrontStep, signal: AbortSignal): Promise<void>;
+  /** Titles are read as they are now, so a step that changed nothing can be told. */
+  verifies?: boolean;
 }
 
 const BROWSER =
@@ -41,12 +43,22 @@ const LOOK_AGAIN_MS = 60;
 /** How long a page that is about to be read gets to load, and how often its title must hold. */
 const PAGE_WAIT_MS = 6_000;
 const STEADY_LOOKS = 4;
+/** A browser that was closed starts from nothing. */
+const BROWSER_WAIT_MS = 10_000;
+const EFFECT_WAIT_MS = 1_500;
+/** An empty tab's title, which the tab beside it or after it carries too. */
+const BLANK_TAB =
+  /^(?:new tab|new inprivate|new private|private browsing|start page|speed dial|mozilla firefox)\b/i;
+
+type KeyStep = Extract<HostScreenStep, { kind: "key" }>;
 
 export function hostScreenSteps(options: {
   front: HostScreenFront;
   apps: InstalledApps;
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
+  /** Starts the person's usual browser with nothing to show; absent where a page stands in. */
+  openBrowser?: () => Promise<void>;
 }): Required<Pick<HostScreen, "apps" | "run">> & {
   /** The program an installed app's window belongs to, or the name as given. */
   programOf(name: string, signal: AbortSignal): Promise<string>;
@@ -62,6 +74,7 @@ export function hostScreenSteps(options: {
     );
   }
 
+  /** True when the app had no window before, so what opens is new. */
   async function open(app: InstalledApp, needsWindow: boolean, signal: AbortSignal) {
     // Opening an app needs no screen driver, so a missing one never stops it.
     const before = await front.windows(signal).catch((error) => {
@@ -69,9 +82,13 @@ export function hostScreenSteps(options: {
       return undefined;
     });
     const already = before && windowOf(before, app);
-    if (already && front.focus) return front.focus(already, signal);
+    if (already && front.focus) {
+      await front.focus(already, signal);
+      return false;
+    }
     await apps.start(app.launch);
-    if (!needsWindow) return;
+    const fresh = before !== undefined && !already;
+    if (!needsWindow) return fresh;
     const known = app.programs.length > 0;
     await pollUntil(
       async () => {
@@ -96,6 +113,70 @@ export function hostScreenSteps(options: {
         },
       },
     );
+    return fresh;
+  }
+
+  const isBrowser = (window: FrontWindow) => BROWSER.test(window.app);
+  const shownWindows = async (signal: AbortSignal) =>
+    (await front.windows(signal)).filter((window) => !window.minimized);
+
+  async function bringForward(window: FrontWindow, signal: AbortSignal) {
+    if (front.focus) return front.focus(window, signal);
+    // Where opening an app again brings it forward, that is how.
+    const app = (await apps.list()).find((app) =>
+      app.programs.some((program) => window.programs.includes(program)),
+    );
+    if (app) await apps.start(app.launch);
+    await pollUntil(async () => (await shownWindows(signal))[0]?.id === window.id, {
+      intervalMs: LOOK_AGAIN_MS,
+      timeoutMs: UNKNOWN_WINDOW_WAIT_MS,
+      signal,
+      onTimeout: () => {
+        throw new HostScreenError(`${window.app} did not come to the front.`, "not-front");
+      },
+    });
+  }
+
+  async function newBrowser(signal: AbortSignal) {
+    await (options.openBrowser?.() ?? options.openPage("https://www.google.com/"));
+    await pollUntil(async () => (await shownWindows(signal)).some(isBrowser), {
+      intervalMs: LOOK_AGAIN_MS,
+      timeoutMs: BROWSER_WAIT_MS,
+      signal,
+      onTimeout: () => {
+        throw new HostScreenError("The browser did not open a window in time.", "not-opened");
+      },
+    });
+  }
+
+  /** A tab command goes to the browser used last, and to nothing else. */
+  async function onTab(step: KeyStep, signal: AbortSignal) {
+    const windows = await front.windows(signal);
+    const shown = windows.filter((window) => !window.minimized);
+    const target = shown.find(isBrowser) ?? windows.find(isBrowser);
+    if (!target) {
+      if (step.inBrowser === "open") return newBrowser(signal);
+      throw new HostScreenError("No browser is open.", "no-browser");
+    }
+    if (target.id !== shown[0]?.id) await bringForward(target, signal);
+    /** What a tab command changes: the window in front, its title, or how many there are. */
+    const sight = async () => {
+      const windows = await shownWindows(signal);
+      return `${windows[0]?.id} ${windows.length} ${windows[0]?.title}`;
+    };
+    // A reload can leave all of that as it was, as can moving between two empty tabs.
+    const tells = front.verifies && step.key !== "r" && !BLANK_TAB.test(target.title ?? "");
+    const before = tells ? await sight() : "";
+    await front.perform(target, step, signal);
+    if (!tells) return;
+    await pollUntil(async () => (await sight()) !== before, {
+      intervalMs: LOOK_AGAIN_MS,
+      timeoutMs: EFFECT_WAIT_MS,
+      signal,
+      onTimeout: () => {
+        throw new HostScreenError("Nothing changed in the browser.", "no-effect");
+      },
+    });
   }
 
   /** Waits for what was opened to come forward, and with `page` for that page to have loaded. */
@@ -186,11 +267,19 @@ export function hostScreenSteps(options: {
         if (missing.length) return { completed: 0, missing: [...new Set(missing)] };
       }
       let completed = 0;
+      /** A browser the step before started from nothing, with its own new tab. */
+      let started = false;
       for (const [index, step] of steps.entries()) {
         signal.throwIfAborted();
+        const startedBrowser = started;
+        started = false;
         try {
           if (step.kind === "open") {
-            await open(found.get(step.app)!, report || index < steps.length - 1, signal);
+            const app = found.get(step.app)!;
+            const fresh = await open(app, report || index < steps.length - 1, signal);
+            started = fresh && BROWSER.test(app.name);
+          } else if (step.kind === "key" && step.inBrowser) {
+            if (step.inBrowser !== "open" || !startedBrowser) await onTab(step, signal);
           } else if (step.kind === "url") {
             const browser = step.browser ? found.get(step.browser) : undefined;
             const before = report

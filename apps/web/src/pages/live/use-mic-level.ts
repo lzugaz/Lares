@@ -1,5 +1,6 @@
 import { bestEffort } from "@lares/logging/best-effort";
 import { useEffect, useState } from "react";
+import { chosenMicrophone, loudness } from "../../lib/calls/dictation-engine";
 
 /** How loud the microphone is right now, 0 to 1, so the person sees they are heard. */
 export function useMicLevel(active: boolean): number {
@@ -10,19 +11,20 @@ export function useMicLevel(active: boolean): number {
     let release = () => {};
     async function watch() {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          ...(chosenMicrophone() ? { deviceId: { ideal: chosenMicrophone() } } : {}),
+        },
       });
       const context = new AudioContext();
       const analyser = context.createAnalyser();
       context.createMediaStreamSource(stream).connect(analyser);
-      const samples = new Uint8Array(analyser.fftSize);
+      const samples = new Float32Array(analyser.fftSize);
       let next = 0;
       const tick = () => {
-        analyser.getByteTimeDomainData(samples);
-        let sum = 0;
-        for (const sample of samples) sum += ((sample - 128) / 128) ** 2;
-        // Rounded, so a quiet room does not redraw the bar every frame.
-        setLevel(Math.round(Math.min(1, Math.sqrt(sum / samples.length) * 6) * 10) / 10);
+        // A root, so quiet speech visibly moves it; rounded, so a quiet room does not redraw.
+        setLevel(Math.round(Math.min(1, Math.sqrt(loudness(analyser, samples) * 8)) * 10) / 10);
         next = requestAnimationFrame(tick);
       };
       tick();

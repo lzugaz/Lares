@@ -101,7 +101,7 @@ describe("screen helper", () => {
     expect(helper.did()).toEqual(["screenRun"]);
     expect(helper.asked[0]!.steps).toEqual([
       { kind: "open", app: "Google Chrome" },
-      { kind: "key", key: "t", modifiers: ["cmd"] },
+      { kind: "key", key: "t", modifiers: ["cmd"], inBrowser: "open" },
     ]);
   });
 

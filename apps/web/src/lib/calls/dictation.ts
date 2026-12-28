@@ -8,19 +8,40 @@ import {
   isAbortError,
   normalizedTranscript,
   quietFor,
-  recognitionLocaleTag,
-  speechLocaleTag,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
 } from "@lares/core";
 import { t } from "@lingui/core/macro";
-import { getActiveUiLocale } from "../locale/i18n.js";
 import { desktopBridge } from "../platform/desktop.js";
 import { selectedSpaceId, withSpaceHeaders } from "../query/rpc.js";
 import { errorText, voiceAccountErrorText } from "../query/user-error.js";
-import { DesktopSpeechRecognition } from "./desktop-speech.js";
+import type { SpeechRecognitionLike } from "./dictation-engine.js";
+import {
+  audioContextCtor,
+  loudness,
+  openMicrophone,
+  recognitionLanguage,
+  speechRecognitionCtor,
+  transcriptionLanguage,
+  usesServerDictation,
+  webSpeechAvailable,
+  webSpeechNeedsServerFallback,
+} from "./dictation-engine.js";
+import {
+  logHearing,
+  microphoneError,
+  noTranscriberMessage,
+  unheard,
+} from "./dictation-messages.js";
 import { readTranscriptionBody, transcriptionUpload } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
+
+export {
+  transcriptionLanguage,
+  usesServerDictation,
+  webSpeechAvailable,
+  webSpeechNeedsServerFallback,
+} from "./dictation-engine.js";
 
 export type DictationMode = "hold" | "endpoint";
 
@@ -30,21 +51,9 @@ export type DictationSnapshot = {
   error?: string;
   /** This attempt was lost, not the microphone: listening again is worth it. */
   retryable?: boolean;
+  /** The microphone gave no sound at all, so choosing another one is what helps. */
+  silentMicrophone?: boolean;
 };
-
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
-
-interface SpeechRecognitionLike {
-  continuous: boolean;
-  interimResults: boolean;
-  lang: string;
-  onresult: ((event: { resultIndex: number; results: SpeechRecognitionResultList }) => void) | null;
-  onerror: ((event: { error?: string }) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  stop(): void;
-  abort(): void;
-}
 
 const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
 /**
@@ -67,62 +76,9 @@ const PARTIAL_BUDGET_MS = 1_500;
 /** How often a recording nobody has spoken into starts over, so it does not fill with silence. */
 const UNHEARD_RESTART_MS = 2_000;
 const NEAR_LEVEL_FADE = 0.9;
+/** Under this a microphone gives nothing, not even the noise of a quiet room. */
+const FLAT_LEVEL = 0.0001;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
-/** Web Speech codes that mean the cloud recognizer cannot be used. */
-const WEB_SPEECH_SERVICE_ERRORS = new Set([
-  "network",
-  "service-not-allowed",
-  "language-not-supported",
-]);
-
-export function webSpeechAvailable(): boolean {
-  return Boolean(speechRecognitionCtor());
-}
-
-/**
- * Electron exposes webkitSpeechRecognition without a speech-service key, so
- * recognition fails with `network`. Don't treat that API as available there.
- */
-function electronSpeechHost(): boolean {
-  if (typeof window !== "undefined") {
-    const host = window as Window & { laresDesktop?: unknown };
-    if (host.laresDesktop) return true;
-  }
-  if (typeof navigator === "undefined") return false;
-  const agent = navigator.userAgent;
-  return typeof agent === "string" && agent.includes("Electron");
-}
-
-/**
- * Phones cannot hold a speech session open: `start()` replays the system tone on every
- * restart and the session ends at each pause, so Web Speech there means one beep per
- * phrase and a transcript that keeps getting cut. Server transcription records silently,
- * so prefer it on mobile browsers wherever a provider can transcribe.
- */
-export function prefersServerDictation(): boolean {
-  if (typeof navigator === "undefined") return false;
-  const agent = typeof navigator.userAgent === "string" ? navigator.userAgent : "";
-  if (/android|iphone|ipod|ipad|mobile/i.test(agent)) return true;
-  // iPadOS 13+ reports a desktop Safari user agent, so fall back to touch support.
-  const touchPoints = typeof navigator.maxTouchPoints === "number" ? navigator.maxTouchPoints : 0;
-  return touchPoints > 1 && /macintosh/i.test(agent);
-}
-
-export function usesServerDictation(transcribe: boolean | undefined): boolean {
-  return (
-    (prefersServerDictation() && transcribe !== false) ||
-    Boolean(desktopBridge()?.speech && transcribe) ||
-    (!webSpeechAvailable() && Boolean(transcribe))
-  );
-}
-
-/** Connected server transcription should take over after Web Speech cannot run. */
-export function webSpeechNeedsServerFallback(
-  error: string | undefined,
-  transcribe: boolean,
-): boolean {
-  return transcribe && typeof error === "string" && WEB_SPEECH_SERVICE_ERRORS.has(error);
-}
 
 /**
  * Web Speech ends the session on its own, and every start() plays the recognizer's tone.
@@ -130,43 +86,12 @@ export function webSpeechNeedsServerFallback(
  * an immediate restart turns into a stream of beeps. Back off, then hand the microphone
  * over instead of hammering it.
  */
+export { noTranscriberMessage };
+
 const RESTART_SHORT_SESSION_MS = 400;
 const RESTART_BACKOFF_AFTER = 2;
 const RESTART_BACKOFF_MS = 900;
 const RESTART_GIVE_UP_AFTER = 4;
-
-/** English UI follows the browser; other UI languages keep matching regional variants. */
-export function recognitionLanguage(): string {
-  return recognitionLocaleTag(getActiveUiLocale(), navigator.language);
-}
-
-/**
- * Language hint for server transcription: the primary subtag of the app's own locale
- * (`es`, `pt`, `zh`). Undefined leaves detection to the provider.
- */
-export function transcriptionLanguage(): string | undefined {
-  const tag = speechLocaleTag(getActiveUiLocale());
-  return tag ? tag.split("-")[0]?.toLowerCase() : undefined;
-}
-
-function speechRecognitionCtor(): SpeechRecognitionCtor | undefined {
-  if (typeof window === "undefined") return undefined;
-  // The desktop app listens through the operating system's recognizer instead.
-  if (desktopBridge()?.speech) return DesktopSpeechRecognition;
-  if (electronSpeechHost()) return undefined;
-  const host = window as Window & {
-    SpeechRecognition?: SpeechRecognitionCtor;
-    webkitSpeechRecognition?: SpeechRecognitionCtor;
-  };
-  return host.SpeechRecognition ?? host.webkitSpeechRecognition;
-}
-
-function audioContextCtor(): (new () => AudioContext) | undefined {
-  if (typeof AudioContext === "function") return AudioContext;
-  if (typeof window === "undefined") return undefined;
-  const host = window as Window & { webkitAudioContext?: typeof AudioContext };
-  return host.webkitAudioContext;
-}
 
 export class Dictation {
   private snapshot: DictationSnapshot = IDLE;
@@ -188,6 +113,20 @@ export class Dictation {
   /** Silence may end an endpoint turn: prior text, or energy in this recording. */
   private endpointArmed = false;
   private onFinal: ((text: string) => void) | null = null;
+  /** A turn that ends without words is reported in hold mode too. */
+  private reportEmpty = false;
+  /** How long an endpoint turn waits for a first voice before it says nothing was heard. */
+  private unheardMs: number | undefined;
+  private unheardTimer: ReturnType<typeof setTimeout> | undefined;
+  /** When a voice was last heard in this turn, for how long it took to act on it. */
+  private voiceAt = 0;
+  /** The loudest this turn got, the microphone's name, and how its words were fetched. */
+  private peak = 0;
+  private microphone = "";
+  private transcription: "none" | "ok" | "failed" | "timed-out" = "none";
+  private audioState = "none";
+  /** A turn whose end still has to be written to the desktop log. */
+  private unlogged = false;
   /** Mode of the running session: an endpoint turn reports back even without words. */
   private mode: DictationMode | null = null;
   /** The call's open microphone, kept across turns so no word is lost while it reopens. */
@@ -256,6 +195,16 @@ export class Dictation {
   }
 
   private set(next: DictationSnapshot) {
+    if (next.status === "idle" && this.unlogged) {
+      this.unlogged = false;
+      logHearing({
+        audio: this.audioState,
+        microphone: Boolean(this.microphone),
+        peak: Number(this.peak.toFixed(4)),
+        transcription: this.transcription,
+        sinceVoiceMs: this.voiceAt ? Date.now() - this.voiceAt : null,
+      });
+    }
     this.snapshot = next;
     for (const watcher of [...this.watchers]) watcher(next);
   }
@@ -297,6 +246,10 @@ export class Dictation {
     this.endpointArmed = false;
     this.onFinal = null;
     this.mode = null;
+    this.reportEmpty = false;
+    this.unheardMs = undefined;
+    clearTimeout(this.unheardTimer);
+    this.unheardTimer = undefined;
     this.interrupt = null;
     this.partials = false;
     this.prefix = "";
@@ -325,6 +278,10 @@ export class Dictation {
     near?: boolean;
     /** Whether these words are a whole request already, so the quiet gap need not run out. */
     complete?: (text: string) => boolean;
+    /** Give up, and say so, when an endpoint turn has heard no voice after this long. */
+    unheardMs?: number;
+    /** Call `onFinal("")` for a turn without words in hold mode as well. */
+    reportEmpty?: boolean;
     onFinal: (text: string) => void;
   }): Promise<void> {
     this.stop("replace");
@@ -344,7 +301,16 @@ export class Dictation {
     this.partials = opts.partials ?? false;
     this.near = Boolean(opts.near);
     this.complete = opts.complete ?? null;
+    this.unheardMs = opts.unheardMs;
+    this.reportEmpty = Boolean(opts.reportEmpty);
+    this.voiceAt = 0;
+    this.peak = 0;
+    this.microphone = "";
+    this.transcription = "none";
+    this.audioState = "none";
+    this.unlogged = this.near;
     this.set({ status: "listening", transcript: "" });
+    this.expectVoice();
     const transcribe = Boolean(opts.transcribe);
     // Desktop system speech is a fallback for an unconfigured transcription provider.
     // An unknown capability is not a refusal: a device whose browser cannot hold the
@@ -359,7 +325,9 @@ export class Dictation {
     }
     this.set({
       ...IDLE,
-      error: t`This browser has no on-device dictation. Connect a voice provider with transcription, or use Chrome / the desktop app.`,
+      error: desktopBridge()
+        ? noTranscriberMessage()
+        : t`This browser has no on-device dictation. Connect a voice provider with transcription, or use Chrome / the desktop app.`,
     });
   }
 
@@ -395,7 +363,8 @@ export class Dictation {
       }
       const transcript = combineTranscript(carried, session);
       this.set({ status: "listening", transcript });
-      if (mode !== "endpoint") return;
+      if (transcript) this.voiceAt = Date.now();
+      if (this.mode !== "endpoint") return;
       // Every result means the caller was just heard, so the quiet gap is measured from
       // here. That includes Chrome finalising a phrase it already reported: its phrase
       // boundary is a breath, and the words repeat, so a window tied to new text alone
@@ -435,7 +404,7 @@ export class Dictation {
     rec.onend = () => {
       if (!live || this.token !== mine) return;
       if (this.snapshot.status !== "listening") return;
-      if (mode === "hold") {
+      if (this.mode === "hold") {
         this.finish(this.snapshot.transcript, mine);
         return;
       }
@@ -508,7 +477,7 @@ export class Dictation {
     this.silenceTimer = undefined;
     if (this.token !== mine) return;
     this.set({ status: "listening", transcript: recognized });
-    void this.listenRecorder(mine, mode, endpointMs, spaceId);
+    void this.listenRecorder(mine, this.mode ?? mode, endpointMs, spaceId);
   }
 
   private releaseRecognition(rec: SpeechRecognitionLike) {
@@ -531,14 +500,7 @@ export class Dictation {
     }
     for (const track of held?.stream.getTracks() ?? []) track.stop();
     this.held = null;
-    return navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        // Automatic gain turns the rest of the room up whenever the person is quiet.
-        ...(this.near ? { autoGainControl: false } : {}),
-      },
-    });
+    return openMicrophone(this.near);
   }
 
   private async listenRecorder(
@@ -555,7 +517,7 @@ export class Dictation {
     try {
       stream = await this.openStream(callId);
     } catch (error) {
-      this.failListening(mine, errorText(error, t`Microphone failed`));
+      this.failListening(mine, microphoneError(error));
       return;
     }
     const closeStream = () => {
@@ -567,6 +529,7 @@ export class Dictation {
       return;
     }
     if (callId !== undefined) this.held = { callId, stream };
+    this.microphone = stream.getAudioTracks?.()[0]?.label ?? "";
     // Without echo cancellation a playing reply would interrupt itself.
     const cancelsEcho = stream.getAudioTracks?.()[0]?.getSettings?.().echoCancellation !== false;
     // Prior text may end the turn on a quiet gap. It is not energy in this recording:
@@ -592,7 +555,7 @@ export class Dictation {
         if (event.data.size) this.chunks.push(event.data);
       };
       recorder.onstop = transcribeWhenStopped;
-      recorder.start(endpoint ? 250 : undefined);
+      recorder.start(250);
     };
     const restart = () => {
       const unheard = this.media;
@@ -609,7 +572,6 @@ export class Dictation {
       }
     };
     const monitoring = this.monitorInput(stream, context, {
-      endpoint,
       endpointMs,
       cancelsEcho,
       restart,
@@ -649,7 +611,6 @@ export class Dictation {
     stream: MediaStream,
     request: { mine: number; spaceId: string | null; autoLanguage: boolean },
     turn: {
-      endpoint: boolean;
       endpointMs: QuietGap | undefined;
       cancelsEcho: boolean;
       restart: () => void;
@@ -666,23 +627,20 @@ export class Dictation {
       source.connect(analyser);
       this.audioContext = ctx;
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
-      const data = new Uint8Array(analyser.fftSize);
+      this.audioState = ctx.state;
+      const data = new Float32Array(analyser.fftSize);
       const near = this.near;
       const activity = near
         ? createNearVoiceActivity(this.nearLevel)
         : createVoiceActivity(this.callerLevel);
       let interrupts = false;
       this.sampleInput = () => {
+        this.audioState = ctx.state;
         if (this.token !== mine || ctx.state !== "running") return false;
-        analyser.getByteTimeDomainData(data);
-        let sum = 0;
-        for (const sample of data) {
-          const n = (sample - 128) / 128;
-          sum += n * n;
-        }
         this.speechSamples += 1;
         const playing = this.interrupt !== null;
-        const level = Math.sqrt(sum / data.length);
+        const level = loudness(analyser, data);
+        this.peak = Math.max(this.peak, level);
         const heard = activity.hear(level, playing);
         if (heard.speaking && near && !playing)
           this.nearLevel = (this.nearLevel ?? level) * 0.9 + level * 0.1;
@@ -692,6 +650,7 @@ export class Dictation {
         // Over a reply a voice counts only once it has stood long enough to cut it off.
         const speech = playing ? interrupts : heard.speaking;
         if (speech) {
+          this.voiceAt = Date.now();
           this.heardSpeech = true;
           this.endpointArmed = true;
         }
@@ -706,6 +665,7 @@ export class Dictation {
       this.vadTimer = setInterval(() => {
         const media = this.media;
         if (this.token !== mine || !media || media.state === "inactive") return;
+        const endpoint = this.mode === "endpoint";
         const armed = this.endpointArmed;
         const speaking = this.sampleInput?.();
         const playing = this.interrupt;
@@ -717,16 +677,17 @@ export class Dictation {
         // The recording limit counts from when the caller started, not from the silence before.
         if (speaking && !armed && restarted) startedAt = Date.now();
         const full =
-          turn.endpoint &&
+          endpoint &&
           this.interrupt === null &&
           Date.now() - startedAt >= MAX_ENDPOINT_RECORDING_MS;
         if (full && !this.endpointArmed) {
           this.finish(this.snapshot.transcript, mine);
           return;
         }
-        if (turn.endpoint && !this.endpointArmed) {
+        if (endpoint && !this.endpointArmed) {
           unheardFor += ENDPOINT_TICK_MS;
-          if (unheardFor >= UNHEARD_RESTART_MS) {
+          // With a limit on the wait, the whole of it is kept, so no first word is cut.
+          if (unheardFor >= UNHEARD_RESTART_MS && !this.unheardMs) {
             unheardFor = 0;
             restarted = true;
             // Someone who has moved back, or changed microphone, is heard again after a moment.
@@ -752,7 +713,7 @@ export class Dictation {
             }
             return;
           }
-          if (!turn.endpoint || !this.endpointArmed) return;
+          if (!endpoint || !this.endpointArmed) return;
           silentFor += ENDPOINT_TICK_MS;
           if (this.partials && silentFor >= EARLY_TRANSCRIBE_MS && !this.early) {
             this.partialAbort?.abort();
@@ -893,7 +854,12 @@ export class Dictation {
         this.finish(this.prefix, mine);
         return;
       }
-      this.set({ ...IDLE, error: t`Didn't catch that.`, retryable: true });
+      this.set({
+        ...(this.near
+          ? unheard(this.peak < FLAT_LEVEL, this.microphone)
+          : { ...IDLE, error: t`Didn't catch that.` }),
+        retryable: true,
+      });
       return;
     }
     const blob = new Blob(this.chunks, { type: this.chunks[0]?.type || "audio/webm" });
@@ -914,6 +880,7 @@ export class Dictation {
       const ahead = early ? await early : null;
       if (this.token !== mine) return;
       if (ahead !== null) {
+        this.transcription = "ok";
         this.finish(this.withPrefix(ahead), mine);
         return;
       }
@@ -922,6 +889,7 @@ export class Dictation {
       if (!result) return;
       const { res, body } = result;
       if (this.token !== mine) return;
+      this.transcription = res.ok ? "ok" : "failed";
       if (!res.ok) {
         if (body.code === "AI_CONSENT_REQUIRED") invalidateVoiceConsent();
         const message = voiceAccountErrorText(body) ?? body.error ?? couldNotTranscribe;
@@ -934,6 +902,7 @@ export class Dictation {
       // means the deadline timer fired. Browsers may reject fetch as AbortError
       // instead of signal.reason; surface the timeout either way.
       if (this.token !== mine) return;
+      this.transcription = abort.signal.aborted || isAbortError(error) ? "timed-out" : "failed";
       if (abort.signal.aborted || isAbortError(error)) {
         this.failListening(mine, timedOutMessage, { retryable: true });
         return;
@@ -942,6 +911,38 @@ export class Dictation {
     } finally {
       if (this.transcribeAbort === abort) this.transcribeAbort = null;
     }
+  }
+
+  /** The microphone has given no sound at all since this turn began. */
+  get silent(): boolean {
+    return this.recording && this.peak < FLAT_LEVEL;
+  }
+
+  /** When a voice was last heard in the latest turn; 0 when none was. */
+  get lastVoiceAt(): number {
+    return this.voiceAt;
+  }
+
+  /** The talk key was only tapped: the turn now ends at a pause instead of at a release. */
+  awaitPause(): void {
+    if (this.mode !== "hold") return;
+    this.mode = "endpoint";
+    this.expectVoice();
+  }
+
+  private expectVoice(): void {
+    clearTimeout(this.unheardTimer);
+    if (!this.unheardMs || this.mode !== "endpoint") return;
+    const mine = this.token;
+    this.unheardTimer = setTimeout(() => {
+      if (this.token !== mine || this.endpointArmed || this.snapshot.transcript) return;
+      const state = unheard(this.peak < FLAT_LEVEL, this.microphone);
+      // Logged by the state that follows, not as a plain stop.
+      this.unlogged = false;
+      this.stop();
+      this.unlogged = this.near;
+      this.set(state);
+    }, this.unheardMs);
   }
 
   /** `lastWords` lets the on-device recognizer catch up before the turn is delivered. */
@@ -982,13 +983,14 @@ export class Dictation {
     const trimmed = text.trim();
     const onFinal = this.onFinal;
     const mode = this.mode;
+    const reportEmpty = this.reportEmpty;
     this.stop("submit");
     if (error) this.set({ ...IDLE, error });
     if (trimmed) onFinal?.(trimmed);
     // An endpoint session ends with the attempt, words or not. Report the empty turn
     // too, so a caller holding the microphone open starts the next attempt; hold mode
     // watches for idle itself.
-    else if (mode === "endpoint") onFinal?.("");
+    else if (mode === "endpoint" || reportEmpty) onFinal?.("");
   }
 }
 

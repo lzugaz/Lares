@@ -3,6 +3,9 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 import { captureScreenshot, completeOnboarding, signup } from "../helpers/helpers";
 
+// These count what reached the one emulated computer, so they take turns.
+test.describe.configure({ mode: "default" });
+
 const JPEG = "/9j/4AAQSkZJRgABAQEASABIAAD/2Q==";
 
 interface LiveFixture {
@@ -201,7 +204,7 @@ test("the box works the computer itself, asks first, and hands over only when to
   await expect(page.getByText("Done", { exact: true })).toBeVisible();
   expect((await deviceRequests(page, "screenRun")).at(-1)?.steps).toEqual([
     { kind: "open", app: "Google Chrome" },
-    { kind: "key", key: "t", modifiers: ["cmd"] },
+    { kind: "key", key: "t", modifiers: ["cmd"], inBrowser: "open" },
   ]);
 
   await box.fill("press enter");
@@ -221,4 +224,61 @@ test("the box works the computer itself, asks first, and hands over only when to
   await box.fill("hi");
   await page.getByRole("button", { name: /^Send to / }).click();
   await expect.poll(() => chats.length).toBe(1);
+});
+
+test("a tap of the shortcut listens, and a pause does what was said", async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 440, height: 260 });
+  await signup(page, `ask-tap-${Date.now()}@lares.test`, "password12", "Tap Tester");
+  await completeOnboarding(page);
+  await windowsDesktop(page, JPEG);
+  await page.route(/\/rpc\/voice\/status$/, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.json.transcribe = true;
+    await route.fulfill({ response, json: body });
+  });
+  await page.route("**/api/voice/transcribe", (route) =>
+    route.fulfill({ json: { text: "Hey Mercury, open up a new tab." } }),
+  );
+  await page.goto("/app/ask-screen");
+  const box = page.getByRole("textbox", { name: "What to do" });
+  await expect(box).toHaveAttribute("placeholder", "Listening. Speak, or type.");
+  await captureScreenshot(page, testInfo, "ask-screen-listening");
+  const before = (await deviceRequests(page, "screenRun")).length;
+  await fixture(page, (live) => live.speak());
+  await expect(page.getByText("Done", { exact: true })).toBeVisible();
+  expect((await deviceRequests(page, "screenRun")).slice(before)).toMatchObject([
+    { steps: [{ kind: "key", key: "t", inBrowser: "open" }] },
+  ]);
+});
+
+test("the box says what is missing instead of staying silent", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 440, height: 260 });
+  await signup(page, `ask-deaf-${Date.now()}@lares.test`, "password12", "Deaf Tester");
+  await completeOnboarding(page);
+  await windowsDesktop(page, JPEG);
+  let transcribe = false;
+  await page.route(/\/rpc\/voice\/status$/, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.json.transcribe = transcribe;
+    await route.fulfill({ response, json: body });
+  });
+  // The desktop app's browser engine has no speech service of its own.
+  await page.addInitScript(() => {
+    Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });
+  });
+  await page.goto("/app/ask-screen");
+  await expect(page.getByText(/Nothing here can turn speech into text/)).toBeVisible();
+  await captureScreenshot(page, testInfo, "ask-screen-no-transcriber");
+  await page.getByRole("button", { name: "Open settings" }).click();
+  await expect.poll(() => fixture(page, (live) => live.calls)).toContain("openSettings");
+
+  // Connected since; nobody speaks.
+  transcribe = true;
+  await page.reload();
+  await expect(page.getByText(/No sound is coming from/)).toBeVisible({ timeout: 20_000 });
+  await captureScreenshot(page, testInfo, "ask-screen-nothing-heard");
 });
