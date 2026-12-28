@@ -1,7 +1,7 @@
 import { parsePhonePairingParams, parsePhonePairingUrl } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NativeActionButton } from "../components/native/native-action-button";
@@ -9,7 +9,6 @@ import { cancelHeaderOptions } from "../components/native/sheet-header";
 import { displaySavedServer } from "../lib/api/endpoint";
 import { errorText } from "../lib/api/user-error";
 import { pairWithDesktopServer } from "../lib/auth/phone-pairing";
-import { CallKeyboardContext } from "../lib/calls/call-keyboard-context";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { announceToScreenReader } from "../lib/native/announce";
 import { useMobileTokens } from "../lib/native/native";
@@ -27,7 +26,6 @@ function defaultPhoneDeviceName(): string {
 }
 
 export default function PairScreen() {
-  const call = useContext(CallKeyboardContext);
   const sideInsets = useSideInsets();
   const { t } = useLingui();
   const tokens = useMobileTokens();
@@ -116,7 +114,6 @@ export default function PairScreen() {
         }}
       />
       <KeyboardAvoidingView
-        enabled={!call}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
       >

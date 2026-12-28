@@ -1,11 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares, bir bota gönderilen mesaja fotoğraf ekleyebilmeniz için kamerayı kullanır.",
-    "NSPhotoLibraryUsageDescription": "Lares, bir bota gönderilen mesaja görsel ekleyebilmeniz için fotoğraf arşivinizi kullanır.",
-    "NSPhotoLibraryAddUsageDescription": "Lares, Çıktılar'dan indirdiğiniz fotoğrafları ve videoları fotoğraf arşivinize kaydeder.",
+    "NSCameraUsageDescription": "Lares, bilgisayarınızın eşleştirme kodunu taramak ve mesaja fotoğraf eklemek için kamerayı kullanır.",
+    "NSPhotoLibraryUsageDescription": "Lares, mesaja görsel ekleyebilmeniz için fotoğraf arşivinizi kullanır.",
+    "NSPhotoLibraryAddUsageDescription": "Lares, indirdiğiniz fotoğraf ve videoları fotoğraf arşivinize kaydeder.",
     "NSLocalNetworkUsageDescription": "Lares, yerel ağınızdaki kendi barındırdığınız Lares sunucusuna bağlanır.",
-    "NSMicrophoneUsageDescription": "Lares, botlarınızla sesli görüşmeler için mikrofonu kullanır.",
-    "NSSpeechRecognitionUsageDescription": "Lares, sesli görüşmeler sırasında konuşmanızı mesajlara dönüştürür.",
-    "NSFaceIDUsageDescription": "Lares'nun Face ID kullanmasına izin verin."
+    "NSMicrophoneUsageDescription": "Lares, mesaj yazdırırken mikrofonu kullanır.",
+    "NSSpeechRecognitionUsageDescription": "Lares konuşmanızı mesaj metnine dönüştürür."
   }
 }

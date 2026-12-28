@@ -3,7 +3,14 @@ import { useSyncExternalStore } from "react";
 import { currentApiBase } from "../api/api";
 import type { MobileBot, MobileGroup } from "../api/mobile-types";
 import { currentSessionGeneration, subscribeSessionGeneration } from "../api/session";
-import type { InboxSpace } from "../inbox/inbox-spaces";
+
+/** The home chats by space, as other screens read them to title a chat on its first frame. */
+export type InboxSpace = {
+  id: string;
+  isDefault?: boolean;
+  bots: (MobileBot | SpaceBot)[];
+  groups: (MobileGroup | SpaceGroup)[];
+};
 
 const empty: readonly InboxSpace[] = [];
 let snapshot = empty;
@@ -60,7 +67,7 @@ export function subscribeSearchInbox(listener: () => void): () => void {
 }
 
 /** The session and server a request started in, so its answer can be matched to them. */
-export type SearchInboxSession = { generation: number; apiBase: string };
+type SearchInboxSession = { generation: number; apiBase: string };
 
 export function searchInboxSession(): SearchInboxSession {
   return { generation: currentSessionGeneration(), apiBase: currentApiBase() };

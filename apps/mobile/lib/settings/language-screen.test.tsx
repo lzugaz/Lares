@@ -9,7 +9,7 @@ import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import Language from "../../app/(settings)/language";
+import Language from "../../app/language";
 import { rpc } from "../api/api";
 import * as i18n from "../i18n/i18n";
 import { UI_LOCALE_STORAGE_KEY, UI_LOCALES } from "../i18n/ui-locale";

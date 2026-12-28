@@ -17,14 +17,11 @@ describe("askActionLabel", () => {
   });
 
   it.each([
-    ["always", "example.test", "Always allow"],
-    ["always", undefined, "Always allow this tool"],
-    ["always", "", "Always allow this tool"],
-    ["allow", undefined, "Allow once"],
-    ["deny", undefined, "Deny"],
-    ["custom", undefined, "Server label"],
-  ])("labels approval action %s with site %s", (id, site, expected) => {
-    expect(askActionLabel({ id, label: "Server label" }, { approval: true, site })).toBe(expected);
+    ["allow", "Approve"],
+    ["deny", "Decline"],
+    ["custom", "Server label"],
+  ])("labels approval action %s", (id, expected) => {
+    expect(askActionLabel({ id, label: "Server label" }, { approval: true })).toBe(expected);
   });
 
   it.each(["Allow in this space", "Allow for this chat"])(
@@ -46,23 +43,17 @@ describe("askActionLabel", () => {
     "preserves the server label for non-approval action %s",
     (id) => {
       for (const outcome of [undefined, "created", "cancelled"] as const) {
-        expect(
-          askActionLabel(
-            { id, label: "Server label", outcome },
-            { approval: false, site: "example.test" },
-          ),
-        ).toBe("Server label");
+        expect(askActionLabel({ id, label: "Server label", outcome }, { approval: false })).toBe(
+          "Server label",
+        );
       }
     },
   );
 
   it("uses the real mobile translator", () => {
     resetI18nForTests("de");
-    expect(
-      askActionLabel(
-        { id: "always", label: "Server label" },
-        { approval: true, site: "example.test" },
-      ),
-    ).toBe("Immer erlauben");
+    expect(askActionLabel({ id: "deny", label: "Server label" }, { approval: true })).toBe(
+      "Ablehnen",
+    );
   });
 });

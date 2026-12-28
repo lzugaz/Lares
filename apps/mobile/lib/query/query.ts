@@ -107,36 +107,6 @@ export function accountRpcQuery<P extends RpcPath>(
 }
 
 /**
- * A read of the signed-in user's own data that is not an rpc, cached once per session like
- * `accountRpcQuery`. An answer that arrives after the session changed is refused.
- */
-export function accountQuery<T>(name: string, read: () => Promise<T>) {
-  const scope = sessionScope();
-  const queryKey = [...scope, name] as unknown as DataTag<QueryKey, T, Error>;
-  const queryFn: QueryFunction<T> = async () => {
-    const answer = await read();
-    if (sessionScope().join("\n") !== scope.join("\n"))
-      throw new Error(t`Something went wrong. Try again.`);
-    return answer;
-  };
-  return { queryKey, queryFn };
-}
-
-/**
- * One rpc read of what a settings screen edits: the named Space's copy, or the account's, which is
- * the same whichever Space is selected.
- */
-export function targetRpcQuery<P extends RpcPath>(
-  target: SettingsTarget,
-  proc: P,
-  input?: RpcInput<P>,
-) {
-  return target.scope === "space"
-    ? rpcQuery(proc, input, target.spaceId)
-    : accountRpcQuery(proc, input);
-}
-
-/**
  * The read behind a form, kept apart from every other reader of the same data: sent again each
  * time the screen opens and dropped when it leaves. A draft then starts from what is saved now,
  * never from an earlier visit's copy or one another screen cached.
@@ -164,7 +134,7 @@ export type SaveSend = <P extends RpcPath>(
 ) => Promise<RpcOutput<P>>;
 
 /** Writes with this request context, or with the current one when there is none. */
-export function sendWith(requestContext: ApiRequestContext | undefined): SaveSend {
+function sendWith(requestContext: ApiRequestContext | undefined): SaveSend {
   return (proc, body, options) =>
     rpc(
       proc,

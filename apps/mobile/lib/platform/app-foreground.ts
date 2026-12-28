@@ -19,9 +19,4 @@ export function useAppForeground(): boolean {
   return useSyncExternalStore(subscribeAppState, currentForeground, currentForeground);
 }
 
-/** Wait for the app to become active again after an OS permission dialog. */
-export function useAppActive(): boolean {
-  return useSyncExternalStore(subscribeAppState, currentActive, currentActive);
-}
-
-const currentActive = () => AppState.currentState === "active";
+const _currentActive = () => AppState.currentState === "active";

@@ -1,11 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares ใช้กล้องเพื่อให้คุณแนบรูปภาพกับข้อความถึงบอทได้",
-    "NSPhotoLibraryUsageDescription": "Lares ใช้คลังรูปภาพของคุณเพื่อให้แนบรูปภาพกับข้อความถึงบอทได้",
-    "NSPhotoLibraryAddUsageDescription": "Lares บันทึกรูปภาพและวิดีโอที่คุณดาวน์โหลดจากอาร์ติแฟกต์ลงในคลังรูปภาพของคุณ",
+    "NSCameraUsageDescription": "Lares ใช้กล้องเพื่อสแกนรหัสจับคู่ของคอมพิวเตอร์และแนบรูปภาพในข้อความ",
+    "NSPhotoLibraryUsageDescription": "Lares ใช้คลังรูปภาพของคุณเพื่อให้คุณแนบรูปในข้อความได้",
+    "NSPhotoLibraryAddUsageDescription": "Lares บันทึกรูปภาพและวิดีโอที่คุณดาวน์โหลดลงในคลังรูปภาพ",
     "NSLocalNetworkUsageDescription": "Lares เชื่อมต่อกับเซิร์ฟเวอร์ Lares ที่ติดตั้งเองบนเครือข่ายภายในของคุณ",
-    "NSMicrophoneUsageDescription": "Lares ใช้ไมโครโฟนระหว่างการแชทด้วยเสียงกับบอท",
-    "NSSpeechRecognitionUsageDescription": "Lares แปลงเสียงพูดของคุณเป็นข้อความระหว่างการแชทด้วยเสียง",
-    "NSFaceIDUsageDescription": "อนุญาตให้ Lares ใช้ Face ID"
+    "NSMicrophoneUsageDescription": "Lares ใช้ไมโครโฟนเมื่อคุณพูดเพื่อพิมพ์ข้อความ",
+    "NSSpeechRecognitionUsageDescription": "Lares เปลี่ยนเสียงพูดของคุณเป็นข้อความ"
   }
 }

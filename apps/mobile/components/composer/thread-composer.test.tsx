@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import { buildComposerMentionOptions } from "@lares/core";
 import { MAX_FONT_SCALE } from "@lares/ui-tokens";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { act, Children, createElement, createRef, isValidElement, useMemo } from "react";
@@ -9,7 +8,6 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setComposerEnterToSendPreference } from "../../lib/composer/composer-enter-to-send-preference";
 import { settleComposer } from "../../lib/thread/send/thread-feedback";
-import { useThreadMentionCatalog } from "../../lib/thread/thread-mention-catalog";
 import type { ThreadComposerHandle } from "./thread-composer";
 import { ThreadComposer } from "./thread-composer";
 
@@ -18,9 +16,7 @@ const dimensions = vi.hoisted(() => ({ fontScale: 1 }));
 const input = vi.hoisted(() => ({
   clear: vi.fn(),
   change: (_value: string) => {},
-  key: (_event: { nativeEvent: { key: string } }) => {},
   select: (_event: { nativeEvent: { selection: { start: number; end: number } } }) => {},
-  contentSize: (_event: { nativeEvent: { contentSize: { height: number } } }) => {},
   wrapperLayout: (_event: { nativeEvent: { layout: { height: number } } }) => {},
 }));
 const mentionApi = vi.hoisted(() => ({ rpc: vi.fn(), capture: vi.fn(), generation: 1 }));
@@ -149,9 +145,7 @@ vi.mock("react-native", () => {
       ref,
       children,
       onChangeText,
-      onKeyPress,
       onSelectionChange,
-      onContentSizeChange,
       selection,
       style,
       scrollEnabled,
@@ -159,17 +153,13 @@ vi.mock("react-native", () => {
       ref?: Ref<HTMLInputElement>;
       children?: ReactNode;
       onChangeText: typeof input.change;
-      onKeyPress: typeof input.key;
       onSelectionChange?: typeof input.select;
-      onContentSizeChange?: typeof input.contentSize;
       selection?: { start: number; end: number };
       style: object;
       scrollEnabled?: boolean;
     }) => {
       input.change = onChangeText;
-      input.key = onKeyPress;
       input.select = onSelectionChange ?? (() => {});
-      input.contentSize = onContentSizeChange ?? (() => {});
       const segments = Children.toArray(children).filter(isValidElement);
       return createElement("input", {
         // The native input's own clear(), which empties the field it shows.
@@ -257,7 +247,6 @@ vi.mock("../native/glass-surface", () => ({
     createElement("div", { "data-glass": shape, "data-style": JSON.stringify(style) }, children),
 }));
 vi.mock("../native/native-symbol", () => ({ NativeSymbol: () => null }));
-vi.mock("../models/model-mark", () => ({ ModelMarkIcon: () => null }));
 vi.mock("../bots/bot-avatar", () => ({
   BotAvatar: ({ identity, size }: { identity?: string; size?: number }) =>
     createElement("span", { "data-avatar": identity, "data-size": size }),
@@ -281,29 +270,17 @@ vi.mock("../../lib/composer/composer-dictation", () => ({
   },
 }));
 
-const skill = {
-  id: "skill-1",
-  name: "Writing",
-  description: "Write",
-  source: "user",
-  readOnly: false,
-} as const;
 const bot = { kind: "bot", id: "bot-2", name: "Helper" } as const;
 const props: Omit<ComponentProps<typeof ThreadComposer>, "ref"> = {
-  agentSkills: [skill],
   composerMentionTargets: [bot],
   composerPrompt: "Message…",
   replyQuotes: [],
   attachmentIds: [],
-  botId: "bot-1",
-  onCall: false,
   sending: false,
   styles: { composerFill: {} },
   attachActions: [],
   attachFrom: vi.fn(),
   send: vi.fn(async () => {}),
-  startVoiceCall: vi.fn(async () => {}),
-  onSlashAction: vi.fn(),
 };
 
 describe("thread composer isolation", () => {
@@ -334,25 +311,6 @@ describe("thread composer isolation", () => {
         {...props}
         draftScope={draftScope}
         {...changes}
-      />
-    );
-  }
-  const catalogBots = [{ id: "bot-1", name: "Bot" }];
-  function MentionThreadHarness({ owner = "thread-a" }: { owner?: string }) {
-    const catalog = useThreadMentionCatalog(owner, catalogBots);
-    return (
-      <ThreadComposer
-        key={owner}
-        ref={composer}
-        {...props}
-        onMentionRequested={catalog.onMentionRequested}
-        composerMentionTargets={buildComposerMentionOptions({
-          query: "",
-          bots: [],
-          groups: [],
-          routines: catalog.routines,
-          connectors: catalog.connectors,
-        })}
       />
     );
   }
@@ -501,7 +459,7 @@ describe("thread composer isolation", () => {
     return [...container.querySelectorAll<HTMLButtonElement>('button[aria-label^="@"]')];
   }
   /** The accessibilityRole the composer passed to a rendered button's Pressable. */
-  function roleOf(button: HTMLElement) {
+  function _roleOf(button: HTMLElement) {
     // The mocked Pressable does not forward its role to the DOM, so read its React props.
     const fiberKey = Object.keys(button).find((key) => key.startsWith("__reactFiber$"));
     const fiber = (button as unknown as Record<string, { return: { memoizedProps: object } }>)[
@@ -961,7 +919,6 @@ describe("thread composer isolation", () => {
 
   it("inserts a newline on software Enter", () => {
     type("First line");
-    act(() => input.key({ nativeEvent: { key: "Enter" } }));
     type("First line\nSecond line");
 
     expect(composer.current!.snapshot().promptText).toBe("First line\nSecond line");
@@ -987,37 +944,6 @@ describe("thread composer isolation", () => {
     expect(props.send).toHaveBeenCalledOnce();
   });
 
-  it("selects the highlighted skill even with Enter to send disabled", async () => {
-    await act(() => setComposerEnterToSendPreference(false));
-    try {
-      const other = { ...skill, id: "skill-2", name: "Drawing" };
-      render({ agentSkills: [other, skill] });
-      type("/");
-      press("Hardware ArrowDown");
-      press("Hardware ArrowDown");
-
-      press("Hardware Enter");
-
-      expect(composer.current!.snapshot().skill).toEqual(skill);
-      expect(props.send).not.toHaveBeenCalled();
-    } finally {
-      await act(() => setComposerEnterToSendPreference(true));
-    }
-  });
-
-  it("keeps the keyboard highlight when a delayed selection reports the same query", () => {
-    const other = { ...skill, id: "skill-2", name: "Drawing" };
-    render({ agentSkills: [other, skill] });
-    type("/");
-    press("Hardware ArrowDown");
-    press("Hardware ArrowDown");
-
-    select(1, 1);
-    press("Hardware Enter");
-
-    expect(composer.current!.snapshot().skill).toEqual(skill);
-  });
-
   it("dismisses the picker with Escape and keeps the draft", () => {
     type("Ask @He");
 
@@ -1036,95 +962,6 @@ describe("thread composer isolation", () => {
     expect(composer.current!.snapshot().promptText).toBe(text);
     press("Send");
     expect(props.send).toHaveBeenCalledOnce();
-  });
-
-  it("loads mention-only catalogs only after typing mention syntax and lets the user select loaded targets", async () => {
-    mentionApi.rpc.mockImplementation(async (proc: string) =>
-      proc === "routines/list"
-        ? [{ id: "routine-1", botId: "bot-1", name: "Morning", crons: [] }]
-        : [],
-    );
-    await act(async () => root.render(<MentionThreadHarness />));
-    type("Ordinary text");
-    type("mail@example.test");
-    expect(mentionApi.rpc).not.toHaveBeenCalled();
-    expect(mentionApi.capture).not.toHaveBeenCalled();
-    expect(container.querySelector('[data-testid="mention-picker"]')).toBeNull();
-    await act(async () => input.change("Hello @"));
-    // Routine reads are batched a microtask later, so only the set of reads is stable.
-    expect(mentionApi.rpc.mock.calls.map(([proc]) => proc).sort()).toEqual([
-      "connections/catalog",
-      "connections/list",
-      "routines/list",
-    ]);
-    expect(container.querySelector('[data-testid="mention-picker"]')!.textContent).toContain(
-      "Morning",
-    );
-    type("Hello @Mor");
-    press("@{name}");
-    expect(composer.current!.snapshot().mentions).toMatchObject([
-      { kind: "routine", id: "routine-1", name: "Morning" },
-    ]);
-    expect(container.querySelector("input")!.value).toBe("Hello @Morning ");
-    await act(async () => input.change("Again @"));
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(3);
-  });
-
-  it("continues an existing mention draft after the session is replaced", async () => {
-    mentionApi.rpc.mockImplementation(async (proc: string) =>
-      proc === "routines/list"
-        ? [{ id: `routine-${mentionApi.generation}`, botId: "bot-1", name: "Morning", crons: [] }]
-        : [],
-    );
-    await act(async () => root.render(<MentionThreadHarness />));
-    await act(async () => input.change("@Mor"));
-    mentionApi.generation = 2;
-    await act(async () => root.render(<MentionThreadHarness />));
-    expect(container.querySelector("input")!.value).toBe("@Mor");
-    await act(async () => input.change("@Morn"));
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(6);
-    press("@{name}");
-    expect(composer.current!.snapshot().mentions).toMatchObject([{ id: "routine-2" }]);
-  });
-
-  it("preserves selected chips and the mention draft across a same-target session replacement", async () => {
-    mentionApi.rpc.mockImplementation(async (proc: string) =>
-      proc === "routines/list"
-        ? [{ id: `routine-${mentionApi.generation}`, botId: "bot-1", name: "Morning", crons: [] }]
-        : [],
-    );
-    await act(async () => root.render(<MentionThreadHarness />));
-    await act(async () => input.change("@Mor"));
-    press("@{name}");
-    await act(async () => input.change("@Morning Keep @Mor"));
-    mentionApi.generation = 2;
-    await act(async () => root.render(<MentionThreadHarness />));
-
-    expect(container.querySelector("input")!.value).toBe("@Morning Keep @Mor");
-    expect(composer.current!.snapshot().mentions).toMatchObject([{ id: "routine-1" }]);
-    expect(container.querySelector('[data-testid="mention-picker"]')).toBeNull();
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(3);
-
-    await act(async () => input.change("@Morning Keep @Morn"));
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(6);
-    press("@{name}");
-    expect(composer.current!.snapshot().mentions).toMatchObject([
-      { id: "routine-1" },
-      { id: "routine-2" },
-    ]);
-    expect(container.querySelector("input")!.value).toBe("@Morning Keep @Morning ");
-  });
-
-  it("requires another mention edit after switching the composer target", async () => {
-    await act(async () => root.render(<MentionThreadHarness />));
-    await act(async () => input.change("@"));
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(3);
-    mentionApi.rpc.mockClear();
-    await act(async () => root.render(<MentionThreadHarness owner="thread-b" />));
-    type("New thread");
-    expect(mentionApi.rpc).not.toHaveBeenCalled();
-    await act(async () => input.change("@"));
-    expect(mentionApi.rpc).toHaveBeenCalledTimes(3);
   });
 
   it("preserves draft across reply, attachment, and sending updates and keeps it per conversation", () => {
@@ -1370,107 +1207,6 @@ describe("thread composer isolation", () => {
     expect(container.querySelector('[data-testid="mention-picker"]')).toBeNull();
   });
 
-  it("selects mention and skill popovers, clears replaced mentions, and removes skills with backspace", () => {
-    type("Hello @He");
-    press("@{name}");
-    expect(composer.current!.snapshot().mentions).toEqual([bot]);
-    expect(container.querySelector("input")!.value).toBe("Hello @Helper ");
-    expect(container.querySelector('[data-testid="mention-picker"]')).toBeNull();
-    type("/Wri");
-    press("Skill {name}");
-    expect(composer.current!.snapshot().skill).toEqual(skill);
-    expect(container.querySelector("input")!.value).toBe("");
-    expect(container.querySelector('[data-testid="slash-picker"]')).toBeNull();
-    expect(composer.current!.snapshot().mentions).toEqual([]);
-    expect(composer.current!.snapshot().skill).toEqual(skill);
-    act(() => input.key({ nativeEvent: { key: "Backspace" } }));
-    expect(composer.current!.snapshot().skill).toBeNull();
-  });
-
-  it("announces mention, skill, action and remove-skill rows as buttons", () => {
-    type("@He");
-    expect(pickerRows()).not.toHaveLength(0);
-    for (const row of pickerRows()) expect(roleOf(row)).toBe("button");
-    type("/Wri");
-    const skillRow = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Skill Writing"]',
-    )!;
-    expect(roleOf(skillRow)).toBe("button");
-    type("/settings");
-    const actionRow = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Chat Settings"]',
-    )!;
-    expect(roleOf(actionRow)).toBe("button");
-    type("/Wri");
-    press("Skill {name}");
-    const removeChip = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Remove skill Writing"]',
-    )!;
-    expect(roleOf(removeChip)).toBe("button");
-  });
-
-  it("offers skills only mid-message and attaches a picked one without wiping the draft", () => {
-    const picker = () => container.querySelector('[data-testid="slash-picker"]');
-    type("Hello @He");
-    press("@{name}");
-    // Mid-message the menu offers skills only, and follows the caret.
-    type("Hello @Helper /sett");
-    expect(picker()).toBeNull();
-    type("Hello @Helper /W");
-    expect(picker()).not.toBeNull();
-    select(5);
-    expect(picker()).toBeNull();
-    type("Hello @Helper ");
-    type("Hello @Helper run /Wri now");
-    select(22);
-    press("Skill {name}");
-    expect(field().value).toBe("Hello @Helper run now");
-    expect(JSON.parse(field().dataset.mentions!)).toEqual(["@Helper"]);
-    expect(JSON.parse(field().dataset.selection!)).toEqual({ start: 18, end: 18 });
-    // One skill per message: another / offers nothing once the draft has one.
-    type("Hello @Helper run now /W");
-    expect(picker()).toBeNull();
-    type("Hello @Helper run now");
-    expect(composer.current!.snapshot()).toMatchObject({
-      promptText: "/Writing\nHello @Helper run now",
-      mentions: [bot],
-      skill,
-    });
-  });
-
-  it("turns a skill picked at the start of a longer draft into the chip, keeping the rest", () => {
-    type("Hello @He");
-    press("@{name}");
-    type("/Wri Hello @Helper ");
-    select(4);
-    press("Skill {name}");
-    expect(composer.current!.snapshot()).toMatchObject({
-      skill,
-      promptText: "/Writing\nHello @Helper ",
-      mentions: [bot],
-    });
-    expect(field().value).toBe("Hello @Helper ");
-    expect(JSON.parse(field().dataset.mentions!)).toEqual(["@Helper"]);
-  });
-
-  it("takes the chip after a blank line and keeps the text after the caret", () => {
-    type("\n/Wri，总结");
-    select(5);
-    press("Skill {name}");
-    expect(composer.current!.snapshot()).toMatchObject({ skill, promptText: "/Writing\n，总结" });
-    expect(field().value).toBe("，总结");
-  });
-
-  it("clears a slash query before routing and uses the call control for an empty draft", () => {
-    type("/settings");
-    press("Chat Settings");
-    expect(props.onSlashAction).toHaveBeenCalledWith("chat-settings");
-    expect(container.querySelector("input")!.value).toBe("");
-    expect(container.querySelector('[data-testid="slash-picker"]')).toBeNull();
-    press("Call");
-    expect(props.startVoiceCall).toHaveBeenCalledOnce();
-  });
-
   it("adds dictated words after the draft, and drops them once the draft is edited", () => {
     type("Remind me");
     press("Dictate");
@@ -1540,11 +1276,6 @@ describe("thread composer isolation", () => {
     expect(container.querySelector("input")!.value).toBe("Note: call the bank");
   });
 
-  it("hides the mic while a call has the microphone", () => {
-    render({ onCall: true });
-    expect(container.querySelector('button[aria-label="Dictate"]')).toBeNull();
-  });
-
   it("focuses the input when its padding wrapper is pressed without adding an accessibility stop", () => {
     const field = container.querySelector("input")!;
     const wrapper = field.parentElement!;
@@ -1581,24 +1312,11 @@ describe("thread composer isolation", () => {
     },
   );
 
-  it("insets the call and send pills equally from the capsule's bottom and trailing edges", () => {
-    const style = (element: Element) => JSON.parse((element as HTMLElement).dataset.style!);
-    for (const label of ["Call", "Send"]) {
-      if (label === "Send") type("Hello");
-      const button = container.querySelector(`button[aria-label="${label}"]`)!;
-      const pill = style(button.querySelector("[data-glass]")!);
-      const capsule = style(button.closest('[data-glass="roundedRectangle"]')!);
-      const inset = (capsule.minHeight - pill.height) / 2;
-      expect(style(button).marginBottom).toBe(inset);
-      expect(capsule.paddingEnd).toBe(inset);
-    }
-  });
-
-  it("keeps right-to-left text clear of the call and send buttons", () => {
+  it("keeps right-to-left text clear of the dictate and send buttons", () => {
     const style = (element: Element) => JSON.parse((element as HTMLElement).dataset.style!);
     // Right-to-left text runs up to the field's trailing edge, right next to the pill.
     for (const [label, draft] of [
-      ["Call", ""],
+      ["Dictate", ""],
       ["Send", "אבג"],
       ["Send", "مرحبا\nبالعالم"],
     ] as const) {
@@ -1607,23 +1325,5 @@ describe("thread composer isolation", () => {
       // The text and the trailing buttons share a row that keeps space between them.
       expect(style(button.parentElement!).columnGap).toBeGreaterThan(0);
     }
-  });
-
-  it("collapses to a single row after reset even if stale multi-line layout events arrive", () => {
-    const style = (element: Element) => JSON.parse((element as HTMLElement).dataset.style!);
-    // Initial empty mount measures a natural single-line row.
-    act(() => input.wrapperLayout({ nativeEvent: { layout: { height: 44 } } }));
-    type("Line 1\nLine 2\nLine 3\nLine 4\nLine 5");
-    act(() => input.contentSize({ nativeEvent: { contentSize: { height: 110 } } }));
-    act(() => composer.current!.reset());
-    // Stale native layout and content-size callbacks from the multi-line message just cleared.
-    act(() => input.wrapperLayout({ nativeEvent: { layout: { height: 132 } } }));
-    act(() => input.contentSize({ nativeEvent: { contentSize: { height: 110 } } }));
-
-    const field = container.querySelector("input")!;
-    const fieldStyle = style(field);
-    expect(fieldStyle.maxHeight).toBe(fieldStyle.lineHeight);
-    const callButton = container.querySelector('button[aria-label="Call"]')!;
-    expect(style(callButton).marginBottom).toBe(6);
   });
 });

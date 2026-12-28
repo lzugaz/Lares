@@ -1,0 +1,34 @@
+appId: dev.uselares.app
+name: Approvals
+---
+- runFlow: ../subflows/signed-in.yaml
+- openLink: "lares:///thread?botId=${LARES_SCREENSHOT_PEER_BOT_ID}&name=Writer"
+- tapOn: "Message Writer"
+- inputText: "fetch approval card"
+- tapOn: "Send"
+- tapOn:
+    text: "Allow|Agree|I agree"
+    optional: true
+- extendedWaitUntil:
+    visible: "Approve"
+    timeout: 45000
+- assertVisible: "Decline"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 01-approval
+- tapOn: "Approve"
+- extendedWaitUntil:
+    notVisible: "Decline"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 02-approved
+- tapOn: "Message Writer"
+- inputText: "which city"
+- tapOn: "Send"
+- extendedWaitUntil:
+    visible: ".*Which city should I use.*"
+    timeout: 45000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 03-question

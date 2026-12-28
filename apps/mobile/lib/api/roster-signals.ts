@@ -2,8 +2,6 @@ import type { SpaceChangeKind } from "@lares/contracts";
 import { CAPABILITY_READ_PATHS } from "@lares/contracts";
 import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@lares/core";
 import { useEffect, useRef } from "react";
-import { computerUpdates } from "../computers/computer-updates";
-import { invalidateWatchChat } from "../notifications/watch-chat";
 import { useAppForeground } from "../platform/app-foreground";
 import { refreshRpcQueries, refreshRpcQueriesAfterInFlight } from "../query/query";
 import { refreshOrganizationReads, refreshOrganizationUnread } from "../spaces/organizations";
@@ -46,7 +44,6 @@ async function follow(signal: AbortSignal) {
           if (connection.signal.aborted) return;
           opened = true;
           void refreshOrganizationUnread();
-          invalidateWatchChat("roster");
           // Each connection opens with a signal, so a reconnect catches up on what it missed.
           for (const listener of rosterListeners) listener();
         },
@@ -54,64 +51,8 @@ async function follow(signal: AbortSignal) {
         (kind) => {
           if (connection.signal.aborted) return;
           if (kind === "capabilities") refreshCapabilities();
-          if (kind === "runs") {
-            invalidateWatchChat();
-            void refreshRpcQueries("mail/threads");
-          }
-          if (kind === "memory") {
-            void refreshRpcQueries("memory/list");
-            void refreshRpcQueries("memory/budget");
-            void refreshRpcQueries("memory/suggestions");
-          }
-          if (kind === "preferences") {
-            void refreshRpcQueries("me");
-            void refreshRpcQueries("approvalRules/list");
-            void refreshRpcQueries("approvalRules/effective");
-            void refreshRpcQueries("autoReview/get");
-            void refreshRpcQueries("spaceSettings/overrides");
-            void refreshRpcQueries("models/organizationConnections/available");
-            void refreshRpcQueries("models/credentials");
-            void refreshRpcQueries("models/list");
-          }
-          if (kind === "integrations") {
-            void refreshRpcQueries("connections/catalog");
-            void refreshRpcQueries("connections/list");
-            void refreshRpcQueries("connections/tools");
-          }
-          if (kind === "vault") {
-            void refreshRpcQueries("vault/list");
-            void refreshRpcQueries("credentialProviders/status");
-            void refreshRpcQueries("credentialProviders/logins");
-          }
-          if (kind === "deploymentModel") {
-            void refreshRpcQueries("me");
-            void refreshRpcQueries("models/role");
-            void refreshRpcQueries("models/list");
-          }
-          if (kind === "pins") {
-            void refreshRpcQueries("pins/list");
-            void refreshRpcQueries("collections/list");
-            void refreshRpcQueries("collections/get");
-          }
-          if (kind === "pages") void refreshRpcQueries("pins/list");
-          if (kind === "collections") {
-            void refreshRpcQueries("collections/list");
-            void refreshRpcQueries("collections/get");
-            void refreshRpcQueries("collections/records/list");
-            void refreshRpcQueries("calendar/range");
-            void refreshRpcQueries("pins/list");
-          }
-          if (kind === "mail") {
-            void refreshRpcQueries("mail/mailboxes");
-            void refreshRpcQueries("mail/threads");
-            void refreshRpcQueries("mail/thread");
-            void refreshRpcQueries("mail/labels/list");
-          }
-          if (kind === "routines" || kind === "meetings" || kind === "meetingCalendar") {
-            void refreshRpcQueries("calendar/range");
-          }
-          if (kind === "computerUpdates") computerUpdates.signalled();
-          else for (const listener of spaceChangeListeners) listener(kind);
+          if (kind === "preferences" || kind === "deploymentModel") void refreshRpcQueries("me");
+          for (const listener of spaceChangeListeners) listener(kind);
         },
         () => {
           if (connection.signal.aborted) return;

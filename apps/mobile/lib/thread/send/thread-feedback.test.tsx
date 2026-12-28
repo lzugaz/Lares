@@ -767,8 +767,7 @@ describe("scoped mobile outbox", () => {
       plan: resolveComposerSendPlan({ text, mentions, hasAttachments: true }),
     };
     const attempt = feedback.sendAttempt(sendPayload);
-    const deliver = () =>
-      deliverSend(sendPayload, attempt, request as unknown as typeof rpc, () => "phone-proof");
+    const deliver = () => deliverSend(sendPayload, attempt, request as unknown as typeof rpc);
     request.mockRejectedValueOnce(new Error("Upload failed"));
     await expect(deliver()).rejects.toThrow("Upload failed");
     expect(request.mock.calls.map(([proc]) => proc)).toEqual(["artifacts/create"]);
@@ -793,7 +792,6 @@ describe("scoped mobile outbox", () => {
       text: "Hello",
       artifactIds: ["artifact-a"],
       routineIds: ["routine-1", "routine-2"],
-      nativeCalendarDeviceKey: "phone-proof",
     });
     expect(retried).toEqual(first);
   });
@@ -977,7 +975,7 @@ describe("scoped mobile outbox", () => {
     expect(disk.clear).toHaveBeenCalled();
   });
   it.each(["ios", "android"])(
-    "offers Add model instead of Try again for missing-model failures on %s",
+    "says where to add a model instead of offering Try again on %s",
     async (os) => {
       Platform.OS = os as typeof Platform.OS;
       const attempt = feedback.sendAttempt(payload());
@@ -998,20 +996,18 @@ describe("scoped mobile outbox", () => {
           .dispatchEvent(new MouseEvent("contextmenu", { bubbles: true })),
       );
       if (os === "ios") {
-        const [options, choose] = vi.mocked(showIOSActionSheet).mock.calls.at(-1)!;
-        expect(options.options).toEqual(["Add model", "Delete", "Cancel"]);
-        expect(options.message).toBeUndefined();
-        expect(options.cancelButtonIndex).toBe(2);
-        expect(options.destructiveButtonIndex).toBe(1);
-        act(() => choose(0));
-        expect(router.push).toHaveBeenCalledWith("/(settings)/models");
+        const [options, _choose] = vi.mocked(showIOSActionSheet).mock.calls.at(-1)!;
+        expect(options.options).toEqual(["Delete", "Cancel"]);
+        expect(options.message).toBe("Add a model in Lares on your computer first.");
+        expect(options.cancelButtonIndex).toBe(1);
+        expect(options.destructiveButtonIndex).toBe(0);
       } else {
         const buttons = vi.mocked(Alert.alert).mock.calls.at(-1)![2]!;
-        expect(vi.mocked(Alert.alert).mock.calls.at(-1)![1]).toBeUndefined();
-        expect(buttons.map(({ text }) => text)).toEqual(["Add model", "Delete", "Cancel"]);
-        expect(buttons[2]!.style).toBe("cancel");
-        act(() => buttons[0]!.onPress?.());
-        expect(router.push).toHaveBeenCalledWith("/(settings)/models");
+        expect(vi.mocked(Alert.alert).mock.calls.at(-1)![1]).toBe(
+          "Add a model in Lares on your computer first.",
+        );
+        expect(buttons.map(({ text }) => text)).toEqual(["Delete", "Cancel"]);
+        expect(buttons[1]!.style).toBe("cancel");
       }
       expect(retry).not.toHaveBeenCalled();
       // Tapping the bubble is still the manual retry.

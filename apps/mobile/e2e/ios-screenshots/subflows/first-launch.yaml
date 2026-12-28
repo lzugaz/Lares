@@ -1,18 +1,22 @@
-appId: com.lares.app
+appId: dev.uselares.app
 ---
 # A link left from building the app can leave iOS asking to open it.
 - tapOn:
     text: "Cancel"
     optional: true
-# A debug build loads its JavaScript from Metro on launch.
 - launchApp:
     stopApp: true
-# The first bundle can take a few minutes to build.
+# A debug build's first bundle can take a few minutes to build.
 - extendedWaitUntil:
-    visible: "Sign up for Lares|Sign in to Lares|Account|Settings|.*How did you hear about us.*"
+    visible: "Welcome to Lares|Sign in to Lares|Sign up for Lares|Chats"
     timeout: 300000
 # A fresh simulator asks before opening the app's first link; answer it once for every flow.
 - openLink: "lares:///"
+# The question can arrive well after the link; left unanswered it covers every later flow.
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 60000
+    optional: true
 - tapOn:
     text: "Open"
     optional: true

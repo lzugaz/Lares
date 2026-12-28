@@ -10,7 +10,7 @@ import {
   loadSpeechRate,
   speechRate,
   subscribeSpeechRate,
-} from "../../lib/calls/speech-rate-preference";
+} from "../../lib/media/speech-rate-preference";
 import {
   createAttachmentAudioPlayer,
   INITIAL_ATTACHMENT_AUDIO_STATE,

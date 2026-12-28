@@ -1,0 +1,58 @@
+appId: dev.uselares.app
+name: Connect and sign in
+---
+- runFlow: ../subflows/launch-app.yaml
+- assertVisible: "Welcome to Lares"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 01-connect
+- tapOn: "Pair with computer"
+- extendedWaitUntil:
+    visible:
+      id: "pairing-link-input"
+    timeout: 15000
+- tapOn:
+    text: "Don’t Allow|Don't Allow"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-pair
+# Pair as from the desktop app's code, then sign out and sign in by server address.
+- tapOn:
+    id: "pairing-link-input"
+- inputText: ${LARES_SCREENSHOT_PAIR_LINK}
+- tapOn: "Connect"
+- tapOn:
+    text: "Allow"
+    optional: true
+- extendedWaitUntil:
+    visible: ".*Researcher.*"
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 03-paired
+- tapOn: "Settings"
+- tapOn: "Sign out"
+- tapOn:
+    text: "Sign out"
+    index: 0
+    optional: true
+- extendedWaitUntil:
+    visible: "Welcome to Lares|Sign in to Lares|Sign up for Lares"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Welcome to Lares"
+    commands:
+      - tapOn: "Use a custom server"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: 04-server
+      - tapOn: "Cancel"
+      - runFlow: ../subflows/connect.yaml
+- runFlow:
+    when:
+      visible: "Sign in to Lares|Sign up for Lares"
+    commands:
+      - takeScreenshot: 05-sign-in
+      - runFlow: ../subflows/enter-credentials.yaml

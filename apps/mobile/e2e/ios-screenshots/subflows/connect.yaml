@@ -1,0 +1,11 @@
+appId: dev.uselares.app
+---
+- tapOn: "Use a custom server"
+- tapOn:
+    id: "server-address"
+- eraseText: 80
+- inputText: ${LARES_SCREENSHOT_SERVER}
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Sign in to Lares|Sign up for Lares"
+    timeout: 30000

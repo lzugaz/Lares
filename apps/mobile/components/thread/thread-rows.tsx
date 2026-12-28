@@ -3,35 +3,25 @@ import {
   answerableAskMessageIds,
   continuedSenderMessageIds,
   dismissableAskMessageIds,
-  groupVoiceChats,
   memberName,
   messageAuthorName,
   otherAuthor,
   separateAskAnswers,
   timeSeparatorIds,
   unreadDividerMessageId,
-  voiceChatHoldsMessage,
 } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import type { ListRenderItemInfo } from "react-native";
-import { StyleSheet, View } from "react-native";
 import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
 import { useUiLocale } from "../../lib/i18n/i18n";
 import type { UserBubble } from "../../lib/messages/user-bubble";
 import { threadHeaderFloats } from "../../lib/thread/scroll/thread-edges";
 import { previewMessageText } from "../../lib/thread/thread-message-text";
 import type { useThreadTranscript } from "../../lib/thread/thread-transcript";
-import { VoiceChatCard } from "../calls/VoiceChatCard";
 import { hasSenderLabelContent } from "./message-bubble";
 import type { MessageRowActions } from "./message-row";
 import { MessageRow } from "./message-row";
-import { TimeSeparator } from "./time-separator";
-import { UnreadDivider } from "./unread-divider";
-
-const rowStyles = StyleSheet.create({
-  row: { marginTop: 12, width: "100%" },
-});
 
 /** Stable row actions that call the latest screen actions, so settled rows don't re-render. */
 export function useLatestRowActions(current: MessageRowActions): MessageRowActions {
@@ -48,38 +38,32 @@ export function useLatestRowActions(current: MessageRowActions): MessageRowActio
       select: (text) => rowActionsRef.current.select(text),
       startSelection: (message) => rowActionsRef.current.startSelection(message),
       toggleSelection: (message) => rowActionsRef.current.toggleSelection(message),
-      speak: (message) => rowActionsRef.current.speak(message),
       react: (message, reaction) => rowActionsRef.current.react(message, reaction),
       markUnread: (message) => rowActionsRef.current.markUnread(message),
-      setPin: (pin) => rowActionsRef.current.setPin(pin),
       skipImage: (input) => rowActionsRef.current.skipImage(input),
       answer: (message, answer, fields, dismiss, remember) =>
         rowActionsRef.current.answer(message, answer, fields, dismiss, remember),
       openBot: (id, name) => rowActionsRef.current.openBot(id, name),
-      openComputer: (id, name) => rowActionsRef.current.openComputer(id, name),
       previewFile: (artifactId) => rowActionsRef.current.previewFile(artifactId),
       previewImage: (target, gallery) => rowActionsRef.current.previewImage(target, gallery),
       jump: (id) => rowActionsRef.current.jump(id),
       dismissChoice: (id, question) => rowActionsRef.current.dismissChoice(id, question),
-      openPeerChat: (peer) => rowActionsRef.current.openPeerChat(peer),
       layout: (id, y, index) => rowActionsRef.current.layout(id, y, index),
     }),
     [],
   );
 }
 
-/** Renders the chat's message rows and voice call cards for the live list and pinned pages. */
+/** Renders the chat's message rows for the live list and pinned pages. */
 export function useThreadRows({
   snap,
   userId,
   transcript,
   rowActions,
-  pinnedIds,
   botId,
   groupId,
   inGroup,
   readOnly,
-  onCall,
   displayName,
   mentionBots,
   currentBot,
@@ -95,12 +79,10 @@ export function useThreadRows({
   userId: string;
   transcript: ReturnType<typeof useThreadTranscript>;
   rowActions: MessageRowActions;
-  pinnedIds?: ReadonlySet<string>;
   botId?: string;
   groupId?: string;
   inGroup: boolean;
   readOnly: boolean;
-  onCall: boolean;
   displayName?: string;
   mentionBots: MobileBot[];
   currentBot?: MobileBot;
@@ -125,9 +107,9 @@ export function useThreadRows({
     () => unreadDividerMessageId(visibleMessages, readSeq, snap?.olderCursor ?? null, userId),
     [visibleMessages, readSeq, snap?.olderCursor, userId],
   );
-  // Group calls in reading order, then reverse for the inverted list.
+  // Reading order first, then reversed for the inverted list.
   const { liveItems, continuedSenderIds } = useMemo(() => {
-    const items = groupVoiceChats(visibleMessages);
+    const items = visibleMessages.map((message) => ({ kind: "message" as const, message }));
     const continuedSenderIds = continuedSenderMessageIds(
       items,
       separatorIds,
@@ -188,7 +170,6 @@ export function useThreadRows({
           members={snap?.members}
           readOnly={readOnly}
           canSkipImage={Boolean(userId && message.author?.id === userId)}
-          onCall={onCall}
           canAnswer={!readOnly && answerableAskIds.has(message.id)}
           canDismiss={dismissableAskIds.has(message.id)}
           highlighted={highlightedMessageId === message.id}
@@ -196,7 +177,6 @@ export function useThreadRows({
           headerAdjacent={threadHeaderFloats() && message.id === visibleMessages[0]?.id}
           unreadDivider={message.id === unreadDividerId}
           markedUnread={message.id === markedUnreadMessageId}
-          pinned={pinnedIds?.has(message.id)}
           authorName={
             message.role === "user" ? otherAuthor(message.author, userId)?.name : undefined
           }
@@ -244,7 +224,6 @@ export function useThreadRows({
       userBubble,
       rowActions,
       readOnly,
-      onCall,
       answerableAskIds,
       dismissableAskIds,
       highlightedMessageId,
@@ -253,7 +232,6 @@ export function useThreadRows({
       visibleMessages[0]?.id,
       unreadDividerId,
       markedUnreadMessageId,
-      pinnedIds,
       columnWidth,
       userId,
       t,
@@ -263,42 +241,8 @@ export function useThreadRows({
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<ThreadItem<MobileMessage>>) =>
-      item.kind === "voiceChat" ? (
-        <View
-          style={[
-            rowStyles.row,
-            threadHeaderFloats() && item.messages[0]?.id === visibleMessages[0]?.id
-              ? { marginTop: 0 }
-              : undefined,
-          ]}
-        >
-          {item.messages[0] && separatorIds.has(item.messages[0].id) ? (
-            <TimeSeparator createdAt={item.messages[0].createdAt} />
-          ) : null}
-          {voiceChatHoldsMessage(item, unreadDividerId) ? (
-            <UnreadDivider
-              afterSeparator={Boolean(item.messages[0] && separatorIds.has(item.messages[0].id))}
-            />
-          ) : null}
-          <VoiceChatCard
-            group={item}
-            selectedIds={selectedIds}
-            onToggleSelection={rowActions.toggleSelection}
-            onStartSelection={rowActions.startSelection}
-          />
-        </View>
-      ) : (
-        renderMessageRow(item.message)
-      ),
-    [
-      renderMessageRow,
-      rowActions.startSelection,
-      rowActions.toggleSelection,
-      selectedIds,
-      separatorIds,
-      unreadDividerId,
-      visibleMessages[0]?.id,
-    ],
+      item.kind === "message" ? renderMessageRow(item.message) : null,
+    [renderMessageRow],
   );
 
   return { liveItems, renderMessageRow, renderItem };

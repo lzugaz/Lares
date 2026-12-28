@@ -75,28 +75,8 @@ export function pageActionAllowed(tappedAt: number | null, now: number): boolean
   return tappedAt !== null && now >= tappedAt && now - tappedAt <= PAGE_ACTION_WINDOW_MS;
 }
 
-/** The chat a page was made in, where its reply buttons write; null once that chat is gone. */
-export function pageChat(page: Pick<PageDetail, "botId" | "groupId">) {
-  if (page.groupId) return { pathname: "/group-thread", key: "groupId", threadKey: page.groupId };
-  if (page.botId) return { pathname: "/thread", key: "botId", threadKey: page.botId };
-  return null;
-}
-
 type PageReply = { text: string; page: { id: string; title: string } };
-let pendingReply: (PageReply & { threadKey: string }) | null = null;
-
-/** A reply tapped on a full-screen page waits for its chat's composer; the user still sends it. */
-export function offerPageReply(threadKey: string, reply: PageReply) {
-  pendingReply = { threadKey, ...reply };
-}
-
-/** The reply waiting for this chat, with the page it is about, taken once. */
-export function takePageReply(threadKey: string | undefined): PageReply | null {
-  if (!threadKey || pendingReply?.threadKey !== threadKey) return null;
-  const { text, page } = pendingReply;
-  pendingReply = null;
-  return { text, page };
-}
+const _pendingReply: (PageReply & { threadKey: string }) | null = null;
 
 /** A message a page's kit posted through the WebView; anything unreadable is null. */
 export function pageMessage(data: string): unknown {

@@ -59,14 +59,6 @@ import {
 /** The Space last used in each organization on this device, by organization id. */
 const ORGANIZATION_SPACES_KEY = "lares.org_spaces";
 const confirmedSpaceSwitchListeners = new Set<() => void>();
-/** Fires when a selection change to another Space is confirmed durable; a
- * rollback after a failed switch, or selecting the same Space again, does not. */
-export function subscribeConfirmedSpaceSwitch(listener: () => void): () => void {
-  confirmedSpaceSwitchListeners.add(listener);
-  return () => {
-    confirmedSpaceSwitchListeners.delete(listener);
-  };
-}
 function noteConfirmedSpaceSwitch(): void {
   for (const listener of [...confirmedSpaceSwitchListeners]) listener();
 }

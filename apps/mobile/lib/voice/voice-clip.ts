@@ -15,10 +15,10 @@ import { deviceLanguage, getActiveUiLocale } from "../i18n/i18n";
 import { ensureVoiceConsent, setDictationAudio } from "./voice";
 
 /** A recorded clip, ready to send to the voice provider. */
-export type VoiceClip = { base64: string; mimeType: string };
+type VoiceClip = { base64: string; mimeType: string };
 
 /** A turn failure the caption already explains and the server logged if it answered: not a bug. */
-export class ExpectedTurnFailure extends Error {}
+class ExpectedTurnFailure extends Error {}
 
 // ponytail: naive fixed-threshold endpointing on the fallback path only. Swap for a VAD
 // model if rooms with steady background noise start cutting people off mid-sentence.

@@ -1,11 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares dùng camera để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
-    "NSPhotoLibraryUsageDescription": "Lares dùng thư viện ảnh để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
-    "NSPhotoLibraryAddUsageDescription": "Lares lưu ảnh và video bạn tải từ tác phẩm vào thư viện ảnh của bạn.",
+    "NSCameraUsageDescription": "Lares dùng camera để quét mã ghép đôi trên máy tính và đính kèm ảnh vào tin nhắn.",
+    "NSPhotoLibraryUsageDescription": "Lares dùng thư viện ảnh để bạn có thể đính kèm ảnh vào tin nhắn.",
+    "NSPhotoLibraryAddUsageDescription": "Lares lưu ảnh và video bạn tải về vào thư viện ảnh.",
     "NSLocalNetworkUsageDescription": "Lares kết nối tới máy chủ Lares tự lưu trữ trong mạng nội bộ của bạn.",
-    "NSMicrophoneUsageDescription": "Lares dùng micro khi bạn trò chuyện bằng giọng nói với trợ lý.",
-    "NSSpeechRecognitionUsageDescription": "Lares chuyển lời nói của bạn thành chữ khi trò chuyện bằng giọng nói.",
-    "NSFaceIDUsageDescription": "Cho phép Lares dùng Face ID"
+    "NSMicrophoneUsageDescription": "Lares dùng micrô khi bạn đọc để nhập tin nhắn.",
+    "NSSpeechRecognitionUsageDescription": "Lares chuyển lời nói của bạn thành nội dung tin nhắn."
   }
 }

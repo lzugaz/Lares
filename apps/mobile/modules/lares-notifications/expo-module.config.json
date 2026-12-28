@@ -1,10 +1,6 @@
 {
-  "platforms": ["android", "apple"],
+  "platforms": ["android"],
   "android": {
     "modules": ["com.lares.notifications.LaresNotificationsModule"]
-  },
-  "apple": {
-    "modules": ["LaresNotificationsModule"],
-    "appDelegateSubscribers": ["LaresCallsSubscriber"]
   }
 }

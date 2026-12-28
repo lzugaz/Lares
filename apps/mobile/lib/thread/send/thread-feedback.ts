@@ -77,7 +77,6 @@ export async function deliverSend(
   payload: SendPayload,
   attempt: SendAttempt,
   request: typeof rpc,
-  foregroundCalendarDeviceKey?: () => string | undefined,
 ): Promise<number | undefined> {
   const { plan, groupTarget, botTarget, reroutedToGroup, attachments } = payload;
   const target = groupTarget
@@ -112,7 +111,6 @@ export async function deliverSend(
     }
     artifactIds.push(id);
   }
-  const deviceKey = groupTarget ? undefined : foregroundCalendarDeviceKey?.();
   const message = {
     ...target,
     clientNonce: attempt.clientNonce,
@@ -124,7 +122,6 @@ export async function deliverSend(
     replyQuote: reroutedToGroup ? undefined : (payload.replyQuote ?? undefined),
     replyQuotes: reroutedToGroup ? undefined : payload.replyQuotes,
     fromPage: reroutedToGroup ? undefined : payload.fromPage,
-    ...(deviceKey && { nativeCalendarDeviceKey: deviceKey }),
   } as const;
   // The routines run in the same server operation as the message: both or neither.
   const sent = plan.shouldRunRoutines
@@ -153,7 +150,6 @@ type Config = {
     spaceId: string | null,
   ): Promise<unknown>;
   scope(): OutboxScope | null;
-  foregroundCalendarDeviceKey?(): string | undefined;
   serverReachable(): boolean;
   /** True while a password change may have revoked the session before replacing it. */
   passwordChanging(): boolean;
@@ -436,12 +432,7 @@ export function sendWaitingMessages(force = false): Promise<void> {
             return config!.request(proc, body, options, attempt.spaceId);
           }) as typeof rpc;
           if (!memoryOnly.has(attempt)) await config.disk.hydrate(attempt);
-          const seq = await deliverSend(
-            attempt.payload,
-            attempt,
-            request,
-            config.foregroundCalendarDeviceKey,
-          );
+          const seq = await deliverSend(attempt.payload, attempt, request);
           // The retry under the new session gets the same seq back for the same nonce.
           if (stale()) {
             requeue(attempt);
