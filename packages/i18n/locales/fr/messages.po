@@ -2043,6 +2043,10 @@ msgstr "Toujours autorisé"
 msgid "Always ask"
 msgstr "Toujours demander"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "Toujours actif"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "Fermer les paramètres vocaux"
 msgid "Close without saving?"
 msgstr "Fermer sans enregistrer ?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Fermer le capot le met en veille."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "Impossible d'annuler l'invitation"
 msgid "Could not cancel invites"
 msgstr "Impossible d'annuler les invitations"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8448,6 +8457,11 @@ msgstr "Événement Git"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "Les tickets GitHub sont publics. Collez uniquement ce que vous souhaitez partager et dites ce qui n’allait pas dans la réponse."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9431,6 +9445,10 @@ msgstr "Tout garder sur cet ordinateur"
 msgid "Keep inline"
 msgstr "Garder dans le message"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Laissez-le branché, capot ouvert. Fermer le capot, la mise en veille, l’arrêt ou une batterie vide l’arrêtent quand même."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10388,6 +10406,7 @@ msgstr "Mercury est plus rapide"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury réfléchit aux demandes délicates et travaille bien plus longtemps."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11755,6 +11774,10 @@ msgstr "En appel avec {name}"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Sur planification"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Sur batterie, fermer le capot le met en veille."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13779,6 +13802,11 @@ msgstr "Répondre à {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "En réponse à {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Signaler cette réponse"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Signaler les vérifications sans changement"
@@ -15544,6 +15572,10 @@ msgstr "Ignoré {0}"
 msgid "Skipped {items}"
 msgstr "Ignorés : {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "La mise en veille ou l’arrêt l’arrête quand même."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Glisser vers le haut pour verrouiller"
@@ -15890,6 +15922,10 @@ msgstr "État ou région"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "Statut"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Reste actif capot fermé tant qu’il est branché. La mise en veille, l’arrêt ou une batterie vide l’arrêtent quand même."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17357,6 +17393,14 @@ msgstr "Activer"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Activez un raccourci pour poser une question sur la fenêtre au premier plan."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Désactivé : Lares n’est pas autorisé à démarrer à l’ouverture de session."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Désactivé : cet ordinateur a refusé de rester actif."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "Désactiver une routine arrête aussi ce qu’elle faisait."
@@ -18353,6 +18397,10 @@ msgstr "Wick peut vous apporter quelque chose d’utile. Choisissez la fréquenc
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick vérifie pour vous"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows n’a pas autorisé la modification du capot. Le fermer met l’ordinateur en veille."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

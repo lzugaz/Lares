@@ -2043,6 +2043,10 @@ msgstr "항상 허용됨"
 msgid "Always ask"
 msgstr "항상 묻기"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Always on"
+msgstr "항상 켜기"
+
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
 msgid "Always open {site}"
@@ -3942,6 +3946,10 @@ msgstr "음성 설정 닫기"
 msgid "Close without saving?"
 msgstr "저장하지 않고 닫을까요?"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "덮개를 닫으면 절전 모드로 전환됩니다."
+
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
 msgid "Cloud"
@@ -4756,6 +4764,7 @@ msgstr "초대를 취소하지 못했습니다"
 msgid "Could not cancel invites"
 msgstr "초대를 취소하지 못했습니다"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -8448,6 +8457,11 @@ msgstr "Git 이벤트"
 msgid "GitHub APK"
 msgstr "GitHub APK"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub 이슈는 공개됩니다. 공유하려는 내용만 붙여 넣고 답변의 문제점을 적어 주세요."
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -9431,6 +9445,10 @@ msgstr "모든 것을 이 컴퓨터에 보관"
 msgid "Keep inline"
 msgstr "텍스트로 유지"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "전원을 연결하고 덮개를 열어 두세요. 덮개 닫기, 절전, 종료 또는 배터리 방전 시에는 멈춥니다."
+
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
@@ -10388,6 +10406,7 @@ msgstr "더 빨라진 Mercury"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury가 까다로운 요청을 깊이 생각하고 훨씬 오래 작업합니다."
 
+#: apps/mobile/app/bot-profile.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/components/thread/thread-pins.ts
 #: apps/mobile/lib/thread/thread-message-text.ts
@@ -11755,6 +11774,10 @@ msgstr "{name}와(과) 통화 중"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "일정에 따라"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "배터리 사용 중에는 덮개를 닫으면 절전 모드로 전환됩니다."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -13779,6 +13802,11 @@ msgstr "{replyToAddress} 주소로 답장…"
 msgid "Replying to {replyName}"
 msgstr "{replyName}에게 답장 중"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "이 답변 신고"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "변경 없는 확인 결과 알리기"
@@ -15544,6 +15572,10 @@ msgstr "{0} 건너뜀"
 msgid "Skipped {items}"
 msgstr "건너뜀: {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "절전 또는 종료 시에는 멈춥니다."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "위로 밀어 잠그기"
@@ -15890,6 +15922,10 @@ msgstr "시/도"
 #: packages/i18n/src/routine-approval.ts
 msgid "Status"
 msgstr "상태"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "전원이 연결되어 있으면 덮개를 닫아도 깨어 있습니다. 절전, 종료 또는 배터리 방전 시에는 멈춥니다."
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
@@ -17357,6 +17393,14 @@ msgstr "켜기"
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "단축키를 켜고 맨 앞 창에 대해 물어보세요."
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "꺼짐: 로그인할 때 Lares를 시작할 수 있는 권한이 없습니다."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "꺼짐: 이 컴퓨터가 깨어 있기를 거부했습니다."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
 msgstr "루틴을 끄면 진행 중이던 작업도 멈춥니다."
@@ -18353,6 +18397,10 @@ msgstr "Wick이 유용한 소식을 먼저 전할 수 있습니다. 빈도는 Wi
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Wick checks for you"
 msgstr "Wick이 대신 확인합니다"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows에서 덮개 설정 변경을 허용하지 않았습니다. 덮개를 닫으면 절전 모드로 전환됩니다."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"

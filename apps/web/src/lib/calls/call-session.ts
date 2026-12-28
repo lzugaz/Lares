@@ -34,6 +34,7 @@ import { t } from "@lingui/core/macro";
 import { reportClientError } from "../platform/monitoring";
 import { rpc } from "../query/rpc.js";
 import { errorText } from "../query/user-error";
+import "./call-cues.js";
 import { watchCallThread } from "./call-feed.js";
 import { createCallIdentity } from "./call-identity.js";
 import { callAutoLanguage } from "./call-language-preference.js";

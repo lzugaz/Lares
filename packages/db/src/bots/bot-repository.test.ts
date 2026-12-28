@@ -564,6 +564,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
         updatedAt: "2026-08-19T12:00:00.000Z",
         lastMessageAt: "2026-08-19T12:00:00.000Z",
         conversationMode: "shared",
+        listedUnderGroupId: null,
       },
     ]);
     const query = findMany.mock.calls.at(-1)![0];

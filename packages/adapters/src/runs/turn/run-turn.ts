@@ -8,7 +8,7 @@ import {
   redactSecretsAfter,
 } from "@lares/core";
 import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@lares/db";
-import { bestEffort } from "@lares/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { withRuntimeCleanup } from "../../runtime/runtime-stream.js";
 import { snapshotReply } from "../assembly/reply-snapshot.js";
@@ -355,7 +355,16 @@ async function streamText(ctx: RunContext, event: RuntimeEvent<"text">, held: He
   const spoken =
     isCallClientNonce(ctx.source.callClientNonce) && endsSpokenSentence(reply.pendingProgress);
   if (!ctx.scripted && reply.pendingProgress && (spoken || now - reply.lastProgressAt >= 250)) {
+    const unheard = spoken && !reply.firstSentenceLogged;
     await flushProgress(ctx);
+    // Flushing can hold the text back, so only a sent sentence counts.
+    if (unheard && !reply.pendingProgress) {
+      reply.firstSentenceLogged = true;
+      getLogger().info("call.first_sentence", {
+        "run.id": ctx.runId,
+        "call.model_ms": Date.now() - reply.turnStartedAtMs,
+      });
+    }
   }
 }
 

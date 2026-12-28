@@ -522,12 +522,23 @@ export function prepareOpenAiCompatibleConnect(
   return apiKey ? { baseUrl: normalized, modelId, apiKey } : { baseUrl: normalized, modelId };
 }
 
+/** One entry of a models list, as the OpenAI-style and provider lists name its fields. */
+type ModelsListEntry = {
+  id?: string;
+  name?: unknown;
+  type?: unknown;
+  capabilities?: { completion_chat?: unknown };
+  supportedGenerationMethods?: unknown;
+  metadata?: { tags?: unknown };
+};
+
 export type OpenAiCompatibleModelsResponse = {
   object?: string;
-  data?: Array<{ id?: string; metadata?: { tags?: unknown } }>;
-  models?: Array<{ id?: string }>;
+  data?: ModelsListEntry[];
+  models?: ModelsListEntry[];
   has_more?: boolean;
   last_id?: string | null;
+  nextPageToken?: unknown;
 };
 
 /** Shared suffix: /models probe is optional when the user already knows a model id. */
@@ -538,6 +549,17 @@ const OPENAI_COMPAT_PROBE_HAND_FILL_HINT = "You can still Connect with an explic
 function isTaggedNonChatModel(entry: { id?: string; metadata?: { tags?: unknown } }): boolean {
   const tags = entry?.metadata?.tags;
   return Array.isArray(tags) && tags.length > 0 && !tags.includes("chat");
+}
+
+/** Provider lists mix in embedding, speech and media models, each marking them its own way. */
+function isListedNonChatModel(entry: ModelsListEntry): boolean {
+  const methods = entry?.supportedGenerationMethods;
+  return (
+    (Array.isArray(methods) && !methods.includes("generateContent")) ||
+    entry?.capabilities?.completion_chat === false ||
+    (typeof entry?.type === "string" &&
+      ["embedding", "image", "video", "reranking", "speech", "transcription"].includes(entry.type))
+  );
 }
 
 function probeModelIds(
@@ -558,8 +580,11 @@ function probeModelIds(
   }
   const ids: string[] = [];
   for (const entry of entries) {
-    const id = typeof entry?.id === "string" ? entry.id.trim() : "";
+    // Google names a model "models/<id>" and gives it no other id.
+    const raw: unknown = entry?.id ?? entry?.name;
+    const id = typeof raw === "string" ? raw.trim().replace(/^models\//, "") : "";
     if (!id || (opts?.chatOnly && isTaggedNonChatModel(entry))) continue;
+    if (opts?.catalogProbe && isListedNonChatModel(entry)) continue;
     if (id.length > MAX_MODEL_ID_LENGTH || ids.length >= maxModelIds) {
       throw new ConnectionSetupError("Model server returned too many or overly long model ids");
     }
@@ -688,7 +713,11 @@ type OpenAiCompatibleListInput = {
   headers?: Record<string, string>;
   apiProtocol?: ModelApiProtocol;
 };
-type OpenAiCompatibleListOptions = OpenAiCompatibleUrlPolicy & { catalogProbe?: boolean };
+type OpenAiCompatibleListOptions = OpenAiCompatibleUrlPolicy & {
+  catalogProbe?: boolean;
+  /** Google's own list takes its key in `x-goog-api-key` and pages by token. */
+  google?: boolean;
+};
 
 export async function probeOpenAiCompatibleModels(
   input: OpenAiCompatibleListInput,
@@ -738,6 +767,8 @@ async function listOpenAiCompatibleModels(
     if (input.apiProtocol === "anthropic-messages") {
       headers["anthropic-version"] = ANTHROPIC_MESSAGES_VERSION;
       if (input.apiKey?.trim()) headers["x-api-key"] = input.apiKey.trim();
+    } else if (opts?.google) {
+      if (input.apiKey?.trim()) headers["x-goog-api-key"] = input.apiKey.trim();
     } else if (input.apiKey?.trim()) {
       headers.Authorization = `Bearer ${input.apiKey.trim()}`;
     }
@@ -746,6 +777,11 @@ async function listOpenAiCompatibleModels(
       headers: input.headers,
     });
     const modelsUrl = new URL("models", `${baseUrl.href}/`);
+    // Provider lists default to short pages; ask for the largest each allows.
+    if (opts?.catalogProbe && opts.google) modelsUrl.searchParams.set("pageSize", "1000");
+    if (opts?.catalogProbe && input.apiProtocol === "anthropic-messages") {
+      modelsUrl.searchParams.set("limit", "1000");
+    }
     const ids: string[] = [];
     const cursors = new Set<string>();
     const { maxModelIds } = modelsProbeLimits(opts?.catalogProbe);
@@ -776,8 +812,12 @@ async function listOpenAiCompatibleModels(
         throw new ConnectionSetupError("Model server returned too many or overly long model ids");
       }
       ids.push(...pageIds);
-      if (input.apiProtocol !== "anthropic-messages" || body.has_more !== true) return ids;
-      const cursor = typeof body.last_id === "string" ? body.last_id : "";
+      const anthropic = input.apiProtocol === "anthropic-messages";
+      const next = anthropic
+        ? body.has_more === true && (body.last_id ?? "")
+        : opts?.google && body.nextPageToken;
+      if (next === false || next === undefined) return ids;
+      const cursor = typeof next === "string" ? next : "";
       if (
         !cursor.trim() ||
         cursor.length > MAX_MODEL_ID_LENGTH ||
@@ -792,7 +832,7 @@ async function listOpenAiCompatibleModels(
         throw new ConnectionSetupError("Model server returned too many or overly long model ids");
       }
       cursors.add(cursor);
-      modelsUrl.searchParams.set("after_id", cursor);
+      modelsUrl.searchParams.set(anthropic ? "after_id" : "pageToken", cursor);
     }
   } catch (error) {
     if (isAbortError(error)) {

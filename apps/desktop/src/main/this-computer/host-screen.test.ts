@@ -5,16 +5,17 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { HostScreenError } from "@lares/adapters/host-screen";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ScreenDriverRelease, ScreenPermissionApi } from "./host-screen.js";
+import type { ScreenPermissionApi } from "./host-screen.js";
 import {
   createDesktopHostScreen,
   ensureScreenPermissions,
   SCREEN_DRIVER_DOWNLOAD_MESSAGE,
-  SCREEN_DRIVER_RELEASES,
   SCREEN_LOCKED_MESSAGE,
   SCREEN_PERMISSION_MESSAGE,
   screenDriverInstaller,
 } from "./host-screen.js";
+import type { ScreenDriverRelease } from "./screen-driver-releases.js";
+import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
 
 const scope = { botId: "bot-1", signal: new AbortController().signal };
 

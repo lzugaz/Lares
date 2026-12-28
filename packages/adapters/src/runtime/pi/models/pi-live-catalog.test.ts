@@ -14,7 +14,7 @@ import {
   savedCatalogSelections,
 } from "./pi-live-catalog.js";
 import { isChatModelId } from "./pi-live-model.js";
-import { listPiCatalog } from "./pi-models.js";
+import { listPiCatalog, probeCatalogProviderModels } from "./pi-models.js";
 
 const provider = "openai";
 const base = listPiCatalog();
@@ -25,7 +25,7 @@ const credential = {
   provider,
   secretId: "secret-test",
   version: "version-1",
-  apiKey: async () => "fake-key-never-in-cache-key",
+  access: async () => ({ apiKey: "fake-key-never-in-cache-key" }),
 };
 const auth = {
   byProvider: { openai: "api_key" as const },
@@ -305,12 +305,12 @@ describe("live catalog merge and execution", () => {
 describe("provider catalog cache", () => {
   it("never loads or probes credentials for an unpinned provider", async () => {
     const probe = vi.fn(async () => ids);
-    const apiKey = vi.fn(async () => "fake-key");
+    const access = vi.fn(async () => ({ apiKey: "fake-key" }));
     const cache = new ProviderCatalogCache({ enabled: true, probe });
     expect(
-      await cache.read({ ...credential, provider: "openai-compatible", apiKey }),
+      await cache.read({ ...credential, provider: "openai-compatible", access }),
     ).toBeUndefined();
-    expect(apiKey).not.toHaveBeenCalled();
+    expect(access).not.toHaveBeenCalled();
     expect(probe).not.toHaveBeenCalled();
   });
 
@@ -327,7 +327,7 @@ describe("provider catalog cache", () => {
       [
         ...(cache as unknown as { cache: { entries: Map<string, unknown> } }).cache.entries.keys(),
       ].join(),
-    ).not.toContain(await credential.apiKey());
+    ).not.toContain("fake-key-never-in-cache-key");
     now = 101;
     expect(await cache.read(credential)).toEqual(a);
     await vi.waitFor(() => expect(probe).toHaveBeenCalledTimes(2));
@@ -396,5 +396,109 @@ describe("provider catalog cache", () => {
     expect(
       (cache as unknown as { cache: { entries: Map<string, unknown> } }).cache.entries.size,
     ).toBe(2);
+  });
+});
+
+describe("provider model lists", () => {
+  const listed = (body: unknown) =>
+    vi.fn<typeof fetch>().mockImplementation(async () => Response.json(body));
+
+  it("reads Anthropic's list with its own headers, and runs a new version on the newest card", async () => {
+    const fetchImpl = listed({ data: [{ type: "model", id: "claude-sonnet-9" }], has_more: false });
+    await expect(
+      probeCatalogProviderModels({ provider: "anthropic", apiKey: "fake-key" }, fetchImpl),
+    ).resolves.toEqual(["claude-sonnet-9"]);
+    const [url, init] = fetchImpl.mock.calls[0]!;
+    expect(String(url)).toBe("https://api.anthropic.com/v1/models?limit=1000");
+    expect(init?.headers).toMatchObject({ "x-api-key": "fake-key" });
+    const run = resolveRuntimeModel({ provider: "anthropic", id: "claude-sonnet-9" });
+    const newest = resolveRuntimeModel({ provider: "anthropic", id: "claude-sonnet-5-6" }).model!;
+    expect(run.hasCardCeiling).toBe(true);
+    expect(run.model).toEqual({ ...newest, id: "claude-sonnet-9", name: "claude-sonnet-9" });
+  });
+
+  it("pages Google's list, keeps chat models and never puts the key in the address", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      // The first call checks the key.
+      .mockResolvedValueOnce(Response.json({ models: [] }))
+      .mockResolvedValueOnce(
+        Response.json({
+          models: [
+            { name: "models/gemini-9-pro", supportedGenerationMethods: ["generateContent"] },
+            { name: "models/aqa", supportedGenerationMethods: ["generateAnswer"] },
+          ],
+          nextPageToken: "page-2",
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          models: [
+            { name: "models/gemini-9-flash", supportedGenerationMethods: ["generateContent"] },
+          ],
+        }),
+      );
+    await expect(
+      probeCatalogProviderModels({ provider: "google", apiKey: "fake-key" }, fetchImpl),
+    ).resolves.toEqual(["gemini-9-pro", "gemini-9-flash"]);
+    const urls = fetchImpl.mock.calls.map(([url]) => String(url));
+    expect(urls.at(-1)).toContain("pageToken=page-2");
+    expect(urls.join()).not.toContain("fake-key");
+  });
+
+  const signedIn = (extra: Record<string, unknown> = {}) =>
+    JSON.stringify({
+      kind: "oauth",
+      credential: {
+        type: "oauth",
+        access: "sign-in-token",
+        refresh: "refresh-token",
+        expires: Date.now() + 60_000,
+        ...extra,
+      },
+    });
+  const listFor = async (name: string, stored: string, probe: () => Promise<string[]>) => {
+    const prisma = {
+      secret: { findMany: vi.fn().mockResolvedValue([{ id: "s", ciphertext: "c" }]) },
+    };
+    const lists = await providerLiveCatalogsForSpace(
+      prisma as unknown as Parameters<typeof providerLiveCatalogsForSpace>[0],
+      { load: async () => stored },
+      { userId: "user-test", spaceId: "space-test" },
+      { byProvider: { [name]: "oauth" }, byModel: {}, secretIdByProvider: { [name]: "s" } },
+      new ProviderCatalogCache({ enabled: true, probe }),
+    );
+    return lists.get("s");
+  };
+  const idsOf = (name: string) =>
+    base.filter((entry) => entry.provider === name).map((entry) => entry.id);
+
+  it("never sends a Claude subscription token to the list, using the deployment key instead", async () => {
+    const probe = vi.fn(async () => [...idsOf("anthropic"), "claude-sonnet-9"]);
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    expect(await listFor("anthropic", signedIn(), probe)).toBeUndefined();
+    expect(probe).not.toHaveBeenCalled();
+    vi.stubEnv("ANTHROPIC_API_KEY", "deployment-key");
+    expect(await listFor("anthropic", signedIn(), probe)).toContain("claude-sonnet-9");
+    expect(probe).toHaveBeenCalledWith(
+      { provider: "anthropic", apiKey: "deployment-key" },
+      undefined,
+      expect.any(AbortSignal),
+    );
+  });
+
+  it("lists an xAI sign-in with its token and reads a Copilot sign-in's recorded models", async () => {
+    const probe = vi.fn(async () => [...idsOf("xai"), "grok-9"]);
+    expect(await listFor("xai", signedIn(), probe)).toContain("grok-9");
+    expect(probe).toHaveBeenCalledWith(
+      { provider: "xai", apiKey: "sign-in-token" },
+      undefined,
+      expect.any(AbortSignal),
+    );
+    const availableModelIds = [...idsOf("github-copilot"), "claude-sonnet-9"];
+    expect(await listFor("github-copilot", signedIn({ availableModelIds }), probe)).toEqual(
+      availableModelIds,
+    );
+    expect(probe).toHaveBeenCalledTimes(1);
   });
 });

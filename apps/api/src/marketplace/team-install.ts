@@ -13,6 +13,7 @@ import {
   createThreadMessageInTransaction,
   insertGroup,
   lockSpaceForContentCreation,
+  TEAM_SOURCE,
   withTransactionRetry,
 } from "@lares/db";
 import { bestEffort } from "@lares/logging";
@@ -27,13 +28,7 @@ import {
 } from "../bots/bot-templates.js";
 import type { MarketplaceSource } from "./marketplace-source.js";
 import { botTeamDigest } from "./marketplace-source.js";
-import {
-  installedTeamGroups,
-  releaseTeamKeys,
-  TEAM_SOURCE,
-  teamKey,
-  teamRecord,
-} from "./team-records.js";
+import { installedTeamGroups, releaseTeamKeys, teamKey, teamRecord } from "./team-records.js";
 
 /** Three bots with their skills and routines take longer than one. */
 const INSTALL_TIMEOUT = { maxWait: 10_000, timeout: 30_000 };

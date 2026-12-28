@@ -859,11 +859,26 @@ export function sanitizeJsonValue<T>(value: T): T {
   return value;
 }
 
+/** The length of the longest end of `text` that begins one of `values` without finishing it. */
+function startedValueLength(text: string, values: readonly string[]): number {
+  let held = 0;
+  for (const value of values) {
+    // Earliest first, so the first hit is this value's longest.
+    let at = text.indexOf(value.charAt(0), Math.max(0, text.length - value.length + 1));
+    while (at !== -1 && text.length - at > held) {
+      if (value.startsWith(text.slice(at))) {
+        held = text.length - at;
+        break;
+      }
+      at = text.indexOf(value.charAt(0), at + 1);
+    }
+  }
+  return held;
+}
+
 export function createStreamingRedactor(secrets: string[]) {
   const values = protectedValues(secrets);
   const matcher = createSecretMatcher(values);
-  // A loop, not a spread: a Vault of many-line values can pass more lengths than a call takes.
-  const maxLength = values.reduce((longest, value) => Math.max(longest, value.length), 0);
   let buffer = "";
   let covered = 0;
 
@@ -873,10 +888,12 @@ export function createStreamingRedactor(secrets: string[]) {
       output = buffer;
       buffer = "";
     } else {
-      // A match a later chunk completes starts in the last maxLength - 1 units, so text before
-      // that is final. A stretch reaching past it is shown now and its rest kept as `covered`: a
-      // later match starting inside it extends the same placeholder, so nothing is held for long.
-      const cut = final ? buffer.length : Math.max(0, buffer.length - maxLength + 1);
+      // A match a later chunk completes starts in a tail that begins one of the values, so text
+      // before the longest such tail is final. Holding a whole value's length instead would keep
+      // a short reply unseen until it ends, since model keys run longer than it. A stretch
+      // reaching past the cut is shown now and its rest kept as `covered`: a later match starting
+      // inside it extends the same placeholder, so nothing is held for long.
+      const cut = final ? buffer.length : buffer.length - startedValueLength(buffer, values);
       let offset = covered;
       output = "";
       for (const [start, end] of matcher.ranges(buffer)) {

@@ -1,4 +1,10 @@
-import { chatSnoozed, chatWoke, groupBotsForSidebar, lastMessageTime } from "@lares/core";
+import {
+  chatSnoozed,
+  chatWoke,
+  groupBotsForSidebar,
+  hasChatRow,
+  lastMessageTime,
+} from "@lares/core";
 
 type SidebarChat = {
   id: string;
@@ -8,6 +14,7 @@ type SidebarChat = {
   isAssistant?: boolean;
   sectionId: string | null;
   snoozedUntil?: string | null;
+  listedUnderGroupId?: string | null;
   lastMessageAt?: string;
   updatedAt?: string;
 };
@@ -42,11 +49,11 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
 ) {
   const needle = query.toLowerCase();
   const showSpaceNames = spaces.length > 1;
-  // Search still finds a snoozed chat; the list itself leaves it out until it wakes.
+  // Search still finds a snoozed chat or a team member; the list itself leaves them out.
   const listed = (chat: SidebarChat) =>
     needle
       ? `${chat.name} ${chat.preview ?? ""}`.toLowerCase().includes(needle)
-      : !chatSnoozed(chat, now);
+      : hasChatRow(chat) && !chatSnoozed(chat, now);
   const groups = spaces.flatMap((space) => {
     const visibleBots = space.bots.filter(listed);
     const visibleGroups = space.groups.filter(listed);
