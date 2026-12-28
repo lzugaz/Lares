@@ -1,6 +1,7 @@
 import * as z from "zod";
 import { Id } from "../ids.js";
 import { MessageBlock, MessageRole } from "./message-blocks.js";
+import { MessageModelSchema } from "./message-model.js";
 
 /** The person who wrote a user message, when known. */
 export const MessageAuthorSchema = z.object({ id: Id, name: z.string() });
@@ -55,6 +56,8 @@ export const ThreadMessageSchema = z.object({
   replyQuotes: ReplyQuotesSchema.optional(),
   replyPreview: ReplyPreviewSchema.nullable().optional(),
   runId: Id.optional(),
+  /** The model that wrote a bot message; absent on older messages and on people's. */
+  model: MessageModelSchema.optional(),
   /** Set when the message was sent from a live voice call; groups one call's transcript. */
   callId: z.string().optional(),
   createdAt: z.string(),

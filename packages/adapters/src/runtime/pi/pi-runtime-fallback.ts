@@ -91,7 +91,8 @@ export interface FallbackStreamState {
    */
   retriesEmptyReply?(): boolean;
   requiresImageInput(): boolean;
-  onSwitch(target: RuntimeModelTarget): Promise<void>;
+  /** `failure` is the provider error that made the run move; none for an empty reply. */
+  onSwitch(target: RuntimeModelTarget, failure?: string): Promise<void>;
   onContextLimit(contextWindow: number): void;
   /**
    * The context a backup's own context policy would send on its first call. The policy shortens
@@ -302,11 +303,11 @@ export function fallbackAwareModelStream(
   };
   const nextBackup = createBackupSelector(state, signal, () => requestContext(true), options);
   /** Moves the run to the next usable backup; false when none is left. */
-  const switchToNext = async (current: RuntimeModelTarget): Promise<boolean> => {
+  const switchToNext = async (current: RuntimeModelTarget, failure?: string): Promise<boolean> => {
     const next = await nextBackup(current);
     if (!next || signalAborted()) return false;
     state.messagesBeforeSwitch = context.messages.length;
-    await state.onSwitch(next);
+    await state.onSwitch(next, failure);
     return true;
   };
   const run = async () => {
@@ -429,7 +430,7 @@ export function fallbackAwareModelStream(
           const reason = sanitizeProviderError(target.config.provider, diagnostic);
           if (runsRequestModel) state.primaryFailure = reason;
           recordFailure(target, reason);
-          if (await switchToNext(target)) {
+          if (await switchToNext(target, reason)) {
             resetForBackup();
             continue;
           }
@@ -602,7 +603,7 @@ export function fallbackAwareModelStream(
                 (requiresDifferentModel || state.primaryFailure === undefined)
               )
                 state.primaryFailure = sanitizeProviderError(target.config.provider, reason);
-              const switched = await switchToNext(target);
+              const switched = await switchToNext(target, reason);
               if (failIfAborted(target)) return;
               if (switched) {
                 resetForBackup();

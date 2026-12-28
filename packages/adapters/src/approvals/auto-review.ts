@@ -15,6 +15,7 @@ import { isTimeoutError, redactSecrets } from "@lares/core";
 import { sitesInText } from "@lares/core/egress";
 import { z } from "zod";
 import { resolveDeploymentModel } from "../models/deployment-model.js";
+import { servedLocally } from "../models/endpoints/openai-compatible-url.js";
 import { parseModelJson } from "../models/model-json.js";
 import { secretValuesToRedact } from "../models/model-secret.js";
 import { LOCAL_PROVIDER_ID } from "../runtime/pi/models/pi-local-provider.js";
@@ -520,7 +521,13 @@ export async function runAutoReviewJudge(
             contextWindow: input.contextWindow,
             maxTokens: input.maxTokens,
             reasoning: input.reasoning,
-            thinkingLevel: input.checker.thinkingLevel ?? null,
+            // A verdict needs little thought, and thinking can use up the whole timeout. A local
+            // model keeps its own default, which is already off.
+            thinkingLevel:
+              input.checker.thinkingLevel ??
+              (servedLocally({ provider: input.checker.provider, baseUrl: input.baseUrl })
+                ? null
+                : "minimal"),
             oauth: input.oauth,
             callObserver: input.callObserver,
             billing: input.billing,

@@ -23,6 +23,12 @@ The mode works the same in a routine and in a chat app you linked as in the app 
 
 **Auto** needs an **Approval model**, set in **Settings → Models**. See [Models](./models.md).
 
+If the approval model and its backups can't answer, for example because an account reached its limit,
+the action is checked on the personal or credit connection that is running the reply, with that
+provider's small model where there is one. Each model has its own time limit and the whole check is
+bounded. A model that answers "ask" is final, and when none can answer the bot asks you. Models you
+declined in the Space are never used.
+
 > [!TIP]
 > Start with **Ask** or **Auto**. As you approve the same action again and again, choose
 > **Always allow** on the card and the bot stops asking for that one.

@@ -1525,6 +1525,7 @@ describe("Pi runtime ordered model fallback", () => {
       backupA.id,
       false,
       expect.objectContaining({ apiKey: "backup-key" }),
+      "limit",
     );
     expect(events.filter((event) => event.type === "progress")).toEqual([]);
   });

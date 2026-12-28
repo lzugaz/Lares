@@ -18,6 +18,7 @@ import {
   MODEL_IMAGE_INPUT_ERROR,
   MODEL_OUTPUT_CUT_ERROR,
   modelFallbackFailure,
+  modelSwitchReason,
 } from "@lares/core";
 import { getLogger } from "@lares/logging";
 import {
@@ -608,12 +609,13 @@ export class PiAgentRuntime implements AgentRuntime {
               bounded: policy.getDecision()?.strategy !== "current",
             };
           },
-          onSwitch: async (target) => {
+          onSwitch: async (target, failure) => {
             await request.onModelChange?.(
               target.config.provider,
               target.config.id,
               false,
               target.config,
+              modelSwitchReason(failure),
             );
             activeStreamTarget = target;
             contextPolicy = contextPolicyFor(target);

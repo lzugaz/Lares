@@ -11,10 +11,13 @@ export function ThreadWorkingFooter({
   bots,
   label,
   atBottom,
+  model,
 }: {
   bots: ReadonlyArray<ActivityMarkBot & { name?: string }>;
   label: string;
   atBottom: boolean;
+  /** The model at work, shown quietly under the status. */
+  model?: string;
 }) {
   const { t } = useLingui();
   if (bots.length === 0) return null;
@@ -29,6 +32,9 @@ export function ThreadWorkingFooter({
       style={{ minHeight: 40, marginTop: 12, justifyContent: "center" }}
     >
       <ActivityMark bots={bots} atBottom={atBottom} label={label} />
+      {model ? (
+        <Text style={{ color: mobileTokens().mutedForeground, fontSize: 12 }}>{model}</Text>
+      ) : null}
     </View>
   );
 }

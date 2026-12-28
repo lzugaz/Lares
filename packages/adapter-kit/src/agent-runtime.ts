@@ -3,6 +3,7 @@ import type {
   CacheCapabilities as ConnectionCacheCapabilities,
   HistoryToolStep,
   ModelApiProtocol,
+  ModelSwitchReason,
 } from "@lares/contracts";
 import type { ConnectorRoute, ConnectorTool } from "./connectors.js";
 
@@ -254,6 +255,8 @@ export interface AgentRunRequest {
     modelId: string,
     computerMode?: boolean,
     model?: AgentRunModel,
+    /** Why the run left its model; absent when nothing went wrong. */
+    reason?: ModelSwitchReason,
   ) => Promise<void>;
   /** Resolve an explicitly requested helper model within the active user and space scope. */
   resolveModel?: (provider: string, modelId: string) => Promise<AgentRunModel>;

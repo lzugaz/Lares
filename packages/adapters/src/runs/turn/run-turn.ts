@@ -385,7 +385,12 @@ async function streamProgress(ctx: RunContext, event: RuntimeEvent<"progress">) 
       botId: bot.id,
       type: "thread.progress",
       runId,
-      payload: { delta: reply.pendingProgress, streaming: true, ...shownProgress(ctx) },
+      payload: {
+        delta: reply.pendingProgress,
+        streaming: true,
+        ...shownProgress(ctx),
+        ...servingPayload(ctx),
+      },
     });
     reply.pendingProgress = "";
     reply.lastProgressAt = Date.now();
@@ -400,6 +405,7 @@ async function streamProgress(ctx: RunContext, event: RuntimeEvent<"progress">) 
       text: redactSecrets(event.text, ctx.secrets),
       ...(event.activity ? { activity: true } : {}),
       ...(event.step ? { step: redactStep(event.step, ctx.secrets) } : {}),
+      ...servingPayload(ctx),
     },
   });
 }
@@ -543,4 +549,10 @@ async function publishSubagent(ctx: RunContext, event: RuntimeEvent<"subagent">)
 
 function redactStep(step: ActivityStep, secrets: string[]): ActivityStep {
   return step.subject ? { ...step, subject: redactSecrets(step.subject, secrets) } : step;
+}
+
+/** The model writing right now, so a reply in progress can name it. */
+function servingPayload(ctx: RunContext) {
+  const serving = ctx.state.servingModel;
+  return serving ? { model: { provider: serving.provider, modelId: serving.id } } : {};
 }

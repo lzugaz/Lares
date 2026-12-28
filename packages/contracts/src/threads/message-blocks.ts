@@ -15,6 +15,7 @@ import { OutgoingDraft } from "../integrations/outgoing-draft.js";
 import { ToolQuestionSchema } from "../integrations/tool-question.js";
 import { PhoneCallEndReason, PhoneCallStatus } from "../phone-calls/phone-calls.js";
 import { MAX_CHART_DATA_ROWS } from "./chart-limits.js";
+import { ModelSwitchSchema } from "./message-model.js";
 import { TableBlock } from "./table-block.js";
 
 export const MessageRole = z.enum(["user", "bot", "system"]);
@@ -375,7 +376,12 @@ export const MessageBlock = z.discriminatedUnion("kind", [
     lines: z.number().int().nonnegative(),
     durationSeconds: z.number().int().nonnegative().optional(),
   }),
-  z.object({ kind: z.literal("meta"), text: z.string() }),
+  z.object({
+    kind: z.literal("meta"),
+    text: z.string(),
+    /** Set on a model change; `text` is what clients without it show. */
+    modelSwitch: ModelSwitchSchema.optional(),
+  }),
   z.object({
     kind: z.literal("feedback_receipt"),
     reportId: Id,

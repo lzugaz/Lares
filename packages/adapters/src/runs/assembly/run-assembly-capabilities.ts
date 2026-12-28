@@ -251,7 +251,16 @@ export async function startTurnModel(
       data: { modelProvider: runModelProvider, modelId: runModelId },
     });
   }
-  return { scripted, backups, runModelProvider, runModelId, credential, thinkingLevel, resolved };
+  return {
+    scripted,
+    backups,
+    runModelProvider,
+    runModelId,
+    credential,
+    thinkingLevel,
+    resolved,
+    switchedFrom: started.switchedFrom,
+  };
 }
 
 export type StartedTurnModel = NonNullable<Awaited<ReturnType<typeof startTurnModel>>>;

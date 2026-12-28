@@ -2,6 +2,7 @@ import type { BotAvatarSet } from "@lares/contracts";
 import { splitPeerLabel } from "@lares/core";
 import type { GroupAvatarMember } from "@lares/ui-web";
 import { BotAvatar, GroupAvatar } from "@lares/ui-web";
+import type { ReactNode } from "react";
 
 export function CollaborationMarker({
   color,
@@ -42,7 +43,16 @@ export function CollaborationMarker({
 }
 
 /** The working bot with what it is doing right now, such as its current tool call. */
-export function ActiveBotGlyph({ bots, label }: { bots: GroupAvatarMember[]; label: string }) {
+export function ActiveBotGlyph({
+  bots,
+  label,
+  model,
+}: {
+  bots: GroupAvatarMember[];
+  label: string;
+  /** The model at work, shown quietly after the status. */
+  model?: ReactNode;
+}) {
   return (
     <div role="status" className="flex min-h-10 min-w-0 items-center gap-2.5 px-1">
       <GroupAvatar members={bots} size={28} />
@@ -53,6 +63,11 @@ export function ActiveBotGlyph({ bots, label }: { bots: GroupAvatarMember[]; lab
       >
         <span className="text-shimmer">{label}</span>
       </span>
+      {model ? (
+        <span data-testid="working-model" className="truncate text-caption text-muted-foreground">
+          {model}
+        </span>
+      ) : null}
     </div>
   );
 }

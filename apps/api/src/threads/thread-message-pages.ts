@@ -9,6 +9,7 @@ import {
   isBackgroundRunTrigger,
   isPeerReceiptBlocks,
   isPeerReplyBlock,
+  messageModel,
 } from "@lares/core";
 import { messageReplyPreview } from "@lares/core/message-quote";
 import type { Prisma, PrismaClient } from "@lares/db";
@@ -295,6 +296,8 @@ type MessageRow = {
     blocks: Prisma.JsonValue;
   } | null;
   runId: string | null;
+  modelProvider?: string | null;
+  modelId?: string | null;
   clientNonce?: string | null;
   createdAt: Date;
 };
@@ -352,6 +355,7 @@ function toThreadMessage(row: MessageRow, authors: Map<string, MessageAuthor>): 
         : undefined;
   const author = row.authorUserId ? authors.get(row.authorUserId) : undefined;
   const replyQuotes = storedReplyQuotes(row);
+  const model = messageModel(row);
   return {
     id: row.id,
     threadId: row.threadId,
@@ -365,6 +369,7 @@ function toThreadMessage(row: MessageRow, authors: Map<string, MessageAuthor>): 
     ...(replyQuotes.length ? { replyQuotes } : {}),
     replyPreview,
     runId: row.runId ?? undefined,
+    ...(model ? { model } : {}),
     callId: callIdFromClientNonce(row.clientNonce),
     createdAt: row.createdAt.toISOString(),
   };
