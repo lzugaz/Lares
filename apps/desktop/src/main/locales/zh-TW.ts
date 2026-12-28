@@ -77,8 +77,6 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "{host} 上的機器人可以用你帳號的權限執行指令、讀取和更改檔案，以及開啟 App。你可以在設定中撤銷存取權。",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "此本機執行個體上的機器人可以用你帳號的權限執行指令、讀取和更改檔案，以及開啟 App。你可以在設定中關閉它。",
-  "Away from home needs this computer’s keychain to keep its keys.":
-    "外出連線需要這台電腦的鑰匙圈來儲存金鑰。",
   "Local computer access requires an app-managed local instance.":
     "本機電腦存取權需要由 App 管理的本機執行個體。",
   "Local server is unavailable": "無法使用本機伺服器",

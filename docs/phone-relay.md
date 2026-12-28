@@ -92,28 +92,71 @@ a connection counter.
 
 ### Free plan use
 
-The plan allows 100,000 requests a day, and 20 incoming WebSocket messages count as one. Nothing
-polls. The computer's 55-second `ping` is answered without waking the room. A phone pings only while
-it waits for an answer. Replies that stream are grouped into one message every 30 ms at most.
+The free plan allows 100,000 requests a day, where 20 incoming WebSocket messages count as one, and
+13,000 GB-s of Durable Object time a day. Check [Cloudflare's pricing
+page](https://developers.cloudflare.com/durable-objects/platform/pricing/) before relying on these.
 
-### Run your own, or deploy the project's
+| While a phone is away from home     | Messages the relay receives | Requests an hour |
+| ----------------------------------- | --------------------------- | ---------------- |
+| A reply is streaming                | up to about 50 a second     | about 9,000      |
+| The app is open and nothing happens | about 1 a second            | about 150        |
+
+For **one person** that is about 11 hours a day of replies streaming without a pause. In ordinary
+chatting a reply streams only part of the time: with it streaming a third of the time, an hour costs
+about 3,100 requests, so a full day of chatting fits. The other limit is about 28 hours of the app
+open, which one phone cannot reach.
+
+**Everyone using one relay shares these limits.** The project's relay has room for roughly 28 hours
+a day of phones open away from home, added up over all its users. Past that, connections fail until
+00:00 UTC; phones at home still connect directly. A paid plan raises both limits.
+
+A phone at home, or with the app closed, costs nothing. The computer's 55-second `ping` is answered
+without waking the room. Streamed replies are grouped into one message every 30 ms at most. Live
+updates send a keep-alive every 5 seconds, so a room with the app open does not hibernate.
+
+### Deploy the project's relay
+
+`relay/wrangler.jsonc` names `relay.uselares.dev` as a custom domain, so one deploy creates the
+Worker, the Durable Object, the DNS record and the certificate. The `uselares.dev` zone has to be in
+the same Cloudflare account, with no existing DNS record for `relay`. Until that deploy, turning
+**Away from home** on says it is not available and changes nothing.
+
+By hand, from a checkout with dependencies installed:
 
 ```sh
 cd relay
-npx wrangler deploy
+npx wrangler@4.177.0 deploy
 ```
 
-Nothing deploys it automatically. The app's built-in address is `DEFAULT_PHONE_RELAY_URL` in
-`packages/contracts/src/clients/phone-pairing.ts`; it is a placeholder until a relay is deployed, so
-set it (or **Phone access → Away from home → Advanced → Relay address**) to
-`wss://<your-worker-address>`. A phone paired with one relay address keeps using it: pair again after
-changing it.
+Or with Cloudflare's Git build (**Workers & Pages → Create → Import a repository**):
+
+| Setting                            | Value                                                              |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| Project (Worker) name              | `lares-relay`                                                      |
+| Production branch                  | `main`                                                             |
+| Root directory                     | `relay`                                                            |
+| Build command                      | `pnpm install --prod --frozen-lockfile --filter "@lares/relay..."` |
+| Deploy command                     | `npx wrangler@4.177.0 deploy`                                      |
+| Builds for non-production branches | off                                                                |
+| Build variable                     | `SKIP_DEPENDENCY_INSTALL` = `1`                                    |
+| Build variable                     | `NODE_VERSION` = `24`                                              |
+| Build watch paths (optional)       | `relay/*`, `packages/relay-protocol/*`, `pnpm-lock.yaml`           |
+
+`SKIP_DEPENDENCY_INSTALL` stops the build from installing the whole monorepo; the build command
+installs only the relay and what it imports. pnpm's version comes from the root `package.json`.
+
+### Run your own
+
+Delete `routes`, `workers_dev` and `preview_urls` from `relay/wrangler.jsonc`, deploy, and set
+**Phone access → Away from home → Advanced → Relay address** to `wss://<your-worker-address>`. A
+phone paired with one relay address keeps using it: pair again after changing it. The app's built-in
+address is `DEFAULT_PHONE_RELAY_URL` in `packages/contracts/src/clients/phone-pairing.ts`.
 
 ### Protect the quota
 
 The limits inside the Worker run only once a request has reached it, so refused requests still use up
-the daily quota. Put a public relay on a custom domain and add a Cloudflare rate-limiting rule per
-client IP address in front of it.
+the daily quota. Add a Cloudflare rate-limiting rule per client IP address on the relay's hostname.
+The `workers.dev` address is turned off so the rule cannot be walked around.
 
 Anyone who once had a room's id (a revoked phone, a copy of a pairing code) can still crowd that
 room. Turning Away from home off and on again makes a new room.
@@ -137,6 +180,9 @@ relay or the free plan's daily quota.
 
 ## Limits
 
-- Android's ongoing-reply notification poller, passkey sign-in and single sign-on need a real server
-  address, so they are unavailable for a computer paired this way. Push notifications still arrive.
+- A computer paired this way has no web address, so Android's ongoing-reply notification poller,
+  passkey sign-in, single sign-on and the app's error reports do not work, and Mermaid diagrams show
+  as their source. This holds at home too. Push notifications, where the build has them, still arrive.
+- The phone needs an app build that includes this feature. Phones paired over **Same network** keep
+  working as they are; choosing **Away from home** means pairing them again.
 - If the session on the phone expires, pair again.

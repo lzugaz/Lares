@@ -13,7 +13,7 @@ bots/revealWebhookSecret bots/update capabilities/sourcePresets cloudComputers/s
 computer/boot computer/release computer/status connections/accountForm connections/catalog
 connections/complete connections/connectAccount connections/list groups/create groups/list
 links/favicon marketplace/catalog mcp/assignments/approve mcp/assignments/dismiss me
-models/organizationConnections/available notifications/registerPush notifications/subscribe
+models/list models/organizationConnections/available notifications/registerPush notifications/subscribe
 notifications/subscribeCalls onboarding/appConnected onboarding/choose onboarding/dismissFocus
 onboarding/firstBot onboarding/start organizations/list organizations/members/list
 pageReviews/image pageReviews/saveState pages/ask pages/followSource pages/get pages/readSource

@@ -9,6 +9,7 @@ import { Alert } from "react-native";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Server from "../../app/server";
 import type * as Endpoint from "../api/endpoint";
+import { computerFetch } from "../computer/transport";
 import type * as ThreadFeedback from "../thread/send/thread-feedback";
 import { hasUnsentSends } from "../thread/send/thread-feedback";
 
@@ -344,7 +345,7 @@ it("switches to a saved server with the headers it was saved with, not the scree
   saved.list = [{ apiBase: "https://two.example.test", headers: ACCESS }];
   await renderServer();
   await pressButton("two.example.test");
-  expect(api.probe).toHaveBeenCalledWith("https://two.example.test", fetch, ACCESS);
+  expect(api.probe).toHaveBeenCalledWith("https://two.example.test", computerFetch, ACCESS);
   expect(api.save).toHaveBeenCalledWith("https://two.example.test", ACCESS);
 });
 

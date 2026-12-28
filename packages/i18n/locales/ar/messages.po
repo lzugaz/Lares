@@ -2166,6 +2166,14 @@ msgstr "المتوسط"
 msgid "Away from home"
 msgstr "خارج المنزل"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "«خارج المنزل» غير متاح الآن. تحقّق من اتصال هذا الكمبيوتر بالإنترنت وأعد المحاولة لاحقًا."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "يتطلب الاتصال من خارج المنزل سلسلة مفاتيح هذا الكمبيوتر لحفظ مفاتيحه."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

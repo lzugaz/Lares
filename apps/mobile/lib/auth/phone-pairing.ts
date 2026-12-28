@@ -20,6 +20,7 @@ import {
   tokenFromAuthResponse,
 } from "../api/session";
 import { authResponseErrorText, sessionSaveErrorText } from "../api/user-error";
+import { computerFetch } from "../computer/transport";
 
 function headersForServer(apiBase: string): Record<string, string> {
   const active = serverHeaders(apiBase);
@@ -73,7 +74,7 @@ async function exchangePairingCode(
   if (input.signal?.aborted) throw new Error(t`Could not continue`);
 
   const targetHeaders = headersForServer(normalized.url);
-  const probed = await probeApiBase(normalized.url, fetch, targetHeaders);
+  const probed = await probeApiBase(normalized.url, computerFetch, targetHeaders);
   if (!probed.ok) throw new Error(probed.error);
   if (input.signal?.aborted) throw new Error(t`Could not continue`);
 

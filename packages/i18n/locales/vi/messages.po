@@ -2166,6 +2166,14 @@ msgstr "Trung bình"
 msgid "Away from home"
 msgstr "Khi ở xa nhà"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "“Khi ở xa nhà” hiện chưa dùng được. Hãy kiểm tra kết nối internet của máy tính này rồi thử lại sau."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Truy cập khi xa nhà cần chuỗi khóa của máy tính này để lưu khóa."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

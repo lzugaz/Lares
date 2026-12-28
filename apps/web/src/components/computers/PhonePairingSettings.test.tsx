@@ -280,4 +280,40 @@ describe("PhonePairingSettings", () => {
     expect(revoke).toHaveBeenCalledWith("sess-1");
     expect(revokePairedPhone).toHaveBeenCalledWith("sess-1");
   });
+
+  it("says in words when Away from home cannot be turned on, and disconnects nobody", async () => {
+    const state: DesktopPhoneAccessState = {
+      mode: "off",
+      reachableOrigin: null,
+      lanOrigin: null,
+      httpsOrigin: null,
+      localPort: 45173,
+    };
+    setDesktop({
+      state: async () => state,
+      update: async () => ({ ...state, problem: "relay-unreachable" }),
+      relayPairingLink: async () => null,
+    });
+    await act(async () => {
+      root.render(
+        <I18nProvider i18n={i18n}>
+          <PhonePairingSettings />
+        </I18nProvider>,
+      );
+    });
+    await act(async () => {
+      await flush();
+    });
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("button[data-toggle-value='relay']")!.click();
+    });
+    await act(async () => {
+      await flush();
+    });
+    expect(toastError).toHaveBeenCalledWith(
+      expect.stringContaining("Away from home is not available right now."),
+    );
+    expect(toastSuccess).not.toHaveBeenCalled();
+    expect(revokeAllPairedPhones).not.toHaveBeenCalled();
+  });
 });

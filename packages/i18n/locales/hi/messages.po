@@ -2166,6 +2166,14 @@ msgstr "औसत"
 msgid "Away from home"
 msgstr "घर से बाहर"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "“घर से बाहर” अभी उपलब्ध नहीं है। इस कंप्यूटर का इंटरनेट कनेक्शन जाँचें और बाद में फिर कोशिश करें।"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "घर से दूर कनेक्ट करने के लिए कुंजियाँ रखने हेतु इस कंप्यूटर का कीचेन चाहिए।"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

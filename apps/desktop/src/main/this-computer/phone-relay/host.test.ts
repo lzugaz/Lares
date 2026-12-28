@@ -13,6 +13,7 @@ import type { ComputerConnectionOptions, WireSocket } from "@lares/relay-protoco
 import { ComputerConnection, fromBase64Url, generateKeyPair } from "@lares/relay-protocol";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PhoneHost } from "./host.js";
+import { relayReachable } from "./reach.js";
 import { sessionLookup } from "./session-check.js";
 import type { RelayIdentity } from "./store.js";
 import { newRelayIdentity } from "./store.js";
@@ -232,6 +233,31 @@ describe("a paired phone away from home", () => {
     await expect(live.read()).rejects.toThrow("Network request failed");
     await pollUntil(async () => identity.phones.length === 0, POLL);
     await expect(call(connection, "/rpc/me")).rejects.toThrow("Network request failed");
+  });
+
+  it("works again by itself after the relay restarts", async () => {
+    const connection = await paired();
+    const port = Number(new URL(relay.url).port);
+    await relay.close();
+    await pollUntil(async () => !host.relayConnected && connection.state === "idle", POLL);
+    relay = await startNodeRelay(port);
+    await pollUntil(async () => host.relayConnected, POLL);
+    expect(await (await call(connection, "/rpc/me", '{"again":true}')).json()).toEqual({
+      again: true,
+    });
+    expect(connection.state).toBe("relay");
+  });
+
+  it("tells a relay that answers from one that is not there", async () => {
+    expect(await relayReachable(relay.url)).toBe(true);
+    expect(await relayReachable("ws://127.0.0.1:1")).toBe(false);
+    // Something that accepts the connection and then says nothing.
+    const silent = http.createServer().on("upgrade", () => undefined);
+    await new Promise<void>((resolve) => silent.listen(0, "127.0.0.1", resolve));
+    const url = `ws://127.0.0.1:${(silent.address() as AddressInfo).port}`;
+    expect(await relayReachable(url, 200)).toBe(false);
+    silent.closeAllConnections();
+    silent.close();
   });
 
   it("says when the relay is unavailable", async () => {

@@ -2166,6 +2166,14 @@ msgstr "Durchschnitt"
 msgid "Away from home"
 msgstr "Unterwegs"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "„Unterwegs“ ist gerade nicht verfügbar. Prüfe die Internetverbindung dieses Computers und versuche es später erneut."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Für „Unterwegs“ braucht Lares den Schlüsselbund dieses Computers, um die Schlüssel zu speichern."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

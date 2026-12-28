@@ -6,6 +6,7 @@ import type {
 } from "@lares/contracts";
 import {
   buildPhonePairingUrl,
+  DEFAULT_PHONE_RELAY_URL,
   normalizeHttpsOrigin,
   normalizeRelayUrl,
   PHONE_CHANNEL_CLIENT_IP,
@@ -94,7 +95,15 @@ export function PhonePairingSettings() {
     save: async (config: DesktopPhoneAccessConfig) => {
       if (!bridge) return;
       const leavingRelay = access?.mode === "relay" && config.mode !== "relay";
-      await bridge.update(config);
+      const problem = (await bridge.update(config))?.problem;
+      if (problem === "no-keychain") {
+        throw new Error(t`Away from home needs this computer’s keychain to keep its keys.`);
+      }
+      if (problem === "relay-unreachable") {
+        throw new Error(
+          t`Away from home is not available right now. Check this computer’s internet connection and try again later.`,
+        );
+      }
       // Phones paired through the relay cannot use any other way in.
       if (config.mode === "off" || leavingRelay) {
         await revokeAllPairedPhones();
@@ -266,6 +275,9 @@ export function PhonePairingSettings() {
               defaultOpen={effectiveMode === "https" || Boolean(access.relayUrl)}
             >
               <div className="space-y-2">
+                <p className="text-body-sm text-muted-foreground">
+                  <Trans>HTTPS server address</Trans>
+                </p>
                 <div className="flex items-center gap-2">
                   <Input
                     size="default"
@@ -285,12 +297,15 @@ export function PhonePairingSettings() {
                 </div>
                 {httpsError ? <FieldError>{httpsError}</FieldError> : null}
               </div>
+              <p className="text-body-sm text-muted-foreground">
+                <Trans>Relay address</Trans>
+              </p>
               <div className="flex items-center gap-2">
                 <Input
                   size="default"
                   type="url"
                   aria-label={t`Relay address`}
-                  placeholder={t`Relay address`}
+                  placeholder={DEFAULT_PHONE_RELAY_URL}
                   value={effectiveRelayDraft}
                   disabled={busy}
                   onChange={(event) => {

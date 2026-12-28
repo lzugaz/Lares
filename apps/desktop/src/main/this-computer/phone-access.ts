@@ -10,7 +10,6 @@ import {
 } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import { desktop } from "../desktop-state.js";
-import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import { isManagedComputerRequest } from "./computer-access.js";
@@ -279,8 +278,14 @@ export function registerPhoneAccessIpc(stackDir: string, relay: PhoneRelayServic
       const parsed = parsePhoneAccessConfig(rawConfig);
       if (!parsed) throw new Error("Invalid phone access settings.");
       const previous = await readPhoneAccessConfig(stackDir);
-      if (parsed.mode === "relay" && !(await relay.available())) {
-        throw new Error(t("Away from home needs this computer’s keychain to keep its keys."));
+      if (parsed.mode === "relay") {
+        // Said as state, not thrown: the page words it in the person's language.
+        const problem = !(await relay.available())
+          ? "no-keychain"
+          : !(await relay.reachable(parsed.relayUrl))
+            ? "relay-unreachable"
+            : null;
+        if (problem) return { ...(await readState()), problem } as const;
       }
       await writePhoneAccessConfig(stackDir, parsed);
       // Turning it off cuts phones off before anything else can fail.

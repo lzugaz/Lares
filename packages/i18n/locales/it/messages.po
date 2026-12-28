@@ -2160,6 +2160,14 @@ msgstr "Media"
 msgid "Away from home"
 msgstr "Fuori casa"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "“Fuori casa” non è disponibile al momento. Controlla la connessione Internet di questo computer e riprova più tardi."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "L’accesso fuori casa richiede il portachiavi di questo computer per conservare le chiavi."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

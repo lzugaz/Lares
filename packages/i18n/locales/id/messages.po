@@ -2160,6 +2160,14 @@ msgstr "Rata-rata"
 msgid "Away from home"
 msgstr "Di luar rumah"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "“Di luar rumah” belum tersedia saat ini. Periksa koneksi internet komputer ini dan coba lagi nanti."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Akses dari luar rumah memerlukan keychain komputer ini untuk menyimpan kuncinya."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

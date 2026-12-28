@@ -2166,6 +2166,14 @@ msgstr "ממוצע"
 msgid "Away from home"
 msgstr "מחוץ לבית"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "„מחוץ לבית” אינו זמין כרגע. בדקו את חיבור האינטרנט של המחשב הזה ונסו שוב מאוחר יותר."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "חיבור מחוץ לבית דורש את צרור המפתחות של המחשב כדי לשמור את המפתחות."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

@@ -83,8 +83,6 @@ export const JA_MESSAGES: Record<string, string> = {
     "{host}のボットは、あなたのアカウントの権限でコマンドを実行し、ファイルを読み書きし、アプリを起動できます。アクセスは設定で取り消せます。",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "このローカルインスタンスのボットは、あなたのアカウントの権限でコマンドを実行し、ファイルを読み書きし、アプリを起動できます。設定でオフにできます。",
-  "Away from home needs this computer’s keychain to keep its keys.":
-    "外出先からの接続には、鍵を保存するためにこのコンピュータのキーチェーンが必要です。",
   "Local computer access requires an app-managed local instance.":
     "ローカルコンピュータへのアクセスには、アプリが管理するローカルインスタンスが必要です。",
   "Local server is unavailable": "ローカルサーバを利用できません",

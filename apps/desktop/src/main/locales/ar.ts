@@ -83,8 +83,6 @@ export const AR_MESSAGES: Record<string, string> = {
     "يمكن للبوتات على {host} تشغيل الأوامر وقراءة الملفات وتغييرها وفتح التطبيقات بصلاحيات حسابك. يمكنك إبطال الوصول من الإعدادات.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "يمكن للبوتات على هذا المثيل المحلي تشغيل الأوامر وقراءة الملفات وتغييرها وفتح التطبيقات بصلاحيات حسابك. يمكنك إيقافه من الإعدادات.",
-  "Away from home needs this computer’s keychain to keep its keys.":
-    "يتطلب الاتصال من خارج المنزل سلسلة مفاتيح هذا الكمبيوتر لحفظ مفاتيحه.",
   "Local computer access requires an app-managed local instance.":
     "يتطلب الوصول إلى الحاسوب المحلي مثيلًا محليًا يديره التطبيق.",
   "Local server is unavailable": "الخادم المحلي غير متاح",

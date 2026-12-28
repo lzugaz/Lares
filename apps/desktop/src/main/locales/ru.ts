@@ -83,8 +83,6 @@ export const RU_MESSAGES: Record<string, string> = {
     "Боты на {host} смогут выполнять команды, читать и изменять файлы и открывать приложения с правами вашей учётной записи. Отозвать доступ можно в настройках.",
   "Bots on this local instance can run commands, read and change files, and launch apps with your account’s permissions. You can turn it off in Settings.":
     "Боты на этом локальном экземпляре смогут выполнять команды, читать и изменять файлы и открывать приложения с правами вашей учётной записи. Отключить это можно в настройках.",
-  "Away from home needs this computer’s keychain to keep its keys.":
-    "Для доступа вне дома нужна связка ключей этого компьютера, чтобы хранить ключи.",
   "Local computer access requires an app-managed local instance.":
     "Для доступа к локальному компьютеру нужен локальный экземпляр, которым управляет приложение.",
   "Local server is unavailable": "Локальный сервер недоступен",

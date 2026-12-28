@@ -2166,6 +2166,14 @@ msgstr "平均"
 msgid "Away from home"
 msgstr "外出先"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "「外出先」は現在利用できません。このコンピューターのインターネット接続を確認して、あとでもう一度お試しください。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "外出先からの接続には、鍵を保存するためにこのコンピュータのキーチェーンが必要です。"
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

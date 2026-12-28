@@ -2166,6 +2166,14 @@ msgstr "Średnia"
 msgid "Away from home"
 msgstr "Poza domem"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "Opcja „Poza domem” jest teraz niedostępna. Sprawdź połączenie tego komputera z internetem i spróbuj ponownie później."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Dostęp spoza domu wymaga pęku kluczy tego komputera do przechowywania kluczy."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

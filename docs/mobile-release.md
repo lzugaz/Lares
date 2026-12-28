@@ -129,9 +129,9 @@ your `EXPO_ACCESS_TOKEN`.
 In the desktop app, turn on **Settings → Computers → Phone access → Away from home** and scan the code with the
 app. The phone talks to the computer directly on your home network and through [the relay](./phone-relay.md)
 elsewhere, end to end encrypted. No second app, router change or domain. The computer has to be on, awake, online
-and running Lares. A build that ships this needs the relay deployed and its address set
-([Run your own, or deploy the project's](./phone-relay.md#run-your-own-or-deploy-the-projects)), and a new native
-build, because it adds `expo-crypto`.
+and running Lares. It needs [the relay deployed](./phone-relay.md#deploy-the-projects-relay) and a new native
+build, because it adds `expo-crypto`. That build also encrypts with its own code, not only HTTPS through iOS:
+check the export compliance answer above again before shipping it.
 
 Under **Advanced** you can instead give an `https://` address you already route to the computer, for example with
 [Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale) or your own reverse proxy. A public address

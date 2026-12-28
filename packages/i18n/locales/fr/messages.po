@@ -2166,6 +2166,14 @@ msgstr "Moyenne"
 msgid "Away from home"
 msgstr "Hors de chez vous"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "« Hors de chez vous » n’est pas disponible pour le moment. Vérifiez la connexion Internet de cet ordinateur et réessayez plus tard."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "L’accès à distance a besoin du trousseau de cet ordinateur pour conserver ses clés."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

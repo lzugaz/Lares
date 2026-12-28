@@ -4,6 +4,7 @@ import { DEFAULT_PHONE_RELAY_URL } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import type { PhoneHostOptions } from "./host.js";
 import { PhoneHost } from "./host.js";
+import { relayReachable } from "./reach.js";
 import type { RelayStore } from "./store.js";
 import { newRelayIdentity } from "./store.js";
 
@@ -24,6 +25,11 @@ export class PhoneRelayService {
 
   available() {
     return this.deps.store.available();
+  }
+
+  /** Asked before Away from home is turned on, so a relay that is not there is said at once. */
+  reachable(relayUrl = DEFAULT_PHONE_RELAY_URL): Promise<boolean> {
+    return relayReachable(relayUrl);
   }
 
   private run<T>(task: () => Promise<T>): Promise<T> {

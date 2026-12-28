@@ -2166,6 +2166,14 @@ msgstr "Ortalama"
 msgid "Away from home"
 msgstr "Ev dışından"
 
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
+msgstr "“Ev dışından” şu anda kullanılamıyor. Bu bilgisayarın internet bağlantısını kontrol edip daha sonra yeniden deneyin."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Away from home needs this computer’s keychain to keep its keys."
+msgstr "Ev dışından erişim, anahtarları saklamak için bu bilgisayarın anahtar zincirini gerektirir."
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx

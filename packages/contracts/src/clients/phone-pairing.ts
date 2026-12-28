@@ -22,6 +22,8 @@ export interface DesktopPhoneAccessState {
   httpsOrigin: string | null;
   /** The relay in use when the person set their own, else null. Absent on older releases. */
   relayUrl?: string | null;
+  /** Why the change just asked for was not made; nothing else was changed. */
+  problem?: "no-keychain" | "relay-unreachable";
   /** Loopback port the managed web server listens on, for an HTTPS reverse proxy or tunnel. */
   localPort: number;
 }
@@ -37,11 +39,8 @@ export interface LaresDesktopPhoneAccess {
   revoke?: (sessionId?: string) => Promise<void>;
 }
 
-/**
- * The relay Lares uses unless the person sets their own. A placeholder until the project's relay
- * is deployed (`docs/phone-relay.md`).
- */
-export const DEFAULT_PHONE_RELAY_URL = "wss://relay.lares.invalid";
+/** The relay Lares uses unless the person sets their own (`docs/phone-relay.md`). */
+export const DEFAULT_PHONE_RELAY_URL = "wss://relay.uselares.dev";
 
 /** The address a computer's caller is recorded under when it came through the encrypted channel. */
 export const PHONE_CHANNEL_CLIENT_IP = "192.0.2.1";
