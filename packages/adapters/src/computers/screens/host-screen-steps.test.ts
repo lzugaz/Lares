@@ -220,6 +220,14 @@ describe("going to a page", () => {
     return { steps, keys, openPage };
   }
 
+  it("says typing went unchecked, and a page that showed did not", async () => {
+    const pc = browser();
+    await expect(pc.steps.run(scope, [go, { kind: "type", text: "hi" }])).resolves.toEqual({
+      completed: 2,
+      unchecked: true,
+    });
+  });
+
   it("goes there in the tab in use", async () => {
     const pc = browser();
     await expect(pc.steps.run(scope, [go])).resolves.toEqual({ completed: 1 });

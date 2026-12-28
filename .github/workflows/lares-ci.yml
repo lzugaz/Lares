@@ -53,7 +53,7 @@ jobs:
       - name: Click and type on a real Windows desktop
         run: pnpm exec vitest run apps/desktop/src/main/this-computer/host-screen --testNamePattern Windows --no-file-parallelism
       - name: Live mode in the real desktop app
-        run: pnpm --filter @lares/desktop exec playwright test --config e2e/playwright.config.ts live
+        run: pnpm --filter @lares/desktop exec playwright test --config e2e/playwright.config.ts live mercury-overlay
 
   integration:
     name: Postgres integration tests (${{ matrix.shard }})

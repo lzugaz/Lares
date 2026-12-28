@@ -223,7 +223,7 @@ export function createLiveEngine(deps: LiveDeps) {
   let shown = helper.state().status;
   /** The person's mouse and keys pause the work only while there is work. */
   function follow() {
-    const { status, text, declined } = helper.state();
+    const { status, text, declined, unchecked } = helper.state();
     if (ended) return;
     sayWritten();
     if (status === shown) return;
@@ -239,7 +239,8 @@ export function createLiveEngine(deps: LiveDeps) {
     if (state.phase !== "paused") set({ phase: "listening" });
     if (status === "failed") say(deps.voice.words.failed);
     // "On it" is followed by how it went, even when there is nothing else to tell.
-    if (status === "done" && !text && !declined && acknowledged) say(deps.voice.words.done);
+    if (status === "done" && !text && !declined && acknowledged)
+      say(unchecked ? deps.voice.words.sent : deps.voice.words.done);
   }
 
   function control(next: DesktopLiveControl) {

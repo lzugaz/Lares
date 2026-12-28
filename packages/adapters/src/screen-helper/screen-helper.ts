@@ -202,7 +202,7 @@ async function doRequest(
   if (!plain || !(await canDoDirectly(plain, computer)))
     return useComputer(deps, scope, input, work);
   const result = await doDirectly(plain, work);
-  if (result.finished) return { type: "done" };
+  if (result.finished) return { type: "done", ...(result.unchecked ? { unchecked: true } : {}) };
   // What was named isn't plainly there, so the model works out what was meant and goes on.
   return useComputer(deps, scope, input, { ...work, done: result }).catch((error) => {
     if (error instanceof HelperStopped && error.problem === "model" && result.missing)

@@ -15011,9 +15011,15 @@ msgstr "Bezig met verzenden…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Verzonden"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Verzonden."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

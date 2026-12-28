@@ -71,6 +71,8 @@ export const ScreenHelperEvent = z.discriminatedUnion("type", [
     type: z.literal("done"),
     text: z.string().optional(),
     declined: z.boolean().optional(),
+    /** The last step was sent and could not be seen to work. */
+    unchecked: z.boolean().optional(),
   }),
   z.object({
     type: z.literal("failed"),

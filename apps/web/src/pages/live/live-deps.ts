@@ -24,6 +24,7 @@ export function liveDeps(
     onIt: t`On it.`,
     oneMoment: t`One moment.`,
     done: t`Done.`,
+    sent: t`Sent.`,
     approval: t`This one needs your approval.`,
     failed: t`I couldn't do that.`,
   };

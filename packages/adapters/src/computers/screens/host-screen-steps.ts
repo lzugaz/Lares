@@ -159,7 +159,10 @@ export function hostScreenSteps(options: {
     const shown = windows.filter((window) => !window.minimized);
     const target = shown.find(isBrowser) ?? windows.find(isBrowser);
     if (!target) {
-      if (step.inBrowser === "open") return newBrowser(signal);
+      if (step.inBrowser === "open") {
+        await newBrowser(signal);
+        return true;
+      }
       throw new HostScreenError("No browser is open.", "no-browser");
     }
     if (target.id !== shown[0]?.id) await bringForward(target, signal);
@@ -177,7 +180,7 @@ export function hostScreenSteps(options: {
       !BLANK_TAB.test(target.title ?? "");
     const before = tells ? await sight() : "";
     await front.perform(target, step, signal);
-    if (!tells) return;
+    if (!tells) return false;
     await pollUntil(async () => (await sight()) !== before, {
       intervalMs: LOOK_AGAIN_MS,
       timeoutMs: EFFECT_WAIT_MS,
@@ -186,6 +189,7 @@ export function hostScreenSteps(options: {
         throw new HostScreenError("Nothing changed in the browser.", "no-effect");
       },
     });
+    return true;
   }
 
   /**
@@ -335,17 +339,20 @@ export function hostScreenSteps(options: {
       let completed = 0;
       /** A browser the step before started from nothing, with its own new tab. */
       let started = false;
+      /** Whether nothing says the latest step did anything. */
+      let unchecked = false;
       for (const [index, step] of steps.entries()) {
         signal.throwIfAborted();
         const startedBrowser = started;
         started = false;
+        let checked = true;
         try {
           if (step.kind === "open") {
             const app = found.get(step.app)!;
             const fresh = await open(app, signal);
             started = fresh && BROWSER.test(app.name);
           } else if (step.kind === "key" && step.inBrowser) {
-            if (step.inBrowser !== "open" || !startedBrowser) await onTab(step, signal);
+            if (step.inBrowser !== "open" || !startedBrowser) checked = await onTab(step, signal);
           } else if (step.kind === "url") {
             const browser = step.browser ? found.get(step.browser) : undefined;
             if (!(step.currentTab && (await replaceTab(step, browser, signal)))) {
@@ -357,6 +364,7 @@ export function hostScreenSteps(options: {
               else await options.openPage(step.url);
               // Done means the page is there. Where windows cannot be read, nothing is claimed.
               if (before) await arrived(step.url, signal, report ? step.url : undefined, before);
+              else checked = false;
             }
           } else {
             const window = (await front.windows(signal)).find((open) => !open.minimized);
@@ -366,16 +374,19 @@ export function hostScreenSteps(options: {
                 "no-window",
               );
             await front.perform(window, step, signal);
+            checked = step.kind === "window";
           }
         } catch (error) {
           if (!(error instanceof HostScreenError)) throw error;
           return hostScreenFailure(error, completed);
         }
         completed += 1;
+        unchecked = !checked;
       }
-      if (!report) return { completed };
+      const done = { completed, ...(unchecked ? { unchecked } : {}) };
+      if (!report) return done;
       const inFront = (await front.windows(signal)).find((open) => !open.minimized);
-      return { completed, ...(inFront ? { front: inFront.app } : {}) };
+      return { ...done, ...(inFront ? { front: inFront.app } : {}) };
     },
   };
 }
