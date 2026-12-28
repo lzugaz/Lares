@@ -209,7 +209,8 @@ jobs:
           done
           # What the screen showed when a section failed.
           for work in */.maestro/*; do
-            last="$(find "$work" -name 'screenshot-*.png' | sort | tail -1)"
+            # Maestro's own name for these changes between releases; the newest image is the last one.
+            last="$(find "$work" -name '*.png' -exec stat -f '%m %N' {} + | sort -n | tail -1 | cut -d' ' -f2-)"
             [[ -n "$last" ]] || continue
             sips -s format jpeg -s formatOptions 40 -Z 700 "$last" --out "$RUNNER_TEMP/small.jpg" >/dev/null
             echo "FAILED ${work} $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n')"
