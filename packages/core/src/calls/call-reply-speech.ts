@@ -1,12 +1,14 @@
 import type { MessageBlock } from "@lares/contracts";
 import { progressMessageId } from "../messages/events.js";
-import { endsSpokenSentence, sentenceKey, splitSentences } from "./speech-text.js";
+import { endsSpokenSentence, openSooner, sentenceKey, splitSentences } from "./speech-text.js";
 
 /**
  * How much of a reply a call says while the run still writes it. Call replies are a few short
  * sentences; anything longer waits for the finished reply.
  */
 export const CALL_STREAM_MAX_CHARS = 300;
+
+const UNFINISHED_MARKUP = /[*_`<[|#]|:\/\//;
 
 type CallMessage = {
   id: string;
@@ -30,12 +32,15 @@ type Reply = {
   chars: number;
   /** Nothing more is said until the reply is finished: over budget, or the caller cut in. */
   held: boolean;
+  /** The first clause, said before its sentence was whole; that sentence then goes on from it. */
+  opening?: string;
   /** The sentence the caller cut off, as written so far: its finished form was heard too. */
   cutOff?: string;
 };
 
 /**
- * Speaks a call's reply as its run writes it: the finished sentences of the run's live message,
+ * Speaks a call's reply as its run writes it: the first clause of a long opening sentence, the
+ * finished sentences of the run's live message,
  * the end of any text the run posts as a message before a step, then what the finished reply
  * adds. One reply at a time; each sentence the run writes is said once.
  */
@@ -87,6 +92,14 @@ export function createCallReplySpeech() {
     current.written.length > 0 &&
     keysOf(textSentences(message.blocks))[0] === current.written[0];
 
+  /** `text` without the opening clause already said of its first sentence. */
+  const afterOpening = (current: Reply, text: string): string => {
+    const { opening } = current;
+    if (!opening || !text) return text;
+    current.opening = undefined;
+    return text.startsWith(opening) ? text.slice(opening.length).trim() : text;
+  };
+
   /** The live text became this message: what it had not said yet is finished now. */
   const takeOver = (current: Reply, message: CallMessage, heardAll: boolean): string[] => {
     const sentences = textSentences(message.blocks);
@@ -125,7 +138,15 @@ export function createCallReplySpeech() {
       const kept = agreed(keys, current.said);
       if (kept < current.said.length && kept < keys.length) current.said.length = kept;
       fresh.push(...say(current, settled.slice(current.said.length), current.said));
-      return fresh.join(" ");
+      if (fresh.length) return afterOpening(current, fresh.join(" "));
+      // Nothing said yet: a long first sentence starts at its first pause.
+      if (current.held || current.opening || current.chars > 0) return "";
+      const first = written[0];
+      const [opening, rest] = first ? openSooner([first]) : [];
+      // Markup still open reads differently once closed, so the sentence could not be resumed.
+      if (!opening || !rest || UNFINISHED_MARKUP.test(opening)) return "";
+      current.opening = opening;
+      return opening;
     },
 
     /**
@@ -163,6 +184,12 @@ export function createCallReplySpeech() {
       const said = ownSaid ?? current.said;
       const cutOff = ownSaid ? undefined : current.cutOff;
       const sentences = sentencesOf(text);
+      // Only the opening clause was said: the reply goes on from it, unless the caller cut in.
+      if (said.length === 0 && current.opening) {
+        const [first, ...rest] = sentences;
+        if (cutOff && first && sentenceKey(first).startsWith(cutOff)) return rest.join(" ");
+        return afterOpening(current, sentences.join(" "));
+      }
       const keys = keysOf(sentences);
       const start =
         said.length > 0 ? keys.findIndex((key) => key === said[0] || key === said[1]) : -1;
@@ -198,6 +225,7 @@ export function createCallReplySpeech() {
       current.said = [];
       current.saidOf.clear();
       current.cutOff = undefined;
+      current.opening = undefined;
       current.held = true;
     },
 

@@ -107,6 +107,12 @@ export function createNearVoiceActivity(usualLevel = 0) {
 const CONTINUES =
   /(?:[,;:、，…-]|\.{2,}|(?<![\p{L}\p{N}])(?:and|but|or|so|because|the|a|an|to|um+|uh+))$/iu;
 const FINISHED = /[.!?。！？]["'”’)\]]*$/u;
+const FALSE_STOP = /(?<=(?<![\p{L}\p{N}])(?:and|but|or|so|because|the|a|an|to|um+|uh+))\.$/iu;
+
+/** A transcriber closes whatever it is given with a full stop, even a sentence left at "and". */
+export function withoutFalseStop(text: string): string {
+  return text.trim().replace(FALSE_STOP, "");
+}
 
 /**
  * How long a quiet gap ends the caller's turn. A finished sentence ends it soonest; a trailing

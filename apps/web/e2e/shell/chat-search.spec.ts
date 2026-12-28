@@ -48,10 +48,21 @@ test("search finds an older message and opens the chat at it", async ({ page }, 
   await expect(results.first()).toBeFocused();
   await page.keyboard.press("Enter");
 
-  const row = page.getByTestId("transcript").locator("[data-message-id]").filter({
+  // The bot's reply repeats the message, so on a slow run the newest match is that reply.
+  const rows = page.getByTestId("transcript").locator("[data-message-id]").filter({
     hasText: "heron itinerary",
   });
-  await expect(row.first()).toBeInViewport();
+  await expect
+    .poll(() =>
+      rows.evaluateAll((found) =>
+        found.some((row) => {
+          const { top, bottom } = row.getBoundingClientRect();
+          const chat = row.closest('[data-testid="transcript"]')!.getBoundingClientRect();
+          return bottom > chat.top && top < chat.bottom;
+        }),
+      ),
+    )
+    .toBe(true);
   await captureScreenshot(page, testInfo, "chat-search-opened");
 
   await page.setViewportSize({ width: 390, height: 844 });

@@ -792,6 +792,11 @@ msgstr "{owner}さんの{peer}が{named}への接続を求めています"
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{owner}さんの{peer}があなたのボットへの接続を求めています"
 
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer}が助けを求めました"
+
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked}/{total}"
@@ -2455,6 +2460,11 @@ msgstr "ボットに修正を依頼"
 msgid "Ask first"
 msgstr "事前に確認"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "他のボットに助けを求める"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "ボットに質問する"
@@ -2467,6 +2477,11 @@ msgstr "チャットでこのBotにルーティンの設定を頼んでくださ
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "サーバー管理者に問い合わせるか、サーバーでメールプロバイダーを設定してパスワードのリセットを有効にしてください。"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "{peer}に助けを求めました"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"
@@ -17395,6 +17410,7 @@ msgid "Transcription model"
 msgstr "文字起こしモデル"
 
 #: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription request timed out."
 msgstr "文字起こしリクエストがタイムアウトしました。"
 

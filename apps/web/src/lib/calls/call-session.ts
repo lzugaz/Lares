@@ -143,6 +143,7 @@ function cutReply(): void {
   if (guardTimer) clearTimeout(guardTimer);
   guardTimer = null;
   speaker.stop();
+  spokenMemory.dropQueued();
   sealStream();
   dropGroupReplies();
   set({ phase: "listening", caption: "" });
@@ -827,7 +828,7 @@ function reactToThread() {
         heard: "",
         ...(rest ? { exchanges: withBotSpeech(state.exchanges, rest, streamed) } : {}),
       });
-      spokenMemory.remember(text);
+      spokenMemory.expect(text);
       const instruction = secretAsk
         ? t`Hang up first, then enter the code on screen.`
         : approvalAsk
@@ -876,7 +877,7 @@ function reactToGroupThread(members: readonly GroupMember[]) {
   );
   for (const reply of replies) {
     spokenMessageIds.add(reply.id);
-    spokenMemory.remember(reply.text);
+    spokenMemory.expect(reply.text);
     groupSpeech.enqueue(reply, settleGroupTurn);
   }
   settleGroupTurn();
@@ -931,7 +932,7 @@ function speakAsWritten(runId: string | null, messages: readonly ThreadMessage[]
   const afterAcknowledgement = acknowledging;
   acknowledging = false;
   set({ exchanges: withBotSpeech(state.exchanges, sentences, continues), heard: "" });
-  spokenMemory.remember(sentences);
+  spokenMemory.expect(sentences);
   // Until the reply lands as a message, the live message on screen is what is being read.
   void speaker
     .queue(sentences, { botId: state.botId, messageId: progressMessageId({ runId }), callId })

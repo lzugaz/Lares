@@ -1186,6 +1186,60 @@ describe("Dictation that opens itself", () => {
   });
 });
 
+describe("a call's pause", () => {
+  it.each([
+    ["Call the plumber and.", true],
+    ["Call the plumber.", false],
+  ])("follows the words up to it: %s", async (text, open) => {
+    vi.useFakeTimers();
+    let level = 0.2;
+    stubRecorderFallback(vi.fn(async () => Response.json({ text })));
+    vi.stubGlobal(
+      "MediaRecorder",
+      class {
+        state = "inactive";
+        ondataavailable: ((event: { data: Blob }) => void) | null = null;
+        onstop: (() => void) | null = null;
+        start() {
+          this.state = "recording";
+          this.ondataavailable?.({ data: new Blob(["audio"], { type: "audio/webm" }) });
+        }
+        stop() {
+          this.state = "inactive";
+          this.onstop?.();
+        }
+      },
+    );
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "running";
+        createMediaStreamSource() {
+          return { connect() {} };
+        }
+        createAnalyser() {
+          return {
+            fftSize: 2048,
+            getFloatTimeDomainData: (data: Float32Array) => data.fill(level),
+          };
+        }
+        close() {
+          return Promise.resolve();
+        }
+      },
+    );
+    const dictation = new Dictation();
+    const onFinal = vi.fn();
+    await dictation.listen({ mode: "endpoint", transcribe: true, partials: true, onFinal });
+    await vi.advanceTimersByTimeAsync(800);
+    level = 0;
+    await vi.advanceTimersByTimeAsync(900);
+    expect(dictation.recording).toBe(open);
+    if (!open) await vi.waitFor(() => expect(onFinal).toHaveBeenCalledWith(text));
+    dictation.stop("cancel");
+  });
+});
+
 describe("dictation engine choice", () => {
   it("uses Web Speech when the browser implements it", () => {
     vi.stubGlobal("window", { SpeechRecognition: class {} });

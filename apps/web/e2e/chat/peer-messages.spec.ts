@@ -56,9 +56,9 @@ test("shows peer lines in transcript and opens view-only peer chat", async ({ pa
     .filter({ hasText: "Researcher" })
     .first();
   await expect(chip).toBeVisible({ timeout: 30_000 });
-  await expect(chip.getByText(/Messaged|Message from|messages with/)).toBeVisible();
+  await expect(chip.getByText(/Asked|asked for help|messages with/)).toBeVisible();
   await expect(chip).toHaveAccessibleName(
-    /Messaged Researcher|Message from Researcher|messages with Researcher/,
+    /Asked Researcher for help|Researcher asked for help|messages with Researcher/,
   );
   await expect(chip.locator(".lares-logo-avatar")).toBeVisible();
   await expect(chip).not.toContainText("{peer}");
@@ -222,7 +222,7 @@ const relayText = "Here's what Researcher found: done. i handled: peer-fold-alph
 
 /**
  * Wick messages Researcher. Wick relays Researcher's result to the user as its own reply, under
- * its "Messaged Researcher" receipt; Researcher's own work on Wick's request folds under its
+ * its "Asked Researcher for help" receipt; Researcher's own work on Wick's request folds under its
  * marker in Researcher's chat.
  */
 async function openFoldedPeerReply(page: Page, name: string, testInfo: TestInfo) {
@@ -243,12 +243,12 @@ async function openFoldedPeerReply(page: Page, name: string, testInfo: TestInfo)
   await chiefComposer.press("Enter");
 
   // Researcher's result wakes Wick, which relays it to the user as an ordinary reply. Its
-  // marker merges into the "Messaged Researcher" receipt, which already opens the exchange.
+  // marker merges into the "Asked Researcher for help" receipt, which already opens the exchange.
   const transcript = page.getByTestId("transcript");
   await expect(transcript.getByText(relayText)).toBeVisible({ timeout: 60_000 });
   await expect(transcript.getByText("messaging that bot now.")).toBeVisible();
   await expect(
-    transcript.getByTestId("peer-receipt-chip").filter({ hasText: "Messaged Researcher" }),
+    transcript.getByTestId("peer-receipt-chip").filter({ hasText: "Asked Researcher for help" }),
   ).toBeVisible();
   await expect(
     transcript.getByTestId("peer-receipt-chip").filter({ hasText: "Message from Researcher" }),
@@ -263,7 +263,7 @@ async function openFoldedPeerReply(page: Page, name: string, testInfo: TestInfo)
   await expect(
     transcript
       .getByTestId("peer-receipt-chip")
-      .filter({ hasText: /Message from Wick|messages with Wick/ }),
+      .filter({ hasText: /Wick asked for help|messages with Wick/ }),
   ).toBeVisible({ timeout: 60_000 });
   const reply = transcript.getByText(foldedReplyText);
   await expect(reply).toHaveCount(0);
@@ -322,7 +322,7 @@ test(
     await expect(
       researcherTranscript
         .getByTestId("peer-receipt-chip")
-        .filter({ hasText: /Message from Wick|messages with Wick/ }),
+        .filter({ hasText: /Wick asked for help|messages with Wick/ }),
     ).toHaveCount(2);
     await expect(
       researcherTranscript.getByText("i need a decision before i continue."),
@@ -412,7 +412,7 @@ test("answers a message sent while the bot works on another bot's request", asyn
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
   // Wick relays Researcher's result as its own reply; the result's marker merges into the
-  // "Messaged Researcher" receipt.
+  // "Asked Researcher for help" receipt.
   const chiefTranscript = page.getByTestId("transcript");
   await expect(
     chiefTranscript.getByText("Here's what Researcher found: done.", { exact: true }),

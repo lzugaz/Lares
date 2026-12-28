@@ -80,12 +80,26 @@ const ECHO_MEMORY_MAX = 16;
  * already taken that slot.
  */
 export class SpokenMemory {
-  private entries: { text: string; at: number }[] = [];
+  private entries: { text: string; at: number; queued?: boolean }[] = [];
 
   remember(text: string, now = Date.now()): void {
+    this.add(text, now);
+  }
+
+  /** A line waiting its turn to play; `remember` each part of it as it does. */
+  expect(text: string, now = Date.now()): void {
+    this.add(text, now, true);
+  }
+
+  /** Playback was cut off: what never played must not count as the caller hearing themselves. */
+  dropQueued(): void {
+    this.entries = this.entries.filter((entry) => !entry.queued);
+  }
+
+  private add(text: string, now: number, queued?: boolean): void {
     const trimmed = text.trim();
     if (!trimmed) return;
-    this.entries.push({ text: trimmed, at: now });
+    this.entries.push({ text: trimmed, at: now, ...(queued ? { queued } : {}) });
     this.prune(now);
   }
 
