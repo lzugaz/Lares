@@ -7,13 +7,19 @@ name: Connect and sign in
     timeout: 3000
 - takeScreenshot: 01-connect
 - tapOn: "Pair with computer"
+# Scanning is offered first and asks for the camera; a Simulator has none, so paste the link.
+- tapOn:
+    text: "Don’t Allow|Don't Allow"
+    optional: true
+- runFlow:
+    when:
+      visible: "Paste a link instead"
+    commands:
+      - tapOn: "Paste a link instead"
 - extendedWaitUntil:
     visible:
       id: "pairing-link-input"
     timeout: 15000
-- tapOn:
-    text: "Don’t Allow|Don't Allow"
-    optional: true
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 02-pair

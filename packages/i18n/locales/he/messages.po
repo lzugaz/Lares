@@ -2600,6 +2600,10 @@ msgstr "שיחות, הכתבה ותשובות בהקראה."
 msgid "Camera"
 msgstr "מצלמה"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "הגישה למצלמה כבויה."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "יכולים לצפות בלי להתחבר"
@@ -2884,6 +2888,14 @@ msgstr "בדיקת עדכונים"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "לבדוק מה המצב."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "בדוק שהמחשב ער ו-Lares פתוח, שהטלפון באותה רשת Wi-Fi, ש-Lares רשאי להשתמש ברשת המקומית בהגדרות הטלפון ושאין חומת אש שחוסמת."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "בדוק שהמחשב ער, ש-Lares פועל ושהטלפון מחובר לאינטרנט."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3315,6 +3327,10 @@ msgstr "הקוד מ-{host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "הקוד מהתראת הבדיקה"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "הקוד נסרק"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9848,10 +9864,6 @@ msgstr "יש להזין רק קוד ש-{codeHost} שלח לך."
 msgid "Only enter a code {host} sent you."
 msgstr "יש להזין רק קוד ש-{host} שלח לך."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "רק עבור Lares שפועל באופן מקומי במחשב שלך. אם משתמשים בשרת, יש להזין את הכתובת שלו במסך הקודם."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "רק אני"
@@ -10023,6 +10035,7 @@ msgstr "פתיחת תמונה {0} מתוך {1}"
 msgid "Open settings"
 msgstr "פתיחת ההגדרות"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "פתיחת ההגדרות"
@@ -10382,6 +10395,10 @@ msgstr "הסיסמאות אינן תואמות"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "באיחור תשלום"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "הדבקת קישור במקום"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10873,6 +10890,10 @@ msgstr "pull request"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Pull request"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "סורק קוד QR"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12057,6 +12078,10 @@ msgstr "אפשר לענות כן או לא, או במשפט."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "יש לסרוק את הקוד או לפתוח את {app} כדי לשלוח את <0>{code}</0> אל <1>{address}</1> תוך 10 דקות."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "סריקת קוד QR"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

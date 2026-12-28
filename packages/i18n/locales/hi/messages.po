@@ -2600,6 +2600,10 @@ msgstr "कॉल, डिक्टेशन और ज़ोर से पढ़
 msgid "Camera"
 msgstr "कैमरा"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "कैमरा ऐक्सेस बंद है।"
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "साइन इन किए बिना देख सकते हैं"
@@ -2884,6 +2888,14 @@ msgstr "अपडेट की जाँच करें"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "जांच करें।"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "जाँचें कि आपका कंप्यूटर चालू है और Lares खुला है, यह फ़ोन उसी Wi-Fi पर है, फ़ोन की सेटिंग में Lares को लोकल नेटवर्क की अनुमति है और कोई फ़ायरवॉल उसे नहीं रोक रहा।"
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "जाँचें कि आपका कंप्यूटर चालू है, Lares चल रहा है और यह फ़ोन ऑनलाइन है।"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3315,6 +3327,10 @@ msgstr "{host} से मिला कोड"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "टेस्ट सूचना का कोड"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "कोड स्कैन हुआ"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9848,10 +9864,6 @@ msgstr "केवल वही कोड दर्ज करें जो {codeH
 msgid "Only enter a code {host} sent you."
 msgstr "केवल वही कोड दर्ज करें जो {host} ने आपको भेजा है।"
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "केवल आपके कंप्यूटर पर लोकल रूप से चल रहे Lares के लिए। अगर आप सर्वर का उपयोग करते हैं, तो उसके बजाय पिछली स्क्रीन पर उसका पता दर्ज करें।"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "सिर्फ़ मैं"
@@ -10023,6 +10035,7 @@ msgstr "{1} में से इमेज {0} खोलें"
 msgid "Open settings"
 msgstr "सेटिंग्स खोलें"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "सेटिंग्स खोलें"
@@ -10382,6 +10395,10 @@ msgstr "पासवर्ड मेल नहीं खाते"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "बकाया"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "इसके बजाय लिंक पेस्ट करें"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10873,6 +10890,10 @@ msgstr "पुल अनुरोध"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "पुल अनुरोध"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "QR कोड स्कैनर"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12057,6 +12078,10 @@ msgstr "हां या ना कहें, या एक वाक्य म�
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "10 मिनट के अंदर <0>{code}</0> को <1>{address}</1> पर भेजने के लिए QR कोड स्कैन करें या {app} खोलें।"
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "QR कोड स्कैन करें"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."

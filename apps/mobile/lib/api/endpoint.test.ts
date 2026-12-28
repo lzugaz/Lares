@@ -142,7 +142,7 @@ describe("probeApiBase", () => {
 
     await expect(probeApiBase("https://app.example.com", fetchImpl)).resolves.toMatchObject({
       ok: false,
-      error: "Could not reach that server",
+      error: expect.stringContaining("Could not reach that server"),
     });
   });
 
@@ -157,7 +157,7 @@ describe("probeApiBase", () => {
 
     await expect(pending).resolves.toMatchObject({
       ok: false,
-      error: "Could not reach that server",
+      error: expect.stringContaining("Could not reach that server"),
     });
     expect(fetchImpl.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
   });
@@ -172,7 +172,7 @@ describe("probeApiBase", () => {
 
     await expect(pending).resolves.toMatchObject({
       ok: false,
-      error: "Could not reach that server",
+      error: expect.stringContaining("Could not reach that server"),
     });
     expect(cancel).toHaveBeenCalledOnce();
   });

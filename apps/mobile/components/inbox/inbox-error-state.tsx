@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { currentApiBase } from "../../lib/api/api";
+import { reachHelp } from "../../lib/api/reach-help";
 import type { LoadFailureKind } from "../../lib/api/user-error";
 import { native, useResolvedAppearance, useThemedStyles } from "../../lib/native/native";
 import { NativeActionButton } from "../native/native-action-button";
@@ -40,7 +42,12 @@ export function InboxErrorState({
         : kind === "server"
           ? t`The server had a problem`
           : t`Could not load chats`;
-  const detail = kind === "other" && message !== title ? message : null;
+  const detail =
+    kind === "offline"
+      ? reachHelp(currentApiBase())
+      : kind === "other" && message !== title
+        ? message
+        : null;
   return (
     <View accessibilityRole="alert" style={styles.container}>
       <View style={styles.icon}>

@@ -2600,6 +2600,10 @@ msgstr "Llamadas, dictado y respuestas leídas en voz alta."
 msgid "Camera"
 msgstr "Cámara"
 
+#: apps/mobile/app/pair.tsx
+msgid "Camera access is off."
+msgstr "El acceso a la cámara está desactivado."
+
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Can view without signing in"
 msgstr "Puede verla sin iniciar sesión"
@@ -2884,6 +2888,14 @@ msgstr "Buscar actualizaciones"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check in."
 msgstr "Regístrate."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares open, this phone is on the same Wi-Fi, Lares may use the local network in your phone’s settings, and no firewall blocks it."
+msgstr "Comprueba que tu ordenador esté activo con Lares abierto, que este teléfono esté en la misma red Wi-Fi, que Lares pueda usar la red local en los ajustes del teléfono y que ningún cortafuegos lo bloquee."
+
+#: apps/mobile/lib/api/reach-help.ts
+msgid "Check that your computer is awake with Lares running and that this phone is online."
+msgstr "Comprueba que tu ordenador esté activo con Lares en marcha y que este teléfono tenga conexión."
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Check the MCP event arguments"
@@ -3315,6 +3327,10 @@ msgstr "Código de {host}"
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 msgid "Code from the test notification"
 msgstr "Código de la notificación de prueba"
+
+#: apps/mobile/app/pair.tsx
+msgid "Code scanned"
+msgstr "Código escaneado"
 
 #. placeholder {0}: headerName(group)
 #: apps/web/src/pages/shell/sidebar/sidebar-roster.tsx
@@ -9848,10 +9864,6 @@ msgstr "Introduce solo un código que te haya enviado {codeHost}."
 msgid "Only enter a code {host} sent you."
 msgstr "Introduce solo un código que te haya enviado {host}."
 
-#: apps/mobile/app/pair.tsx
-msgid "Only for Lares running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Solo para Lares ejecutándose localmente en tu computadora. Si usas un servidor, escribe su dirección en la pantalla anterior."
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Only me"
 msgstr "Solo yo"
@@ -10023,6 +10035,7 @@ msgstr "Abrir foto {0} de {1}"
 msgid "Open settings"
 msgstr "Abrir configuración"
 
+#: apps/mobile/app/pair.tsx
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Open Settings"
 msgstr "Abrir Ajustes"
@@ -10382,6 +10395,10 @@ msgstr "Las contraseñas no coinciden"
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Past due"
 msgstr "Pago vencido"
+
+#: apps/mobile/app/pair.tsx
+msgid "Paste a link instead"
+msgstr "Pegar un enlace"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -10873,6 +10890,10 @@ msgstr "solicitud de incorporación"
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "Pull request"
 msgstr "Solicitud de incorporación"
+
+#: apps/mobile/components/pairing/pairing-scanner.tsx
+msgid "QR code scanner"
+msgstr "Escáner de códigos QR"
 
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "QR code to open {app}"
@@ -12057,6 +12078,10 @@ msgstr "Di sí o no, o responde en una frase."
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Scan or open {app} to send <0>{code}</0> to <1>{address}</1> within 10 minutes."
 msgstr "Escanea el código QR o abre {app} para enviar <0>{code}</0> a <1>{address}</1> en un plazo de 10 minutos."
+
+#: apps/mobile/app/pair.tsx
+msgid "Scan QR code"
+msgstr "Escanear código QR"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Scan with your phone on the same Wi-Fi. This code works once and expires in 5 minutes."
