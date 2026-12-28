@@ -146,8 +146,15 @@ x-app-environment: &app-environment # Runtime
   LARES_LOOPBACK_HOST: host.docker.internal
   # Kokoro, the voice every member has until they connect another (the kokoro service below).
   LARES_LOCAL_SPEECH_URL: ${LARES_LOCAL_SPEECH_URL:-http://kokoro:8880/v1}
-  # Whisper, the transcriber every member has until they connect a provider that transcribes.
-  LARES_LOCAL_TRANSCRIPTION_URL: ${LARES_LOCAL_TRANSCRIPTION_URL:-http://whisper:8000/v1}
+  # The transcriber every member has until they connect a provider that transcribes. With about
+  # 7 GB of memory or more the api runs Parakeet (Whisper for the languages it lacks) and keeps the
+  # models in the appdata volume; below that the whisper service below transcribes.
+  # LARES_TRANSCRIPTION_ENGINE=builtin or server overrides that. LARES_LOCAL_TRANSCRIPTION_URL
+  # names your own speech server instead.
+  LARES_LOCAL_TRANSCRIPTION_URL: ${LARES_LOCAL_TRANSCRIPTION_URL:-}
+  LARES_TRANSCRIPTION_ENGINE: ${LARES_TRANSCRIPTION_ENGINE:-}
+  LARES_SPEECH_MODELS_DIR: /data/speech-models
+  LARES_PREVIOUS_TRANSCRIPTION_URL: http://whisper:8000/v1
   LARES_LOCAL_VISION_MODELS:
   LARES_LOCAL_REASONING_MODELS:
   LARES_LOCAL_CONTEXT_WINDOW:
@@ -440,7 +447,7 @@ services:
 
   # Bot transcription: Whisper small (MIT, about 480 MB, multilingual) on the CPU, through the open
   # source Speaches server. No account or key, no published port: only the api and worker reach it
-  # (the speech network has no route out). It downloads the model once, on first use, through the
+  # (the speech network has no route out). It downloads the model once, when the API first starts, through the
   # models network that only it joins, and keeps it in the whisper-cache volume.
   whisper:
     image: ${WHISPER_IMAGE:-ghcr.io/speaches-ai/speaches:0.8.3-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8}
@@ -661,11 +668,12 @@ services:
     cap_drop:
       - ALL
     pids_limit: 256
-    mem_limit: ${LARES_API_MEMORY_LIMIT:-1536m}
+    mem_limit: ${LARES_API_MEMORY_LIMIT:-8g}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
       <<: *app-environment
+      LARES_PREVIOUS_SPEECH_CACHE_DIR: /previous-speech-cache
       LARES_LOCAL_MODELS_KV_CACHE_TYPE:
       # Sign-in, sessions, billing and inbound webhooks: API only.
       # Where the ingress forwards to: the inbound listener, never the app port.
@@ -732,6 +740,8 @@ services:
       - "127.0.0.1:${LARES_API_PORT:-3100}:3100"
     volumes:
       - appdata:/data
+      # compat-shim(after v0.23.0): where the previous transcriber kept its model, to delete it.
+      - whisper-cache:/previous-speech-cache
       - ingress:/run/ingress
     networks:
       - app

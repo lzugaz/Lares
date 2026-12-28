@@ -84,9 +84,13 @@ export class WhisperVoiceProvider implements VoiceProvider {
   private readonly inner: OpenAiCompatibleVoiceProvider;
   private readonly secret: string | undefined;
 
-  constructor(options: { baseUrl?: string; fetch?: typeof globalThis.fetch } = {}) {
+  constructor(
+    options: { baseUrl?: string; fetch?: typeof globalThis.fetch; install?: boolean } = {},
+  ) {
+    const fetcher = options.fetch ?? dispatcherFetch;
     this.inner = new OpenAiCompatibleVoiceProvider({
-      fetch: installingFetch(options.fetch ?? dispatcherFetch),
+      // `install: false` only uses a model the server already has.
+      fetch: options.install === false ? fetcher : installingFetch(fetcher),
       allowPrivateEndpoint: true,
       allowServiceName: true,
     });

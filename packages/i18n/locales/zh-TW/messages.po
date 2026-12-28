@@ -17335,6 +17335,7 @@ msgstr "合計"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "追蹤聯絡人、交易、專案，以及由機器人保持更新的自訂清單"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "轉錄中…"

@@ -1,8 +1,9 @@
 // This computer without Docker: API, worker and web run locally, Postgres and bot computers run
 // as VMs through the `local-vm` sandbox provider, driving the same setup state as Docker.
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { connect } from "node:net";
-import { homedir, totalmem } from "node:os";
+import { totalmem } from "node:os";
 import path from "node:path";
 import type {
   DesktopLocalStackPhase,
@@ -43,7 +44,6 @@ import {
   CONTAINER_RUNTIME_VERSION,
   DownloadError,
   fetchServerBundle,
-  INHERITED_ENV,
   installServerBundle,
   isInside,
   pruneRuntimes,
@@ -52,10 +52,16 @@ import {
 } from "./mac-runtime.js";
 import { choosePort, postgresAnswers } from "./native-ports.js";
 import { managesSearch, SEARXNG_VM } from "./native-search.js";
-import { KOKORO_VM, WHISPER_VM } from "./native-speech.js";
-import { COMPOSE_ONLY, LOG_NAMES, WEB_ENV } from "./native-stack-env.js";
+import {
+  KOKORO_VM,
+  removePreviousTranscriber,
+  SPEECH_MODELS_DIRECTORY,
+  SPEECH_MODELS_READY,
+  WHISPER_VM,
+} from "./native-speech.js";
+import { COMPOSE_ONLY, LOG_NAMES, launchEnv, WEB_ENV } from "./native-stack-env.js";
 import type { ServiceSpec, SpawnProcess } from "./native-stack-processes.js";
-import { defaultSleep, Service, spawnProcess } from "./native-stack-processes.js";
+import { defaultSleep, killAndWait, Service, spawnProcess } from "./native-stack-processes.js";
 import type { HelperVm } from "./native-vm.js";
 import { inspectPublished, prepareVm } from "./native-vm.js";
 import type { ModelEngine } from "./ollama-engine.js";
@@ -86,7 +92,6 @@ const DATABASE_ANSWER_ATTEMPTS = 30;
 const MIGRATE_TIMEOUT_MS = 10 * 60_000;
 const CLI_TIMEOUT_MS = 60_000;
 const IMAGE_PULL_TIMEOUT_MS = 60 * 60_000;
-const STOP_GRACE_MS = 10_000;
 
 interface NativePorts {
   postgres?: number;
@@ -459,7 +464,17 @@ export class NativeStackController extends StackLifecycle {
     const managesTranscription = !stackEnv.get("LARES_LOCAL_TRANSCRIPTION_URL");
     if (managesSpeech)
       ports.kokoro = await choosePort(ports.kokoro, portFree, allocate, [databasePort, ports.api]);
-    if (managesTranscription)
+    // compat-shim(after v0.23.0): the previous transcriber, while the models are not here.
+    const previous =
+      managesTranscription &&
+      (await this.inspectPublished(
+        runtime.cli,
+        WHISPER_VM.container,
+        WHISPER_VM.containerPort,
+        signal,
+      ));
+    const modelsReady = existsSync(this.dir(SPEECH_MODELS_DIRECTORY, SPEECH_MODELS_READY));
+    if (previous && !modelsReady)
       ports.whisper = await choosePort(ports.whisper, portFree, allocate, [
         databasePort,
         ports.api,
@@ -494,7 +509,10 @@ export class NativeStackController extends StackLifecycle {
       ...managedEngineEnv(this.deps.engine, stackEnv),
       ...(managesSpeech ? { LARES_LOCAL_SPEECH_URL: `http://127.0.0.1:${ports.kokoro}/v1` } : {}),
       ...(managesTranscription
-        ? { LARES_LOCAL_TRANSCRIPTION_URL: `http://127.0.0.1:${ports.whisper}/v1` }
+        ? { LARES_SPEECH_MODELS_DIR: this.dir(SPEECH_MODELS_DIRECTORY) }
+        : {}),
+      ...(previous && !modelsReady
+        ? { LARES_PREVIOUS_TRANSCRIPTION_URL: `http://127.0.0.1:${ports.whisper}/v1` }
         : {}),
       ...(managesWeb ? { WEB_SEARCH_URL: `http://127.0.0.1:${ports.searxng}/search` } : {}),
       ...detectedDecision,
@@ -577,8 +595,17 @@ export class NativeStackController extends StackLifecycle {
         this.pullComputerImage(runtime.cli, computerImage);
         if (managesSpeech && ports.kokoro !== undefined)
           this.startVm(KOKORO_VM, runtime.cli, ports.kokoro);
-        if (managesTranscription && ports.whisper !== undefined)
+        if (previous && !modelsReady && ports.whisper !== undefined)
           this.startVm(WHISPER_VM, runtime.cli, ports.whisper);
+        if (previous && modelsReady)
+          await removePreviousTranscriber((args) =>
+            this.deps.run(runtime.cli, args, {
+              cwd: this.deps.stackDir,
+              env: this.baseEnv(),
+              signal,
+              timeoutMs: CLI_TIMEOUT_MS,
+            }),
+          );
         if (managesWeb && ports.searxng !== undefined)
           this.startVm(SEARXNG_VM, runtime.cli, ports.searxng);
         if (managesDecision && ports.laya !== undefined)
@@ -877,32 +904,11 @@ export class NativeStackController extends StackLifecycle {
         );
         if (command.code === 0 && command.stdout.includes(this.deps.stackDir + path.sep)) {
           const stopSignal = file === "postgres.pid" ? "SIGINT" : "SIGTERM";
-          await this.killAndWait(pid, stopSignal, signal);
+          await killAndWait(pid, stopSignal, signal, this.deps.sleep);
         }
       }
       await rm(pidFile, { force: true });
     }
-  }
-
-  private async killAndWait(pid: number, stopSignal: NodeJS.Signals, signal: AbortSignal) {
-    const alive = () => {
-      try {
-        process.kill(pid, 0);
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    const sleep = this.deps.sleep ?? defaultSleep;
-    try {
-      process.kill(pid, stopSignal);
-    } catch {
-      return;
-    }
-    for (let waited = 0; alive() && waited < STOP_GRACE_MS && !signal.aborted; waited += 250) {
-      await sleep(250, signal);
-    }
-    if (alive()) process.kill(pid, "SIGKILL");
   }
 
   private async rotateLogs() {
@@ -928,25 +934,7 @@ export class NativeStackController extends StackLifecycle {
   }
 
   private baseEnv(): Record<string, string> {
-    // A GUI launch may omit the directories where the user installs CLIs.
-    const directories = [
-      ...(this.deps.env.PATH ?? "").split(":"),
-      "/usr/bin",
-      "/bin",
-      "/usr/sbin",
-      "/sbin",
-      path.posix.join(this.deps.env.HOME || homedir(), ".local", "bin"),
-      "/opt/homebrew/bin",
-      "/usr/local/bin",
-    ];
-    const env: Record<string, string> = {
-      PATH: [...new Set(directories.filter(Boolean))].join(":"),
-    };
-    for (const name of INHERITED_ENV) {
-      const value = this.deps.env[name];
-      if (value) env[name] = value;
-    }
-    return env;
+    return launchEnv(this.deps.env);
   }
 
   /** Electron's binary runs as Node, and the server reads no `.env` of its own. */

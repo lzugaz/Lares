@@ -17334,6 +17334,7 @@ msgstr "Total"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "Acompanhe contatos, negócios, projetos e listas personalizadas que seus bots mantêm atualizados"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "Transcrevendo…"

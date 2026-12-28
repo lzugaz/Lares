@@ -17328,6 +17328,7 @@ msgstr "รวม"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "ติดตามรายชื่อติดต่อ ดีล โปรเจกต์ และรายการที่กำหนดเอง ซึ่งบอทของคุณอัปเดตให้เป็นปัจจุบัน"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "กำลังถอดเสียง…"

@@ -6,11 +6,14 @@ Talk to your bots instead of typing, have them read replies aloud, or call them.
 
 Lares speaks with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) by default: an open
 (Apache 2.0), 82-million-parameter voice that runs on your own computer, with no account or key.
-It listens with [Whisper](https://github.com/openai/whisper) small (MIT, multilingual), also on
-your own computer. The Docker stack and the Mac app each run both servers for you, reachable only
-from this computer, so hold-to-talk, calls and voice notes work with nothing leaving it. The
-first transcription downloads Whisper's model (about 500 MB, once) and waits for it; the model
-then stays loaded, using about 0.5 GB of memory. Nothing else is used unless you connect it.
+It listens on your own computer too, so hold-to-talk, calls and voice notes work with nothing
+leaving it. With about 7 GB of memory or more for Lares (Docker on a 16 GB computer, or any Apple
+silicon Mac) it uses [Parakeet TDT 0.6b v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)
+(CC-BY-4.0) for 25 European languages and [Whisper](https://github.com/openai/whisper) small (MIT)
+for the others, downloaded once (about 1 GB). Under 12 GB it holds one of the two at a time and
+frees it after 15 minutes without use; pressing the microphone loads it again. With less than about
+7 GB the Docker stack keeps transcribing with Whisper small in its own server, which is slower.
+Nothing else is used unless you connect it.
 
 To use another voice, open **Settings → Voice**, pick a **Connect …** provider and add its
 **API key**. To go back, disconnect it, or choose **Kokoro**:
@@ -23,7 +26,7 @@ To use another voice, open **Settings → Voice**, pick a **Connect …** provid
   suggests the models OpenRouter lists, and each model has its own voices. A model that returns
   only raw audio is converted to WAV, so it still plays. Speech is billed on your OpenRouter
   account; Lares does not track that spend.
-- **Cartesia** speaks only; Whisper on your computer transcribes for it.
+- **Cartesia** speaks only; your computer transcribes for it.
 - **Self-hosted** uses your own OpenAI-compatible speech server, such as Kokoro or Whisper. Enter its
   **Server URL**. If another server transcribes, enter it as **Transcription server URL**, with its own
   **Transcription API key** if it needs one.
@@ -69,7 +72,7 @@ nothing to turn on.
 
 To switch languages during a call, turn on **Detect call language automatically** in
 **Settings → Voice**. This setting applies on this device, to a call in progress from your next
-turn. It uses the transcription provider (Whisper on your computer unless one is connected) instead of
+turn. It uses the transcription provider (your computer unless one is connected) instead of
 the device or browser recognizer, and asks before sharing audio. Supported languages and any charges depend on the provider.
 
 Bots can call you too: ask "call me at 5 to go over the day", or a bot may call when you've missed

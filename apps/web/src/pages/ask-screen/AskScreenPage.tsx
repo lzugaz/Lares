@@ -9,7 +9,12 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
-import { dictation, noTranscriberMessage, webSpeechAvailable } from "../../lib/calls/dictation";
+import {
+  dictation,
+  noTranscriberMessage,
+  transcriptionLanguage,
+  webSpeechAvailable,
+} from "../../lib/calls/dictation";
 import { chooseMicrophone, chosenMicrophone } from "../../lib/calls/dictation-engine";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
@@ -221,7 +226,11 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       return setProblem(noTranscriberMessage());
     }
     // The local transcriber loads while the person is still speaking.
-    if (status.transcribe) void bestEffort("load the transcriber", rpc.voice.warm());
+    if (status.transcribe)
+      void bestEffort(
+        "load the transcriber",
+        rpc.voice.warm({ listeningOnly: true, language: transcriptionLanguage() }),
+      );
     void dictation.listen({
       mode,
       transcribe: Boolean(status.transcribe),

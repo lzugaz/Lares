@@ -86,6 +86,12 @@ ones. The model's speed, each driver command's time and the apps are simulated a
 at the top of the script, so compare two versions with it rather than reading it as a stopwatch on
 a real computer. `--timeline` lists every stage, and `--json` prints the numbers.
 
+## Speech to text
+
+`pnpm perf:speech --models=<folder>` times the built-in transcriber on its real models and fails
+when a short recording takes over 600 ms. The first run downloads about 1 GB into the folder. Pass
+WAV files to time real speech.
+
 ## Mobile
 
 `pnpm perf:mobile-stack` starts a disposable Postgres and the offline local API, then seeds a paid

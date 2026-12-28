@@ -33,7 +33,7 @@ import {
   noTranscriberMessage,
   unheard,
 } from "./dictation-messages.js";
-import { blobToBase64, readTranscriptionBody } from "./transcription-body.js";
+import { readTranscriptionBody, transcriptionUpload } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
 export {
@@ -809,7 +809,7 @@ export class Dictation {
       VOICE_RESPONSE_TIMEOUT_MS,
     );
     try {
-      const audioBase64 = await blobToBase64(blob);
+      const upload = await transcriptionUpload(blob);
       if (this.token !== mine) return null;
       const res = await withAbort(
         fetch("/api/voice/transcribe", {
@@ -817,8 +817,7 @@ export class Dictation {
           headers: withSpaceHeaders({ "content-type": "application/json" }, spaceId),
           credentials: "include",
           body: JSON.stringify({
-            audioBase64,
-            mimeType: blob.type,
+            ...upload,
             language: autoLanguage ? undefined : transcriptionLanguage(),
             callId,
           }),
