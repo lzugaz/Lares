@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type { AiDataUse, AiRecipient } from "@lares/contracts";
+import { AI_DISCLOSURE_VERSION } from "@lares/contracts";
+import type { PrismaClient } from "@lares/db";
 import { localBaseUrl } from "../runtime/pi/models/pi-local-provider.js";
 import { listPiCatalog } from "../runtime/pi/models/pi-models.js";
 import { voiceCatalogEntry } from "../voice/voice-factory.js";
@@ -61,4 +63,16 @@ function recipientName(provider: string, use: AiDataUse) {
   if (provider === "cursor") return "Cursor";
   if (provider === "t3code") return "T3 Code";
   return listPiCatalog().find((entry) => entry.provider === provider)?.providerName ?? provider;
+}
+
+/** The recipients this member declined in the Space; helpers and backups never use them. */
+export async function declinedAiRecipientKeys(
+  prisma: PrismaClient,
+  scope: { userId: string; spaceId: string },
+) {
+  const rows = await prisma.aiDataDecline.findMany({
+    where: { userId: scope.userId, spaceId: scope.spaceId, version: AI_DISCLOSURE_VERSION },
+    select: { recipientKey: true },
+  });
+  return new Set(rows.map((row) => row.recipientKey));
 }

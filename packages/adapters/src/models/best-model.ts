@@ -12,10 +12,9 @@ import {
 import type { PrismaClient } from "@lares/db";
 import { privacyModeOn, storedMessageBlocks } from "@lares/db";
 import { catalogModelFor } from "@lares/hardware";
-import { aiRecipient } from "./ai-consent.js";
+import { aiRecipient, declinedAiRecipientKeys } from "./ai-consent.js";
 import { servedLocally } from "./endpoints/openai-compatible-url.js";
 import { seesHostHardware } from "./list-models.js";
-import { declinedAiRecipientKeys } from "./model-ai-recipient.js";
 import { modelProviderAllowed, modelProviderAllowlist } from "./model-provider-allowlist.js";
 import { parseModelSecret } from "./model-secret.js";
 import { connectionModelSettings } from "./model-settings.js";

@@ -1,13 +1,9 @@
 import type { SecretStore } from "@lares/adapter-kit";
 import type { AiRecipient } from "@lares/contracts";
-import {
-  AI_DISCLOSURE_VERSION,
-  creditOfferingFromConnectionId,
-  modelRoleConnectionId,
-} from "@lares/contracts";
+import { creditOfferingFromConnectionId, modelRoleConnectionId } from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 import { findModelCredential, findModelCredentialById } from "@lares/db";
-import { aiRecipient } from "./ai-consent.js";
+import { aiRecipient, declinedAiRecipientKeys } from "./ai-consent.js";
 import {
   ORGANIZATION_MODEL_CONNECTION_PREFIX,
   selectedOrganizationModelConnection,
@@ -70,15 +66,6 @@ async function readBaseUrl(load: () => Promise<string>) {
     // Unreadable credentials still disclose by provider; the base URL is unknown.
     return undefined;
   }
-}
-
-/** The recipients this member declined in the Space; helpers and backups never use them. */
-export async function declinedAiRecipientKeys(prisma: PrismaClient, scope: Scope) {
-  const rows = await prisma.aiDataDecline.findMany({
-    where: { userId: scope.userId, spaceId: scope.spaceId, version: AI_DISCLOSURE_VERSION },
-    select: { recipientKey: true },
-  });
-  return new Set(rows.map((row) => row.recipientKey));
 }
 
 type RestoredModel = { provider: string; baseUrl?: string; connectionId?: string };
