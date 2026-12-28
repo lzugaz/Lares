@@ -2591,6 +2591,10 @@ msgstr "Tự động tham gia"
 msgid "Automated senders"
 msgstr "Người gửi tự động"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Tự động"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Khả dụng sau khi lưu"
@@ -2754,6 +2758,26 @@ msgstr "Bearer token"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Bearer token (không bắt buộc)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "Phù hợp nhất với công việc"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "Phù hợp nhất với công việc: mô hình xem được hình ảnh"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "Phù hợp nhất với công việc: mô hình nhanh cho yêu cầu đơn giản"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "Phù hợp nhất với công việc: giữ mô hình của cuộc trò chuyện này"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "Phù hợp nhất với công việc: mô hình mạnh cho yêu cầu khó hơn"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

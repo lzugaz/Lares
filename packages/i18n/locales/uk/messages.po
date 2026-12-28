@@ -2586,6 +2586,10 @@ msgstr "Автоприєднання"
 msgid "Automated senders"
 msgstr "Автоматичні відправники"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Автоматично"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Доступно після збереження"
@@ -2749,6 +2753,26 @@ msgstr "Токен Bearer"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Токен Bearer (необов'язково)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "Найкраща для завдання"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "Найкраща для завдання: модель, що бачить зображення"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "Найкраща для завдання: швидка модель для простого запиту"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "Найкраща для завдання: залишилася модель цього чату"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "Найкраща для завдання: потужна модель для складнішого запиту"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

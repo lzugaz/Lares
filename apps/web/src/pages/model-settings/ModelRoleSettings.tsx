@@ -11,6 +11,7 @@ import {
   canMoveModelRoleRow,
   connectedBackupOptions,
   filterRoleConnectProviders,
+  isBestModel,
   MAX_MODEL_BACKUPS,
   modelConnectionNames,
   modelRoleChoiceKey,
@@ -27,7 +28,7 @@ import {
   organizationModelRoleState,
   sameModelRoleChoice,
 } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import {
   Button,
@@ -198,9 +199,15 @@ export function ModelRoleSettings({
   const primary = settings?.primary ?? null;
   const backups = settings?.backups ?? [];
   const rows = primary ? [primary, ...backups] : backups;
-  const entryFor = (choice: ModelBackupChoice) =>
-    catalogEntryFor(state.catalog, choice.provider, choice.modelId);
   const localizedCatalog = state.catalog.map(localizeModelEntry);
+  // Only the main model can be "Best for the job".
+  const bestCatalog =
+    role === "main" ? withBestModel(localizedCatalog, credentials, [primary?.provider]) : [];
+  const best = bestCatalog.find((entry) => isBestModel(entry.provider, entry.id));
+  const entryFor = (choice: ModelBackupChoice) =>
+    best && isBestModel(choice.provider, choice.modelId)
+      ? best
+      : catalogEntryFor(state.catalog, choice.provider, choice.modelId);
   const toRoleOption = (
     choice: ReturnType<typeof connectedBackupOptions>[number],
   ): RoleModelOption => ({
@@ -264,7 +271,12 @@ export function ModelRoleSettings({
     providerName: t`Organization`,
     credentialId: organizationChoiceKey(connection.id),
   }));
-  const primaryOptions = [...options, ...cliPrimaryOptions, ...organizationOptions];
+  const primaryOptions = [
+    ...(best ? [{ ...best, providerName: t`Automatic` }] : []),
+    ...options,
+    ...cliPrimaryOptions,
+    ...organizationOptions,
+  ];
   const backupProviders = filterRoleConnectProviders(providers, state.catalog, false);
   const primaryProviders = filterRoleConnectProviders(providers, state.catalog, role === "main");
   const selectOrganization = useSave({
@@ -290,6 +302,8 @@ export function ModelRoleSettings({
         )
       : [];
   const providerName = (choice: ModelRoleChoice) => {
+    // No provider serves "Best for the job", so nothing is named beside it.
+    if (isBestModel(choice.provider, choice.modelId)) return "";
     const named =
       (choice.creditOfferingId ? t`Lares credits` : undefined) ||
       (choice.credentialId &&

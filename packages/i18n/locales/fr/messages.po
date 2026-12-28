@@ -2591,6 +2591,10 @@ msgstr "Participation auto"
 msgid "Automated senders"
 msgstr "Expéditeurs automatisés"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Automatique"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Disponible après l'enregistrement"
@@ -2754,6 +2758,26 @@ msgstr "Jeton porteur"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Jeton porteur (optionnel)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "Le mieux adapté"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "Le mieux adapté : un modèle qui voit les images"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "Le mieux adapté : modèle rapide pour une demande simple"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "Le mieux adapté : resté sur le modèle de cette discussion"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "Le mieux adapté : modèle puissant pour une demande plus difficile"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

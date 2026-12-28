@@ -6,10 +6,16 @@ import type {
   ModelRoleSettings,
   SettingsScope,
 } from "@lares/contracts";
-import { backupChoiceKey, modelRoleConnectionId, usableModelId } from "@lares/contracts";
+import {
+  backupChoiceKey,
+  isBestModel,
+  modelRoleConnectionId,
+  usableModelId,
+} from "@lares/contracts";
 import type { PrismaClient } from "@lares/db";
 import {
   appliedModelRole,
+  findModelCredentialById,
   holdsUnspentCreditGrant,
   organizationForMember,
   organizationModelConnectionIn,
@@ -24,6 +30,7 @@ import {
   cheapestModelCreditOffering,
   modelCreditOfferings,
 } from "../model-credits/offerings.js";
+import { resolveBestModel } from "./best-model.js";
 import type { SavedDeploymentModel } from "./deployment-model.js";
 import { adminDeploymentModel } from "./deployment-model.js";
 import { modelProviderDefinition } from "./model-provider-registry.js";
@@ -174,6 +181,8 @@ export type MemberMainModel = ModelRoleChoice & {
   /** The connection that serves it; null when only the deployment can. */
   credential: ModelCredential;
   organizationConnectionId?: string;
+  /** The member chose "Best for the job"; these fields are the model standing for it. */
+  best?: boolean;
 };
 
 export async function selectedOrganizationModelConnection(
@@ -234,6 +243,19 @@ export async function resolveMemberMainModel(
   if (organization) return organization;
   const { primary } = await appliedModelRole(deps.prisma, scope, "main", requested);
   if (!primary) return null;
+  // Everything outside a reply uses one steady model, so reviews never follow each request's.
+  if (isBestModel(primary.provider, primary.modelId)) {
+    const best = await resolveBestModel(deps, scope);
+    if (!best) return null;
+    const { provider, modelId, credentialId } = best.model;
+    return {
+      provider,
+      modelId,
+      credentialId,
+      credential: await findModelCredentialById(deps.prisma, scope, credentialId, provider),
+      best: true,
+    };
+  }
   const credential = primary.creditOfferingId
     ? null
     : await findConnectedModelCredential(

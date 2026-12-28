@@ -27,7 +27,7 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
   const connected = await connectRun(services, hold, { records });
   const thread = await readThreadHistory(hold, { records });
   const loadedContext = await loadTurnContext(hold, { records, connected, thread });
-  const model = await startTurnModel(hold, { saved, records });
+  const model = await startTurnModel(hold, { saved, records, turnContext: loadedContext });
   if (!model) return;
   const computer = await prepareRunComputer(hold, {
     records,

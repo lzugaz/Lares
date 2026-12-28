@@ -4,6 +4,7 @@ import type { Actor, ModelSettings } from "@lares/contracts";
 import {
   ConnectionSetupError,
   canonicalPiProviderId,
+  isBestModel,
   selectCompatibleModelCredential,
   usableModelId,
 } from "@lares/contracts";
@@ -844,6 +845,12 @@ export async function validateBotModelChange(
 ): Promise<BotModelChangeResult> {
   const scope = { userId: input.userId, spaceId: input.spaceId };
   const { provider, model } = input;
+  if (model && isBestModel(provider, model)) {
+    const error = await bestModelChoiceError(deps.prisma, scope);
+    return error
+      ? { ok: false, error }
+      : { ok: true, provider, model, thinkingLevel: input.thinkingLevel ?? null };
+  }
   const credentialId = input.credentialId ?? null;
   const changing =
     provider !== input.current?.provider ||
@@ -1054,6 +1061,7 @@ export async function validateConnectedModelChoice(
   modelId: string,
   resolution: ConnectedModelResolution = {},
 ) {
+  if (isBestModel(provider, modelId)) return bestModelChoiceError(prisma, actor);
   if (resolution.hostedProvider && (await hasHostedModelCredits(prisma, actor, provider))) {
     return (
       modelCreditOfferings()
@@ -1080,6 +1088,15 @@ export async function validateConnectedModelChoice(
     credential,
     resolution,
   );
+}
+
+/** "Best for the job" picks among the member's own connections, so it needs one. */
+async function bestModelChoiceError(prisma: PrismaClient, actor: Pick<Actor, "userId">) {
+  const connected = await prisma.userModelCredential.findFirst({
+    where: { userId: actor.userId },
+    select: { id: true },
+  });
+  return connected ? undefined : PINNED_PROVIDER_NOT_CONNECTED;
 }
 
 async function validateSelectedModelChoice(
@@ -1225,6 +1242,7 @@ export function pinnedModelCredentialError(
   credential: { defaultModel: string | null } | null,
 ): string | undefined {
   if (!choice.modelProvider || !usableModelId(choice.modelId)) return undefined;
+  if (isBestModel(choice.modelProvider, choice.modelId)) return undefined;
   if (!credential) return PINNED_PROVIDER_NOT_CONNECTED;
   // The enabled list lives in the secret, so the run path checks openai-compatible and CLI ids.
   if (

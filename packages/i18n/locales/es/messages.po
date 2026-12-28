@@ -2591,6 +2591,10 @@ msgstr "Unirse automáticamente"
 msgid "Automated senders"
 msgstr "Remitentes automáticos"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Automático"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Disponible después de guardar"
@@ -2754,6 +2758,26 @@ msgstr "Token Bearer"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Token Bearer (opcional)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "El mejor para la tarea"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "El mejor para la tarea: un modelo que puede ver imágenes"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "El mejor para la tarea: modelo rápido para una petición sencilla"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "El mejor para la tarea: se mantuvo el modelo de este chat"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "El mejor para la tarea: modelo potente para una petición más difícil"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

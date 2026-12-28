@@ -1,6 +1,6 @@
 import type { ThinkingLevel } from "@lares/contracts";
 import { botModelKey, botModelPick, botModelState } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -42,7 +42,10 @@ export default function ChatModelScreen() {
   const state = ready
     ? botModelState({
         credentials: credentials.data,
-        catalog: catalog.data.map(localizeModelEntry),
+        catalog: withBestModel(catalog.data.map(localizeModelEntry), credentials.data, [
+          (pendingKey ?? savedKey).split("::")[0],
+          me.data.defaultProvider,
+        ]),
         me: me.data,
         modelKey: pendingKey ?? savedKey,
       })

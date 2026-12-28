@@ -188,6 +188,7 @@ function modelTurnRequest(
   const { script, state } = turn.ctx;
   const { effects } = turn.ctx.state;
   turn.ctx.state.servingModel = mainRunModel;
+  turn.ctx.state.reviewModel = turn.model.reviewModel;
   // The scripted runtime interprets the prompt as fixture commands. Entries picked for this turn
   // change with each request, so they stay out of the cacheable instructions on every trigger.
   const currentTurnDataInPrompt =
@@ -372,7 +373,11 @@ function modelTurnRequest(
             leaseOwner: workerId,
             leaseFence: fence,
           },
-          data: { modelProvider: provider, modelId },
+          data: {
+            modelProvider: provider,
+            modelId,
+            ...(turn.model.reviewModel ? { modelPick: null } : {}),
+          },
         });
         if (updated.count !== 1) {
           throw new Error("Run lease was lost before the backup model could be used");

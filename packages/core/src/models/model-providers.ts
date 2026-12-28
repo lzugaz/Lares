@@ -8,6 +8,7 @@ import type {
 } from "@lares/contracts";
 import {
   canonicalPiProviderId,
+  isBestModel,
   modelConnectionNames,
   normalizeOpenAiCompatibleBaseUrl,
   OPENAI_COMPATIBLE_PROVIDER_ID,
@@ -461,7 +462,21 @@ export function connectedModelChoices(
       label: withConnectionName(choice.modelLabel ?? choice.modelId, providerLabel),
     };
   });
+  // The server lists it once the member has models to choose between.
+  const best = catalog.find((entry) => isBestModel(entry.provider, entry.id));
   return [
+    ...(best
+      ? [
+          {
+            key: modelOptionKey(best.provider, best.id),
+            provider: best.provider,
+            modelId: best.id,
+            label: best.label,
+            modelLabel: best.label,
+            images: true,
+          },
+        ]
+      : []),
     ...connected,
     ...catalogChoices(catalog.filter((entry) => entry.managed && !entry.placeholder)).filter(
       unique,

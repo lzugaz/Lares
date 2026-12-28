@@ -172,7 +172,11 @@ export async function reviewToolCall(
       ? []
       : ((await bestEffort(
           "auto_review.serving_checker",
-          withoutDeclinedModels(deps, run, servingReviewChoices(ctx.state.servingModel)),
+          withoutDeclinedModels(
+            deps,
+            run,
+            servingReviewChoices(ctx.state.reviewModel ?? ctx.state.servingModel),
+          ),
         )) ?? []);
     const judge = await reviewWithBackups(
       [

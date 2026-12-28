@@ -12,10 +12,12 @@ import type {
   ThinkingLevel,
 } from "@lares/contracts";
 import {
+  BEST_MODEL,
   backupChoiceKey,
   canMoveModelRoleRow,
   connectedBackupOptions,
   filterRoleConnectProviders,
+  isBestModel,
   MAX_MODEL_BACKUPS,
   modelConnectionNames,
   modelRoleChoiceKey,
@@ -33,7 +35,7 @@ import {
   organizationModelRoleState,
   sameModelRoleChoice,
 } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -146,9 +148,15 @@ export function ModelRoleSettings({
   const backups = settings?.backups ?? [];
   const rows = primary ? [primary, ...backups] : backups;
   const busy = state.busy || state.stale || !settings;
-  const entryFor = (choice: ModelRoleChoice) =>
-    catalogEntryFor(state.catalog, choice.provider, choice.modelId);
   const localizedCatalog = state.catalog.map(localizeModelEntry);
+  // Only the main model can be "Best for the job".
+  const bestCatalog =
+    role === "main" ? withBestModel(localizedCatalog, credentials, [primary?.provider]) : [];
+  const best = bestCatalog.find((entry) => isBestModel(entry.provider, entry.id));
+  const entryFor = (choice: ModelRoleChoice) =>
+    best && isBestModel(choice.provider, choice.modelId)
+      ? best
+      : catalogEntryFor(state.catalog, choice.provider, choice.modelId);
   const options = connectedBackupOptions(localizedCatalog, credentials, role === "computer", false);
   const primaryOptions =
     role === "main" ? connectedBackupOptions(localizedCatalog, credentials, false, true) : options;
@@ -177,8 +185,13 @@ export function ModelRoleSettings({
   const deploymentName = deployment ? modelLabel(deployment) : null;
   // The deployment pays for its default, so it reads as included rather than as a provider bill.
   const included = state.settings?.deploymentIncluded ? t`Included` : undefined;
+  // No provider serves "Best for the job", so nothing is named beside it.
   const connectionName = (choice: ModelRoleChoice) =>
-    choice.creditOfferingId ? t`Lares credits` : namesFor(choice).connectionName;
+    isBestModel(choice.provider, choice.modelId)
+      ? ""
+      : choice.creditOfferingId
+        ? t`Lares credits`
+        : namesFor(choice).connectionName;
   const isPrimarySlot = (slot: Slot) => slot === "empty" || (slot === 0 && primary !== null);
 
   const organizationRead = rpcQuery("models/organizationConnections/available", undefined, spaceId);
@@ -327,6 +340,18 @@ export function ModelRoleSettings({
               },
             ]
           : []),
+        // Left out of the list narrowed to a connection that was just made.
+        ...(primarySlot && best && !narrowed
+          ? [
+              {
+                key: modelRoleChoiceKey({ provider: best.provider, modelId: best.id }),
+                label: best.label,
+                modelLabel: best.label,
+                provider: best.provider,
+                modelId: best.id,
+              },
+            ]
+          : []),
         ...pool
           .filter(
             (option) =>
@@ -392,7 +417,10 @@ export function ModelRoleSettings({
           void setPrimary(null);
           return;
         }
-        const option = picks.get(choice.key);
+        const option =
+          best && choice.key === modelRoleChoiceKey({ provider: best.provider, modelId: best.id })
+            ? { ...BEST_MODEL, creditOfferingId: undefined, credentialId: undefined }
+            : picks.get(choice.key);
         if (!option) return;
         const picked: ModelRoleChoice = {
           provider: option.provider,

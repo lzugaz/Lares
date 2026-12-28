@@ -215,6 +215,8 @@ export interface ScreenState {
 export interface RunState {
   /** The model and account now serving the turn, for judging what it wrote. */
   servingModel?: AgentRunRequest["model"];
+  /** Under "Best for the job", the steady model reviews fall back to, not this request's. */
+  reviewModel?: { provider: string; id: string; connectionId: string };
   routineItemNotes?: RoutineItemNote[];
   lease: RunLeaseState;
   computerUse: RunComputerUseState;

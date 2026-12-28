@@ -195,6 +195,7 @@ export {
   availableModelCreditOfferings,
 } from "./model-credits/routing.js";
 export * from "./models/ai-consent.js";
+export { resolveBestModel } from "./models/best-model.js";
 export { hostedModelCreditObserver } from "./models/credits/model-credit-observer.js";
 export * from "./models/credits/model-credit-reconciler.js";
 export * from "./models/deployment-model.js";

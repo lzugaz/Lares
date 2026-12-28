@@ -1,4 +1,4 @@
-import type { MessageModel, ModelSwitch } from "@lares/contracts";
+import type { MessageModel, ModelPick, ModelSwitch } from "@lares/contracts";
 import { t } from "@lingui/core/macro";
 
 /** The chat line for a run that moved to another model or account. */
@@ -16,4 +16,12 @@ export function modelSwitchLabel(
   if (reason === "limit") return t`${previous} hit its limit. Now using ${next}.`;
   if (reason === "sign_in") return t`${previous} couldn't sign in. Now using ${next}.`;
   return t`${previous} didn't answer. Now using ${next}.`;
+}
+
+/** Why "Best for the job" used a reply's model. */
+export function modelPickLabel(pick: ModelPick): string {
+  if (pick === "quick") return t`Best for the job: fast model for a quick request`;
+  if (pick === "hard") return t`Best for the job: strong model for a harder request`;
+  if (pick === "picture") return t`Best for the job: a model that can see pictures`;
+  return t`Best for the job: stayed on this chat's model`;
 }

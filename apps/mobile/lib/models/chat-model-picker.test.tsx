@@ -785,7 +785,8 @@ describe("chat model list", () => {
   it("checks the current model, filters by name or id, and returns the pick", async () => {
     mocks.params = { botId: "bot-fixture", value: "openrouter::vendor/model-2b" };
     await act(async () => root.render(<BotModelScreen />));
-    expect(rows()).toHaveLength(11);
+    // The connected models, and "Best for the job" to choose between them.
+    expect(rows()).toHaveLength(12);
     expect(mocks.setOptions.mock.lastCall![0].headerSearchBarOptions).toMatchObject({
       hideNavigationBar: false,
     });
@@ -835,7 +836,7 @@ describe("chat model list", () => {
     expect(nextList).not.toBe(emptyList);
     act(() => mocks.setOptions.mock.lastCall![0].headerSearchBarOptions.onCancelButtonPress());
     expect(container.querySelector("ul")).not.toBe(nextList);
-    expect(rows()).toHaveLength(11);
+    expect(rows()).toHaveLength(12);
   });
 
   it("says when nothing matches", async () => {

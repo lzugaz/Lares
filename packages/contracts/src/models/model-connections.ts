@@ -213,6 +213,16 @@ export function modelChoiceListSchema<T extends z.ZodType<ModelBackupChoice>>(ch
 }
 export const OPENAI_COMPATIBLE_PROVIDER_ID = "openai-compatible";
 
+/**
+ * "Best for the job", saved where a model is: the server picks among the member's connected
+ * models for each request. No provider serves it.
+ */
+export const BEST_MODEL = { provider: "lares", modelId: "best" } as const;
+
+export function isBestModel(provider: string | null | undefined, modelId?: string | null) {
+  return provider === BEST_MODEL.provider && modelId === BEST_MODEL.modelId;
+}
+
 export const MAX_ENABLED_MODEL_IDS = 500;
 
 /** An existing connection's id, null for a new one, or omitted for the provider's newest. */

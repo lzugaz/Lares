@@ -1,5 +1,5 @@
 import { botModelState } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ModelPickerList } from "../components/models/model-picker-list";
@@ -20,7 +20,10 @@ export default function BotModelScreen() {
     me.data && catalog.data && credentials.data
       ? botModelState({
           credentials: credentials.data,
-          catalog: catalog.data.map(localizeModelEntry),
+          catalog: withBestModel(catalog.data.map(localizeModelEntry), credentials.data, [
+            value.split("::")[0],
+            me.data.defaultProvider,
+          ]),
           me: me.data,
           modelKey: value,
         })

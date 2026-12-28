@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
 - **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
 - **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
+- **Best for the job.** A new choice in the model picker, for a bot, a chat or your main model. Lares picks among the models you have connected: a fast one for quick requests, a strong one for harder ones, one that can see for pictures, and it moves to the next when an account reaches its limit. It is off until you pick it. Hover over (on a phone, tap) a reply's model name to see why it was used.
 
 ### Fixed
 

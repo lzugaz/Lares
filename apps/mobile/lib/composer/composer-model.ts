@@ -1,7 +1,7 @@
 import { memberLimits } from "@lares/contracts";
 import type { ModelMark } from "@lares/core";
 import { botModelKey, botModelState } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { t } from "@lingui/core/macro";
 import { useRouter } from "expo-router";
@@ -67,7 +67,10 @@ export function composerModelChip(
   const modelKey = botModelKey(bot);
   const state = botModelState({
     credentials,
-    catalog: catalog.map(localizeModelEntry),
+    catalog: withBestModel(catalog.map(localizeModelEntry), credentials, [
+      modelKey.split("::")[0],
+      me?.defaultProvider,
+    ]),
     me,
     modelKey,
   });

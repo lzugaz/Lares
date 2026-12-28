@@ -4,6 +4,7 @@ import type { MessageModel, ModelRoleChoice, ModelSwitchReason } from "@lares/co
 import {
   AI_CONSENT_REQUIRED,
   creditOfferingFromConnectionId,
+  modelRoleChoiceKey,
   modelRoleConnectionId,
 } from "@lares/contracts";
 import {
@@ -42,6 +43,8 @@ export function runModelBackups(
   scripted: boolean,
   registerSecrets: (values: string[]) => void,
   fixedPrimaryConnection = false,
+  /** What "Best for the job" would use next, ahead of the member's own backups. */
+  next: ModelRoleChoice[] = [],
 ) {
   let backupChoices: Promise<ModelRoleChoice[]> | undefined;
   // A fixed primary connection must not silently switch to an account backup.
@@ -50,7 +53,17 @@ export function runModelBackups(
       scripted || fixedPrimaryConnection
         ? Promise.resolve([])
         : effectiveModelRole(deps.prisma, run, "main", defaults)
-            .then((role) => withoutDeclinedModels(deps, run, role.backups))
+            .then((role) =>
+              withoutDeclinedModels(deps, run, [
+                ...next,
+                ...role.backups.filter(
+                  (backup) =>
+                    !next.some(
+                      (choice) => modelRoleChoiceKey(choice) === modelRoleChoiceKey(backup),
+                    ),
+                ),
+              ]),
+            )
             .catch((error: unknown) => {
               getLogger().warn("Backup models could not be loaded", { runId: run.id, error });
               return [];

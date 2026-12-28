@@ -81,6 +81,11 @@ function catalogModels(): Models {
   return catalogModelsCache;
 }
 
+/** The bundled cards of a provider's models: what the catalog knows about each one. */
+export function providerModelCards(provider: string) {
+  return catalogModels().getModels(canonicalPiProviderId(provider));
+}
+
 function visionModel(provider: string, id: string) {
   const models = catalogModels();
   if (provider === CLAUDE_CODE_PROVIDER_ID) return claudeCodeModel(id, models);

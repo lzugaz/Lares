@@ -1648,6 +1648,8 @@ model Message {
   /// The model that wrote a bot message; null on older messages and on people's.
   modelProvider    String?
   modelId          String?
+  /// Why "Best for the job" used that model (ModelPickSchema); null otherwise.
+  modelPick        String?
   clientNonce      String?
   nativeCalendarSessionId String?
   nativeCalendarDeviceDigest String?
@@ -1762,6 +1764,8 @@ model Run {
   trigger              String
   modelProvider        String?
   modelId              String?
+  /// Why "Best for the job" chose this run's model; its replies copy it.
+  modelPick            String?
   thinkingLevel        String?
   // True when these columns are the model the run must keep. A later attempt
   // may record the model it used in the same columns without setting this.

@@ -422,7 +422,7 @@ export async function createThreadMessageInTransaction(
         runId: input.runId,
         // The run records the model it is on now, which a switch updates before the reply.
         ...(input.role === "bot" && run?.modelProvider && run.modelId
-          ? { modelProvider: run.modelProvider, modelId: run.modelId }
+          ? { modelProvider: run.modelProvider, modelId: run.modelId, modelPick: run.modelPick }
           : {}),
         clientNonce: input.clientNonce,
         nativeCalendarSessionId: input.nativeCalendarSessionId,
@@ -507,6 +507,7 @@ export async function assertRunCanWriteHistory(
       sourceMessageId: string | null;
       modelProvider?: string | null;
       modelId?: string | null;
+      modelPick?: string | null;
     }
   | undefined
 > {
@@ -525,6 +526,7 @@ export async function assertRunCanWriteHistory(
       sourceMessageId: true,
       modelProvider: true,
       modelId: true,
+      modelPick: true,
     },
   });
   if (!run || (run.status === "cancelled" && !options?.allowCancelled)) {

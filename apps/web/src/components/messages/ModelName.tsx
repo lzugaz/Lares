@@ -1,7 +1,7 @@
 import type { MessageModel, ModelSwitch } from "@lares/contracts";
 import { modelDisplayName } from "@lares/core";
 import { localizeModelEntry } from "@lares/i18n/model-provider";
-import { modelSwitchLabel } from "@lares/i18n/model-switch";
+import { modelPickLabel, modelSwitchLabel } from "@lares/i18n/model-switch";
 import { useQuery } from "@tanstack/react-query";
 import { useSpaceQueries } from "../../lib/query/query";
 
@@ -21,7 +21,8 @@ function useModelName() {
 }
 
 export function ModelName({ model }: { model: MessageModel }) {
-  return useModelName()(model);
+  const name = useModelName()(model);
+  return model.pick ? <span title={modelPickLabel(model.pick)}>{name}</span> : name;
 }
 
 export function ModelSwitchLine({ change }: { change: ModelSwitch }) {

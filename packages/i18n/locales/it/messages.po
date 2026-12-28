@@ -2585,6 +2585,10 @@ msgstr "Accesso automatico"
 msgid "Automated senders"
 msgstr "Mittenti automatici"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Automatico"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Disponibile dopo il salvataggio"
@@ -2748,6 +2752,26 @@ msgstr "Token Bearer"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Token Bearer (opzionale)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "Il più adatto"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "Il più adatto: un modello che vede le immagini"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "Il più adatto: modello veloce per una richiesta semplice"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "Il più adatto: è rimasto il modello di questa chat"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "Il più adatto: modello potente per una richiesta più difficile"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

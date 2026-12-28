@@ -10,6 +10,7 @@ import {
   GROUP_MEMBER_MAX,
   GROUP_MEMBER_MIN,
   isAttachmentImageMimeType,
+  isBestModel,
   ThinkingLevelSchema,
   TimeZoneSchema,
   UpdateGroupInput,
@@ -1376,6 +1377,7 @@ export function botModelLabel(
 
 export function modelLabel(provider: string | null, model: string | null): string {
   if (!provider || !model) return "Default model";
+  if (isBestModel(provider, model)) return "Best for the job";
   const catalog = [...listPiCatalog(), scriptedCatalogEntry];
   const catalogProvider = canonicalPiProviderId(provider);
   const entry = catalog.find((item) => item.provider === catalogProvider && item.id === model);

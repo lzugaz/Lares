@@ -58,6 +58,7 @@ import {
   appContract,
   canonicalPiProviderId,
   hasLab,
+  isBestModel,
   modelSupportsRole,
   OPENAI_COMPATIBLE_PROVIDER_ID,
 } from "@lares/contracts";
@@ -428,7 +429,8 @@ export function createRouterContext(deps: RouterDeps) {
     reads: CatalogReads = new Map(),
   ): Promise<ModelRoleView> => {
     const choice = role === "main" ? (view.primary ?? view.deploymentPrimary) : null;
-    if (!choice) return view;
+    // Pictures go to a connected model that sees, whenever one does.
+    if (!choice || isBestModel(choice.provider, choice.modelId)) return view;
     try {
       if (choice.creditOfferingId || (!view.primary && modelCreditOfferings())) {
         const offering = modelCreditOfferings()?.offerings.find(
@@ -601,6 +603,18 @@ export function createRouterContext(deps: RouterDeps) {
           !entry.thinkingLevels.includes(choice.thinkingLevel)
         )
           throw new UnsupportedThinkingLevelError();
+        continue;
+      }
+      // "Best for the job" names no provider; only the main model may be it.
+      if (role === "main" && isBestModel(choice.provider, choice.modelId)) {
+        const error = await validateConnectedModelChoice(
+          deps.prisma,
+          deps.secrets,
+          actor,
+          choice.provider,
+          choice.modelId,
+        );
+        if (error) throw new ORPCError("BAD_REQUEST", { message: error });
         continue;
       }
       // A row pinned to a connection runs only there, never on the deployment's.

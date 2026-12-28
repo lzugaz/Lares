@@ -2591,6 +2591,10 @@ msgstr "अपने-आप जुड़ें"
 msgid "Automated senders"
 msgstr "स्वचालित प्रेषक"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "स्वचालित"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "सहेजने के बाद उपलब्ध"
@@ -2754,6 +2758,26 @@ msgstr "बियरर टोकन"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "बियरर टोकन (वैकल्पिक)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "काम के लिए सबसे अच्छा"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "काम के लिए सबसे अच्छा: तस्वीरें देख सकने वाला मॉडल"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "काम के लिए सबसे अच्छा: आसान अनुरोध के लिए तेज़ मॉडल"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "काम के लिए सबसे अच्छा: इस चैट के मॉडल पर ही रहा"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "काम के लिए सबसे अच्छा: कठिन अनुरोध के लिए सशक्त मॉडल"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

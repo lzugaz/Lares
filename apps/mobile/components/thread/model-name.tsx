@@ -1,9 +1,10 @@
 import type { MessageBlock, MessageModel, ModelSwitch } from "@lares/contracts";
 import { modelDisplayName } from "@lares/core";
 import { localizeModelEntry } from "@lares/i18n/model-provider";
-import { modelSwitchLabel } from "@lares/i18n/model-switch";
+import { modelPickLabel, modelSwitchLabel } from "@lares/i18n/model-switch";
 import { typeScale } from "@lares/ui-tokens";
 import type { ComponentType } from "react";
+import { useState } from "react";
 import { Text, View } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import { rpcQuery } from "../../lib/query/query";
@@ -22,9 +23,16 @@ export function useModelName(enabled = true) {
 
 function ModelLabel({ model }: { model: MessageModel }) {
   const name = useModelName();
+  // Tapping the name says why "Best for the job" used this model.
+  const [explained, setExplained] = useState(false);
   return (
-    <Text style={{ color: mobileTokens().mutedForeground, ...typeScale.caption }}>
+    <Text
+      style={{ color: mobileTokens().mutedForeground, ...typeScale.caption }}
+      onPress={model.pick ? () => setExplained((shown) => !shown) : undefined}
+      accessibilityHint={model.pick ? modelPickLabel(model.pick) : undefined}
+    >
       {name(model)}
+      {explained && model.pick ? `\n${modelPickLabel(model.pick)}` : null}
     </Text>
   );
 }

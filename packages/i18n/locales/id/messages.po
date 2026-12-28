@@ -2585,6 +2585,10 @@ msgstr "Gabung otomatis"
 msgid "Automated senders"
 msgstr "Pengirim otomatis"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Otomatis"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Tersedia setelah disimpan"
@@ -2748,6 +2752,26 @@ msgstr "Token Bearer"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Token Bearer (opsional)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "Terbaik untuk tugasnya"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "Terbaik untuk tugasnya: model yang bisa melihat gambar"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "Terbaik untuk tugasnya: model cepat untuk permintaan singkat"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "Terbaik untuk tugasnya: tetap memakai model obrolan ini"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "Terbaik untuk tugasnya: model kuat untuk permintaan yang lebih sulit"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

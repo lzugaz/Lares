@@ -12,6 +12,7 @@ import {
   modelProviderAllowlist,
   ORGANIZATION_MODEL_CONNECTION_PREFIX,
   parseModelSecret,
+  resolveBestModel,
   resolveMemberMainModel,
   runModelChoice,
   runtimeModelAcceptsImages,
@@ -19,7 +20,7 @@ import {
   selectedOrganizationModelConnection,
 } from "@lares/adapters";
 import type { Actor, MessageBlock } from "@lares/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
+import { isBestModel, OPENAI_COMPATIBLE_PROVIDER_ID } from "@lares/contracts";
 import { MODEL_IMAGE_INPUT_ERROR, MODEL_IMAGE_INPUT_UNKNOWN } from "@lares/core";
 import type { PrismaClient } from "@lares/db";
 import { appliedModelRole, findModelCredential, findModelCredentialById } from "@lares/db";
@@ -73,6 +74,20 @@ export async function assertThreadImageInput(
           )
         : findModelCredential(prisma, actor, choice.modelProvider, choice.modelId)
       : null;
+  // "Best for the job" sends pictures to a connected model that sees them, when there is one.
+  if (!running && configuration) {
+    const chosen = override.modelProvider
+      ? isBestModel(override.modelProvider, override.modelId)
+      : (await resolveMemberMainModel({ prisma, secretStore: configuration.secrets }, actor))?.best;
+    const best =
+      chosen &&
+      (await resolveBestModel({ prisma, secretStore: configuration.secrets }, actor, {
+        fromPerson: true,
+        files: false,
+        pictures: true,
+      }));
+    if (best) return;
+  }
   const overrideCredential = await credentialFor(override);
   const selected = selectConfiguredModel({
     override,

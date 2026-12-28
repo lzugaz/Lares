@@ -14,7 +14,7 @@ import {
   DEFAULT_BOT_AVATAR_COLOR,
   MODEL_SEARCH_THRESHOLD,
 } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { typeScale } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
@@ -203,7 +203,10 @@ function BotSettings() {
   // Read each render, so model names follow a change of language.
   const modelState = botModelState({
     credentials,
-    catalog: catalog.map(localizeModelEntry),
+    catalog: withBestModel(catalog.map(localizeModelEntry), credentials, [
+      modelKey.split("::")[0],
+      me?.defaultProvider,
+    ]),
     me,
     modelKey,
   });

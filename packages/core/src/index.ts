@@ -141,6 +141,7 @@ export * from "./models/model-marks.js";
 export * from "./models/model-oauth.js";
 export * from "./models/model-probe.js";
 export * from "./models/model-providers.js";
+export * from "./models/model-ranking.js";
 export * from "./models/model-role-settings.js";
 export * from "./models/model-settings-form.js";
 export * from "./models/provider-settings-form.js";

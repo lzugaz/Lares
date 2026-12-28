@@ -10,6 +10,7 @@ import {
   backupChoiceKey,
   canAddModelRoleChoice,
   canonicalPiProviderId,
+  isBestModel,
   modelRoleChoiceKey,
   ThinkingLevelSchema,
 } from "@lares/contracts";
@@ -267,7 +268,9 @@ export async function writeModelRole(
   const primary =
     patch.primary === undefined ? current.primary : patch.primary && withThinking(patch.primary);
   // The primary already runs first, so a matching fallback would never be tried.
+  // "Best for the job" chooses the first model; as a fallback it would name nothing to run.
   const backups = requestedBackups
+    .filter((choice) => !isBestModel(choice.provider, choice.modelId))
     .map((choice, index) => withThinking(choice, index !== replacementIndex))
     .filter(
       (backup, index, list) =>

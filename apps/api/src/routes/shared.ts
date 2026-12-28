@@ -17,6 +17,7 @@ import {
   AccountChatPreferencesSchema,
   attachmentMaxBytes,
   attachmentMaxCount,
+  BEST_MODEL,
   canonicalPiProviderId,
   LAB_FEATURES,
   modelCreditsUsd,
@@ -86,7 +87,11 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     needsModel: setup.needsModel,
     defaultProvider: canonicalPiProviderId(setup.model?.provider ?? deps.env.defaultProvider),
     defaultModel: setup.model?.modelId ?? deps.env.defaultModel,
-    defaultCredentialId: setup.main?.credential?.id ?? null,
+    // Pickers name the choice itself, not the model that stands for it.
+    ...(setup.main?.best
+      ? { defaultProvider: BEST_MODEL.provider, defaultModel: BEST_MODEL.modelId }
+      : {}),
+    defaultCredentialId: setup.main?.best ? null : (setup.main?.credential?.id ?? null),
     // Set only while the active default is the deployment's own, running on host credentials.
     ...hostCredentials(
       !setup.main &&

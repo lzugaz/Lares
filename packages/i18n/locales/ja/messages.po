@@ -2591,6 +2591,10 @@ msgstr "自動参加"
 msgid "Automated senders"
 msgstr "自動送信者"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "自動"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "保存後に利用できます"
@@ -2754,6 +2758,26 @@ msgstr "Bearerトークン"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Bearerトークン（任意）"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "用途に最適"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "用途に最適: 画像を読めるモデル"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "用途に最適: 簡単な依頼には高速なモデル"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "用途に最適: このチャットのモデルを継続"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "用途に最適: 難しい依頼には高性能なモデル"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

@@ -10,7 +10,7 @@ import type {
 } from "@lares/contracts";
 import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@lares/contracts";
 import { botModelKey, botModelState, composerDraftKey } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import {
   BotAvatar,
   Button,
@@ -318,7 +318,10 @@ export function BotSettings({
     savedThinkingLevel,
   } = botModelState({
     credentials,
-    catalog: catalog.map(localizeModelEntry),
+    catalog: withBestModel(catalog.map(localizeModelEntry), credentials, [
+      modelKey.split("::")[0],
+      me?.defaultProvider,
+    ]),
     me,
     modelKey,
   });

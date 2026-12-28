@@ -44,6 +44,7 @@ import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-d
 import { userKnowledgeRoots } from "../../knowledge/knowledge-search.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
 import { approvedModelCreditOffering } from "../../model-credits/offerings.js";
+import { bestModelForRun } from "../../models/best-run.js";
 import { resolveDeploymentModel } from "../../models/deployment-model.js";
 import { servedLocally } from "../../models/endpoints/openai-compatible-url.js";
 import {
@@ -60,8 +61,6 @@ import { modelAcceptsImageInput } from "../../models/model-vision.js";
 import { ownerContactEnabled } from "../../owner-contact/owner-contact.js";
 import { paymentWalletConnected } from "../../payments/payment-wallets.js";
 import { phoneCallToolAccess } from "../../phone-calls/phone-call-tool-access.js";
-import { backOffRoutineAfterAccountError } from "../../routines/routine-backoff.js";
-import { pauseRoutineAfterRepeatedFailures } from "../../routines/routine-failure-pause.js";
 import { ROUTINE_MCP_EVENT_NOTE_START } from "../../routines/routine-watch.prompt.js";
 import { filterStrategicInitiativeTools } from "../../routines/strategic-initiative.js";
 import {
@@ -82,7 +81,7 @@ import { agentConnectionTools, builtinAgentTools } from "../../tools/builtin.too
 import { compactToolListing } from "../../tools/builtin-tool-bridge.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
 import { APPROVED_EFFECT_REPLAY_ORDER } from "../lifecycle/run-effects.js";
-import { createRunWorkspaceCheckpoint, failRunBeforeTurn } from "../lifecycle/run-lifecycle.js";
+import { createRunWorkspaceCheckpoint } from "../lifecycle/run-lifecycle.js";
 import {
   BUILTIN_AGENT_TOOL_NAMES,
   offersAgentConnectionTools,
@@ -111,6 +110,7 @@ import type { ConnectedRun, RunRecords, SavedTurn } from "./run-assembly-records
 import { runBrowserRouting } from "./run-browser-routing.js";
 import { lazyRunComputer } from "./run-computer.js";
 import { BOT_DIRECTORY_LIMIT } from "./run-instructions.prompt.js";
+import { modelFailureFor } from "./run-model-failure.js";
 import { resolvePageBrowser } from "./run-page-browser.js";
 import { runReplyMode } from "./run-replies.prompt.js";
 import { createRunTrustLoaders } from "./run-trust.js";
@@ -118,9 +118,9 @@ import { createRunTrustLoaders } from "./run-trust.js";
 /** Undefined when the run cannot start its model: it was failed instead of starting a turn. */
 export async function startTurnModel(
   hold: RunHold,
-  parts: { saved: SavedTurn; records: RunRecords },
+  parts: { saved: SavedTurn; records: RunRecords; turnContext: TurnContext },
 ) {
-  const { deps, run, runId, workerId, fence, attempt, secrets: runSecrets } = hold;
+  const { deps, run, runId, workerId, fence, secrets: runSecrets } = hold;
   const { pinnedTurnFailure, pinnedTurnModels } = parts.saved;
   const { bot, main, modelChoice, modelLocked, lockedTurnError, overrideCredential, settings } =
     parts.records;
@@ -133,7 +133,10 @@ export async function startTurnModel(
       (await memberHoldsUnspentCreditGrant(deps.prisma, run)),
   };
   const runtimeFallback = runtimeFallbackModel(deps.runtime);
+  const bestRun = await bestModelForRun(deps, parts, run, runDeployment?.provider);
+  const best = bestRun.pick;
   const pinError =
+    !best &&
     !pinnedTurnModels &&
     (run.modelPinned || modelLocked) &&
     !(
@@ -154,37 +157,20 @@ export async function startTurnModel(
         connectionId: pinnedTurnModels.main.connectionId,
         fixedPersonalConnection: pinnedTurnModels.main.fixedPersonalConnection,
       }
-    : selectConfiguredModel({
-        override: modelChoice,
-        overrideCredential,
-        main,
-        hostedProvider: (await modelCreditBillingEnabled(deps))
-          ? resolveDeploymentModel().provider
-          : undefined,
-        defaults,
-      });
+    : bestRun.selected
+      ? bestRun.selected
+      : selectConfiguredModel({
+          override: modelChoice,
+          overrideCredential,
+          main,
+          hostedProvider: (await modelCreditBillingEnabled(deps))
+            ? resolveDeploymentModel().provider
+            : undefined,
+          defaults,
+        });
   const selectedProvider = selected.provider ?? runtimeFallback?.provider;
   const selectedModelId = selected.id ?? runtimeFallback?.id;
-  // A missing or refused connection of the user's own fails every scheduled run alike.
-  const failRunBeforeModel = async (message: string, accountFailure = false) => {
-    const failed = await failRunBeforeTurn(
-      deps,
-      run,
-      bot.name,
-      { attemptId: attempt.id, workerId, fence },
-      message,
-    );
-    if (failed && run.trigger === "routine" && run.routineId) {
-      const ref = { routineId: run.routineId, userId: run.userId };
-      if (accountFailure) await backOffRoutineAfterAccountError(deps, ref);
-      // The model setup the user chose cannot start, which only they can change.
-      await pauseRoutineAfterRepeatedFailures(deps, {
-        ...ref,
-        spaceId: run.spaceId,
-        botId: run.botId,
-      });
-    }
-  };
+  const failRunBeforeModel = modelFailureFor(hold, bot.name);
   if (pinnedTurnFailure || lockedTurnError) {
     await failRunBeforeModel((pinnedTurnFailure ?? lockedTurnError)!, !lockedTurnError);
     return;
@@ -194,6 +180,7 @@ export async function startTurnModel(
     return;
   }
   if (
+    !best &&
     !pinnedTurnModels &&
     (run.modelPinned || modelLocked) &&
     (selected.provider !== modelChoice.modelProvider || selected.id !== modelChoice.modelId)
@@ -205,13 +192,14 @@ export async function startTurnModel(
   const registerRunSecrets = (values: string[]) => runSecrets.push(...values);
   const backups = runModelBackups(
     deps,
-    { ...run, modelPinned: run.modelPinned || modelLocked },
+    { ...run, modelPinned: !best && (run.modelPinned || modelLocked) },
     defaults,
     scripted,
     registerRunSecrets,
     modelLocked ||
       selected.fixedPersonalConnection ||
       selected.connectionId?.startsWith(ORGANIZATION_MODEL_CONNECTION_PREFIX),
+    bestRun.next,
   );
   const started = await startRunModel(
     deps,
@@ -245,10 +233,15 @@ export async function startTurnModel(
   runSecrets.push(...resolved.redact);
   // A pin stays as it was created. Unpinned runs still record the model they
   // used; modelPinned is what keeps that record from becoming the next choice.
-  if (!run.modelPinned) {
+  // A pin on "Best for the job" records what it chose, which a retry then keeps.
+  if (!run.modelPinned || best) {
     await deps.prisma.run.updateMany({
       where: { id: runId, status: "running", leaseOwner: workerId, leaseFence: fence },
-      data: { modelProvider: runModelProvider, modelId: runModelId },
+      data: {
+        modelProvider: runModelProvider,
+        modelId: runModelId,
+        ...bestRun.record?.(Boolean(started.switchedFrom)),
+      },
     });
   }
   return {
@@ -260,6 +253,7 @@ export async function startTurnModel(
     thinkingLevel,
     resolved,
     switchedFrom: started.switchedFrom,
+    reviewModel: bestRun.reviewModel,
   };
 }
 

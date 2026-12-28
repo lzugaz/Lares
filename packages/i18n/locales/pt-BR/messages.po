@@ -2591,6 +2591,10 @@ msgstr "Entrar automaticamente"
 msgid "Automated senders"
 msgstr "Remetentes automáticos"
 
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+msgid "Automatic"
+msgstr "Automático"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Available after saving"
 msgstr "Disponível após salvar"
@@ -2754,6 +2758,26 @@ msgstr "Token portador"
 #: apps/mobile/app/(settings)/mcp-server.tsx
 msgid "Bearer token (optional)"
 msgstr "Token portador (opcional)"
+
+#: packages/i18n/src/model-provider.ts
+msgid "Best for the job"
+msgstr "O melhor para a tarefa"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: a model that can see pictures"
+msgstr "O melhor para a tarefa: um modelo que vê imagens"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: fast model for a quick request"
+msgstr "O melhor para a tarefa: modelo rápido para um pedido simples"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: stayed on this chat's model"
+msgstr "O melhor para a tarefa: manteve o modelo desta conversa"
+
+#: packages/i18n/src/model-switch.ts
+msgid "Best for the job: strong model for a harder request"
+msgstr "O melhor para a tarefa: modelo forte para um pedido mais difícil"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Best quality"

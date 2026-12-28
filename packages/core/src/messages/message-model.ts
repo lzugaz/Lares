@@ -1,4 +1,5 @@
 import type { MessageModel, ModelCatalogEntry, ModelSwitchReason } from "@lares/contracts";
+import { isBestModel, ModelPickSchema } from "@lares/contracts";
 import { shortModelName } from "../bots/bot-model.js";
 import { normalizeRunError } from "../runs/run-error.js";
 
@@ -6,10 +7,16 @@ import { normalizeRunError } from "../runs/run-error.js";
 export function messageModel(row: {
   modelProvider?: string | null;
   modelId?: string | null;
+  modelPick?: string | null;
 }): MessageModel | undefined {
-  return row.modelProvider && row.modelId
-    ? { provider: row.modelProvider, modelId: row.modelId }
-    : undefined;
+  if (!row.modelProvider || !row.modelId || isBestModel(row.modelProvider, row.modelId))
+    return undefined;
+  const pick = ModelPickSchema.safeParse(row.modelPick);
+  return {
+    provider: row.modelProvider,
+    modelId: row.modelId,
+    ...(pick.success ? { pick: pick.data } : {}),
+  };
 }
 
 /** A model's friendly name from the catalog; a model outside it keeps the id its picker shows. */

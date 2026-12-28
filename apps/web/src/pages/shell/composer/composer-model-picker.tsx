@@ -1,6 +1,6 @@
 import type { Bot, ThinkingLevel } from "@lares/contracts";
 import { botModelKey, botModelPick, botModelState } from "@lares/core";
-import { localizeModelEntry } from "@lares/i18n/model-provider";
+import { localizeModelEntry, withBestModel } from "@lares/i18n/model-provider";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { Command, CommandGroup, CommandItem, CommandList, Kbd, toast } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
@@ -87,6 +87,10 @@ export function ComposerModelPicker({
   const savedKey = botModelKey(bot);
   const pendingModel = saveModel.pending ? saveModel.input : undefined;
   const modelPending = pendingModel !== undefined;
+  const offered = withBestModel(catalog.map(localizeModelEntry), credentials, [
+    (pendingModel ?? savedKey).split("::")[0],
+    me?.defaultProvider,
+  ]);
   const {
     shownKey,
     selectedName,
@@ -99,7 +103,7 @@ export function ComposerModelPicker({
     nothingConnected,
   } = botModelState({
     credentials,
-    catalog: catalog.map(localizeModelEntry),
+    catalog: offered,
     me,
     modelKey: pendingModel ?? savedKey,
   });
@@ -168,7 +172,7 @@ export function ComposerModelPicker({
       staysOpen={(key) =>
         botModelState({
           credentials,
-          catalog: catalog.map(localizeModelEntry),
+          catalog: offered,
           me,
           modelKey: key,
         }).thinkingLevels.length > 0
