@@ -55,9 +55,12 @@ function windows(open: FrontWindow[] = [editor], options: { stuck?: boolean } = 
   };
   const launch = vi.fn(async (_file: string, args: string[]) => {
     if (args.includes("shell:AppsFolder\\Chrome")) raise(chrome);
+    if (args.includes("shell:AppsFolder\\Fresh")) raise(window("w-4", "fresh", "Fresh"));
   });
   const read = vi.fn(async () => startMenu);
-  const openPage = vi.fn(async (_url: string) => undefined);
+  const openPage = vi.fn(async (_url: string) => {
+    if (!options.stuck) raise(window("w-2", "chrome", "Page - Google Chrome"));
+  });
   const openBrowser = vi.fn(async () => raise(window("w-3", "msedge", "New tab")));
   const apps = windowsInstalledApps({ systemRoot: "C:\\Windows", read, launch });
   const steps = hostScreenSteps({ front, apps, openPage, openBrowser });
@@ -190,6 +193,68 @@ describe("steps in front of the person on Windows", () => {
   });
 });
 
+describe("going to a page", () => {
+  const go: HostScreenStep = { kind: "url", url: "https://example.org/", currentTab: true };
+
+  /** A browser whose address box takes the address, then Return. */
+  function browser(options: { title?: string; reachable?: boolean; loads?: boolean } = {}) {
+    let title = options.title ?? "Inbox - Google Chrome";
+    const keys: string[] = [];
+    const openPage = vi.fn(async (_url: string) => {
+      title = "Opened - Google Chrome";
+    });
+    const steps = hostScreenSteps({
+      front: {
+        windows: async () => [window("w-2", "chrome", title)],
+        focus: async () => undefined,
+        atAddressBar: () => options.reachable !== false,
+        perform: async (_window, step) => {
+          keys.push(step.kind === "type" ? step.text : step.kind === "key" ? step.key : step.kind);
+          if (step.kind === "key" && step.key === "return" && options.loads !== false)
+            title = "Example - Google Chrome";
+        },
+      },
+      apps: windowsInstalledApps({ systemRoot: "C:\\Windows", read: async () => [] }),
+      openPage,
+    });
+    return { steps, keys, openPage };
+  }
+
+  it("says typing went unchecked, and a page that showed did not", async () => {
+    const pc = browser();
+    await expect(pc.steps.run(scope, [go, { kind: "type", text: "hi" }])).resolves.toEqual({
+      completed: 2,
+      unchecked: true,
+    });
+  });
+
+  it("goes there in the tab in use", async () => {
+    const pc = browser();
+    await expect(pc.steps.run(scope, [go])).resolves.toEqual({ completed: 1 });
+    expect(pc.keys).toEqual(["l", "https://example.org/", "delete", "return"]);
+    expect(pc.openPage).not.toHaveBeenCalled();
+  });
+
+  it("types nothing when the address box cannot be reached, and opens no tab instead", async () => {
+    const pc = browser({ reachable: false });
+    await expect(pc.steps.run(scope, [go])).resolves.toMatchObject({ problem: "no-effect" });
+    expect(pc.keys).toEqual(["l"]);
+    expect(pc.openPage).not.toHaveBeenCalled();
+  });
+
+  it("is not done when the page never comes", async () => {
+    const pc = browser({ loads: false });
+    await expect(pc.steps.run(scope, [go])).resolves.toMatchObject({ problem: "no-effect" });
+  });
+
+  it("leaves a tab showing Lares where it is", async () => {
+    const pc = browser({ title: "Lares - Google Chrome" });
+    await expect(pc.steps.run(scope, [go])).resolves.toEqual({ completed: 1 });
+    expect(pc.keys).toEqual([]);
+    expect(pc.openPage).toHaveBeenCalledWith("https://example.org/");
+  });
+});
+
 describe("installed Mac apps", () => {
   let root: string | undefined;
   afterEach(async () => {
@@ -206,9 +271,13 @@ describe("installed Mac apps", () => {
     );
     const run = vi.fn(async (_file: string, _args: string[]) => undefined);
     const apps: InstalledApps = macInstalledApps({ roots: [root], run });
+    let title = "New Tab";
+    run.mockImplementation(async (_file, args) => {
+      if (args.includes("https://example.com/")) title = "Example Domain";
+    });
     const front = {
       windows: async () => [
-        { id: "7", app: "Google Chrome", programs: ["google chrome", "com.google.chrome"] },
+        { id: "7", app: "Google Chrome", title, programs: ["google chrome", "com.google.chrome"] },
       ],
       perform: vi.fn(async () => undefined),
     };

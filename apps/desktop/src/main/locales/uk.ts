@@ -287,4 +287,39 @@ export const UK_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "Він не засинатиме із закритою кришкою, поки під’єднаний до мережі. Вимкнення «Завжди увімкнено» поверне цей параметр Windows.",
   "Turn On": "Увімкнути",
+  "Checking the download…": "Перевірка завантаженого файлу…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Не вдалося завантажити Docker Desktop. Перевірте з’єднання з інтернетом і спробуйте ще раз.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop — окрема програма компанії Docker, Inc. зі своїми умовами. Вона безкоштовна для особистого користування та невеликих компаній.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker попросить прийняти його умови у власному вікні.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker уже встановлюється. Lares продовжить, коли це завершиться.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Інсталятор Docker не завершив роботу. Спробуйте ще раз або завантажте Docker Desktop і запустіть його самостійно.",
+  "Download and install": "Завантажити та встановити",
+  "Downloading Docker Desktop…": "Завантаження Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Встановлення Docker Desktop. Це може тривати кілька хвилин…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares може сам налаштувати Docker Desktop — безкоштовну програму, яка йому потрібна.",
+  "Not now": "Не зараз",
+  "Read Docker’s terms": "Прочитати умови Docker",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "Перезавантажте комп’ютер і відкрийте Lares. Налаштування продовжиться саме.",
+  "Set up Docker for me": "Налаштувати Docker за мене",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "Розмір завантаження — близько 600 МБ. Windows може запитати дозвіл, і може знадобитися перезавантаження комп’ютера.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "Завантажений файл не підписаний Docker, тому Lares видалив його, не запускаючи. Завантажте Docker Desktop самостійно.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "На диску недостатньо вільного місця. Звільніть щонайменше {size} і спробуйте ще раз.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "Віртуалізацію вимкнено. Увімкніть її в налаштуваннях BIOS або UEFI комп’ютера й спробуйте ще раз.",
+  "Waiting for Windows to allow it…": "Очікування дозволу Windows…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows не надала дозволу. Спробуйте ще раз і виберіть «Так» або зверніться до адміністратора цього комп’ютера.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker потрібен WSL у Windows або його новіша версія. Виконайте wsl --install у PowerShell від імені адміністратора й перезавантажте комп’ютер.",
 };

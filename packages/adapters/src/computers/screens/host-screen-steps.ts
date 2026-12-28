@@ -32,6 +32,8 @@ export interface HostScreenFront {
   perform(window: FrontWindow, step: FrontStep, signal: AbortSignal): Promise<void>;
   /** Titles are read as they are now, so a step that changed nothing can be told. */
   verifies?: boolean;
+  /** Whether the keyboard is in the browser's address box. Absent where that cannot be told. */
+  atAddressBar?(): boolean;
 }
 
 const BROWSER =
@@ -46,6 +48,9 @@ const STEADY_LOOKS = 4;
 /** A browser that was closed starts from nothing. */
 const BROWSER_WAIT_MS = 10_000;
 const EFFECT_WAIT_MS = 1_500;
+const ADDRESS_WAIT_MS = 1_000;
+/** A tab showing Lares itself, which a page must never replace. */
+const OWN_TAB = /^Lares(?:$|\s+[-–—])/;
 /** An empty tab's title, which the tab beside it or after it carries too. */
 const BLANK_TAB =
   /^(?:new tab|new inprivate|new private|private browsing|start page|speed dial|mozilla firefox)\b/i;
@@ -75,7 +80,7 @@ export function hostScreenSteps(options: {
   }
 
   /** True when the app had no window before, so what opens is new. */
-  async function open(app: InstalledApp, needsWindow: boolean, signal: AbortSignal) {
+  async function open(app: InstalledApp, signal: AbortSignal) {
     // Opening an app needs no screen driver, so a missing one never stops it.
     const before = await front.windows(signal).catch((error) => {
       if (!(error instanceof HostScreenError)) throw error;
@@ -88,7 +93,6 @@ export function hostScreenSteps(options: {
     }
     await apps.start(app.launch);
     const fresh = before !== undefined && !already;
-    if (!needsWindow) return fresh;
     const known = app.programs.length > 0;
     await pollUntil(
       async () => {
@@ -155,7 +159,10 @@ export function hostScreenSteps(options: {
     const shown = windows.filter((window) => !window.minimized);
     const target = shown.find(isBrowser) ?? windows.find(isBrowser);
     if (!target) {
-      if (step.inBrowser === "open") return newBrowser(signal);
+      if (step.inBrowser === "open") {
+        await newBrowser(signal);
+        return true;
+      }
       throw new HostScreenError("No browser is open.", "no-browser");
     }
     if (target.id !== shown[0]?.id) await bringForward(target, signal);
@@ -165,10 +172,15 @@ export function hostScreenSteps(options: {
       return `${windows[0]?.id} ${windows.length} ${windows[0]?.title}`;
     };
     // A reload can leave all of that as it was, as can moving between two empty tabs.
-    const tells = front.verifies && step.key !== "r" && !BLANK_TAB.test(target.title ?? "");
+    // Without a title there is nothing to tell by.
+    const tells =
+      front.verifies &&
+      step.key !== "r" &&
+      Boolean(target.title) &&
+      !BLANK_TAB.test(target.title ?? "");
     const before = tells ? await sight() : "";
     await front.perform(target, step, signal);
-    if (!tells) return;
+    if (!tells) return false;
     await pollUntil(async () => (await sight()) !== before, {
       intervalMs: LOOK_AGAIN_MS,
       timeoutMs: EFFECT_WAIT_MS,
@@ -177,6 +189,61 @@ export function hostScreenSteps(options: {
         throw new HostScreenError("Nothing changed in the browser.", "no-effect");
       },
     });
+    return true;
+  }
+
+  /**
+   * Goes to a page in the browser tab in use. False where there is no such tab to use, or nothing
+   * to tell the address box by, and the page then opens as a new one.
+   */
+  async function replaceTab(
+    step: Extract<HostScreenStep, { kind: "url" }>,
+    browser: InstalledApp | undefined,
+    signal: AbortSignal,
+  ) {
+    const atAddressBar = front.atAddressBar;
+    if (!atAddressBar) return false;
+    const windows = await front.windows(signal);
+    const usable = windows.filter(
+      (window) =>
+        isBrowser(window) &&
+        (!browser || window.programs.some((program) => browser.programs.includes(program))),
+    );
+    const target = usable.find((window) => !window.minimized) ?? usable[0];
+    if (!target || OWN_TAB.test(target.title ?? "")) return false;
+    await bringForward(target, signal);
+    const press = (key: string, modifiers?: ("ctrl" | "cmd")[]) =>
+      front.perform(target, { kind: "key", key, ...(modifiers ? { modifiers } : {}) }, signal);
+    await press("l", ["ctrl"]);
+    await pollUntil(async () => atAddressBar(), {
+      intervalMs: LOOK_AGAIN_MS / 3,
+      timeoutMs: ADDRESS_WAIT_MS,
+      signal,
+      onTimeout: () => {
+        throw new HostScreenError("The browser's address bar could not be reached.", "no-effect");
+      },
+    });
+    const before = await front.windows(signal);
+    await front.perform(target, { kind: "type", text: step.url }, signal);
+    // Drops what the browser suggests after the address, so it goes where it says.
+    await press("delete");
+    await press("return");
+    await arrived(step.url, signal, step.url, before);
+    return true;
+  }
+
+  /** Fails unless the page came: something in front changed, or a window there names its site. */
+  async function arrived(
+    url: string,
+    signal: AbortSignal,
+    page: string | undefined,
+    before: readonly FrontWindow[],
+  ) {
+    if (await settled(signal, page, before)) return;
+    // Already on that page, its title stays as it was.
+    const site = new URL(url).hostname.replace(/^www\./, "").split(".")[0]!;
+    const now = (await shownWindows(signal))[0]?.title?.toLowerCase() ?? "";
+    if (!now.includes(site)) throw new HostScreenError("The page did not open.", "no-effect");
   }
 
   /** Waits for what was opened to come forward, and with `page` for that page to have loaded. */
@@ -204,7 +271,9 @@ export function hostScreenSteps(options: {
       return { key: `${window?.id} ${window?.title}`, title: window?.title ?? "" };
     };
     let last = await inFrontNow();
-    let changed = false;
+    // It may have changed before the first look here.
+    const first = before.find((window) => !window.minimized);
+    let changed = first !== undefined && `${first.id} ${first.title}` !== last.key;
     let steady = 0;
     await pollUntil(
       async () => {
@@ -223,6 +292,7 @@ export function hostScreenSteps(options: {
         onTimeout: () => true,
       },
     );
+    return changed;
   }
 
   return {
@@ -269,30 +339,33 @@ export function hostScreenSteps(options: {
       let completed = 0;
       /** A browser the step before started from nothing, with its own new tab. */
       let started = false;
+      /** Whether nothing says the latest step did anything. */
+      let unchecked = false;
       for (const [index, step] of steps.entries()) {
         signal.throwIfAborted();
         const startedBrowser = started;
         started = false;
+        let checked = true;
         try {
           if (step.kind === "open") {
             const app = found.get(step.app)!;
-            const fresh = await open(app, report || index < steps.length - 1, signal);
+            const fresh = await open(app, signal);
             started = fresh && BROWSER.test(app.name);
           } else if (step.kind === "key" && step.inBrowser) {
-            if (step.inBrowser !== "open" || !startedBrowser) await onTab(step, signal);
+            if (step.inBrowser !== "open" || !startedBrowser) checked = await onTab(step, signal);
           } else if (step.kind === "url") {
             const browser = step.browser ? found.get(step.browser) : undefined;
-            const before = report
-              ? await front.windows(signal).catch((error) => {
-                  if (!(error instanceof HostScreenError)) throw error;
-                  return [];
-                })
-              : [];
-            if (browser?.openPage) await apps.start(browser.openPage, step.url);
-            else await options.openPage(step.url);
-            // Later steps are for the page, so its browser gets a moment to come forward.
-            if (report || index < steps.length - 1)
-              await settled(signal, report ? step.url : undefined, before);
+            if (!(step.currentTab && (await replaceTab(step, browser, signal)))) {
+              const before = await front.windows(signal).catch((error) => {
+                if (!(error instanceof HostScreenError)) throw error;
+                return undefined;
+              });
+              if (browser?.openPage) await apps.start(browser.openPage, step.url);
+              else await options.openPage(step.url);
+              // Done means the page is there. Where windows cannot be read, nothing is claimed.
+              if (before) await arrived(step.url, signal, report ? step.url : undefined, before);
+              else checked = false;
+            }
           } else {
             const window = (await front.windows(signal)).find((open) => !open.minimized);
             if (!window)
@@ -301,16 +374,19 @@ export function hostScreenSteps(options: {
                 "no-window",
               );
             await front.perform(window, step, signal);
+            checked = step.kind === "window";
           }
         } catch (error) {
           if (!(error instanceof HostScreenError)) throw error;
           return hostScreenFailure(error, completed);
         }
         completed += 1;
+        unchecked = !checked;
       }
-      if (!report) return { completed };
+      const done = { completed, ...(unchecked ? { unchecked } : {}) };
+      if (!report) return done;
       const inFront = (await front.windows(signal)).find((open) => !open.minimized);
-      return { completed, ...(inFront ? { front: inFront.app } : {}) };
+      return { ...done, ...(inFront ? { front: inFront.app } : {}) };
     },
   };
 }

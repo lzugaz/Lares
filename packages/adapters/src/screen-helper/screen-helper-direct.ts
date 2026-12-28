@@ -36,7 +36,7 @@ interface DirectWork {
 }
 
 type DirectResult =
-  | { finished: true }
+  | { finished: true; unchecked?: boolean }
   | { finished: false; did: ScreenHelperStep[]; front?: string; missing?: string[] };
 
 type Part<K extends ScreenRequestPart["kind"]> = Extract<ScreenRequestPart, { kind: K }>;
@@ -72,6 +72,8 @@ export async function doDirectly(
   const did: ScreenHelperStep[] = [];
   let front: string | undefined;
   let changed = false;
+  /** Whether nothing says the last part did anything. */
+  let unchecked = false;
 
   const typed = (part: Part<"terminal">): HostScreenAction => ({
     kind: "type",
@@ -189,12 +191,15 @@ export async function doDirectly(
       did.push(...shown);
       front = result.front;
       changed = true;
+      unchecked = result.unchecked === true;
       continue;
     }
     front ??= await inFront(computer);
     if (!front) return { finished: false, did };
     if (!(part.kind === "terminal" ? await runCommands(part) : await click(part)))
       return { finished: false, did, front };
+    // Typed commands run out of sight; a click was found on the screen first.
+    unchecked = part.kind === "terminal";
   }
-  return { finished: true };
+  return { finished: true, ...(unchecked ? { unchecked } : {}) };
 }

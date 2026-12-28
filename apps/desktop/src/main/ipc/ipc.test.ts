@@ -244,6 +244,8 @@ describe("handleIpc", () => {
       "desktop.computer.requestAccess",
       "desktop.mcpBrowser.clear",
       "desktop.oauth.open",
+      "desktop.setup.docker.start",
+      "desktop.setup.docker.state",
       "desktop.setup.stack.start",
       "desktop.setup.stack.state",
       "desktop.setup.state",

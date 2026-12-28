@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
+  DesktopDockerSetupState,
   DesktopLocalStackState,
   DesktopReachability,
   DesktopSetup,
@@ -66,6 +67,9 @@ interface Harness {
   startResult: Deferred<DesktopLocalStackState>;
   starts: () => number;
   links: string[];
+  /** Docker setup calls the page made, and a way to push where the setup stands. */
+  dockerCalls: string[];
+  pushDockerState: (phase: DesktopDockerSetupState["phase"], message?: string) => void;
   /** Resolves the oldest pending `state` call, in call order. */
   resolveAppState: (saved: DesktopSetup | null) => void;
   /** Resolves the oldest pending `stack.state` call, in call order. */
@@ -79,7 +83,18 @@ interface Harness {
   resolveSave: (result: DesktopSetupResult) => void;
 }
 
-function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux"): Harness {
+function mount(
+  saved: DesktopSetup | null,
+  locale = ENGLISH,
+  platform = "linux",
+  dockerPhase: DesktopDockerSetupState["phase"] = "unavailable",
+): Harness {
+  const dockerState = (
+    phase: DesktopDockerSetupState["phase"],
+    message: string | null = null,
+  ): DesktopDockerSetupState => ({ phase, message, done: 0, total: 0 });
+  const dockerCalls: string[] = [];
+  let dockerListener: (state: DesktopDockerSetupState) => void = () => undefined;
   document.body.innerHTML = setupBody ?? "";
   const checkCalls: Array<Deferred<DesktopReachability>> = [];
   const startResult = deferred<DesktopLocalStackState>();
@@ -116,6 +131,19 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
       links.push(link);
       return Promise.resolve();
     },
+    docker: {
+      state: async () => dockerState(dockerPhase),
+      start: async () => {
+        dockerCalls.push("start");
+        return dockerState("downloading");
+      },
+      cancel: async () => {
+        dockerCalls.push("cancel");
+      },
+      onChange: (listener) => {
+        dockerListener = listener;
+      },
+    },
     stack: {
       state: () => {
         const call = deferred<DesktopLocalStackState>();
@@ -147,6 +175,8 @@ function mount(saved: DesktopSetup | null, locale = ENGLISH, platform = "linux")
     startResult,
     starts: () => starts,
     links,
+    dockerCalls,
+    pushDockerState: (phase, message) => dockerListener(dockerState(phase, message)),
     resolveAppState: (next) =>
       stateCalls.shift()?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, saved: next }),
     resolveStackState: (state) => stackStateCalls.shift()?.resolve(state),
@@ -164,8 +194,9 @@ async function boot(
   saved: DesktopSetup | null,
   locale = ENGLISH,
   platform = "linux",
+  dockerPhase?: DesktopDockerSetupState["phase"],
 ): Promise<Harness> {
-  const ui = mount(saved, locale, platform);
+  const ui = mount(saved, locale, platform, dockerPhase);
   await flush(); // init reaches its stack.state call only after its state await resumes
   ui.resolveStackState(stackState("idle"));
   await flush();
@@ -598,6 +629,62 @@ describe("setup", () => {
       expect(ui.starts() - before).toBe(starts);
     },
   );
+
+  it("sets Docker up only after a clear yes, and goes on by itself", async () => {
+    const ui = await boot(null, ENGLISH, "win32", "idle");
+    submitForm();
+    ui.startResult.resolve(stackState("docker-missing"));
+    await flush();
+    ui.resolveStackState(stackState("docker-missing"));
+    await flush();
+    const button = element<HTMLButtonElement>("continue");
+    expect(button.textContent).toBe("Set up Docker for me");
+    expect(element("docker-download").hidden).toBe(false);
+
+    submitForm();
+    await flush();
+    expect(element("docker-consent").hidden).toBe(false);
+    element<HTMLButtonElement>("docker-back").click();
+    expect(element("docker-consent").hidden).toBe(true);
+    element<HTMLButtonElement>("docker-terms").click();
+    expect(ui.dockerCalls).toEqual([]);
+    expect(ui.links).toEqual(["docker-terms"]);
+
+    submitForm();
+    submitForm();
+    await flush();
+    expect(ui.dockerCalls).toEqual(["start"]);
+    expect(button.hidden).toBe(true);
+    element<HTMLButtonElement>("docker-back").click();
+    expect(ui.dockerCalls).toEqual(["start", "cancel"]);
+
+    ui.pushDockerState("installing");
+    expect(element("docker-back").hidden).toBe(true);
+    expect(element("switch-mode").hidden).toBe(true);
+
+    const before = ui.starts();
+    ui.pushDockerState("installed");
+    await flush();
+    expect(ui.starts()).toBe(before + 1);
+  });
+
+  it.each([
+    ["failed", "Set up Docker for me", false],
+    ["restart", "Download Docker Desktop", true],
+  ] as const)("says why Docker setup ended in %s", async (phase, label, hidden) => {
+    const ui = await boot(null, ENGLISH, "win32", "idle");
+    submitForm();
+    ui.startResult.resolve(stackState("docker-missing"));
+    await flush();
+    ui.resolveStackState(stackState("docker-missing"));
+    await flush();
+
+    ui.pushDockerState(phase, "One sentence.");
+    expect(element("stack-phase").textContent).toBe("One sentence.");
+    const button = element<HTMLButtonElement>("continue");
+    expect(button.hidden).toBe(hidden);
+    if (!hidden) expect(button.textContent).toBe(label);
+  });
 
   it("looks for Docker again when asked, and drops the button once it is found", async () => {
     const ui = await boot(null, ENGLISH, "win32");

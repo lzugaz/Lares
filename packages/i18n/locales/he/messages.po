@@ -86,6 +86,11 @@ msgstr "{0, plural, one {דף #} two {# דפים} other {# דפים}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {סיסמה או מפתח #} two {# סיסמאות ומפתחות} other {# סיסמאות ומפתחות}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {תוצאה אחת} two {שתי תוצאות} other {# תוצאות}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9821,8 +9826,8 @@ msgid "Listening"
 msgstr "מאזין"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "מקשיב. אפשר לדבר או להקליד."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "מקשיב. אמרו „{sendWord}” או עצרו לרגע."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11479,6 +11484,10 @@ msgstr "ללא איפוס"
 msgid "No results"
 msgstr "אין תוצאות"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "עדיין אין תוצאות"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "עדיין אין רוטינות"
@@ -11876,6 +11885,10 @@ msgstr "בסדר, עוברים ל-{name}."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "תגובות ישנות יותר"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "הודעות ישנות יותר"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14733,7 +14746,6 @@ msgid "Search artifacts…"
 msgstr "חיפוש תוצרים…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "חיפוש בוטים"
 
@@ -14745,6 +14757,10 @@ msgstr "חיפוש בוטים, פעולות והגדרות"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "חיפוש לפי דומיין"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "חיפוש בצ׳אטים"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14907,6 +14923,11 @@ msgstr "באירוח עצמי"
 msgid "Self-hosting guide"
 msgstr "מדריך לאירוח עצמי"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "שלח"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15021,9 +15042,15 @@ msgstr "שולח…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "נשלח"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "נשלח."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

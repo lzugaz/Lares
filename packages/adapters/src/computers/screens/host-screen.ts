@@ -75,6 +75,8 @@ export const hostScreenStep = z.discriminatedUnion("kind", [
     kind: z.literal("url"),
     url: z.url({ protocol: /^https?$/ }).max(2_000),
     browser: app.optional(),
+    /** In the tab the person is on, rather than a new one. */
+    currentTab: z.boolean().optional(),
   }),
   z.object({
     kind: z.literal("key"),
@@ -187,7 +189,8 @@ export interface HostScreenFailure {
 }
 
 export type HostScreenRunResult =
-  | { completed: number; front?: string }
+  /** `unchecked`: the last step was sent, and nothing on screen says whether it worked. */
+  | { completed: number; front?: string; unchecked?: boolean }
   /** The apps a step named that are not installed. Nothing ran. */
   | { completed: 0; missing: string[] }
   /** Why the next step did not complete. Steps after it were not attempted. */

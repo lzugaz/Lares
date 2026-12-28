@@ -31,6 +31,13 @@
     }
   }
   translatePage();
+  // Too long for one line of HTML, which `translatePage` would need them on.
+  document.getElementById("docker-consent-program").textContent = t(
+    "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.",
+  );
+  document.getElementById("docker-consent-download").textContent = t(
+    "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.",
+  );
 
   const form = document.getElementById("setup");
   const serverUrl = document.getElementById("server-url");
@@ -54,6 +61,9 @@
   const heading = document.getElementById("heading");
   const subheading = document.getElementById("subheading");
   const switchMode = document.getElementById("switch-mode");
+  const dockerConsent = document.getElementById("docker-consent");
+  const dockerDownload = document.getElementById("docker-download");
+  const dockerBack = document.getElementById("docker-back");
   /** Snap installs cannot run the local stack, so there the server address is the only way in. */
   const thisComputerAvailable = bridge?.thisComputer !== false;
   if (!thisComputerAvailable) document.getElementById("mode-existing").checked = true;
@@ -74,6 +84,13 @@
   };
   /** The key the main process gives the model engine's download. */
   const ENGINE_DOWNLOAD = "ollama";
+  /** What Lares is doing while it sets up Docker Desktop itself. */
+  const DOCKER_SETUP_LABELS = {
+    downloading: t("Downloading Docker Desktop…"),
+    checking: t("Checking the download…"),
+    permission: t("Waiting for Windows to allow it…"),
+    installing: t("Installing Docker Desktop. This can take several minutes…"),
+  };
   const TERMINAL_PHASES = new Set([
     "idle",
     "docker-missing",
@@ -117,6 +134,10 @@
   let dockerRecheckTimer = null;
   /** True from a background look for Docker until it reports something other than its own check. */
   let dockerRechecking = false;
+  /** Setting up Docker for the person; `unavailable` where Lares only links to the download. */
+  let docker = { phase: "unavailable", message: null, done: 0, total: 0 };
+  /** True while the person reads what they are about to agree to. */
+  let consenting = false;
 
   function selectedMode() {
     const checked = form.querySelector('input[name="mode"]:checked');
@@ -150,6 +171,8 @@
     checkButton.hidden = mode !== "existing";
     // Only This computer can be waiting on Docker.
     recheckButton.hidden = true;
+    dockerBack.hidden = true;
+    consenting = false;
     continueButton.hidden = false;
     if (mode !== "new") continueButton.textContent = t("Continue");
     renderHeading();
@@ -316,7 +339,75 @@
     else if (phase === "failed") continueButton.textContent = t("Retry");
     else continueButton.textContent = t("Continue");
     setBusy(!TERMINAL_PHASES.has(phase));
+    renderDockerSetup(phase);
     if (waitingForDocker) scheduleDockerRecheck();
+  }
+
+  function settingUpDocker() {
+    return Object.hasOwn(DOCKER_SETUP_LABELS, docker.phase);
+  }
+
+  /** Lays what Lares is doing about Docker over the view of a stack still waiting for it. */
+  function renderDockerSetup(phase) {
+    const busy = settingUpDocker();
+    const restart = docker.phase === "restart" && isDockerPhase(phase);
+    const failed = docker.phase === "failed" && phase === "docker-missing";
+    const offer = !busy && !restart && docker.phase !== "unavailable" && phase === "docker-missing";
+    if (!offer) consenting = false;
+    const cancellable = docker.phase === "downloading" || docker.phase === "checking";
+    dockerConsent.hidden = !consenting;
+    dockerDownload.hidden = !offer || consenting;
+    dockerBack.hidden = !consenting && !cancellable;
+    dockerBack.textContent = busy ? t("Cancel") : t("Not now");
+
+    if (offer) {
+      continueButton.textContent = consenting
+        ? t("Download and install")
+        : t("Set up Docker for me");
+      recheckButton.hidden = consenting;
+      stackHint.hidden = consenting;
+      stackHint.textContent = t("Lares can set up Docker Desktop, a free app it needs, for you.");
+    }
+    if (restart || failed) {
+      stackPhase.textContent = docker.message;
+      if (failed) stackPhase.setAttribute("data-tone", "error");
+    }
+    if (restart) continueButton.hidden = true;
+    // The one sentence about what happened stands alone.
+    if (restart || failed) stackHint.hidden = true;
+    if (docker.phase === "installed" && phase === "docker-not-running") {
+      stackHint.hidden = false;
+      stackHint.textContent = t("Docker asks you to accept its terms in its own window.");
+    }
+    if (!busy) return;
+    stackPhase.textContent = DOCKER_SETUP_LABELS[docker.phase];
+    stackPhase.removeAttribute("data-tone");
+    continueButton.hidden = true;
+    recheckButton.hidden = true;
+    stackHint.hidden = true;
+    switchMode.hidden = true;
+    const { done, total } = docker;
+    stackProgress.hidden = total === 0;
+    if (total === 0) return;
+    const percent = ((done / total) * 100).toFixed(1);
+    stackProgressFill.style.width = `${percent}%`;
+    stackProgress.setAttribute("aria-valuenow", percent);
+    stackDetail.textContent = t("{done} of {total}", {
+      done: formatBytes(done),
+      total: formatBytes(total),
+    });
+  }
+
+  function onDockerSetup(next) {
+    const before = docker.phase;
+    docker = next;
+    // Docker is on disk now, so setup goes on: it finds Docker, opens it and starts Lares.
+    if (next.phase === "installed" && before !== "installed" && selectedMode() === "new") {
+      dockerRechecking = false;
+      void runStack();
+    } else if (selectedMode() === "new" && lastStack !== null) {
+      renderStack(lastStack);
+    }
   }
 
   function renderDockerHelp(phase) {
@@ -337,6 +428,8 @@
     dockerRecheckTimer = setTimeout(() => {
       dockerRecheckTimer = null;
       if (selectedMode() !== "new" || !isDockerPhase(lastStack?.phase)) return;
+      // A look now would open Docker while it is being installed, or before the restart it needs.
+      if (settingUpDocker() || docker.phase === "restart") return;
       dockerRechecking = true;
       // Rendering the settled phase schedules the next look while Docker is still unavailable;
       // a look whose start or state read failed schedules its own, so polling never just stops.
@@ -542,6 +635,19 @@
     void runStack();
   });
 
+  dockerBack.addEventListener("click", () => {
+    if (settingUpDocker()) {
+      void bridge.docker.cancel();
+      return;
+    }
+    consenting = false;
+    renderStack(lastStack);
+  });
+  dockerDownload.addEventListener("click", () => void bridge.openLink("docker-download"));
+  document
+    .getElementById("docker-terms")
+    .addEventListener("click", () => void bridge.openLink("docker-terms"));
+
   stackDetails.addEventListener("click", () => {
     detailsOpen = !detailsOpen;
     detailsOpenedByFailure = false;
@@ -565,10 +671,18 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const mode = selectedMode();
-    // Without Docker the main button is the download; setup keeps looking for Docker meanwhile.
-    if (mode === "new" && lastStack?.phase === "docker-missing")
-      void bridge.openLink("docker-download");
-    else if (mode === "new" && windows && lastStack?.phase === "docker-not-running")
+    // Without Docker the main button sets it up, after one screen that says what that means; where
+    // Lares cannot, it is the download. Setup keeps looking for Docker meanwhile.
+    if (mode === "new" && lastStack?.phase === "docker-missing") {
+      if (docker.phase === "unavailable") void bridge.openLink("docker-download");
+      else if (consenting) {
+        consenting = false;
+        void bridge.docker.start().then(onDockerSetup);
+      } else {
+        consenting = true;
+        renderStack(lastStack);
+      }
+    } else if (mode === "new" && windows && lastStack?.phase === "docker-not-running")
       // The background look picks Docker up once it answers.
       void bridge.openLink("docker-open");
     else if (mode === "new") void runStack();
@@ -601,6 +715,7 @@
     }
 
     watchStack();
+    bridge.docker.onChange(onDockerSetup);
     // Continue needs any saved choice before it can submit.
     setBusy(true);
     try {
@@ -622,6 +737,7 @@
       }
       // A relaunch with the stack down starts it before this window opens; show that
       // attempt instead of the saved mode, and follow it while it is still running.
+      docker = (await bridge.docker.state()) ?? docker;
       const stack = await bridge.stack.state();
       const attached = stack !== null && stack.phase !== "idle";
       if (attached) document.getElementById("mode-new").checked = true;

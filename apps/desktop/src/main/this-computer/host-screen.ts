@@ -23,6 +23,7 @@ import {
 } from "@lares/adapters/installed-apps";
 import type { ScreenDriverRelease } from "./screen-driver-releases.js";
 import { SCREEN_DRIVER_RELEASES } from "./screen-driver-releases.js";
+import { focusIsAddressBar } from "./windows/address-bar.js";
 import { windowsFront } from "./windows/front.js";
 import { readStartMenu } from "./windows/start-menu.js";
 import { windowsSystem } from "./windows/system.js";
@@ -190,6 +191,8 @@ export function createDesktopHostScreen(options: {
   locked: () => boolean;
   fitImage?: AgentDesktopHostScreenOptions["fitImage"];
   mark?: HostScreenMark;
+  /** Where an action clicks or types, for what shows it; never waited on. */
+  pointer?: (spot: { x: number; y: number }, click: boolean) => void;
   clearOfOwnWindows?: AgentDesktopHostScreenOptions["clearOfOwnWindows"];
   /** Opens a page in the person's usual browser. */
   openPage: (url: string) => Promise<void>;
@@ -205,6 +208,7 @@ export function createDesktopHostScreen(options: {
       connect: async () =>
         cuaDriverConnector({ command: await options.driver(), home: options.home })(),
       permissions: () => ensureScreenPermissions(options.permissions),
+      pointer: options.pointer,
       selfPid: process.pid,
     });
     screen = mac;
@@ -214,6 +218,7 @@ export function createDesktopHostScreen(options: {
     // Lists and drives windows itself; the downloaded driver only reads and clicks their rows.
     front = windowsFront({
       system,
+      ...(options.system ? {} : { atAddressBar: focusIsAddressBar }),
       selfPid: process.pid,
       clearOfOwnWindows: options.clearOfOwnWindows,
     });
@@ -229,6 +234,7 @@ export function createDesktopHostScreen(options: {
       fitImage: options.fitImage,
       clearOfOwnWindows: options.clearOfOwnWindows,
       mark: options.mark,
+      pointer: options.pointer,
     });
   } else return undefined;
   const unlocked = () => {

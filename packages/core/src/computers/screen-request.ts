@@ -77,7 +77,7 @@ const PROGRAMS =
 function searchPage(site: string, words: string): ScreenRequestPart | null {
   if (POINTS_AT.test(words)) return null;
   const url = SEARCH_SITES[site.toLowerCase()]!(encodeURIComponent(words));
-  return { kind: "steps", steps: [{ kind: "url", url }], confirm: false };
+  return { kind: "steps", steps: [{ kind: "url", url, currentTab: true }], confirm: false };
 }
 
 function terminal(said: string): ScreenRequestPart | null {

@@ -41,6 +41,8 @@ export interface CuaHostScreenOptions {
   selfPid: number;
   /** Absent where nothing can be drawn over the screen. */
   mark?: HostScreenMark;
+  /** Where an action clicks; never waited on. */
+  pointer?: (spot: { x: number; y: number }, click: boolean) => void;
   idleMs?: number;
 }
 
@@ -308,6 +310,17 @@ export function createCuaHostScreen(
 
   async function perform(found: Target, action: HostScreenAction, signal: AbortSignal) {
     const window = { pid: found.pid, window_id: found.windowId };
+    // Only a point in the picture is known on a Mac; a row from the tree shows the frame alone.
+    const picture = pictures.get(found.windowId);
+    if (action.kind === "click" && action.x !== undefined && action.y !== undefined)
+      if (picture && found.bounds)
+        options.pointer?.(
+          {
+            x: found.bounds.x + (action.x * found.bounds.width) / picture.width,
+            y: found.bounds.y + (action.y * found.bounds.height) / picture.height,
+          },
+          true,
+        );
     switch (action.kind) {
       case "click": {
         const element_token = token(found, action.element);
@@ -428,6 +441,7 @@ export function createCuaHostScreen(
 
   const front: HostScreenFront = {
     windows: frontWindows,
+    verifies: true,
     async perform(window: FrontWindow, step: FrontStep, signal) {
       const pid = Number(window.id);
       const press = (key: string, modifiers: readonly string[] = []) =>
