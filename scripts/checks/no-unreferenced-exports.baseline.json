@@ -88,7 +88,6 @@
   "apps/desktop/src/main/updates/auto-update.ts:DownloadVerifier",
   "apps/desktop/src/main/updates/auto-update.ts:DownloadedUpdate",
   "apps/desktop/src/main/updates/auto-update.ts:ShouldCheckOptions",
-  "apps/desktop/src/main/updates/auto-update.ts:UpdaterEnvironment",
   "apps/desktop/src/main/updates/auto-update.ts:UpdaterFailure",
   "apps/desktop/src/main/updates/linux-update-signature.ts:SignatureFetch",
   "apps/mobile/components/bots/bot-template-icon.tsx:BOT_TEMPLATES_SYMBOL",

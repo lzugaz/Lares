@@ -295,6 +295,12 @@ export const IT_MESSAGES: Record<string, string> = {
     "Guardare la finestra in primo piano quando premi la scorciatoia?",
   "Let {bot} use this computer until you stop?":
     "Consentire a {bot} di usare questo computer finché non lo fermi?",
+  "The Microsoft Store updates Lares.": "Il Microsoft Store aggiorna Lares.",
+  "Lares can't start yet": "Lares non può ancora avviarsi",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Su questo computer è aperta un’altra copia di Lares. Chiudila dall’icona vicino all’orologio, poi riapri Lares.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares non è riuscito a copiare le tue impostazioni dall’altra copia presente su questo computer. Chiudila, libera spazio su disco, poi riapri Lares.",
   "Always on": "Sempre acceso",
   "Keep this computer on?": "Tenere acceso questo computer?",
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":

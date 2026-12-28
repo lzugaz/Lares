@@ -271,6 +271,12 @@ export const HI_MESSAGES: Record<string, string> = {
   "Look at the window in front when you press the shortcut?": "शॉर्टकट दबाने पर सामने की विंडो देखें?",
   "Let {bot} use this computer until you stop?":
     "जब तक आप न रोकें, {bot} को इस कंप्यूटर का उपयोग करने दें?",
+  "The Microsoft Store updates Lares.": "Microsoft Store, Lares को अपडेट करता है।",
+  "Lares can't start yet": "Lares अभी शुरू नहीं हो सकता",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "इस कंप्यूटर पर Lares की एक और कॉपी खुली है। घड़ी के पास वाले आइकन से उसे बंद करें, फिर Lares दोबारा खोलें।",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares इस कंप्यूटर पर मौजूद दूसरी कॉपी से आपकी सेटिंग कॉपी नहीं कर सका। उसे बंद करें, डिस्क में जगह खाली करें, फिर Lares दोबारा खोलें।",
   "Always on": "हमेशा चालू",
   "Keep this computer on?": "इस कंप्यूटर को चालू रखें?",
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":

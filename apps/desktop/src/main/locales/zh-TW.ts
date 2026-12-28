@@ -261,6 +261,12 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "執行 Lares 需要一個名為 Docker Desktop 的免費 App。請下載、安裝並開啟一次，之後 Lares 會自動繼續。",
   "Look at the window in front when you press the shortcut?": "按下快速鍵時查看最前面的視窗？",
   "Let {bot} use this computer until you stop?": "允許 {bot} 使用這台電腦，直到你停止嗎？",
+  "The Microsoft Store updates Lares.": "Lares 由 Microsoft Store 更新。",
+  "Lares can't start yet": "Lares 暫時無法啟動",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "這台電腦上還開著另一個 Lares。請從時鐘旁的圖示結束它，然後重新開啟 Lares。",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares 無法從這台電腦上的另一份複本複製你的設定。請關閉它並釋放磁碟空間，然後重新開啟 Lares。",
   "Always on": "永遠開啟",
   "Keep this computer on?": "讓這台電腦保持開啟？",
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
