@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Search finds any message in your chats with every bot and group, newest first, with the words marked. Choose a result to open the chat at that message. Older matches load on request, and Japanese, Chinese and Thai are found from inside a sentence.
+- **Web:** Cmd/Ctrl+Shift+F opens search, as it already did in the desktop app.
+
 ## [0.1.16] - 2026-12-28
 
 ### Added

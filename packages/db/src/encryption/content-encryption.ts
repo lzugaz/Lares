@@ -15,6 +15,7 @@ import {
   querySearchTokens,
   sealJson,
   searchTokens,
+  spacelessIndexToken,
 } from "./content-crypto.js";
 import type { ContentKeyRing, RowContext, SpaceSource } from "./content-keys.js";
 import { ROW_OWNER } from "./content-keys.js";
@@ -259,6 +260,8 @@ export interface ContentEncryption {
     query: string,
     domain: SearchTokenDomain,
   ): Promise<number[][]>;
+  /** One per key version: absent from messages indexed with Han pairs only. */
+  spacelessIndexTokens(spaceId: string): Promise<number[]>;
 }
 
 /** Undefined for clients built without content encryption (fakes and temp-table tests). */
@@ -662,6 +665,9 @@ export function withContentEncryption(prisma: PrismaClient, ring: ContentKeyRing
     async messageSearchTokens(spaceId, query, domain) {
       const keys = await ring.allFresh(spaceId);
       return keys.map((key) => querySearchTokens(key, query, domain));
+    },
+    async spacelessIndexTokens(spaceId) {
+      return (await ring.allFresh(spaceId)).map(spacelessIndexToken);
     },
   };
 

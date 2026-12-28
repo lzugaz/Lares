@@ -63,6 +63,7 @@ export * from "./encryption/credential-secrets.js";
 export * from "./history/content-export.js";
 export * from "./history/history-retention.js";
 export * from "./history/history-retrieval.js";
+export { CHAT_SEARCH_TEXT, chatSearchText } from "./history/history-text.js";
 export * from "./messaging/messaging.js";
 export * from "./models/model-credentials.js";
 export * from "./models/model-roles.js";

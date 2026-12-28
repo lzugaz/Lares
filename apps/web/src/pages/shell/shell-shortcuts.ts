@@ -142,7 +142,7 @@ export function shellShortcut(event: KeyboardEvent, host: ShortcutHost): ShellSh
   if (primary && event.shiftKey && !event.altKey) {
     // Browsers open a private window on this chord before the page sees it.
     if (host.desktop && key === "n") return { type: "new-group" };
-    if (host.desktop && key === "f") return { type: "search" };
+    if (key === "f") return { type: "search" };
     // Chrome opens its tab search on this chord before the page sees it.
     if (host.desktop && key === "a") return { type: "integrations" };
     if (key === "m") return { type: "model-picker" };
