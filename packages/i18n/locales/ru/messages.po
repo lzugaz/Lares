@@ -791,6 +791,30 @@ msgstr "{peer} пользователя {owner} хочет подключить�
 msgid "{picked} of {total}"
 msgstr "{picked} из {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous}: не удалось войти. Теперь используется {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous}: не удалось войти. Теперь используется другой аккаунт."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous}: нет ответа. Теперь используется {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous}: нет ответа. Теперь используется другой аккаунт."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous}: достигнут лимит. Теперь используется {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous}: достигнут лимит. Теперь используется другой аккаунт."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15212,7 +15236,9 @@ msgid "Show {label}"
 msgstr "Показать {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Показать все"
@@ -15236,6 +15262,11 @@ msgstr "Показать ключ"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "Показать клавиатуру"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Свернуть"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

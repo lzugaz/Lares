@@ -1,12 +1,16 @@
 import type { AgentRunModel, AgentRunRequest } from "@lares/adapter-kit";
 import { isModelCredentialRejected } from "@lares/adapter-kit";
-import type { ModelRoleChoice } from "@lares/contracts";
+import type { MessageModel, ModelRoleChoice, ModelSwitchReason } from "@lares/contracts";
 import {
   AI_CONSENT_REQUIRED,
   creditOfferingFromConnectionId,
   modelRoleConnectionId,
 } from "@lares/contracts";
-import { MISSING_MODEL_RUN_ERROR, MODEL_ACCESS_REQUIRED_RUN_ERROR } from "@lares/core";
+import {
+  MISSING_MODEL_RUN_ERROR,
+  MODEL_ACCESS_REQUIRED_RUN_ERROR,
+  modelSwitchReason,
+} from "@lares/core";
 import { memberHasModelAccess } from "@lares/db";
 import { getLogger } from "@lares/logging";
 import { HostedModelCreditsRequiredError } from "../../models/credits/model-credit-observer.js";
@@ -191,12 +195,23 @@ export async function startRunModel(
   } else if (await modelAccessDenied()) {
     return { failure: { message: MISSING_MODEL_RUN_ERROR, accountFailure: true } };
   }
-  start ??= await backups.startOnBackup();
+  let switchedFrom: (MessageModel & { reason: ModelSwitchReason }) | undefined;
+  if (!start) {
+    start = await backups.startOnBackup();
+    if (start && selected.provider && selected.id) {
+      switchedFrom = {
+        provider: selected.provider,
+        modelId: selected.id,
+        reason: retryPrimary ? "sign_in" : modelSwitchReason(primaryFailure.message),
+      };
+    }
+  }
   if (!start) {
     if (retryPrimary) throw retryPrimary;
     return { failure: primaryFailure };
   }
   return {
+    switchedFrom,
     start: {
       ...start,
       resolved: { ...start.resolved, fixedPersonalConnection: selected.fixedPersonalConnection },

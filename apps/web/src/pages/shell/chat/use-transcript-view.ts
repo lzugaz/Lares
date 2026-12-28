@@ -7,6 +7,7 @@ import {
   isActive,
   isRunWorking,
   waitingOnYou,
+  workingModel,
   workingRoutineName,
 } from "@lares/core";
 import type { GroupAvatarMember } from "@lares/ui-web";
@@ -106,6 +107,7 @@ export function useTranscriptView({
       running: workingRuns.length > 0,
       waiting: waitingOnYou(activeSnapshot, meId),
       workingBots,
+      workingModel: workingModel(workingRuns, activeSnapshot?.messages ?? []),
       workingRoutine: workingRoutineName(workingRuns),
       memberName: resolveMemberName,
       peerBot: resolveBot,

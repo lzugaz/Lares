@@ -786,6 +786,30 @@ msgstr "{peer} від {owner} хоче під'єднатися до вашого
 msgid "{picked} of {total}"
 msgstr "{picked} з {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous}: не вдалося ввійти. Тепер використовується {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous}: не вдалося ввійти. Тепер використовується інший обліковий запис."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous}: немає відповіді. Тепер використовується {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous}: немає відповіді. Тепер використовується інший обліковий запис."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous}: досягнуто ліміту. Тепер використовується {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous}: досягнуто ліміту. Тепер використовується інший обліковий запис."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15207,7 +15231,9 @@ msgid "Show {label}"
 msgstr "Показати {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Показати все"
@@ -15231,6 +15257,11 @@ msgstr "Показати ключ"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "Показати клавіатуру"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Згорнути"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

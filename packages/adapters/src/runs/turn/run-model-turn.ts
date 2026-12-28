@@ -37,6 +37,7 @@ import {
   offeredFleetTools,
 } from "../tools/run-tool-selection.js";
 import { applyTool } from "../tools/run-tools.js";
+import { announceModelSwitch } from "./model-switch-notice.js";
 import { consumeRunEvents } from "./run-turn.js";
 import { claimRunSteering } from "./run-turn-images.js";
 import { appendToolCompletionAudit, toolCompletionOutcome } from "./tool-completion-audit.js";
@@ -76,6 +77,15 @@ export async function runModelTurn(
         }),
       )
       .catch((error: unknown) => getLogger().warn("run.prompt_version_failed", { error }));
+    const { switchedFrom, runModelProvider, runModelId } = turn.model;
+    if (switchedFrom) {
+      const { reason, ...from } = switchedFrom;
+      await announceModelSwitch(ctx, {
+        from,
+        to: { provider: runModelProvider, modelId: runModelId },
+        reason,
+      });
+    }
     const runtimeEvents = deps.runtime.run(modelTurnRequest(services, hold, turn), {
       ...context,
       signal: AbortSignal.any([context.signal, ctx.runtimeAbortController.signal]),
@@ -345,7 +355,7 @@ function modelTurnRequest(
             );
           }
         : undefined,
-    onModelChange: async (provider, modelId, computerMode, model) => {
+    onModelChange: async (provider, modelId, computerMode, model, reason) => {
       const roleModel =
         [mainRunModel, computerModel].some(
           (model) => model?.provider === provider && model.id === modelId,
@@ -368,11 +378,18 @@ function modelTurnRequest(
           throw new Error("Run lease was lost before the backup model could be used");
         }
       }
+      const from = {
+        provider: activeModel["model.provider"],
+        modelId: activeModel["model.id"],
+      };
       activeModel["model.provider"] = provider;
       activeModel["model.id"] = modelId;
       // The used-up account must not keep judging what the bot may do.
       if (turn.ctx.live && model) followLiveModel(turn.ctx.live, model);
       if (!computerMode && model) turn.ctx.state.servingModel = model;
+      if (!computerMode && reason) {
+        await announceModelSwitch(turn.ctx, { from, to: { provider, modelId }, reason });
+      }
     },
     resumeFromCheckpoint: takeoverResume?.checkpoint,
     turnCheckpoint,

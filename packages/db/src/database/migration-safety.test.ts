@@ -16,6 +16,7 @@ const DROP =
 // This repository writes DDL through `DO $$ ... EXECUTE format('ALTER TABLE ...') $$`, where the
 // statement starts with `DO`, so the patterns above never see the DDL inside the literal.
 const DYNAMIC_DDL = /EXECUTE\s+(?:format\(\s*)?'\s*((?:[^']|'')*)'/gi;
+const DROP_ONE_TABLE = /^DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?("(?:[^"]|"")+"|[A-Za-z_][\w$]*)$/i;
 // No marker makes a rename safe: one of the two releases always reads the missing name.
 // Renaming a constraint is fine.
 const RENAME = /^ALTER\s+TABLE\b.*\bRENAME\s+(?!CONSTRAINT\b)/i;
@@ -159,6 +160,9 @@ function isUnsafeDdl(
   if (RENAME.test(code)) return true;
   if (hasUnsafeNullability(code, deferred, createdTables, tempTables)) return true;
   if (deferred) return false;
+  // A temporary table the migration made itself is invisible to the running release.
+  const dropped = DROP_ONE_TABLE.exec(code)?.[1];
+  if (dropped && tempTables.has(normalizeIdentifier(dropped))) return false;
   return DROP.test(code);
 }
 

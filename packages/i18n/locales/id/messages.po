@@ -785,6 +785,30 @@ msgstr "{peer} milik {owner} ingin terhubung ke bot Anda"
 msgid "{picked} of {total}"
 msgstr "{picked} dari {total}"
 
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} tidak bisa masuk. Sekarang memakai {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} tidak bisa masuk. Sekarang memakai akun lain."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} tidak menjawab. Sekarang memakai {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} tidak menjawab. Sekarang memakai akun lain."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} mencapai batasnya. Sekarang memakai {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} mencapai batasnya. Sekarang memakai akun lain."
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/paywall.tsx
 msgid "{price} / month"
@@ -15206,7 +15230,9 @@ msgid "Show {label}"
 msgstr "Tampilkan {label}"
 
 #: apps/mobile/components/bots/bot-member-picker.tsx
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Tampilkan semua"
@@ -15230,6 +15256,11 @@ msgstr "Tampilkan kunci"
 #: apps/mobile/components/computers/computer-keyboard-bar.tsx
 msgid "Show keyboard"
 msgstr "Tampilkan keyboard"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Tampilkan lebih sedikit"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"

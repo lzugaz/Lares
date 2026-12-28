@@ -1645,6 +1645,9 @@ model Message {
   replyTo          Message?  @relation("MessageReplies", fields: [replyToMessageId], references: [id], onDelete: SetNull)
   replies          Message[] @relation("MessageReplies")
   runId            String?
+  /// The model that wrote a bot message; null on older messages and on people's.
+  modelProvider    String?
+  modelId          String?
   clientNonce      String?
   nativeCalendarSessionId String?
   nativeCalendarDeviceDigest String?

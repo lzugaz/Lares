@@ -372,6 +372,7 @@ function reduce(prev: LiveThreadSnapshot, event: ThreadSnapshotEvent): LiveThrea
       blocks,
       botId: event.botId ?? (typeof payload.botId === "string" ? payload.botId : undefined),
       runId: event.runId,
+      ...modelFromPayload(payload, known),
       // An update can leave the call id out — the `end_call` marker does — so keep the one
       // the message already carries instead of dropping it out of its call.
       callId: typeof payload.callId === "string" ? payload.callId : known?.callId,
@@ -445,6 +446,15 @@ function runFromStartedEvent(
   };
 }
 
+/** The model the event names, else the one the row already had. */
+function modelFromPayload(
+  payload: Record<string, unknown>,
+  previous: LiveThreadMessage | undefined,
+): Pick<LiveThreadMessage, "model"> {
+  const model = (payload.model as ThreadMessage["model"] | undefined) ?? previous?.model;
+  return model ? { model } : {};
+}
+
 function liveRow(
   prev: LiveThreadSnapshot,
   event: ThreadSnapshotEvent,
@@ -458,6 +468,10 @@ function liveRow(
     blocks,
     botId: event.botId,
     runId: event.runId,
+    ...modelFromPayload(
+      event.payload ?? {},
+      prev.messages.find((message) => message.id === id),
+    ),
     createdAt: event.createdAt,
   };
 }
