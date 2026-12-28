@@ -54,7 +54,7 @@ These requests send no chats or files. The service that receives one sees your n
   updates from the Store.
 - Setting up Lares on your computer downloads its parts from GitHub's container registry, and local
   models from the Ollama registry when you choose one. Screen control, voice and some Mac parts are
-  downloaded from GitHub.
+  downloaded from GitHub, and the speech-to-text model from Hugging Face.
 - The Marketplace downloads its list from uselares.dev, without your account or any identifier.
 - Plugin catalogs are read from GitHub.
 - A server may ask GitHub whether it is out of date.
