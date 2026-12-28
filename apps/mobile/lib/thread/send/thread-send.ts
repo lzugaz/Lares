@@ -4,12 +4,10 @@ import {
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
 } from "@lares/contracts";
-import type { SlashActionId } from "@lares/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
   newClientId,
-  pageReply,
   replyTextWithComments,
   resolveComposerSendPlan,
 } from "@lares/core";
@@ -20,18 +18,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import type { ThreadComposerHandle } from "../../../components/composer/thread-composer";
 import { currentApiBase, rpc, selectedSpaceId } from "../../api/api";
-import type { MobileBot, MobileMessage, MobileSnapshot } from "../../api/mobile-types";
+import type { MobileMessage, MobileSnapshot } from "../../api/mobile-types";
 import { currentSessionGeneration, loadSessionToken } from "../../api/session";
 import { errorText } from "../../api/user-error";
-import { findSwitchTarget } from "../../calls/bot-switch";
 import { subscribeComposerOffer } from "../../composer/composer-offer";
 import { dateLocaleForUi } from "../../i18n/i18n";
 import { hapticImpact, hapticSuccess } from "../../native/haptics";
-import { chatSettingsRoute } from "../../navigation/chat-settings-route";
-import { cancelFocusPrompt } from "../../notifications/focus-prompt";
 import { resumeLiveNotifications } from "../../notifications/live-notifications";
-import { startWorkActivity } from "../../notifications/work-activity";
-import { takePageReply } from "../../pages/pages";
 import type { ThreadListScroll } from "../scroll/thread-list-scroll";
 import { answerThreadMessage } from "../thread-answer";
 import type { ThreadHistory } from "../thread-history";
@@ -47,7 +40,7 @@ const NO_QUOTES: readonly ArmedQuote[] = [];
 
 /**
  * What the chat sends: composer messages with their reply and attachments, retries, ask
- * answers and reactions, and slash actions.
+ * answers and reactions.
  */
 export function useThreadSend({
   botId,
@@ -58,14 +51,12 @@ export function useThreadSend({
   scroll,
   feedback,
   attachments,
-  mentionBotsRef,
   activeBotId,
   activeGroupId,
   isCurrentTarget,
   refresh,
   showLatest,
   markCaughtUp,
-  openBotChat,
   shownThreadIdRef,
 }: {
   botId?: string;
@@ -76,7 +67,6 @@ export function useThreadSend({
   scroll: ThreadListScroll;
   feedback: ReturnType<typeof useThreadFeedback>;
   attachments: ReturnType<typeof useThreadAttachments>;
-  mentionBotsRef: RefObject<MobileBot[]>;
   activeBotId: RefObject<string | undefined>;
   activeGroupId: RefObject<string | undefined>;
   isCurrentTarget: (botId: string | undefined, groupId: string | undefined) => boolean;
@@ -84,26 +74,19 @@ export function useThreadSend({
   showLatest: () => void;
   /** Clears the "New" divider: the user has caught up. */
   markCaughtUp: () => void;
-  openBotChat: (target: MobileBot, ring: boolean) => void;
   /** The bot's chat on screen before its snapshot loads. */
   shownThreadIdRef: RefObject<string | undefined>;
 }) {
   const { t } = useLingui();
   const router = useRouter();
   const navigation = useNavigation();
-  const {
-    attachmentKey,
-    pendingAttachments,
-    setPendingAttachments,
-    setAttachmentNotice,
-    importingShare,
-  } = attachments;
+  const { attachmentKey, pendingAttachments, setPendingAttachments, setAttachmentNotice } =
+    attachments;
   const { setError } = feedback;
   const composerRef = useRef<ThreadComposerHandle>(null);
   const [replyTarget, setReplyTarget] = useState<MobileMessage | null>(null);
   const [replyQuotes, setReplyQuotes] = useState<readonly ArmedQuote[]>(NO_QUOTES);
   const [quoteTarget, setQuoteTarget] = useState<MobileMessage | null>(null);
-  const replyPage = useRef<{ id: string; title: string } | null>(null);
   const preparingSend = useRef(false);
 
   // attachmentKey tells a bot's shared and private chats apart, so a quote never crosses them.
@@ -112,22 +95,9 @@ export function useThreadSend({
     setReplyTarget(null);
     setReplyQuotes(NO_QUOTES);
     setQuoteTarget(null);
-    replyPage.current = null;
     setAttachmentNotice(null);
     setError(null);
   }, [threadKey, attachmentKey]);
-
-  /** A reply tapped on one of this chat's pages lands in the composer unsent, about that page. */
-  const receivePageReply = useCallback(() => {
-    const handle = composerRef.current;
-    const reply = handle ? takePageReply(threadKey) : null;
-    if (!handle || !reply) return;
-    handle.addReply(reply.text);
-    // The page is what it answers now, not a message picked before the page opened.
-    setReplyTarget(null);
-    setReplyQuotes(NO_QUOTES);
-    replyPage.current = reply.page;
-  }, [threadKey]);
 
   /** Arms these quotes; the first one's message is the reply target. */
   function armQuotes(quotes: readonly ArmedQuote[]) {
@@ -168,22 +138,6 @@ export function useThreadSend({
         : undefined,
     [threadKey],
   );
-  const composerEmptied = useCallback(() => {
-    replyPage.current = null;
-  }, []);
-
-  function runSlashAction(action: SlashActionId) {
-    if (action === "chat-settings") {
-      const settings = chatSettingsRoute({ groupId, botId });
-      if (settings) router.push(settings);
-      return;
-    }
-    router.push({
-      pathname: "/account",
-      params: action === "settings-usage" ? { focus: "usage" } : undefined,
-    });
-  }
-
   function followOwnSend() {
     // Writing in the chat means the user has caught up, so the "New" divider goes.
     markCaughtUp();
@@ -192,7 +146,7 @@ export function useThreadSend({
   }
 
   async function send() {
-    if (readOnly || importingShare.current) return;
+    if (readOnly) return;
     const initialBotTarget = botId;
     const initialGroupTarget = groupId;
     if ((!initialBotTarget && !initialGroupTarget) || preparingSend.current) return;
@@ -217,14 +171,6 @@ export function useThreadSend({
       hasAttachments: attachments.length > 0 || replyQuotes.length > 0,
     });
     if (plan.isNoOp) return;
-    const typedSwitch =
-      initialBotTarget && attachments.length === 0 && replyQuotes.length === 0
-        ? findSwitchTarget(plan.trimmed, mentionBotsRef.current)
-        : undefined;
-    if (typedSwitch && typedSwitch.id !== initialBotTarget) {
-      openBotChat(typedSwitch, false);
-      return;
-    }
     preparingSend.current = true;
     hapticImpact();
     try {
@@ -246,14 +192,7 @@ export function useThreadSend({
     );
     const groupTarget = plan.rerouteGroupId ?? initialGroupTarget;
     const botTarget = reroutedToGroup ? undefined : initialBotTarget;
-    // As on the web: a page's reply goes to its card here, or names the page when none is loaded.
-    const messages = history.snapRef.current?.messages ?? [];
-    const fromPage =
-      plan.shouldSend && !reroutedToGroup
-        ? pageReply(plan.trimmed, messages, replyPage.current, replyTarget?.id)
-        : { text: plan.trimmed };
-    const pageCard = messages.find((message) => message.id === fromPage.replyToMessageId);
-    const sentQuotes = (pageCard || reroutedToGroup ? NO_QUOTES : replyQuotes).map(
+    const sentQuotes = (reroutedToGroup ? NO_QUOTES : replyQuotes).map(
       ({ message, text, comment }) => ({
         messageId: message.id,
         text,
@@ -265,7 +204,7 @@ export function useThreadSend({
       !messageTextFits(
         replyTextWithComments(
           sentQuotes.map((quote) => quote.comment),
-          fromPage.text,
+          plan.trimmed,
         ),
       )
     ) {
@@ -273,7 +212,7 @@ export function useThreadSend({
       Alert.alert(t`Failed to send message`, t`Messages can be up to ${limit} characters.`);
       return;
     }
-    const typedText = fromPage.text === plan.trimmed ? submitted.promptText : fromPage.text;
+    const typedText = submitted.promptText;
     let attempt: SendAttempt;
     try {
       attempt = feedback.sendAttempt({
@@ -284,18 +223,15 @@ export function useThreadSend({
               typedText,
             )
           : typedText,
-        replyPreview: pageCard
-          ? previewMessageText(pageCard)
-          : (sentQuotes[0]?.text ?? (replyTarget ? previewMessageText(replyTarget) : null)),
+        replyPreview: sentQuotes[0]?.text ?? (replyTarget ? previewMessageText(replyTarget) : null),
         initialBotTarget,
         botTarget,
         groupTarget,
         reroutedToGroup,
-        plan: { ...plan, trimmed: fromPage.text },
+        plan,
         attachments,
-        replyTargetId: pageCard?.id ?? (sentQuotes.length ? undefined : replyTarget?.id),
+        replyTargetId: sentQuotes.length ? undefined : replyTarget?.id,
         ...(sentQuotes.length ? { replyQuotes: sentQuotes } : {}),
-        fromPage: pageCard ? true : undefined,
         expectedThreadId: botTarget ? initialThreadId : undefined,
       });
     } catch (error) {
@@ -308,7 +244,6 @@ export function useThreadSend({
     );
     setReplyTarget(null);
     setReplyQuotes(NO_QUOTES);
-    replyPage.current = null;
     setAttachmentNotice(null);
     followOwnSend();
     await deliver(attempt);
@@ -324,16 +259,7 @@ export function useThreadSend({
   }
 
   function afterDelivered(attempt: SendAttempt) {
-    const { initialBotTarget, botTarget, groupTarget, reroutedToGroup, plan } = attempt.payload;
-    if (initialBotTarget) cancelFocusPrompt(initialBotTarget);
-    const target = groupTarget ? { groupId: groupTarget } : botTarget ? { botId: botTarget } : null;
-    if (attempt.acceptedRun && target && attempt.spaceId) {
-      startWorkActivity({
-        title: mentionBotsRef.current?.find((bot) => bot.id === botTarget)?.name ?? "",
-        spaceId: attempt.spaceId,
-        target,
-      });
-    }
+    const { botTarget, groupTarget, reroutedToGroup, plan } = attempt.payload;
     const generation = currentSessionGeneration();
     const apiBase = currentApiBase();
     const spaceId = selectedSpaceId();
@@ -440,12 +366,9 @@ export function useThreadSend({
     setQuoteComment,
     quoteTarget,
     setQuoteTarget,
-    receivePageReply,
-    composerEmptied,
     send,
     retry,
     answer,
     react,
-    runSlashAction,
   };
 }

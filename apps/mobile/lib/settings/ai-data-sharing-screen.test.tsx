@@ -6,7 +6,7 @@ import { act, useEffect } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import AiDataSharing from "../../app/(settings)/ai-data-sharing";
+import AiDataSharing from "../../app/ai-data-sharing";
 import { queryClient, resetRpcQueries } from "../query/query";
 
 type AlertButton = { text: string; onPress?: () => void };

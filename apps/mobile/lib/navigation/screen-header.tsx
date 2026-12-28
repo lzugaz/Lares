@@ -19,7 +19,7 @@ export type ScreenHeaderAction = {
   prominence?: "primary" | "secondary" | "destructive";
 };
 
-export type ScreenHeaderIconActionProps = {
+type ScreenHeaderIconActionProps = {
   label: string;
   symbol: SFSymbol;
   disabled: boolean;
@@ -36,7 +36,7 @@ type ScreenHeaderIconAction = {
   Fallback: ComponentType<ScreenHeaderIconActionProps>;
 };
 
-export type ScreenHeaderMenuProps = {
+type ScreenHeaderMenuProps = {
   label: string;
   items: readonly { id: string; label: string; selected?: boolean }[];
   onSelect: (id: string) => void;

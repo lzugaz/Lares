@@ -21,7 +21,7 @@ export type SignedInAccount = { userId: string; email: string };
  * An account parked on this device, listed so it can be switched back to, with the headers its
  * server needs: the saved-server list may no longer hold that server.
  */
-export type ParkedAccount = SignedInAccount & {
+type ParkedAccount = SignedInAccount & {
   apiBase: string;
   headers: Record<string, string>;
   leftAt: number;
@@ -153,11 +153,6 @@ const listeners = new Set<() => void>();
 /** Accounts parked on this device, most recently left first; empty until `loadParkedAccounts`. */
 export function parkedAccounts(): ParkedAccount[] {
   return parked;
-}
-
-/** Whether `apiBase` keeps a session per server, which only its server row can switch to. */
-export function hasPerServerSession(apiBase: string): boolean {
-  return perServer.has(apiBase);
 }
 
 function notePerServerSession(apiBase: string, kept: boolean): void {

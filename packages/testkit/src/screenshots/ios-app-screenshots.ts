@@ -7,15 +7,15 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { buildPhonePairingUrl } from "@lares/contracts";
 import { bestEffort } from "@lares/logging";
 import { runProcess } from "../cli/process.js";
 import { startIosScreenshotBackend } from "./ios-screenshot-backend.js";
 import { loadIosScreenshotCatalog } from "./ios-screenshot-catalog.js";
-import { captureIosProviderLimitError } from "./ios-screenshot-error.js";
 import type { IosGallerySection } from "./ios-screenshot-gallery.js";
 import { renderIosScreenshotGallery } from "./ios-screenshot-gallery.js";
 import { assertPublishConfigured, publishIosGallery } from "./ios-screenshot-publish.js";
-import { seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
+import { ensureUser, seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const CATALOG_DIR = path.join(ROOT, "apps", "mobile", "e2e", "ios-screenshots");
@@ -31,9 +31,7 @@ interface SectionResult {
 const LOCAL_API_PORT = 3110;
 // Debug builds load JavaScript from this port unless told otherwise.
 const DEFAULT_METRO_PORT = 8081;
-const APP_ID = "com.lares.app";
-// The local API names this as the web origin, which computer screens load through, as in production.
-const SCREEN_RELAY_PORT = 5180;
+const APP_ID = "dev.uselares.app";
 const LOCAL_PASSWORD = "ios-screenshot-password-1234";
 
 async function main() {
@@ -79,15 +77,17 @@ async function main() {
     dataDir: path.join(ROOT, ".tmp", "ios-screenshots-data"),
   });
   const { apiUrl, databaseUrl } = backend;
-  const metroPort = await freeMetroPort();
-  const metro = await startMetro(apiUrl, outDir, metroPort);
-  const screenRelay = await startScreenRelay(apiUrl, outDir).catch(async (error: unknown) => {
-    metro.stop();
-    await backend.stop();
-    throw error;
-  });
+  // A release build carries its own JavaScript; a debug build loads it from Metro.
+  const embedded = process.env.LARES_SCREENSHOT_EMBEDDED === "1";
+  const metroPort = embedded ? 0 : await freeMetroPort();
+  const metro = embedded
+    ? { stop: () => undefined }
+    : await startMetro(apiUrl, outDir, metroPort).catch(async (error: unknown) => {
+        await backend.stop();
+        throw error;
+      });
   try {
-    await pointAppAtMetro(udid, metroPort);
+    if (!embedded) await pointAppAtMetro(udid, metroPort);
     await firstLaunch(udid, outDir);
     const fixture = await seedIosScreenshotFixture({
       apiUrl,
@@ -98,12 +98,16 @@ async function main() {
       password,
       completeCheckout: backend.completeCheckout,
     });
+    // Made just before the first section, which pairs with it: the code lasts five minutes.
+    const session = await ensureUser(apiUrl, email, password, "Screenshot User");
+    const pairLink = await createPairingLink(apiUrl, session.headers);
     await captureSections({
       sections,
       udid,
       outDir,
-      databaseUrl,
       env: {
+        LARES_SCREENSHOT_SERVER: apiUrl,
+        LARES_SCREENSHOT_PAIR_LINK: pairLink,
         LARES_SCREENSHOT_EMAIL: email,
         LARES_SCREENSHOT_EMPTY_EMAIL: emptyEmail,
         LARES_SCREENSHOT_FREE_EMAIL: freeEmail,
@@ -122,13 +126,11 @@ async function main() {
         LARES_SCREENSHOT_CONVERSATION_ID: fixture.conversationId,
         LARES_SCREENSHOT_CARDS_BOT_ID: fixture.cardsBotId,
       },
-      botId: fixture.botId,
     });
   } finally {
-    screenRelay.stop();
     metro.stop();
     await backend.stop();
-    await restoreAppMetro(udid);
+    if (!embedded) await restoreAppMetro(udid);
   }
   if (publish) console.log(`Published: ${await publishIosGallery(outDir, ROOT)}`);
 }
@@ -137,11 +139,9 @@ async function captureSections(input: {
   sections: Awaited<ReturnType<typeof loadIosScreenshotCatalog>>;
   udid: string;
   outDir: string;
-  databaseUrl: string;
   env: Record<string, string>;
-  botId: string;
 }) {
-  const { sections, udid, outDir, databaseUrl, env, botId } = input;
+  const { sections, udid, outDir, env } = input;
   const catalog = await loadIosScreenshotCatalog(CATALOG_DIR);
   const results: SectionResult[] = [];
   for (const section of sections) {
@@ -166,12 +166,13 @@ async function captureSections(input: {
         ],
         process.env,
       );
+    await setLook(udid, section);
+    // Late enough for the flow to be waiting for the banner.
+    const push = section.notify
+      ? setTimeout(() => void notify(udid, work, env.LARES_SCREENSHOT_BOT_ID ?? ""), 20_000)
+      : undefined;
     try {
-      if (section.id === "thread-errors") {
-        await captureIosProviderLimitError(databaseUrl, botId, capture);
-      } else {
-        await capture();
-      }
+      await capture();
       results.push({
         id: section.id,
         title: section.title,
@@ -186,6 +187,10 @@ async function captureSections(input: {
         screenshots: await publishShots(work, path.join(outDir, section.id)).catch(() => []),
         error: await describeFailure(work),
       });
+      // Every other section needs this one's session, and would only wait for it in vain.
+      if (section.id === "connect") break;
+    } finally {
+      clearTimeout(push);
     }
   }
 
@@ -214,6 +219,42 @@ async function captureSections(input: {
   }
   console.log(`Gallery: ${path.join(outDir, "index.html")}`);
   if (results.some((result) => !result.ok)) process.exitCode = 1;
+}
+
+async function createPairingLink(apiUrl: string, headers: Record<string, string>) {
+  const response = await fetch(`${apiUrl}/api/auth/phone-pairing/create`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    body: "{}",
+  });
+  if (!response.ok) throw new Error(`Could not create a pairing code: ${response.status}`);
+  const { code } = (await response.json()) as { code: string };
+  const link = buildPhonePairingUrl(apiUrl, code);
+  if (!link) throw new Error("Could not build a pairing link");
+  return link;
+}
+
+/** What Expo's push service would deliver for a reply; its data travels under `body`. */
+async function notify(udid: string, work: string, botId: string) {
+  const file = path.join(work, "push.json");
+  await writeFile(
+    file,
+    JSON.stringify({
+      aps: { alert: { title: "Researcher", body: "The notes are ready." }, sound: "default" },
+      body: { botId },
+    }),
+  );
+  await bestEffort(
+    "deliver the simulator notification",
+    promisify(execFile)("xcrun", ["simctl", "push", udid, APP_ID, file]),
+  );
+}
+
+/** Sets the section's look, and puts the default back for the sections without one. */
+async function setLook(udid: string, section: { appearance?: string; textSize?: string }) {
+  const ui = (...args: string[]) => promisify(execFile)("xcrun", ["simctl", "ui", udid, ...args]);
+  await ui("appearance", section.appearance ?? "light");
+  await ui("content_size", section.textSize ?? "large");
 }
 
 /** The failing Maestro step and the last screen it saw, so a failure needs no log digging. */
@@ -341,29 +382,6 @@ function restoreAppMetro(udid: string) {
       "RCT_jsLocation",
     ]),
   );
-}
-
-/** The web dev server relays computer screens, as it does for the web app. */
-function startScreenRelay(apiUrl: string, outDir: string) {
-  return startServer({
-    name: "The screen relay",
-    args: ["--filter", "@lares/web", "exec", "vite"],
-    port: SCREEN_RELAY_PORT,
-    log: path.join(outDir, "screen-relay.log"),
-    // These win over any values in the repository's .env.
-    env: {
-      API_PROXY_TARGET: apiUrl,
-      WEB_PORT: String(SCREEN_RELAY_PORT),
-      LARES_DEV_HOST: "127.0.0.1",
-      SCREEN_PROXY_SECRET: process.env.SCREEN_PROXY_SECRET ?? "",
-      BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? "",
-    },
-    ready: () =>
-      fetch(`http://127.0.0.1:${SCREEN_RELAY_PORT}/`).then(
-        (response) => response.ok,
-        () => false,
-      ),
-  });
 }
 
 // Ctrl-C reaches only this process's group, so stop every server's group before exiting.

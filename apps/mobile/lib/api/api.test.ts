@@ -11,7 +11,6 @@ import type { RpcInput } from "@lares/contracts";
 import { isServerUnreachable, MAX_RPC_RESPONSE_BYTES } from "@lares/core";
 import * as SecureStore from "expo-secure-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { listUserDevices, removeUserDevice } from "../account/user-devices";
 import { artifactContentRead } from "../artifacts/artifact-detail-read";
 import { changePassword } from "../auth/api-auth.js";
 import { resumeLiveNotifications } from "../notifications/live-notifications.js";
@@ -131,26 +130,6 @@ describe("mobile API requests", () => {
     }
   });
 
-  it.each(["list", "remove"])(
-    "ignores oversized missing-route bodies for device %s",
-    async (operation) => {
-      vi.stubGlobal(
-        "fetch",
-        vi.fn(async () => new Response("x".repeat(1024 * 1024), { status: 404 })),
-      );
-      if (operation === "list") await expect(listUserDevices()).resolves.toEqual([]);
-      else await expect(removeUserDevice("fixture-device")).resolves.toBeUndefined();
-    },
-  );
-
-  it("still bounds successful device lists", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response("x".repeat(1024 * 1024))),
-    );
-    await expect(listUserDevices()).rejects.toThrow();
-  });
-
   it.each(["malformed", "oversized"])(
     "rejects the session even with a %s account 401 body",
     async (body) => {
@@ -169,7 +148,7 @@ describe("mobile API requests", () => {
         ),
       );
       try {
-        await expect(listUserDevices()).rejects.toThrow("Could not load");
+        await fetchAuthenticatedAccountJson("/api/devices", {}, {});
         expect(rejected).toHaveBeenCalledOnce();
         expect(store.has("lares.session_token")).toBe(false);
       } finally {

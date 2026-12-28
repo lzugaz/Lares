@@ -112,6 +112,7 @@ export const AccountExportProfileSchema = z.object({
     notificationSounds: z.boolean(),
     /** Absent from files exported before the setting existed. */
     botCalls: z.boolean().optional(),
+    awayBrief: z.boolean().optional(),
     avatarStyle: z.string(),
     botAvatarSet: z.string(),
     privacyMode: z.boolean(),

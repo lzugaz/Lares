@@ -46,7 +46,8 @@ vi.mock("../api/api", () => ({
     sessionGeneration: 1,
     headers: {},
   })),
-  rpc: vi.fn(),
+  // A connected voice provider that transcribes.
+  rpc: vi.fn(async () => ({ ready: true, transcribe: true })),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));
 vi.mock("../voice/voice", () => ({ ensureVoiceConsent: vi.fn(async () => undefined) }));
@@ -55,7 +56,6 @@ vi.mock("../voice/voice-clip", () => ({
   recordClip: voice.recordClip,
   transcribeClip: voice.transcribeClip,
 }));
-vi.mock("../voice/device-voice", () => ({ loadDeviceVoiceEnabled: vi.fn(async () => false) }));
 vi.mock("../voice/dictation", () => ({
   available: vi.fn(async () => false),
   listen: vi.fn(),
@@ -67,9 +67,6 @@ vi.mock("../i18n/i18n", () => ({
 }));
 vi.mock("../api/user-error", () => ({
   errorText: (_error: unknown, fallback: string) => fallback,
-}));
-vi.mock("../calls/voice-call-entry", () => ({
-  resolveVoiceCallPlan: vi.fn(async () => ({ kind: "provider", transcribe: true })),
 }));
 
 import { useComposerDictation } from "./composer-dictation";
@@ -85,7 +82,6 @@ let mounted = false;
 function Harness() {
   const [, redraw] = useState(0);
   const dictation = useComposerDictation({
-    disabled: false,
     onWords: (text, final) => {
       words.push({ text, final });
       redraw((n) => n + 1);

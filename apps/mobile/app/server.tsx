@@ -2,7 +2,7 @@ import type { ModelHeaderRow } from "@lares/contracts";
 import { serverHeadersFromRows } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { HeaderRowsEditor } from "../components/integrations/header-rows-editor";
@@ -16,6 +16,7 @@ import {
   apiBaseWarning,
   defaultApiBase,
   displaySavedServer,
+  hasServer,
   normalizeApiBase,
   probeApiBase,
   usesCustomApiBase,
@@ -24,14 +25,12 @@ import type { SavedServer } from "../lib/api/saved-servers";
 import { savedServers } from "../lib/api/saved-servers";
 import { serverHeaders } from "../lib/api/server-headers";
 import { errorText } from "../lib/api/user-error";
-import { CallKeyboardContext } from "../lib/calls/call-keyboard-context";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { announceToScreenReader } from "../lib/native/announce";
 import { useMobileTokens, useResolvedAppearance } from "../lib/native/native";
 import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 
 export default function ServerScreen() {
-  const call = useContext(CallKeyboardContext);
   const sideInsets = useSideInsets();
   const { t } = useLingui();
   const tokens = useMobileTokens();
@@ -39,7 +38,7 @@ export default function ServerScreen() {
   const current = currentApiBase();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const adding = mode === "add";
-  const [draft, setDraft] = useState(adding ? "" : current);
+  const [draft, setDraft] = useState(adding || !hasServer(current) ? "" : current);
   const [headerRows, setHeaderRows] = useState<ModelHeaderRow[]>(() =>
     adding ? [] : Object.entries(serverHeaders(current)).map(([name, value]) => ({ name, value })),
   );
@@ -161,7 +160,6 @@ export default function ServerScreen() {
         }}
       />
       <KeyboardAvoidingView
-        enabled={!call}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
       >
@@ -184,7 +182,9 @@ export default function ServerScreen() {
               setError(null);
             }}
             onSubmitEditing={() => void save()}
-            placeholder={defaultApiBase()}
+            placeholder={
+              hasServer(defaultApiBase()) ? defaultApiBase() : "https://lares.example.com"
+            }
             placeholderTextColor={tokens.mutedForeground}
             returnKeyType="go"
             style={{
@@ -258,7 +258,8 @@ export default function ServerScreen() {
                 ))}
             </SettingsGroup>
           </View>
-          {usesCustomApiBase(current) || draft.trim() !== current ? (
+          {hasServer(defaultApiBase()) &&
+          (usesCustomApiBase(current) || draft.trim() !== current) ? (
             <NativeActionButton
               disabled={pending}
               label={t`Use default server`}

@@ -13,7 +13,7 @@ vi.mock("expo-application", () => ({
 }));
 vi.mock("react-native", () => ({ Linking: { openURL: state.openURL }, Platform: { OS: "ios" } }));
 vi.mock("@lares/contracts", () => ({
-  IOS_APP_STORE_URL: "https://apps.apple.com/app/lares/id6801531099",
+  IOS_APP_STORE_URL: "https://apps.apple.com/app/lares/id67890",
 }));
 vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
 vi.mock("../query/query", () => ({ queryClient: { getQueryData: state.getQueryData } }));
@@ -76,12 +76,10 @@ it("does not fall back to Lares for an unlisted custom bundle", () => {
 });
 
 it("keeps the official listing as a fallback for the original bundle", () => {
-  state.bundleId = "com.lares.app";
+  state.bundleId = "dev.uselares.app";
   state.openURL.mockClear();
   openStoreListing();
-  expect(state.openURL).toHaveBeenCalledExactlyOnceWith(
-    "https://apps.apple.com/app/lares/id6801531099",
-  );
+  expect(state.openURL).toHaveBeenCalledExactlyOnceWith("https://apps.apple.com/app/lares/id67890");
 });
 
 it.each([

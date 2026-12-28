@@ -29,6 +29,6 @@ export function sideStatusColumn(insets: { top: number; left: number; right: num
  * The native header's height when there is one, and 0 elsewhere: the inbox beside a chat in
  * split view sits outside any stack screen, where `useHeaderHeight` throws.
  */
-export function useHeaderHeightIfAny(): number {
+function useHeaderHeightIfAny(): number {
   return useContext(HeaderHeightContext) ?? 0;
 }

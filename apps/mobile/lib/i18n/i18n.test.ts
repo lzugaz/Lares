@@ -54,13 +54,13 @@ describe("mobile i18n", () => {
   });
 
   it.each([
-    ["zh-CN", "账户", "要删除 Scout 吗？"],
-    ["zh-TW", "帳號", "要刪除 Scout 嗎？"],
-    ["ru", "Аккаунт", "Удалить Scout?"],
-    ["de", "Konto", "Scout löschen?"],
-    ["pl", "Konto", "Usunąć Scout?"],
-    ["th", "บัญชี", "ลบ Scout ไหม?"],
-    ["vi", "Tài khoản", "Xoá Scout?"],
+    ["zh-CN", "账户", "向 Scout 发送数据？"],
+    ["zh-TW", "帳號", "要傳送資料給 Scout 嗎？"],
+    ["ru", "Аккаунт", "Отправлять данные в Scout?"],
+    ["de", "Konto", "Daten an Scout senden?"],
+    ["pl", "Konto", "Wysłać dane do Scout?"],
+    ["th", "บัญชี", "ส่งข้อมูลไปยัง Scout ไหม?"],
+    ["vi", "Tài khoản", "Gửi dữ liệu tới Scout?"],
   ] as const)(
     "translates from the shared %s catalog and keeps interpolations",
     async (locale, account, del) => {
@@ -68,7 +68,7 @@ describe("mobile i18n", () => {
       const t = await translator();
       resetI18nForTests(locale);
       expect(t("Account")).toBe(account);
-      expect(t("Delete {name}?", { name: "Scout" })).toBe(del);
+      expect(t("Send data to {name}?", { name: "Scout" })).toBe(del);
       expect(dateLocaleForUi()).toBe(locale);
     },
   );
@@ -322,5 +322,5 @@ it("restores Traditional Chinese after saving the language choice", async () => 
   expect(dateLocaleForUi()).toBe("zh-TW");
   expect(applyMobileUiDirection).toHaveBeenLastCalledWith("zh-TW");
   expect(t("Language")).toBe("語言");
-  expect(t("Delete {name}?", { name: "Scout" })).toBe("要刪除 Scout 嗎？");
+  expect(t("Send data to {name}?", { name: "Scout" })).toBe("要傳送資料給 Scout 嗎？");
 });

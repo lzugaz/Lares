@@ -5,15 +5,13 @@ import {
   VOICE_RESPONSE_TIMEOUT_MS,
 } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import { useNavigation, useRouter } from "expo-router";
+import { useNavigation } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, AppState } from "react-native";
+import { Alert, AppState, Linking } from "react-native";
 import { captureApiRequestContext, rpc } from "../api/api";
 import { currentSessionGeneration } from "../api/session";
 import { errorText } from "../api/user-error";
-import { resolveVoiceCallPlan } from "../calls/voice-call-entry";
 import { deviceLanguage, getActiveUiLocale } from "../i18n/i18n";
-import { loadDeviceVoiceEnabled } from "../voice/device-voice";
 import * as dictation from "../voice/dictation";
 import { ensureVoiceConsent } from "../voice/voice";
 import { microphonePermission, recordClip, transcribeClip } from "../voice/voice-clip";
@@ -54,15 +52,11 @@ type Session = {
 };
 
 /**
- * Tap to dictate into the message box, tap again to stop. It takes the same path a call would:
- * the phone's own recognizer when device voice is on, otherwise the connected voice provider.
+ * Tap to dictate into the message box, tap again to stop.
  */
 export function useComposerDictation({
-  disabled,
   onWords,
 }: {
-  /** Something else owns the microphone, such as a call. */
-  disabled: boolean;
   /**
    * The words heard so far: called live on-device, and once with `final` after a provider
    * transcribes, so those words are kept even if the box changed while recording.
@@ -70,7 +64,6 @@ export function useComposerDictation({
   onWords: (text: string, final?: boolean) => void;
 }) {
   const { t } = useLingui();
-  const router = useRouter();
   const navigation = useNavigation();
   const [status, setStatus] = useState<ComposerDictationStatus>("idle");
   const session = useRef<Session | null>(null);
@@ -110,9 +103,6 @@ export function useComposerDictation({
     end(mine);
   }
 
-  useEffect(() => {
-    if (disabled) cancel();
-  }, [disabled]);
   useEffect(() => cancel, []);
   // A hidden composer must not keep listening: leaving the chat or the app drops the session
   // and its audio.
@@ -155,33 +145,23 @@ export function useComposerDictation({
   }
 
   async function start(mine: Session) {
-    const plan = await resolveVoiceCallPlan(
-      {
-        loadDeviceVoiceEnabled,
-        dictationAvailable: dictation.available,
-        loadVoiceStatus: () => rpc("voice/status"),
-      },
-      "dictation",
-    );
+    // A connected voice provider transcribes; otherwise the phone's own recognizer does.
+    const { transcribe } = await rpc("voice/status");
+    const onDevice = !transcribe && (await dictation.available());
     if (session.current !== mine) return;
-    if (plan.kind === "settings") {
-      end(mine);
-      router.push("/voice");
-      return;
-    }
-    if (plan.kind === "dictation") {
+    if (!transcribe && !onDevice) {
       end(mine);
       Alert.alert(
         t`Could not dictate`,
-        t`Allow speech recognition in Settings, or connect a voice provider that transcribes.`,
+        t`Allow speech recognition in Settings, or set up voice in Lares on your computer.`,
         [
           { text: t`Not now`, style: "cancel" },
-          { text: t`Open Voice`, onPress: () => router.push("/voice") },
+          { text: t`Open Settings`, onPress: () => void Linking.openSettings() },
         ],
       );
       return;
     }
-    if (plan.kind === "provider" && plan.transcribe) {
+    if (transcribe) {
       const requestContext = await captureApiRequestContext();
       if (session.current !== mine) return;
       await ensureVoiceConsent(requestContext);
@@ -229,7 +209,7 @@ export function useComposerDictation({
       return;
     }
     const lang = recognitionLocaleTag(getActiveUiLocale(), await deviceLanguage());
-    // The plan above already asked for speech recognition, so the microphone is next.
+    // Speech recognition is already allowed, so the microphone is next.
     if (!(await goLive(mine))) return;
     // A stop tap while the recognizer is still loading lands once it has started.
     let stopRequested = false;
@@ -265,7 +245,6 @@ export function useComposerDictation({
       session.current.finish();
       return;
     }
-    if (disabled) return;
     // Until the path is chosen, a second tap cancels.
     const mine: Session = {
       cancel: new AbortController(),

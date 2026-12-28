@@ -18,11 +18,14 @@ export const AccountChatPreferencesSchema = ChatPreferencesSchema.extend({
   notificationSounds: z.boolean().optional(),
   /** Whether bots may ring the person. Omitted when the server does not offer bot calls. */
   botCalls: z.boolean().optional(),
+  /** Whether the "While you were away" card shows. Omitted by servers without it. */
+  awayBrief: z.boolean().optional(),
 });
 
 export const AccountChatPreferencesPatchSchema = ChatPreferencesPatchSchema.extend({
   notificationSounds: z.boolean().optional(),
   botCalls: z.boolean().optional(),
+  awayBrief: z.boolean().optional(),
 });
 export type AccountChatPreferencesPatch = z.infer<typeof AccountChatPreferencesPatchSchema>;
 

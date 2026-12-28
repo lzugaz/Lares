@@ -79,6 +79,8 @@ model User {
   notificationSounds           Boolean                       @default(false)
   /// Whether bots may ring this person in the app.
   botCalls                     Boolean                       @default(true)
+  awayBrief                    Boolean                       @default(true)
+  awayState                    AwayState?
   /// The voice provider the person's live calls run on. Null keeps live calls off.
   liveCallProvider             String?
   /// The live call model they chose; null uses the provider's default.
@@ -1506,6 +1508,17 @@ model BotSection {
 }
 
 /// The account's personal assistant. The row stays after the bot is deleted, so it is made once.
+/// When a person was last active, and the absence whose brief they have not seen yet.
+model AwayState {
+  userId       String    @id
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastActiveAt DateTime
+  awayFrom     DateTime?
+  returnedAt   DateTime?
+
+  @@map("away_states")
+}
+
 model AccountAssistant {
   userId    String   @id
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)

@@ -5,10 +5,8 @@ import { buildMessageContextMenu, messageMenuReaction } from "./message-context-
 const labels = {
   reply: "Reply",
   copy: "Copy",
-  copyId: "Copy id",
   react: "React",
   quote: "Quote",
-  speak: "Speak message",
   select: "Select text",
   selectMessages: "Select messages",
   unread: "Mark as unread",
@@ -25,42 +23,33 @@ describe("message context menu", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { quote: true, react: true, speak: true, select: true },
+      include: { quote: true, react: true, select: true },
     });
     expect(menu.map((entry) => entry.id)).toEqual(["reply", "copy", "react", "secondary"]);
     expect(menu.map((entry) => entry.symbol)).toEqual(["reply", "copy", "react", undefined]);
     const secondary = menu[3]!;
     expect(secondary).toMatchObject({ title: "", displayInline: true });
-    expect(secondary.subactions?.map((entry) => entry.id)).toEqual(["quote", "speak", "select"]);
+    expect(secondary.subactions?.map((entry) => entry.id)).toEqual(["quote", "select"]);
     expect(
       menu.find((entry) => entry.id === "react")?.subactions?.map((entry) => entry.title),
     ).toEqual([...reactions]);
     expect(ids(menu)).not.toContain("cancel");
   });
 
-  it("puts copying the message id last in the inline section", () => {
-    const menu = buildMessageContextMenu({
-      labels,
-      reactions,
-      include: { quote: false, react: false, speak: true, select: false, copyId: true },
-    });
-    expect(ids(menu)).toEqual(["reply", "copy", "secondary", "speak", "copyId"]);
-  });
-
   it("keeps read-only history copyable without reply, quote, or reaction actions", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { reply: false, quote: false, react: false, speak: true, select: true },
+      include: { reply: false, quote: false, react: false, select: true },
     });
-    expect(ids(menu)).toEqual(["copy", "secondary", "speak", "select"]);
+    expect(ids(menu)).toEqual(["copy", "secondary", "select"]);
   });
 
   it("omits actions the message cannot perform", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { quote: false, react: false, speak: false, select: true },
+      include: { quote: false, react: false, select: true },
     });
     expect(ids(menu)).toEqual(["reply", "copy", "secondary", "select"]);
   });
@@ -69,7 +58,7 @@ describe("message context menu", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { quote: false, react: true, speak: false, select: false },
+      include: { quote: false, react: true, select: false },
     });
     expect(menu.map((entry) => entry.id)).toEqual(["reply", "copy", "react"]);
   });
@@ -78,7 +67,7 @@ describe("message context menu", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { quote: true, react: false, speak: true, select: true, unread: true },
+      include: { quote: true, react: false, select: true, unread: true },
     });
     expect(menu.map((entry) => [entry.id, entry.title, entry.symbol])).toEqual([
       ["reply", "Reply", "reply"],
@@ -88,7 +77,6 @@ describe("message context menu", () => {
     ]);
     expect(ids(menu.find((entry) => entry.id === "secondary")?.subactions ?? [])).toEqual([
       "quote",
-      "speak",
       "select",
     ]);
     expect(
@@ -96,7 +84,7 @@ describe("message context menu", () => {
         buildMessageContextMenu({
           labels,
           reactions,
-          include: { quote: false, react: false, speak: false, select: false },
+          include: { quote: false, react: false, select: false },
         }),
       ),
     ).not.toContain("unread");
@@ -106,7 +94,7 @@ describe("message context menu", () => {
     const menu = buildMessageContextMenu({
       labels,
       reactions,
-      include: { quote: false, react: false, speak: false, select: true, selectMessages: true },
+      include: { quote: false, react: false, select: true, selectMessages: true },
     });
     expect(ids(menu.find((entry) => entry.id === "secondary")?.subactions ?? [])).toEqual([
       "select",
@@ -117,7 +105,7 @@ describe("message context menu", () => {
         buildMessageContextMenu({
           labels,
           reactions,
-          include: { quote: false, react: false, speak: false, select: true },
+          include: { quote: false, react: false, select: true },
         }),
       ),
     ).not.toContain("selectMessages");

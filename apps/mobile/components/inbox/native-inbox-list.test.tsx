@@ -5,8 +5,6 @@ import { act, useContext } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { NativeListRowContext } from "../native/native-list-row";
-import type { OpenSwipe } from "./inbox-swipe-context";
-import { InboxSwipeContext } from "./inbox-swipe-context";
 import { NativeInboxList } from "./native-inbox-list.ios";
 
 type Modifier = { name: string; value: unknown };
@@ -14,12 +12,6 @@ type Modifier = { name: string; value: unknown };
 const swift = vi.hoisted(() => ({
   geometry: [] as Array<(frame: { width: number }) => void>,
   safeArea: { bottom: 0, left: 0, right: 0 },
-  openSwipe: null as { current: OpenSwipe | null } | null,
-  scrolls: [] as Array<[number | null, number]>,
-  overlay: null as null | {
-    pills: { above?: { index: number }; below?: { index: number } };
-    onJump: (direction: "above" | "below", pill: { index: number }) => void;
-  },
 }));
 
 // Tests load the shared module; the list rows are the iOS one.
@@ -89,21 +81,7 @@ vi.mock("../../lib/native/native", () => ({
   useResolvedAppearance: () => "light",
 }));
 vi.mock("../../lib/native/native-controls", () => ({ iosAtLeast: () => true }));
-vi.mock("../../lib/native/native-list-scroll", () => ({
-  canScrollNativeList: true,
-  scrollNativeListToRow: (tag: number | null, row: number) => {
-    swift.scrolls.push([tag, row]);
-    return Promise.resolve(true);
-  },
-}));
-vi.mock("./unread-jump-overlay", () => ({
-  UnreadJumpOverlay: (props: NonNullable<typeof swift.overlay>) => {
-    swift.overlay = props;
-    return null;
-  },
-}));
-
-type Item = { key: string; swipe: boolean };
+type Item = { key: string };
 
 /** A chat row as the native list sees it: it reads the row context the list gives it. */
 function Row({ item }: { item: Item }) {
@@ -112,7 +90,6 @@ function Row({ item }: { item: Item }) {
   const insets = modifiers?.find((modifier) => modifier.name === "listRowInsets")?.value as
     | { trailing: number }
     | undefined;
-  swift.openSwipe = useContext(InboxSwipeContext);
   return (
     <span
       data-row={item.key}
@@ -137,7 +114,6 @@ function render(
   extra: {
     empty?: ReactNode;
     header?: ReactNode;
-    signals?: Array<{ unread: number; attention: number }>;
     viewport?: { update: () => void; subscribe: () => () => void; has: (key: string) => boolean };
     width?: number;
   } = {},
@@ -149,10 +125,8 @@ function render(
         data={data}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => <Row item={item} />}
-        isNativeRow={(item) => item.swipe}
         header={extra.header}
         empty={extra.empty}
-        footer={<span data-footer />}
         sideInsets={{ left: 8, right: 8 }}
         width={extra.width ?? 378}
         avatarViewport={
@@ -163,8 +137,6 @@ function render(
           }) as never
         }
         onRefresh={async () => undefined}
-        signals={extra.signals ?? []}
-        showJumpPills={extra.signals !== undefined}
       />,
     ),
   );
@@ -173,35 +145,14 @@ function render(
   return root;
 }
 
-it("puts chat rows in the list as rows and hosts every other row's content", () => {
-  const root = render([
-    { key: "heading:work", swipe: false },
-    { key: "bot:1", swipe: true },
-  ]);
-  // A chat row joins the list itself, with the list's row modifiers.
+it("puts chat rows in the list as rows with the width the list measures", () => {
+  const root = render([{ key: "bot:1" }]);
   const chat = container.querySelector<HTMLElement>('[data-row="bot:1"]')!;
   expect(chat.dataset.native).toBe(
     "listRowInsets listRowSeparator listRowBackground onAppear onDisappear",
   );
   expect(chat.closest('[data-ui="RNHostView"]')).toBeNull();
-  // A heading is React Native content in a hosted row, outside any row context.
-  const heading = container.querySelector<HTMLElement>('[data-row="heading:work"]')!;
-  expect(heading.dataset.native).toBe("");
-  expect(heading.closest('[data-ui="Group"]')?.getAttribute("data-modifiers")).toBe(
-    "listRowInsets listRowSeparator listRowBackground onAppear onDisappear",
-  );
-  expect(container.querySelector("[data-footer]")).not.toBeNull();
-  act(() => root.unmount());
-});
-
-it("gives hosted content the row width the list measures", () => {
-  const root = render([
-    { key: "heading:work", swipe: false },
-    { key: "bot:1", swipe: true },
-  ]);
-  expect(container.querySelector<HTMLElement>('[data-row="bot:1"]')?.dataset.width).toBe("362");
-  const heading = container.querySelector('[data-row="heading:work"]')!;
-  expect(heading.closest('[data-ui="View"]')?.getAttribute("data-width")).toBe("362");
+  expect(chat.dataset.width).toBe("362");
   act(() => root.unmount());
 });
 
@@ -226,15 +177,12 @@ it.each([
 ])("fits the sidebar after $resize with the measured spacer offscreen", (scenario) => {
   const { before, after, chatInset, beforeRow, afterRow } = scenario;
   const props = {
-    data: [{ key: "bot:1", swipe: true }],
+    data: [{ key: "bot:1" }],
     keyExtractor: (item: Item) => item.key,
     renderItem: ({ item }: { item: Item }) => <Row item={item} />,
-    isNativeRow: (item: Item) => item.swipe,
     sideInsets: { left: 0, right: 0 },
     avatarViewport: { update: vi.fn(), subscribe: () => () => {}, has: () => false } as never,
     onRefresh: async () => undefined,
-    signals: [],
-    showJumpPills: false,
   };
   const root = createRoot(container);
   const row = () => container.querySelector<HTMLElement>('[data-row="bot:1"]')?.dataset;
@@ -254,38 +202,9 @@ it("shows the empty state only while there are no rows", () => {
   const root = render([], { empty: <span data-empty /> });
   expect(container.querySelector("[data-empty]")).not.toBeNull();
   act(() => root.unmount());
-  const again = render([{ key: "bot:1", swipe: true }], { empty: <span data-empty /> });
+  const again = render([{ key: "bot:1" }], { empty: <span data-empty /> });
   expect(container.querySelector("[data-empty]")).toBeNull();
   act(() => again.unmount());
-});
-
-it("dismisses the open swipe before jumping to an unread row", () => {
-  swift.scrolls = [];
-  const read = { unread: 0, attention: 0 };
-  const root = render(
-    [
-      { key: "bot:1", swipe: true },
-      { key: "bot:2", swipe: true },
-      { key: "bot:3", swipe: true },
-    ],
-    {
-      header: <span data-header />,
-      signals: [read, read, { unread: 1, attention: 0 }],
-      // Only the first chat is on screen.
-      viewport: { update: vi.fn(), subscribe: () => () => {}, has: (key) => key === "bot:1" },
-    },
-  );
-  const below = swift.overlay?.pills.below;
-  expect(below?.index).toBe(2);
-  const close = vi.fn(() => {
-    expect(swift.scrolls).toEqual([]);
-  });
-  swift.openSwipe!.current = { id: "swiped", close };
-  act(() => swift.overlay?.onJump("below", below!));
-  expect(close).toHaveBeenCalledOnce();
-  // The header row comes first in the list, so the third chat is its fourth row.
-  expect(swift.scrolls).toEqual([[1, 3]]);
-  act(() => root.unmount());
 });
 
 it("draws no rows until it knows a row's width, so none keeps a wrong first layout", () => {
@@ -293,60 +212,18 @@ it("draws no rows until it knows a row's width, so none keeps a wrong first layo
   act(() =>
     root.render(
       <NativeInboxList<Item>
-        data={[{ key: "bot:1", swipe: true }]}
+        data={[{ key: "bot:1" }]}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => <Row item={item} />}
-        isNativeRow={(item) => item.swipe}
         sideInsets={{ left: 0, right: 0 }}
         width={362}
         avatarViewport={{ update: vi.fn(), subscribe: () => () => {}, has: () => false } as never}
         onRefresh={async () => undefined}
-        signals={[]}
-        showJumpPills={false}
       />,
     ),
   );
   expect(container.querySelector('[data-row="bot:1"]')).toBeNull();
   act(() => swift.geometry.at(-1)?.({ width: 362 }));
   expect(container.querySelector('[data-row="bot:1"]')).not.toBeNull();
-  act(() => root.unmount());
-});
-
-it("counts every chat as below while only the rows above the chats are on screen", () => {
-  const read = { unread: 0, attention: 0 };
-  const root = render(
-    [
-      { key: "bot:1", swipe: true },
-      { key: "bot:2", swipe: true },
-    ],
-    {
-      header: <span data-header />,
-      signals: [read, { unread: 1, attention: 0 }],
-      // A tall activity strip fills the screen.
-      viewport: { update: vi.fn(), subscribe: () => () => {}, has: (key) => key === "header" },
-    },
-  );
-  expect(swift.overlay?.pills.below?.index).toBe(1);
-  act(() => root.unmount());
-});
-
-it("keeps the same native list when the pills hide, as during a refresh", () => {
-  const props = {
-    data: [{ key: "bot:1", swipe: true }],
-    keyExtractor: (item: Item) => item.key,
-    renderItem: ({ item }: { item: Item }) => <Row item={item} />,
-    isNativeRow: (item: Item) => item.swipe,
-    sideInsets: { left: 0, right: 0 },
-    width: 362,
-    avatarViewport: { update: vi.fn(), subscribe: () => () => {}, has: () => false } as never,
-    onRefresh: async () => undefined,
-    signals: [{ unread: 0, attention: 0 }],
-  };
-  const root = createRoot(container);
-  act(() => root.render(<NativeInboxList<Item> {...props} showJumpPills />));
-  act(() => swift.geometry.at(-1)?.({ width: 362 }));
-  const host = container.querySelector('[data-ui="Host"]');
-  act(() => root.render(<NativeInboxList<Item> {...props} showJumpPills={false} />));
-  expect(container.querySelector('[data-ui="Host"]')).toBe(host);
   act(() => root.unmount());
 });

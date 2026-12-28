@@ -5,7 +5,7 @@ import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { MobileBot } from "../../../lib/api/mobile-types";
-import type { InboxSpace } from "../../../lib/inbox/inbox-spaces";
+import type { InboxSpace } from "../../../lib/search/search-inbox";
 import {
   addToSearchInbox,
   getSearchInbox,

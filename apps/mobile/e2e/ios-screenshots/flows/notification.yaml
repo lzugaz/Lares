@@ -1,0 +1,16 @@
+appId: dev.uselares.app
+name: Notification
+---
+- runFlow: ../subflows/signed-in.yaml
+# The harness delivers a reply notification while this waits.
+- extendedWaitUntil:
+    visible: ".*The notes are ready.*"
+    timeout: 60000
+- takeScreenshot: 01-notification
+- tapOn: ".*The notes are ready.*"
+- extendedWaitUntil:
+    visible: "Message Researcher"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-opened-chat

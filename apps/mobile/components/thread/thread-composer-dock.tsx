@@ -4,7 +4,7 @@ import { typeScale } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { useContext, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Image, Platform, Pressable, Text, TextInput, View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated";
@@ -12,7 +12,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { MobileMessage } from "../../lib/api/mobile-types";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import type { MobileArtifactTarget } from "../../lib/artifacts/artifact-open";
-import { CallKeyboardContext } from "../../lib/calls/call-keyboard-context";
 import type { ThreadColumnPadding } from "../../lib/thread/scroll/thread-edges";
 import type { PendingAttachment } from "../../lib/thread/send/thread-attachments";
 import type { ArmedQuote } from "../../lib/thread/send/thread-send";
@@ -72,18 +71,15 @@ export function ThreadComposerDock({
   const tokens = mobileTokens();
   const { t } = useLingui();
   const insets = useSafeAreaInsets();
-  const rootOwnsBottom = useContext(CallKeyboardContext);
   // An iPhone window that runs the screen's full height, status bar to home indicator, rests the
   // input on the safe area as system apps do. Other iOS windows (landscape, iPad, one pane of a
   // dual-screen phone) keep it just above the indicator.
   const fullHeightPhone = Platform.OS === "ios" && !Platform.isPad && insets.top > 0;
-  const composerRestingPadding = rootOwnsBottom
-    ? 12
-    : fullHeightPhone
-      ? insets.bottom
-      : Platform.OS === "ios"
-        ? Math.max(insets.bottom - 14, 8)
-        : Math.max(insets.bottom + 12, 24);
+  const composerRestingPadding = fullHeightPhone
+    ? insets.bottom
+    : Platform.OS === "ios"
+      ? Math.max(insets.bottom - 14, 8)
+      : Math.max(insets.bottom + 12, 24);
   // Hands the composer from the keyboard to the safe area as the keyboard moves, so it never
   // dips into the home indicator and then jumps back up.
   const composerKeyboardPadding = useAnimatedStyle(() => ({

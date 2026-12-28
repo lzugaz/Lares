@@ -101,6 +101,7 @@ import { spacesRoutes } from "./routes/spaces.js";
 import { spendingLimitRoutes } from "./routes/spending-limit.js";
 import { tablesRoutes } from "./routes/tables.js";
 import { threadsRoutes } from "./routes/threads.js";
+import { awayRoutes } from "./threads/away-routes.js";
 import { waitingRoutes } from "./threads/waiting-routes.js";
 
 export { botIntroPrompt } from "./bots/hidden-turns.prompt.js";
@@ -304,6 +305,7 @@ export function createRouter(deps: RouterDeps) {
     ...knowledgeFolderRoutes(ctx),
     ...ownerContactRoutes(ctx),
     ...waitingRoutes(ctx),
+    ...awayRoutes(ctx),
     ...spendingLimitRoutes(ctx),
     ...credentialProviderRoutes(ctx),
   });

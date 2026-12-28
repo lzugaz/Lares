@@ -107,23 +107,14 @@ describe("mobile app config", () => {
     expect(appConfig(context(config))).toBe(config);
   });
 
-  it("moves iOS bundle ID, team ID, share app group, and EAS extensions, and detaches upstream Expo defaults when no project ID is given", () => {
+  it("moves iOS bundle ID, team ID, and EAS extensions, and detaches upstream Expo defaults when no project ID is given", () => {
     vi.stubEnv("LARES_IOS_BUNDLE_ID", "com.example.lares");
     vi.stubEnv("LARES_APPLE_TEAM_ID", "TEAM123456");
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.lares.app", supportsTablet: true },
-      plugins: [
-        "expo-router",
-        [
-          "expo-sharing",
-          {
-            ios: { enabled: true, appGroupId: "group.com.lares.app" },
-            android: { enabled: true },
-          },
-        ],
-      ],
+      ios: { bundleIdentifier: "dev.uselares.app", supportsTablet: true },
+      plugins: ["expo-router"],
       extra: {
         ...config.extra,
         eas: {
@@ -133,15 +124,12 @@ describe("mobile app config", () => {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "LaresWidgets",
-                    bundleIdentifier: "com.lares.app.widgets",
+                    targetName: "AgentNotifications",
+                    bundleIdentifier: "dev.uselares.app.notifications",
                   },
                   {
-                    targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.lares.app.expo-sharing-extension",
-                    entitlements: {
-                      "com.apple.security.application-groups": ["group.com.lares.app"],
-                    },
+                    targetName: "OtherOwnExtension",
+                    bundleIdentifier: "dev.uselares.app.OtherOwnExtension",
                   },
                   {
                     targetName: "OtherExt",
@@ -170,34 +158,21 @@ describe("mobile app config", () => {
         appleTeamId: "TEAM123456",
         associatedDomains: ["webcredentials:app.example.com"],
       },
-      plugins: [
-        "expo-router",
-        [
-          "expo-sharing",
-          {
-            ios: { enabled: true, appGroupId: "group.com.example.lares" },
-            android: { enabled: true },
-          },
-        ],
-      ],
+      plugins: ["expo-router"],
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.lares",
         eas: {
           build: {
             experimental: {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "LaresWidgets",
-                    bundleIdentifier: "com.example.lares.widgets",
+                    targetName: "AgentNotifications",
+                    bundleIdentifier: "com.example.lares.notifications",
                   },
                   {
-                    targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.example.lares.expo-sharing-extension",
-                    entitlements: {
-                      "com.apple.security.application-groups": ["group.com.example.lares"],
-                    },
+                    targetName: "OtherOwnExtension",
+                    bundleIdentifier: "com.example.lares.OtherOwnExtension",
                   },
                   {
                     targetName: "OtherExt",
@@ -215,7 +190,7 @@ describe("mobile app config", () => {
       updates: { enabled: false, fallbackToCacheTimeout: 0 },
     });
     expect(actual).not.toHaveProperty("owner");
-    expect(upstream.ios?.bundleIdentifier).toBe("com.lares.app");
+    expect(upstream.ios?.bundleIdentifier).toBe("dev.uselares.app");
   });
 
   it("points push tokens and OTA updates at a self-built app's own Expo project", () => {
@@ -270,7 +245,7 @@ describe("mobile app config", () => {
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.lares.app" },
+      ios: { bundleIdentifier: "dev.uselares.app" },
       extra: {
         ...config.extra,
         eas: {
@@ -281,7 +256,7 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "AgentNotifications",
-                    bundleIdentifier: "com.lares.app.notifications",
+                    bundleIdentifier: "dev.uselares.app.notifications",
                   },
                 ],
               },
@@ -303,7 +278,6 @@ describe("mobile app config", () => {
       },
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.lares",
         eas: {
           projectId: "own-project",
           build: {

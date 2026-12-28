@@ -2,6 +2,7 @@ import type {
   AccountChatPreferencesPatch,
   AccountSecurity,
   Bot,
+  Me,
   SignInProvider,
 } from "@lares/contracts";
 import {
@@ -486,16 +487,11 @@ export function GeneralSettingsPanels({
         />
       ) : null}
 
-      {desktopBridge() && me?.chatPreferences?.notificationSounds !== undefined ? (
-        <SettingsGroup title={<Trans>Notifications</Trans>}>
-          <SettingsSwitchRow
-            label={<Trans>Sound for alerts that need attention</Trans>}
-            checked={me.chatPreferences.notificationSounds}
-            disabled={chatSaveDisabled}
-            onCheckedChange={(notificationSounds) => chatSave.run({ notificationSounds })}
-          />
-        </SettingsGroup>
-      ) : null}
+      <NotificationSettings
+        preferences={me?.chatPreferences}
+        disabled={chatSaveDisabled}
+        onChange={(patch) => chatSave.run(patch)}
+      />
 
       <TrustedLinkSitesSettings />
 
@@ -526,6 +522,42 @@ export function GeneralSettingsPanels({
         {localOwner ? null : <AccountAccess onSecurity={setAccountSecurity} />}
       </SettingsGroup>
     </div>
+  );
+}
+
+function NotificationSettings({
+  preferences,
+  disabled,
+  onChange,
+}: {
+  preferences: Me["chatPreferences"];
+  disabled: boolean;
+  onChange: (patch: AccountChatPreferencesPatch) => void;
+}) {
+  // Sounds come from the desktop app; an older server has neither setting.
+  const sounds = desktopBridge() ? preferences?.notificationSounds : undefined;
+  const awayBrief = preferences?.awayBrief;
+  if (sounds === undefined && awayBrief === undefined) return null;
+  return (
+    <SettingsGroup title={<Trans>Notifications</Trans>}>
+      {sounds === undefined ? null : (
+        <SettingsSwitchRow
+          label={<Trans>Sound for alerts that need attention</Trans>}
+          checked={sounds}
+          disabled={disabled}
+          onCheckedChange={(notificationSounds) => onChange({ notificationSounds })}
+        />
+      )}
+      {awayBrief === undefined ? null : (
+        <SettingsSwitchRow
+          label={<Trans>Summary when you come back</Trans>}
+          data-testid="away-brief-toggle"
+          checked={awayBrief}
+          disabled={disabled}
+          onCheckedChange={(next) => onChange({ awayBrief: next })}
+        />
+      )}
+    </SettingsGroup>
   );
 }
 

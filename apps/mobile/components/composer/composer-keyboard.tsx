@@ -16,8 +16,6 @@ const NativeComposerKeyboard = requireOptionalNativeModule("LaresComposerKeyboar
   ? requireNativeView<ComposerKeyboardProps>("LaresComposerKeyboard")
   : null;
 
-export const supportsComposerHardwareEnter = NativeComposerKeyboard !== null;
-
 export function ComposerKeyboard(props: ComposerKeyboardProps) {
   return NativeComposerKeyboard ? (
     <NativeComposerKeyboard {...props} />

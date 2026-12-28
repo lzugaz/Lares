@@ -1,4 +1,3 @@
-import { snoozeWakeDay } from "@lares/core";
 import { dateLocaleForUi } from "../i18n/i18n";
 
 const DAY_MS = 86_400_000;
@@ -32,15 +31,6 @@ export function formatThreadTime(iso: string, now = new Date(), locale = dateLoc
     return date.toLocaleDateString(locale, { weekday: "long" });
   }
   return date.toLocaleDateString(locale, { month: "short", day: "numeric" });
-}
-
-/** When a snoozed chat wakes: the time today, the weekday within a week, or the date. */
-export function formatSnoozeWake(iso: string, now = new Date(), locale = dateLocaleForUi()) {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  const time = clockTime(date, locale);
-  const day = snoozeWakeDay(date, now);
-  return day ? `${date.toLocaleDateString(locale, day)} ${time}` : time;
 }
 
 function clockTime(date: Date, locale: string) {

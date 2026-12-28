@@ -1,6 +1,5 @@
 import { deferred } from "@lares/core/test-async";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { InboxItem } from "./inbox-spaces";
 
 const state = vi.hoisted(() => ({
   saved: new Map<string, unknown>(),
@@ -29,7 +28,7 @@ vi.mock("./saved-chats", () => ({
   },
 }));
 
-const { inboxChats, preloadChats, PRELOADED_CHATS } = await import("./preload-chats");
+const { preloadChats, PRELOADED_CHATS } = await import("./preload-chats");
 const { notifyConversationCleared } = await import("../thread/conversation-cleared");
 
 const snapshotOf = (input: { botId?: string; groupId?: string }) => ({ fetched: input });
@@ -92,22 +91,6 @@ it("does nothing without a saved-chat scope", async () => {
   state.scope = false;
   await preloadChats([{ botId: "b1" }]);
   expect(state.rpc).not.toHaveBeenCalled();
-});
-
-it("lists every Space's chats in inbox order, pinned ones first", () => {
-  const items = [
-    { type: "pinned", chats: [{ kind: "group", group: { id: "g1", spaceId: "s1" } }] },
-    { type: "heading", key: "h", title: "Bots" },
-    { type: "bot", bot: { id: "b1" } },
-    { type: "bot", bot: { id: "b2", spaceId: "s2" } },
-    { type: "group", group: { id: "g2", spaceId: "s2" } },
-  ] as unknown as InboxItem[];
-  expect(inboxChats(items)).toEqual([
-    { groupId: "g1", spaceId: "s1" },
-    { botId: "b1", spaceId: undefined },
-    { botId: "b2", spaceId: "s2" },
-    { groupId: "g2", spaceId: "s2" },
-  ]);
 });
 
 it("saves another Space's chat under that Space, asking that Space for it", async () => {

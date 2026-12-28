@@ -1,100 +1,38 @@
-import type { SnoozePreset } from "@lares/core";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 export type InboxChatKind = "bot" | "group";
-export type InboxRowAction = "read" | "unread" | "archive" | "pin" | "unpin" | "delete";
+export type InboxRowAction = "read" | "unread" | "pin" | "unpin" | "mute" | "unmute";
 
 export const INBOX_ROW_ACTIONS = {
   read: { label: msg`Mark as Read`, systemImage: "checkmark.message.fill" },
   unread: { label: msg`Mark as Unread`, systemImage: "message.badge.filled.fill" },
-  archive: { label: msg`Archive`, systemImage: "eye.slash" },
-  pin: { label: msg`Pin`, systemImage: "pin" },
-  unpin: { label: msg`Unpin`, systemImage: "pin.slash" },
-  delete: { label: msg`Delete`, systemImage: "trash" },
+  pin: { label: msg`Pin`, systemImage: "pin.fill" },
+  unpin: { label: msg`Unpin`, systemImage: "pin.slash.fill" },
+  mute: { label: msg`Mute`, systemImage: "bell.slash.fill" },
+  unmute: { label: msg`Unmute`, systemImage: "bell.fill" },
 } as const satisfies Record<InboxRowAction, { label: MessageDescriptor; systemImage: string }>;
 
-/** The snooze choices in a chat's menu; translated where shown. */
-export const SNOOZE_LABELS = {
-  hour: msg`1 hour`,
-  threeHours: msg`3 hours`,
-  tomorrow: msg`Tomorrow`,
-  nextWeek: msg`Next week`,
-} as const satisfies Record<SnoozePreset, MessageDescriptor>;
-
-/** Swipe right toggles read state; swipe left offers Archive outermost, then Pin, and a full swipe archives. */
-export function inboxRowActions(chat: { unread?: boolean; pinned?: boolean }): {
-  leading: InboxRowAction;
-  trailing: ["archive", "pin" | "unpin"];
-} {
-  return {
-    leading: chat.unread ? "read" : "unread",
-    trailing: ["archive", chat.pinned ? "unpin" : "pin"],
-  };
+/**
+ * Swipe right toggles read state; swipe left offers Pin, and Mute where the server has it
+ * (bots only). A full swipe pins.
+ */
+export function inboxRowActions(chat: {
+  unread?: boolean;
+  pinned?: boolean;
+  notifyOnFinish?: boolean;
+}): { leading: InboxRowAction; trailing: InboxRowAction[] } {
+  const trailing: InboxRowAction[] = [chat.pinned ? "unpin" : "pin"];
+  if (chat.notifyOnFinish !== undefined) trailing.push(chat.notifyOnFinish ? "mute" : "unmute");
+  return { leading: chat.unread ? "read" : "unread", trailing };
 }
 
-/** Every row action, as offered to screen readers. */
-export function inboxRowActionList(chat: { unread?: boolean; pinned?: boolean }) {
+/** Every row action, as offered to screen readers and the long-press menu. */
+export function inboxRowActionList(chat: Parameters<typeof inboxRowActions>[0]) {
   const { leading, trailing } = inboxRowActions(chat);
   return [leading, ...trailing];
 }
 
 export function chatTarget(kind: InboxChatKind, id: string) {
   return kind === "bot" ? { botId: id } : { groupId: id };
-}
-
-export function unreadOverrideKey(kind: InboxChatKind, id: string) {
-  return `${kind}:${id}`;
-}
-
-/** Leaves out chats being archived: the row goes at the tap, and a poll can't bring it back. */
-export function withoutArchiving<T extends { id: string }>(
-  kind: InboxChatKind,
-  chats: T[],
-  archiving: ReadonlySet<string>,
-): T[] {
-  if (archiving.size === 0) return chats;
-  return chats.filter((chat) => !archiving.has(unreadOverrideKey(kind, chat.id)));
-}
-
-/** Shows read state the user just changed until its request settles, so a poll can't undo it. */
-export function applyUnreadOverrides<T extends { id: string; unread?: boolean }>(
-  kind: InboxChatKind,
-  chats: T[],
-  overrides: ReadonlyMap<string, boolean>,
-): T[] {
-  if (overrides.size === 0) return chats;
-  return chats.map((chat) => {
-    const unread = overrides.get(unreadOverrideKey(kind, chat.id));
-    return unread === undefined || unread === chat.unread ? chat : { ...chat, unread };
-  });
-}
-
-/**
- * Sends one request per key at a time. A value chosen while one is in flight waits and only
- * the latest choice is sent next, so overlapping swipes can't reach the server out of order.
- * `settled` runs synchronously once nothing is left to send, or after a failure.
- */
-export function createLatestQueue<T>() {
-  const latest = new Map<string, T>();
-  return async function send(
-    key: string,
-    value: T,
-    request: (value: T) => Promise<void>,
-    settled: () => void,
-  ): Promise<void> {
-    const running = latest.has(key);
-    latest.set(key, value);
-    if (running) return;
-    try {
-      for (;;) {
-        const next = latest.get(key) as T;
-        await request(next);
-        if (latest.get(key) === next) return;
-      }
-    } finally {
-      latest.delete(key);
-      settled();
-    }
-  };
 }

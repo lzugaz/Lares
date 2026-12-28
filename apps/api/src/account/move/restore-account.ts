@@ -131,6 +131,7 @@ class AccountRestore {
         botAvatarSet: resolveBotAvatarSet(settings.botAvatarSet),
         // Only ever turned off: an import never lets bots ring someone who stopped them.
         ...(settings.botCalls === false ? { botCalls: false } : {}),
+        ...(settings.awayBrief === false ? { awayBrief: false } : {}),
         // Only ever turned on: an import never loosens what this account already keeps private.
         ...(settings.privacyMode ? { privacyMode: true } : {}),
       },

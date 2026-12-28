@@ -1,14 +1,12 @@
 import type { SpaceBot } from "@lares/contracts";
 import { displayName as safeDisplayName } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
-import { useNavigation, useRouter } from "expo-router";
+import { useNavigation } from "expo-router";
 import { useSyncExternalStore } from "react";
-import { Pressable } from "react-native";
+import { View } from "react-native";
 import type { MobileBot, MobileGroup } from "../../../lib/api/mobile-types";
 import { AvatarScreenFocus } from "../../../lib/bots/avatar-life";
 import { useThemedStyles } from "../../../lib/native/native";
-import type { ChatTitleRoute } from "../../../lib/navigation/chat-settings-route";
-import { chatTitleRoute } from "../../../lib/navigation/chat-settings-route";
 import { useInboxBot, useInboxGroup } from "../../../lib/search/search-inbox";
 import { GlassSurface } from "../../native/glass-surface";
 import { CHAT_TITLE_AVATAR_SIZE, ChatTitleAvatar } from "./chat-title-avatar";
@@ -23,8 +21,6 @@ export type ChatTitle = {
   composing: boolean;
   /** The chat's name, or undefined while only a placeholder is known. */
   name: string | undefined;
-  /** Where tapping the title goes, or null when it opens nothing. */
-  opens: ChatTitleRoute | null;
   /** A group's members, in order, for its title. */
   members?: MobileGroup["members"];
 };
@@ -34,7 +30,6 @@ export type ChatTitleParams = {
   botId?: string;
   groupId?: string;
   name?: string;
-  readOnly?: string;
 };
 
 // The open chat screens' titles, by screen (route key): two screens of the same chat, as during
@@ -61,9 +56,8 @@ function subscribe(listener: () => void): () => void {
 }
 
 /**
- * A chat's title capsule: its avatar (or the avatar's reserved place) and name, opening the
- * bot's profile in a one-to-one chat and the group's settings in a group. The chat route renders
- * it from the screen's first native header, from the route params and the inbox's copy of the
+ * A chat's title capsule: its avatar (or the avatar's reserved place) and name. The chat route
+ * renders it from the screen's first native header, from the route params and the inbox's copy of the
  * bot, until the open chat publishes its own data.
  */
 export function ChatHeaderTitle({
@@ -74,7 +68,6 @@ export function ChatHeaderTitle({
   params: ChatTitleParams;
 }) {
   const { t } = useLingui();
-  const router = useRouter();
   // The native header is mounted beside the screen, outside the stack's AvatarScreenFocus, so its
   // avatar takes the route's focus from here and stops when another screen covers the chat.
   const navigation = useNavigation();
@@ -88,27 +81,12 @@ export function ChatHeaderTitle({
     status: inboxBot?.status,
     composing: false,
     name: params.name || inboxBot?.name,
-    opens: chatTitleRoute({
-      groupId: params.groupId,
-      botId: params.botId,
-      name: params.name || inboxBot?.name,
-      readOnly: params.readOnly === "1",
-    }),
   };
   // A group seats its members from the inbox's copy until the chat has loaded its own.
   const members = inGroup ? (title.members ?? inboxGroup?.members) : undefined;
   const label = safeDisplayName(title.name, inGroup ? t`Group` : t`Bot`) || t`Thread`;
-  const opens = title.opens;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityHint={opens ? (inGroup ? t`Group settings` : t`Profile`) : undefined}
-      disabled={!opens}
-      onPress={() => {
-        if (opens) router.push(opens);
-      }}
-    >
+    <View accessible accessibilityRole="header" accessibilityLabel={label}>
       <GlassSurface style={styles.titleCapsule} fallbackStyle={styles.titleCapsuleFill}>
         {!inGroup && params.botId ? (
           <AvatarScreenFocus navigation={navigation}>
@@ -118,6 +96,6 @@ export function ChatHeaderTitle({
         {inGroup ? <GroupSeats members={members ?? []} size={CHAT_TITLE_AVATAR_SIZE} /> : null}
         <ChatTitleLabel label={label} placeholder={!title.name} style={styles.title} />
       </GlassSurface>
-    </Pressable>
+    </View>
   );
 }

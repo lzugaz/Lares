@@ -1,5 +1,3 @@
-import { ALLOW_ANY_SITE_ANSWER } from "@lares/contracts";
-import { allowEverySiteLabel, alwaysAllowActionLabel } from "@lares/i18n/approval-action";
 import { t } from "@lingui/core/macro";
 
 export type AskAction = { id: string; label: string; outcome?: "created" | "cancelled" };
@@ -14,19 +12,14 @@ export function allowsSpace(actions: AskAction[] | undefined): boolean {
   return actions?.some((action) => ALLOW_IN_SPACE.has(action.label)) ?? false;
 }
 
-export function askActionLabel(
-  action: AskAction,
-  { approval, site }: { approval: boolean; site?: string },
-): string {
+export function askActionLabel(action: AskAction, { approval }: { approval: boolean }): string {
   if (!approval) return action.label;
   if (action.outcome === "created") return t`Create space`;
   if (action.outcome === "cancelled") return t`Cancel`;
   if (action.id === "allow" && ALLOW_IN_SPACE.has(action.label)) return t`Allow in this space`;
   // The server's label when approving makes the change itself, as replacing another bot's instructions.
   if (action.id === "allow" && action.label === "Apply now") return t`Apply now`;
-  if (action.id === "allow") return t`Allow once`;
-  if (action.id === "always") return alwaysAllowActionLabel(action.label, site);
-  if (action.id === ALLOW_ANY_SITE_ANSWER) return allowEverySiteLabel();
-  if (action.id === "deny") return t`Deny`;
+  if (action.id === "allow") return t`Approve`;
+  if (action.id === "deny") return t`Decline`;
   return action.label;
 }

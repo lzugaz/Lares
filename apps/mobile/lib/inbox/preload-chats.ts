@@ -4,7 +4,6 @@ import type { MobileSnapshot } from "../api/mobile-types";
 import { isVerifiedScopeCurrent } from "../api/verified-scope";
 import { onConversationCleared } from "../thread/conversation-cleared";
 import { chatRpc } from "./chat-rpc";
-import type { InboxItem } from "./inbox-spaces";
 import type { SavedChatsScope } from "./saved-chats";
 import {
   currentSavedChatsScope,
@@ -17,7 +16,7 @@ import {
 /** How many chats from the top of the inbox, in any Space, open from a saved copy on their first tap. */
 export const PRELOADED_CHATS = 20;
 
-type ChatTarget = { spaceId?: string } & (
+export type ChatTarget = { spaceId?: string } & (
   | { botId: string; groupId?: undefined }
   | { groupId: string; botId?: undefined }
 );
@@ -25,18 +24,6 @@ type ChatTarget = { spaceId?: string } & (
 /** Chats already saved or fetched in this session, by Space and chat; each is fetched once. */
 const handled = new Set<string>();
 let running: Promise<void> | null = null;
-
-/** The chats the inbox lists, in every Space, in the order it shows them. */
-export function inboxChats(items: readonly InboxItem[]): ChatTarget[] {
-  const bot = ({ id, spaceId }: { id: string; spaceId?: string }) => ({ botId: id, spaceId });
-  const group = ({ id, spaceId }: { id: string; spaceId?: string }) => ({ groupId: id, spaceId });
-  return items.flatMap((item): ChatTarget[] => {
-    if (item.type === "pinned")
-      return item.chats.map((chat) => (chat.kind === "bot" ? bot(chat.bot) : group(chat.group)));
-    if (item.type === "bot") return [bot(item.bot)];
-    return item.type === "group" ? [group(item.group)] : [];
-  });
-}
 
 /**
  * Saves a copy of the first chats the inbox lists that have none yet, one at a time, so opening

@@ -4,7 +4,6 @@ import type { NavigationState, PartialState } from "expo-router/react-navigation
 import { CommonActions } from "expo-router/react-navigation";
 import { useEffect } from "react";
 import { currentSessionGeneration, snapshotSessionToken } from "../api/session";
-import { closeSettingsSheet } from "../settings/settings-sheet";
 import type { NotificationRoute } from "./notification-open";
 import {
   notificationResponseRoute,
@@ -20,8 +19,8 @@ type NotificationNavigation = Pick<
   "dispatch" | "getRootState"
 >;
 
-// Screens a notification may replace. Settings is closed for a notification either way.
-const replaceableScreens = new Set(["index", "thread", "group-thread", "(settings)"]);
+// Screens a notification may replace.
+const replaceableScreens = new Set(["index", "thread", "group-thread", "settings"]);
 
 function findChatStack(root: NavigationState | undefined): NavigationState | undefined {
   let state: NavigationState | PartialState<NavigationState> | undefined = root;
@@ -33,11 +32,10 @@ function findChatStack(root: NavigationState | undefined): NavigationState | und
 }
 
 /** Opens the chat with the chat list under it, so Back returns to the list. Any other screen
- * in the stack (an editor, the share picker) stays, and the chat opens above it. */
+ * in the stack (the new bot form) stays, and the chat opens above it. */
 function openNotificationThread(navigation: NotificationNavigation, target: NotificationRoute) {
   const stack = findChatStack(navigation.getRootState());
   if (!stack || stack.routes.some((route) => !replaceableScreens.has(route.name))) {
-    closeSettingsSheet();
     router.push(target, {
       dangerouslySingular: threadRouteId,
       ...(!stack ? { withAnchor: true } : {}),
