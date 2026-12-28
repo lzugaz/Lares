@@ -15,6 +15,8 @@ Nothing here submits the app: the account owner does that by hand.
 | Privacy policy URL | `https://www.uselares.dev/privacy/`                                                     |
 | Support URL        | `https://github.com/lzugaz/lares/issues`                                                |
 
+The first version is for iPhone only (`supportsTablet` in `app.json`), so it needs no iPad screenshots.
+
 ### Description
 
 Message your AI team from your phone.
