@@ -10,6 +10,7 @@ import {
   quietFor,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
+  withoutSendWord,
 } from "@lares/core";
 import { t } from "@lingui/core/macro";
 import { desktopBridge } from "../platform/desktop.js";
@@ -28,6 +29,7 @@ import {
   webSpeechNeedsServerFallback,
 } from "./dictation-engine.js";
 import {
+  endsAtOnce,
   logHearing,
   microphoneError,
   noTranscriberMessage,
@@ -113,7 +115,6 @@ export class Dictation {
   /** Silence may end an endpoint turn: prior text, or energy in this recording. */
   private endpointArmed = false;
   private onFinal: ((text: string) => void) | null = null;
-  /** A turn that ends without words is reported in hold mode too. */
   private reportEmpty = false;
   /** How long an endpoint turn waits for a first voice before it says nothing was heard. */
   private unheardMs: number | undefined;
@@ -125,9 +126,7 @@ export class Dictation {
   private microphone = "";
   private transcription: "none" | "ok" | "failed" | "timed-out" = "none";
   private audioState = "none";
-  /** A turn whose end still has to be written to the desktop log. */
   private unlogged = false;
-  /** Mode of the running session: an endpoint turn reports back even without words. */
   private mode: DictationMode | null = null;
   /** The call's open microphone, kept across turns so no word is lost while it reopens. */
   /** How loud the caller has been this call, once they have spoken. */
@@ -150,6 +149,7 @@ export class Dictation {
     whole: boolean;
   } | null = null;
   private complete: ((text: string) => boolean) | null = null;
+  private sendWords: readonly string[] = [];
   private partialAbort: AbortController | null = null;
   /** Readings holding a voice in this recording. */
   private voiced = 0;
@@ -278,6 +278,7 @@ export class Dictation {
     near?: boolean;
     /** Whether these words are a whole request already, so the quiet gap need not run out. */
     complete?: (text: string) => boolean;
+    sendWords?: readonly string[];
     /** Give up, and say so, when an endpoint turn has heard no voice after this long. */
     unheardMs?: number;
     /** Call `onFinal("")` for a turn without words in hold mode as well. */
@@ -300,7 +301,8 @@ export class Dictation {
     this.interrupt = opts.onVoice ?? null;
     this.partials = opts.partials ?? false;
     this.near = Boolean(opts.near);
-    this.complete = opts.complete ?? null;
+    this.sendWords = opts.sendWords ?? [];
+    this.complete = endsAtOnce(opts.complete, this.sendWords);
     this.unheardMs = opts.unheardMs;
     this.reportEmpty = Boolean(opts.reportEmpty);
     this.voiceAt = 0;
@@ -686,7 +688,7 @@ export class Dictation {
         }
         if (endpoint && !this.endpointArmed) {
           unheardFor += ENDPOINT_TICK_MS;
-          // With a limit on the wait, the whole of it is kept, so no first word is cut.
+          // With a limit on the wait, all of it is kept: no first word is cut.
           if (unheardFor >= UNHEARD_RESTART_MS && !this.unheardMs) {
             unheardFor = 0;
             restarted = true;
@@ -980,7 +982,7 @@ export class Dictation {
 
   private finish(text: string, mine: number, error?: string) {
     if (this.token !== mine) return;
-    const trimmed = text.trim();
+    const trimmed = withoutSendWord(text, this.sendWords) ?? text.trim();
     const onFinal = this.onFinal;
     const mode = this.mode;
     const reportEmpty = this.reportEmpty;

@@ -9800,8 +9800,8 @@ msgid "Listening"
 msgstr "In ascolto"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "In ascolto. Parla o scrivi."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "In ascolto. Di’ «{sendWord}» o fai una pausa."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14885,6 +14885,11 @@ msgstr "Self-hosted"
 #: apps/mobile/app/paywall.tsx
 msgid "Self-hosting guide"
 msgstr "Guida al self-hosting"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "invia"
 
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx

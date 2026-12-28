@@ -9800,8 +9800,8 @@ msgid "Listening"
 msgstr "Mendengarkan"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Mendengarkan. Bicara atau ketik."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Mendengarkan. Ucapkan “{sendWord}”, atau berhenti sejenak."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14885,6 +14885,11 @@ msgstr "Host mandiri"
 #: apps/mobile/app/paywall.tsx
 msgid "Self-hosting guide"
 msgstr "Panduan host mandiri"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "kirim"
 
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx

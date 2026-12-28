@@ -9800,8 +9800,8 @@ msgid "Listening"
 msgstr "กำลังฟัง"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "กำลังฟัง พูดหรือพิมพ์ได้เลย"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "กำลังฟัง พูดว่า “{sendWord}” หรือหยุดสักครู่"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14885,6 +14885,11 @@ msgstr "โฮสต์เอง"
 #: apps/mobile/app/paywall.tsx
 msgid "Self-hosting guide"
 msgstr "คู่มือการโฮสต์เอง"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "ส่ง"
 
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx

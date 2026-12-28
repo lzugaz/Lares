@@ -9806,8 +9806,8 @@ msgid "Listening"
 msgstr "聆听"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "正在聆听。请说话或打字。"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "正在聆听。说“{sendWord}”或停顿一下。"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -14891,6 +14891,11 @@ msgstr "自托管"
 #: apps/mobile/app/paywall.tsx
 msgid "Self-hosting guide"
 msgstr "自托管指南"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "发送"
 
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx

@@ -16,6 +16,7 @@ import {
   webSpeechAvailable,
 } from "../../lib/calls/dictation";
 import { chooseMicrophone, chosenMicrophone } from "../../lib/calls/dictation-engine";
+import { sendWords } from "../../lib/calls/dictation-messages";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
@@ -70,6 +71,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const [voiceFix, setVoiceFix] = useState(false);
   const [heard, setHeard] = useState<"idle" | "listening" | "transcribing">("idle");
   const listening = heard !== "idle";
+  const sendWord = sendWords().at(-1)!;
   const level = useMicLevel(heard === "listening");
   /** Offered when the microphone in use gave no sound at all. */
   const [microphones, setMicrophones] = useState<{ value: string; label: string }[]>([]);
@@ -236,6 +238,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       transcribe: Boolean(status.transcribe),
       near: true,
       complete: isWholeScreenRequest,
+      sendWords: sendWords(),
       unheardMs: UNHEARD_MS,
       reportEmpty: true,
       ...(status.liveTranscription ? { partials: "pause" as const } : {}),
@@ -291,7 +294,7 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             aria-label={t`What to do`}
             placeholder={
               heard === "listening"
-                ? t`Listening. Speak, or type.`
+                ? t`Listening. Say “${sendWord}”, or pause.`
                 : heard === "transcribing"
                   ? t`Writing down what you said`
                   : t`Open Chrome and a new tab`

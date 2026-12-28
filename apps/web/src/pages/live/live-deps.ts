@@ -1,6 +1,7 @@
 import { CALL_DUPLEX_GUARD_MS } from "@lares/core";
 import { t } from "@lingui/core/macro";
 import { dictation, usesServerDictation } from "../../lib/calls/dictation";
+import { sendWords } from "../../lib/calls/dictation-messages";
 import { speaker } from "../../lib/calls/tts";
 import type { desktopBridge } from "../../lib/platform/desktop";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
@@ -53,6 +54,7 @@ export function liveDeps(
           near: true,
           partials: voice.captions,
           complete: isWholeScreenRequest,
+          sendWords: sendWords(),
           ...options,
         }),
       subscribe: (listener) => dictation.subscribe(listener),
