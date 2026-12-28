@@ -61,6 +61,11 @@ const NEAR_VOICE_DECAY = 0.985;
 /** Readings without a dip that make a sound a hum: speech dips between words. */
 const HUM_READINGS = 30;
 
+/** Below this there is no voice: a microphone without gain gives quiet speech as little as 0.003. */
+const NEAR_MIN_THRESHOLD = 0.002;
+/** The most the first reading may set the room at, as the person may already be speaking. */
+const NEAR_FIRST_FLOOR = 0.004;
+
 /**
  * Tells the voice at the microphone from other people talking further away, by loudness. It needs
  * a microphone without automatic gain, which turns distant voices up while nobody is near.
@@ -70,11 +75,12 @@ export function createNearVoiceActivity(usualLevel = 0) {
   const interruptFloor = interruptFloorFor(usualLevel || undefined);
   const start = Math.min(MAX_THRESHOLD, usualLevel * NEAR_START_SHARE);
   const recent: number[] = [];
-  let floor = MIN_THRESHOLD / 3;
+  let floor: number | undefined;
   let voice = 0;
   let loud = 0;
   return {
     hear(level: number, playing = false): { speaking: boolean; interrupts: boolean } {
+      floor ??= Math.min(level, NEAR_FIRST_FLOOR);
       // What a playing reply leaves in the microphone is neither the person nor the room.
       if (playing) {
         const speaking =
@@ -83,7 +89,8 @@ export function createNearVoiceActivity(usualLevel = 0) {
         return { speaking, interrupts: loud >= INTERRUPT_READINGS };
       }
       loud = 0;
-      const room = Math.min(MAX_THRESHOLD, Math.max(MIN_THRESHOLD, floor * 3));
+      // Measured against the room's own noise, so a quiet microphone is heard in a quiet room.
+      const room = Math.min(MAX_THRESHOLD, Math.max(NEAR_MIN_THRESHOLD, floor * 3));
       const speaking = level > Math.max(room, voice ? voice * NEAR_VOICE_SHARE : start);
       if (speaking) voice = Math.max(level, voice * NEAR_VOICE_DECAY);
       else floor = level < floor ? level : floor * 0.95 + level * 0.05;

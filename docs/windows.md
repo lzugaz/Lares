@@ -88,9 +88,50 @@ Microsoft's Trusted Signing (now also called Artifact Signing) costs about $9.99
 
 What to expect from any signing route: it replaces "Unknown publisher" with the signer's name. A new certificate has no reputation yet, so SmartScreen may still show a warning for a short time until enough people have installed it.
 
+## Microsoft Store
+
+The Store package is a second package of the same app. The NSIS installer above does not change. Microsoft signs what the Store delivers, so Smart App Control accepts it without a certificate of your own.
+
+`.github/workflows/store-lares-windows.yml` builds it on every `v*` tag, on a push that touches it and by hand. It keeps `Lares-Store-<version>.appx` in the `lares-store` artifact, then installs a test-signed copy on Windows and runs the Windows App Certification Kit. To build it on a Windows machine: `pnpm --filter @lares/desktop pack:store` (output in `apps/desktop/out/store`).
+
+### First submission
+
+1. The app is reserved in [Partner Center](https://partner.microsoft.com/dashboard) as **uselares**. Its identity is `build.appx` in `apps/desktop/package.json`, copied exactly from **Product management**, **Product identity**. A fork needs its own reservation and values. They are not secrets.
+   - `identityName`: Package/Identity/Name
+   - `publisher`: Package/Identity/Publisher, starting with `CN=`
+   - `publisherDisplayName`: Package/Properties/PublisherDisplayName
+   - `displayName`: the reserved name. Windows also shows it in the Start menu.
+2. Run the workflow and download the `lares-store` artifact.
+3. In the submission, upload the `.appx` under **Packages** and paste the listing from [store-listing.md](./store-listing.md). Answer the `runFullTrust` question and fill **Notes for certification** from the same file. Read its list of what could get the app refused before you submit.
+
+Later versions: run the workflow for the release tag and upload the new package in a new submission. The Store version is the app version with the first number raised by one and a `0` added (0.1.15 is `1.1.15.0`), because the Store does not accept a version that starts with 0 and keeps the fourth number for itself.
+
+### How the Store build differs
+
+- **Data** is in `%USERPROFILE%\.lares-desktop`, not `%APPDATA%\Lares`. Windows keeps what a Store app adds under AppData in a private folder and deletes it on uninstall, and that would take `stack\.env` with the `ENCRYPTION_KEY` for the data in Docker's volumes.
+- **Updates** come from the Store. The app has no update button that does anything, and it never downloads an installer.
+- **Screen control** uses the pinned `agent-desktop.exe` inside the package (Apache-2.0, licence beside it) and downloads nothing.
+- **Pages installed as apps** are not offered: their shortcuts would point into a folder that changes with every update.
+
+### Both versions on one computer
+
+- On the first start of the Store version, when `.lares-desktop` does not exist and `%APPDATA%\Lares` does, it copies that folder without caches and lock files. The original is never changed, and an existing `.lares-desktop` is never overwritten. If the copy fails, the app says so and quits, and nothing half copied stays behind.
+- Both use the same Docker project and volumes, so each refuses to start while the other is open.
+- After the first start the two folders go their own ways. Settings changed in one do not show in the other.
+- **Store version first, normal one later:** when `%APPDATA%\Lares` has no `stack\.env` and `.lares-desktop` does, the normal version copies `.lares-desktop` in, so it opens the same data. A folder it already had is kept as `Lares.before-store-copy`. When both have a `stack\.env`, nothing changes. Installers released before the Store package do not do this: with those, copy the folder by hand before opening them.
+- The other way round is not covered: if `.lares-desktop` already exists without a `stack\.env` and This computer is set up later with the normal version, the Store version does not take it over. Keep using the normal one, or remove `.lares-desktop` so it is copied again.
+- Uninstalling either version keeps its data folder and the Docker volumes. Removing `.lares-desktop` by hand removes the keys to the data.
+
+### Privacy page
+
+[privacy.md](./privacy.md) is published at `https://www.uselares.dev/privacy/`. Keep it in step with the app, and change it before you:
+
+- run a Lares server for others: say who you are, what you keep, for how long, and how to ask for deletion.
+- offer another contact than public GitHub issues. Some privacy laws expect a private one.
+
 ## Left to do
 
 - Run the installer on a real Windows machine; this was only built and checked for YAML and tests on Linux.
 - Have the app offer to download Ollama on Windows, or ship the Windows Ollama build like the Mac one.
-- Check the voice (Kokoro) and transcription (Whisper) services and the page-app launchers on Windows.
+- Check the voice (Kokoro) and transcription (Parakeet) and the page-app launchers on Windows.
 - Add the Windows download to the website.

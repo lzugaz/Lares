@@ -160,6 +160,10 @@ test("the chat with the newest message is on top, and moves up without a reload"
   await page.mouse.move(1, 1);
   await captureScreenshot(page, testInfo, "sidebar-newest-first");
 
+  // Both ends of a drag must stay in view. If the list scrolls between the press and the first
+  // move, the browser drags whichever row has slid under the pointer, so give it all the rows.
+  await page.setViewportSize({ width: 1280, height: 900 });
+
   // A settings change is no message, and a drop on a neighbour leaves the order alone.
   await rpc(page, "bots/update", { botId: beta.id, description: "Reviews drafts" });
   await row(beta.id).dragTo(row(alpha.id));
@@ -170,6 +174,44 @@ test("the chat with the newest message is on top, and moves up without a reload"
   const projects = sidebar.locator('[data-sidebar-group^="section:"]');
   await row(beta.id).dragTo(projects.getByRole("button", { name: "Collapse Projects" }));
   await expect(projects.locator("[data-roster-bot-name]")).toHaveText(["Filed", "Beta"]);
+});
+
+test("a list refresh between press and drag does not lose the drag", async ({ page }) => {
+  await signup(page, `drag-refresh-${Date.now()}@lares.test`, "password12", "Drag Refresh");
+  await completeOnboarding(page);
+  const create = (name: string) =>
+    rpc<{ id: string }>(page, "bots/create", { name, computerMode: "team" });
+  const [alpha, beta] = [await create("Alpha"), await create("Beta")];
+  await page.reload();
+
+  const row = (id: string) => page.locator("aside").first().locator(`[data-roster-bot-id="${id}"]`);
+  await expect(row(beta.id)).toBeVisible();
+  await page.evaluate(() => {
+    document.addEventListener("dragstart", (event) => {
+      const row = (event.target as HTMLElement).closest<HTMLElement>("[data-roster-bot-id]");
+      document.body.dataset.dragged = row?.dataset.rosterBotId;
+    });
+  });
+
+  const box = (await row(beta.id).boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  // A message moves Alpha to the top, where the pressed row is, before the pointer has moved.
+  const reread = page.waitForResponse(async (response) => {
+    if (!response.url().includes("/rpc/spaces/list")) return false;
+    return (await response.text()).includes("From my phone");
+  });
+  await rpc(page, "threads/send", { botId: alpha.id, text: "From my phone" });
+  await reread;
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+  await page.mouse.move(x, y + 30, { steps: 5 });
+  await expect(page.locator("body")).toHaveAttribute("data-dragged", beta.id);
+  await page.mouse.up();
+  // Once let go, the list catches up.
+  await expect(row(alpha.id)).toContainText("From my phone");
 });
 
 test("chat composer controls are vertically centered", async ({ page }, testInfo) => {

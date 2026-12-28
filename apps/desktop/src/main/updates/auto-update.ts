@@ -14,6 +14,8 @@ export interface UpdaterEnvironment {
   packaged: boolean;
   version: string;
   disabled?: boolean;
+  /** The Microsoft Store's package, which only the Store may update. */
+  store?: boolean;
   /**
    * Reads the version of the app on disk, which another install (another account, a manual
    * download) can replace while this one runs. When set, the app installs updates just before
@@ -43,6 +45,9 @@ export type InstallerStart = (downloadedFile: string) => Promise<void>;
 export const INSTALL_BEFORE_QUIT_TIMEOUT_MS = 30_000;
 
 export function updaterSupport(env: UpdaterEnvironment): { supported: boolean; reason: string } {
+  if (env.store === true) {
+    return { supported: false, reason: t("The Microsoft Store updates Lares.") };
+  }
   if (env.disabled === true) {
     return { supported: false, reason: t("Automatic updates are turned off for this install.") };
   }
@@ -176,7 +181,9 @@ export function reduceUpdateState(
       }
       return { ...state, phase: "checking", percent: null, message: null };
     case "available":
-      if (state.phase === "downloading" || state.phase === "ready") return state;
+      if (state.phase === "downloading") return state;
+      // A newer release replaces one that waits for a restart, so nobody updates twice.
+      if (state.phase === "ready" && state.availableVersion === event.version) return state;
       return {
         ...state,
         phase: "available",
@@ -275,7 +282,7 @@ export interface ShouldCheckOptions {
   environmentSupportsUpdates?: boolean;
 }
 
-/** Checks never replace an offer that is already downloading or ready to install. */
+/** Checks never interrupt a download. One that is ready still looks for a newer release. */
 export function shouldCheck(
   state: DesktopUpdateState,
   now: number,
@@ -285,7 +292,7 @@ export function shouldCheck(
   if (state.phase === "unsupported") {
     return options.userInitiated === true && options.environmentSupportsUpdates === true;
   }
-  if (state.phase !== "idle" && state.phase !== "error") return false;
+  if (state.phase !== "idle" && state.phase !== "error" && state.phase !== "ready") return false;
   return now - lastCheck >= MIN_CHECK_INTERVAL_MS || lastCheck === 0;
 }
 
@@ -432,6 +439,8 @@ export class DesktopUpdateController {
         updater.disableWebInstaller = true;
         updater.on("checking-for-update", () => this.push({ type: "check-start" }));
         updater.on("update-available", (payload) => {
+          // The person already pressed Restart; the file being installed must stay.
+          if (this.installStarted) return;
           const version = versionFrom(payload);
           if (version === null) {
             this.push({
@@ -515,6 +524,7 @@ export class DesktopUpdateController {
       userInitiated,
       environmentSupportsUpdates: updaterSupport(this.environment).supported,
     };
+    if (this.installStarted) return this.current;
     let now = this.clock.now();
     if (!shouldCheck(this.current, now, this.lastCheck, checkOptions)) {
       if (userInitiated && this.current.phase === "idle" && this.lastCheckWasOffline) {
@@ -572,6 +582,8 @@ export class DesktopUpdateController {
     const updater = await this.updater();
     if (updater === null || this.current.phase !== "available") return this.current;
     this.push({ type: "download-start" });
+    // An earlier download is deleted when a newer one starts.
+    this.downloadedFile = null;
     try {
       if (this.selfInstaller !== undefined) {
         const version = this.current.availableVersion ?? "";

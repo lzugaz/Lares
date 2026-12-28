@@ -62,8 +62,10 @@ import { MessageMentions } from "../messages/bot-mention";
 import { MessageCaption } from "../messages/message-caption";
 import { NativeSymbol } from "../native/native-symbol";
 import { AskBlock } from "./ask-block";
+import { AskDetailText } from "./ask-detail-text";
 import { McpAppCard } from "./mcp-app-card";
 import type { MessageRowActions } from "./message-row";
+import { withMessageModel } from "./model-name";
 import { PeerReceiptLine } from "./peer-receipt-line";
 import { ProductsBlockView } from "./products-block";
 import { RoutineEventRows } from "./routine-event-row";
@@ -171,7 +173,9 @@ export function hasSenderLabelContent(message: { blocks: MessageBlock[] }): bool
   return splitMessageBlocks(message.blocks, isOwnCardBlock).some(pieceShowsSender);
 }
 
-function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
+const MessageBubbleBody = withMessageModel(MessageBubblePieces);
+
+function MessageBubblePieces(props: ComponentProps<typeof MessageBubbleContent>) {
   const { message } = props;
   const pieces = splitMessageBlocks(message.blocks, isOwnCardBlock);
   if (pieces[0] === message.blocks) return <MessageBubbleContent {...props} />;
@@ -498,24 +502,12 @@ const MessageBubbleContent = memo(function MessageBubbleContent({
               ) : askBlock.receipt ? (
                 <AskReceiptView receipt={askBlock.receipt} />
               ) : askBlock.detail ? (
-                <Text
-                  {...(askBlock.text ? {} : actionProps)}
-                  style={{
-                    color:
-                      askBlock.detailFormat === "text" && !answeredQuestion
-                        ? tokens.foreground
-                        : tokens.mutedForeground,
-                    marginTop: askBlock.text ? 8 : 0,
-                    // Commands and an approval's tool arguments read as code; a bot's own note
-                    // under its question reads at the size of the question and its options.
-                    ...(askBlock.detailFormat === "code" ||
-                    (!askBlock.detailFormat && askBlock.approvalEffectId)
-                      ? { ...typeScale.caption, fontFamily: "Menlo" }
-                      : typeScale.body),
-                  }}
-                >
-                  {askBlock.detail}
-                </Text>
+                <AskDetailText
+                  block={askBlock}
+                  detail={askBlock.detail}
+                  muted={answeredQuestion}
+                  textProps={askBlock.text ? {} : actionProps}
+                />
               ) : null}
               {question && (answered || canAnswer) ? (
                 <QuestionActions

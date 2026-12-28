@@ -13,6 +13,11 @@ import { ownComputerReviewArgs, redactToolArgsForReview } from "../../approvals/
 import type { AutoReviewCandidate } from "../../approvals/auto-review-backups.js";
 import { reviewWithBackups } from "../../approvals/auto-review-backups.js";
 import { changedTextReviewArgs } from "../../approvals/changed-text-review-args.js";
+import {
+  servingReviewCandidate,
+  servingReviewChoices,
+} from "../../approvals/serving-review-candidates.js";
+import { withoutDeclinedModels } from "../../models/model-ai-recipient.js";
 import type { RunContext, RunTrust } from "../assembly/run-context.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { autoReviewCheckerProvider, includedAutoReviewChecker } from "../turn/run-auto-review.js";
@@ -162,6 +167,13 @@ export async function reviewToolCall(
       checker.model === included.model &&
       !checker.credentialId &&
       !checker.creditOfferingId;
+    // Never to a recipient the member declined; failing to check that leaves the fallback out.
+    const serving = injectedReview
+      ? []
+      : ((await bestEffort(
+          "auto_review.serving_checker",
+          withoutDeclinedModels(deps, run, servingReviewChoices(ctx.state.servingModel)),
+        )) ?? []);
     const judge = await reviewWithBackups(
       [
         ...(checker
@@ -177,12 +189,13 @@ export async function reviewToolCall(
           creditOfferingId: choice.creditOfferingId,
           role: "backup" as const,
         })) ?? []),
+        ...serving.map(servingReviewCandidate),
         // A member's unusable choice falls back to the deployment's included reviewer.
         ...(included && !includedIsPrimary ? [{ ...included, role: "default" as const }] : []),
       ],
-      async (checker) => {
+      async (checker, signal) => {
         const provider = await checkerProvider(checker);
-        return provider.review(reviewRequest, reviewContext);
+        return provider.review(reviewRequest, { ...reviewContext, signal });
       },
       context.signal,
     );

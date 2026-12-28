@@ -1,5 +1,5 @@
 import type { SpaceBot, SpaceGroup } from "@lares/contracts";
-import { newestChatsFirst } from "@lares/core";
+import { hasChatRow, newestChatsFirst } from "@lares/core";
 import type { MobileBot, MobileGroup } from "../api/mobile-types";
 import type { InboxChatKind } from "./inbox-swipe";
 
@@ -38,7 +38,10 @@ export function chatList(spaces: readonly ChatSpace[]): ChatListItem[] {
       chat,
     })),
   ]);
-  const shown = items.filter((item) => !("archivedAt" in item.chat && item.chat.archivedAt));
+  // Team members listed under their group have no row of their own.
+  const shown = items.filter(
+    (item) => hasChatRow(item.chat) && !("archivedAt" in item.chat && item.chat.archivedAt),
+  );
   const assistant = shown.find((item) => item.kind === "bot" && item.chat.isAssistant);
   const rest = newestChatsFirst(
     shown

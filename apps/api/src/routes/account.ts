@@ -738,9 +738,9 @@ export function accountRoutes(ctx: RouterContext) {
       ),
     },
     voice: {
-      warm: authed.voice.warm.handler(async ({ context }) => {
+      warm: authed.voice.warm.handler(async ({ context, input }) => {
         // Not awaited: a first load can take minutes, and the call does not wait on it.
-        void bestEffort("warm the local speech models", warmVoice(deps, context.actor));
+        void bestEffort("warm the local speech models", warmVoice(deps, context.actor, input));
         return { ok: true as const };
       }),
       catalog: authed.voice.catalog.handler(async ({ context }) =>

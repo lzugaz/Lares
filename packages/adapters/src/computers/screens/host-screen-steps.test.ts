@@ -2,70 +2,121 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AgentDesktopEnvelope } from "./agent-desktop-host-screen.js";
-import { createAgentDesktopHostScreen } from "./agent-desktop-host-screen.js";
+import type { HostScreenStep } from "./host-screen.js";
+import { HostScreenError } from "./host-screen.js";
+import type { FrontStep, FrontWindow, HostScreenFront } from "./host-screen-steps.js";
 import { hostScreenSteps } from "./host-screen-steps.js";
-import type { InstalledApps } from "./installed-apps.js";
+import type { InstalledApps, StartMenuEntry } from "./installed-apps.js";
 import { macInstalledApps, windowsInstalledApps } from "./installed-apps.js";
 
 const scope = { botId: "helper", signal: new AbortController().signal };
 const chromeExe = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const startMenu = [
-  { name: "Google Chrome", id: "Chrome", target: `"${chromeExe}"` },
-  { name: "Settings", id: "windows.immersivecontrolpanel_cw5n1h2txyewy!settings", target: null },
-  { name: "Uninstall Chrome", id: "x", target: "C:\\chrome\\uninstall.exe" },
-  { name: "Chrome Manual", id: "y", target: "C:\\chrome\\manual.chm" },
-  { name: "Twice", id: "a", target: "C:\\a.exe" },
-  { name: "Twice", id: "b", target: "C:\\b.exe" },
+const startMenu: StartMenuEntry[] = [
+  ["Google Chrome", "Chrome", `"${chromeExe}"`],
+  ["Settings", "windows.immersivecontrolpanel_cw5n1h2txyewy!settings", ""],
+  ["Uninstall Chrome", "x", "C:\\chrome\\uninstall.exe"],
+  ["Chrome Manual", "y", "C:\\chrome\\manual.chm"],
+  ["Twice", "a", "C:\\a.exe"],
+  ["Twice", "b", "C:\\b.exe"],
 ];
-const editor = { id: "w-1", title: "Draft", app_name: "notepad.exe", pid: 1 };
-const own = { id: "w-0", title: "Lares", app_name: "Lares.exe", pid: 99 };
-const chrome = { id: "w-2", title: "New Tab - Google Chrome", app_name: "chrome.exe", pid: 2 };
+const window = (id: string, app: string, title: string, minimized = false): FrontWindow => ({
+  id,
+  app,
+  title,
+  programs: [app.toLowerCase(), `${app.toLowerCase()}.exe`],
+  ...(minimized ? { minimized } : {}),
+});
+const editor = window("w-1", "notepad", "Draft");
+const chrome = window("w-2", "chrome", "Example - Google Chrome");
+const newTab: HostScreenStep = { kind: "key", key: "t", modifiers: ["ctrl"], inBrowser: "open" };
+const closeTab: HostScreenStep = { kind: "key", key: "w", modifiers: ["ctrl"], inBrowser: "only" };
 
 /** A Windows computer whose Chrome window appears once Chrome is started. */
-function windows(open: object[] = [own, editor]) {
-  const state = { open };
-  const commands: string[][] = [];
-  const launch = vi.fn(async (file: string, args: string[]) => {
-    if (args.includes("shell:AppsFolder\\Chrome")) state.open = [own, chrome, editor];
-    void file;
+function windows(open: FrontWindow[] = [editor], options: { stuck?: boolean } = {}) {
+  let shown = open;
+  const sent: [string, FrontStep][] = [];
+  const focused: string[] = [];
+  const raise = (found: FrontWindow) => {
+    const { minimized: _, ...restored } = found;
+    shown = [restored, ...shown.filter((other) => other.id !== found.id)];
+  };
+  const front: HostScreenFront = {
+    verifies: true,
+    windows: async () => shown,
+    async focus(found) {
+      focused.push(found.id);
+      raise(found);
+    },
+    async perform(found, step) {
+      sent.push([found.id, step]);
+      // A browser names the window after the tab it now shows.
+      if (!options.stuck) raise({ ...found, title: `${found.title} +` });
+    },
+  };
+  const launch = vi.fn(async (_file: string, args: string[]) => {
+    if (args.includes("shell:AppsFolder\\Chrome")) raise(chrome);
   });
-  const read = vi.fn(async (_file: string, _args: string[]) =>
-    startMenu.map(({ name, id, target }) => `${name}\u001f${id}\u001f${target ?? ""}\r\n`).join(""),
-  );
-  const run = vi.fn(async (args: readonly string[]): Promise<AgentDesktopEnvelope> => {
-    if (args[0] === "list-windows") return { ok: true, data: state.open };
-    commands.push([...args]);
-    if (args[0] === "find")
-      return { ok: true, data: { matches: [{ ref_id: "@s1:e4", role: "textfield" }] } };
-    return { ok: true, data: {} };
-  });
+  const read = vi.fn(async () => startMenu);
   const openPage = vi.fn(async (_url: string) => undefined);
-  const { front } = createAgentDesktopHostScreen({ run, selfPid: 99 });
+  const openBrowser = vi.fn(async () => raise(window("w-3", "msedge", "New tab")));
   const apps = windowsInstalledApps({ systemRoot: "C:\\Windows", read, launch });
-  return { steps: hostScreenSteps({ front, apps, openPage }), commands, launch, read, openPage };
+  const steps = hostScreenSteps({ front, apps, openPage, openBrowser });
+  return { steps, sent, focused, launch, read, openPage, openBrowser };
 }
 
 describe("steps in front of the person on Windows", () => {
-  it("opens Chrome and a new tab without a shell", async () => {
+  it("opens Chrome and leaves its own new tab as the new tab", async () => {
     const pc = windows();
     await expect(
-      pc.steps.run(scope, [
-        { kind: "open", app: "Google Chrome" },
-        { kind: "key", key: "t", modifiers: ["ctrl"] },
-      ]),
+      pc.steps.run(scope, [{ kind: "open", app: "Google Chrome" }, newTab]),
     ).resolves.toEqual({ completed: 2 });
     expect(pc.launch.mock.calls).toEqual([
       ["C:\\Windows\\explorer.exe", ["shell:AppsFolder\\Chrome"]],
     ]);
-    expect(pc.commands).toEqual([["--headed", "press", "--window-id", "w-2", "--", "ctrl+t"]]);
+    expect(pc.sent).toEqual([]);
   });
 
   it("brings an open Chrome forward instead of starting another", async () => {
-    const pc = windows([own, editor, chrome]);
+    const pc = windows([editor, chrome]);
     await pc.steps.run(scope, [{ kind: "open", app: "chrome" }]);
     expect(pc.launch).not.toHaveBeenCalled();
-    expect(pc.commands).toEqual([["focus-window", "--window-id", "w-2"]]);
+    expect(pc.focused).toEqual(["w-2"]);
+  });
+
+  it("sends a tab command to the browser, wherever it is", async () => {
+    for (const open of [
+      [chrome, editor],
+      [editor, chrome],
+      [editor, { ...chrome, minimized: true }],
+    ]) {
+      const pc = windows(open);
+      await expect(pc.steps.run(scope, [newTab])).resolves.toEqual({ completed: 1 });
+      expect(pc.sent).toEqual([["w-2", newTab]]);
+    }
+  });
+
+  it("opens the usual browser for a new tab, and nothing for the other tab commands", async () => {
+    const pc = windows();
+    await expect(pc.steps.run(scope, [closeTab])).resolves.toMatchObject({
+      completed: 0,
+      problem: "no-browser",
+    });
+    expect(pc.openBrowser).not.toHaveBeenCalled();
+    await expect(pc.steps.run(scope, [newTab])).resolves.toEqual({ completed: 1 });
+    expect(pc.openBrowser).toHaveBeenCalledOnce();
+    expect(pc.sent).toEqual([]);
+  });
+
+  it("says so when a tab command changed nothing", async () => {
+    vi.useFakeTimers();
+    try {
+      const pc = windows([chrome], { stuck: true });
+      const result = pc.steps.run(scope, [newTab]);
+      await vi.runAllTimersAsync();
+      await expect(result).resolves.toMatchObject({ completed: 0, problem: "no-effect" });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("gives a page to the named browser as one argument", async () => {
@@ -88,16 +139,12 @@ describe("steps in front of the person on Windows", () => {
       "Chrome Manual",
       "Twice",
     ])
-      await expect(
-        pc.steps.run(scope, [
-          { kind: "key", key: "t", modifiers: ["ctrl"] },
-          { kind: "open", app },
-        ]),
-      ).resolves.toEqual({ completed: 0, missing: [app] });
+      await expect(pc.steps.run(scope, [closeTab, { kind: "open", app }])).resolves.toEqual({
+        completed: 0,
+        missing: [app],
+      });
     expect(pc.launch).not.toHaveBeenCalled();
-    expect(pc.commands).toEqual([]);
-    // The one lookup is a constant: no name ever reaches it.
-    expect(JSON.stringify(pc.read.mock.calls)).not.toMatch(/Photoshop|calc|evil/);
+    expect(pc.sent).toEqual([]);
   });
 
   it("finds an app installed since the list was read", async () => {
@@ -106,7 +153,7 @@ describe("steps in front of the person on Windows", () => {
       const pc = windows();
       await pc.steps.run(scope, [{ kind: "open", app: "Chrome" }]);
       vi.setSystemTime(Date.now() + 10_000);
-      pc.read.mockResolvedValueOnce("Fresh\u001fFresh\u001fC:\\fresh.exe\r\n");
+      pc.read.mockResolvedValueOnce([["Fresh", "Fresh", "C:\\fresh.exe"]]);
       const result = await pc.steps.run(scope, [{ kind: "open", app: "Fresh" }]);
       expect(result).not.toHaveProperty("missing");
       expect(pc.launch).toHaveBeenLastCalledWith("C:\\Windows\\explorer.exe", [
@@ -117,20 +164,29 @@ describe("steps in front of the person on Windows", () => {
     }
   });
 
-  it("types into the focused field of the window in front, never its own", async () => {
+  it("types into the window in front, and says when there is none or it refuses", async () => {
     const pc = windows();
     await pc.steps.run(scope, [{ kind: "type", text: "--hello" }]);
-    expect(pc.commands).toEqual([
-      ["focus-window", "--window-id", "w-1"],
-      ["find", "--window-id", "w-1", "--state", "focused=true", "--limit", "20"],
-      ["--headed", "type", "--", "@s1:e4", "--hello"],
-    ]);
-    const alone = windows([own]);
-    await expect(alone.steps.run(scope, [{ kind: "key", key: "a" }])).resolves.toMatchObject({
+    expect(pc.sent).toEqual([["w-1", { kind: "type", text: "--hello" }]]);
+    await expect(windows([]).steps.run(scope, [{ kind: "key", key: "a" }])).resolves.toMatchObject({
       completed: 0,
       problem: "no-window",
     });
-    expect(alone.commands).toEqual([]);
+    const refusing = hostScreenSteps({
+      front: {
+        windows: async () => [editor],
+        perform: async () => {
+          throw new HostScreenError("Runs as administrator.", "admin");
+        },
+      },
+      apps: windowsInstalledApps({ systemRoot: "C:\\Windows", read: async () => [] }),
+      openPage: async () => undefined,
+    });
+    await expect(refusing.run(scope, [{ kind: "key", key: "a" }])).resolves.toEqual({
+      completed: 0,
+      error: "Runs as administrator.",
+      problem: "admin",
+    });
   });
 });
 

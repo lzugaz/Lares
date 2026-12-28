@@ -584,14 +584,6 @@ msgstr "{name} is gestopt"
 msgid "{name} will be skipped in future turns"
 msgstr "{name} wordt bij volgende antwoorden overgeslagen"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}, uit"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}, aan"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "de computer van {name}"
@@ -617,6 +609,30 @@ msgstr "{peer} van {owner} wil verbinding maken met je bot"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} van {total}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} kon niet inloggen. Nu wordt {next} gebruikt."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} kon niet inloggen. Nu wordt een ander account gebruikt."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} gaf geen antwoord. Nu wordt {next} gebruikt."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} gaf geen antwoord. Nu wordt een ander account gebruikt."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} heeft de limiet bereikt. Nu wordt {next} gebruikt."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} heeft de limiet bereikt. Nu wordt een ander account gebruikt."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -1564,7 +1580,6 @@ msgstr "Sta microfoontoegang toe om een bot te bellen."
 msgid "Allow microphone access to dictate."
 msgstr "Sta microfoontoegang toe om te dicteren."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Een keer toestaan"
@@ -1576,6 +1591,10 @@ msgstr "Telefoons toestaan verbinding te maken"
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Allow speech recognition in Settings, or set up voice in Lares on your computer."
 msgstr "Sta spraakherkenning toe in Instellingen, of stel spraak in bij Lares op je computer."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "Sta de microfoon toe in de privacy-instellingen van je computer, of typ in plaats daarvan."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -1660,6 +1679,11 @@ msgstr "Altijd toegestaan"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Always ask"
 msgstr "Altijd vragen"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Always on"
+msgstr "Altijd aan"
 
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
@@ -1865,6 +1889,7 @@ msgid "Approvals"
 msgstr "Goedkeuringen"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2612,6 @@ msgstr "Kan afbeeldingen niet lezen"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -2931,6 +2955,10 @@ msgstr "{detail} kiezen"
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "Kies een botvorm, kleur of upload een afbeelding"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "Kies een microfoon"
+
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
@@ -3228,6 +3256,10 @@ msgstr "Steminstellingen sluiten"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close without saving?"
 msgstr "Sluiten zonder opslaan?"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "Als je het deksel sluit, gaat hij slapen."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
@@ -3898,6 +3930,7 @@ msgstr "Deze app autoriseren mislukt"
 msgid "Could not cancel invites"
 msgstr "Uitnodigingen annuleren mislukt"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -4915,7 +4948,6 @@ msgid "Could not stop"
 msgstr "Stoppen mislukt"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "Antwoord insturen mislukt"
@@ -5426,6 +5458,7 @@ msgid "Decision engine"
 msgstr "Beslissingsengine"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5678,6 @@ msgstr "Verwijderingscode"
 msgid "Denied"
 msgstr "Geweigerd"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -5723,6 +5755,10 @@ msgstr "Bedoelde je <0>{emailSuggestion}</0>?"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Didn't catch that."
 msgstr "Dat heb ik niet verstaan."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "Niet verstaan. Probeer het opnieuw, of typ in plaats daarvan."
 
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
@@ -5921,6 +5957,7 @@ msgstr "Klaar"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -6034,6 +6071,10 @@ msgstr "Elk lid krijgt een eigen chat en computer."
 msgid "Each name can be used once."
 msgstr "Elke naam kan maar één keer worden gebruikt."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "Elk antwoord toont het AI-model waar het vandaan komt."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "Eerdere revisie"
@@ -6074,8 +6115,6 @@ msgstr "Kolom bewerken"
 msgid "Edit entry"
 msgstr "Agenda-item bewerken"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "Naam bewerken"
@@ -6539,6 +6578,10 @@ msgstr "Snel"
 msgid "Faster"
 msgstr "Sneller"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "Snellere spraak naar tekst"
+
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 msgid "Feedback sent"
@@ -6851,6 +6894,11 @@ msgstr "Git-gebeurtenis"
 #: apps/mobile/lib/api/client-update.ts
 msgid "GitHub APK"
 msgstr "GitHub APK"
+
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub-issues zijn openbaar. Plak alleen wat je wilt delen en zeg wat er mis was met het antwoord."
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -7536,6 +7584,10 @@ msgstr "Hij kijkt zelf opnieuw, blijft het volgen en laat het weten als er iets 
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "Misschien is hij verwijderd, of is hij van iemand anders."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "Het opent apps en tabbladen in een oogwenk en hoort ook zachte microfoons."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "Het opent zonder inloggen. Start de Lares-app opnieuw om het te openen."
@@ -7661,9 +7713,17 @@ msgstr "Alles op deze computer houden"
 msgid "Keep inline"
 msgstr "In de tekst laten"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "Houd de stekker erin en het deksel open. Het deksel sluiten, slaapstand, afsluiten of een lege accu stoppen hem wel."
+
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "Herinneringen bewaren"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "Houd deze computer wakker en Lares bereikbaar. De schakelaar staat in de zijbalk."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -7721,6 +7781,10 @@ msgstr "Taal"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Lares"
 msgstr "Lares"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "Lares was niet bereikbaar om te luisteren. Typ in plaats daarvan."
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -7918,10 +7982,13 @@ msgid "List view"
 msgstr "Lijstweergave"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "Luistert"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "Aan het luisteren. Spreek of typ."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -8492,6 +8559,10 @@ msgstr "Mercury is sneller"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury denkt lastige verzoeken goed door en gaat veel langer door."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury werkt op Windows"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/lib/thread/thread-message-text.ts
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -8589,8 +8660,12 @@ msgstr "Berichten, bestanden, botinstructies, herinneringen en content van gekop
 msgid "Messaging"
 msgstr "Berichten"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "Microfoon"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "Microfoon mislukt"
 
@@ -8749,7 +8824,6 @@ msgstr "Meer"
 msgid "More actions"
 msgstr "Meer acties"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "Meer goedkeuringsopties"
@@ -8818,8 +8892,6 @@ msgstr "Gedempt"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -9200,6 +9272,10 @@ msgstr "Geen bots"
 msgid "No bots match"
 msgstr "Geen bots gevonden"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "Er is geen browser geopend."
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "Geen chatapp gekoppeld"
@@ -9276,6 +9352,10 @@ msgstr "Nog geen berichten met {peerBotName}."
 #: apps/mobile/components/inbox/chat-row.tsx
 msgid "No messages yet"
 msgstr "Nog geen berichten"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "Geen microfoon gevonden. Sluit er een aan, of typ in plaats daarvan."
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -9367,6 +9447,18 @@ msgstr "Geen skills gevonden voor je zoekopdracht."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "Nog geen skills"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "Er komt geen geluid uit {microphone}. Kies een andere microfoon of typ in plaats daarvan."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "Er komt geen geluid uit de microfoon."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "Er komt geen geluid uit de microfoon. Kies een andere of typ in plaats daarvan."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -9461,6 +9553,10 @@ msgstr "Niet in de catalogus van Lares"
 msgid "Not in the plugin catalog"
 msgstr "Niet in de plugincatalogus"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "Luistert niet"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -9532,6 +9628,14 @@ msgstr "Werkt niet"
 msgid "Notes"
 msgstr "Notities"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "Er veranderde niets op het scherm, dus dat is niet gelukt."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "Niets hier kan spraak in tekst omzetten. Koppel een spraakaanbieder die transcribeert, of typ in plaats daarvan."
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "Er wacht hier niets op je."
@@ -9547,6 +9651,10 @@ msgstr "Niets gepland"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "Er is niets gedaan."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "Er was niets duidelijk te horen. Spreek dichterbij of zet de microfoon harder, of typ in plaats daarvan."
 
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
@@ -9638,6 +9746,10 @@ msgstr "In gesprek"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "Op een schema"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "Op de accu gaat hij slapen als je het deksel sluit."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -9879,6 +9991,7 @@ msgid "Open photo {0} of {1}"
 msgstr "Foto {0} van {1} openen"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "Instellingen openen"
@@ -10460,7 +10573,6 @@ msgid "Playing…"
 msgstr "Bezig met afspelen…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11345,6 +11457,11 @@ msgstr "Antwoorden aan {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "Antwoord aan {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "Dit antwoord melden"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "Ongewijzigde controles melden"
@@ -11761,8 +11878,6 @@ msgstr "zaterdag"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -12119,6 +12234,10 @@ msgstr "Beveiligingscode"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "See original post"
 msgstr "Oorspronkelijk bericht bekijken"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "Zie welk model het schreef"
 
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -12502,7 +12621,9 @@ msgstr "{field} tonen"
 msgid "Show {label}"
 msgstr "{label} tonen"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "Alles tonen"
@@ -12514,6 +12635,11 @@ msgstr "Bots tonen"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"
 msgstr "Sleutel tonen"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "Minder tonen"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"
@@ -12799,6 +12925,10 @@ msgstr "{0} overgeslagen"
 msgid "Skipped {items}"
 msgstr "{items} overgeslagen"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "Slaapstand of afsluiten stopt hem wel."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "Schuif omhoog om te vergrendelen"
@@ -13080,6 +13210,10 @@ msgstr "Provincie of regio"
 msgid "Status"
 msgstr "Status"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "Blijft wakker met het deksel dicht zolang de stekker erin zit. Slaapstand, afsluiten of een lege accu stoppen hem wel."
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "Stappen"
@@ -13132,6 +13266,8 @@ msgstr "Stop eerst de computer."
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "Gestopt"
 
@@ -13449,6 +13585,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "Deze server biedt die stem niet aan, dus is in plaats daarvan {served} gebruikt."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "Dat venster draait als administrator en Windows laat geen andere app het bedienen."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "De app is niet geopend."
 
@@ -13510,6 +13650,10 @@ msgstr "De groepen {names} worden ook verwijderd, inclusief hun berichten, besta
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "De microfoon en de belknop zijn er altijd, en de ingebouwde stem werkt op Windows."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "De microfoon kon niet starten. Sluit andere apps die hem gebruiken, of typ in plaats daarvan."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -14189,6 +14333,7 @@ msgstr "Totaal"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "Houd contacten, deals, projecten en aangepaste lijsten bij die je bots up-to-date houden"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "Bezig met transcriberen…"
@@ -14319,6 +14464,14 @@ msgstr "Aanzetten"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "Zet een sneltoets aan om te vragen over het voorste venster."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "Uitgezet: Lares mag niet starten wanneer je inlogt."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "Uitgezet: deze computer weigerde wakker te blijven."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
@@ -15181,9 +15334,21 @@ msgstr "Wick kan met iets nuttigs komen. Kies hoe vaak in de instellingen van Wi
 msgid "Wick checks for you"
 msgstr "Wick controleert het voor je"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "Windows heeft het hulpprogramma dat het scherm leest geblokkeerd, bijvoorbeeld met Smart App Control, dus Lares kan niet in vensters lezen of klikken. Apps en tabbladen openen, typen en scrollen werken nog."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows liet de dekselinstelling niet wijzigen. Als je het deksel sluit, gaat hij slapen."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "Windows-updates"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "Windows haalde dat venster niet naar voren. Klik erop en probeer het opnieuw."
 
 #: apps/mobile/app/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -15279,6 +15444,11 @@ msgstr "Schrijft een bestand"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "Schrijft een pagina"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "Wat je zei wordt opgeschreven"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"
@@ -15554,6 +15724,10 @@ msgstr "Je spraakaanbieder heeft geen tegoed meer."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "Je spraakaanbieder heeft de sleutel geweigerd."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "Je woorden verschijnen veel eerder op computers met genoeg geheugen."
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "Zero data retention"

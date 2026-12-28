@@ -22,6 +22,8 @@ const PLAIN_ACKNOWLEDGE_MS = 1_200;
 export interface LiveSnapshot {
   phase: "starting" | "failed" | "listening" | "working" | "paused" | "ended";
   problem: string;
+  /** The microphone was lost and nothing is listening. */
+  deaf: boolean;
 }
 
 /** Everything Live reaches outside itself, so a session can be driven without a browser. */
@@ -68,7 +70,7 @@ export interface LiveDeps {
   errorText(error: unknown): string;
 }
 
-const INITIAL: LiveSnapshot = { phase: "starting", problem: "" };
+const INITIAL: LiveSnapshot = { phase: "starting", problem: "", deaf: false };
 
 const plainWords = (text: string) =>
   text
@@ -190,7 +192,7 @@ export function createLiveEngine(deps: LiveDeps) {
 
   function heard(now: { transcript: string; error?: string; retryable?: boolean }) {
     if (now.error) {
-      set({ problem: now.error });
+      set({ problem: now.error, deaf: !now.retryable });
       // Nothing else listens again after a lost attempt.
       if (now.retryable) listen();
       return;
@@ -278,6 +280,11 @@ export function createLiveEngine(deps: LiveDeps) {
       }
     },
     end,
+    /** Tries the microphone again after it was lost. */
+    listenAgain() {
+      set({ problem: "", deaf: false });
+      listen();
+    },
   };
 }
 export type LiveEngine = ReturnType<typeof createLiveEngine>;

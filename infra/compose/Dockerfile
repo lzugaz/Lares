@@ -70,8 +70,9 @@ RUN /tmp/apt-security.sh
 # Node bundles its own CA roots, but agent CLIs the server starts (such as `agy`) verify TLS
 # against the system store, which the slim base image leaves empty.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
-  && apt-get install -y --no-install-recommends ca-certificates openssl openssh-client fontconfig fonts-dejavu-core \
+  && apt-get install -y --no-install-recommends ca-certificates openssl openssh-client fontconfig fonts-dejavu-core ffmpeg \
   && rm -rf /var/lib/apt/lists/*
+# ffmpeg above reads voice notes and phone recordings for the built-in transcriber.
 # Managed stdio package installs need npm; the Node image bundles an older copy.
 RUN npm install --global --ignore-scripts npm@11.21.2 && npm cache clean --force
 ENV COREPACK_HOME=/usr/local/share/corepack
@@ -81,7 +82,7 @@ WORKDIR /app
 # --link keeps each layer independent of the ones below, so an unchanged one is reused as is.
 COPY --link --from=deps /app /app
 COPY --link --from=build /app /app
-RUN install -d -m 750 -o node -g node /data /app/apps/web/node_modules/.vite-temp /app/apps/web/asset-archive /run/ingress
+RUN install -d -m 750 -o node -g node /data /app/apps/web/node_modules/.vite-temp /app/apps/web/asset-archive /run/ingress /previous-speech-cache
 # Last root step, so a cached earlier layer cannot be the filesystem that ships.
 RUN /tmp/apt-security.sh --check && rm -f /tmp/apt-security.sh
 ARG GIT_SHA

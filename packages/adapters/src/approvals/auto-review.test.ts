@@ -570,7 +570,7 @@ describe("runAutoReviewJudge instructions", () => {
     expect(captured?.instructions).toContain("Current date and time");
     expect(captured?.instructions).toContain("fast safety checker");
     expect(captured?.model?.callObserver).toBe(callObserver);
-    expect(captured?.model?.thinkingLevel).toBeNull();
+    expect(captured?.model?.thinkingLevel).toBe("minimal");
 
     await runAutoReviewJudge({
       runtime: runtime as never,

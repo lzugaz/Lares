@@ -177,3 +177,29 @@ export function defaultSleep(ms: number, signal: AbortSignal) {
     signal.addEventListener("abort", done, { once: true });
   });
 }
+
+/** Stops a process this launch does not hold, forcing it after a grace period. */
+export async function killAndWait(
+  pid: number,
+  stopSignal: NodeJS.Signals,
+  signal: AbortSignal,
+  sleep: typeof defaultSleep = defaultSleep,
+) {
+  const alive = () => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  try {
+    process.kill(pid, stopSignal);
+  } catch {
+    return;
+  }
+  for (let waited = 0; alive() && waited < STOP_GRACE_MS && !signal.aborted; waited += 250) {
+    await sleep(250, signal);
+  }
+  if (alive()) process.kill(pid, "SIGKILL");
+}

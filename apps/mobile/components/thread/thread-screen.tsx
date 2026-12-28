@@ -1,4 +1,5 @@
 import {
+  activeThreadRuns,
   buildComposerMentionOptions,
   chatUserBubbleColors,
   isRunWaitingOnUser,
@@ -11,6 +12,7 @@ import {
   newestPageCards,
   displayName as safeDisplayName,
   shownBotThreadId,
+  workingModel,
   workingRoutineName,
 } from "@lares/core";
 import { imageSkipFailedLabel } from "@lares/i18n/image-skip";
@@ -73,6 +75,7 @@ import { ThreadComposer } from "../composer/thread-composer";
 import { SelectTextSheet } from "../messages/select-text-sheet";
 import { FailedSendBubble } from "./failed-send-bubble";
 import { createThreadHeaderStyles } from "./header/thread-header-styles";
+import { useModelName } from "./model-name";
 import { QuoteSheet } from "./quote-sheet";
 import { SelectionBar } from "./selection-bar";
 import { ThreadComposerDock } from "./thread-composer-dock";
@@ -265,6 +268,11 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
   const activityLine = liveActivityLine(snap?.messages ?? []);
   const activityStep = liveActivityStep(snap?.messages ?? []);
   const workingRoutine = workingRoutineName(snap?.activeRuns ?? (snap?.run ? [snap.run] : []));
+  const atWork = workingModel(
+    activeThreadRuns(snap).filter((run) => isRunWorking(run.status)),
+    snap?.messages ?? [],
+  );
+  const modelName = useModelName(Boolean(atWork));
   const userBubble = useMemo(
     () => (!inGroup && titleBot ? chatUserBubbleColors(titleBot.color, titleBot.id) : undefined),
     [inGroup, titleBot?.color, titleBot?.id],
@@ -475,6 +483,12 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
             status: bot.status,
           }))
         : [];
+  const workingStatus = activityStep
+    ? activityStepLabel(activityStep)
+    : (activityLine ??
+      (workingRoutine
+        ? t`Running ${ph({ name: workingRoutine })}…`
+        : idleActivityLabel(workingBots.map((bot) => bot.status ?? ""))));
   const workingFooter = (
     <ThreadWorkingFooter
       bots={workingBots.map((bot) => ({
@@ -482,14 +496,8 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
         composing: composingBots.split(",").includes(bot.id),
       }))}
       atBottom={!scroll.state.detached}
-      label={
-        activityStep
-          ? activityStepLabel(activityStep)
-          : (activityLine ??
-            (workingRoutine
-              ? t`Running ${ph({ name: workingRoutine })}…`
-              : idleActivityLabel(workingBots.map((bot) => bot.status ?? ""))))
-      }
+      label={workingStatus}
+      model={atWork ? modelName(atWork) : undefined}
     />
   );
 

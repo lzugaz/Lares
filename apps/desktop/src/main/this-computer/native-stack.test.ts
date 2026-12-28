@@ -118,6 +118,8 @@ function fakeRuntime() {
     listening: false,
     /** The host port the voice VM is published on, once created. */
     speech: null as number | null,
+    /** The host port of the transcriber VM an earlier release created. */
+    transcriber: null as number | null,
   };
 }
 
@@ -202,8 +204,19 @@ function harness(
       runtime.speech = Number(publish.split(":")[1]);
       return ok();
     }
-    if (command === `inspect ${WHISPER_CONTAINER}`)
-      return { code: 1, stdout: "", stderr: `Error: container not found: ${WHISPER_CONTAINER}` };
+    if (command === `inspect ${WHISPER_CONTAINER}`) {
+      const hostPort = runtime.transcriber;
+      return hostPort
+        ? ok(
+            JSON.stringify([
+              {
+                configuration: { publishedPorts: [{ containerPort: 8000, hostPort }] },
+                status: { state: "stopped" },
+              },
+            ]),
+          )
+        : { code: 1, stdout: "", stderr: `Error: container not found: ${WHISPER_CONTAINER}` };
+    }
     if (command === `inspect ${LAYA_CONTAINER}`)
       return { code: 1, stdout: "", stderr: `Error: container not found: ${LAYA_CONTAINER}` };
     if (isDecisionRun(args) && args[0] !== "image") return ok();
@@ -472,24 +485,56 @@ describe("NativeStackController", () => {
     await controller.stop();
   });
 
-  it("runs Whisper on loopback after ready, and points the API at it", async () => {
-    await mkdir(stackDir, { recursive: true });
-    await writeFile(
+  const withoutTranscriber = () =>
+    writeFile(
       path.join(stackDir, ".env"),
       TEMPLATE.replace("LARES_LOCAL_TRANSCRIPTION_URL=http://127.0.0.1:9100/v1\n", ""),
     );
+
+  it("has the API transcribe itself, with no transcriber VM", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await withoutTranscriber();
     const { deps, runs, byName } = harness();
     const controller = new NativeStackController(deps);
     expect((await controller.start()).phase).toBe("ready");
+    const env = byName("apps/api/dist/index.js")[0]?.env;
+    expect(env?.LARES_SPEECH_MODELS_DIR).toBe(path.join(stackDir, "speech-models"));
+    expect(env?.LARES_PREVIOUS_TRANSCRIPTION_URL).toBeUndefined();
+    await controller.stop();
+    expect(
+      runs.some((call) => call.args[0] === "create" && call.args.includes(WHISPER_IMAGE)),
+    ).toBe(false);
+  });
+
+  it("keeps the previous transcriber answering until the models are here", async () => {
+    await mkdir(stackDir, { recursive: true });
+    await withoutTranscriber();
+    const runtime = fakeRuntime();
+    runtime.transcriber = 40009;
+    const { deps, runs, byName } = harness({}, runtime);
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
     await vi.waitFor(() => expect(byName(WHISPER_CONTAINER)).toHaveLength(1));
-    expect(byName("apps/api/dist/index.js")[0]?.env.LARES_LOCAL_TRANSCRIPTION_URL).toBe(
+    expect(byName("apps/api/dist/index.js")[0]?.env.LARES_PREVIOUS_TRANSCRIPTION_URL).toBe(
       "http://127.0.0.1:40003/v1",
     );
-    const create = runs.find(
-      (call) => call.args[0] === "create" && call.args.includes(WHISPER_IMAGE),
+    expect(runs.some((call) => call.args[0] === "image" && call.args[1] === "rm")).toBe(false);
+    await controller.stop();
+  });
+
+  it("removes the previous transcriber once the models are here", async () => {
+    await mkdir(path.join(stackDir, "speech-models"), { recursive: true });
+    await writeFile(path.join(stackDir, "speech-models", "ready"), "");
+    await withoutTranscriber();
+    const runtime = fakeRuntime();
+    runtime.transcriber = 40009;
+    const { deps, runs, byName } = harness({}, runtime);
+    const controller = new NativeStackController(deps);
+    expect((await controller.start()).phase).toBe("ready");
+    await vi.waitFor(() =>
+      expect(runs.some((call) => call.args.join(" ") === `image rm ${WHISPER_IMAGE}`)).toBe(true),
     );
-    expect(create?.args).toContain("127.0.0.1:40003:8000");
-    expect(create?.args).toContain("WHISPER__TTL=-1");
+    expect(byName(WHISPER_CONTAINER)).toHaveLength(0);
     await controller.stop();
   });
 

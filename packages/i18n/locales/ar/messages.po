@@ -584,14 +584,6 @@ msgstr "توقف {name}"
 msgid "{name} will be skipped in future turns"
 msgstr "سيتم تخطي {name} في الأدوار القادمة"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}، متوقف"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}، مُفعّل"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "حاسوب {name}"
@@ -617,6 +609,30 @@ msgstr "يريد {peer} التابع لـ {owner} الاتصال ببوتك"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked} من {total}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "تعذّر على {previous} تسجيل الدخول. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "تعذّر على {previous} تسجيل الدخول. يُستخدم الآن حساب آخر."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "لم يستجب {previous}. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "لم يستجب {previous}. يُستخدم الآن حساب آخر."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "بلغ {previous} حدّه. يُستخدم الآن {next}."
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "بلغ {previous} حدّه. يُستخدم الآن حساب آخر."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -1564,7 +1580,6 @@ msgstr "اسمح بالوصول إلى الميكروفون للاتصال بب�
 msgid "Allow microphone access to dictate."
 msgstr "اسمح بالوصول إلى الميكروفون للإملاء الصوتي."
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "السماح مرة واحدة"
@@ -1576,6 +1591,10 @@ msgstr "السماح للهواتف بالاتصال"
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Allow speech recognition in Settings, or set up voice in Lares on your computer."
 msgstr "اسمح بالتعرّف على الكلام من الإعدادات، أو أعدّ الصوت في Lares على حاسوبك."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "اسمح بالميكروفون في إعدادات الخصوصية على حاسوبك، أو اكتب بدلاً من ذلك."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -1660,6 +1679,11 @@ msgstr "مسموح دائمًا"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Always ask"
 msgstr "السؤال دائمًا"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Always on"
+msgstr "التشغيل الدائم"
 
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
@@ -1865,6 +1889,7 @@ msgid "Approvals"
 msgstr "الموافقات"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2612,6 @@ msgstr "لا يمكن قراءة الصور"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -2931,6 +2955,10 @@ msgstr "اختيار {detail}"
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "اختر شكل البوت أو لونه، أو ارفع صورة"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "اختر ميكروفونًا"
+
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
@@ -3228,6 +3256,10 @@ msgstr "إغلاق إعدادات الصوت"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close without saving?"
 msgstr "هل تريد الإغلاق دون حفظ؟"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "إغلاق الغطاء يُدخله في السكون."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
@@ -3898,6 +3930,7 @@ msgstr "تعذّر تفويض هذا التطبيق"
 msgid "Could not cancel invites"
 msgstr "تعذّر إلغاء الدعوات"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -4915,7 +4948,6 @@ msgid "Could not stop"
 msgstr "تعذّر الإيقاف"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "تعذّر إرسال الإجابة"
@@ -5426,6 +5458,7 @@ msgid "Decision engine"
 msgstr "محرك القرار"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5678,6 @@ msgstr "رمز الحذف"
 msgid "Denied"
 msgstr "مرفوض"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -5723,6 +5755,10 @@ msgstr "هل تقصد <0>{emailSuggestion}</0>؟"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Didn't catch that."
 msgstr "لم أفهم ذلك."
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "لم ألتقط ذلك. حاول مرة أخرى، أو اكتب بدلاً من ذلك."
 
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
@@ -5921,6 +5957,7 @@ msgstr "تم"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -6034,6 +6071,10 @@ msgstr "يحصل كل عضو على محادثته وحاسوبه الخاص."
 msgid "Each name can be used once."
 msgstr "يمكن استخدام كل اسم مرة واحدة."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "يعرض كل رد نموذج الذكاء الاصطناعي الذي كتبه."
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "مراجعة سابقة"
@@ -6074,8 +6115,6 @@ msgstr "تعديل العمود"
 msgid "Edit entry"
 msgstr "تعديل الإدخال"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "تعديل الاسم"
@@ -6539,6 +6578,10 @@ msgstr "سريع"
 msgid "Faster"
 msgstr "أسرع"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "تحويل أسرع للكلام إلى نص"
+
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 msgid "Feedback sent"
@@ -6851,6 +6894,11 @@ msgstr "حدث Git"
 #: apps/mobile/lib/api/client-update.ts
 msgid "GitHub APK"
 msgstr "ملف APK من GitHub"
+
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "بلاغات GitHub علنية. الصق فقط ما تريد مشاركته، واذكر ما الخطأ في الرد."
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -7536,6 +7584,10 @@ msgstr "يعيد التحقق بنفسه ويواصل المراقبة ويخب�
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "ربما تم حذفه، أو أنه يخص شخصًا آخر."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "يفتح التطبيقات وعلامات التبويب في لحظة، ويسمع الميكروفونات الخافتة."
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "يفتح من دون تسجيل الدخول. أعد تشغيل تطبيق Lares لفتحه."
@@ -7661,9 +7713,17 @@ msgstr "أبقِ كل شيء على هذا الكمبيوتر"
 msgid "Keep inline"
 msgstr "إبقاء ضمن النص"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "أبقِه موصولاً بالكهرباء والغطاء مفتوح. إغلاق الغطاء أو السكون أو إيقاف التشغيل أو نفاد البطارية توقفه."
+
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "الاحتفاظ بالذكريات"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "أبقِ هذا الكمبيوتر مستيقظًا وLares متاحًا. المفتاح في الشريط الجانبي."
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -7721,6 +7781,10 @@ msgstr "اللغة"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Lares"
 msgstr "Lares"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "تعذّر الوصول إلى Lares للاستماع. اكتب بدلاً من ذلك."
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -7918,10 +7982,13 @@ msgid "List view"
 msgstr "عرض القائمة"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "يستمع"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "أستمع. تحدّث أو اكتب."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -8492,6 +8559,10 @@ msgstr "Mercury أسرع"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "يفكر Mercury مليًا في الطلبات الصعبة ويواصل العمل مدة أطول بكثير."
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury يعمل على Windows"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/lib/thread/thread-message-text.ts
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -8589,8 +8660,12 @@ msgstr "تُرسَل الرسائل والملفات وتعليمات البوت
 msgid "Messaging"
 msgstr "المراسلة"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "الميكروفون"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "فشل الميكروفون"
 
@@ -8749,7 +8824,6 @@ msgstr "المزيد"
 msgid "More actions"
 msgstr "مزيد من الإجراءات"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "مزيد من خيارات الموافقة"
@@ -8818,8 +8892,6 @@ msgstr "مكتوم"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -9200,6 +9272,10 @@ msgstr "لا توجد بوتات"
 msgid "No bots match"
 msgstr "لا توجد بوتات مطابقة"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "لا يوجد متصفح مفتوح."
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "لا يوجد تطبيق محادثة متصل"
@@ -9276,6 +9352,10 @@ msgstr "لا توجد رسائل مع {peerBotName} بعد."
 #: apps/mobile/components/inbox/chat-row.tsx
 msgid "No messages yet"
 msgstr "لا توجد رسائل بعد"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "لم يُعثر على ميكروفون. وصّل واحدًا، أو اكتب بدلاً من ذلك."
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -9367,6 +9447,18 @@ msgstr "لا توجد مهارات تطابق بحثك."
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "لا توجد مهارات بعد"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "لا يصل أي صوت من {microphone}. اختر ميكروفونًا آخر، أو اكتب بدلًا من ذلك."
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "لا يصل أي صوت من الميكروفون."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "لا يصل أي صوت من الميكروفون. اختر ميكروفونًا آخر، أو اكتب بدلًا من ذلك."
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -9461,6 +9553,10 @@ msgstr "غير موجود في كتالوج Lares"
 msgid "Not in the plugin catalog"
 msgstr "غير موجود في كتالوج الإضافات"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "لا يستمع"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -9532,6 +9628,14 @@ msgstr "لا يعمل"
 msgid "Notes"
 msgstr "ملاحظات"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "لم يتغير شيء على الشاشة، لذا لم ينجح ذلك."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "لا يوجد هنا ما يحوّل الكلام إلى نص. وصّل مزوّد صوت يدعم النسخ، أو اكتب بدلاً من ذلك."
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "لا شيء بانتظارك هنا."
@@ -9547,6 +9651,10 @@ msgstr "لا شيء مجدول"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "لم يتم تنفيذ أي شيء."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "لم يُسمع شيء بوضوح. تحدث من مسافة أقرب أو ارفع مستوى الميكروفون، أو اكتب بدلًا من ذلك."
 
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
@@ -9638,6 +9746,10 @@ msgstr "في مكالمة"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "وفق جدول"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "عند العمل على البطارية، إغلاق الغطاء يُدخله في السكون."
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -9879,6 +9991,7 @@ msgid "Open photo {0} of {1}"
 msgstr "فتح الصورة {0} من {1}"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "فتح الإعدادات"
@@ -10460,7 +10573,6 @@ msgid "Playing…"
 msgstr "جارٍ التشغيل…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11345,6 +11457,11 @@ msgstr "الرد على {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "الرد على {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "الإبلاغ عن هذا الرد"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "الإبلاغ عن الفحوصات دون تغييرات"
@@ -11761,8 +11878,6 @@ msgstr "السبت"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -12119,6 +12234,10 @@ msgstr "رمز الأمان"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "See original post"
 msgstr "عرض المنشور الأصلي"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "اعرف أي نموذج كتب الرد"
 
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -12502,7 +12621,9 @@ msgstr "إظهار {field}"
 msgid "Show {label}"
 msgstr "إظهار {label}"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "إظهار الكل"
@@ -12514,6 +12635,11 @@ msgstr "إظهار البوتات"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"
 msgstr "إظهار المفتاح"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "عرض أقل"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"
@@ -12799,6 +12925,10 @@ msgstr "تم تخطي {0}"
 msgid "Skipped {items}"
 msgstr "تم تخطي {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "السكون أو إيقاف التشغيل يوقفه رغم ذلك."
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "مرّر لأعلى للقفل"
@@ -13080,6 +13210,10 @@ msgstr "الولاية أو المنطقة"
 msgid "Status"
 msgstr "الحالة"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "يبقى مستيقظًا والغطاء مغلق ما دام موصولاً بالكهرباء. السكون أو إيقاف التشغيل أو نفاد البطارية توقفه رغم ذلك."
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "الخطوات"
@@ -13132,6 +13266,8 @@ msgstr "أوقف الحاسوب أولًا."
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "متوقف"
 
@@ -13449,6 +13585,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "هذا الصوت غير متوفر على هذا الخادم، لذا استُخدم {served} بدلًا منه."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "هذه النافذة تعمل بصلاحيات المسؤول، ولا يسمح Windows لأي تطبيق آخر بالتحكم فيها."
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "لم يُفتح التطبيق."
 
@@ -13510,6 +13650,10 @@ msgstr "ستُحذف المجموعات {names} أيضًا، بما في ذلك 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "الميكروفون وزر الاتصال متاحان دائمًا، والصوت المدمج يعمل على Windows."
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "تعذّر تشغيل الميكروفون. أغلق التطبيقات الأخرى التي تستخدمه، أو اكتب بدلاً من ذلك."
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -14189,6 +14333,7 @@ msgstr "الإجمالي"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "تتبّع جهات الاتصال والصفقات والمشاريع والقوائم المخصصة التي تحدّثها بوتاتك باستمرار"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "جارٍ التفريغ النصي…"
@@ -14319,6 +14464,14 @@ msgstr "تشغيل"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "فعّل اختصارًا للسؤال عن النافذة الأمامية."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "تم الإيقاف: لا يُسمح لـ Lares بالبدء عند تسجيل الدخول."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "تم الإيقاف: رفض هذا الكمبيوتر البقاء مستيقظًا."
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
@@ -15181,9 +15334,21 @@ msgstr "يمكن لـ Wick أن يأتيك بشيء مفيد. اختر عدد ا
 msgid "Wick checks for you"
 msgstr "يتحقق Wick نيابةً عنك"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "حظر Windows أداة قراءة الشاشة، مثلاً عبر Smart App Control، لذا لا يستطيع Lares القراءة أو النقر داخل النوافذ. لا يزال فتح التطبيقات وعلامات التبويب والكتابة والتمرير يعمل."
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "لم يسمح Windows بتغيير إعداد الغطاء. إغلاق الغطاء يُدخله في السكون."
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "تحديثات Windows"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "لم ينقل Windows تلك النافذة إلى المقدمة. انقر عليها ثم حاول مرة أخرى."
 
 #: apps/mobile/app/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -15279,6 +15444,11 @@ msgstr "يكتب ملفًا"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "يكتب صفحة"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "جارٍ تدوين ما قلته"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"
@@ -15554,6 +15724,10 @@ msgstr "نفد رصيد مزوّد الصوت لديك."
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "تم رفض مفتاح مزوّد الصوت لديك."
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "تظهر كلماتك أسرع بكثير على أجهزة الكمبيوتر ذات الذاكرة الكافية."
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "Zero data retention"

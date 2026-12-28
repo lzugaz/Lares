@@ -17,6 +17,7 @@ import {
   serializeOpenAiCompatibleVoiceSecret,
   VoiceProviderUnavailableError,
   voiceCatalogEntry,
+  WHISPER_VOICE_PROVIDER_ID,
 } from "@lares/adapters";
 import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@lares/contracts";
 import {
@@ -56,6 +57,7 @@ import { builtinVoice } from "../voice/builtin-voice.js";
 import { hasCredentialVoiceConsent } from "../voice/credential-consent.js";
 import type { DeploymentVoice } from "../voice/deployment-config.js";
 import { hasDeploymentVoiceConsent } from "../voice/deployment-consent.js";
+import { timedDictation } from "../voice/dictation-timing.js";
 import {
   decodeAudioBase64,
   optionalString,
@@ -857,6 +859,7 @@ export async function transcribeVoice(
   },
 ) {
   input.signal?.throwIfAborted();
+  const startedAt = performance.now();
   const loaded = await loadDefaultVoiceCredential(
     deps,
     actor,
@@ -880,22 +883,26 @@ export async function transcribeVoice(
   if (input.audio.byteLength === 0 || input.audio.byteLength > MAX_TRANSCRIBE_BYTES) {
     throw new ORPCError("BAD_REQUEST", { message: "That recording is empty or too large." });
   }
-  return withSpeechCost(deps, { ...actor, callId: input.callId }, loaded, TRANSCRIBE, () =>
-    withVoiceConnection(loaded.cred.provider, loaded.linked, () =>
-      provider.transcribe!(
-        {
-          audio: input.audio,
-          model: loaded.deployment
-            ? deps.env?.deploymentVoice?.pricing.transcribe.model
-            : undefined,
-          mimeType: input.mimeType || "audio/webm",
-          language: input.language,
-          apiKey: loaded.apiKey,
-          signal: input.signal,
-        },
-        voiceContext(actor, input.signal),
+  return timedDictation(
+    { provider: loaded.cred.provider, bytes: input.audio.byteLength, startedAt },
+    () =>
+      withSpeechCost(deps, { ...actor, callId: input.callId }, loaded, TRANSCRIBE, () =>
+        withVoiceConnection(loaded.cred.provider, loaded.linked, () =>
+          provider.transcribe!(
+            {
+              audio: input.audio,
+              model: loaded.deployment
+                ? deps.env?.deploymentVoice?.pricing.transcribe.model
+                : undefined,
+              mimeType: input.mimeType || "audio/webm",
+              language: input.language,
+              apiKey: loaded.apiKey,
+              signal: input.signal,
+            },
+            voiceContext(actor, input.signal),
+          ),
+        ),
       ),
-    ),
   );
 }
 
@@ -919,6 +926,7 @@ export function mountVoiceHttpRoutes(
     if (raw === null) return c.json({ error: "Request body is too large." }, 413);
     const body = parseVoiceRequestBody(raw);
     try {
+      const startedAt = Date.now();
       const clip = await runAsTenant(actor, () =>
         synthesizeVoice(deps, actor, {
           text: String((body as { text?: unknown }).text ?? ""),
@@ -933,6 +941,7 @@ export function mountVoiceHttpRoutes(
           ),
         }),
       );
+      getLogger().info("voice.speak_done", { "voice.ms": Date.now() - startedAt });
       // Copy into a fresh ArrayBuffer-backed view: DOM-lib BodyInit rejects
       // Uint8Array<ArrayBufferLike> since TS 5.7.
       return new Response(new Uint8Array(clip.bytes), {
@@ -958,6 +967,7 @@ export function mountVoiceHttpRoutes(
     const language = optionalString((body as { language?: unknown }).language);
     try {
       const audio = decodeAudioBase64(audioBase64);
+      const startedAt = Date.now();
       const result = await runAsTenant(actor, () =>
         transcribeVoice(deps, actor, {
           audio,
@@ -967,6 +977,10 @@ export function mountVoiceHttpRoutes(
           signal: c.req.raw.signal,
         }),
       );
+      getLogger().info("voice.transcribe_done", {
+        "voice.ms": Date.now() - startedAt,
+        bytes: audio.byteLength,
+      });
       // A silent or unusable clip reaches the client as no words, with no error to report.
       if (!result.text.trim())
         getLogger().info("voice transcript empty", { bytes: audio.byteLength });

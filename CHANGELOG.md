@@ -6,6 +6,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-28
+
+### Added
+
+- Each bot reply shows which model wrote it, and a working bot shows the model it is on.
+- When a bot moves to another model or account because of a limit or a failure, the chat says so.
+- **Windows:** a Microsoft Store package of the desktop app can be built. The Store signs it, so Smart App Control does not block it. The installer works as before.
+- **Always on.** A switch at the bottom of the desktop app's sidebar, and in the tray menu, keeps a computer that runs Lares awake and reachable, and starts Lares when you sign in. On Windows it also keeps a plugged-in laptop awake with the lid closed, and puts your setting back when you turn it off.
+
+### Changed
+
+- **Tap the Mercury shortcut and just talk.** The box opens already listening and acts when you pause. Typing or Esc stops the listening, and holding the shortcut to talk works as before.
+- Calls have a new, softer ring, a matching ringback, short connect and end sounds, and a faint tap while an answer is still coming.
+
+### Fixed
+
+- On a computer with 16 GB of memory or more, or any Apple silicon Mac, speech to text on your own computer now takes well under a second for a short command. It uses a faster model (Parakeet, with Whisper for the languages it lacks); installs move over by themselves and keep the old one until the new model has downloaded. Smaller Windows and Linux computers keep the previous one.
+- A call says "Transcribing…" while it turns your words into text.
+- **Mercury hears quiet microphones.** Speech is judged against the room's own noise, so a quiet microphone no longer leaves the box on "Listening". It shows when it is writing down what you said, and says when a microphone gives no sound.
+- **Mercury no longer does nothing without saying why.** When it cannot hear you, cannot find a browser, or a step changes nothing, the box and the Live bar say so.
+- **A new tab goes to your browser.** "Open a new tab" and the other tab commands now reach the browser from any app, and a new tab opens the browser when it is closed.
+- **Windows:** opening apps and tabs, typing, scrolling and closing windows no longer depend on a downloaded helper that Windows security settings can block.
+- Opening a chat with unread replies no longer leaves the end of the last one behind the message box.
+- In Auto, when the approval model can't answer (for example its account reached its limit), the bot's action is checked on the connection that is running the reply, and the check no longer spends its time thinking. You are still asked when no model can check it.
+- A long command on an approval card starts collapsed, with a way to show all of it.
+- Dragging a bot in the sidebar no longer does nothing, or picks up the wrong bot, when the list changes just as you start.
+- A team added from the Marketplace shows only its group in the chat list; open the group to reach one member.
+- Bots on a call start talking sooner: a reply is said sentence by sentence as it is written, instead of only once it is finished.
+- An update that is waiting for a restart is replaced when a newer version comes out, so you go straight to the newest one.
+- New models from your provider show up without waiting for a Lares update, and Claude Sonnet 5.6, Claude Opus 5.6 and GPT-6.3 Astra are in the built-in list. Saved choices of the retired Claude Sonnet 4.5 move to Claude Sonnet 5.5.
+- The Changelog link opens the release notes on the Lares website instead of GitHub.
+
 ## [0.1.15] - 2026-12-27
 
 ### Added

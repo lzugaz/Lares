@@ -829,7 +829,10 @@ test("computers settings set the account's computer size, and a Space can set it
   const settings = await openUserSettings(page, "computer");
   const accountSize = settings.getByRole("combobox", { name: "Size", exact: true });
   await expect(accountSize).toHaveText("Standard");
-  await expect(settings.getByText("Team Computer")).toHaveCount(0);
+  // Only the list of bot computers names it, not the size row. The list loads on its own, so wait
+  // for it before counting.
+  await expect(settings.getByTestId("bot-computers").getByText("Team Computer")).toBeVisible();
+  await expect(settings.getByText("Team Computer")).toHaveCount(1);
   await accountSize.click();
   await expect(page.getByRole("option", { name: "Extra large (uses 4× hours)" })).toBeVisible();
   await captureScreenshot(page, testInfo, "computers-cloud-sizes");

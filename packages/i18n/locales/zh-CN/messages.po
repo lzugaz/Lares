@@ -584,14 +584,6 @@ msgstr "{name} 已停止"
 msgid "{name} will be skipped in future turns"
 msgstr "之后的轮次将跳过 {name}"
 
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, Off"
-msgstr "{name}，关闭"
-
-#: apps/mobile/lib/routines/routine.ts
-msgid "{name}, On"
-msgstr "{name}，开启"
-
 #: packages/i18n/src/computer-usage.ts
 msgid "{name}’s computer"
 msgstr "{name} 的电脑"
@@ -617,6 +609,30 @@ msgstr "{owner} 的 {peer} 想要连接到你的 Bot"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
 msgstr "{picked}/{total}"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using {next}."
+msgstr "{previous} 无法登录。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} couldn't sign in. Now using another account."
+msgstr "{previous} 无法登录。现在使用另一个账号。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using {next}."
+msgstr "{previous} 没有响应。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} didn't answer. Now using another account."
+msgstr "{previous} 没有响应。现在使用另一个账号。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using {next}."
+msgstr "{previous} 已达到上限。现在使用 {next}。"
+
+#: packages/i18n/src/model-switch.ts
+msgid "{previous} hit its limit. Now using another account."
+msgstr "{previous} 已达到上限。现在使用另一个账号。"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -1564,7 +1580,6 @@ msgstr "请允许使用麦克风，以便与 Bot 通话。"
 msgid "Allow microphone access to dictate."
 msgstr "请允许使用麦克风进行听写。"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "允许一次"
@@ -1576,6 +1591,10 @@ msgstr "允许手机连接"
 #: apps/mobile/lib/composer/composer-dictation.ts
 msgid "Allow speech recognition in Settings, or set up voice in Lares on your computer."
 msgstr "请在“设置”中允许语音识别，或在电脑上的 Lares 中设置语音。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Allow the microphone in your computer's privacy settings, or type instead."
+msgstr "请在电脑的隐私设置中允许使用麦克风，或改为打字。"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -1660,6 +1679,11 @@ msgstr "始终允许"
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Always ask"
 msgstr "始终询问"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Always on"
+msgstr "始终开启"
 
 #: apps/mobile/app/_layout.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
@@ -1865,6 +1889,7 @@ msgid "Approvals"
 msgstr "审批"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
@@ -2587,7 +2612,6 @@ msgstr "无法读取图像"
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/mobile/components/thread/quote-sheet.tsx
 #: apps/mobile/components/thread/selection-bar.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
 #: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
@@ -2931,6 +2955,10 @@ msgstr "选择 {detail}"
 msgid "Choose a bot shape, color, or upload an image"
 msgstr "选择 Bot 形状和颜色，或上传图片"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Choose a microphone"
+msgstr "选择麦克风"
+
 #: apps/web/src/components/models/FoundModelPicker.tsx
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
@@ -3228,6 +3256,10 @@ msgstr "关闭语音设置"
 #: apps/web/src/components/computers/code/ComputerCode.tsx
 msgid "Close without saving?"
 msgstr "不保存就关闭？"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Closing the lid puts it to sleep."
+msgstr "合上盖子会让电脑进入睡眠。"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/pages/shell/bots/browser-routing-setting.tsx
@@ -3898,6 +3930,7 @@ msgstr "无法授权此应用"
 msgid "Could not cancel invites"
 msgstr "无法取消邀请"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 #: apps/web/src/components/computers/ShortcutSettings.tsx
@@ -4915,7 +4948,6 @@ msgid "Could not stop"
 msgstr "无法停止"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 msgid "Could not submit answer"
 msgstr "无法提交回答"
@@ -5426,6 +5458,7 @@ msgid "Decision engine"
 msgstr "决策引擎"
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
+#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
@@ -5645,7 +5678,6 @@ msgstr "删除验证码"
 msgid "Denied"
 msgstr "已拒绝"
 
-#: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -5723,6 +5755,10 @@ msgstr "你是不是想输入 <0>{emailSuggestion}</0>？"
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Didn't catch that."
 msgstr "没听清。"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Didn't catch that. Try again, or type instead."
+msgstr "没听清。请重试，或改为打字。"
 
 #: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Disable a tool"
@@ -5921,6 +5957,7 @@ msgstr "已完成"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 #: apps/web/src/components/tour/FirstRunTour.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
+#: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -6034,6 +6071,10 @@ msgstr "每位成员都会拥有自己的聊天和电脑。"
 msgid "Each name can be used once."
 msgstr "每个名称只能使用一次。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Each reply shows the AI model it came from."
+msgstr "每条回复都会显示它来自哪个 AI 模型。"
+
 #: packages/i18n/src/page-review.ts
 msgid "Earlier revision"
 msgstr "早期版本"
@@ -6074,8 +6115,6 @@ msgstr "编辑列"
 msgid "Edit entry"
 msgstr "编辑日程"
 
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Edit name"
 msgstr "编辑名称"
@@ -6539,6 +6578,10 @@ msgstr "快速"
 msgid "Faster"
 msgstr "更快"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Faster speech to text"
+msgstr "语音转文字更快"
+
 #: apps/mobile/components/cards/feedback-receipt-card.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 msgid "Feedback sent"
@@ -6851,6 +6894,11 @@ msgstr "Git 事件"
 #: apps/mobile/lib/api/client-update.ts
 msgid "GitHub APK"
 msgstr "GitHub APK"
+
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply."
+msgstr "GitHub 议题是公开的。请只粘贴你愿意分享的内容，并说明回复哪里有问题。"
 
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Give a bot an email address in its settings to read and send mail here."
@@ -7536,6 +7584,10 @@ msgstr "它会自己再次查看、持续关注，有变化就告诉你。"
 msgid "It may have been deleted, or it belongs to someone else."
 msgstr "它可能已被删除，或属于其他人。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "It opens apps and tabs in a moment, and it hears quiet microphones."
+msgstr "它能瞬间打开应用和标签页，也能听清音量较小的麦克风。"
+
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "It opens without signing in. Restart the Lares app to open it."
 msgstr "无需登录即可打开。请重启 Lares 应用来打开它。"
@@ -7661,9 +7713,17 @@ msgstr "将一切保留在这台电脑上"
 msgid "Keep inline"
 msgstr "保留在正文中"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Keep it plugged in with the lid open. Closing the lid, Sleep, shutting down or an empty battery still stop it."
+msgstr "请保持接通电源并打开盖子。合上盖子、睡眠、关机或电量耗尽仍会让它停止。"
+
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Keep memories"
 msgstr "保留记忆"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Keep this computer awake and Lares reachable. The switch is in the sidebar."
+msgstr "让这台电脑保持唤醒、Lares 随时可用。开关在侧栏。"
 
 #: apps/web/src/components/computers/KeepAwakeSettings.tsx
 msgid "Keep this computer awake while bots are working"
@@ -7721,6 +7781,10 @@ msgstr "语言"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Lares"
 msgstr "Lares"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Lares could not be reached to listen. Type instead."
+msgstr "无法连接 Lares 进行聆听。请改为打字。"
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -7918,10 +7982,13 @@ msgid "List view"
 msgstr "列表视图"
 
 #: apps/web/src/components/call/CallCard.tsx
-#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/live/LivePage.tsx
 msgid "Listening"
 msgstr "聆听"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Listening. Speak, or type."
+msgstr "正在聆听。请说话或打字。"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -8492,6 +8559,10 @@ msgstr "Mercury 更快了"
 msgid "Mercury thinks tricky requests through and keeps going much longer."
 msgstr "Mercury 会仔细思考棘手的请求，并能持续工作更久。"
 
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Mercury works on Windows"
+msgstr "Mercury 可在 Windows 上使用"
+
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/mobile/lib/thread/thread-message-text.ts
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -8589,8 +8660,12 @@ msgstr "辅助模型或备用模型使用它时，会发送消息、文件、Bot
 msgid "Messaging"
 msgstr "消息"
 
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+msgid "Microphone"
+msgstr "麦克风"
+
 #: apps/web/src/lib/calls/call-session.ts
-#: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/dictation-messages.ts
 msgid "Microphone failed"
 msgstr "麦克风失败"
 
@@ -8749,7 +8824,6 @@ msgstr "更多"
 msgid "More actions"
 msgstr "更多操作"
 
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "More approval options"
 msgstr "更多审批选项"
@@ -8818,8 +8892,6 @@ msgstr "已静音"
 
 #: apps/mobile/app/new-bot.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
@@ -9200,6 +9272,10 @@ msgstr "没有 Bot"
 msgid "No bots match"
 msgstr "没有匹配的 Bot"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "No browser is open."
+msgstr "没有打开的浏览器。"
+
 #: apps/web/src/pages/routines/routine-editor/add-trigger-menu.tsx
 msgid "No chat app connected"
 msgstr "未连接聊天应用"
@@ -9276,6 +9352,10 @@ msgstr "还没有与 {peerBotName} 的消息。"
 #: apps/mobile/components/inbox/chat-row.tsx
 msgid "No messages yet"
 msgstr "还没有消息"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No microphone was found. Connect one, or type instead."
+msgstr "未找到麦克风。请连接一个，或改为打字。"
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "No model catalog is available."
@@ -9367,6 +9447,18 @@ msgstr "没有匹配的技能。"
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "No skills yet"
 msgstr "暂无技能"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from {microphone}. Choose another microphone, or type instead."
+msgstr "{microphone} 没有声音。请选择其他麦克风，或改为打字。"
+
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "No sound is coming from the microphone."
+msgstr "麦克风没有声音。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "No sound is coming from the microphone. Choose another one, or type instead."
+msgstr "麦克风没有声音。请选择其他麦克风，或改为打字。"
 
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 msgid "No submissions"
@@ -9461,6 +9553,10 @@ msgstr "不在 Lares 目录中"
 msgid "Not in the plugin catalog"
 msgstr "不在插件目录中"
 
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Not listening"
+msgstr "未在聆听"
+
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -9532,6 +9628,14 @@ msgstr "无法正常工作"
 msgid "Notes"
 msgstr "备注"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Nothing changed on screen, so that did not work."
+msgstr "屏幕上没有任何变化，因此未成功。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing here can turn speech into text. Connect a voice provider that transcribes, or type instead."
+msgstr "这里没有可将语音转为文字的功能。请连接支持转写的语音服务商，或改为打字。"
+
 #: apps/web/src/pages/ConversationAsksPage.tsx
 msgid "Nothing is waiting on you here."
 msgstr "这里没有等待你处理的请求。"
@@ -9547,6 +9651,10 @@ msgstr "暂无安排"
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Nothing was done."
 msgstr "未执行任何操作。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "Nothing was heard clearly. Speak closer or turn the microphone up, or type instead."
+msgstr "没有听清任何内容。请靠近一些说话或调高麦克风音量，或改为打字。"
 
 #: apps/web/src/pages/settings/AboutYouSettings.tsx
 msgid "Nothing yet. Bots save lasting facts about you as you chat."
@@ -9638,6 +9746,10 @@ msgstr "通话中"
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
 msgid "On a schedule"
 msgstr "按计划"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "On battery, closing the lid puts it to sleep."
+msgstr "使用电池时，合上盖子会让电脑进入睡眠。"
 
 #: packages/i18n/src/cron.ts
 msgid "on day {day} at {time}"
@@ -9879,6 +9991,7 @@ msgid "Open photo {0} of {1}"
 msgstr "打开第 {0} 张照片，共 {1} 张"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Open settings"
 msgstr "打开设置"
@@ -10460,7 +10573,6 @@ msgid "Playing…"
 msgstr "播放中…"
 
 #: apps/mobile/components/cards/AskActions.tsx
-#: apps/mobile/components/cards/AskTitle.tsx
 #: apps/mobile/components/cards/ChoiceCard.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
@@ -11345,6 +11457,11 @@ msgstr "回复 {replyToAddress}…"
 msgid "Replying to {replyName}"
 msgstr "正在回复 {replyName}"
 
+#: apps/mobile/components/thread/message-row.tsx
+#: apps/web/src/pages/shell/chat/message-hover-actions.tsx
+msgid "Report this reply"
+msgstr "举报此回复"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Report unchanged checks"
 msgstr "报告无变化的检查"
@@ -11761,8 +11878,6 @@ msgstr "周六"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/cards/secret-ask-sheet.tsx
 #: apps/mobile/components/thread/ask-block.tsx
-#: apps/mobile/components/ui/name-dialog-compose.tsx
-#: apps/mobile/components/ui/name-dialog.tsx
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/account/PasskeySettings.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -12119,6 +12234,10 @@ msgstr "安全码"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "See original post"
 msgstr "查看原帖"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "See which model wrote it"
+msgstr "查看由哪个模型撰写"
 
 #: apps/web/src/components/tables/table-labels.ts
 #: apps/web/src/pages/space/Collections.tsx
@@ -12502,7 +12621,9 @@ msgstr "显示 {field}"
 msgid "Show {label}"
 msgstr "显示 {label}"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Show all"
 msgstr "显示全部"
@@ -12514,6 +12635,11 @@ msgstr "显示 Bot"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"
 msgstr "显示密钥"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show less"
+msgstr "收起"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Show list"
@@ -12799,6 +12925,10 @@ msgstr "已跳过 {0}"
 msgid "Skipped {items}"
 msgstr "已跳过 {items}"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Sleep or shutting down still stops it."
+msgstr "睡眠或关机仍会让它停止。"
+
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Slide up to lock"
 msgstr "上滑锁定"
@@ -13080,6 +13210,10 @@ msgstr "州/省/地区"
 msgid "Status"
 msgstr "状态"
 
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Stays awake with the lid closed while plugged in. Sleep, shutting down or an empty battery still stop it."
+msgstr "接通电源时，合上盖子也保持唤醒。睡眠、关机或电量耗尽仍会让它停止。"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Steps"
 msgstr "步骤"
@@ -13132,6 +13266,8 @@ msgstr "请先停止电脑。"
 
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/SubagentCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "Stopped"
 msgstr "已停止"
 
@@ -13449,6 +13585,10 @@ msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "此服务器不提供该语音，因此改用了 {served}。"
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "That window runs as administrator, and Windows lets no other app control it."
+msgstr "该窗口以管理员身份运行，Windows 不允许其他应用控制它。"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The app did not open."
 msgstr "应用未能打开。"
 
@@ -13510,6 +13650,10 @@ msgstr "群组 {names} 也会被删除，包括其中的消息、文件和页面
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "The mic and Call button are always there, and the built-in voice works on Windows."
 msgstr "麦克风和通话按钮始终可用，内置语音也能在 Windows 上使用。"
+
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgid "The microphone could not start. Close other apps that use it, or type instead."
+msgstr "麦克风无法启动。请关闭正在使用它的其他应用，或改为打字。"
 
 #: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 msgid "The model did not answer. Try again, or choose another one."
@@ -14189,6 +14333,7 @@ msgstr "合计"
 msgid "Track contacts, deals, projects, and custom lists your bots keep up to date"
 msgstr "跟踪联系人、交易、项目以及由 Bot 保持更新的自定义列表"
 
+#: apps/web/src/components/call/CallCard.tsx
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Transcribing…"
 msgstr "正在转写…"
@@ -14319,6 +14464,14 @@ msgstr "开启"
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turn on a shortcut to ask about the window in front."
 msgstr "开启快捷键，就最前面的窗口提问。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: Lares is not allowed to start when you sign in."
+msgstr "已关闭：不允许 Lares 在登录时启动。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Turned off: this computer refused to stay awake."
+msgstr "已关闭：这台电脑拒绝保持唤醒。"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Turning a routine off also stops what it was doing."
@@ -15181,9 +15334,21 @@ msgstr "Wick 可以主动带来有用的内容。在它的设置中选择频率�
 msgid "Wick checks for you"
 msgstr "Wick 替你核实"
 
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows blocked the screen reading helper, for example with Smart App Control, so Lares can't read or click inside windows. Opening apps, tabs, typing and scrolling still work."
+msgstr "Windows 阻止了屏幕读取组件（例如通过 Smart App Control），因此 Lares 无法读取或点击窗口内部。打开应用和标签页、打字和滚动仍然可用。"
+
+#: apps/web/src/components/computers/AlwaysOn.tsx
+msgid "Windows did not allow the lid change. Closing the lid puts it to sleep."
+msgstr "Windows 不允许更改盖子设置。合上盖子会让电脑进入睡眠。"
+
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Windows updates"
 msgstr "Windows 更新"
+
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
+msgid "Windows would not bring that window to the front. Click it, then try again."
+msgstr "Windows 未将该窗口置于前台。请点击它，然后重试。"
 
 #: apps/mobile/app/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -15279,6 +15444,11 @@ msgstr "正在写入文件"
 #: packages/i18n/src/live-activity.ts
 msgid "Writing a page"
 msgstr "正在撰写页面"
+
+#: apps/web/src/pages/ask-screen/AskScreenPage.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+msgid "Writing down what you said"
+msgstr "正在记录你说的话"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Writing to you"
@@ -15554,6 +15724,10 @@ msgstr "你的语音提供商额度已用完。"
 #: packages/i18n/src/user-error.ts
 msgid "Your voice provider key was rejected."
 msgstr "你的语音提供商拒绝了该密钥。"
+
+#: apps/web/src/components/whats-new/catalog.ts
+msgid "Your words show up much sooner on computers with enough memory."
+msgstr "在内存充足的电脑上，你说的话会更快显示出来。"
 
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "Zero data retention"

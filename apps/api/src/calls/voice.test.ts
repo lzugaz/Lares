@@ -5,6 +5,7 @@ import { VoiceAccountError } from "@lares/adapter-kit";
 import * as adapters from "@lares/adapters";
 import { VoiceProviderRefusedError } from "@lares/adapters";
 import type { Actor } from "@lares/contracts";
+import { deferred } from "@lares/core/test-async";
 import type { PrismaClient } from "@lares/db";
 import * as db from "@lares/db";
 import { createLogger, createTestSink, installLogger } from "@lares/logging";
@@ -32,6 +33,7 @@ import {
   voiceCredentialServer,
 } from "./voice.js";
 import { transcribeInboundVoice } from "./voice-inbound.js";
+import { warmTranscriber } from "./voice-warm.js";
 
 describe("toVoiceStatus", () => {
   it("treats a saved key without a voice as configured but not ready", () => {
@@ -1317,6 +1319,32 @@ describe("the built-in Whisper transcription", () => {
     expect(seen[0]?.body).toContain("Systran/faster-whisper-small");
   });
 
+  it("closes the request to the transcriber when the caller gives up", async () => {
+    const first = deferred<void>();
+    const closed = deferred<void>();
+    const slow = createServer((_request, response) => {
+      response.on("close", () => closed.resolve());
+      first.resolve();
+    });
+    await new Promise<void>((resolve) => slow.listen(0, "127.0.0.1", resolve));
+    vi.stubEnv(
+      "LARES_LOCAL_TRANSCRIPTION_URL",
+      `http://127.0.0.1:${(slow.address() as AddressInfo).port}/v1`,
+    );
+    vi.spyOn(db, "findDefaultVoiceCredential").mockResolvedValue(null);
+    try {
+      const abandoned = new AbortController();
+      const result = transcribeVoice(deps, actor, { ...recording, signal: abandoned.signal });
+      await first.promise;
+      abandoned.abort();
+      await expect(result).rejects.toThrow();
+      await closed.promise;
+    } finally {
+      slow.closeAllConnections();
+      await new Promise((resolve) => slow.close(resolve));
+    }
+  });
+
   it("also transcribes for a connection that only speaks, such as Kokoro or Cartesia", async () => {
     localServer();
     const deps = {
@@ -1357,5 +1385,18 @@ describe("the built-in Whisper transcription", () => {
     await expect(
       persistVoiceCredential(deps, actor, { provider: "whisper", plaintext: "" } as never),
     ).rejects.toThrow("Unknown voice provider.");
+  });
+});
+
+describe("warming the transcriber", () => {
+  it("loads once, however often the microphone is pressed", async () => {
+    const loaded = deferred<void>();
+    const load = vi.fn(() => loaded.promise);
+    const first = warmTranscriber(load);
+    const second = warmTranscriber(load);
+    loaded.resolve();
+    await Promise.all([first, second]);
+    await warmTranscriber(load);
+    expect(load).toHaveBeenCalledTimes(1);
   });
 });

@@ -5,6 +5,7 @@ import {
   canPinMessage,
   copyableMessageText,
   formatTimeSeparator,
+  reportReplyUrl,
   skippableMessageImages,
 } from "@lares/core";
 import { imageSkipActionLabel, imageSkipFailedLabel } from "@lares/i18n/image-skip";
@@ -24,6 +25,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import {
   Check,
   Copy,
+  Flag,
   Hash,
   ImageOff,
   MessageSquareDot,
@@ -35,6 +37,7 @@ import {
   Square,
   Volume2,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { MessageHoverMetadata } from "../../../components/messages/MessageHoverMetadata";
 import { isPendingSendMessage } from "../../../lib/composer/pending-send";
@@ -45,6 +48,8 @@ import { useMessagePins } from "./message-pins";
 
 type MessageHoverActionsProps = {
   message: ThreadMessage;
+  /** Shown beside the actions, also while a reply streams. */
+  modelLabel?: ReactNode;
   /** Which edge the message hugs: a bot's reply starts, your bubble ends. */
   align: "start" | "end";
   /** Names whose message this is, when the chat names speakers. */
@@ -93,6 +98,7 @@ function MessageActions({
   skipImage,
   onReact,
   speech,
+  modelLabel,
 }: MessageHoverActionsProps & {
   skipImage?: {
     run: (artifactId: string) => void;
@@ -113,7 +119,18 @@ function MessageActions({
   // A streaming reply and an unconfirmed send have nothing to act on yet; holding the row's
   // height keeps the transcript still when they do.
   if (message.id.startsWith("progress:") || isPendingSendMessage(message)) {
-    return <div aria-hidden="true" className="mt-0.5 h-7 [@media(hover:none)]:h-11" />;
+    return (
+      <div className="mt-0.5 flex h-7 items-center [@media(hover:none)]:h-11">
+        {modelLabel ? (
+          <span
+            data-testid="message-model"
+            className="ms-1 truncate text-caption text-muted-foreground"
+          >
+            {modelLabel}
+          </span>
+        ) : null}
+      </div>
+    );
   }
 
   const when = formatTimeSeparator(message.createdAt, i18n.locale || "en", {
@@ -136,6 +153,11 @@ function MessageActions({
     });
   }
 
+  function reportReply() {
+    const hint = t`GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply.`;
+    window.open(reportReplyUrl(hint), "_blank", "noopener,noreferrer");
+  }
+
   function copyMessageId() {
     void copy(message.id).then((ok) => {
       if (ok) setCopiedText(message.id);
@@ -149,6 +171,7 @@ function MessageActions({
     <MessageHoverMetadata
       pinned={moreOpen || reactionsOpen || copied || Boolean(speech?.speaking)}
       align={align}
+      label={modelLabel}
     >
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset brings form styling the rail does not want */}
       <div
@@ -265,6 +288,12 @@ function MessageActions({
               <DropdownMenuItem onClick={copyMessageId}>
                 <Hash size={14} strokeWidth={1.7} />
                 <Trans>Copy id</Trans>
+              </DropdownMenuItem>
+            ) : null}
+            {message.role === "bot" ? (
+              <DropdownMenuItem onClick={reportReply}>
+                <Flag size={14} strokeWidth={1.7} />
+                <Trans>Report this reply</Trans>
               </DropdownMenuItem>
             ) : null}
           </DropdownMenuContent>

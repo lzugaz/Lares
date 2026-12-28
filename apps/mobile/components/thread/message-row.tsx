@@ -14,16 +14,18 @@ import {
   isMidTurnCardMessage,
   isPeerReceiptBlocks,
   liveMessageComposing,
+  reportReplyUrl,
   selectableMessageText,
   skippableMessageImages,
 } from "@lares/core";
 import { imageSkipActionLabel, skippedImageLabel } from "@lares/i18n/image-skip";
+import { bestEffort } from "@lares/logging/best-effort";
 import { typeScale } from "@lares/ui-tokens";
 import { useLingui } from "@lingui/react/macro";
 import * as Clipboard from "expo-clipboard";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GestureResponderEvent, LayoutChangeEvent } from "react-native";
-import { Platform, Pressable, Text, View } from "react-native";
+import { Linking, Platform, Pressable, Text, View } from "react-native";
 import Animated, { useReducedMotion, ZoomIn } from "react-native-reanimated";
 import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
 import { blockText } from "../../lib/api/mobile-types";
@@ -229,6 +231,17 @@ export const MessageRow = memo(function MessageRow({
       if (text) void Clipboard.setStringAsync(text).catch(() => undefined);
     };
     const react = (reaction: MessageReaction) => actions.react(message, reaction);
+    const reportAction =
+      message.role === "bot" && !message.id.startsWith("progress:")
+        ? {
+            name: "report",
+            text: t`Report this reply`,
+            onPress: () => {
+              const hint = t`GitHub issues are public. Paste only what you want to share, and say what was wrong with the reply.`;
+              void bestEffort("report reply", Linking.openURL(reportReplyUrl(hint)));
+            },
+          }
+        : undefined;
     const markUnread = () => actions.markUnread(message);
     // VoiceOver reads the bubble as one element and can't reach a code block's copy button.
     const codeBlocks = message.role === "user" ? [] : markdownCodeBlocks(blockText(message));
@@ -273,6 +286,7 @@ export const MessageRow = memo(function MessageRow({
         ? [{ name: "copyCode", text: t`Copy code`, onPress: copyCode }]
         : []),
       ...imageActions,
+      ...(reportAction ? [reportAction] : []),
     ];
     const menu = buildMessageContextMenu({
       labels: {
@@ -295,6 +309,7 @@ export const MessageRow = memo(function MessageRow({
       },
     });
     menu.push(...imageActions.map(({ name, text }) => ({ id: name, title: text })));
+    if (reportAction) menu.push({ id: reportAction.name, title: reportAction.text });
     const openSheet = (event: GestureResponderEvent) =>
       presentMessageMenu({
         anchor: { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY },
@@ -357,6 +372,7 @@ export const MessageRow = memo(function MessageRow({
                   },
                 ]
               : []),
+            ...(reportAction ? [{ ...reportAction, icon: "flag-outline" as const }] : []),
           ],
         ],
       });
@@ -389,6 +405,7 @@ export const MessageRow = memo(function MessageRow({
         if (id === "select") select();
         if (id === "selectMessages") selectMessages();
         if (id === "unread") markUnread();
+        if (id === reportAction?.name) reportAction.onPress();
       },
       actionProps: {
         onLongPress: Platform.OS === "ios" ? undefined : openSheet,

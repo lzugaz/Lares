@@ -20,6 +20,7 @@ import {
   AutoReviewSetupError,
   CheckerConnectionUnavailableError,
 } from "./auto-review-failures.js";
+import { servingReviewCandidate, servingReviewChoices } from "./serving-review-candidates.js";
 
 const candidates: AutoReviewCandidate[] = [
   { provider: "one", model: "first", role: "member" },
@@ -53,7 +54,7 @@ describe("approval model backups", () => {
       ).decision,
     ).toBe("pass");
     expect(review.mock.calls).toHaveLength(2);
-    expect(review).toHaveBeenNthCalledWith(2, candidates[1]);
+    expect(review).toHaveBeenNthCalledWith(2, candidates[1], expect.any(AbortSignal));
   });
   it("tries the same model on another account's connection", async () => {
     const personal: AutoReviewCandidate = {
@@ -70,7 +71,7 @@ describe("approval model backups", () => {
     expect(
       (await reviewWithBackups([personal, work], review, new AbortController().signal)).decision,
     ).toBe("pass");
-    expect(review).toHaveBeenNthCalledWith(2, work);
+    expect(review).toHaveBeenNthCalledWith(2, work, expect.any(AbortSignal));
   });
   it("fails closed when all checkers fail and respects cancellation", async () => {
     const review = vi.fn(async () => {
@@ -96,7 +97,7 @@ describe("approval model backups", () => {
       new AbortController().signal,
     );
     expect(result.decision).toBe("pass");
-    expect(review).toHaveBeenNthCalledWith(2, included);
+    expect(review).toHaveBeenNthCalledWith(2, included, expect.any(AbortSignal));
   });
   it("keeps the member's failure cause when the included reviewer also fails", async () => {
     const review = vi
@@ -228,4 +229,54 @@ it("keeps included and explicit credit-funded checkers as distinct fallback choi
   );
   expect(review).toHaveBeenCalledTimes(2);
   expect(result.decision).toBe("pass");
+});
+
+describe("approval checker after a run moved", () => {
+  const stuck: AutoReviewCandidate = { provider: "used-up", model: "small", role: "member" };
+  const serving = servingReviewChoices({
+    provider: "google",
+    id: "gemini-4-hydrogen",
+    connectionId: "account-2",
+  }).map(servingReviewCandidate);
+  const wait = (signal: AbortSignal) =>
+    new Promise<never>((_, reject) =>
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true }),
+    );
+
+  it("asks the connection serving the run when the chosen checker hangs", async () => {
+    const result = await reviewWithBackups(
+      [stuck, ...serving],
+      async (candidate) =>
+        candidate.provider === "used-up"
+          ? { decision: "error", model: "used-up/small", reason: "Checker timed out." }
+          : { decision: "pass", model: `${candidate.provider}/${candidate.model}` },
+      new AbortController().signal,
+    );
+    expect(result).toMatchObject({ decision: "pass", model: "google/gemini-4-hydrogen" });
+    expect(serving[0]).toMatchObject({ credentialId: "account-2" });
+  });
+
+  it("stops at the total deadline and keeps the chosen checker's failure", async () => {
+    let calls = 0;
+    const result = await reviewWithBackups(
+      [stuck, ...serving],
+      async (_candidate, signal) => {
+        calls += 1;
+        if (calls === 1) {
+          return { decision: "error", model: "used-up/small", reason: "Checker timed out." };
+        }
+        return wait(signal);
+      },
+      new AbortController().signal,
+      20,
+    );
+    expect(result).toMatchObject({ decision: "error", model: "used-up/small" });
+  });
+
+  it("never borrows an organization connection or a run without a connection", () => {
+    expect(
+      servingReviewChoices({ provider: "openai", id: "m", connectionId: "organization:1" }),
+    ).toEqual([]);
+    expect(servingReviewChoices({ provider: "openai", id: "m" })).toEqual([]);
+  });
 });

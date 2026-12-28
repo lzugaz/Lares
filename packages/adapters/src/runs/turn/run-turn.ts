@@ -8,7 +8,7 @@ import {
   redactSecretsAfter,
 } from "@lares/core";
 import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@lares/db";
-import { bestEffort } from "@lares/logging";
+import { bestEffort, getLogger } from "@lares/logging";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { withRuntimeCleanup } from "../../runtime/runtime-stream.js";
 import { snapshotReply } from "../assembly/reply-snapshot.js";
@@ -355,7 +355,16 @@ async function streamText(ctx: RunContext, event: RuntimeEvent<"text">, held: He
   const spoken =
     isCallClientNonce(ctx.source.callClientNonce) && endsSpokenSentence(reply.pendingProgress);
   if (!ctx.scripted && reply.pendingProgress && (spoken || now - reply.lastProgressAt >= 250)) {
+    const unheard = spoken && !reply.firstSentenceLogged;
     await flushProgress(ctx);
+    // Flushing can hold the text back, so only a sent sentence counts.
+    if (unheard && !reply.pendingProgress) {
+      reply.firstSentenceLogged = true;
+      getLogger().info("call.first_sentence", {
+        "run.id": ctx.runId,
+        "call.model_ms": Date.now() - reply.turnStartedAtMs,
+      });
+    }
   }
 }
 
@@ -376,7 +385,12 @@ async function streamProgress(ctx: RunContext, event: RuntimeEvent<"progress">) 
       botId: bot.id,
       type: "thread.progress",
       runId,
-      payload: { delta: reply.pendingProgress, streaming: true, ...shownProgress(ctx) },
+      payload: {
+        delta: reply.pendingProgress,
+        streaming: true,
+        ...shownProgress(ctx),
+        ...servingPayload(ctx),
+      },
     });
     reply.pendingProgress = "";
     reply.lastProgressAt = Date.now();
@@ -391,6 +405,7 @@ async function streamProgress(ctx: RunContext, event: RuntimeEvent<"progress">) 
       text: redactSecrets(event.text, ctx.secrets),
       ...(event.activity ? { activity: true } : {}),
       ...(event.step ? { step: redactStep(event.step, ctx.secrets) } : {}),
+      ...servingPayload(ctx),
     },
   });
 }
@@ -534,4 +549,10 @@ async function publishSubagent(ctx: RunContext, event: RuntimeEvent<"subagent">)
 
 function redactStep(step: ActivityStep, secrets: string[]): ActivityStep {
   return step.subject ? { ...step, subject: redactSecrets(step.subject, secrets) } : step;
+}
+
+/** The model writing right now, so a reply in progress can name it. */
+function servingPayload(ctx: RunContext) {
+  const serving = ctx.state.servingModel;
+  return serving ? { model: { provider: serving.provider, modelId: serving.id } } : {};
 }

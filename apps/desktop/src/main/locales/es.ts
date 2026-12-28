@@ -296,4 +296,15 @@ export const ES_MESSAGES: Record<string, string> = {
     "¿Mirar la ventana que tienes delante al pulsar el atajo?",
   "Let {bot} use this computer until you stop?":
     "¿Permitir que {bot} use este ordenador hasta que lo detengas?",
+  "The Microsoft Store updates Lares.": "Microsoft Store actualiza Lares.",
+  "Lares can't start yet": "Lares aún no puede iniciarse",
+  "Another copy of Lares is open on this computer. Quit it from the icon near the clock, then open Lares again.":
+    "Hay otra copia de Lares abierta en este equipo. Ciérrala desde el icono junto al reloj y vuelve a abrir Lares.",
+  "Lares could not copy your settings from the other copy on this computer. Close it, free up disk space, then open Lares again.":
+    "Lares no pudo copiar tus ajustes desde la otra copia de este equipo. Ciérrala, libera espacio en disco y vuelve a abrir Lares.",
+  "Always on": "Siempre encendido",
+  "Keep this computer on?": "¿Mantener este equipo encendido?",
+  "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
+    "Seguirá activo con la tapa cerrada mientras esté enchufado. Al desactivar Siempre encendido se restaura ese ajuste de Windows.",
+  "Turn On": "Activar",
 };

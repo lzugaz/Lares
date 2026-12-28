@@ -1,7 +1,7 @@
 {
   "name": "@lares/desktop",
   "productName": "Lares",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "author": {
     "name": "Lares contributors"
   },
@@ -16,6 +16,7 @@
     "check": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.jsdom.json && tsrs --noEmit -p e2e/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
     "test": "vitest run --root ../.. apps/desktop/src",
     "test:e2e": "pnpm build && playwright test --config e2e/playwright.config.ts",
+    "pack:store": "pnpm --filter @lares/web build && pnpm build && node scripts/build-store.mjs",
     "release": "pnpm --filter @lares/web build && pnpm build && electron-builder --publish never"
   },
   "dependencies": {
@@ -134,6 +135,21 @@
           "path": "/Applications"
         }
       ]
+    },
+    "appx": {
+      "applicationId": "Lares",
+      "identityName": "ugaz.uselares",
+      "publisher": "CN=F6537916-A076-4B7A-AB75-4309F894D224",
+      "publisherDisplayName": "ugaz",
+      "displayName": "uselares",
+      "backgroundColor": "#E2DDD3",
+      "capabilities": [
+        "runFullTrust",
+        "microphone"
+      ],
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0",
+      "artifactName": "Lares-Store-${version}.${ext}"
     },
     "nsis": {
       "artifactName": "${productName}-Setup-${version}.${ext}"

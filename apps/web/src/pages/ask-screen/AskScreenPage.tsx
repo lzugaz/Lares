@@ -1,7 +1,7 @@
 import type { DesktopAskScreenCapture, DesktopAskScreenComputer } from "@lares/contracts";
 import { newClientId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
-import { Button, Textarea } from "@lares/ui-web";
+import { Button, OptionSelect, Textarea } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Mic, X } from "lucide-react";
@@ -9,12 +9,19 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
-import { dictation } from "../../lib/calls/dictation";
+import {
+  dictation,
+  noTranscriberMessage,
+  transcriptionLanguage,
+  webSpeechAvailable,
+} from "../../lib/calls/dictation";
+import { chooseMicrophone, chosenMicrophone } from "../../lib/calls/dictation-engine";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";
 import { useEventListener } from "../../lib/use-event-listener";
+import { useMicLevel } from "../live/use-mic-level";
 import { ScreenHelperView } from "../screen-helper/ScreenHelperView";
 import { screenHelperApi } from "../screen-helper/screen-helper-api";
 import {
@@ -25,6 +32,8 @@ import { createHeldTalk } from "./held-talk";
 
 /** Held at least this long, the microphone button is let go of to send. */
 const HOLD_MS = 500;
+/** How long the box listens for a first word before it says it heard none. */
+const UNHEARD_MS = 4_000;
 
 type Voice = Awaited<ReturnType<typeof rpc.voice.status>>;
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
@@ -57,38 +66,41 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const [capture, setCapture] = useState<DesktopAskScreenCapture | null>(null);
   const [question, setQuestion] = useState("");
   const [problem, setProblem] = useState("");
-  const [listening, setListening] = useState(false);
+  /** Set when a page of Settings fixes what is wrong with listening. */
+  const [voiceFix, setVoiceFix] = useState(false);
+  const [heard, setHeard] = useState<"idle" | "listening" | "transcribing">("idle");
+  const listening = heard !== "idle";
+  const level = useMicLevel(heard === "listening");
+  /** Offered when the microphone in use gave no sound at all. */
+  const [microphones, setMicrophones] = useState<{ value: string; label: string }[]>([]);
   const input = useRef<HTMLTextAreaElement>(null);
+  /** What is still to be timed: the microphone opening, then the first step of what was said. */
+  const timing = useRef<{ listening: boolean; spokeAt: number }>({ listening: false, spokeAt: 0 });
   /** When the microphone button was pressed to start, for a hold that ends as it is let go. */
   const heldSince = useRef(0);
   const busy = state.status === "working" || state.status === "asking";
   // A picture is only needed where the computer itself can't be looked at.
   const picture = computer?.allowed ? null : (capture?.image ?? null);
   /** What listening calls, as of now: it can end long after the render that started it. */
-  const latest = useRef({ voiceStatus, hearHeld, run });
+  const latest = useRef({ voiceStatus, startListening, run });
   useEffect(() => {
-    latest.current = { voiceStatus, hearHeld, run };
+    latest.current = { voiceStatus, startListening, run };
   });
   const [talk] = useState(() =>
     createHeldTalk({
       ready: () => latest.current.voiceStatus(),
-      listen: (status: Voice | undefined) => latest.current.hearHeld(status),
+      listen: (status: Voice | undefined, held) =>
+        latest.current.startListening(held ? "hold" : "endpoint", status),
       send: () => {
         if (dictation.state.status === "listening") dictation.submitHold({ lastWords: true });
       },
-      // A tap only opens the box: what was heard, or went wrong hearing it, is forgotten.
-      drop: () => {
-        dictation.stop();
-        setQuestion("");
-        setProblem("");
-      },
+      tapped: () => dictation.awaitPause(),
     }),
   );
 
   const quiet = useCallback(() => {
     talk.stop();
     dictation.stop();
-    setListening(false);
   }, [talk]);
 
   // Each time the shortcut opens the box it starts afresh.
@@ -98,6 +110,8 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       quiet();
       setQuestion("");
       setProblem("");
+      setVoiceFix(false);
+      setMicrophones([]);
       setCapture(null);
       void ask.take().then(setCapture);
       void ask.computer?.().then((found) => {
@@ -105,8 +119,8 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
         if (found?.allowed) session.prepare({ deviceId: found.deviceId });
       });
       input.current?.focus();
-      const { held } = ask;
-      if (held) void bestEffort("listen while the shortcut is held", talk.opened(held));
+      timing.current = { listening: true, spokeAt: 0 };
+      void bestEffort("listen as the box opens", talk.opened(ask.held));
     };
     open();
     return ask.onShow(open);
@@ -115,16 +129,36 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   const deviceId = computer?.allowed ? computer.deviceId : undefined;
   useEffect(
     () =>
-      dictation.subscribe(({ status, transcript, error }) => {
-        setListening(status !== "idle");
+      dictation.subscribe(({ status, transcript, error, silentMicrophone }) => {
+        setHeard(status);
+        if (timing.current.listening && dictation.recording) {
+          timing.current.listening = false;
+          void ask.timing?.("listening");
+        }
         if (transcript) setQuestion(transcript);
         // Nothing is done while the shortcut is down: letting go says it was meant.
         if (transcript && deviceId !== undefined && !talk.down())
           session.hear(transcript, { deviceId });
         if (error) setProblem(error);
+        if (silentMicrophone) void bestEffort("list the microphones", findMicrophones());
       }),
-    [session, deviceId, talk],
+    [ask, session, deviceId, talk],
   );
+  async function findMicrophones() {
+    const found = await navigator.mediaDevices.enumerateDevices?.();
+    setMicrophones(
+      (found ?? [])
+        .filter((device) => device.kind === "audioinput" && device.label && device.deviceId)
+        .map((device) => ({ value: device.deviceId, label: device.label })),
+    );
+  }
+  const stepped = state.steps.length > 0;
+  useEffect(() => {
+    const { spokeAt } = timing.current;
+    if (!stepped || !spokeAt) return;
+    timing.current.spokeAt = 0;
+    void ask.timing?.("first-step", Date.now() - spokeAt);
+  }, [ask, stepped]);
   // While it works, Esc stops it from any app and the person's own mouse holds it.
   const { status } = state;
   useEffect(() => {
@@ -140,6 +174,12 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     [ask, session],
   );
 
+  /** The box goes away for Settings, so it stops listening first. */
+  function openSettings(page: Parameters<NonNullable<AskScreen["openSettings"]>>[0]) {
+    quiet();
+    void ask.openSettings?.(page);
+  }
+
   function close() {
     quiet();
     session.reset();
@@ -147,7 +187,10 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   }
   useEventListener(window, "keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (busy || state.status === "paused") session.stop();
+    if (busy || state.status === "paused") {
+      quiet();
+      session.stop();
+    } else if (listening) quiet();
     else close();
   });
 
@@ -175,15 +218,33 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
 
   function startListening(mode: "endpoint" | "hold", status: Voice | undefined) {
     setProblem("");
-    setListening(true);
+    setVoiceFix(false);
+    setMicrophones([]);
+    if (!status) return setProblem(t`Lares could not be reached to listen. Type instead.`);
+    if (!status.transcribe && !webSpeechAvailable()) {
+      setVoiceFix(true);
+      return setProblem(noTranscriberMessage());
+    }
+    // The local transcriber loads while the person is still speaking.
+    if (status.transcribe)
+      void bestEffort(
+        "load the transcriber",
+        rpc.voice.warm({ listeningOnly: true, language: transcriptionLanguage() }),
+      );
     void dictation.listen({
       mode,
-      transcribe: Boolean(status?.transcribe),
+      transcribe: Boolean(status.transcribe),
       near: true,
       complete: isWholeScreenRequest,
-      ...(status?.liveTranscription ? { partials: "pause" as const } : {}),
+      unheardMs: UNHEARD_MS,
+      reportEmpty: true,
+      ...(status.liveTranscription ? { partials: "pause" as const } : {}),
       onFinal: (text) => {
-        setListening(false);
+        if (!text.trim()) {
+          if (!dictation.state.error) setProblem(t`Didn't catch that. Try again, or type instead.`);
+          return;
+        }
+        timing.current.spokeAt = dictation.lastVoiceAt;
         // The picture may have arrived since listening started.
         void latest.current.run(text);
       },
@@ -191,17 +252,19 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
   }
   function listen() {
     if (listening) return quiet();
-    startListening("endpoint", voice.data);
+    talk.stop();
+    void voiceStatus().then((status) => latest.current.startListening("endpoint", status));
   }
   /** A box that has only just loaded may not know yet what can transcribe. */
-  function voiceStatus() {
+  async function voiceStatus() {
+    const options = queries.voice.status.queryOptions();
+    const known = client.getQueryData(options.queryKey);
+    if (known?.transcribe) return known;
+    // Asked again: a provider may have been connected in the app's window since.
     return bestEffort(
-      "read the voice status for the talk key",
-      client.ensureQueryData(queries.voice.status.queryOptions()),
+      "read the voice status to listen",
+      client.fetchQuery({ ...options, staleTime: 0 }),
     );
-  }
-  function hearHeld(status: Voice | undefined) {
-    startListening("hold", status);
   }
 
   // Offered for what is typed, or for what could not be done here.
@@ -226,10 +289,21 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
           <Textarea
             ref={input}
             aria-label={t`What to do`}
-            placeholder={listening ? t`Listening` : t`Open Chrome and a new tab`}
+            placeholder={
+              heard === "listening"
+                ? t`Listening. Speak, or type.`
+                : heard === "transcribing"
+                  ? t`Writing down what you said`
+                  : t`Open Chrome and a new tab`
+            }
             className="min-h-16 resize-none pe-11"
             value={question}
-            onChange={(event) => setQuestion(event.target.value)}
+            onChange={(event) => {
+              // Typing takes over from speaking.
+              if (listening) quiet();
+              setProblem("");
+              setQuestion(event.target.value);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
@@ -245,7 +319,9 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             size="icon-sm"
             aria-label={listening ? t`Stop listening` : t`Speak`}
             aria-pressed={listening}
-            className={`absolute end-1.5 top-1.5 ${listening ? "text-foreground" : "text-muted-foreground"}`}
+            className={`absolute end-1.5 top-1.5 ${listening ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            // Grows with the voice, so the person sees they are heard.
+            style={{ scale: String(1 + level * 0.35) }}
             onPointerDown={(event) => {
               if (event.button) return;
               heldSince.current = listening ? 0 : Date.now();
@@ -293,12 +369,34 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
       ) : null}
       <div className="min-h-0 flex-1 overflow-y-auto" aria-live="polite">
         {problem ? (
-          <Notice tone="error">{problem}</Notice>
+          <div className="flex flex-col items-end gap-2">
+            <Notice tone="error" className="w-full">
+              {problem}
+            </Notice>
+            {microphones.length > 1 ? (
+              <OptionSelect
+                aria-label={t`Microphone`}
+                size="sm"
+                value={chosenMicrophone() || null}
+                placeholder={t`Choose a microphone`}
+                options={microphones}
+                onValueChange={(id) => {
+                  chooseMicrophone(id);
+                  listen();
+                }}
+              />
+            ) : null}
+            {voiceFix && ask.openSettings ? (
+              <Button size="sm" onClick={() => openSettings("voice")}>
+                {t`Open settings`}
+              </Button>
+            ) : null}
+          </div>
         ) : (
           <ScreenHelperView
             state={state}
             onAnswer={(allow) => void session.answer(allow)}
-            openSettings={ask.openSettings && ((page) => void ask.openSettings?.(page))}
+            openSettings={ask.openSettings && openSettings}
           />
         )}
       </div>
@@ -308,7 +406,10 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
             variant="secondary"
             size="sm"
             className="me-auto"
-            onClick={() => void live("Lares")}
+            onClick={() => {
+              quiet();
+              void live("Lares");
+            }}
           >
             {t`Live`}
           </Button>

@@ -2,8 +2,8 @@ import {
   KOKORO_DEFAULT_VOICE,
   KOKORO_VOICE_PROVIDER_ID,
   kokoroSpeechUrl,
+  localTranscriptionAvailable,
   WHISPER_VOICE_PROVIDER_ID,
-  whisperTranscriptionUrl,
 } from "@lares/adapters";
 
 /**
@@ -13,7 +13,7 @@ import {
  */
 export function builtinVoice(operation: "synthesize" | "transcribe" = "synthesize") {
   if (operation === "transcribe") {
-    return whisperTranscriptionUrl()
+    return localTranscriptionAvailable()
       ? {
           cred: { provider: WHISPER_VOICE_PROVIDER_ID, voiceId: "", speechModel: "" },
           apiKey: WHISPER_VOICE_PROVIDER_ID,

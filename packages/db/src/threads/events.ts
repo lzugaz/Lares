@@ -11,6 +11,7 @@ import {
   callIdFromClientNonce,
   isConversationalRun,
   messageBypassesTakeoverWait,
+  messageModel,
   messageSteersRun,
   messagingChannelId,
   normalizeRunError,
@@ -968,6 +969,7 @@ async function finalizeRunOnce(
           ? { markUnread: input.markUnread }
           : { clientNonce: partialReplyClientNonce(input.runId) }),
       });
+      const model = messageModel(message);
       const response = await appendEventInTransaction(tx, {
         spaceId: input.spaceId,
         threadId: input.threadId,
@@ -978,6 +980,7 @@ async function finalizeRunOnce(
           messageId: message.id,
           role: "bot",
           blocks: replyBlocks,
+          ...(model ? { model } : {}),
           // Every bot answering a spoken turn joins that call's card as soon as it shows.
           callId: await sourceCallId(tx, writableRun?.sourceMessageId),
         },

@@ -63,6 +63,24 @@ describe("updaterSupport", () => {
     expect(updaterSupport({ ...packaged, disabled: true }).supported).toBe(false);
   });
 
+  it("leaves a Microsoft Store build to the Store, with nothing to restart or download", async () => {
+    const environment = { ...packaged, store: true };
+    expect(updaterSupport(environment)).toEqual({
+      supported: false,
+      reason: "The Microsoft Store updates Lares.",
+    });
+    const load = vi.fn();
+    const controller = new DesktopUpdateController(environment, load, clock);
+    for (const state of [await controller.check(true), await controller.install()]) {
+      expect(state).toMatchObject({
+        phase: "unsupported",
+        availableVersion: null,
+        message: "The Microsoft Store updates Lares.",
+      });
+    }
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("starts unsupported builds in a state that explains itself", () => {
     const state = initialUpdateState({ packaged: false, version: "0.1.0" });
     expect(state).toMatchObject({ phase: "unsupported", currentVersion: "0.1.0" });
@@ -292,12 +310,11 @@ describe("shouldCheck", () => {
     expect(shouldCheck(idle, MIN_CHECK_INTERVAL_MS + 1_000, 1_000)).toBe(true);
   });
 
-  it("does not replace work, an available update, or a downloaded update", () => {
+  it("does not interrupt work or an available update", () => {
     for (const state of [
       apply([{ type: "check-start" }]),
       apply([{ type: "available", version: "0.2.0" }]),
       apply([{ type: "download-start" }]),
-      apply([{ type: "downloaded", version: "0.2.0" }]),
     ]) {
       expect(shouldCheck(state, 10_000_000, 0)).toBe(false);
     }
@@ -373,6 +390,51 @@ describe("DesktopUpdateController", () => {
       availableVersion: "0.2.0",
       percent: 100,
     });
+  });
+
+  it("replaces an update that waits for a restart with a newer release", async () => {
+    let now = 1_000_000;
+    let latest = "0.1.8";
+    let fake: ReturnType<typeof fakeUpdater>;
+    fake = fakeUpdater({
+      checkForUpdates: vi.fn(async () => {
+        fake.emit("checking-for-update");
+        fake.emit("update-available", { version: latest });
+      }),
+      downloadUpdate: vi.fn(async () => {
+        fake.emit("update-downloaded", { version: latest, downloadedFile: `/tmp/${latest}.exe` });
+      }),
+    });
+    const start = vi.fn(async () => {});
+    const controller = new DesktopUpdateController(
+      packaged,
+      async () => fake.updater,
+      { now: () => now, iso: () => NOW },
+      undefined,
+      undefined,
+      undefined,
+      { start, quit: vi.fn() },
+    );
+    const checkAgain = async () => {
+      now += MIN_CHECK_INTERVAL_MS;
+      await controller.check(false);
+      await vi.waitFor(() => expect(controller.state().phase).toBe("ready"));
+    };
+
+    await checkAgain();
+    await checkAgain();
+    expect(fake.updater.downloadUpdate).toHaveBeenCalledTimes(1);
+
+    latest = "0.1.15";
+    await checkAgain();
+    expect(controller.state().availableVersion).toBe("0.1.15");
+
+    await controller.install();
+    expect(start).toHaveBeenCalledExactlyOnceWith("/tmp/0.1.15.exe");
+    latest = "0.1.16";
+    now += MIN_CHECK_INTERVAL_MS;
+    await controller.check(false);
+    expect(controller.state().availableVersion).toBe("0.1.15");
   });
 
   it("downloads through the self-installer and installs it without the native updater", async () => {

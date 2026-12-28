@@ -3,6 +3,7 @@ import { getLogger } from "@lares/logging";
 import type { HostComputerRequest } from "../computers/host/host-computer-protocol.js";
 import type { UserDeviceGateway } from "../computers/host/user-device-protocol.js";
 import type { HostScreenFailure } from "../computers/screens/host-screen.js";
+import { SCREEN_DRIVER_BLOCKED_MESSAGE } from "../computers/screens/host-screen.js";
 import {
   DISCONNECTED_MESSAGE,
   UserDeviceOfflineError,
@@ -31,6 +32,11 @@ const FROM_COMPUTER: Record<string, ScreenHelperProblem> = {
   "no-window": "no_window",
   "no-field": "no_field",
   "not-opened": "not_opened",
+  blocked: "screen_blocked",
+  admin: "admin_window",
+  "not-front": "not_front",
+  "no-browser": "no_browser",
+  "no-effect": "no_effect",
 };
 
 export function stopped(failure: HostScreenFailure): HelperStopped {
@@ -62,8 +68,11 @@ export function connection(
       const message = error instanceof Error ? error.message : "";
       if (error instanceof UserDeviceOfflineError || message === DISCONNECTED_MESSAGE)
         throw new HelperStopped("computer");
-      if (request.method === "screenObserve" || request.method === "screenAct")
+      if (request.method === "screenObserve" || request.method === "screenAct") {
+        // Nothing the model tries reads this window, so the person is told what is in the way.
+        if (message === SCREEN_DRIVER_BLOCKED_MESSAGE) throw new HelperStopped("screen_blocked");
         throw new ScreenUnread(message);
+      }
       // It was connected a moment ago, so this is a desktop app from before these requests.
       getLogger().warn("screen_helper.computer_refused", { error });
       throw new HelperStopped("update");

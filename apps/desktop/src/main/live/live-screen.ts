@@ -32,7 +32,9 @@ export function liveHostScreen(
       run: (scope, steps, options) => {
         const takeover = controls.current();
         const all = () => run(scope, steps, options);
-        const during = () => (takeover ? takeover.during(all) : all());
+        // Scrolling borrows their pointer for a moment, which is not them moving it.
+        const hands = controls.sharesPointer && steps.some((step) => step.kind === "scroll");
+        const during = () => (takeover ? takeover.during(all, { hands }) : all());
         return steps.some((step) => step.kind === "key" && isEscape(step.key))
           ? controls.pressingEscape(during)
           : during();

@@ -5,10 +5,10 @@ import { macOsVoice } from "../providers/voice/macos/macos-voice.js";
 import { openaiVoice } from "../providers/voice/openai/openai-voice.js";
 import { kokoroVoice } from "../providers/voice/openai-compatible/kokoro-voice.js";
 import { openAiCompatibleVoice } from "../providers/voice/openai-compatible/openai-compatible-voice.js";
-import { whisperVoice } from "../providers/voice/openai-compatible/whisper-voice.js";
 import { openRouterVoice } from "../providers/voice/openrouter/openrouter-voice.js";
 import { scriptedVoice } from "../providers/voice/scripted/scripted-voice.js";
 import { xaiVoice } from "../providers/voice/xai/xai-voice.js";
+import { localTranscriptionVoice } from "./local-transcription.js";
 import type { VoiceProviderDefinition } from "./voice-provider-descriptor.js";
 
 /**
@@ -17,7 +17,7 @@ import type { VoiceProviderDefinition } from "./voice-provider-descriptor.js";
  */
 export const voiceProviders = {
   kokoro: kokoroVoice,
-  whisper: whisperVoice,
+  whisper: localTranscriptionVoice,
   macos: macOsVoice,
   elevenlabs: elevenlabsVoice,
   openai: openaiVoice,

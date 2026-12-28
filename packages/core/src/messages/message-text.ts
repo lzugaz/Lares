@@ -23,7 +23,10 @@ export function isMidTurnCardMessage(blocks: readonly MessageBlock[]): boolean {
     blocks.length > 0 &&
     blocks.every(
       (block) =>
-        block.kind === "feedback_receipt" || block.kind === "products" || block.kind === "table",
+        block.kind === "feedback_receipt" ||
+        block.kind === "products" ||
+        block.kind === "table" ||
+        (block.kind === "meta" && Boolean(block.modelSwitch)),
     )
   );
 }

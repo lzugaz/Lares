@@ -1,10 +1,16 @@
 import type { RunActivityRow } from "@lares/contracts";
+import { hasChatRow } from "../threads/chat-row.js";
 import { chatSnoozed } from "../threads/chat-snooze.js";
 import { isRunWaitingOnUser, isRunWorking } from "./run-state.js";
 import { isAgedStuckWork } from "./stuck-work.js";
 
 type ActivityRun = Pick<RunActivityRow, "botId" | "groupId" | "status" | "updatedAt">;
-type ActivityBot = { id: string; unread: boolean; snoozedUntil?: string | null };
+type ActivityBot = {
+  id: string;
+  unread: boolean;
+  snoozedUntil?: string | null;
+  listedUnderGroupId?: string | null;
+};
 type ActivityGroup = { id: string; unread: boolean; snoozedUntil?: string | null };
 
 /** A question or forgotten queue wins over work, and an unread failure is something to look at. */
@@ -42,7 +48,7 @@ export function activitySections<
   groups: readonly Group[];
   now?: number;
 }) {
-  const bots = allBots.filter((bot) => !chatSnoozed(bot, now));
+  const bots = allBots.filter((bot) => hasChatRow(bot) && !chatSnoozed(bot, now));
   const groups = allGroups.filter((group) => !chatSnoozed(group, now));
   const snoozed = new Set([
     ...allBots.filter((bot) => chatSnoozed(bot, now)).map((bot) => `bot:${bot.id}`),
