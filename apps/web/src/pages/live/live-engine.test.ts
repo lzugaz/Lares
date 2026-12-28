@@ -10,6 +10,7 @@ const WORDS = {
   onIt: "On it.",
   oneMoment: "One moment.",
   done: "Done.",
+  sent: "Sent.",
   approval: "This needs you.",
   failed: "I couldn't.",
 };

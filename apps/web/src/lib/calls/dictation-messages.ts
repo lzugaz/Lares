@@ -1,4 +1,5 @@
 import type { DesktopHearingReport } from "@lares/contracts";
+import { withoutSendWord } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import { t } from "@lingui/core/macro";
 import { desktopBridge } from "../platform/desktop.js";
@@ -43,4 +44,17 @@ export function unheard(flat: boolean, microphone: string) {
 export function logHearing(report: DesktopHearingReport): void {
   const logged = desktopBridge()?.askScreen?.timing?.("heard", report);
   if (logged) void bestEffort("log how listening went", logged);
+}
+
+/** Whether words need no pause after them: a whole request, or one ended with the send word. */
+export function endsAtOnce(
+  complete: ((text: string) => boolean) | undefined,
+  words: readonly string[],
+) {
+  return (text: string) => Boolean(complete?.(text)) || withoutSendWord(text, words) !== null;
+}
+
+/** What, said after a request, sends it without waiting for a pause. */
+export function sendWords(): string[] {
+  return ["send", "send it", t({ message: "send", context: "spoken word that ends a request" })];
 }

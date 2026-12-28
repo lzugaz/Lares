@@ -114,7 +114,9 @@ function LiveControls({
               : result
                 ? work.stopped
                   ? t`Stopped`
-                  : t`Done`
+                  : work.unchecked
+                    ? t`Sent`
+                    : t`Done`
                 : ears === "transcribing"
                   ? t`Writing down what you said`
                   : t`Listening`;

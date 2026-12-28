@@ -11,7 +11,11 @@ const SAMPLE_MS = 100;
  * The person's say over work the Mercury box started: Esc stops it from whichever app is in
  * front, and using the mouse or keyboard holds it until they rest again.
  */
-export function createBoxWatch(keyIdleSeconds: (() => number) | undefined) {
+export function createBoxWatch(
+  keyIdleSeconds: (() => number) | undefined,
+  /** Whether work the box started is running, for what shows it. */
+  onWorking: (active: boolean) => void,
+) {
   let watching: { takeover: Takeover; sampler: NodeJS.Timeout } | null = null;
 
   const send = (control: DesktopLiveControl) => {
@@ -28,6 +32,7 @@ export function createBoxWatch(keyIdleSeconds: (() => number) | undefined) {
 
   function stop() {
     if (!watching) return;
+    onWorking(false);
     clearInterval(watching.sampler);
     globalShortcut.unregister("Escape");
     watching = null;
@@ -49,6 +54,7 @@ export function createBoxWatch(keyIdleSeconds: (() => number) | undefined) {
       ),
     };
     takeover.setWorking(true);
+    onWorking(true);
     listenForEscape(takeover);
   }
 

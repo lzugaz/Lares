@@ -677,6 +677,7 @@ app.whenReady().then(async () => {
       openPage: (url) => shell.openExternal(url),
       locked: () => powerMonitor.getSystemIdleState(1) === "locked",
       mark: live.mark,
+      pointer: live.pointer,
       clearOfOwnWindows: (work) =>
         clearOfWindows([desktop.askScreenWindow, desktop.liveWindow], work),
       fitImage: fitScreenPicture,

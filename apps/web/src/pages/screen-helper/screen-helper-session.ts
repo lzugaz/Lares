@@ -25,6 +25,8 @@ export interface ScreenHelperState {
   /** What waits for the person's tap. */
   ask: { askId: string; steps: ScreenHelperStep[] } | null;
   declined: boolean;
+  /** Done, with nothing to show that the last step worked. */
+  unchecked: boolean;
   /** The person stopped it before it was done. */
   stopped: boolean;
   /** Why it stopped: a known problem with its own words, or the server could not be asked. */
@@ -38,6 +40,7 @@ const INITIAL: ScreenHelperState = {
   text: "",
   ask: null,
   declined: false,
+  unchecked: false,
   stopped: false,
   problem: null,
 };
@@ -88,6 +91,7 @@ export function createScreenHelperSession(api: ScreenHelperApi) {
           ask: null,
           text: event.text ?? "",
           declined: event.declined === true,
+          unchecked: event.unchecked === true,
         });
       case "alive":
         return;

@@ -165,22 +165,22 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     await seen("a tab", () => tabs() >= 1);
     const start = tabs();
 
-    await expect(say("open up a new tab")).resolves.toEqual({ completed: 1 });
+    await expect(say("open up a new tab")).resolves.toMatchObject({ completed: 1 });
     await tabCount(start + 1);
 
     await say("open Notepad");
     await seen("Notepad in front", () => frontProgram() === "notepad.exe");
-    await expect(say("Hey Mercury, open me a new tab")).resolves.toEqual({ completed: 1 });
+    await expect(say("Hey Mercury, open me a new tab")).resolves.toMatchObject({ completed: 1 });
     await tabCount(start + 2);
     expect(frontProgram()).toBe("msedge.exe");
 
     await say("minimize the window");
     await seen("Edge minimized", () => browsers().every((window) => window.minimized));
-    await expect(say("open a new tab for me")).resolves.toEqual({ completed: 1 });
+    await expect(say("open a new tab for me")).resolves.toMatchObject({ completed: 1 });
     await tabCount(start + 3);
     expect(frontProgram()).toBe("msedge.exe");
 
-    await expect(say("close the tab")).resolves.toEqual({ completed: 1 });
+    await expect(say("close the tab")).resolves.toMatchObject({ completed: 1 });
     await tabCount(start + 2);
 
     const system = windowsSystem();
@@ -192,7 +192,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
       completed: 0,
       problem: "no-browser",
     });
-    await expect(say("open up a new tab")).resolves.toEqual({ completed: 1 });
+    await expect(say("open up a new tab")).resolves.toMatchObject({ completed: 1 });
     await seen("a browser again", () => browsers().length === 1);
     await seen("its tab", () => tabs() >= 1);
   }, 180_000);
@@ -201,11 +201,16 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
     await screen.run!(scope, [{ kind: "url", url }], { report: true });
     await seen("the page", () => browsers().some(({ title }) => title.startsWith("LaresPage")));
     await sleep(500);
-    await expect(say("type héllo from Mercury ✓")).resolves.toEqual({ completed: 1 });
+    // Nothing on screen says it worked, so the box says "Sent".
+    await expect(say("type héllo from Mercury ✓")).resolves.toEqual({
+      completed: 1,
+      unchecked: true,
+    });
     await seen("the typed text", () =>
       browsers().some(({ title }) => title.startsWith("typed héllo from Mercury ✓")),
     );
-    await expect(say("scroll down")).resolves.toEqual({ completed: 1 });
+    // Nothing on screen says it worked, so the box says "Sent".
+    await expect(say("scroll down")).resolves.toEqual({ completed: 1, unchecked: true });
     await seen("the page scrolled", () =>
       browsers().some(({ title }) => title.startsWith("scrolled")),
     );
@@ -215,6 +220,7 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
   it("completes the simple commands at least nine times in ten", async () => {
     const tries = 10;
     const tally: Record<string, { done: number; step: number[]; shown: number[] }> = {};
+    const browserTitle = () => browsers()[0]?.title ?? "";
     async function attempt(words: string, worked: () => boolean) {
       tally[words] ??= { done: 0, step: [], shown: [] };
       const row = tally[words];
@@ -251,6 +257,15 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
       }
       await seen("Notepad gone", () => !notepadOpen());
       await attempt("open Notepad", () => frontProgram() === "notepad.exe");
+      // A page takes the tab in use, unless a new one is asked for.
+      const open = tabs();
+      await attempt("open YouTube", () => tabs() === open && /youtube/i.test(browserTitle()));
+      await attempt(
+        "open YouTube in a new tab",
+        () => tabs() === open + 1 && /youtube/i.test(browserTitle()),
+      );
+      await attempt("close the tab", () => tabs() === open);
+      await screen.run!(scope, [{ kind: "url", url, currentTab: true }]);
       // From another app, so the browser has to be brought back first.
       const behind = tabs();
       await attempt("open up a new tab", () => tabs() === behind + 1);
@@ -269,6 +284,6 @@ describe.runIf(process.platform === "win32" && process.env.CI)("Windows without 
       SCREEN_DRIVER_BLOCKED_MESSAGE,
     );
     expect(driverStarts).toBeGreaterThan(0);
-    await expect(say("open up a new tab")).resolves.toEqual({ completed: 1 });
+    await expect(say("open up a new tab")).resolves.toMatchObject({ completed: 1 });
   }, 60_000);
 });
