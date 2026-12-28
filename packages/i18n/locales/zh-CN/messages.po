@@ -86,6 +86,11 @@ msgstr "{0, plural, other {# 个页面}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, other {# 个密码和密钥}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, other {# 条结果}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9806,8 +9811,8 @@ msgid "Listening"
 msgstr "聆听"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "正在聆听。请说话或打字。"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "正在聆听。说“{sendWord}”或停顿一下。"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11464,6 +11469,10 @@ msgstr "不重置"
 msgid "No results"
 msgstr "无结果"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "暂无结果"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "还没有例行任务"
@@ -11861,6 +11870,10 @@ msgstr "好的，正在切换到 {name}。"
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "较早评论"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "更早的消息"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14731,6 @@ msgid "Search artifacts…"
 msgstr "搜索产物…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "搜索 Bot"
 
@@ -14730,6 +14742,10 @@ msgstr "搜索 Bot、操作和设置"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "按域名搜索"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "搜索聊天"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14892,6 +14908,11 @@ msgstr "自托管"
 msgid "Self-hosting guide"
 msgstr "自托管指南"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "发送"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15006,9 +15027,15 @@ msgstr "正在发送…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "已发送"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "已发送。"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

@@ -86,6 +86,11 @@ msgstr "{0, plural, zero {# صفحة} one {صفحة واحدة} two {صفحتا�
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, zero {# كلمة مرور أو مفتاح} one {كلمة مرور أو مفتاح واحد} two {كلمتا مرور أو مفتاحان} few {# كلمات مرور ومفاتيح} many {# كلمة مرور ومفتاحًا} other {# كلمة مرور ومفتاح}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, zero {# نتيجة} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9806,8 +9811,8 @@ msgid "Listening"
 msgstr "يستمع"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "أستمع. تحدّث أو اكتب."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "أستمع. قل «{sendWord}» أو توقف قليلًا."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11464,6 +11469,10 @@ msgstr "بلا إعادة تعيين"
 msgid "No results"
 msgstr "لا توجد نتائج"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "لا توجد نتائج بعد"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "لا توجد روتينات بعد"
@@ -11861,6 +11870,10 @@ msgstr "حسنًا، جارٍ التحويل إلى {name}."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "التعليقات الأقدم"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "رسائل أقدم"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14731,6 @@ msgid "Search artifacts…"
 msgstr "البحث في المُخرَجات…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "البحث في البوتات"
 
@@ -14730,6 +14742,10 @@ msgstr "البحث في البوتات والإجراءات والإعدادات
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "البحث حسب النطاق"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "البحث في المحادثات"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14892,6 +14908,11 @@ msgstr "استضافة ذاتية"
 msgid "Self-hosting guide"
 msgstr "دليل الاستضافة الذاتية"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "أرسل"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15006,9 +15027,15 @@ msgstr "جارٍ الإرسال…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "تم الإرسال"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "تم الإرسال."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

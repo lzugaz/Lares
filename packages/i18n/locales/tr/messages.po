@@ -86,6 +86,11 @@ msgstr "{0, plural, one {# sayfa} other {# sayfa}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# parola veya anahtar} other {# parola ve anahtar}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# sonuç} other {# sonuç}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9806,8 +9811,8 @@ msgid "Listening"
 msgstr "Dinliyor"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Dinliyor. Konuşun veya yazın."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Dinliyorum. “{sendWord}” deyin veya bekleyin."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11464,6 +11469,10 @@ msgstr "Sıfırlama yok"
 msgid "No results"
 msgstr "Sonuç yok"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Henüz sonuç yok"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Henüz rutin yok"
@@ -11861,6 +11870,10 @@ msgstr "Tamam, {name} adlı bota geçiliyor."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Daha eski yorumlar"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Daha eski mesajlar"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14731,6 @@ msgid "Search artifacts…"
 msgstr "Çıktılarda ara…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "Bot ara"
 
@@ -14730,6 +14742,10 @@ msgstr "Botlarda, işlemlerde ve ayarlarda ara"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Etki alanına göre ara"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Sohbetlerde ara"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14892,6 +14908,11 @@ msgstr "Kendi sunucunuz"
 msgid "Self-hosting guide"
 msgstr "Kendi sunucunda barındırma kılavuzu"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "gönder"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15006,9 +15027,15 @@ msgstr "Gönderiliyor…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Gönderildi"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Gönderildi."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

@@ -86,6 +86,11 @@ msgstr "{0, plural, one {# पेज} other {# पेज}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# पासवर्ड या कुंजी} other {# पासवर्ड और कुंजियाँ}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# नतीजा} other {# नतीजे}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9806,8 +9811,8 @@ msgid "Listening"
 msgstr "सुन रहा है"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "सुन रहा है। बोलें या टाइप करें।"
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "सुन रहा है। “{sendWord}” कहें या रुकें।"
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11464,6 +11469,10 @@ msgstr "रीसेट नहीं"
 msgid "No results"
 msgstr "कोई परिणाम नहीं"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "अभी तक कोई नतीजा नहीं"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "अभी तक कोई रूटीन नहीं"
@@ -11861,6 +11870,10 @@ msgstr "ठीक है, {name} पर स्विच कर रहे है�
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "पुरानी टिप्पणियाँ"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "पुराने संदेश"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14731,6 @@ msgid "Search artifacts…"
 msgstr "आर्टिफ़ैक्ट खोजें…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "बॉट खोजें"
 
@@ -14730,6 +14742,10 @@ msgstr "बॉट, कार्रवाइयाँ और सेटिंग�
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "डोमेन से खोजें"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "चैट खोजें"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14892,6 +14908,11 @@ msgstr "सेल्फ़-होस्टेड"
 msgid "Self-hosting guide"
 msgstr "सेल्फ़-होस्टिंग गाइड"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "भेजो"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15006,9 +15027,15 @@ msgstr "भेजा जा रहा है…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "भेजा गया"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "भेज दिया।"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

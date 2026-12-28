@@ -202,7 +202,7 @@ async function doRequest(
   if (!plain || !(await canDoDirectly(plain, computer)))
     return useComputer(deps, scope, input, work);
   const result = await doDirectly(plain, work);
-  if (result.finished) return { type: "done" };
+  if (result.finished) return { type: "done", ...(result.unchecked ? { unchecked: true } : {}) };
   // What was named isn't plainly there, so the model works out what was meant and goes on.
   return useComputer(deps, scope, input, { ...work, done: result }).catch((error) => {
     if (error instanceof HelperStopped && error.problem === "model" && result.missing)
@@ -349,7 +349,12 @@ const stepArg = z.preprocess((value) => {
   if (typeof value !== "object" || value === null) return value;
   const step = value as Record<string, unknown>;
   if (step.kind === "url" && typeof step.url === "string")
-    return { ...step, url: screenWebAddress(step.url) };
+    return {
+      ...step,
+      url: screenWebAddress(step.url),
+      // A new tab only where one was asked for, as a key press before this step.
+      currentTab: step.currentTab ?? true,
+    };
   return step.kind === "scroll" ? { amount: 3, ...step } : step;
 }, hostScreenStep);
 const stepsArgs = z.object({

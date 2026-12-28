@@ -27,13 +27,13 @@ describePostgres("space search with CONTENT_ENCRYPTION on and off (PostgreSQL)",
   const say = (prisma: PrismaClient, text: string) =>
     createThreadMessage(prisma, { threadId, role: "bot", botId, blocks: [{ kind: "text", text }] });
   const snippets = async (prisma: PrismaClient, query: string) =>
-    (await querySpaceSearch(prisma, actor, query))
+    (await querySpaceSearch(prisma, actor, query)).hits
       .filter((hit) => hit.kind === "message")
       .map((hit) => hit.snippet)
       .sort();
   const messageIds = (prisma: PrismaClient, query: string) =>
     runAsTenant(actor, async () =>
-      (await querySpaceSearch(prisma, actor, query))
+      (await querySpaceSearch(prisma, actor, query)).hits
         .filter((hit) => hit.kind === "message")
         .map((hit) => hit.messageId),
     );
@@ -158,7 +158,8 @@ describePostgres("space search with CONTENT_ENCRYPTION on and off (PostgreSQL)",
         for (const query of ["部署API", "署A", "I服"]) {
           expect(await messageIds(db.prisma, query), query).toEqual([mixed.id]);
         }
-        expect(await messageIds(db.prisma, "部署 API")).toEqual([spaced.id]);
+        // The words as typed first, then both words elsewhere.
+        expect(await messageIds(db.prisma, "部署 API")).toEqual([spaced.id, mixed.id]);
       }
     }));
 

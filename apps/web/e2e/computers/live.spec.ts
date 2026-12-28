@@ -244,7 +244,7 @@ test("a tap of the shortcut listens, and a pause does what was said", async ({
   );
   await page.goto("/app/ask-screen");
   const box = page.getByRole("textbox", { name: "What to do" });
-  await expect(box).toHaveAttribute("placeholder", "Listening. Speak, or type.");
+  await expect(box).toHaveAttribute("placeholder", "Listening. Say “send”, or pause.");
   await captureScreenshot(page, testInfo, "ask-screen-listening");
   const before = (await deviceRequests(page, "screenRun")).length;
   await fixture(page, (live) => live.speak());

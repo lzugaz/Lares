@@ -20,6 +20,8 @@ export const SearchHitSchema = z
     artifactId: Id.optional(),
     routineId: Id.optional(),
     url: z.string().optional(),
+    /** When a matched message was sent. */
+    createdAt: z.string().optional(),
   })
   .superRefine((input, ctx) => {
     const hasBot = Boolean(input.botId);
@@ -35,5 +37,8 @@ export const SearchHitSchema = z
 export type SearchHit = z.infer<typeof SearchHitSchema>;
 
 export const SearchQueryOutputSchema = z.object({
-  hits: z.array(SearchHitSchema).max(25),
+  // Bot and group names (10), files and routines (8), then a page of messages (20).
+  hits: z.array(SearchHitSchema).max(38),
+  /** Send back as `cursor` for older matching messages; null once there are none. */
+  nextCursor: z.string().nullable(),
 });

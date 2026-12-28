@@ -80,6 +80,11 @@ msgstr "{0, plural, other {# halaman}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, other {# kata sandi dan kunci}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, other {# hasil}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -9800,8 +9805,8 @@ msgid "Listening"
 msgstr "Mendengarkan"
 
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
-msgid "Listening. Speak, or type."
-msgstr "Mendengarkan. Bicara atau ketik."
+msgid "Listening. Say “{sendWord}”, or pause."
+msgstr "Mendengarkan. Ucapkan “{sendWord}”, atau berhenti sejenak."
 
 #: apps/web/src/pages/shell/composer/hold-to-talk.tsx
 msgid "Listening…"
@@ -11458,6 +11463,10 @@ msgstr "Tanpa reset"
 msgid "No results"
 msgstr "Tidak ada hasil"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Belum ada hasil"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Belum ada rutinitas"
@@ -11855,6 +11864,10 @@ msgstr "Oke, beralih ke {name}."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Komentar lama"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Pesan lebih lama"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14712,7 +14725,6 @@ msgid "Search artifacts…"
 msgstr "Cari artefak…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "Cari bot"
 
@@ -14724,6 +14736,10 @@ msgstr "Cari bot, tindakan, dan pengaturan"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Cari berdasarkan domain"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Cari di chat"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -14886,6 +14902,11 @@ msgstr "Host mandiri"
 msgid "Self-hosting guide"
 msgstr "Panduan host mandiri"
 
+#: apps/web/src/lib/calls/dictation-messages.ts
+msgctxt "spoken word that ends a request"
+msgid "send"
+msgstr "kirim"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
@@ -15000,9 +15021,15 @@ msgstr "Mengirim…"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
+#: apps/web/src/pages/live/LivePage.tsx
+#: apps/web/src/pages/screen-helper/ScreenHelperView.tsx
 #: apps/web/src/pages/space/Mail.tsx
 msgid "Sent"
 msgstr "Terkirim"
+
+#: apps/web/src/pages/live/live-deps.ts
+msgid "Sent."
+msgstr "Terkirim."
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Separately from this chat"

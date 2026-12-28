@@ -136,7 +136,7 @@ export function jsonNeedsSealing(value: unknown): boolean {
 }
 
 // Blind index for search over encrypted messages. Tokens are keyed HMACs of
-// normalized words, word prefixes, and Han pairs, truncated to 32 bits.
+// normalized words, word prefixes, and pairs of spaceless characters, truncated to 32 bits.
 // Equality and frequency within a space are visible to a database reader.
 // Collisions only cost a false candidate, which callers filter after decryption.
 
@@ -144,8 +144,13 @@ export type SearchTokenDomain = "word" | "prefix" | "han-pair";
 
 const MAX_PREFIX = 10;
 const MIN_PREFIX = 2;
-const MAX_HAN_PAIRS = 512;
-const HAN = /\p{Script=Han}/u;
+const MAX_HAN_PAIRS = 2048;
+/** Scripts written without spaces between words, so a word is only found by its characters. */
+const SPACELESS =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+/** Those of them that older messages have no pairs for. */
+const SPACELESS_BEYOND_HAN =
+  /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
 function searchKey(key: DataKey): Buffer {
   return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "lares/search/v1", 32));
@@ -166,24 +171,45 @@ function token(hmacKey: Buffer, domain: SearchTokenDomain, term: string): number
   return createHmac("sha256", hmacKey).update(`${domain}\0${term}`).digest().readInt32BE(0);
 }
 
-/** Keep the first 512 distinct pairs per message to bound hashing and index size. */
-function hanPairs(terms: string[]): Set<string> {
+/**
+ * Adjacent characters where either is written without spaces. Marks stay in, since Thai and others
+ * write vowels as marks. Keeps the first distinct pairs per message to bound the index size.
+ */
+function spacelessPairs(text: string): Set<string> {
   const pairs = new Set<string>();
-  for (const term of terms) {
-    if (!HAN.test(term)) continue;
+  const runs =
+    text
+      .normalize("NFKC")
+      .toLowerCase()
+      .match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  for (const run of runs) {
+    if (!SPACELESS.test(run)) continue;
     let previous = "";
-    let previousIsHan = false;
-    for (const char of term) {
-      const charIsHan = HAN.test(char);
-      if (previous && (previousIsHan || charIsHan)) {
+    let previousSpaceless = false;
+    for (const char of run) {
+      const spaceless = SPACELESS.test(char);
+      if (previous && (previousSpaceless || spaceless)) {
         pairs.add(previous + char);
         if (pairs.size === MAX_HAN_PAIRS) return pairs;
       }
       previous = char;
-      previousIsHan = charIsHan;
+      previousSpaceless = spaceless;
     }
   }
   return pairs;
+}
+
+/**
+ * Marks a message whose pairs cover every spaceless script. Messages without it were indexed with
+ * Han pairs only, so a search in another such script has to read them.
+ */
+export function spacelessIndexToken(key: DataKey): number {
+  return token(searchKey(key), "han-pair", "");
+}
+
+/** True when a query is in a script that older messages have no pairs for. */
+export function needsUnpairedScan(query: string): boolean {
+  return SPACELESS_BEYOND_HAN.test(query.normalize("NFKC"));
 }
 
 /** History words and searchable prefixes, with optional adjacent pairs for chat messages. */
@@ -199,8 +225,11 @@ export function searchTokens(
   for (const term of terms)
     for (let length = MIN_PREFIX; length <= Math.min(term.length, MAX_PREFIX); length += 1)
       tokens.add(token(hmacKey, "prefix", term.slice(0, length)));
-  if (options?.hanPairs)
-    for (const pair of hanPairs(terms)) tokens.add(token(hmacKey, "han-pair", pair));
+  if (options?.hanPairs) {
+    for (const pair of spacelessPairs(input.strings.join("\n")))
+      tokens.add(token(hmacKey, "han-pair", pair));
+    tokens.add(spacelessIndexToken(key));
+  }
   return [...tokens].sort((a, b) => a - b);
 }
 
@@ -218,7 +247,7 @@ export function querySearchTokens(
   const terms = searchTerms(query);
   if (domain === "word") return terms.map((term) => token(hmacKey, "word", term));
   if (domain === "han-pair")
-    return Array.from(hanPairs(terms), (pair) => token(hmacKey, domain, pair));
+    return Array.from(spacelessPairs(query), (pair) => token(hmacKey, domain, pair));
   return terms
     .filter((term) => term.length >= MIN_PREFIX)
     .map((term) => token(hmacKey, "prefix", term.slice(0, MAX_PREFIX)));
