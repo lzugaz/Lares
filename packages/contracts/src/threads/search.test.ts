@@ -15,6 +15,7 @@ describe("search contracts", () => {
           seq: 3,
         },
       ],
+      nextCursor: null,
     });
     expect(parsed.hits).toHaveLength(1);
     expect(SearchHitSchema.parse(parsed.hits[0]).kind).toBe("message");
@@ -33,6 +34,7 @@ describe("search contracts", () => {
           seq: 3,
         },
       ],
+      nextCursor: null,
     });
     expect(parsed.hits[0]?.groupId).toBe("group-1");
     expect(parsed.hits[0]?.botId).toBeUndefined();
