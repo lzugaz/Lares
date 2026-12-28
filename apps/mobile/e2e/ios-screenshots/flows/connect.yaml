@@ -7,15 +7,12 @@ name: Connect and sign in
     timeout: 3000
 - takeScreenshot: 01-connect
 - tapOn: "Pair with computer"
-# Scanning is offered first and asks for the camera; a Simulator has none, so paste the link.
-- tapOn:
-    text: "Don’t Allow|Don't Allow"
-    optional: true
-- runFlow:
-    when:
-      visible: "Paste a link instead"
-    commands:
-      - tapOn: "Paste a link instead"
+# Scanning is offered first; Maestro grants the camera, and a Simulator sees nothing with it.
+- extendedWaitUntil:
+    visible: "Paste a link instead"
+    timeout: 15000
+- takeScreenshot: 02-scan
+- tapOn: "Paste a link instead"
 - extendedWaitUntil:
     visible:
       id: "pairing-link-input"
