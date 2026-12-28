@@ -321,6 +321,7 @@ describe("setup preload bridge", () => {
     expect(globalName).toBe("laresSetup");
     expect(bridge.platform).toBe("linux");
     expect(Object.keys(bridge).sort()).toEqual([
+      "docker",
       "locale",
       "openLink",
       "platform",
@@ -332,12 +333,16 @@ describe("setup preload bridge", () => {
       "thisComputer",
     ]);
     expect(Object.keys(bridge.stack).sort()).toEqual(["onChange", "start", "state"]);
+    expect(Object.keys(bridge.docker).sort()).toEqual(["cancel", "onChange", "start", "state"]);
 
     await bridge.state();
     await bridge.test("http://127.0.0.1:5173");
     await bridge.save({ mode: "new", serverUrl: "http://127.0.0.1:5173" });
     await bridge.quit();
     await bridge.openLink("docker-download");
+    await bridge.docker.state();
+    await bridge.docker.start();
+    await bridge.docker.cancel();
     await bridge.stack.state();
     await bridge.stack.start();
     expect(invoke.mock.calls.map(([channel]) => channel)).toEqual([
@@ -346,6 +351,9 @@ describe("setup preload bridge", () => {
       "desktop.setup.save",
       "desktop.setup.quit",
       "desktop.setup.openLink",
+      "desktop.setup.docker.state",
+      "desktop.setup.docker.start",
+      "desktop.setup.docker.cancel",
       "desktop.setup.stack.state",
       "desktop.setup.stack.start",
     ]);

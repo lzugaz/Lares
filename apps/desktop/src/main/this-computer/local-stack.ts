@@ -396,6 +396,8 @@ export interface LocalStackDeps extends StackAliasDeps {
   run: RunDocker;
   /** Starts the app that owns `binary` (Docker Desktop, OrbStack); resolves to its name, or null. */
   launchDockerApp?: (binary: string) => Promise<string | null>;
+  /** Windows only: false when Docker Desktop's WSL is missing or too old. */
+  wslReady?: () => Promise<boolean>;
   now?: () => number;
   stackDir: string;
   resourceDir: string;
@@ -737,11 +739,18 @@ export class LocalStackController extends StackLifecycle {
         this.dockerAppLaunch = { app, at: now() };
       }
       const { app, at } = this.dockerAppLaunch;
+      const starting = app !== null && now() - at < DOCKER_APP_START_GRACE_MS;
+      // A missing WSL is the one cause setup can name, so it is named before the general help.
+      const wslMissing =
+        !starting && this.deps.platform === "win32" && (await this.deps.wslReady?.()) === false;
       this.push({
         type: "docker-not-running",
-        message:
-          app !== null && now() - at < DOCKER_APP_START_GRACE_MS
-            ? t("Starting {app}…", { app })
+        message: starting
+          ? t("Starting {app}…", { app })
+          : wslMissing
+            ? t(
+                "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.",
+              )
             : notRunningMessage(this.deps.platform),
       });
       return;

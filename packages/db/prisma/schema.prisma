@@ -1665,6 +1665,7 @@ model Message {
   @@unique([threadId, clientNonce])
   @@index([replyToMessageId])
   @@index([runId, seq])
+  @@index([createdAt, id])
   @@index([searchTokens], type: Gin)
   // Partial indexes messages_tool_work_idx and messages_thread_pins_idx are created in SQL.
   @@map("messages")
@@ -1777,6 +1778,8 @@ model Run {
   browserEgressDeviceId String?
   // Original run for delegated work; authorization is recovered from its user message.
   delegatedFromRunId   String?
+  // The run whose bot messages led to this one, so one request's bot traffic can be capped.
+  helpRootRunId        String?
   checkpoint           String?
   clientNonce          String?
   sourceMessageId      String?
@@ -1807,6 +1810,7 @@ model Run {
   @@index([status, leaseExpiresAt])
   @@index([status, updatedAt, id])
   @@index([spaceId, botId])
+  @@index([helpRootRunId])
   @@index([botId, leaseFence])
   @@index([botId, createdAt])
   @@index([taskId])

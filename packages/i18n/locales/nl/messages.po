@@ -86,6 +86,11 @@ msgstr "{0, plural, one {# pagina} other {# pagina's}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# wachtwoord of sleutel} other {# wachtwoorden en sleutels}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# resultaat} other {# resultaten}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -786,6 +791,11 @@ msgstr "{peer} van {owner} wil verbinding maken met {named}"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{peer} van {owner} wil verbinding maken met je bot"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} vroeg om hulp"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
@@ -2450,6 +2460,11 @@ msgstr "Bot vragen om te herzien"
 msgid "Ask first"
 msgstr "Eerst vragen"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "Andere bots om hulp vragen"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "De bot vragen stellen"
@@ -2462,6 +2477,11 @@ msgstr "Vraag deze Bot in de chat om een routine in te stellen."
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Vraag je serverbeheerder om hulp, of stel een e-mailprovider in op de server om wachtwoordherstel mogelijk te maken."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "{peer} om hulp gevraagd"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"
@@ -11464,6 +11484,10 @@ msgstr "Niet resetten"
 msgid "No results"
 msgstr "Geen resultaten"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Nog geen resultaten"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Nog geen routines"
@@ -11861,6 +11885,10 @@ msgstr "Oké, ik schakel over naar {name}."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Oudere opmerkingen"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Oudere berichten"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14746,6 @@ msgid "Search artifacts…"
 msgstr "Artefacten zoeken…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "Bots zoeken"
 
@@ -14730,6 +14757,10 @@ msgstr "Bots, acties en instellingen zoeken"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Zoeken op domein"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Chats doorzoeken"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -17379,6 +17410,7 @@ msgid "Transcription model"
 msgstr "Transcriptiemodel"
 
 #: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription request timed out."
 msgstr "Er is een time-out opgetreden bij het transcriptieverzoek."
 

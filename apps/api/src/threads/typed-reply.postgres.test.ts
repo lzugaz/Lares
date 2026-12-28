@@ -1305,4 +1305,55 @@ describe.skipIf(!enabled)("typed replies to waiting cards (PostgreSQL)", () => {
     expect(await system.event.count({ where: { runId: fixture.run.id } })).toBe(0);
     expect(enqueue).not.toHaveBeenCalled();
   });
+
+  it("takes a bare stop for help still going after the turn that asked for it", async () => {
+    const base = { spaceId: actor.spaceId, userId: actor.userId };
+    const run = async (
+      at: { botId: string; threadId: string },
+      status: string,
+      extra: { trigger: string; sourceMessageId?: string },
+    ) => {
+      const task = await system.task.create({
+        data: { ...base, ...at, prompt: "fixture", status: "queued" },
+      });
+      return system.run.create({ data: { ...base, ...at, taskId: task.id, status, ...extra } });
+    };
+    const asking = await run({ botId, threadId }, "completed", { trigger: "user" });
+    const sent = await createThreadMessage(system, {
+      threadId,
+      botId,
+      runId: asking.id,
+      role: "bot",
+      blocks: [{ kind: "bot_message_sent", toBotId: peerBotId, toBotName: "Beta", text: "help" }],
+    });
+    const received = await createThreadMessage(system, {
+      threadId: peerThreadId,
+      role: "user",
+      blocks: [
+        {
+          kind: "bot_message_received",
+          fromBotId: botId,
+          fromBotName: "Alpha",
+          text: "help",
+          hop: 1,
+          intent: "request",
+          returnToMessageId: sent.id,
+        },
+      ],
+    });
+    const helper = await run({ botId: peerBotId, threadId: peerThreadId }, "running", {
+      trigger: "bot_message",
+      sourceMessageId: received.id,
+    });
+    const clientNonce = randomUUID();
+    const first = await send(privateTarget(), "stop", clientNonce);
+    const replay = await send(privateTarget(), "stop", clientNonce);
+    expect(first.runId).toBe(helper.id);
+    expect(replay.runId).toBe(helper.id);
+    expect(await system.run.findUniqueOrThrow({ where: { id: helper.id } })).toMatchObject({
+      status: "cancelled",
+    });
+    // The stop is a command: the asking bot does not start a turn on it.
+    expect(await system.run.count({ where: { threadId } })).toBe(1);
+  });
 });

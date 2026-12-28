@@ -1325,7 +1325,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
     );
     expect(
       await rpc<{ hits: unknown[] }>(app, intruder, "search/query", { q: ownerBot.name }),
-    ).toEqual({ hits: [] });
+    ).toEqual({ hits: [], nextCursor: null });
 
     // These endpoints are deliberately idempotent for unknown IDs. Success must not mutate
     // a row in a different workspace or disclose whether it exists.

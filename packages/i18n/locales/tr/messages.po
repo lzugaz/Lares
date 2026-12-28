@@ -86,6 +86,11 @@ msgstr "{0, plural, one {# sayfa} other {# sayfa}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# parola veya anahtar} other {# parola ve anahtar}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# sonuç} other {# sonuç}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -786,6 +791,11 @@ msgstr "{owner} kişisinin {peer} botu, {named} ile bağlanmak istiyor"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{owner} kişisinin {peer} botu, botunla bağlanmak istiyor"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} yardım istedi"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
@@ -2450,6 +2460,11 @@ msgstr "Bottan revizyon iste"
 msgid "Ask first"
 msgstr "Önce sor"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "Diğer botlardan yardım iste"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "Bota soru sormak"
@@ -2462,6 +2477,11 @@ msgstr "Rutin kurmak için sohbette bu bota sor."
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "Yardım için sunucu yöneticine başvur veya parola sıfırlamayı etkinleştirmek için sunucuda bir e-posta sağlayıcısı yapılandır."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "{peer} adlı bottan yardım istendi"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"
@@ -11464,6 +11484,10 @@ msgstr "Sıfırlama yok"
 msgid "No results"
 msgstr "Sonuç yok"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "Henüz sonuç yok"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "Henüz rutin yok"
@@ -11861,6 +11885,10 @@ msgstr "Tamam, {name} adlı bota geçiliyor."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "Daha eski yorumlar"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "Daha eski mesajlar"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14746,6 @@ msgid "Search artifacts…"
 msgstr "Çıktılarda ara…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "Bot ara"
 
@@ -14730,6 +14757,10 @@ msgstr "Botlarda, işlemlerde ve ayarlarda ara"
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "Etki alanına göre ara"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "Sohbetlerde ara"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -17379,6 +17410,7 @@ msgid "Transcription model"
 msgstr "Transkripsiyon modeli"
 
 #: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription request timed out."
 msgstr "Transkripsiyon isteği zaman aşımına uğradı."
 

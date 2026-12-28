@@ -9,11 +9,38 @@ import type { ChatModelChoice } from "@lares/core";
 import { thinkingLevelLabel } from "@lares/i18n/thinking-level";
 import { Button, OptionSelect, SectionHeading, Switch, Textarea, Toggle } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { useState } from "react";
 import { ConfirmDialog } from "../../../components/ConfirmDialog";
+import { useSpaceQueries } from "../../../lib/query/query";
 import { ChatModelPicker } from "../chat/chat-model-picker";
+
+/** Offered once there is another bot to ask, and while it is off so it can be turned back on. */
+export function AskBotsRow({
+  ids,
+  botId,
+  asks,
+  onChange,
+}: {
+  ids: string;
+  botId: string;
+  asks: boolean;
+  onChange: (asks: boolean) => void;
+}) {
+  const queries = useSpaceQueries();
+  const bots = useQuery(queries.bots.list.queryOptions()).data ?? [];
+  if (asks && !bots.some((other) => other.id !== botId)) return null;
+  return (
+    <SwitchRow
+      id={`${ids}-ask-bots`}
+      label={<Trans>Ask other bots for help</Trans>}
+      checked={asks}
+      onChange={onChange}
+    />
+  );
+}
 
 export function ComputerModePicker({
   value,
@@ -346,30 +373,32 @@ export function ToolsGroup({
               }}
               options={[
                 { value: "", label: t`Disable a tool` },
-                ...BUILTIN_TOOL_NAMES.filter((name) => !disabledBuiltinTools.includes(name)).map(
-                  (name) => ({ value: name, label: humanizeTool(name) }),
-                ),
+                ...BUILTIN_TOOL_NAMES.filter(
+                  (name) => name !== "message_bot" && !disabledBuiltinTools.includes(name),
+                ).map((name) => ({ value: name, label: humanizeTool(name) })),
               ]}
             />
           </div>
-          {disabledBuiltinTools.map((toolName) => (
-            <div
-              key={toolName}
-              className="flex min-h-11 items-center justify-between gap-3 text-body"
-            >
-              <span>{humanizeTool(toolName)}</span>
-              <Button
-                id={`${ids}-disabled-${toolName}`}
-                variant="ghost"
-                size="icon-xs"
-                aria-label={t`Enable ${humanizeTool(toolName)}`}
-                title={t`Enable ${humanizeTool(toolName)}`}
-                onClick={() => onEnable(toolName)}
+          {disabledBuiltinTools
+            .filter((name) => name !== "message_bot")
+            .map((toolName) => (
+              <div
+                key={toolName}
+                className="flex min-h-11 items-center justify-between gap-3 text-body"
               >
-                <X className="size-4" />
-              </Button>
-            </div>
-          ))}
+                <span>{humanizeTool(toolName)}</span>
+                <Button
+                  id={`${ids}-disabled-${toolName}`}
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={t`Enable ${humanizeTool(toolName)}`}
+                  title={t`Enable ${humanizeTool(toolName)}`}
+                  onClick={() => onEnable(toolName)}
+                >
+                  <X className="size-4" />
+                </Button>
+              </div>
+            ))}
         </div>
       </section>
     </PanelSection>

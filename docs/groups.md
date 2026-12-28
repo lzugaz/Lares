@@ -28,17 +28,20 @@ To rename the group or change who is in it, open **Group settings** from the gro
 
 ## Bots asking other bots
 
-A bot can message another of your bots directly, for example to ask your research bot a question.
-The other bot does the work in its own chat and sends the answer back, and the bot that asked
-carries on with it. The chat shows **Messaged** or **Message from** with the other bot's name. Click it to read the
-exchange; it is view-only.
+A bot knows which other bots are in its [space](./spaces.md) and what each is for, and asks one for
+help on its own when that bot is better placed for the task. The other bot does the work in its own
+chat, with its own tools and approvals, and sends the answer back. The chat shows **Asked … for
+help**; click it to read the exchange, which is view-only. Other messages between bots show as
+**Messaged** or **Message from**.
 
-Bots decide whom to ask from each bot's **How other bots see it** description in its settings
-under **Settings** on web and desktop. Keep it to one line about what
-the bot is for.
+Bots decide whom to ask from the first line of each bot's **How other bots see it** description in
+its settings under **Settings** on web and desktop. Keep it to what the bot is for.
 
-A bot messages your other bots (**Messaged** / **Message from**) only inside its own
-[space](./spaces.md).
+To stop a bot asking others, turn off **Ask other bots for help** in its settings. It still answers
+when another bot asks it.
+
+**Stop**, or sending "stop", also stops the help the chat asked for. Help goes at most three bots
+deep, and one request can only start a limited number of bot messages.
 
 **Allow cross-space bot communication** in a bot's settings under **Permissions** does not change
 that. It applies to bots linked to [chat apps](./messaging-apps.md). With it off, such a bot cannot

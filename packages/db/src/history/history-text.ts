@@ -1,6 +1,6 @@
 import type { MessageBlock } from "@lares/contracts";
 import { productTextLines, toolStepsHistoryText } from "@lares/core";
-import type { Prisma } from "../database/client.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 function objectBlocks(blocks: Prisma.JsonValue): MessageBlock[] {
   if (!Array.isArray(blocks)) return [];
@@ -78,3 +78,28 @@ export function historySearchText(blocks: Prisma.JsonValue): string {
     .filter(Boolean)
     .join("\n");
 }
+
+/**
+ * What a person can read in the chat, which is all their search matches: message text, the
+ * names of attachments and the titles of product cards. Tool steps, progress and subagent work are left out.
+ */
+export function chatSearchText(blocks: Prisma.JsonValue): string {
+  return objectBlocks(blocks)
+    .flatMap((block) => {
+      if (block.kind === "subagent") return [];
+      if (block.kind === "file" || block.kind === "image")
+        return typeof block.name === "string" ? [block.name] : [];
+      if (block.kind === "products")
+        return Array.isArray(block.items)
+          ? block.items.flatMap((item) => (typeof item?.title === "string" ? [item.title] : []))
+          : [];
+      return conversationText(block);
+    })
+    .join("\n");
+}
+
+/**
+ * `chatSearchText` of an unencrypted message in SQL, as the JSON text Postgres renders. Mirrors
+ * the expression of messages_chat_search_trgm_idx. A sealed block yields nothing.
+ */
+export const CHAT_SEARCH_TEXT = Prisma.sql`(jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "text" || @.kind == "channel_message" || @.kind == "bot_message_received" || @.kind == "bot_message_sent" || @.kind == "handoff").text')::text || jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "file" || @.kind == "image").name')::text || jsonb_path_query_array(m.blocks, '$[*] ? (@.kind == "products").items[*].title')::text)`;

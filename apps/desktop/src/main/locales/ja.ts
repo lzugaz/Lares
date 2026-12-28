@@ -294,4 +294,39 @@ export const JA_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "電源に接続している間は、ふたを閉じてもスリープしません。常時オンをオフにすると、この Windows の設定は元に戻ります。",
   "Turn On": "オンにする",
+  "Checking the download…": "ダウンロードしたファイルを確認しています…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktopをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker DesktopはDocker, Inc.の別のプログラムで、独自の利用規約があります。個人利用と小規模な企業は無料です。",
+  "Docker asks you to accept its terms in its own window.":
+    "利用規約への同意は、Docker自身のウィンドウで求められます。",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Dockerはすでにインストール中です。完了するとLaresが続きを行います。",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Dockerのインストーラーが完了しませんでした。もう一度試すか、Docker Desktopをダウンロードしてご自身で実行してください。",
+  "Download and install": "ダウンロードしてインストール",
+  "Downloading Docker Desktop…": "Docker Desktopをダウンロードしています…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Docker Desktopをインストールしています。数分かかることがあります…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Laresに必要な無料アプリ、Docker DesktopをLaresが代わりにセットアップできます。",
+  "Not now": "今はしない",
+  "Read Docker’s terms": "Dockerの利用規約を読む",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "コンピュータを再起動してからLaresを開いてください。セットアップは自動で続きます。",
+  "Set up Docker for me": "Dockerをセットアップしてもらう",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "ダウンロードは約600 MBです。Windowsが許可を求めることがあり、再起動が必要になる場合があります。",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "ダウンロードしたファイルにDockerの署名がなかったため、実行せずに削除しました。Docker Desktopはご自身でダウンロードしてください。",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "ディスクの空き容量が足りません。{size}以上空けてから、もう一度お試しください。",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "仮想化が無効になっています。コンピュータのBIOSまたはUEFIの設定で有効にしてから、もう一度お試しください。",
+  "Waiting for Windows to allow it…": "Windowsの許可を待っています…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windowsの許可が得られませんでした。もう一度試して「はい」を選ぶか、このコンピュータの管理者に依頼してください。",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "DockerにはWindowsのWSL（またはより新しいバージョン）が必要です。管理者としてPowerShellでwsl --installを実行し、コンピュータを再起動してください。",
 };

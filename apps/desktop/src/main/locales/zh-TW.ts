@@ -272,4 +272,39 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "接上電源時，闔上蓋子它仍會保持喚醒。關閉「永遠開啟」後，該 Windows 設定會恢復原狀。",
   "Turn On": "開啟",
+  "Checking the download…": "正在檢查下載的檔案…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "無法下載 Docker Desktop。請檢查網路連線後再試一次。",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop 是 Docker, Inc. 的獨立程式，有自己的條款。個人使用與小型公司免費。",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker 會在它自己的視窗中請你接受其條款。",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker 正在安裝中。安裝完成後 Lares 會繼續。",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Docker 安裝程式未完成。請再試一次，或下載 Docker Desktop 後自行執行。",
+  "Download and install": "下載並安裝",
+  "Downloading Docker Desktop…": "正在下載 Docker Desktop…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "正在安裝 Docker Desktop。這可能需要幾分鐘…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares 可以幫你設定它所需的免費應用程式 Docker Desktop。",
+  "Not now": "暫時不要",
+  "Read Docker’s terms": "閱讀 Docker 條款",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "請重新啟動電腦，然後開啟 Lares。設定會自動繼續。",
+  "Set up Docker for me": "幫我設定 Docker",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "下載大小約 600 MB。Windows 可能會要求權限，你也可能需要重新啟動電腦。",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "下載的檔案沒有 Docker 的簽章，因此 Lares 未執行就將其刪除了。請自行下載 Docker Desktop。",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "磁碟可用空間不足。請至少騰出 {size} 後再試一次。",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "虛擬化已關閉。請在電腦的 BIOS 或 UEFI 設定中開啟後再試一次。",
+  "Waiting for Windows to allow it…": "正在等待 Windows 允許…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows 未授予權限。請再試一次並選擇「是」，或詢問這台電腦的系統管理員。",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker 需要 Windows 的 WSL 或更新版本的 WSL。請以系統管理員身分在 PowerShell 中執行 wsl --install，然後重新啟動電腦。",
 };

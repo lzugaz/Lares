@@ -286,4 +286,39 @@ export const KO_MESSAGES: Record<string, string> = {
   "It will stay awake with the lid closed while plugged in. Turning Always on off puts that Windows setting back.":
     "전원이 연결되어 있는 동안에는 덮개를 닫아도 절전 모드로 전환되지 않습니다. 항상 켜기를 끄면 해당 Windows 설정이 원래대로 돌아갑니다.",
   "Turn On": "켜기",
+  "Checking the download…": "다운로드한 파일을 확인하는 중…",
+  "Could not download Docker Desktop. Check your internet connection, then try again.":
+    "Docker Desktop을 다운로드할 수 없습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.",
+  "Docker Desktop is a separate program from Docker, Inc., with its own terms. It is free for personal use and small companies.":
+    "Docker Desktop은 Docker, Inc.의 별도 프로그램이며 자체 약관이 있습니다. 개인 용도와 소규모 회사에는 무료입니다.",
+  "Docker asks you to accept its terms in its own window.":
+    "Docker가 자체 창에서 약관 동의를 요청합니다.",
+  "Docker is already being installed. Lares carries on when it is done.":
+    "Docker가 이미 설치되고 있습니다. 설치가 끝나면 Lares가 이어서 진행합니다.",
+  "Docker’s installer did not finish. Try again, or download Docker Desktop and run it yourself.":
+    "Docker 설치 프로그램이 완료되지 않았습니다. 다시 시도하거나 Docker Desktop을 다운로드해 직접 실행하세요.",
+  "Download and install": "다운로드 및 설치",
+  "Downloading Docker Desktop…": "Docker Desktop 다운로드 중…",
+  "Installing Docker Desktop. This can take several minutes…":
+    "Docker Desktop 설치 중. 몇 분 정도 걸릴 수 있습니다…",
+  "Lares can set up Docker Desktop, a free app it needs, for you.":
+    "Lares에 필요한 무료 앱인 Docker Desktop을 Lares가 대신 설정할 수 있습니다.",
+  "Not now": "나중에",
+  "Read Docker’s terms": "Docker 약관 읽기",
+  "Restart your computer, then open Lares. Setup carries on by itself.":
+    "컴퓨터를 다시 시작한 다음 Lares를 여세요. 설정이 자동으로 이어집니다.",
+  "Set up Docker for me": "Docker 대신 설정하기",
+  "The download is about 600 MB. Windows may ask for permission, and you may need to restart your computer.":
+    "다운로드 크기는 약 600MB입니다. Windows가 권한을 요청할 수 있으며 컴퓨터를 다시 시작해야 할 수 있습니다.",
+  "The download was not signed by Docker, so Lares deleted it without running it. Download Docker Desktop yourself instead.":
+    "다운로드한 파일에 Docker의 서명이 없어 Lares가 실행하지 않고 삭제했습니다. Docker Desktop을 직접 다운로드하세요.",
+  "There is not enough free disk space. Free at least {size}, then try again.":
+    "디스크 여유 공간이 부족합니다. {size} 이상 확보한 다음 다시 시도하세요.",
+  "Virtualization is turned off. Turn it on in your computer’s BIOS or UEFI settings, then try again.":
+    "가상화가 꺼져 있습니다. 컴퓨터의 BIOS 또는 UEFI 설정에서 켠 다음 다시 시도하세요.",
+  "Waiting for Windows to allow it…": "Windows의 허용을 기다리는 중…",
+  "Windows did not give permission. Try again and choose Yes, or ask this computer’s administrator.":
+    "Windows에서 권한을 받지 못했습니다. 다시 시도해 ‘예’를 선택하거나 이 컴퓨터의 관리자에게 요청하세요.",
+  "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
+    "Docker에는 Windows의 WSL 또는 더 새로운 버전이 필요합니다. 관리자 권한 PowerShell에서 wsl --install을 실행한 다음 컴퓨터를 다시 시작하세요.",
 };

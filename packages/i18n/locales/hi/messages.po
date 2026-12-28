@@ -86,6 +86,11 @@ msgstr "{0, plural, one {# पेज} other {# पेज}}"
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, one {# पासवर्ड या कुंजी} other {# पासवर्ड और कुंजियाँ}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, one {# नतीजा} other {# नतीजे}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -786,6 +791,11 @@ msgstr "{owner} का {peer} {named} से कनेक्ट होना च
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "{owner} का {peer} आपके बॉट से कनेक्ट होना चाहता है"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} ने मदद माँगी"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
@@ -2450,6 +2460,11 @@ msgstr "बॉट से संशोधन करवाएँ"
 msgid "Ask first"
 msgstr "पहले पूछें"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "दूसरे बॉट से मदद माँगें"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "बॉट से सवाल पूछना"
@@ -2462,6 +2477,11 @@ msgstr "रूटीन सेट करने के लिए चैट मे
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "मदद के लिए अपने सर्वर एडमिनिस्ट्रेटर से पूछें, या पासवर्ड रीसेट चालू करने के लिए सर्वर पर ईमेल प्रोवाइडर कॉन्फ़िगर करें।"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "{peer} से मदद माँगी"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"
@@ -11464,6 +11484,10 @@ msgstr "रीसेट नहीं"
 msgid "No results"
 msgstr "कोई परिणाम नहीं"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "अभी तक कोई नतीजा नहीं"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "अभी तक कोई रूटीन नहीं"
@@ -11861,6 +11885,10 @@ msgstr "ठीक है, {name} पर स्विच कर रहे है�
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "पुरानी टिप्पणियाँ"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "पुराने संदेश"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14746,6 @@ msgid "Search artifacts…"
 msgstr "आर्टिफ़ैक्ट खोजें…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "बॉट खोजें"
 
@@ -14730,6 +14757,10 @@ msgstr "बॉट, कार्रवाइयाँ और सेटिंग�
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "डोमेन से खोजें"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "चैट खोजें"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -17379,6 +17410,7 @@ msgid "Transcription model"
 msgstr "ट्रांसक्रिप्शन मॉडल"
 
 #: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription request timed out."
 msgstr "ट्रांसक्रिप्शन अनुरोध का समय समाप्त हो गया।"
 

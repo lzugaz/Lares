@@ -27,7 +27,7 @@ export function KeyboardShortcutsDialog({
     { label: t`New`, keys: [[mod, "N"]] },
     host.desktop && { label: t`New group chat`, keys: [[mod, shift, "N"]] },
     host.desktop && { label: t`Find in chat`, keys: [[mod, "F"]] },
-    host.desktop && { label: t`Search bots`, keys: [[mod, shift, "F"]] },
+    { label: t`Search chats`, keys: [[mod, shift, "F"]] },
     { label: t`Toggle sidebar`, keys: [[mod, "B"]] },
     { label: t`Focus message`, keys: [[mod, "I"]] },
     { label: t`Quote selection`, keys: [quoteShortcutKeys(host)] },

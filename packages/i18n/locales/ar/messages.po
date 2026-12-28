@@ -86,6 +86,11 @@ msgstr "{0, plural, zero {# صفحة} one {صفحة واحدة} two {صفحتا�
 msgid "{0, plural, one {# password or key} other {# passwords and keys}}"
 msgstr "{0, plural, zero {# كلمة مرور أو مفتاح} one {كلمة مرور أو مفتاح واحد} two {كلمتا مرور أو مفتاحان} few {# كلمات مرور ومفاتيح} many {# كلمة مرور ومفتاحًا} other {# كلمة مرور ومفتاح}}"
 
+#. placeholder {0}: hits.length
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, zero {# نتيجة} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
+
 #. placeholder {0}: summary.routines
 #: apps/web/src/components/settings/account-data/ImportSummaryDialog.tsx
 msgid "{0, plural, one {# routine} other {# routines}}"
@@ -786,6 +791,11 @@ msgstr "يريد {peer} التابع لـ {owner} الاتصال بـ {named}"
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "{owner}'s {peer} wants to connect to your bot"
 msgstr "يريد {peer} التابع لـ {owner} الاتصال ببوتك"
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "{peer} asked for help"
+msgstr "{peer} طلب المساعدة"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "{picked} of {total}"
@@ -2450,6 +2460,11 @@ msgstr "اطلب من البوت المراجعة"
 msgid "Ask first"
 msgstr "السؤال أولًا"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Ask other bots for help"
+msgstr "السماح بطلب المساعدة من البوتات الأخرى"
+
 #: apps/web/src/components/pages/PageAppButton.tsx
 msgid "Ask the bot questions"
 msgstr "اطرح أسئلة على البوت"
@@ -2462,6 +2477,11 @@ msgstr "اطلب من هذا البوت في المحادثة إعداد روت�
 #: apps/web/src/pages/auth/PasswordResetUnavailable.tsx
 msgid "Ask your server administrator for help, or configure an email provider on the server to enable password resets."
 msgstr "اطلب المساعدة من مسؤول الخادم، أو اضبط مزوّد بريد إلكتروني على الخادم لتفعيل إعادة تعيين كلمة المرور."
+
+#: apps/mobile/components/thread/peer-receipt-line.tsx
+#: apps/web/src/pages/shell/chat/message-view.tsx
+msgid "Asked {peer} for help"
+msgstr "تم طلب المساعدة من {peer}"
 
 #: packages/i18n/src/live-activity.ts
 msgid "Asking another bot"
@@ -11464,6 +11484,10 @@ msgstr "بلا إعادة تعيين"
 msgid "No results"
 msgstr "لا توجد نتائج"
 
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "No results yet"
+msgstr "لا توجد نتائج بعد"
+
 #: apps/web/src/pages/routines/RoutineList.tsx
 msgid "No routines yet"
 msgstr "لا توجد روتينات بعد"
@@ -11861,6 +11885,10 @@ msgstr "حسنًا، جارٍ التحويل إلى {name}."
 #: apps/web/src/components/pages/PageReviewComments.tsx
 msgid "Older comments"
 msgstr "التعليقات الأقدم"
+
+#: apps/web/src/pages/space/SpaceSearch.tsx
+msgid "Older messages"
+msgstr "رسائل أقدم"
 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "Ollama needs to be installed and running on the server's machine to run models on it."
@@ -14718,7 +14746,6 @@ msgid "Search artifacts…"
 msgstr "البحث في المُخرَجات…"
 
 #: apps/mobile/components/composer/bot-chip-picker.tsx
-#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Search bots"
 msgstr "البحث في البوتات"
 
@@ -14730,6 +14757,10 @@ msgstr "البحث في البوتات والإجراءات والإعدادات
 #: apps/web/src/pages/plugins/domain-search.tsx
 msgid "Search by domain"
 msgstr "البحث حسب النطاق"
+
+#: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
+msgid "Search chats"
+msgstr "البحث في المحادثات"
 
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 msgid "Search integrations.sh"
@@ -17379,6 +17410,7 @@ msgid "Transcription model"
 msgstr "نموذج التفريغ النصي"
 
 #: apps/web/src/lib/calls/dictation.ts
+#: apps/web/src/lib/calls/transcription-body.ts
 msgid "Transcription request timed out."
 msgstr "انتهت مهلة طلب التفريغ النصي."
 

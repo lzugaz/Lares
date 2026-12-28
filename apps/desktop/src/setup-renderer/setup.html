@@ -74,6 +74,14 @@
             <p id="stack-detail" class="stack-detail"></p>
             <pre id="stack-output" class="stack-output" hidden></pre>
             <p id="stack-hint" class="stack-hint" hidden></p>
+            <div id="docker-consent" class="stack-hint" hidden>
+              <p id="docker-consent-program"></p>
+              <p id="docker-consent-download"></p>
+              <button id="docker-terms" class="text-link" type="button">Read Docker’s terms</button>
+            </div>
+            <button id="docker-download" class="text-link" type="button" hidden>
+              Download Docker Desktop
+            </button>
           </div>
         </section>
 
@@ -104,6 +112,9 @@
         <p id="status" class="status" role="status" aria-live="polite"></p>
 
         <div class="actions">
+          <button id="docker-back" class="button button-secondary" type="button" hidden>
+            Cancel
+          </button>
           <button id="check" class="button button-secondary" type="button">Check connection</button>
           <button id="recheck" class="button button-secondary" type="button" hidden>
             Check again

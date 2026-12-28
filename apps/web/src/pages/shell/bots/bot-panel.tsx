@@ -44,6 +44,7 @@ import { PanelHeader } from "../panel-header";
 import { AvatarStudioPopover } from "./avatar-studio-popover";
 import { BotLinkedTables } from "./bot-linked-tables";
 import {
+  AskBotsRow,
   CheckInLevelRow,
   ConversationModeRow,
   DescriptionGroup,
@@ -189,7 +190,8 @@ export function BotSettings({
     readAloud: bot.autoSpeak || Boolean(bot.voiceId),
     crossSpaceCommunication: bot.crossSpaceCommunication === false,
     fleetManagement: !bot.fleetManagement,
-    tools: (bot.disabledBuiltinTools ?? []).length > 0,
+    // Asking other bots for help has a switch of its own.
+    tools: (bot.disabledBuiltinTools ?? []).some((name) => name !== "message_bot"),
     replyMode: bot.replyMode === "messages",
   };
   // Once shown, a row stays, so newer bot data can reveal one but never hide one mid-edit.
@@ -507,13 +509,13 @@ export function BotSettings({
   }
   executeSaveRef.current = executeSave;
 
-  function disableBuiltinTool(raw: string) {
+  function setBuiltinTool(raw: string, on: boolean) {
     const name = raw.trim();
-    if (!name) return;
-    if (!isBuiltinToolName(name)) return;
+    // Nothing to do when the tool is unknown or already as asked.
+    if (!isBuiltinToolName(name) || disabledBuiltinTools.includes(name) !== on) return;
     setError(null);
-    if (disabledBuiltinTools.includes(name)) return;
-    const next = [...disabledBuiltinTools, name];
+    const others = disabledBuiltinTools.filter((entry) => entry !== name);
+    const next = on ? others : [...others, name];
     setDisabledBuiltinTools(next);
     void enqueueSave({ disabledBuiltinTools: next });
   }
@@ -836,6 +838,12 @@ export function BotSettings({
                   }}
                 />
               )}
+              <AskBotsRow
+                ids={ids}
+                botId={bot.id}
+                asks={!disabledBuiltinTools.includes("message_bot")}
+                onChange={(asks) => setBuiltinTool("message_bot", asks)}
+              />
               {changed.crossSpaceCommunication ? (
                 <SwitchRow
                   id={`${ids}-cross-space`}
@@ -907,12 +915,8 @@ export function BotSettings({
               <ToolsGroup
                 ids={ids}
                 disabledBuiltinTools={disabledBuiltinTools}
-                onDisable={disableBuiltinTool}
-                onEnable={(toolName) => {
-                  const next = disabledBuiltinTools.filter((entry) => entry !== toolName);
-                  setDisabledBuiltinTools(next);
-                  void enqueueSave({ disabledBuiltinTools: next });
-                }}
+                onDisable={(name) => setBuiltinTool(name, false)}
+                onEnable={(name) => setBuiltinTool(name, true)}
               />
             ) : null}
           </div>

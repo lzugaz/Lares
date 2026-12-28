@@ -356,7 +356,12 @@ export const threadsRpc = {
   },
   search: {
     query: oc
-      .input(z.object({ q: z.string().max(SEARCH_QUERY_MAX_LENGTH) }))
+      .input(
+        z.object({
+          q: z.string().max(SEARCH_QUERY_MAX_LENGTH),
+          cursor: z.string().max(200).optional(),
+        }),
+      )
       .output(SearchQueryOutputSchema),
   },
   links: {

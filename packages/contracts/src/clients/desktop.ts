@@ -508,8 +508,27 @@ export interface DesktopLocalStackState {
   imageTag: string;
 }
 
-/** The official Docker download for this platform (an installer, or Linux install docs). */
-export type DesktopSetupLink = "docker-download" | "docker-open";
+/** The official Docker download for this platform, the installed Docker app, or Docker's terms. */
+export type DesktopSetupLink = "docker-download" | "docker-open" | "docker-terms";
+
+/** Setting up Docker Desktop for the person, which only the Windows installer build does. */
+export interface DesktopDockerSetupState {
+  phase:
+    | "unavailable"
+    | "idle"
+    | "downloading"
+    | "checking"
+    | "permission"
+    | "installing"
+    | "installed"
+    | "restart"
+    | "failed";
+  /** One actionable sentence after `restart` or `failed`; null otherwise. */
+  message: string | null;
+  /** Bytes of the installer downloaded, and its full size; 0 outside a download. */
+  done: number;
+  total: number;
+}
 
 /**
  * Bridge exposed only to the first-run setup window. The app window keeps the
@@ -526,8 +545,17 @@ export interface LaresSetup {
   test: (url: string, headers?: Record<string, string>) => Promise<DesktopReachability>;
   save: (setup: DesktopSetup) => Promise<{ ok: boolean; error?: string }>;
   quit: () => Promise<void>;
-  /** Opens the Docker download in the system browser; the person runs the installer. */
+  /** Opens Docker's download or terms in the system browser, or starts the installed Docker app. */
   openLink: (link: DesktopSetupLink) => Promise<void>;
+  /** Downloads, checks and runs Docker's installer, only after the person agreed to it. */
+  docker: {
+    state: () => Promise<DesktopDockerSetupState>;
+    /** A no-op while a setup is already running. */
+    start: () => Promise<DesktopDockerSetupState>;
+    /** Stops a download or its check; a running installer cannot be stopped halfway. */
+    cancel: () => Promise<void>;
+    onChange: (listener: (state: DesktopDockerSetupState) => void) => void;
+  };
   /** The Docker Compose stack this app installs and runs for mode `new`. */
   stack: {
     state: () => Promise<DesktopLocalStackState>;
