@@ -12,6 +12,11 @@ appId: dev.uselares.app
     timeout: 300000
 # A fresh simulator asks before opening the app's first link; answer it once for every flow.
 - openLink: "lares:///"
+# The question can arrive well after the link; left unanswered it covers every later flow.
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 60000
+    optional: true
 - tapOn:
     text: "Open"
     optional: true

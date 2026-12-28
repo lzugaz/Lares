@@ -11,10 +11,6 @@ appId: dev.uselares.app
       visible: "Sign in to Lares|Sign up for Lares"
     commands:
       - runFlow: enter-credentials.yaml
-- openLink: "lares:///"
-- tapOn:
-    text: "Open"
-    optional: true
 - extendedWaitUntil:
     visible: ".*Researcher.*"
     timeout: 40000
