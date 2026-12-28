@@ -4,6 +4,7 @@ import {
   endsSpokenSentence,
   isBackgroundRunTrigger,
   isCallClientNonce,
+  openSooner,
   redactSecrets,
   redactSecretsAfter,
 } from "@lares/core";
@@ -351,9 +352,12 @@ async function streamText(ctx: RunContext, event: RuntimeEvent<"text">, held: He
     reply.pendingProgress += reply.redactor.push(event.text);
   }
   const now = Date.now();
-  // A call speaks each sentence as it ends, so that end does not wait for the next batch.
+  // A call speaks each sentence as it ends, and the first one from its first pause, so neither
+  // waits for the next batch.
   const spoken =
-    isCallClientNonce(ctx.source.callClientNonce) && endsSpokenSentence(reply.pendingProgress);
+    isCallClientNonce(ctx.source.callClientNonce) &&
+    (endsSpokenSentence(reply.pendingProgress) ||
+      (!reply.firstSentenceLogged && openSooner([reply.assistantTurnText]).length > 1));
   if (!ctx.scripted && reply.pendingProgress && (spoken || now - reply.lastProgressAt >= 250)) {
     const unheard = spoken && !reply.firstSentenceLogged;
     await flushProgress(ctx);

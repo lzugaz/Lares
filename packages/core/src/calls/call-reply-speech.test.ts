@@ -328,3 +328,31 @@ describe("createCallReplySpeech", () => {
     });
   });
 });
+
+describe("a long first sentence", () => {
+  const start = "Tomorrow you have the planning review at nine, then lunch with";
+  const whole =
+    "Tomorrow you have the planning review at nine, then lunch with Sam. Anything else?";
+
+  it("starts at its first pause and goes on from there without repeating", () => {
+    const reply = call();
+    expect(reply.hear(shownText(start))).toBe("Tomorrow you have the planning review at nine,");
+    expect(reply.hear(shownDelta(" Sam."))).toBe("then lunch with Sam.");
+    expect(reply.speech.finish("run-1", whole, "message-1")).toBe("Anything else?");
+  });
+
+  it("finishes from the pause when the reply lands before the sentence did", () => {
+    const reply = call();
+    reply.hear(shownText(start));
+    expect(reply.speech.finish("run-1", whole, "message-1")).toBe(
+      "then lunch with Sam. Anything else?",
+    );
+  });
+
+  it("does not come back to a sentence the caller cut off", () => {
+    const reply = call();
+    reply.hear(shownText(start));
+    reply.speech.seal(reply.messages, "run-1");
+    expect(reply.speech.finish("run-1", whole, "message-1")).toBe("Anything else?");
+  });
+});

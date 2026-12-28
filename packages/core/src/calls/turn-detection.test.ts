@@ -3,6 +3,7 @@ import {
   createNearVoiceActivity,
   createVoiceActivity,
   endOfTurnSilenceMs,
+  withoutFalseStop,
 } from "./turn-detection.js";
 
 const readings = (activity: ReturnType<typeof createVoiceActivity>, level: number, n: number) =>
@@ -115,5 +116,12 @@ describe("endOfTurnSilenceMs", () => {
     expect(endOfTurnSilenceMs({ text: "open the..." })).toBe(1_200);
     expect(endOfTurnSilenceMs({ text: "open it", unsureMs: 700 })).toBe(700);
     expect(endOfTurnSilenceMs({ text: "Open it.", unsureMs: 700 })).toBe(550);
+  });
+});
+
+describe("withoutFalseStop", () => {
+  it("drops the full stop a transcriber puts on a sentence left unfinished", () => {
+    expect(endOfTurnSilenceMs({ text: withoutFalseStop("Call the plumber and.") })).toBe(1_200);
+    expect(endOfTurnSilenceMs({ text: withoutFalseStop("Call the plumber.") })).toBe(550);
   });
 });

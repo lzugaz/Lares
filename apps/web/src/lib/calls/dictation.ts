@@ -1,6 +1,5 @@
 import type { QuietGap } from "@lares/core";
 import {
-  cancelResponseBody,
   combineTranscript,
   createNearVoiceActivity,
   createVoiceActivity,
@@ -10,11 +9,12 @@ import {
   quietFor,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
+  withoutFalseStop,
   withoutSendWord,
 } from "@lares/core";
 import { t } from "@lingui/core/macro";
 import { desktopBridge } from "../platform/desktop.js";
-import { selectedSpaceId, withSpaceHeaders } from "../query/rpc.js";
+import { selectedSpaceId } from "../query/rpc.js";
 import { errorText, voiceAccountErrorText } from "../query/user-error.js";
 import type { SpeechRecognitionLike } from "./dictation-engine.js";
 import {
@@ -35,7 +35,7 @@ import {
   noTranscriberMessage,
   unheard,
 } from "./dictation-messages.js";
-import { readTranscriptionBody, transcriptionUpload } from "./transcription-body.js";
+import { postTranscription } from "./transcription-body.js";
 import { ensureVoiceConsent, invalidateVoiceConsent } from "./voice-consent.js";
 
 export {
@@ -71,6 +71,8 @@ const WEB_SPEECH_WHOLE_MS = 400;
 const WEB_SPEECH_LAST_WORDS_MS = 1_500;
 /** Silence that starts transcribing a finished-sounding turn before it has formally ended. */
 const EARLY_TRANSCRIBE_MS = 320;
+/** How long a pause waits to learn what was said before it ends the turn without knowing. */
+const UNHEARD_WORDS_MS = 1_200;
 /** How much new speech a running caption waits for before it is transcribed again. */
 const PARTIAL_EVERY_MS = 1_500;
 /** A transcriber slower than this would only queue captions ahead of the turn itself. */
@@ -147,6 +149,8 @@ export class Dictation {
     text: Promise<string | null>;
     said: string;
     whole: boolean;
+    /** The transcriber has answered, so `said` is all it will ever be. */
+    known: boolean;
   } | null = null;
   private complete: ((text: string) => boolean) | null = null;
   private sendWords: readonly string[] = [];
@@ -724,18 +728,25 @@ export class Dictation {
               text: this.transcribeSoFar(request),
               said: "",
               whole: false,
+              known: false,
             };
             this.early = early;
             void early.text.then((text) => {
+              early.known = true;
               if (!text) return;
               early.said = this.withPrefix(text);
               early.whole = Boolean(this.complete?.(early.said));
             });
           }
+          // A call reads the words up to this pause, not an older caption that may stop short of
+          // them. The turn's text is needed before it can be sent, so waiting for it costs
+          // nothing. `near` surfaces keep their own rule.
+          const early = near ? null : this.early;
+          if (early && !early.known && silentFor < UNHEARD_WORDS_MS) return;
           const gap =
             quietFor(turn.endpointMs, this.early?.said ?? "") ??
             endOfTurnSilenceMs({
-              text: this.snapshot.transcript,
+              text: early ? withoutFalseStop(early.said) : this.snapshot.transcript,
               voicedMs: this.voiced * ENDPOINT_TICK_MS,
             });
           if (silentFor < gap && !this.early?.whole) return;
@@ -806,35 +817,13 @@ export class Dictation {
     const callId = this.requestCallId;
     await ensureVoiceConsent(spaceId, undefined, abort.signal);
     if (this.token !== mine) return null;
-    const timer = setTimeout(
-      () => abort.abort(new Error(t`Transcription request timed out.`)),
-      VOICE_RESPONSE_TIMEOUT_MS,
-    );
-    try {
-      const upload = await transcriptionUpload(blob);
-      if (this.token !== mine) return null;
-      const res = await withAbort(
-        fetch("/api/voice/transcribe", {
-          method: "POST",
-          headers: withSpaceHeaders({ "content-type": "application/json" }, spaceId),
-          credentials: "include",
-          body: JSON.stringify({
-            ...upload,
-            language: autoLanguage ? undefined : transcriptionLanguage(),
-            callId,
-          }),
-          signal: abort.signal,
-        }),
-        abort.signal,
-      );
-      if (this.token !== mine) {
-        cancelResponseBody(res);
-        return null;
-      }
-      return { res, body: await readTranscriptionBody(res, abort.signal) };
-    } finally {
-      clearTimeout(timer);
-    }
+    return postTranscription(blob, {
+      spaceId,
+      callId,
+      language: autoLanguage ? undefined : transcriptionLanguage(),
+      abort,
+      current: () => this.token === mine,
+    });
   }
 
   private withPrefix(text: string): string {

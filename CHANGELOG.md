@@ -11,10 +11,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **See Mercury work.** A wine-red frame marks the screen it is working on, with a pointer of its own where it clicks or types. Your mouse stays yours.
 - **Say "send" to finish.** In the Mercury box and Live, "send" after a request ends it without waiting for the pause.
 
+### Changed
+
+- **Bots answer sooner on calls (web and desktop).** A finished sentence now ends your turn after about half a second of quiet when your computer transcribes, and a long first sentence starts playing at its first pause.
+
 ### Fixed
 
 - **A page opens in the tab you are on.** On Windows, Mercury gives a page a new tab only when you ask for one, or when Lares itself is in the tab.
 - **Done means done.** Mercury waits for an app or page to show before it says Done, and says when it did not. After typing, scrolling or a key press it cannot check, it says "Sent".
+- A call no longer sends your sentence half said when you pause after a word like "and" or "the".
+- Words from the part of a reply you cut off are no longer dropped as echo when you say them back.
 
 ## [0.1.16] - 2026-12-28
 

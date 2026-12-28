@@ -97,6 +97,16 @@ describe("SpokenMemory", () => {
     expect(memory.isEcho("hey I am here and here", undefined, 16_000)).toBe(false);
   });
 
+  it("forgets the lines that were cut off before they played", () => {
+    const memory = new SpokenMemory();
+    memory.remember("the report is ready", 0);
+    memory.expect(SPOKEN, 0);
+    memory.dropQueued();
+
+    expect(memory.isEcho("the report is ready", undefined, 100)).toBe(true);
+    expect(memory.isEcho("hey I am here and here", undefined, 100)).toBe(false);
+  });
+
   it("keeps a genuine turn, and everything once cleared", () => {
     const memory = new SpokenMemory();
     memory.remember(SPOKEN, 0);
