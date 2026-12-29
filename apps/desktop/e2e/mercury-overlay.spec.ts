@@ -89,7 +89,12 @@ for (const scale of [1, 1.5]) {
         .poll(() => app.evaluate(() => Boolean((globalThis as Partial<Harness>).mercury)))
         .toBe(true);
       const idleWithout = await cpu(app, () => sleep(5_000));
-      await app.evaluate(() => (globalThis as Harness).mercury.overlay.set(true));
+      // As the Mercury box does while it is open, with work running.
+      await app.evaluate(() => {
+        const { overlay, screen } = (globalThis as Harness).mercury;
+        overlay.hold("box", { where: () => screen.getPrimaryDisplay(), raise: () => {} });
+        overlay.work("box", true);
+      });
       await sleep(2_000);
       const idle = await cpu(app, () => sleep(5_000));
       const moving = await cpu(app, async () => {
@@ -114,8 +119,7 @@ for (const scale of [1, 1.5]) {
       await sleep(1_500);
       const drawn = await page.evaluate(() => ({
         ratio: devicePixelRatio,
-        canvas: (document.getElementById("top") as HTMLCanvasElement).width,
-        width: innerWidth,
+        frame: getComputedStyle(document.getElementById("frame")!).boxShadow,
         pointer: document.getElementById("drop")!.style.transform,
       }));
       await page.screenshot({ path: info.outputPath(`overlay-${scale}.png`) });
@@ -163,14 +167,14 @@ for (const scale of [1, 1.5]) {
         }),
       );
       expect(drawn.ratio).toBe(scale);
-      expect(drawn.canvas).toBe(Math.round(drawn.width * scale));
+      expect(drawn.frame).toContain("rgb(143, 28, 55)");
       // White but for the scaling of the capture: the wine red would be far off.
       expect(Math.min(captured.r, captured.g, captured.b)).toBeGreaterThan(240);
       expect(unprotected.g).toBeLessThan(150);
       expect(clicks).toHaveLength(2);
       expect(perCall).toBeLessThan(5);
 
-      await app.evaluate(() => (globalThis as Harness).mercury.overlay.set(false));
+      await app.evaluate(() => (globalThis as Harness).mercury.overlay.release("box"));
       await expect.poll(() => app.windows().length).toBe(1);
     } finally {
       await app.close();

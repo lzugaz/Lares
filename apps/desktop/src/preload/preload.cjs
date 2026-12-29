@@ -58,6 +58,7 @@ contextBridge.exposeInMainWorld("laresDesktop", {
     computer: () => ipcRenderer.invoke("desktop.askScreen.computer"),
     openSettings: (page) => ipcRenderer.invoke("desktop.askScreen.openSettings", page),
     working: (active) => ipcRenderer.invoke("desktop.askScreen.working", active),
+    resize: (height) => ipcRenderer.invoke("desktop.askScreen.resize", height),
     onControl: subscribe("desktop.askScreen.control"),
     timing: (mark, elapsedMs) => ipcRenderer.invoke("desktop.askScreen.timing", mark, elapsedMs),
     close: () => ipcRenderer.invoke("desktop.askScreen.close"),

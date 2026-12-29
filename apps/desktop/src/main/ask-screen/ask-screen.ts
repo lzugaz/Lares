@@ -22,24 +22,30 @@ import {
 import { appWindowTargets, desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";
 import { handleIpc } from "../ipc/ipc.js";
+import type { ActingOverlay } from "../live/acting-overlay.js";
 import { remoteServerOrigin } from "../windows/app-window.js";
 import {
   parseAskScreenSettings,
   readAskScreenSettings,
   writeAskScreenSettings,
 } from "./ask-screen-settings.js";
+import { boxBounds } from "./box-bounds.js";
 import { keyStateReader } from "./key-state.js";
 import type { FrameCapturer } from "./screen-frame.js";
 import { captureFrontWindow } from "./screen-frame.js";
 import { createTalkKey } from "./talk-key.js";
 
+/** The box's size until its page asks for another; only the height ever changes. */
 const BOX = { width: 440, height: 260 };
+/** The gap under the box, as under Live's bar. */
+const BOTTOM_GAP = 24;
 const ASK_PATH = "/app/ask-screen";
 const WARM_UP_MS = 20_000;
 
 /** The shortcut and the floating box it opens, for the person who turned it on in Settings. */
 function registerAskScreen(
   reopen: (focusComposer: boolean, afterOpen?: (win: BrowserWindow) => void) => void,
+  frame: Pick<ActingOverlay, "hold" | "release" | "update">,
   { platform = process.platform } = {},
 ) {
   const userData = app.getPath("userData");
@@ -111,6 +117,9 @@ function registerAskScreen(
       ...(platform === "darwin" ? { type: "panel" } : {}),
       show: false,
       frame: false,
+      // The page draws its own rounded shape.
+      transparent: true,
+      hasShadow: false,
       resizable: false,
       minimizable: false,
       maximizable: false,
@@ -124,11 +133,23 @@ function registerAskScreen(
         contextIsolation: true,
         sandbox: true,
         session,
+        // It keeps listening, and measuring itself, when the system calls it covered by the frame.
+        backgroundThrottling: false,
       },
     });
     win.setAlwaysOnTop(true, "screen-saver");
     win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    // It sits over the work: no picture a model gets may show it, as with Live's bar.
+    win.setContentProtection(true);
     appWindowTargets.set(win, origin);
+    // A page that has not asked for a size gets the whole box, whatever the one before it asked.
+    win.webContents.on("did-navigate", () => resize(BOX.height));
+    win.webContents.on("did-navigate-in-page", (_event, url) => {
+      if (new URL(url).pathname !== ASK_PATH) resize(BOX.height);
+    });
+    win.webContents.on("render-process-gone", () => win.destroy());
+    win.on("move", () => frame.update());
+    win.on("hide", () => frame.release("box"));
     // The box shows the app's own page and nothing else.
     win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     win.webContents.on("will-navigate", (event, url) => {
@@ -137,10 +158,30 @@ function registerAskScreen(
     win.on("closed", () => {
       if (box === win) box = null;
       if (desktop.askScreenWindow === win) desktop.askScreenWindow = null;
+      frame.release("box");
     });
     desktop.askScreenWindow = win;
     void win.loadURL(`${origin}${ASK_PATH}`);
     return win;
+  }
+
+  /** The box's hold on the frame round the display: up while it is open, under the box. */
+  const held = {
+    where: () =>
+      box && !box.isDestroyed() && box.isVisible()
+        ? screen.getDisplayMatching(box.getBounds())
+        : null,
+    raise: () => {
+      if (box && !box.isDestroyed() && box.isVisible()) box.moveTop();
+    },
+  };
+
+  /** Grows upwards and back, keeping the bottom edge wherever the person dragged it. */
+  function resize(height: unknown) {
+    if (!box || box.isDestroyed()) return;
+    const bounds = box.getBounds();
+    const next = boxBounds(bounds, height, screen.getDisplayMatching(bounds).workArea);
+    if (next) box.setBounds(next);
   }
 
   function show(main: BrowserWindow) {
@@ -148,14 +189,20 @@ function registerAskScreen(
     if (!origin || desktop.quitting) return;
     box ??= createBox(origin, main.webContents.session);
     const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
-    box.setPosition(
-      Math.round(display.workArea.x + (display.workArea.width - BOX.width) / 2),
-      Math.round(display.workArea.y + display.workArea.height * 0.2),
-    );
+    const { workArea } = display;
+    const { height } = box.getBounds();
+    box.setBounds({
+      x: Math.round(workArea.x + (workArea.width - BOX.width) / 2),
+      y: Math.round(workArea.y + workArea.height - height - BOTTOM_GAP),
+      width: BOX.width,
+      height,
+    });
     box.show();
     box.focus();
     box.webContents.send("desktop.askScreen.show");
     warmUp();
+    // After the box is on its way, so opening it waits on nothing.
+    setImmediate(() => frame.hold("box", held));
   }
 
   function canUseScreen() {
@@ -244,6 +291,7 @@ function registerAskScreen(
       );
     }
   });
+  handleIpc("desktop.askScreen.resize", (_event, height) => resize(height));
   handleIpc("desktop.askScreen.close", () => {
     pending = null;
     box?.hide();
@@ -309,8 +357,9 @@ async function confirmAskScreen(): Promise<boolean> {
 export function withAskScreen(
   startTray: () => void,
   reopen: Parameters<typeof registerAskScreen>[0],
+  frame: Parameters<typeof registerAskScreen>[1],
 ): () => void {
-  const startAskScreen = registerAskScreen(reopen);
+  const startAskScreen = registerAskScreen(reopen, frame);
   return () => {
     startTray();
     startAskScreen();
