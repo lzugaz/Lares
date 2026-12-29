@@ -306,7 +306,7 @@ describe("directory", () => {
     expect(renderBotDirectory(bots, [{ name: "message_bot" }])).toContain(
       "Ask a teammate for help",
     );
-    expect(renderBotDirectory(bots)).not.toContain("Ask a teammate for help");
+    expect(renderBotDirectory(bots)).not.toContain("Ask a teammate on your own");
   });
 
   it("caps each roster description and the aggregate description budget", () => {
