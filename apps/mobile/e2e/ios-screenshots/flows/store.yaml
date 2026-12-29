@@ -13,6 +13,10 @@ name: App Store
       visible: "Sign in to Lares|Sign up for Lares"
     commands:
       - runFlow: ../subflows/enter-credentials.yaml
+# iOS can offer to save the password late, over the list.
+- tapOn:
+    text: "Not Now"
+    optional: true
 # Start over on the list, past any question iOS asked on the way in.
 - runFlow: ../subflows/launch-app.yaml
 - extendedWaitUntil:
