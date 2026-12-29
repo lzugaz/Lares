@@ -22,3 +22,10 @@ export function mobileBotAvatarPresentation(
     style: botLookStyle(value, identity, avatarSet),
   };
 }
+
+/** The bot's color for its name in text: the avatar's. White and photo looks have none. */
+export function botNameColor(value: string, identity: string): string | undefined {
+  const look = mobileBotAvatarPresentation(value, identity);
+  if (look.kind === "image" || look.color.toUpperCase() === "#FFFFFF") return undefined;
+  return look.color;
+}
