@@ -118,8 +118,9 @@ updates send a keep-alive every 5 seconds, so a room with the app open does not 
 
 `relay/wrangler.jsonc` names `relay.uselares.dev` as a custom domain, so one deploy creates the
 Worker, the Durable Object, the DNS record and the certificate. The `uselares.dev` zone has to be in
-the same Cloudflare account, with no existing DNS record for `relay`. Until that deploy, turning on
-**Allow phones to connect** says it is not available, changes nothing and offers **Same network only**.
+the same Cloudflare account, with no existing DNS record for `relay`. It has run there since
+2026-12-29, from the Git build below. When it does not answer, turning on **Allow phones to connect**
+says it is not available, changes nothing and offers **Same network only**.
 
 By hand, from a checkout with dependencies installed:
 
@@ -140,7 +141,22 @@ Or with Cloudflare's Git build (**Workers & Pages → Create → Import a reposi
 | Builds for non-production branches | off                                                                |
 | Build variable                     | `SKIP_DEPENDENCY_INSTALL` = `1`                                    |
 | Build variable                     | `NODE_VERSION` = `24`                                              |
-| Build watch paths (optional)       | `relay/*`, `packages/relay-protocol/*`, `pnpm-lock.yaml`           |
+
+Set **Settings → Build → Build watch paths** to include these, so other changes on `main` do not
+redeploy the relay. A redeploy drops every connection; phones and computers reconnect by themselves.
+
+```text
+relay/*
+packages/relay-protocol/*
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.pnpmfile.cjs
+tsconfig.base.json
+```
+
+Add a line for any workspace package the relay starts to import. Cloudflare builds anyway when a push
+has 20 or more commits.
 
 `SKIP_DEPENDENCY_INSTALL` stops the build from installing the whole monorepo; the build command
 installs only the relay and what it imports. pnpm's version comes from the root `package.json`.
@@ -155,8 +171,11 @@ address is `DEFAULT_PHONE_RELAY_URL` in `packages/contracts/src/clients/phone-pa
 ### Protect the quota
 
 The limits inside the Worker run only once a request has reached it, so refused requests still use up
-the daily quota. Add a Cloudflare rate-limiting rule per client IP address on the relay's hostname.
-The `workers.dev` address is turned off so the rule cannot be walked around.
+the daily quota. Add a Cloudflare rate-limiting rule per client IP address. The free plan allows one
+rule, which can match a path but not a hostname: **URI Path** starts with `/v1/rooms/`, 20 requests
+in 10 seconds, block for 10 seconds. Nothing on the website uses that path. The `workers.dev` address
+is turned off so the rule cannot be walked around. The rule counts connections, not the messages on
+an open one, and does not stop somebody using many addresses.
 
 Anyone who once had a room's id (a revoked phone, a copy of a pairing code) can still crowd that
 room. Turning phone access off and on again makes a new room.
