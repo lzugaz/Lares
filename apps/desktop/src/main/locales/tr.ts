@@ -342,6 +342,8 @@ export const TR_MESSAGES: Record<string, string> = {
     "Disk dolu. Docker verilerinin bulunduğu sürücüde yer açın, ardından Yeniden dene’ye basın.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Disk dolu olduğu için Docker çalışamıyor. Bu sürücüde yer açın. Docker takılı kalırsa Docker’ı yeniden başlat’a basın; bu, açık diğer Linux (WSL) pencerelerini de kapatır.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Yeterli disk alanı yok: bu sürüm yaklaşık {needed} istiyor, {free} var. Docker imajları, botların bilgisayarlarını ve verileri bu sürücüdeki tek bir dosyada tutar. Yer açın, ardından Yeniden dene’ye basın.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Botlarınız ve sohbetleriniz güvende. Lares’in yaklaşık {needed} disk alanına ihtiyacı var, {free} boş: yer açın, ardından Yeniden dene’ye basın.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Botlarınız ve sohbetleriniz güvende. Disk neredeyse dolduğu için indirme durduruldu: yer açın, ardından Yeniden dene’ye basın.",
 };

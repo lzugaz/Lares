@@ -338,6 +338,8 @@ export const HE_MESSAGES: Record<string, string> = {
     "הדיסק מלא. פנו מקום בכונן שמכיל את הנתונים של Docker, ואז לחצו על ״ניסיון חוזר״.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "הדיסק מלא ולכן Docker לא יכול לפעול. פנו מקום בכונן הזה. אם Docker נשאר תקוע, לחצו על ״הפעלת Docker מחדש״, שסוגרת גם חלונות Linux ‏(WSL) פתוחים אחרים.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "אין מספיק מקום בדיסק: הגרסה הזו צריכה בערך {needed} ויש {free}. Docker שומר את התמונות, המחשבים של הבוטים והנתונים בקובץ אחד בכונן הזה. פנו מקום ואז לחצו על ״ניסיון חוזר״.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "הבוטים והצ׳אטים שלכם בטוחים. Lares צריך בערך {needed} מקום בדיסק ויש {free}: פנו מקום ואז לחצו על ״ניסיון חוזר״.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "הבוטים והצ׳אטים שלכם בטוחים. הדיסק היה כמעט מלא ולכן ההורדה נעצרה: פנו מקום ואז לחצו על ״ניסיון חוזר״.",
 };

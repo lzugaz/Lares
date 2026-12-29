@@ -340,6 +340,8 @@ export const VI_MESSAGES: Record<string, string> = {
     "Ổ đĩa đã đầy. Hãy giải phóng dung lượng trên ổ chứa dữ liệu của Docker, rồi nhấn Thử lại.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Ổ đĩa đã đầy nên Docker không thể chạy. Hãy giải phóng dung lượng trên ổ này. Nếu Docker vẫn bị kẹt, hãy nhấn Khởi động lại Docker; thao tác này cũng đóng các cửa sổ Linux (WSL) khác đang mở.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Không đủ dung lượng đĩa: phiên bản này cần khoảng {needed} và hiện có {free}. Docker lưu image, máy tính của bot và dữ liệu trong một tệp trên ổ này. Hãy giải phóng dung lượng, rồi nhấn Thử lại.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Bot và cuộc trò chuyện của bạn vẫn an toàn. Lares cần khoảng {needed} dung lượng đĩa và hiện có {free}: hãy giải phóng dung lượng rồi nhấn Thử lại.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Bot và cuộc trò chuyện của bạn vẫn an toàn. Ổ đĩa gần đầy nên đã dừng tải xuống: hãy giải phóng dung lượng rồi nhấn Thử lại.",
 };

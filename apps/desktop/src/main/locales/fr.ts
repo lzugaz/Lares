@@ -348,6 +348,8 @@ export const FR_MESSAGES: Record<string, string> = {
     "Le disque est plein. Libérez de l’espace sur le lecteur qui contient les données de Docker, puis cliquez sur Réessayer.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Le disque est plein, Docker ne peut donc pas fonctionner. Libérez de l’espace sur ce lecteur. Si Docker reste bloqué, cliquez sur Redémarrer Docker, ce qui ferme aussi les autres fenêtres Linux (WSL) ouvertes.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Espace disque insuffisant : cette version demande environ {needed} et il reste {free}. Docker conserve les images, les ordinateurs des bots et les données dans un seul fichier sur ce lecteur. Libérez de l’espace, puis cliquez sur Réessayer.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Vos bots et vos discussions ne risquent rien. Lares a besoin d’environ {needed} d’espace disque et il reste {free} : libérez de l’espace, puis cliquez sur Réessayer.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Vos bots et vos discussions ne risquent rien. Le disque était presque plein, le téléchargement s’est donc arrêté : libérez de l’espace, puis cliquez sur Réessayer.",
 };

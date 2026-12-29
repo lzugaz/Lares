@@ -327,6 +327,8 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "磁碟已滿。請在存放 Docker 資料的磁碟機上騰出空間，然後按「重試」。",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "磁碟已滿，Docker 無法執行。請在此磁碟機上騰出空間。如果 Docker 仍然卡住，請按「重新啟動 Docker」，這也會關閉其他開啟中的 Linux (WSL) 視窗。",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "磁碟空間不足：此版本大約需要 {needed}，可用 {free}。Docker 將映像、機器人的電腦和資料存放在此磁碟機上的一個檔案中。請騰出空間，然後按「重試」。",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "你的機器人和聊天記錄都安全無虞。Lares 大約需要 {needed} 磁碟空間，可用 {free}：請騰出空間，然後按「重試」。",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "你的機器人和聊天記錄都安全無虞。磁碟即將占滿，下載已停止：請騰出空間，然後按「重試」。",
 };

@@ -351,6 +351,8 @@ export const DE_MESSAGES: Record<string, string> = {
     "Der Datenträger ist voll. Schaffe Platz auf dem Laufwerk mit den Docker-Daten und versuche es dann erneut.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Der Datenträger ist voll, deshalb kann Docker nicht laufen. Schaffe Platz auf diesem Laufwerk. Bleibt Docker hängen, wähle „Docker neu starten“. Das schließt auch andere geöffnete Linux-Fenster (WSL).",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Nicht genug Speicherplatz: Diese Version braucht etwa {needed}, frei sind {free}. Docker speichert Images, die Computer der Bots und Daten in einer Datei auf diesem Laufwerk. Schaffe Platz und versuche es dann erneut.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Deine Bots und Chats sind sicher. Lares braucht etwa {needed} Speicherplatz, frei sind {free}: Schaffe Platz und versuche es dann erneut.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Deine Bots und Chats sind sicher. Der Datenträger war fast voll, deshalb wurde der Download gestoppt: Schaffe Platz und versuche es dann erneut.",
 };

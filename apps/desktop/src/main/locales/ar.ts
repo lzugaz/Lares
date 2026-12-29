@@ -345,6 +345,8 @@ export const AR_MESSAGES: Record<string, string> = {
     "القرص ممتلئ. أفرغ مساحة على محرك الأقراص الذي يحفظ بيانات Docker، ثم اضغط «إعادة المحاولة».",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "القرص ممتلئ، لذا لا يمكن تشغيل Docker. أفرغ مساحة على هذا القرص. إذا ظل Docker عالقًا، فاضغط «إعادة تشغيل Docker»، وهذا يغلق أيضًا نوافذ Linux ‏(WSL) الأخرى المفتوحة.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "لا توجد مساحة كافية على القرص: يحتاج هذا الإصدار إلى نحو {needed} والمتاح {free}. يحفظ Docker الصور وحواسيب البوتات والبيانات في ملف واحد على هذا القرص. أفرغ مساحة ثم اضغط «إعادة المحاولة».",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "البوتات والمحادثات بأمان. يحتاج Lares إلى نحو {needed} من مساحة القرص والمتاح {free}: أفرغ مساحة ثم اضغط «إعادة المحاولة».",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "البوتات والمحادثات بأمان. كاد القرص يمتلئ فتوقف التنزيل: أفرغ مساحة ثم اضغط «إعادة المحاولة».",
 };

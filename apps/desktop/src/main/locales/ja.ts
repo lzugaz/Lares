@@ -349,6 +349,8 @@ export const JA_MESSAGES: Record<string, string> = {
     "ディスクがいっぱいです。Dockerのデータがあるドライブの空き容量を増やしてから、「再試行」を押してください。",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "ディスクがいっぱいのため、Dockerを実行できません。このドライブの空き容量を増やしてください。Dockerが応答しないままの場合は「Dockerを再起動」を押してください。開いているほかのLinux（WSL）ウィンドウも閉じます。",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "ディスクの空き容量が足りません。このバージョンには約{needed}必要ですが、空きは{free}です。Dockerはイメージ、ボットのコンピュータ、データをこのドライブの1つのファイルに保存します。空き容量を増やしてから「再試行」を押してください。",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "ボットとチャットは安全です。Laresには約{needed}のディスク容量が必要ですが、空きは{free}です。空き容量を増やしてから「再試行」を押してください。",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "ボットとチャットは安全です。ディスクがいっぱいに近いため、ダウンロードを停止しました。空き容量を増やしてから「再試行」を押してください。",
 };

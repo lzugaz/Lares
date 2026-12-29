@@ -341,6 +341,8 @@ export const KO_MESSAGES: Record<string, string> = {
     "디스크가 가득 찼습니다. Docker 데이터가 있는 드라이브의 공간을 확보한 다음 다시 시도를 누르세요.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "디스크가 가득 차서 Docker를 실행할 수 없습니다. 이 드라이브의 공간을 확보하세요. Docker가 계속 멈춰 있으면 Docker 다시 시작을 누르세요. 열려 있는 다른 Linux(WSL) 창도 닫힙니다.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "디스크 공간이 부족합니다. 이 버전에는 약 {needed}가 필요하지만 {free}만 있습니다. Docker는 이미지, 봇의 컴퓨터, 데이터를 이 드라이브의 파일 하나에 저장합니다. 공간을 확보한 다음 다시 시도를 누르세요.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "봇과 채팅은 안전합니다. Lares에는 디스크 공간이 약 {needed} 필요하지만 {free}만 있습니다. 공간을 확보한 다음 다시 시도를 누르세요.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "봇과 채팅은 안전합니다. 디스크가 거의 가득 차서 다운로드를 중지했습니다. 공간을 확보한 다음 다시 시도를 누르세요.",
 };

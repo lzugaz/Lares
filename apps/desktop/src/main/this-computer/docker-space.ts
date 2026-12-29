@@ -2,19 +2,28 @@
 // in one virtual disk file that grows on the Windows drive and does not shrink by itself: on a
 // full drive its engine dies while unpacking and may not come back.
 import { bestEffort } from "@lares/logging";
-import type { RunDockerResult } from "./docker-cli.js";
+import type { TimedDocker } from "./docker-layers.js";
+import { newBytes, repositoryOf } from "./docker-layers.js";
 import { removeImagesBeforeUpdate } from "./release-images.js";
 
-/** Kept free for what unpacking and the running stack write besides the images. */
-const HEADROOM_BYTES = 1e9;
-/** With less free than this, Docker's disk file cannot safely grow. */
-export const FULL_DISK_BYTES = 1e9;
-const WATCH_MS = 5_000;
+const GIB = 1024 ** 3;
+/** Kept free beyond what is downloaded; more than the point where a download is cancelled. */
+const HEADROOM_BYTES = 2.5 * GIB;
+/** A download stops here, above the largest layer's 1.5 GB of unpacking between two looks. */
+const STOP_DOWNLOAD_BYTES = 2 * GIB;
+/** With less free than this, Docker cannot run. */
+export const FULL_DISK_BYTES = GIB;
+/**
+ * Enough to try an update whose new part is unknown: an older release is here, so most of it
+ * may be shared, and the download is still cancelled before the drive fills.
+ */
+const TRY_UPDATE_BYTES = 4 * GIB;
+const WATCH_MS = 2_000;
 
 /**
  * What each image takes on disk, measured with `docker images` on v0.1.18: its download and its
- * unpacked files, both of which Docker keeps. Layers shared with images already here are counted
- * again, so this errs toward asking for more.
+ * unpacked files, both of which Docker keeps. Used when the registry cannot say which layers are
+ * new, so shared layers are counted again and it errs toward asking for more.
  */
 const IMAGE_BYTES: [repository: string, bytes: number][] = [
   ["ghcr.io/lzugaz/lares/app", 3.8e9],
@@ -36,7 +45,21 @@ interface RoomInput {
   tag: string;
   /** Free bytes on the Windows drive that holds Docker's disk file; null when unknown. */
   freeBytes: () => Promise<number | null>;
-  docker: (args: string[]) => Promise<RunDockerResult>;
+  docker: TimedDocker;
+}
+
+/** The free space a download of the missing images asks for. */
+async function neededBytes(missing: string[], { docker }: RoomInput): Promise<number> {
+  const { bytes, unknown } = await newBytes(missing, docker);
+  let guessed = 0;
+  let updating = false;
+  for (const image of unknown) {
+    const older = await docker(["image", "ls", repositoryOf(image), "--format", "{{.Tag}}"]);
+    if (older.code === 0 && older.stdout.trim() !== "") updating = true;
+    else guessed += imageBytes(image);
+  }
+  const needed = bytes + guessed > 0 ? bytes + guessed + HEADROOM_BYTES : 0;
+  return updating ? Math.max(needed, TRY_UPDATE_BYTES) : needed;
 }
 
 /**
@@ -47,18 +70,20 @@ interface RoomInput {
 export async function makeRoom(
   input: RoomInput,
 ): Promise<{ needed: number; available: number } | null> {
-  let needed = 0;
+  const missing: string[] = [];
   for (const image of input.images) {
     const here = await input.docker(["image", "inspect", "--format", "{{.Id}}", image]);
-    if (here.code !== 0) needed += imageBytes(image);
+    if (here.code !== 0) missing.push(image);
   }
-  if (needed === 0) return null;
-  needed += HEADROOM_BYTES;
+  if (missing.length === 0) return null;
+  const needed = await neededBytes(missing, input);
   const free = await input.freeBytes();
   if (free === null || free >= needed) return null;
   await removeImagesBeforeUpdate({ tag: input.tag, docker: input.docker });
+  // Removing images can take shared layers with them, so what is new is worked out again.
+  const still = await neededBytes(missing, input);
   const available = await input.freeBytes();
-  return available === null || available >= needed ? null : { needed, available };
+  return available === null || available >= still ? null : { needed: still, available };
 }
 
 /** Runs a download, and cancels it once the drive is nearly full. */
@@ -70,7 +95,7 @@ export async function stopWhenFull<T>(
   const full = new AbortController();
   const look = async () => {
     const free = await freeBytes?.();
-    if (free !== null && free !== undefined && free < FULL_DISK_BYTES) full.abort();
+    if (free !== null && free !== undefined && free < STOP_DOWNLOAD_BYTES) full.abort();
   };
   const timer = setInterval(() => void bestEffort("read free disk space", look()), WATCH_MS);
   try {

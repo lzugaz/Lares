@@ -723,15 +723,7 @@ export class LocalStackController extends StackLifecycle {
       );
       // Stopped before the drive is full, which the engine may not survive.
       if (full && !signal.aborted)
-        return this.push({
-          type: "failed",
-          message: stackFailureMessage(
-            "disk-full",
-            "pulling",
-            this.deps.imageTag,
-            this.deps.platform,
-          ),
-        });
+        return this.push({ type: "failed", message: stoppedForSpaceMessage() });
       if (interrupted(signal, pulled))
         return this.push({ type: "failed", message: startInterrupted() });
       if (pulled.code !== 0) {
@@ -858,7 +850,7 @@ export class LocalStackController extends StackLifecycle {
       images: [...new Set(config.stdout.split(/\s+/).filter(Boolean))],
       tag: this.deps.imageTag,
       freeBytes: desktop.freeBytes,
-      docker: (args) => this.docker(binary, args, TIDY_TIMEOUT_MS, signal),
+      docker: (args, timeoutMs = TIDY_TIMEOUT_MS) => this.docker(binary, args, timeoutMs, signal),
     });
   }
 
@@ -967,11 +959,17 @@ const stallMessage = (platform: string) =>
         "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.",
       );
 
-const gigabytes = (bytes: number) => `${(bytes / 1e9).toFixed(1)} GB`;
+/** As Windows Explorer counts: 1 GB is 1024³ bytes. */
+const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(1)} GB`;
+
+const stoppedForSpaceMessage = () =>
+  t(
+    "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.",
+  );
 
 const notEnoughSpaceMessage = (short: { needed: number; available: number }) =>
   t(
-    "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.",
+    "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.",
     { needed: gigabytes(short.needed), free: gigabytes(short.available) },
   );
 

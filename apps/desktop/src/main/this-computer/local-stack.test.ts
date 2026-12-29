@@ -1373,9 +1373,9 @@ describe("LocalStackController", () => {
   });
 
   it.each([
-    ["on a full drive", 1e8, "0.1 GB"],
+    ["on a full drive", 1024 ** 3 / 10, "0.1 GB"],
     // Room inside Docker's own disk file does not count: only the drive's free space does.
-    ["with room only inside Docker's file", 4e9, "4.0 GB"],
+    ["with room only inside Docker's file", 4 * 1024 ** 3, "4.0 GB"],
   ])("downloads nothing %s, and leaves the old version alone", async (_, free, said) => {
     const stack = controller(
       {
@@ -1398,7 +1398,7 @@ describe("LocalStackController", () => {
     );
     const state = await stack.start();
     expect(state.phase).toBe("failed");
-    expect(state.message).toContain(`needs about 4.8 GB and there is ${said}`);
+    expect(state.message).toContain(`needs about 6.0 GB of disk space and there is ${said}`);
     for (const word of ["pull", "up", "stop", "down"])
       expect(calls.some((call) => call.args.includes(word))).toBe(false);
   });

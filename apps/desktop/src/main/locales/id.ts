@@ -355,6 +355,8 @@ export const ID_MESSAGES: Record<string, string> = {
     "Disk penuh. Kosongkan ruang pada drive yang menyimpan data Docker, lalu tekan Coba lagi.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Disk penuh sehingga Docker tidak dapat berjalan. Kosongkan ruang pada drive ini. Jika Docker tetap macet, tekan Mulai ulang Docker, yang juga menutup jendela Linux (WSL) lain yang terbuka.",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Ruang disk tidak cukup: versi ini membutuhkan sekitar {needed} dan yang tersedia {free}. Docker menyimpan image, komputer bot, dan data dalam satu file di drive ini. Kosongkan ruang, lalu tekan Coba lagi.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Bot dan obrolan Anda aman. Lares membutuhkan sekitar {needed} ruang disk dan yang tersedia {free}: kosongkan ruang, lalu tekan Coba lagi.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Bot dan obrolan Anda aman. Disk hampir penuh sehingga unduhan dihentikan: kosongkan ruang, lalu tekan Coba lagi.",
 };

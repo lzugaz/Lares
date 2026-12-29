@@ -50,7 +50,7 @@ Setup looks for Docker again by itself. **Check again** looks at once.
 
 ## Disk space before an update
 
-Before downloading a release, Lares adds what the missing images take on disk (about 6.5 GB for an update, 17 GB for a first setup) to 1 GB of headroom, and compares it with the free space on the Windows drive. When that is short it removes the images of older releases that no container uses, including the one otherwise kept for going back, and stops with the needed and free amounts. Space freed inside Docker's disk file is not counted, since Docker may grow the file before using it. The download is cancelled if the drive's free space falls below 1 GB. Nothing is stopped or replaced, so the previous release's containers keep running; the newer app does not open them.
+Before downloading a release, Lares asks the registry which layers the missing images have that no image here has, counts their download and unpacked size, adds 2.5 GB of headroom, and compares that with the free space on the Windows drive (1 GB is 1024³ bytes, as Explorer counts). When that is short it removes the images of older releases that no container uses, including the one otherwise kept for going back, and stops with the needed and free amounts. An update that shares its layers asks for little. When the registry does not answer within 20 seconds, an update is tried if 4 GB is free, and a first setup asks for about 16 GB. Space freed inside Docker's disk file is not counted, since Docker may grow the file before using it. The download is cancelled if the drive's free space falls below 2 GB. Nothing is stopped or replaced, so the previous release's containers keep running; the newer app does not open them.
 
 ## Disk space after updates
 

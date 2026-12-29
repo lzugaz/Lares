@@ -328,6 +328,8 @@ export const TH_MESSAGES: Record<string, string> = {
     "ดิสก์เต็ม ให้เพิ่มพื้นที่ว่างในไดรฟ์ที่เก็บข้อมูลของ Docker แล้วกดลองอีกครั้ง",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "ดิสก์เต็ม Docker จึงทำงานไม่ได้ ให้เพิ่มพื้นที่ว่างในไดรฟ์นี้ หาก Docker ยังค้าง ให้กดรีสตาร์ต Docker ซึ่งจะปิดหน้าต่าง Linux (WSL) อื่นที่เปิดอยู่ด้วย",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "พื้นที่ดิสก์ไม่พอ: เวอร์ชันนี้ต้องใช้ประมาณ {needed} แต่มี {free} Docker เก็บอิมเมจ คอมพิวเตอร์ของบอต และข้อมูลไว้ในไฟล์เดียวบนไดรฟ์นี้ ให้เพิ่มพื้นที่ว่าง แล้วกดลองอีกครั้ง",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "บอตและแชตของคุณปลอดภัย Lares ต้องใช้พื้นที่ดิสก์ประมาณ {needed} แต่มี {free} ให้เพิ่มพื้นที่ว่าง แล้วกดลองอีกครั้ง",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "บอตและแชตของคุณปลอดภัย ดิสก์ใกล้เต็มจึงหยุดการดาวน์โหลด ให้เพิ่มพื้นที่ว่าง แล้วกดลองอีกครั้ง",
 };

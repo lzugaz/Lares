@@ -349,6 +349,8 @@ export const NL_MESSAGES: Record<string, string> = {
     "De schijf is vol. Maak ruimte vrij op het station met de gegevens van Docker en druk dan op Opnieuw proberen.",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "De schijf is vol, dus Docker kan niet draaien. Maak ruimte vrij op dit station. Blijft Docker hangen, druk dan op Docker opnieuw starten. Dat sluit ook andere geopende Linux-vensters (WSL).",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Niet genoeg schijfruimte: deze versie heeft ongeveer {needed} nodig en er is {free}. Docker bewaart images, de computers van bots en gegevens in één bestand op dit station. Maak ruimte vrij en druk dan op Opnieuw proberen.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Je bots en chats zijn veilig. Lares heeft ongeveer {needed} schijfruimte nodig en er is {free}: maak ruimte vrij en druk dan op Opnieuw proberen.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Je bots en chats zijn veilig. De schijf was bijna vol, dus is het downloaden gestopt: maak ruimte vrij en druk dan op Opnieuw proberen.",
 };

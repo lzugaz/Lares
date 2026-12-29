@@ -342,6 +342,8 @@ export const UK_MESSAGES: Record<string, string> = {
     "Диск заповнений. Звільніть місце на диску з даними Docker і натисніть «Повторити».",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "Диск заповнений, тому Docker не може працювати. Звільніть місце на цьому диску. Якщо Docker так і не відповідає, натисніть «Перезапустити Docker». Це також закриє інші відкриті вікна Linux (WSL).",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "Недостатньо місця на диску: цій версії потрібно близько {needed}, а доступно {free}. Docker зберігає образи, комп’ютери ботів і дані в одному файлі на цьому диску. Звільніть місце й натисніть «Повторити».",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Ваші боти й чати в безпеці. Lares потрібно близько {needed} на диску, а вільно {free}: звільніть місце й натисніть «Повторити».",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Ваші боти й чати в безпеці. Диск був майже заповнений, тому завантаження зупинено: звільніть місце й натисніть «Повторити».",
 };

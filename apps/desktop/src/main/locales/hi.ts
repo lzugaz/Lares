@@ -337,6 +337,8 @@ export const HI_MESSAGES: Record<string, string> = {
     "डिस्क भर गई है। जिस ड्राइव पर Docker का डेटा है उस पर जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
   "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
     "डिस्क भर गई है, इसलिए Docker नहीं चल सकता। इस ड्राइव पर जगह खाली करें। अगर Docker अटका रहे, तो Docker रीस्टार्ट करें दबाएँ; इससे खुली हुई दूसरी Linux (WSL) विंडो भी बंद हो जाती हैं।",
-  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
-    "डिस्क में पर्याप्त जगह नहीं है: इस वर्शन को लगभग {needed} चाहिए और {free} खाली है। Docker इमेज, बॉट के कंप्यूटर और डेटा इस ड्राइव की एक ही फ़ाइल में रखता है। जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "आपके बॉट और चैट सुरक्षित हैं। Lares को लगभग {needed} डिस्क जगह चाहिए और {free} खाली है: जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "आपके बॉट और चैट सुरक्षित हैं। डिस्क लगभग भर गई थी, इसलिए डाउनलोड रोक दिया गया: जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
 };
