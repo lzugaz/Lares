@@ -83,7 +83,7 @@ name: App Store
 - tapOn:
     id: "bot-job"
     optional: true
-- inputText: "Keeps track of the dog's walks and vet visits"
+- inputText: "Tracks the dog's walks and vet visits"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 06-new-bot

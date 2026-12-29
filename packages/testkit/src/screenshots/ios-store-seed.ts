@@ -50,30 +50,27 @@ const PLAN_TABLE: MessageBlock = {
   ],
   rows: [
     ["Friday", "Leave after work"],
-    ["Saturday", "Lake walk, then games"],
-    ["Sunday", "Pancakes and pack up"],
+    ["Saturday", "Lake walk"],
+    ["Sunday", "Pancakes"],
   ],
 };
 
+// Two columns: a third scrolls out of sight on the smaller iPhone.
 const BUDGET_TABLE: MessageBlock = {
   kind: "table",
   title: "Weekend budget",
   columns: [
     { name: "item", label: "Item", format: "text" },
-    { name: "plan", label: "Planned", format: "currency", currency: "USD", decimals: 0 },
     { name: "spent", label: "Spent", format: "currency", currency: "USD", decimals: 0 },
   ],
   rows: [
-    ["Cabin, 2 nights", 240, 240],
-    ["Food", 120, 96],
-    ["Fuel", 60, 48],
-    ["Boat hire", 40, 0],
-    ["Treats", 30, 18],
+    ["Cabin, 2 nights", 240],
+    ["Food", 96],
+    ["Fuel", 48],
+    ["Boat hire", 0],
+    ["Treats", 18],
   ],
-  totals: [
-    { column: "plan", op: "sum" },
-    { column: "spent", op: "sum" },
-  ],
+  totals: [{ column: "spent", op: "sum" }],
 };
 
 export async function seedIosStoreFixture(input: {
@@ -149,7 +146,7 @@ export async function seedIosStoreFixture(input: {
       lines: [
         say("you", "18:30", "Any ideas for a day out with the dog?", 1),
         say("Maple", "18:34", "The lake cabin is free this weekend. Shall I plan it?", 1),
-        say("you", "18:36", "Yes, I will send the details in the morning.", 1),
+        say("you", "18:36", "Yes, please do.", 1),
         say("you", "08:40", "Plan our weekend at the lake cabin. Two adults, two kids, one dog."),
         say("Maple", "08:47", "Done. I planned all three days, with a packing list and meals."),
         { from: "Maple", at: "08:47", blocks: [PLAN_TABLE] },
@@ -162,7 +159,7 @@ export async function seedIosStoreFixture(input: {
         say("you", "19:05", "Keep the whole weekend under $500, please.", 1),
         say("Juniper", "19:07", "Noted. I will track the cabin, food, fuel and extras.", 1),
         say("you", "09:10", "How is the weekend budget looking?"),
-        say("Juniper", "09:12", "You are $88 under plan so far."),
+        say("Juniper", "09:12", "You have spent $402, $88 under plan."),
         { from: "Juniper", at: "09:12", blocks: [BUDGET_TABLE] },
       ],
     },
@@ -170,9 +167,9 @@ export async function seedIosStoreFixture(input: {
       threadId: group.threadId,
       lines: [
         say("you", "18:40", "Is everything ready for the weekend?", 1),
-        say("Maple", "18:45", "The cabin is booked for the whole weekend.", 1),
+        say("Maple", "18:45", "Yes, the cabin is booked.", 1),
         say("you", "09:20", "Can you three sort out Saturday? Somewhere nice, not too pricey."),
-        say("Pip", "09:24", "The north shore trail is flat, shaded and fine for dogs."),
+        say("Pip", "09:24", "The north shore trail is flat and shaded."),
         say("Maple", "09:28", "Then we walk at 10, picnic at the jetty, and boat after lunch."),
         say("Juniper", "09:33", "Boat hire is $40, which fits. I added it to the budget."),
         say("Maple", "09:36", "Saturday is set. I updated the plan."),
