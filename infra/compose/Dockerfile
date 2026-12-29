@@ -102,11 +102,19 @@ COPY --from=os-state /os-state /etc/lares-os-state
 # The server rasterizes plot labels with Fontconfig and needs an installed font.
 # Node bundles its own CA roots, but agent CLIs the server starts (such as `agy`) verify TLS
 # against the system store, which the slim base image leaves empty.
+# ffmpeg reads voice notes and phone recordings for the built-in transcriber. It depends on
+# Mesa's GPU drivers and the LLVM they are built on, which are only ever loaded to draw with
+# OpenGL; nothing here draws. dpkg leaves those files out and still records the packages, so
+# apt stays consistent. The check after it fails the build if ffmpeg needed one of them.
 RUN /tmp/apt-security.sh \
   && apt-get update && apt-get upgrade -y --no-install-recommends \
+  && printf 'path-exclude=/usr/lib/*/%s\n' 'libLLVM*' 'libz3.so*' 'dri/*' > /etc/dpkg/dpkg.cfg.d/lares-headless \
   && apt-get install -y --no-install-recommends ca-certificates openssl openssh-client fontconfig fonts-dejavu-core ffmpeg \
-  && rm -rf /var/lib/apt/lists/*
-# ffmpeg above reads voice notes and phone recordings for the built-in transcriber.
+  && rm /etc/dpkg/dpkg.cfg.d/lares-headless \
+  && rm -rf /var/lib/apt/lists/* \
+  && ffmpeg -hide_banner -version \
+  && ! ldd /usr/bin/ffmpeg | grep "not found" \
+  && du -sm /usr
 WORKDIR /app
 # --link keeps each layer independent of the ones below, so an unchanged one is reused as is.
 COPY --link --from=deps /app /app
