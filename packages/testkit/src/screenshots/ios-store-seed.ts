@@ -55,22 +55,25 @@ const PLAN_TABLE: MessageBlock = {
   ],
 };
 
-// Two columns: a third scrolls out of sight on the smaller iPhone.
 const BUDGET_TABLE: MessageBlock = {
   kind: "table",
   title: "Weekend budget",
   columns: [
     { name: "item", label: "Item", format: "text" },
+    { name: "plan", label: "Planned", format: "currency", currency: "USD", decimals: 0 },
     { name: "spent", label: "Spent", format: "currency", currency: "USD", decimals: 0 },
   ],
   rows: [
-    ["Cabin, 2 nights", 240],
-    ["Food", 96],
-    ["Fuel", 48],
-    ["Boat hire", 0],
-    ["Treats", 18],
+    ["Cabin", 240, 240],
+    ["Food", 120, 96],
+    ["Fuel", 60, 48],
+    ["Boat hire", 40, 0],
+    ["Treats", 30, 18],
   ],
-  totals: [{ column: "spent", op: "sum" }],
+  totals: [
+    { column: "plan", op: "sum" },
+    { column: "spent", op: "sum" },
+  ],
 };
 
 export async function seedIosStoreFixture(input: {
