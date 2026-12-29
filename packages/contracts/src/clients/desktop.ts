@@ -206,6 +206,12 @@ interface LaresDesktopAskScreen {
   /** The box's own page only. */
   onControl?: (listener: (control: DesktopLiveControl) => void) => () => void;
   /**
+   * The box's own page only: the height its content needs, in CSS pixels. The window keeps its
+   * bottom edge and is see-through, so the page draws the box's shape. Absent on older desktop
+   * releases, whose box is a fixed, opaque rectangle.
+   */
+  resize?: (height: number) => Promise<void>;
+  /**
    * The box's own page only: speed marks for the app's log. `listening` as the microphone opens;
    * `first-step` with the time since the speech ended; `heard` with why a turn went as it did.
    * The box and the Live bar. Absent on older desktop releases.

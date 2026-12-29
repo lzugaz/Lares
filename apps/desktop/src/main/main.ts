@@ -903,7 +903,7 @@ app.whenReady().then(async () => {
     createLocaleHandler((locale) => writeUiLocale(userDataDir, locale), installApplicationMenu),
   );
   const startTray = live.withShortcut(
-    withAskScreen(registerDesktopTrayQuickAsk(reopenAppWindow), reopenAppWindow),
+    withAskScreen(registerDesktopTrayQuickAsk(reopenAppWindow), reopenAppWindow, live.frame),
   );
   if (process.platform === "darwin") {
     // Installed builds ship the helper as an extra resource; `pnpm build` compiles it for development.

@@ -196,6 +196,15 @@ test("the box works the computer itself, asks first, and hands over only when to
   await signup(page, `ask-screen-${Date.now()}@lares.test`, "password12", "Ask Tester");
   await completeOnboarding(page);
   await windowsDesktop(page, JPEG);
+  // A desktop app whose box is a see-through window: the page says how tall it is.
+  await page.exposeFunction("fitBox", (height: number) =>
+    page.setViewportSize({ width: 440, height }),
+  );
+  await page.addInitScript(() => {
+    const { askScreen } = (window as unknown as { laresDesktop: LaresDesktop }).laresDesktop;
+    const fit = (window as unknown as { fitBox: (height: number) => Promise<void> }).fitBox;
+    askScreen!.resize = fit;
+  });
   const chats = watchChats(page);
   await page.goto("/app/ask-screen");
   const box = page.getByRole("textbox", { name: "What to do" });
@@ -211,6 +220,8 @@ test("the box works the computer itself, asks first, and hands over only when to
   await box.press("Enter");
   const ran = (await deviceRequests(page, "screenRun")).length;
   await captureScreenshot(page, testInfo, "screen-helper-asks");
+  // Grown for the question, and back to one line once there is nothing to answer.
+  expect(page.viewportSize()!.height).toBeGreaterThan(100);
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(page.getByText("Nothing was done.")).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -221,6 +232,8 @@ test("the box works the computer itself, asks first, and hands over only when to
   expect(await deviceRequests(page, "screenRun")).toHaveLength(ran);
   expect(chats).toEqual([]);
 
+  await page.reload();
+  await expect.poll(() => page.viewportSize()!.height).toBeLessThan(70);
   await box.fill("hi");
   await page.getByRole("button", { name: /^Send to / }).click();
   await expect.poll(() => chats.length).toBe(1);
