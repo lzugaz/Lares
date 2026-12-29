@@ -193,18 +193,25 @@ jobs:
           set -euo pipefail
           app="$(find "$PWD/apps/mobile/ios/build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)"
           du -sk "$app" | awk '{print "APP_SIZE_KB " $1}'
-          # The newest iOS runtime, and only the iPhones it runs.
-          # Some runners first answer with no iPhones at all: read the list again until it has them.
+          # The newest iOS runtime that runs the Pro iPhones, and only the iPhones it runs. Some
+          # runners list another runtime last, or answer with no iPhones at first.
+          cat > "$RUNNER_TEMP/runtime.js" <<'JS'
+          const phones = require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes
+            .filter((r) => r.platform === "iOS" && r.isAvailable)
+            .sort((a, b) => a.version.localeCompare(b.version, "en", { numeric: true }));
+          for (const r of phones) console.error(r.name, r.supportedDeviceTypes.map((d) => d.name).filter((n) => n.startsWith("iPhone")).join(", "));
+          const found = phones.filter((r) => r.supportedDeviceTypes.some((d) => /^iPhone [0-9]+ Pro$/.test(d.name))).at(-1);
+          if (found) console.log(found.identifier);
+          JS
           for attempt in 1 2 3 4 5 6; do
             xcrun simctl list runtimes -j > "$RUNNER_TEMP/runtimes.json"
-            found="$(node -p 'require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1)?.supportedDeviceTypes.filter((d) => d.name.startsWith("iPhone")).length ?? 0')"
-            (( found > 0 )) && break
-            xcrun simctl list runtimes
+            runtime="$(node "$RUNNER_TEMP/runtime.js")"
+            [[ -n "$runtime" ]] && break
             sleep 20
           done
-          runtime="$(node -p 'require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).identifier')"
+          [[ -n "$runtime" ]] || { echo "No iOS runtime with a Pro iPhone"; xcrun simctl list; exit 1; }
           pick() {
-            RE="$1" node -p 'const phones = require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.filter((r) => r.platform === "iOS" && r.isAvailable).at(-1).supportedDeviceTypes.filter((d) => new RegExp(process.env.RE).test(d.name)).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })); if (!phones.length) throw new Error("No iPhone matches " + process.env.RE); phones.at(-1).identifier'
+            RUNTIME="$runtime" RE="$1" node -p 'const phones = require(process.env.RUNNER_TEMP + "/runtimes.json").runtimes.find((r) => r.identifier === process.env.RUNTIME).supportedDeviceTypes.filter((d) => new RegExp(process.env.RE).test(d.name)).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })); if (!phones.length) throw new Error("No iPhone matches " + process.env.RE); phones.at(-1).identifier'
           }
           # Once, before a Simulator competes for the machine: pnpm has a 30 second limit on its own start.
           pnpm --filter @lares/db generate
