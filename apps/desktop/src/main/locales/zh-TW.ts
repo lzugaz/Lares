@@ -168,6 +168,10 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "無法連線到映像檔登錄庫。請檢查網路連線後再試一次。",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker 已停止回應。請啟動 Docker 後再試一次。",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "花費的時間比平常久，可能卡住了。請重新啟動 Docker Desktop，然後結束 Lares 再重新開啟。",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "花費的時間比平常久，可能卡住了。請重新啟動 Docker 服務，然後結束 Lares 再重新開啟。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "缺少 Docker Compose。請安裝 Docker Desktop 或 docker-compose-plugin 後再試一次。",
   "Downloading Lares images failed. Check the output below, then retry.":

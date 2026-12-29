@@ -25,6 +25,9 @@ import {
   readPhoneAccessConfig,
   recordAppliedLanBind,
 } from "./phone-access.js";
+import type { LocalStackEvent } from "./stack-state.js";
+import { initialStackState, reduceStackState, STACK_OUTPUT_LINES } from "./stack-state.js";
+import { StallWatch } from "./stall-watch.js";
 
 export const STACK_DIR_NAME = "stack";
 export const STACK_PROJECT_NAME = "lares-desktop";
@@ -35,7 +38,6 @@ export const STACK_WEB_URL_FILE = ".desktop-web-url";
 export const STACK_HOST_CONFIG_FILE = ".desktop-host-config";
 const STACK_PHONE_ACCESS_APPLIED_FILE = ".desktop-phone-access-applied";
 export const STACK_TOKEN_FILE = ".desktop-stack-token";
-export const STACK_OUTPUT_LINES = 20;
 export const STACK_HEALTH_TIMEOUT_MS = 120_000;
 export const COMPOSE_WAIT_TIMEOUT_S = 300;
 
@@ -65,6 +67,8 @@ function bindLoopback(port: number): Promise<number> {
 }
 
 /** Docker owns the final bind; a racing listener is handled by bounded up retries. */
+export { initialStackState, reduceStackState, STACK_OUTPUT_LINES };
+
 export function allocateLoopbackPort(): Promise<number> {
   return bindLoopback(0);
 }
@@ -224,108 +228,6 @@ export async function ensureStackToken(
   return token;
 }
 
-export type LocalStackEvent =
-  | { type: "check-start" }
-  | { type: "docker-missing"; message: string }
-  | { type: "docker-not-running"; message: string }
-  | { type: "prepare" }
-  | { type: "pull-start" }
-  | { type: "up-start" }
-  | { type: "wait-start" }
-  | { type: "output"; line: string }
-  | { type: "download"; name: string; bytes: number; total: number }
-  | { type: "ready" }
-  | { type: "failed"; message: string; output?: string[] };
-
-export function initialStackState(imageTag: string): DesktopLocalStackState {
-  return { phase: "idle", message: null, output: [], layerBytes: {}, layerTotals: {}, imageTag };
-}
-
-/** `COMPOSE_PROGRESS=plain` reports a layer's downloaded size and never its total. */
-const PULL_PROGRESS = /^\s*(\S+)\s+Downloading\s+([\d.]+)\s*([kKMG]?B)\b/;
-const BYTE_UNITS: Record<string, number> = { B: 1, kB: 1e3, MB: 1e6, GB: 1e9 };
-
-/** Layers report a growing size, so the largest value seen for a layer is what it has pulled. */
-function reduceLayerBytes(layerBytes: Record<string, number>, line: string) {
-  const match = PULL_PROGRESS.exec(line);
-  if (match === null) return layerBytes;
-  const layer = match[1] ?? "";
-  const unit = match[3] === "KB" ? "kB" : (match[3] ?? "");
-  const bytes = Number(match[2]) * (BYTE_UNITS[unit] ?? 0);
-  if (!Number.isFinite(bytes) || bytes <= (layerBytes[layer] ?? 0)) return layerBytes;
-  return { ...layerBytes, [layer]: bytes };
-}
-
-export function reduceStackState(
-  state: DesktopLocalStackState,
-  event: LocalStackEvent,
-): DesktopLocalStackState {
-  if (event.type === "check-start") {
-    return {
-      ...state,
-      phase: "checking-docker",
-      message: null,
-      output: [],
-      layerBytes: {},
-      layerTotals: {},
-    };
-  }
-  // Terminal phases only leave through the next check-start.
-  if (state.phase === "ready" || state.phase === "failed") return state;
-  switch (event.type) {
-    case "docker-missing":
-      return { ...state, phase: "docker-missing", message: event.message };
-    case "docker-not-running":
-      return { ...state, phase: "docker-not-running", message: event.message };
-    case "prepare":
-      return { ...state, phase: "preparing", message: null };
-    case "pull-start":
-      return { ...state, phase: "pulling", message: null };
-    case "up-start":
-      return { ...state, phase: "starting", message: null };
-    case "wait-start":
-      return { ...state, phase: "waiting-healthy", message: null };
-    case "output":
-      if (
-        state.phase !== "pulling" &&
-        state.phase !== "starting" &&
-        state.phase !== "waiting-healthy"
-      ) {
-        return state;
-      }
-      return {
-        ...state,
-        output: [...state.output, event.line].slice(-STACK_OUTPUT_LINES),
-        layerBytes: reduceLayerBytes(state.layerBytes, event.line),
-      };
-    case "download":
-      if (
-        state.phase !== "pulling" ||
-        (event.bytes <= (state.layerBytes[event.name] ?? 0) &&
-          event.total === state.layerTotals[event.name])
-      ) {
-        return state;
-      }
-      return {
-        ...state,
-        layerBytes: {
-          ...state.layerBytes,
-          [event.name]: Math.max(event.bytes, state.layerBytes[event.name] ?? 0),
-        },
-        layerTotals: { ...state.layerTotals, [event.name]: event.total },
-      };
-    case "ready":
-      return { ...state, phase: "ready", message: null };
-    case "failed":
-      return {
-        ...state,
-        phase: "failed",
-        message: event.message,
-        output: [...state.output, ...(event.output ?? [])].slice(-STACK_OUTPUT_LINES),
-      };
-  }
-}
-
 /** Where the engine on the computer running Docker is, seen from the containers. */
 const HOST_MODELS_URL = "http://host.docker.internal:11434/v1";
 
@@ -444,13 +346,16 @@ export abstract class StackLifecycle implements StackController {
   private stopRevision = 0;
   /** Starts ticketed at or below this were superseded by a later stop and must not run. */
   private voidBefore = 0;
+  private readonly stall?: StallWatch;
 
   constructor(
     imageTag: string,
     webUrl: string,
     private readonly onState?: (state: DesktopLocalStackState) => void,
     private readonly alias?: StackAliasDeps,
+    stallHint?: () => string,
   ) {
+    if (stallHint) this.stall = new StallWatch(stallHint, (next) => this.publish(next));
     this.current = initialStackState(imageTag);
     this.currentWebUrl = webUrl;
   }
@@ -536,6 +441,10 @@ export abstract class StackLifecycle implements StackController {
 
   protected setState(next: DesktopLocalStackState) {
     if (next === this.current) return;
+    this.publish(this.stall?.observe(this.current, next) ?? next);
+  }
+
+  private publish(next: DesktopLocalStackState) {
     this.current = next;
     this.onState?.(next);
   }
@@ -573,7 +482,7 @@ export class LocalStackController extends StackLifecycle {
   private stopGeneration = 0;
 
   constructor(private readonly deps: LocalStackDeps) {
-    super(deps.imageTag, deps.localWebUrl, deps.onState, deps);
+    super(deps.imageTag, deps.localWebUrl, deps.onState, deps, () => stallMessage(deps.platform));
   }
 
   /**
@@ -973,6 +882,16 @@ export class LocalStackController extends StackLifecycle {
   }
 }
 
+/** Said while a start or update goes nowhere; it stops nothing and suggests nothing that loses data. */
+const stallMessage = (platform: string) =>
+  platform === "linux"
+    ? t(
+        "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.",
+      )
+    : t(
+        "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.",
+      );
+
 const composeMissingMessage = () =>
   t(
     "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.",
@@ -981,7 +900,7 @@ const composeMissingMessage = () =>
 /** Contexts Docker Desktop and OrbStack create for their own local daemon. */
 const LOCAL_DOCKER_CONTEXTS = new Set(["default", "desktop-linux", "orbstack"]);
 
-function usesLocalDaemon(env: NodeJS.ProcessEnv): boolean {
+export function usesLocalDaemon(env: NodeJS.ProcessEnv): boolean {
   if (env.DOCKER_HOST?.trim()) return false;
   const context = env.DOCKER_CONTEXT?.trim();
   return !context || LOCAL_DOCKER_CONTEXTS.has(context);

@@ -196,6 +196,10 @@ export const PL_MESSAGES: Record<string, string> = {
     "Nie udało się połączyć z rejestrem obrazów. Sprawdź połączenie z internetem i spróbuj ponownie.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker przestał odpowiadać. Uruchom Docker i spróbuj ponownie.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Trwa to dłużej niż zwykle i mogło się zawiesić. Uruchom ponownie Docker Desktop, a potem zamknij Lares i otwórz je ponownie.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Trwa to dłużej niż zwykle i mogło się zawiesić. Uruchom ponownie usługę Docker, a potem zamknij Lares i otwórz je ponownie.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Brakuje Docker Compose. Zainstaluj Docker Desktop lub docker-compose-plugin i spróbuj ponownie.",
   "Downloading Lares images failed. Check the output below, then retry.":

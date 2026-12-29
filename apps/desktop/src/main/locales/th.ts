@@ -169,6 +169,10 @@ export const TH_MESSAGES: Record<string, string> = {
   "Could not reach the image registry. Check the internet connection, then retry.":
     "เข้าถึงรีจิสทรีอิมเมจไม่สำเร็จ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
   "Docker stopped answering. Start Docker, then retry.": "Docker ไม่ตอบสนอง เริ่ม Docker แล้วลองอีกครั้ง",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "ใช้เวลานานกว่าปกติและอาจค้างอยู่ รีสตาร์ต Docker Desktop จากนั้นปิด Lares แล้วเปิดใหม่อีกครั้ง",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "ใช้เวลานานกว่าปกติและอาจค้างอยู่ รีสตาร์ตบริการ Docker จากนั้นปิด Lares แล้วเปิดใหม่อีกครั้ง",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "ไม่มี Docker Compose ให้ติดตั้ง Docker Desktop หรือ docker-compose-plugin แล้วลองอีกครั้ง",
   "Downloading Lares images failed. Check the output below, then retry.":

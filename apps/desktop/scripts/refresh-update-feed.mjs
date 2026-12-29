@@ -1,11 +1,16 @@
 import { createHash } from "node:crypto";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { parse, stringify } from "yaml";
 
+// electron-builder's own blockmap writer, so the updater reads what it would have published.
+const builder = createRequire(createRequire(import.meta.url).resolve("electron-builder"));
+const { buildBlockMap } = builder("app-builder-lib/out/targets/blockmap/blockmap");
+
 // After the installer is signed its bytes change, so latest.yml must carry the new sha512 and size
 // or electron-updater rejects the download. The old blockmap describes the unsigned bytes, so it
-// is removed and updates download the full installer.
+// is made again: without it every update would download the whole installer.
 const directory = process.argv[2];
 if (!directory) throw new Error("A release directory is required.");
 const feedPath = path.join(directory, "latest.yml");
@@ -23,5 +28,6 @@ for (const file of feed.files ?? []) {
   // biome-ignore lint/performance/noDelete: the key must be absent from the YAML, not undefined.
   delete file.blockMapSize;
 }
-rmSync(path.join(directory, `${feed.path}.blockmap`), { force: true });
+const installer = path.join(directory, feed.path);
+await buildBlockMap(installer, "gzip", `${installer}.blockmap`);
 writeFileSync(feedPath, stringify(feed));

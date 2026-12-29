@@ -178,6 +178,10 @@ export const VI_MESSAGES: Record<string, string> = {
     "Không kết nối được kho image. Kiểm tra kết nối Internet rồi thử lại.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker không phản hồi. Khởi động Docker rồi thử lại.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Việc này đang lâu hơn bình thường và có thể đã bị kẹt. Hãy khởi động lại Docker Desktop, rồi thoát Lares và mở lại.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Việc này đang lâu hơn bình thường và có thể đã bị kẹt. Hãy khởi động lại dịch vụ Docker, rồi thoát Lares và mở lại.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Thiếu Docker Compose. Cài Docker Desktop hoặc docker-compose-plugin rồi thử lại.",
   "Downloading Lares images failed. Check the output below, then retry.":
