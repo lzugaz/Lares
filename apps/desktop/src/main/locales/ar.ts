@@ -329,4 +329,22 @@ export const AR_MESSAGES: Record<string, string> = {
     "لم يمنح Windows الإذن. أعد المحاولة واختر «نعم»، أو اطلب ذلك من مسؤول هذا الكمبيوتر.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "يحتاج Docker إلى WSL في Windows أو إلى إصدار أحدث منه. شغّل wsl --install في PowerShell كمسؤول، ثم أعد تشغيل الكمبيوتر.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker مفتوح لكنه لا يستجيب. تؤدي «إعادة تشغيل Docker» أيضًا إلى إغلاق نوافذ Linux ‏(WSL) الأخرى المفتوحة.",
+  "Restart Docker": "إعادة تشغيل Docker",
+  "Restarting Docker…": "جارٍ إعادة تشغيل Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "لم يُغلق Docker Desktop. أنهِه من أيقونته بجوار الساعة، ثم اضغط «إعادة تشغيل Docker».",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "لم يتوقف WSL. أعد تشغيل حاسوبك ثم افتح Lares من جديد.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "تعذّر تشغيل Docker Desktop. افتحه ثم اضغط «إعادة المحاولة».",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "توقف Docker. ينتظره Lares ثم يتابع.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "القرص ممتلئ. أفرغ مساحة على محرك الأقراص الذي يحفظ بيانات Docker، ثم اضغط «إعادة المحاولة».",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "القرص ممتلئ، لذا لا يمكن تشغيل Docker. أفرغ مساحة على هذا القرص. إذا ظل Docker عالقًا، فاضغط «إعادة تشغيل Docker»، وهذا يغلق أيضًا نوافذ Linux ‏(WSL) الأخرى المفتوحة.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "لا توجد مساحة كافية على القرص: يحتاج هذا الإصدار إلى نحو {needed} والمتاح {free}. يحفظ Docker الصور وحواسيب البوتات والبيانات في ملف واحد على هذا القرص. أفرغ مساحة ثم اضغط «إعادة المحاولة».",
 };

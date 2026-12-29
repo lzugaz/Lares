@@ -343,6 +343,7 @@ export type DockerFailureKind =
   | "network"
   | "address-pool-exhausted"
   | "port-in-use"
+  | "disk-full"
   | "other";
 
 const DAEMON_DOWN = [
@@ -391,11 +392,19 @@ const PORT_IN_USE = [
   "ports are not available",
 ];
 
+const DISK_FULL = [
+  "no space left on device",
+  "there is not enough space on the disk",
+  "disk quota exceeded",
+];
+
 /** Docker output can contain paths and hostnames, so callers map kinds to fixed messages. */
 export function classifyDockerFailure(output: string): DockerFailureKind {
   const text = output.toLowerCase();
   const matches = (needles: string[]) => needles.some((needle) => text.includes(needle));
   if (matches(SOCKET_PERMISSION) || WINDOWS_PIPE_DENIED.test(text)) return "socket-permission";
+  // Before the rest: a full disk fails in many ways, and only freeing space helps.
+  if (matches(DISK_FULL)) return "disk-full";
   if (matches(DAEMON_DOWN)) return "daemon-down";
   if (matches(COMPOSE_MISSING)) return "compose-missing";
   if (matches(PORT_IN_USE)) return "port-in-use";
@@ -411,9 +420,29 @@ export function classifyDockerFailure(output: string): DockerFailureKind {
 
 /** `up --wait --wait-timeout` needs Compose 2.17; older plugins get a plain `up -d`. */
 export function composeSupportsWaitTimeout(versionText: string): boolean {
+  return composeAtLeast(versionText, 17);
+}
+
+/** `pull --policy` needs Compose 2.22. */
+export function composeSupportsPullPolicy(versionText: string): boolean {
+  return composeAtLeast(versionText, 22);
+}
+
+function composeAtLeast(versionText: string, wantedMinor: number): boolean {
   const match = versionText.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
   if (!match) return false;
   const major = Number(match[1]);
   const minor = Number(match[2]);
-  return major > 2 || (major === 2 && minor >= 17);
+  return major > 2 || (major === 2 && minor >= wantedMinor);
+}
+
+export const STACK_PROJECT_NAME = "lares-desktop";
+
+/** Contexts Docker Desktop and OrbStack create for their own local daemon. */
+export const LOCAL_DOCKER_CONTEXTS = new Set(["default", "desktop-linux", "orbstack"]);
+
+export function usesLocalDaemon(env: NodeJS.ProcessEnv): boolean {
+  if (env.DOCKER_HOST?.trim()) return false;
+  const context = env.DOCKER_CONTEXT?.trim();
+  return !context || LOCAL_DOCKER_CONTEXTS.has(context);
 }

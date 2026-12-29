@@ -335,4 +335,22 @@ export const DE_MESSAGES: Record<string, string> = {
     "Windows hat keine Erlaubnis erteilt. Versuche es erneut und wähle Ja, oder frage die Person, die diesen Computer verwaltet.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker braucht unter Windows WSL oder eine neuere Version davon. Führe wsl --install in PowerShell als Administrator aus und starte dann deinen Computer neu.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker ist geöffnet, antwortet aber nicht. „Docker neu starten“ schließt auch andere geöffnete Linux-Fenster (WSL).",
+  "Restart Docker": "Docker neu starten",
+  "Restarting Docker…": "Docker wird neu gestartet …",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop wurde nicht beendet. Beende es über sein Symbol neben der Uhr und wähle dann „Docker neu starten“.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL wurde nicht heruntergefahren. Starte deinen Computer neu und öffne Lares dann wieder.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Docker Desktop konnte nicht gestartet werden. Öffne es und versuche es dann erneut.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker wurde beendet. Lares wartet darauf und macht dann weiter.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Der Datenträger ist voll. Schaffe Platz auf dem Laufwerk mit den Docker-Daten und versuche es dann erneut.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Der Datenträger ist voll, deshalb kann Docker nicht laufen. Schaffe Platz auf diesem Laufwerk. Bleibt Docker hängen, wähle „Docker neu starten“. Das schließt auch andere geöffnete Linux-Fenster (WSL).",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "Nicht genug Speicherplatz: Diese Version braucht etwa {needed}, frei sind {free}. Docker speichert Images, die Computer der Bots und Daten in einer Datei auf diesem Laufwerk. Schaffe Platz und versuche es dann erneut.",
 };

@@ -345,4 +345,22 @@ export const IT_MESSAGES: Record<string, string> = {
     "Windows non ha dato il permesso. Riprova e scegli Sì, oppure chiedi all’amministratore di questo computer.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker ha bisogno di WSL in Windows, o di una versione più recente. Esegui wsl --install in PowerShell come amministratore, poi riavvia il computer.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker è aperto ma non risponde. Riavvia Docker chiude anche le altre finestre Linux (WSL) aperte.",
+  "Restart Docker": "Riavvia Docker",
+  "Restarting Docker…": "Riavvio di Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop non si è chiuso. Esci dalla sua icona vicino all’orologio, poi premi Riavvia Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL non si è arrestato. Riavvia il computer, poi riapri Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Impossibile avviare Docker Desktop. Aprilo, poi premi Riprova.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker si è arrestato. Lares lo aspetta, poi continua.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Il disco è pieno. Libera spazio sull’unità che contiene i dati di Docker, poi premi Riprova.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Il disco è pieno, quindi Docker non può funzionare. Libera spazio su questa unità. Se Docker resta bloccato, premi Riavvia Docker, che chiude anche le altre finestre Linux (WSL) aperte.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "Spazio su disco insufficiente: questa versione richiede circa {needed} e sono disponibili {free}. Docker conserva immagini, computer dei bot e dati in un unico file su questa unità. Libera spazio, poi premi Riprova.",
 };

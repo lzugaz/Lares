@@ -6,8 +6,13 @@ import path from "node:path";
 import { bestEffort, getLogger } from "@lares/logging";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { RunDockerResult } from "./docker-cli.js";
-import { dockerSpawnEnv, resolveDockerBinary, runDocker } from "./docker-cli.js";
-import { STACK_PROJECT_NAME, usesLocalDaemon } from "./local-stack.js";
+import {
+  dockerSpawnEnv,
+  resolveDockerBinary,
+  runDocker,
+  STACK_PROJECT_NAME,
+  usesLocalDaemon,
+} from "./docker-cli.js";
 import { versionAtLeast } from "./mac-runtime.js";
 
 const REGISTRY = "ghcr.io/lzugaz/lares";
@@ -33,6 +38,14 @@ async function previousRelease(dir: string, tag: string): Promise<string | undef
   return stored[0];
 }
 
+const version = (tag: string) => tag.slice(1);
+
+const olderReleaseTags = (tags: string[], current: string) =>
+  tags.filter(
+    (tag) =>
+      RELEASE_TAG.test(tag) && tag !== current && versionAtLeast(version(current), version(tag)),
+  );
+
 /**
  * Release tags older than `current`, less the one to keep: the release that ran before, or the
  * newest older one present where none was recorded. Newer and hand-made tags are never listed.
@@ -42,11 +55,7 @@ function obsoleteReleaseTags(
   current: string,
   previous: string | undefined,
 ): string[] {
-  const version = (tag: string) => tag.slice(1);
-  const older = tags.filter(
-    (tag) =>
-      RELEASE_TAG.test(tag) && tag !== current && versionAtLeast(version(current), version(tag)),
-  );
+  const older = olderReleaseTags(tags, current);
   const newest = older.reduce<string | undefined>(
     (best, tag) => (best && versionAtLeast(version(best), version(tag)) ? best : tag),
     undefined,
@@ -71,8 +80,6 @@ async function remove(cli: Cli, args: string[], reference: string) {
 export async function removeOldDockerImages(input: { tag: string; dir: string; docker: Cli }) {
   const { tag, dir, docker } = input;
   if (!RELEASE_TAG.test(tag)) return;
-  const users = (reference: string) =>
-    docker(["ps", "-a", "-q", "--filter", `ancestor=${reference}`]);
   // Only a release seen running retires an older one.
   const running = await docker([
     "ps",
@@ -84,6 +91,21 @@ export async function removeOldDockerImages(input: { tag: string; dir: string; d
   ]);
   if (running.code !== 0 || running.stdout.trim() === "") return;
   const previous = await previousRelease(dir, tag);
+  await removeUnused(docker, (tags) => obsoleteReleaseTags(tags, tag, previous));
+}
+
+/**
+ * Before a release is pulled onto a full disk: every older release that no container uses, also
+ * the one kept for going back. The one that runs now has containers, so it stays.
+ */
+export async function removeImagesBeforeUpdate({ tag, docker }: { tag: string; docker: Cli }) {
+  if (!RELEASE_TAG.test(tag)) return;
+  await removeUnused(docker, (tags) => olderReleaseTags(tags, tag));
+}
+
+async function removeUnused(docker: Cli, obsolete: (tags: string[]) => string[]) {
+  const users = (reference: string) =>
+    docker(["ps", "-a", "-q", "--filter", `ancestor=${reference}`]);
   const containers = await docker([
     "ps",
     "-a",
@@ -101,7 +123,7 @@ export async function removeOldDockerImages(input: { tag: string; dir: string; d
   for (const image of DOCKER_IMAGES) {
     const listed = await docker(["image", "ls", image, "--format", "{{.Tag}}"]);
     if (listed.code !== 0) continue;
-    for (const old of obsoleteReleaseTags(lines(listed.stdout), tag, previous)) {
+    for (const old of obsolete(lines(listed.stdout))) {
       const reference = `${image}:${old}`;
       const used = await users(reference);
       // A stopped computer keeps its image until it is next started and replaced.

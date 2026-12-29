@@ -33,10 +33,24 @@ winget was not used: it may be missing, reports progress only as console text, a
 Setup looks for Docker again by itself. **Check again** looks at once.
 
 - **Lares still asks you to download Docker Desktop after you installed it.** Quit Lares from the tray and open it again, which is needed if you installed Docker into a folder you chose yourself.
+- **Docker is open but not answering.** After three minutes, setup offers **Restart Docker** (see below).
 - **Docker Desktop is not running.** Press **Open Docker Desktop**, accept the service agreement, and wait until Docker says the engine is running.
 - **Docker asks to update WSL, or its engine never starts.** Run `wsl --update` in PowerShell, then restart the computer. If WSL was never set up, run `wsl --install` as an administrator. Virtualization must be on in the BIOS/UEFI.
 - **The installer asks you to restart or sign out.** Do it, then open Lares. Setup carries on from where it was.
 - **Your Windows account cannot use Docker.** Have an administrator run `net localgroup docker-users <your user> /add`, then sign out and back in.
+
+## When Docker stops answering
+
+`device /dev/sdd is not usable: device or resource busy` means Docker's data disk is still attached inside WSL while its engine starts again. A full Windows drive is one way to get there: Docker's disk file cannot grow while an image is unpacked and the engine dies. Other causes are not ruled out.
+
+- Lares never opens Docker Desktop while one of its processes runs, and never ends one.
+- If the engine goes away while Lares downloads or starts its services, setup waits and carries on. Downloaded layers are kept. After two such resumes it shows the failure with **Retry**.
+- **Restart Docker** closes Docker Desktop with `docker desktop stop` (Docker Desktop 4.37 or newer; otherwise setup asks you to quit it), runs `wsl --shutdown`, waits until WSL runs nothing, then opens Docker Desktop. It also closes your other WSL windows. Nothing is unregistered, reset or deleted.
+- Lares does the same by itself at most once each time it runs, and only when `wsl --list --running` shows nothing but Docker's own distributions: one minute after Docker's log reports the busy disk, or after ten minutes of errors with no such report. It never does with less than 1 GB free.
+
+## Disk space before an update
+
+Before downloading a release, Lares adds what the missing images take on disk (about 6.5 GB for an update, 17 GB for a first setup) to 1 GB of headroom, and compares it with the free space on the Windows drive. When that is short it removes the images of older releases that no container uses, including the one otherwise kept for going back, and stops with the needed and free amounts. Space freed inside Docker's disk file is not counted, since Docker may grow the file before using it. The download is cancelled if the drive's free space falls below 1 GB. Nothing is stopped or replaced, so the previous release's containers keep running; the newer app does not open them.
 
 ## Disk space after updates
 

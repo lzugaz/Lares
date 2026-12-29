@@ -333,4 +333,22 @@ export const JA_MESSAGES: Record<string, string> = {
     "Windowsの許可が得られませんでした。もう一度試して「はい」を選ぶか、このコンピュータの管理者に依頼してください。",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "DockerにはWindowsのWSL（またはより新しいバージョン）が必要です。管理者としてPowerShellでwsl --installを実行し、コンピュータを再起動してください。",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Dockerは開いていますが応答がありません。「Dockerを再起動」すると、開いているほかのLinux（WSL）ウィンドウも閉じます。",
+  "Restart Docker": "Dockerを再起動",
+  "Restarting Docker…": "Dockerを再起動しています…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktopが終了しませんでした。時計の近くのアイコンから終了して、「Dockerを再起動」を押してください。",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSLが停止しませんでした。コンピュータを再起動してから、Laresをもう一度開いてください。",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Docker Desktopを起動できませんでした。開いてから「再試行」を押してください。",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Dockerが停止しました。LaresはDockerを待ってから続行します。",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "ディスクがいっぱいです。Dockerのデータがあるドライブの空き容量を増やしてから、「再試行」を押してください。",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "ディスクがいっぱいのため、Dockerを実行できません。このドライブの空き容量を増やしてください。Dockerが応答しないままの場合は「Dockerを再起動」を押してください。開いているほかのLinux（WSL）ウィンドウも閉じます。",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "ディスクの空き容量が足りません。このバージョンには約{needed}必要ですが、空きは{free}です。Dockerはイメージ、ボットのコンピュータ、データをこのドライブの1つのファイルに保存します。空き容量を増やしてから「再試行」を押してください。",
 };

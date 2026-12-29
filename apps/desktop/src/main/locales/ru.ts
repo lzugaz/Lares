@@ -332,4 +332,22 @@ export const RU_MESSAGES: Record<string, string> = {
     "Windows не дала разрешения. Повторите попытку и выберите «Да» или обратитесь к администратору этого компьютера.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker нужен WSL в Windows или его более новая версия. Выполните wsl --install в PowerShell от имени администратора и перезагрузите компьютер.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker открыт, но не отвечает. Перезапуск Docker также закроет другие открытые окна Linux (WSL).",
+  "Restart Docker": "Перезапустить Docker",
+  "Restarting Docker…": "Перезапуск Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop не закрылся. Выйдите из него через значок рядом с часами и нажмите «Перезапустить Docker».",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL не завершил работу. Перезагрузите компьютер и снова откройте Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Не удалось запустить Docker Desktop. Откройте его и нажмите «Повторить».",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker остановился. Lares ждёт его и затем продолжит.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Диск заполнен. Освободите место на диске с данными Docker и нажмите «Повторить».",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Диск заполнен, поэтому Docker не может работать. Освободите место на этом диске. Если Docker так и не отвечает, нажмите «Перезапустить Docker». Это также закроет другие открытые окна Linux (WSL).",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "Недостаточно места на диске: этой версии нужно около {needed}, а доступно {free}. Docker хранит образы, компьютеры ботов и данные в одном файле на этом диске. Освободите место и нажмите «Повторить».",
 };

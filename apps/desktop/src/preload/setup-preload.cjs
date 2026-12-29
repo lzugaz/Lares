@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld("laresSetup", {
   stack: {
     state: () => ipcRenderer.invoke("desktop.setup.stack.state"),
     start: () => ipcRenderer.invoke("desktop.setup.stack.start"),
+    restartDocker: () => ipcRenderer.invoke("desktop.setup.stack.restartDocker"),
     onChange: (listener) => {
       ipcRenderer.on("desktop.setup.stack.changed", (_event, state) => listener(state));
     },

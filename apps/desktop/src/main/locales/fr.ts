@@ -332,4 +332,22 @@ export const FR_MESSAGES: Record<string, string> = {
     "Windows n’a pas donné l’autorisation. Réessayez et choisissez Oui, ou demandez à l’administrateur de cet ordinateur.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker a besoin de WSL sous Windows, ou d’une version plus récente. Exécutez wsl --install dans PowerShell en tant qu’administrateur, puis redémarrez votre ordinateur.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker est ouvert mais ne répond pas. Redémarrer Docker ferme aussi les autres fenêtres Linux (WSL) ouvertes.",
+  "Restart Docker": "Redémarrer Docker",
+  "Restarting Docker…": "Redémarrage de Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop ne s’est pas fermé. Quittez-le depuis son icône près de l’horloge, puis cliquez sur Redémarrer Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL ne s’est pas arrêté. Redémarrez votre ordinateur, puis rouvrez Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Impossible de démarrer Docker Desktop. Ouvrez-le, puis cliquez sur Réessayer.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker s’est arrêté. Lares l’attend, puis continue.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Le disque est plein. Libérez de l’espace sur le lecteur qui contient les données de Docker, puis cliquez sur Réessayer.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Le disque est plein, Docker ne peut donc pas fonctionner. Libérez de l’espace sur ce lecteur. Si Docker reste bloqué, cliquez sur Redémarrer Docker, ce qui ferme aussi les autres fenêtres Linux (WSL) ouvertes.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "Espace disque insuffisant : cette version demande environ {needed} et il reste {free}. Docker conserve les images, les ordinateurs des bots et les données dans un seul fichier sur ce lecteur. Libérez de l’espace, puis cliquez sur Réessayer.",
 };

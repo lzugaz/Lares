@@ -67,6 +67,7 @@ interface Harness {
   startResult: Deferred<DesktopLocalStackState>;
   starts: () => number;
   links: string[];
+  restarts: () => number;
   /** Docker setup calls the page made, and a way to push where the setup stands. */
   dockerCalls: string[];
   pushDockerState: (phase: DesktopDockerSetupState["phase"], message?: string) => void;
@@ -105,6 +106,7 @@ function mount(
   const saveCalls: Array<Deferred<DesktopSetupResult>> = [];
   const links: string[] = [];
   let starts = 0;
+  let restarts = 0;
 
   const bridge: LaresSetup = {
     platform,
@@ -154,6 +156,10 @@ function mount(
         starts += 1;
         return startResult.promise;
       },
+      restartDocker: () => {
+        restarts += 1;
+        return startResult.promise;
+      },
       onChange: (listener) => {
         pushListeners.push(listener);
       },
@@ -174,6 +180,7 @@ function mount(
     resolveCheck: (result) => checkCalls.shift()?.resolve(result),
     startResult,
     starts: () => starts,
+    restarts: () => restarts,
     links,
     dockerCalls,
     pushDockerState: (phase, message) => dockerListener(dockerState(phase, message)),
@@ -629,6 +636,30 @@ describe("setup", () => {
       expect(ui.starts() - before).toBe(starts);
     },
   );
+
+  it("waits for an open Docker Desktop, and restarts a stuck one only when pressed", async () => {
+    const ui = await boot(null, ENGLISH, "win32");
+    submitForm();
+    const starting = { ...stackState("docker-not-running"), dockerDesktop: "starting" as const };
+    ui.startResult.resolve(starting);
+    await flush();
+    ui.resolveStackState(starting);
+    await flush();
+    const button = element<HTMLButtonElement>("continue");
+    expect(button.hidden).toBe(true);
+
+    ui.pushStackState({ ...starting, dockerDesktop: "stuck" });
+    await flush();
+    ui.resolveStackState({ ...starting, dockerDesktop: "stuck" });
+    await flush();
+    expect(button.hidden).toBe(false);
+    expect(button.textContent).toBe("Restart Docker");
+    expect(ui.restarts()).toBe(0);
+    submitForm();
+    await flush();
+    expect(ui.restarts()).toBe(1);
+    expect(ui.links).toEqual([]);
+  });
 
   it("sets Docker up only after a clear yes, and goes on by itself", async () => {
     const ui = await boot(null, ENGLISH, "win32", "idle");

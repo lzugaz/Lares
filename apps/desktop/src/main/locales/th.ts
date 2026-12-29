@@ -312,4 +312,22 @@ export const TH_MESSAGES: Record<string, string> = {
     "Windows ไม่ได้ให้อนุญาต ลองอีกครั้งแล้วเลือก “ใช่” หรือขอผู้ดูแลคอมพิวเตอร์เครื่องนี้",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker ต้องใช้ WSL ใน Windows หรือรุ่นที่ใหม่กว่า เรียกใช้ wsl --install ใน PowerShell ด้วยสิทธิ์ผู้ดูแลระบบ แล้วรีสตาร์ตคอมพิวเตอร์",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker เปิดอยู่แต่ไม่ตอบสนอง การรีสตาร์ต Docker จะปิดหน้าต่าง Linux (WSL) อื่นที่เปิดอยู่ด้วย",
+  "Restart Docker": "รีสตาร์ต Docker",
+  "Restarting Docker…": "กำลังรีสตาร์ต Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop ไม่ได้ปิด ให้ออกจากไอคอนข้างนาฬิกา แล้วกดรีสตาร์ต Docker",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL ไม่ได้ปิดตัว ให้รีสตาร์ตคอมพิวเตอร์ แล้วเปิด Lares อีกครั้ง",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "เริ่ม Docker Desktop ไม่ได้ ให้เปิดเอง แล้วกดลองอีกครั้ง",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker หยุดทำงาน Lares กำลังรออยู่ แล้วจะทำต่อ",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "ดิสก์เต็ม ให้เพิ่มพื้นที่ว่างในไดรฟ์ที่เก็บข้อมูลของ Docker แล้วกดลองอีกครั้ง",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "ดิสก์เต็ม Docker จึงทำงานไม่ได้ ให้เพิ่มพื้นที่ว่างในไดรฟ์นี้ หาก Docker ยังค้าง ให้กดรีสตาร์ต Docker ซึ่งจะปิดหน้าต่าง Linux (WSL) อื่นที่เปิดอยู่ด้วย",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "พื้นที่ดิสก์ไม่พอ: เวอร์ชันนี้ต้องใช้ประมาณ {needed} แต่มี {free} Docker เก็บอิมเมจ คอมพิวเตอร์ของบอต และข้อมูลไว้ในไฟล์เดียวบนไดรฟ์นี้ ให้เพิ่มพื้นที่ว่าง แล้วกดลองอีกครั้ง",
 };

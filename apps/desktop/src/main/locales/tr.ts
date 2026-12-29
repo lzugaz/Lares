@@ -326,4 +326,22 @@ export const TR_MESSAGES: Record<string, string> = {
     "Windows izin vermedi. Yeniden deneyip Evet’i seçin ya da bu bilgisayarın yöneticisine başvurun.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker için Windows’ta WSL ya da daha yeni bir sürümü gerekir. PowerShell’i yönetici olarak açıp wsl --install çalıştırın, sonra bilgisayarınızı yeniden başlatın.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker açık ama yanıt vermiyor. Docker’ı yeniden başlatmak, açık diğer Linux (WSL) pencerelerini de kapatır.",
+  "Restart Docker": "Docker’ı yeniden başlat",
+  "Restarting Docker…": "Docker yeniden başlatılıyor…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop kapanmadı. Saatin yanındaki simgesinden çıkın, ardından Docker’ı yeniden başlat’a basın.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL kapanmadı. Bilgisayarınızı yeniden başlatın, ardından Lares’i tekrar açın.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Docker Desktop başlatılamadı. Uygulamayı açın, ardından Yeniden dene’ye basın.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker durdu. Lares onu bekliyor, sonra devam edecek.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Disk dolu. Docker verilerinin bulunduğu sürücüde yer açın, ardından Yeniden dene’ye basın.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Disk dolu olduğu için Docker çalışamıyor. Bu sürücüde yer açın. Docker takılı kalırsa Docker’ı yeniden başlat’a basın; bu, açık diğer Linux (WSL) pencerelerini de kapatır.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "Yeterli disk alanı yok: bu sürüm yaklaşık {needed} istiyor, {free} var. Docker imajları, botların bilgisayarlarını ve verileri bu sürücüdeki tek bir dosyada tutar. Yer açın, ardından Yeniden dene’ye basın.",
 };

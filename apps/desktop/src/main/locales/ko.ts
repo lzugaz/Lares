@@ -325,4 +325,22 @@ export const KO_MESSAGES: Record<string, string> = {
     "Windows에서 권한을 받지 못했습니다. 다시 시도해 ‘예’를 선택하거나 이 컴퓨터의 관리자에게 요청하세요.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker에는 Windows의 WSL 또는 더 새로운 버전이 필요합니다. 관리자 권한 PowerShell에서 wsl --install을 실행한 다음 컴퓨터를 다시 시작하세요.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker가 열려 있지만 응답하지 않습니다. Docker를 다시 시작하면 열려 있는 다른 Linux(WSL) 창도 닫힙니다.",
+  "Restart Docker": "Docker 다시 시작",
+  "Restarting Docker…": "Docker를 다시 시작하는 중…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop이 종료되지 않았습니다. 시계 옆의 아이콘에서 종료한 다음 Docker 다시 시작을 누르세요.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL이 종료되지 않았습니다. 컴퓨터를 다시 시작한 다음 Lares를 다시 여세요.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Docker Desktop을 시작할 수 없습니다. 직접 연 다음 다시 시도를 누르세요.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker가 중지되었습니다. Lares가 기다렸다가 이어서 진행합니다.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "디스크가 가득 찼습니다. Docker 데이터가 있는 드라이브의 공간을 확보한 다음 다시 시도를 누르세요.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "디스크가 가득 차서 Docker를 실행할 수 없습니다. 이 드라이브의 공간을 확보하세요. Docker가 계속 멈춰 있으면 Docker 다시 시작을 누르세요. 열려 있는 다른 Linux(WSL) 창도 닫힙니다.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "디스크 공간이 부족합니다. 이 버전에는 약 {needed}가 필요하지만 {free}만 있습니다. Docker는 이미지, 봇의 컴퓨터, 데이터를 이 드라이브의 파일 하나에 저장합니다. 공간을 확보한 다음 다시 시도를 누르세요.",
 };

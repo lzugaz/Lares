@@ -322,4 +322,22 @@ export const HE_MESSAGES: Record<string, string> = {
     "Windows לא נתן אישור. נסו שוב ובחרו «כן», או פנו למנהל המחשב.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker צריך את WSL ב-Windows, או גרסה חדשה יותר שלו. הריצו wsl --install ב-PowerShell כמנהל מערכת, ואז הפעילו מחדש את המחשב.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker פתוח אבל לא מגיב. הפעלה מחדש של Docker סוגרת גם חלונות Linux ‏(WSL) פתוחים אחרים.",
+  "Restart Docker": "הפעלת Docker מחדש",
+  "Restarting Docker…": "מפעיל את Docker מחדש…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop לא נסגר. צאו ממנו דרך הסמל שליד השעון, ואז לחצו על ״הפעלת Docker מחדש״.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL לא כובה. הפעילו מחדש את המחשב ואז פתחו שוב את Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "לא ניתן להפעיל את Docker Desktop. פתחו אותו ואז לחצו על ״ניסיון חוזר״.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker נעצר. Lares ממתין לו ואז ממשיך.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "הדיסק מלא. פנו מקום בכונן שמכיל את הנתונים של Docker, ואז לחצו על ״ניסיון חוזר״.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "הדיסק מלא ולכן Docker לא יכול לפעול. פנו מקום בכונן הזה. אם Docker נשאר תקוע, לחצו על ״הפעלת Docker מחדש״, שסוגרת גם חלונות Linux ‏(WSL) פתוחים אחרים.",
+  "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.":
+    "אין מספיק מקום בדיסק: הגרסה הזו צריכה בערך {needed} ויש {free}. Docker שומר את התמונות, המחשבים של הבוטים והנתונים בקובץ אחד בכונן הזה. פנו מקום ואז לחצו על ״ניסיון חוזר״.",
 };

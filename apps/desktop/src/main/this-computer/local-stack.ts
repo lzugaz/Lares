@@ -12,7 +12,13 @@ import {
   composeSupportsWaitTimeout,
   dockerSpawnEnv,
   resolveDockerBinary,
+  STACK_PROJECT_NAME,
+  composeSupportsPullPolicy as supportsPullPolicy,
+  usesLocalDaemon,
 } from "./docker-cli.js";
+import type { DockerDesktopControl } from "./docker-setup/restart.js";
+import { makeRoom, stopWhenFull } from "./docker-space.js";
+import { DockerWait } from "./docker-wait.js";
 import { defaultSleep } from "./native-stack-processes.js";
 import type { ModelEngine } from "./ollama-engine.js";
 import { engineProgress, managedEngineEnv } from "./ollama-engine.js";
@@ -30,7 +36,7 @@ import { initialStackState, reduceStackState, STACK_OUTPUT_LINES } from "./stack
 import { StallWatch } from "./stall-watch.js";
 
 export const STACK_DIR_NAME = "stack";
-export const STACK_PROJECT_NAME = "lares-desktop";
+export { STACK_PROJECT_NAME };
 export const STACK_COMPOSE_FILE = "docker-compose.images.yml";
 export const STACK_ENV_TEMPLATE = ".env.images.example";
 export const STACK_ENV_FILE = ".env";
@@ -86,9 +92,9 @@ const DOCKER_INFO_TIMEOUT_MS = 20_000;
 const PULL_TIMEOUT_MS = 30 * 60_000;
 const UP_TIMEOUT_MS = (COMPOSE_WAIT_TIMEOUT_S + 60) * 1_000;
 const LOGS_TIMEOUT_MS = 15_000;
+/** Removing images walks the whole store. */
+const TIDY_TIMEOUT_MS = 120_000;
 const STOP_TIMEOUT_MS = 90_000;
-/** After this long, a Docker app setup opened has likely quit or is waiting on the person. */
-const DOCKER_APP_START_GRACE_MS = 90_000;
 const MAX_STACK_TOKEN_BYTES = 1024;
 
 /** The compose project lives under the app's user data, next to the `.env` it generates. */
@@ -107,6 +113,8 @@ export function stackResourceDir(input: {
 }
 
 const STABLE_VERSION = /^\d+\.\d+\.\d+$/;
+const isReleaseTag = (tag: string) => tag.startsWith("v") && STABLE_VERSION.test(tag.slice(1));
+const PULL_MISSING = ["--policy", "missing"];
 
 /**
  * Installed builds pin images to their own version so the DMG and the multi-arch
@@ -263,6 +271,10 @@ export function stackFailureMessage(
       return t("Could not reach the image registry. Check the internet connection, then retry.");
     case "daemon-down":
       return t("Docker stopped answering. Start Docker, then retry.");
+    case "disk-full":
+      return t(
+        "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.",
+      );
     case "socket-permission":
       return dockerGroupHint(platform);
     case "compose-missing":
@@ -278,6 +290,11 @@ export function stackFailureMessage(
 
 function failureKind(result: RunDockerResult): DockerFailureKind {
   return classifyDockerFailure(`${result.stdout}\n${result.stderr}`);
+}
+
+function lostKind(lost: "gave-up" | "disk-full" | "other"): DockerFailureKind | null {
+  if (lost === "gave-up") return "daemon-down";
+  return lost === "disk-full" ? "disk-full" : null;
 }
 
 /** runDocker exits 130 after an abort; that is a quit or Stop, not a docker failure. */
@@ -300,6 +317,8 @@ export interface LocalStackDeps extends StackAliasDeps {
   launchDockerApp?: (binary: string) => Promise<string | null>;
   /** Windows only: false when Docker Desktop's WSL is missing or too old. */
   wslReady?: () => Promise<boolean>;
+  /** Windows only: whether Docker Desktop runs, and restarting it. */
+  dockerDesktop?: DockerDesktopControl;
   now?: () => number;
   stackDir: string;
   resourceDir: string;
@@ -329,6 +348,8 @@ export interface StackController {
   start(): Promise<DesktopLocalStackState>;
   stop(): Promise<DesktopLocalStackState>;
   abort(): void;
+  /** The person's press of Restart Docker: restarts it, then starts the stack. */
+  restartDocker?(): Promise<DesktopLocalStackState>;
 }
 
 /**
@@ -472,8 +493,6 @@ export class LocalStackController extends StackLifecycle {
   private currentPhoneAccess: DesktopPhoneAccessConfig = DEFAULT_PHONE_ACCESS;
   private currentLanIp: string | null = null;
   private currentStackEnv = new Map<string, string>();
-  /** Set once setup has tried to start the Docker app, so a re-check never reopens it on top of the person's work. */
-  private dockerAppLaunch: { app: string | null; at: number } | undefined;
   /** True once `compose up` may have left containers running, or a launch probe confirmed
    * a reusable stack; retries and failures keep it, and only a successful stop clears it. */
   private managedStackMayRun = false;
@@ -481,8 +500,14 @@ export class LocalStackController extends StackLifecycle {
    * that success cannot record reuse afterwards, and a failed stop keeps the stack a candidate. */
   private stopGeneration = 0;
 
+  private readonly dockerWait: DockerWait;
+
   constructor(private readonly deps: LocalStackDeps) {
     super(deps.imageTag, deps.localWebUrl, deps.onState, deps, () => stallMessage(deps.platform));
+    this.dockerWait = new DockerWait(deps, path.join(deps.stackDir, STACK_COMPOSE_FILE), {
+      push: (event) => this.push(event),
+      docker: (binary, args, signal) => this.docker(binary, args, DOCKER_INFO_TIMEOUT_MS, signal),
+    });
   }
 
   /**
@@ -497,6 +522,13 @@ export class LocalStackController extends StackLifecycle {
 
   protected recordAliasOwnership() {
     this.managedStackMayRun = true;
+  }
+
+  async restartDocker(): Promise<DesktopLocalStackState> {
+    if (!this.dockerWait.askForRestart()) return this.start();
+    await this.start();
+    // A look that was already past Docker's restart was in flight; the press still counts.
+    return this.dockerWait.restartAsked() ? this.start() : this.current;
   }
 
   /** Fast path for launch: only a stack with our private token and desired image may be reused. */
@@ -598,6 +630,7 @@ export class LocalStackController extends StackLifecycle {
       });
       return;
     }
+    if (!(await this.dockerWait.restartIfAsked(binary, signal))) return;
     const version = await this.docker(
       binary,
       ["compose", "version", "--short"],
@@ -639,33 +672,10 @@ export class LocalStackController extends StackLifecycle {
         this.push({ type: "docker-not-running", message: dockerGroupHint(this.deps.platform) });
         return;
       }
-      const now = this.deps.now ?? Date.now;
-      if (this.dockerAppLaunch === undefined) {
-        // A daemon chosen by DOCKER_HOST or another context is not the app behind this CLI.
-        const app = usesLocalDaemon(this.deps.env)
-          ? ((await this.deps.launchDockerApp?.(binary)) ?? null)
-          : null;
-        this.dockerAppLaunch = { app, at: now() };
-      }
-      const { app, at } = this.dockerAppLaunch;
-      const starting = app !== null && now() - at < DOCKER_APP_START_GRACE_MS;
-      // A missing WSL is the one cause setup can name, so it is named before the general help.
-      const wslMissing =
-        !starting && this.deps.platform === "win32" && (await this.deps.wslReady?.()) === false;
-      this.push({
-        type: "docker-not-running",
-        message: starting
-          ? t("Starting {app}…", { app })
-          : wslMissing
-            ? t(
-                "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.",
-              )
-            : notRunningMessage(this.deps.platform),
-      });
+      await this.dockerWait.unanswered(binary, info.code, signal);
       return;
     }
-    // Docker answered; if it is quit later, the next start may open it again.
-    this.dockerAppLaunch = undefined;
+    this.dockerWait.answered();
     if (composeMissing) {
       this.push({ type: "failed", message: composeMissingMessage() });
       return;
@@ -692,15 +702,45 @@ export class LocalStackController extends StackLifecycle {
     const imagesCached = await this.hasLocalReleaseImages(binary, signal);
     if (signal.aborted) return this.push({ type: "failed", message: startInterrupted() });
     if (!imagesCached) {
+      const releaseTag = isReleaseTag(this.deps.imageTag);
+      const short = releaseTag ? await this.shortOfSpace(binary, signal) : null;
+      if (signal.aborted) return this.push({ type: "failed", message: startInterrupted() });
+      if (short) return this.push({ type: "failed", message: notEnoughSpaceMessage(short) });
       this.push({ type: "pull-start" });
-      const pulled = await this.compose(binary, ["pull"], PULL_TIMEOUT_MS, signal);
+      // One image at a time, which needs less memory to unpack. A release's images never change,
+      // so one already here is not asked for again: a pull that was cut off goes on from there.
+      const { result: pulled, full } = await stopWhenFull(
+        usesLocalDaemon(this.deps.env) ? this.deps.dockerDesktop?.freeBytes : undefined,
+        signal,
+        (watched) =>
+          this.compose(
+            binary,
+            ["pull", ...(releaseTag && supportsPullPolicy(version.stdout) ? PULL_MISSING : [])],
+            PULL_TIMEOUT_MS,
+            watched,
+            { COMPOSE_PARALLEL_LIMIT: "1" },
+          ),
+      );
+      // Stopped before the drive is full, which the engine may not survive.
+      if (full && !signal.aborted)
+        return this.push({
+          type: "failed",
+          message: stackFailureMessage(
+            "disk-full",
+            "pulling",
+            this.deps.imageTag,
+            this.deps.platform,
+          ),
+        });
       if (interrupted(signal, pulled))
         return this.push({ type: "failed", message: startInterrupted() });
       if (pulled.code !== 0) {
+        const lost = await this.dockerWait.lost(binary, pulled, signal);
+        if (lost === "waiting") return;
         this.push({
           type: "failed",
           message: stackFailureMessage(
-            failureKind(pulled),
+            lostKind(lost) ?? failureKind(pulled),
             "pulling",
             this.deps.imageTag,
             this.deps.platform,
@@ -732,12 +772,14 @@ export class LocalStackController extends StackLifecycle {
     }
     if (interrupted(signal, up)) return this.push({ type: "failed", message: startInterrupted() });
     if (up.code !== 0) {
+      const lost = await this.dockerWait.lost(binary, up, signal);
+      if (lost === "waiting") return;
       // Best effort: recent service logs usually name the failing service.
       await this.compose(binary, ["logs", "--tail", "30", "--no-color"], LOGS_TIMEOUT_MS, signal);
       this.push({
         type: "failed",
         message: stackFailureMessage(
-          failureKind(up),
+          lostKind(lost) ?? failureKind(up),
           "starting",
           this.deps.imageTag,
           this.deps.platform,
@@ -765,6 +807,7 @@ export class LocalStackController extends StackLifecycle {
           path.join(this.deps.stackDir, STACK_PHONE_ACCESS_APPLIED_FILE),
           phoneAccessStackIdentity(this.currentPhoneAccess),
         );
+        this.dockerWait.ready();
         this.push({ type: "ready" });
         return;
       }
@@ -781,8 +824,7 @@ export class LocalStackController extends StackLifecycle {
 
   private async hasLocalReleaseImages(binary: string, signal: AbortSignal): Promise<boolean> {
     // Moving tags must still check the registry for newer images.
-    if (!this.deps.imageTag.startsWith("v") || !STABLE_VERSION.test(this.deps.imageTag.slice(1)))
-      return false;
+    if (!isReleaseTag(this.deps.imageTag)) return false;
     const config = await this.compose(
       binary,
       ["config", "--images"],
@@ -801,11 +843,36 @@ export class LocalStackController extends StackLifecycle {
     return !interrupted(signal, inspected) && inspected.code === 0;
   }
 
+  /** Windows: says how much is missing for the images still to pull. */
+  private async shortOfSpace(binary: string, signal: AbortSignal) {
+    const desktop = this.deps.dockerDesktop;
+    if (!desktop || !usesLocalDaemon(this.deps.env)) return null;
+    const config = await this.compose(
+      binary,
+      ["config", "--images"],
+      DOCKER_INFO_TIMEOUT_MS,
+      signal,
+    );
+    if (config.code !== 0) return null;
+    return makeRoom({
+      images: [...new Set(config.stdout.split(/\s+/).filter(Boolean))],
+      tag: this.deps.imageTag,
+      freeBytes: desktop.freeBytes,
+      docker: (args) => this.docker(binary, args, TIDY_TIMEOUT_MS, signal),
+    });
+  }
+
   private hostConfigIdentity() {
     return createHash("sha256").update(JSON.stringify(this.deps.hostComputer)).digest("hex");
   }
 
-  private docker(binary: string, args: string[], timeoutMs: number, signal?: AbortSignal) {
+  private docker(
+    binary: string,
+    args: string[],
+    timeoutMs: number,
+    signal?: AbortSignal,
+    extraEnv: Record<string, string> = {},
+  ) {
     const phoneNet = phoneAccessStackEnv(
       this.currentPhoneAccess,
       this.currentWebUrl,
@@ -856,6 +923,7 @@ export class LocalStackController extends StackLifecycle {
         WEB_ORIGIN: this.currentWebUrl,
         API_URL: this.currentWebUrl,
         COMPOSE_PROGRESS: "plain",
+        ...extraEnv,
       }),
       timeoutMs,
       signal,
@@ -863,7 +931,13 @@ export class LocalStackController extends StackLifecycle {
     });
   }
 
-  private compose(binary: string, args: string[], timeoutMs: number, signal?: AbortSignal) {
+  private compose(
+    binary: string,
+    args: string[],
+    timeoutMs: number,
+    signal?: AbortSignal,
+    extraEnv?: Record<string, string>,
+  ) {
     return this.docker(
       binary,
       [
@@ -878,6 +952,7 @@ export class LocalStackController extends StackLifecycle {
       ],
       timeoutMs,
       signal,
+      extraEnv,
     );
   }
 }
@@ -892,28 +967,15 @@ const stallMessage = (platform: string) =>
         "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.",
       );
 
+const gigabytes = (bytes: number) => `${(bytes / 1e9).toFixed(1)} GB`;
+
+const notEnoughSpaceMessage = (short: { needed: number; available: number }) =>
+  t(
+    "Not enough disk space: this version needs about {needed} and there is {free}. Docker keeps images, bots’ computers and data in one file on this drive. Free up space, then press Retry.",
+    { needed: gigabytes(short.needed), free: gigabytes(short.available) },
+  );
+
 const composeMissingMessage = () =>
   t(
     "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.",
   );
-
-/** Contexts Docker Desktop and OrbStack create for their own local daemon. */
-const LOCAL_DOCKER_CONTEXTS = new Set(["default", "desktop-linux", "orbstack"]);
-
-export function usesLocalDaemon(env: NodeJS.ProcessEnv): boolean {
-  if (env.DOCKER_HOST?.trim()) return false;
-  const context = env.DOCKER_CONTEXT?.trim();
-  return !context || LOCAL_DOCKER_CONTEXTS.has(context);
-}
-
-/** Linux runs Docker Engine as a service, which is started rather than opened. */
-function notRunningMessage(platform: string): string {
-  if (platform === "linux")
-    return t("Docker is installed but not running. Start the Docker service to continue.");
-  // A fresh install on Windows usually waits on one of these.
-  return platform === "win32"
-    ? t(
-        "Docker Desktop is not running yet. Open it and accept its terms. If it asks to update WSL, run wsl --update in PowerShell. If it asks you to restart, restart your computer.",
-      )
-    : t("Docker is installed but not running. Open it to continue.");
-}
