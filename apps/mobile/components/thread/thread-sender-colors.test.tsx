@@ -1,4 +1,5 @@
 import {
+  botLookWithStyle,
   continuedSenderMessageIds,
   resolvePersonaColorDef,
   shouldShowBotSenderName,
@@ -169,6 +170,27 @@ it.each(["text", "image"] as const)("keeps per-bot sender colours on %s messages
     }
     expect(html).toContain(">Sender</span>");
   }
+});
+
+it("colors the sender like its avatar, and leaves a white bot's name readable", () => {
+  const label = (color: string) =>
+    renderToStaticMarkup(
+      <Bubble
+        groupId="group"
+        showBotSenderName
+        bots={[{ id: "bot-a", color } as MobileBot]}
+        members={[{ botId: "bot-a", name: "Sender" }] as MobileSnapshot["members"]}
+        message={{
+          id: "message",
+          role: "bot",
+          botId: "bot-a",
+          blocks: [{ kind: "text", text: "Hello" }],
+        }}
+      />,
+    );
+  const violet = botColors[1]!;
+  expect(label(botLookWithStyle(violet, "temple"))).toContain(`color:${violet}`);
+  expect(label(botLookWithStyle("#FFFFFF", "temple"))).not.toContain("color:#FFFFFF");
 });
 
 it.each(["text", "image"] as const)(

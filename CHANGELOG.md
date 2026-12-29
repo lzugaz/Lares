@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Phone: every bot name can be read.** Names in group chats and mentions take the color of the bot's avatar, and a white bot's name is no longer white on white.
+
 ## [0.1.20] - 2026-12-29
 
 ### Changed

@@ -1,6 +1,7 @@
-import { previewMessageText as previewText, resolvePersonaColorDef } from "@lares/core";
+import { previewMessageText as previewText } from "@lares/core";
 import { t } from "@lingui/core/macro";
 import type { MobileBot, MobileMessage, MobileSnapshot } from "../api/mobile-types";
+import { botNameColor } from "../bots/bot-avatar";
 
 export function previewMessageText(message: MobileMessage): string {
   return previewText(message, {
@@ -20,7 +21,7 @@ export function speakerColorFor(
   const raw =
     bots.find((bot) => bot.id === botId)?.color ??
     members?.find((member) => member.botId === botId)?.color;
-  return resolvePersonaColorDef(botId, raw).hex;
+  return botNameColor(raw ?? "", botId);
 }
 
 export { botDisplayName } from "@lares/core";

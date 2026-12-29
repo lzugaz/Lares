@@ -1,9 +1,9 @@
 import type { BotAvatarSet } from "@lares/contracts";
 import type { ChildBotBlock } from "@lares/core";
-import { resolvePersonaColorDef } from "@lares/core";
 import type { ColorTokens } from "@lares/ui-tokens";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { botNameColor } from "../../lib/bots/bot-avatar";
 import { MessageMentionsContext } from "../../lib/messages/message-mentions";
 import { BotAvatar } from "../bots/bot-avatar";
 import { NativeSymbol } from "../native/native-symbol";
@@ -30,7 +30,7 @@ export function BotMention({
       accessibilityRole={live ? "link" : undefined}
       onPress={live ? () => onOpenBot(block.botId, block.name) : undefined}
       style={{
-        color: live ? resolvePersonaColorDef(block.botId, color).hex : tokens.foreground,
+        color: (live && botNameColor(color, block.botId)) || tokens.foreground,
         fontWeight: "500",
       }}
     >
@@ -57,8 +57,10 @@ export function MessageMentions({
   mentions,
   colorOf,
   onOpenBot,
+  plainColor,
   children,
 }: {
+  plainColor: string;
   mentions: readonly ChildBotBlock[];
   colorOf: (botId: string) => string | undefined;
   onOpenBot: (botId: string, name: string) => void;
@@ -69,7 +71,7 @@ export function MessageMentions({
     const color = colorOf(id);
     if (block?.status !== "created" || !color) return undefined;
     return {
-      color: resolvePersonaColorDef(id, color).hex,
+      color: botNameColor(color, id) ?? plainColor,
       open: () => onOpenBot(block.botId, block.name),
     };
   };
