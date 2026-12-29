@@ -79,22 +79,24 @@ The server the desktop app runs under **This computer** is loopback-only by defa
 (`http://127.0.0.1:45173`, or another free loopback port). Only the desktop app window can create
 accounts on it, so other devices can never register a new account.
 
-On an always-on computer, you can explicitly turn on **Phone access** in desktop
-**Settings → Computers**:
+On an always-on computer, you can explicitly turn on **Phone access → Allow phones to connect** in
+desktop **Settings → Computers**. Phones then connect directly on your home network and through an
+end-to-end encrypted [relay](./phone-relay.md) elsewhere, with one pairing for both, while the
+computer is awake. The web proxy stays on `127.0.0.1`.
 
-- **Same network**: binds only the web proxy port on your LAN (`0.0.0.0`) so phones on the same
-  Wi-Fi can reach `http://<LAN-IP>:<port>` over plain HTTP. The API, database, Docker supervisor,
-  and host computer services remain loopback-only. Works only on the local network.
-- **Away from home**: the phone connects through an end-to-end encrypted [relay](./phone-relay.md), or
-  directly on your home network. The web proxy stays on `127.0.0.1`. Under **Advanced**, an `https://` address
-  you already route to that loopback port (for example `tailscale serve --bg <port>` or your own
-  HTTPS reverse proxy) can be used instead.
+Two other ways are under **Advanced**. Changing how phones connect means pairing them again.
+
+- **Same network only**: nothing goes through the relay. It binds only the web proxy port on your LAN
+  (`0.0.0.0`) so phones on the same Wi-Fi can reach `http://<LAN-IP>:<port>` over plain HTTP. The
+  API, database, Docker supervisor, and host computer services remain loopback-only.
+- **Your own HTTPS address**: an `https://` address you already route to the loopback port (for
+  example `tailscale serve --bg <port>` or your own HTTPS reverse proxy).
 
 Once enabled, choose **Pair phone** to generate a single-use QR code and `lares://pair` link
 (valid for 5 minutes, hashed at rest, and scoped to your signed-in account). Scan the QR code on
 iOS or Android, or paste the link in **Use a custom server → Pair with computer**, confirm the
 server address, and connect. You can disconnect individual phones from **Settings → Computers**, or
-switch **Phone access** back to **Off** to revoke all paired phones and return the stack to
+switch **Allow phones to connect** off to revoke all paired phones and return the stack to
 loopback-only.
 
 ## Mobile push notifications

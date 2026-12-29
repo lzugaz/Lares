@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "平均"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "外出先"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "「外出先」は現在利用できません。このコンピューターのインターネット接続を確認して、あとでもう一度お試しください。"
 
@@ -2814,6 +2810,10 @@ msgstr "サーバを変更"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "変更履歴"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "接続方法を変えると、スマートフォンのペアリングをやり直す必要があります。"
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7299,10 +7299,6 @@ msgstr "アップグレード方法"
 msgid "How will you use Lares?"
 msgstr "Laresをどのように使いますか？"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "HTTPS サーバーアドレス"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "HTTPS URL"
@@ -7812,6 +7808,10 @@ msgstr "ボットの作業中はこのコンピュータをスリープさせな
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "ツールの結果をそのまま保持"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "何もリレーを経由しません。"
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9800,6 @@ msgstr "OAuthクライアントシークレット（任意）"
 msgid "OAuth connection failed"
 msgstr "OAuth接続に失敗しました"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10536,10 +10535,6 @@ msgstr "電話"
 msgid "Phone access"
 msgstr "スマートフォンからのアクセス"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "スマートフォンのアクセスモード"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "電話"
@@ -10561,8 +10556,12 @@ msgid "Phone pairing QR code"
 msgstr "スマートフォンのペアリング用 QR コード"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "このコンピュータが起動している間、スマートフォンはどこからでも暗号化して接続できます。"
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "このコンピューターがスリープしていない間、スマートフォンは自宅では直接、外出先では暗号化されたリレー経由で接続します。"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "スマートフォンは独自のHTTPSアドレス経由で接続します。"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11289,7 @@ msgstr "報告済みとスキップした項目を記憶する"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11969,8 @@ msgid "Same model for every bot"
 msgstr "すべてのボットで同じモデルを使用"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "同じネットワーク"
+msgid "Same network only"
+msgstr "同じネットワークのみ"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15776,6 +15776,10 @@ msgstr "他のスペースは非公開のままです"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "自分のAI"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "独自のHTTPSアドレス"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

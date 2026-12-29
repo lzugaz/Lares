@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "Trung bình"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Khi ở xa nhà"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "“Khi ở xa nhà” hiện chưa dùng được. Hãy kiểm tra kết nối internet của máy tính này rồi thử lại sau."
 
@@ -2814,6 +2810,10 @@ msgstr "Đổi máy chủ"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Nhật ký thay đổi"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Đổi cách điện thoại kết nối nghĩa là phải ghép đôi lại."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7299,10 +7299,6 @@ msgstr "Cách nâng cấp"
 msgid "How will you use Lares?"
 msgstr "Bạn sẽ dùng Lares để làm gì?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "Địa chỉ máy chủ HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7812,6 +7808,10 @@ msgstr "Giữ máy tính này thức khi bot đang làm việc"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Giữ nguyên kết quả công cụ"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Không có gì đi qua máy chuyển tiếp."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9800,6 @@ msgstr "OAuth client secret (tuỳ chọn)"
 msgid "OAuth connection failed"
 msgstr "Kết nối OAuth thất bại"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10536,10 +10535,6 @@ msgstr "Điện thoại"
 msgid "Phone access"
 msgstr "Quyền truy cập từ điện thoại"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Chế độ truy cập từ điện thoại"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Cuộc gọi điện thoại"
@@ -10561,8 +10556,12 @@ msgid "Phone pairing QR code"
 msgstr "Mã QR ghép nối điện thoại"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "Điện thoại kết nối từ mọi nơi, được mã hóa, khi máy tính này đang bật."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "Điện thoại kết nối trực tiếp khi ở nhà và qua máy chuyển tiếp được mã hóa khi ở nơi khác, khi máy tính này đang thức."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "Điện thoại kết nối qua địa chỉ HTTPS riêng của bạn."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11289,7 @@ msgstr "Ghi nhớ các mục đã báo cáo và đã bỏ qua"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11969,8 @@ msgid "Same model for every bot"
 msgstr "Cùng một mô hình cho mọi trợ lý"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Cùng mạng"
+msgid "Same network only"
+msgstr "Chỉ cùng mạng"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15776,6 +15776,10 @@ msgstr "Các không gian khác của bạn vẫn riêng tư"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI của riêng bạn"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Địa chỉ HTTPS riêng của bạn"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

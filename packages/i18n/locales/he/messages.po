@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "ממוצע"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "מחוץ לבית"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "„מחוץ לבית” אינו זמין כרגע. בדקו את חיבור האינטרנט של המחשב הזה ונסו שוב מאוחר יותר."
 
@@ -2814,6 +2810,10 @@ msgstr "החלפת שרת"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "יומן שינויים"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "שינוי אופן החיבור של הטלפונים מחייב לצמד אותם מחדש."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7299,10 +7299,6 @@ msgstr "איך לשדרג"
 msgid "How will you use Lares?"
 msgstr "איך Lares ישמש אותך?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "כתובת שרת HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "כתובת URL של HTTPS"
@@ -7812,6 +7808,10 @@ msgstr "להשאיר את המחשב הזה ער בזמן שהבוטים עוב�
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "שמירת תוצאות כלים במלואן"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "שום דבר לא עובר דרך הממסר."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9800,6 @@ msgstr "סוד לקוח OAuth (אופציונלי)"
 msgid "OAuth connection failed"
 msgstr "חיבור OAuth נכשל"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10536,10 +10535,6 @@ msgstr "טלפון"
 msgid "Phone access"
 msgstr "גישה מטלפונים"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "מצב גישה מטלפונים"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "שיחת טלפון"
@@ -10561,8 +10556,12 @@ msgid "Phone pairing QR code"
 msgstr "קוד QR לצימוד טלפון"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "טלפונים מתחברים מכל מקום, בהצפנה, כל עוד המחשב הזה ער."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "בבית הטלפונים מתחברים ישירות, ובמקומות אחרים דרך ממסר מוצפן, כל עוד המחשב הזה ער."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "הטלפונים מתחברים דרך כתובת ה-HTTPS שלך."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11289,7 @@ msgstr "לזכור פריטים שדווחו ושדולגו"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11969,8 @@ msgid "Same model for every bot"
 msgstr "אותו מודל לכל בוט"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "אותה רשת"
+msgid "Same network only"
+msgstr "אותה רשת בלבד"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15776,6 +15776,10 @@ msgstr "המרחבים האחרים שלך נשארים פרטיים"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI משלך"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "כתובת HTTPS משלך"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

@@ -2157,10 +2157,6 @@ msgid "Average"
 msgstr "Rata-rata"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Di luar rumah"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "“Di luar rumah” belum tersedia saat ini. Periksa koneksi internet komputer ini dan coba lagi nanti."
 
@@ -2808,6 +2804,10 @@ msgstr "Ubah server"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Log perubahan"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Mengubah cara ponsel terhubung berarti ponsel harus dipasangkan lagi."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7293,10 +7293,6 @@ msgstr "Cara upgrade"
 msgid "How will you use Lares?"
 msgstr "Bagaimana Anda akan menggunakan Lares?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "Alamat server HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7806,6 +7802,10 @@ msgstr "Jaga komputer ini tetap aktif saat bot bekerja"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Pertahankan hasil alat secara utuh"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Tidak ada yang melewati relay."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9794,7 +9794,6 @@ msgstr "Rahasia klien OAuth (opsional)"
 msgid "OAuth connection failed"
 msgstr "Koneksi OAuth gagal"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10530,10 +10529,6 @@ msgstr "Telepon"
 msgid "Phone access"
 msgstr "Akses ponsel"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Mode akses ponsel"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Panggilan telepon"
@@ -10555,8 +10550,12 @@ msgid "Phone pairing QR code"
 msgstr "Kode QR untuk memasangkan ponsel"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "Ponsel terhubung dari mana saja, terenkripsi, selama komputer ini menyala."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "Ponsel terhubung langsung di rumah dan lewat relay terenkripsi di tempat lain, selama komputer ini aktif."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "Ponsel terhubung lewat alamat HTTPS Anda sendiri."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11284,6 +11283,7 @@ msgstr "Ingat item yang dilaporkan dan dilewati"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11963,8 +11963,8 @@ msgid "Same model for every bot"
 msgstr "Model yang sama untuk setiap bot"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Jaringan yang sama"
+msgid "Same network only"
+msgstr "Hanya jaringan yang sama"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15770,6 +15770,10 @@ msgstr "Ruang Anda lainnya tetap privat"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI Anda sendiri"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Alamat HTTPS Anda sendiri"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

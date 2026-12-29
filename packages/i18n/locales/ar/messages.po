@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "المتوسط"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "خارج المنزل"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "«خارج المنزل» غير متاح الآن. تحقّق من اتصال هذا الكمبيوتر بالإنترنت وأعد المحاولة لاحقًا."
 
@@ -2814,6 +2810,10 @@ msgstr "تغيير الخادم"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "سجل التغييرات"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "تغيير طريقة اتصال الهواتف يعني إقرانها من جديد."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7299,10 +7299,6 @@ msgstr "كيفية الترقية"
 msgid "How will you use Lares?"
 msgstr "كيف ستستخدم Lares؟"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "عنوان خادم HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "عنوان URL بـ HTTPS"
@@ -7812,6 +7808,10 @@ msgstr "إبقاء هذا الكمبيوتر مستيقظًا أثناء عمل 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "الإبقاء على نتائج الأدوات كاملة"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "لا يمر أي شيء عبر المُرحِّل."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9800,6 @@ msgstr "سر عميل OAuth (اختياري)"
 msgid "OAuth connection failed"
 msgstr "فشل اتصال OAuth"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10536,10 +10535,6 @@ msgstr "الهاتف"
 msgid "Phone access"
 msgstr "وصول الهواتف"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "وضع وصول الهواتف"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "مكالمة هاتفية"
@@ -10561,8 +10556,12 @@ msgid "Phone pairing QR code"
 msgstr "رمز QR لإقران الهاتف"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "تتصل الهواتف من أي مكان، بشكل مشفّر، ما دام هذا الكمبيوتر يعمل."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "تتصل الهواتف مباشرة في المنزل، وعبر مُرحِّل مشفَّر في غيره، ما دام هذا الكمبيوتر مستيقظًا."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "تتصل الهواتف عبر عنوان HTTPS الخاص بك."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11289,7 @@ msgstr "تذكّر العناصر المُبلَّغ عنها والمتخطاة
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11969,8 @@ msgid "Same model for every bot"
 msgstr "نفس النموذج لكل بوت"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "الشبكة نفسها"
+msgid "Same network only"
+msgstr "الشبكة نفسها فقط"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15776,6 +15776,10 @@ msgstr "تظل مساحاتك الأخرى خاصة"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "الذكاء الاصطناعي الخاص بك"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "عنوان HTTPS الخاص بك"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

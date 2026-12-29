@@ -127,7 +127,7 @@ your `EXPO_ACCESS_TOKEN`.
 
 ## Reaching your computer away from home
 
-In the desktop app, turn on **Settings → Computers → Phone access → Away from home** and scan the code with the
+In the desktop app, turn on **Settings → Computers → Phone access → Allow phones to connect** and scan the code with the
 app. The phone talks to the computer directly on your home network and through [the relay](./phone-relay.md)
 elsewhere, end to end encrypted. No second app, router change or domain. The computer has to be on, awake, online
 and running Lares. It needs [the relay deployed](./phone-relay.md#deploy-the-projects-relay) and a new native

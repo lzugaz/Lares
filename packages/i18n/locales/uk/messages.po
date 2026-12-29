@@ -2158,10 +2158,6 @@ msgid "Average"
 msgstr "Середнє"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Поза домом"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "«Поза домом» зараз недоступно. Перевірте підключення цього комп’ютера до інтернету та спробуйте пізніше."
 
@@ -2809,6 +2805,10 @@ msgstr "Змінити сервер"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Журнал змін"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Якщо змінити спосіб підключення телефонів, їх доведеться під’єднати в пару знову."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7294,10 +7294,6 @@ msgstr "Як оновити"
 msgid "How will you use Lares?"
 msgstr "Як ви будете користуватися Lares?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "HTTPS-адреса сервера"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7807,6 +7803,10 @@ msgstr "Не присипляти цей комп’ютер, поки боти 
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Передавати результати інструментів повністю"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Нічого не проходить через ретранслятор."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9795,7 +9795,6 @@ msgstr "Секрет клієнта OAuth (необов'язково)"
 msgid "OAuth connection failed"
 msgstr "Не вдалося під'єднати OAuth"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10531,10 +10530,6 @@ msgstr "Телефон"
 msgid "Phone access"
 msgstr "Доступ для телефонів"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Режим доступу для телефонів"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Телефонний виклик"
@@ -10556,8 +10551,12 @@ msgid "Phone pairing QR code"
 msgstr "QR-код для спарювання телефону"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "Телефони підключаються звідусіль із шифруванням, поки цей комп’ютер не спить."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "Удома телефони підключаються напряму, а в інших місцях — через зашифрований ретранслятор, поки цей комп’ютер не спить."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "Телефони підключаються через вашу власну HTTPS-адресу."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11285,6 +11284,7 @@ msgstr "Пам'ятати повідомлені й пропущені елем�
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11964,8 +11964,8 @@ msgid "Same model for every bot"
 msgstr "Одна модель для всіх ботів"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Та сама мережа"
+msgid "Same network only"
+msgstr "Лише в тій самій мережі"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15771,6 +15771,10 @@ msgstr "Ваші інші простори залишаються приватн
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Ваш власний AI"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Ваша власна HTTPS-адреса"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

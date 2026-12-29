@@ -2157,10 +2157,6 @@ msgid "Average"
 msgstr "Media"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Fuori casa"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "“Fuori casa” non è disponibile al momento. Controlla la connessione Internet di questo computer e riprova più tardi."
 
@@ -2808,6 +2804,10 @@ msgstr "Cambia server"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Note di rilascio"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Se cambi il modo in cui i telefoni si collegano, dovrai abbinarli di nuovo."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -7293,10 +7293,6 @@ msgstr "Come effettuare l'upgrade"
 msgid "How will you use Lares?"
 msgstr "Come userai Lares?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "Indirizzo HTTPS del server"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7806,6 +7802,10 @@ msgstr "Mantieni attivo questo computer mentre i bot lavorano"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Mantieni interi i risultati degli strumenti"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Nulla passa dal relay."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9794,7 +9794,6 @@ msgstr "Segreto client OAuth (facoltativo)"
 msgid "OAuth connection failed"
 msgstr "Connessione OAuth non riuscita"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10530,10 +10529,6 @@ msgstr "Telefono"
 msgid "Phone access"
 msgstr "Accesso dei telefoni"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Modalità di accesso dei telefoni"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Chiamata"
@@ -10555,8 +10550,12 @@ msgid "Phone pairing QR code"
 msgstr "Codice QR per associare il telefono"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "I telefoni si collegano da ovunque, in modo cifrato, finché questo computer è attivo."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "I telefoni si collegano direttamente a casa e tramite un relay crittografato altrove, finché questo computer è attivo."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "I telefoni si collegano tramite il tuo indirizzo HTTPS."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11284,6 +11283,7 @@ msgstr "Ricorda gli elementi segnalati e saltati"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11963,8 +11963,8 @@ msgid "Same model for every bot"
 msgstr "Stesso modello per ogni bot"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Stessa rete"
+msgid "Same network only"
+msgstr "Solo la stessa rete"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -15770,6 +15770,10 @@ msgstr "I tuoi altri spazi restano privati"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "La tua AI personale"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Il tuo indirizzo HTTPS"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."
