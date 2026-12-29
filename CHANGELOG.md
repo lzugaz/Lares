@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-29
+
 ### Changed
 
 - **Every bot can write to you first.** Not only Wick: each bot can message you about its own job, and a group of your bots can too. At **Normal** Wick writes about once a day and another bot you use about every other day, at most three a day in all, between 9:00 and 20:00. **Writes to you first** is now in every bot's settings. [Bots that write first](docs/bots-and-chats.md#bots-that-write-first).
