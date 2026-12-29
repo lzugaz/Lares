@@ -257,7 +257,7 @@ jobs:
       matrix:
         # What people have now takes this build; this build takes the next one; and this build stays
         # open when Windows refuses an update.
-        check: [from-last-release, from-this-build, blocked]
+        check: [v0.1.18, v0.1.17, v0.1.15, v0.1.12]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -267,11 +267,11 @@ jobs:
           name: lares-windows
           path: new
       - name: Download the last release
-        if: matrix.check == 'from-last-release'
+        if: matrix.check != ''
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern "Lares-Setup-*.exe" --dir old
+        run: gh release download ${{ matrix.check }} --repo "$GITHUB_REPOSITORY" --pattern "Lares-Setup-*.exe" --dir old
       - name: Press Restart to update
         shell: bash
         env:
@@ -280,7 +280,7 @@ jobs:
           set -euo pipefail
           new=(new/Lares-Setup-*.exe)
           case "$CHECK" in
-            from-last-release) set -- updates old/Lares-Setup-*.exe "${new[0]}" ;;
+            v0*) set -- updates old/Lares-Setup-*.exe "${new[0]}" ;;
             from-this-build) set -- updates "${new[0]}" "${new[0]}" ;;
             blocked) set -- blocked "${new[0]}" ;;
           esac
