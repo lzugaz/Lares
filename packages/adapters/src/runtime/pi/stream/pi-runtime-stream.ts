@@ -10,7 +10,7 @@ import type {
   ProviderHeaders,
 } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { isAbortError } from "@lares/core";
+import { isAbortError, retry } from "@lares/core";
 import type { Dispatcher } from "undici";
 import { createNodeFetchDispatcher } from "../../../network/proxy-dispatcher.js";
 import { fetchPairedWithDispatcher, isNodeFetch } from "../../../network/undici-fetch.js";
@@ -227,8 +227,46 @@ function modelRequestFetch(
   };
 }
 
-// These Pi adapters reject fetch overrides other than globalThis.fetch.
-const APIS_WITHOUT_CUSTOM_FETCH = new Set<Api>(["google-generative-ai", "google-vertex"]);
+// Pi's Google adapters ignore `timeoutMs`, so a request nobody answers would wait forever.
+const APIS_IGNORING_TIMEOUT = new Set<Api>(["google-generative-ai", "google-vertex"]);
+
+/**
+ * Bounds each attempt's wait for response headers, and tries a silent request again as the other
+ * SDKs do. Once headers arrive the timer is gone and the idle watchdog takes over.
+ */
+function withHeaderTimeout(
+  fetchImpl: NonNullable<ModelsSimpleStreamOptions["fetch"]>,
+  timeoutMs: number,
+  maxRetries: number,
+): NonNullable<ModelsSimpleStreamOptions["fetch"]> {
+  return (input, init) => {
+    let unanswered = false;
+    return retry(
+      async () => {
+        const deadline = new AbortController();
+        const timer = setTimeout(
+          () => deadline.abort(new DOMException("Aborted", "AbortError")),
+          timeoutMs,
+        );
+        const signal = init?.signal
+          ? AbortSignal.any([init.signal, deadline.signal])
+          : deadline.signal;
+        try {
+          return await fetchImpl(input, { ...init, signal });
+        } finally {
+          unanswered = deadline.signal.aborted;
+          clearTimeout(timer);
+        }
+      },
+      {
+        attempts: maxRetries + 1,
+        delayMs: 0,
+        retryable: () => unanswered && !init?.signal?.aborted,
+        signal: init?.signal ?? undefined,
+      },
+    );
+  };
+}
 
 export function reliableModelStream(
   models: Models,
@@ -241,17 +279,26 @@ export function reliableModelStream(
   cacheRetention?: ModelsSimpleStreamOptions["cacheRetention"],
 ): AssistantMessageEventStream {
   const watchdog = modelStreamIdleWatchdog(options?.signal);
+  const requestFetch = modelRequestFetch(
+    options?.fetch,
+    modelStreamIdleTimeoutMs(),
+    watchdog.signal,
+  );
   try {
     const preparedOptions = reliableStreamOptions(
       model,
       {
         ...options,
         signal: watchdog.signal,
-        fetch: APIS_WITHOUT_CUSTOM_FETCH.has(model.api)
-          ? options?.fetch
-          : modelRequestFetch(options?.fetch, modelStreamIdleTimeoutMs(), watchdog.signal),
+        fetch: APIS_IGNORING_TIMEOUT.has(model.api)
+          ? withHeaderTimeout(
+              requestFetch,
+              options?.timeoutMs ?? modelStreamTimeoutMs(),
+              options?.maxRetries ?? modelStreamMaxRetries(),
+            )
+          : requestFetch,
         // Only a 2xx arms the shared watchdog. Error bodies are bounded by
-        // the fetch wrapper where supported; caller hooks still see every status.
+        // the fetch wrapper; caller hooks still see every status.
         onResponse: (response, requestModel) => {
           if (response.status >= 200 && response.status < 300) watchdog.ping();
           return options?.onResponse?.(response, requestModel);

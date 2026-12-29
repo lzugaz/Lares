@@ -504,51 +504,62 @@ describe.each([codexModel, { provider: "openrouter", api: "openai-completions" }
 );
 
 describe.each(["google-generative-ai", "google-vertex"] as const)(
-  "reliableModelStream fetch options for %s",
+  "a %s request that is never answered",
   (api) => {
+    const model = {
+      provider: api === "google-generative-ai" ? "google" : "google-vertex",
+      api,
+      id: "gemini-2.5-flash",
+      name: "Fixture",
+      baseUrl: "https://models.invalid",
+      reasoning: false,
+      input: ["text"],
+      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+      contextWindow: 32768,
+      maxTokens: 4096,
+    } as Model<Api>;
+    const silent = () =>
+      vi.fn<NonNullable<SimpleStreamOptions["fetch"]>>(async (_input, init) => {
+        await abortableDelay(600_000, init?.signal ?? undefined);
+        throw init?.signal?.reason ?? new Error("The request should have been interrupted");
+      });
+    const ask = (fetch: NonNullable<SimpleStreamOptions["fetch"]>, signal?: AbortSignal) =>
+      reliableModelStream(
+        builtinModels(),
+        model,
+        { messages: [{ role: "user", content: "Fixture", timestamp: 0 }] },
+        { apiKey: "fake-key", maxRetries: 1, fetch, signal },
+        undefined,
+      ).result();
     afterEach(() => vi.useRealTimers());
 
-    it.each([false, true])(
-      "preserves caller fetch (supplied: %s) and the idle watchdog",
-      async (supplied) => {
-        vi.useFakeTimers();
-        const caller = new AbortController();
-        const fetch = supplied ? vi.fn<NonNullable<SimpleStreamOptions["fetch"]>>() : undefined;
-        const onResponse = vi.fn();
-        const inner = new AssistantMessageEventStream();
-        const streamSimple = vi.fn(
-          (_model: Model<Api>, _context: Context, _options?: SimpleStreamOptions) => inner,
-        );
-        const model = { provider: "fixture", api } as Model<Api>;
-        const stream = reliableModelStream(
-          { streamSimple } as unknown as Models,
-          model,
-          context,
-          { signal: caller.signal, fetch, onResponse },
-          undefined,
-        );
-        const options = streamSimple.mock.calls[0]![2]!;
-        expect(options.fetch).toBe(fetch);
-        expect(options.signal).not.toBe(caller.signal);
-        expect(options.timeoutMs).toBe(MODEL_STREAM_TIMEOUT_MS);
-        await options.onResponse?.({ status: 200, headers: {} }, model);
-        expect(onResponse).toHaveBeenCalledWith({ status: 200, headers: {} }, model);
-        await vi.advanceTimersByTimeAsync(MODEL_STREAM_IDLE_TIMEOUT_MS);
-        expect(options.signal?.aborted).toBe(true);
-        expect(caller.signal.aborted).toBe(false);
-        inner.push(abortedByPi());
-        inner.end();
-        await expect(stream.result()).resolves.toMatchObject({
-          errorMessage: MODEL_STREAM_IDLE_TIMEOUT_MESSAGE,
-        });
-        expect(vi.getTimerCount()).toBe(0);
-      },
-    );
+    it("is tried once more, then fails as a timeout", async () => {
+      vi.useFakeTimers();
+      const fetch = silent();
+      const result = ask(fetch);
+      await vi.advanceTimersByTimeAsync(MODEL_STREAM_TIMEOUT_MS * 2 + 1);
+      await expect(result).resolves.toMatchObject({
+        stopReason: "error",
+        errorMessage: expect.stringContaining("timed out"),
+      });
+      expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it("stops at once when the person stops the run", async () => {
+      vi.useFakeTimers();
+      const caller = new AbortController();
+      const fetch = silent();
+      const result = ask(fetch, caller.signal);
+      await vi.advanceTimersByTimeAsync(1_000);
+      caller.abort();
+      await expect(result).resolves.toMatchObject({ stopReason: "aborted" });
+      expect(fetch).toHaveBeenCalledOnce();
+    });
   },
 );
 
 it.each(["google-generative-ai", "google-vertex"] as const)(
-  "streams a reply through the real Pi %s provider without a custom fetch",
+  "streams a reply through the real Pi %s provider",
   async (api) => {
     const fetch = vi.fn(async () => {
       const chunk = {
