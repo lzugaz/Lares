@@ -159,6 +159,8 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: bot("Juniper").threadId,
       lines: [
+        say("you", "12:10", "I booked the cabin. It was $240 for two nights.", 1),
+        say("Juniper", "12:12", "Got it. I added it to the weekend budget.", 1),
         say("you", "19:05", "Keep the whole weekend under $500, please.", 1),
         say("Juniper", "19:07", "Noted. I will track the cabin, food, fuel and extras.", 1),
         say("you", "09:10", "How is the weekend budget looking?"),
@@ -169,6 +171,7 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: group.threadId,
       lines: [
+        say("you", "18:40", "Is everything ready for the weekend?", 1),
         say("Maple", "18:45", "The cabin is booked for the whole weekend.", 1),
         say("you", "09:20", "Can you three sort out Saturday? Somewhere nice, not too pricey."),
         say("Pip", "09:24", "The north shore trail is flat, shaded and fine for dogs."),
@@ -217,6 +220,8 @@ export async function seedIosStoreFixture(input: {
     // An approval only offers its buttons while a run waits for the answer.
     const clover = bot("Clover");
     for (const line of [
+      say("you", "12:30", "Is the weather good for Saturday?", 1),
+      say("Clover", "12:31", "Sunny and warm all afternoon.", 1),
       say("you", "17:50", "Can we have people round on Saturday afternoon?", 1),
       say("Clover", "17:53", "Yes. The garden is free and the forecast is dry.", 1),
     ]) {
