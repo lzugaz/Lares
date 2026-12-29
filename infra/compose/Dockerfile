@@ -112,6 +112,9 @@ RUN /tmp/apt-security.sh \
   && apt-get install -y --no-install-recommends ca-certificates openssl openssh-client fontconfig fonts-dejavu-core ffmpeg \
   && rm /etc/dpkg/dpkg.cfg.d/lares-headless \
   && rm -rf /var/lib/apt/lists/* \
+  && if find /usr/lib -type f -name 'libLLVM*' | grep .; then \
+       echo "Mesa's drivers were meant to be left out of this image, but LLVM is in it." >&2; exit 1; \
+     fi \
   && ffmpeg -hide_banner -version \
   && ! ldd /usr/bin/ffmpeg | grep "not found" \
   && du -sm /usr
