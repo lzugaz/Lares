@@ -84,6 +84,22 @@ apt_security_upgrade() {
   apt_security_assert_installed
 }
 
+# The version apt would install now of each named package, one "name version" line each. Image
+# builds copy this list into the layer that installs them, so a published release reuses that
+# layer until Debian ships a new version of one.
+apt_security_versions() {
+  local pkg version
+  apt-get -o Acquire::Retries=0 update >&2
+  for pkg in "$@"; do
+    version="$(apt-cache policy "$pkg" | sed -n 's/^ *Candidate: //p')"
+    [[ -n "$version" && "$version" != "(none)" ]] || {
+      echo "apt security check: no version of '$pkg' to install." >&2
+      exit 1
+    }
+    printf '%s %s\n' "$pkg" "$version"
+  done
+}
+
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
   return 0
 fi
@@ -91,8 +107,12 @@ fi
 case "${1:-}" in
   --check) apt_security_assert_installed ;;
   "") apt_security_upgrade ;;
+  --versions)
+    shift
+    apt_security_versions "$@"
+    ;;
   *)
-    echo "usage: apt-security.sh [--check]" >&2
+    echo "usage: apt-security.sh [--check | --versions package...]" >&2
     exit 2
     ;;
 esac

@@ -1,8 +1,23 @@
 # The bot browser: chromium by default, or BROWSER=chrome (Google Chrome, amd64
 # only) or BROWSER=brave (installed below).
 ARG BROWSER=chromium
+# What the two apt layers below are keyed on. A release build passes a new OS_CHECK every time,
+# so this stage always asks Debian again, and an OS_REFRESH that changes monthly. The desktop
+# layer is rebuilt when the month or one of the first versions changes; the browser layer also
+# when Debian ships a new Chromium (docs/self-host-upgrading.md).
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS os-state
+ARG BROWSER
+COPY apt-security.sh /tmp/apt-security.sh
+ARG OS_REFRESH
+ARG OS_CHECK
+RUN : "${OS_CHECK}" && { echo "refresh ${OS_REFRESH}" \
+  && /tmp/apt-security.sh --versions openssl openssh-client git; } > /os-state \
+  && if [ "$BROWSER" = chromium ]; then /tmp/apt-security.sh --versions chromium > /browser-state; \
+     else : > /browser-state; fi
+
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS capture-builder
 COPY apt-security.sh /tmp/apt-security.sh
+COPY --from=os-state /os-state /etc/lares-os-state
 RUN /tmp/apt-security.sh && rm -f /tmp/apt-security.sh
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
     build-essential \
@@ -44,6 +59,7 @@ RUN set -eux; \
 
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 COPY apt-security.sh /tmp/apt-security.sh
+COPY --from=os-state /os-state /etc/lares-os-state
 RUN /tmp/apt-security.sh
 # Dev tools let bots clone repos and fetch artifacts; containers run uid 1000
 # with no privilege escalation, so nothing can be installed at runtime.
@@ -71,7 +87,6 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get inst
     ca-certificates \
     procps \
     bash \
-    $([ "$BROWSER" = chromium ] && echo chromium) \
     mesa-vulkan-drivers \
     vulkan-tools \
     fonts-liberation \
@@ -115,51 +130,11 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get inst
   && printf '%s\n' '#!/bin/sh' 'exec xsetroot -solid "#111113" "$@"' > /usr/bin/fbsetbg \
   && chmod +x /usr/bin/fbsetbg \
   && ln -sfn /bin/true /usr/bin/xmessage
-# Google Chrome or Brave replaces Chromium only when built with BROWSER=chrome
-# or BROWSER=brave. For the default Chromium build, remove Debian's conflicting
-# or duplicate /etc/chromium.d defaults (--enable-gpu-rasterization, --disable-pings,
-# duplicate --no-default-browser-check / --disable-dev-shm-usage, and empty
-# --load-extension=) while keeping --enable-remote-extensions so /usr/bin/chromium
-# does not inject --disable-background-networking and --disable-extensions-except=.
-# repo_add_once=false keeps Chrome's package from adding a second repository entry
-# without the pinned key.
-COPY --from=chrome-keyring /google-chrome.gpg /usr/share/keyrings/google-chrome.gpg
-RUN set -eux; \
-    [ "$BROWSER" = chrome ] || rm /usr/share/keyrings/google-chrome.gpg; \
-    case "$BROWSER" in \
-      chromium) \
-        rm -f /etc/chromium.d/default-flags /etc/chromium.d/dev-shm; \
-        printf '%s\n' \
-          'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-remote-extensions"' \
-          > /etc/chromium.d/extensions ;; \
-      chrome) \
-        echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" \
-          > /etc/apt/sources.list.d/google-chrome.list; \
-        echo 'repo_add_once="false"' > /etc/default/google-chrome; \
-        apt-get update && apt-get upgrade -y --no-install-recommends; \
-        apt-get install -y --no-install-recommends google-chrome-stable; \
-        rm -rf /var/lib/apt/lists/*; \
-        google-chrome-stable --version ;; \
-      brave) \
-        keyring=/usr/share/keyrings/brave-browser-archive-keyring.gpg; \
-        curl -fsSLo "$keyring" https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg; \
-        echo "deb [signed-by=$keyring arch=$(dpkg --print-architecture)] https://brave-browser-apt-release.s3.brave.com/ stable main" \
-          > /etc/apt/sources.list.d/brave-browser-release.list; \
-        apt-get update && apt-get upgrade -y --no-install-recommends; \
-        apt-get install -y --no-install-recommends brave-browser; \
-        rm -rf /var/lib/apt/lists/*; \
-        mkdir -p /etc/brave/policies/managed; \
-        printf '%s\n' '{' \
-          '  "BraveRewardsDisabled": true,' \
-          '  "BraveWalletDisabled": true,' \
-          '  "BraveAIChatEnabled": false,' \
-          '  "BraveVPNDisabled": true,' \
-          '  "BraveNewsDisabled": true,' \
-          '  "BraveTalkDisabled": true' \
-          '}' > /etc/brave/policies/managed/lares.json ;; \
-      *) echo "unsupported BROWSER: $BROWSER (use chromium, chrome or brave)" >&2; exit 1 ;; \
-    esac
 RUN ln -s "$(dpkg -L libnss-wrapper | grep '/libnss_wrapper.so$')" /usr/local/lib/libnss_wrapper.so
+# Keep UTF-8 explicit (an empty LANG broke non-ASCII file handling in the
+# file chooser for CJK-market users) and generate zh_CN.UTF-8 so deployments
+# that override the computer environment can opt in to a Chinese locale.
+RUN sed -i 's/^# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen && locale-gen
 ARG TARGETARCH
 ARG UV_VERSION=0.12.19
 RUN set -eux; \
@@ -193,12 +168,57 @@ RUN set -eux; \
 COPY --chmod=755 install-agent-browser.sh /tmp/install-agent-browser.sh
 RUN /tmp/install-agent-browser.sh /usr/local/bin && rm /tmp/install-agent-browser.sh \
   && mkdir -p /usr/local/lib/lares
+# The browser is its own layer, after everything a browser release leaves alone, so that one
+# downloads only the browser. Google Chrome or Brave replaces Chromium only when built with
+# BROWSER=chrome or BROWSER=brave. For the default Chromium build, remove Debian's conflicting
+# or duplicate /etc/chromium.d defaults (--enable-gpu-rasterization, --disable-pings,
+# duplicate --no-default-browser-check / --disable-dev-shm-usage, and empty
+# --load-extension=) while keeping --enable-remote-extensions so /usr/bin/chromium
+# does not inject --disable-background-networking and --disable-extensions-except=.
+# repo_add_once=false keeps Chrome's package from adding a second repository entry
+# without the pinned key.
+COPY --from=os-state /browser-state /etc/lares-browser-state
+COPY --from=chrome-keyring /google-chrome.gpg /usr/share/keyrings/google-chrome.gpg
+RUN set -eux; \
+    [ "$BROWSER" = chrome ] || rm /usr/share/keyrings/google-chrome.gpg; \
+    case "$BROWSER" in \
+      chromium) \
+        apt-get update; \
+        apt-get install -y --no-install-recommends chromium; \
+        rm -rf /var/lib/apt/lists/*; \
+        rm -f /etc/chromium.d/default-flags /etc/chromium.d/dev-shm; \
+        printf '%s\n' \
+          'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-remote-extensions"' \
+          > /etc/chromium.d/extensions ;; \
+      chrome) \
+        echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" \
+          > /etc/apt/sources.list.d/google-chrome.list; \
+        echo 'repo_add_once="false"' > /etc/default/google-chrome; \
+        apt-get update && apt-get upgrade -y --no-install-recommends; \
+        apt-get install -y --no-install-recommends google-chrome-stable; \
+        rm -rf /var/lib/apt/lists/*; \
+        google-chrome-stable --version ;; \
+      brave) \
+        keyring=/usr/share/keyrings/brave-browser-archive-keyring.gpg; \
+        curl -fsSLo "$keyring" https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg; \
+        echo "deb [signed-by=$keyring arch=$(dpkg --print-architecture)] https://brave-browser-apt-release.s3.brave.com/ stable main" \
+          > /etc/apt/sources.list.d/brave-browser-release.list; \
+        apt-get update && apt-get upgrade -y --no-install-recommends; \
+        apt-get install -y --no-install-recommends brave-browser; \
+        rm -rf /var/lib/apt/lists/*; \
+        mkdir -p /etc/brave/policies/managed; \
+        printf '%s\n' '{' \
+          '  "BraveRewardsDisabled": true,' \
+          '  "BraveWalletDisabled": true,' \
+          '  "BraveAIChatEnabled": false,' \
+          '  "BraveVPNDisabled": true,' \
+          '  "BraveNewsDisabled": true,' \
+          '  "BraveTalkDisabled": true' \
+          '}' > /etc/brave/policies/managed/lares.json ;; \
+      *) echo "unsupported BROWSER: $BROWSER (use chromium, chrome or brave)" >&2; exit 1 ;; \
+    esac
 ENV DISPLAY=:1
 ENV HOME=/home/lares
-# Keep UTF-8 explicit (an empty LANG broke non-ASCII file handling in the
-# file chooser for CJK-market users) and generate zh_CN.UTF-8 so deployments
-# that override the computer environment can opt in to a Chinese locale.
-RUN sed -i 's/^# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen && locale-gen
 ENV LANG=C.UTF-8
 ENV UV_TOOL_DIR=/home/lares/.local/share/uv/tools \
     UV_TOOL_BIN_DIR=/home/lares/.local/bin \
