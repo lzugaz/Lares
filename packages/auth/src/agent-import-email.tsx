@@ -1,9 +1,9 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@lares/adapter-kit";
 import { AGENT_IMPORT_ASSISTANTS } from "@lares/core";
-import { Text } from "react-email";
 import { Button, emailText, greeting, message } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
+import { Text } from "./email-kit.js";
 
 /** Opens the agent import, through sign-in when the browser has no session. */
 export function agentImportUrl(webOrigin: string): string {
@@ -26,12 +26,14 @@ export function agentImportEmail(
     user.email,
     locale,
     copy("subject"),
-    <>
-      <Text>{greeting(say, user.name)}</Text>
-      <Text>{copy("intro", { assistants })}</Text>
-      <Text>{copy("other")}</Text>
-      <Button href={agentImportUrl(links.webOrigin)}>{copy("button")}</Button>
-    </>,
+    () => (
+      <>
+        <Text>{greeting(say, user.name)}</Text>
+        <Text>{copy("intro", { assistants })}</Text>
+        <Text>{copy("other")}</Text>
+        <Button href={agentImportUrl(links.webOrigin)}>{copy("button")}</Button>
+      </>
+    ),
     links.unsubscribeUrl,
   );
 }

@@ -1,11 +1,11 @@
 import type { PageIconColor } from "@lares/contracts";
 import { PAGE_ICON_COLORS } from "@lares/contracts";
 import { pageAppIconGlyph, pageAppIconGradients } from "@lares/ui-tokens";
+import type { LucideIcon } from "lucide-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { pageIconComponent } from "./kit/icon.js";
 
-const DEFAULT_ICON = "sparkles";
+export const DEFAULT_ICON = "sparkles";
 
 export type PageAppIconPage = { id: string; icon: string | null; iconColor: PageIconColor | null };
 
@@ -22,9 +22,15 @@ function defaultPageIconColor(pageId: string): PageIconColor {
   return PAGE_ICON_COLORS[hash % PAGE_ICON_COLORS.length]!;
 }
 
-/** The page's app icon as a 1024 square SVG: its color as a gradient and its page-kit glyph in white. */
-export function pageAppIconSvg(page: PageAppIconPage, shape: PageAppIconShape = "plate"): string {
-  const Glyph = pageIconComponent(page.icon) ?? pageIconComponent(DEFAULT_ICON)!;
+/**
+ * The page's app icon as a 1024 square SVG: its color as a gradient and `Glyph`, its page-kit
+ * drawing, in white. The caller loads the drawing, so this file never pulls in every icon.
+ */
+export function pageAppIconSvg(
+  page: PageAppIconPage,
+  Glyph: LucideIcon,
+  shape: PageAppIconShape = "plate",
+): string {
   const glyph = renderToStaticMarkup(
     createElement(Glyph, {
       width: 440,

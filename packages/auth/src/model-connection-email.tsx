@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@lares/adapter-kit";
-import { Link, Text } from "react-email";
 import { Button, emailText, greeting, linkStyle, message } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
+import { Link, Text } from "./email-kit.js";
 
 /** Opens the connect step, through sign-in when the browser has no session. */
 function modelConnectionUrl(webOrigin: string): string {
@@ -23,16 +23,18 @@ export function modelCreditEmail(
     user.email,
     locale,
     copy("subject"),
-    <>
-      <Text>{greeting(say, user.name)}</Text>
-      <Text>{copy("intro")}</Text>
-      <Button href={new URL("/app", links.webOrigin).href}>{copy("button")}</Button>
-      <Text>
-        <Link href={modelConnectionUrl(links.webOrigin)} style={linkStyle}>
-          {copy("connect")}
-        </Link>
-      </Text>
-    </>,
+    () => (
+      <>
+        <Text>{greeting(say, user.name)}</Text>
+        <Text>{copy("intro")}</Text>
+        <Button href={new URL("/app", links.webOrigin).href}>{copy("button")}</Button>
+        <Text>
+          <Link href={modelConnectionUrl(links.webOrigin)} style={linkStyle}>
+            {copy("connect")}
+          </Link>
+        </Text>
+      </>
+    ),
     links.unsubscribeUrl,
   );
 }

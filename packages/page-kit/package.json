@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./app-icon": "./src/app-icon.ts",
+    "./app-icon-drawing": "./src/app-icon-drawing.ts",
     "./compile": "./src/compile.ts",
     "./icon": "./src/kit/icon.tsx",
     "./icon-names": "./src/icon-names.ts",

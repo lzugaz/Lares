@@ -31,6 +31,8 @@ const LAZY_NON_VENDORS = [
   "mailauth",
   "@prisma/client",
   "smol-toml",
+  "react-email",
+  "lucide-react",
 ];
 // Known static imports still to make lazy. Remove an entry once its SDK loads on demand.
 const PENDING = [
@@ -42,7 +44,7 @@ const PENDING = [
 ];
 
 // Large packages a server uses rarely, held to the same rule so every process does not load them.
-const ON_DEMAND = ["jsdom", "esbuild"];
+const ON_DEMAND = ["jsdom", "esbuild", "react-email", "lucide-react"];
 
 // Vendor SDKs statically imported by each emitted bundle: Map<entry, Set<vendor>>.
 const staticVendors = new Map();

@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@lares/adapter-kit";
-import { Text } from "react-email";
 import { Button, emailText, FinePrint, message } from "./email.js";
+import { Text } from "./email-kit.js";
 
 export function organizationInvitationEmail(
   to: string,
@@ -17,13 +17,15 @@ export function organizationInvitationEmail(
     to,
     locale,
     say("{inviter} invited you to {organization} on Lares", values),
-    <>
-      <Text>{say("{inviter} invited you to join {organization} on Lares.", values)}</Text>
-      <Button href={invitation.url}>{say("Join {organization}", values)}</Button>
-      <FinePrint>
-        {say("This invitation expires in 7 days. Sign in with this email address to accept it.")}
-      </FinePrint>
-    </>,
+    () => (
+      <>
+        <Text>{say("{inviter} invited you to join {organization} on Lares.", values)}</Text>
+        <Button href={invitation.url}>{say("Join {organization}", values)}</Button>
+        <FinePrint>
+          {say("This invitation expires in 7 days. Sign in with this email address to accept it.")}
+        </FinePrint>
+      </>
+    ),
   );
 }
 
@@ -38,14 +40,11 @@ export function spaceInvitationEmail(
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
   const values = { inviter: invitation.inviterName, space: invitation.spaceName };
-  return message(
-    to,
-    locale,
-    say("{inviter} invited you to {space} on Lares", values),
+  return message(to, locale, say("{inviter} invited you to {space} on Lares", values), () => (
     <>
       <Text>{say("{inviter} invited you to join {space} on Lares.", values)}</Text>
       <Button href={invitation.url}>{say("Join {space}", values)}</Button>
       <FinePrint>{say("This invitation expires in 7 days.")}</FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
