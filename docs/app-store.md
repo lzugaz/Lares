@@ -5,15 +5,15 @@ Nothing here submits the app: the account owner does that by hand.
 
 ## Listing
 
-| Field              | Text                                                                                    |
-| ------------------ | --------------------------------------------------------------------------------------- |
-| Name               | Lares: AI Team                                                                          |
-| Subtitle           | Your AI team on your phone                                                              |
-| Category           | Productivity                                                                            |
-| Price              | Free                                                                                    |
+| Field              | Text                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| Name               | Lares: AI Team                                                                           |
+| Subtitle           | Your AI team on your phone                                                               |
+| Category           | Productivity                                                                             |
+| Price              | Free                                                                                     |
 | Keywords           | `ai,assistant,agents,bots,chat,private,self hosted,local,team,automation,tasks,messages` |
-| Privacy policy URL | `https://www.uselares.dev/privacy/`                                                     |
-| Support URL        | `https://github.com/lzugaz/lares/issues`                                                |
+| Privacy policy URL | `https://www.uselares.dev/privacy/`                                                      |
+| Support URL        | `https://github.com/lzugaz/lares/issues`                                                 |
 
 The first version is for iPhone only (`supportsTablet` in `app.json`), so it needs no iPad screenshots.
 
