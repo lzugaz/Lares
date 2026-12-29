@@ -1,0 +1,16 @@
+appId: dev.uselares.app
+---
+# A slow test server leaves "Couldn't refresh" over the saved messages: open the chat again.
+- repeat:
+    times: 3
+    while:
+      visible: "Couldn.t refresh.*"
+    commands:
+      - runFlow: launch-app.yaml
+      - openLink: ${LINK}
+      - extendedWaitUntil:
+          visible: ${SHOWS}
+          timeout: 60000
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 8000

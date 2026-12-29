@@ -37,6 +37,11 @@ name: App Store
     optional: true
 - waitForAnimationToEnd:
     timeout: 8000
+- runFlow:
+    file: ../subflows/reopen-if-stale.yaml
+    env:
+      LINK: "lares:///thread?botId=${LARES_STORE_TASK_BOT_ID}&name=Maple"
+      SHOWS: ".*This is great.*"
 - takeScreenshot: 02-task
 - openLink: "lares:///group-thread?groupId=${LARES_STORE_GROUP_ID}&name=Weekend%20trip"
 - extendedWaitUntil:
@@ -45,6 +50,11 @@ name: App Store
     optional: true
 - waitForAnimationToEnd:
     timeout: 8000
+- runFlow:
+    file: ../subflows/reopen-if-stale.yaml
+    env:
+      LINK: "lares:///group-thread?groupId=${LARES_STORE_GROUP_ID}&name=Weekend%20trip"
+      SHOWS: ".*Saturday is set.*"
 - takeScreenshot: 03-group
 - openLink: "lares:///thread?botId=${LARES_STORE_APPROVAL_BOT_ID}&name=Clover"
 - extendedWaitUntil:
@@ -56,6 +66,11 @@ name: App Store
     optional: true
 - waitForAnimationToEnd:
     timeout: 8000
+- runFlow:
+    file: ../subflows/reopen-if-stale.yaml
+    env:
+      LINK: "lares:///thread?botId=${LARES_STORE_APPROVAL_BOT_ID}&name=Clover"
+      SHOWS: "Approve"
 - takeScreenshot: 04-approval
 - openLink: "lares:///thread?botId=${LARES_STORE_TABLE_BOT_ID}&name=Juniper"
 - extendedWaitUntil:
@@ -64,6 +79,11 @@ name: App Store
     optional: true
 - waitForAnimationToEnd:
     timeout: 8000
+- runFlow:
+    file: ../subflows/reopen-if-stale.yaml
+    env:
+      LINK: "lares:///thread?botId=${LARES_STORE_TABLE_BOT_ID}&name=Juniper"
+      SHOWS: ".*under plan.*"
 - takeScreenshot: 05-table
 # Over the list, so no chat shows behind the sheet.
 - runFlow: ../subflows/launch-app.yaml
