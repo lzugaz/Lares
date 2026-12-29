@@ -262,6 +262,8 @@ export function hasCutCells(block: Pick<TableBlock, "rows">): boolean {
 }
 
 const NUMERIC_CHAR_WIDTH = 9;
+/** A badge longer than this wraps like text. */
+const SHORT_BADGE_CHARS = 24;
 
 /**
  * For layouts that fix each column's width up front: text columns by the length of their longest
@@ -276,7 +278,11 @@ export function tableColumnSizes(
       (most, row) => Math.max(most, formatCell(row[index] ?? null, column, locale).length),
       0,
     );
-    if (column.format === "text" || column.format === "link") {
+    if (
+      column.format === "text" ||
+      column.format === "link" ||
+      (column.format === "badge" && longest > SHORT_BADGE_CHARS)
+    ) {
       return longest > 60 ? "long" : longest > 20 ? "medium" : "short";
     }
     return Math.max(96, longest * NUMERIC_CHAR_WIDTH + 24);
