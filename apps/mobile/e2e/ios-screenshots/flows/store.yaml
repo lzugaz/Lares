@@ -37,8 +37,7 @@ name: App Store
 - takeScreenshot: 02-task
 - openLink: "lares:///group-thread?groupId=${LARES_STORE_GROUP_ID}&name=Weekend%20trip"
 - extendedWaitUntil:
-    # Waits on your own message: a bot's reply is not in the bubble's accessibility label.
-    visible: ".*sort out Saturday.*"
+    visible: ".*Saturday is set.*"
     timeout: 180000
     optional: true
 - waitForAnimationToEnd:
@@ -57,7 +56,7 @@ name: App Store
 - takeScreenshot: 04-approval
 - openLink: "lares:///thread?botId=${LARES_STORE_TABLE_BOT_ID}&name=Juniper"
 - extendedWaitUntil:
-    visible: ".*weekend budget looking.*"
+    visible: ".*under plan.*"
     timeout: 180000
     optional: true
 - waitForAnimationToEnd:

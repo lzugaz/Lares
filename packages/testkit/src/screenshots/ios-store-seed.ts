@@ -49,28 +49,31 @@ const PLAN_TABLE: MessageBlock = {
     { name: "plan", label: "Plan", format: "text" },
   ],
   rows: [
-    ["Friday", "Drive up"],
-    ["Saturday", "Lake walk"],
-    ["Sunday", "Pancakes"],
+    ["Friday", "Leave after work"],
+    ["Saturday", "Lake walk, then games"],
+    ["Sunday", "Pancakes and pack up"],
   ],
 };
 
-// Two columns, so the table fits a phone without scrolling sideways.
 const BUDGET_TABLE: MessageBlock = {
   kind: "table",
-  title: "Weekend spending",
+  title: "Weekend budget",
   columns: [
     { name: "item", label: "Item", format: "text" },
+    { name: "plan", label: "Planned", format: "currency", currency: "USD", decimals: 0 },
     { name: "spent", label: "Spent", format: "currency", currency: "USD", decimals: 0 },
   ],
   rows: [
-    ["Cabin", 240],
-    ["Food", 96],
-    ["Fuel", 48],
-    ["Boat hire", 0],
-    ["Treats", 18],
+    ["Cabin, 2 nights", 240, 240],
+    ["Food", 120, 96],
+    ["Fuel", 60, 48],
+    ["Boat hire", 40, 0],
+    ["Treats", 30, 18],
   ],
-  totals: [{ column: "spent", op: "sum" }],
+  totals: [
+    { column: "plan", op: "sum" },
+    { column: "spent", op: "sum" },
+  ],
 };
 
 export async function seedIosStoreFixture(input: {
