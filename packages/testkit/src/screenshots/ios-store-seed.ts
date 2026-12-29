@@ -219,8 +219,8 @@ export async function seedIosStoreFixture(input: {
     const clover = bot("Clover");
     for (const line of [
       say("Clover", "17:45", "Saturday looks sunny and warm.", 1),
-      say("you", "17:50", "Can we have people round on Saturday afternoon?", 1),
-      say("Clover", "17:53", "Yes. The garden is free and the forecast is dry.", 1),
+      say("you", "17:50", "Can friends come on Saturday?", 1),
+      say("Clover", "17:53", "Yes, the garden is free.", 1),
     ]) {
       await write(clover.threadId, line);
     }
