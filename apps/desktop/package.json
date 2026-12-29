@@ -59,12 +59,20 @@
     },
     "files": [
       "dist/**/*",
-      "package.json"
+      "package.json",
+      "!**/node_modules/**/*.{map,d.ts,d.mts,d.cts}",
+      "!**/node_modules/@sentry/bundler-plugins{,/**}",
+      "!**/node_modules/{sentry,oxc-parser,glob,minimatch,lru-cache,path-scurry,minipass,magic-string}{,/**}",
+      "!**/node_modules/{@oxc-parser,@oxc-project}{,/**}"
     ],
     "extraResources": [
       {
         "from": "../web/dist",
-        "to": "web"
+        "to": "web",
+        "filter": [
+          "**/*",
+          "!**/*.map"
+        ]
       },
       {
         "from": "assets/app-icons",
@@ -86,7 +94,7 @@
     "mac": {
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
       "category": "public.app-category.productivity",
-      "x64ArchFiles": "{**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node,**/node_modules/@oxc-parser/binding-darwin-*/parser.darwin-*.node}",
+      "x64ArchFiles": "**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node",
       "entitlements": "assets/entitlements.mac.plist",
       "entitlementsInherit": "assets/entitlements.mac.plist",
       "extendInfo": {

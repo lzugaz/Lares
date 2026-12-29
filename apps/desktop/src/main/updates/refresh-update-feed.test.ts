@@ -1,13 +1,14 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 describe("refresh-update-feed script", () => {
-  it("points latest.yml at the signed installer and drops the stale blockmap", () => {
+  it("points latest.yml at the signed installer and remakes its blockmap", () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), "feed-"));
     try {
       const signed = Buffer.from("signed installer bytes");
@@ -40,7 +41,11 @@ describe("refresh-update-feed script", () => {
         files: [{ url: "Lares-Setup-1.2.3.exe", sha512, size: signed.length }],
       });
       expect(feed.files[0]).not.toHaveProperty("blockMapSize");
-      expect(existsSync(path.join(dir, "Lares-Setup-1.2.3.exe.blockmap"))).toBe(false);
+      // A partial update reads this, so it has to describe the signed bytes.
+      const blockmap = JSON.parse(
+        gunzipSync(readFileSync(path.join(dir, "Lares-Setup-1.2.3.exe.blockmap"))).toString(),
+      ) as { files: { sizes: number[] }[] };
+      expect(blockmap.files[0]?.sizes.reduce((sum, size) => sum + size, 0)).toBe(signed.length);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
