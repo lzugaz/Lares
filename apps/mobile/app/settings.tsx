@@ -1,4 +1,3 @@
-import { AI_PRIVACY_URL } from "@lares/contracts";
 import { APP_LOCALE_LABELS, accountDisplay } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
 import { useRouter } from "expo-router";
@@ -34,6 +33,8 @@ import { openExternalUrl } from "../lib/platform/open-url";
 import { accountRpcQuery } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
 import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
+
+const PRIVACY_URL = "https://www.uselares.dev/privacy/";
 
 export default function Settings() {
   const serverLabel = useServerLabel(currentApiBase());
@@ -144,7 +145,7 @@ export default function Settings() {
           />
           <SettingsRow
             accessibilityRole="link"
-            onPress={() => void openExternalUrl(AI_PRIVACY_URL)}
+            onPress={() => void openExternalUrl(PRIVACY_URL)}
             title={t`Privacy`}
           />
         </SettingsGroup>
