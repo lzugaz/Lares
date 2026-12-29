@@ -13,7 +13,7 @@ Wick sits under **Personal assistant** in the sidebar. Its panel lists:
 - **Goals**: bigger things with a plan. Ask for one ("help me plan a week in Lisbon") and Wick writes the steps, starts on the first and keeps them current. Tick a step yourself, or choose **Finish goal**. Under **Notes** you see what it has found and decided, and can correct it.
 - Its routines, what it finished lately, and what it remembers about you.
 
-When something is not ready yet, such as tickets not on sale, Wick sets up its own check, messages you when that changes and then stops. It can also message you first with something useful. **Writes to you first** in its settings sets how often, or **Never**. These messages come between 9:00 and 20:00 in your time zone. In them Wick can look things up but cannot send, buy or book anything. They use your model like any other message.
+When something is not ready yet, such as tickets not on sale, Wick sets up its own check, messages you when that changes and then stops. It can also [message you first](#bots-that-write-first) with something useful.
 
 Wick also helps with shopping: it finds and compares products, [watches a price](routines.md#a-products-price), reports your [spending limit](approvals.md#spending-limit) and what counts against it, prepares a purchase up to your approval, and follows orders and returns through your connected apps and the browser. It cannot change a limit or skip an approval, and it answers about your spending only in your own chat with it.
 
@@ -23,6 +23,14 @@ sign-in or an app to connect.
 > [!TIP]
 > One bot per job works best: an inbox bot, a research bot, a bot for one client. Each keeps its own
 > history and memory, so it gets better at that job over time.
+
+## Bots that write first
+
+Any bot with something to go on can message you without being asked: a result you were waiting for, a follow-up on something you left open, something coming up, the next step of a goal, or a question about its job. In a group of your bots, the one that spoke last writes. A bot with nothing to say stays quiet, and a new bot with no job asks once what you want it for.
+
+**Writes to you first** in a bot's settings sets how often, or **Never**. At **Normal**, Wick writes about once a day and another bot you use about every other day. All your bots together send at most three of these messages a day, at least three hours apart, between 9:00 and 20:00 in your time zone, and not while you are chatting. A bot whose last three went unanswered writes half as often until you write to it. Ideas come only where you alone read the chat; in a shared space a bot only follows up on its open work.
+
+In these turns a bot can look things up, ask you and keep its notes, but cannot send, buy or book anything or use a computer. They use your model like any other message, at most six turns a day, including the ones where it decides there is nothing to say.
 
 ## Marketplace
 

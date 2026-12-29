@@ -138,7 +138,14 @@ export function CheckInLevelRow({
       htmlFor={id}
       className="flex min-h-12 items-center justify-between gap-3 text-body text-foreground"
     >
-      <Trans>Writes to you first</Trans>
+      <span className="min-w-0 py-1">
+        <span className="block">
+          <Trans>Writes to you first</Trans>
+        </span>
+        <span className="block text-caption text-muted-foreground">
+          <Trans>Messages you when it has something useful. It never acts for you.</Trans>
+        </span>
+      </span>
       <OptionSelect
         id={id}
         className="w-fit max-w-2/3"

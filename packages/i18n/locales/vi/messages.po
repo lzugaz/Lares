@@ -5472,10 +5472,6 @@ msgstr "Tuỳ chỉnh avatar trợ lý"
 msgid "Daily"
 msgstr "Hằng ngày"
 
-#: apps/web/src/pages/shell/bots/bot-panel.tsx
-msgid "Daily check-ins on unfinished work"
-msgstr "Nhắc hằng ngày về việc chưa xong"
-
 #: apps/mobile/app/settings.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -8730,6 +8726,10 @@ msgstr "Tin nhắn tối đa {limit} ký tự."
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Messages in this folder will appear here."
 msgstr "Thư trong thư mục này sẽ xuất hiện ở đây."
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you when it has something useful. It never acts for you."
+msgstr "Nhắn cho bạn khi có điều hữu ích. Không bao giờ thay bạn thực hiện việc gì."
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."

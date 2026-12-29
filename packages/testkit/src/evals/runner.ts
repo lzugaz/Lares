@@ -6,6 +6,7 @@ import {
   handoffToGroupBot,
   MessagingTeamChatEmulator,
   messageBot,
+  reconcileUnaskedMessages,
 } from "@lares/adapters";
 import type { MessageBlock, ModelConnectInput, ReplyMode, RunStatus } from "@lares/contracts";
 import { encodeLoginSecret } from "@lares/contracts";
@@ -17,11 +18,12 @@ import {
   isTerminal,
   splitToolHistory,
 } from "@lares/core";
-import type { createDb } from "@lares/db";
+import type { createDb, PrismaClient } from "@lares/db";
 import {
   chatPreferencesSelect,
   createThreadEvents,
   readJsonColumn,
+  runAsSystem,
   storedMessageBlocks,
 } from "@lares/db";
 import { z } from "zod";
@@ -752,7 +754,7 @@ export async function runTrial(
         clearedToolCount = seenTools.size - (await countCurrentTools());
         continue;
       }
-      if (scenario.routine || "wakeRoutine" in step || "webhook" in step)
+      if (scenario.routine || "wakeRoutine" in step || "webhook" in step || "writeFirst" in step)
         await rpc(app, cookie, "threads/markRead", { botId });
       const notificationOffset = notifications.sent.length;
       let runId: string;
@@ -866,6 +868,19 @@ export async function runTrial(
             )?.id,
           deadline,
         );
+      } else if ("writeFirst" in step) {
+        services.calls.length = 0;
+        await letBotWriteFirst(prisma, handles.jobs, botId);
+        runId = await poll(
+          async () =>
+            (
+              await prisma.run.findFirst({
+                where: { botId, id: { notIn: runIds }, trigger: "routine" },
+                select: { id: true },
+              })
+            )?.id,
+          deadline,
+        );
       } else {
         const routines = await prisma.routine.findMany({ where: { botId } });
         // A follow-up the bot cancelled once its loop closed has nothing left to wake.
@@ -931,6 +946,7 @@ export async function runTrial(
               "slack" in next ||
               "wakeRoutine" in next ||
               "webhook" in next ||
+              "writeFirst" in next ||
               "fromPeer" in next ||
               "fromMember" in next,
           )
@@ -1157,7 +1173,7 @@ export async function runTrial(
           memberReplies[name] = [memberReplies[name], text].filter(Boolean).join("\n");
         }
       }
-      if ("wakeRoutine" in step || "webhook" in step) {
+      if ("wakeRoutine" in step || "webhook" in step || "writeFirst" in step) {
         const messages = await prisma.message.findMany({
           where: { runId, role: "bot" },
           select: { id: true, blocks: true },
@@ -1897,4 +1913,24 @@ export async function cleanupActors(
   }
   if (!stable) failures.push(new Error("Trial scope did not become idle"));
   if (failures.length) throw new Error("Trial work could not be stopped", { cause: failures });
+}
+
+/** Dates the chat a few hours back, makes it the person's noon and runs the real sweep. */
+async function letBotWriteFirst(prisma: PrismaClient, jobs: JobPublisher, botId: string) {
+  const hourMs = 60 * 60 * 1000;
+  const { userId } = await prisma.bot.findUniqueOrThrow({
+    where: { id: botId },
+    select: { userId: true },
+  });
+  const offset = new Date().getUTCHours() - 12;
+  await prisma.user.update({
+    where: { id: userId },
+    data: { timezone: `Etc/GMT${offset < 0 ? offset : `+${offset}`}` },
+  });
+  const past = (hours: number) => new Date(Date.now() - hours * hourMs);
+  await prisma.bot.update({ where: { id: botId }, data: { createdAt: past(7 * 24) } });
+  await prisma.run.updateMany({ where: { userId }, data: { createdAt: past(5) } });
+  await runAsSystem("eval sweep", () =>
+    reconcileUnaskedMessages({ prisma, jobs, now: new Date(), pageSize: 100 }),
+  );
 }

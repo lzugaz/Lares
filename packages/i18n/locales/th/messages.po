@@ -5466,10 +5466,6 @@ msgstr "ปรับแต่งอวตารของบอท"
 msgid "Daily"
 msgstr "รายวัน"
 
-#: apps/web/src/pages/shell/bots/bot-panel.tsx
-msgid "Daily check-ins on unfinished work"
-msgstr "ตรวจสอบงานที่ยังไม่เสร็จทุกวัน"
-
 #: apps/mobile/app/settings.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -8724,6 +8720,10 @@ msgstr "ข้อความยาวได้ไม่เกิน {limit} ต
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Messages in this folder will appear here."
 msgstr "อีเมลในโฟลเดอร์นี้จะแสดงที่นี่"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you when it has something useful. It never acts for you."
+msgstr "ส่งข้อความหาคุณเมื่อมีเรื่องที่เป็นประโยชน์ และไม่ดำเนินการแทนคุณ"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."

@@ -271,7 +271,10 @@ export async function completeRun(ctx: RunContext) {
   ) {
     await notifyRun(deps, run, {
       kind: "completion",
-      title: `${displayName(bot.name, "Bot")} finished`,
+      // Nobody was waiting for a message the bot wrote first, so it reads as from the bot.
+      title: isStrategicInitiativeRun(run)
+        ? displayName(bot.name, "Bot")
+        : `${displayName(bot.name, "Bot")} finished`,
       body: notifyBody,
       botId: bot.id,
       threadId: thread.id,
