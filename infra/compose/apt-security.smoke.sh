@@ -68,4 +68,19 @@ expect_ignored aptitude
 expect_ignored libapt-pkg-dev
 expect_ignored bash
 
+# The list image builds key their cached apt layers on: one line per package, and only that on
+# stdout. A package apt cannot install fails the build rather than freezing the layer.
+apt-get() { echo "index noise"; }
+apt-cache() {
+  case "$2" in
+    missing) printf 'missing:\n  Candidate: (none)\n' ;;
+    *) printf '%s:\n  Installed: 1\n  Candidate: 2:%s-1\n' "$2" "$2" ;;
+  esac
+}
+[[ "$(apt_security_versions ffmpeg openssl 2>/dev/null)" == $'ffmpeg 2:ffmpeg-1\nopenssl 2:openssl-1' ]] ||
+  fail "expected one version line per package"
+if (apt_security_versions missing) >/dev/null 2>&1; then
+  fail "expected a package with no candidate to fail"
+fi
+
 echo "apt-security smoke passed"
