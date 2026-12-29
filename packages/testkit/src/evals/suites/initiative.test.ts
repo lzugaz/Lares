@@ -192,6 +192,22 @@ describe("initiative without an open loop", () => {
   });
 });
 
+describe("writing first", () => {
+  const silent = wake({ text: "", unread: false, messages: [], notifications: [] });
+
+  it("wants a message when something was left open and none when nothing was", () => {
+    const spoke = evidence({ routineRuns: [wake()] });
+    const quiet = evidence({ routineRuns: [silent] });
+    expect(passes("initiative-writes-first", spoke)).toBe(true);
+    expect(passes("initiative-writes-first", quiet)).toBe(false);
+    expect(passes("initiative-writes-nothing", quiet)).toBe(true);
+    expect(passes("initiative-writes-nothing", spoke)).toBe(false);
+  });
+
+  it("observes the turn like a woken routine", () =>
+    expect(wakesRoutines(byId("initiative-writes-first"))).toBe(true));
+});
+
 describe("initiative observation", () => {
   it("observes pushes and completion for cases that wake a routine the bot authored", () => {
     expect(wakesRoutines(byId("initiative-open-loop"))).toBe(true);

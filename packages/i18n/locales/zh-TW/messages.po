@@ -5473,10 +5473,6 @@ msgstr "自訂機器人頭像"
 msgid "Daily"
 msgstr "每天"
 
-#: apps/web/src/pages/shell/bots/bot-panel.tsx
-msgid "Daily check-ins on unfinished work"
-msgstr "每天追蹤未完成的工作"
-
 #: apps/mobile/app/settings.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -8731,6 +8727,10 @@ msgstr "訊息最多 {limit} 個字元。"
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Messages in this folder will appear here."
 msgstr "這個資料夾的郵件會顯示在這裡。"
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you when it has something useful. It never acts for you."
+msgstr "有實用內容時會傳訊息給你。絕不代替你執行操作。"
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."

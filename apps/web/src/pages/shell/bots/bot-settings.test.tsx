@@ -205,7 +205,7 @@ async function renderSettings(onSave: (patch: SavePatch) => Promise<void>, curre
 describe("BotSettings rarely changed settings", () => {
   const rows = ["-auto-speak", "-cross-space", "-fleet-management", "-brief-updates"];
 
-  it("hides them while the bot keeps the defaults, except the daily check-in switch", async () => {
+  it("hides them while the bot keeps the defaults, except whether it writes first", async () => {
     await renderSettings(
       vi.fn(async () => undefined),
       { ...bot, disabledBuiltinTools: [] },
@@ -213,7 +213,7 @@ describe("BotSettings rarely changed settings", () => {
     for (const row of rows) expect(container.querySelector(`[id$="${row}"]`)).toBeNull();
     expect(container.querySelector('[data-testid="bot-settings-tools"]')).toBeNull();
     // Unasked work must always have an off switch.
-    expect(container.querySelector('[id$="-daily-check-ins"]')).not.toBeNull();
+    expect(container.querySelector('[id$="-check-in-level"]')).not.toBeNull();
   });
 
   it("shows each one the bot has changed, and keeps it after it is put back", async () => {
@@ -229,13 +229,12 @@ describe("BotSettings rarely changed settings", () => {
     const speechRow = speechToggle?.closest("label");
     expect(speechRow?.htmlFor).toBe(speechToggle?.id);
     expect(speechRow?.textContent).toBe("Read replies aloud");
-    expect(container.querySelector('label[for$="-daily-check-ins"]')?.textContent?.trim()).toBe(
-      "Daily check-ins on unfinished work",
+    expect(container.querySelector('label[for$="-check-in-level"]')?.textContent).toContain(
+      "Writes to you first",
     );
     for (const [row, patch] of [
       ["-fleet-management", { fleetManagement: true }],
       ["-cross-space", { crossSpaceCommunication: true }],
-      ["-daily-check-ins", { dailyCheckIns: true }],
     ] as const) {
       const toggle = container.querySelector<HTMLButtonElement>(`[id$="${row}"]`)!;
       expect(toggle.getAttribute("aria-checked")).toBe("false");

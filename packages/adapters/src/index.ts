@@ -315,6 +315,7 @@ export { routineGroupThreadId, routineHomeThreadId } from "./routines/routine-th
 export * from "./routines/routine-triggers.js";
 export * from "./routines/routine-watch.js";
 export * from "./routines/strategic-initiative.js";
+export { reconcileUnaskedMessages } from "./routines/write-first.js";
 export {
   CUT_REPLY_CONTINUATION_PROMPT,
   cutReplyAtLimitPrompt,

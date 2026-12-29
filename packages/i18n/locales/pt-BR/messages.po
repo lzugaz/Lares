@@ -5472,10 +5472,6 @@ msgstr "Personalizar avatar do bot"
 msgid "Daily"
 msgstr "Diário"
 
-#: apps/web/src/pages/shell/bots/bot-panel.tsx
-msgid "Daily check-ins on unfinished work"
-msgstr "Acompanhamento diário do trabalho pendente"
-
 #: apps/mobile/app/settings.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -8730,6 +8726,10 @@ msgstr "As mensagens podem ter até {limit} caracteres."
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Messages in this folder will appear here."
 msgstr "As mensagens desta pasta aparecerão aqui."
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you when it has something useful. It never acts for you."
+msgstr "Envia uma mensagem quando tem algo útil. Nunca age por você."
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."

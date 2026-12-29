@@ -5466,10 +5466,6 @@ msgstr "Sesuaikan avatar bot"
 msgid "Daily"
 msgstr "Harian"
 
-#: apps/web/src/pages/shell/bots/bot-panel.tsx
-msgid "Daily check-ins on unfinished work"
-msgstr "Check-in harian untuk pekerjaan yang belum selesai"
-
 #: apps/mobile/app/settings.tsx
 #: apps/web/src/pages/settings/AppearancePicker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -8724,6 +8720,10 @@ msgstr "Pesan maksimal {limit} karakter."
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 msgid "Messages in this folder will appear here."
 msgstr "Pesan dalam folder ini akan muncul di sini."
+
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Messages you when it has something useful. It never acts for you."
+msgstr "Mengirimi Anda pesan saat ada hal berguna. Tidak pernah bertindak atas nama Anda."
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, chat history, bot instructions, memories, attachments, screenshots and connected-app content are sent to run your bots, including routines."
