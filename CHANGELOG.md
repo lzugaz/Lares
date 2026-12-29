@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Bots ask each other more.** A bot now checks who else could help before it starts and when it is unsure, and asks on its own instead of guessing or asking you. It tells you what came back and from whom.
+
 ### Fixed
 
 - **Gemini no longer thinks forever.** When Google never answers a request, Lares tries again after two minutes and then says so, as it already did for other providers.

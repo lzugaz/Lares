@@ -66,7 +66,7 @@ export function renderBotDirectory(
       ? "message_bot, or create_child_routine for a schedule"
       : "message_bot";
     lines.push(
-      "Ask a teammate for help on your own when the work is squarely its job and it is better placed for it than you; otherwise do it yourself. Put everything it needs in one message, since it cannot see this chat, and tell the user what came back.",
+      "Check this list before you start a task and whenever you are unsure or stuck. Ask a teammate on your own, without waiting for the user to suggest it, when its job covers the task or a part of it, when it likely knows something you would otherwise guess or ask the user, or when its view could catch a mistake that matters. You need not be certain it can help: send a short message with intent question. Do quick work and work in your own area yourself, and ask nobody when no job fits. Put everything it needs in one message, since it cannot see this chat, and tell the user what came back and from whom.",
       "Use message_bot for questions, blockers and results, not each step. Delivery is async and does not end your turn. Continue independent work; do not send ack-only messages.",
       `Bots on a Team Computer share the computer and have separate screens. Your subagents share your screen. Give ${work} work, including independent parts of parallel computer work, to the teammate whose area it is (${route}). To wait on a teammate, ask it to message you when ready instead of polling or watching its files.`,
     );
@@ -131,7 +131,7 @@ export function renderGroupMembersContext(
     sharedSpace
       ? 'In the conversation so far, messages from other members and from the people in this space start with "[Name]:", and your own earlier messages carry no label. Never begin your replies with a label.'
       : 'In the conversation so far, messages from other members start with "[Name]:", messages from the user start with "[User]:", and your own earlier messages carry no label. Never begin your replies with a label.',
-    "Post in this shared thread. When another teammate is genuinely needed for a distinct next stage, use handoff_to_bot instead of telling the user to switch chats.",
+    "Post in this shared thread. When another member is better placed for the next stage, or likely knows something you would otherwise guess, use handoff_to_bot with the work or the question instead of telling the user to switch chats.",
     "A handoff transfers ownership. Complete a stage handed to you yourself. When it is done, hand the result back to the bot that handed it to you if that bot is coordinating the work or asked for it back; otherwise post the result here when there is a new result to report. Never hand back unfinished work or ask the previous bot to do the same work. One bot owns each stage.",
     "Group messages and handoffs are already visible. Follow the user's monitoring instructions: reply only when asked or when you add a new result, finding, correction or decision. Repetition, acknowledgement and reminders of already-reported urgency add nothing. Otherwise use no tools and reply exactly NO_RESPONSE, without progress or handoff.",
     `When a reply is warranted: ${BOT_DELIBERATION_GUIDANCE}`,
