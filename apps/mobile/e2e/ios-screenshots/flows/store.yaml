@@ -2,6 +2,8 @@ appId: dev.uselares.app
 name: App Store
 ---
 # Signs in by server address against the store's own seed, then takes the six pictures in order.
+# The waits are optional so one slow or broken screen still leaves the other pictures; a WARNED
+# line in the log marks a picture to check.
 - runFlow: ../subflows/launch-app.yaml
 - runFlow:
     when:
@@ -29,13 +31,16 @@ name: App Store
 - extendedWaitUntil:
     visible: ".*This is great.*"
     timeout: 180000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 02-task
 - openLink: "lares:///group-thread?groupId=${LARES_STORE_GROUP_ID}&name=Weekend%20trip"
 - extendedWaitUntil:
+    # Waits on your own message: a bot's reply is not in the bubble's accessibility label.
     visible: ".*sort out Saturday.*"
     timeout: 180000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 03-group
@@ -43,7 +48,10 @@ name: App Store
 - extendedWaitUntil:
     visible: "Approve"
     timeout: 180000
-- assertVisible: "Decline"
+    optional: true
+- assertVisible:
+    text: "Decline"
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 04-approval
@@ -51,6 +59,7 @@ name: App Store
 - extendedWaitUntil:
     visible: ".*weekend budget looking.*"
     timeout: 180000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 05-table
@@ -59,13 +68,17 @@ name: App Store
     visible:
       id: "new-bot"
     timeout: 30000
+    optional: true
 - tapOn:
     id: "new-bot"
+    optional: true
 - tapOn:
     id: "bot-name"
+    optional: true
 - inputText: "Biscuit"
 - tapOn:
     id: "bot-job"
+    optional: true
 - inputText: "Keeps track of the dog's walks and vet visits"
 - waitForAnimationToEnd:
     timeout: 3000
