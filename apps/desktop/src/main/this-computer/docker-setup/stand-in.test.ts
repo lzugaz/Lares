@@ -83,6 +83,7 @@ describe.runIf(process.platform === "win32")("on real Windows with stand-ins", (
   });
 
   it("closes, shuts down, waits and starts in that order", async () => {
+    await runDocker("wsl.exe", ["--shutdown"], { cwd: dir, env: { SystemRoot: process.env.SystemRoot ?? "" }, timeoutMs: 60000 });
     closing = [standIn("Docker Desktop.exe"), standIn("com.docker.backend.exe")];
     wslSleep("docker-desktop");
     await wait(5000);
