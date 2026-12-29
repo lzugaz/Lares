@@ -179,13 +179,12 @@ test("expanded tables show long cell content without truncation", async ({ page 
     return {
       clientWidth: element.clientWidth,
       scrollWidth: element.scrollWidth,
-      textOverflow: style.textOverflow,
       whiteSpace: style.whiteSpace,
     };
   });
-  expect(inlineMetrics.whiteSpace).toBe("nowrap");
-  expect(inlineMetrics.textOverflow).toBe("ellipsis");
-  expect(inlineMetrics.scrollWidth).toBeGreaterThan(inlineMetrics.clientWidth);
+  // The card wraps the text inside its column, with nothing cut off.
+  expect(inlineMetrics.whiteSpace).toBe("normal");
+  expect(inlineMetrics.scrollWidth - inlineMetrics.clientWidth).toBeLessThanOrEqual(1);
 
   await card.getByRole("button", { name: "Expand table" }).click();
   const dialogCell = page
@@ -356,7 +355,7 @@ test("an English introduction does not set the direction of a following RTL tabl
 test("wide tables scroll inside a focusable card region", async ({ page }) => {
   await page.goto(`${fixture}?wide=1`);
   const card = page.getByTestId("table-card");
-  const scroll = card.locator(":scope > .rk-table-scroll");
+  const scroll = card.locator(".rk-table-scroll");
   await expect(scroll).toBeVisible();
 
   const metrics = await scroll.evaluate((element) => ({
@@ -402,7 +401,7 @@ test.describe("touch table controls", () => {
     await page.goto(fixture);
     const card = page.getByTestId("table-card");
     const toolbar = card.locator(":scope > .rk-table-head");
-    const scroll = card.locator(":scope > .rk-table-scroll");
+    const scroll = card.locator(".rk-table-scroll");
     await expect(toolbar).toBeVisible();
     await expect(toolbar).toHaveCSS("position", "static");
 

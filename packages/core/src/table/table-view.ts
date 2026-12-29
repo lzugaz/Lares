@@ -5,6 +5,7 @@ import type {
   TableHighlight,
   TableTotal,
 } from "@lares/contracts";
+import { MAX_TABLE_CELL_LENGTH } from "@lares/contracts";
 import { isEmptyCell, linkParts, parseDate, parseNumber } from "./table-values.js";
 
 const NUMERIC = new Set(["number", "currency", "percent"]);
@@ -232,6 +233,54 @@ export function tableTextLines(block: TableBlock, { maxRows = 20 } = {}): string
     ...rows,
     ...(hidden > 0 ? [`(${hidden} more rows)`] : []),
   ];
+}
+
+const PREVIEW_CHARS = 300;
+const PREVIEW_LINES = 6;
+
+/**
+ * The start of a cell too long to show whole in a row, ending in "…", or null when all of it fits.
+ */
+export function clipCellText(text: string): string | null {
+  const lines = text.split("\n");
+  if (lines.length <= PREVIEW_LINES && text.length <= PREVIEW_CHARS + 20) return null;
+  const head = lines.slice(0, PREVIEW_LINES).join("\n").slice(0, PREVIEW_CHARS);
+  // End on a whole word, unless that would drop much of it (a long link has no spaces).
+  const words = head.replace(/\s+\S*$/, "");
+  const kept = words.length > PREVIEW_CHARS / 2 ? words : head.replace(/[\uD800-\uDBFF]$/, "");
+  return `${kept.trimEnd()}…`;
+}
+
+/** Whether a cell arrived already shortened to the size limit, so the card can say so. */
+export function hasCutCells(block: Pick<TableBlock, "rows">): boolean {
+  return block.rows.some((row) =>
+    row.some(
+      (cell) =>
+        typeof cell === "string" && cell.length === MAX_TABLE_CELL_LENGTH && cell.endsWith("…"),
+    ),
+  );
+}
+
+const NUMERIC_CHAR_WIDTH = 9;
+
+/**
+ * For layouts that fix each column's width up front: text columns by the length of their longest
+ * cell, others as the points that keep their longest value on one line.
+ */
+export function tableColumnSizes(
+  block: Pick<TableBlock, "columns" | "rows">,
+  locale = "en-US",
+): ("short" | "medium" | "long" | number)[] {
+  return block.columns.map((column, index) => {
+    const longest = block.rows.reduce(
+      (most, row) => Math.max(most, formatCell(row[index] ?? null, column, locale).length),
+      0,
+    );
+    if (column.format === "text" || column.format === "link") {
+      return longest > 60 ? "long" : longest > 20 ? "medium" : "short";
+    }
+    return Math.max(96, longest * NUMERIC_CHAR_WIDTH + 24);
+  });
 }
 
 export type TableSort = { column: string; desc: boolean } | null;

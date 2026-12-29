@@ -1,8 +1,18 @@
 import type { CollectionField, CollectionRecord } from "@lares/contracts";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@lares/ui-web";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  SidewaysScroll,
+} from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Table2 } from "lucide-react";
 import { collectionRecordTitle, formatFieldValue } from "./record-format";
+
+// A row opens its record, so a few lines are enough here.
+const WRAPPED = "line-clamp-3 w-max max-w-[min(32ch,70vw)] whitespace-pre-line break-words";
 
 export function CollectionTableView({
   fields,
@@ -38,7 +48,7 @@ export function CollectionTableView({
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+    <SidewaysScroll frameClassName="overflow-hidden rounded-xl border border-border bg-card">
       <table className="w-full border-collapse text-start text-body">
         <thead>
           <tr className="border-b border-border text-label text-muted-foreground">
@@ -64,19 +74,18 @@ export function CollectionTableView({
                 onClick={() => onSelectRecord(record)}
                 className="cursor-pointer transition-colors hover:bg-accent/50"
               >
-                <td className="max-w-xs truncate px-4 py-2.5 font-medium text-foreground">
-                  {title}
+                <td className="px-4 py-2.5 align-top font-medium text-foreground">
+                  <div className={WRAPPED}>{title}</div>
                 </td>
                 {secondaryFields.map((field) => (
-                  <td
-                    key={field.id}
-                    className="max-w-xs truncate px-4 py-2.5 text-muted-foreground"
-                  >
-                    {formatFieldValue(field, record.values[field.id])}
+                  <td key={field.id} className="px-4 py-2.5 align-top text-muted-foreground">
+                    <div className={WRAPPED}>
+                      {formatFieldValue(field, record.values[field.id])}
+                    </div>
                   </td>
                 ))}
                 {hasDatedRecords ? (
-                  <td className="whitespace-nowrap px-4 py-2.5 text-body-sm tabular-nums text-muted-foreground">
+                  <td className="whitespace-nowrap px-4 py-2.5 align-top text-body-sm tabular-nums text-muted-foreground">
                     {record.startsAt
                       ? new Date(record.startsAt).toLocaleDateString(undefined, {
                           month: "short",
@@ -90,6 +99,6 @@ export function CollectionTableView({
           })}
         </tbody>
       </table>
-    </div>
+    </SidewaysScroll>
   );
 }

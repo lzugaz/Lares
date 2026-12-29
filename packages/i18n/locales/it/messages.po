@@ -12776,7 +12776,10 @@ msgid "Show key"
 msgstr "Mostra chiave"
 
 #: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/components/messages/AskDetail.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Show less"
 msgstr "Mostra meno"
 
@@ -12784,6 +12787,8 @@ msgstr "Mostra meno"
 msgid "Show list"
 msgstr "Mostra elenco"
 
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -12836,16 +12841,14 @@ msgstr "Mostra trascrizione"
 msgid "Show webhook key"
 msgstr "Mostra chiave webhook"
 
+#. placeholder {0}: rows.length.toLocaleString(i18n.locale)
 #. placeholder {0}: visible.length.toLocaleString(locale)
 #. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#. placeholder {1}: total.toLocaleString(i18n.locale)
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Showing {0} of {1} rows"
 msgstr "Visualizzazione di {0} righe su {1}"
-
-#. placeholder {0}: rows.length
-#: apps/mobile/components/thread/table-block.tsx
-msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
-msgstr "Visualizzazione di {0} righe su {total}. Apri questa chat sul web per ordinare, filtrare e scaricare."
 
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Showing last reading"
@@ -13087,6 +13090,11 @@ msgstr "Posticipa"
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
 msgid "Snoozed"
 msgstr "Posticipato"
+
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Some cell text was cut"
+msgstr "Parte del testo di alcune celle è stata tagliata"
 
 #: apps/web/src/components/tables/table-dialogs.tsx
 msgid "Some cells did not fit the new type and were emptied"

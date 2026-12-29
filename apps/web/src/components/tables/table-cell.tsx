@@ -11,10 +11,15 @@ import {
 } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
+import type { ChangeEvent, KeyboardEvent } from "react";
 import { useRef, useState } from "react";
 import { useSpaceQueries } from "../../lib/query/query";
 
 type Commit = (value: unknown) => void;
+
+/** Past this much, text shows its first lines and opens beside the cell to be read or edited. */
+const LONG_TEXT = 120;
+const WRAPPED = "w-max min-w-40 max-w-[min(36ch,70vw)] whitespace-pre-line break-words";
 
 /** One text-like cell: edits in place and saves when focus leaves or Enter is pressed. */
 function TextCell({
@@ -45,26 +50,43 @@ function TextCell({
     const number = column.type === "number" && draft.trim() !== "" ? Number(draft) : Number.NaN;
     commit(Number.isNaN(number) ? draft : number);
   };
+  const field = {
+    "aria-label": column.name,
+    value: column.type === "date" ? draft.slice(0, 10) : draft,
+    readOnly,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setDraft(event.target.value),
+    onBlur: save,
+    onKeyDown: (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        event.currentTarget.blur();
+      }
+      if (event.key === "Escape") {
+        setDraft(shown);
+        // Leaving the field saves it, still with what was typed.
+        cancelled.current = true;
+        event.currentTarget.blur();
+      }
+    },
+  };
+  const plain = "rounded-none border-0 bg-transparent px-3 shadow-none focus-visible:ring-1";
+  if (column.type !== "date" && column.type !== "number") {
+    return (
+      <Textarea
+        {...field}
+        rows={1}
+        className={`min-h-9 resize-none py-1.5 dark:bg-transparent ${plain} ${WRAPPED}`}
+      />
+    );
+  }
   return (
     <Input
-      aria-label={column.name}
+      {...field}
       size="lg"
-      className="min-w-40 rounded-none border-0 bg-transparent px-3 shadow-none focus-visible:ring-1"
+      className={`min-w-40 ${plain}`}
       type={column.type === "date" ? "date" : "text"}
       inputMode={column.type === "number" ? "decimal" : undefined}
-      value={column.type === "date" ? draft.slice(0, 10) : draft}
-      readOnly={readOnly}
-      onChange={(event) => setDraft(event.target.value)}
-      onBlur={save}
-      onKeyDown={(event) => {
-        if (event.key === "Enter") event.currentTarget.blur();
-        if (event.key === "Escape") {
-          setDraft(shown);
-          // Leaving the field saves it, still with what was typed.
-          cancelled.current = true;
-          event.currentTarget.blur();
-        }
-      }}
     />
   );
 }
@@ -91,15 +113,16 @@ function LongTextCell({
     >
       <PopoverTrigger
         aria-label={column.name}
-        disabled={readOnly}
-        className="block h-9 w-full min-w-40 truncate px-3 text-start"
+        className="block min-h-9 w-full px-3 py-1.5 text-start"
       >
-        {shown.split("\n")[0]}
+        <span className={`line-clamp-3 ${WRAPPED}`}>{shown}</span>
       </PopoverTrigger>
-      <PopoverContent className="w-96" align="start">
+      <PopoverContent className="w-96 max-w-[90vw]" align="start">
         <Textarea
           aria-label={column.name}
           rows={8}
+          className="max-h-[50dvh]"
+          readOnly={readOnly}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
@@ -125,9 +148,9 @@ function MultiSelectCell({
       <PopoverTrigger
         aria-label={column.name}
         disabled={readOnly}
-        className="block h-9 w-full min-w-40 truncate px-3 text-start"
+        className="block min-h-9 w-full px-3 py-1.5 text-start"
       >
-        {picked.join(", ")}
+        <span className={`block ${WRAPPED}`}>{picked.join(", ")}</span>
       </PopoverTrigger>
       <PopoverContent className="w-56 gap-2" align="start">
         {(column.options ?? []).map((option) => (
@@ -246,6 +269,12 @@ export function TableCell({
           commit={commit}
         />
       );
+    case "text":
+      // A long value reads and edits like long text; a short one stays a field in the row.
+      if (typeof value === "string" && value.length > LONG_TEXT) {
+        return <LongTextCell column={column} value={value} readOnly={readOnly} commit={commit} />;
+      }
+      return <TextCell column={column} value={value} readOnly={readOnly} commit={commit} />;
     default:
       return <TextCell column={column} value={value} readOnly={readOnly} commit={commit} />;
   }

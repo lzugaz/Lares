@@ -4,6 +4,7 @@ import {
   DialogClose,
   DialogContent,
   DialogTitle,
+  SidewaysScroll,
   useCopyText,
 } from "@lares/ui-web";
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
@@ -259,9 +260,14 @@ export const TableCard = memo(function TableCard({
         {tools("card")}
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must
             be keyboard-focusable (WCAG 2.1.1 / axe scrollable-region-focusable). */}
-        <section className="rk-table-scroll" aria-label={copy.table} tabIndex={0}>
+        <SidewaysScroll
+          as="section"
+          className="rk-table-scroll"
+          aria-label={copy.table}
+          tabIndex={0}
+        >
           {tableView("card")}
-        </section>
+        </SidewaysScroll>
         {pager}
       </div>
       <DialogContent
@@ -275,14 +281,16 @@ export const TableCard = memo(function TableCard({
         {tools("dialog")}
         {/* biome-ignore-start lint/a11y/noNoninteractiveTabindex: a scrollable region must
             be keyboard-focusable (WCAG 2.1.1 / axe scrollable-region-focusable). */}
-        <section
-          ref={dialogScrollRef}
+        <SidewaysScroll
+          as="section"
+          scrollerRef={dialogScrollRef}
+          frameClassName="min-h-0 flex-1"
           className="rk-table-scroll rk-table-dialog-scroll"
           aria-label={copy.table}
           tabIndex={0}
         >
           {tableView("dialog")}
-        </section>
+        </SidewaysScroll>
         {/* biome-ignore-end lint/a11y/noNoninteractiveTabindex: end of scrollable region. */}
         {pager}
       </DialogContent>
@@ -382,6 +390,9 @@ function TableView({
     const align = aligns[index] ?? (numericColumns.has(index) ? "right" : "left");
     return align && align !== "left" ? `rk-align-${align}` : undefined;
   };
+  const cellClass = (index: number) =>
+    [alignClass(index), numericColumns.has(index) && "rk-table-nowrap"].filter(Boolean).join(" ") ||
+    undefined;
   // Sort labels need disambiguation: empty headers and duplicate names would
   // otherwise produce identical or blank "Sort by" announcements.
   const sortLabel = (index: number) => columnSortLabel(columns, index, copy);
@@ -419,14 +430,13 @@ function TableView({
                   <td
                     key={columnIndex}
                     style={{ minWidth: expanded ? undefined : minWidths[columnIndex] }}
-                    className={alignClass(columnIndex)}
+                    className={cellClass(columnIndex)}
                   >
-                    <span
-                      className="rk-table-cell-text"
-                      title={!expanded && value ? value : undefined}
-                    >
-                      {renderedRows.get(row)?.[columnIndex] ?? value}
-                    </span>
+                    <CellText
+                      key={value}
+                      clamps={!expanded && value.length > CLAMP_CHARS}
+                      content={renderedRows.get(row)?.[columnIndex] ?? value}
+                    />
                   </td>
                 );
               })}
@@ -435,6 +445,35 @@ function TableView({
         )}
       </tbody>
     </table>
+  );
+}
+
+/** Past this many characters a cell in the card shows its first lines behind "Show more". */
+const CLAMP_CHARS = 300;
+
+function CellText({ clamps, content }: { clamps: boolean; content: ReactNode }) {
+  const copy = useMarkdownCopy();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <span
+        className={
+          clamps && !open ? "rk-table-cell-text rk-table-cell-clamp" : "rk-table-cell-text"
+        }
+      >
+        {content}
+      </span>
+      {clamps ? (
+        <button
+          type="button"
+          className="rk-table-more"
+          aria-expanded={open}
+          onClick={() => setOpen((old) => !old)}
+        >
+          {open ? copy.showLess : copy.showMore}
+        </button>
+      ) : null}
+    </>
   );
 }
 

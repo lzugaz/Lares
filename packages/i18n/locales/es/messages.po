@@ -12782,7 +12782,10 @@ msgid "Show key"
 msgstr "Mostrar clave"
 
 #: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/components/messages/AskDetail.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Show less"
 msgstr "Mostrar menos"
 
@@ -12790,6 +12793,8 @@ msgstr "Mostrar menos"
 msgid "Show list"
 msgstr "Mostrar lista"
 
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -12842,16 +12847,14 @@ msgstr "Mostrar la transcripción"
 msgid "Show webhook key"
 msgstr "Mostrar clave de webhook"
 
+#. placeholder {0}: rows.length.toLocaleString(i18n.locale)
 #. placeholder {0}: visible.length.toLocaleString(locale)
 #. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#. placeholder {1}: total.toLocaleString(i18n.locale)
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Showing {0} of {1} rows"
 msgstr "Mostrando {0} de {1} filas"
-
-#. placeholder {0}: rows.length
-#: apps/mobile/components/thread/table-block.tsx
-msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
-msgstr "Mostrando {0} de {total} filas. Abre este chat en la web para ordenar, filtrar y descargar."
 
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Showing last reading"
@@ -13093,6 +13096,11 @@ msgstr "Posponer"
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
 msgid "Snoozed"
 msgstr "Pospuesto"
+
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Some cell text was cut"
+msgstr "Se ha recortado parte del texto de algunas celdas"
 
 #: apps/web/src/components/tables/table-dialogs.tsx
 msgid "Some cells did not fit the new type and were emptied"

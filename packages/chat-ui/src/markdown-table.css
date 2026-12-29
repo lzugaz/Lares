@@ -96,8 +96,8 @@ button.rk-table-sort {
 }
 
 .rk-table-sort-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: min(36ch, 58vw);
+  overflow-wrap: anywhere;
 }
 
 .rk-table-sort-icon {
@@ -126,9 +126,39 @@ button.rk-table-sort {
 
 .rk-table-cell-text {
   display: block;
-  max-width: 60ch;
+  width: max-content;
+  /* Fills a column that ends up wider than the cap. */
+  min-width: 100%;
+  max-width: min(36ch, 58vw);
+  overflow-wrap: anywhere;
+}
+
+.rk-table .rk-align-right .rk-table-cell-text {
+  margin-inline-start: auto;
+}
+
+.rk-table .rk-align-center .rk-table-cell-text {
+  margin-inline: auto;
+}
+
+.rk-table-cell-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.rk-table-more {
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  user-select: none;
 }
 
 .rk-table .rk-align-right {
@@ -222,8 +252,14 @@ button.rk-table-sort {
   border: 0;
   border-bottom: 1px solid var(--border);
   padding: 0.35em 0.75em;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.rk-table-box .rk-table td.rk-table-nowrap,
+.rk-table-box .rk-table td.rk-table-nowrap .rk-table-cell-text {
   white-space: nowrap;
-  overflow-wrap: normal;
+  max-width: none;
 }
 
 .rk-table-card:hover > .rk-table-head .rk-table-tool,
@@ -279,17 +315,8 @@ button.rk-table-sort {
   border: 0;
 }
 
-.rk-table-dialog .rk-table th,
-.rk-table-dialog .rk-table td,
-.rk-table-dialog .rk-table-cell-text {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 .rk-table-dialog .rk-table-cell-text {
   max-width: min(60ch, 76vw);
-  overflow: visible;
-  text-overflow: clip;
 }
 
 .rk-table-box .rk-table tbody tr:last-child td {

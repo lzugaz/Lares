@@ -12782,7 +12782,10 @@ msgid "Show key"
 msgstr "कुंजी दिखाएँ"
 
 #: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/components/messages/AskDetail.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Show less"
 msgstr "कम दिखाएँ"
 
@@ -12790,6 +12793,8 @@ msgstr "कम दिखाएँ"
 msgid "Show list"
 msgstr "सूची दिखाएँ"
 
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -12842,16 +12847,14 @@ msgstr "ट्रांसक्रिप्ट दिखाएँ"
 msgid "Show webhook key"
 msgstr "वेबहुक कुंजी दिखाएँ"
 
+#. placeholder {0}: rows.length.toLocaleString(i18n.locale)
 #. placeholder {0}: visible.length.toLocaleString(locale)
 #. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#. placeholder {1}: total.toLocaleString(i18n.locale)
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Showing {0} of {1} rows"
 msgstr "{1} में से {0} पंक्तियाँ दिखाई जा रही हैं"
-
-#. placeholder {0}: rows.length
-#: apps/mobile/components/thread/table-block.tsx
-msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
-msgstr "{total} में से {0} पंक्तियाँ दिखाई जा रही हैं। क्रमबद्ध करने, फ़िल्टर करने और डाउनलोड करने के लिए इस चैट को वेब पर खोलें।"
 
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Showing last reading"
@@ -13093,6 +13096,11 @@ msgstr "स्नूज़ करें"
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
 msgid "Snoozed"
 msgstr "स्नूज़ किए गए"
+
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Some cell text was cut"
+msgstr "कुछ सेल का टेक्स्ट काट दिया गया"
 
 #: apps/web/src/components/tables/table-dialogs.tsx
 msgid "Some cells did not fit the new type and were emptied"

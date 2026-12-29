@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { buildTable, TableInputError } from "./table-build.js";
 import {
   cellTone,
+  clipCellText,
   formatCell,
+  hasCutCells,
   sortTableRows,
   tableToDelimited,
   tableTotals,
@@ -212,4 +214,19 @@ describe("sorting, totals, highlight and export", () => {
       "Region\tRevenue\tGrowth\tClosed\tSite\tWon\n'=SUM(A1)\t-4\t\ta b\tx\ttrue",
     );
   });
+});
+
+it("shortens a long cell for a row and tells a cut one from a whole one", () => {
+  expect(clipCellText("short")).toBeNull();
+  const clipped = clipCellText("word ".repeat(200));
+  expect(clipped?.length).toBeLessThanOrEqual(301);
+  expect(clipped?.endsWith("word…")).toBe(true);
+  expect(clipCellText("a\n".repeat(20))?.split("\n")).toHaveLength(6);
+  // A long link has no spaces to break at.
+  expect(clipCellText(`see ${"x".repeat(900)}`)).toHaveLength(301);
+
+  const whole = buildTable({ data: [["A"], ["y".repeat(2_000)]] });
+  const cut = buildTable({ data: [["A"], ["y".repeat(2_001)]] });
+  expect(hasCutCells(whole)).toBe(false);
+  expect(hasCutCells(cut)).toBe(true);
 });

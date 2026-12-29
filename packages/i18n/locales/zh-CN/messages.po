@@ -12782,7 +12782,10 @@ msgid "Show key"
 msgstr "显示密钥"
 
 #: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/components/messages/AskDetail.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Show less"
 msgstr "收起"
 
@@ -12790,6 +12793,8 @@ msgstr "收起"
 msgid "Show list"
 msgstr "显示列表"
 
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/components/messages/markdown-copy.tsx
 #: apps/web/src/components/pages/PageReviewHost.tsx
 #: apps/web/src/components/pages/PagesList.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -12842,16 +12847,14 @@ msgstr "显示文字记录"
 msgid "Show webhook key"
 msgstr "显示 Webhook 密钥"
 
+#. placeholder {0}: rows.length.toLocaleString(i18n.locale)
 #. placeholder {0}: visible.length.toLocaleString(locale)
 #. placeholder {1}: (rows.length + (query ? 0 : omitted)).toLocaleString(locale)
+#. placeholder {1}: total.toLocaleString(i18n.locale)
+#: apps/mobile/components/thread/table-block.tsx
 #: apps/web/src/pages/shell/chat/table-block.tsx
 msgid "Showing {0} of {1} rows"
 msgstr "显示 {1} 行中的 {0} 行"
-
-#. placeholder {0}: rows.length
-#: apps/mobile/components/thread/table-block.tsx
-msgid "Showing {0} of {total} rows. Open this chat on the web to sort, filter and download."
-msgstr "显示 {total} 行中的 {0} 行。请在网页版打开此聊天以排序、筛选和下载。"
 
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Showing last reading"
@@ -13093,6 +13096,11 @@ msgstr "延后"
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
 msgid "Snoozed"
 msgstr "已延后"
+
+#: apps/mobile/components/thread/table-block.tsx
+#: apps/web/src/pages/shell/chat/table-block.tsx
+msgid "Some cell text was cut"
+msgstr "部分单元格文字已被截断"
 
 #: apps/web/src/components/tables/table-dialogs.tsx
 msgid "Some cells did not fit the new type and were emptied"

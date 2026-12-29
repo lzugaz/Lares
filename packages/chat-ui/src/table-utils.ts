@@ -212,7 +212,7 @@ export function nextSort(
 }
 
 // The .rk-table-cell-text max-width, so min-width never outgrows it.
-const MAX_WIDTH_CHARS = 60;
+const MAX_WIDTH_CHARS = 36;
 
 /** ch-based min-width per column from the longest cell, capped. */
 export function columnMinWidths(columns: string[], rows: string[][]): Record<number, string> {
@@ -223,7 +223,8 @@ export function columnMinWidths(columns: string[], rows: string[][]): Record<num
       const chars = (row[i] ?? "").length;
       if (chars > maxChars) maxChars = chars;
     }
-    widths[i] = `calc(${Math.min(maxChars, MAX_WIDTH_CHARS)}ch + 1.5rem)`;
+    // Never wider than most of a small window.
+    widths[i] = `min(calc(${Math.min(maxChars, MAX_WIDTH_CHARS)}ch + 1.5rem), 58vw)`;
   });
   return widths;
 }
