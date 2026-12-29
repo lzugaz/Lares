@@ -1,5 +1,5 @@
 import type { SpaceMember } from "@lares/contracts";
-import { accountDisplay, spaceInvitee } from "@lares/core";
+import { spaceInvitee } from "@lares/core";
 import {
   Badge,
   Button,
@@ -19,6 +19,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, Link, LogOut, Mail, MoreHorizontal, UserPlus } from "lucide-react";
 import { useRef, useState } from "react";
+import { useAccountLabel } from "../../lib/auth/account-label";
 import { spaceQueries, useQueryUserId, useSave } from "../../lib/query/query";
 import { errorText } from "../../lib/query/user-error";
 import { useCopyInviteLink } from "../../lib/spaces/use-copy-invite-link";
@@ -39,6 +40,7 @@ export function SpaceMembersSettings({
   onLeft: (activeSpaceId: string) => void;
 }) {
   const { t } = useLingui();
+  const accountLabel = useAccountLabel();
   const userId = useQueryUserId();
   const membersQuery = (spaceId: string) =>
     spaceQueries(userId, spaceId).spaces.members.list.queryOptions({ input: { spaceId } });
@@ -170,8 +172,7 @@ export function SpaceMembersSettings({
     setConfirm(next);
   }
   const canManage = members?.canManage === true;
-  const memberName =
-    confirm?.kind === "remove" ? accountDisplay(confirm.member, confirm.member.email).label : "";
+  const memberName = confirm?.kind === "remove" ? accountLabel(confirm.member).label : "";
   const addable = members?.addable ?? [];
   const inviteLabel = (
     <>
@@ -191,7 +192,7 @@ export function SpaceMembersSettings({
         <DropdownMenuContent align="end" className="w-auto max-w-72 min-w-44">
           {addable.map((person) => (
             <DropdownMenuItem key={person.userId} onClick={() => addMember(person.userId)}>
-              <span className="truncate">{accountDisplay(person, person.email).label}</span>
+              <span className="truncate">{accountLabel(person).label}</span>
             </DropdownMenuItem>
           ))}
           {addable.length ? <DropdownMenuSeparator /> : null}
@@ -345,7 +346,7 @@ export function SpaceMembersSettings({
 
 function MemberRow({ member, onRemove }: { member: SpaceMember; onRemove?: () => void }) {
   const { t } = useLingui();
-  const name = accountDisplay(member, member.email).label;
+  const name = useAccountLabel()(member).label;
   return (
     <PersonRow
       person={member}

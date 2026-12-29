@@ -4266,6 +4266,7 @@ msgstr "无法删除文字记录"
 msgid "Could not dictate"
 msgstr "无法听写"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "无法断开连接"
@@ -5865,6 +5866,8 @@ msgstr "要放弃未保存的更改吗？"
 msgid "Discarded"
 msgstr "已丢弃"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5917,6 +5920,10 @@ msgstr "断开日历？"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "断开自托管"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "要断开这部手机吗？"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -10343,6 +10350,10 @@ msgstr "配对"
 msgid "Pair a phone"
 msgstr "配对手机"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "重新配对"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "配对手机"
@@ -10354,6 +10365,8 @@ msgstr "请先在电脑设置中配对此电脑。"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "与电脑配对"
@@ -10365,6 +10378,10 @@ msgstr "已配对的电脑"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "已配对的手机"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "重新配对需要新的配对码。"
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -12913,10 +12930,9 @@ msgstr "退出登录"
 msgid "Sign out anyway"
 msgstr "仍要退出"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "退出 {0}？"
+msgid "Sign out of {droppedName}?"
+msgstr "退出 {droppedName}？"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14208,6 +14224,11 @@ msgstr "这将永久删除你的账户、Bot、对话、记忆、文件和已保
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "将永久删除全部消息并停止当前工作。聊天仍可使用。"
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "此手机已不再连接到你的电脑。"
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "这会从所有空间移除这个连接。"
@@ -14705,6 +14726,10 @@ msgstr "未保存的更改"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "未发送消息"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "未发送的消息将被删除。"
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15609,9 +15634,12 @@ msgstr "是"
 msgid "Yesterday"
 msgstr "昨天"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx

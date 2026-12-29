@@ -6,8 +6,11 @@ import { FORM_COLUMN_WIDTH } from "../../lib/layout/adaptive-layout";
 import { useMobileTokens } from "../../lib/native/native";
 import { NativeActionButton } from "../native/native-action-button";
 
-/** The first screen while the phone knows no server: Lares runs on the person's own computer. */
-export function ConnectComputer() {
+/**
+ * The first screen while the phone knows no server: Lares runs on the person's own computer.
+ * `disconnected` is for a paired phone whose pairing has ended.
+ */
+export function ConnectComputer({ disconnected = false }: { disconnected?: boolean }) {
   const { t } = useLingui();
   const tokens = useMobileTokens();
   const router = useRouter();
@@ -34,10 +37,12 @@ export function ConnectComputer() {
               textAlign: "center",
             }}
           >
-            {t`Welcome to Lares`}
+            {disconnected ? t`Pair again` : t`Welcome to Lares`}
           </Text>
           <Text style={{ color: tokens.mutedForeground, fontSize: 15, textAlign: "center" }}>
-            {t`Your team of AI bots`}
+            {disconnected
+              ? t`This phone is no longer connected to your computer.`
+              : t`Your team of AI bots`}
           </Text>
         </View>
         <View style={{ gap: 12 }}>

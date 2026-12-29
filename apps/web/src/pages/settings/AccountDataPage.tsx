@@ -20,9 +20,11 @@ export default function AccountDataPage({
               <Trans>Import account data</Trans>
             )}
           </SectionHeading>
-          <p className="break-all text-body text-muted-foreground">
-            <Trans>Signed in as {email}</Trans>
-          </p>
+          {email ? (
+            <p className="break-all text-body text-muted-foreground">
+              <Trans>Signed in as {email}</Trans>
+            </p>
+          ) : null}
         </div>
         <AccountDataSettings key={mode} standalone={mode} />
       </div>

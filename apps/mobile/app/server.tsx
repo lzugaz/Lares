@@ -1,5 +1,5 @@
 import type { ModelHeaderRow } from "@lares/contracts";
-import { serverHeadersFromRows } from "@lares/contracts";
+import { computerRoomId, serverHeadersFromRows } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +24,8 @@ import {
 import type { SavedServer } from "../lib/api/saved-servers";
 import { savedServers } from "../lib/api/saved-servers";
 import { serverHeaders } from "../lib/api/server-headers";
+import { rememberServerPairing } from "../lib/api/server-pairing";
+import { loadSessionToken } from "../lib/api/session";
 import { errorText } from "../lib/api/user-error";
 import { computerFetch } from "../lib/computer/transport";
 import { useSideInsets } from "../lib/layout/side-insets";
@@ -39,7 +41,10 @@ export default function ServerScreen() {
   const current = currentApiBase();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const adding = mode === "add";
-  const [draft, setDraft] = useState(adding || !hasServer(current) ? "" : current);
+  // A computer paired for away from home has no address a person would type or edit.
+  const [draft, setDraft] = useState(
+    adding || !hasServer(current) || computerRoomId(current) ? "" : current,
+  );
   const [headerRows, setHeaderRows] = useState<ModelHeaderRow[]>(() =>
     adding ? [] : Object.entries(serverHeaders(current)).map(([name, value]) => ({ name, value })),
   );
@@ -99,11 +104,14 @@ export default function ServerScreen() {
       // address saves without a switch.
       if (probed.url !== current && !(await confirmUnsentSendLoss("server-switch"))) return;
       if (!active.current) return;
+      // Saving the address in use while signed in changes nothing about how it was added.
+      const unchanged = probed.url === current && Boolean(await loadSessionToken());
       const saved = await saveApiBase(probed.url, headers);
       if (!saved.ok) {
         fail(saved.error);
         return;
       }
+      if (!target && !unchanged) rememberServerPairing(probed.url, false);
       close();
     } finally {
       saving.current = false;

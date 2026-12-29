@@ -130,6 +130,8 @@ vi.mock("../../components/native/sheet-header", () => ({
   }),
 }));
 vi.mock("../api/api", () => ({ currentApiBase: () => server.base }));
+vi.mock("../api/session", () => ({ loadSessionToken: vi.fn(async () => "") }));
+vi.mock("../api/server-pairing", () => ({ rememberServerPairing: vi.fn() }));
 vi.mock("../api/api-server", () => ({
   forgetSavedServer: saved.remove,
   resetApiBase: api.reset,

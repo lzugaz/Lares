@@ -19,6 +19,11 @@ To connect to the desktop app's **This computer** server, turn on **Phone access
 
 **Settings → Computer** switches to another computer or server.
 
+A paired phone has no account and never asks you to sign in. If its pairing ends, for example after **Phone access**
+is changed on the computer, it says it is no longer connected and offers **Pair with computer** again. A computer that
+is only asleep or offline stays paired. **Settings → Disconnect** ends the pairing from the phone; pairing again needs
+a new code. The sign-in form is for a server whose address you typed under **Use a custom server**.
+
 ## What you can do
 
 - See all your chats in one list, your assistant on top, and search them by name. Swipe a chat to pin or mute it or

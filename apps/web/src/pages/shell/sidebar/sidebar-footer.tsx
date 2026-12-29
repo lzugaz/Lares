@@ -1,5 +1,5 @@
 import type { NavLink, SwitchableAccount } from "@lares/contracts";
-import { CHANGELOG_URL } from "@lares/contracts";
+import { CHANGELOG_URL, visibleEmail } from "@lares/contracts";
 import {
   AppMarkStack,
   Button,
@@ -33,6 +33,7 @@ import {
 import { useLayoutEffect, useRef, useState } from "react";
 import { useSidebarUpdate } from "../../../components/DesktopUpdates";
 import { IconTooltip } from "../../../components/IconTooltip";
+import { useAccountLabel } from "../../../lib/auth/account-label";
 import type { Organization } from "../../../lib/spaces/organizations";
 
 type Props = {
@@ -406,6 +407,7 @@ function AccountRow({
   onSwitchServer?: (serverUrl: string) => void;
 }) {
   const { t } = useLingui();
+  const accountLabel = useAccountLabel();
   const switchesAccounts = accounts !== null && onAdd !== undefined;
   const identity = (
     <span className="min-w-0 text-start">
@@ -461,23 +463,26 @@ function AccountRow({
             {identity}
             <Check aria-hidden="true" strokeWidth={1.75} />
           </Button>
-          {(accounts ?? []).map((account) => (
-            <Button
-              key={account.id}
-              variant="ghost"
-              className="h-auto w-full justify-start px-2.5 py-2 font-normal"
-              onClick={() => onSwitch?.(account)}
-            >
-              <span className="min-w-0 text-start">
-                <span className="block truncate text-body">{account.name || account.email}</span>
-                {account.name && account.name !== account.email ? (
-                  <span className="block truncate text-label text-muted-foreground">
-                    {account.email}
-                  </span>
-                ) : null}
-              </span>
-            </Button>
-          ))}
+          {(accounts ?? []).map((account) => {
+            const email = visibleEmail(account.email);
+            // Without an address to show, the account is this computer's owner.
+            const title = email ? account.name || email : accountLabel(account).label;
+            return (
+              <Button
+                key={account.id}
+                variant="ghost"
+                className="h-auto w-full justify-start px-2.5 py-2 font-normal"
+                onClick={() => onSwitch?.(account)}
+              >
+                <span className="min-w-0 text-start">
+                  <span className="block truncate text-body">{title}</span>
+                  {email && title !== email ? (
+                    <span className="block truncate text-label text-muted-foreground">{email}</span>
+                  ) : null}
+                </span>
+              </Button>
+            );
+          })}
           {servers.length > 0 ? <div className="my-1 border-t border-border" /> : null}
           {servers.map((server) => (
             <Button

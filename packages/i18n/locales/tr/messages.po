@@ -4266,6 +4266,7 @@ msgstr "Döküm silinemedi"
 msgid "Could not dictate"
 msgstr "Dikte edilemedi"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "Bağlantı kesilemedi"
@@ -5865,6 +5866,8 @@ msgstr "Kaydedilmemiş değişiklikler silinsin mi?"
 msgid "Discarded"
 msgstr "Vazgeçildi"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5917,6 +5920,10 @@ msgstr "Takvim bağlantısı kesilsin mi?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "Self-hosted bağlantısını kes"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "Bu telefonun bağlantısı kesilsin mi?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -10343,6 +10350,10 @@ msgstr "Eşleştir"
 msgid "Pair a phone"
 msgstr "Telefon eşleştir"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "Yeniden eşleştir"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "Telefonu eşleştir"
@@ -10354,6 +10365,8 @@ msgstr "Önce bu bilgisayarı Bilgisayarlar ayarlarında eşleştir."
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "Bilgisayarla eşleştir"
@@ -10365,6 +10378,10 @@ msgstr "Eşleştirilmiş bilgisayar"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "Eşleştirilmiş telefon"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "Yeniden eşleştirmek için yeni bir kod gerekir."
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -12913,10 +12930,9 @@ msgstr "Oturumu kapat"
 msgid "Sign out anyway"
 msgstr "Yine de oturumu kapat"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "{0} hesabında oturum kapatılsın mı?"
+msgid "Sign out of {droppedName}?"
+msgstr "{droppedName} hesabında oturum kapatılsın mı?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14208,6 +14224,11 @@ msgstr "Bu, hesabını, botlarını, sohbetlerini, hafıza kayıtlarını, dosya
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "Bu, tüm mesajları kalıcı olarak siler ve mevcut çalışmayı durdurur. Sohbet kullanılabilir kalır."
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "Bu telefon artık bilgisayarınıza bağlı değil."
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "Bu, bağlantıyı her alandan kaldırır."
@@ -14705,6 +14726,10 @@ msgstr "Kaydedilmemiş değişiklikler"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "Gönderilmemiş mesajlar"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "Gönderilmemiş mesajlar silinir."
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15609,9 +15634,12 @@ msgstr "Evet"
 msgid "Yesterday"
 msgstr "Dün"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx

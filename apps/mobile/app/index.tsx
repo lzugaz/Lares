@@ -24,8 +24,10 @@ import { NativeInboxList } from "../components/inbox/native-inbox-list";
 import { GlassIconButton } from "../components/native/glass-icon-button";
 import { NativeActionButton } from "../components/native/native-action-button";
 import { LongPressMenu } from "../components/ui/long-press-menu";
+import { currentApiBase } from "../lib/api/api";
 import { selectSpace } from "../lib/api/api-server";
 import { useRosterSignals, useSpaceChanges } from "../lib/api/roster-signals";
+import { isPairedServer } from "../lib/api/server-pairing";
 import {
   currentReadySessionGeneration,
   currentSessionGeneration,
@@ -212,6 +214,8 @@ function Chats() {
     // A rejected session cannot sign out on the server; clearing it here is what matters.
     await signOut().catch(() => undefined);
     router.replace("/sign-in");
+    // The button said "Pair with computer" there, so open pairing over that screen.
+    if (isPairedServer(currentApiBase())) router.push("/pair");
   }, [router]);
 
   useHeaderSearch({ placeholder: t`Search`, shown: hasSession, onChange: setQuery });

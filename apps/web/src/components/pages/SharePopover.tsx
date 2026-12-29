@@ -12,6 +12,7 @@ import {
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowUpRight, Check, Globe, Lock, Share, Users } from "lucide-react";
 import type { ReactNode } from "react";
+import { useOwnerName } from "../../lib/auth/account-label";
 import { useCopyText } from "../../lib/copy-text";
 
 const TILE = "grid size-8 shrink-0 place-items-center rounded-sm bg-foreground/[0.04]";
@@ -73,7 +74,8 @@ export function SharePopover({
   people?: ReactNode;
 }) {
   const { t } = useLingui();
-  const shownOwner = accountDisplay(owner, t`You`);
+  const ownerName = useOwnerName();
+  const shownOwner = accountDisplay({ ...owner, name: ownerName(owner.name) }, t`You`);
   const [copied, copy, copyFailed] = useCopyText();
   const shared = visibility === "link";
   const options: { value: PageVisibility; title: string; detail?: string; icon: ReactNode }[] = [
