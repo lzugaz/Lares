@@ -326,4 +326,24 @@ export const UK_MESSAGES: Record<string, string> = {
     "Windows не надала дозволу. Спробуйте ще раз і виберіть «Так» або зверніться до адміністратора цього комп’ютера.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker потрібен WSL у Windows або його новіша версія. Виконайте wsl --install у PowerShell від імені адміністратора й перезавантажте комп’ютер.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker відкрито, але він не відповідає. Перезапуск Docker також закриє інші відкриті вікна Linux (WSL).",
+  "Restart Docker": "Перезапустити Docker",
+  "Restarting Docker…": "Перезапуск Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop не закрився. Вийдіть із нього через значок біля годинника та натисніть «Перезапустити Docker».",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL не завершив роботу. Перезавантажте комп’ютер і знову відкрийте Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Не вдалося запустити Docker Desktop. Відкрийте його та натисніть «Повторити».",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker зупинився. Lares чекає на нього, а потім продовжить.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Диск заповнений. Звільніть місце на диску з даними Docker і натисніть «Повторити».",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Диск заповнений, тому Docker не може працювати. Звільніть місце на цьому диску. Якщо Docker так і не відповідає, натисніть «Перезапустити Docker». Це також закриє інші відкриті вікна Linux (WSL).",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Ваші боти й чати в безпеці. Lares потрібно близько {needed} на диску, а вільно {free}: звільніть місце й натисніть «Повторити».",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Ваші боти й чати в безпеці. Диск був майже заповнений, тому завантаження зупинено: звільніть місце й натисніть «Повторити».",
 };

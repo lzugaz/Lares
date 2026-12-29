@@ -324,4 +324,24 @@ export const VI_MESSAGES: Record<string, string> = {
     "Windows không cấp quyền. Hãy thử lại và chọn Có, hoặc nhờ quản trị viên của máy tính này.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker cần WSL trên Windows, hoặc phiên bản mới hơn. Hãy chạy wsl --install trong PowerShell với quyền quản trị viên, rồi khởi động lại máy tính.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker đang mở nhưng không phản hồi. Khởi động lại Docker cũng sẽ đóng các cửa sổ Linux (WSL) khác đang mở.",
+  "Restart Docker": "Khởi động lại Docker",
+  "Restarting Docker…": "Đang khởi động lại Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop chưa đóng. Hãy thoát ứng dụng từ biểu tượng cạnh đồng hồ, rồi nhấn Khởi động lại Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL chưa tắt. Hãy khởi động lại máy tính, rồi mở lại Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Không thể khởi động Docker Desktop. Hãy mở ứng dụng, rồi nhấn Thử lại.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker đã dừng. Lares đang đợi, rồi sẽ tiếp tục.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Ổ đĩa đã đầy. Hãy giải phóng dung lượng trên ổ chứa dữ liệu của Docker, rồi nhấn Thử lại.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Ổ đĩa đã đầy nên Docker không thể chạy. Hãy giải phóng dung lượng trên ổ này. Nếu Docker vẫn bị kẹt, hãy nhấn Khởi động lại Docker; thao tác này cũng đóng các cửa sổ Linux (WSL) khác đang mở.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Bot và cuộc trò chuyện của bạn vẫn an toàn. Lares cần khoảng {needed} dung lượng đĩa và hiện có {free}: hãy giải phóng dung lượng rồi nhấn Thử lại.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Bot và cuộc trò chuyện của bạn vẫn an toàn. Ổ đĩa gần đầy nên đã dừng tải xuống: hãy giải phóng dung lượng rồi nhấn Thử lại.",
 };

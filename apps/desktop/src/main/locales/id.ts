@@ -339,4 +339,24 @@ export const ID_MESSAGES: Record<string, string> = {
     "Windows tidak memberi izin. Coba lagi dan pilih Ya, atau minta administrator komputer ini.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker memerlukan WSL di Windows, atau versi yang lebih baru. Jalankan wsl --install di PowerShell sebagai administrator, lalu mulai ulang komputer Anda.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker terbuka tetapi tidak merespons. Memulai ulang Docker juga menutup jendela Linux (WSL) lain yang terbuka.",
+  "Restart Docker": "Mulai ulang Docker",
+  "Restarting Docker…": "Memulai ulang Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop tidak tertutup. Keluar lewat ikonnya di dekat jam, lalu tekan Mulai ulang Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL tidak berhenti. Mulai ulang komputer Anda, lalu buka Lares lagi.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Tidak dapat memulai Docker Desktop. Buka aplikasinya, lalu tekan Coba lagi.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker berhenti. Lares menunggunya, lalu melanjutkan.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Disk penuh. Kosongkan ruang pada drive yang menyimpan data Docker, lalu tekan Coba lagi.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Disk penuh sehingga Docker tidak dapat berjalan. Kosongkan ruang pada drive ini. Jika Docker tetap macet, tekan Mulai ulang Docker, yang juga menutup jendela Linux (WSL) lain yang terbuka.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Bot dan obrolan Anda aman. Lares membutuhkan sekitar {needed} ruang disk dan yang tersedia {free}: kosongkan ruang, lalu tekan Coba lagi.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Bot dan obrolan Anda aman. Disk hampir penuh sehingga unduhan dihentikan: kosongkan ruang, lalu tekan Coba lagi.",
 };

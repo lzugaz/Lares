@@ -344,4 +344,24 @@ export const PL_MESSAGES: Record<string, string> = {
     "Windows nie udzielił pozwolenia. Spróbuj ponownie i wybierz Tak albo poproś administratora tego komputera.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker potrzebuje w Windows WSL lub jego nowszej wersji. Uruchom wsl --install w PowerShell jako administrator, a potem uruchom ponownie komputer.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker jest otwarty, ale nie odpowiada. Ponowne uruchomienie Dockera zamyka też inne otwarte okna Linuksa (WSL).",
+  "Restart Docker": "Uruchom Dockera ponownie",
+  "Restarting Docker…": "Ponowne uruchamianie Dockera…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop się nie zamknął. Zakończ go z ikony obok zegara, a potem naciśnij „Uruchom Dockera ponownie”.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL się nie wyłączył. Uruchom komputer ponownie, a potem otwórz Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Nie można uruchomić Docker Desktop. Otwórz go, a potem naciśnij „Spróbuj ponownie”.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker się zatrzymał. Lares czeka na niego, a potem działa dalej.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Dysk jest pełny. Zwolnij miejsce na dysku z danymi Dockera, a potem naciśnij „Spróbuj ponownie”.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Dysk jest pełny, więc Docker nie może działać. Zwolnij miejsce na tym dysku. Jeśli Docker nadal się zawiesza, naciśnij „Uruchom Dockera ponownie”. Zamknie to też inne otwarte okna Linuksa (WSL).",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Twoje boty i czaty są bezpieczne. Lares potrzebuje około {needed} miejsca na dysku, a jest {free}: zwolnij miejsce, a potem naciśnij „Spróbuj ponownie”.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Twoje boty i czaty są bezpieczne. Dysk był prawie pełny, więc pobieranie zostało zatrzymane: zwolnij miejsce, a potem naciśnij „Spróbuj ponownie”.",
 };

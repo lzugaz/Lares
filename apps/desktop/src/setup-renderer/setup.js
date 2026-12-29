@@ -292,7 +292,7 @@
     const { phase } = stack;
     // A background re-check for Docker would flash "Getting ready…"; keep the waiting view until it
     // either finds Docker (and moves on) or settles back on a Docker phase.
-    if (phase === "checking-docker" && dockerRechecking) return;
+    if (phase === "checking-docker" && dockerRechecking && !stack.message) return;
     dockerRechecking = false;
     lastStack = stack;
     if (phase === "checking-docker") updating = false;
@@ -315,7 +315,8 @@
       ENGINE_DOWNLOAD in (stack.layerTotals ?? {}) &&
       (stack.layerBytes?.[ENGINE_DOWNLOAD] ?? 0) < stack.layerTotals[ENGINE_DOWNLOAD];
     stackPhase.textContent =
-      (waitingForDocker || phase === "failed"
+      // A check with something to say is restarting Docker.
+      (waitingForDocker || phase === "failed" || (phase === "checking-docker" && stack.message)
         ? stack.message
         : engineDownloading
           ? t("Downloading the model engine…")
@@ -341,6 +342,10 @@
       continueButton.textContent = windows ? t("Open Docker Desktop") : t("Check again");
     else if (phase === "failed") continueButton.textContent = t("Retry");
     else continueButton.textContent = t("Continue");
+    // A Docker that is already open is waited for, or restarted; it is never opened again.
+    if (stack.dockerDesktop === "stuck") continueButton.textContent = t("Restart Docker");
+    else if (phase === "docker-not-running" && stack.dockerDesktop === "starting")
+      continueButton.hidden = true;
     setBusy(!TERMINAL_PHASES.has(phase));
     renderDockerSetup(phase);
     if (waitingForDocker) scheduleDockerRecheck();
@@ -533,14 +538,16 @@
     }
   }
 
-  async function runStack() {
+  async function runStack({ restartDocker = false } = {}) {
     const generation = ++requestGeneration;
     localStorage.setItem(STARTED_KEY, "1");
     setStatus("");
     setBusy(true);
     try {
       // A queued start still reads `idle`; leave the panel as it is and let the follow render it.
-      const started = await bridge.stack.start();
+      const started = restartDocker
+        ? await bridge.stack.restartDocker()
+        : await bridge.stack.start();
       // The person left "This computer" mid-start; the next pushed state re-attaches the follow.
       if (generation !== requestGeneration) return;
       if (started !== null && started.phase !== "idle") renderStack(started);
@@ -685,6 +692,9 @@
         consenting = true;
         renderStack(lastStack);
       }
+    } else if (mode === "new" && lastStack?.dockerDesktop === "stuck") {
+      dockerRechecking = false;
+      void runStack({ restartDocker: true });
     } else if (mode === "new" && windows && lastStack?.phase === "docker-not-running")
       // The background look picks Docker up once it answers.
       void bridge.openLink("docker-open");

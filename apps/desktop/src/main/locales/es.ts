@@ -346,4 +346,24 @@ export const ES_MESSAGES: Record<string, string> = {
     "Windows no dio permiso. Inténtalo de nuevo y elige Sí, o pídeselo a quien administra esta computadora.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker necesita WSL en Windows, o una versión más nueva. Ejecuta wsl --install en PowerShell como administrador y reinicia la computadora.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker está abierto pero no responde. Reiniciar Docker también cierra otras ventanas de Linux (WSL) abiertas.",
+  "Restart Docker": "Reiniciar Docker",
+  "Restarting Docker…": "Reiniciando Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop no se cerró. Ciérralo desde su icono junto al reloj y pulsa Reiniciar Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL no se apagó. Reinicia la computadora y vuelve a abrir Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "No se pudo iniciar Docker Desktop. Ábrelo y pulsa Reintentar.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker se detuvo. Lares lo está esperando y después continúa.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "El disco está lleno. Libera espacio en la unidad donde están los datos de Docker y pulsa Reintentar.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "El disco está lleno y Docker no puede funcionar. Libera espacio en esta unidad. Si Docker sigue atascado, pulsa Reiniciar Docker, que también cierra otras ventanas de Linux (WSL) abiertas.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Tus bots y chats están a salvo. Lares necesita unos {needed} de espacio en disco y hay {free}: libera espacio y pulsa Reintentar.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Tus bots y chats están a salvo. El disco estaba casi lleno y la descarga se detuvo: libera espacio y pulsa Reintentar.",
 };

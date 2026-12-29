@@ -6,7 +6,12 @@ export const STACK_OUTPUT_LINES = 20;
 export type LocalStackEvent =
   | { type: "check-start" }
   | { type: "docker-missing"; message: string }
-  | { type: "docker-not-running"; message: string }
+  | {
+      type: "docker-not-running";
+      message: string;
+      dockerDesktop?: DesktopLocalStackState["dockerDesktop"];
+    }
+  | { type: "docker-restart"; message: string }
   | { type: "prepare" }
   | { type: "pull-start" }
   | { type: "up-start" }
@@ -14,7 +19,12 @@ export type LocalStackEvent =
   | { type: "output"; line: string }
   | { type: "download"; name: string; bytes: number; total: number }
   | { type: "ready" }
-  | { type: "failed"; message: string; output?: string[] };
+  | {
+      type: "failed";
+      message: string;
+      output?: string[];
+      dockerDesktop?: DesktopLocalStackState["dockerDesktop"];
+    };
 
 export function initialStackState(imageTag: string): DesktopLocalStackState {
   return { phase: "idle", message: null, output: [], layerBytes: {}, layerTotals: {}, imageTag };
@@ -47,6 +57,7 @@ export function reduceStackState(
       output: [],
       layerBytes: {},
       layerTotals: {},
+      dockerDesktop: null,
     };
   }
   // Terminal phases only leave through the next check-start.
@@ -55,7 +66,14 @@ export function reduceStackState(
     case "docker-missing":
       return { ...state, phase: "docker-missing", message: event.message };
     case "docker-not-running":
-      return { ...state, phase: "docker-not-running", message: event.message };
+      return {
+        ...state,
+        phase: "docker-not-running",
+        message: event.message,
+        dockerDesktop: event.dockerDesktop ?? null,
+      };
+    case "docker-restart":
+      return { ...state, phase: "checking-docker", message: event.message };
     case "prepare":
       return { ...state, phase: "preparing", message: null };
     case "pull-start":
@@ -100,6 +118,7 @@ export function reduceStackState(
         ...state,
         phase: "failed",
         message: event.message,
+        dockerDesktop: event.dockerDesktop ?? null,
         output: [...state.output, ...(event.output ?? [])].slice(-STACK_OUTPUT_LINES),
       };
   }

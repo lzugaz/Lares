@@ -246,6 +246,7 @@ describe("handleIpc", () => {
       "desktop.oauth.open",
       "desktop.setup.docker.start",
       "desktop.setup.docker.state",
+      "desktop.setup.stack.restartDocker",
       "desktop.setup.stack.start",
       "desktop.setup.stack.state",
       "desktop.setup.state",

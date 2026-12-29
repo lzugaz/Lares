@@ -308,4 +308,24 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
     "Windows 未授予许可。请重试并选择“是”，或联系这台电脑的管理员。",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker 需要 Windows 的 WSL 或更新版本的 WSL。请以管理员身份在 PowerShell 中运行 wsl --install，然后重启电脑。",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker 已打开但没有响应。重启 Docker 也会关闭其他打开的 Linux (WSL) 窗口。",
+  "Restart Docker": "重启 Docker",
+  "Restarting Docker…": "正在重启 Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop 未关闭。请从时钟旁的图标退出它，然后按“重启 Docker”。",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL 未关闭。请重启电脑，然后重新打开 Lares。",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "无法启动 Docker Desktop。请打开它，然后按“重试”。",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker 已停止。Lares 正在等待它，之后会继续。",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "磁盘已满。请在存放 Docker 数据的驱动器上腾出空间，然后按“重试”。",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "磁盘已满，Docker 无法运行。请在此驱动器上腾出空间。如果 Docker 仍然卡住，请按“重启 Docker”，这也会关闭其他打开的 Linux (WSL) 窗口。",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "你的机器人和聊天记录都安全无恙。Lares 大约需要 {needed} 磁盘空间，可用 {free}：请腾出空间，然后按“重试”。",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "你的机器人和聊天记录都安全无恙。磁盘即将占满，下载已停止：请腾出空间，然后按“重试”。",
 };

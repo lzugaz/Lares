@@ -332,7 +332,12 @@ describe("setup preload bridge", () => {
       "test",
       "thisComputer",
     ]);
-    expect(Object.keys(bridge.stack).sort()).toEqual(["onChange", "start", "state"]);
+    expect(Object.keys(bridge.stack).sort()).toEqual([
+      "onChange",
+      "restartDocker",
+      "start",
+      "state",
+    ]);
     expect(Object.keys(bridge.docker).sort()).toEqual(["cancel", "onChange", "start", "state"]);
 
     await bridge.state();

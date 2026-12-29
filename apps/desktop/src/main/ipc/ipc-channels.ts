@@ -196,6 +196,7 @@ export const ipcChannels = {
   "desktop.setup.openLink": setupPage<LaresSetup["openLink"]>(undefined),
   "desktop.setup.quit": setupPage<LaresSetup["quit"]>(undefined),
   "desktop.setup.save": setupPage<LaresSetup["save"]>(SETUP_NOT_ACTIVE),
+  "desktop.setup.stack.restartDocker": setupPage<LaresSetup["stack"]["restartDocker"]>(REJECTS),
   "desktop.setup.stack.start": setupPage<LaresSetup["stack"]["start"]>(REJECTS),
   "desktop.setup.stack.state": setupPage<LaresSetup["stack"]["state"]>(REJECTS),
   "desktop.setup.state": setupPage<LaresSetup["state"]>(REJECTS),

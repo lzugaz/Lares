@@ -332,4 +332,24 @@ export const RU_MESSAGES: Record<string, string> = {
     "Windows не дала разрешения. Повторите попытку и выберите «Да» или обратитесь к администратору этого компьютера.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker нужен WSL в Windows или его более новая версия. Выполните wsl --install в PowerShell от имени администратора и перезагрузите компьютер.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker открыт, но не отвечает. Перезапуск Docker также закроет другие открытые окна Linux (WSL).",
+  "Restart Docker": "Перезапустить Docker",
+  "Restarting Docker…": "Перезапуск Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop не закрылся. Выйдите из него через значок рядом с часами и нажмите «Перезапустить Docker».",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL не завершил работу. Перезагрузите компьютер и снова откройте Lares.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Не удалось запустить Docker Desktop. Откройте его и нажмите «Повторить».",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker остановился. Lares ждёт его и затем продолжит.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "Диск заполнен. Освободите место на диске с данными Docker и нажмите «Повторить».",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "Диск заполнен, поэтому Docker не может работать. Освободите место на этом диске. Если Docker так и не отвечает, нажмите «Перезапустить Docker». Это также закроет другие открытые окна Linux (WSL).",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Ваши боты и чаты в безопасности. Lares нужно около {needed} на диске, а свободно {free}: освободите место и нажмите «Повторить».",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Ваши боты и чаты в безопасности. Диск был почти заполнен, поэтому загрузка остановлена: освободите место и нажмите «Повторить».",
 };

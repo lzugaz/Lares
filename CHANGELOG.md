@@ -12,9 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Mercury is a pill at the bottom of your screen.** The box opens at the bottom centre instead of in the middle, stays one line until there is something to read or answer, and grows upwards. You can drag it. Screenshots and screen sharing no longer show it. This needs the updated desktop app.
 - **A still border while Mercury is on.** The wine-red border no longer moves like liquid, and it stays on the whole time the Mercury box or Live is open. Only Mercury's pointer moves.
 - **The server starts a little sooner and holds less memory.** The email templates and the page app icons now load the first time one is made. On a test Linux machine the API process was ready about 0.7 seconds sooner (2.5 instead of 3.2) and used about 20 MB less a minute after starting (460 instead of 480 MB). The first email or page icon after a start takes a fraction of a second longer.
+- **Updates download one part at a time** on This computer with Docker, which needs less memory, and do not ask again for parts already there.
 
 ### Fixed
 
+- **Windows: a full disk is said before the download.** Lares checks for room first, removes old releases' images if that helps, and otherwise says how much is missing.
+- **Windows: Docker stopping during an update.** Setup waits for Docker and carries on. When Docker stays stuck it can restart it for you, or offers **Restart Docker**. It no longer opens Docker while Docker is already running.
 - **Bots that had gone quiet write again.** An unanswered question, or one failed turn, no longer silences a bot for days, and people who chat only through a messaging app count as active.
 
 ## [0.1.19] - 2026-12-29

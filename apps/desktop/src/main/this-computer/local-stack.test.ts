@@ -5,6 +5,7 @@ import type { Deferred } from "@lares/core/test-async";
 import { deferred } from "@lares/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunDocker, RunDockerResult } from "./docker-cli.js";
+import type { DockerDesktopControl } from "./docker-setup/restart.js";
 import type { LocalStackDeps } from "./local-stack.js";
 import {
   COMPOSE_WAIT_TIMEOUT_S,
@@ -602,7 +603,7 @@ describe("LocalStackController", () => {
       ["compose", "version", "--short"],
       ["info", "--format", "{{.ServerVersion}}"],
       [...compose, "config", "--images"],
-      [...compose, "pull"],
+      [...compose, "pull", "--policy", "missing"],
       [...compose, "up", "-d", "--wait", "--wait-timeout", String(COMPOSE_WAIT_TIMEOUT_S)],
     ]);
     for (const call of calls) {
@@ -1247,6 +1248,219 @@ describe("LocalStackController", () => {
     expect(state.message).toContain("restart your computer");
   });
 
+  /** Docker Desktop open with a silent engine, on a computer where Lares already ran. */
+  async function stuckWindows(
+    input: {
+      busy?: boolean;
+      onlyDocker?: boolean;
+      info?: ReturnType<Script>;
+      result?: Awaited<ReturnType<DockerDesktopControl["restart"]>>;
+      firstSetup?: boolean;
+      free?: number;
+    } = {},
+  ) {
+    const clock = { now: 0 };
+    const restarts: boolean[] = [];
+    const opened: string[] = [];
+    const stack = controller(
+      {
+        ...windows,
+        exists: (file) =>
+          file === PER_USER_DOCKER || (!input.firstSetup && file.endsWith(STACK_COMPOSE_FILE)),
+        now: () => clock.now,
+        launchDockerApp: async (binary) => {
+          opened.push(binary);
+          return "Docker Desktop";
+        },
+        dockerDesktop: {
+          running: async () => true,
+          freeBytes: async () => input.free ?? null,
+          diskBusySince: async () => input.busy ?? false,
+          onlyDockerInWsl: async () => input.onlyDocker ?? true,
+          restart: async (_binary, _signal, { alone }) => {
+            restarts.push(alone);
+            return input.result ?? "restarted";
+          },
+        },
+      },
+      (args) => {
+        if (args[0] === "context") return { stdout: "desktop-linux\n" };
+        return args[0] === "info" ? (input.info ?? pipeMissing) : ok(args);
+      },
+    );
+    const atMinute = async (minutes: number) => {
+      clock.now = minutes * 60_000;
+      return stack.start();
+    };
+    await atMinute(0);
+    return { stack, restarts, opened, atMinute };
+  }
+
+  it("waits for an open Docker Desktop instead of opening it again, then offers a restart", async () => {
+    const { atMinute, opened, restarts } = await stuckWindows({ onlyDocker: false });
+    expect(await atMinute(2)).toMatchObject({
+      message: "Starting Docker Desktop…",
+      dockerDesktop: "starting",
+    });
+    expect((await atMinute(3)).dockerDesktop).toBe("stuck");
+    expect((await atMinute(60)).dockerDesktop).toBe("stuck");
+    expect(opened).toEqual([]);
+    expect(restarts).toEqual([]);
+  });
+
+  it("restarts Docker by itself only once, after a long silence", async () => {
+    const { atMinute, restarts } = await stuckWindows();
+    await atMinute(9);
+    expect(restarts).toEqual([]);
+    expect((await atMinute(10)).dockerDesktop).toBe("starting");
+    expect(restarts).toEqual([true]);
+    expect((await atMinute(13)).dockerDesktop).toBe("stuck");
+    await atMinute(60);
+    expect(restarts).toEqual([true]);
+  });
+
+  it("does not wait long once Docker's log says its data disk is busy", async () => {
+    const { atMinute, restarts } = await stuckWindows({ busy: true });
+    await atMinute(1);
+    expect(restarts).toEqual([true]);
+  });
+
+  it("never restarts by itself a Docker that only takes long to answer", async () => {
+    const { atMinute, restarts } = await stuckWindows({ info: { code: 124 } });
+    expect((await atMinute(60)).dockerDesktop).toBe("stuck");
+    expect(restarts).toEqual([]);
+  });
+
+  it("calls a full disk a full disk, and never restarts Docker by itself on one", async () => {
+    const { atMinute, restarts } = await stuckWindows({ busy: true, free: 0 });
+    const state = await atMinute(60);
+    expect(state.message).toContain("The disk is full");
+    expect(state.dockerDesktop).toBe("stuck");
+    expect(restarts).toEqual([]);
+  });
+
+  it("leaves a first setup waiting on the person alone", async () => {
+    const { atMinute, restarts } = await stuckWindows({ firstSetup: true, busy: true });
+    expect((await atMinute(60)).dockerDesktop).toBe("starting");
+    expect(restarts).toEqual([]);
+  });
+
+  it.each([
+    ["still-running", "Quit it from its icon", "stuck"],
+    ["wsl-stuck", "Restart your computer", null],
+    ["not-started", "Open it", null],
+  ] as const)("says what to do when the restart ends %s", async (result, words, button) => {
+    const { stack, restarts } = await stuckWindows({ result, onlyDocker: false });
+    const state = await stack.restartDocker();
+    expect(restarts).toEqual([false]);
+    expect(state).toMatchObject({ phase: "failed", dockerDesktop: button });
+    expect(state.message).toContain(words);
+  });
+
+  it.each([
+    ["2.29.0", "v1.2.3", ["pull", "--policy", "missing"]],
+    ["2.20.0", "v1.2.3", ["pull"]],
+    ["2.29.0", "edge", ["pull"]],
+  ])("pulls one image at a time with Compose %s and %s", async (compose, imageTag, args) => {
+    const stack = controller({ imageTag, probe: async () => imageTag }, (command) => {
+      if (command[0] === "image") return { code: 1 };
+      return command[1] === "version" ? { stdout: compose } : ok(command);
+    });
+    await stack.start();
+    const pull = calls.find((call) => call.args.includes("pull"));
+    expect(pull?.args.slice(7)).toEqual(args);
+    expect(pull?.env.COMPOSE_PARALLEL_LIMIT).toBe("1");
+  });
+
+  it.each([
+    ["on a full drive", 1024 ** 3 / 10, "0.1 GB"],
+    // Room inside Docker's own disk file does not count: only the drive's free space does.
+    ["with room only inside Docker's file", 4 * 1024 ** 3, "4.0 GB"],
+  ])("downloads nothing %s, and leaves the old version alone", async (_, free, said) => {
+    const stack = controller(
+      {
+        platform: "win32",
+        env: WINDOWS_ENV,
+        exists: (file) => file === PER_USER_DOCKER,
+        dockerDesktop: {
+          running: async () => true,
+          freeBytes: async () => free,
+          diskBusySince: async () => false,
+          onlyDockerInWsl: async () => true,
+          restart: async () => "restarted",
+        },
+      },
+      (args) => {
+        if (args[0] === "image") return { code: 1 };
+        if (args[7] === "config") return { stdout: "ghcr.io/lzugaz/lares/app:v1.2.3\n" };
+        return ok(args);
+      },
+    );
+    const state = await stack.start();
+    expect(state.phase).toBe("failed");
+    expect(state.message).toContain(`needs about 6.0 GB of disk space and there is ${said}`);
+    for (const word of ["pull", "up", "stop", "down"])
+      expect(calls.some((call) => call.args.includes(word))).toBe(false);
+  });
+
+  it("shows a pull that filled the disk as a full disk", async () => {
+    const stack = controller({}, (args) => {
+      if (args[0] === "image") return { code: 1 };
+      if (args[7] === "pull")
+        return { code: 1, stderr: "failed to extract layer: no space left on device" };
+      return ok(args);
+    });
+    expect((await stack.start()).message).toContain("The disk is full");
+  });
+
+  /** A Linux engine switched off under the given command, and back for the next look. */
+  function engineStopping(command: "pull" | "up", stderr: string) {
+    let off = false;
+    let fails = true;
+    const stack = controller({}, (args) => {
+      if (args[0] === "image") return { code: 1 };
+      if (args[0] === "info" && off)
+        return { code: 1, stderr: "Cannot connect to the Docker daemon" };
+      if (fails && args[7] === command) {
+        off = true;
+        return { code: 1, stderr };
+      }
+      return ok(args);
+    });
+    const back = () => {
+      off = false;
+    };
+    const holds = () => {
+      fails = false;
+    };
+    return { stack, back, holds };
+  }
+
+  it.each(["pull", "up"] as const)(
+    "waits and carries on when the engine stops during %s",
+    async (command) => {
+      const { stack, back, holds } = engineStopping(command, "unexpected EOF");
+      expect(await stack.start()).toMatchObject({
+        phase: "docker-not-running",
+        message: "Docker stopped. Lares is waiting for it, then carries on.",
+      });
+      back();
+      holds();
+      expect((await stack.start()).phase).toBe("ready");
+    },
+  );
+
+  it("fails with a retry once the engine has stopped under the same start three times", async () => {
+    const { stack, back } = engineStopping("pull", "unexpected EOF");
+    const phases: string[] = [];
+    for (let look = 0; look < 3; look += 1) {
+      phases.push((await stack.start()).phase);
+      back();
+    }
+    expect(phases).toEqual(["docker-not-running", "docker-not-running", "failed"]);
+    expect(stack.state().message).toBe("Docker stopped answering. Start Docker, then retry.");
+  });
+
   it("does not take an exit 0 without a server version for a running daemon", async () => {
     const stack = controller(windows, (args) =>
       args[0] === "info" ? { stdout: "\n", stderr: pipeMissing.stderr } : ok(args),
@@ -1309,6 +1523,7 @@ describe("LocalStackController", () => {
       "info",
       "config",
       "pull",
+      "info",
     ]);
   });
 

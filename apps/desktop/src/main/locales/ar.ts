@@ -329,4 +329,24 @@ export const AR_MESSAGES: Record<string, string> = {
     "لم يمنح Windows الإذن. أعد المحاولة واختر «نعم»، أو اطلب ذلك من مسؤول هذا الكمبيوتر.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "يحتاج Docker إلى WSL في Windows أو إلى إصدار أحدث منه. شغّل wsl --install في PowerShell كمسؤول، ثم أعد تشغيل الكمبيوتر.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker مفتوح لكنه لا يستجيب. تؤدي «إعادة تشغيل Docker» أيضًا إلى إغلاق نوافذ Linux ‏(WSL) الأخرى المفتوحة.",
+  "Restart Docker": "إعادة تشغيل Docker",
+  "Restarting Docker…": "جارٍ إعادة تشغيل Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "لم يُغلق Docker Desktop. أنهِه من أيقونته بجوار الساعة، ثم اضغط «إعادة تشغيل Docker».",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "لم يتوقف WSL. أعد تشغيل حاسوبك ثم افتح Lares من جديد.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "تعذّر تشغيل Docker Desktop. افتحه ثم اضغط «إعادة المحاولة».",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "توقف Docker. ينتظره Lares ثم يتابع.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "القرص ممتلئ. أفرغ مساحة على محرك الأقراص الذي يحفظ بيانات Docker، ثم اضغط «إعادة المحاولة».",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "القرص ممتلئ، لذا لا يمكن تشغيل Docker. أفرغ مساحة على هذا القرص. إذا ظل Docker عالقًا، فاضغط «إعادة تشغيل Docker»، وهذا يغلق أيضًا نوافذ Linux ‏(WSL) الأخرى المفتوحة.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "البوتات والمحادثات بأمان. يحتاج Lares إلى نحو {needed} من مساحة القرص والمتاح {free}: أفرغ مساحة ثم اضغط «إعادة المحاولة».",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "البوتات والمحادثات بأمان. كاد القرص يمتلئ فتوقف التنزيل: أفرغ مساحة ثم اضغط «إعادة المحاولة».",
 };

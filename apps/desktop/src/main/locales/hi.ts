@@ -321,4 +321,24 @@ export const HI_MESSAGES: Record<string, string> = {
     "Windows ने अनुमति नहीं दी। दोबारा कोशिश करें और हाँ चुनें, या इस कंप्यूटर के एडमिनिस्ट्रेटर से कहें।",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker को Windows में WSL या उसका नया वर्शन चाहिए। PowerShell को एडमिनिस्ट्रेटर के रूप में खोलकर wsl --install चलाएँ, फिर कंप्यूटर रीस्टार्ट करें।",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker खुला है पर जवाब नहीं दे रहा। Docker को रीस्टार्ट करने से खुली हुई दूसरी Linux (WSL) विंडो भी बंद हो जाती हैं।",
+  "Restart Docker": "Docker रीस्टार्ट करें",
+  "Restarting Docker…": "Docker रीस्टार्ट हो रहा है…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop बंद नहीं हुआ। घड़ी के पास उसके आइकन से उसे बंद करें, फिर Docker रीस्टार्ट करें दबाएँ।",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL बंद नहीं हुआ। अपना कंप्यूटर रीस्टार्ट करें, फिर Lares दोबारा खोलें।",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Docker Desktop शुरू नहीं हो सका। उसे खोलें, फिर दोबारा कोशिश करें दबाएँ।",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker बंद हो गया। Lares उसका इंतज़ार कर रहा है, फिर आगे बढ़ेगा।",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "डिस्क भर गई है। जिस ड्राइव पर Docker का डेटा है उस पर जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "डिस्क भर गई है, इसलिए Docker नहीं चल सकता। इस ड्राइव पर जगह खाली करें। अगर Docker अटका रहे, तो Docker रीस्टार्ट करें दबाएँ; इससे खुली हुई दूसरी Linux (WSL) विंडो भी बंद हो जाती हैं।",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "आपके बॉट और चैट सुरक्षित हैं। Lares को लगभग {needed} डिस्क जगह चाहिए और {free} खाली है: जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "आपके बॉट और चैट सुरक्षित हैं। डिस्क लगभग भर गई थी, इसलिए डाउनलोड रोक दिया गया: जगह खाली करें, फिर दोबारा कोशिश करें दबाएँ।",
 };

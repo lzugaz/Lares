@@ -12,11 +12,11 @@ import {
   DOCKER_TERMS_URL,
   dockerDownloadUrl,
   isDesktopSetupLink,
-  launchDockerApp,
   resolveDockerBinary,
   runDocker,
 } from "../this-computer/docker-cli.js";
 import { DockerSetup } from "../this-computer/docker-setup/install.js";
+import { dockerAppDeps } from "../this-computer/docker-setup/restart.js";
 import { windowsDockerHost } from "../this-computer/docker-setup/windows.js";
 import type { LeftBehindStop } from "../this-computer/stop-local-stack.js";
 import type { createAppOpener } from "../windows/app-opener.js";
@@ -362,7 +362,8 @@ export function registerSetupIpc({
     if (!isDesktopSetupLink(link)) return;
     if (link === "docker-open") {
       const binary = resolveDockerBinary(process.platform, process.env, existsSync);
-      if (binary !== null) await launchDockerApp(process.platform, binary);
+      if (binary !== null)
+        await dockerAppDeps(process.platform, process.env).launchDockerApp(binary);
       return;
     }
     await shell.openExternal(
@@ -372,6 +373,11 @@ export function registerSetupIpc({
     );
   });
   handleIpc("desktop.setup.stack.state", () => desktop.localStack.state());
+  handleIpc("desktop.setup.stack.restartDocker", async () => {
+    // Offered only by a stack already chosen and waiting on Docker.
+    void desktop.localStack.restartDocker?.();
+    return desktop.localStack.state();
+  });
   handleIpc("desktop.setup.stack.start", async () => {
     const deciding = leftBehindChecksDecided();
     if (deciding !== null) await deciding;

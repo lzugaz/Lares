@@ -514,6 +514,8 @@ export interface DesktopLocalStackState {
   imageTag: string;
   /** Said while a start or update has stopped moving; nothing is cancelled. */
   stallHint?: string | null;
+  /** Windows: a Docker Desktop that is open without its engine; `stuck` offers to restart it. */
+  dockerDesktop?: "starting" | "stuck" | null;
 }
 
 /** The official Docker download for this platform, the installed Docker app, or Docker's terms. */
@@ -569,6 +571,8 @@ export interface LaresSetup {
     state: () => Promise<DesktopLocalStackState>;
     /** Starts (or retries) the stack; a no-op while a start is already in flight. */
     start: () => Promise<DesktopLocalStackState>;
+    /** The person's press of Restart Docker: restarts Docker Desktop and WSL, then starts. */
+    restartDocker: () => Promise<DesktopLocalStackState>;
     /** Fires on every state change so progress never depends on a renderer timer. */
     onChange: (listener: (state: DesktopLocalStackState) => void) => void;
   };

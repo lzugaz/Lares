@@ -333,4 +333,24 @@ export const NL_MESSAGES: Record<string, string> = {
     "Windows gaf geen toestemming. Probeer het opnieuw en kies Ja, of vraag de beheerder van deze computer.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "Docker heeft in Windows WSL nodig, of een nieuwere versie. Voer wsl --install uit in PowerShell als administrator en start dan je computer opnieuw op.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "Docker is geopend maar reageert niet. Docker opnieuw starten sluit ook andere geopende Linux-vensters (WSL).",
+  "Restart Docker": "Docker opnieuw starten",
+  "Restarting Docker…": "Docker wordt opnieuw gestart…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "Docker Desktop is niet afgesloten. Sluit het via het pictogram bij de klok en druk dan op Docker opnieuw starten.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "WSL is niet afgesloten. Start je computer opnieuw op en open Lares daarna weer.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Kan Docker Desktop niet starten. Open het en druk dan op Opnieuw proberen.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "Docker is gestopt. Lares wacht erop en gaat dan verder.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "De schijf is vol. Maak ruimte vrij op het station met de gegevens van Docker en druk dan op Opnieuw proberen.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "De schijf is vol, dus Docker kan niet draaien. Maak ruimte vrij op dit station. Blijft Docker hangen, druk dan op Docker opnieuw starten. Dat sluit ook andere geopende Linux-vensters (WSL).",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Je bots en chats zijn veilig. Lares heeft ongeveer {needed} schijfruimte nodig en er is {free}: maak ruimte vrij en druk dan op Opnieuw proberen.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Je bots en chats zijn veilig. De schijf was bijna vol, dus is het downloaden gestopt: maak ruimte vrij en druk dan op Opnieuw proberen.",
 };

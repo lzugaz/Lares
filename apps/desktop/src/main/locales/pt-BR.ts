@@ -332,4 +332,24 @@ export const PT_BR_MESSAGES: Record<string, string> = {
     "O Windows não deu permissão. Tente novamente e escolha Sim, ou peça ao administrador deste computador.",
   "Windows needs WSL, or a newer one, for Docker. Run wsl --install in PowerShell as administrator, then restart your computer.":
     "O Docker precisa do WSL no Windows, ou de uma versão mais nova. Execute wsl --install no PowerShell como administrador e reinicie o computador.",
+  "Docker is open but not answering. Restart Docker also closes other open Linux (WSL) windows.":
+    "O Docker está aberto, mas não responde. Reiniciar o Docker também fecha outras janelas do Linux (WSL) abertas.",
+  "Restart Docker": "Reiniciar o Docker",
+  "Restarting Docker…": "Reiniciando o Docker…",
+  "Docker Desktop did not close. Quit it from its icon near the clock, then press Restart Docker.":
+    "O Docker Desktop não fechou. Encerre-o pelo ícone perto do relógio e pressione Reiniciar o Docker.",
+  "WSL did not shut down. Restart your computer, then open Lares again.":
+    "O WSL não desligou. Reinicie o computador e abra o Lares novamente.",
+  "Could not start Docker Desktop. Open it, then press Retry.":
+    "Não foi possível iniciar o Docker Desktop. Abra-o e pressione Tentar novamente.",
+  "Docker stopped. Lares is waiting for it, then carries on.":
+    "O Docker parou. O Lares está esperando e depois continua.",
+  "The disk is full. Free up space on the drive that holds Docker’s data, then press Retry.":
+    "O disco está cheio. Libere espaço na unidade que guarda os dados do Docker e pressione Tentar novamente.",
+  "The disk is full, so Docker cannot run. Free up space on this drive. If Docker stays stuck, press Restart Docker, which also closes other open Linux (WSL) windows.":
+    "O disco está cheio, então o Docker não consegue funcionar. Libere espaço nesta unidade. Se o Docker continuar travado, pressione Reiniciar o Docker, o que também fecha outras janelas do Linux (WSL) abertas.",
+  "Your bots and chats are safe. Lares needs about {needed} of disk space and there is {free}: free some up, then press Retry.":
+    "Seus bots e chats estão seguros. O Lares precisa de cerca de {needed} de espaço em disco e há {free}: libere espaço e pressione Tentar novamente.",
+  "Your bots and chats are safe. The disk was nearly full, so the download stopped: free up space, then press Retry.":
+    "Seus bots e chats estão seguros. O disco estava quase cheio, então o download foi interrompido: libere espaço e pressione Tentar novamente.",
 };
