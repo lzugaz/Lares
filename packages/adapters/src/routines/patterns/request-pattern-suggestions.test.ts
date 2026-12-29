@@ -41,8 +41,12 @@ function setup(options: {
             ],
       ),
     },
+    message: { findMany: vi.fn(async () => []) },
     run: {
-      findMany: vi.fn(async () => options.earlier ?? []),
+      groupBy: vi.fn(async () => []),
+      findMany: vi.fn(async ({ where }: { where: { userId?: string } }) =>
+        where.userId ? [] : (options.earlier ?? []),
+      ),
       findUnique: vi.fn(async () => null),
       create: vi.fn(async ({ data }: { data: { clientNonce: string } }) => {
         created.push({ clientNonce: data.clientNonce });

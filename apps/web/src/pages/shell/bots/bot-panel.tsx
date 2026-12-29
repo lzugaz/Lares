@@ -814,30 +814,17 @@ export function BotSettings({
                 />
               ) : null}
               {/* The bot does this unasked, so its off switch is always offered. */}
-              {bot.isAssistant ? (
-                <CheckInLevelRow
-                  id={`${ids}-check-in-level`}
-                  checkIns={dailyCheckIns}
-                  level={checkInLevel}
-                  disabled={saving}
-                  onChange={(patch) => {
-                    setDailyCheckIns(patch.dailyCheckIns);
-                    if (patch.checkInLevel) setCheckInLevel(patch.checkInLevel);
-                    void enqueueSave(patch);
-                  }}
-                />
-              ) : (
-                <SwitchRow
-                  id={`${ids}-daily-check-ins`}
-                  label={<Trans>Daily check-ins on unfinished work</Trans>}
-                  checked={dailyCheckIns}
-                  disabled={saving}
-                  onChange={(checked) => {
-                    setDailyCheckIns(checked);
-                    void enqueueSave({ dailyCheckIns: checked });
-                  }}
-                />
-              )}
+              <CheckInLevelRow
+                id={`${ids}-check-in-level`}
+                checkIns={dailyCheckIns}
+                level={checkInLevel}
+                disabled={saving}
+                onChange={(patch) => {
+                  setDailyCheckIns(patch.dailyCheckIns);
+                  if (patch.checkInLevel) setCheckInLevel(patch.checkInLevel);
+                  void enqueueSave(patch);
+                }}
+              />
               <AskBotsRow
                 ids={ids}
                 botId={bot.id}

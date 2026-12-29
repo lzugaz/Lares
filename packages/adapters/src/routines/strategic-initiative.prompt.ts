@@ -54,15 +54,33 @@ export function initiativePrompt(bot: { scratchpadItems: readonly InitiativeItem
   ].join("\n");
 }
 
-/** The personal assistant's own idea of the day, from what it knows about its person. */
-export function assistantSuggestionPrompt(): string {
+const NEVER_SENSITIVE =
+  "Never bring up health, money trouble, relationships or anything else sensitive unless the user asked you to follow it.";
+
+/** A bot's own reason to write first: from its job, what it remembers, the chat and goals. */
+export function writeFirstPrompt({ group }: { group: boolean }): string {
   return [
-    "A look at what could help today. Nobody asked for this turn: decide whether there is one thing worth offering the user.",
-    "Think over what you remember about them, their recent messages, their goals and the date: something coming up soon, something they mentioned and never settled, a chore you could take off them.",
+    "You may write to the user first. Nobody asked for this turn.",
+    "Stay within your own job. Go by your instructions, what you remember, the recent chat, their goals and today's date.",
+    "Real reasons to write: a result of something you looked up for them; a follow-up on what they asked for or left open; something coming up soon; the next step of one of their goals; one good question about your job whose answer would change what you do for them.",
     APPROVAL_LIMIT,
     LOOK_FIRST,
-    "The bar is high. It must be specific to them, useful now, something you can do for them, and not already covered by a routine, a goal or an earlier message. Never repeat an idea they ignored or declined, and never bring up health, money trouble, relationships or anything else sensitive unless they asked you to follow it.",
-    "If nothing clears that bar, the entire final reply must be exactly NO_RESPONSE. That is the usual outcome.",
-    "Otherwise write one message of one to three short sentences: what you noticed or found, and what you can do about it. Use ask_user only when a yes or a choice is all you need.",
+    "The message must be true, specific to them, short and warm. Never write only to check in or say hello, never invent anything, and never repeat something you already sent, least of all what they ignored or declined.",
+    NEVER_SENSITIVE,
+    ...(group
+      ? ["This is a group chat: write to the user, and ask no other bot to do anything."]
+      : []),
+    "If there is no real reason right now, the entire final reply must be exactly NO_RESPONSE.",
+    "Otherwise write one message of one to three short sentences: what you noticed or found, and what you can do next. Use ask_user only when a yes or a choice is all you need.",
+  ].join("\n");
+}
+
+/** A new bot nobody has given a job asks for one, once. */
+export function jobQuestionPrompt(): string {
+  return [
+    "You have no job yet and the user has not written to you. Nobody asked for this turn.",
+    "Write one short, warm message that asks what they would like you to do, with two or three concrete examples when what you know about them suggests any.",
+    APPROVAL_LIMIT,
+    NEVER_SENSITIVE,
   ].join("\n");
 }

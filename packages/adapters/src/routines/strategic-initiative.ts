@@ -1,32 +1,14 @@
 import type { JobPublisher } from "@lares/adapter-kit";
-import type { CheckInLevel } from "@lares/contracts";
-import { checkInLevelOf, ScratchpadStepsSchema } from "@lares/contracts";
-import { ACTIVE_RUN_STATUSES, computerUsingRuns, ONCE_ROUTINE_CRON } from "@lares/core";
-import type { Prisma, PrismaClient } from "@lares/db";
-import { memberHasModelAccess, STRATEGIC_INITIATIVE_NONCE_PREFIX } from "@lares/db";
+import type { PrismaClient } from "@lares/db";
+import { STRATEGIC_INITIATIVE_NONCE_PREFIX } from "@lares/db";
 import { bestEffort, getLogger } from "@lares/logging";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";
-import { wakeRun } from "../runs/wakeups/wake-run.js";
-import { reconcileAssistantSuggestions } from "./assistant-suggestions.js";
 import { reconcileRequestPatterns } from "./patterns/request-pattern-suggestions.js";
-import { initiativePrompt } from "./strategic-initiative.prompt.js";
-import { queueUnaskedRun, quietLongEnough, reachableNow } from "./unasked-runs.js";
+import { pendingFollowUps, reconcileUnaskedMessages } from "./write-first.js";
 
-const HOUR_MS = 60 * 60 * 1000;
-const STRATEGIC_INITIATIVE_INTERVAL_MS = 24 * HOUR_MS;
-/** How long a bot stays quiet between check-ins at each level its owner can pick. */
-const CHECK_IN_INTERVAL_MS: Record<CheckInLevel, number> = {
-  less: 3 * STRATEGIC_INITIATIVE_INTERVAL_MS,
-  normal: STRATEGIC_INITIATIVE_INTERVAL_MS,
-  more: 12 * HOUR_MS,
-};
-// A failed check-in usually means the bot's model setup is broken; retrying daily only repeats it.
-const FAILED_CHECK_IN_BACKOFF_MS = 7 * STRATEGIC_INITIATIVE_INTERVAL_MS;
-const STALE_SCRATCHPAD_ITEM_MS = 12 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 // Nobody has touched it for two weeks, so it stops counting as open.
-const PARK_SCRATCHPAD_ITEM_MS = 14 * STRATEGIC_INITIATIVE_INTERVAL_MS;
-const MAX_ITEMS_IN_PROMPT = 5;
-const MAX_STALE_ITEMS_SCANNED = 50;
+const PARK_SCRATCHPAD_ITEM_MS = 14 * DAY_MS;
 // Reads, the bot's own notes and the question card: nothing that acts for the person.
 const STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES = new Set([
   "ask_user",
@@ -39,17 +21,6 @@ const STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES = new Set([
   "scratchpad_update",
   "scratchpad_complete",
 ]);
-
-/** A follow-up covers its item until it fires and for a day after, like a check-in. */
-function pendingFollowUps(now: Date): Prisma.RoutineWhereInput {
-  return {
-    crons: { has: ONCE_ROUTINE_CRON },
-    OR: [
-      { active: true },
-      { lastRunAt: { gt: new Date(now.getTime() - STRATEGIC_INITIATIVE_INTERVAL_MS) } },
-    ],
-  };
-}
 
 /**
  * Parks open work nobody has touched for two weeks, so the list holds what is still live.
@@ -108,39 +79,6 @@ export async function parkForgottenOpenWork(deps: {
   }
 }
 
-function strategicBotEligibility(now: Date): Prisma.BotWhereInput {
-  return {
-    archivedAt: null,
-    dailyCheckIns: true,
-    space: { deletingAt: null, pausedAt: null },
-    thread: { isNot: null },
-    // A check-in posts in the shared chat: a private bot has none to post in, and a member's
-    // private notes never reach it.
-    conversationMode: "shared",
-    scratchpadItems: {
-      some: {
-        memberUserId: null,
-        status: "open",
-        updatedAt: { lte: new Date(now.getTime() - STALE_SCRATCHPAD_ITEM_MS) },
-      },
-    },
-    OR: quietLongEnough(now, CHECK_IN_INTERVAL_MS),
-    runs: {
-      none: {
-        OR: [
-          // A background helper leaves its bot free, so it does not hold off the check-in.
-          { status: { in: [...ACTIVE_RUN_STATUSES] }, ...computerUsingRuns() },
-          {
-            clientNonce: { startsWith: `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:` },
-            status: "failed",
-            createdAt: { gt: new Date(now.getTime() - FAILED_CHECK_IN_BACKOFF_MS) },
-          },
-        ],
-      },
-    },
-  };
-}
-
 /** Hourly cadence for the elected reconciler, including bots skipped by the sweep. */
 export function createStrategicInitiativeReconciler(deps: {
   prisma: PrismaClient;
@@ -168,10 +106,9 @@ export function createStrategicInitiativeReconciler(deps: {
         now,
         pageSize: 100,
       };
-      await reconcileStrategicInitiatives(sweep);
-      // After the check-in, which a bot's one unprompted message of the day goes to first.
+      // First, being rarer and specific; both stay within the person's limits.
       await bestEffort("suggest routines for repeated requests", reconcileRequestPatterns(sweep));
-      await bestEffort("offer the assistant's own ideas", reconcileAssistantSuggestions(sweep));
+      await reconcileUnaskedMessages(sweep);
     })()
       .then(
         () => {
@@ -183,73 +120,6 @@ export function createStrategicInitiativeReconciler(deps: {
         sweeping = false;
       });
   };
-}
-
-/**
- * Daily strategic sweep: stale open scratchpad work gets one proactive check.
- *
- * The run is a routine-trigger turn so it may choose `NO_RESPONSE` when there is
- * nothing high-signal to report, instead of posting routine noise.
- */
-export async function reconcileStrategicInitiatives(deps: {
-  prisma: PrismaClient;
-  jobs: JobPublisher;
-  now: Date;
-  pageSize: number;
-  billingEnabled?: boolean;
-}): Promise<number> {
-  const eligibleWhere = strategicBotEligibility(deps.now);
-  let queued = 0;
-  let cursor: string | undefined;
-  for (;;) {
-    const bots = await deps.prisma.bot.findMany({
-      where: { ...eligibleWhere, ...(cursor ? { id: { gt: cursor } } : {}) },
-      select: {
-        id: true,
-        spaceId: true,
-        userId: true,
-        checkInLevel: true,
-        thread: { select: { id: true } },
-        scratchpadItems: {
-          where: {
-            memberUserId: null,
-            status: "open",
-            updatedAt: { lte: new Date(deps.now.getTime() - STALE_SCRATCHPAD_ITEM_MS) },
-          },
-          select: { id: true, title: true, notes: true, steps: true, updatedAt: true },
-          orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
-          take: MAX_STALE_ITEMS_SCANNED,
-        },
-        routines: { where: pendingFollowUps(deps.now), select: { id: true } },
-      },
-      orderBy: { id: "asc" },
-      take: deps.pageSize,
-    });
-
-    if (bots.length === 0) break;
-    cursor = bots[bots.length - 1]!.id;
-    for (const bot of bots) {
-      // The free checks first, so a bot with nothing to plan costs no queries.
-      if (!bot.thread) continue;
-      const scratchpadItems = bot.scratchpadItems
-        .filter((item) => !bot.routines.some((routine) => item.notes.includes(routine.id)))
-        .slice(0, MAX_ITEMS_IN_PROMPT)
-        .map((item) => ({ ...item, steps: ScratchpadStepsSchema.catch([]).parse(item.steps) }));
-      if (scratchpadItems.length === 0) continue;
-      if (!(await reachableNow(deps.prisma, bot, deps.now))) continue;
-      // The bot's person pays: a guest's run is decided by their own plan, not the space's.
-      if (deps.billingEnabled && !(await memberHasModelAccess(deps.prisma, bot))) continue;
-      const runId = await queueUnaskedRun(deps, bot, {
-        eligible: strategicBotEligibility(deps.now),
-        nonce: checkInNonce(bot.id, deps.now, checkInLevelOf(bot.checkInLevel)),
-        prompt: initiativePrompt({ scratchpadItems }),
-      });
-      if (!runId) continue;
-      queued += 1;
-      await wakeRun(deps.jobs, runId);
-    }
-  }
-  return queued;
 }
 
 export function isStrategicInitiativeRun(input: {
@@ -276,9 +146,4 @@ export function strategicInitiativeToolAllowed(
   run: { trigger: string; clientNonce?: string | null },
 ): boolean {
   return !isStrategicInitiativeRun(run) || STRATEGIC_INITIATIVE_SAFE_TOOL_NAMES.has(name);
-}
-
-function checkInNonce(botId: string, now: Date, level: CheckInLevel): string {
-  const bucket = Math.floor(now.getTime() / CHECK_IN_INTERVAL_MS[level]);
-  return `${STRATEGIC_INITIATIVE_NONCE_PREFIX}:${botId}:${bucket}`;
 }

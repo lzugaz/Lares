@@ -183,10 +183,8 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
     "Manage other bots",
   ])
     await expect(settings.getByRole("switch", { name, exact: true })).toHaveCount(0);
-  // The bot checks in unasked, so its off switch is always there.
-  await expect(
-    settings.getByRole("switch", { name: "Daily check-ins on unfinished work", exact: true }),
-  ).toBeVisible();
+  // The bot writes unasked, so turning that off is always offered.
+  await expect(settings.getByRole("combobox", { name: /^Writes to you first/ })).toBeVisible();
   await expect(settings.getByLabel("Disable a tool")).toHaveCount(0);
   await captureScreenshot(page, testInfo, "bot-settings-sections-advanced");
   await rpc(page, "scratchpad/create", {

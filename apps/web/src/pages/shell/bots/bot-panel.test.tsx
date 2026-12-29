@@ -338,9 +338,10 @@ it("shows the profile and folds the settings away", async () => {
   const card = settings.firstElementChild!;
   expect(
     [...card.querySelectorAll('label, button[id$="-model"]')].map(
-      (node) => node.firstChild?.textContent,
+      (node) =>
+        node.querySelector("span")?.firstElementChild?.textContent ?? node.firstChild?.textContent,
     ),
-  ).toEqual(["Model", "Notifications", "Own computer", "Daily check-ins on unfinished work"]);
+  ).toEqual(["Model", "Notifications", "Own computer", "Writes to you first"]);
 });
 
 it.each([
