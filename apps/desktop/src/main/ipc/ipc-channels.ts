@@ -124,6 +124,7 @@ export const ipcChannels = {
   "desktop.askScreen.openChat": askBox<Desktop["askScreen"]["openChat"]>(undefined),
   "desktop.askScreen.openSettings":
     floating<NonNullable<Desktop["askScreen"]["openSettings"]>>(undefined),
+  "desktop.askScreen.resize": askBox<NonNullable<Desktop["askScreen"]["resize"]>>(undefined),
   "desktop.askScreen.state": appPage<Desktop["askScreen"]["state"]>(null),
   "desktop.askScreen.take": askBox<Desktop["askScreen"]["take"]>(null),
   "desktop.askScreen.timing": floating<NonNullable<Desktop["askScreen"]["timing"]>>(undefined),

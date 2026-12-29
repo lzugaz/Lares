@@ -67,14 +67,14 @@ export function createLive(deps: {
   let running: Running | null = null;
   const marks = createScreenMarks(platform);
   const acting = createActingOverlay(platform);
-  const boxWatch = createBoxWatch(keyIdleSeconds, acting.set);
+  const boxWatch = createBoxWatch(keyIdleSeconds, (active) => acting.work("box", active));
 
   const sendBar = (channel: "desktop.live.frame" | "desktop.live.control", value: string) => {
     if (bar && !bar.isDestroyed()) bar.webContents.send(channel, value);
   };
 
   function stop() {
-    acting.set(false);
+    acting.release("live");
     if (!running) return;
     running.stopCapture();
     clearInterval(running.sampler);
@@ -112,8 +112,16 @@ export function createLive(deps: {
       }, SAMPLE_MS),
     };
     running = next;
+    acting.hold("live", {
+      where: () => running?.display ?? null,
+      raise: () => {
+        if (bar && !bar.isDestroyed()) bar.moveTop();
+      },
+    });
     next.stopCapture = startLiveCapture((frame, display) => {
+      const crossed = next.display.id !== display.id;
       next.display = display;
+      if (crossed) acting.update();
       sendBar("desktop.live.frame", frame);
     });
     listenForEscape(takeover);
@@ -169,6 +177,10 @@ export function createLive(deps: {
     win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     win.webContents.on("will-navigate", (event, url) => {
       if (new URL(url).origin !== origin) event.preventDefault();
+    });
+    // A page that crashed can no longer end Live itself.
+    win.webContents.on("render-process-gone", () => {
+      if (bar === win) close();
     });
     win.on("closed", () => {
       if (bar !== win) return;
@@ -286,7 +298,7 @@ export function createLive(deps: {
   handleIpc("desktop.live.working", (_event, active) => {
     if (typeof active !== "boolean" || !running) return;
     running.takeover.setWorking(active);
-    acting.set(active);
+    acting.work("live", active);
   });
   handleIpc("desktop.live.expand", (_event, expanded) => {
     if (typeof expanded === "boolean") expand(expanded);
@@ -297,6 +309,8 @@ export function createLive(deps: {
   return {
     mark: marks.at,
     pointer: acting.point,
+    /** The frame round the display, which the Mercury box holds while it is open. */
+    frame: acting,
     /** The screen driver as bots reach it, with the person's takeover in front of it. */
     screen: (inner: HostScreen) =>
       liveHostScreen(

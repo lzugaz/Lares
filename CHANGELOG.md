@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Bots that had gone quiet write again.** An unanswered question, or one failed turn, no longer silences a bot for days, and people who chat only through a messaging app count as active.
+- **Mercury is a pill at the bottom of your screen.** The box opens at the bottom centre instead of in the middle, stays one line until there is something to read or answer, and grows upwards. You can drag it. Screenshots and screen sharing no longer show it. This needs the updated desktop app.
+- **A still border while Mercury is on.** The wine-red border no longer moves like liquid, and it stays on the whole time the Mercury box or Live is open. Only Mercury's pointer moves.
 
 ## [0.1.19] - 2026-12-29
 

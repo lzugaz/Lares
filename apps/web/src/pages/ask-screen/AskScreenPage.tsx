@@ -1,11 +1,19 @@
 import type { DesktopAskScreenCapture, DesktopAskScreenComputer } from "@lares/contracts";
 import { newClientId } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
-import { Button, OptionSelect, Textarea } from "@lares/ui-web";
+import { BotAvatar, Button, OptionSelect, Textarea } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Mic, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowUp, AudioLines, Mic, Square, X } from "lucide-react";
+import type { ChangeEvent, KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Navigate } from "react-router-dom";
 import { AiDataConsentPrompt } from "../../components/call/AiDataConsentPrompt";
 import { Notice } from "../../components/Notice";
@@ -17,6 +25,7 @@ import {
 } from "../../lib/calls/dictation";
 import { chooseMicrophone, chosenMicrophone } from "../../lib/calls/dictation-engine";
 import { sendWords } from "../../lib/calls/dictation-messages";
+import { pendingVoiceConsent, subscribeVoiceConsent } from "../../lib/calls/voice-consent";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
@@ -35,6 +44,9 @@ import { createHeldTalk } from "./held-talk";
 const HOLD_MS = 500;
 /** How long the box listens for a first word before it says it heard none. */
 const UNHEARD_MS = 4_000;
+/** What opens over the box needs this much window: a consent dialog, the list of microphones. */
+const DIALOG_HEIGHT = 460;
+const LIST_HEIGHT = 360;
 
 type Voice = Awaited<ReturnType<typeof rpc.voice.status>>;
 type AskScreen = NonNullable<NonNullable<ReturnType<typeof desktopBridge>>["askScreen"]>;
@@ -270,6 +282,28 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     );
   }
 
+  // A desktop app with `resize` shows the box as a see-through window the page shapes: a pill
+  // that grows with what it has to show. Older ones show a fixed, opaque rectangle.
+  const resize = ask.resize;
+  const card = useRef<HTMLDivElement>(null);
+  const consent = useSyncExternalStore(subscribeVoiceConsent, pendingVoiceConsent, () => null);
+  const room = consent ? DIALOG_HEIGHT : problem && microphones.length > 1 ? LIST_HEIGHT : 0;
+  useLayoutEffect(() => {
+    if (!resize) return;
+    const roots = [document.documentElement, document.body, document.getElementById("root")];
+    for (const root of roots) root?.style.setProperty("background", "transparent");
+    return () => {
+      for (const root of roots) root?.style.removeProperty("background");
+    };
+  }, [resize]);
+  useLayoutEffect(() => {
+    const element = card.current;
+    if (!resize || !element) return;
+    const observer = new ResizeObserver(() => void resize(Math.max(element.offsetHeight, room)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [resize, room]);
+
   // Offered for what is typed, or for what could not be done here.
   const request = question.trim() || (state.status === "failed" ? state.asked : "");
   async function handOver() {
@@ -285,135 +319,223 @@ function AskScreenBox({ ask }: { ask: AskScreen }) {
     }
   }
 
+  const field = {
+    ref: input,
+    "aria-label": t`What to do`,
+    placeholder:
+      heard === "listening"
+        ? t`Listening. Say “${sendWord}”, or pause.`
+        : heard === "transcribing"
+          ? t`Writing down what you said`
+          : t`Open Chrome and a new tab`,
+    value: question,
+    onChange: (event: ChangeEvent<HTMLTextAreaElement>) => {
+      // Typing takes over from speaking.
+      if (listening) quiet();
+      setProblem("");
+      setQuestion(event.target.value);
+    },
+    onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+      event.preventDefault();
+      // Enter says "that was all" sooner than any silence can.
+      if (listening && (!question.trim() || question === dictation.state.transcript))
+        dictation.submitHold();
+      else void run(question);
+    },
+  };
+
+  const microphone = (className: string) => (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={listening ? t`Stop listening` : t`Speak`}
+      aria-pressed={listening}
+      className={`${className} ${listening ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+      // Grows with the voice, so the person sees they are heard.
+      style={{ scale: String(1 + level * 0.35) }}
+      onPointerDown={(event) => {
+        if (event.button) return;
+        heldSince.current = listening ? 0 : Date.now();
+        if (!listening) listen();
+      }}
+      onPointerUp={() => {
+        if (heldSince.current && Date.now() - heldSince.current >= HOLD_MS) dictation.submitHold();
+      }}
+      onClick={() => {
+        // A press that started listening goes on listening; keyboards only click.
+        if (!heldSince.current) listen();
+        heldSince.current = 0;
+      }}
+    >
+      <Mic />
+    </Button>
+  );
+
+  const closeButton = (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={t`Close`}
+      className="text-muted-foreground"
+      onClick={close}
+    >
+      <X />
+    </Button>
+  );
+
+  const screenshot = picture ? (
+    <span className="relative self-start">
+      <img
+        src={picture}
+        alt={t`Screenshot`}
+        className="h-9 w-14 rounded-md border border-border object-cover"
+      />
+      <button
+        type="button"
+        aria-label={t`Remove screenshot`}
+        className="absolute -end-1.5 -top-1.5 grid size-4 place-items-center rounded-full bg-foreground text-background"
+        onClick={() => setCapture(null)}
+      >
+        <X className="size-3" />
+      </button>
+    </span>
+  ) : null;
+
+  const feedback = problem ? (
+    <div className="flex flex-col items-end gap-2">
+      <Notice tone="error" className="w-full">
+        {problem}
+      </Notice>
+      {microphones.length > 1 ? (
+        <OptionSelect
+          aria-label={t`Microphone`}
+          size="sm"
+          value={chosenMicrophone() || null}
+          placeholder={t`Choose a microphone`}
+          options={microphones}
+          onValueChange={(id) => {
+            chooseMicrophone(id);
+            listen();
+          }}
+        />
+      ) : null}
+      {voiceFix && ask.openSettings ? (
+        <Button size="sm" onClick={() => openSettings("voice")}>
+          {t`Open settings`}
+        </Button>
+      ) : null}
+    </div>
+  ) : (
+    <ScreenHelperView
+      state={state}
+      onAnswer={(allow) => void session.answer(allow)}
+      openSettings={ask.openSettings && openSettings}
+    />
+  );
+
+  function openLive() {
+    quiet();
+    void live?.("Lares");
+  }
+
+  if (resize)
+    return (
+      <main className="flex h-screen flex-col justify-end text-foreground">
+        <div
+          ref={card}
+          className="flex shrink-0 flex-col overflow-hidden rounded-[29px] border border-border bg-background [app-region:drag]"
+        >
+          {/* Above the field, so the box grows upwards and the field stays where it is. */}
+          <div
+            className="flex max-h-80 flex-col gap-3 overflow-y-auto px-4 pt-3 [app-region:no-drag] empty:p-0"
+            aria-live="polite"
+          >
+            {screenshot}
+            {feedback}
+            {bot && request && !question.trim() && !busy ? (
+              <Button variant="text" size="sm" className="self-end" onClick={() => void handOver()}>
+                {t`Send to ${bot.name}`}
+              </Button>
+            ) : null}
+          </div>
+          <div className="flex items-end gap-1 p-1.5 ps-4">
+            <Textarea
+              {...field}
+              rows={1}
+              className="max-h-32 min-h-0 min-w-0 flex-1 resize-none rounded-none border-0 bg-transparent px-0 py-2.5 [app-region:no-drag] focus-visible:ring-0 dark:bg-transparent"
+            />
+            <div className="flex h-11 items-center gap-1 *:[app-region:no-drag]">
+              {microphone("rounded-full")}
+              {bot && question.trim() && !busy ? (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="rounded-full"
+                  aria-label={t`Send to ${bot.name}`}
+                  title={t`Send to ${bot.name}`}
+                  onClick={() => void handOver()}
+                >
+                  <BotAvatar color={bot.color} identity={bot.id} size={22} />
+                </Button>
+              ) : null}
+              {state.status === "working" ? (
+                <Button
+                  variant="secondary"
+                  size="icon-sm"
+                  className="rounded-full"
+                  aria-label={t`Stop`}
+                  title={t`Stop`}
+                  onClick={() => session.stop()}
+                >
+                  <Square className="fill-current" />
+                </Button>
+              ) : question.trim() && !busy ? (
+                <Button
+                  size="icon-sm"
+                  className="rounded-full"
+                  aria-label={t`Do it`}
+                  title={t`Do it`}
+                  onClick={() => void run(question)}
+                >
+                  <ArrowUp />
+                </Button>
+              ) : live && !busy ? (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="rounded-full text-muted-foreground"
+                  aria-label={t`Live`}
+                  title={t`Live`}
+                  onClick={openLive}
+                >
+                  <AudioLines />
+                </Button>
+              ) : null}
+              {closeButton}
+            </div>
+          </div>
+        </div>
+        <AiDataConsentPrompt />
+      </main>
+    );
+
   return (
     <main className="flex h-screen flex-col gap-3 bg-background p-3 text-foreground">
       <div className="flex items-start gap-1">
         <div className="relative min-w-0 flex-1">
-          <Textarea
-            ref={input}
-            aria-label={t`What to do`}
-            placeholder={
-              heard === "listening"
-                ? t`Listening. Say “${sendWord}”, or pause.`
-                : heard === "transcribing"
-                  ? t`Writing down what you said`
-                  : t`Open Chrome and a new tab`
-            }
-            className="min-h-16 resize-none pe-11"
-            value={question}
-            onChange={(event) => {
-              // Typing takes over from speaking.
-              if (listening) quiet();
-              setProblem("");
-              setQuestion(event.target.value);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                event.preventDefault();
-                // Enter says "that was all" sooner than any silence can.
-                if (listening && (!question.trim() || question === dictation.state.transcript))
-                  dictation.submitHold();
-                else void run(question);
-              }
-            }}
-          />
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={listening ? t`Stop listening` : t`Speak`}
-            aria-pressed={listening}
-            className={`absolute end-1.5 top-1.5 ${listening ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
-            // Grows with the voice, so the person sees they are heard.
-            style={{ scale: String(1 + level * 0.35) }}
-            onPointerDown={(event) => {
-              if (event.button) return;
-              heldSince.current = listening ? 0 : Date.now();
-              if (!listening) listen();
-            }}
-            onPointerUp={() => {
-              if (heldSince.current && Date.now() - heldSince.current >= HOLD_MS)
-                dictation.submitHold();
-            }}
-            onClick={() => {
-              // A press that started listening goes on listening; keyboards only click.
-              if (!heldSince.current) listen();
-              heldSince.current = 0;
-            }}
-          >
-            <Mic />
-          </Button>
+          <Textarea {...field} className="min-h-16 resize-none pe-11" />
+          {microphone("absolute end-1.5 top-1.5")}
         </div>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={t`Close`}
-          className="text-muted-foreground"
-          onClick={close}
-        >
-          <X />
-        </Button>
+        {closeButton}
       </div>
-      {picture ? (
-        <span className="relative self-start">
-          <img
-            src={picture}
-            alt={t`Screenshot`}
-            className="h-9 w-14 rounded-md border border-border object-cover"
-          />
-          <button
-            type="button"
-            aria-label={t`Remove screenshot`}
-            className="absolute -end-1.5 -top-1.5 grid size-4 place-items-center rounded-full bg-foreground text-background"
-            onClick={() => setCapture(null)}
-          >
-            <X className="size-3" />
-          </button>
-        </span>
-      ) : null}
+      {screenshot}
       <div className="min-h-0 flex-1 overflow-y-auto" aria-live="polite">
-        {problem ? (
-          <div className="flex flex-col items-end gap-2">
-            <Notice tone="error" className="w-full">
-              {problem}
-            </Notice>
-            {microphones.length > 1 ? (
-              <OptionSelect
-                aria-label={t`Microphone`}
-                size="sm"
-                value={chosenMicrophone() || null}
-                placeholder={t`Choose a microphone`}
-                options={microphones}
-                onValueChange={(id) => {
-                  chooseMicrophone(id);
-                  listen();
-                }}
-              />
-            ) : null}
-            {voiceFix && ask.openSettings ? (
-              <Button size="sm" onClick={() => openSettings("voice")}>
-                {t`Open settings`}
-              </Button>
-            ) : null}
-          </div>
-        ) : (
-          <ScreenHelperView
-            state={state}
-            onAnswer={(allow) => void session.answer(allow)}
-            openSettings={ask.openSettings && openSettings}
-          />
-        )}
+        {feedback}
       </div>
       <div className="flex items-center justify-end gap-2">
         {live && !busy ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            className="me-auto"
-            onClick={() => {
-              quiet();
-              void live("Lares");
-            }}
-          >
+          <Button variant="secondary" size="sm" className="me-auto" onClick={openLive}>
             {t`Live`}
           </Button>
         ) : null}
