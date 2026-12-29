@@ -304,7 +304,7 @@ describe("directory", () => {
 
   it("tells a bot that can message when to ask for help", () => {
     expect(renderBotDirectory(bots, [{ name: "message_bot" }])).toContain(
-      "Ask a teammate for help",
+      "Ask a teammate on your own",
     );
     expect(renderBotDirectory(bots)).not.toContain("Ask a teammate on your own");
   });
