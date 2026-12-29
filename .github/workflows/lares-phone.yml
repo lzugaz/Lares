@@ -295,7 +295,8 @@ jobs:
           path: ${{ runner.temp }}/shots
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: ${{ inputs.store }}
+        # One size can fail after the other was taken.
+        if: ${{ always() && inputs.store }}
         with:
           name: lares-store-pictures
           path: ${{ runner.temp }}/store

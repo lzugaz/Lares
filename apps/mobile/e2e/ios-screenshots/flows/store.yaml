@@ -21,9 +21,19 @@ name: App Store
     optional: true
 # Start over on the list, past any question iOS asked on the way in.
 - runFlow: ../subflows/launch-app.yaml
-- tapOn:
-    text: "Try again"
-    optional: true
+# A slow test server can leave the list unreachable, which only Try again clears.
+- repeat:
+    times: 6
+    while:
+      visible: "Could not reach the server"
+    commands:
+      - tapOn:
+          text: "Try again"
+          optional: true
+      - extendedWaitUntil:
+          visible: ".*Juniper.*"
+          timeout: 30000
+          optional: true
 - extendedWaitUntil:
     visible: ".*Juniper.*"
     timeout: 180000
