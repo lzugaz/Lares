@@ -34,7 +34,7 @@ name: App Store
 - takeScreenshot: 02-task
 - openLink: "lares:///group-thread?groupId=${LARES_STORE_GROUP_ID}&name=Weekend%20trip"
 - extendedWaitUntil:
-    visible: ".*Saturday is set.*"
+    visible: ".*sort out Saturday.*"
     timeout: 180000
 - waitForAnimationToEnd:
     timeout: 8000
@@ -49,7 +49,7 @@ name: App Store
 - takeScreenshot: 04-approval
 - openLink: "lares:///thread?botId=${LARES_STORE_TABLE_BOT_ID}&name=Juniper"
 - extendedWaitUntil:
-    visible: ".*under plan.*"
+    visible: ".*weekend budget looking.*"
     timeout: 180000
 - waitForAnimationToEnd:
     timeout: 8000

@@ -49,31 +49,28 @@ const PLAN_TABLE: MessageBlock = {
     { name: "plan", label: "Plan", format: "text" },
   ],
   rows: [
-    ["Friday", "Leave at 5 pm"],
-    ["Saturday", "Lake walk, games"],
-    ["Sunday", "Home by 4 pm"],
+    ["Friday", "Drive up"],
+    ["Saturday", "Lake walk"],
+    ["Sunday", "Pancakes"],
   ],
 };
 
+// Two columns, so the table fits a phone without scrolling sideways.
 const BUDGET_TABLE: MessageBlock = {
   kind: "table",
-  title: "Weekend budget",
+  title: "Weekend spending",
   columns: [
     { name: "item", label: "Item", format: "text" },
-    { name: "plan", label: "Planned", format: "currency", currency: "USD", decimals: 0 },
     { name: "spent", label: "Spent", format: "currency", currency: "USD", decimals: 0 },
   ],
   rows: [
-    ["Cabin, 2 nights", 240, 240],
-    ["Food", 120, 96],
-    ["Fuel", 60, 48],
-    ["Boat hire", 40, 0],
-    ["Treats", 30, 18],
+    ["Cabin", 240],
+    ["Food", 96],
+    ["Fuel", 48],
+    ["Boat hire", 0],
+    ["Treats", 18],
   ],
-  totals: [
-    { column: "plan", op: "sum" },
-    { column: "spent", op: "sum" },
-  ],
+  totals: [{ column: "spent", op: "sum" }],
 };
 
 export async function seedIosStoreFixture(input: {
@@ -147,8 +144,6 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: bot("Maple").threadId,
       lines: [
-        say("you", "18:22", "The kids want water and the dog needs a long walk.", 1),
-        say("Maple", "18:26", "Noted. I will look for somewhere with both.", 1),
         say("you", "18:30", "Any ideas for a day out with the dog?", 1),
         say("Maple", "18:34", "The lake cabin is free this weekend. Shall I plan it?", 1),
         say("you", "18:36", "Yes, I will send the details in the morning.", 1),
@@ -171,10 +166,7 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: group.threadId,
       lines: [
-        say("you", "18:40", "We have the cabin this weekend. Ideas welcome.", 1),
-        say("Maple", "18:45", "Friday supper there, Saturday outdoors, Sunday slow.", 1),
-        say("Juniper", "18:48", "That leaves about $90 spare for Saturday.", 1),
-        say("Pip", "18:52", "I will check the trails and the forecast tonight.", 1),
+        say("Maple", "18:45", "The cabin is booked for the whole weekend.", 1),
         say("you", "09:20", "Can you three sort out Saturday? Somewhere nice, not too pricey."),
         say("Pip", "09:24", "The north shore trail is flat, shaded and fine for dogs."),
         say("Maple", "09:28", "Then we walk at 10, picnic at the jetty, and boat after lunch."),
@@ -224,8 +216,6 @@ export async function seedIosStoreFixture(input: {
     for (const line of [
       say("you", "17:50", "Can we have people round on Saturday afternoon?", 1),
       say("Clover", "17:53", "Yes. The garden is free and the forecast is dry.", 1),
-      say("you", "17:55", "Great. Draw up a guest list and a short invitation.", 1),
-      say("Clover", "17:56", "I will have both ready in the morning.", 1),
     ]) {
       await write(clover.threadId, line);
     }
