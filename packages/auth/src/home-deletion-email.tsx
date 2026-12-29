@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@lares/adapter-kit";
-import { Text } from "react-email";
 import { Button, emailText, greeting, message } from "./email.js";
+import { Text } from "./email-kit.js";
 
 /** Why saved computer files are due for deletion. */
 export type HomeDeletionReason = "plan-ended" | "unused";
@@ -17,10 +17,7 @@ export function homeDeletionEmail(
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
     deletionDate,
   );
-  return message(
-    user.email,
-    locale,
-    say("Your saved computer files will be deleted"),
+  return message(user.email, locale, say("Your saved computer files will be deleted"), () => (
     <>
       <Text>{greeting(say, user.name)}</Text>
       <Text>
@@ -33,6 +30,6 @@ export function homeDeletionEmail(
             })}
       </Text>
       <Button href={appUrl}>{say("Open Lares")}</Button>
-    </>,
-  );
+    </>
+  ));
 }

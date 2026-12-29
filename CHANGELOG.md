@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Mercury is a pill at the bottom of your screen.** The box opens at the bottom centre instead of in the middle, stays one line until there is something to read or answer, and grows upwards. You can drag it. Screenshots and screen sharing no longer show it. This needs the updated desktop app.
 - **A still border while Mercury is on.** The wine-red border no longer moves like liquid, and it stays on the whole time the Mercury box or Live is open. Only Mercury's pointer moves.
+- **The server starts a little sooner and holds less memory.** The email templates and the page app icons now load the first time one is made. On a test Linux machine the API process was ready about 0.7 seconds sooner (2.5 instead of 3.2) and used about 20 MB less a minute after starting (460 instead of 480 MB). The first email or page icon after a start takes a fraction of a second longer.
 
 ## [0.1.19] - 2026-12-29
 

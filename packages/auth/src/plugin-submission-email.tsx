@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 import type { TransactionalEmail } from "@lares/adapter-kit";
-import { Section, Text } from "react-email";
 import { Button, emailText, FinePrint, message } from "./email.js";
 import { emailCopy, emailCopyAvailable } from "./email-copy/deployment-copy.js";
+import { Section, Text } from "./email-kit.js";
 
 // Anyone can submit with any address, so the submitter's copy repeats nothing they typed.
 export function pluginSubmissionReceivedEmail(
@@ -10,16 +10,13 @@ export function pluginSubmissionReceivedEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("We received your Lares plugin"),
+  return message(email, locale, say("We received your Lares plugin"), () => (
     <>
       <Text>{say("Thanks for submitting a plugin to the Lares marketplace.")}</Text>
       <Text>{say("We review every submission and will email you when it's done.")}</Text>
       <FinePrint>{say("If you did not submit a plugin, ignore this email.")}</FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 /** A claim proves the claimant reads mail at the app's domain before anyone reviews it. */
@@ -29,10 +26,7 @@ export function integrationClaimConfirmEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("Confirm your Lares page claim"),
+  return message(email, locale, say("Confirm your Lares page claim"), () => (
     <>
       <Button href={url}>{say("Confirm claim")}</Button>
       <Text>
@@ -41,8 +35,8 @@ export function integrationClaimConfirmEmail(
       <FinePrint>
         {say("This link expires in one day. If you did not claim a page, ignore this email.")}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 export function pluginSubmissionAdminEmail(
@@ -62,13 +56,15 @@ export function pluginSubmissionAdminEmail(
     submission.claim
       ? `New page claim: ${submission.name}`
       : `New plugin submission: ${submission.name}`,
-    <>
-      <Text>
-        {submission.name} from {submission.email}
-      </Text>
-      <Text>{submission.source ?? submission.endpoint ?? submission.claim}</Text>
-      <Button href={reviewUrl}>Review</Button>
-    </>,
+    () => (
+      <>
+        <Text>
+          {submission.name} from {submission.email}
+        </Text>
+        <Text>{submission.source ?? submission.endpoint ?? submission.claim}</Text>
+        <Button href={reviewUrl}>Review</Button>
+      </>
+    ),
   );
 }
 
@@ -86,17 +82,10 @@ export function pluginSubmissionReviewedEmail(
   const say = emailText(locale);
   const approved = submission.status === "approved";
   const name = submission.name;
-  if (
-    approved &&
-    !submission.claim &&
-    submission.integrationUrl &&
-    emailCopyAvailable("plugin-approved")
-  ) {
+  const { integrationUrl } = submission;
+  if (approved && !submission.claim && integrationUrl && emailCopyAvailable("plugin-approved")) {
     const copy = emailCopy("plugin-approved", locale);
-    return message(
-      submission.email,
-      locale,
-      copy("subject", { plugin_name: name }),
+    return message(submission.email, locale, copy("subject", { plugin_name: name }), () => (
       <>
         <Text>{copy("thanks", { plugin_name: name })}</Text>
         <Text>{copy("about")}</Text>
@@ -107,12 +96,12 @@ export function pluginSubmissionReviewedEmail(
           <Text>
             {copy("prompt", {
               plugin_name: name,
-              lares_integration_url: submission.integrationUrl,
+              lares_integration_url: integrationUrl,
             })}
           </Text>
         </Section>
-      </>,
-    );
+      </>
+    ));
   }
   return message(
     submission.email,
@@ -122,17 +111,19 @@ export function pluginSubmissionReviewedEmail(
       : approved
         ? say("{name} is in the Lares marketplace", { name })
         : say("Your Lares plugin submission: {name}", { name }),
-    <>
-      <Text>
-        {submission.claim
-          ? approved
-            ? say("Your changes to the {name} page are approved.", { name })
-            : say("We couldn't approve your changes to the {name} page.", { name })
-          : approved
-            ? say("{name} is now listed in the Lares plugin marketplace.", { name })
-            : say("We couldn't list {name} in the Lares plugin marketplace.", { name })}
-      </Text>
-      {submission.reason ? <Text>{submission.reason}</Text> : null}
-    </>,
+    () => (
+      <>
+        <Text>
+          {submission.claim
+            ? approved
+              ? say("Your changes to the {name} page are approved.", { name })
+              : say("We couldn't approve your changes to the {name} page.", { name })
+            : approved
+              ? say("{name} is now listed in the Lares plugin marketplace.", { name })
+              : say("We couldn't list {name} in the Lares plugin marketplace.", { name })}
+        </Text>
+        {submission.reason ? <Text>{submission.reason}</Text> : null}
+      </>
+    ),
   );
 }

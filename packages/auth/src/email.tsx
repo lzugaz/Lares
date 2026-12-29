@@ -7,17 +7,18 @@ import { Fragment } from "react";
 import {
   Body,
   Container,
-  Button as EmailButton,
+  EmailButton,
   Head,
   Hr,
   Html,
   Img,
   Link,
+  loadEmailKit,
   render,
   Section,
   Text,
   toPlainText,
-} from "react-email";
+} from "./email-kit.js";
 import { AR_MESSAGES } from "./locales/ar.js";
 import { DE_MESSAGES } from "./locales/de.js";
 import { ES_MESSAGES } from "./locales/es.js";
@@ -111,10 +112,11 @@ export async function message(
   to: string,
   locale: string,
   subject: string,
-  content: ReactNode,
+  content: () => ReactNode,
   unsubscribeUrl?: string,
   image?: { src: string; alt: string },
 ): Promise<TransactionalEmail> {
+  await loadEmailKit();
   const html = await render(
     <Html lang={locale} dir={textDirectionForLocale(locale)}>
       <Head>
@@ -171,7 +173,7 @@ export async function message(
                 lares
               </Text>
             )}
-            {content}
+            {content()}
             {unsubscribeUrl ? (
               <>
                 <Hr style={{ borderColor: lightTokens.border, marginTop: "28px" }} />
@@ -273,18 +275,15 @@ export function verificationEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("Verify your Lares email"),
+  return message(email, locale, say("Verify your Lares email"), () => (
     <>
       <Button href={url}>{say("Verify email")}</Button>
       <Text>{say("Then return to Lares to sign in.")}</Text>
       <FinePrint>
         {say("This link expires in one hour. If you did not register, ignore this email.")}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 export function signInCodeEmail(
@@ -293,18 +292,15 @@ export function signInCodeEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("Your Lares sign-in code"),
+  return message(email, locale, say("Your Lares sign-in code"), () => (
     <>
       <Text>{say("Enter this code to sign in to Lares:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 export function passwordResetEmail(
@@ -313,10 +309,7 @@ export function passwordResetEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    user.email,
-    locale,
-    say("Reset your Lares password"),
+  return message(user.email, locale, say("Reset your Lares password"), () => (
     <>
       <Text>{greeting(say, user.name)}</Text>
       <Text>{say("Reset your Lares password:")}</Text>
@@ -326,8 +319,8 @@ export function passwordResetEmail(
           "This link expires in one hour. If you did not request this, you can ignore this email.",
         )}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 export function accountDeletionEmail(
@@ -336,10 +329,7 @@ export function accountDeletionEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("Confirm Lares account deletion"),
+  return message(email, locale, say("Confirm Lares account deletion"), () => (
     <>
       <Text>{say("Enter this code in Lares to delete your account:")}</Text>
       <Code>{code}</Code>
@@ -348,8 +338,8 @@ export function accountDeletionEmail(
           "This code expires in ten minutes. If you did not request deletion, ignore this email.",
         )}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }
 
 export function identityCodeEmail(
@@ -358,16 +348,13 @@ export function identityCodeEmail(
   locale = "en",
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
-  return message(
-    email,
-    locale,
-    say("Your Lares confirmation code"),
+  return message(email, locale, say("Your Lares confirmation code"), () => (
     <>
       <Text>{say("Enter this code in Lares to confirm it's you:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}
       </FinePrint>
-    </>,
-  );
+    </>
+  ));
 }

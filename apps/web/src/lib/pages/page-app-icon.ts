@@ -4,8 +4,11 @@ const SIZES = [16, 32, 64, 128, 256, 512, 1024];
 
 /** The page's desktop app icon as SVG. Loaded only when someone installs a page. */
 export async function pageAppIconSvg(page: PageAppIconPage): Promise<string> {
-  const { pageAppIconSvg } = await import("@lares/page-kit/app-icon");
-  return pageAppIconSvg(page);
+  const [{ pageAppIconSvg }, { pageIconComponent }] = await Promise.all([
+    import("@lares/page-kit/app-icon"),
+    import("@lares/page-kit/icon"),
+  ]);
+  return pageAppIconSvg(page, pageIconComponent(page.icon) ?? pageIconComponent("sparkles")!);
 }
 
 export function svgDataUrl(svg: string): string {
