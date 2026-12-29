@@ -137,6 +137,28 @@ describe("server image publish workflow", () => {
     expect(publish).toBeGreaterThan(depotScan);
   });
 
+  it("shares cached layers between releases without letting pull requests write them", () => {
+    const step = (job: WorkflowJob) => job.steps.find((each) => each.id === "image")?.with;
+    const release = workflow.jobs.build.steps.find((each) => each.id === "build")?.with;
+    expect(release?.["cache-from"]).toContain("type=registry,ref=");
+    expect(release?.["cache-to"]).toContain("startsWith(github.ref, 'refs/tags/v')");
+    expect(release?.["cache-to"]).toContain("ignore-error=true");
+    const validate = step(workflow.jobs.validate);
+    expect(validate?.["cache-to"]).toContain("scope=pr-");
+    expect(JSON.stringify(validate)).not.toContain("buildcache");
+    // A cached Debian layer is refreshed monthly, and checked against Debian on every release.
+    expect(release?.["build-args"]).toContain("OS_REFRESH=");
+    expect(release?.["build-args"]).toContain("OS_CHECK=");
+  });
+
+  it("compresses the cache as it compresses the image", () => {
+    const release = workflow.jobs.build.steps.find((each) => each.id === "build")?.with;
+    const compression = (value: unknown) =>
+      String(value).match(/matrix\.name == 'app' && '[^']*compression=(\w+)/)?.[1];
+    expect(compression(release?.outputs)).toBe("zstd");
+    expect(compression(release?.["cache-to"])).toBe(compression(release?.outputs));
+  });
+
   it("publishes main from ci.yml so the production deploy waits for its image", () => {
     expect(workflow.on.push?.branches).toBeUndefined();
     expect(workflow.on).toHaveProperty("workflow_call");

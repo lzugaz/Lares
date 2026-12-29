@@ -196,6 +196,31 @@ private key (`infra/compose/check-image.sh`). Until a
 stable `vX.Y.Z` has been published, GHCR may only have `edge` and `sha-*` tags; do not pin
 `latest` unless that tag exists in the registry.
 
+### What an update downloads
+
+A release reuses every image layer it did not change, so an update normally downloads the app's own
+code and little else. Release builds keep a build cache beside each image, under the
+`buildcache-amd64` and `buildcache-arm64` tags. These are not images to run. Only release tags and
+main write them, pull request builds never do, and a release still publishes if the cache is
+missing or cannot be written.
+
+The layers holding Debian packages are reused too, and are rebuilt:
+
+- in the first release of each calendar month;
+- in any release where Debian has a new version of Chromium (the computer image), ffmpeg (the app
+  image), OpenSSL, the SSH client, or git (the computer and updater images). A new Chromium
+  downloads only the browser's layer;
+- when a base image, a package list or `apt-security.sh` changes;
+- on demand: set the repository variable `IMAGE_REFRESH` to a value it has not had, such as
+  today's date, and publish a release. Leave it set; changing it again refreshes again.
+
+The trade: a Debian security fix to any other package reaches the published images with the next
+month's first release, not with the next release. For an urgent one, use `IMAGE_REFRESH`.
+`/etc/lares-os-state` in an image records the month and versions its Debian layer was built for.
+The first release of a month, and the first after a dependency change, download more.
+
+Images you build yourself keep their Debian layers until you build with `--no-cache`, as before.
+
 Building the images yourself does not need QEMU. `docker compose up --build` builds for the host's
 own architecture, and a fork publishing multi-arch images should do what `publish-server-image.yml`
 does: build each architecture on a native runner (GitHub Actions provides `ubuntu-24.04-arm` for
