@@ -136,6 +136,9 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: bot("Maple").threadId,
       lines: [
+        say("you", "18:30", "Any ideas for a day out with the dog?", 1),
+        say("Maple", "18:34", "The lake cabin is free this weekend. Shall I plan it?", 1),
+        say("you", "18:36", "Yes, I will send the details in the morning.", 1),
         say("you", "08:40", "Plan our weekend at the lake cabin. Two adults, two kids, one dog."),
         say(
           "Maple",
@@ -161,6 +164,8 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: bot("Juniper").threadId,
       lines: [
+        say("you", "19:05", "Keep the whole weekend under $500, please.", 1),
+        say("Juniper", "19:07", "Noted. I will track the cabin, food, fuel and extras.", 1),
         say("you", "09:10", "How is the weekend budget looking?"),
         say("Juniper", "09:12", "You are $88 under plan so far."),
         { from: "Juniper", at: "09:12", blocks: [BUDGET_TABLE] },
@@ -169,6 +174,10 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: group.threadId,
       lines: [
+        say("you", "18:40", "We have the cabin this weekend. Ideas welcome.", 1),
+        say("Maple", "18:45", "Friday supper there, Saturday outdoors, Sunday slow.", 1),
+        say("Juniper", "18:48", "That leaves about $90 spare for Saturday.", 1),
+        say("Pip", "18:52", "I will check the trails and the forecast tonight.", 1),
         say("you", "09:20", "Can you three sort out Saturday? Somewhere nice, not too pricey."),
         say("Pip", "09:24", "The north shore trail is flat, shaded and fine for dogs."),
         say("Maple", "09:28", "Then we walk at 10, picnic at the jetty, and boat after lunch."),
@@ -205,6 +214,14 @@ export async function seedIosStoreFixture(input: {
 
     // An approval only offers its buttons while a run waits for the answer.
     const clover = bot("Clover");
+    for (const line of [
+      say("you", "17:50", "Can we have people round on Saturday afternoon?", 1),
+      say("Clover", "17:53", "Yes. The garden is free and the forecast is dry.", 1),
+      say("you", "17:55", "Great. Draw up a guest list and a short invitation.", 1),
+      say("Clover", "17:56", "I will have both ready in the morning.", 1),
+    ]) {
+      await write(clover.threadId, line);
+    }
     await write(
       clover.threadId,
       say("you", "09:30", "Invite everyone to the garden party on Saturday."),
