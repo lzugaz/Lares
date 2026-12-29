@@ -106,7 +106,9 @@ const styles = StyleSheet.create({
   },
   cell: {
     ...typeScale.secondary,
-    flexBasis: MIN_COLUMN_WIDTH,
+    // Not flexBasis: a sideways scroller has no width of its own, so Yoga would size each cell
+    // by its text and the columns of one row would not line up with the next.
+    width: MIN_COLUMN_WIDTH,
     flexGrow: 1,
     flexShrink: 0,
     paddingHorizontal: 12,
