@@ -139,6 +139,7 @@ function MessageBubbleWithMentions({
         props.members?.find((member) => member.botId === id)?.color
       }
       onOpenBot={props.onOpenBot}
+      plainColor={mobileTokens().foreground}
     >
       <MessageBubbleBody
         {...props}
