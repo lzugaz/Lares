@@ -35,6 +35,7 @@ import { currentApiBase } from "../lib/api/api";
 import { switchAccount } from "../lib/api/api-server";
 import { displayApiHost, hasServer, usesCustomApiBase } from "../lib/api/endpoint";
 import { serverHeaders } from "../lib/api/server-headers";
+import { isPairedServer, subscribeServerPairings } from "../lib/api/server-pairing";
 import { parkedAccounts, subscribeParkedAccounts } from "../lib/api/server-sessions";
 import { settledSessionToken } from "../lib/api/session";
 import { credentialIssueText, errorText } from "../lib/api/user-error";
@@ -89,6 +90,8 @@ export default function SignIn() {
   // Adding an account parks the one in use; until another signs in, it is one tap away.
   const parked = useSyncExternalStore(subscribeParkedAccounts, parkedAccounts);
   const returnTo = parked.find((account) => account.apiBase === apiBase);
+  // A paired phone has no account to sign in to, only a computer to pair with again.
+  const paired = useSyncExternalStore(subscribeServerPairings, () => isPairedServer(apiBase));
 
   useEffect(() => {
     setPasswordVisible(false);
@@ -114,6 +117,7 @@ export default function SignIn() {
   }, [apiBase]);
 
   useEffect(() => {
+    if (paired) return;
     let active = true;
     dispatch({ type: "load" });
     setCode("");
@@ -129,7 +133,7 @@ export default function SignIn() {
     return () => {
       active = false;
     };
-  }, [apiBase, flow.attempt]);
+  }, [apiBase, paired, flow.attempt]);
 
   useEffect(() => {
     let active = true;
@@ -164,6 +168,7 @@ export default function SignIn() {
   }
   if (hasSession) return <Redirect href="/" />;
   if (!hasServer(apiBase)) return <ConnectComputer />;
+  if (paired) return <ConnectComputer disconnected />;
 
   const providers = reset ? signInProviders(reset) : [];
   const codeFlow = Boolean(reset?.passwordAuth && reset.emailCode && mode !== "forgot");
@@ -425,6 +430,11 @@ export default function SignIn() {
                         <NativeActionButton
                           label={t`Retry`}
                           onPress={() => dispatch({ type: "retry" })}
+                        />
+                        <NativeActionButton
+                          label={t`Pair with computer`}
+                          prominence="plain"
+                          onPress={() => router.push("/pair")}
                         />
                       </View>
                     ) : !reset ? (

@@ -2157,10 +2157,6 @@ msgid "Average"
 msgstr "Rata-rata"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Di luar rumah"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "“Di luar rumah” belum tersedia saat ini. Periksa koneksi internet komputer ini dan coba lagi nanti."
 
@@ -2808,6 +2804,10 @@ msgstr "Ubah server"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Log perubahan"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Mengubah cara ponsel terhubung berarti ponsel harus dipasangkan lagi."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -4260,6 +4260,7 @@ msgstr "Tidak dapat menghapus transkrip"
 msgid "Could not dictate"
 msgstr "Tidak dapat mendikte"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "Tidak dapat memutuskan koneksi"
@@ -5859,6 +5860,8 @@ msgstr "Buang perubahan yang belum disimpan?"
 msgid "Discarded"
 msgstr "Dibuang"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5911,6 +5914,10 @@ msgstr "Putuskan koneksi kalender?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "Putuskan koneksi Self-hosted"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "Putuskan ponsel ini?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -7293,10 +7300,6 @@ msgstr "Cara upgrade"
 msgid "How will you use Lares?"
 msgstr "Bagaimana Anda akan menggunakan Lares?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "Alamat server HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7806,6 +7809,10 @@ msgstr "Jaga komputer ini tetap aktif saat bot bekerja"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Pertahankan hasil alat secara utuh"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Tidak ada yang melewati relay."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9794,7 +9801,6 @@ msgstr "Rahasia klien OAuth (opsional)"
 msgid "OAuth connection failed"
 msgstr "Koneksi OAuth gagal"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10338,6 +10344,10 @@ msgstr "Pasangkan"
 msgid "Pair a phone"
 msgstr "Pasangkan ponsel"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "Pasangkan lagi"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "Pasangkan ponsel"
@@ -10349,6 +10359,8 @@ msgstr "Pasangkan komputer ini di pengaturan Komputer terlebih dahulu."
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "Pasangkan dengan komputer"
@@ -10360,6 +10372,10 @@ msgstr "Komputer yang dipasangkan"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "Ponsel yang dipasangkan"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "Untuk memasangkan lagi diperlukan kode baru."
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -10530,10 +10546,6 @@ msgstr "Telepon"
 msgid "Phone access"
 msgstr "Akses ponsel"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Mode akses ponsel"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Panggilan telepon"
@@ -10555,8 +10567,12 @@ msgid "Phone pairing QR code"
 msgstr "Kode QR untuk memasangkan ponsel"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "Ponsel terhubung dari mana saja, terenkripsi, selama komputer ini menyala."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "Ponsel terhubung langsung di rumah dan lewat relay terenkripsi di tempat lain, selama komputer ini aktif."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "Ponsel terhubung lewat alamat HTTPS Anda sendiri."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11284,6 +11300,7 @@ msgstr "Ingat item yang dilaporkan dan dilewati"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11963,8 +11980,8 @@ msgid "Same model for every bot"
 msgstr "Model yang sama untuk setiap bot"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Jaringan yang sama"
+msgid "Same network only"
+msgstr "Hanya jaringan yang sama"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -12907,10 +12924,9 @@ msgstr "Keluar"
 msgid "Sign out anyway"
 msgstr "Tetap keluar"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "Keluar dari {0}?"
+msgid "Sign out of {droppedName}?"
+msgstr "Keluar dari {droppedName}?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14202,6 +14218,11 @@ msgstr "Ini menghapus akun, bot, percakapan, memori, file, dan koneksi tersimpan
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "Ini menghapus semua pesan secara permanen dan menghentikan pekerjaan yang sedang berjalan. Obrolan tetap tersedia."
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "Ponsel ini tidak lagi terhubung ke komputer Anda."
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "Ini menghapus koneksi dari semua ruang."
@@ -14699,6 +14720,10 @@ msgstr "Perubahan belum disimpan"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "Pesan belum terkirim"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "Pesan yang belum terkirim akan dihapus."
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15603,9 +15628,12 @@ msgstr "Ya"
 msgid "Yesterday"
 msgstr "Kemarin"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
@@ -15770,6 +15798,10 @@ msgstr "Ruang Anda lainnya tetap privat"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI Anda sendiri"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Alamat HTTPS Anda sendiri"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

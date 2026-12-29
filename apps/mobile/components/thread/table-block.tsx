@@ -7,7 +7,8 @@ import { useMobileTokens } from "../../lib/native/native";
 
 /** Rows drawn on the phone; sorting, filtering and downloads are on the web. */
 const MOBILE_ROWS = 20;
-const COLUMN_WIDTH = 120;
+/** Columns share a wider card equally; a table with more of them than fit scrolls sideways. */
+const MIN_COLUMN_WIDTH = 120;
 
 /** A read-only table card: the first rows, the totals, and a note when rows are left out. */
 export function TableBlockView({ block }: { block: TableBlock }) {
@@ -34,7 +35,7 @@ export function TableBlockView({ block }: { block: TableBlock }) {
       return (
         <Text
           key={column.name}
-          numberOfLines={1}
+          numberOfLines={4}
           style={[
             styles.cell,
             {
@@ -53,34 +54,37 @@ export function TableBlockView({ block }: { block: TableBlock }) {
       {block.title ? (
         <Text style={[styles.title, { color: tokens.foreground }]}>{block.title}</Text>
       ) : null}
-      <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator={false}>
-        <View>
-          <View style={[styles.row, { borderBottomColor: tokens.border }]}>
-            {columns.map(({ column }) => (
-              <Text
-                key={column.name}
-                numberOfLines={1}
-                style={[
-                  styles.cell,
-                  styles.head,
-                  { color: tokens.mutedForeground, textAlign: textAlign(columnAlign(column)) },
-                ]}
-              >
-                {column.label}
-              </Text>
-            ))}
-          </View>
-          {rows.map((row, index) => (
-            <View key={index} style={styles.row}>
-              {cells(row)}
-            </View>
+      <ScrollView
+        horizontal
+        nestedScrollEnabled
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.grid}
+      >
+        <View style={[styles.row, { borderBottomColor: tokens.border }]}>
+          {columns.map(({ column }) => (
+            <Text
+              key={column.name}
+              numberOfLines={2}
+              style={[
+                styles.cell,
+                styles.head,
+                { color: tokens.mutedForeground, textAlign: textAlign(columnAlign(column)) },
+              ]}
+            >
+              {column.label}
+            </Text>
           ))}
-          {totals ? (
-            <View style={[styles.row, { borderTopColor: tokens.border, borderTopWidth: 1 }]}>
-              {cells(totals, true)}
-            </View>
-          ) : null}
         </View>
+        {rows.map((row, index) => (
+          <View key={index} style={styles.row}>
+            {cells(row)}
+          </View>
+        ))}
+        {totals ? (
+          <View style={[styles.row, { borderTopColor: tokens.border, borderTopWidth: 1 }]}>
+            {cells(totals, true)}
+          </View>
+        ) : null}
       </ScrollView>
       {total > rows.length ? (
         <Text style={[styles.note, { color: tokens.mutedForeground }]}>
@@ -94,12 +98,20 @@ export function TableBlockView({ block }: { block: TableBlock }) {
 const styles = StyleSheet.create({
   card: { borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
   title: { ...typeScale.cardTitle, fontWeight: fontWeight.semibold, padding: 16, paddingBottom: 8 },
+  grid: { flexDirection: "column", flexGrow: 1 },
   row: {
     flexDirection: "row",
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: "transparent",
   },
-  cell: { ...typeScale.secondary, width: COLUMN_WIDTH, paddingHorizontal: 12, paddingVertical: 8 },
+  cell: {
+    ...typeScale.secondary,
+    flexBasis: MIN_COLUMN_WIDTH,
+    flexGrow: 1,
+    flexShrink: 0,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
   head: { ...typeScale.footnote, fontWeight: fontWeight.medium },
   note: { ...typeScale.footnote, padding: 12 },
 });

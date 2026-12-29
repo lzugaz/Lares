@@ -2157,10 +2157,6 @@ msgid "Average"
 msgstr "ค่าเฉลี่ย"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "นอกบ้าน"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "ขณะนี้ “นอกบ้าน” ยังใช้งานไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคอมพิวเตอร์เครื่องนี้แล้วลองอีกครั้งในภายหลัง"
 
@@ -2808,6 +2804,10 @@ msgstr "เปลี่ยนเซิร์ฟเวอร์"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "บันทึกการเปลี่ยนแปลง"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "หากเปลี่ยนวิธีเชื่อมต่อของโทรศัพท์ จะต้องจับคู่ใหม่"
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -4260,6 +4260,7 @@ msgstr "ลบบทถอดเสียงไม่สำเร็จ"
 msgid "Could not dictate"
 msgstr "พิมพ์ด้วยเสียงไม่สำเร็จ"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "ตัดการเชื่อมต่อไม่สำเร็จ"
@@ -5859,6 +5860,8 @@ msgstr "ละทิ้งการเปลี่ยนแปลงที่ย
 msgid "Discarded"
 msgstr "ละทิ้งแล้ว"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5911,6 +5914,10 @@ msgstr "ยกเลิกการเชื่อมต่อปฏิทิน
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "ตัดการเชื่อมต่อ Self-hosted"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "ยกเลิกการเชื่อมต่อโทรศัพท์เครื่องนี้ใช่ไหม"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -7293,10 +7300,6 @@ msgstr "วิธีอัปเกรด"
 msgid "How will you use Lares?"
 msgstr "คุณจะใช้ Lares อย่างไร"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "ที่อยู่เซิร์ฟเวอร์ HTTPS"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "HTTPS URL"
@@ -7806,6 +7809,10 @@ msgstr "ไม่ให้คอมพิวเตอร์เครื่อง
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "เก็บผลลัพธ์เครื่องมือไว้ทั้งหมด"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "ไม่มีข้อมูลใดผ่านรีเลย์"
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9794,7 +9801,6 @@ msgstr "OAuth client secret (ไม่บังคับ)"
 msgid "OAuth connection failed"
 msgstr "การเชื่อมต่อ OAuth ล้มเหลว"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10338,6 +10344,10 @@ msgstr "จับคู่"
 msgid "Pair a phone"
 msgstr "จับคู่โทรศัพท์"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "จับคู่อีกครั้ง"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "จับคู่โทรศัพท์"
@@ -10349,6 +10359,8 @@ msgstr "จับคู่คอมพิวเตอร์เครื่อง
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "จับคู่กับคอมพิวเตอร์"
@@ -10360,6 +10372,10 @@ msgstr "คอมพิวเตอร์ที่จับคู่แล้ว
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "โทรศัพท์ที่จับคู่แล้ว"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "การจับคู่อีกครั้งต้องใช้รหัสใหม่"
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -10530,10 +10546,6 @@ msgstr "โทรศัพท์"
 msgid "Phone access"
 msgstr "การเข้าถึงจากโทรศัพท์"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "โหมดการเข้าถึงจากโทรศัพท์"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "โทรศัพท์"
@@ -10555,8 +10567,12 @@ msgid "Phone pairing QR code"
 msgstr "โค้ด QR สำหรับจับคู่โทรศัพท์"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "โทรศัพท์เชื่อมต่อได้จากทุกที่แบบเข้ารหัส ขณะที่คอมพิวเตอร์เครื่องนี้เปิดทำงานอยู่"
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "โทรศัพท์จะเชื่อมต่อโดยตรงเมื่ออยู่บ้าน และผ่านรีเลย์ที่เข้ารหัสเมื่ออยู่ที่อื่น ขณะที่คอมพิวเตอร์เครื่องนี้ยังไม่เข้าสู่โหมดสลีป"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "โทรศัพท์เชื่อมต่อผ่านที่อยู่ HTTPS ของคุณเอง"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11284,6 +11300,7 @@ msgstr "จำรายการที่รายงานและข้าม
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11963,8 +11980,8 @@ msgid "Same model for every bot"
 msgstr "ใช้โมเดลเดียวกันสำหรับทุกบอท"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "เครือข่ายเดียวกัน"
+msgid "Same network only"
+msgstr "เครือข่ายเดียวกันเท่านั้น"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -12907,10 +12924,9 @@ msgstr "ออกจากระบบ"
 msgid "Sign out anyway"
 msgstr "ยังคงออกจากระบบ"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "ออกจากระบบ {0} ไหม?"
+msgid "Sign out of {droppedName}?"
+msgstr "ออกจากระบบ {droppedName} ไหม?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14202,6 +14218,11 @@ msgstr "บัญชี บอท การสนทนา ความจำ �
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "ข้อความทั้งหมดจะถูกลบอย่างถาวรและงานที่กำลังทำจะหยุด แชทยังใช้งานได้ต่อไป"
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "โทรศัพท์เครื่องนี้ไม่ได้เชื่อมต่อกับคอมพิวเตอร์ของคุณแล้ว"
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "การเชื่อมต่อนี้จะถูกนำออกจากทุกสเปซ"
@@ -14699,6 +14720,10 @@ msgstr "การเปลี่ยนแปลงที่ยังไม่ไ
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "ข้อความที่ยังไม่ได้ส่ง"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "ข้อความที่ยังไม่ได้ส่งจะถูกลบ"
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15603,9 +15628,12 @@ msgstr "ใช่"
 msgid "Yesterday"
 msgstr "เมื่อวาน"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
@@ -15770,6 +15798,10 @@ msgstr "สเปซอื่น ๆ ยังคงเป็นส่วนต�
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "AI ของคุณเอง"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "ที่อยู่ HTTPS ของคุณเอง"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

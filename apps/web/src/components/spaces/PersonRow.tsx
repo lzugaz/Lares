@@ -1,6 +1,7 @@
-import { accountDisplay } from "@lares/core";
+import { visibleEmail } from "@lares/contracts";
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { useAccountLabel } from "../../lib/auth/account-label";
 
 /** A person in a members list: their picture or initial, name and address, then `trailing`. */
 export function PersonRow({
@@ -12,7 +13,8 @@ export function PersonRow({
   badge?: ReactNode;
   trailing?: ReactNode;
 }) {
-  const display = accountDisplay(person, person.email);
+  const display = useAccountLabel()(person);
+  const email = visibleEmail(person.email);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   return (
     <li className="flex items-center gap-3 px-4 py-3">
@@ -36,8 +38,8 @@ export function PersonRow({
           <span className="truncate text-body text-foreground">{display.label}</span>
           {badge}
         </div>
-        {display.label !== person.email ? (
-          <p className="truncate text-body-sm text-muted-foreground">{person.email}</p>
+        {email && display.label !== email ? (
+          <p className="truncate text-body-sm text-muted-foreground">{email}</p>
         ) : null}
       </div>
       {trailing}

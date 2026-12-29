@@ -6,11 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Phone: VoiceOver reads bot replies.** A reply in the phone app now reads its words, with the bot's name first in a group, not just the name or nothing.
+- **Phone: tables use the whole card.** Columns share the card's width and long cells wrap instead of being cut off. Wide tables still scroll sideways.
+- **No sign-in for a paired phone.** When a phone's pairing with your computer ends, the phone app now says so and offers **Pair with computer**, not a sign-in form. **Sign out** reads **Disconnect** there. A sleeping or offline computer stays paired.
+- **No made-up account address.** Lares on your own computer no longer shows `owner@local.invalid` anywhere, and its unnamed account reads **You**.
+
 ## [0.1.18] - 2026-12-28
 
 ### Added
 
-- **Your computer, from anywhere.** In the desktop app, turn on Phone access, Away from home, and scan the code once. The phone app then reaches your computer at home or away, end to end encrypted, with no other app to install. The computer has to be on and awake. The phone app is still in private testing.
+- **Your computer, from anywhere.** In the desktop app, turn on **Phone access → Allow phones to connect** and scan one code. The phone app then reaches your computer directly at home and through an encrypted relay elsewhere, end to end encrypted, with no other app to install. The computer has to be on and awake. **Same network only** and your own HTTPS address are under **Advanced**, and phones already set up that way stay connected. The phone app is still in private testing.
 
 ## [0.1.17] - 2026-12-28
 

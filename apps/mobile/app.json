@@ -103,7 +103,7 @@
     "ios": {
       "bundleIdentifier": "dev.uselares.app",
       "buildNumber": "1",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
       "infoPlist": {
         "NSCameraUsageDescription": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",

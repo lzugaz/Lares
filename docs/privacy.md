@@ -79,7 +79,8 @@ said only if its operator turns that on as well.
 
 ## Using your phone away from home
 
-This is off until you turn on **Away from home** under Phone access. Your phone and computer then
+This is off until you turn on **Allow phones to connect** under Phone access, and is not used with
+**Same network only** or your own HTTPS address. Your phone and computer then
 meet at a relay that the Lares project runs on Cloudflare, at relay.uselares.dev. It passes their
 messages along end to end encrypted: neither the project nor Cloudflare can read them, and they are
 not stored. The relay does see the network addresses of the computer and the phone, when they

@@ -108,6 +108,7 @@ function Bubble(props: Partial<BubbleProps> & Pick<BubbleProps, "message">) {
 
 type SurfaceProps = {
   accessible?: boolean;
+  accessibilityLabel?: string;
   accessibilityActions?: { name: string; label?: string }[];
   onAccessibilityAction?: (event: { nativeEvent: { actionName: string } }) => void;
 };
@@ -172,6 +173,15 @@ describe("bots named in a sent message", () => {
     expect(onOpenBot).toHaveBeenCalledOnce();
   });
 
+  it("reads a bot's reply in the message's label, without its Markdown", () => {
+    expect(surface("**Sunday** works:\n\n- [the lake](https://example.com)", "bot")).toMatchObject({
+      accessibilityLabel: "Sunday works:\n\n• the lake",
+    });
+    surfaces.length = 0;
+    // The person's own words are already text the phone reads.
+    expect(surface("**Sunday**")!.accessibilityLabel).toBeUndefined();
+  });
+
   it("names no bot from a page link's title", () => {
     expect(surface("[@Ada notes](page:pg_1) for @Ben")!.accessibilityActions).toEqual([
       { name: "reply", label: "Reply" },
@@ -191,6 +201,19 @@ describe("bots named in a sent message", () => {
 });
 
 describe("bot authors after leaving a group", () => {
+  it("puts the sender before the reply in the label of a group message", () => {
+    surfaces.length = 0;
+    textFor({
+      id: "message",
+      role: "bot",
+      botId: "remaining",
+      blocks: [{ kind: "text", text: "Reply" }],
+    });
+    expect((surfaces.find((props) => props.accessible) as SurfaceProps).accessibilityLabel).toBe(
+      "Ben, Reply",
+    );
+  });
+
   const bots = [
     { id: "departed", name: "Ada" },
     { id: "remaining", name: "Ben" },

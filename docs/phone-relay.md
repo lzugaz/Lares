@@ -6,7 +6,7 @@ and running Lares.
 
 ## How it works
 
-- Turn on **Settings → Computers → Phone access → Away from home** and scan the code once.
+- Turn on **Settings → Computers → Phone access → Allow phones to connect** and scan the code once.
 - The computer and the phone both connect **out** to a small relay (`relay/`), which passes
   encrypted messages between them. Nothing listens on your router.
 - On the home network the phone connects to the computer directly, on a port the desktop app opens
@@ -39,7 +39,7 @@ ChaCha20-Poly1305 and SHA-256 from the `@noble` libraries
 - The computer acts on nothing until the phone's first encrypted message, so a replayed first
   handshake message does nothing. It carries no data.
 - Keys live in the phone's keychain and, on the computer, in a file sealed with the system keychain.
-  Without a keychain, Away from home cannot be turned on. Keys are never logged.
+  Without a keychain, the relay cannot be used; **Same network only** still can. Keys are never logged.
 
 ## What the computer forwards
 
@@ -49,7 +49,7 @@ app makes. A phone that is still pairing may only reach the pairing exchange. Th
 headers is copied. The API is told the caller is at a reserved outside address, never loopback, and
 the local owner sign-in is not on the list. The signed-in session is still required by the server.
 
-**Disconnect** on a phone, or turning Away from home off, closes its live connections at once and
+**Disconnect** on a phone, or turning phone access off, closes its live connections at once and
 forgets its key. Turning it off also discards the computer's keys and signs relay phones out.
 
 A session can also end elsewhere: disconnected from a browser, a password reset, an administrator.
@@ -118,8 +118,9 @@ updates send a keep-alive every 5 seconds, so a room with the app open does not 
 
 `relay/wrangler.jsonc` names `relay.uselares.dev` as a custom domain, so one deploy creates the
 Worker, the Durable Object, the DNS record and the certificate. The `uselares.dev` zone has to be in
-the same Cloudflare account, with no existing DNS record for `relay`. Until that deploy, turning
-**Away from home** on says it is not available and changes nothing.
+the same Cloudflare account, with no existing DNS record for `relay`. It has run there since
+2026-12-29, from the Git build below. When it does not answer, turning on **Allow phones to connect**
+says it is not available, changes nothing and offers **Same network only**.
 
 By hand, from a checkout with dependencies installed:
 
@@ -140,7 +141,22 @@ Or with Cloudflare's Git build (**Workers & Pages → Create → Import a reposi
 | Builds for non-production branches | off                                                                |
 | Build variable                     | `SKIP_DEPENDENCY_INSTALL` = `1`                                    |
 | Build variable                     | `NODE_VERSION` = `24`                                              |
-| Build watch paths (optional)       | `relay/*`, `packages/relay-protocol/*`, `pnpm-lock.yaml`           |
+
+Set **Settings → Build → Build watch paths** to include these, so other changes on `main` do not
+redeploy the relay. A redeploy drops every connection; phones and computers reconnect by themselves.
+
+```text
+relay/*
+packages/relay-protocol/*
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.pnpmfile.cjs
+tsconfig.base.json
+```
+
+Add a line for any workspace package the relay starts to import. Cloudflare builds anyway when a push
+has 20 or more commits.
 
 `SKIP_DEPENDENCY_INSTALL` stops the build from installing the whole monorepo; the build command
 installs only the relay and what it imports. pnpm's version comes from the root `package.json`.
@@ -148,18 +164,21 @@ installs only the relay and what it imports. pnpm's version comes from the root 
 ### Run your own
 
 Delete `routes`, `workers_dev` and `preview_urls` from `relay/wrangler.jsonc`, deploy, and set
-**Phone access → Away from home → Advanced → Relay address** to `wss://<your-worker-address>`. A
+**Phone access → Advanced → Relay address** to `wss://<your-worker-address>`. A
 phone paired with one relay address keeps using it: pair again after changing it. The app's built-in
 address is `DEFAULT_PHONE_RELAY_URL` in `packages/contracts/src/clients/phone-pairing.ts`.
 
 ### Protect the quota
 
 The limits inside the Worker run only once a request has reached it, so refused requests still use up
-the daily quota. Add a Cloudflare rate-limiting rule per client IP address on the relay's hostname.
-The `workers.dev` address is turned off so the rule cannot be walked around.
+the daily quota. Add a Cloudflare rate-limiting rule per client IP address. The free plan allows one
+rule, which can match a path but not a hostname: **URI Path** starts with `/v1/rooms/`, 20 requests
+in 10 seconds, block for 10 seconds. Nothing on the website uses that path. The `workers.dev` address
+is turned off so the rule cannot be walked around. The rule counts connections, not the messages on
+an open one, and does not stop somebody using many addresses.
 
 Anyone who once had a room's id (a revoked phone, a copy of a pairing code) can still crowd that
-room. Turning Away from home off and on again makes a new room.
+room. Turning phone access off and on again makes a new room.
 
 ## Threat model
 
@@ -183,6 +202,6 @@ relay or the free plan's daily quota.
 - A computer paired this way has no web address, so Android's ongoing-reply notification poller,
   passkey sign-in, single sign-on and the app's error reports do not work, and Mermaid diagrams show
   as their source. This holds at home too. Push notifications, where the build has them, still arrive.
-- The phone needs an app build that includes this feature. Phones paired over **Same network** keep
-  working as they are; choosing **Away from home** means pairing them again.
+- The phone needs an app build that includes this feature. Phones paired over **Same network only**
+  keep working as they are; turning that off means pairing them again.
 - If the session on the phone expires, pair again.

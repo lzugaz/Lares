@@ -13,11 +13,16 @@ On the first screen, tap **Pair with computer** for Lares on your own computer, 
 server's address. For a server on your local network, follow
 [Connecting a phone on the same network](./self-host-clients.md#connecting-a-phone-on-the-same-network);
 over Tailscale, follow [Connecting a phone over Tailscale](./self-host-clients.md#connecting-a-phone-over-tailscale).
-To connect to the desktop app's **This computer** server, turn on **Phone access** in desktop
+To connect to the desktop app's **This computer** server, turn on **Phone access → Allow phones to connect** in desktop
 **Settings → Computers** and scan the QR code or paste the pairing link; see
 [Desktop "This computer" servers](./self-host-clients.md#desktop-this-computer-servers).
 
 **Settings → Computer** switches to another computer or server.
+
+A paired phone has no account and never asks you to sign in. If its pairing ends, for example after **Phone access**
+is changed on the computer, it says it is no longer connected and offers **Pair with computer** again. A computer that
+is only asleep or offline stays paired. **Settings → Disconnect** ends the pairing from the phone; pairing again needs
+a new code. The sign-in form is for a server whose address you typed under **Use a custom server**.
 
 ## What you can do
 

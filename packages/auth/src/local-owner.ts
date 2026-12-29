@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { LOCAL_OWNER_EMAIL, LOCAL_OWNER_NAME } from "@lares/contracts";
 import { isMessagingEmail } from "@lares/core";
 import { isLocalOwnerKey, LOCAL_OWNER_KEY_HEADER } from "@lares/core/node/local-owner";
 import type { PrismaClient } from "@lares/db";
@@ -7,8 +8,6 @@ import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
 
-/** Not a mailbox: `.invalid` never resolves, so nothing can be sent to or claimed through it. */
-const LOCAL_OWNER_EMAIL = "owner@local.invalid";
 const LOCAL_OWNER_USER_AGENT = "Lares local owner";
 
 export interface LocalOwnerOptions {
@@ -46,7 +45,12 @@ export async function ensureLocalOwner(prisma: OwnerDb): Promise<{ id: string; n
     if (!owner) {
       try {
         owner = await prisma.user.create({
-          data: { id: randomUUID(), name: "Owner", email: LOCAL_OWNER_EMAIL, emailVerified: true },
+          data: {
+            id: randomUUID(),
+            name: LOCAL_OWNER_NAME,
+            email: LOCAL_OWNER_EMAIL,
+            emailVerified: true,
+          },
           select,
         });
       } catch (error) {

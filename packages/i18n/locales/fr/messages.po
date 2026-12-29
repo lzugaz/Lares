@@ -2163,10 +2163,6 @@ msgid "Average"
 msgstr "Moyenne"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Away from home"
-msgstr "Hors de chez vous"
-
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Away from home is not available right now. Check this computer’s internet connection and try again later."
 msgstr "« Hors de chez vous » n’est pas disponible pour le moment. Vérifiez la connexion Internet de cet ordinateur et réessayez plus tard."
 
@@ -2814,6 +2810,10 @@ msgstr "Changer de serveur"
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Changelog"
 msgstr "Notes de version"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Changing how phones connect means pairing them again."
+msgstr "Si vous changez le mode de connexion des téléphones, il faudra les associer à nouveau."
 
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -4266,6 +4266,7 @@ msgstr "Impossible de supprimer la transcription"
 msgid "Could not dictate"
 msgstr "Impossible de dicter"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "Impossible de déconnecter"
@@ -5865,6 +5866,8 @@ msgstr "Abandonner les modifications non enregistrées ?"
 msgid "Discarded"
 msgstr "Abandonné"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5917,6 +5920,10 @@ msgstr "Déconnecter le calendrier ?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "Déconnecter l'auto-hébergé"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "Déconnecter ce téléphone ?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -7299,10 +7306,6 @@ msgstr "Comment mettre à jour"
 msgid "How will you use Lares?"
 msgstr "Comment allez-vous utiliser Lares ?"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "HTTPS server address"
-msgstr "Adresse HTTPS du serveur"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
@@ -7812,6 +7815,10 @@ msgstr "Garder cet ordinateur éveillé pendant que les bots travaillent"
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Keep tool results whole"
 msgstr "Conserver les résultats d'outils en entier"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Keeps everything off the relay."
+msgstr "Rien ne passe par le relais."
 
 #: apps/web/src/components/settings/ApiKeysSettings.tsx
 msgid "Key name"
@@ -9800,7 +9807,6 @@ msgstr "Secret client OAuth (optionnel)"
 msgid "OAuth connection failed"
 msgstr "Échec de la connexion OAuth"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/pages/settings/OwnerPhoneSettings.tsx
 #: packages/i18n/src/thinking-level.ts
 msgid "Off"
@@ -10344,6 +10350,10 @@ msgstr "Associer"
 msgid "Pair a phone"
 msgstr "Associer un téléphone"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "Associer à nouveau"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "Associer le téléphone"
@@ -10355,6 +10365,8 @@ msgstr "Associez d’abord cet ordinateur dans les paramètres Ordinateurs."
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "Associer à l’ordinateur"
@@ -10366,6 +10378,10 @@ msgstr "Ordinateur associé"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "Téléphone associé"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "Pour associer à nouveau, il faudra un nouveau code."
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -10536,10 +10552,6 @@ msgstr "Téléphone"
 msgid "Phone access"
 msgstr "Accès des téléphones"
 
-#: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phone access mode"
-msgstr "Mode d’accès des téléphones"
-
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
 msgstr "Appel téléphonique"
@@ -10561,8 +10573,12 @@ msgid "Phone pairing QR code"
 msgstr "Code QR d’association du téléphone"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Phones connect from anywhere, encrypted, while this computer is awake."
-msgstr "Les téléphones se connectent de partout, de façon chiffrée, tant que cet ordinateur est allumé."
+msgid "Phones connect directly at home and through an encrypted relay elsewhere, while this computer is awake."
+msgstr "Les téléphones se connectent directement à la maison et par un relais chiffré ailleurs, tant que cet ordinateur n’est pas en veille."
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Phones connect through your own HTTPS address."
+msgstr "Les téléphones se connectent via votre propre adresse HTTPS."
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Phones on the same Wi-Fi can connect over plain HTTP."
@@ -11290,6 +11306,7 @@ msgstr "Mémoriser les éléments signalés et ignorés"
 #: apps/mobile/app/server.tsx
 #: apps/mobile/components/vault/login-fields-editor.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/marketplace/team-detail.tsx
@@ -11969,8 +11986,8 @@ msgid "Same model for every bot"
 msgstr "Même modèle pour chaque bot"
 
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
-msgid "Same network"
-msgstr "Même réseau"
+msgid "Same network only"
+msgstr "Même réseau uniquement"
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
@@ -12913,10 +12930,9 @@ msgstr "Se déconnecter"
 msgid "Sign out anyway"
 msgstr "Se déconnecter quand même"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "Se déconnecter de {0} ?"
+msgid "Sign out of {droppedName}?"
+msgstr "Se déconnecter de {droppedName} ?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14208,6 +14224,11 @@ msgstr "Cela supprime définitivement votre compte, vos bots, conversations, sou
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "Ceci supprime définitivement tous les messages et arrête les travaux en cours. La conversation reste disponible."
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "Ce téléphone n’est plus connecté à votre ordinateur."
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "La connexion sera retirée de tous les espaces."
@@ -14705,6 +14726,10 @@ msgstr "Modifications non enregistrées"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "Messages non envoyés"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "Les messages non envoyés seront supprimés."
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15609,9 +15634,12 @@ msgstr "Oui"
 msgid "Yesterday"
 msgstr "Hier"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx
@@ -15776,6 +15804,10 @@ msgstr "Vos autres espaces restent privés"
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
 msgstr "Votre propre IA"
+
+#: apps/web/src/components/computers/PhonePairingSettings.tsx
+msgid "Your own HTTPS address"
+msgstr "Votre propre adresse HTTPS"
 
 #: apps/web/src/components/whats-new/catalog.ts
 msgid "Your personal assistant has a name of its own."

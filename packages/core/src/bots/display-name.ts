@@ -1,4 +1,5 @@
 import type { MessageBlock } from "@lares/contracts";
+import { LOCAL_OWNER_EMAIL, LOCAL_OWNER_NAME, visibleEmail } from "@lares/contracts";
 import { identitySource, preserveIdentitySource } from "./identity-source.js";
 
 /** Deliberately narrow: complete tokens only, never substrings of prose or short handles. */
@@ -28,8 +29,10 @@ export function accountDisplay(
   account: { name?: string | null; email?: string | null; image?: string | null },
   fallback: string,
 ): { label: string; initial: string | null; image: string | null } {
-  const email = account.email?.trim() ?? "";
-  const name = displayName(account.name, "");
+  const email = visibleEmail(account.email?.trim());
+  // The placeholder owner's default name says nothing either; one the person set stays.
+  const unnamed = account.email === LOCAL_OWNER_EMAIL && account.name === LOCAL_OWNER_NAME;
+  const name = unnamed ? "" : displayName(account.name, "");
   const comparable = name.toLowerCase();
   const emailDerived =
     email &&

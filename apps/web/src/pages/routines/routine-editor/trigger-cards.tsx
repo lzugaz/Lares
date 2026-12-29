@@ -4,7 +4,7 @@ import type {
   RoutineEventTrigger,
   RoutineEventWhere,
 } from "@lares/contracts";
-import { PRICE_WATCH_MIN_MINUTES, ROUTINE_WATCH_MIN_MINUTES } from "@lares/contracts";
+import { PRICE_WATCH_MIN_MINUTES, ROUTINE_WATCH_MIN_MINUTES, visibleEmail } from "@lares/contracts";
 import { mcpEventLabel } from "@lares/core/routine-presets";
 import { routineEventFieldText, routineMessageTriggerLabel } from "@lares/i18n/routine-event";
 import {
@@ -382,7 +382,7 @@ export function EmailTriggerCard({
   children?: ReactNode;
 }) {
   const { t } = useLingui();
-  const ownerEmail = authClient.useSession().data?.user.email ?? "";
+  const ownerEmail = visibleEmail(authClient.useSession().data?.user.email);
   const ownerDomain = ownerEmail.slice(ownerEmail.lastIndexOf("@") + 1);
 
   return (

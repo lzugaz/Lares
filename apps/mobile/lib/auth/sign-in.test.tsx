@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { computerOrigin } from "@lares/contracts";
 import { deferred } from "@lares/core/test-async";
 import { tokensForAppearance } from "@lares/ui-tokens";
 import type { ReactNode } from "react";
@@ -9,6 +10,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import SignIn from "../../app/sign-in";
 import { rpc } from "../api/api";
 import type * as Endpoint from "../api/endpoint";
+import { rememberServerPairing } from "../api/server-pairing";
+import { settledSessionToken } from "../api/session";
 import type { NativeActionButtonProps } from "../native/native-controls";
 import { confirmUnsentSendLoss } from "../thread/send/unsent-send-warning";
 import { passwordResetCapabilities, sendSignInCode, signIn, signInWithCode } from "./api-auth";
@@ -148,7 +151,7 @@ vi.mock("../api/api", () => ({
 vi.mock("../api/endpoint", async (importOriginal) => ({
   ...(await importOriginal<typeof Endpoint>()),
   displayApiHost: () => "example.invalid",
-  usesCustomApiBase: () => false,
+  usesCustomApiBase: (url: string) => url.startsWith("http://"),
 }));
 vi.mock("../api/session", () => ({
   currentSessionGeneration: () => 1,
@@ -242,6 +245,42 @@ it("offers to pair a computer instead of a sign-in form while the phone knows no
   expect(router.push).toHaveBeenLastCalledWith("/pair");
   await press("Use a custom server");
   expect(router.push).toHaveBeenLastCalledWith("/server");
+});
+
+it.each([computerOrigin("a".repeat(40)), "http://192.168.1.20:3100"])(
+  "asks a paired phone with no session to pair again, never to sign in (%s)",
+  async (base) => {
+    server.base = base;
+    await render();
+    expect(host.textContent).toContain("This phone is no longer connected to your computer.");
+    expect(host.querySelector("input")).toBeNull();
+    expect(passwordResetCapabilities).not.toHaveBeenCalled();
+    await press("Pair with computer");
+    expect(router.push).toHaveBeenLastCalledWith("/pair");
+  },
+);
+
+it("keeps the sign-in form for a home network address the person typed", async () => {
+  server.base = "http://192.168.1.30:3100";
+  rememberServerPairing(server.base, false);
+  await render();
+  expect(input("Email")).not.toBeNull();
+});
+
+it("leaves a paired phone signed in while its computer cannot be reached", async () => {
+  server.base = computerOrigin("b".repeat(40));
+  vi.mocked(settledSessionToken).mockResolvedValueOnce("session");
+  await render();
+  expect(route.redirect).toHaveBeenCalledWith("/");
+  expect(host.textContent).not.toContain("no longer connected");
+});
+
+it("offers pairing beside Retry when a typed server's sign-in options cannot load", async () => {
+  vi.mocked(passwordResetCapabilities).mockRejectedValue(new Error("offline"));
+  await render();
+  expect(button("Retry")).toBeDefined();
+  await press("Pair with computer");
+  expect(router.push).toHaveBeenLastCalledWith("/pair");
 });
 
 it.each(["in", "up"])("offers a provider before the email form in %s mode", async (mode) => {

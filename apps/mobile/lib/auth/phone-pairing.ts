@@ -13,6 +13,7 @@ import { saveApiBase } from "../api/api-server";
 import { normalizeApiBase, probeApiBase } from "../api/endpoint";
 import { savedServers } from "../api/saved-servers";
 import { serverHeaders } from "../api/server-headers";
+import { rememberServerPairing } from "../api/server-pairing";
 import {
   currentSessionGeneration,
   saveSessionToken,
@@ -178,5 +179,6 @@ async function exchangePairingCode(
     throw new Error(t`Could not continue`);
   }
 
+  rememberServerPairing(probed.url, true);
   return { server: probed.url };
 }
