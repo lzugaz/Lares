@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The decision engine is downloaded once.** Where it is in use, updates no longer download its 340 MB image again. This starts with the update after this one.
+
 ## [0.1.19] - 2026-12-29
 
 ### Changed
