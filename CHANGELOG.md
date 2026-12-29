@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Phone: every bot name can be read.** Names in group chats and mentions take the color of the bot's avatar, and a white bot's name is no longer white on white.
+- **Tables show all of their text.** Cells wrap instead of ending in a hidden remainder, a very long one has **Show more**, and a shaded edge says there is more to the side. On the phone, **Show more** brings further rows and group names now show. On the Tables page a long value opens with one click, also in a table you can only read. A card says when rows or cell text were left out, including rows of a large Excel file.
 
 ## [0.1.20] - 2026-12-29
 

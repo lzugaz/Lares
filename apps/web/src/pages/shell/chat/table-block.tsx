@@ -3,8 +3,10 @@ import type { TableBlock, TableCell, TableColumn } from "@lares/contracts";
 import type { TableSort } from "@lares/core";
 import {
   cellTone,
+  clipCellText,
   columnAlign,
   formatCell,
+  hasCutCells,
   linkParts,
   nextTableSort,
   productLinkHref,
@@ -21,6 +23,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   Input,
+  SidewaysScroll,
   useCopyText,
 } from "@lares/ui-web";
 import { cn } from "@lares/ui-web/lib/utils";
@@ -42,6 +45,21 @@ const TONE_CLASS = {
   neutral: "text-muted-foreground",
 } as const;
 
+/**
+ * The widest a column grows before its text wraps. The first one stays put while the table scrolls
+ * sideways, so it takes less of a small window; the panel beside the chat gives text more room.
+ */
+function columnWidth(first: boolean, fill: boolean) {
+  if (first) return fill ? "max-w-[min(28ch,32vw)]" : "max-w-[min(20ch,32vw)]";
+  return fill ? "max-w-[min(48ch,58vw)]" : "max-w-[min(32ch,58vw)]";
+}
+
+/** Numbers, dates, yes or no and short badges read as one piece; anything else wraps. */
+function keepsOneLine(column: TableColumn, text: string) {
+  if (column.format === "badge") return text.length <= 24;
+  return column.format !== "text" && column.format !== "link";
+}
+
 function Cell({
   cell,
   column,
@@ -53,19 +71,37 @@ function Cell({
   locale: string;
   tone: keyof typeof TONE_CLASS | undefined;
 }) {
-  const text = formatCell(cell, column, locale);
+  const [open, setOpen] = useState(false);
+  const full = formatCell(cell, column, locale);
+  const clipped = clipCellText(full);
+  const text = clipped !== null && !open ? clipped : full;
+  const more =
+    clipped === null ? null : (
+      <Button
+        variant="text"
+        size="xs"
+        aria-expanded={open}
+        className="block h-auto px-0 text-caption"
+        onClick={() => setOpen((old) => !old)}
+      >
+        {open ? <Trans>Show less</Trans> : <Trans>Show more</Trans>}
+      </Button>
+    );
   if (column.format === "link" && typeof cell === "string") {
     const href = productLinkHref(linkParts(cell)?.href);
     if (href) {
       return (
-        <a
-          href={href}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-link underline-offset-2 hover:underline"
-        >
-          {text}
-        </a>
+        <>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-link underline-offset-2 hover:underline"
+          >
+            {text}
+          </a>
+          {more}
+        </>
       );
     }
   }
@@ -73,7 +109,7 @@ function Cell({
     return (
       <span
         className={cn(
-          "rounded-full bg-secondary px-2 py-0.5 text-caption",
+          "rounded-xl bg-secondary box-decoration-clone px-2 py-0.5 text-caption",
           tone ? TONE_CLASS[tone] : "text-foreground",
         )}
       >
@@ -81,7 +117,12 @@ function Cell({
       </span>
     );
   }
-  return <span className={tone ? TONE_CLASS[tone] : undefined}>{text}</span>;
+  return (
+    <>
+      <span className={tone ? TONE_CLASS[tone] : undefined}>{text}</span>
+      {more}
+    </>
+  );
 }
 
 /** A table the bot sent: sortable, filterable, and copyable into a spreadsheet. */
@@ -114,11 +155,12 @@ export function TableBlockView({
   const totals = block.totals ? tableTotals(block.columns, rows, block.totals) : null;
   const averages = block.totals?.length && block.totals.every((total) => total.op === "avg");
   const omitted = block.truncated ?? 0;
+  const cut = useMemo(() => hasCutCells(block), [block]);
   const filterable = block.rows.length > FILTER_FROM;
 
   const head = (
     <div className="flex min-h-9 items-center gap-2 px-3 pt-2">
-      <div className="min-w-0 flex-1 truncate text-label font-medium text-foreground">
+      <div className="min-w-0 flex-1 break-words text-label font-medium text-foreground">
         {fill ? null : block.title}
       </div>
       {filterable ? (
@@ -210,14 +252,15 @@ export function TableBlockView({
         label={t`Copy table`}
       />
       {block.title || filterable || block.rows.length > 0 ? head : null}
-      <div
+      <SidewaysScroll
+        frameClassName={fill ? "min-h-0 flex-1" : undefined}
         className={cn(
-          "overflow-auto px-1 pt-1",
+          "px-1 pt-1",
           fill ? "min-h-0 flex-1" : "max-h-[min(26rem,55dvh)]",
           !totals && "pb-1",
         )}
       >
-        <table className="w-full min-w-max border-separate border-spacing-0 text-body-sm">
+        <table className="w-full border-separate border-spacing-0 text-body-sm">
           <thead>
             <tr>
               {shownColumns.map(({ column }, position) => {
@@ -229,8 +272,8 @@ export function TableBlockView({
                     scope="col"
                     aria-sort={sorted ? (sorted.desc ? "descending" : "ascending") : undefined}
                     className={cn(
-                      "sticky top-0 z-10 border-b border-border bg-card p-0 font-medium text-label text-muted-foreground",
-                      position === 0 && "start-0 z-20",
+                      "sticky top-0 z-10 border-b border-border bg-card p-0 align-top font-medium text-label text-muted-foreground",
+                      position === 0 && "-start-1 z-20",
                     )}
                   >
                     <button
@@ -242,7 +285,14 @@ export function TableBlockView({
                         align === "center" && "justify-center",
                       )}
                     >
-                      <span className="truncate">{column.label}</span>
+                      <span
+                        className={cn(
+                          "w-max min-w-0 break-words",
+                          columnWidth(position === 0, fill),
+                        )}
+                      >
+                        {column.label}
+                      </span>
                       {sorted ? (
                         sorted.desc ? (
                           <ArrowDown className="size-3 shrink-0 text-foreground" aria-hidden />
@@ -289,25 +339,41 @@ export function TableBlockView({
                       const cell = row[index] ?? null;
                       const align = columnAlign(column);
                       const text = formatCell(cell, column, locale);
+                      const oneLine = keepsOneLine(column, text);
                       return (
                         <td
                           key={column.name}
-                          title={text.length > 32 ? text : undefined}
                           className={cn(
-                            "max-w-[28ch] truncate whitespace-nowrap bg-inherit px-2.5 py-1.5 text-foreground",
+                            "bg-inherit px-2.5 py-1.5 align-top text-foreground",
                             align === "end" && "text-end tabular-nums",
                             align === "center" && "text-center",
-                            position === 0 && "sticky start-0 z-[5] font-medium",
+                            position === 0 && "sticky -start-1 z-[5] font-medium",
                             position === 0 && "rounded-s-md",
                             position === shownColumns.length - 1 && "rounded-e-md",
                           )}
                         >
-                          <Cell
-                            cell={cell}
-                            column={column}
-                            locale={locale}
-                            tone={cellTone(cell, column, block.highlight)}
-                          />
+                          <div
+                            dir="auto"
+                            className={cn(
+                              oneLine
+                                ? "whitespace-nowrap"
+                                : [
+                                    // Fills a column that ends up wider than the cap.
+                                    "w-max min-w-full whitespace-pre-line break-words",
+                                    columnWidth(position === 0, fill),
+                                  ],
+                              align === "end" && "ms-auto",
+                              align === "center" && "mx-auto",
+                            )}
+                          >
+                            <Cell
+                              key={text}
+                              cell={cell}
+                              column={column}
+                              locale={locale}
+                              tone={cellTone(cell, column, block.highlight)}
+                            />
+                          </div>
                         </td>
                       );
                     })}
@@ -336,9 +402,9 @@ export function TableBlockView({
                     <td
                       key={column.name}
                       className={cn(
-                        "sticky bottom-0 border-t border-border bg-card px-2.5 py-1.5 font-medium text-foreground",
+                        "sticky bottom-0 whitespace-nowrap border-t border-border bg-card px-2.5 py-1.5 align-top font-medium text-foreground",
                         align === "end" && "text-end tabular-nums",
-                        position === 0 && "start-0 z-[5]",
+                        position === 0 && "-start-1 z-[5]",
                       )}
                     >
                       {total !== null ? (
@@ -357,12 +423,21 @@ export function TableBlockView({
             </tfoot>
           ) : null}
         </table>
-      </div>
-      {rows.length > visible.length || omitted > 0 ? (
+      </SidewaysScroll>
+      {rows.length > visible.length || omitted > 0 || cut ? (
         <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-1.5 text-caption text-muted-foreground">
-          <span>
-            {t`Showing ${visible.length.toLocaleString(locale)} of ${(rows.length + (query ? 0 : omitted)).toLocaleString(locale)} rows`}
-          </span>
+          <div className="flex flex-wrap gap-x-3">
+            {rows.length > visible.length || omitted > 0 ? (
+              <span>
+                {t`Showing ${visible.length.toLocaleString(locale)} of ${(rows.length + (query ? 0 : omitted)).toLocaleString(locale)} rows`}
+              </span>
+            ) : null}
+            {cut ? (
+              <span>
+                <Trans>Some cell text was cut</Trans>
+              </span>
+            ) : null}
+          </div>
           {rows.length > visible.length ? (
             <Button variant="text" size="xs" onClick={() => setLimit((old) => old + PAGE_ROWS)}>
               <Trans>Show more</Trans>

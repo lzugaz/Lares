@@ -79,7 +79,7 @@ test("table column widths are capped at the cell's own max-width", () => {
     `${capture("packages/chat-ui/src/table-utils.ts", /const MAX_WIDTH_CHARS = (\d+);/)}ch`,
     capture(
       "packages/chat-ui/src/markdown-table.css",
-      /^\.rk-table-cell-text \{[^}]*max-width: (\S+);/m,
+      /^\.rk-table-cell-text \{[^}]*max-width: min\((\d+ch),/m,
     ),
   );
 });

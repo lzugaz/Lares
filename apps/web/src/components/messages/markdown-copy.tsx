@@ -19,6 +19,8 @@ export function MarkdownChrome({ children }: { children: ReactNode }) {
       markdownTable: t`Markdown table`,
       row: t`Row`,
       noRows: t`No rows`,
+      showMore: t`Show more`,
+      showLess: t`Show less`,
       previousPage: t`Previous page`,
       nextPage: t`Next page`,
       copyRows: t`Copy rows`,

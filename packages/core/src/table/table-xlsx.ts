@@ -1,5 +1,4 @@
 import type { TableBlock, TableCell } from "@lares/contracts";
-import { MAX_TABLE_ROWS } from "@lares/contracts";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { parseDate } from "./table-values.js";
 
@@ -104,9 +103,13 @@ function fromSerial(serial: number): string {
   return serial % 1 === 0 ? iso.slice(0, 10) : iso.slice(0, 19);
 }
 
+/** More rows than this take too much memory to hold at once. */
+const MAX_SHEET_ROWS = 100_000;
+
 /**
- * The first sheet of an .xlsx as rows of cells, header first. Dates come back as ISO text.
- * Only the first MAX_TABLE_ROWS + 1 rows are read.
+ * The first sheet of an .xlsx as rows of cells, header first. Dates come back as ISO text. Every
+ * row with a value is read, so the table built from it can say how many it leaves out. Sheets often
+ * carry many formatted but empty rows, which are skipped.
  */
 export function readXlsxRows(bytes: Uint8Array): unknown[][] {
   const files = unzipSync(bytes, {
@@ -147,7 +150,6 @@ export function readXlsxRows(bytes: Uint8Array): unknown[][] {
   );
   const rows: unknown[][] = [];
   for (const rowMatch of sheet.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
-    if (rows.length > MAX_TABLE_ROWS) break;
     const row: unknown[] = [];
     for (const c of (rowMatch[1] ?? "").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
       const attrs = c[1] ?? "";
@@ -170,9 +172,15 @@ export function readXlsxRows(bytes: Uint8Array): unknown[][] {
       while (row.length < index) row.push(null);
       row[index] = value;
     }
+    if (!row.some((value) => value !== null && value !== "")) continue;
+    if (rows.length >= MAX_SHEET_ROWS) {
+      throw new Error(
+        `The first sheet has more than ${MAX_SHEET_ROWS.toLocaleString("en-US")} rows. Save the rows to show in a smaller file.`,
+      );
+    }
     rows.push(row);
   }
   if (rows.length === 0) throw new Error("The workbook's first sheet is empty.");
-  const width = Math.max(...rows.map((row) => row.length));
+  const width = rows.reduce((most, row) => Math.max(most, row.length), 0);
   return rows.map((row) => Array.from({ length: width }, (_, i) => row[i] ?? null));
 }

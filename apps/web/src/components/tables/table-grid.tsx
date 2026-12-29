@@ -5,6 +5,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  SidewaysScroll,
 } from "@lares/ui-web";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowDown, ArrowUp, ChevronDown, Plus, Trash2 } from "lucide-react";
@@ -36,15 +37,18 @@ export function TableGrid({
   const { t } = useLingui();
   const readOnly = table.permission !== "write";
   return (
-    <div className="min-h-0 overflow-auto rounded-xl border border-border bg-card">
+    <SidewaysScroll frameClassName="min-h-0 overflow-hidden rounded-xl border border-border bg-card">
       <table className="w-full border-collapse text-body">
         <thead className="sticky top-0 z-10 bg-card">
           <tr className="border-b border-border text-label text-muted-foreground">
             {table.columns.map((column) => (
-              <th key={column.id} className="border-e border-border p-0 text-start font-medium">
+              <th
+                key={column.id}
+                className="border-e border-border p-0 text-start align-top font-medium"
+              >
                 <DropdownMenu>
-                  <DropdownMenuTrigger className="flex h-9 w-full items-center justify-between gap-2 px-3 text-start font-medium">
-                    <span className="truncate">{column.name}</span>
+                  <DropdownMenuTrigger className="flex min-h-9 w-full items-center justify-between gap-2 px-3 text-start font-medium">
+                    <span className="w-max max-w-[min(36ch,70vw)] break-words">{column.name}</span>
                     {sort?.columnId === column.id ? (
                       sort.direction === "asc" ? (
                         <ArrowUp size={14} aria-hidden="true" />
@@ -110,7 +114,7 @@ export function TableGrid({
           {rows.map((row) => (
             <tr key={row.id} className="group">
               {table.columns.map((column) => (
-                <td key={column.id} className="border-e border-border p-0">
+                <td key={column.id} className="border-e border-border p-0 align-top">
                   <TableCell
                     column={column}
                     tableId={table.id}
@@ -120,7 +124,7 @@ export function TableGrid({
                   />
                 </td>
               ))}
-              <td className="w-10 p-0 text-center">
+              <td className="w-10 p-0 pt-1 text-center align-top">
                 {readOnly ? null : (
                   <Button
                     variant="ghost"
@@ -147,6 +151,6 @@ export function TableGrid({
           <Trans>New row</Trans>
         </button>
       )}
-    </div>
+    </SidewaysScroll>
   );
 }

@@ -16,6 +16,9 @@ export type MarkdownCopy = {
   /** Gutter column header. */
   row: string;
   noRows: string;
+  /** Under a long table cell. */
+  showMore: string;
+  showLess: string;
   previousPage: string;
   nextPage: string;
   copyRows: string;
@@ -41,6 +44,8 @@ export const defaultMarkdownCopy: MarkdownCopy = {
   markdownTable: "Markdown table",
   row: "Row",
   noRows: "No rows",
+  showMore: "Show more",
+  showLess: "Show less",
   previousPage: "Previous page",
   nextPage: "Next page",
   copyRows: "Copy rows",

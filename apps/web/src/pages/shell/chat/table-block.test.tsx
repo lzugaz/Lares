@@ -62,3 +62,17 @@ it("sorts a column by value, filters rows, and copies what is shown as tab-separ
   });
   expect(writeText).toHaveBeenCalledWith("Name\tRevenue\nZed\t300\nJo\t3300");
 });
+
+it("shows the start of a long cell until Show more, and says when text was cut", () => {
+  const long = `${"word ".repeat(500)}END`;
+  act(() => root.render(<TableBlockView block={buildTable({ data: [["Note"], [long]] })} />));
+  const cell = () => container.querySelector("tbody td");
+  expect(cell()?.textContent).not.toContain("END");
+  expect(container.textContent).toContain("Some cell text was cut");
+
+  const short = buildTable({ data: [["Note"], [`${"word ".repeat(100)}END`]] });
+  act(() => root.render(<TableBlockView block={short} />));
+  expect(container.textContent).not.toContain("Some cell text was cut");
+  act(() => cell()?.querySelector("button")?.click());
+  expect(cell()?.textContent).toContain("ENDShow less");
+});
