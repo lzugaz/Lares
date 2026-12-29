@@ -26,6 +26,8 @@ export async function startIosScreenshotBackend(input: {
   serverUrl: string;
   port: number;
   dataDir: string;
+  /** Off for pictures of an app someone runs themselves, which has no plans to choose. */
+  billing?: boolean;
 }) {
   const databaseUrl = await recreateDatabase(input.serverUrl);
   await rm(input.dataDir, { recursive: true, force: true });
@@ -69,7 +71,7 @@ export async function startIosScreenshotBackend(input: {
     apiUrl,
     composio: new ComposioConnector({ client: new FakeComposioClient() }),
     email: new EmailEmulator(),
-    billing,
+    ...(input.billing === false ? {} : { billing }),
     // A chat app, so Messaging and its conversations appear.
     messaging: new MessagingTeamChatEmulator({ provider: "slack" }),
     modelConnectionFetch: createModelConnectionFixtureFetch(listPiCatalog()),
