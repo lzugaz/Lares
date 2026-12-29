@@ -225,11 +225,23 @@ jobs:
           }
           if [[ "$STORE" == "true" ]]; then
             pnpm --filter @lares/testkit exec playwright install chromium
-            # The size App Store Connect requires first, then the optional larger one.
-            for wanted in "6.3 ^iPhone [0-9]+ Pro$" "6.9 ^iPhone [0-9]+ Pro Max$"; do
-              size="${wanted%% *}"
-              run "$size" "$(pick "${wanted#* }")" -- --section store
+            shoot() {
+              local size="${1%% *}" others="$status" failed
+              status=0
+              run "$size" "$(pick "${1#* }")" -- --section store
               ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-store-headlines.ts "$RUNNER_TEMP/shots/$size/store" "$RUNNER_TEMP/store/$size" || status=1
+              failed="$status"
+              status="$others"
+              return "$failed"
+            }
+            # The size App Store Connect requires first, then the optional larger one. The first
+            # Simulator on a fresh runner can starve the test server, so a failed size is taken again.
+            again=()
+            for wanted in "6.3 ^iPhone [0-9]+ Pro$" "6.9 ^iPhone [0-9]+ Pro Max$"; do
+              shoot "$wanted" || again+=("$wanted")
+            done
+            for wanted in ${again[@]+"${again[@]}"}; do
+              shoot "$wanted" || status=1
             done
             exit "$status"
           fi
