@@ -9,12 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **Every bot can write to you first.** Not only Wick: each bot can message you about its own job, and a group of your bots can too. At **Normal** Wick writes about once a day and another bot you use about every other day, at most three a day in all, between 9:00 and 20:00. **Writes to you first** is now in every bot's settings. [Bots that write first](docs/bots-and-chats.md#bots-that-write-first).
+- **Mercury is a pill at the bottom of your screen.** The box opens at the bottom centre instead of in the middle, stays one line until there is something to read or answer, and grows upwards. You can drag it. Screenshots and screen sharing no longer show it. This needs the updated desktop app.
+- **A still border while Mercury is on.** The wine-red border no longer moves like liquid, and it stays on the whole time the Mercury box or Live is open. Only Mercury's pointer moves.
 
 ### Fixed
 
 - **Bots that had gone quiet write again.** An unanswered question, or one failed turn, no longer silences a bot for days, and people who chat only through a messaging app count as active.
-- **Mercury is a pill at the bottom of your screen.** The box opens at the bottom centre instead of in the middle, stays one line until there is something to read or answer, and grows upwards. You can drag it. Screenshots and screen sharing no longer show it. This needs the updated desktop app.
-- **A still border while Mercury is on.** The wine-red border no longer moves like liquid, and it stays on the whole time the Mercury box or Live is open. Only Mercury's pointer moves.
 
 ## [0.1.19] - 2026-12-29
 
