@@ -1,50 +1,46 @@
 name: throwaway-docker-check
 on:
   push:
-    branches: ["throwaway/docker-stuck-check"]
+    branches: [throwaway/docker-stuck-check]
 permissions:
   contents: read
 jobs:
-  sizes:
+  layers:
     runs-on: ubuntu-latest
-    steps:
-      - name: Measure image sizes
-        run: |
-          docker rmi -f $(docker image ls -q) >/dev/null 2>&1 || true
-          for image in ghcr.io/lzugaz/lares/app:v0.1.19 ghcr.io/lzugaz/lares/computer:v0.1.19 ghcr.io/lzugaz/lares/laya:v0.1.19 \
-            ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0 ghcr.io/speaches-ai/speaches:0.8.3-cpu searxng/searxng:2026.12.11-810901eb5 postgres:16 busybox:1; do
-            docker pull -q "$image" >/dev/null && echo "SIZE $image $(docker image inspect --format '{{.Size}}' "$image")"
-          done
-          for image in $(docker image ls --format '{{.Repository}}:{{.Tag}}'); do
-            echo "UNPACKED $image $(docker history -H=false --format '{{.Size}}' "$image" | awk '{s+=$1} END {print s}')"
-          done
-          docker system df
-          echo CONTENTS
-          docker run --rm --user 0 --entrypoint sh ghcr.io/lzugaz/lares/app:v0.1.19 -c 'du -xm -d1 /app/node_modules | sort -rn | head -30; echo SCOPED; du -xm -d1 /app/node_modules/@* | sort -rn | head -25'
-  windows:
-    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
+        with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - name: Can this machine run a WSL 2 distribution
-        shell: pwsh
-        continue-on-error: true
+      - name: Docker with the containerd image store, as Docker Desktop has
         run: |
-          $env:WSL_UTF8 = "1"
-          wsl --version; wsl --status; wsl -l -v
-          (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
-          (Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
-          Get-Service vmcompute -ErrorAction SilentlyContinue
-          curl.exe -sSLo alpine.tgz https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-minirootfs-3.20.3-x86_64.tar.gz
-          foreach ($name in "Ubuntu-probe", "docker-desktop") {
-            wsl --import $name $env:RUNNER_TEMP\$name alpine.tgz --version 1
-            "import $name as WSL 1: $LASTEXITCODE"
-          }
-          wsl -l -v
-      - name: Stand-in check
-        run: pnpm vitest run apps/desktop/src/main/this-computer/docker-setup/stand-in.test.ts --testTimeout 200000
+          echo '{"features":{"containerd-snapshotter":true}}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          docker info --format '{{.DriverStatus}} {{.ServerVersion}}'
+          docker buildx version; docker compose version
+          docker system prune -af >/dev/null
+      - name: What v0.1.19 adds
+        run: |
+          r=ghcr.io/lzugaz/lares
+          docker pull -q $r/app:v0.1.18; docker pull -q $r/computer:v0.1.18
+          docker images; docker system df
+          used() { df -B1 --output=used /var/lib/docker | tail -1; }
+          pnpm vitest run apps/desktop/src/main/this-computer/layers-real.test.ts --testTimeout 200000 --disableConsoleIntercept
+          a=$(used); docker pull -q $r/app:v0.1.19; b=$(used); docker pull -q $r/computer:v0.1.19; c=$(used)
+          echo "GREW app $((b-a)) computer $((c-b))"
+          docker images; docker system df
+      - name: What cancelling a pull does
+        run: |
+          r=ghcr.io/lzugaz/lares
+          docker image rm $(docker image ls -q) >/dev/null; docker system prune -af >/dev/null
+          printf 'services:\n  app:\n    image: %s/app:v0.1.19\n' $r > /tmp/c.yml
+          used() { sudo du -sb /var/lib/containerd /var/lib/docker 2>/dev/null | awk '{s+=$1} END {print s}'; }
+          docker compose -f /tmp/c.yml pull > /tmp/pull.log 2>&1 & pid=$!
+          while kill -0 $pid 2>/dev/null; do
+            if grep -q Extracting /tmp/pull.log; then break; fi
+            sleep 0.2
+          done
+          sleep 3; echo "BEFORE KILL $(used)"; kill -9 $pid; echo "KILLED"
+          for i in $(seq 1 20); do echo "AFTER ${i}x2s $(used)"; sleep 2; done
+          tail -5 /tmp/pull.log; docker images
