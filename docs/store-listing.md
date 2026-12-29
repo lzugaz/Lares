@@ -76,7 +76,7 @@ Enter under **Minimum hardware**:
 - Docker Desktop with WSL 2, installed separately (not needed to use an existing server)
 - Hardware virtualization turned on
 - 8 GB of memory
-- 10 GB of free disk space, more for each local model
+- 20 GB of free disk space, more for each local model
 
 Enter under **Recommended hardware**:
 
@@ -175,12 +175,12 @@ It needs Docker for a disposable Postgres (or `CI_POSTGRES_URL`) and Playwright'
 | `02-group`    | Bots work together in a group chat                              |
 | `03-table`    | Open a table beside the chat                                    |
 | `04-approval` | Approve or decline before a bot acts                            |
-| `05-apps`     | Connect the apps you use                                        |
 | `06-mercury`  | Press a shortcut and ask Mercury from anywhere on your computer |
 
 `06-mercury` shows the pill of 0.1.20: leave it out for an older package. The pictures are drawn by the web app in
-Chromium, with the window buttons added; compare them with the installed app before submitting. **Owner:** `05-apps`
-and the sidebar name other companies' services, which the app connects to only after they are set up.
+Chromium, with the window buttons added; compare them with the installed app before submitting. Leave out
+`05-apps`: without a network it shows letters in place of the apps' icons. **Owner:** the sidebar shows other companies'
+icons, for services the app connects to only after they are set up.
 
 ## What could get it refused
 
