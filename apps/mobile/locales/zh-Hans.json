@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares 使用相机扫描电脑上的配对码，并为消息添加照片。",
+    "NSCameraUsageDescription": "Lares 使用相机扫描电脑上的配对码，并为消息添加照片和视频。",
     "NSPhotoLibraryUsageDescription": "Lares 访问照片图库，以便你为消息添加图片。",
     "NSPhotoLibraryAddUsageDescription": "Lares 将你下载的照片和视频存储到照片图库。",
     "NSLocalNetworkUsageDescription": "Lares 会连接到你本地网络中自托管的 Lares 服务器。",
-    "NSMicrophoneUsageDescription": "Lares 在你听写消息时使用麦克风。",
+    "NSMicrophoneUsageDescription": "Lares 在你听写消息或录制视频时使用麦克风。",
     "NSSpeechRecognitionUsageDescription": "Lares 将你的语音转换为消息文字。"
   }
 }

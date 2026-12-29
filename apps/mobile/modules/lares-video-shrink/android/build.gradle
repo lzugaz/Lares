@@ -1,0 +1,19 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.lares.videoshrink'
+version = '0.1.0'
+
+android {
+  namespace 'com.lares.videoshrink'
+}
+
+dependencies {
+  // The same Media3 release expo-video plays with.
+  def media3 = "1.9.1"
+  implementation "androidx.media3:media3-common:${media3}"
+  implementation "androidx.media3:media3-effect:${media3}"
+  implementation "androidx.media3:media3-transformer:${media3}"
+}

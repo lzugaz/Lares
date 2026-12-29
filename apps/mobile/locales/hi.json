@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares आपके कंप्यूटर का पेयरिंग कोड स्कैन करने और संदेश में फ़ोटो जोड़ने के लिए कैमरे का उपयोग करता है।",
+    "NSCameraUsageDescription": "Lares आपके कंप्यूटर का पेयरिंग कोड स्कैन करने और संदेश में फ़ोटो और वीडियो जोड़ने के लिए कैमरे का उपयोग करता है।",
     "NSPhotoLibraryUsageDescription": "Lares आपकी फ़ोटो लाइब्रेरी का उपयोग करता है ताकि आप संदेश में तस्वीरें जोड़ सकें।",
     "NSPhotoLibraryAddUsageDescription": "Lares आपके डाउनलोड किए गए फ़ोटो और वीडियो आपकी फ़ोटो लाइब्रेरी में सहेजता है।",
     "NSLocalNetworkUsageDescription": "Lares आपके लोकल नेटवर्क पर सेल्फ़-होस्टेड Lares सर्वर से कनेक्ट होता है।",
-    "NSMicrophoneUsageDescription": "जब आप संदेश बोलकर लिखवाते हैं, तब Lares माइक्रोफ़ोन का उपयोग करता है।",
+    "NSMicrophoneUsageDescription": "जब आप संदेश बोलकर लिखते हैं या वीडियो रिकॉर्ड करते हैं, तो Lares माइक्रोफ़ोन का उपयोग करता है।",
     "NSSpeechRecognitionUsageDescription": "Lares आपकी बोली को आपके संदेश के टेक्स्ट में बदलता है।"
   }
 }

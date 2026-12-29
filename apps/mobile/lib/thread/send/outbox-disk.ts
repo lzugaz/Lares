@@ -74,7 +74,7 @@ function moveLegacyOutbox() {
   }
   removeLegacy();
 }
-export const OUTBOX_MAX_BYTES = 50 * 1024 * 1024;
+export const OUTBOX_MAX_BYTES = 100 * 1024 * 1024;
 // Copies of the index left by an interrupted save do not count; load removes them.
 function diskBytes(directory: Directory): number {
   const scratch = [replacement().uri, backup().uri];

@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares dùng camera để quét mã ghép đôi trên máy tính và đính kèm ảnh vào tin nhắn.",
+    "NSCameraUsageDescription": "Lares dùng máy ảnh để quét mã ghép đôi của máy tính và đính kèm ảnh, video vào tin nhắn.",
     "NSPhotoLibraryUsageDescription": "Lares dùng thư viện ảnh để bạn có thể đính kèm ảnh vào tin nhắn.",
     "NSPhotoLibraryAddUsageDescription": "Lares lưu ảnh và video bạn tải về vào thư viện ảnh.",
     "NSLocalNetworkUsageDescription": "Lares kết nối tới máy chủ Lares tự lưu trữ trong mạng nội bộ của bạn.",
-    "NSMicrophoneUsageDescription": "Lares dùng micrô khi bạn đọc để nhập tin nhắn.",
+    "NSMicrophoneUsageDescription": "Lares dùng micrô khi bạn đọc để nhập tin nhắn hoặc quay video.",
     "NSSpeechRecognitionUsageDescription": "Lares chuyển lời nói của bạn thành nội dung tin nhắn."
   }
 }

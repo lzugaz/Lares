@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares usa la cámara para escanear el código de emparejamiento de tu ordenador y para adjuntar fotos a un mensaje.",
+    "NSCameraUsageDescription": "Lares usa la cámara para escanear el código de emparejamiento de tu ordenador y para adjuntar fotos y vídeos a un mensaje.",
     "NSPhotoLibraryUsageDescription": "Lares usa tu fototeca para que puedas adjuntar imágenes a un mensaje.",
     "NSPhotoLibraryAddUsageDescription": "Lares guarda en tu fototeca las fotos y los vídeos que descargas.",
     "NSLocalNetworkUsageDescription": "Lares se conecta a un servidor de Lares autoalojado en tu red local.",
-    "NSMicrophoneUsageDescription": "Lares usa el micrófono cuando dictas un mensaje.",
+    "NSMicrophoneUsageDescription": "Lares usa el micrófono cuando dictas un mensaje o grabas un vídeo.",
     "NSSpeechRecognitionUsageDescription": "Lares convierte tu voz en el texto de tu mensaje."
   }
 }

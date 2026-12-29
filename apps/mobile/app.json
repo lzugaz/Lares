@@ -30,22 +30,22 @@
         "expo-audio",
         {
           "enableBackgroundPlayback": false,
-          "microphonePermission": "Lares uses the microphone when you dictate a message."
+          "microphonePermission": "Lares uses the microphone when you dictate a message or record a video."
         }
       ],
       [
         "expo-speech-recognition",
         {
           "speechRecognitionPermission": "Lares turns your speech into the text of your message.",
-          "microphonePermission": "Lares uses the microphone when you dictate a message."
+          "microphonePermission": "Lares uses the microphone when you dictate a message or record a video."
         }
       ],
       "expo-localization",
       [
         "expo-camera",
         {
-          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
-          "microphonePermission": "Lares uses the microphone when you dictate a message.",
+          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos and videos to a message.",
+          "microphonePermission": "Lares uses the microphone when you dictate a message or record a video.",
           "recordAudioAndroid": false
         }
       ],
@@ -68,8 +68,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Lares uses your photo library so you can attach images to a message.",
-          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
-          "microphonePermission": "Lares uses the microphone when you dictate a message."
+          "cameraPermission": "Lares uses the camera to scan your computer's pairing code and to attach photos and videos to a message.",
+          "microphonePermission": "Lares uses the microphone when you dictate a message or record a video."
         }
       ],
       "./plugins/with-worklets-headers",
@@ -106,7 +106,7 @@
       "supportsTablet": false,
       "icon": "../../packages/ui-tokens/assets/Lares.icon",
       "infoPlist": {
-        "NSCameraUsageDescription": "Lares uses the camera to scan your computer's pairing code and to attach photos to a message.",
+        "NSCameraUsageDescription": "Lares uses the camera to scan your computer's pairing code and to attach photos and videos to a message.",
         "NSPhotoLibraryUsageDescription": "Lares uses your photo library so you can attach images to a message.",
         "NSLocalNetworkUsageDescription": "Lares connects to a self-hosted Lares server on your local network.",
         "NSAppTransportSecurity": {

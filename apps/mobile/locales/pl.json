@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares używa aparatu, aby zeskanować kod parowania komputera i dołączać zdjęcia do wiadomości.",
+    "NSCameraUsageDescription": "Lares używa aparatu do skanowania kodu parowania komputera oraz dołączania zdjęć i filmów do wiadomości.",
     "NSPhotoLibraryUsageDescription": "Lares używa biblioteki zdjęć, aby można było dołączać obrazy do wiadomości.",
     "NSPhotoLibraryAddUsageDescription": "Lares zapisuje pobrane zdjęcia i filmy w bibliotece zdjęć.",
     "NSLocalNetworkUsageDescription": "Lares łączy się z własnym serwerem Lares w Twojej sieci lokalnej.",
-    "NSMicrophoneUsageDescription": "Lares używa mikrofonu, gdy dyktujesz wiadomość.",
+    "NSMicrophoneUsageDescription": "Lares używa mikrofonu, gdy dyktujesz wiadomość lub nagrywasz film.",
     "NSSpeechRecognitionUsageDescription": "Lares zamienia Twoją mowę w tekst wiadomości."
   }
 }

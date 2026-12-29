@@ -36,6 +36,7 @@ import { linkedTablesPrompt } from "../tools/linked-tables.prompt.js";
 import { offlineUserComputerCalls } from "../tools/run-tools-user-computer.js";
 import { withLatestStepScreenshot, withRecentTurnImages } from "../turn/run-turn-images.js";
 import { missingTurnImagesInstruction } from "../turn/run-turn-images.prompt.js";
+import { loadTurnVideos, withRecentTurnVideos } from "../turn/run-turn-videos.js";
 import { checkpointAnswerHistory } from "./checkpoint-answer-history.js";
 import {
   formatCurrentTimeInstruction,
@@ -377,8 +378,17 @@ export async function buildTurnPrompt(
   );
   const agentSkillsLine = formatSkillsCatalogInstruction(runAgentSkills);
   const missingImagesInstruction = missingTurnImagesInstruction(turnBlocks, currentTurnImages);
+  const turnVideos = await loadTurnVideos(deps, turnBlocks, context, {
+    modelSeesImages,
+    maxImages:
+      resolved.maxImagesPerPrompt === undefined
+        ? undefined
+        : Math.max(0, resolved.maxImagesPerPrompt - (currentTurnImages?.length ?? 0)),
+  });
   const taskPrompt = expandSkillReferencesInPrompt(
-    [task.prompt, attachedFilesPrompt, missingImagesInstruction].filter(Boolean).join("\n\n"),
+    [task.prompt, attachedFilesPrompt, turnVideos.note, missingImagesInstruction]
+      .filter(Boolean)
+      .join("\n\n"),
     runAgentSkills,
   );
   const invokedSkill = runSavedSkills.find(
@@ -573,7 +583,10 @@ export async function buildTurnPrompt(
   const modelImageBudget =
     resolved.maxImagesPerPrompt === undefined
       ? undefined
-      : Math.max(0, resolved.maxImagesPerPrompt - (currentTurnImages?.length ?? 0));
+      : Math.max(
+          0,
+          resolved.maxImagesPerPrompt - (currentTurnImages?.length ?? 0) - turnVideos.images.length,
+        );
   // A text-only model keeps the [image:] marker. Putting image parts in
   // history makes the provider reject a follow-up that used to be text.
   const historyWithImages = modelSeesImages
@@ -586,7 +599,28 @@ export async function buildTurnPrompt(
         context,
       )
     : replayHistory;
-  const runtimeHistory = [...historicalContext, ...historyWithImages, ...recalledContext];
+  const historyWithVideos = await withRecentTurnVideos(
+    deps,
+    historyWithImages,
+    historyMessages,
+    context,
+    {
+      skipMessageId: currentTurnMessage?.id,
+      modelSeesImages,
+      maxImages:
+        modelImageBudget === undefined
+          ? undefined
+          : Math.max(
+              0,
+              modelImageBudget -
+                historyWithImages.reduce(
+                  (sum, entry) => sum + ("images" in entry ? (entry.images?.length ?? 0) : 0),
+                  0,
+                ),
+            ),
+    },
+  );
+  const runtimeHistory = [...historicalContext, ...historyWithVideos, ...recalledContext];
   const groupDirectory =
     conversationThread.groupId || ownerComputerRoutine
       ? undefined
@@ -607,6 +641,7 @@ export async function buildTurnPrompt(
     taughtSkillsLine,
     agentSkillsLine,
     taskPrompt,
+    videoImages: turnVideos.images,
     prompt,
     hasHistoricalContext: historicalContext.length + recalledContext.length > 0,
     runtimeHistory,

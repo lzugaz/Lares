@@ -7,7 +7,12 @@ import type {
 } from "@lares/adapter-kit";
 import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@lares/adapter-kit";
 import type { ComputerMode, MessageBlock } from "@lares/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@lares/contracts";
+import {
+  ATTACHMENT_MAX_BYTES,
+  attachmentSizeLabel,
+  isAttachmentVideoMimeType,
+  VIDEO_MAX_BYTES,
+} from "@lares/contracts";
 import { inferAttachmentMimeType, redactSecrets } from "@lares/core";
 import type { MakeChartArgs } from "@lares/core/make-chart";
 import { makeChart } from "@lares/core/make-chart";
@@ -21,6 +26,7 @@ import {
   teamBotWorkspaceDirectory,
 } from "../computers/screens/computer-support.js";
 import { imageToolResult, isToolImage, TOOL_IMAGE_MAX_BYTES } from "../media/tool-result-image.js";
+import { videoToolResult } from "../media/video/video-tool-result.js";
 import { publishOrReplaceRunBlock } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import { TOOL_RESULT_TEXT_LIMIT } from "../runtime/pi/pi-runtime-limits.js";
@@ -247,8 +253,10 @@ export async function readFileFromTool(
   const filePath = String(args.path ?? "");
   const storedPath = resolveBotWorkspacePath(computerMode, botId, filePath);
   // Read up to the picture limit whatever the name: the bytes decide.
-  const namedImage = inferAttachmentMimeType(filePath)?.startsWith("image/") === true;
-  const maxBytes = TOOL_IMAGE_MAX_BYTES;
+  const namedType = inferAttachmentMimeType(filePath);
+  const namedImage = namedType?.startsWith("image/") === true;
+  const namedVideo = namedType !== null && isAttachmentVideoMimeType(namedType);
+  const maxBytes = namedVideo ? VIDEO_MAX_BYTES : TOOL_IMAGE_MAX_BYTES;
   const tooLarge = (limit: number) =>
     namedImage
       ? imageTooLarge(computerMode, botId, storedPath)
@@ -269,6 +277,7 @@ export async function readFileFromTool(
     return { error: tooLarge(maxBytes), path: filePath, size: bytes.byteLength };
   }
   if (isToolImage(bytes)) return imageToolResult(bytes, { path: filePath }, modelSeesImages);
+  if (namedVideo) return videoToolResult(bytes, filePath, args, modelSeesImages, context.signal);
   let decoded: string;
   try {
     decoded = new TextDecoder("utf-8", { fatal: true }).decode(bytes);

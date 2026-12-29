@@ -71,7 +71,7 @@ import {
 } from "@lares/adapters";
 import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@lares/auth";
 import type { ModelCredential } from "@lares/contracts";
-import { isLocalhostOrLoopbackIp, SERVER_BUILD_HEADER } from "@lares/contracts";
+import { attachmentLimitFor, isLocalhostOrLoopbackIp, SERVER_BUILD_HEADER } from "@lares/contracts";
 import { encryptionKeyWarning } from "@lares/core/node/secrets-guard";
 import type { Pool, PrismaClient } from "@lares/db";
 import {
@@ -872,7 +872,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     {
       ...spaceDeletionDeps,
       allowPrivateEndpoint: env.mcpAllowPrivateEndpoint,
-      maxArtifactBytes: env.maxUploadSizeBytes,
+      maxArtifactBytes: attachmentLimitFor("video/mp4", env.maxUploadSizeBytes),
       realtime,
     },
     sessionActor,

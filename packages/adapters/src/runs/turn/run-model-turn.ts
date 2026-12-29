@@ -170,6 +170,7 @@ function modelTurnRequest(
     pluginLine,
     prompt,
     runtimeHistory,
+    videoImages,
     resumeHistoryMessageIds,
     resumeAnswerReplyContexts,
     taskPrompt,
@@ -309,9 +310,10 @@ function modelTurnRequest(
       .filter((instruction): instruction is string => Boolean(instruction))
       .join("\n\n"),
     history: runtimeHistory,
-    currentTurnImages: screenShare
-      ? [...(currentTurnImages ?? []), ...screenShare.images]
-      : currentTurnImages,
+    currentTurnImages:
+      screenShare || videoImages.length
+        ? [...(currentTurnImages ?? []), ...videoImages, ...(screenShare?.images ?? [])]
+        : currentTurnImages,
     currentRunRequiresImageInput,
     currentTurnImageFileFallback: Boolean(
       currentTurnImages?.length &&
@@ -462,6 +464,7 @@ function modelTurnRequest(
           messageId: currentTurnMessage?.id,
           hasImages: Boolean(currentTurnImages?.length),
           computerAvailable: turn.computer.computerAvailable,
+          modelSeesImages: turn.computer.modelSeesImages,
           resumeAnswerReplyContexts,
         },
       ),

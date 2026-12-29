@@ -220,13 +220,13 @@ export const computerTools: ConnectorTool[] = [
   {
     name: "read_file",
     description:
-      "Read a UTF-8 text file or an image from this bot's home. On a Team Computer, relative paths use the bot folder and shared/... accesses shared work. Open other binary files with open_path. Long text comes in line ranges; follow nextOffset.",
+      "Read a text file, image or video from this bot's home. On a Team Computer, relative paths use the bot folder and shared/... accesses shared work. Open other binary files with open_path. Long text comes in line ranges; follow nextOffset.",
     inputSchema: {
       type: "object",
       properties: {
         path: { type: "string" },
-        offset: { type: "integer", description: "First line to read, 1-based." },
-        limit: { type: "integer", description: "Maximum number of lines." },
+        offset: { type: "integer", description: "First line (video: second)." },
+        limit: { type: "integer", description: "Maximum lines (video: seconds)." },
       },
       required: ["path"],
     },

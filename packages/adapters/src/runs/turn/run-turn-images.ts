@@ -16,6 +16,7 @@ import {
   STEERING_ATTACHMENT_UNAVAILABLE,
   unavailableImageMarker,
 } from "./run-turn-images.prompt.js";
+import { loadTurnVideos } from "./run-turn-videos.js";
 
 export async function settleSteeringAttachmentLoads<TImage, TFile>(
   images: Promise<TImage[] | undefined>,
@@ -373,6 +374,7 @@ export async function claimRunSteering(
     messageId?: string;
     hasImages: boolean;
     computerAvailable?: boolean;
+    modelSeesImages?: boolean;
     resumeAnswerReplyContexts?: ReadonlyMap<string, string>;
   },
 ): Promise<AgentSteeringMessage[]> {
@@ -389,6 +391,12 @@ export async function claimRunSteering(
       );
       if (files.length) pendingTurnFiles.push(item.blocks);
       const filesInstruction = currentTurnFilesInstruction(files);
+      const videos =
+        item.messageId === currentTurn.messageId
+          ? { images: [], note: "" }
+          : await loadTurnVideos(deps, item.blocks, context, {
+              modelSeesImages: currentTurn.modelSeesImages === true,
+            });
       const answerReplyContext = currentTurn.resumeAnswerReplyContexts?.get(item.messageId);
       const reply =
         answerReplyContext === undefined
@@ -405,6 +413,7 @@ export async function claimRunSteering(
             ? textWithoutQuoteComments(item.text, reply?.quotes)
             : undefined,
           filesInstruction,
+          videos.note,
           unavailableInstruction,
         ]
           .filter(Boolean)
@@ -412,7 +421,11 @@ export async function claimRunSteering(
         // A legacy run without sourceMessageId may resolve this same
         // message as its current turn. Its images are already supplied.
         images:
-          item.messageId === currentTurn.messageId && currentTurn.hasImages ? undefined : images,
+          item.messageId === currentTurn.messageId && currentTurn.hasImages
+            ? undefined
+            : videos.images.length
+              ? [...(images ?? []), ...videos.images]
+              : images,
         imageFileFallback: Boolean(
           images?.length &&
             files.length &&

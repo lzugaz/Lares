@@ -1,4 +1,4 @@
-import { REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@lares/contracts";
+import { isAttachmentVideoMimeType, REPLY_QUOTE_COMMENT_MAX_LENGTH } from "@lares/contracts";
 import { replyAttachment } from "@lares/core";
 import { typeScale } from "@lares/ui-tokens";
 import { ph } from "@lingui/core/macro";
@@ -218,8 +218,10 @@ export function ThreadComposerDock({
                       />
                     ) : (
                       <NativeSymbol
-                        ios="paperclip"
-                        android="attach"
+                        ios={isAttachmentVideoMimeType(attachment.mimeType) ? "video" : "paperclip"}
+                        android={
+                          isAttachmentVideoMimeType(attachment.mimeType) ? "videocam" : "attach"
+                        }
                         size={16}
                         color={tokens.mutedForeground}
                       />

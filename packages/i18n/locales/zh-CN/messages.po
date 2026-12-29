@@ -147,7 +147,7 @@ msgid "{0} (max {ATTACHMENT_MAX_COUNT} attachments)"
 msgstr "{0}（最多 {ATTACHMENT_MAX_COUNT} 个附件）"
 
 #. placeholder {0}: file.name
-#. placeholder {1}: attachmentSizeLabel(attachmentMaxBytes(bootstrapMe))
+#. placeholder {1}: attachmentSizeLabel(maxBytes)
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "{0} (over {1})"
 msgstr "{0}（超过 {1}）"
@@ -515,6 +515,10 @@ msgid "{name} (deleted)"
 msgstr "{name}（已删除）"
 
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "{name} (longer than {minutes} minutes)"
+msgstr "{name}（超过 {minutes} 分钟）"
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
 msgid "{name} (max {count} attachments)"
 msgstr "{name}（最多 {count} 个附件）"
 
@@ -567,6 +571,10 @@ msgstr "{name} 失败"
 #: apps/web/src/lib/platform/browser-notifications.ts
 msgid "{name} finished"
 msgstr "{name} 已完成"
+
+#: apps/web/src/pages/shell/composer/use-composer-actions.ts
+msgid "{name} is longer than {minutes} minutes. Send a shorter video."
+msgstr "{name} 超过了 {minutes} 分钟。请发送较短的视频。"
 
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
@@ -11166,6 +11174,10 @@ msgstr "重新连接不会恢复使用此连接的主模型选择或其他选择
 #: packages/i18n/src/model-disconnect.ts
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "重新连接不会恢复使用此连接的主模型选择。"
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "Record video"
+msgstr "录制视频"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Recording may have started, but the view could not refresh"

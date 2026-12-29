@@ -1,10 +1,13 @@
 import type { AgentSkillCatalogEntry } from "@lares/contracts";
+import { isAttachmentVideoMimeType, videoClock } from "@lares/contracts";
 import type { ComposerMention, SLASH_ACTIONS, SlashActionId } from "@lares/core";
-import { mentionChipKey, truncateSlashDescription } from "@lares/core";
+import { inferAttachmentMimeType, mentionChipKey, truncateSlashDescription } from "@lares/core";
 import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
 import { ArrowUp, Box, Paperclip, Settings, Square, X } from "lucide-react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
+import { useState } from "react";
+import { useUploadProgress } from "../../../lib/composer/video-attachment";
 import type { PendingAttachment } from "../chat/chat-shared";
 import { MentionOptionIcon, slashActionLabel } from "./composer-mentions";
 import type { useHoldToTalk } from "./hold-to-talk";
@@ -33,6 +36,9 @@ export function composerGrid(expanded: boolean, docked: boolean, hasModelPicker:
   };
 }
 
+const isVideoFile = (file: File) =>
+  isAttachmentVideoMimeType(inferAttachmentMimeType(file.name, file.type) ?? "");
+
 function AttachmentImageThumb({ url, file }: { url: string; file: File }) {
   const { t } = useLingui();
   return (
@@ -55,6 +61,52 @@ function AttachmentImageThumb({ url, file }: { url: string; file: File }) {
   );
 }
 
+/** A still from the video with its length; it opens to play before sending. */
+function AttachmentVideoThumb({ url, file }: { url: string; file: File }) {
+  const { t, i18n } = useLingui();
+  const [seconds, setSeconds] = useState<number>();
+  const sent = useUploadProgress(file);
+  const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" });
+  return (
+    <>
+      <Dialog>
+        <DialogTrigger
+          aria-label={t`Preview ${file.name}`}
+          className="shrink-0 cursor-zoom-in rounded-md focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {/* The fragment makes browsers paint the first frame rather than nothing. */}
+          <video
+            src={`${url}#t=0.1`}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden
+            onLoadedMetadata={(event) => setSeconds(event.currentTarget.duration)}
+            className="pointer-events-none h-8 w-12 rounded-md bg-background object-cover"
+          />
+        </DialogTrigger>
+        <DialogContent size="2xl" className="h-auto w-fit min-w-24 p-4 pt-14">
+          <DialogTitle className="sr-only">{file.name}</DialogTitle>
+          {/* biome-ignore lint/a11y/useMediaCaption: The sender's own clip has no caption track. */}
+          <video
+            src={url}
+            controls
+            playsInline
+            className="max-h-[calc(100dvh-6rem)] max-w-full self-center rounded-md"
+          />
+        </DialogContent>
+      </Dialog>
+      {sent !== undefined ? (
+        <span role="status" className="tabular-nums">
+          {percent.format(sent)}
+        </span>
+      ) : seconds !== undefined && Number.isFinite(seconds) ? (
+        <span className="tabular-nums text-muted-foreground">{videoClock(seconds)}</span>
+      ) : null}
+    </>
+  );
+}
+
 /** The files waiting to go with the next message, each with its remove button. */
 export function PendingAttachmentChips({
   attachments,
@@ -72,7 +124,9 @@ export function PendingAttachmentChips({
           key={attachment.id}
           className="flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1.5 text-body-sm text-foreground/75"
         >
-          {attachment.previewUrl ? (
+          {attachment.previewUrl && isVideoFile(attachment.file) ? (
+            <AttachmentVideoThumb url={attachment.previewUrl} file={attachment.file} />
+          ) : attachment.previewUrl ? (
             <AttachmentImageThumb url={attachment.previewUrl} file={attachment.file} />
           ) : (
             <Paperclip size={14} strokeWidth={1.8} />

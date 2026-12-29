@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "O Lares usa a câmera para ler o código de pareamento do seu computador e anexar fotos a uma mensagem.",
+    "NSCameraUsageDescription": "O Lares usa a câmera para ler o código de pareamento do seu computador e anexar fotos e vídeos a uma mensagem.",
     "NSPhotoLibraryUsageDescription": "O Lares usa sua fototeca para que você possa anexar imagens a uma mensagem.",
     "NSPhotoLibraryAddUsageDescription": "O Lares salva na sua fototeca as fotos e os vídeos que você baixa.",
     "NSLocalNetworkUsageDescription": "O Lares se conecta a um servidor Lares auto-hospedado na sua rede local.",
-    "NSMicrophoneUsageDescription": "O Lares usa o microfone quando você dita uma mensagem.",
+    "NSMicrophoneUsageDescription": "O Lares usa o microfone quando você dita uma mensagem ou grava um vídeo.",
     "NSSpeechRecognitionUsageDescription": "O Lares transforma sua fala no texto da sua mensagem."
   }
 }

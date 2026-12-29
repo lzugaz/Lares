@@ -1,6 +1,7 @@
 import type { Actor } from "@lares/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
+  attachmentLimitFor,
   attachmentMaxBytes,
   attachmentSizeLabel,
   hasNoNulByte,
@@ -109,11 +110,9 @@ export function mountArtifactHttpRoutes(
         (clientNonce?.length ?? 0) > 200
       )
         return c.json({ error: "Invalid attachment upload." }, 400);
-      if (Number(request.headers.get("content-length") ?? 0) > maxBytes)
-        return c.json(
-          { error: `Attachment exceeds the ${attachmentSizeLabel(maxBytes)} limit` },
-          413,
-        );
+      const limit = attachmentLimitFor(mimeType, maxBytes);
+      if (Number(request.headers.get("content-length") ?? 0) > limit)
+        return c.json({ error: `Attachment exceeds the ${attachmentSizeLabel(limit)} limit` }, 413);
       const artifact = await runAsTenant(actor, async () =>
         createOwnedArtifactStream({ ...deps, maxUploadSizeBytes: maxBytes }, actor, {
           ...target,

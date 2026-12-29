@@ -3,6 +3,8 @@ import {
   ATTACHMENT_IMAGE_QUALITY,
   ATTACHMENT_MAX_BYTES,
   ATTACHMENT_MAX_COUNT,
+  isAttachmentVideoMimeType,
+  VIDEO_MAX_SECONDS,
 } from "@lares/contracts";
 import {
   attachmentExtensionForMimeType,
@@ -10,6 +12,7 @@ import {
   isStaticPng,
   PNG_ANIMATION_HEADER_BYTES,
 } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import * as DocumentPicker from "expo-document-picker";
 import { File, FileMode } from "expo-file-system";
 import type * as ImageManipulatorModule from "expo-image-manipulator";
@@ -24,7 +27,9 @@ import {
   attachmentSkipReason,
   filterPickedAttachments,
   pickedAttachment,
+  VIDEO_TOO_LONG_REASON,
 } from "./pick-attachments-filter.js";
+import { shrinkVideo } from "./video-shrink";
 
 export type { PickedAttachment, PickSkip } from "./pick-attachments-filter.js";
 
@@ -114,6 +119,52 @@ async function prepareImage(
   }
 }
 
+/**
+ * A video ready to send. iPhone already exports a smaller copy while picking or recording; Android
+ * hands over the camera's own file, which is re-encoded here when it is large.
+ */
+async function prepareVideo(uri: string, name: string, mimeType: string | null, maxBytes: number) {
+  const shrunk = await shrinkVideo(uri);
+  const sent = shrunk ?? uri;
+  try {
+    const { contentBase64, size } = await readUriAsBase64(sent, maxBytes);
+    return {
+      name: shrunk ? `${name.replace(/\.[^./\\]+$/, "") || "video"}.mp4` : name,
+      mimeType: shrunk ? "video/mp4" : mimeType,
+      size,
+      contentBase64,
+    };
+  } finally {
+    if (shrunk)
+      void bestEffort(
+        "delete the smaller video",
+        Promise.resolve().then(() => new File(shrunk).delete()),
+      );
+  }
+}
+
+const videoType = (name: string, reported: string | null | undefined) => {
+  const mimeType = inferAttachmentMimeType(name, reported ?? undefined);
+  return mimeType && isAttachmentVideoMimeType(mimeType) ? mimeType : null;
+};
+
+function videoName(asset: ImagePicker.ImagePickerAsset): string {
+  const mimeType = asset.mimeType;
+  const extension = mimeType?.startsWith("video/") ? attachmentExtensionForMimeType(mimeType) : "";
+  return asset.fileName ?? `video-${Date.now()}${extension || ".mp4"}`;
+}
+
+/** The picker reports a video's length in milliseconds. */
+const tooLong = (asset: ImagePicker.ImagePickerAsset) =>
+  (asset.duration ?? 0) > (VIDEO_MAX_SECONDS + 1) * 1000;
+
+/** Small enough to send from a phone, and plenty for a chat. iPhone only; Android ignores it. */
+const iosVideoOptions = () => ({
+  videoExportPreset: ImagePicker.VideoExportPreset?.MediumQuality,
+  videoQuality: ImagePicker.UIImagePickerControllerQualityType?.Medium,
+  videoMaxDuration: VIDEO_MAX_SECONDS,
+});
+
 async function readUriAsBase64(
   uri: string,
   maxBytes: number,
@@ -132,29 +183,44 @@ export async function pickFromLibrary(
   existingCount = 0,
   maxBytes = ATTACHMENT_MAX_BYTES,
   maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
 ): Promise<{
   attachments: PickedAttachment[];
   skipped: PickSkip[];
 }> {
   const result = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes: ["images"],
+    mediaTypes: ["images", "videos"],
     allowsMultipleSelection: true,
     quality: 1,
+    ...iosVideoOptions(),
   });
   if (result.canceled) return { attachments: [], skipped: [] };
   const attachments: PickedAttachment[] = [];
   const skipped: PickSkip[] = [];
   for (const asset of result.assets) {
-    const originalName = photoName(asset, asset.assetId ?? Date.now());
+    const isVideo = asset.type === "video";
+    const originalName = isVideo ? videoName(asset) : photoName(asset, asset.assetId ?? Date.now());
+    if (isVideo && tooLong(asset)) {
+      skipped.push({ name: originalName, reason: VIDEO_TOO_LONG_REASON });
+      continue;
+    }
     // Once full, let the filter report the skip without processing the file.
     let candidate: Parameters<typeof filterPickedAttachments>[1][number] = {
       name: originalName,
       mimeType: inferAttachmentMimeType(originalName, asset.mimeType ?? undefined),
       size: 0,
       contentBase64: "",
-      previewUri: asset.uri,
+      previewUri: isVideo ? undefined : asset.uri,
     };
-    if (existingCount + attachments.length < maxCount) {
+    if (existingCount + attachments.length < maxCount && isVideo) {
+      try {
+        const type = videoType(originalName, asset.mimeType);
+        candidate = await prepareVideo(asset.uri, originalName, type, videoBytes);
+      } catch {
+        skipped.push({ name: originalName, reason: "could not read" });
+        continue;
+      }
+    } else if (existingCount + attachments.length < maxCount) {
       try {
         const prepared = await prepareImage(
           asset.uri,
@@ -182,11 +248,44 @@ export async function pickFromLibrary(
       [candidate],
       maxBytes,
       maxCount,
+      videoBytes,
     );
     attachments.push(...filtered.attachments);
     skipped.push(...filtered.skipped);
   }
   return { attachments, skipped };
+}
+
+/** Records in the system camera, which asks for the microphone itself; nothing runs after it. */
+export async function recordVideo(
+  existingCount = 0,
+  maxBytes = ATTACHMENT_MAX_BYTES,
+  maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
+): Promise<{
+  attachments: PickedAttachment[];
+  skipped: PickSkip[];
+}> {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) {
+    return { attachments: [], skipped: [{ name: "camera", reason: "permission denied" }] };
+  }
+  const result = await ImagePicker.launchCameraAsync({
+    mediaTypes: ["videos"],
+    ...iosVideoOptions(),
+  });
+  const asset = result.canceled ? undefined : result.assets[0];
+  if (!asset) return { attachments: [], skipped: [] };
+  const name = videoName(asset);
+  if (tooLong(asset)) {
+    return { attachments: [], skipped: [{ name, reason: VIDEO_TOO_LONG_REASON }] };
+  }
+  try {
+    const video = await prepareVideo(asset.uri, name, videoType(name, asset.mimeType), videoBytes);
+    return filterPickedAttachments(existingCount, [video], maxBytes, maxCount, videoBytes);
+  } catch {
+    return { attachments: [], skipped: [{ name, reason: "could not read" }] };
+  }
 }
 
 export async function takePhoto(
@@ -239,6 +338,7 @@ export async function pickDocuments(
   existingCount = 0,
   maxBytes = ATTACHMENT_MAX_BYTES,
   maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
 ): Promise<{
   attachments: PickedAttachment[];
   skipped: PickSkip[];
@@ -257,10 +357,12 @@ export async function pickDocuments(
       continue;
     }
     const mimeType = inferAttachmentMimeType(name, asset.mimeType ?? undefined);
-    let contentBase64: string;
-    let size: number;
+    let candidate: Parameters<typeof filterPickedAttachments>[1][number];
     try {
-      ({ contentBase64, size } = await readUriAsBase64(asset.uri, maxBytes));
+      const video = videoType(name, asset.mimeType);
+      candidate = video
+        ? await prepareVideo(asset.uri, name, video, videoBytes)
+        : { name, mimeType, ...(await readUriAsBase64(asset.uri, maxBytes)) };
     } catch {
       // One unreadable document must not discard the rest of the selection.
       skipped.push({ name, reason: "could not read" });
@@ -268,9 +370,10 @@ export async function pickDocuments(
     }
     const filtered = filterPickedAttachments(
       existingCount + attachments.length,
-      [{ name, mimeType, size, contentBase64 }],
+      [candidate],
       maxBytes,
       maxCount,
+      videoBytes,
     );
     attachments.push(...filtered.attachments);
     skipped.push(...filtered.skipped);
@@ -284,6 +387,7 @@ export async function readDroppedFiles(
   maxBytes = ATTACHMENT_MAX_BYTES,
   notCopied: readonly string[] = [],
   maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
 ): Promise<{
   attachments: PickedAttachment[];
   skipped: PickSkip[];
@@ -323,6 +427,7 @@ export async function readDroppedFiles(
         attachments.length,
         maxBytes,
         maxCount,
+        videoBytes,
       );
       if (reason) {
         skipped.push({ name, reason });
@@ -333,7 +438,8 @@ export async function readDroppedFiles(
         skipped.push({ name, reason: "permission denied" });
         continue;
       }
-      const read = await readUriAsBase64(uri, maxBytes).catch(() => null);
+      const limit = videoType(name, mimeType) ? videoBytes : maxBytes;
+      const read = await readUriAsBase64(uri, limit).catch(() => null);
       if (!read) {
         // A copy that vanished or cannot be read costs that file only.
         skipped.push({ name, reason: "permission denied" });
@@ -341,8 +447,8 @@ export async function readDroppedFiles(
       }
       const { contentBase64 } = read;
       size = read.size;
-      if (size > maxBytes) {
-        skipped.push({ name, reason: attachmentSizeSkipReason(maxBytes) });
+      if (size > limit) {
+        skipped.push({ name, reason: attachmentSizeSkipReason(limit) });
         continue;
       }
       const previewUri = mimeType?.startsWith("image/")

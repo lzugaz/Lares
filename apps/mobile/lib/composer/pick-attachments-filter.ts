@@ -1,5 +1,11 @@
 import type { AttachmentMimeType } from "@lares/contracts";
-import { ATTACHMENT_MAX_BYTES, ATTACHMENT_MAX_COUNT, attachmentSizeLabel } from "@lares/contracts";
+import {
+  ATTACHMENT_MAX_BYTES,
+  ATTACHMENT_MAX_COUNT,
+  attachmentSizeLabel,
+  isAttachmentVideoMimeType,
+  VIDEO_MAX_SECONDS,
+} from "@lares/contracts";
 import { newClientId } from "@lares/core";
 
 export type PickedAttachment = {
@@ -20,6 +26,8 @@ export function attachmentSizeSkipReason(maxBytes: number): string {
   return `over ${attachmentSizeLabel(maxBytes)}`;
 }
 
+export const VIDEO_TOO_LONG_REASON = `longer than ${VIDEO_MAX_SECONDS / 60} minutes`;
+
 /**
  * Why a candidate cannot become an attachment, or null when it can. Callers can
  * ask before reading the content, so a rejected file is never loaded.
@@ -30,11 +38,14 @@ export function attachmentSkipReason(
   acceptedCount: number,
   maxBytes = ATTACHMENT_MAX_BYTES,
   maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
 ): string | null {
   if (existingCount + acceptedCount >= maxCount) {
     return attachmentCountSkipReason(maxCount);
   }
-  if (candidate.size > maxBytes) return attachmentSizeSkipReason(maxBytes);
+  const video = isAttachmentVideoMimeType(candidate.mimeType ?? "");
+  const limit = video ? videoBytes : maxBytes;
+  if (candidate.size > limit) return attachmentSizeSkipReason(limit);
   if (!candidate.mimeType) return "unsupported type";
   return null;
 }
@@ -50,6 +61,7 @@ export function filterPickedAttachments(
   }>,
   maxBytes = ATTACHMENT_MAX_BYTES,
   maxCount = ATTACHMENT_MAX_COUNT,
+  videoBytes = maxBytes,
 ): { attachments: PickedAttachment[]; skipped: PickSkip[] } {
   const attachments: PickedAttachment[] = [];
   const skipped: PickSkip[] = [];
@@ -60,6 +72,7 @@ export function filterPickedAttachments(
       attachments.length,
       maxBytes,
       maxCount,
+      videoBytes,
     );
     if (reason) {
       skipped.push({ name: candidate.name, reason });

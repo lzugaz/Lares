@@ -1,5 +1,5 @@
 import { ChatMarkdown } from "@lares/chat-ui/web";
-import { artifactPreviewKind, isAttachmentAudioMimeType } from "@lares/contracts";
+import { artifactPreviewKind, isAttachmentAudioMimeType, videoClock } from "@lares/contracts";
 import { fileSizeParts } from "@lares/core";
 import { bestEffort } from "@lares/logging/best-effort";
 import {
@@ -376,7 +376,9 @@ function useArtifactPlayback({ target, artifactId, mimeType }: ArtifactFileCardP
     try {
       const bytes = await fetchArtifactBytes(target, artifactId);
       if (current.cancelled) return;
-      current.url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: mimeType }));
+      // A .mov holds what an .mp4 does, and browsers that play it want it named mp4.
+      const type = mimeType === "video/quicktime" ? "video/mp4" : mimeType;
+      current.url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type }));
       setState({ status: "ready", src: current.url });
     } catch {
       if (!current.cancelled) playbackFailed();
@@ -471,6 +473,7 @@ function VideoArtifactPreview({ onDownload, ...props }: PlayableArtifactProps) {
   const video = useRef<HTMLVideoElement>(null);
   const startedSrc = useRef<string>(null);
   const [playRequested, setPlayRequested] = useState(false);
+  const [seconds, setSeconds] = useState<number>();
   const controls = playRequested && state.status === "ready";
   const preload = useEffectEvent(() => void loadMedia());
 
@@ -519,6 +522,7 @@ function VideoArtifactPreview({ onDownload, ...props }: PlayableArtifactProps) {
             preload="auto"
             aria-label={name}
             aria-hidden={controls ? undefined : true}
+            onLoadedMetadata={(event) => setSeconds(event.currentTarget.duration)}
             onError={playbackFailed}
             className="absolute inset-0 h-full w-full object-contain aria-hidden:pointer-events-none"
           />
@@ -540,6 +544,11 @@ function VideoArtifactPreview({ onDownload, ...props }: PlayableArtifactProps) {
             </Button>
           </IconTooltip>
         )}
+        {!controls && seconds !== undefined && Number.isFinite(seconds) ? (
+          <span className="absolute end-2 bottom-2 rounded-md bg-background px-1.5 py-0.5 text-body-sm text-foreground tabular-nums">
+            {videoClock(seconds)}
+          </span>
+        ) : null}
         <div className="absolute end-2 top-2">
           <IconTooltip label={t`Download ${name}`}>
             <Button

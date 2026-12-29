@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares utilise l’appareil photo pour scanner le code d’association de votre ordinateur et joindre des photos à un message.",
+    "NSCameraUsageDescription": "Lares utilise la caméra pour scanner le code d’association de votre ordinateur et pour joindre des photos et des vidéos à un message.",
     "NSPhotoLibraryUsageDescription": "Lares accède à votre photothèque pour que vous puissiez joindre des images à un message.",
     "NSPhotoLibraryAddUsageDescription": "Lares enregistre dans votre photothèque les photos et vidéos que vous téléchargez.",
     "NSLocalNetworkUsageDescription": "Lares se connecte à un serveur Lares auto-hébergé sur votre réseau local.",
-    "NSMicrophoneUsageDescription": "Lares utilise le micro quand vous dictez un message.",
+    "NSMicrophoneUsageDescription": "Lares utilise le micro lorsque vous dictez un message ou enregistrez une vidéo.",
     "NSSpeechRecognitionUsageDescription": "Lares transforme votre voix en texte pour votre message."
   }
 }

@@ -28,7 +28,8 @@ a new code. The sign-in form is for a server whose address you typed under **Use
 
 - See all your chats in one list, your assistant on top, and search them by name. Swipe a chat to pin or mute it or
   change whether it is unread.
-- Chat with a bot or a group, attach photos, files or camera shots, dictate, and stop a reply.
+- Chat with a bot or a group, attach photos, videos, files or camera shots, dictate, and stop a reply.
+  [Videos](videos.md) says what a bot gets from one.
 - Answer a bot's questions, and **Approve** or **Decline** what it asks to do. Standing rules are made on the computer.
 - Open the tables, pages and files a bot sends. They are read-only.
 - Start a chat: pick a bot, pick several for a group, or make a bot from its name and one line about its job.

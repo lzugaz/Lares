@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "يستخدم Lares الكاميرا لمسح رمز الإقران في حاسوبك ولإرفاق الصور برسالة.",
+    "NSCameraUsageDescription": "يستخدم Lares الكاميرا لمسح رمز الإقران الخاص بحاسوبك ولإرفاق الصور ومقاطع الفيديو برسالة.",
     "NSPhotoLibraryUsageDescription": "يستخدم Lares مكتبة صورك لتتمكن من إرفاق الصور برسالة.",
     "NSPhotoLibraryAddUsageDescription": "يحفظ Lares الصور ومقاطع الفيديو التي تنزّلها في مكتبة صورك.",
     "NSLocalNetworkUsageDescription": "يتصل Lares بخادم Lares مستضاف ذاتيًا على شبكتك المحلية.",
-    "NSMicrophoneUsageDescription": "يستخدم Lares الميكروفون عندما تملي رسالة.",
+    "NSMicrophoneUsageDescription": "يستخدم Lares الميكروفون عندما تملي رسالة أو تسجّل مقطع فيديو.",
     "NSSpeechRecognitionUsageDescription": "يحوّل Lares كلامك إلى نص رسالتك."
   }
 }
