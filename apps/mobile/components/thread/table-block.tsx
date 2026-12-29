@@ -7,8 +7,11 @@ import { useMobileTokens } from "../../lib/native/native";
 
 /** Rows drawn on the phone; sorting, filtering and downloads are on the web. */
 const MOBILE_ROWS = 20;
-/** Columns share a wider card equally; a table with more of them than fit scrolls sideways. */
-const MIN_COLUMN_WIDTH = 120;
+/**
+ * Columns share a wider card equally; a table with more of them than fit scrolls sideways. Three
+ * fit the card on a 375 pt wide iPhone.
+ */
+const MIN_COLUMN_WIDTH = 96;
 
 /** A read-only table card: the first rows, the totals, and a note when rows are left out. */
 export function TableBlockView({ block }: { block: TableBlock }) {
