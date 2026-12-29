@@ -37,6 +37,7 @@ import {
   splitMessageBlocks,
 } from "../../lib/messages/message-presentation";
 import type { RoutineEventBlock } from "../../lib/messages/routine-event-label";
+import { selectableTextFromMarkdown } from "../../lib/messages/selectable-text";
 import type { UserBubble } from "../../lib/messages/user-bubble";
 import { withUserBubble } from "../../lib/messages/user-bubble";
 import { useResolvedAppearance } from "../../lib/native/native";
@@ -838,8 +839,14 @@ function MessageTextCard({
   const { t } = useLingui();
   const userMentions = useContext(UserMentionsContext);
   if (!contentText) return null;
-  // The surface is one accessibility element, so the bots a message names are offered as its
-  // actions too; a tap on the name still opens the chat for everyone else.
+  // The surface is one accessibility element, and iOS builds its label from React Native text
+  // alone, which a bot's native Markdown is not: give a reply's label its words.
+  const accessibilityLabel =
+    message.role === "user"
+      ? undefined
+      : [speaker, selectableTextFromMarkdown(contentText)].filter(Boolean).join(", ");
+  // For the same reason the bots a message names are offered as its actions too; a tap on the
+  // name still opens the chat for everyone else.
   const bots =
     message.role === "user" && userMentions
       ? mentionedBots(textWithMentions(contentText, userMentions.targets))
@@ -859,6 +866,7 @@ function MessageTextCard({
     <Surface
       {...actionProps}
       accessible
+      accessibilityLabel={accessibilityLabel}
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={(event) => {
         const actionName = event.nativeEvent.actionName;
