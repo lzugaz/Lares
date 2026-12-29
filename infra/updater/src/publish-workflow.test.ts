@@ -151,6 +151,14 @@ describe("server image publish workflow", () => {
     expect(release?.["build-args"]).toContain("OS_CHECK=");
   });
 
+  it("compresses the cache as it compresses the image", () => {
+    const release = workflow.jobs.build.steps.find((each) => each.id === "build")?.with;
+    const compression = (value: unknown) =>
+      String(value).match(/matrix\.name == 'app' && '[^']*compression=(\w+)/)?.[1];
+    expect(compression(release?.outputs)).toBe("zstd");
+    expect(compression(release?.["cache-to"])).toBe(compression(release?.outputs));
+  });
+
   it("publishes main from ci.yml so the production deploy waits for its image", () => {
     expect(workflow.on.push?.branches).toBeUndefined();
     expect(workflow.on).toHaveProperty("workflow_call");

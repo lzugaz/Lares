@@ -231,9 +231,10 @@ jobs:
             ${{ matrix.name == 'app' && format('GIT_SHA={0}', github.sha) || '' }}
           # The cache lives beside the image in the registry, where the next release tag can read it
           # (GitHub's own cache is private to the tag that wrote it). Only releases and main write it,
-          # and a release never fails for want of it.
+          # and a release never fails for want of it. It is compressed as the image is, so the cache
+          # and the image hold one copy of a layer, under the digest servers already have.
           cache-from: type=registry,ref=${{ steps.repo.outputs.image }}/${{ matrix.name }}:buildcache-${{ matrix.arch }}
-          cache-to: ${{ (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main') && format('type=registry,ref={0}/{1}:buildcache-{2},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true', steps.repo.outputs.image, matrix.name, matrix.arch) || '' }}
+          cache-to: ${{ (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main') && format('type=registry,ref={0}/{1}:buildcache-{2},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true{3}', steps.repo.outputs.image, matrix.name, matrix.arch, matrix.name == 'app' && ',compression=zstd' || '') || '' }}
           provenance: mode=max
           sbom: true
       # Before any tag points at it: the untagged digest is unreachable without this run's output.
