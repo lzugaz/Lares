@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **Updates no longer pile up on disk.** After a new version is running, Lares removes the Docker images of older versions and keeps the one before it. It only removes its own, and never your data.
+- **A stuck start says so.** If a start or update on This computer shows no progress for ten minutes, Lares says it may be stuck and what to do. Nothing is cancelled.
 
 ### Fixed
 

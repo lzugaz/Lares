@@ -165,6 +165,10 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
     "无法连接镜像仓库。请检查网络连接后重试。",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker 已停止响应。请启动 Docker 后重试。",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "用时比平常长，可能卡住了。请重启 Docker Desktop，然后退出 Lares 并重新打开。",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "用时比平常长，可能卡住了。请重启 Docker 服务，然后退出 Lares 并重新打开。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "缺少 Docker Compose。请安装 Docker Desktop 或 docker-compose-plugin 后重试。",
   "Downloading Lares images failed. Check the output below, then retry.":

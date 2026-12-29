@@ -192,6 +192,10 @@ export const ID_MESSAGES: Record<string, string> = {
     "Tidak dapat menjangkau registri image. Periksa koneksi internet, lalu coba lagi.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker berhenti merespons. Jalankan Docker, lalu coba lagi.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Ini memakan waktu lebih lama dari biasanya dan mungkin macet. Mulai ulang Docker Desktop, lalu keluar dari Lares dan buka lagi.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Ini memakan waktu lebih lama dari biasanya dan mungkin macet. Mulai ulang layanan Docker, lalu keluar dari Lares dan buka lagi.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose tidak ditemukan. Pasang Docker Desktop atau docker-compose-plugin, lalu coba lagi.",
   "Downloading Lares images failed. Check the output below, then retry.":

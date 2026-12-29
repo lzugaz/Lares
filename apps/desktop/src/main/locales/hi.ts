@@ -176,6 +176,10 @@ export const HI_MESSAGES: Record<string, string> = {
     "इमेज रजिस्ट्री तक नहीं पहुँच सके। इंटरनेट कनेक्शन जाँचें, फिर से कोशिश करें।",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker ने जवाब देना बंद कर दिया। Docker शुरू करें, फिर से कोशिश करें।",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "इसमें सामान्य से ज़्यादा समय लग रहा है और यह अटका हो सकता है। Docker Desktop को फिर से शुरू करें, फिर Lares बंद करके दोबारा खोलें।",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "इसमें सामान्य से ज़्यादा समय लग रहा है और यह अटका हो सकता है। Docker सेवा को फिर से शुरू करें, फिर Lares बंद करके दोबारा खोलें।",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose नहीं है। Docker Desktop या docker-compose-plugin इंस्टॉल करें, फिर से कोशिश करें।",
   "Downloading Lares images failed. Check the output below, then retry.":

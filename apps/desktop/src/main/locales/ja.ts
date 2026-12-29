@@ -185,6 +185,10 @@ export const JA_MESSAGES: Record<string, string> = {
     "イメージレジストリに接続できませんでした。インターネット接続を確認してから再試行してください。",
   "Docker stopped answering. Start Docker, then retry.":
     "Dockerが応答しなくなりました。Dockerを起動してから再試行してください。",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "通常より時間がかかっていて、止まっている可能性があります。Docker Desktop を再起動してから、Lares を終了してもう一度開いてください。",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "通常より時間がかかっていて、止まっている可能性があります。Docker サービスを再起動してから、Lares を終了してもう一度開いてください。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Composeがありません。Docker Desktopまたはdocker-compose-pluginをインストールしてから再試行してください。",
   "Downloading Lares images failed. Check the output below, then retry.":

@@ -179,6 +179,10 @@ export const KO_MESSAGES: Record<string, string> = {
     "이미지 레지스트리에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker가 응답하지 않습니다. Docker를 시작한 후 다시 시도하세요.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "평소보다 오래 걸리고 있어 멈춘 것일 수 있습니다. Docker Desktop을 다시 시작한 다음 Lares를 종료했다가 다시 여세요.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "평소보다 오래 걸리고 있어 멈춘 것일 수 있습니다. Docker 서비스를 다시 시작한 다음 Lares를 종료했다가 다시 여세요.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose가 없습니다. Docker Desktop 또는 docker-compose-plugin을 설치한 후 다시 시도하세요.",
   "Downloading Lares images failed. Check the output below, then retry.":
