@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **Smaller server updates.** A self-hosted update now downloads only the image layers that changed, typically the app's own code instead of more than a gigabyte. The first update after this one, and the first release of each month, download more. [What an update downloads](docs/self-host-upgrading.md#what-an-update-downloads).
+- **Smaller server updates.** A self-hosted update now downloads only the image layers that changed, typically the app's own code instead of more than a gigabyte. The first update after this one, and the first release of each month, download more. The app image also takes less disk. [What an update downloads](docs/self-host-upgrading.md#what-an-update-downloads).
 
 ### Fixed
 

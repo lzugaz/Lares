@@ -24,7 +24,11 @@ COPY packages/core/package.json packages/core/
 COPY packages/ui-tokens/package.json packages/ui-tokens/
 COPY packages/logging/package.json packages/logging/
 COPY infra/updater/package.json infra/updater/
-RUN corepack enable && pnpm install --frozen-lockfile --prod --filter "@lares/updater..."
+# Without --cpu=current the workspace settings also fetch the other architecture's binaries.
+RUN corepack enable && pnpm install --frozen-lockfile --prod --cpu=current --os=current \
+  --filter "@lares/updater..."
+COPY infra/compose/prune-server-deps.sh /tmp/prune-server-deps.sh
+RUN bash /tmp/prune-server-deps.sh /app
 
 FROM node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
 COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker

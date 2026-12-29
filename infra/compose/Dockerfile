@@ -56,6 +56,8 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lo
   --store-dir=/pnpm/store --cpu=current --os=current \
   --filter="@lares/api..." --filter="@lares/worker..." \
   --filter="@lares/web..." --filter="@lares/sandbox-supervisor..."
+COPY infra/compose/prune-server-deps.sh /tmp/prune-server-deps.sh
+RUN bash /tmp/prune-server-deps.sh /app
 
 FROM manifests AS build
 # Only what the image runs (api, worker, web, supervisor) and the root build tools, with
