@@ -114,12 +114,14 @@ Some shops block automated browsers. If one does, finish that step yourself in t
 
 **Mercury** is a small box that does what you ask on your own computer. Turn on **Mercury** next to **Let bots use this computer** in **Settings → Computers**.
 Lares asks once to confirm. Then **Cmd+Shift+Space** (**Ctrl+Shift+Space** on Windows and Linux)
-opens a small box above your other windows, already listening. Say what you want, or type it: typing
+opens a pill-shaped box at the bottom of the screen your pointer is on, above your other windows and
+already listening. It grows upwards when there is something to read or answer, and you can drag it by
+its background; the next time it opens at the bottom again. Screenshots and screen sharing do not show it. Say what you want, or type it: typing
 stops the listening, and so does **Esc**. A pause ends what you said (press Enter to skip the wait),
-and so does saying "send" after it: "open YouTube, send". While
-Mercury works, a wine-red frame runs round that screen and a pointer of its own goes where it
-clicks or types (on a Mac, only for points it picked in a picture). Neither takes a click or shows
-in Mercury's own screenshots.
+and so does saying "send" after it: "open YouTube, send". While the
+box or Live is open, a still wine-red border runs round that screen, and while Mercury works a pointer
+of its own goes where it clicks or types (on a Mac, only for points it picked in a picture). Neither
+takes a click or shows in Mercury's own screenshots.
 The microphone button starts it again; hold it and let go to send. Lares does it on this computer straight away: "open up google chrome and open new tab". No bot
 takes part and nothing is written to a chat. The box shows each step and the result, and stays
 open for the next request until you close it with **×** or **Esc**. **Stop** or **Esc** ends the work. If nothing is heard in a few

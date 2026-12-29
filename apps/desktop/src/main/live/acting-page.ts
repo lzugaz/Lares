@@ -1,7 +1,7 @@
 /**
- * The page over the display Mercury works on: a liquid wine-red border and a pointer like a drop of
- * it. `mercury(x, y, click)` moves the pointer, in the page's own pixels; the page does the moving,
- * so nothing waits for it.
+ * The page over the display Mercury is on: a still wine-red border and a pointer like a drop of
+ * liquid. `mercury(x, y, click)` moves the pointer, in the page's own pixels, and `rest()` hides it;
+ * the page does the moving, so nothing waits for it.
  */
 export function actingOverlayUrl(): string {
   return `data:text/html;charset=utf-8,${encodeURIComponent(PAGE)}`;
@@ -9,12 +9,7 @@ export function actingOverlayUrl(): string {
 
 const STYLE = `
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-canvas{position:fixed;pointer-events:none}
-#top{left:0;top:0}
-#bottom{left:0;bottom:0}
-#left{left:0;top:0}
-#right{right:0;top:0}
-#glow{position:fixed;inset:0;box-shadow:inset 0 0 30px #a8233d66}
+#frame{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 5px #8f1c37,inset 0 0 0 6px #e0647c99,inset 0 0 28px 5px #a8233d59}
 #drop{position:fixed;left:0;top:0;width:320px;height:320px;overflow:visible;display:none}
 `;
 
@@ -54,60 +49,6 @@ const set = (element, attributes) => {
   for (const name in attributes) element.setAttribute(name, attributes[name]);
 };
 
-/* Border: four strips, each a wavy band of liquid along one side. */
-const DEEP = 22;
-const edges = [
-  { id: "top", upright: false, far: false },
-  { id: "bottom", upright: false, far: true },
-  { id: "left", upright: true, far: false },
-  { id: "right", upright: true, far: true },
-];
-function drawEdge(edge, seconds, i) {
-  const canvas = byId(edge.id);
-  const g = canvas.getContext("2d");
-  const length = edge.upright ? innerHeight : innerWidth;
-  const depth = (n) =>
-    7 +
-    2.6 * Math.sin(n / 95 + seconds * 1.7 + i) +
-    1.7 * Math.sin(n / 52 - seconds * 2.3 + i * 2) +
-    1.6 * Math.sin(n / 210 + seconds * 0.9);
-  const at = (n, d) => {
-    const inward = edge.far ? DEEP - d : d;
-    return edge.upright ? [inward, n] : [n, inward];
-  };
-  g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  g.clearRect(0, 0, canvas.width, canvas.height);
-  g.beginPath();
-  g.moveTo(...at(0, 0));
-  for (let n = 0; n <= length + 4; n += 4) g.lineTo(...at(n, depth(n)));
-  g.lineTo(...at(length, 0));
-  g.closePath();
-  const fill = g.createLinearGradient(...at(0, 0), ...at(0, 14));
-  fill.addColorStop(0, "#7d1730");
-  fill.addColorStop(1, "#b52a47");
-  g.fillStyle = fill;
-  g.fill();
-  g.beginPath();
-  for (let n = 0; n <= length + 4; n += 4) g.lineTo(...at(n, Math.max(1, depth(n) - 2.2)));
-  g.strokeStyle = "#e0647c99";
-  g.lineWidth = 1;
-  g.stroke();
-}
-const drawEdges = (now) => edges.forEach((edge, i) => drawEdge(edge, now / 1000, i));
-let scale = 0;
-function size() {
-  scale = devicePixelRatio;
-  for (const edge of edges) {
-    const canvas = byId(edge.id);
-    const width = edge.upright ? DEEP : innerWidth;
-    const height = edge.upright ? innerHeight : DEEP;
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-  }
-}
-
 /* Pointer: a drop on a spring, with a tail where it has just been and a splash on a click. */
 const TAIL_REACH = 135;
 const tail = still
@@ -122,6 +63,16 @@ const drops = [];
 let head = null;
 let goal = null;
 let hit = -1e9;
+let pending;
+/** The animation frame under way, 0 while everything is still. */
+let moving = 0;
+let last = 0;
+
+function wake() {
+  if (still || moving) return;
+  last = 0;
+  moving = requestAnimationFrame(frame);
+}
 
 function splash() {
   hit = performance.now();
@@ -138,6 +89,7 @@ function splash() {
       age: 0,
     });
   }
+  wake();
 }
 
 const place = () => {
@@ -153,7 +105,21 @@ function mercury(x, y, click) {
   if (still) {
     Object.assign(head, goal);
     place();
-  } else if (click) setTimeout(splash, 260);
+  } else {
+    if (click) pending = setTimeout(splash, 260);
+    wake();
+  }
+}
+
+/* No work is running: the pointer goes until the next step. */
+function rest() {
+  clearTimeout(pending);
+  cancelAnimationFrame(moving);
+  moving = 0;
+  for (const drop of drops) drop.element.remove();
+  drops.length = past.length = 0;
+  head = goal = null;
+  byId("drop").style.display = "none";
 }
 
 /* Where the pointer was a while ago, from where it is now, no further than the tail reaches. */
@@ -217,29 +183,19 @@ function movePointer(now, dt) {
   }
 }
 
-size();
-addEventListener("resize", () => {
-  size();
-  drawEdges(performance.now());
-});
-drawEdges(0);
-
-/* The border moves at half the rate of the pointer. With reduced motion, nothing runs. */
-let last = 0;
-let drawn = 0;
+/* Frames run only while something moves, so a still border costs nothing. */
 function frame(now) {
   const dt = Math.min(0.03, (now - last) / 1000 || 0.016);
   last = now;
   movePointer(now, dt);
-  /* A display with another scale can have the same size in these pixels. */
-  if (scale !== devicePixelRatio) size();
-  if (now - drawn > 32) {
-    drawn = now;
-    drawEdges(now);
-  }
-  requestAnimationFrame(frame);
+  const settled =
+    !drops.length &&
+    now - hit > 700 &&
+    Math.hypot(head.vx, head.vy) < 4 &&
+    Math.hypot(goal.x - head.x, goal.y - head.y) < 0.5 &&
+    past.every((point) => Math.hypot(point.x - head.x, point.y - head.y) <= 3);
+  moving = settled ? 0 : requestAnimationFrame(frame);
 }
-if (!still) requestAnimationFrame(frame);
 `;
 
-const PAGE = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><style>${STYLE}</style><div id="glow"></div><canvas id="top"></canvas><canvas id="bottom"></canvas><canvas id="left"></canvas><canvas id="right"></canvas>${DROP}<script>${SCRIPT}</script>`;
+const PAGE = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><style>${STYLE}</style><div id="frame"></div>${DROP}<script>${SCRIPT}</script>`;
