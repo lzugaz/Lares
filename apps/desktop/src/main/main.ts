@@ -123,6 +123,7 @@ import { OllamaEngine } from "./this-computer/ollama-engine.js";
 import { clearOfWindows } from "./this-computer/own-windows.js";
 import { registerPhoneAccessIpc } from "./this-computer/phone-access.js";
 import { createPhoneRelayService } from "./this-computer/phone-relay/electron.js";
+import { createDockerImageTidier } from "./this-computer/release-images.js";
 import { fitScreenPicture } from "./this-computer/screen-picture.js";
 import { saveHostChoice } from "./this-computer/stack-capability.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
@@ -134,6 +135,7 @@ import type { ElectronAutoUpdater } from "./updates/auto-update.js";
 import { DesktopUpdateController } from "./updates/auto-update.js";
 import { verifyDownloadedLinuxUpdate } from "./updates/linux-update-signature.js";
 import { createUnsignedMacInstaller } from "./updates/unsigned-mac-installer.js";
+import { removeUpdateLeftovers } from "./updates/update-leftovers.js";
 import { readUpdaterEnvironment } from "./updates/updater-environment.js";
 import { registerWhatsNewIpc } from "./updates/whats-new.js";
 import { createWindowsInstallerStart } from "./updates/windows-installer.js";
@@ -610,6 +612,7 @@ app.whenReady().then(async () => {
       ? { start: createWindowsInstallerStart(), quit: () => app.quit() }
       : undefined,
   );
+  void removeUpdateLeftovers(updaterEnvironment);
   followUpdateState(() => installApplicationMenu());
   desktop.desktopUpdater.subscribe((update) => prefetchForUpdate(desktop.localStack, update));
   const screenDriver = screenDriverRelease(process.platform);
@@ -732,7 +735,9 @@ app.whenReady().then(async () => {
   const randomHex = (bytes: number) => randomBytes(bytes).toString("hex");
   // Must exist before the stack controller: its lifecycle transitions refresh the stop item.
   const stopStackMenu = new StackStopMenuAvailability(() => installApplicationMenu());
+  const tidyImages = createDockerImageTidier(userStackDir, imageTag);
   const onState = (state: DesktopLocalStackState) => {
+    if (state.phase === "ready") void tidyImages();
     if (desktop.setupWindow !== null && !desktop.setupWindow.isDestroyed()) {
       desktop.setupWindow.webContents.send("desktop.setup.stack.changed", state);
     }
@@ -795,7 +800,10 @@ app.whenReady().then(async () => {
     randomHex,
     onState,
     // A confirmed reuse changes no phase; the menu must hear about it separately.
-    onReuseConfirmed: () => stopStackMenu.reuseConfirmed(),
+    onReuseConfirmed: () => {
+      stopStackMenu.reuseConfirmed();
+      void tidyImages();
+    },
   };
   const nativeStack = (bundle: ServerBundle, moving: boolean) =>
     new NativeStackController({

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Updates no longer pile up on disk.** After a new version is running, Lares removes the Docker images of older versions and keeps the one before it. It only removes its own, and never your data.
+
 ### Fixed
 
 - **Phone: VoiceOver reads bot replies.** A reply in the phone app now reads its words, with the bot's name first in a group, not just the name or nothing.
