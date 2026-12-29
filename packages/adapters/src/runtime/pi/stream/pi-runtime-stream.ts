@@ -10,7 +10,7 @@ import type {
   ProviderHeaders,
 } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { isAbortError } from "@lares/core";
+import { isAbortError, retry } from "@lares/core";
 import type { Dispatcher } from "undici";
 import { createNodeFetchDispatcher } from "../../../network/proxy-dispatcher.js";
 import { fetchPairedWithDispatcher, isNodeFetch } from "../../../network/undici-fetch.js";
@@ -239,24 +239,32 @@ function withHeaderTimeout(
   timeoutMs: number,
   maxRetries: number,
 ): NonNullable<ModelsSimpleStreamOptions["fetch"]> {
-  return async (input, init) => {
-    for (let attempt = 0; ; attempt++) {
-      const deadline = new AbortController();
-      const timer = setTimeout(
-        () => deadline.abort(new DOMException("Aborted", "AbortError")),
-        timeoutMs,
-      );
-      const signal = init?.signal
-        ? AbortSignal.any([init.signal, deadline.signal])
-        : deadline.signal;
-      try {
-        return await fetchImpl(input, { ...init, signal });
-      } catch (error) {
-        if (!deadline.signal.aborted || init?.signal?.aborted || attempt >= maxRetries) throw error;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
+  return (input, init) => {
+    let unanswered = false;
+    return retry(
+      async () => {
+        const deadline = new AbortController();
+        const timer = setTimeout(
+          () => deadline.abort(new DOMException("Aborted", "AbortError")),
+          timeoutMs,
+        );
+        const signal = init?.signal
+          ? AbortSignal.any([init.signal, deadline.signal])
+          : deadline.signal;
+        try {
+          return await fetchImpl(input, { ...init, signal });
+        } finally {
+          unanswered = deadline.signal.aborted;
+          clearTimeout(timer);
+        }
+      },
+      {
+        attempts: maxRetries + 1,
+        delayMs: 0,
+        retryable: () => unanswered && !init?.signal?.aborted,
+        signal: init?.signal ?? undefined,
+      },
+    );
   };
 }
 
