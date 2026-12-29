@@ -282,6 +282,12 @@ html[data-platform="darwin"] .titlebar {
   min-height: 0;
 }
 
+.stack-stall {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--warning);
+}
+
 .stack-phase[data-tone="error"] {
   color: var(--destructive);
 }

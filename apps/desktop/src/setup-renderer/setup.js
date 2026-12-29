@@ -49,6 +49,7 @@
   const stackPhase = document.getElementById("stack-phase");
   const stackOutput = document.getElementById("stack-output");
   const stackDetail = document.getElementById("stack-detail");
+  const stackStall = document.getElementById("stack-stall");
   const stackDetails = document.getElementById("stack-details");
   const stackProgress = document.getElementById("stack-progress");
   const stackProgressFill = document.getElementById("stack-progress-fill");
@@ -328,6 +329,8 @@
 
     renderProgress(stack);
     renderDetails(stack);
+    stackStall.textContent = stack.stallHint ?? "";
+    stackStall.hidden = !stack.stallHint;
     renderDockerHelp(phase);
 
     if (phase === "docker-missing")

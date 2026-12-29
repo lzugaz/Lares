@@ -184,6 +184,10 @@ export const AR_MESSAGES: Record<string, string> = {
     "تعذّر الوصول إلى سجل الصور. تحقق من الاتصال بالإنترنت، ثم أعد المحاولة.",
   "Docker stopped answering. Start Docker, then retry.":
     "توقف Docker عن الاستجابة. شغّل Docker، ثم أعد المحاولة.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "يستغرق هذا وقتًا أطول من المعتاد وقد يكون متوقفًا. أعد تشغيل Docker Desktop، ثم أنهِ Lares وافتحه من جديد.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "يستغرق هذا وقتًا أطول من المعتاد وقد يكون متوقفًا. أعد تشغيل خدمة Docker، ثم أنهِ Lares وافتحه من جديد.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose غير موجود. ثبّت Docker Desktop أو docker-compose-plugin، ثم أعد المحاولة.",
   "Downloading Lares images failed. Check the output below, then retry.":

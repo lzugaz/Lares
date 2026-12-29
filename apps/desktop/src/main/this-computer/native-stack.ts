@@ -67,6 +67,7 @@ import { inspectPublished, prepareVm } from "./native-vm.js";
 import type { ModelEngine } from "./ollama-engine.js";
 import { engineProgress, managedEngineEnv, OLLAMA_DIRECTORY } from "./ollama-engine.js";
 import { nativePhoneAccessMatches, resolveNativePhoneAccessEnv } from "./phone-access.js";
+import { removeOldVmImages } from "./release-images.js";
 
 /** Phases between `up-start` and a stop or failure, while the stack runs or restarts. */
 const ACTIVE_PHASES = new Set<DesktopLocalStackPhase>(["starting", "waiting-healthy", "ready"]);
@@ -591,6 +592,7 @@ export class NativeStackController extends StackLifecycle {
           ]).catch(() => undefined);
           await this.pruning;
         }
+        void bestEffort("remove old release images", this.removeOldImages(runtime.cli));
         this.startPrefetch();
         this.pullComputerImage(runtime.cli, computerImage);
         if (managesSpeech && ports.kokoro !== undefined)
@@ -620,6 +622,15 @@ export class NativeStackController extends StackLifecycle {
       t("The stack started but the web app did not answer. Retry, and check the output below."),
       [...api.tail, ...web.tail].slice(-STACK_OUTPUT_LINES),
     );
+  }
+
+  private removeOldImages(cli: string) {
+    const options = { cwd: this.deps.stackDir, env: this.baseEnv(), timeoutMs: CLI_TIMEOUT_MS };
+    return removeOldVmImages({
+      tag: this.deps.imageTag,
+      dir: this.deps.stackDir,
+      cli: (args) => this.deps.run(cli, args, options),
+    });
   }
 
   /** Our own runtime copy may be an older pinned version still running; keep its directory. */

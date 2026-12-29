@@ -27,6 +27,8 @@ const result = await build({
   format: "esm",
   target: "node24",
   sourcemap: true,
+  // Stack traces need the positions, not a second copy of every source file.
+  sourcesContent: false,
   metafile: true,
   plugins: [zodEnglishLocaleOnly, desktopLocaleCatalogFiles(localeTags)],
   banner: {
@@ -59,6 +61,7 @@ await build({
   format: "esm",
   target: "node24",
   sourcemap: true,
+  sourcesContent: false,
   plugins: [zodEnglishLocaleOnly, desktopLocaleCatalogFiles(localeTags)],
   banner: {
     js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);',

@@ -184,6 +184,10 @@ export const NL_MESSAGES: Record<string, string> = {
     "Het image-register is niet bereikbaar. Controleer de internetverbinding en probeer het opnieuw.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker reageert niet meer. Start Docker en probeer het opnieuw.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Dit duurt langer dan normaal en zit misschien vast. Start Docker Desktop opnieuw, sluit daarna Lares af en open het opnieuw.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Dit duurt langer dan normaal en zit misschien vast. Start de Docker-service opnieuw, sluit daarna Lares af en open het opnieuw.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose ontbreekt. Installeer Docker Desktop of de docker-compose-plugin en probeer het opnieuw.",
   "Downloading Lares images failed. Check the output below, then retry.":

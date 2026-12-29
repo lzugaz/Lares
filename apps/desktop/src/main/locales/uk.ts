@@ -180,6 +180,10 @@ export const UK_MESSAGES: Record<string, string> = {
     "Не вдалося зв'язатися з реєстром образів. Перевірте з'єднання з інтернетом і повторіть.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker перестав відповідати. Запустіть Docker і повторіть.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Це триває довше, ніж зазвичай, і, можливо, зависло. Перезапустіть Docker Desktop, потім вийдіть із Lares і відкрийте його знову.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Це триває довше, ніж зазвичай, і, можливо, зависло. Перезапустіть службу Docker, потім вийдіть із Lares і відкрийте його знову.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose відсутній. Встановіть Docker Desktop або docker-compose-plugin і повторіть.",
   "Downloading Lares images failed. Check the output below, then retry.":

@@ -179,6 +179,10 @@ export const TR_MESSAGES: Record<string, string> = {
     "Görüntü kayıt defterine ulaşılamadı. İnternet bağlantısını denetleyip yeniden deneyin.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker yanıt vermeyi bıraktı. Docker’ı başlatıp yeniden deneyin.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "Bu işlem normalden uzun sürüyor ve takılmış olabilir. Docker Desktop’ı yeniden başlatın, ardından Lares’ten çıkıp yeniden açın.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "Bu işlem normalden uzun sürüyor ve takılmış olabilir. Docker hizmetini yeniden başlatın, ardından Lares’ten çıkıp yeniden açın.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose eksik. Docker Desktop’ı veya docker-compose-plugin’i yükleyip yeniden deneyin.",
   "Downloading Lares images failed. Check the output below, then retry.":

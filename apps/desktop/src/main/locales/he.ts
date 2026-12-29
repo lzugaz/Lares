@@ -176,6 +176,10 @@ export const HE_MESSAGES: Record<string, string> = {
     "לא ניתן היה להגיע למאגר האימג׳ים. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker הפסיק להגיב. יש להפעיל את Docker ולנסות שוב.",
+  "This is taking longer than usual and may be stuck. Restart Docker Desktop, then quit Lares and open it again.":
+    "זה נמשך זמן רב מהרגיל וייתכן שהתהליך תקוע. הפעילו מחדש את Docker Desktop, ואז צאו מ-Lares ופתחו אותו שוב.",
+  "This is taking longer than usual and may be stuck. Restart the Docker service, then quit Lares and open it again.":
+    "זה נמשך זמן רב מהרגיל וייתכן שהתהליך תקוע. הפעילו מחדש את שירות Docker, ואז צאו מ-Lares ופתחו אותו שוב.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose חסר. יש להתקין את Docker Desktop או את docker-compose-plugin ולנסות שוב.",
   "Downloading Lares images failed. Check the output below, then retry.":

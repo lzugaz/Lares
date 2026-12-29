@@ -38,6 +38,12 @@ Setup looks for Docker again by itself. **Check again** looks at once.
 - **The installer asks you to restart or sign out.** Do it, then open Lares. Setup carries on from where it was.
 - **Your Windows account cannot use Docker.** Have an administrator run `net localgroup docker-users <your user> /add`, then sign out and back in.
 
+## Disk space after updates
+
+Once a new version is running, Lares removes the Docker images of older versions, keeping the one that ran before it, so going back needs no download. It removes only its own release images, never volumes, your other images, or an image a container still uses. A bot's computer that has not started since an update keeps its old image until it does.
+
+Docker reuses the freed space for later downloads, but Windows may not show more free space: Docker Desktop keeps everything in one virtual disk file, which grows as needed and does not shrink by itself. Making it smaller means compacting that disk, which needs administrator rights and stops every container, so Lares does not do it.
+
 ## Signing in
 
 Windows uses the same local-owner sign-in as the Mac app: the app keeps a private stack token in its data folder, passes it to the Compose stack as `LARES_DESKTOP_STACK_TOKEN`, and signs in as the owner with a key derived from it, in a request header, never in a URL. There is no login or sign-up screen and no sign-out. An existing email account made before this is kept as the owner. If a window's session ends, the app signs in again when the window is next focused.
