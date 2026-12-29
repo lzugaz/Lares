@@ -1,0 +1,48 @@
+name: throwaway-docker-check
+on:
+  push:
+    branches: ["throwaway/docker-stuck-check"]
+permissions:
+  contents: read
+jobs:
+  sizes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Measure image sizes
+        run: |
+          docker rmi -f $(docker image ls -q) >/dev/null 2>&1 || true
+          for image in ghcr.io/lzugaz/lares/app:v0.1.19 ghcr.io/lzugaz/lares/computer:v0.1.19 ghcr.io/lzugaz/lares/laya:v0.1.19 \
+            ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0 ghcr.io/speaches-ai/speaches:0.8.3-cpu searxng/searxng:2026.12.11-810901eb5 postgres:16 busybox:1; do
+            docker pull -q "$image" >/dev/null && echo "SIZE $image $(docker image inspect --format '{{.Size}}' "$image")"
+          done
+          echo LAYERS
+          docker history --no-trunc --format '{{.Size}}\t{{.CreatedBy}}' ghcr.io/lzugaz/lares/app:v0.1.19 | cut -c1-200
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Can this machine run a WSL 2 distribution
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $env:WSL_UTF8 = "1"
+          wsl --version; wsl --status; wsl -l -v
+          (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+          (Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+          Get-Service vmcompute -ErrorAction SilentlyContinue
+          curl.exe -sSLo alpine.tgz https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-minirootfs-3.20.3-x86_64.tar.gz
+          wsl --import probe2 $env:RUNNER_TEMP\probe2 alpine.tgz --version 2
+          "import as WSL 2: $LASTEXITCODE"
+          foreach ($name in "Ubuntu-probe", "docker-desktop") {
+            wsl --import $name $env:RUNNER_TEMP\$name alpine.tgz --version 1
+            "import $name as WSL 1: $LASTEXITCODE"
+          }
+          wsl -l -v
+      - name: Stand-in check
+        run: pnpm vitest run apps/desktop/src/main/this-computer/docker-setup/stand-in.test.ts --testTimeout 200000
