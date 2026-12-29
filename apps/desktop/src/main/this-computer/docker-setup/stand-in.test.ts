@@ -64,6 +64,7 @@ describe.runIf(process.platform === "win32")("on real Windows with stand-ins", (
   });
 
   it("reads the running distributions", async () => {
+    await runDocker("wsl.exe", ["--shutdown"], { cwd: dir, env: { SystemRoot: process.env.SystemRoot ?? "" }, timeoutMs: 60000 });
     console.log("nothing running", await control.onlyDockerInWsl());
     const own = wslSleep("docker-desktop");
     await wait(5000);

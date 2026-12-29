@@ -15,8 +15,12 @@ jobs:
             ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0 ghcr.io/speaches-ai/speaches:0.8.3-cpu searxng/searxng:2026.12.11-810901eb5 postgres:16 busybox:1; do
             docker pull -q "$image" >/dev/null && echo "SIZE $image $(docker image inspect --format '{{.Size}}' "$image")"
           done
-          echo LAYERS
-          docker history --no-trunc --format '{{.Size}}\t{{.CreatedBy}}' ghcr.io/lzugaz/lares/app:v0.1.19 | cut -c1-200
+          for image in $(docker image ls --format '{{.Repository}}:{{.Tag}}'); do
+            echo "UNPACKED $image $(docker history -H=false --format '{{.Size}}' "$image" | awk '{s+=$1} END {print s}')"
+          done
+          docker system df
+          echo CONTENTS
+          docker run --rm --user 0 --entrypoint sh ghcr.io/lzugaz/lares/app:v0.1.19 -c 'du -xm -d1 /app /app/node_modules /app/node_modules/.pnpm 2>/dev/null | sort -rn | head -45'
   windows:
     runs-on: windows-latest
     steps:
