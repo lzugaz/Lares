@@ -3,7 +3,7 @@
 // down lets it go. Nothing is deleted, unregistered or reset, and no process of Docker's is
 // killed: the bots live on that disk.
 import { existsSync } from "node:fs";
-import { open } from "node:fs/promises";
+import { open, readFile, statfs } from "node:fs/promises";
 import path from "node:path";
 import { bestEffort } from "@lares/logging";
 import type { RunDocker } from "../docker-cli.js";
@@ -45,6 +45,8 @@ type DockerRestartResult =
   | "interrupted";
 
 export interface DockerDesktopControl {
+  /** Free bytes on the drive that holds Docker's disk file; null when unknown. */
+  freeBytes: () => Promise<number | null>;
   /** True while Docker Desktop has a process, also when Windows cannot be asked. */
   running: () => Promise<boolean>;
   /** True when Docker's own log says, since `since`, that its data disk was still held. */
@@ -73,6 +75,26 @@ async function readLogTail(file: string): Promise<string> {
   }
 }
 
+/** Free bytes on the drive with Docker's disk file: its default folder, or the one in settings. */
+async function readFreeBytes(env: NodeJS.ProcessEnv): Promise<number | null> {
+  const { APPDATA: roaming, LOCALAPPDATA: local } = env;
+  if (!local) return null;
+  const file = roaming && path.win32.join(roaming, "Docker", "settings-store.json");
+  const settings =
+    file && existsSync(file)
+      ? await bestEffort(
+          "read Docker's settings",
+          readFile(file, "utf8").then(
+            (text) => JSON.parse(text) as { CustomWslDistroDir?: unknown },
+          ),
+        )
+      : undefined;
+  const custom = settings?.CustomWslDistroDir;
+  const folder = typeof custom === "string" && custom !== "" ? custom : local;
+  const drive = await bestEffort("read free disk space", statfs(path.win32.parse(folder).root));
+  return drive ? drive.bavail * drive.bsize : null;
+}
+
 export function dockerDesktopControl(deps: {
   env: NodeJS.ProcessEnv;
   run: RunDocker;
@@ -80,6 +102,7 @@ export function dockerDesktopControl(deps: {
   launch: (binary: string) => Promise<string | null>;
   sleep: (ms: number, signal: AbortSignal) => Promise<void>;
   readLog?: (file: string) => Promise<string>;
+  freeBytes?: (env: NodeJS.ProcessEnv) => Promise<number | null>;
 }): DockerDesktopControl {
   const system32 = path.win32.join(deps.env.SystemRoot ?? "C:\\Windows", "System32");
   const system = (name: string, args: string[], timeoutMs: number) =>
@@ -122,6 +145,7 @@ export function dockerDesktopControl(deps: {
   return {
     running,
     onlyDockerInWsl,
+    freeBytes: () => (deps.freeBytes ?? readFreeBytes)(deps.env),
     diskBusySince: async (since) => {
       const local = deps.env.LOCALAPPDATA;
       if (!local) return false;

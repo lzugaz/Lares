@@ -97,4 +97,10 @@ describe.runIf(process.platform === "win32")("on real Windows with stand-ins", (
     expect(commands.indexOf("wsl.exe --shutdown")).toBeGreaterThan(0);
     expect(commands.at(-1)).toBe("launch");
   });
+
+  it("reads the free space of the drive", async () => {
+    const free = await control.freeBytes();
+    console.log("free bytes", free, process.env.LOCALAPPDATA);
+    expect(free).toBeGreaterThan(1e9);
+  });
 });
