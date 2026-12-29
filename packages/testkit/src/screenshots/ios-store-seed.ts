@@ -241,8 +241,6 @@ export async function seedIosStoreFixture(input: {
         taskId: task.id,
         status: "waiting_input",
         trigger: "user",
-        modelProvider: "scripted",
-        modelId: "scripted",
         startedAt: new Date(),
       },
     });

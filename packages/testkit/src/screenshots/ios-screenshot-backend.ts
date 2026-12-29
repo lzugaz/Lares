@@ -37,6 +37,8 @@ export async function startIosScreenshotBackend(input: {
     WAKEUP_DRIVER: "memory",
     SANDBOX_PROVIDER: "fake",
     AGENT_RUNTIME: "scripted",
+    // The default of 4 runs out under the app's requests on a CI runner.
+    DB_POOL_MAX: "20",
     CLOUD_AGENT_PROVIDER: "emulator",
     LARES_LIVE_MODEL_CATALOG: "off",
     COMPOSIO_API_KEY: "",

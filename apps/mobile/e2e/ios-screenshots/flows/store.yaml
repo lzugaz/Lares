@@ -21,6 +21,9 @@ name: App Store
     optional: true
 # Start over on the list, past any question iOS asked on the way in.
 - runFlow: ../subflows/launch-app.yaml
+- tapOn:
+    text: "Try again"
+    optional: true
 - extendedWaitUntil:
     visible: ".*Juniper.*"
     timeout: 180000
@@ -62,6 +65,8 @@ name: App Store
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 05-table
+# Over the list, so no chat shows behind the sheet.
+- runFlow: ../subflows/launch-app.yaml
 - openLink: "lares:///new-chat"
 - extendedWaitUntil:
     visible:
