@@ -1,5 +1,5 @@
 import type { AccessGrant, AccessGrantInput } from "@lares/contracts";
-import { BYOK_TIERS } from "@lares/contracts";
+import { BYOK_TIERS, visibleEmail } from "@lares/contracts";
 import { formatBillingAmount } from "@lares/i18n/billing";
 import {
   Badge,
@@ -157,11 +157,13 @@ function AccessGrantsPanel() {
           {list.map((item) => (
             <li
               key={item.id}
-              aria-label={item.email}
+              aria-label={visibleEmail(item.email) || t`You`}
               className="flex items-center gap-3 px-4 py-3 text-body-sm"
             >
               <div className="min-w-0 flex-1">
-                <div className="truncate text-body font-medium">{item.email}</div>
+                <div className="truncate text-body font-medium">
+                  {visibleEmail(item.email) || <Trans>You</Trans>}
+                </div>
                 <div className="flex min-w-0 gap-3 text-muted-foreground">
                   {item.creditCents > 0 ? (
                     <span>{formatBillingAmount(item.creditCents, "usd", i18n.locale)}</span>

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { currentApiBase } from "../../lib/api/api";
 import { reachHelp } from "../../lib/api/reach-help";
+import { isPairedServer } from "../../lib/api/server-pairing";
 import type { LoadFailureKind } from "../../lib/api/user-error";
 import { native, useResolvedAppearance, useThemedStyles } from "../../lib/native/native";
 import { NativeActionButton } from "../native/native-action-button";
@@ -34,11 +35,14 @@ export function InboxErrorState({
   const styles = useThemedStyles(createStyles);
   // Secondary gray reads faint on the dark page; lift the icon a step there.
   const iconColor = useResolvedAppearance() === "dark" ? native.label : native.secondaryLabel;
+  const paired = isPairedServer(currentApiBase());
   const title =
     kind === "offline"
       ? t`Could not reach the server`
       : kind === "session"
-        ? t`Your session expired`
+        ? paired
+          ? t`This phone is no longer connected to your computer.`
+          : t`Your session expired`
         : kind === "server"
           ? t`The server had a problem`
           : t`Could not load chats`;
@@ -61,7 +65,11 @@ export function InboxErrorState({
         </View>
       ) : kind === "session" ? (
         <View style={styles.action}>
-          <NativeActionButton label={t`Sign in`} fill={false} onPress={onSignIn} />
+          <NativeActionButton
+            label={paired ? t`Pair with computer` : t`Sign in`}
+            fill={false}
+            onPress={onSignIn}
+          />
         </View>
       ) : kind !== "server" ? (
         // A server fault is not fixed by retrying right away; pull to refresh still reloads.

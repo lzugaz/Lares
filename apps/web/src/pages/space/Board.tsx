@@ -34,6 +34,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { IconTooltip } from "../../components/IconTooltip";
 import { Notice } from "../../components/Notice";
 import { WindowChrome } from "../../components/WindowChrome";
+import { useOwnerName } from "../../lib/auth/account-label";
 import { formatRelativeTime } from "../../lib/locale/relative-time";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
@@ -255,6 +256,7 @@ function TicketDialog({
   onClose: () => void;
 }) {
   const { t } = useLingui();
+  const ownerName = useOwnerName();
   const formId = useId();
   const statuses = useTicketStatusLabels();
   const priorities = useTicketPriorityLabels();
@@ -484,7 +486,9 @@ function TicketDialog({
                       {row.authorName}
                     </Link>
                   ) : (
-                    <span>{row.authorName}</span>
+                    <span>
+                      {row.authorBotId ? row.authorName : ownerName(row.authorName ?? "")}
+                    </span>
                   )}
                   <time dateTime={row.createdAt}>{formatRelativeTime(row.createdAt)}</time>
                 </div>

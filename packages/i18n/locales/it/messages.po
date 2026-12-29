@@ -4260,6 +4260,7 @@ msgstr "Impossibile eliminare la trascrizione"
 msgid "Could not dictate"
 msgstr "Impossibile dettare"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "Impossibile disconnettersi"
@@ -5859,6 +5860,8 @@ msgstr "Scartare le modifiche non salvate?"
 msgid "Discarded"
 msgstr "Scartato"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5911,6 +5914,10 @@ msgstr "Disconnettere il calendario?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "Disconnetti Self-hosted"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "Disconnettere questo telefono?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -10337,6 +10344,10 @@ msgstr "Associa"
 msgid "Pair a phone"
 msgstr "Associa un telefono"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "Abbina di nuovo"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "Associa telefono"
@@ -10348,6 +10359,8 @@ msgstr "Prima associa questo computer nelle impostazioni Computer."
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "Associa al computer"
@@ -10359,6 +10372,10 @@ msgstr "Computer associato"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "Telefono associato"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "Per abbinarlo di nuovo serve un nuovo codice."
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -12907,10 +12924,9 @@ msgstr "Esci"
 msgid "Sign out anyway"
 msgstr "Esci comunque"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "Uscire da {0}?"
+msgid "Sign out of {droppedName}?"
+msgstr "Uscire da {droppedName}?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14202,6 +14218,11 @@ msgstr "Questo elimina definitivamente il tuo account, i bot, le conversazioni, 
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "Questo rimuove definitivamente tutti i messaggi e interrompe l'attività in corso. La chat resta disponibile."
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "Questo telefono non è più collegato al tuo computer."
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "Questo rimuove la connessione da ogni spazio."
@@ -14699,6 +14720,10 @@ msgstr "Modifiche non salvate"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "Messaggi non inviati"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "I messaggi non inviati verranno eliminati."
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15603,9 +15628,12 @@ msgstr "Sì"
 msgid "Yesterday"
 msgstr "Ieri"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx

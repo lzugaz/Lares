@@ -4,6 +4,7 @@ import type {
   Bot,
   SignInProvider,
 } from "@lares/contracts";
+import { LOCAL_OWNER_EMAIL, LOCAL_OWNER_NAME, visibleEmail } from "@lares/contracts";
 import {
   APP_LOCALE_LABELS,
   accountDisplay,
@@ -105,8 +106,14 @@ export function GeneralSettingsPanels({
   // The owner of a stack on this computer has no sign-in: no email, password, passkey or
   // account to delete.
   const localOwner = useLocalOwner();
-  const email = localOwner ? undefined : accountEmail;
-  const account = accountDisplay({ name, email }, t`You`);
+  const email = localOwner ? undefined : visibleEmail(accountEmail);
+  // The placeholder address still goes to accountDisplay, which knows its default name by it.
+  const account = accountDisplay(
+    { name, email: localOwner && accountEmail !== LOCAL_OWNER_EMAIL ? undefined : accountEmail },
+    t`You`,
+  );
+  const typedName =
+    accountEmail === LOCAL_OWNER_EMAIL && name === LOCAL_OWNER_NAME ? "" : displayName(name, "");
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
@@ -137,7 +144,7 @@ export function GeneralSettingsPanels({
     }
     setNameError(null);
     // Nothing to save, so close without a request that could only fail.
-    if (nextName === (account.label === email ? "" : displayName(name, ""))) {
+    if (nextName === (account.label === email ? "" : typedName)) {
       setEditingName(false);
       return;
     }
@@ -312,7 +319,7 @@ export function GeneralSettingsPanels({
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  setNameDraft(account.label === email ? "" : displayName(name, ""));
+                  setNameDraft(account.label === email ? "" : typedName);
                   setNameError(null);
                   nameSave.reset();
                   setEditingName(true);

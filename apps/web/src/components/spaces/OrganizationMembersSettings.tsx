@@ -3,7 +3,6 @@ import type {
   OrganizationMember,
   OrganizationMembers,
 } from "@lares/contracts";
-import { accountDisplay } from "@lares/core";
 import {
   Badge,
   Button,
@@ -21,6 +20,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, X } from "lucide-react";
 import { useId, useState } from "react";
+import { useAccountLabel } from "../../lib/auth/account-label";
 import { useQueryUserId, useSave } from "../../lib/query/query";
 import { errorText } from "../../lib/query/user-error";
 import type { Organization } from "../../lib/spaces/organizations";
@@ -45,6 +45,7 @@ export function OrganizationMembersSettings({
   onBack: () => void;
 }) {
   const { t } = useLingui();
+  const accountLabel = useAccountLabel();
   const userId = useQueryUserId();
   const organizationId = organization.id;
   const query = useQuery(organizationMembersQuery(userId, organizationId));
@@ -103,7 +104,7 @@ export function OrganizationMembersSettings({
   const canManage = members?.canManage === true;
   // compat-shim(after v0.23.0): an older server sends no allowed domains and cannot edit them.
   const allowedDomains = members?.allowedDomains;
-  const removingName = removing ? accountDisplay(removing, removing.email).label : "";
+  const removingName = removing ? accountLabel(removing).label : "";
 
   return (
     <div className="space-y-6" data-testid="organization-members">
@@ -151,7 +152,7 @@ export function OrganizationMembersSettings({
                 badge={<RoleBadge role={member.role} />}
                 trailing={
                   member.manageable ? (
-                    <RowMenu label={accountDisplay(member, member.email).label}>
+                    <RowMenu label={accountLabel(member).label}>
                       {member.roleChangeable ? (
                         <>
                           <DropdownMenuItem

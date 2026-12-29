@@ -4261,6 +4261,7 @@ msgstr "Не вдалося видалити транскрипт"
 msgid "Could not dictate"
 msgstr "Не вдалося надиктувати"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "Не вдалося від'єднати"
@@ -5860,6 +5861,8 @@ msgstr "Відхилити незбережені зміни?"
 msgid "Discarded"
 msgstr "Відхилено"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5912,6 +5915,10 @@ msgstr "Від'єднати календар?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "Від'єднати власний сервер"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "Від’єднати цей телефон?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -10338,6 +10345,10 @@ msgstr "Спарувати"
 msgid "Pair a phone"
 msgstr "Спарувати телефон"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "Створіть пару знову"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "Спарувати телефон"
@@ -10349,6 +10360,8 @@ msgstr "Спершу спаруйте цей комп'ютер у налашту
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "Спарувати з комп’ютером"
@@ -10360,6 +10373,10 @@ msgstr "Спарований комп'ютер"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "Спарований телефон"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "Щоб знову створити пару, знадобиться новий код."
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -12908,10 +12925,9 @@ msgstr "Вийти"
 msgid "Sign out anyway"
 msgstr "Вийти все одно"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "Вийти з {0}?"
+msgid "Sign out of {droppedName}?"
+msgstr "Вийти з {droppedName}?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14203,6 +14219,11 @@ msgstr "Це остаточно видалить ваш обліковий за�
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "Це остаточно видалить усі повідомлення й зупинить поточну роботу. Чат залишиться доступним."
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "Цей телефон більше не під’єднаний до вашого комп’ютера."
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "Це вилучить з'єднання з усіх просторів."
@@ -14700,6 +14721,10 @@ msgstr "Незбережені зміни"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "Ненадіслані повідомлення"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "Ненадіслані повідомлення буде видалено."
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15604,9 +15629,12 @@ msgstr "Так"
 msgid "Yesterday"
 msgstr "Учора"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx

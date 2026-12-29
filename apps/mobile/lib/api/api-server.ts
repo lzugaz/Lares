@@ -36,6 +36,7 @@ import {
 } from "./saved-servers";
 import { API_BASE_STORAGE_KEY as ENDPOINT_KEY } from "./server-config";
 import { loadServerHeaders, saveServerHeaders, serverHeaders } from "./server-headers";
+import { loadServerPairings } from "./server-pairing";
 import type { ServerSession, SignedInAccount } from "./server-sessions";
 import {
   currentSessionAccount,
@@ -77,6 +78,7 @@ export async function loadApiBase() {
   }
   await loadServerHeaders(apiBase);
   await loadSavedServers();
+  await loadServerPairings();
   await loadParkedAccounts();
   setCachedApiBase(apiBase);
   try {

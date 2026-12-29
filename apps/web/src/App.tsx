@@ -9,6 +9,7 @@ import {
   COMPUTER_SIGN_IN_CALLBACK_PATH,
   mcpOAuthAppReturnUrl,
   PAGE_WEB_APP_SPACE_PARAM,
+  visibleEmail,
 } from "@lares/contracts";
 import { analyticsScreen } from "@lares/core";
 import { Button } from "@lares/ui-web";
@@ -324,7 +325,7 @@ function SessionApp() {
                   path={path}
                   element={
                     user ? (
-                      <AccountDataPage email={user.email} mode={mode} />
+                      <AccountDataPage email={visibleEmail(user.email)} mode={mode} />
                     ) : (
                       <Navigate to={`/sign-in?next=${encodeURIComponent(path)}`} replace />
                     )
@@ -335,7 +336,7 @@ function SessionApp() {
                 path={API_KEYS_PAGE_PATH}
                 element={
                   user ? (
-                    <AccountApiKeysPage email={user.email} />
+                    <AccountApiKeysPage email={visibleEmail(user.email)} />
                   ) : (
                     <Navigate
                       to={`/sign-in?next=${encodeURIComponent(API_KEYS_PAGE_PATH)}`}
@@ -388,7 +389,7 @@ function SessionApp() {
                 path={BOT_MCP_CONSENT_PATH}
                 element={
                   user ? (
-                    <McpConsentPage email={user.email} />
+                    <McpConsentPage email={visibleEmail(user.email)} />
                   ) : (
                     <Navigate
                       to={`/sign-in?next=${encodeURIComponent(pathname + search)}`}

@@ -59,6 +59,12 @@ describe("accountDisplay", () => {
   it("uses the translated fallback when no account is available", () => {
     expect(accountDisplay({}, "You")).toEqual({ label: "You", initial: "Y", image: null });
   });
+  it("shows neither the placeholder owner's address nor their default name", () => {
+    const owner = "owner@local.invalid";
+    expect(accountDisplay({ name: "Owner", email: owner }, "You").label).toBe("You");
+    expect(accountDisplay({ name: "Ada", email: owner }, "You").label).toBe("Ada");
+    expect(accountDisplay({ name: "Owner", email }, "You").label).toBe("Owner");
+  });
   it("finds the first Unicode letter or digit rather than punctuation", () => {
     expect(accountDisplay({ name: "_李雷" }, "You").initial).toBe("李");
     expect(accountDisplay({ name: "'ada" }, "You").initial).toBe("A");

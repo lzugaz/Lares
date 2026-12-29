@@ -4266,6 +4266,7 @@ msgstr "ट्रांसक्रिप्ट डिलीट नहीं ह
 msgid "Could not dictate"
 msgstr "बोलकर नहीं लिखा जा सका"
 
+#: apps/mobile/app/settings.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
 msgid "Could not disconnect"
 msgstr "डिस्कनेक्ट नहीं हो सका"
@@ -5865,6 +5866,8 @@ msgstr "बिना सहेजे बदलाव छोड़ें?"
 msgid "Discarded"
 msgstr "छोड़ दिया गया"
 
+#: apps/mobile/app/settings.tsx
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/settings/McpClientsSettings.tsx
@@ -5917,6 +5920,10 @@ msgstr "कैलेंडर डिस्कनेक्ट करें?"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Disconnect Self-hosted"
 msgstr "सेल्फ़-होस्टेड डिस्कनेक्ट करें"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Disconnect this phone?"
+msgstr "इस फ़ोन को डिस्कनेक्ट करें?"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
@@ -10343,6 +10350,10 @@ msgstr "पेयर करें"
 msgid "Pair a phone"
 msgstr "फ़ोन पेयर करें"
 
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "Pair again"
+msgstr "फिर से पेयर करें"
+
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Pair phone"
 msgstr "फ़ोन पेयर करें"
@@ -10354,6 +10365,8 @@ msgstr "पहले कंप्यूटर सेटिंग्स में
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/app/pair.tsx
 #: apps/mobile/app/server.tsx
+#: apps/mobile/app/sign-in.tsx
+#: apps/mobile/components/inbox/inbox-error-state.tsx
 #: apps/mobile/components/settings/connect-computer.tsx
 msgid "Pair with computer"
 msgstr "कंप्यूटर से पेयर करें"
@@ -10365,6 +10378,10 @@ msgstr "पेयर किया गया कंप्यूटर"
 #: apps/web/src/components/computers/PhonePairingSettings.tsx
 msgid "Paired phone"
 msgstr "पेयर किया गया फ़ोन"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Pairing again needs a new code."
+msgstr "फिर से पेयर करने के लिए नया कोड चाहिए होगा।"
 
 #: apps/mobile/lib/auth/phone-pairing.ts
 msgid "Pairing did not return a session"
@@ -12913,10 +12930,9 @@ msgstr "साइन आउट करें"
 msgid "Sign out anyway"
 msgstr "फिर भी साइन आउट करें"
 
-#. placeholder {0}: droppedAccount.email
 #: apps/web/src/pages/shell/sidebar/shell-sidebar.tsx
-msgid "Sign out of {0}?"
-msgstr "{0} से साइन आउट करें?"
+msgid "Sign out of {droppedName}?"
+msgstr "{droppedName} से साइन आउट करें?"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -14208,6 +14224,11 @@ msgstr "इससे आपका खाता, बॉट, बातचीत, �
 msgid "This permanently removes every message and stops current work. The chat remains available."
 msgstr "इससे हर संदेश स्थायी रूप से हट जाएगा और चल रहा काम रुक जाएगा। चैट उपलब्ध रहेगी।"
 
+#: apps/mobile/components/inbox/inbox-error-state.tsx
+#: apps/mobile/components/settings/connect-computer.tsx
+msgid "This phone is no longer connected to your computer."
+msgstr "यह फ़ोन अब आपके कंप्यूटर से कनेक्ट नहीं है।"
+
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
 msgstr "इससे कनेक्शन हर स्पेस से हट जाएगा।"
@@ -14705,6 +14726,10 @@ msgstr "बिना सहेजे बदलाव"
 #: apps/mobile/lib/thread/send/unsent-send-warning.ts
 msgid "Unsent messages"
 msgstr "बिना भेजे गए संदेश"
+
+#: apps/mobile/lib/thread/send/unsent-send-warning.ts
+msgid "Unsent messages are deleted."
+msgstr "बिना भेजे गए संदेश हटा दिए जाएँगे।"
 
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
@@ -15609,9 +15634,12 @@ msgstr "हाँ"
 msgid "Yesterday"
 msgstr "कल"
 
+#: apps/mobile/app/settings.tsx
 #: apps/mobile/components/thread/thread-rows.tsx
 #: apps/mobile/components/thread/thread-screen.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
+#: apps/web/src/lib/auth/account-label.ts
+#: apps/web/src/pages/auth/AdminAccessPage.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/chat/message-view.tsx
 #: apps/web/src/pages/shell/composer/chat-composer-area.tsx

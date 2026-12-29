@@ -1,5 +1,5 @@
 import type { Bot, Group, NavLink, SwitchableAccount } from "@lares/contracts";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@lares/contracts";
+import { MAX_SIGNED_IN_ACCOUNTS, visibleEmail } from "@lares/contracts";
 import { accountDisplay } from "@lares/core";
 import { formatBillingDate } from "@lares/i18n/billing";
 import {
@@ -23,6 +23,7 @@ import { ConfirmDialog } from "../../../components/ConfirmDialog";
 import { AlwaysOnSidebar } from "../../../components/computers/AlwaysOn";
 import { CreateOrganizationDialog } from "../../../components/spaces/CreateOrganizationDialog";
 import { InviteDialog } from "../../../components/spaces/InviteDialog";
+import { useAccountLabel } from "../../../lib/auth/account-label";
 import {
   addAccount,
   fetchSwitchableAccounts,
@@ -465,6 +466,10 @@ function ShellSidebarFooter({
   const [menuOpen, setMenuOpen] = useState(false);
   const [accounts, setAccounts] = useState<SwitchableAccount[] | null>(null);
   const [droppedAccount, setDroppedAccount] = useState<SwitchableAccount | null>(null);
+  const accountLabel = useAccountLabel();
+  const droppedName = droppedAccount
+    ? visibleEmail(droppedAccount.email) || accountLabel(droppedAccount).label
+    : "";
   const [servers, setServers] = useState<string[]>([]);
   const [quitAndStopBots, setQuitAndStopBots] = useState(false);
   useEffect(() => {
@@ -522,7 +527,7 @@ function ShellSidebarFooter({
         name={userName}
         initials={initials}
         image={user?.image}
-        email={localOwner ? undefined : user?.email}
+        email={localOwner ? undefined : visibleEmail(user?.email)}
         open={menuOpen}
         onOpenChange={(open) => {
           setMenuOpen(open);
@@ -626,7 +631,7 @@ function ShellSidebarFooter({
       {droppedAccount && userId ? (
         <ConfirmDialog
           variant="default"
-          title={t`Sign out of ${droppedAccount.email}?`}
+          title={t`Sign out of ${droppedName}?`}
           description={t`You can stay signed in to up to ${MAX_SIGNED_IN_ACCOUNTS} accounts. Adding another signs out of the one you used longest ago.`}
           confirmLabel={t`Add account`}
           onCancel={() => setDroppedAccount(null)}

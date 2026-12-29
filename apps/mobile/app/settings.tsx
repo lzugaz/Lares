@@ -1,3 +1,4 @@
+import { LOCAL_OWNER_EMAIL, visibleEmail } from "@lares/contracts";
 import { APP_LOCALE_LABELS, accountDisplay } from "@lares/core";
 import { useLingui } from "@lingui/react/macro";
 import { useRouter } from "expo-router";
@@ -16,6 +17,7 @@ import { useAccountDeletion } from "../components/settings/account-deletion";
 import { AndroidNotifications } from "../components/settings/android-notifications";
 import { SettingsGroup, SettingsLabel, SettingsRow } from "../components/settings/settings-group";
 import { currentApiBase } from "../lib/api/api";
+import { isPairedServer } from "../lib/api/server-pairing";
 import { errorText } from "../lib/api/user-error";
 import {
   getCachedAppearancePreference,
@@ -32,7 +34,7 @@ import { getAppVersionInfo } from "../lib/platform/app-version";
 import { openExternalUrl } from "../lib/platform/open-url";
 import { accountRpcQuery } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
-import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
+import { confirmDisconnect, confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 
 const PRIVACY_URL = "https://www.uselares.dev/privacy/";
 
@@ -44,7 +46,12 @@ export default function Settings() {
   const locale = useUiLocale();
   const styles = useThemedStyles(createStyles);
   const { data: me } = useScreenQuery(accountRpcQuery("me"));
-  const account = accountDisplay(me ?? {}, t`Your account`);
+  const paired = isPairedServer(currentApiBase());
+  // The computer's own owner has a placeholder address and no account to delete. On a paired
+  // phone that row waits for `me`, so it never flashes up first.
+  const localOwner = me ? me.email === LOCAL_OWNER_EMAIL : paired;
+  const email = visibleEmail(me?.email);
+  const account = accountDisplay(me ?? {}, localOwner ? t`You` : t`Your account`);
   const deletion = useAccountDeletion();
   const signingOut = useRef(false);
   const [pendingSignOut, setPendingSignOut] = useState(false);
@@ -54,7 +61,7 @@ export default function Settings() {
   async function handleSignOut() {
     if (signingOut.current) return;
     signingOut.current = true;
-    if (await confirmUnsentSendLoss("sign-out")) {
+    if (await (paired ? confirmDisconnect() : confirmUnsentSendLoss("sign-out"))) {
       setPendingSignOut(true);
       setSignOutError(null);
       try {
@@ -62,7 +69,8 @@ export default function Settings() {
         replaceWithSignIn();
         return;
       } catch (err) {
-        setSignOutError(errorText(err, t`Could not sign out`));
+        const failed = paired ? t`Could not disconnect` : t`Could not sign out`;
+        setSignOutError(errorText(err, failed));
         setPendingSignOut(false);
       }
     }
@@ -80,13 +88,13 @@ export default function Settings() {
           <SettingsRow
             accessible
             title={account.label}
-            detail={me?.email && account.label !== me.email ? me.email : undefined}
+            detail={email && account.label !== email ? email : undefined}
           />
           <SettingsRow
             disabled={pendingSignOut}
             dimmed={pendingSignOut}
             onPress={() => void handleSignOut()}
-            title={t`Sign out`}
+            title={paired ? t`Disconnect` : t`Sign out`}
             trailing={pendingSignOut ? <ActivityIndicator /> : undefined}
           />
         </SettingsGroup>
@@ -150,26 +158,30 @@ export default function Settings() {
           />
         </SettingsGroup>
 
-        <SettingsGroup>
-          <SettingsRow
-            accessibilityRole="button"
-            destructive
-            dimmed={deletion.pending}
-            disabled={deletion.pending}
-            onPress={() => void deletion.request()}
-            title={t`Delete account`}
-            trailing={
-              deletion.pending ? (
-                <ActivityIndicator color={mobileTokens().destructive} />
-              ) : undefined
-            }
-          />
-        </SettingsGroup>
-        {deletion.error ? (
-          <Text accessibilityRole="alert" style={styles.error}>
-            {deletion.error}
-          </Text>
-        ) : null}
+        {localOwner ? null : (
+          <>
+            <SettingsGroup>
+              <SettingsRow
+                accessibilityRole="button"
+                destructive
+                dimmed={deletion.pending}
+                disabled={deletion.pending}
+                onPress={() => void deletion.request()}
+                title={t`Delete account`}
+                trailing={
+                  deletion.pending ? (
+                    <ActivityIndicator color={mobileTokens().destructive} />
+                  ) : undefined
+                }
+              />
+            </SettingsGroup>
+            {deletion.error ? (
+              <Text accessibilityRole="alert" style={styles.error}>
+                {deletion.error}
+              </Text>
+            ) : null}
+          </>
+        )}
 
         <Text style={styles.note}>{t`Everything else is set up in Lares on your computer.`}</Text>
         {version ? <Text style={styles.note}>{version}</Text> : null}

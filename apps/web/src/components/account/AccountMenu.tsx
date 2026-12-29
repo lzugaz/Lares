@@ -1,3 +1,4 @@
+import { visibleEmail } from "@lares/contracts";
 import { canDeleteOrganization } from "@lares/core";
 import {
   Button,
@@ -41,7 +42,7 @@ export function AccountMenu({
   onLogOut: () => void;
 }) {
   const { t } = useLingui();
-  const email = authClient.useSession().data?.user.email;
+  const email = visibleEmail(authClient.useSession().data?.user.email);
   const userId = useQueryUserId();
   const { organizations, activeOrganizationId } = useOrganizations();
   // An SSO sign-in to confirm deletion returns here; reopen so its error is seen.
