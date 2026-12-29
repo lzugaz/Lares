@@ -1,6 +1,6 @@
 // Made-up chats for the App Store pictures: a household planning its weekend.
 import type { MessageBlock } from "@lares/contracts";
-import { ASSISTANT_AVATAR } from "@lares/contracts";
+import { pollUntil } from "@lares/core";
 import { createDb, createThreadMessage } from "@lares/db";
 import { ensureUser, rpc } from "./ios-screenshot-seed.js";
 
@@ -26,8 +26,13 @@ const say = (from: string, at: string, text: string, day = 0): StoreLine => ({
   blocks: [{ kind: "text", text }],
 });
 
+const ASSISTANT = {
+  name: "Wick",
+  title: "Personal assistant",
+  job: "Keeps the household on track.",
+};
+
 const BOTS = [
-  { name: "Wick", title: "Personal assistant", job: "Keeps the household on track." },
   { name: "Maple", title: "Trip planner", job: "Plans weekends and days out." },
   { name: "Juniper", title: "Home budget", job: "Keeps an eye on what we spend." },
   { name: "Pip", title: "Research", job: "Looks things up and compares them." },
@@ -36,19 +41,19 @@ const BOTS = [
   { name: "Bramble", title: "Garden", job: "Remembers when the plants need water." },
 ] as const;
 
-const TRIP_PLAN = [
-  "# Cabin weekend",
-  "",
-  "**Friday** Leave at 5 pm, supper on arrival.",
-  "",
-  "**Saturday** Lake walk in the morning, board games after lunch.",
-  "",
-  "**Sunday** Pancakes, pack up, home by 4 pm.",
-  "",
-  "- [x] Route and travel time",
-  "- [x] Packing list",
-  "- [x] Meals for two days",
-].join("\n");
+const PLAN_TABLE: MessageBlock = {
+  kind: "table",
+  title: "Cabin weekend",
+  columns: [
+    { name: "day", label: "Day", format: "text" },
+    { name: "plan", label: "Plan", format: "text" },
+  ],
+  rows: [
+    ["Friday", "Leave at 5 pm"],
+    ["Saturday", "Lake walk, games"],
+    ["Sunday", "Home by 4 pm"],
+  ],
+};
 
 const BUDGET_TABLE: MessageBlock = {
   kind: "table",
@@ -79,21 +84,33 @@ export async function seedIosStoreFixture(input: {
 }) {
   const { apiUrl } = input;
   const { headers } = await ensureUser(apiUrl, input.email, input.password, "Sam");
+  // Only the account's own assistant wears the assistant's character, so it is kept and renamed.
+  const { botId: assistantId } = await rpc<{ botId: string | null }>(
+    apiUrl,
+    headers,
+    "onboarding/firstBot",
+  );
   for (const bot of await rpc<Chat[]>(apiUrl, headers, "bots/list")) {
+    if (bot.id === assistantId) continue;
     await rpc(apiUrl, headers, "bots/remove", { botId: bot.id, deleteMemories: false });
   }
+  const profile = (bot: typeof ASSISTANT) => ({
+    name: bot.name,
+    title: bot.title,
+    description: bot.job,
+    instructions: bot.job,
+  });
+  await rpc(apiUrl, headers, "bots/update", { botId: assistantId, ...profile(ASSISTANT) });
   const bots = new Map<string, Chat>();
+  const assistant = (await rpc<Chat[]>(apiUrl, headers, "bots/list")).find(
+    (bot) => bot.id === assistantId,
+  );
+  if (!assistant) throw new Error("The store account has no assistant");
+  bots.set(ASSISTANT.name, assistant);
   for (const bot of BOTS) {
     bots.set(
       bot.name,
-      await rpc<Chat>(apiUrl, headers, "bots/create", {
-        name: bot.name,
-        title: bot.title,
-        description: bot.job,
-        instructions: bot.job,
-        notifyOnFinish: true,
-        ...(bot.name === "Wick" ? { color: ASSISTANT_AVATAR } : {}),
-      }),
+      await rpc<Chat>(apiUrl, headers, "bots/create", { ...profile(bot), notifyOnFinish: true }),
     );
   }
   const bot = (name: string) => {
@@ -104,12 +121,6 @@ export async function seedIosStoreFixture(input: {
   const group = await rpc<Chat>(apiUrl, headers, "groups/create", {
     name: "Weekend trip",
     botIds: ["Maple", "Juniper", "Pip"].map((name) => bot(name).id),
-  });
-  const plan = await rpc<{ id: string; size: number }>(apiUrl, headers, "artifacts/create", {
-    botId: bot("Maple").id,
-    name: "cabin-weekend.md",
-    mimeType: "text/markdown",
-    contentBase64: Buffer.from(TRIP_PLAN).toString("base64"),
   });
   const me = await rpc<{ userId: string; spaceId: string }>(apiUrl, headers, "me");
 
@@ -136,28 +147,14 @@ export async function seedIosStoreFixture(input: {
     {
       threadId: bot("Maple").threadId,
       lines: [
+        say("you", "18:22", "The kids want water and the dog needs a long walk.", 1),
+        say("Maple", "18:26", "Noted. I will look for somewhere with both.", 1),
         say("you", "18:30", "Any ideas for a day out with the dog?", 1),
         say("Maple", "18:34", "The lake cabin is free this weekend. Shall I plan it?", 1),
         say("you", "18:36", "Yes, I will send the details in the morning.", 1),
         say("you", "08:40", "Plan our weekend at the lake cabin. Two adults, two kids, one dog."),
-        say(
-          "Maple",
-          "08:47",
-          "Done. I planned all three days, with a packing list and meals.\n\n- **Friday:** leave at 5 pm to miss the traffic\n- **Saturday:** lake walk, then games\n- **Sunday:** home by 4 pm",
-        ),
-        {
-          from: "Maple",
-          at: "08:47",
-          blocks: [
-            {
-              kind: "file",
-              artifactId: plan.id,
-              mimeType: "text/markdown",
-              name: "cabin-weekend.md",
-              size: plan.size,
-            },
-          ],
-        },
+        say("Maple", "08:47", "Done. I planned all three days, with a packing list and meals."),
+        { from: "Maple", at: "08:47", blocks: [PLAN_TABLE] },
         say("you", "08:52", "This is great, thank you!"),
       ],
     },
@@ -208,6 +205,16 @@ export async function seedIosStoreFixture(input: {
       createdAt.setHours(hours, minutes, 0, 0);
       await db.prisma.message.update({ where: { id: message.id }, data: { createdAt } });
     };
+    // The assistant greets a new account, which would be the newest thing on the list.
+    const greeted = bot(ASSISTANT.name).threadId;
+    await pollUntil(
+      async () =>
+        (await db.prisma.run.count({
+          where: { threadId: greeted, status: { in: ["queued", "running"] } },
+        })) === 0,
+      { intervalMs: 500, timeoutMs: 120_000, waitingFor: "the assistant's greeting" },
+    );
+    await db.prisma.message.deleteMany({ where: { threadId: greeted } });
     for (const chat of chats) {
       for (const line of chat.lines) await write(chat.threadId, line);
     }
