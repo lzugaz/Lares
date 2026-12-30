@@ -156,3 +156,41 @@ describe("meetings joined from a bot's computer", () => {
     expect(personSentLink("join https://meet.google.com/zzz-zzzz-zzz", link)).toBe(false);
   });
 });
+
+describe("meeting sound that cannot be transcribed", () => {
+  it("leaves out one bad piece and keeps the rest", async () => {
+    const store = new MeetingStore(dataDir);
+    await store.create("m1", { createdAt: 0, url: "https://meet.google.com/x", name: "Wick" });
+    const bad = sound();
+    bad.fill(0, 44 + 16_000);
+    await store.saveSound("m1", 0, bad);
+    await store.saveSound("m1", 1, sound());
+    const transcribe = async (wav: Uint8Array) => {
+      if (wav.subarray(-200).every((byte) => byte === 0)) throw new Error("unreadable");
+      return "We ship on Friday.";
+    };
+    let result = "pending";
+    for (let look = 0; look < 4 && result === "pending"; look += 1) {
+      result = await store.transcribe("m1", transcribe);
+      await store.settled("m1");
+    }
+    expect(result).toBe("done");
+    expect((await store.turns("m1")).map(({ text }) => text)).toEqual(["We ship on Friday."]);
+  });
+
+  it("keeps every piece while the transcriber does not work at all", async () => {
+    const store = new MeetingStore(dataDir);
+    await store.create("m2", { createdAt: 0, url: "https://meet.google.com/x", name: "Wick" });
+    await store.saveSound("m2", 0, sound());
+    const broken = async () => {
+      throw new Error("still downloading");
+    };
+    for (let look = 0; look < 5; look += 1) {
+      await store.transcribe("m2", broken);
+      await store.settled("m2");
+    }
+    expect(await store.transcribe("m2", async () => "Hello.")).toBe("pending");
+    await store.settled("m2");
+    expect((await store.turns("m2")).map(({ text }) => text)).toEqual(["Hello."]);
+  });
+});

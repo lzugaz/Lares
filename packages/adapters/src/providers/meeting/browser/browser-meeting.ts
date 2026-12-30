@@ -130,6 +130,10 @@ export class BrowserMeetingProvider implements MeetingProvider {
       if (this.now() - state.final.at < TRANSCRIPTION_DEADLINE_MS) {
         return this.observation(externalId, { status: "processing" });
       }
+      // What was transcribed in time is still worth having.
+      if ((await this.store.turns(sessionId)).length) {
+        return this.observation(externalId, { status: "processing", recordingId: sessionId });
+      }
       await this.store.remove(sessionId);
       return this.observation(externalId, { status: "failed", error: "transcript" });
     }

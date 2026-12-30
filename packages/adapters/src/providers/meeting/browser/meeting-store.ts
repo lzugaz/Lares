@@ -3,12 +3,14 @@ import path from "node:path";
 import type { MeetingTurn } from "@lares/contracts";
 import { MeetingTurnSchema } from "@lares/contracts";
 import { getLogger } from "@lares/logging";
-import type { TranscribeWav } from "../../../media/video/video-words.js";
+import type { SpokenPart, TranscribeWav } from "../../../media/video/video-words.js";
 import { videoWords } from "../../../media/video/video-words.js";
 
 /** Matches the recorder's --chunk-seconds default. */
 const CHUNK_SECONDS = 30;
 const TRANSCRIBE_TIMEOUT_MS = 10 * 60_000;
+/** One piece that fails this often is left out, once another piece showed the transcriber works. */
+const PIECE_ATTEMPTS = 3;
 /** The sound is one mix of everyone else, so turns carry no names. */
 const SPEAKER = "Meeting";
 
@@ -34,6 +36,7 @@ export interface MeetingState {
  */
 export class MeetingStore {
   private readonly working = new Map<string, Promise<void>>();
+  private readonly failures = new Map<string, number>();
 
   constructor(private readonly dataDir: string) {}
 
@@ -121,7 +124,21 @@ export class MeetingStore {
       // Another server process transcribed it first.
       if (!sound) continue;
       const index = Number(name.slice("chunk-".length, -".wav".length));
-      const parts = await videoWords(sound, transcribe, context);
+      let parts: SpokenPart[];
+      try {
+        parts = await videoWords(sound, transcribe, context);
+        this.failures.delete(file);
+      } catch (error) {
+        context.signal.throwIfAborted();
+        getLogger().warn("meeting.piece_not_transcribed", { "meeting.id": id, error });
+        const failed = (this.failures.get(file) ?? 0) + 1;
+        this.failures.set(file, failed);
+        // One bad piece must not cost the whole meeting; a transcriber that never worked keeps all.
+        const works = (await this.names(id)).some((entry) => entry.endsWith(".turns"));
+        if (failed < PIECE_ATTEMPTS || !works) continue;
+        this.failures.delete(file);
+        parts = [];
+      }
       const turns = parts.map(({ seconds, text }) => ({
         speaker: SPEAKER,
         startMs: Math.round((index * CHUNK_SECONDS + seconds) * 1000),
