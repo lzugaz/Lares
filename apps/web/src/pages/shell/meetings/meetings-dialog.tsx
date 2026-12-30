@@ -74,7 +74,20 @@ export default function MeetingsDialog({
             />
           ) : (
             <div className="flex flex-col gap-5">
-              {list.data?.enabled ? (
+              {list.data?.unavailable ? (
+                <p className="text-muted-foreground">
+                  {list.data.unavailable === "computer" ? (
+                    <Trans>
+                      This bot’s computer can’t join meetings. It needs a Lares computer, such as
+                      the one Docker runs.
+                    </Trans>
+                  ) : (
+                    <Trans>
+                      This server can’t turn speech into text, so bots can’t take meeting notes.
+                    </Trans>
+                  )}
+                </p>
+              ) : list.data?.enabled ? (
                 <form
                   className="flex flex-col gap-2"
                   noValidate
@@ -168,7 +181,7 @@ export default function MeetingsDialog({
                   })}
                 </ul>
               ) : null}
-              {list.data?.enabled ? (
+              {list.data?.enabled && !list.data.unavailable ? (
                 <MeetingCalendar botId={botId} initiallyOpen={showCalendar} />
               ) : null}
             </div>

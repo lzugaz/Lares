@@ -28,6 +28,7 @@ const ONLINE_TOOL_NAMES: ReadonlySet<string> = new Set([
   "contact_owner",
   "call_user",
   "end_call",
+  "join_meeting",
   "place_call",
   "read_phone_call",
   "connect_agent",

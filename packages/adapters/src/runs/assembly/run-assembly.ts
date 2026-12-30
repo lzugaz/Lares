@@ -4,6 +4,7 @@ import { hostedMediaWithinAllowance } from "../../media/media-usage.js";
 import { isMeetingChat, recentChatMeetings } from "../../meetings/meeting-chat.js";
 import { recentMeetingContext } from "../../meetings/meeting-chat.prompt.js";
 import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";
+import { meetingActor } from "../../meetings/meeting-chat-join.js";
 import type { RunExecutorServices, RunHold } from "../lifecycle/run-attempt.js";
 import { mayOpenModelStream, requeueComputerRun } from "../lifecycle/run-lifecycle.js";
 import { takeoverCheckpointOf } from "../turn/takeover-resume.js";
@@ -68,6 +69,11 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
         hold.run,
       )
     : {};
+  const meetingJoinEnabled =
+    meetingChat &&
+    capabilities.ownerStartedRun &&
+    Boolean(hold.deps.chatMeetings?.enabled(hold.run.spaceId)) &&
+    !(await hold.deps.chatMeetings?.unavailable(meetingActor(hold.run), hold.run.botId));
   const tools = await selectRunTools(services, hold, {
     media,
     saved,
@@ -75,7 +81,10 @@ export async function assembleRunTurn(services: RunExecutorServices, hold: RunHo
     connected,
     turnContext,
     capabilities,
-    meetingTranscriptsAvailable: meetings.some(({ status }) => status === "ready"),
+    meetings: {
+      meetingTranscriptsAvailable: meetings.some(({ status }) => status === "ready"),
+      meetingJoinEnabled,
+    },
   });
   const computerInstructions = await loadComputerInstructions(hold, {
     records,

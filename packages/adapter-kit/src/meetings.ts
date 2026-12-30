@@ -6,6 +6,8 @@ export interface MeetingJoinRequest {
   meetingUrl: string;
   platform: MeetingPlatform;
   botName: string;
+  /** The person the bot takes notes for, named in the meeting. */
+  onBehalfOf?: string;
   expiresAt: Date;
   mediaUrl?: string;
   /** The media page can process live speech and reply aloud. Disclose this on joining. */
@@ -19,11 +21,43 @@ export interface MeetingObservation {
   occurredAt: Date;
   recordingId?: string;
   transcriptId?: string;
-  error?: "admission" | "capture" | "transcript" | "join";
+  error?: MeetingObservationError;
 }
 
+export type MeetingObservationError =
+  | "admission"
+  | "capture"
+  | "transcript"
+  | "join"
+  /** The meeting asked for a signed-in account, showed a CAPTCHA, or refused the guest. */
+  | "signin"
+  | "captcha"
+  | "refused"
+  /** The meeting was already over, the page lacked an expected step, or nobody spoke. */
+  | "over"
+  | "page"
+  | "silent"
+  | "computer";
+
+/** Why this bot cannot join meetings on this install. */
+type MeetingUnavailableReason = "computer" | "transcription";
+
 export interface MeetingProvider {
-  describe(): AdapterDescriptor<{ platforms: readonly MeetingPlatform[]; offline?: boolean }>;
+  describe(): AdapterDescriptor<{
+    platforms: readonly MeetingPlatform[];
+    offline?: boolean;
+    /**
+     * The bot joins from its own computer. Nothing calls back, so the service keeps asking with
+     * `get`; a bot is in one meeting at a time, and the service writes the notes itself.
+     */
+    local?: boolean;
+  }>;
+  /** Why this bot cannot join from here, or undefined when it can. */
+  unavailable?(bot: {
+    spaceId: string;
+    userId: string;
+    botId: string;
+  }): Promise<MeetingUnavailableReason | undefined>;
   join(input: MeetingJoinRequest, signal: AbortSignal): Promise<MeetingObservation>;
   find(sessionId: string, signal: AbortSignal): Promise<MeetingObservation | null>;
   get(externalId: string, signal: AbortSignal): Promise<MeetingObservation | null>;

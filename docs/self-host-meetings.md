@@ -4,13 +4,25 @@ A meeting bot can join Zoom, Google Meet, or Microsoft Teams work meetings and b
 
 For new joins from updated clients, the speaker-labeled transcript is shared with the Space and appears in **Artifacts** for that bot. Ask the bot about the call in its regular chat. It can see that the meeting ended while the transcript is still processing and can read the transcript once ready. The member who started the meeting can open or delete the original in **Meetings**. Deleting the original also removes its artifact. To add an older transcript, open it and select **Share transcript with Space**. Meetings are available in web, desktop and mobile.
 
-## Configure a deployment
+## Google Meet from a bot's own computer
+
+With `MEETING_PROVIDER` empty, a bot joins Google Meet from the browser on its own computer and the transcript is made on this server. No account, key, webhook or payment is involved. It needs:
+
+- a bot computer with a display and `lares-browser`, such as the Docker computer;
+- speech to text on the server (as for [videos](./videos.md));
+- API and worker sharing the same data directory, which holds the sound until it is transcribed.
+
+The computer must be able to reach Google Meet, including its media connections. `MEETING_SPACE_IDS` empty allows every Space here; list IDs to limit it, or set `none` to turn joining off. Each Space can start 20 meetings per UTC day, and one meeting lasts at most three hours. See [Meetings](./meetings.md).
+
+Meet's page changes without notice. If a join ends with "The meeting page looked different than expected", update Lares.
+
+## Configure a paid meeting service
 
 Set the same meeting-provider configuration on the API and worker.
 
 | Setting                     | Value                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------- |
-| `MEETING_PROVIDER`          | Use `recall` for Recall.ai. Leave empty to disable new joins.                    |
+| `MEETING_PROVIDER`          | Use `recall` for Recall.ai. Leave empty to join from the bot's computer.         |
 | `MEETING_API_KEY`           | API credential from the provider workspace.                                      |
 | `MEETING_REGION`            | Workspace's region.                                                              |
 | `MEETING_WEBHOOK_SECRET`    | Signing secret for the workspace's status webhooks.                              |

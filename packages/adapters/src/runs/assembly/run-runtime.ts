@@ -49,6 +49,7 @@ import {
   parseMcpOAuthDefaultClients,
 } from "../../mcp/mcp-oauth-default-clients.js";
 import { reconcileMediaVideos } from "../../media/media-video-poll.js";
+import { createMeetingNotes } from "../../meetings/meeting-notes.js";
 import { createMessagingContextLoader } from "../../messaging/messaging-context.js";
 import { MessagingDelivery } from "../../messaging/messaging-delivery.js";
 import { TeamChat } from "../../messaging/team-chat/team-chat.js";
@@ -324,6 +325,8 @@ export function createRunRuntime(
     /** Answers the lifecycle-mail job where account mail is configured. */
     meetingCalendarSync?: (job: BackgroundJobPayloads["meeting.calendar-sync"]) => Promise<void>;
     meetingWork?: (job: BackgroundJobPayloads["meeting.work"]) => Promise<unknown>;
+    /** Meeting notes are model calls, so hosted credit limits apply to them. */
+    meetingNotesBilled?: boolean;
     lifecycleEmail?: (job: BackgroundJobPayloads["email.lifecycle"]) => Promise<void>;
   },
 ) {
@@ -424,6 +427,15 @@ export function createRunRuntime(
     runtime: cliModelRuntime(env, pageRevisionRuntime, deps),
     resolveModel: executor.resolveModel,
   });
+  deps.chatMeetings?.useNotes(
+    createMeetingNotes({
+      prisma: deps.prisma,
+      events: deps.events,
+      runtime,
+      resolveModel: executor.resolveModel,
+      billingEnabled: deps.meetingNotesBilled,
+    }),
+  );
   const jobHandlers = createBackgroundJobHandlers({
     pageRevisionWork: pageRevisions.work,
     executor,

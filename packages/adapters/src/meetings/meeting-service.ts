@@ -8,7 +8,7 @@ import type {
   MeetingProvider,
 } from "@lares/adapter-kit";
 import { MeetingJoinRejected } from "@lares/adapter-kit";
-import type { Actor } from "@lares/contracts";
+import type { Actor, MeetingTurn } from "@lares/contracts";
 import {
   hasLeftMeeting,
   MEETING_LEFT_STATUSES,
@@ -39,7 +39,30 @@ const errors = {
   capture: "The bot didn’t receive permission to capture the meeting.",
   transcript: "The meeting transcript couldn’t be created.",
   join: "The bot couldn’t join the meeting.",
+  signin: "The meeting only lets signed-in people join, so the bot left.",
+  captcha: "Google asked the bot to prove it’s a person, so it left.",
+  refused: "The meeting didn’t let the bot in.",
+  over: "The meeting had already ended.",
+  page: "Google Meet showed a page the bot doesn’t recognize, so it left.",
+  silent: "Nobody spoke while the bot was there.",
+  computer: "This bot’s computer can’t join meetings.",
 };
+const unavailableReasons = {
+  computer: "This bot’s computer can’t join meetings.",
+  transcription: "This server can’t turn speech into text, so bots can’t take meeting notes.",
+};
+/** A bot in a call is looked at this often. */
+const LOCAL_POLL_MS = 15_000;
+/** A call in the bot's own browser ends after 3 hours, plus the time it waits to be let in. */
+const LOCAL_MEETING_DURATION = (3 * 60 + 15) * MINUTE;
+const NOTES_TIMEOUT_MS = 5 * MINUTE;
+
+/** Writes the summary and to-do list of a finished meeting into the bot's chat. */
+export type MeetingNotes = (
+  meeting: { id: string; spaceId: string; userId: string; botId: string },
+  turns: MeetingTurn[],
+  signal: AbortSignal,
+) => Promise<void>;
 
 function workJob(sessionId: string, action: JobAction, availableAt = new Date()): Job {
   return {
@@ -57,6 +80,9 @@ function workKey(sessionId: string, action: JobAction) {
 
 export class MeetingService {
   private readonly providerId: string | undefined;
+  /** The bot joins from its own computer (see the provider's `local` capability). */
+  private readonly local: boolean;
+  private notes: MeetingNotes | undefined;
 
   constructor(
     private readonly deps: {
@@ -69,6 +95,11 @@ export class MeetingService {
     },
   ) {
     this.providerId = deps.provider?.describe().id;
+    this.local = deps.provider?.describe().capabilities.local === true;
+  }
+
+  useNotes(notes: MeetingNotes) {
+    this.notes = notes;
   }
 
   enabled(spaceId: string) {
@@ -106,8 +137,10 @@ export class MeetingService {
       orderBy: { createdAt: "desc" },
       take: 50,
     });
+    const enabled = this.enabled(actor.spaceId);
     return {
-      enabled: this.enabled(actor.spaceId),
+      enabled,
+      unavailable: enabled ? await this.unavailable(actor, botId) : undefined,
       meetings: rows.map((row) => ({
         id: row.id,
         platform: MeetingPlatformSchema.parse(row.platform),
@@ -119,6 +152,16 @@ export class MeetingService {
     };
   }
 
+  unavailable(actor: Actor, botId: string) {
+    return Promise.resolve(
+      this.deps.provider?.unavailable?.({
+        spaceId: actor.spaceId,
+        userId: actor.userId,
+        botId,
+      }),
+    );
+  }
+
   async join(actor: Actor, botId: string, input: string, shareTranscript = false) {
     this.requireEnabled(actor.spaceId);
     const bot = await this.bot(actor, botId);
@@ -126,6 +169,8 @@ export class MeetingService {
     if (!this.provider().describe().capabilities.platforms.includes(meeting.platform)) {
       throw new ClientError("BAD_REQUEST", "This meeting platform is unavailable.");
     }
+    const reason = await this.unavailable(actor, bot.id);
+    if (reason) throw new ClientError("BAD_REQUEST", unavailableReasons[reason]);
     const { prisma, jobs } = this.deps;
     const activeKey = createHash("sha256")
       .update(JSON.stringify([actor.spaceId, bot.id, meeting.platform, meeting.key]))
@@ -151,8 +196,22 @@ export class MeetingService {
               "This Space reached its daily meeting limit.",
             );
           }
+          if (
+            this.local &&
+            (await tx.meetingSession.count({
+              where: {
+                spaceId: actor.spaceId,
+                botId: bot.id,
+                provider: this.providerId,
+                closedAt: null,
+              },
+            }))
+          ) {
+            throw new ClientError("CONFLICT", "This bot is already in a meeting.");
+          }
           const id = randomUUID();
-          const expiresAt = new Date(Date.now() + MEETING_SESSION_DURATION);
+          const duration = this.local ? LOCAL_MEETING_DURATION : MEETING_SESSION_DURATION;
+          const expiresAt = new Date(Date.now() + duration);
           await tx.meetingSession.create({
             data: {
               id,
@@ -385,6 +444,7 @@ export class MeetingService {
 
   async work(payload: Work) {
     const { prisma } = this.deps;
+    if (payload.action === "summary") return this.writeNotes(payload.sessionId);
     return runAsSystem("perform meeting recovery work", () =>
       withLease(
         prisma,
@@ -461,9 +521,18 @@ export class MeetingService {
       sessionId: row.id,
       meetingUrl: row.meetingUrl,
       platform: MeetingPlatformSchema.parse(row.platform),
-      botName: `${bot.name.slice(0, 88)} · Lares`,
+      botName: this.local
+        ? `${bot.name.slice(0, 80)} (Lares notes)`
+        : `${bot.name.slice(0, 88)} · Lares`,
       expiresAt: row.expiresAt,
     };
+    if (this.local) {
+      const person = await prisma.user.findUnique({
+        where: { id: row.userId },
+        select: { name: true },
+      });
+      input.onBehalfOf = person?.name;
+    }
     const { count } = await prisma.meetingSession.updateMany({
       // The per-session lease owns dispatch. Save when the create was sent so recovery knows
       // a missing response could already have created a participant.
@@ -546,8 +615,16 @@ export class MeetingService {
   }
 
   private async reconcile(row: Session, signal: AbortSignal) {
-    if (!row.externalId || ["joined", "ready", "ended"].includes(row.status)) return;
+    if (!row.externalId || ["ready", "ended"].includes(row.status)) return;
+    // Other providers report a joined call's end themselves.
+    if (!this.local && row.status === "joined") return;
     const provider = this.provider();
+    // Nothing calls back from the bot's computer, so the next look is queued before this one.
+    if (this.local && !row.recordingId && !(row.status === "failed" && row.closedAt)) {
+      await this.deps.jobs.enqueue(
+        workJob(row.id, "reconcile", new Date(Date.now() + LOCAL_POLL_MS)),
+      );
+    }
     const current = await provider.get(row.externalId, signal);
     if (!current) {
       await this.finish(row, "ended");
@@ -607,12 +684,40 @@ export class MeetingService {
         const cleanup = workJob(row.id, "cleanup", new Date(Date.now() + BACKUP_AFTER));
         cleanup.payload.detached = { provider: row.provider, recordingId: row.recordingId! };
         await jobs.enqueueIn(tx, cleanup);
+        if (this.local) await jobs.enqueueIn(tx, workJob(row.id, "summary"));
       }
       return Boolean(count && row.shareTranscript);
     });
     await this.notify(row.spaceId, artifactAdded);
     await this.cleanupRecording({ ...row, recordingId: row.recordingId }, signal);
     await jobs.cancel(workKey(row.id, "cleanup"));
+  }
+
+  /** A model call can outlast the other meeting work, so it holds a lease of its own. */
+  private async writeNotes(sessionId: string) {
+    const notes = this.notes;
+    if (!notes) return;
+    await runAsSystem("write meeting notes", () =>
+      withLease(
+        this.deps.prisma,
+        `meeting-summary:${sessionId}`,
+        { ttlMs: 60_000, signal: AbortSignal.timeout(NOTES_TIMEOUT_MS) },
+        async ({ signal }) => {
+          const row = await this.deps.prisma.meetingSession.findFirst({
+            where: {
+              id: sessionId,
+              provider: this.providerId,
+              status: { in: ["ready", "failed"] },
+            },
+          });
+          if (!row || !(await this.member(row))) return;
+          // A meeting the bot had to give up on says why; notes go only where the transcript may.
+          if (row.status === "failed") return notes(row, [], signal);
+          if (!row.transcript || !row.shareTranscript) return;
+          await notes(row, readMeetingTurns(row.id, row.transcript), signal);
+        },
+      ),
+    );
   }
 
   private async cleanupRecording(row: Session, signal: AbortSignal) {
@@ -649,13 +754,20 @@ export class MeetingService {
             (!event.status || event.status === "joining" || event.status === "waiting")) ||
           (!row.closedAt && event.status === "processing" && !event.recordingId)
         ) {
-          const wait = event.status === "processing" ? 2 * MINUTE : 4 * MINUTE;
+          const wait = this.local
+            ? LOCAL_POLL_MS
+            : event.status === "processing"
+              ? 2 * MINUTE
+              : 4 * MINUTE;
           await jobs.enqueueIn(tx, workJob(id, "reconcile", new Date(Date.now() + wait)));
         }
         if (!row.externalId && !row.closedAt) {
           const expiry = workJob(id, "expire", row.expiresAt);
           expiry.payload.detached = { provider: row.provider, externalId: event.externalId };
           await jobs.enqueueIn(tx, expiry);
+        }
+        if (this.local && next.data?.status === "failed" && row.status !== "failed") {
+          await jobs.enqueueIn(tx, workJob(id, "summary"));
         }
         for (const action of next.actions) {
           await jobs.enqueueIn(tx, workJob(id, action, new Date(Date.now() + BACKUP_AFTER)));
@@ -749,8 +861,10 @@ function nextObservation(
     if (event.status === "ended" && row.recordingId) status = "processing";
     if (event.recordingId) actions.push("transcript");
   } else if (event.status === "failed") {
-    if (event.error === "join" || event.error === "admission") closedAt ??= event.occurredAt;
-    else if (!closedAt) actions.push("leave");
+    // Only a refused capture can leave the participant in the call.
+    if (event.error && event.error !== "capture" && event.error !== "transcript") {
+      closedAt ??= event.occurredAt;
+    } else if (!closedAt) actions.push("leave");
   } else {
     if (row.status === "failed" && !row.externalId && row.requestedAt) {
       return { data: { closedAt: null }, actions: ["leave"] };

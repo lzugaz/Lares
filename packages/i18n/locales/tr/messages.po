@@ -14028,6 +14028,10 @@ msgstr "Bu botun adı yok. Ad vermek için gözden geçir."
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "Bu bot bir Linux masaüstünde değil, bu bilgisayarda çalışır. Kabuk ve dosyalar senin kullanıcı klasörünü kullanır."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "Bu botun bilgisayarı toplantılara katılamıyor. Docker’ın çalıştırdığı gibi bir Lares bilgisayarı gerekiyor."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "Bu botun yanıtı, anahtarının günlük sınırında durdu. Kendi anahtarının kendi sınırları vardır."
@@ -14294,6 +14298,10 @@ msgstr "Bu rutin, bağlı bir hizmeti yeni olaylar için kontrol eder ve bir eş
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "Bu sunucu özel adreslerdeki modelleri engeller. Sunucunun sahibi, API ve worker üzerinde MCP_ALLOW_PRIVATE_ENDPOINT=true ayarlayıp yeniden başlatarak bunlara izin verebilir."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "Bu sunucu konuşmayı metne dönüştüremiyor, bu yüzden botlar toplantı notu alamıyor."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

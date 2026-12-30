@@ -5,7 +5,7 @@ import { shoppingStatusTool } from "../billing/shopping-status.tool-definition.j
 import { connectCredentialProxyTool } from "../credential-proxy/credential-proxy.tool-definition.js";
 import { phoneAppUsageTool } from "../devices/tools/phone-app-usage.tool-definition.js";
 import { searchFilesTool } from "../knowledge/knowledge-search.tool-definition.js";
-import { meetingTranscriptTool } from "../meetings/meeting-chat.tool-definition.js";
+import { meetingTools, meetingTranscriptTool } from "../meetings/meeting-chat.tool-definition.js";
 import { listModelsTool } from "../models/list-models.tool-definition.js";
 import { personalCalendarTools } from "../personal-calendar/personal-calendar.tool-definition.js";
 import { routineItemsTool } from "../routines/items/routine-items.tool-definition.js";
@@ -31,6 +31,7 @@ export const builtinAgentTools: ConnectorTool[] = [
   ...computerTools,
   ...conversationTools,
   meetingTranscriptTool,
+  ...meetingTools,
   routineItemsTool,
   ...serviceTools,
   connectCredentialProxyTool(),

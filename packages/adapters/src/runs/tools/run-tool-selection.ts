@@ -14,7 +14,11 @@ import {
 } from "../../credential-proxy/credential-proxy.tool-definition.js";
 import { PHONE_APP_USAGE_TOOL } from "../../devices/tools/phone-app-usage.tool-definition.js";
 import { SEARCH_FILES } from "../../knowledge/knowledge-search.tool-definition.js";
-import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";
+import {
+  JOIN_MEETING,
+  LEAVE_MEETING,
+  READ_MEETING_TRANSCRIPT,
+} from "../../meetings/meeting-chat.tool-definition.js";
 import { selectMemoryTools } from "../../memory/memory-tools.js";
 import { LIST_MODELS } from "../../models/list-models.tool-definition.js";
 import { filterImageReturningComputerTools } from "../../models/model-vision.js";
@@ -208,6 +212,8 @@ export function selectBuiltinToolsForRun(options: {
   /** A routine with its owner's computer: only OWN_PROMPT_ONLY_TOOLS. */
   ownPromptOnly?: boolean;
   meetingTranscriptsAvailable?: boolean;
+  /** join_meeting and leave_meeting: the owner's own chat, where this bot can join meetings. */
+  meetingJoinEnabled?: boolean;
   memoryArchiveAvailable?: boolean;
   routineItemsEnabled?: boolean;
   /** The person chose document folders and this chat is theirs alone. */
@@ -377,6 +383,7 @@ export function selectBuiltinToolsForRun(options: {
         !["search_history", "read_history"].includes(tool.name)) &&
       (!options.ownPromptOnly || OWN_PROMPT_ONLY_TOOLS.has(tool.name)) &&
       (options.meetingTranscriptsAvailable || tool.name !== READ_MEETING_TRANSCRIPT) &&
+      (options.meetingJoinEnabled || (tool.name !== JOIN_MEETING && tool.name !== LEAVE_MEETING)) &&
       (options.memoryArchiveAvailable || tool.name !== "read_memory_archive") &&
       (!options.messagingChannelRun ||
         (!SCHEDULE_TOOL_NAMES.has(tool.name) &&

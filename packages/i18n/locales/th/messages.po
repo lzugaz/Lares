@@ -14022,6 +14022,10 @@ msgstr "บอทนี้ยังไม่มีชื่อ ตรวจส�
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "บอทนี้รันบนคอมพิวเตอร์นี้ ไม่ใช่เดสก์ท็อป Linux โดย Shell และไฟล์จะใช้โฟลเดอร์ home ของคุณ"
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "คอมพิวเตอร์ของบอตนี้เข้าร่วมการประชุมไม่ได้ ต้องใช้คอมพิวเตอร์ Lares เช่นเครื่องที่ Docker รัน"
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "คำตอบของบอทนี้หยุดเพราะ key ของบอทถึงขีดจำกัดรายวัน ส่วน key ของคุณก็มีขีดจำกัดของตัวเอง"
@@ -14288,6 +14292,10 @@ msgstr "รูทีนนี้ตรวจหาเหตุการณ์ใ
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "เซิร์ฟเวอร์นี้บล็อกโมเดลบนที่อยู่ส่วนตัว เจ้าของเซิร์ฟเวอร์สามารถอนุญาตได้โดยตั้งค่า MCP_ALLOW_PRIVATE_ENDPOINT=true บน API และ worker แล้วรีสตาร์ท"
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "เซิร์ฟเวอร์นี้แปลงเสียงพูดเป็นข้อความไม่ได้ บอตจึงจดบันทึกการประชุมไม่ได้"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

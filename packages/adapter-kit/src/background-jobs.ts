@@ -160,7 +160,8 @@ export interface BackgroundJobPayloads {
       | "reconcile"
       | "transcript"
       | "transcript-check"
-      | "cleanup";
+      | "cleanup"
+      | "summary";
     detached?: { provider: string; externalId?: string; recordingId?: string };
   };
   "purchase.poll": { purchaseId: string };
@@ -410,6 +411,7 @@ const payloadSchemas = {
       "transcript",
       "transcript-check",
       "cleanup",
+      "summary",
     ]),
     detached: z
       .object({

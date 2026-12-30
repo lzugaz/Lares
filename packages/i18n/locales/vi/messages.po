@@ -14028,6 +14028,10 @@ msgstr "Trợ lý này chưa có tên. Hãy xem lại để đặt tên."
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "Trợ lý này chạy trên máy tính này, không phải máy Linux. Shell và tệp dùng thư mục home của bạn."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "Máy tính của bot này không thể tham gia cuộc họp. Cần có máy tính Lares, chẳng hạn máy do Docker chạy."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "Câu trả lời của trợ lý dừng vì key chạm giới hạn ngày. Key riêng của bạn có giới hạn riêng."
@@ -14294,6 +14298,10 @@ msgstr "Tác vụ định kỳ này kiểm tra dịch vụ đã kết nối đ�
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "Máy chủ này chặn các mô hình ở địa chỉ riêng tư. Chủ sở hữu máy chủ có thể cho phép bằng cách đặt MCP_ALLOW_PRIVATE_ENDPOINT=true trên API và worker, rồi khởi động lại."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "Máy chủ này không thể chuyển lời nói thành văn bản nên bot không thể ghi chú cuộc họp."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

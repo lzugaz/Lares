@@ -2,6 +2,18 @@
 
 Send a Lares bot to Zoom, Google Meet, or a Microsoft Teams work meeting. After the call, you can ask the bot what was discussed and download a speaker-labeled transcript.
 
+## Without a meeting service: Google Meet from the bot's computer
+
+When the server has no meeting service configured, a bot joins Google Meet from the browser on its own computer. Nothing is paid and no sound leaves your server.
+
+1. Under **Meetings**, confirm permission, paste the link and select **Join meeting**. Or send the link to the bot in your own chat and ask it to join; it shows what will happen and waits for your approval.
+2. Let it in. It asks to join as a guest named after the bot with “(Lares notes)”, with no camera or microphone, and writes one line in the meeting chat saying who it takes notes for.
+3. When the call ends, it posts a summary and to-dos in the chat. Ask about the call there.
+
+It leaves when you ask, when it is removed, when everyone else has gone, when nobody lets it in within 10 minutes, and after 3 hours. It never signs in and never works around a sign-in, CAPTCHA or waiting room: a meeting that only admits signed-in people cannot be joined, and the chat says why.
+
+Limits: the transcript does not say who spoke. It needs a bot computer with a display, such as the one Docker runs; it does not work on a bot that runs directly on your own Mac or PC. One meeting per bot at a time.
+
 ## Send a bot to a meeting
 
 1. Open a direct chat with the bot. On web or desktop, select **Meetings** in the chat header.

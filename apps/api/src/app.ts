@@ -445,7 +445,8 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     media: meetingMediaConfig,
     meetings,
     calendar: meetingCalendar,
-  } = await createMeetingServices({ prisma, jobs, events, webOrigin: env.webOrigin });
+    runtimeDeps: meetingRuntimeDeps,
+  } = await createMeetingServices({ prisma, jobs, events, sandbox, home, ...env });
   // Every Space deletion (account, organization sweep, import rollback) tears down the same things.
   const spaceDeletionDeps = {
     prisma,
@@ -558,9 +559,8 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       phoneCalls: phoneCalls.service,
       analytics,
       mediaGeneration,
-      meetingWork: meetingProvider && meetings.work.bind(meetings),
-      meetingCalendarSync:
-        meetingCalendar && (({ connectionId }) => meetingCalendar.sync(connectionId)),
+      ...meetingRuntimeDeps,
+      meetingNotesBilled: modelCreditsEnabled,
       contextStrategy,
       prisma,
       runtime: baseRuntime,

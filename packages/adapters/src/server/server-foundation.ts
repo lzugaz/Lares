@@ -1,10 +1,12 @@
 import { randomBytes } from "node:crypto";
 import type {
+  AgentHomeStore,
   JobPublisher,
   MessagingSurface,
   NotificationProvider,
   ProductAnalytics,
   RealtimeFanout,
+  SandboxProvider,
   SecretStore,
 } from "@lares/adapter-kit";
 import { resolveMeetingSigningKey } from "@lares/core/node/secrets-guard";
@@ -288,10 +290,20 @@ export async function createMeetingServices(input: {
   jobs: JobPublisher;
   events: ThreadEvents;
   webOrigin: string;
+  /** Where bots' computers are, so they can join meetings without a paid provider. */
+  sandbox?: SandboxProvider;
+  home?: AgentHomeStore;
+  dataDir?: string;
 }) {
-  const { prisma, jobs, events } = input;
-  const { meeting: provider, calendar: calendarProvider } = await configuredMeetingProviders();
-  const media = provider && configuredMeetingMedia();
+  const { prisma, jobs, events, sandbox, home, dataDir } = input;
+  const computers = sandbox && home && dataDir ? { sandbox, home, dataDir } : undefined;
+  const { meeting: provider, calendar: calendarProvider } = await configuredMeetingProviders(
+    process.env,
+    computers && { prisma, jobs, events, ...computers },
+  );
+  // Live voice in a call needs a provider that can play the bot's media page.
+  const media =
+    provider && !provider.describe().capabilities.local ? configuredMeetingMedia() : undefined;
   const meetings = new MeetingService({
     prisma,
     jobs,
@@ -314,7 +326,14 @@ export async function createMeetingServices(input: {
         await events.publishSpaceChange?.(meetingCalendarScope(spaceId, userId), "meetingCalendar");
       },
     });
-  return { provider, media, meetings, calendar };
+  /** What the run runtime needs of meetings, the same in the API and the worker. */
+  const runtimeDeps = {
+    meetingWork: provider && meetings.work.bind(meetings),
+    meetingCalendarSync:
+      calendar && (({ connectionId }: { connectionId: string }) => calendar.sync(connectionId)),
+    chatMeetings: meetings,
+  };
+  return { provider, media, meetings, calendar, runtimeDeps };
 }
 
 /** Closes what every server process holds, after its own work has stopped. */

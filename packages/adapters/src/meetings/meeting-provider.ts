@@ -1,12 +1,26 @@
 import type { MeetingCalendarProvider, MeetingProvider } from "@lares/adapter-kit";
+import type { BrowserMeetingDeps } from "../providers/meeting/browser/browser-meeting.js";
 
 /** Select transports here; meeting and calendar services receive only their interfaces. */
-export async function configuredMeetingProviders(source = process.env): Promise<{
+export async function configuredMeetingProviders(
+  source = process.env,
+  computers?: Omit<BrowserMeetingDeps, "transcribe">,
+): Promise<{
   meeting?: MeetingProvider;
   calendar?: MeetingCalendarProvider;
 }> {
   const provider = source.MEETING_PROVIDER?.trim();
-  if (!provider) return {};
+  if (!provider) {
+    // With no paid provider, bots with real computers join from their own browser.
+    const sandbox = computers?.sandbox.describe().id;
+    if (!computers || sandbox === "fake" || sandbox === "none") return {};
+    const [{ BrowserMeetingProvider }, { localVideoTranscriber }] = await Promise.all([
+      import("../providers/meeting/browser/browser-meeting.js"),
+      import("../media/video/video-words.js"),
+    ]);
+    const transcribe = localVideoTranscriber();
+    return { meeting: new BrowserMeetingProvider({ ...computers, transcribe }) };
+  }
   if (provider === "emulator") {
     if (source.NODE_ENV === "production") throw new Error("The meeting emulator is for local use");
     const [{ MeetingEmulator }, { RecallCalendarEmulator }] = await Promise.all([
@@ -21,7 +35,10 @@ export async function configuredMeetingProviders(source = process.env): Promise<
 }
 
 export function configuredMeetingSpaces(provider: MeetingProvider, source = process.env) {
-  if (provider.describe().capabilities.offline || source.MEETING_SPACE_IDS?.trim() === "*") {
+  const capabilities = provider.describe().capabilities;
+  const listed = source.MEETING_SPACE_IDS?.trim();
+  // Nothing is paid for per meeting when the bot's computer joins, so every Space may.
+  if (capabilities.offline || listed === "*" || (capabilities.local && !listed)) {
     return undefined;
   }
   return new Set(

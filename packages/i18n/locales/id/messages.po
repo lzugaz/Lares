@@ -14022,6 +14022,10 @@ msgstr "Bot ini belum memiliki nama. Tinjau untuk memberinya nama."
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "Bot ini berjalan di komputer ini, bukan di desktop Linux. Shell dan file menggunakan folder beranda Anda."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "Komputer bot ini tidak bisa bergabung ke rapat. Diperlukan komputer Lares, seperti yang dijalankan Docker."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "Balasan bot ini berhenti karena mencapai batas harian kuncinya. Kunci Anda sendiri memiliki batasnya sendiri."
@@ -14288,6 +14292,10 @@ msgstr "Rutinitas ini memeriksa layanan yang terhubung untuk acara baru dan berj
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "Server ini memblokir model di alamat privat. Pemilik server dapat mengizinkannya dengan mengatur MCP_ALLOW_PRIVATE_ENDPOINT=true pada API dan worker, lalu memulai ulang."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "Server ini tidak bisa mengubah ucapan menjadi teks, jadi bot tidak bisa membuat catatan rapat."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."
