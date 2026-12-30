@@ -14028,6 +14028,10 @@ msgstr "This bot has no name. Review it to give it one."
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
@@ -14294,6 +14298,10 @@ msgstr "This routine checks a connected service for new events and runs when it 
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "This server can’t turn speech into text, so bots can’t take meeting notes."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

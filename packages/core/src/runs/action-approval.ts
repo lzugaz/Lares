@@ -119,6 +119,8 @@ const EXPLICIT_APPROVAL_BUILTIN_TOOLS = new Set([
   "claim_email_address",
   // Calls a stranger in the user's name: the owner sees who, why and what it may say, every time.
   "place_call",
+  // Puts a recording guest among other people: the owner consents to each meeting.
+  "join_meeting",
   "respond_agent_connection",
   "set_child_instructions",
   // Opens a table's contents to another bot, which the owner decides each time.

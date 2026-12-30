@@ -2251,6 +2251,7 @@ function idleHarness(
       }),
     },
     computerExecutionLease: { findMany: vi.fn().mockResolvedValue([]) },
+    meetingSession: { count: vi.fn().mockResolvedValue(0) },
     agentHome: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
     computerRun: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
     $executeRaw: vi.fn().mockResolvedValue(1),

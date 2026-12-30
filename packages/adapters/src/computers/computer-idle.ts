@@ -84,6 +84,7 @@ type SleepHold =
   | "background_work"
   | "background_work_unknown"
   | "coding_agent"
+  | "meeting"
   | "suspension_claim_unavailable"
   | "suspension_claim_changed";
 const BACKGROUND_WORK_MARKER_PREFIX = "/tmp/lares-background-";
@@ -536,6 +537,14 @@ export async function sleepComputerIfIdle(
     if (allowanceUsed) return;
     const run = await findComputerHoldingRun(deps.prisma, holder, activeControl && !limitReached);
     if (run) return run.status === "waiting_takeover" ? "takeover" : "computer_run";
+    // A bot recording a call from this computer keeps it up until the call ends.
+    if (
+      await deps.prisma.meetingSession.count({
+        where: { spaceId: holder.spaceId, ...meetingOnComputer(computerId) },
+      })
+    ) {
+      return "meeting";
+    }
   };
   const backgroundWorkCap = activeControl
     ? undefined
@@ -1087,6 +1096,11 @@ function loadComputer(prisma: PrismaClient, computerId: string) {
       updatedAt: true,
     },
   });
+}
+
+/** Meetings joined from a computer's own browser name it in their external id. */
+function meetingOnComputer(computerId: string) {
+  return { closedAt: null, externalId: { startsWith: `${computerId}:` } };
 }
 
 async function findComputerHoldingRun(

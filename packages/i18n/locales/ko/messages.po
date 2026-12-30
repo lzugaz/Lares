@@ -14028,6 +14028,10 @@ msgstr "이 봇에는 이름이 없습니다. 검토하여 이름을 지정하�
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "이 Bot은 별도 Linux 화면이 아니라 현재 컴퓨터에서 실행됩니다. 터미널과 파일 작업은 홈 폴더를 사용합니다."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "이 봇의 컴퓨터는 회의에 참여할 수 없습니다. Docker가 실행하는 것과 같은 Lares 컴퓨터가 필요합니다."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "이 봇의 답변이 키의 일일 한도에서 중단되었습니다. 내 키에는 별도의 한도가 적용됩니다."
@@ -14294,6 +14298,10 @@ msgstr "이 자동 실행은 연결된 서비스에서 새 이벤트를 확인�
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "이 서버는 비공개 주소의 모델을 차단합니다. 서버 소유자는 API와 워커에 MCP_ALLOW_PRIVATE_ENDPOINT=true를 설정하고 다시 시작하면 허용할 수 있습니다."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "이 서버는 음성을 텍스트로 변환할 수 없어 봇이 회의록을 작성할 수 없습니다."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

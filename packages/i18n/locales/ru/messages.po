@@ -14028,6 +14028,10 @@ msgstr "У этого бота нет имени. Проверьте его, ч�
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "Этот бот работает на этом компьютере, а не на рабочем столе Linux. Оболочка и файлы используют вашу домашнюю папку."
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "Компьютер этого бота не может подключаться к встречам. Нужен компьютер Lares, например тот, что запускает Docker."
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "Ответ бота остановился из-за дневного лимита его ключа. У вашего ключа свои лимиты."
@@ -14294,6 +14298,10 @@ msgstr "Эта задача проверяет подключённый серв
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "Этот сервер блокирует модели на частных адресах. Владелец сервера может разрешить их, задав MCP_ALLOW_PRIVATE_ENDPOINT=true для API и worker и перезапустив их."
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "Этот сервер не может преобразовывать речь в текст, поэтому боты не могут вести заметки встреч."
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

@@ -14029,6 +14029,10 @@ msgstr "此機器人沒有名稱。請檢查並為它命名。"
 msgid "This bot runs on this computer, not a Linux desktop. Shell and files use your home folder."
 msgstr "此機器人執行在這臺電腦上，而不是 Linux 桌面。Shell 和檔案使用你的主目錄。"
 
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This bot’s computer can’t join meetings. It needs a Lares computer, such as the one Docker runs."
+msgstr "此機器人的電腦無法加入會議。它需要一台 Lares 電腦，例如由 Docker 執行的電腦。"
+
 #: apps/mobile/lib/cards/run-error-presentation.ts
 msgid "This bot's reply stopped at its key's daily limit. Your own key has its own limits."
 msgstr "此機器人的回覆因其金鑰達到每日限額而停止。你自己的金鑰有獨立的限額。"
@@ -14295,6 +14299,10 @@ msgstr "此例行任務會檢查已連線的服務是否有新事件，並在找
 #: apps/web/src/pages/model-settings/local-model-setup.tsx
 msgid "This server blocks models on private addresses. The server's owner can allow them by setting MCP_ALLOW_PRIVATE_ENDPOINT=true on the API and worker, then restarting."
 msgstr "此伺服器會封鎖私有位址上的模型。伺服器擁有者可以在 API 和 worker 上設定 MCP_ALLOW_PRIVATE_ENDPOINT=true，然後重新啟動來允許。"
+
+#: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
+msgid "This server can’t turn speech into text, so bots can’t take meeting notes."
+msgstr "此伺服器無法將語音轉成文字，因此機器人無法記錄會議筆記。"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "This server cannot be assigned without a bot."

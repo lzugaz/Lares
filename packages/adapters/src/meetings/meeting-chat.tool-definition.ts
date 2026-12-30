@@ -18,3 +18,28 @@ export const meetingTranscriptTool: ConnectorTool = {
   inputSchema: z.toJSONSchema(meetingTranscriptArgs, { io: "input" }),
   readOnly: true,
 };
+
+export const JOIN_MEETING = "join_meeting";
+export const LEAVE_MEETING = "leave_meeting";
+
+export const joinMeetingArgs = z.object({ link: z.string().min(1).max(2_000) });
+
+export const meetingTools: ConnectorTool[] = [
+  {
+    name: JOIN_MEETING,
+    description:
+      "Join a meeting to take notes, only when the user asks you to in this chat and their message holds the link. You join as a listening guest named as a note taker; someone in the meeting has to let you in. Afterwards your summary and to-do list arrive in this chat. The user approves every join.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        link: { type: "string", description: "The meeting link from the user's message." },
+      },
+      required: ["link"],
+    },
+  },
+  {
+    name: LEAVE_MEETING,
+    description: "Leave the meeting you are in, when the user asks.",
+    inputSchema: { type: "object", properties: {} },
+  },
+];

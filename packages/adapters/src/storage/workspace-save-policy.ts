@@ -91,6 +91,8 @@ const exclusions = [
     kind: "directory",
   },
   { pattern: "go/pkg/mod", kind: "directory" },
+  // A meeting being recorded: its sound stays on this computer and the server's meeting folder.
+  { pattern: "\\.lares-meetings", kind: "directory" },
   { pattern: "(.*/)?([^/]*\\.log|core|core\\.[0-9]+)", kind: "file" },
   { pattern: `\\.browser-profiles/(.*/)?(${alternatives(browserDirectories)})`, kind: "any" },
   { pattern: `\\.browser-profiles/(.*/)?(${alternatives(browserFiles)})`, kind: "entry" },

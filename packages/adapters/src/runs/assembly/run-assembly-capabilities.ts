@@ -750,7 +750,7 @@ export async function selectRunTools(
     connected: ConnectedRun;
     turnContext: TurnContext;
     capabilities: RunCapabilities;
-    meetingTranscriptsAvailable?: boolean;
+    meetings?: { meetingTranscriptsAvailable: boolean; meetingJoinEnabled: boolean };
     media: RunMediaSources;
   },
 ) {
@@ -843,7 +843,7 @@ export async function selectRunTools(
       knowledgeFolders:
         (await userKnowledgeRoots(deps.prisma, run, { privateMemberUserId, ownerStartedRun }))
           .length > 0,
-      meetingTranscriptsAvailable: parts.meetingTranscriptsAvailable,
+      ...parts.meetings,
       memoryArchiveAvailable: parts.turnContext.memoryArchiveAvailable,
       computerAvailable,
       graphicalToolsAllowed,

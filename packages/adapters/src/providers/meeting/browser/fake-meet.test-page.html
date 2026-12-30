@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Fake meeting</title>
+<div id="root"></div>
+<script>
+  // A stand-in for a meeting page: the same labels and wording, driven by ?case=.
+  const scenario = new URLSearchParams(location.search).get("case") || "ended";
+  const root = document.getElementById("root");
+  const log = (event) => fetch(`/log?event=${encodeURIComponent(event)}`);
+  const later = (ms, work) => setTimeout(work, ms);
+  const say = (text) => {
+    root.innerHTML = "";
+    root.append(Object.assign(document.createElement("h1"), { textContent: text }));
+  };
+
+  async function sound() {
+    const audio = new AudioContext();
+    const tone = audio.createOscillator();
+    const out = audio.createMediaStreamDestination();
+    tone.connect(out);
+    tone.start();
+    const a = new RTCPeerConnection();
+    const b = new RTCPeerConnection();
+    a.onicecandidate = (e) => e.candidate && b.addIceCandidate(e.candidate);
+    b.onicecandidate = (e) => e.candidate && a.addIceCandidate(e.candidate);
+    a.addTrack(out.stream.getTracks()[0], out.stream);
+    await a.setLocalDescription();
+    await b.setRemoteDescription(a.localDescription);
+    await b.setLocalDescription();
+    await a.setRemoteDescription(b.localDescription);
+  }
+
+  function call() {
+    const people = scenario === "alone" ? 1 : 2;
+    root.innerHTML = `
+      ${Array.from({ length: people }, (_, i) => `<div data-participant-id="p${i}">Person ${i}</div>`).join("")}
+      <button aria-label="Chat with everyone">Chat</button>
+      <button aria-label="Leave call">Leave</button>`;
+    root.querySelector('[aria-label="Leave call"]').onclick = () => {
+      log("left");
+      say("You left the meeting");
+    };
+    root.querySelector('[aria-label="Chat with everyone"]').onclick = () => {
+      const box = document.createElement("textarea");
+      box.setAttribute("aria-label", "Send a message");
+      box.onkeydown = (e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        log(`chat:${box.value}`);
+        box.value = "";
+      };
+      root.append(box);
+    };
+    sound();
+    if (scenario === "ended") later(5000, () => say("The call has ended"));
+    if (scenario === "removed") later(3000, () => say("You've been removed from the meeting"));
+  }
+
+  function lobby() {
+    root.innerHTML = `
+      <input aria-label="Your name" />
+      <button aria-label="Turn off microphone">Mic</button>
+      <button>Ask to join</button>`;
+    const mic = root.querySelector('[aria-label="Turn off microphone"]');
+    mic.onclick = () => mic.setAttribute("aria-label", "Turn on microphone");
+    root.querySelector("button:last-of-type").onclick = async () => {
+      const name = root.querySelector("input").value;
+      const microphone = await navigator.permissions.query({ name: "microphone" });
+      log(`asked:${name}:${microphone.state}`);
+      say("Asking to join…");
+      if (scenario === "waiting") return;
+      later(2000, () => (scenario === "refused" ? say("Someone in the call denied your request to join") : call()));
+    };
+  }
+
+  if (scenario === "signin") say("Sign in to join this meeting");
+  else if (scenario === "changed") say("A page nobody has seen before");
+  else lobby();
+</script>

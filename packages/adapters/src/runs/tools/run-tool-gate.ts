@@ -458,7 +458,8 @@ export async function gateToolCall(
         checkerConfigured,
         newDestination: siteGate === "new",
         purchase: paying,
-        payClick: Boolean(purchase),
+        // Recording other people is consented to even where the space never asks.
+        payClick: Boolean(purchase) || name === "join_meeting",
       });
   if (plan === "deny") {
     await auditToolCall(ctx, name, "denied", {
