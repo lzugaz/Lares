@@ -8,7 +8,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { readWav } from "../../voice/local-speech/speech-audio.js";
 
 const run = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -98,9 +97,12 @@ describe.skipIf(!canRun)("the meeting recorder against a fake meeting page", () 
     expect(status).toMatchObject({ state: "ended", reason: "ended", chunks: chunks.length });
     expect(events).toEqual(["asked:Echo (Lares notes):denied", "chat:Echo is taking notes."]);
     expect(names).not.toContain("profile");
-    const samples = chunks.flatMap((chunk) => Array.from(readWav(chunk) ?? []));
+    // Past the 44-byte WAV header, 16-bit samples.
+    const samples = chunks.flatMap((chunk) =>
+      Array.from({ length: (chunk.length - 44) / 2 }, (_, i) => chunk.readInt16LE(44 + i * 2)),
+    );
     expect(samples.length).toBeGreaterThan(16_000);
-    expect(Math.max(...samples.map(Math.abs))).toBeGreaterThan(0.5);
+    expect(Math.max(...samples.map(Math.abs))).toBeGreaterThan(16_000);
   }, 60_000);
 
   it.each([
