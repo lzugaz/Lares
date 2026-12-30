@@ -2,7 +2,10 @@
 
 Send a bot a video from your computer or your phone.
 
-- **Computer:** drag it onto the chat, paste it, or use the attach button.
+- **Computer:** drag it onto the chat, paste it, or use the attach button. The camera button beside
+  it records one: **Record**, **Stop**, watch it back, then **Send** or **Discard**. **Record
+  screen** records a screen with your microphone instead. The camera is on only while the recorder is
+  open, and the microphone only while recording. A recording stops by itself at 5 minutes.
 - **iPhone and Android:** **+** → **Photo library** picks one; **+** → **Record video** records one in
   the system camera. The microphone is only used while you record.
 

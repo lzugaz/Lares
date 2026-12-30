@@ -18,6 +18,7 @@ import { Check, Code2, Copy, Download, FileText, Play, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useContext, useEffect, useEffectEvent, useRef, useState } from "react";
 import { speechRate } from "../../lib/calls/speech-rate-preference";
+import { readDuration } from "../../lib/composer/video-attachment";
 import { useCopyText } from "../../lib/copy-text";
 import type { ArtifactTarget } from "../../lib/pages/artifact-open";
 import {
@@ -522,7 +523,8 @@ function VideoArtifactPreview({ onDownload, ...props }: PlayableArtifactProps) {
             preload="auto"
             aria-label={name}
             aria-hidden={controls ? undefined : true}
-            onLoadedMetadata={(event) => setSeconds(event.currentTarget.duration)}
+            onLoadedMetadata={(event) => readDuration(event.currentTarget, setSeconds)}
+            onDurationChange={(event) => readDuration(event.currentTarget, setSeconds)}
             onError={playbackFailed}
             className="absolute inset-0 h-full w-full object-contain aria-hidden:pointer-events-none"
           />

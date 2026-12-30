@@ -2077,7 +2077,7 @@ msgid "Attach as file"
 msgstr "Dosya olarak ekle"
 
 #: apps/mobile/components/composer/thread-composer.tsx
-#: apps/web/src/pages/shell/composer/composer.tsx
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
 msgid "Attach file"
 msgstr "Dosya ekle"
 
@@ -5850,6 +5850,7 @@ msgstr "\"{name}\" rutini devre dışı bırakıldı"
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Discard"
 msgstr "Vazgeç"
 
@@ -7876,6 +7877,10 @@ msgstr "Lares"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Lares could not be reached to listen. Type instead."
 msgstr "Dinlemek için Lares'e ulaşılamadı. Yazın."
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Lares could not use the camera or microphone. Allow them for this app, then try again."
+msgstr "Lares kamerayı veya mikrofonu kullanamadı. Bu uygulama için izin verip tekrar deneyin."
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -11175,7 +11180,17 @@ msgstr "Yeniden bağlanmak, bu bağlantıyı kullanan ana model seçimini veya d
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "Yeniden bağlanmak, bu bağlantıyı kullanan ana model seçimini geri getirmez."
 
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record"
+msgstr "Kaydet"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record screen"
+msgstr "Ekranı kaydet"
+
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Record video"
 msgstr "Video kaydet"
 
@@ -12426,6 +12441,7 @@ msgstr "gönder"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
 msgstr "Gönder"
@@ -13391,6 +13407,7 @@ msgstr "Adımlar"
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "Durdur"
@@ -14588,6 +14605,7 @@ msgstr "Güvenilen siteler"
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/SharedPage.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 #: apps/web/src/pages/space/SpaceSearch.tsx

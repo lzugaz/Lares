@@ -25,6 +25,23 @@ export function videoSeconds(file: Blob): Promise<number | null> {
   });
 }
 
+const seeking = new WeakSet<HTMLVideoElement>();
+
+/**
+ * Tells a player's length, from `loadedmetadata` and `durationchange`. A WebM just recorded has
+ * none until its end has been looked for.
+ */
+export function readDuration(video: HTMLVideoElement, tell: (seconds: number) => void): void {
+  if (video.duration === Number.POSITIVE_INFINITY) {
+    seeking.add(video);
+    video.currentTime = Number.MAX_SAFE_INTEGER;
+    return;
+  }
+  if (!Number.isFinite(video.duration)) return;
+  if (seeking.delete(video)) video.currentTime = 0.1;
+  tell(video.duration);
+}
+
 const progress = new WeakMap<Blob, number>();
 const listeners = new Set<() => void>();
 

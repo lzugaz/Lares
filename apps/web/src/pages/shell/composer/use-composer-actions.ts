@@ -848,6 +848,7 @@ export function useComposerActions({
     activePendingAttachments,
     attachmentNotice,
     fileInputRef,
+    videoMaxBytes: videoMaxBytes(bootstrapMe),
     onAttachmentPick,
     removeAttachment,
     discardThreadAttachments,

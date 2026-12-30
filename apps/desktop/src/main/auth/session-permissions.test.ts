@@ -9,7 +9,7 @@ type RequestHandler = NonNullable<Parameters<Session["setPermissionRequestHandle
 type DisplayHandler = NonNullable<Parameters<Session["setDisplayMediaRequestHandler"]>[0]>;
 type CheckHandler = NonNullable<Parameters<Session["setPermissionCheckHandler"]>[0]>;
 
-function policyFixture(url = appUrl) {
+function policyFixture(url = appUrl, floating = false) {
   const setPermissionRequestHandler = vi.fn<Session["setPermissionRequestHandler"]>();
   const setPermissionCheckHandler = vi.fn<Session["setPermissionCheckHandler"]>();
   const setDisplayMediaRequestHandler = vi.fn<Session["setDisplayMediaRequestHandler"]>();
@@ -26,7 +26,11 @@ function policyFixture(url = appUrl) {
     getURL: vi.fn(() => url),
   } as unknown as WebContents;
   let app: { webContents: WebContents; url: string } | null = { webContents: contents, url };
-  installSessionPermissions(session, () => app);
+  installSessionPermissions(
+    session,
+    () => app,
+    () => (floating ? app : null),
+  );
   const requestHandler = setPermissionRequestHandler.mock.calls[0]?.[0] as RequestHandler;
   const checkHandler = setPermissionCheckHandler.mock.calls[0]?.[0] as CheckHandler;
   const displayHandler = setDisplayMediaRequestHandler.mock.calls[0]?.[0] as DisplayHandler;
@@ -162,16 +166,29 @@ describe("desktop session permissions", () => {
     expect(policy.check("media", { embeddingOrigin: url })).toBe(false);
   });
 
-  it.each<MediaAccessPermissionRequest["mediaTypes"]>([
-    undefined,
-    [],
-    ["video"],
-    ["audio", "video"],
-  ])("rejects camera and ambiguous media requests: %j", (mediaTypes) => {
-    expect(policyFixture().request("media", { mediaTypes })).toBe(false);
+  it.each<[NonNullable<MediaAccessPermissionRequest["mediaTypes"]>]>([
+    [["video"]],
+    [["audio", "video"]],
+  ])("gives the app the camera for a video message: %j", (mediaTypes) => {
+    expect(policyFixture().request("media", { mediaTypes })).toBe(true);
+    expect(policyFixture().check("media", { mediaType: "video" })).toBe(true);
   });
 
-  it.each([undefined, "video", "unknown"] as const)("rejects media checks for %s", (mediaType) => {
+  it("keeps the camera from the floating box, which only listens", () => {
+    const policy = policyFixture(appUrl, true);
+    expect(policy.request("media", { mediaTypes: ["audio"] })).toBe(true);
+    expect(policy.request("media", { mediaTypes: ["video"] })).toBe(false);
+    expect(policy.check("media", { mediaType: "video" })).toBe(false);
+  });
+
+  it.each<MediaAccessPermissionRequest["mediaTypes"]>([undefined, []])(
+    "rejects ambiguous media requests: %j",
+    (mediaTypes) => {
+      expect(policyFixture().request("media", { mediaTypes })).toBe(false);
+    },
+  );
+
+  it.each([undefined, "unknown"] as const)("rejects media checks for %s", (mediaType) => {
     expect(policyFixture().check("media", { mediaType })).toBe(false);
   });
 

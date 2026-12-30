@@ -2077,7 +2077,7 @@ msgid "Attach as file"
 msgstr "파일로 첨부"
 
 #: apps/mobile/components/composer/thread-composer.tsx
-#: apps/web/src/pages/shell/composer/composer.tsx
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
 msgid "Attach file"
 msgstr "파일 첨부"
 
@@ -5850,6 +5850,7 @@ msgstr "\"{name}\" 자동 실행을 비활성화했습니다"
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Discard"
 msgstr "버리기"
 
@@ -7876,6 +7877,10 @@ msgstr "Lares"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Lares could not be reached to listen. Type instead."
 msgstr "듣기 위해 Lares에 연결할 수 없었습니다. 직접 입력하세요."
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Lares could not use the camera or microphone. Allow them for this app, then try again."
+msgstr "Lares가 카메라 또는 마이크를 사용할 수 없습니다. 이 앱에 허용한 다음 다시 시도하세요."
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -11175,7 +11180,17 @@ msgstr "다시 연결해도 이 연결을 사용하는 기본 모델 선택이�
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "다시 연결해도 이 연결을 사용하는 기본 모델 선택은 복원되지 않습니다."
 
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record"
+msgstr "녹화"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record screen"
+msgstr "화면 녹화"
+
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Record video"
 msgstr "동영상 녹화"
 
@@ -12426,6 +12441,7 @@ msgstr "보내"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
 msgstr "보내기"
@@ -13391,6 +13407,7 @@ msgstr "실행 단계"
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "중지"
@@ -14588,6 +14605,7 @@ msgstr "신뢰할 수 있는 사이트"
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/SharedPage.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 #: apps/web/src/pages/space/SpaceSearch.tsx

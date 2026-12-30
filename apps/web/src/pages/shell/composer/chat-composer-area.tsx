@@ -154,6 +154,7 @@ export function ChatComposerArea({
         onRetryRun={composer.retryRun}
         sending={composer.sending}
         fileInputRef={composer.fileInputRef}
+        videoMaxBytes={composer.videoMaxBytes}
         onAttachmentPick={composer.onAttachmentPick}
         onRemoveAttachment={composer.removeAttachment}
         onSend={composer.sendMessage}

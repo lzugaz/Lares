@@ -38,6 +38,8 @@ test("large pasted text can stay inline or use the normal file upload", async ({
 
   // Both actions are reachable from the field without moving focus on paste.
   await composer.press("Shift+Tab");
+  // Past the record and attach buttons beside the field.
+  await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("button", { name: "Attach as file", exact: true })).toBeFocused();
@@ -60,6 +62,7 @@ test("large pasted text can stay inline or use the normal file upload", async ({
   await paste(log);
   await expect(choice).toBeVisible();
   await composer.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("button", { name: "Keep inline", exact: true })).toBeFocused();
   await page.keyboard.press("Enter");

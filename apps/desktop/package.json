@@ -98,7 +98,8 @@
       "entitlements": "assets/entitlements.mac.plist",
       "entitlementsInherit": "assets/entitlements.mac.plist",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Lares uses the microphone for dictation and voice calls with your bots.",
+        "NSMicrophoneUsageDescription": "Lares uses the microphone for dictation, voice calls and videos you record.",
+        "NSCameraUsageDescription": "Lares uses the camera when you record a video for a bot.",
         "NSSpeechRecognitionUsageDescription": "Lares turns what you say into text for dictation and voice calls with your bots."
       },
       "extraResources": [

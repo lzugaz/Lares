@@ -1,2 +1,3 @@
-"NSMicrophoneUsageDescription" = "Lares usa el micrófono para el dictado y las llamadas de voz con tus bots.";
+"NSMicrophoneUsageDescription" = "Lares usa el micrófono para el dictado, las llamadas de voz y los vídeos que grabas.";
+"NSCameraUsageDescription" = "Lares usa la cámara cuando grabas un vídeo para un bot.";
 "NSSpeechRecognitionUsageDescription" = "Lares convierte lo que dices en texto para el dictado y las llamadas de voz con tus bots.";
