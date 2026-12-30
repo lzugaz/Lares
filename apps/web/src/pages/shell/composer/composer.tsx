@@ -1,5 +1,6 @@
 import { useTimeout } from "@lares/chat-ui/hooks";
 import type { AgentSkillCatalogEntry, ThreadMessage } from "@lares/contracts";
+import { VIDEO_MAX_BYTES } from "@lares/contracts";
 import type { ComposerMention, ComposerMentionRange, SlashActionId } from "@lares/core";
 import {
   composerMentionQuery,
@@ -15,7 +16,7 @@ import {
 } from "@lares/core";
 import { Button } from "@lares/ui-web";
 import { useLingui } from "@lingui/react/macro";
-import { Box, Plus } from "lucide-react";
+import { Box } from "lucide-react";
 import type { ClipboardEvent, ComponentProps, ReactNode, RefObject } from "react";
 import {
   memo,
@@ -28,7 +29,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useCallSession } from "../../../lib/calls/call-session";
-import { attachmentPickerAccept } from "../../../lib/composer/attachment-picker-accept";
 import {
   appendComposerDraftText,
   beginComposerDraftSubmission,
@@ -53,6 +53,7 @@ import { ComposerReplyPreview } from "../chat/chat-context";
 import type { PendingAttachment } from "../chat/chat-shared";
 import { previewMessageText } from "../chat/chat-shared";
 import { isApplePlatform, isEditableTarget, primaryModifier } from "../shell-shortcuts";
+import { ComposerAttach } from "./composer-attach";
 import { ComposerError } from "./composer-error";
 import { ComposerChip, ComposerMentionHighlights } from "./composer-mentions";
 import {
@@ -73,7 +74,6 @@ import { useComposerTriggers } from "./use-composer-triggers";
 
 export const LARGE_PASTE_THRESHOLD = 4_000;
 
-const ATTACHMENT_ACCEPT = attachmentPickerAccept(navigator.userAgent);
 const COMPOSER_TEXT = "rk-scroll whitespace-pre-wrap break-words px-0.5 py-0.5 text-body-lg";
 const ComposerBody = memo(function Composer({
   artifactTarget,
@@ -95,6 +95,7 @@ const ComposerBody = memo(function Composer({
   onRetryRun,
   sending,
   fileInputRef,
+  videoMaxBytes = VIDEO_MAX_BYTES,
   onAttachmentPick,
   onRemoveAttachment,
   onSend,
@@ -134,6 +135,7 @@ const ComposerBody = memo(function Composer({
   onRetryRun?: () => void;
   sending: boolean;
   fileInputRef: RefObject<HTMLInputElement | null>;
+  videoMaxBytes?: number;
   onAttachmentPick: (files: FileList | readonly File[] | null) => boolean;
   onRemoveAttachment: (attachment: PendingAttachment) => void;
   onSend: (
@@ -443,6 +445,15 @@ const ComposerBody = memo(function Composer({
   function pickAttachments(files: FileList | readonly File[] | null) {
     if (!files?.length) return;
     if (onAttachmentPick(files)) markEdited();
+  }
+
+  /** Attaches the take and sends it with whatever is typed. */
+  function sendRecording(file: File) {
+    if (!onAttachmentPick([file])) return false;
+    markEdited();
+    queuedDictation.current = null;
+    setDictationSendDue(editRevision.current);
+    return true;
   }
 
   function updateDraft(
@@ -759,27 +770,15 @@ const ComposerBody = memo(function Composer({
             : "rounded-[20px] bg-popover shadow-sm"
         } ${grid.bar}`}
       >
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept={ATTACHMENT_ACCEPT}
-          className="hidden"
-          onChange={(event) => pickAttachments(event.target.files)}
-        />
-        <Button
-          ref={attachButtonRef}
-          variant="ghost"
-          size="icon"
-          aria-label={t`Attach file`}
+        <ComposerAttach
+          buttonsRef={attachButtonRef}
+          className={grid.secondRow}
           disabled={disabled}
-          onClick={() => fileInputRef.current?.click()}
-          className={`col-start-1 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${
-            grid.secondRow
-          }`}
-        >
-          <Plus size={16} strokeWidth={2} />
-        </Button>
+          videoMaxBytes={videoMaxBytes}
+          fileInputRef={fileInputRef}
+          onPickFiles={pickAttachments}
+          onSendVideo={sendRecording}
+        />
         <div
           ref={composerFieldRef}
           data-testid="composer-field"

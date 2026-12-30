@@ -2077,7 +2077,7 @@ msgid "Attach as file"
 msgstr "צירוף כקובץ"
 
 #: apps/mobile/components/composer/thread-composer.tsx
-#: apps/web/src/pages/shell/composer/composer.tsx
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
 msgid "Attach file"
 msgstr "צירוף קובץ"
 
@@ -5850,6 +5850,7 @@ msgstr "הרוטינה \"{name}\" הושבתה"
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Discard"
 msgstr "ביטול"
 
@@ -7876,6 +7877,10 @@ msgstr "Lares"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Lares could not be reached to listen. Type instead."
 msgstr "לא ניתן היה להגיע אל Lares כדי להקשיב. אפשר להקליד במקום."
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Lares could not use the camera or microphone. Allow them for this app, then try again."
+msgstr "Lares לא הצליח להשתמש במצלמה או במיקרופון. אשרו אותם לאפליקציה הזו ונסו שוב."
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -11175,7 +11180,17 @@ msgstr "חיבור מחדש לא ישחזר את בחירת המודל הראש�
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "חיבור מחדש לא ישחזר את בחירת המודל הראשי שמשתמשת בחיבור הזה."
 
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record"
+msgstr "הקלטה"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record screen"
+msgstr "הקלטת מסך"
+
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Record video"
 msgstr "הקלטת סרטון"
 
@@ -12426,6 +12441,7 @@ msgstr "שלח"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
 msgstr "שליחה"
@@ -13391,6 +13407,7 @@ msgstr "שלבים"
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "עצירה"
@@ -14588,6 +14605,7 @@ msgstr "אתרים מהימנים"
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/SharedPage.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 #: apps/web/src/pages/space/SpaceSearch.tsx

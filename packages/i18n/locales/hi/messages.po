@@ -2077,7 +2077,7 @@ msgid "Attach as file"
 msgstr "फ़ाइल के रूप में संलग्न करें"
 
 #: apps/mobile/components/composer/thread-composer.tsx
-#: apps/web/src/pages/shell/composer/composer.tsx
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
 msgid "Attach file"
 msgstr "फ़ाइल संलग्न करें"
 
@@ -5850,6 +5850,7 @@ msgstr "रूटीन \"{name}\" अक्षम किया गया"
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Discard"
 msgstr "छोड़ें"
 
@@ -7876,6 +7877,10 @@ msgstr "Lares"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Lares could not be reached to listen. Type instead."
 msgstr "सुनने के लिए Lares तक पहुँचा नहीं जा सका। टाइप करें।"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Lares could not use the camera or microphone. Allow them for this app, then try again."
+msgstr "Lares कैमरे या माइक्रोफ़ोन का उपयोग नहीं कर सका। इस ऐप के लिए उनकी अनुमति दें, फिर दोबारा कोशिश करें।"
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -11175,7 +11180,17 @@ msgstr "फिर से कनेक्ट करने पर इस कने
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "फिर से कनेक्ट करने पर इस कनेक्शन का उपयोग करने वाला मुख्य मॉडल विकल्प बहाल नहीं होगा।"
 
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record screen"
+msgstr "स्क्रीन रिकॉर्ड करें"
+
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Record video"
 msgstr "वीडियो रिकॉर्ड करें"
 
@@ -12426,6 +12441,7 @@ msgstr "भेजो"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
 msgstr "भेजें"
@@ -13391,6 +13407,7 @@ msgstr "चरण"
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "रोकें"
@@ -14588,6 +14605,7 @@ msgstr "विश्वसनीय साइटें"
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/SharedPage.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 #: apps/web/src/pages/space/SpaceSearch.tsx

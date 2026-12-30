@@ -2071,7 +2071,7 @@ msgid "Attach as file"
 msgstr "แนบเป็นไฟล์"
 
 #: apps/mobile/components/composer/thread-composer.tsx
-#: apps/web/src/pages/shell/composer/composer.tsx
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
 msgid "Attach file"
 msgstr "แนบไฟล์"
 
@@ -5844,6 +5844,7 @@ msgstr "ปิดใช้รูทีน “{name}” แล้ว"
 #: apps/mobile/components/cards/OutgoingDraftCard.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/pages/routines/RoutineEditor.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Discard"
 msgstr "ละทิ้ง"
 
@@ -7870,6 +7871,10 @@ msgstr "Lares"
 #: apps/web/src/pages/ask-screen/AskScreenPage.tsx
 msgid "Lares could not be reached to listen. Type instead."
 msgstr "ติดต่อ Lares เพื่อฟังไม่ได้ พิมพ์แทน"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Lares could not use the camera or microphone. Allow them for this app, then try again."
+msgstr "Lares ใช้กล้องหรือไมโครโฟนไม่ได้ โปรดอนุญาตให้แอปนี้ใช้ แล้วลองอีกครั้ง"
 
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -11169,7 +11174,17 @@ msgstr "การเชื่อมต่อใหม่จะไม่กู้
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "การเชื่อมต่อใหม่จะไม่กู้คืนตัวเลือกโมเดลหลักที่ใช้การเชื่อมต่อนี้"
 
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record"
+msgstr "อัด"
+
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
+msgid "Record screen"
+msgstr "อัดหน้าจอ"
+
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+#: apps/web/src/pages/shell/composer/composer-attach.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 msgid "Record video"
 msgstr "อัดวิดีโอ"
 
@@ -12420,6 +12435,7 @@ msgstr "ส่ง"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 #: apps/web/src/components/phone-calls/PhoneCallCard.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Send"
 msgstr "ส่ง"
@@ -13385,6 +13401,7 @@ msgstr "ขั้นตอน"
 #: apps/web/src/pages/live/LivePage.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Stop"
 msgstr "หยุด"
@@ -14582,6 +14599,7 @@ msgstr "เว็บไซต์ที่เชื่อถือ"
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/SharedPage.tsx
 #: apps/web/src/pages/shell/composer/composer-error.tsx
+#: apps/web/src/pages/shell/composer/video-recorder.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/ActivityList.tsx
 #: apps/web/src/pages/space/SpaceSearch.tsx

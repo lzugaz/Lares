@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - **Send a video to a bot.** Drag or paste one on the computer, or pick or record one on the phone, up to 64 MiB and 5 minutes. The bot gets a few still pictures and the words spoken with their times, worked out on your own computer, and can look closer at part of it on its computer. A model that cannot see pictures gets the words and says it has not seen the video. In the chat a video shows its length and plays where your device can play it. [Videos](docs/videos.md).
+- **Record a video on the computer.** The camera button in the message box records from your webcam, or your screen, with your voice. The desktop app needs its next version for this.
 
 ### Changed
 

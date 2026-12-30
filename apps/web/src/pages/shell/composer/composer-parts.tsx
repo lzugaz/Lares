@@ -7,7 +7,7 @@ import { useLingui } from "@lingui/react/macro";
 import { ArrowUp, Box, Paperclip, Settings, Square, X } from "lucide-react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { useState } from "react";
-import { useUploadProgress } from "../../../lib/composer/video-attachment";
+import { readDuration, useUploadProgress } from "../../../lib/composer/video-attachment";
 import type { PendingAttachment } from "../chat/chat-shared";
 import { MentionOptionIcon, slashActionLabel } from "./composer-mentions";
 import type { useHoldToTalk } from "./hold-to-talk";
@@ -81,7 +81,8 @@ function AttachmentVideoThumb({ url, file }: { url: string; file: File }) {
             playsInline
             preload="metadata"
             aria-hidden
-            onLoadedMetadata={(event) => setSeconds(event.currentTarget.duration)}
+            onLoadedMetadata={(event) => readDuration(event.currentTarget, setSeconds)}
+            onDurationChange={(event) => readDuration(event.currentTarget, setSeconds)}
             className="pointer-events-none h-8 w-12 rounded-md bg-background object-cover"
           />
         </DialogTrigger>

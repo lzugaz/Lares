@@ -1,2 +1,3 @@
-"NSMicrophoneUsageDescription" = "Lares używa mikrofonu do dyktowania i rozmów głosowych z Twoimi botami.";
+"NSMicrophoneUsageDescription" = "Lares używa mikrofonu do dyktowania, rozmów głosowych i nagrywanych filmów.";
+"NSCameraUsageDescription" = "Lares używa aparatu, gdy nagrywasz film dla bota.";
 "NSSpeechRecognitionUsageDescription" = "Lares zamienia mowę na tekst podczas dyktowania i rozmów głosowych z Twoimi botami.";
