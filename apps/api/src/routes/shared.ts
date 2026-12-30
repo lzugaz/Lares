@@ -15,6 +15,7 @@ import {
 import type { Actor, Me } from "@lares/contracts";
 import {
   AccountChatPreferencesSchema,
+  attachmentLimitFor,
   attachmentMaxBytes,
   attachmentMaxCount,
   canonicalPiProviderId,
@@ -76,6 +77,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
     phoneCallsEnabled: true,
     navLinks: deps.env.navLinks ?? [],
     maxUploadSizeBytes: attachmentMaxBytes(deps.env),
+    maxVideoUploadSizeBytes: attachmentLimitFor("video/mp4", attachmentMaxBytes(deps.env)),
     maxAttachmentsPerMessage: attachmentMaxCount(deps.env),
     userId: actor.userId,
     email: user.email,

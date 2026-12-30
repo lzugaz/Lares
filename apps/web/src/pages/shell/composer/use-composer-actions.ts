@@ -12,9 +12,12 @@ import {
   attachmentMaxCount,
   attachmentSizeLabel,
   isAttachmentImageMimeType,
+  isAttachmentVideoMimeType,
   MAX_REPLY_QUOTES,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
+  VIDEO_MAX_SECONDS,
+  videoMaxBytes,
 } from "@lares/contracts";
 import type { ComposerMention } from "@lares/core";
 import {
@@ -48,6 +51,7 @@ import {
   withPendingSends,
 } from "../../../lib/composer/pending-send";
 import { canPrepareImage, prepareImage } from "../../../lib/composer/prepare-image";
+import { setUploadProgress, videoSeconds } from "../../../lib/composer/video-attachment";
 import { uploadArtifactFile } from "../../../lib/pages/artifact-open";
 import type { PageSession } from "../../../lib/pages/pages";
 import { requestBrowserNotificationPermission } from "../../../lib/platform/browser-notifications";
@@ -419,6 +423,19 @@ export function useComposerActions({
     },
     [t],
   );
+  /** A video's length is only known once the browser has read it, so it is checked after. */
+  const refuseLongVideo = useCallback(
+    async (attachment: PendingAttachment) => {
+      const seconds = await videoSeconds(attachment.file);
+      if (seconds === null || seconds <= VIDEO_MAX_SECONDS + 1) return;
+      revokePendingAttachmentPreviews([attachment]);
+      setPendingAttachments((current) => current.filter((item) => item.id !== attachment.id));
+      const name = attachment.file.name;
+      const minutes = VIDEO_MAX_SECONDS / 60;
+      setAttachmentNotice(t`${name} is longer than ${minutes} minutes. Send a shorter video.`);
+    },
+    [t],
+  );
   const onAttachmentPick = useCallback(
     (files: FileList | readonly File[] | null) => {
       const threadKey = activeGroupId.current ?? botAttachmentKey(activeBotId.current);
@@ -432,14 +449,14 @@ export function useComposerActions({
           skipped.push(t`${file.name} (max ${ATTACHMENT_MAX_COUNT} attachments)`);
           continue;
         }
+        const mimeType = inferAttachmentMimeType(file.name, file.type);
+        const video = mimeType !== null && isAttachmentVideoMimeType(mimeType);
+        const maxBytes = video ? videoMaxBytes(bootstrapMe) : attachmentMaxBytes(bootstrapMe);
         // Raster photos get a chance to shrink before server-side size validation.
-        if (file.size > attachmentMaxBytes(bootstrapMe) && !canPrepareImage(file)) {
-          skipped.push(
-            t`${file.name} (over ${attachmentSizeLabel(attachmentMaxBytes(bootstrapMe))})`,
-          );
+        if (file.size > maxBytes && !canPrepareImage(file)) {
+          skipped.push(t`${file.name} (over ${attachmentSizeLabel(maxBytes)})`);
           continue;
         }
-        const mimeType = inferAttachmentMimeType(file.name, file.type);
         if (!mimeType) {
           skipped.push(file.name);
           continue;
@@ -450,15 +467,17 @@ export function useComposerActions({
           threadKey,
           file,
           // Only types a browser shows inline get a preview; a HEIC photo would be a broken image.
-          previewUrl: isAttachmentImageMimeType(mimeType) ? URL.createObjectURL(file) : undefined,
+          previewUrl:
+            video || isAttachmentImageMimeType(mimeType) ? URL.createObjectURL(file) : undefined,
         });
+        if (video) void refuseLongVideo(next[next.length - 1]!);
       }
       if (next.length) setPendingAttachments((current) => [...current, ...next]);
       setAttachmentNotice(skipped.length ? t`Skipped ${skipped.join(", ")}` : null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       return next.length > 0;
     },
-    [pendingAttachments, bootstrapMe, t],
+    [pendingAttachments, bootstrapMe, refuseLongVideo, t],
   );
   useEffect(() => {
     if (!pendingAttachments.length) uploadedSendArtifacts.current.clear();
@@ -654,7 +673,10 @@ export function useComposerActions({
               ...(groupTarget || !expectedThreadId ? {} : { expectedThreadId }),
             },
             spaceId,
-          );
+            isAttachmentVideoMimeType(mimeType)
+              ? (sent) => setUploadProgress(pending.file, sent)
+              : undefined,
+          ).finally(() => setUploadProgress(pending.file, undefined));
           uploaded.set(pending.file, artifact.id);
           artifactIds.push(artifact.id);
         }

@@ -7,6 +7,7 @@ import { Channel, ChannelClosedError } from "./channel.js";
 import { fetchOverStream } from "./http.js";
 import type { KeyPair, RandomBytes } from "./noise.js";
 import { Handshake } from "./noise.js";
+import { paced } from "./pace.js";
 import {
   HANDSHAKE_MODE,
   handshakePrologue,
@@ -242,11 +243,13 @@ export class ComputerConnection {
         }
         clearTimeout(timer);
         const { send, receive } = handshake.result!;
+        const pace = path === "relay" ? paced((bytes) => socket.send(bytes)) : null;
         const channel = new Channel({
           send,
           receive,
-          transmit: (bytes) => socket.send(bytes),
+          transmit: pace ? pace.send : (bytes) => socket.send(bytes),
           close: () => {
+            pace?.stop();
             socket.close();
             if (link) this.drop(link);
           },

@@ -1,5 +1,10 @@
 import type { MenuAction } from "@expo/ui/community/menu";
-import { attachmentMaxBytes, attachmentMaxCount } from "@lares/contracts";
+import {
+  attachmentMaxBytes,
+  attachmentMaxCount,
+  VIDEO_MAX_SECONDS,
+  videoMaxBytes,
+} from "@lares/contracts";
 import { attachmentsForThread } from "@lares/core";
 import { ph, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -12,9 +17,13 @@ import {
   pickDocuments,
   pickFromLibrary,
   readDroppedFiles,
+  recordVideo,
   takePhoto,
 } from "../../composer/pick-attachments";
-import { attachmentCountSkipReason } from "../../composer/pick-attachments-filter";
+import {
+  attachmentCountSkipReason,
+  VIDEO_TOO_LONG_REASON,
+} from "../../composer/pick-attachments-filter";
 import { useFileDrop } from "../../composer/use-file-drop";
 
 export type PendingAttachment = PickedAttachment & { threadKey: string };
@@ -51,6 +60,9 @@ function formatAttachmentSkip(item: { name: string; reason: string }): string {
   if (maxMatch) {
     return t`${name} (max ${ph({ count: maxMatch[1] ?? "" })} attachments)`;
   }
+  if (item.reason === VIDEO_TOO_LONG_REASON) {
+    return t`${name} (longer than ${ph({ minutes: VIDEO_MAX_SECONDS / 60 })} minutes)`;
+  }
   if (item.reason === "could not read") return t`${name} (could not read)`;
   return `${name} (${item.reason})`;
 }
@@ -66,7 +78,11 @@ export function useThreadAttachments({
   botId?: string;
   groupId?: string;
   readOnly: boolean;
-  uploadConfig?: { maxUploadSizeBytes?: number; maxAttachmentsPerMessage?: number };
+  uploadConfig?: {
+    maxUploadSizeBytes?: number;
+    maxVideoUploadSizeBytes?: number;
+    maxAttachmentsPerMessage?: number;
+  };
   /** The chat's draft key; unsent attachments stay under it between visits to the chat. */
   draftScope?: ComposerDraftScope;
 }) {
@@ -122,12 +138,14 @@ export function useThreadAttachments({
   const attachActions: MenuAction[] = [
     { id: "library", title: t`Photo library`, image: "photo.on.rectangle" },
     { id: "camera", title: t`Camera`, image: "camera" },
+    { id: "video", title: t`Record video`, image: "video" },
     { id: "file", title: t`File`, image: "doc" },
   ];
 
   function attachFrom(source: string) {
     if (source === "library") void addAttachments(pickFromLibrary);
     else if (source === "camera") void addAttachments(takePhoto);
+    else if (source === "video") void addAttachments(recordVideo);
     else if (source === "file") void addAttachments(pickDocuments);
   }
 
@@ -136,6 +154,7 @@ export function useThreadAttachments({
       existingCount: number,
       maxBytes: number,
       maxCount: number,
+      videoBytes: number,
     ) => Promise<{
       attachments: PickedAttachment[];
       skipped: Array<{ name: string; reason: string }>;
@@ -149,6 +168,7 @@ export function useThreadAttachments({
         activePendingAttachments.length,
         attachmentMaxBytes(uploadConfig),
         attachmentMaxCount(uploadConfig),
+        videoMaxBytes(uploadConfig),
       );
     } catch (error) {
       // A picker that fails to open reports it instead of rejecting unhandled.
@@ -189,13 +209,14 @@ export function useThreadAttachments({
   useFileDrop(
     threadKey ?? null,
     ({ files, skipped }) => {
-      void addAttachments((count, maxBytes, maxCount) =>
-        readDroppedFiles(files, count, maxBytes, skipped, maxCount),
+      void addAttachments((count, maxBytes, maxCount, videoBytes) =>
+        readDroppedFiles(files, count, maxBytes, skipped, maxCount, videoBytes),
       );
     },
     {
       enabled: !readOnly && Boolean(groupId ?? botId),
-      maxBytes: attachmentMaxBytes(uploadConfig),
+      // The native copy has one limit; the reader holds other files to theirs.
+      maxBytes: Math.max(attachmentMaxBytes(uploadConfig), videoMaxBytes(uploadConfig)),
       maxFiles: attachmentMaxCount(uploadConfig),
     },
   );

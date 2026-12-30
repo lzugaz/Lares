@@ -11,18 +11,21 @@ export default function VideoPlayer({
   autoPlay,
   preview,
   onError,
+  onDuration,
 }: {
   uri: string;
   name: string;
   autoPlay?: boolean;
   preview?: boolean;
   onError?: () => void;
+  onDuration?: (seconds: number) => void;
 }) {
   const focused = useIsFocused();
   const player = useVideoPlayer(uri);
   const started = useRef(false);
   useEventListener(player, "statusChange", ({ status }) => {
     if (status === "error") onError?.();
+    if (status === "readyToPlay" && player.duration > 0) onDuration?.(player.duration);
   });
   useEffect(() => {
     if (!focused) player.pause();

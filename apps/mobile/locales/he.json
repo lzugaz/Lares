@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares משתמשת במצלמה כדי לסרוק את קוד הצימוד של המחשב שלך ולצרף תמונות להודעה.",
+    "NSCameraUsageDescription": "Lares משתמש במצלמה כדי לסרוק את קוד השיוך של המחשב שלך וכדי לצרף תמונות וסרטונים להודעה.",
     "NSPhotoLibraryUsageDescription": "Lares משתמשת בספריית התמונות שלך כדי שתוכל לצרף תמונות להודעה.",
     "NSPhotoLibraryAddUsageDescription": "Lares שומרת בספריית התמונות שלך תמונות וסרטונים שהורדת.",
     "NSLocalNetworkUsageDescription": "Lares מתחברת לשרת Lares באירוח עצמי ברשת המקומית שלכם.",
-    "NSMicrophoneUsageDescription": "Lares משתמשת במיקרופון כשאתה מכתיב הודעה.",
+    "NSMicrophoneUsageDescription": "Lares משתמש במיקרופון כשמכתיבים הודעה או מקליטים סרטון.",
     "NSSpeechRecognitionUsageDescription": "Lares הופכת את הדיבור שלך לטקסט של ההודעה."
   }
 }

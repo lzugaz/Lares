@@ -147,7 +147,7 @@ msgid "{0} (max {ATTACHMENT_MAX_COUNT} attachments)"
 msgstr "{0} (máx. {ATTACHMENT_MAX_COUNT} archivos adjuntos)"
 
 #. placeholder {0}: file.name
-#. placeholder {1}: attachmentSizeLabel(attachmentMaxBytes(bootstrapMe))
+#. placeholder {1}: attachmentSizeLabel(maxBytes)
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "{0} (over {1})"
 msgstr "{0} (más de {1})"
@@ -515,6 +515,10 @@ msgid "{name} (deleted)"
 msgstr "{name} (eliminado)"
 
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "{name} (longer than {minutes} minutes)"
+msgstr "{name} (más de {minutes} minutos)"
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
 msgid "{name} (max {count} attachments)"
 msgstr "{name} (máx. {count} archivos adjuntos)"
 
@@ -567,6 +571,10 @@ msgstr "{name} falló"
 #: apps/web/src/lib/platform/browser-notifications.ts
 msgid "{name} finished"
 msgstr "{name} terminó"
+
+#: apps/web/src/pages/shell/composer/use-composer-actions.ts
+msgid "{name} is longer than {minutes} minutes. Send a shorter video."
+msgstr "{name} dura más de {minutes} minutos. Envía un vídeo más corto."
 
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
@@ -11166,6 +11174,10 @@ msgstr "Volver a conectar no restaurará el modelo principal elegido ni otras el
 #: packages/i18n/src/model-disconnect.ts
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "Volver a conectar no restaurará el modelo principal elegido que usa esta conexión."
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "Record video"
+msgstr "Grabar vídeo"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Recording may have started, but the view could not refresh"

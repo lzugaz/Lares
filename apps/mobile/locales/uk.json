@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares використовує камеру, щоб сканувати код сполучення комп’ютера й додавати фото до повідомлення.",
+    "NSCameraUsageDescription": "Lares використовує камеру, щоб сканувати код створення пари комп’ютера та додавати фото й відео до повідомлення.",
     "NSPhotoLibraryUsageDescription": "Lares використовує вашу фототеку, щоб ви могли додавати зображення до повідомлення.",
     "NSPhotoLibraryAddUsageDescription": "Lares зберігає завантажені фото й відео у вашу фототеку.",
     "NSLocalNetworkUsageDescription": "Lares з'єднується з вашим власним сервером Lares у локальній мережі.",
-    "NSMicrophoneUsageDescription": "Lares використовує мікрофон, коли ви диктуєте повідомлення.",
+    "NSMicrophoneUsageDescription": "Lares використовує мікрофон, коли ви диктуєте повідомлення або записуєте відео.",
     "NSSpeechRecognitionUsageDescription": "Lares перетворює ваше мовлення на текст повідомлення."
   }
 }

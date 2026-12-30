@@ -1,3 +1,4 @@
+import { attachmentLimitFor } from "@lares/contracts";
 import { databaseOutage } from "@lares/db";
 import { enrichLogContext } from "@lares/logging";
 import { getRouter, isProcedure, onError } from "@orpc/server";
@@ -41,13 +42,16 @@ export function mountRpcRoute(
     }),
   );
   const limitRpcBody = rpcBodyLimit(env.maxUploadSizeBytes);
+  // Only the file upload call may carry a whole video.
+  const limitUploadBody = rpcBodyLimit(attachmentLimitFor("video/mp4", env.maxUploadSizeBytes));
   app.use("/rpc/*", async (c, next) => {
     if (crossSiteCookieRequest(c.req.raw, env)) {
       return c.json({ error: "Request origin is not allowed." }, 403);
     }
     const session = await requestSession(c.req.raw);
     const actor = session?.actor ?? null;
-    const tooLarge = await limitRpcBody(c, actor !== null);
+    const limit = c.req.path === "/rpc/artifacts/create" ? limitUploadBody : limitRpcBody;
+    const tooLarge = await limit(c, actor !== null);
     if (tooLarge) return tooLarge;
     if (actor) {
       enrichLogContext({ "user.id": actor.userId, "space.id": actor.spaceId });

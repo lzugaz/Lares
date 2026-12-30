@@ -11,9 +11,11 @@ import {
   ARTIFACT_DESCRIPTION_MAX_LENGTH,
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
+  attachmentLimitFor,
   attachmentMaxCount,
   attachmentSizeLabel,
   HISTORY_ATTACHMENTS_PER_RESPONSE,
+  isAttachmentVideoMimeType,
   MCP_APP_MIME_TYPE,
   stepScreenshotMimeType,
 } from "@lares/contracts";
@@ -200,10 +202,9 @@ export async function listCurrentTurnFiles(
   return attached.map((block) => {
     const row = byId.get(block.artifactId);
     if (!row) throw new Error(`Attached file is unavailable: ${block.name}`);
-    if (row.size > (deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES)) {
-      throw new Error(
-        `Attached file exceeds the ${attachmentSizeLabel(deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES)} limit: ${row.name}`,
-      );
+    const limit = attachmentLimitFor(row.mimeType, deps.maxUploadSizeBytes);
+    if (row.size > limit) {
+      throw new Error(`Attached file exceeds the ${attachmentSizeLabel(limit)} limit: ${row.name}`);
     }
     return threadFileMetadata(row);
   });
@@ -258,17 +259,27 @@ async function materializeThreadFiles(
       : false;
     if (!exists) {
       const bytes = await deps.artifacts.get(row.storageKey, input.context);
-      if (bytes.byteLength > (deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES)) {
+      const limit = attachmentLimitFor(row.mimeType, deps.maxUploadSizeBytes);
+      if (bytes.byteLength > limit) {
         throw new Error(
-          `Attached file exceeds the ${attachmentSizeLabel(deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES)} limit: ${row.name}`,
+          `Attached file exceeds the ${attachmentSizeLabel(limit)} limit: ${row.name}`,
         );
       }
       input.markWorkspaceDirty?.();
-      await deps.sandbox.writeFile(
-        await input.computer(),
-        { path: workspacePath, content: bytes },
-        input.context,
-      );
+      try {
+        await deps.sandbox.writeFile(
+          await input.computer(),
+          { path: workspacePath, content: bytes },
+          input.context,
+        );
+      } catch (error) {
+        // Some computers take only small files. A video is still seen without a copy there.
+        if (input.context.signal.aborted || !isAttachmentVideoMimeType(row.mimeType)) throw error;
+        getLogger().warn("video not copied to the computer", {
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        continue;
+      }
     }
     materialized.push(metadata);
   }
@@ -384,11 +395,10 @@ export async function listRecentThreadFiles(
   const blocks = recentAttachmentBlocks(history, messages, input);
   if (!blocks.length) return [];
   const byId = await attachedArtifacts(deps.prisma, blocks, input.context);
-  const limit = deps.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES;
   return blocks
     .flatMap((block) => {
       const row = byId.get(block.artifactId);
-      if (!row || row.size > limit) return [];
+      if (!row || row.size > attachmentLimitFor(row.mimeType, deps.maxUploadSizeBytes)) return [];
       return [threadFileMetadata(row)];
     })
     .slice(0, attachmentMaxCount(deps));

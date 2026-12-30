@@ -6,6 +6,7 @@ import type { Actor } from "@lares/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
+  attachmentLimitFor,
   attachmentMaxCount,
   attachmentSizeLabel,
   isAttachmentArchiveMimeType,
@@ -75,7 +76,10 @@ export async function createOwnedArtifact(
   );
   if (replayed) return createdArtifact(replayed);
   const mimeType = resolveOwnedAttachmentMimeType(input.name, input.mimeType);
-  const bytes = decodeAttachmentBase64(input.contentBase64, deps.maxUploadSizeBytes);
+  const bytes = decodeAttachmentBase64(
+    input.contentBase64,
+    attachmentLimitFor(mimeType, deps.maxUploadSizeBytes),
+  );
   return storeOwnedArtifact(deps, actor, { ...input, mimeType, bytes });
 }
 
@@ -108,12 +112,13 @@ export async function createOwnedArtifactStream(
   };
   let size = 0;
   const hasher = createHash("sha256");
+  const maxBytes = attachmentLimitFor(mimeType, deps.maxUploadSizeBytes);
   const bounded = async function* () {
     for await (const chunk of input.bytes) {
       size += chunk.byteLength;
-      if (size > deps.maxUploadSizeBytes)
+      if (size > maxBytes)
         throw new AttachmentValidationError(
-          `Attachment exceeds the ${attachmentSizeLabel(deps.maxUploadSizeBytes)} limit`,
+          `Attachment exceeds the ${attachmentSizeLabel(maxBytes)} limit`,
         );
       hasher.update(chunk);
       yield chunk;

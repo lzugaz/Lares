@@ -26,22 +26,45 @@ export async function uploadArtifactFile(
   file: Blob,
   meta: { name: string; mimeType: string; clientNonce: string; expectedThreadId?: string },
   spaceId: string | null,
+  /** Told how much has gone, from 0 to 1, for a file large enough to wait for. */
+  onProgress?: (sent: number) => void,
 ): Promise<{ id: string }> {
   const { name, ...rest } = meta;
   const params = new URLSearchParams({ ...target, ...rest });
-  return readArtifactResponse(
-    await fetch(`/api/artifacts?${params}`, {
-      method: "POST",
-      headers: withSpaceHeaders(
-        {
-          "content-type": "application/octet-stream",
-          "x-lares-file-name": encodeURIComponent(name),
-        },
-        spaceId,
-      ),
-      body: file,
-    }),
-  ).then((response) => response.json());
+  const url = `/api/artifacts?${params}`;
+  const headers = withSpaceHeaders(
+    {
+      "content-type": "application/octet-stream",
+      "x-lares-file-name": encodeURIComponent(name),
+    },
+    spaceId,
+  );
+  const response = onProgress
+    ? await postWithProgress(url, headers, file, onProgress)
+    : await fetch(url, { method: "POST", headers, body: file });
+  return (await readArtifactResponse(response)).json();
+}
+
+/** `fetch` reports no upload progress, so this one request goes by XMLHttpRequest. */
+function postWithProgress(
+  url: string,
+  headers: Headers,
+  body: Blob,
+  onProgress: (sent: number) => void,
+): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open("POST", url);
+    for (const [key, value] of headers) request.setRequestHeader(key, value);
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress(event.loaded / event.total);
+    };
+    request.onload = () =>
+      resolve(new Response(request.responseText || null, { status: request.status }));
+    request.onerror = () => reject(new TypeError("Failed to fetch"));
+    request.onabort = () => reject(new DOMException("Aborted", "AbortError"));
+    request.send(body);
+  });
 }
 
 export async function fetchArtifactBlob(target: ArtifactTarget, artifactId: string): Promise<Blob> {

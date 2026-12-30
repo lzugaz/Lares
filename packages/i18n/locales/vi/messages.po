@@ -147,7 +147,7 @@ msgid "{0} (max {ATTACHMENT_MAX_COUNT} attachments)"
 msgstr "{0} (tối đa {ATTACHMENT_MAX_COUNT} tệp đính kèm)"
 
 #. placeholder {0}: file.name
-#. placeholder {1}: attachmentSizeLabel(attachmentMaxBytes(bootstrapMe))
+#. placeholder {1}: attachmentSizeLabel(maxBytes)
 #: apps/web/src/pages/shell/composer/use-composer-actions.ts
 msgid "{0} (over {1})"
 msgstr "{0} (vượt {1})"
@@ -515,6 +515,10 @@ msgid "{name} (deleted)"
 msgstr "{name} (đã xoá)"
 
 #: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "{name} (longer than {minutes} minutes)"
+msgstr "{name} (dài hơn {minutes} phút)"
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
 msgid "{name} (max {count} attachments)"
 msgstr "{name} (tối đa {count} tệp đính kèm)"
 
@@ -567,6 +571,10 @@ msgstr "{name} thất bại"
 #: apps/web/src/lib/platform/browser-notifications.ts
 msgid "{name} finished"
 msgstr "{name} hoàn tất"
+
+#: apps/web/src/pages/shell/composer/use-composer-actions.ts
+msgid "{name} is longer than {minutes} minutes. Send a shorter video."
+msgstr "{name} dài hơn {minutes} phút. Hãy gửi video ngắn hơn."
 
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{name} is working"
@@ -11166,6 +11174,10 @@ msgstr "Kết nối lại sẽ không khôi phục lựa chọn mô hình chính
 #: packages/i18n/src/model-disconnect.ts
 msgid "Reconnecting will not restore the main model choice that uses this connection."
 msgstr "Kết nối lại sẽ không khôi phục lựa chọn mô hình chính dùng kết nối này."
+
+#: apps/mobile/lib/thread/send/thread-attachments.ts
+msgid "Record video"
+msgstr "Quay video"
 
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Recording may have started, but the view could not refresh"

@@ -696,7 +696,7 @@ export const MessageView = memo(function MessageView({
             return (
               <div
                 key={i}
-                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex max-w-full ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <ArtifactFileCard
                   target={artifactTarget}

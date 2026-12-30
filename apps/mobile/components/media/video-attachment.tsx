@@ -1,3 +1,4 @@
+import { videoClock } from "@lares/contracts";
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { useContext, useEffect, useEffectEvent, useRef, useState } from "react";
@@ -33,6 +34,7 @@ function InlineVideo({ target, artifactId, mimeType, name, pressableProps }: Vid
     { status: "idle" | "loading" | "error" } | { status: "ready"; uri: string }
   >({ status: "idle" });
   const [playRequested, setPlayRequested] = useState(false);
+  const [seconds, setSeconds] = useState<number>();
   const loading = useRef(false);
   const frame = useRef<ViewInstance>(null);
   const viewport = useContext(ThreadMediaViewportContext);
@@ -87,6 +89,7 @@ function InlineVideo({ target, artifactId, mimeType, name, pressableProps }: Vid
               name={name}
               autoPlay={playing}
               preview={!playing}
+              onDuration={setSeconds}
               onError={() => setState({ status: "error" })}
             />
           </View>
@@ -105,6 +108,16 @@ function InlineVideo({ target, artifactId, mimeType, name, pressableProps }: Vid
             )}
           </View>
         )}
+        {!playing && seconds !== undefined ? (
+          <Text
+            style={[
+              styles.length,
+              { backgroundColor: tokens.background, color: tokens.foreground },
+            ]}
+          >
+            {videoClock(seconds)}
+          </Text>
+        ) : null}
         <View style={styles.share}>
           <GlassIconButton
             accessibilityActions={accessibilityActions}
@@ -134,4 +147,15 @@ const styles = StyleSheet.create({
   frame: { aspectRatio: 16 / 9, overflow: "hidden", borderRadius: 16 },
   placeholder: { flex: 1, alignItems: "center", justifyContent: "center" },
   share: { position: "absolute", top: 4, end: 4 },
+  length: {
+    position: "absolute",
+    bottom: 8,
+    end: 8,
+    overflow: "hidden",
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontSize: 12,
+    fontVariant: ["tabular-nums"],
+  },
 });

@@ -8,6 +8,10 @@ export const ATTACHMENT_IMAGE_MAX_EDGE = 1_600;
 export const ATTACHMENT_IMAGE_QUALITY = 0.7;
 export const ARTIFACT_NAME_MAX_LENGTH = 255;
 export const ARTIFACT_DESCRIPTION_MAX_LENGTH = 280;
+/** Videos may be larger than other files: a phone clip passes the usual limit in seconds. */
+export const VIDEO_MAX_BYTES = 64 * 1024 * 1024;
+/** The longest video a composer sends. */
+export const VIDEO_MAX_SECONDS = 5 * 60;
 /** Base64 expands payload by 4/3; cap before decode to reject oversize uploads cheaply. */
 export const ATTACHMENT_MAX_BASE64_LENGTH = Math.ceil(ATTACHMENT_MAX_BYTES / 3) * 4;
 
@@ -50,6 +54,13 @@ export const ATTACHMENT_AUDIO_MIME_TYPES = [
   "audio/mp4",
 ] as const;
 
+const ATTACHMENT_VIDEO_MIME_TYPES = [
+  "video/mp4",
+  "video/quicktime",
+  "video/3gpp",
+  "video/webm",
+] as const;
+
 export const ATTACHMENT_ARCHIVE_MIME_TYPES = [
   "application/zip",
   "application/vnd.rar",
@@ -58,9 +69,7 @@ export const ATTACHMENT_ARCHIVE_MIME_TYPES = [
 
 export const ATTACHMENT_FILE_MIME_TYPES = [
   ...ATTACHMENT_AUDIO_MIME_TYPES,
-  "video/mp4",
-  "video/quicktime",
-  "video/3gpp",
+  ...ATTACHMENT_VIDEO_MIME_TYPES,
   "image/heic",
   "image/heif",
   "application/pdf",
@@ -109,13 +118,18 @@ export function artifactPreviewKind(mimeType: string): ArtifactPreviewKind {
   if (type === "text/markdown") return "markdown";
   if (type === "application/pdf") return "pdf";
   if (isAttachmentImageMimeType(type)) return "image";
-  if (type === "video/mp4") return "video";
+  // 3GP is kept as a file: browsers do not play it.
+  if (isAttachmentVideoMimeType(type) && type !== "video/3gpp") return "video";
   if (type.startsWith("text/") || TEXT_APPLICATION_MIME_TYPES.has(type)) return "text";
   return "none";
 }
 
 export function isAttachmentAudioMimeType(mimeType: string): boolean {
   return (ATTACHMENT_AUDIO_MIME_TYPES as readonly string[]).includes(mimeType);
+}
+
+export function isAttachmentVideoMimeType(mimeType: string): boolean {
+  return (ATTACHMENT_VIDEO_MIME_TYPES as readonly string[]).includes(mimeType);
 }
 
 export function isAttachmentArchiveMimeType(mimeType: string): boolean {
@@ -129,6 +143,24 @@ export function isAllowedAttachmentMimeType(mimeType: string): mimeType is Attac
 /** Effective per-file upload limit advertised in me/bootstrap. */
 export function attachmentMaxBytes(config?: { maxUploadSizeBytes?: number } | null): number {
   return config?.maxUploadSizeBytes ?? ATTACHMENT_MAX_BYTES;
+}
+
+/** A video's length or a moment in it, as `1:05`. */
+export function videoClock(seconds: number): string {
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+/** The size limit for one file of this type, given the server's usual per-file limit. */
+export function attachmentLimitFor(mimeType: string, maxBytes = ATTACHMENT_MAX_BYTES): number {
+  return isAttachmentVideoMimeType(mimeType) ? Math.max(VIDEO_MAX_BYTES, maxBytes) : maxBytes;
+}
+
+/** A client's video limit. A server that advertises none takes videos like any other file. */
+export function videoMaxBytes(
+  config?: { maxUploadSizeBytes?: number; maxVideoUploadSizeBytes?: number } | null,
+): number {
+  return config?.maxVideoUploadSizeBytes ?? attachmentMaxBytes(config);
 }
 
 export function attachmentSizeLabel(maxBytes: number): string {

@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares, bilgisayarınızın eşleştirme kodunu taramak ve mesaja fotoğraf eklemek için kamerayı kullanır.",
+    "NSCameraUsageDescription": "Lares, bilgisayarınızın eşleştirme kodunu taramak ve mesaja fotoğraf ve video eklemek için kamerayı kullanır.",
     "NSPhotoLibraryUsageDescription": "Lares, mesaja görsel ekleyebilmeniz için fotoğraf arşivinizi kullanır.",
     "NSPhotoLibraryAddUsageDescription": "Lares, indirdiğiniz fotoğraf ve videoları fotoğraf arşivinize kaydeder.",
     "NSLocalNetworkUsageDescription": "Lares, yerel ağınızdaki kendi barındırdığınız Lares sunucusuna bağlanır.",
-    "NSMicrophoneUsageDescription": "Lares, mesaj yazdırırken mikrofonu kullanır.",
+    "NSMicrophoneUsageDescription": "Lares, bir mesajı yazdırdığınızda veya video kaydettiğinizde mikrofonu kullanır.",
     "NSSpeechRecognitionUsageDescription": "Lares konuşmanızı mesaj metnine dönüştürür."
   }
 }

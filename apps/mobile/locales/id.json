@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares menggunakan kamera untuk memindai kode pemasangan komputer Anda dan melampirkan foto ke pesan.",
+    "NSCameraUsageDescription": "Lares menggunakan kamera untuk memindai kode penyandingan komputer Anda dan melampirkan foto serta video ke pesan.",
     "NSPhotoLibraryUsageDescription": "Lares menggunakan pustaka foto Anda agar Anda bisa melampirkan gambar ke pesan.",
     "NSPhotoLibraryAddUsageDescription": "Lares menyimpan foto dan video yang Anda unduh ke pustaka foto Anda.",
     "NSLocalNetworkUsageDescription": "Lares terhubung ke server Lares yang di-host sendiri di jaringan lokal Anda.",
-    "NSMicrophoneUsageDescription": "Lares menggunakan mikrofon saat Anda mendikte pesan.",
+    "NSMicrophoneUsageDescription": "Lares menggunakan mikrofon saat Anda mendikte pesan atau merekam video.",
     "NSSpeechRecognitionUsageDescription": "Lares mengubah ucapan Anda menjadi teks pesan."
   }
 }

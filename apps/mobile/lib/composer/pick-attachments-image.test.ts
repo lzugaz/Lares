@@ -57,6 +57,8 @@ vi.mock("expo-file-system", () => ({
 }));
 vi.mock("expo-document-picker", () => ({}));
 vi.mock("expo-image-picker", () => ({
+  VideoExportPreset: { MediumQuality: 2 },
+  UIImagePickerControllerQualityType: { Medium: 1 },
   launchImageLibraryAsync: vi.fn(async () => ({ canceled: false, assets: state.assets })),
   launchCameraAsync: vi.fn(async () => ({ canceled: false, assets: [state.asset] })),
   requestCameraPermissionsAsync: vi.fn(async () => ({ granted: true })),

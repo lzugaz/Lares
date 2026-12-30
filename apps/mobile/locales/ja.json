@@ -1,10 +1,10 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Lares はパソコンのペアリングコードの読み取りと、メッセージへの写真の添付にカメラを使用します。",
+    "NSCameraUsageDescription": "Lares はカメラを使ってコンピュータのペアリングコードを読み取り、メッセージに写真やビデオを添付します。",
     "NSPhotoLibraryUsageDescription": "Lares はメッセージに画像を添付できるように写真ライブラリを使用します。",
     "NSPhotoLibraryAddUsageDescription": "Lares はダウンロードした写真やビデオを写真ライブラリに保存します。",
     "NSLocalNetworkUsageDescription": "Lares はローカルネットワーク上のセルフホストの Lares サーバーに接続します。",
-    "NSMicrophoneUsageDescription": "Lares はメッセージを音声入力するときにマイクを使用します。",
+    "NSMicrophoneUsageDescription": "Lares はメッセージの音声入力やビデオの録画にマイクを使います。",
     "NSSpeechRecognitionUsageDescription": "Lares は音声をメッセージのテキストに変換します。"
   }
 }

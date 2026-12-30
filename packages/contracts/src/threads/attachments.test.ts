@@ -4,13 +4,17 @@ import {
   ATTACHMENT_ARCHIVE_MIME_TYPES,
   ATTACHMENT_AUDIO_MIME_TYPES,
   ATTACHMENT_IMAGE_MIME_TYPES,
+  ATTACHMENT_MAX_BYTES,
   appContract,
   artifactPreviewKind,
+  attachmentLimitFor,
   attachmentMaxCount,
   isAllowedAttachmentMimeType,
   isAttachmentArchiveMimeType,
   isAttachmentAudioMimeType,
   MessageBlock,
+  VIDEO_MAX_BYTES,
+  videoMaxBytes,
 } from "../index.js";
 
 describe("attachment contracts", () => {
@@ -38,7 +42,7 @@ describe("attachment contracts", () => {
     ).toBe(false);
   });
 
-  it.each(["video/quicktime", "video/3gpp", "image/heic", "image/heif"])(
+  it.each(["video/3gpp", "image/heic", "image/heif"])(
     "allows %s as a file, never as a vision image or inline preview",
     (mimeType) => {
       expect(ATTACHMENT_ALLOWED_MIME_TYPES).toContain(mimeType);
@@ -47,6 +51,13 @@ describe("attachment contracts", () => {
       expect(artifactPreviewKind(mimeType)).toBe("none");
     },
   );
+
+  it("lets only videos pass the usual size limit", () => {
+    expect(attachmentLimitFor("video/quicktime")).toBe(VIDEO_MAX_BYTES);
+    expect(attachmentLimitFor("application/pdf")).toBe(ATTACHMENT_MAX_BYTES);
+    // A client of a server that advertises no video limit treats a video like any file.
+    expect(videoMaxBytes({ maxUploadSizeBytes: 5 })).toBe(5);
+  });
 
   it.each(ATTACHMENT_AUDIO_MIME_TYPES)("allows %s as an audio file block", (mimeType) => {
     expect(isAllowedAttachmentMimeType(mimeType)).toBe(true);

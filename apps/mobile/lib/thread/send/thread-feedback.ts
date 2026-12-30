@@ -72,6 +72,8 @@ export type SendAttempt = {
 };
 
 const UPLOAD_TIMEOUT_MS = 60_000;
+/** A video away from home goes through the relay, which takes longer the larger it is. */
+const UPLOAD_BYTES_PER_SECOND = 200 * 1024;
 
 export async function deliverSend(
   payload: SendPayload,
@@ -104,7 +106,12 @@ export async function deliverSend(
           contentBase64: pending.contentBase64,
           clientNonce: `${attempt.clientNonce}:${index}`,
         },
-        { timeoutMs: UPLOAD_TIMEOUT_MS },
+        {
+          timeoutMs: Math.max(
+            UPLOAD_TIMEOUT_MS,
+            (pending.contentBase64.length / UPLOAD_BYTES_PER_SECOND) * 1000,
+          ),
+        },
       );
       id = artifact.id;
       attempt.artifactIds.set(pending.id, id);
