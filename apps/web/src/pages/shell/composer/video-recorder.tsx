@@ -111,6 +111,8 @@ export function VideoRecorder({
       return; // The picker was closed.
     }
     if (!open.current) return stopTracks(shared);
+    // A computer with no camera can still record its screen.
+    setFailed(false);
     setScreen(shared);
     await record(shared);
   }
