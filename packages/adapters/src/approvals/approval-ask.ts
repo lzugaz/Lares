@@ -244,20 +244,20 @@ export function buildApprovalAskBlock(
   const fetchSite = webFetchSite(toolName, args);
   const batch = options?.batch;
   const scope = batch?.approvalScope;
+  const reviewReason = plainReviewReason(options?.reviewReason);
   const scopedActions = batch && scope ? batchActions(batch, args).actions : [];
   const scopePreview = scope && [scope.connectionName, ...scopedActions].join("\n");
   const summary = describeApprovalAction(toolName, args, batch, secrets);
-  const detail = formatApprovalDetail(
-    toolName,
-    args,
-    options?.reviewReason,
-    batch,
-    secrets,
-    scopePreview,
-  );
+  const detail = formatApprovalDetail(toolName, args, reviewReason, batch, secrets, scopePreview);
   const safeDetail = detail
     ? truncate(redactSecrets(detail, secrets), MAX_APPROVAL_DETAIL_LENGTH)
     : undefined;
+  // Set only when the detail opens with it, which is how clients find the part to fold away. A call
+  // nobody could check keeps its details in view.
+  const reason =
+    reviewReason && reviewReason !== UNCHECKED_REASON
+      ? redactSecrets(reviewReason, secrets)
+      : undefined;
   const fullScopeShown = !scopePreview || safeDetail?.startsWith(scopePreview);
   return {
     kind: "ask",
@@ -267,6 +267,7 @@ export function buildApprovalAskBlock(
       MAX_APPROVAL_SUMMARY_LENGTH,
     ),
     detail: safeDetail,
+    ...(reason && safeDetail?.startsWith(reason) ? { reason } : {}),
     ...(fetchSite ? { site: fetchSite } : {}),
     // Fetches can ask about many sites, so the owner can stop being asked about any of them. A
     // flag rather than an action, so apps that predate it keep showing the usual card.
@@ -339,6 +340,15 @@ export function approvalActionName(
   );
 }
 
+const UNCHECKED_REASON = "Lares could not check this by itself, so it is asking you.";
+
+/** The checker's own failure messages are for logs; a person gets what they mean. */
+function plainReviewReason(reason: string | undefined): string | undefined {
+  const text = reason?.trim().replace(/\u2014|\u2013/g, "-");
+  if (!text) return undefined;
+  return text.startsWith("Checker ") ? UNCHECKED_REASON : text;
+}
+
 function describeApprovalAction(
   toolName: string,
   args: Record<string, unknown>,
@@ -358,6 +368,7 @@ function describeApprovalAction(
   if (toolName === "attach_file" && args.screenshot === true) {
     return "sharing a screenshot of the bot's full display in this chat";
   }
+  if (toolName === "shell") return "running a command";
   const target = webFetchSite(toolName, args) ?? pickScopeLabel(args);
   const action = readableToolName(redactSecrets(toolName, secrets));
   return target ? `${action} → ${target}` : action;
@@ -372,8 +383,8 @@ function formatApprovalDetail(
   scopePreview?: string,
 ): string | undefined {
   const lines: string[] = scopePreview ? [scopePreview] : [];
-  if (reviewReason?.trim()) {
-    lines.push(reviewReason.trim().replace(/\u2014|\u2013/g, "-"));
+  if (reviewReason) {
+    lines.push(reviewReason);
   }
   if (toolName === "create_space") {
     lines.push(

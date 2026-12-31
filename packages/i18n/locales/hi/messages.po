@@ -7203,6 +7203,11 @@ msgstr "{field} छिपाएँ"
 msgid "Hide {label}"
 msgstr "{label} छिपाएँ"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Hide details"
+msgstr "विवरण छिपाएँ"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Hide key"
 msgstr "कुंजी छिपाएँ"
@@ -12804,6 +12809,11 @@ msgstr "सभी दिखाएँ"
 #: apps/web/src/pages/shell/sidebar/sidebar-header.tsx
 msgid "Show bots"
 msgstr "बॉट दिखाएँ"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show details"
+msgstr "विवरण दिखाएँ"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"
