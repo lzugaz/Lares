@@ -379,7 +379,11 @@ function PromptAskCard({
       ) : block.receipt ? (
         <AskReceiptView receipt={block.receipt} />
       ) : block.detail ? (
-        <AskDetail detail={block.detail} prose={block.detailFormat === "text"} />
+        <AskDetail
+          detail={block.detail}
+          reason={block.reason}
+          prose={block.detailFormat === "text"}
+        />
       ) : null}
       {block.instructionUpdate && editing && canAnswer && !answered ? (
         <form

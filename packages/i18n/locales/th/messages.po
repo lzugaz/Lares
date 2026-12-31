@@ -7197,6 +7197,11 @@ msgstr "ซ่อน {field}"
 msgid "Hide {label}"
 msgstr "ซ่อน {label}"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Hide details"
+msgstr "ซ่อนรายละเอียด"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Hide key"
 msgstr "ซ่อน key"
@@ -12798,6 +12803,11 @@ msgstr "แสดงทั้งหมด"
 #: apps/web/src/pages/shell/sidebar/sidebar-header.tsx
 msgid "Show bots"
 msgstr "แสดงบอท"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show details"
+msgstr "แสดงรายละเอียด"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"

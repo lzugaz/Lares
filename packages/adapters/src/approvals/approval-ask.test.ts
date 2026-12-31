@@ -305,6 +305,29 @@ it("redacts known secrets in instruction approval details and editable metadata"
   expect(JSON.stringify(block)).not.toContain("fake-token");
 });
 
+describe("everyday approval cards", () => {
+  const command = { command: "curl -A 'Bot (person@example.test)' https://example.test" };
+
+  it("names a command in plain words and marks the reason that leads the detail", () => {
+    const reviewReason = "This would share your email address with Example.";
+    const block = buildApprovalAskBlock("effect", "shell", command, [], { reviewReason });
+    expect(block).toMatchObject({ text: "Allow running a command?", reason: reviewReason });
+    if (block.kind !== "ask") throw new Error("expected an ask");
+    // The whole command stays on the card: older apps show it, newer ones a tap away.
+    expect(block.detail).toBe(`${reviewReason}\nCommand: ${command.command}`);
+  });
+
+  it("keeps the command in view when nothing could check it", () => {
+    const block = buildApprovalAskBlock("effect", "shell", command, [], {
+      reviewReason: "Checker timed out.",
+    });
+    if (block.kind !== "ask") throw new Error("expected an ask");
+    expect(block.reason).toBeUndefined();
+    expect(block.detail).not.toContain("Checker");
+    expect(block.detail).toContain(command.command);
+  });
+});
+
 describe("bot management approval cards", () => {
   it.each([
     "create_group",

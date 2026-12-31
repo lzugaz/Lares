@@ -1,10 +1,45 @@
-import { isLongAskDetail } from "@lares/core";
+import { askDetailParts, isLongAskDetail } from "@lares/core";
 import { Button, cn } from "@lares/ui-web";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 
-/** A card's command or note. A long command starts as a few lines; all of it is one tap away. */
-export function AskDetail({ detail, prose }: { detail: string; prose: boolean }) {
+/**
+ * What a card is about: a note as written, or an approval's everyday reason with the command or
+ * tool input one tap away.
+ */
+export function AskDetail({
+  detail,
+  reason,
+  prose,
+}: {
+  detail: string;
+  reason?: string;
+  prose: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const parts = askDetailParts({ detail, reason });
+  if (!parts.reason) return <DetailText detail={detail} prose={prose} />;
+  return (
+    <>
+      <DetailText detail={parts.reason} prose />
+      {parts.technical ? (
+        <Button
+          variant="link"
+          size="sm"
+          className="px-0"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <Trans>Hide details</Trans> : <Trans>Show details</Trans>}
+        </Button>
+      ) : null}
+      {open ? <DetailText detail={parts.technical} prose={false} /> : null}
+    </>
+  );
+}
+
+/** A long command starts as a few lines; all of it is one tap away. */
+function DetailText({ detail, prose }: { detail: string; prose: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const long = !prose && isLongAskDetail(detail);
   return (
