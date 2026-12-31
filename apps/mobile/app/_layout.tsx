@@ -7,6 +7,7 @@ import {
   RemoteImagesContext,
 } from "@lares/chat-ui/native";
 import { analyticsScreen } from "@lares/core";
+import { bestEffort } from "@lares/logging/best-effort";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { useLingui } from "@lingui/react/macro";
@@ -58,12 +59,14 @@ import { OpenPageContext } from "../lib/messages/message-mentions";
 import { loadHapticsPreference } from "../lib/native/haptics";
 import { native, useMobileTokens, useResolvedAppearance } from "../lib/native/native";
 import { useNavigatorMounted } from "../lib/navigation/navigator-mounted";
+import { registerNotificationCategories } from "../lib/notifications/actions/register-notification-actions";
 import { clearAppBadge } from "../lib/notifications/app-badge";
 import {
   configureForegroundNotifications,
   resumeLiveNotifications,
 } from "../lib/notifications/live-notifications";
 import { useNotificationResponses } from "../lib/notifications/open-notification";
+import { usePushRegistration } from "../lib/notifications/use-push-registration";
 import { subscribeAppState } from "../lib/platform/app-foreground";
 import { setMobileMonitoringScreen } from "../lib/platform/monitoring";
 import {
@@ -166,6 +169,7 @@ function LayoutContent() {
   const [ready, setReady] = useState(false);
   useNavigatorMounted(ready);
   useNotificationResponses(ready);
+  usePushRegistration(ready);
   const screen = analyticsScreen(usePathname());
   useEffect(() => setMobileMonitoringScreen(screen), [screen]);
   useEffect(() => {
@@ -225,6 +229,11 @@ function LayoutContent() {
   }, [ready]);
 
   useEffect(() => watchForegroundUpdates(), []);
+
+  // Named in the app's language, so again when that changes.
+  useEffect(() => {
+    if (ready) void bestEffort("notification buttons", registerNotificationCategories());
+  }, [ready, t]);
 
   useEffect(
     () =>

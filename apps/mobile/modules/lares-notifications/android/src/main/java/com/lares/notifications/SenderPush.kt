@@ -112,6 +112,8 @@ internal object SenderPush {
         data.optString("runId").takeIf(String::isNotBlank)?.let { putString(LaresNotificationService.EXTRA_RUN_ID, it) }
         data.optString("groupId").takeIf(String::isNotBlank)?.let { putString("lares.groupId", it) }
       })
+    runCatching { NotificationActions.add(context, builder, data, threadId, openThread(context, data, botId, threadId)) }
+      .onFailure { Log.w("LaresSenderPush", "Posting without buttons", it) }
     runCatching { addSender(context, builder, data, title, body) }
       .onFailure { Log.w("LaresSenderPush", "Posting without the sender", it) }
     context.getSystemService(NotificationManager::class.java).notify(notificationId(threadId), builder.build())
@@ -144,7 +146,7 @@ internal object SenderPush {
     else BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
   }.getOrNull()
 
-  private fun openThread(context: Context, data: JSONObject, botId: String, threadId: String): PendingIntent {
+  internal fun openThread(context: Context, data: JSONObject, botId: String, threadId: String): PendingIntent {
     val groupId = data.optString("groupId")
     val owner = if (groupId.isNotBlank()) "group-thread?groupId=${Uri.encode(groupId)}" else "thread?botId=${Uri.encode(botId)}"
     val link = "lares://$owner&spaceId=${Uri.encode(data.optString("spaceId"))}&threadId=${Uri.encode(threadId)}"

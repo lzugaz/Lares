@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s mengalami masalah</string>
   <string name="lares_attention_takeover">%1$s membutuhkan Anda di layar</string>
   <string name="lares_attention_input">%1$s membutuhkan balasan Anda</string>
+
+  <string name="lares_action_reply">Balas</string>
+  <string name="lares_action_read">Tandai sudah dibaca</string>
+  <string name="lares_action_allow">Izinkan sekali</string>
+  <string name="lares_action_deny">Tolak</string>
+  <string name="lares_action_review">Tinjau</string>
+  <string name="lares_action_not_sent">Tidak terkirim. Buka chat untuk mencoba lagi.</string>
 </resources>

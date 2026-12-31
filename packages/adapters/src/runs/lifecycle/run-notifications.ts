@@ -23,6 +23,7 @@ import { fastDecisions } from "../../attention/fast-decisions.js";
 import { ownerAttention } from "../../attention/owner-attention.js";
 import { memorySuggestionNotice } from "../../memory/memory-suggestions.prompt.js";
 import { notificationIdentity } from "../../notifications/notification-identity.js";
+import { helpPushAction } from "../../notifications/push-action.js";
 import { alertOwnerNeeded } from "../../owner-contact/owner-contact.js";
 import { messageBlocksText } from "../assembly/run-replies.prompt.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
@@ -78,6 +79,8 @@ async function runNotice(
 export async function notifyRun(
   deps: ExecutorDeps,
   run: {
+    /** The run that asked, so the push can offer to answer its card. */
+    id?: string;
     spaceId: string;
     userId: string;
     botId: string;
@@ -140,10 +143,18 @@ export async function notifyRun(
           return [run.userId];
         })
       : [run.userId];
+  // Without it the push only opens the app, which is also what a failed lookup gets.
+  const action =
+    message.kind === "help" && run.id && !notice.externalConversationId
+      ? await helpPushAction(deps.prisma, { runId: run.id, body: message.body }).catch((error) => {
+          getLogger().error("notification action lookup", error);
+          return undefined;
+        })
+      : undefined;
   await deliverChatNotice(deps, {
     spaceId: run.spaceId,
     recipients,
-    message,
+    message: action ? { ...message, action } : message,
     groupId: notice.groupId,
     externalConversationId: notice.externalConversationId,
     bot: notice.bot,

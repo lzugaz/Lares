@@ -46,8 +46,8 @@ The app has no default server, so its first screen asks people to pair their com
      OTA updates are detached so the build cannot pull upstream bundles.
    - `LARES_APPLE_TEAM_ID`: your 10-character Apple Developer Team ID
      (`ios.appleTeamId`).
-   - `LARES_EXPO_PROJECT_ID`: your Expo project ID for push tokens and OTA
-     updates (`extra.eas.projectId` and `updates.url`).
+   - `LARES_EXPO_PROJECT_ID`: your Expo project ID for push tokens
+     (`extra.eas.projectId`). Over-the-air updates stay off.
    - `LARES_EXPO_OWNER`: optional Expo account or organization slug (`owner`).
      When omitted alongside `LARES_EXPO_PROJECT_ID`, upstream's `owner` is
      removed so EAS resolves ownership from the project ID.
@@ -116,8 +116,9 @@ computer from outside, but the notification's title and text pass through Expo a
 
 For your own build:
 
-1. Create a free Expo project and set `LARES_EXPO_PROJECT_ID` when building. Without it the app gets no push token,
-   because a build under your bundle identifier is detached from upstream's Expo project.
+1. Create a free Expo project and set `LARES_EXPO_PROJECT_ID` when building, or put its ID in
+   `apps/mobile/app.json` at `extra.eas.projectId`. The ID is not a secret. Without it the app gets no push token.
+   A build with a project ID turns over-the-air updates off, so the app fetches no code from Expo.
 2. In Apple's developer site, under **Keys**, create a key with **Apple Push Notifications service** enabled.
 3. On expo.dev, open the project → **Credentials** → iOS → your bundle identifier, and upload that key as the push key.
 

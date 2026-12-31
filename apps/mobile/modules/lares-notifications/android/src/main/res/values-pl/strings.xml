@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">Problem podczas pracy: %1$s</string>
   <string name="lares_attention_takeover">%1$s potrzebuje Twojej pomocy na ekranie</string>
   <string name="lares_attention_input">%1$s potrzebuje Twojej odpowiedzi</string>
+
+  <string name="lares_action_reply">Odpowiedz</string>
+  <string name="lares_action_read">Oznacz jako przeczytane</string>
+  <string name="lares_action_allow">Zezwól raz</string>
+  <string name="lares_action_deny">Odmów</string>
+  <string name="lares_action_review">Sprawdź</string>
+  <string name="lares_action_not_sent">Nie wysłano. Otwórz czat, aby spróbować ponownie.</string>
 </resources>

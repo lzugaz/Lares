@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">У %1$s возникла проблема</string>
   <string name="lares_attention_takeover">%1$s требует вашего присутствия</string>
   <string name="lares_attention_input">%1$s ждёт вашего ответа</string>
+
+  <string name="lares_action_reply">Ответить</string>
+  <string name="lares_action_read">Отметить прочитанным</string>
+  <string name="lares_action_allow">Разрешить один раз</string>
+  <string name="lares_action_deny">Отклонить</string>
+  <string name="lares_action_review">Проверить</string>
+  <string name="lares_action_not_sent">Не отправлено. Откройте чат и попробуйте ещё раз.</string>
 </resources>

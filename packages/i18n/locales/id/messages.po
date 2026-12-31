@@ -1601,6 +1601,7 @@ msgstr "Izinkan akses mikrofon untuk menelepon bot."
 msgid "Allow microphone access to dictate."
 msgstr "Izinkan akses mikrofon untuk mendikte."
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Izinkan sekali"
@@ -4085,6 +4086,10 @@ msgstr "Tidak dapat menyelesaikan OAuth"
 msgid "Could not complete the update. Try again."
 msgstr "Tidak dapat menyelesaikan pembaruan. Coba lagi."
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "Pengiriman tidak dapat dipastikan. Buka chat untuk memeriksa."
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5745,6 +5750,7 @@ msgstr "Kode penghapusan"
 msgid "Denied"
 msgstr "Ditolak"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8445,6 +8451,7 @@ msgstr "Manual"
 msgid "Manual setup required"
 msgstr "Perlu penyiapan manual"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9690,9 +9697,17 @@ msgstr "Belum disimpan"
 msgid "Not sent"
 msgstr "Tidak terkirim"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "Belum terkirim. Akan dikirim saat Anda membuka Lares."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "Tidak terkirim. Tidak ada model"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "Tidak terkirim. Buka chat untuk mencoba lagi."
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11575,6 +11590,7 @@ msgid "reply"
 msgstr "balasan"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11800,6 +11816,10 @@ msgstr "Kembali ke kotak masuk"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "Kembali ke Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "Tinjau"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12430,6 +12450,7 @@ msgstr "kirim"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14356,6 +14377,10 @@ msgstr "Tim ini baru saja diperbarui. Periksa lagi."
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Templat ini baru saja diperbarui. Periksa lagi."
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "Ini sudah dijawab."
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

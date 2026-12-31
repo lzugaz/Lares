@@ -41,3 +41,17 @@ withdraw it later in **AI data sharing** in Settings.
 
 The phone notifies you when a bot replies or needs an answer; tapping the notification opens that chat. Mute a chat by
 swiping it. On Android, **Notifications** in Settings also chooses which kinds you get, including a live working status.
+
+Pull a notification down on iPhone, or expand it on Android, to act without opening the app. The phone asks to be
+unlocked first.
+
+- A message: **Reply** or **Mark as read**.
+- A question: its choices when there are at most three short ones, otherwise **Reply**.
+- An approval: **Allow once** or **Deny** when the notification shows everything the card does. Most approvals show
+  what will be sent or changed, so they offer **Review**, which opens the app, as do purchases, passwords and secrets.
+
+If a reply cannot reach your computer, the app keeps it, says it was not sent, and sends it when you next open Lares.
+A button answer is not kept: open the chat and answer there. The notification's title, text and choices pass through
+Expo and then Apple or Google.
+
+Android needs a build with Firebase for any push, and offers no buttons to a phone paired by QR code.

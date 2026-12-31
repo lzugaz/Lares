@@ -15,19 +15,20 @@ async function notificationsAllowed() {
   return existing.granted || (await Notifications.requestPermissionsAsync()).granted;
 }
 
-export async function registerPushToken() {
-  if (!(await notificationsAllowed())) return;
+/** True once the server holds this phone's token. */
+export async function registerPushToken(): Promise<boolean> {
+  if (!(await notificationsAllowed())) return false;
   try {
     const projectId = Constants.easConfig?.projectId ?? Constants.expoConfig?.extra?.eas?.projectId;
-    if (!projectId) return;
+    if (!projectId) return false;
     const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
-    if (!token) return;
+    if (!token) return false;
     const generation = currentSessionGeneration();
     const apiBase = currentApiBase();
     const sessionToken = await loadSessionToken();
     // A sign-in still saving its token registers again once the session lands.
-    if (!sessionToken) return;
-    if (generation !== currentSessionGeneration() || apiBase !== currentApiBase()) return;
+    if (!sessionToken) return false;
+    if (generation !== currentSessionGeneration() || apiBase !== currentApiBase()) return false;
     // The server can push the moment this registration lands, before any Space load
     // resumes native notifications; sync the session first, so Android's signed-out
     // drop rule sees this account instead of the blank of a fresh sign-in. A rejected
@@ -39,7 +40,7 @@ export async function registerPushToken() {
     try {
       nativeSession = await resumeLiveNotifications(apiBase, sessionToken, selectedSpaceId() ?? "");
     } catch {
-      return;
+      return false;
     }
     await rpc("notifications/registerPush", {
       token,
@@ -50,8 +51,10 @@ export async function registerPushToken() {
         ? { presentation: "android_sender" as const }
         : {}),
     });
+    return true;
   } catch {
     // Expo Go without an EAS project id and Android builds without a Firebase config
     // cannot mint an Expo push token.
+    return false;
   }
 }

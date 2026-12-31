@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$sで問題が発生しました</string>
   <string name="lares_attention_takeover">%1$sが画面での操作を求めています</string>
   <string name="lares_attention_input">%1$sが入力を待っています</string>
+
+  <string name="lares_action_reply">返信</string>
+  <string name="lares_action_read">既読にする</string>
+  <string name="lares_action_allow">今回のみ許可</string>
+  <string name="lares_action_deny">拒否</string>
+  <string name="lares_action_review">確認</string>
+  <string name="lares_action_not_sent">送信されませんでした。チャットを開いてもう一度お試しください。</string>
 </resources>

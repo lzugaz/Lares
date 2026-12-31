@@ -1607,6 +1607,7 @@ msgstr "اسمح بالوصول إلى الميكروفون للاتصال بب�
 msgid "Allow microphone access to dictate."
 msgstr "اسمح بالوصول إلى الميكروفون للإملاء الصوتي."
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "السماح مرة واحدة"
@@ -4091,6 +4092,10 @@ msgstr "تعذّر إكمال OAuth"
 msgid "Could not complete the update. Try again."
 msgstr "تعذّر إكمال التحديث. حاول مرة أخرى."
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "تعذّر التأكد من الإرسال. افتح الدردشة للتحقق."
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5751,6 +5756,7 @@ msgstr "رمز الحذف"
 msgid "Denied"
 msgstr "مرفوض"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8451,6 +8457,7 @@ msgstr "يدوي"
 msgid "Manual setup required"
 msgstr "يلزم إعداد يدوي"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9696,9 +9703,17 @@ msgstr "لم يُحفظ"
 msgid "Not sent"
 msgstr "لم تُرسل"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "لم يُرسل بعد. سيُرسل عند فتح Lares."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "لم تُرسل. لا يوجد نموذج"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "لم يُرسل. افتح الدردشة للمحاولة مرة أخرى."
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11581,6 +11596,7 @@ msgid "reply"
 msgstr "رد"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11806,6 +11822,10 @@ msgstr "العودة إلى صندوق الوارد"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "العودة إلى Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "مراجعة"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12436,6 +12456,7 @@ msgstr "أرسل"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14362,6 +14383,10 @@ msgstr "حُدِّث هذا الفريق للتو. راجعه مرة أخرى."
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "حُدّث هذا القالب للتو. تحقق منه مرة أخرى."
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "تمت الإجابة على هذا من قبل."
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

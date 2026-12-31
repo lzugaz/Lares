@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">واجه %1$s مشكلة</string>
   <string name="lares_attention_takeover">يحتاجك %1$s على الشاشة</string>
   <string name="lares_attention_input">يحتاج %1$s إلى ردك</string>
+
+  <string name="lares_action_reply">رد</string>
+  <string name="lares_action_read">وضع علامة كمقروء</string>
+  <string name="lares_action_allow">السماح مرة واحدة</string>
+  <string name="lares_action_deny">رفض</string>
+  <string name="lares_action_review">مراجعة</string>
+  <string name="lares_action_not_sent">لم يُرسل. افتح الدردشة للمحاولة مرة أخرى.</string>
 </resources>

@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s hit a problem</string>
   <string name="lares_attention_takeover">%1$s needs you on screen</string>
   <string name="lares_attention_input">%1$s needs your input</string>
+
+  <string name="lares_action_reply">Reply</string>
+  <string name="lares_action_read">Mark as read</string>
+  <string name="lares_action_allow">Allow once</string>
+  <string name="lares_action_deny">Deny</string>
+  <string name="lares_action_review">Review</string>
+  <string name="lares_action_not_sent">Not sent. Open the chat to try again.</string>
 </resources>

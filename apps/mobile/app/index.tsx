@@ -52,7 +52,6 @@ import { native, useResolvedAppearance, useThemedStyles } from "../lib/native/na
 import { iosAtLeast } from "../lib/native/native-controls";
 import { useHeaderSearch } from "../lib/navigation/screen-header";
 import { forgetAppBadge, syncInboxAppBadge, unreadChatCount } from "../lib/notifications/app-badge";
-import { registerPushToken } from "../lib/notifications/push";
 import { usePublishSearchInbox } from "../lib/search/use-publish-search-inbox";
 import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 
@@ -105,10 +104,6 @@ function Chats() {
       setSessionLoaded(true);
     });
   }, []);
-
-  useEffect(() => {
-    if (hasSession) void bestEffort("register for push", registerPushToken());
-  }, [hasSession]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {

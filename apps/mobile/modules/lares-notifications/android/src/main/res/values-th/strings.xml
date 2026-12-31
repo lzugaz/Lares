@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">เกิดปัญหาระหว่างทำงาน: %1$s</string>
   <string name="lares_attention_takeover">%1$s ต้องการให้คุณช่วยบนหน้าจอ</string>
   <string name="lares_attention_input">%1$s รอคำตอบจากคุณ</string>
+
+  <string name="lares_action_reply">ตอบกลับ</string>
+  <string name="lares_action_read">ทำเครื่องหมายว่าอ่านแล้ว</string>
+  <string name="lares_action_allow">อนุญาตครั้งเดียว</string>
+  <string name="lares_action_deny">ปฏิเสธ</string>
+  <string name="lares_action_review">ตรวจสอบ</string>
+  <string name="lares_action_not_sent">ยังไม่ได้ส่ง เปิดแชทเพื่อลองอีกครั้ง</string>
 </resources>

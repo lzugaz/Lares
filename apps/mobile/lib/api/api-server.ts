@@ -63,7 +63,16 @@ const confirmedSpaceSwitchListeners = new Set<() => void>();
 function noteConfirmedSpaceSwitch(): void {
   for (const listener of [...confirmedSpaceSwitchListeners]) listener();
 }
-export async function loadApiBase() {
+let loading: Promise<string> | undefined;
+export function loadApiBase(): Promise<string> {
+  loading = readApiBase();
+  return loading;
+}
+/** For work that may run before any screen has loaded the saved server. */
+export function ensureApiBaseLoaded(): Promise<string> {
+  return loading ?? loadApiBase();
+}
+async function readApiBase() {
   let apiBase = defaultApiBase();
   try {
     const stored = await SecureStore.getItemAsync(ENDPOINT_KEY);

@@ -186,6 +186,7 @@ describe("expo push", () => {
     expect(body.tag).toBe("th-1");
     expect(body.data).toEqual({
       kind: "takeover",
+      category: "lares.review",
       botId: "bot-1",
       threadId: "th-1",
       spaceId: "w",
@@ -201,6 +202,23 @@ describe("expo push", () => {
     const secondInit = (fetchMock.mock.calls[1] as [string, RequestInit])[1];
     const secondBody = JSON.parse(String(secondInit.body)) as { data: { deliveryId: string } };
     expect(secondBody.data.deliveryId).not.toBe(body.data.deliveryId);
+  });
+
+  it("names the buttons a push offers and sends the card only when it can be answered", () => {
+    const base = { kind: "help" as const, title: "t", body: "b", botId: "bot-1", threadId: "th-1" };
+    const choices = [{ id: "a", label: "A" }];
+    expect(
+      expoPushData(
+        { ...base, action: { type: "choices", runId: "run-1", messageId: "m-1", choices } },
+        "w",
+        "d",
+      ),
+    ).toMatchObject({
+      category: "lares.question",
+      card: { runId: "run-1", messageId: "m-1" },
+      choices,
+    });
+    expect(expoPushData(base, "w", "d")).not.toHaveProperty("card");
   });
 
   it("puts the space and group on the payload a tap opens", () => {
@@ -219,6 +237,7 @@ describe("expo push", () => {
       ),
     ).toEqual({
       kind: "completion",
+      category: "lares.message",
       botId: "bot-1",
       threadId: "thread-1",
       spaceId: "space-1",
@@ -233,6 +252,7 @@ describe("expo push", () => {
       ),
     ).toEqual({
       kind: "completion",
+      category: "lares.message",
       botId: "bot-1",
       threadId: "thread-1",
       deliveryId: "delivery-2",
@@ -984,7 +1004,7 @@ it("carries sender identity, marks actionable notifications high priority, and b
   expect(request).toMatchObject({ mutableContent: true, priority: "high" });
   expect(Buffer.byteLength(JSON.stringify(request))).toBeLessThanOrEqual(3300);
   expect(request.body).toMatch(/^x(🔔)+…$/u);
-  expect(Array.from(request.body as string)).toHaveLength(90);
+  expect(Array.from(request.body as string)).toHaveLength(45);
 });
 
 it("uses data-only delivery only for Android builds that registered sender support", async () => {

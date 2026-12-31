@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s a rencontré un problème</string>
   <string name="lares_attention_takeover">%1$s a besoin de vous à l’écran</string>
   <string name="lares_attention_input">%1$s a besoin de votre réponse</string>
+
+  <string name="lares_action_reply">Répondre</string>
+  <string name="lares_action_read">Marquer comme lu</string>
+  <string name="lares_action_allow">Autoriser une fois</string>
+  <string name="lares_action_deny">Refuser</string>
+  <string name="lares_action_review">Examiner</string>
+  <string name="lares_action_not_sent">Non envoyé. Ouvrez la discussion pour réessayer.</string>
 </resources>

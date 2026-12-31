@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s gặp sự cố</string>
   <string name="lares_attention_takeover">%1$s cần bạn trên màn hình</string>
   <string name="lares_attention_input">%1$s cần bạn trả lời</string>
+
+  <string name="lares_action_reply">Trả lời</string>
+  <string name="lares_action_read">Đánh dấu đã đọc</string>
+  <string name="lares_action_allow">Cho phép một lần</string>
+  <string name="lares_action_deny">Từ chối</string>
+  <string name="lares_action_review">Xem lại</string>
+  <string name="lares_action_not_sent">Chưa gửi. Mở cuộc trò chuyện để thử lại.</string>
 </resources>

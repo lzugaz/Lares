@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s is een probleem tegengekomen</string>
   <string name="lares_attention_takeover">%1$s heeft je op het scherm nodig</string>
   <string name="lares_attention_input">%1$s heeft je invoer nodig</string>
+
+  <string name="lares_action_reply">Antwoorden</string>
+  <string name="lares_action_read">Markeren als gelezen</string>
+  <string name="lares_action_allow">Eén keer toestaan</string>
+  <string name="lares_action_deny">Weigeren</string>
+  <string name="lares_action_review">Bekijken</string>
+  <string name="lares_action_not_sent">Niet verzonden. Open de chat om het opnieuw te proberen.</string>
 </resources>
