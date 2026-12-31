@@ -201,7 +201,7 @@ jobs:
             SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-app-screenshots.ts "$@" || status=1
             xcrun simctl shutdown "$udid"
           }
-          size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"
+          size=small; small="$(pick '^iPhone [0-9]+e?$')"; run small "$small"
           size=large; large="$(pick '^iPhone [0-9]+ Pro Max$')"; run large "$large" -- --section connect --section chats --section thread --section new-chat --section dark
           exit "$status"
       - name: Print small copies of the screenshots
