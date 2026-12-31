@@ -19,6 +19,7 @@ import { ensureUser, seedIosScreenshotFixture } from "./ios-screenshot-seed.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const CATALOG_DIR = path.join(ROOT, "apps", "mobile", "e2e", "ios-screenshots");
+const SECTION_TIMEOUT_MS = 15 * 60_000;
 
 interface SectionResult {
   id: string;
@@ -165,6 +166,8 @@ async function captureSections(input: {
           path.join(CATALOG_DIR, section.flow),
         ],
         process.env,
+        // Maestro can lose the Simulator and then never exit.
+        SECTION_TIMEOUT_MS,
       );
     await setLook(udid, section);
     // Late enough for the flow to be waiting for the banner.

@@ -1,9 +1,14 @@
 import { spawn } from "node:child_process";
 import { spawnPnpm } from "../../../../scripts/pnpm.mjs";
 
-export function runProcess(command: string, args: string[], env: NodeJS.ProcessEnv) {
+export function runProcess(
+  command: string,
+  args: string[],
+  env: NodeJS.ProcessEnv,
+  timeoutMs?: number,
+) {
   return new Promise<void>((resolve, reject) => {
-    const options = { stdio: "inherit", env, shell: false } as const;
+    const options = { stdio: "inherit", env, shell: false, timeout: timeoutMs } as const;
     const child = command === "pnpm" ? spawnPnpm(args, options) : spawn(command, args, options);
     child.on("error", reject);
     child.on("exit", (code) => {
