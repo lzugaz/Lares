@@ -7209,6 +7209,11 @@ msgstr "{field} gizle"
 msgid "Hide {label}"
 msgstr "{label} gizle"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Hide details"
+msgstr "Ayrıntıları gizle"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Hide key"
 msgstr "Anahtarı gizle"
@@ -12825,6 +12830,11 @@ msgstr "Tümünü göster"
 #: apps/web/src/pages/shell/sidebar/sidebar-header.tsx
 msgid "Show bots"
 msgstr "Botları göster"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show details"
+msgstr "Ayrıntıları göster"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"

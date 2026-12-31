@@ -7209,6 +7209,11 @@ msgstr "إخفاء {field}"
 msgid "Hide {label}"
 msgstr "إخفاء {label}"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Hide details"
+msgstr "إخفاء التفاصيل"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Hide key"
 msgstr "إخفاء المفتاح"
@@ -12825,6 +12830,11 @@ msgstr "إظهار الكل"
 #: apps/web/src/pages/shell/sidebar/sidebar-header.tsx
 msgid "Show bots"
 msgstr "إظهار البوتات"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show details"
+msgstr "عرض التفاصيل"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"

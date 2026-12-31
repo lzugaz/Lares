@@ -7209,6 +7209,11 @@ msgstr "{field} verbergen"
 msgid "Hide {label}"
 msgstr "{label} verbergen"
 
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Hide details"
+msgstr "Details verbergen"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Hide key"
 msgstr "Sleutel verbergen"
@@ -12825,6 +12830,11 @@ msgstr "Alles tonen"
 #: apps/web/src/pages/shell/sidebar/sidebar-header.tsx
 msgid "Show bots"
 msgstr "Bots tonen"
+
+#: apps/mobile/components/thread/ask-detail-text.tsx
+#: apps/web/src/components/messages/AskDetail.tsx
+msgid "Show details"
+msgstr "Details tonen"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Show key"

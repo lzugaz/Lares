@@ -248,6 +248,11 @@ export const MessageBlock = z.discriminatedUnion("kind", [
       .optional(),
     detail: z.string().optional(),
     detailFormat: z.enum(["text", "code"]).optional(),
+    /**
+     * On an approval, why it was held, in everyday words. `detail` starts with the same sentence for
+     * clients that predate this; others show this and keep the rest behind a tap.
+     */
+    reason: z.string().optional(),
     /** A proposed routine edit. The detail remains readable by clients using the plain card. */
     routineUpdate: RoutineUpdateApproval.optional(),
     /** On a payment card, the order as the page shows it, drawn as a receipt in place of `detail`. */

@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Permission cards in plain words.** When a bot asks before doing something, the card says in one everyday sentence what would happen, such as "This would share your email address with Wikimedia", and the command waits behind **Show details**. Bots are also told never to put your name, email or other personal details in requests to outside sites unless you asked, and to answer you before going on when you ask what they are doing.
 - **Bots ask each other more.** A bot now checks who else could help before it starts and when it is unsure, and asks on its own instead of guessing or asking you. It tells you what came back and from whom.
 
 ### Fixed
