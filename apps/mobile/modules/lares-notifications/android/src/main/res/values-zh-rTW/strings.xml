@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s 遇到問題</string>
   <string name="lares_attention_takeover">%1$s 需要你查看螢幕</string>
   <string name="lares_attention_input">%1$s 需要你的輸入</string>
+
+  <string name="lares_action_reply">回覆</string>
+  <string name="lares_action_read">標示為已讀</string>
+  <string name="lares_action_allow">允許一次</string>
+  <string name="lares_action_deny">拒絕</string>
+  <string name="lares_action_review">查看</string>
+  <string name="lares_action_not_sent">未傳送。請開啟聊天後重試。</string>
 </resources>

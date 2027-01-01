@@ -58,8 +58,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     };
   }
 
-  // Push tokens and OTA updates belong to an Expo project. Upstream's project has no APNs key for
-  // a self-signed bundle id and serves upstream's JS, so either move them onto the build's own
+  // Push tokens belong to an Expo project. Upstream's project has no APNs key for
+  // a self-signed bundle id, so either move them onto the build's own
   // project or detach them when building under a different bundle id without an Expo project.
   if (ownProjectId) {
     const { owner: _upstreamOwner, ...withoutOwner } = result;
@@ -67,7 +67,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...withoutOwner,
       ...(ownOwner ? { owner: ownOwner } : {}),
       extra: { ...result.extra, eas: { ...result.extra?.eas, projectId: ownProjectId } },
-      updates: { ...result.updates, url: `https://u.expo.dev/${ownProjectId}` },
     };
   } else {
     if (movedOffUpstreamBundle) {
@@ -76,6 +75,12 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     if (ownOwner) {
       result = { ...result, owner: ownOwner };
     }
+  }
+
+  // An Expo project is only for push tokens: the app never fetches code from Expo.
+  if (asRecord(result.extra?.eas)?.projectId) {
+    const { url: _url, ...updates } = result.updates ?? {};
+    result = { ...result, updates: { ...updates, enabled: false } };
   }
 
   const rpId = passkeyRpId(process.env.EXPO_PUBLIC_API_URL);

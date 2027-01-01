@@ -193,7 +193,7 @@ describe("mobile app config", () => {
     expect(upstream.ios?.bundleIdentifier).toBe("dev.uselares.app");
   });
 
-  it("points push tokens and OTA updates at a self-built app's own Expo project", () => {
+  it("points push tokens at a self-built app's own Expo project and fetches no code from it", () => {
     vi.stubEnv("LARES_EXPO_PROJECT_ID", "own-project");
     vi.stubEnv("LARES_EXPO_OWNER", "own-owner");
     const upstream: ExpoConfig = {
@@ -211,7 +211,7 @@ describe("mobile app config", () => {
         ...passkeys.extra,
         eas: { projectId: "own-project", build: { keep: true } },
       },
-      updates: { url: "https://u.expo.dev/own-project", fallbackToCacheTimeout: 0 },
+      updates: { enabled: false, fallbackToCacheTimeout: 0 },
     });
   });
 
@@ -234,7 +234,7 @@ describe("mobile app config", () => {
         ...passkeys.extra,
         eas: { projectId: "own-project" },
       },
-      updates: { url: "https://u.expo.dev/own-project" },
+      updates: { enabled: false },
     });
     expect(actual).not.toHaveProperty("owner");
   });
@@ -294,9 +294,15 @@ describe("mobile app config", () => {
           },
         },
       },
-      updates: { url: "https://u.expo.dev/own-project" },
+      updates: { enabled: false },
     });
     expect(actual).not.toHaveProperty("owner");
+  });
+
+  it("keeps over-the-air updates off when app.json names an Expo project", () => {
+    const withProject = { ...config, extra: { eas: { projectId: "fake-project" } } };
+
+    expect(appConfig(context(withProject)).updates).toEqual({ enabled: false });
   });
 
   it("rejects malformed bundle IDs, team IDs, and Expo project IDs", () => {

@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s נתקל בבעיה</string>
   <string name="lares_attention_takeover">%1$s צריך אותך מול המסך</string>
   <string name="lares_attention_input">%1$s צריך את התגובה שלך</string>
+
+  <string name="lares_action_reply">השב</string>
+  <string name="lares_action_read">סמן כנקרא</string>
+  <string name="lares_action_allow">אפשר פעם אחת</string>
+  <string name="lares_action_deny">דחה</string>
+  <string name="lares_action_review">בדוק</string>
+  <string name="lares_action_not_sent">לא נשלח. פתחו את הצ\'אט כדי לנסות שוב.</string>
 </resources>

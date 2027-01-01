@@ -1608,6 +1608,7 @@ msgstr "請允許使用麥克風，以便與機器人通話。"
 msgid "Allow microphone access to dictate."
 msgstr "允許存取麥克風以進行聽寫。"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "允許一次"
@@ -4092,6 +4093,10 @@ msgstr "無法完成 OAuth"
 msgid "Could not complete the update. Try again."
 msgstr "無法完成更新，請再試一次。"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "無法確認是否已傳送。請開啟聊天查看。"
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5752,6 +5757,7 @@ msgstr "刪除驗證碼"
 msgid "Denied"
 msgstr "已拒絕"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8457,6 +8463,7 @@ msgstr "手動"
 msgid "Manual setup required"
 msgstr "需要手動設定"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9702,9 +9709,17 @@ msgstr "未儲存"
 msgid "Not sent"
 msgstr "未傳送"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "尚未傳送。開啟 Lares 後會傳送。"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "未傳送。沒有模型"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "未傳送。請開啟聊天後重試。"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11587,6 +11602,7 @@ msgid "reply"
 msgstr "回覆"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11812,6 +11828,10 @@ msgstr "返回收件匣"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "返回 Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "查看"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12442,6 +12462,7 @@ msgstr "傳送"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14373,6 +14394,10 @@ msgstr "這個團隊剛剛更新。請再看一次。"
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "此範本剛剛更新，請重新查看。"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "此項目已回覆過。"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

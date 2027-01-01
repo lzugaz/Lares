@@ -1607,6 +1607,7 @@ msgstr "יש לאפשר גישה למיקרופון כדי להתקשר לבוט
 msgid "Allow microphone access to dictate."
 msgstr "יש לאפשר גישה למיקרופון כדי להכתיב."
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "אישור חד-פעמי"
@@ -4091,6 +4092,10 @@ msgstr "לא ניתן להשלים את OAuth"
 msgid "Could not complete the update. Try again."
 msgstr "לא ניתן להשלים את העדכון. אפשר לנסות שוב."
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "לא ניתן לאשר שנשלח. פתחו את הצ'אט כדי לבדוק."
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5751,6 +5756,7 @@ msgstr "קוד מחיקה"
 msgid "Denied"
 msgstr "נדחה"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8456,6 +8462,7 @@ msgstr "ידני"
 msgid "Manual setup required"
 msgstr "נדרשת הגדרה ידנית"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9701,9 +9708,17 @@ msgstr "לא נשמר"
 msgid "Not sent"
 msgstr "לא נשלחה"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "עדיין לא נשלח. יישלח כשתפתחו את Lares."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "לא נשלחה. אין מודל"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "לא נשלח. פתחו את הצ'אט כדי לנסות שוב."
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11586,6 +11601,7 @@ msgid "reply"
 msgstr "תשובה"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11811,6 +11827,10 @@ msgstr "חזרה לתיבת הדואר הנכנס"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "חזרה ל-Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "בדיקה"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12441,6 +12461,7 @@ msgstr "שלח"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14372,6 +14393,10 @@ msgstr "הצוות הזה עודכן זה עתה. כדאי לבדוק אותו �
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "התבנית הזו עודכנה עכשיו. כדאי לבדוק אותה שוב."
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "כבר ניתנה תשובה לזה."
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

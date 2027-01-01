@@ -6,6 +6,7 @@ import type {
   JobPublisher,
   NotificationMessage,
   NotificationProvider,
+  PushAction,
 } from "@lares/adapter-kit";
 import { pushReceiptJob } from "@lares/adapter-kit";
 import { chatAlertNeedsAttention } from "@lares/contracts";
@@ -52,8 +53,18 @@ export function expoPushData(
           : message.sender.avatar,
       }
     : undefined;
+  const action =
+    message.action ??
+    ({
+      type: message.kind === "help" || message.kind === "takeover" ? "review" : "message",
+    } as const);
   return {
     kind: message.kind,
+    category: pushCategory(action),
+    ...("messageId" in action
+      ? { card: { runId: action.runId, messageId: action.messageId } }
+      : {}),
+    ...(action.type === "choices" ? { choices: action.choices } : {}),
     ...(sender ? { sender } : {}),
     botId: message.botId,
     threadId: message.threadId,
@@ -62,6 +73,14 @@ export function expoPushData(
     ...(spaceId ? { spaceId } : {}),
     ...(message.groupId ? { groupId: message.groupId } : {}),
   };
+}
+
+/**
+ * The action set the app registered under this name. Choices have their own labels, so iOS
+ * builds that set on arrival and shows Reply if it cannot.
+ */
+function pushCategory(action: PushAction): string {
+  return `lares.${action.type === "choices" ? "question" : action.type}`;
 }
 
 /** Android devices with native call support render data-only pushes themselves. */
@@ -401,7 +420,8 @@ export class ExpoPushProvider implements NotificationProvider {
             title,
             body: text,
             data,
-            ...(message.sender ? { mutableContent: true } : {}),
+            categoryId: data.category,
+            ...(message.sender || data.choices ? { mutableContent: true } : {}),
             ...(urgent ? { priority: "high" } : {}),
             ...(sound ? { sound: "default" } : {}),
           };

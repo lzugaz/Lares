@@ -1601,6 +1601,7 @@ msgstr "อนุญาตการเข้าถึงไมโครโฟน
 msgid "Allow microphone access to dictate."
 msgstr "อนุญาตการเข้าถึงไมโครโฟนเพื่อพิมพ์ด้วยเสียง"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "อนุญาตครั้งเดียว"
@@ -4085,6 +4086,10 @@ msgstr "ดำเนินการ OAuth ไม่สำเร็จ"
 msgid "Could not complete the update. Try again."
 msgstr "อัปเดตไม่สำเร็จ ลองอีกครั้ง"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "ยืนยันการส่งไม่ได้ เปิดแชทเพื่อตรวจสอบ"
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5745,6 +5750,7 @@ msgstr "รหัสยืนยันการลบ"
 msgid "Denied"
 msgstr "ปฏิเสธแล้ว"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8450,6 +8456,7 @@ msgstr "ด้วยตนเอง"
 msgid "Manual setup required"
 msgstr "ต้องตั้งค่าด้วยตนเอง"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9695,9 +9702,17 @@ msgstr "ยังไม่ได้บันทึก"
 msgid "Not sent"
 msgstr "ส่งไม่สำเร็จ"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "ยังไม่ได้ส่ง จะส่งเมื่อคุณเปิด Lares"
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "ส่งไม่สำเร็จ ไม่มีโมเดล"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "ยังไม่ได้ส่ง เปิดแชทเพื่อลองอีกครั้ง"
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11580,6 +11595,7 @@ msgid "reply"
 msgstr "การตอบกลับ"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11805,6 +11821,10 @@ msgstr "กลับไปที่กล่องจดหมาย"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "กลับไปที่ Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "ตรวจสอบ"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12435,6 +12455,7 @@ msgstr "ส่ง"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14366,6 +14387,10 @@ msgstr "ทีมนี้เพิ่งอัปเดต โปรดตร�
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "เทมเพลตนี้เพิ่งอัปเดต ให้ตรวจสอบอีกครั้ง"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "มีการตอบเรื่องนี้ไปแล้ว"
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

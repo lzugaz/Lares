@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s ha riscontrato un problema</string>
   <string name="lares_attention_takeover">%1$s ha bisogno di te sullo schermo</string>
   <string name="lares_attention_input">%1$s ha bisogno della tua risposta</string>
+
+  <string name="lares_action_reply">Rispondi</string>
+  <string name="lares_action_read">Segna come letto</string>
+  <string name="lares_action_allow">Consenti una volta</string>
+  <string name="lares_action_deny">Nega</string>
+  <string name="lares_action_review">Controlla</string>
+  <string name="lares_action_not_sent">Non inviato. Apri la chat per riprovare.</string>
 </resources>

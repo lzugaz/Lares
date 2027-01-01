@@ -91,8 +91,8 @@ the address of your own relay instead.
 ## Phone notifications
 
 On phones, notifications travel through Expo's push service and Apple's or Google's. They can
-include the bot's name and part of what it says. The phone app also gets its own updates from
-Expo.
+include the bot's name and part of what it says. The app never downloads code from Expo; new versions
+come from the App Store or the file you installed.
 
 ## Reporting a reply
 

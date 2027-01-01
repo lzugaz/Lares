@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s не впорався</string>
   <string name="lares_attention_takeover">%1$s потребує вас на екрані</string>
   <string name="lares_attention_input">%1$s чекає на вашу відповідь</string>
+
+  <string name="lares_action_reply">Відповісти</string>
+  <string name="lares_action_read">Позначити прочитаним</string>
+  <string name="lares_action_allow">Дозволити один раз</string>
+  <string name="lares_action_deny">Відхилити</string>
+  <string name="lares_action_review">Переглянути</string>
+  <string name="lares_action_not_sent">Не надіслано. Відкрийте чат і спробуйте ще раз.</string>
 </resources>

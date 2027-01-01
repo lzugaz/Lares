@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Answer from a phone notification.** Pull it down on iPhone, or expand it on Android, to **Reply**, **Mark as read**, pick a short choice, or **Allow once** or **Deny** a plain approval, after unlocking the phone. Anything that shows more than the notification does opens the app instead. Phone push still needs a build with its own Expo project and Apple push key, and the text passes through Expo and Apple or Google. A computer and app both need this version for the buttons. [Phone app](docs/mobile-app.md#notifications).
 - **A bot can join a Google Meet and bring back notes, with no paid service.** Paste the link under **Meetings**, or send it to the bot in chat and approve. The bot asks to be let in as a guest named after it with “(Lares notes)”, only listens, and posts a summary and to-dos in the chat when the call ends; the transcript is made on your own server. It needs a bot computer such as the one Docker runs, and it does not tell speakers apart. [Meetings](docs/meetings.md).
 - **Send a video to a bot.** Drag or paste one on the computer, or pick or record one on the phone, up to 64 MiB and 5 minutes. The bot gets a few still pictures and the words spoken with their times, worked out on your own computer, and can look closer at part of it on its computer. A model that cannot see pictures gets the words and says it has not seen the video. In the chat a video shows its length and plays where your device can play it. [Videos](docs/videos.md).
 - **Record a video on the computer.** The camera button in the message box records from your webcam, or your screen, with your voice. The desktop app needs its next version for this.
@@ -19,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **A phone registers for notifications as soon as it is paired**, without restarting the app, and a phone paired by QR code can end them when it switches computers.
+- **A phone build with its own Expo project no longer fetches app code from Expo.**
 - **Gemini no longer thinks forever.** When Google never answers a request, Lares tries again after two minutes and then says so, as it already did for other providers.
 - **Phone: every bot name can be read.** Names in group chats and mentions take the color of the bot's avatar, and a white bot's name is no longer white on white.
 - **Tables show all of their text.** Cells wrap instead of ending in a hidden remainder, a very long one has **Show more**, and a shaded edge says there is more to the side. On the phone, **Show more** brings further rows and group names now show. On the Tables page a long value opens with one click, also in a table you can only read. A card says when rows or cell text were left out, including rows of a large Excel file.

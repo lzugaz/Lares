@@ -1607,6 +1607,7 @@ msgstr "Erlaube den Mikrofonzugriff, um einen Bot anzurufen."
 msgid "Allow microphone access to dictate."
 msgstr "Erlaube den Mikrofonzugriff, um zu diktieren."
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Einmal erlauben"
@@ -4091,6 +4092,10 @@ msgstr "OAuth konnte nicht abgeschlossen werden"
 msgid "Could not complete the update. Try again."
 msgstr "Das Update konnte nicht abgeschlossen werden. Versuche es erneut."
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "Der Versand ließ sich nicht bestätigen. Öffne den Chat, um nachzusehen."
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5751,6 +5756,7 @@ msgstr "Löschcode"
 msgid "Denied"
 msgstr "Abgelehnt"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8456,6 +8462,7 @@ msgstr "Manuell"
 msgid "Manual setup required"
 msgstr "Manuelle Einrichtung erforderlich"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9701,9 +9708,17 @@ msgstr "Nicht gespeichert"
 msgid "Not sent"
 msgstr "Nicht gesendet"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "Noch nicht gesendet. Wird gesendet, wenn du Lares öffnest."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "Nicht gesendet. Kein Modell"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "Nicht gesendet. Öffne den Chat, um es erneut zu versuchen."
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11586,6 +11601,7 @@ msgid "reply"
 msgstr "Antwort"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11811,6 +11827,10 @@ msgstr "Zurück zur Übersicht"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "Zurück zu Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "Prüfen"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12441,6 +12461,7 @@ msgstr "senden"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14372,6 +14393,10 @@ msgstr "Dieses Team wurde gerade aktualisiert. Sieh es dir noch einmal an."
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Diese Vorlage wurde gerade aktualisiert. Sieh sie dir noch einmal an."
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "Das wurde bereits beantwortet."
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

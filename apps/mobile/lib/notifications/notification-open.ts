@@ -1,3 +1,5 @@
+import { NOTIFICATION_ACTION } from "./actions/notification-action";
+
 export type NotificationRoute =
   | {
       pathname: "/thread";
@@ -84,7 +86,12 @@ export function notificationResponseRoute(
   },
   defaultActionIdentifier: string,
 ): NotificationRoute | null {
-  if (response.actionIdentifier !== defaultActionIdentifier) return null;
+  // Review is the one button that opens the chat; the others act without showing the app.
+  if (
+    response.actionIdentifier !== defaultActionIdentifier &&
+    response.actionIdentifier !== NOTIFICATION_ACTION.review
+  )
+    return null;
   return notificationOpenTarget(response.notification.request.content.data);
 }
 

@@ -1602,6 +1602,7 @@ msgstr "Дозвольте доступ до мікрофона, щоб зате
 msgid "Allow microphone access to dictate."
 msgstr "Дозвольте доступ до мікрофона, щоб диктувати."
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow once"
 msgstr "Дозволити один раз"
@@ -4086,6 +4087,10 @@ msgstr "Не вдалося завершити OAuth"
 msgid "Could not complete the update. Try again."
 msgstr "Не вдалося завершити оновлення. Спробуйте ще раз."
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Could not confirm it was sent. Open the chat to check."
+msgstr "Не вдалося підтвердити надсилання. Відкрийте чат і перевірте."
+
 #: apps/mobile/components/integrations/account-connect-sheet.tsx
 #: apps/web/src/components/integrations/account-connect-dialog.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
@@ -5746,6 +5751,7 @@ msgstr "Код видалення"
 msgid "Denied"
 msgstr "Відмовлено"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/auth/McpConsent.tsx
 msgid "Deny"
@@ -8451,6 +8457,7 @@ msgstr "Вручну"
 msgid "Manual setup required"
 msgstr "Потрібне ручне налаштування"
 
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/space/mail/MailThreadList.tsx
 #: apps/web/src/pages/space/mail/MailViewers.tsx
 msgid "Mark as read"
@@ -9696,9 +9703,17 @@ msgstr "Не збережено"
 msgid "Not sent"
 msgstr "Не надіслано"
 
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent yet. It will be sent when you open Lares."
+msgstr "Ще не надіслано. Надішлеться, коли ви відкриєте Lares."
+
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. No model"
 msgstr "Не надіслано. Немає моделі"
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "Not sent. Open the chat to try again."
+msgstr "Не надіслано. Відкрийте чат і спробуйте ще раз."
 
 #: apps/mobile/components/thread/failed-send-bubble.tsx
 msgid "Not sent. Tap for options"
@@ -11581,6 +11596,7 @@ msgid "reply"
 msgstr "відповідь"
 
 #: apps/mobile/components/thread/message-row.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
 #: apps/web/src/pages/shell/chat/quote-selection-button.tsx
 msgid "Reply"
@@ -11806,6 +11822,10 @@ msgstr "Повернутися до вхідних"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Lares"
 msgstr "Повернутися в Lares"
+
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
+msgid "Review"
+msgstr "Переглянути"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
@@ -12436,6 +12456,7 @@ msgstr "надіслати"
 #: apps/mobile/components/cards/PhoneCallCard.tsx
 #: apps/mobile/components/cards/QuestionActions.tsx
 #: apps/mobile/components/composer/thread-composer.tsx
+#: apps/mobile/lib/notifications/actions/register-notification-actions.ts
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/AskQuestions.tsx
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
@@ -14367,6 +14388,10 @@ msgstr "Цю команду щойно оновили. Перегляньте ї
 #: apps/web/src/components/marketplace/bot-template-detail.tsx
 msgid "This template was just updated. Check it again."
 msgstr "Цей шаблон щойно оновлено. Перевірте його знову."
+
+#: apps/mobile/lib/notifications/actions/notification-action-device.ts
+msgid "This was already answered."
+msgstr "На це вже відповіли."
 
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "This week"

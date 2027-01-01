@@ -16,4 +16,11 @@
   <string name="lares_attention_failed">%1$s bir sorunla karşılaştı</string>
   <string name="lares_attention_takeover">%1$s ekranda sana ihtiyaç duyuyor</string>
   <string name="lares_attention_input">%1$s yanıtını bekliyor</string>
+
+  <string name="lares_action_reply">Yanıtla</string>
+  <string name="lares_action_read">Okundu olarak işaretle</string>
+  <string name="lares_action_allow">Bir kez izin ver</string>
+  <string name="lares_action_deny">Reddet</string>
+  <string name="lares_action_review">İncele</string>
+  <string name="lares_action_not_sent">Gönderilmedi. Tekrar denemek için sohbeti açın.</string>
 </resources>

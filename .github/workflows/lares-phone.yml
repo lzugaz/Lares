@@ -7,6 +7,11 @@ name: lares-phone
 # content and prints small screenshots into its log. Nothing is published.
 on:
   workflow_dispatch:
+    inputs:
+      pairing_only:
+        description: Walk through pairing and sign-in only
+        type: boolean
+        default: false
   push:
     branches: ["claude/phone-apps", "claude/phone-simple"]
 
@@ -146,6 +151,7 @@ jobs:
       MAESTRO_CLI_NO_ANALYTICS: "1"
       MAESTRO_DRIVER_STARTUP_TIMEOUT: "180000"
       LARES_SCREENSHOT_EMBEDDED: "1"
+      PAIRING_ONLY: ${{ inputs.pairing_only }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -201,7 +207,14 @@ jobs:
             SIM_UDID="$udid" IOS_SCREENSHOT_OUT="$RUNNER_TEMP/shots/$size" ./node_modules/.bin/tsx packages/testkit/src/screenshots/ios-app-screenshots.ts "$@" || status=1
             xcrun simctl shutdown "$udid"
           }
-          size=small; small="$(pick '^iPhone [0-9]+e$')"; run small "$small"
+          if [[ "$PAIRING_ONLY" = true ]]; then
+            for size in small large; do
+              re='^iPhone [0-9]+e?$'; [[ "$size" = small ]] || re='^iPhone [0-9]+ Pro Max$'
+              device="$(pick "$re")"; run "$size" "$device" -- --section connect
+            done
+            exit "$status"
+          fi
+          size=small; small="$(pick '^iPhone [0-9]+e?$')"; run small "$small"
           size=large; large="$(pick '^iPhone [0-9]+ Pro Max$')"; run large "$large" -- --section connect --section chats --section thread --section new-chat --section dark
           exit "$status"
       - name: Print small copies of the screenshots

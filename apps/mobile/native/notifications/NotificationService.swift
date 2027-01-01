@@ -2,6 +2,9 @@ import Intents
 import UserNotifications
 
 private let maxAvatarCharacters = 1400
+/// A question's own buttons. iOS keeps categories by name, so each set of labels has one.
+private let choiceCategoryPrefix = "lares.choices."
+private let maxChoiceCategories = 20
 
 final class NotificationService: UNNotificationServiceExtension {
   private var handler: ((UNNotificationContent) -> Void)?
@@ -16,7 +19,7 @@ final class NotificationService: UNNotificationServiceExtension {
           let botId = sender["botId"] as? String,
           let name = sender["name"] as? String,
           !botId.isEmpty, !name.isEmpty else {
-      finish(request.content)
+      deliver(request.content, data: data)
       return
     }
     let encoded = sender["avatar"] as? String ?? ""
@@ -40,7 +43,40 @@ final class NotificationService: UNNotificationServiceExtension {
     interaction.direction = .incoming
     interaction.donate { [weak self] _ in
       guard let self else { return }
-      self.finish((try? request.content.updating(from: intent)) ?? request.content)
+      self.deliver((try? request.content.updating(from: intent)) ?? request.content, data: data)
+    }
+  }
+
+  /// Adds the question's choices as buttons; without them the notification keeps its Reply.
+  private func deliver(_ content: UNNotificationContent, data: [AnyHashable: Any]) {
+    let choices = data["choices"] as? [[String: Any]] ?? []
+    let labels = choices.compactMap { $0["label"] as? String }
+    guard !labels.isEmpty, labels.count == choices.count, labels.count <= 3,
+          let copy = content.mutableCopy() as? UNMutableNotificationContent else {
+      finish(content)
+      return
+    }
+    // The same on every launch, unlike Swift's hash, so a set of labels keeps one name.
+    let identifier = choiceCategoryPrefix
+      + Data(labels.joined(separator: "\n").utf8).base64EncodedString()
+    let actions = labels.enumerated().map { index, label in
+      UNNotificationAction(
+        identifier: "lares.choice.\(index)", title: label, options: [.authenticationRequired])
+    }
+    let category = UNNotificationCategory(
+      identifier: identifier, actions: actions, intentIdentifiers: [], options: [])
+    let center = UNUserNotificationCenter.current()
+    center.getNotificationCategories { [weak self] existing in
+      var categories = existing.filter { $0.identifier != identifier }
+      let old = categories.filter { $0.identifier.hasPrefix(choiceCategoryPrefix) }
+      if old.count >= maxChoiceCategories, let drop = old.first { categories.remove(drop) }
+      categories.insert(category)
+      center.setNotificationCategories(categories)
+      // Reading them back waits until the new one is saved, before iOS looks for it.
+      center.getNotificationCategories { _ in
+        copy.categoryIdentifier = identifier
+        self?.finish(copy)
+      }
     }
   }
 

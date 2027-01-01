@@ -508,6 +508,52 @@ export function sendWaitingMessages(force = false): Promise<void> {
   running = task;
   return task;
 }
+/** A new message in the outbox, saved before the composer that held it is cleared. */
+function createAttempt(payload: SendPayload, clientNonce: string): SendAttempt {
+  const scope = config?.scope();
+  // Saving before the restore would replace the queue still on disk.
+  if (!scope || !restored) throw new Error("SESSION_CHANGED");
+  if (waiting().length >= OUTBOX_MAX_ENTRIES) throw new Error(t`Too many unsent messages`);
+  // Files left by a removal whose save failed still count against the disk budget.
+  if (removed.size) save(waiting());
+  const attempt: SendAttempt = {
+    payload: { ...payload, attachments: payload.attachments.map((a) => ({ ...a })) },
+    clientNonce,
+    artifactIds: new Map(),
+    state: "queued",
+    session: sessionCount,
+    ...scope,
+  };
+  const canPersist = finishPendingClear() && diskReadable;
+  const admitted = canPersist ? tryDisk(() => config!.disk.admit(attempt), undefined) : undefined;
+  if (admitted === false) throw new Error(t`Too many unsent messages`);
+  // Save before the caller clears the composer whenever storage is available.
+  if (admitted === undefined || !save([...waiting(), attempt])) {
+    // A failed move may have committed; forget files only after a later index omits them.
+    removed.add(attempt);
+    memoryOnly.add(attempt);
+    if (admitted === true) writtenFiles.add(attempt);
+    else unlistedFiles.add(attempt);
+    // Bytes come back from the composer; written files keep their previews.
+    attempt.payload.attachments = payload.attachments.map((a, index) =>
+      admitted ? { ...a, previewUri: attempt.payload.attachments[index]!.previewUri } : { ...a },
+    );
+  }
+  return attempt;
+}
+/**
+ * A message written outside a chat screen, as from a notification. The same nonce is one
+ * message however often it is queued.
+ */
+export function queueSend(payload: SendPayload, clientNonce: string, spaceId?: string) {
+  const queued = unsentSends.find((a) => a.clientNonce === clientNonce);
+  if (queued) return queued;
+  const attempt = createAttempt(payload, clientNonce);
+  if (spaceId) attempt.spaceId = spaceId;
+  unsentSends.push(attempt);
+  changed();
+  return attempt;
+}
 /** `echoed` holds the seqs of the chat's user messages on screen; an echoed send hides in that render. */
 export function useThreadFeedback(
   threadKey: string | undefined,
@@ -554,40 +600,7 @@ export function useThreadFeedback(
         !(a.acceptedSeq !== undefined && echoed?.has(a.acceptedSeq)),
     ),
     sendAttempt(payload: SendPayload): SendAttempt {
-      const scope = config?.scope();
-      // Saving before the restore would replace the queue still on disk.
-      if (!scope || !restored) throw new Error("SESSION_CHANGED");
-      if (waiting().length >= OUTBOX_MAX_ENTRIES) throw new Error(t`Too many unsent messages`);
-      // Files left by a removal whose save failed still count against the disk budget.
-      if (removed.size) save(waiting());
-      const attempt: SendAttempt = {
-        payload: { ...payload, attachments: payload.attachments.map((a) => ({ ...a })) },
-        clientNonce: newNonce(),
-        artifactIds: new Map(),
-        state: "queued",
-        session: sessionCount,
-        ...scope,
-      };
-      const canPersist = finishPendingClear() && diskReadable;
-      const admitted = canPersist
-        ? tryDisk(() => config!.disk.admit(attempt), undefined)
-        : undefined;
-      if (admitted === false) throw new Error(t`Too many unsent messages`);
-      // Save before the caller clears the composer whenever storage is available.
-      if (admitted === undefined || !save([...waiting(), attempt])) {
-        // A failed move may have committed; forget files only after a later index omits them.
-        removed.add(attempt);
-        memoryOnly.add(attempt);
-        if (admitted === true) writtenFiles.add(attempt);
-        else unlistedFiles.add(attempt);
-        // Bytes come back from the composer; written files keep their previews.
-        attempt.payload.attachments = payload.attachments.map((a, index) =>
-          admitted
-            ? { ...a, previewUri: attempt.payload.attachments[index]!.previewUri }
-            : { ...a },
-        );
-      }
-      return attempt;
+      return createAttempt(payload, newNonce());
     },
     async send(attempt: SendAttempt, force = false) {
       if (!inScope(attempt) || attempt.state === "pending" || attempt.state === "refused")

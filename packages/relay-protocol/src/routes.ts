@@ -14,7 +14,7 @@ computer/boot computer/release computer/status connections/accountForm connectio
 connections/complete connections/connectAccount connections/list groups/create groups/list
 links/favicon marketplace/catalog mcp/assignments/approve mcp/assignments/dismiss me
 models/list models/organizationConnections/available notifications/registerPush notifications/subscribe
-notifications/subscribeCalls onboarding/appConnected onboarding/choose onboarding/dismissFocus
+notifications/subscribeCalls notifications/unregisterPush onboarding/appConnected onboarding/choose onboarding/dismissFocus
 onboarding/firstBot onboarding/start organizations/list organizations/members/list
 pageReviews/image pageReviews/saveState pages/ask pages/followSource pages/get pages/readSource
 pages/remove pages/rename phoneCalls/end phoneCalls/say phoneCalls/transcript

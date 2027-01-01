@@ -1,5 +1,19 @@
 import type { ChatAlert } from "@lares/contracts";
 
+/**
+ * What someone may do from the notification itself, decided by the server from the stored card.
+ * `review` only opens the app.
+ */
+export type PushAction =
+  | { type: "message" | "review" }
+  | { type: "question" | "approval"; runId: string; messageId: string }
+  | {
+      type: "choices";
+      runId: string;
+      messageId: string;
+      choices: Array<{ id: string; label: string }>;
+    };
+
 export interface NotificationMessage {
   /**
    * Verified sender metadata. `avatar` is a bounded thumbnail at most 96px, base64 encoded;
@@ -18,6 +32,8 @@ export interface NotificationMessage {
   groupId?: string;
   /** Unread chats to show on the app icon, when the sender knows them. */
   badge?: number;
+  /** Absent means a message can be replied to, and anything waiting on the person opens the app. */
+  action?: PushAction;
 }
 
 /** A product-authored transactional email, independent of its delivery vendor. */
